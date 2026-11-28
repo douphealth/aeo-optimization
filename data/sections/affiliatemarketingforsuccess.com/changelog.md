@@ -1,3 +1,17 @@
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/surfer-ai/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/scalenut-review/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/marketmuse-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (94 chars); shorten the meta description (188 chars)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (68 chars)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/bramework-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (73 chars); shorten the meta description (207 chars)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (72 chars)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/originality-ai-review/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/writesonic-review/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (73 chars); shorten the meta description (187 chars); add FAQPage schema (6 Q&A visible)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/copy-ai-review/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (77 chars); shorten the meta description (195 chars); add FAQPage schema (6 Q&A visible)
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)

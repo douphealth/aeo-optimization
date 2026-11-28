@@ -810,5 +810,33 @@
   "evidence": "161 pages answer crawler User-Agents from this runner with a bot challenge",
   "impact": 150.0,
   "key": "crawler vantage plantastichaven.com"
+ },
+ {
+  "id": 59,
+  "site": "affiliatemarketingforsuccess.com",
+  "action": "shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/",
+  "source": "publish-to-index",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-11-29",
+  "done": "",
+  "link": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
+  "evidence": "2026-11-29: 6 pages",
+  "impact": 22.0,
+  "key": "publish shorten the title"
+ },
+ {
+  "id": 60,
+  "site": "efficientgptprompts.com",
+  "action": "add FAQPage schema on 15 new/updated page(s), e.g. /scene-building-crafting-vivid-and-immersive-scenes/",
+  "source": "publish-to-index",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-11-29",
+  "done": "",
+  "link": "https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/",
+  "evidence": "2026-11-29: 15 pages",
+  "impact": 40.0,
+  "key": "publish add FAQPage schema"
  }
 ]

@@ -1,3 +1,42 @@
+- 2026-11-29 published https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/revision-and-editing-polishing-your-writing-for-maximum-impact/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/gratitude-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/spiritual-reflection-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/dream-journaling-guide/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/self-discovery-journal-questions/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/relationship-reflection-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/travel-reflection-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/nature-and-environment-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/college-application-personal-statement-ideas/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/character-development-building-memorable-and-relatable-characters/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/prompt-engineering-framework-for-llms/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/heros-journey-narrative-prompts/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/art-and-inspiration-journal-prompts/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/crafting-compelling-characters-creating-depth-and-relatability/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (2 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/the-magic-of-dialogue-creating-natural-and-engaging-conversations/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/screenwriting-writing-for-film-and-television/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/childhood-memories-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/career-goals-and-aspirations-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/futuristic-tech-scenarios/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/virtual-reality-and-simulated-worlds/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/artificial-intelligence-and-consciousness/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (68 chars); add FAQPage schema (8 Q&A visible); fix og:image (403)
+- 2026-11-29 published https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/inventor-and-innovation-story-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/the-rhythm-of-the-rain/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible); fix og:image (403)
+- 2026-11-29 published https://efficientgptprompts.com/coming-of-age-story-inspirations/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/family-drama-dynamics/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/creative-nonfiction-blending-fact-and-imagination/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/space-opera-drama-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/interstellar-exploration-prompts/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/character-development-story-prompts/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (2 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/nonfiction-crafting-informative-and-captivating-narratives/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-29 published https://efficientgptprompts.com/pirate-adventure-writing-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/sci-fi-horror-crossover-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://efficientgptprompts.com/mythos-and-lore-creation-for-fantasy-worlds/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://efficientgptprompts.com/parody-prompts-based-on-popular-books-movies-or-tv-shows/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://efficientgptprompts.com/overcoming-writers-block-techniques-to-get-your-creative-juices-flowing/; indexing: IndexNow report-only, GSC not inspected

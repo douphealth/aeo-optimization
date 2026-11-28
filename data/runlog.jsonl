@@ -48,3 +48,9 @@
 {"date": "2026-11-28", "module": "crawler", "site": "plantastichaven.com", "summary": "no regressions on 0 pages; 161 unverifiable from this runner"}
 {"date": "2026-11-28", "module": "crawler", "site": "plantastichaven.com", "summary": "no regressions on 0 pages; 161 unverifiable from this runner"}
 {"date": "2026-11-28", "module": "crawler", "site": "plantastichaven.com", "summary": "no regressions on 0 pages; 161 unverifiable from this runner"}
+{"date": "2026-11-29", "module": "publish_index", "site": "gearuptofit.com", "summary": "no public URLs changed"}
+{"date": "2026-11-29", "module": "publish_index", "site": "plantastichaven.com", "summary": "no public URLs changed"}
+{"date": "2026-11-29", "module": "publish_index", "site": "gearuptogrow.com", "summary": "no public URLs changed"}
+{"date": "2026-11-29", "module": "publish_index", "site": "frenchyfab.com", "summary": "no public URLs changed"}
+{"date": "2026-11-29", "module": "publish_index", "site": "mysticaldigits.com", "summary": "no public URLs changed"}
+{"date": "2026-11-29", "module": "publish_index", "site": "outdoormisting.com", "summary": "no public URLs changed"}

@@ -1,6 +1,6 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-11-28 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,13 +8,14 @@ _Generated 2026-11-28 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 6
+- Open actions: 7
 
 ## Action tracker
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 40 | add FAQPage schema on 8 new/updated page(s), e.g. /how-to-start/how-to-choose-your-niche/ | publish-to-index | Eng | open | 2026-11-28 |  |
+| 59 | shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/ | publish-to-index | Eng | open | 2026-11-29 |  |
 | 41 | shorten the meta description on 2 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 43 | fix  broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | open | 2026-11-28 |  |
@@ -44,6 +45,20 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## Changelog
 
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/surfer-ai/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/scalenut-review/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/marketmuse-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (94 chars); shorten the meta description (188 chars)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (68 chars)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/bramework-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (73 chars); shorten the meta description (207 chars)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (72 chars)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/originality-ai-review/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/writesonic-review/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (73 chars); shorten the meta description (187 chars); add FAQPage schema (6 Q&A visible)
+- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/copy-ai-review/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (77 chars); shorten the meta description (195 chars); add FAQPage schema (6 Q&A visible)
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
