@@ -18,7 +18,7 @@ import traceback
 from datetime import timedelta
 from pathlib import Path
 
-from . import masterdoc, notify, store
+from . import http, masterdoc, notify, store
 from .config import load
 from .llm import Drafter, has_credentials
 from .modules import Ctx
@@ -101,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     cfg = load(store.path(args.config) if not Path(args.config).is_absolute() else args.config)
+    http.OWNED_HOSTS.update(s.domain.lower().removeprefix("www.") for s in cfg.sites)
     day = store.today(cfg.timezone)
     sites = cfg.select(args.site)
     if args.full:

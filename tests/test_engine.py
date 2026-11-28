@@ -317,3 +317,39 @@ def test_title_template_and_bare_llms_links():
     l = parse_llms("# X\n- How to get rid of mice (Safe Plan): https://micegoneguide.com/how-to-get-rid-of-mice/\nSitemap: https://x.com/sitemap.xml.")
     assert ("How to get rid of mice (Safe Plan)", "https://micegoneguide.com/how-to-get-rid-of-mice/") in l.links
     assert "x.com/sitemap.xml" in l.urls
+
+
+def test_challenge_detection_and_vantage_check(monkeypatch):
+    from aeo import http
+    from aeo.http import Fetched, is_challenge
+    from aeo.modules import crawler
+
+    cf = "<!DOCTYPE html><html><head><title>Just a moment...</title></head><body>challenge-platform</body></html>"
+    assert is_challenge(403, {}, cf)
+    assert is_challenge(200, {"cf-mitigated": "challenge"}, "")
+    assert not is_challenge(403, {}, "<html><title>Forbidden</title></html>")
+    assert not is_challenge(200, {}, ARTICLE)
+    assert crawler.coarse(212267) == 210000 and crawler.coarse(0) == 0
+    page = Fetched(url="u", status=200, final_url="u", text=ARTICLE, headers={"content-type": "text/html"}, bytes=len(ARTICLE))
+    assert "ms" not in crawler.quick_facts(page)
+    wall = Fetched(url="u", status=403, final_url="u", text=cf, headers={"content-type": "text/html"}, bytes=len(cf))
+    assert crawler.quick_facts(wall).get("challenge") and crawler.blocked(crawler.quick_facts(wall))
+
+    urls = [f"https://plantastichaven.com/p{i}/" for i in range(5)]
+    facts = {f"{u}|{ua}": crawler.quick_facts(wall) for u in urls for ua in ("Googlebot", "GPTBot")}
+    facts[f"{urls[0]}|Googlebot"] = crawler.quick_facts(page)
+
+    def run_with(browser_gets):
+        monkeypatch.setattr(crawler, "fetch", lambda u, **kw: browser_gets)
+        monkeypatch.setattr(crawler, "pmap", lambda fn, items, workers=1: [fn(i) for i in items])
+        return crawler.vantage_check(SITE, facts, log=lambda *_: None)
+
+    # the runner itself is refused: every refused page is unverifiable, nothing is a regression
+    assert run_with(wall) == set(urls)
+    # a browser gets through from the same runner: the crawler refusals are real
+    assert run_with(page) == set()
+
+    monkeypatch.setenv("AEO_BYPASS_TOKEN", "t0k")
+    monkeypatch.setattr(http, "OWNED_HOSTS", {"plantastichaven.com"})
+    assert http._extra_headers("https://www.plantastichaven.com/x") == {"X-AEO-Engine": "t0k"}
+    assert http._extra_headers("https://example.com/") == {}

@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 from .. import store
 from ..config import Site, norm_url
 from ..discover import read_llms, read_robots, read_sitemaps
-from ..http import AI_CRAWLERS, CRAWLERS, fetch, fetch_as, pmap
+from ..http import AI_CRAWLERS, BYPASS_HEADER, CRAWLERS, fetch, fetch_as, is_challenge, pmap
 from ..page import is_shell, parse
 from ..score import PageContext, audit
 from ..searchdata import load as load_search
@@ -43,10 +43,24 @@ def _strip(fragment: str) -> str:
     return re.sub(r"\s+", " ", htmllib.unescape(_TAG.sub(" ", fragment))).strip()
 
 
+def coarse(n: int) -> int:
+    """Two significant figures: the regression rules compare ratios, and exact byte counts
+    (nonces, timestamps in the HTML) would rewrite every baseline row every day."""
+    return int(float(f"{n:.2g}")) if n else 0
+
+
+BLOCK_STATUS = (401, 403, 429, 503)
+
+
+def blocked(facts: dict) -> bool:
+    """Refused or challenged, as opposed to served (a timeout is not a block)."""
+    return bool(facts.get("challenge")) or facts.get("status") in BLOCK_STATUS
+
+
 def quick_facts(f) -> dict:
     """The per-fetch fields the baseline stores (cheap regex parse, same for every crawler)."""
     if f.error or not f.status:
-        return {"status": 0, "error": f.error, "bytes": 0, "text": 0, "shell": False, "ms": f.elapsed_ms}
+        return {"status": 0, "error": f.error, "bytes": 0, "text": 0, "shell": False}
     html = f.text if f.is_html else ""
     robots, canonical = [], ""
     for tag in _META.findall(html[:200000]):
@@ -63,15 +77,18 @@ def quick_facts(f) -> dict:
     text = len(_strip(_NOISE.sub(" ", html.split("<body", 1)[-1]))) if html else 0
     title = _TITLE.search(html)
     h1 = _H1.search(html)
-    return {
-        "status": f.status, "final_url": f.final_url, "redirects": f.redirects, "bytes": f.bytes,
+    facts = {
+        "status": f.status, "final_url": f.final_url, "redirects": f.redirects, "bytes": coarse(f.bytes),
         "title": _strip(title.group(1))[:200] if title else "", "h1": _strip(h1.group(1))[:200] if h1 else "",
         "robots": ",".join(x for x in ("noindex", "nofollow", "noarchive") if x in flags),
         "canonical": canonical, "jsonld": len(ld), "types": types,
         "faq": "FAQPage" in types, "article": any(t in types for t in ("Article", "BlogPosting", "NewsArticle")),
         "org": "Organization" in types, "app": "SoftwareApplication" in types,
-        "text": text, "shell": f.status == 200 and is_shell(text, html), "ms": f.elapsed_ms,
+        "text": coarse(text), "shell": f.status == 200 and is_shell(text, html),
     }
+    if is_challenge(f.status, f.headers, f.text):
+        facts["challenge"] = True
+    return facts
 
 
 def _hash(s: str) -> int:
@@ -212,6 +229,10 @@ def run(ctx: Ctx, site: Site) -> dict:
     jobs = [(u, ua) for u in urls for ua in (CRAWLERS if u in full_set else ("Googlebot", "GPTBot"))]
     fetched = dict(zip(jobs, pmap(lambda j: fetch_as(j[0], j[1], timeout=20), jobs, workers=site.concurrency)))
     facts = {f"{u}|{ua}": quick_facts(f) for (u, ua), f in fetched.items()}
+    unverifiable = vantage_check(site, facts, log)
+    if unverifiable:
+        jobs = [j for j in jobs if j[0] not in unverifiable]
+        facts = {k: v for k, v in facts.items() if k.split("|")[0] not in unverifiable}
 
     # ---------- baseline ----------
     bpath = store.data("crawl", f"{site.domain}.json")
@@ -219,8 +240,13 @@ def run(ctx: Ctx, site: Site) -> dict:
     base = store.read_json(bpath)
     if base is not None and "rows" not in base:
         base["rows"] = store.read_json(rpath, {}) or {}
+    robots_known = robots.status != 0 and robots.status not in BLOCK_STATUS and robots.status < 500
+    if not robots_known and base:  # refused or down: yesterday's rules still stand, nothing to compare
+        robots_state = {k: base.get(k) for k in ("robots_status", "robots_text", "blocked_ai")}
+    else:
+        robots_state = {"robots_status": robots.status, "robots_text": robots.text[:20000], "blocked_ai": robots.blocked_ai("/")}
     now_state = {
-        "robots_status": robots.status, "robots_text": robots.text[:20000], "blocked_ai": robots.blocked_ai("/"),
+        **robots_state,
         "sitemap_urls": sorted(norm_url(u) for u in sitemap), "llms_urls": sorted(llms_urls),
         "llms_status": llms_main.status if llms_main else 0,
     }
@@ -233,8 +259,8 @@ def run(ctx: Ctx, site: Site) -> dict:
             r, fx = compare_fetch(u, ua, old_rows.get(f"{u}|{ua}"), new, g, u in full_set)
             regs += r
             fixes += fx
-        newly_blocked = sorted(set(now_state["blocked_ai"]) - set(base.get("blocked_ai", [])))
-        unblocked = sorted(set(base.get("blocked_ai", [])) - set(now_state["blocked_ai"]))
+        newly_blocked = sorted(set(now_state["blocked_ai"] or []) - set(base.get("blocked_ai") or [])) if robots_known else []
+        unblocked = sorted(set(base.get("blocked_ai") or []) - set(now_state["blocked_ai"] or [])) if robots_known else []
         if newly_blocked:
             regs.append({"code": "robots_txt", "url": f"https://{site.domain}/robots.txt", "ua": "", "text": f"robots.txt now disallows {', '.join(newly_blocked)}"})
         if unblocked:
@@ -268,7 +294,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     store.write_rows(rpath, dict(sorted(rows.items())))
 
     # ---------- page audit (Googlebot fetch) ----------
-    audits = _audit_pages(ctx, site, fetched, facts, urls, sitemap, llms_urls if llms_main and llms_main.status == 200 else None, robots, sd)
+    audits = _audit_pages(ctx, site, fetched, facts, [u for u in urls if u not in unverifiable], sitemap, llms_urls if llms_main and llms_main.status == 200 else None, robots, sd)
 
     # ---------- change history ----------
     if regs or fixes:
@@ -278,13 +304,21 @@ def run(ctx: Ctx, site: Site) -> dict:
 
     in_sitemap_share = 100.0
     llms_share = (100.0 * sum(1 for u in urls if norm_url(u) in llms_urls) / len(urls)) if (llms_urls and urls) else 0.0
-    result = {"checked": len(urls), "fetches": len(jobs), "regressions": len(regs), "fixes": len(fixes), "first_run": first_run,
+    if unverifiable:
+        store.add_action(site.domain, f"Bot protection refuses the autopilot runner on {len(unverifiable)} page(s), so their crawler checks "
+                         f"were skipped: add a WAF rule that skips challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN secret",
+                         "crawler monitor", "Owner", link=sorted(unverifiable)[0],
+                         evidence="a normal browser fetch from the same runner was refused too", impact=150.0, when=day,
+                         key=f"crawler vantage {site.domain}")
+    result = {"checked": len(urls) - len(unverifiable), "unverifiable": len(unverifiable),
+              "fetches": len(jobs), "regressions": len(regs), "fixes": len(fixes), "first_run": first_run,
               "audited": len(audits), "llms_share": round(llms_share), "blocked_ai": now_state["blocked_ai"], "sitemap_urls": len(sitemap)}
 
     # ---------- post / DM / silence ----------
     details = ctx.master_link(site, "Crawler change history")
     if first_run:
-        store.log_run("crawler", site.domain, f"baseline created: {len(urls)} pages × crawlers", day)
+        store.log_run("crawler", site.domain, f"baseline created: {len(urls) - len(unverifiable)} pages × crawlers"
+                      + (f" ({len(unverifiable)} unverifiable from this runner)" if unverifiable else ""), day)
         result["post"] = None
         return result
     weekday = day.weekday()
@@ -320,14 +354,39 @@ def run(ctx: Ctx, site: Site) -> dict:
                 f'curl -A "{CRAWLERS.get(r.get("ua") or "GPTBot", CRAWLERS["GPTBot"])}" {r["url"]}'])
     elif weekday == 0:
         last = _days_since_last_regression(site.domain, day)
-        lines = [f"*AEO crawler check — {store.fmt_day(day)}* · {len(urls)} pages × {len(CRAWLERS)} crawlers checked · 0 regressions",
-                 "Do next: nothing.",
+        lines = [f"*AEO crawler check — {store.fmt_day(day)}* · {len(urls) - len(unverifiable)} pages × {len(CRAWLERS)} crawlers checked · 0 regressions",
+                 "Do next: nothing." if not unverifiable else
+                 f"Do next: Owner: let the autopilot runner past bot protection ({len(unverifiable)} pages unverifiable, see the action queue).",
                  f"sitemap coverage {in_sitemap_share:.0f}% · llms.txt coverage {llms_share:.0f}% · {last}"]
         result["post"] = publish(ctx, "crawler", site, lines)
     else:
-        store.log_run("crawler", site.domain, f"no regressions on {len(urls)} pages", day)
+        store.log_run("crawler", site.domain, f"no regressions on {len(urls) - len(unverifiable)} pages"
+                      + (f"; {len(unverifiable)} unverifiable from this runner" if unverifiable else ""), day)
         result["post"] = None
     return result
+
+
+def vantage_check(site: Site, facts: dict, log=print) -> set[str]:
+    """URLs whose crawler fetches were refused because of where this runner sits, not because of
+    the User-Agent. Bot protection (Cloudflare and similar) often challenges datacenter IPs such as
+    CI runners. A refused crawler fetch counts only when a normal browser fetch of the same URL
+    from the same runner gets through; otherwise the result is unverifiable and the baseline row
+    is left as it was."""
+    suspect = sorted({k.split("|")[0] for k, v in facts.items() if blocked(v)})
+    if not suspect:
+        return set()
+    probe = suspect[:3]
+    control = dict(zip(probe, (quick_facts(f) for f in pmap(lambda u: fetch(u, tries=2, timeout=20), probe, workers=3))))
+    if all(blocked(c) for c in control.values()):
+        log(f"[{site.domain}] bot protection refuses this runner (a browser fetch is refused too): "
+            f"{len(suspect)} pages unverifiable today")
+        return set(suspect)
+    rest = suspect[3:]
+    control.update(zip(rest, (quick_facts(f) for f in pmap(lambda u: fetch(u, tries=2, timeout=20), rest, workers=site.concurrency))))
+    out = {u for u, c in control.items() if blocked(c)}
+    if out:
+        log(f"[{site.domain}] {len(out)} pages refuse a browser from this runner too: unverifiable today")
+    return out
 
 
 def _days_since_last_regression(domain: str, day) -> str:

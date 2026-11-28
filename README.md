@@ -93,8 +93,23 @@ Then add the secrets below to the repository (Settings > Secrets and variables >
 | `SLACK_WEBHOOK_URL` / `DISCORD_WEBHOOK_URL` / `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | Posts to the report channel |
 | `SLACK_OWNER_WEBHOOK_URL` / `DISCORD_OWNER_WEBHOOK_URL` / `TELEGRAM_OWNER_CHAT_ID` | DMs to the owner (escalations, panel proposals, the weekly draft) |
 | `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USER_AGENT` | Fresh Reddit threads. Reddit requires approved API access |
+| `AEO_BYPASS_TOKEN` | Optional. Lets the GitHub runner past Cloudflare bot challenges on your own sites (below) |
 
 Without a delivery secret, every post is still written to `reports/<date>/<step>.md` and shown on the dashboard.
+
+### Bot protection
+
+The crawler check sends crawler User-Agents (GPTBot, Googlebot and others) from GitHub's servers. Cloudflare can challenge that combination even when real crawlers get through. On the first Actions run, plantastichaven.com answered all 161 pages with 403, while the same check from a home connection got 200.
+
+When a crawler fetch is refused, the engine fetches the same URL as a normal browser from the same runner. If the browser is refused too, the runner is what is being blocked. Those pages are marked unverifiable for the day: no regression is reported, the baseline keeps yesterday's values, and one action asks you to allow the runner. If the browser gets through, the crawler block is real and is reported.
+
+To let the runner through, put any long random string in the `AEO_BYPASS_TOKEN` secret. Then add a Cloudflare WAF custom rule to each zone, with the action **Skip** (all remaining custom rules, plus Super Bot Fight Mode where your plan offers it):
+
+```
+(http.request.headers["x-aeo-engine"][0] eq "<the same token>")
+```
+
+The header is sent only to the domains in `sites.yaml`, never to any other host. On Cloudflare's Free plan, Bot Fight Mode cannot be skipped by a rule, so those pages stay unverifiable from GitHub. Run `python -m aeo crawl` from your own machine to check them.
 
 ## Commands
 

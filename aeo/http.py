@@ -5,11 +5,13 @@ The crawler User-Agent strings are the ones the AEO crawler-visibility skill spe
 """
 from __future__ import annotations
 
+import os
 import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 import requests
 
@@ -71,14 +73,42 @@ def _session(ua: str) -> requests.Session:
     return sessions[ua]
 
 
+# Hosts of the portfolio (set by the CLI). Only these ever receive the bypass header.
+OWNED_HOSTS: set[str] = set()
+BYPASS_HEADER = "X-AEO-Engine"
+
+
+def _extra_headers(url: str) -> dict:
+    """AEO_BYPASS_TOKEN lets a Cloudflare WAF rule skip bot challenges for this engine's requests to
+    the portfolio's own sites (crawler checks spoof crawler User-Agents from datacenter IPs, which
+    bot protection challenges). Never sent to any other host."""
+    token = os.environ.get("AEO_BYPASS_TOKEN", "").strip()
+    if not token:
+        return {}
+    host = urlsplit(url).netloc.lower().split(":")[0].removeprefix("www.")
+    return {BYPASS_HEADER: token} if host in OWNED_HOSTS else {}
+
+
+def is_challenge(status: int, headers: dict, text: str) -> bool:
+    """A bot-protection interstitial (Cloudflare and similar), not the page."""
+    if headers.get("cf-mitigated", "").lower() == "challenge":
+        return True
+    if status in (403, 429, 503):
+        head = text[:4000].lower()
+        return any(m in head for m in ("<title>just a moment", "attention required! | cloudflare", "challenge-platform",
+                                       "cf-browser-verification", "ddos-guard", "checking your browser", "sucuri website firewall"))
+    return False
+
+
 def fetch(url: str, ua: str = BROWSER, timeout: float = 20, tries: int = 3, head: bool = False) -> Fetched:
     """GET (or HEAD) with backoff. Never raises: failures come back with `error` set."""
     started = time.monotonic()
     last_error = ""
+    extra = _extra_headers(url)
     for attempt in range(tries):
         try:
             sess = _session(ua)
-            r = sess.head(url, timeout=timeout, allow_redirects=True) if head else sess.get(url, timeout=timeout)
+            r = sess.head(url, timeout=timeout, allow_redirects=True, headers=extra) if head else sess.get(url, timeout=timeout, headers=extra)
             if r.status_code in RETRY and attempt < tries - 1:
                 time.sleep(min(2 ** attempt * 1.5, 8))
                 continue

@@ -112,11 +112,11 @@ Details → https://github.com/douphealth/aeo-optimization/blob/main/master/gear
 
 ## plantastichaven.com
 
-*AEO daily — Saturday, Nov 28* · 0 shipped yesterday · 11 open actions (2 on owner)
+*AEO daily — Saturday, Nov 28* · 0 shipped yesterday · 10 open actions (2 on owner)
 *Do today*
-1. Eng: restore HTTP 200 on 161 page(s), e.g. https://plantastichaven.com/
-2. agent: answer "how often to water philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /watering-needs-of-philodendrons/ · https://plantastichaven.com/watering-needs-of-philodendrons/
-3. Eng: add FAQPage schema on 29 new/updated page(s), e.g. /plants-that-look-like-spider-plants/ · https://plantastichaven.com/plants-that-look-like-spider-plants/
+1. agent: answer "how often to water philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /watering-needs-of-philodendrons/ · https://plantastichaven.com/watering-needs-of-philodendrons/
+2. Eng: add FAQPage schema on 29 new/updated page(s), e.g. /plants-that-look-like-spider-plants/ · https://plantastichaven.com/plants-that-look-like-spider-plants/
+3. agent: answer "string of pearls indoor care" in its own H2 with a 40-60 word direct answer, and use the query in the title on /string-of-pearls-plant-care/ · https://plantastichaven.com/string-of-pearls-plant-care/
 *Yesterday*
 • waiting on owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /blue-house-p
 Details → https://github.com/douphealth/aeo-optimization/blob/main/master/plantastichaven.com.md
