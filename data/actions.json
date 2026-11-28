@@ -796,5 +796,19 @@
   "evidence": "",
   "impact": 15.0,
   "key": "set publisher on homepage schema to organization efficientgptprompts decide which entity publishes the site"
+ },
+ {
+  "id": 58,
+  "site": "plantastichaven.com",
+  "action": "restore HTTP 200 on 161 page(s), e.g. https://plantastichaven.com/",
+  "source": "crawler monitor",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-11-28",
+  "done": "",
+  "link": "https://plantastichaven.com/",
+  "evidence": "status 200 → 403",
+  "impact": 300.0,
+  "key": "crawler status 2026-11-28"
  }
 ]

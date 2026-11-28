@@ -4,16 +4,17 @@ _Generated 2026-11-28 from data/ by the AEO engine. Do not edit by hand: change 
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 155 articles
+- AEO page score: not audited yet
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 10
+- Open actions: 11
 
 ## Action tracker
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
+| 58 | restore HTTP 200 on 161 page(s), e.g. https://plantastichaven.com/ | crawler monitor | Eng | open | 2026-11-28 |  |
 | 2 | answer "how often to water philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /watering-needs-of-philodendrons/ | seo:striking | agent | open | 2026-11-28 |  |
 | 31 | add FAQPage schema on 29 new/updated page(s), e.g. /plants-that-look-like-spider-plants/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 3 | answer "string of pearls indoor care" in its own H2 with a 40-60 word direct answer, and use the query in the title on /string-of-pearls-plant-care/ | seo:striking | agent | open | 2026-11-28 |  |
@@ -29,6 +30,70 @@ _Generated 2026-11-28 from data/ by the AEO engine. Do not edit by hand: change 
 
 _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the daily lost-citation alert._
 
+
+## Crawler change history
+
+- 2026-11-28 · 326 regressions · 0 fixes
+  - REGRESSION https://plantastichaven.com/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/ · OAI-SearchBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/ · ClaudeBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/ · PerplexityBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/ · Bingbot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/african-house-plants/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/african-house-plants/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/maranta-vs-calathea/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/maranta-vs-calathea/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/spider-cactus-plant/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/spider-cactus-plant/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/best-environment-for-philodendron-care/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/best-environment-for-philodendron-care/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/brick-planter-in-front-of-house/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/brick-planter-in-front-of-house/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/california-house-plants/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/california-house-plants/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/house-plant-appreciation-day/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/house-plant-appreciation-day/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/house-plants-in-fish-tank/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/house-plants-in-fish-tank/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/house-plants-with-white-flowers/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/house-plants-with-white-flowers/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/houseplants-with-colorful-foliage/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/houseplants-with-colorful-foliage/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/japanese-house-plants/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/japanese-house-plants/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/philodendron-splendid/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/philodendron-splendid/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/rare-houseplants-2025-guide/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/rare-houseplants-2025-guide/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/what-does-philodendron-look-like/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/what-does-philodendron-look-like/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/snake-plant-propagation/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/snake-plant-propagation/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/brown-spots-on-houseplant-leaves/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/brown-spots-on-houseplant-leaves/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/pothos-care-guide/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/pothos-care-guide/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/snake-plant-mushy-leaves/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/snake-plant-mushy-leaves/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/monstera-light-requirements/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/monstera-light-requirements/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/pothos-light-requirements/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/pothos-light-requirements/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/indoor-plant-care/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/indoor-plant-care/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/kitchen-houseplants/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/kitchen-houseplants/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/houseplants-for-bedrooms/ · Googlebot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/houseplants-for-bedrooms/ · GPTBot · status 200 → 403
+  - REGRESSION https://plantastichaven.com/houseplants-for-bathrooms/ · Googlebot · status 200 → 403
+_… 241 older lines in data/sections/plantastichaven.com/_
 
 ## Changelog
 

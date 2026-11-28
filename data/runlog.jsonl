@@ -28,3 +28,20 @@
 {"date": "2026-11-28", "module": "generate", "site": "mysticaldigits.com", "summary": "llms.txt with 473 pages (458 missing from the live file); 40 FAQ schema drafts"}
 {"date": "2026-11-28", "module": "generate", "site": "outdoormisting.com", "summary": "llms.txt with 20 pages (20 missing from the live file); 4 FAQ schema drafts"}
 {"date": "2026-11-28", "module": "generate", "site": "efficientgptprompts.com", "summary": "llms.txt with 491 pages (466 missing from the live file); 40 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "crawler", "site": "gearuptofit.com", "summary": "no regressions on 526 pages"}
+{"date": "2026-11-28", "module": "crawler", "site": "micegoneguide.com", "summary": "no regressions on 47 pages"}
+{"date": "2026-11-28", "module": "crawler", "site": "gearuptogrow.com", "summary": "no regressions on 109 pages"}
+{"date": "2026-11-28", "module": "crawler", "site": "affiliatemarketingforsuccess.com", "summary": "no regressions on 120 pages"}
+{"date": "2026-11-28", "module": "crawler", "site": "frenchyfab.com", "summary": "no regressions on 161 pages"}
+{"date": "2026-11-28", "module": "crawler", "site": "mysticaldigits.com", "summary": "no regressions on 468 pages"}
+{"date": "2026-11-28", "module": "crawler", "site": "outdoormisting.com", "summary": "no regressions on 22 pages"}
+{"date": "2026-11-28", "module": "crawler", "site": "efficientgptprompts.com", "summary": "no regressions on 198 pages"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "gearuptofit.com", "summary": "no answer engines configured"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "plantastichaven.com", "summary": "no answer engines configured"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "micegoneguide.com", "summary": "no answer engines configured"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "gearuptogrow.com", "summary": "no answer engines configured"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "affiliatemarketingforsuccess.com", "summary": "no answer engines configured"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "frenchyfab.com", "summary": "no answer engines configured"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "mysticaldigits.com", "summary": "no answer engines configured"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "outdoormisting.com", "summary": "no answer engines configured"}
+{"date": "2026-11-28", "module": "lost_citation", "site": "efficientgptprompts.com", "summary": "no answer engines configured"}
