@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://mysticaldigits.com/life-path-numbers/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a Life Path number?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A Life Path number is a numerology value calculated from your full birth date. It is commonly used to explore broad personality themes, lessons, and career or personal growth patterns."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Life Path number is the best?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No Life Path number is objectively better, luckier, or more spiritual than another. Each value from 1 to 9, and the Master Numbers, represents its own unique balance of drives, strengths, and developmental challenges."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are master numbers superior to single digits?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Master numbers (11, 22, 33) are interpreted as more complex or intense paths because they contain double the potential and friction of their single-digit equivalents (2, 4, 6), not because they are superior."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Life Path numbers determine compatibility?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They can suggest typical areas of shared values or friction between numbers, but they do not dictate relationship success or failure. Any two numbers can succeed through communication, respect, and mutual effort."
+   }
+  }
+ ]
+}

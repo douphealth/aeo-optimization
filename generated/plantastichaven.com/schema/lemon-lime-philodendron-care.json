@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/lemon-lime-philodendron-care/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What kind of window is best for lemon lime philodendron?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "East or west-facing windows filtered by a sheer curtain deliver the 75–150 foot-candles this plant craves without scorching the neon pigment."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I water lemon lime philodendron?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Water when the top half of the soil feels dry—about every 7–9 days for a 6-inch pot at 70 °F. Adjust based on pot material and ambient humidity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How big does a lemon lime philodendron get?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vines can reach 8–10 feet in ideal conditions; leaves max out around 5 inches. Regular pruning keeps the plant compact and bushy if space is tight."
+   }
+  }
+ ]
+}

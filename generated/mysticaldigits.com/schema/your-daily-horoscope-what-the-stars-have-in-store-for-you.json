@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://mysticaldigits.com/your-daily-horoscope-what-the-stars-have-in-store-for-you/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Should I read horoscopes for my Sun or rising sign?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rising first, Moon second, Sun last. The ascendant sets the houses; timing accuracy jumps to ~90%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do some forecasts contradict each other?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each astrologer uses different tools: whole-sign vs. Placidus, tropical vs. sidereal. Pick one voice you trust and stick with it for consistency."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can horoscopes replace professional advice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nope. They’re weather reports, not court orders. Consult pros for medical, legal, or financial choices."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often is this page updated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "365 days a year, before 5 a.m. EST. Fresh transits, no copy-paste."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a mobile app version?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. Bookmark in Safari/Chrome, tap “Add to Home Screen” for now; native app slated for Q4 2025."
+   }
+  }
+ ]
+}

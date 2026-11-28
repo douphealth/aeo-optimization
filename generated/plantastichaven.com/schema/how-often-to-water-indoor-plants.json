@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/how-often-to-water-indoor-plants/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is bottom watering better than top watering?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both methods have merits. Bottom watering allows soil to wick moisture upward via capillary action without disturbing topsoil or splashing leaves. However, occasional top watering is essential to flush accumulated mineral salts and fertilizer residue down through the soil profile."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does tap water harm indoor plants?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most common houseplants tolerate municipal tap water fine. However, sensitive species (peace lilies, spider plants, calatheas, carnivorous plants) react poorly to fluoride, chloramines, and high sodium content from home water softeners. If leaf tips brown persistently, switch to filtered or rainwater."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I water newly rooted cuttings transitioning to soil?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fragile water roots transitioning to potting soil require slightly more consistent moisture for the first 10 to 14 days. Do not let the fresh mix dry out completely until root anchoring is established. Follow our detailed pothos propagation aftercare guide ."
+   }
+  }
+ ]
+}

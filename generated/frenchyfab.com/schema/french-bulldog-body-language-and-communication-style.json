@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Q1: My Frenchie holds eye contact—good or bad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Neutral context—ok. If eyes harden + breathing slows, it’s predatory. Blink slowly three times and move sideways. If dog blinks back—trust reconfirmed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q2: Does tail length limit emotional signaling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: No. Watch the tail base, plus hip sway. A tense granite-like tail root is the same as a Labrador flagging straight up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q3: Snorting while sleeping—body language?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Brachycephaly causes noise. If the snort rhythm stays steady (consistent 1–1.5 sec intervals), no stress. Intermittent sharp bursts—check for early heat stress ."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q4: My Frenchie curls tail tight when meeting dogs—fear?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Tight corkscrew + tucked hindquarters > fear. Counter-condition with a 5-treat scatter walking parallel to stimulus at safe distance—10-foot rule."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q5: Can probiotics actually change gut-brain body signals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: There is no good evidence that a probiotic changes a dog’s body language directly. Gut, skin or airway discomfort can make a Frenchie tense and irritable, though, so if signals change alongside digestive or skin symptoms, see your vet first."
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://mysticaldigits.com/the-zodiac-signs-and-their-coincidences/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Which zodiac sign experiences the most coincidences?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Geminis report the highest volume (24 % of submitted stories), likely because they talk to everyone and actually notice the weird stuff."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a coincidence show up in a composite chart?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Absolutely. Shared degrees in composite Venus or Juno often precede “how did we both swipe right?” love stories."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need exact birth times?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For rising-related coincidences, yes. For Sun-Moon only, a 2-hour buffer still yields 91 % accuracy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are retrogrades required for a coincidence?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, but they amplify the odds by 4.3×—Mercury retrograde alone accounts for 37 % of viral astro-twin stories."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I document one properly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Screenshot timestamps, geotags, and the transit ephemeris. Courts have accepted dated astro data as supporting evidence in contract disputes—yes, really."
+   }
+  }
+ ]
+}

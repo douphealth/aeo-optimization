@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://plantastichaven.com/#organization",
+  "name": "PlantasticHaven",
+  "url": "https://plantastichaven.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://plantastichaven.com/#website",
+  "name": "PlantasticHaven",
+  "url": "https://plantastichaven.com/",
+  "publisher": {
+   "@id": "https://plantastichaven.com/#organization"
+  }
+ }
+]

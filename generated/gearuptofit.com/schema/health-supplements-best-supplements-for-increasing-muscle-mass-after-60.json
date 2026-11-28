@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What supplement helps older adults build muscle fastest?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "None works without resistance training. Paired with it, creatine monohydrate has the strongest trial evidence in older adults, and enough daily protein is the base it depends on 3 , 5 ."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is creatine safe after 60?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In healthy adults at 3 to 5 g a day, the research supports its safety 9 . With kidney disease, a single kidney, abnormal creatinine or kidney-toxic medication, it needs a doctor’s approval first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need protein powder?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if your meals fall short of about 1.0 to 1.2 g/kg a day, for example because your appetite is low. Food counts the same as powder."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I take 5,000 IU of vitamin D?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not on your own. The upper limit for adults is 4,000 IU a day 6 . Doses above that are for treating a measured deficiency under medical supervision."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is fish oil worth it for muscle?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Maybe. One 6-month trial in healthy 60 to 85-year-olds found small gains in muscle and strength 8 , but the evidence is thin, and it is not suitable with blood thinners."
+   }
+  }
+ ]
+}

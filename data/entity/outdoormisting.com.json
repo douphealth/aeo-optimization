@@ -1,0 +1,14 @@
+{
+ "updated": "2026-11-28",
+ "surfaces": 2,
+ "conflicts": [],
+ "variants": {
+  "outdoormisting": 23
+ },
+ "unchecked": [],
+ "canonical": {
+  "name": "Outdoor Misting",
+  "url": "https://outdoormisting.com/"
+ },
+ "note": "no canonical description in sites.yaml; homepage says \"\""
+}

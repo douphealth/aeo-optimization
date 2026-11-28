@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How detailed should a writing prompt be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give yourself enough information to make a decision, not enough to pre-write the story. A protagonist, a disruption, a constraint, and a consequence are usually sufficient. Leave room for the setting, voice, and secondary characters to emerge during drafting."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How can I avoid generic fantasy magic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Connect the magic to a social practice or a personal wound. A spell that requires a legal oath, a family recipe, a school rhyme, or a surrendered memory will produce more specific scenes than a spell that simply makes someone powerful."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I adapt these prompts for a short story?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. For short fiction, limit the plot to one discovery and one irreversible decision. Let the larger history remain partly off-page, and focus on the moment the protagonist pays the magic’s cost."
+   }
+  }
+ ]
+}

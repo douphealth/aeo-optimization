@@ -1,0 +1,35 @@
+{
+ "updated": "2026-11-28",
+ "items": [
+  {
+   "type": "striking",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "query": "outdoor cooling solutions",
+   "clicks": 0.0,
+   "impressions": 69.0,
+   "position": 11.43,
+   "action": "answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 6.2
+  },
+  {
+   "type": "striking",
+   "page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "query": "outdoor cooling solutions",
+   "clicks": 0.0,
+   "impressions": 30.0,
+   "position": 13.57,
+   "action": "answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 2.7
+  },
+  {
+   "type": "template",
+   "page": "",
+   "query": "",
+   "clicks": 0,
+   "impressions": 0,
+   "position": 0,
+   "action": "drop \"- outdoormisting.com\" from the SEO title template (fixes 18 titles over 65 characters at once)",
+   "impact": 60.0
+  }
+ ]
+}

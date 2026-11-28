@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptofit.com/fitness/swimming-workouts-for-runners/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the #1 swim stroke for runners?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Freestyle (front crawl) is the best stroke for runners. Its rotational core engagement and rhythmic breathing pattern most closely mimic the cardio and muscular demands of running, and it’s the most efficient for building lap-based endurance."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can swimming replace a running workout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, for recovery or injury prevention. Deep water running can replicate 92% of the cardiovascular load with 0% impact. However, for sport-specific neuromuscular adaptation and bone stress, it cannot fully replace high-intensity run workouts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long should a runner’s swim workout be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aim for 30-45 minutes of focused work. Quality over quantity. A structured session with warm-up, drill sets, main intervals, and cool-down is far more beneficial than 60 minutes of aimless swimming."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need special gear to start?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with a good pair of goggles (like Speedo Vanquishers) and a swimsuit. As you progress, a kickboard, pull buoy, and fins (like Zoomers) will allow you to execute specific drills that target running weaknesses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will swimming make me a slower, bulkier runner?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The resistance is minimal for hypertrophy. It builds long, lean, injury-resilient muscle. The cardiovascular and flexibility gains far outweigh any negligible weight change, leading to a net increase in speed."
+   }
+  }
+ ]
+}

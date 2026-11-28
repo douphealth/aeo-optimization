@@ -1,0 +1,149 @@
+# Tracking registry: the questions this site is measured on in AI answers.
+# Edit `questions` by hand or approve proposals with: python -m aeo panel --approve 1,2 --site mysticaldigits.com
+# Every change to the question set is recorded under `changes` (a baseline break for alerts).
+site: mysticaldigits.com
+created: '2026-11-28'
+questions:
+- id: q1
+  text: What is Mystical Digits?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q2
+  text: Is mysticaldigits.com a reliable source for numerology?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q3
+  text: What are the best websites for numerology advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q4
+  text: What are the best websites for angel numbers advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q5
+  text: What number is many
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 5 impressions'
+- id: q6
+  text: What number represents money
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 4 impressions'
+- id: q7
+  text: What's my destiny number
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 3 impressions'
+- id: q8
+  text: Is number 7 a lucky number
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 3 impressions'
+- id: q9
+  text: How have people used zodiac signs in different cultures
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q10
+  text: What does it mean if 7 is your number
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q11
+  text: How to understand zodiac signs
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q12
+  text: Which zodiac signs determined based of different cultures are more close to science
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q13
+  text: What do 911 mean
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 1 impressions'
+- id: q14
+  text: What does it mean if i keep seeing 911
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 1 impressions'
+- id: q15
+  text: Which numbers attract money?
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 1 impressions'
+- id: q16
+  text: What is a master number when a birthdate numbers are added together
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 1 impressions'
+changes:
+- date: '2026-11-28'
+  note: panel created with 16 questions (baseline starts)
+proposals:
+- date: '2026-11-28'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 13.3
+    days_left: 3
+    added_per_day: 6
+    projected: 58
+    quota: 400
+  items:
+  - n: 1
+    kind: ADD
+    new: Are zodiac signs different in other countries
+    monitor: buyer
+    from: are zodiac signs different in other countries
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 2
+    kind: ADD
+    new: How to align lottery number with soul number in numerology
+    monitor: buyer
+    from: how to align lottery number with soul number in numerology
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 3
+    kind: ADD
+    new: What does 999 mean in the tarot card readings
+    monitor: buyer
+    from: what does 999 mean in the tarot card readings
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 4
+    kind: ADD
+    new: Does numerology work for lotto max numbers
+    monitor: buyer
+    from: does numerology work for lotto max numbers
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 5
+    kind: ADD
+    new: Top rated top rated numerology 11 master number
+    monitor: buyer
+    from: top rated top rated numerology 11 master number
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 6
+    kind: ADD
+    new: What happens if you keep seeing 1111
+    monitor: buyer
+    from: what happens if you keep seeing 1111
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+run_notes: []

@@ -1,0 +1,54 @@
+{
+ "updated": "2026-11-28",
+ "summary": {
+  "pages": 21,
+  "monetized": 1,
+  "affiliate_pages": 1,
+  "ad_pages": 0,
+  "no_disclosure": 1
+ },
+ "items": [
+  {
+   "url": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "issue": "demand 26, earns nothing",
+   "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
+   "impact": 26.4
+  },
+  {
+   "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
+   "issue": "demand 18, earns nothing",
+   "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
+   "impact": 18.1
+  },
+  {
+   "url": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "issue": "demand 6, earns nothing",
+   "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
+   "impact": 5.8
+  },
+  {
+   "url": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
+   "issue": "demand 5, earns nothing",
+   "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
+   "impact": 5.1
+  },
+  {
+   "url": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
+   "issue": "affiliate links, no disclosure",
+   "action": "add an affiliate disclosure above the first link (FTC)",
+   "impact": 4.0
+  },
+  {
+   "url": "https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.3
+  },
+  {
+   "url": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
+   "issue": "1 affiliate links without rel=sponsored",
+   "action": "add rel=\"sponsored nofollow\" to affiliate links",
+   "impact": 2.0
+  }
+ ]
+}

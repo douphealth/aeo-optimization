@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://affiliatemarketingforsuccess.com/#organization",
+  "name": "Affiliate Marketing for Success",
+  "url": "https://affiliatemarketingforsuccess.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://affiliatemarketingforsuccess.com/#website",
+  "name": "Affiliate Marketing for Success",
+  "url": "https://affiliatemarketingforsuccess.com/",
+  "publisher": {
+   "@id": "https://affiliatemarketingforsuccess.com/#organization"
+  }
+ }
+]

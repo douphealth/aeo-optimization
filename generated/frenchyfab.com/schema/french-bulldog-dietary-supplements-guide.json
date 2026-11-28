@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the best supplement for a French Bulldog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If your dog needs one at all, omega-3 fish oil has the best overall evidence, for joints and as part of skin care. Ask your vet which product and amount suit your dog."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I give my French Bulldog glucosamine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A 2022 review of the evidence found glucosamine and chondroitin did not relieve osteoarthritis pain and advised against recommending them for that purpose. Talk to your vet about options with better evidence."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I give my Frenchie human vitamins?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Human products can contain doses or ingredients that are unsafe for dogs, including xylitol in some chewable and gummy vitamins."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do French Bulldogs need probiotics?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not routinely. The evidence for probiotics in dogs is limited. Persistent digestive problems need a vet check to find the cause."
+   }
+  }
+ ]
+}

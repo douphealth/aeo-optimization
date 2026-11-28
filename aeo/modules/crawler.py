@@ -370,7 +370,7 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
         pctx = PageContext(site=site, in_sitemap=k in sitemap_norms or not sitemap_norms,
                            in_llms=(k in llms_urls) if llms_urls is not None else None,
                            inlinks=inlinks.get(k, 0) if complete else None,
-                           ai_blocked=robots.blocked_ai(urlsplit(u).path or "/"),
+                           ai_blocked=robots.blocked_retrieval(urlsplit(u).path or "/"),
                            question=sd.top_query(u), today=ctx.day,
                            ai_shell=bool(gpt.get("shell") and not g.get("shell")), demand=sd.page_value(u))
         a = audit(p, pctx)

@@ -1,0 +1,23 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/blue-house-plants/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Are there true blue houseplants?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Very few houseplants have truly blue leaves. Most indoor options are blue-green, silver-blue, or cool-toned rather than pure blue."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the easiest blue-toned plant for beginners?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cebu Blue pothos is usually the easiest starting point because it combines a cool-toned look with relatively forgiving indoor care."
+   }
+  }
+ ]
+}

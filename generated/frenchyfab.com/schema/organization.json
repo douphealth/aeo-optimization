@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://frenchyfab.com/#organization",
+  "name": "Frenchy Fab",
+  "url": "https://frenchyfab.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://frenchyfab.com/#website",
+  "name": "Frenchy Fab",
+  "url": "https://frenchyfab.com/",
+  "publisher": {
+   "@id": "https://frenchyfab.com/#organization"
+  }
+ }
+]

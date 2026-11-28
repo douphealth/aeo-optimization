@@ -9,6 +9,7 @@ Titles and descriptions for the top CTR items are drafted by Claude when a key i
 """
 from __future__ import annotations
 
+from collections import Counter
 from datetime import timedelta
 from urllib.parse import urlsplit
 
@@ -79,6 +80,21 @@ def find(site: Site, sd, audit_rows: dict, snapshots: dict | None = None) -> lis
     return items
 
 
+def title_template(audit_rows: dict) -> dict | None:
+    """When most over-long titles share one suffix (" | Brand"), one template setting fixes them all."""
+    long_titles = [r["title"] for r in audit_rows.values() if any(i["code"] == "title_length" for i in r.get("issues", [])) and r.get("title")]
+    if len(long_titles) < 10:
+        return None
+    suffixes = Counter(t[t.rfind(sep):] for t in long_titles for sep in (" | ", " - ", " – ", " — ") if t.rfind(sep) > 20)
+    if not suffixes:
+        return None
+    suffix, n = suffixes.most_common(1)[0]
+    if n < 0.6 * len(long_titles):
+        return None
+    return {"action": f'drop "{suffix.strip()}" from the SEO title template (fixes {n} titles over 65 characters at once)',
+            "evidence": f"{n} of {len(long_titles)} long titles end with \"{suffix.strip()}\""}
+
+
 def _snapshot(site: Site, sd, day) -> dict:
     """Keep weekly click snapshots; return the newest one at least 21 days old."""
     folder = store.data("search", site.domain, "snapshots")
@@ -109,15 +125,23 @@ def run(ctx: Ctx, site: Site) -> dict:
         if out:
             it["draft"] = out
             drafted += 1
+    template = title_template(audit_rows)
+    if template:
+        store.add_action(site.domain, template["action"], "seo:template", "Eng", evidence=template["evidence"], impact=60.0, when=day)
+        items.append({"type": "template", "page": "", "query": "", "clicks": 0, "impressions": 0, "position": 0,
+                      "action": template["action"], "impact": 60.0})
     store.write_json(store.data("opportunities", f"{site.domain}.json"), {"updated": str(day), "items": items[:300]})
-    for it in items[:3]:
+    for it in [i for i in items if i["type"] != "template"][:3]:
         where = urlsplit(it["page"]).path if it["page"] else "a new page"
         store.add_action(site.domain, f"{it['action']} on {where}", f"seo:{it['type']}", "agent",
                          link=it["page"], evidence=f"{int(it['impressions'])} impressions, position {it['position']:.1f}", impact=it["impact"], when=day)
     counts = {t: sum(1 for i in items if i["type"] == t) for t in ("striking", "ctr", "gap", "decay")}
     lines = ["*Do next*"]
     for n, it in enumerate(items[:3], 1):
-        lines.append(f"{n}. agent: {it['action']} · {it['page'] or 'new page'} · +{it['impact']:.0f} clicks/28d est.")
+        if it["type"] == "template":
+            lines.append(f"{n}. Eng: {it['action']} · sitewide")
+        else:
+            lines.append(f"{n}. agent: {it['action']} · {it['page'] or 'new page'} · +{it['impact']:.0f} clicks/28d est.")
     lines.append(f"*SEO opportunities — {store.fmt_short(day)}* · {counts['striking']} striking-distance · {counts['ctr']} low-CTR · {counts['gap']} gaps · {counts['decay']} decaying")
     lines.append("*Why*")
     for it in items[3:8]:

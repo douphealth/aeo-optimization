@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://micegoneguide.com/how-to-get-rid-of-mice/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "I saw one mouse — what do I do first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One sighting does not establish the number of mice. Secure food, inspect accessible routes, set mouse-sized traps only where children and pets cannot reach them (see Step 3 ), and keep the dated record in Step 6 . If activity persists, reassess the routes or seek qualified help."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I found droppings but no mouse — where do I start?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Droppings are evidence, not a diagnosis. Their color, texture and appearance cannot reliably establish age or species; do not touch or crush them. See our visual identification guide . Wet-clean accessible waste using Step 5 , then monitor the cleaned locations for newly appearing evidence."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I hear noises in the walls or ceiling at night — what now?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Night noises are a clue, not proof of mice or a specific route. Inspect accessible areas for supporting signs. Coordinate trapping and exclusion rather than sealing all exits around active animals. See Mice in Walls or Attic Mice & Insulation for access and safety limits."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I have pets or small children — what is safe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Follow the trap manufacturer’s directions and choose protected placements that children and pets cannot access. A homemade cover is not proof of protection. Avoid loose poison; see the poison section ."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I rent — what can I actually do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Everything in Steps 1–3 and 5–6 is yours to do: food control, trapping, safe cleanup, monitoring. Sealing is the shared part — see the renter playbook for what to do yourself, what to ask your landlord for in writing, and what to do when the unit next door is the source."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the fastest way to get rid of mice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Secure food and place suitable snap traps along confirmed, safely accessible routes tonight, following the manufacturer’s instructions. Check traps daily. Results vary; lasting control also requires durable exclusion and monitoring."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many traps do I need — and if I see one mouse, how many are there really?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The number depends on the observed routes and safe placement options. UC IPM advises multiple traps in active areas rather than a fixed number for every home. A single sighting does not reveal the total number of mice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does peppermint oil get rid of mice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, not as a control method. It may briefly disturb a runway, but it does not remove mice and the effect fades. Treat it as a supplement at most, never the plan."
+   }
+  }
+ ]
+}

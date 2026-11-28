@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptofit.com/review/oneplus-watch-3/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Q: How long does the OnePlus Watch 3 battery last with Always-On Display enabled?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: With Always-On Display (AOD), the battery lasts about 4.5 days. This assumes moderate notifications. Turn off AOD to get about 6 days. Power-saving mode extends it up to two weeks. It uses the lightweight OnePlus RT OS."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: Does the OnePlus Watch 3 support ECG monitoring?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: North American units do not support ECG. This may change with updates. It may also vary by region. The watch offers full heart rate monitoring. It also tracks vascular health."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: How accurate is the step counting and calorie tracking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Step counting overestimates by 15-20%. This is compared to trackers like Garmin. Calorie tracking can be too hopeful. It sometimes shows goals met when sitting. Updates have boosted accuracy. Users should still be cautious with these numbers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: Can I use third-party watch faces on the OnePlus Watch 3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: The watch has more built-in faces now. This includes new video watch faces. It does not support third-party platforms. Facer or other watch face apps are not available. OnePlus may add support later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: Is the OnePlus Watch 3 suitable for swimming?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Yes, the watch suits swimming. It has a 5 ATM water resistance rating. This makes it good for snorkeling. It handles water exposure up to 50 meters. Rinse the watch in fresh water after swimming. This protects seals from chlorine or saltwater."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: What phones are compatible with the OnePlus Watch 3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: The watch works with most Android phones. These need Wear OS 5 or later. It pairs well with Motorola Razr Plus. It also works with OnePlus phones. Other Android phones with Bluetooth 5.0 work too. iOS offers limited functions, mostly notifications."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: Does the OnePlus Watch 3 have built-in storage for music?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Yes, the Watch 3 stores music. You can sync and play songs directly. Your phone is not needed nearby. This works with Bluetooth headphones. It is great for workouts or runs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: What is the warranty period for the OnePlus Watch 3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: The Watch 3 has a 1-year limited warranty. It covers manufacturing defects. It also covers hardware failures. This applies under normal use. Extended warranty options may exist. Check with retailers or OnePlus."
+   }
+  }
+ ]
+}

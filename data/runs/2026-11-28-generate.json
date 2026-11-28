@@ -1,0 +1,62 @@
+{
+ "day": "2026-11-28",
+ "slot": "generate",
+ "steps": {
+  "generate": {
+   "gearuptofit.com": {
+    "pages": 529,
+    "missing_live": 520,
+    "faq_schema": 40,
+    "seconds": 1.0
+   },
+   "plantastichaven.com": {
+    "pages": 160,
+    "missing_live": 16,
+    "faq_schema": 40,
+    "seconds": 0.8
+   },
+   "micegoneguide.com": {
+    "pages": 45,
+    "missing_live": 32,
+    "faq_schema": 10,
+    "seconds": 0.6
+   },
+   "gearuptogrow.com": {
+    "pages": 108,
+    "missing_live": 3,
+    "faq_schema": 6,
+    "seconds": 0.6
+   },
+   "affiliatemarketingforsuccess.com": {
+    "pages": 119,
+    "missing_live": 0,
+    "faq_schema": 40,
+    "seconds": 0.9
+   },
+   "frenchyfab.com": {
+    "pages": 160,
+    "missing_live": 2,
+    "faq_schema": 40,
+    "seconds": 0.9
+   },
+   "mysticaldigits.com": {
+    "pages": 473,
+    "missing_live": 458,
+    "faq_schema": 40,
+    "seconds": 0.9
+   },
+   "outdoormisting.com": {
+    "pages": 20,
+    "missing_live": 20,
+    "faq_schema": 4,
+    "seconds": 2.5
+   },
+   "efficientgptprompts.com": {
+    "pages": 491,
+    "missing_live": 466,
+    "faq_schema": 40,
+    "seconds": 1.1
+   }
+  }
+ }
+}

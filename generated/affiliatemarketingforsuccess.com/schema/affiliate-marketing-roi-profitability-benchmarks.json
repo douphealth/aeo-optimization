@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a good affiliate marketing ROI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no universal number. A useful ROI is one calculated from your documented costs and confirmed program revenue over a clear period. Compare the page with its own baseline and alternatives for the same resources."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long should I wait before judging a page?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The right period depends on the site’s crawl pattern, topic, program reporting lag, and production cost. Decide the review window before publishing, then extend it when the available data is too immature to support a decision."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I calculate ROI if I do the work myself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if you choose to value your time. Record a consistent hourly cost or track time separately. The goal is not perfect precision; it is to avoid treating substantial work as free when comparing projects."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should I do with a page that gets clicks but no confirmed conversions?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Check the program terms, destination relevance, page promise, audience fit, link tracking, and any dashboard reporting lag. Do not assume a design change is the answer before verifying the commercial and editorial fundamentals."
+   }
+  }
+ ]
+}

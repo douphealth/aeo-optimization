@@ -1,0 +1,55 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "❓ Is my Frenchie overweight if he’s 30 lb?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not necessarily. Rib test + waist dip > scale number. Use our source-informed obesity prevention guide."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "❓ Will early spay make my French Bulldog smaller?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Opposite. Early spay increases adult mass by delaying growth-plate closure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "❓ Do “micro” French Bulldogs actually exist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Registry answer: no. Marketing answer: yes—usually a runt or mixed breed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "❓ At what age do French Bulldogs stop growing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Height: 9–10 months. Bone density and final mass: 12–14 months."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "❓ What’s the biggest Frenchie ever recorded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A male from Texas hit 42 lb in 2024 with zero obesity—genetic outlier but proof that standards are fluid."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "❓ Can I feed my Frenchie less to keep it small?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Chronic underfeeding causes stunting, organ damage, and lifelong metabolic issues. Control portions, not calories."
+   }
+  }
+ ]
+}

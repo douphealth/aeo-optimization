@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://micegoneguide.com/diy-mouse-traps/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you make a homemade mouse trap?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "This page does not establish a most-reliable DIY design. Do not add water to a bucket trap: drowning is not humane. Prefer an appropriate purpose-built trap with safe placement, label compliance, and daily checks. Are DIY mouse traps humane? Not automatically. Improvised live capture can cause injury, stress, escape, or prolonged confinement. Do not use drowning; prepare a lawful humane handling plan before setting a live-capture device. What materials do I need to make DIY mouse traps? You can use simple materials like buckets, spoons, peanut butter, paper plates, and plastic bottles to creat"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are DIY mouse traps humane?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not automatically. Improvised live capture can cause injury, stress, escape, or prolonged confinement. Do not use drowning; prepare a lawful humane handling plan before setting a live-capture device."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What materials do I need to make DIY mouse traps?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can use simple materials like buckets, spoons, peanut butter, paper plates, and plastic bottles to create DIY mouse traps."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use homemade mouse traps to catch mice without killing them?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A live-capture design may catch without immediately killing, but that does not establish freedom from injury or stress. Use an appropriate protected trap and obtain guidance for lawful handling."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I set up a bucket and spoon trap?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Simply balance the spoon on a countertop with the bucket underneath, put a dab of peanut butter on the spoon handle, and wait for the mouse to try and get it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the toilet paper roll trap work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Crease the roll to form a flat-sided tunnel, put a treat with peanut butter on one end, and place a tall bucket or trash can beneath the roll. The mouse will be lured into the tunnel and fall into the trap."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the plastic bottle spin trap work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Skewer a plastic bottle and position it over a bucket so that it spins when the mouse runs out to get the peanut butter. The spinning motion of the bottle will cause the mouse to fall into the bucket repeatedly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I set up the glass and nickel trap?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put some peanut butter on the inside of a glass and prop it up on a nickel. When the mouse tries to get the peanut butter, the glass will fall and trap it inside."
+   }
+  }
+ ]
+}

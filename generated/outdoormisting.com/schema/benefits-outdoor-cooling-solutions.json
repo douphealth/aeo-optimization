@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Q: Do outdoor misting fans work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Yes—especially under 50 % RH. High-pressure units drop temps 20-30 °F; low-pressure 8-15 °F."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: What is an outdoor cooling system?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Any device (mist, fan, evaporative) that lowers perceived temperature in open-air spaces without refrigerants."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: How do you air condition an outdoor patio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: You don’t. Instead use evaporative or misting solutions sized to patio square footage and local humidity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: How much water does a patio misting system use per hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Roughly 1.2 gal per 10 nozzles. My 80 ft line uses 9.6 gal/h."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q: Are misting systems eco-friendly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A: Compared to AC, yes—zero refrigerants, 70 % less electricity, and compatible with harvested rainwater."
+   }
+  }
+ ]
+}

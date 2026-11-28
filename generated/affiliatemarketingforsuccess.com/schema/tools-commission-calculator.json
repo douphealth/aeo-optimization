@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://affiliatemarketingforsuccess.com/tools/commission-calculator/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is affiliate commission the same as profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Commission is revenue from the program. Profit subtracts costs. This calculator deducts fixed monthly costs, the entered cost per affiliate click, and a one-time setup cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between churn and reversals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Churn reduces future recurring customers. Reversals reduce commission from an otherwise modeled bill or sale. The calculator applies them separately; avoid counting the same loss twice in your assumptions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can customer counts contain decimals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Forecasts calculate expected outcomes across many possible periods. An expectation of 7.5 customers does not mean half a person can buy; actual monthly results will be whole numbers and can vary substantially."
+   }
+  }
+ ]
+}

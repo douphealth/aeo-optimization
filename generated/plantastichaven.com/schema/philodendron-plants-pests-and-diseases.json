@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/philodendron-plants-pests-and-diseases/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the most common pest on philodendrons?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spider mites, mealybugs, and thrips are among the most common indoor philodendron pests, though the exact problem depends on your environment and plant care conditions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I save a philodendron with pests?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually yes, especially if you catch the infestation early and repeat treatment properly. Most philodendrons recover well once the pest pressure is removed and the growing conditions improve."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I cut off damaged leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can remove heavily damaged leaves, but keep enough healthy foliage for recovery. Pruning alone will not solve the infestation if pests remain on the plant."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I re-treat for pests?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That depends on the product and the pest. In general, one treatment is rarely enough. Follow the label and monitor the plant closely for at least two weeks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can overwatering make pest problems worse?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Overwatering weakens the plant, encourages fungus gnats, and can cause root stress that makes the overall problem harder to diagnose and fix."
+   }
+  }
+ ]
+}

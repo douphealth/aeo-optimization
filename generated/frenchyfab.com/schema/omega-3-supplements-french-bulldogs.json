@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much fish oil should I give my French Bulldog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the product’s EPA and DHA content, your dog’s weight and diet, and why you are giving it. Ask your vet to calculate a dose for the specific product rather than using a generic chart."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I give fish oil to an 8-month-old French Bulldog puppy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Check with your vet first. Puppies on a complete growth diet usually get the essential fats they need from their food, and extra fat and calories can upset the balance."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are the benefits of omega-3 for French Bulldogs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The best evidence is for easing osteoarthritis pain. It can also be part of a vet-led plan for allergic skin."
+   }
+  }
+ ]
+}

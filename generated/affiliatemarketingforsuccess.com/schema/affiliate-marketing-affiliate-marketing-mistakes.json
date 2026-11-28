@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the biggest mistake new affiliate marketers make?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Promoting products before understanding an audience. Almost every other problem, from thin content and low conversions to no repeat visitors, traces back to not knowing who the site is for."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it illegal to not disclose affiliate links?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the US, the FTC treats undisclosed material connections in endorsements as potentially deceptive, and it has taken action against advertisers and influencers. Other countries have similar consumer-protection rules. Affiliate programs also require disclosure in their terms. Disclose clearly on every page with affiliate links."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can these mistakes get my site penalised by Google?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some can. Unlabelled paid links and thin affiliate pages that add nothing beyond the merchant’s content are named in Google’s spam policies. Others, like poor tracking, won’t trigger a penalty but will stop you from improving."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which mistake should I fix today?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The disclosure (mistake 4). It takes ten minutes per page, and it’s the one with legal and account risk attached. Do that before anything strategic."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I made all twelve — where do I start?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the pyramid order at the end of this article: compliance first, then tracking, then quality, then strategy. Don’t try to fix everything at once — one fix round a week gets most sites through the list in about a month, re-scored with the audit above after each round. Related posts: Best Email Marketing Tools for Affiliate Marketers (2026): Compared by Business Model Best AI Writing Tools for Affiliate Marketers (2026): Compared by Workflow Affiliate Marketing Email Sequence Template: The 7-Step Consent-First Framework (2026)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+- 2026-11-15–2026-11-21 · engines:  · alerts {} · search {'clicks': 4.0, 'weekday': 3.0, 'nonbrand': None, 'impressions': 441.0}

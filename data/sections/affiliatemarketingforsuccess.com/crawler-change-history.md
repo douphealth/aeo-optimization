@@ -1,0 +1,13 @@
+- 2026-11-28 · 12 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomaiturnitin-plagiarism#article” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomaiturnitin-plagiarism#breadcrumb” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomaiturnitin-plagiarism” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomhow-to-starthow-to-choose-your-niche#article” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomhow-to-starthow-to-choose-your-niche#breadcrumb” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomhow-to-starthow-to-choose-your-niche” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscommake-money-onlineoptimize-your-sales-funnel#article” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscommake-money-onlineoptimize-your-sales-funnel#breadcrumb” ·  · llms.txt link returns 404
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscommake-money-onlineoptimize-your-sales-funnel” ·  · llms.txt link returns 404

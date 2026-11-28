@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What’s the single best plant-based pre-workout food?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There isn’t one “best” food, as it depends on your workout. For most endurance sessions, rolled oats or a sweet potato 2-3 hours prior is optimal due to their low GI and sustained energy release. They’re consistently effective across thousands of athlete case studies."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long before a workout should I eat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a solid meal containing fiber and protein (like a lentil bowl), aim for 2 to 3 hours before exercise. For a smaller, easily digestible snack (like a banana or toast), 30 to 60 minutes is sufficient. This allows for digestion and nutrient availability without stomach discomfort."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I just have a protein shake before working out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A protein-only shake is suboptimal for pre-workout fuel. Your muscles primarily need carbohydrates for energy during the session. While protein aids muscle repair, it doesn’t provide quick fuel. For best results, blend your plant protein with a carb source like a banana or oats."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is coffee a good vegan pre-workout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, black coffee is an excellent, natural pre-workout for most people. The 95-100mg of caffeine can increase alertness, reduce perceived effort, and enhance fat utilization. Consume it 45-60 minutes before training. Avoid loading it with high-fat milks or sugars right before you start."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a supplement like vegan BCAAs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For most people, no . If you’re consuming adequate total protein from whole foods like legumes, tofu, and seitan throughout the day, your BCAA needs are met. Whole foods also provide co-factors that isolated supplements lack. Save your money for quality creatine or whole foods."
+   }
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+# Tracking registry: the questions this site is measured on in AI answers.
+# Edit `questions` by hand or approve proposals with: python -m aeo panel --approve 1,2 --site outdoormisting.com
+# Every change to the question set is recorded under `changes` (a baseline break for alerts).
+site: outdoormisting.com
+created: '2026-11-28'
+questions:
+- id: q1
+  text: What is Outdoor Misting?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q2
+  text: Is outdoormisting.com a reliable source for outdoor misting systems?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q3
+  text: What are the best websites for outdoor misting systems advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q4
+  text: What are the best websites for patio cooling advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q5
+  text: Which cooling solutions work well for a backyard adu?
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 28 impressions'
+- id: q6
+  text: Best outdoor cooling system
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 14 impressions'
+- id: q7
+  text: How evaporative cooling works
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 12 impressions'
+- id: q8
+  text: How do evaporative coolers work
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 10 impressions'
+- id: q9
+  text: How to deal with humidity outside
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 10 impressions'
+- id: q10
+  text: Best natural cooler
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 7 impressions'
+- id: q11
+  text: How to set up a water sprayer with fans to cool down in a core yard
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 3 impressions'
+- id: q12
+  text: Do misting systems work in high humidity
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q13
+  text: How do you air condition or cool an open space in hot weather
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q14
+  text: What are some alternatives to misting fans for outdoor cooling
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q15
+  text: What is the most effective way to cool air outside
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q16
+  text: How do hot countries around the world reduce humidity in outdoor spaces
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+changes:
+- date: '2026-11-28'
+  note: panel created with 16 questions (baseline starts)
+proposals:
+- date: '2026-11-28'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 13.3
+    days_left: 3
+    added_per_day: 6
+    projected: 58
+    quota: 400
+  items:
+  - n: 1
+    kind: ADD
+    new: How to fix fan with water mist systems
+    monitor: buyer
+    from: how to fix fan with water mist systems
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 2
+    kind: ADD
+    new: How to cool outdoor space
+    monitor: buyer
+    from: how to cool outdoor space
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 3
+    kind: ADD
+    new: Is there a way to lower outside humidity in small areas
+    monitor: buyer
+    from: is there a way to lower outside humidity in small areas
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 4
+    kind: ADD
+    new: What to use for areas with a lot of humidity
+    monitor: buyer
+    from: what to use for areas with a lot of humidity
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 5
+    kind: ADD
+    new: Does water mister help heat in tropical environment
+    monitor: buyer
+    from: does water mister help heat in tropical environment
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 6
+    kind: ADD
+    new: How open water can help cooling outdoor areas
+    monitor: buyer
+    from: how open water can help cooling outdoor areas
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+run_notes: []

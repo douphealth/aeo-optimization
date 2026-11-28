@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is indoor climbing good for weight loss?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, indoor climbing is excellent for weight management. A 155lb person burns 409-550+ calories per hour. Its engaging nature often leads to longer, more frequent workouts than monotonous cardio, creating a significant calorie deficit over time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I’m not strong. Can I start climbing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Absolutely. Modern gyms have routes for all levels. Climbing itself builds the strength you need. Beginner routes focus on balance and footwork over upper-body power. Technique is far more important than raw strength when starting."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What’s the difference between bouldering and rope climbing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bouldering involves shorter, powerful routes over padded floors, no ropes. Top-rope or lead climbing is taller, requires a harness and partner, and focuses on endurance. Most climbers enjoy both for a balanced fitness regimen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I climb to see results?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For noticeable improvements in strength and technique, aim for 2-3 sessions per week . Allow for rest days as tendons strengthen slower than muscles. Consistency is key—even one weekly session builds skill and fitness over time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is climbing safe for beginners?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, when proper protocols are followed. Always take a gym’s introductory safety course. For bouldering, learn to fall properly. For roped climbing, double-check knots and belay commands. Gyms maintain strict safety standards with regular equipment inspections."
+   }
+  }
+ ]
+}

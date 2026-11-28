@@ -1,0 +1,12 @@
+{
+ "updated": "2026-11-28",
+ "surfaces": 3,
+ "conflicts": [],
+ "variants": {},
+ "unchecked": [],
+ "canonical": {
+  "name": "Mice Gone Guide",
+  "url": "https://micegoneguide.com/"
+ },
+ "note": "no canonical description in sites.yaml; homepage says \"Evidence-led guides to confirm mouse signs, trap active routes safely, clean droppings wet, and seal entry gaps. Practical steps, no clearance promise\""
+}

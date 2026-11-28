@@ -1,0 +1,55 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/yellow-house-plants/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What are the best yellow indoor plants?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The best yellow indoor plants for steady golden color are golden pothos, golden cane palm, croton, and variegated spider plants. Golden pothos and spider plants tolerate lower light, while croton and most palms need bright indirect light to hold their yellow tones. Match the plant to your room’s light before buying, since low light is the most common reason yellow foliage reverts to green."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What indoor plant has yellow leaves naturally?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Golden pothos, lemon-lime philodendron, Golden Goddess philodendron, croton, yellow caladium, aglaonema, and Dracaena Lemon Lime can all have naturally yellow or golden foliage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are yellow leaves on houseplants bad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are bad only when the plant is not supposed to be yellow. Random yellowing can signal overwatering, low light, cold, pests, or old leaves aging out."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What yellow house plant is easiest for beginners?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Golden pothos is usually the easiest yellow-variegated houseplant because it tolerates a range of indoor light and recovers well from minor care mistakes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can yellow house plants grow in low light?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some can, especially golden pothos and aglaonema. Bright-color plants such as croton and caladium need stronger indirect light to look their best."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep golden leaves from turning green?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Increase bright indirect light gradually. Many variegated plants produce greener leaves when light is too low."
+   }
+  }
+ ]
+}

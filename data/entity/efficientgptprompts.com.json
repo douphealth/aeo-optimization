@@ -1,0 +1,33 @@
+{
+ "updated": "2026-11-28",
+ "surfaces": 4,
+ "conflicts": [
+  {
+   "surface": "homepage schema",
+   "field": "name",
+   "theirs": "Efficientgptprompts",
+   "canonical": "EfficientGPTPrompts",
+   "owner": "Eng",
+   "url": "https://efficientgptprompts.com/",
+   "status": "open"
+  },
+  {
+   "surface": "homepage schema",
+   "field": "publisher",
+   "theirs": "Person+Organization \"Alexios Papaioannou\"",
+   "canonical": "Organization \"EfficientGPTPrompts\" (decide which entity publishes the site)",
+   "owner": "owner",
+   "url": "https://efficientgptprompts.com/",
+   "status": "open"
+  }
+ ],
+ "variants": {
+  "Efficientgptprompts": 2
+ },
+ "unchecked": [],
+ "canonical": {
+  "name": "EfficientGPTPrompts",
+  "url": "https://efficientgptprompts.com/"
+ },
+ "note": "no canonical description in sites.yaml; homepage says \"EfficientGPTPrompts publishes free creative writing prompt collections, organised by genre and audience, and structured AI prompt workflows for market\""
+}

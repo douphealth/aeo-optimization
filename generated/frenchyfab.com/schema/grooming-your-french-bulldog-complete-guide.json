@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How often should I brush a French Bulldog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "VCA’s breed handout suggests weekly brushing; use a gentle glove or short-bristled brush and adjust to your dog’s coat, shedding, comfort, and skin condition. [1] [3]"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do French Bulldog wrinkles need cleaning every day?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep folds clean and dry and inspect them regularly, but the sources reviewed do not establish a universal daily cleaning requirement for every dog. Gently remove visible dirt, dry the skin, and follow your veterinarian’s plan if irritation or recurring problems occur. [1] [2]"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I bathe my French Bulldog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bathe when dirty or smelly rather than adhering to one fixed interval. Your veterinarian may recommend a different schedule or medicated shampoo for a diagnosed skin condition. [3]"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use baby wipes or homemade solutions on wrinkles?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The sources reviewed do not establish baby wipes or homemade solutions as safe, effective fold-care treatments. Use a soft clean cloth for visible dirt, dry the fold, and ask your veterinarian what product is suitable if the skin is sensitive or needs ongoing care. [2] [5]"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I clean my Frenchie’s ears?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Check them regularly, but ask your veterinarian whether cleaning is needed and which product to use. Odor, discharge, swelling, head shaking, or pain should prompt veterinary advice rather than an at-home flush. [5]"
+   }
+  }
+ ]
+}

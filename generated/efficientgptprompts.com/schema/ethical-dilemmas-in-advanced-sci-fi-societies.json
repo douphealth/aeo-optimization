@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What are these writing prompts for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each prompt here is a ready-made premise built around ethical dilemmas in advanced sci-fi societies. You start with the scene already moving instead of inventing one from nothing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How should I use these prompts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the first prompt that pulls at you, set 15–20 minutes on a timer, and draft without editing. Momentum first, polish later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I modify or combine prompts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is the intended use. Take the skeleton, discard the details that don’t serve your ethical dilemmas in advanced sci-fi societies story, and add the specifics only you would think of."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are these suitable for beginning writers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No experience required. Each prompt is self-contained, so the only skill you need is willingness to write a bad first version and revise it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I practice with prompts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Regularity over intensity: two short sessions weekly, kept for a month, will noticeably sharpen your instincts. Daily is great if it’s sustainable. Explore more writing resources: Creative Writing Prompts Hub Character Development Story Prompts Overcoming Writer’s Block How to Write High-Stakes Plot Twists"
+   }
+  }
+ ]
+}

@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from urllib.parse import urljoin, urlsplit
 
 from .config import Site, norm_url
-from .http import AI_TOKENS, ROBOTS_TOKENS, fetch
+from .http import AI_TOKENS, RETRIEVAL_TOKENS, ROBOTS_TOKENS, fetch
 
 
 # ---------------- robots.txt ----------------
@@ -44,6 +44,9 @@ class Robots:
 
     def blocked_ai(self, path: str = "/") -> list[str]:
         return [t for t in AI_TOKENS if not self.allowed(t, path)]
+
+    def blocked_retrieval(self, path: str = "/") -> list[str]:
+        return [t for t in RETRIEVAL_TOKENS if not self.allowed(t, path)]
 
 
 def _robots_match(pattern: str, path: str) -> bool:

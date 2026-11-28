@@ -1,0 +1,189 @@
+{
+ "updated": "2026-11-28",
+ "items": [
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/watering-needs-of-philodendrons/",
+   "query": "how often to water philodendron",
+   "clicks": 0.0,
+   "impressions": 1676.0,
+   "position": 6.41,
+   "action": "answer \"how often to water philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 100.6
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "query": "string of pearls indoor care",
+   "clicks": 0.0,
+   "impressions": 470.0,
+   "position": 8.86,
+   "action": "answer \"string of pearls indoor care\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 37.6
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "query": "how to grow philodendron",
+   "clicks": 0.0,
+   "impressions": 443.0,
+   "position": 8.66,
+   "action": "answer \"how to grow philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 35.4
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "query": "when to plant philodendron",
+   "clicks": 0.0,
+   "impressions": 323.0,
+   "position": 8.15,
+   "action": "answer \"when to plant philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 24.2
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/pink-spider-plant/",
+   "query": "pink spider plant",
+   "clicks": 0.0,
+   "impressions": 187.0,
+   "position": 12.04,
+   "action": "answer \"pink spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 16.8
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/houseplants-for-mental-health/",
+   "query": "quiet houseplant ideas",
+   "clicks": 0.0,
+   "impressions": 199.0,
+   "position": 6.77,
+   "action": "answer \"quiet houseplant ideas\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 13.9
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/purple-spider-plant/",
+   "query": "purple spider plant",
+   "clicks": 0.0,
+   "impressions": 165.0,
+   "position": 7.45,
+   "action": "answer \"purple spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 11.6
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "query": "philodendron growing guide",
+   "clicks": 0.0,
+   "impressions": 160.0,
+   "position": 7.45,
+   "action": "answer \"philodendron growing guide\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 11.2
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/yellow-house-plants/",
+   "query": "yellow indoor plants",
+   "clicks": 0.0,
+   "impressions": 100.0,
+   "position": 10.78,
+   "action": "answer \"yellow indoor plants\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 9.0
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/yellow-house-plants/",
+   "query": "yellow house plants",
+   "clicks": 0.0,
+   "impressions": 87.0,
+   "position": 12.28,
+   "action": "answer \"yellow house plants\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 7.8
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
+   "query": "how to grow philodendron",
+   "clicks": 0.0,
+   "impressions": 123.0,
+   "position": 6.02,
+   "action": "answer \"how to grow philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 7.4
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/blue-house-plants/",
+   "query": "blue house plants",
+   "clicks": 0.0,
+   "impressions": 120.0,
+   "position": 5.54,
+   "action": "answer \"blue house plants\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 7.2
+  },
+  {
+   "type": "ctr",
+   "page": "https://plantastichaven.com/blue-house-plants/",
+   "query": "blue indoor plants",
+   "clicks": 0.0,
+   "impressions": 63.0,
+   "position": 2.87,
+   "ctr": 0.0,
+   "expected_ctr": 0.1,
+   "action": "rewrite the title and meta description to answer \"blue indoor plants\" (CTR 0.0% vs 10% expected)",
+   "impact": 6.3
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "query": "difference between fish tank and houseplant",
+   "clicks": 0.0,
+   "impressions": 78.0,
+   "position": 8.71,
+   "action": "answer \"difference between fish tank and houseplant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 6.2
+  },
+  {
+   "type": "ctr",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "query": "plants that look like spider plants",
+   "clicks": 2.0,
+   "impressions": 75.0,
+   "position": 2.96,
+   "ctr": 0.0267,
+   "expected_ctr": 0.1,
+   "action": "rewrite the title and meta description to answer \"plants that look like spider plants\" (CTR 2.7% vs 10% expected)",
+   "impact": 5.5
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
+   "query": "airplane plant vs spider plant",
+   "clicks": 0.0,
+   "impressions": 49.0,
+   "position": 7.16,
+   "action": "answer \"airplane plant vs spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 3.4
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "query": "houseplant vs fish tank",
+   "clicks": 0.0,
+   "impressions": 34.0,
+   "position": 9.79,
+   "action": "answer \"houseplant vs fish tank\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 2.8
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "query": "fish tank vs houseplant",
+   "clicks": 0.0,
+   "impressions": 33.0,
+   "position": 8.79,
+   "action": "answer \"fish tank vs houseplant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 2.6
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+# Tracking registry: the questions this site is measured on in AI answers.
+# Edit `questions` by hand or approve proposals with: python -m aeo panel --approve 1,2 --site frenchyfab.com
+# Every change to the question set is recorded under `changes` (a baseline break for alerts).
+site: frenchyfab.com
+created: '2026-11-28'
+questions:
+- id: q1
+  text: What is Frenchy Fab?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q2
+  text: Is frenchyfab.com a reliable source for French bulldog care?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q3
+  text: What are the best websites for French bulldog care advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q4
+  text: Why were french bulldogs bred
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 15 impressions'
+- id: q5
+  text: French bulldog vs pug
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 9 impressions'
+- id: q6
+  text: Frenchie vs pug
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 9 impressions'
+- id: q7
+  text: How to stop my frenchbull for being procected over me
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 7 impressions'
+- id: q8
+  text: Can french bulldogs swim
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 6 impressions'
+- id: q9
+  text: What do french bulldogs eat
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 5 impressions'
+- id: q10
+  text: How to get a french bulldog puppy to distress
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 5 impressions'
+- id: q11
+  text: Best supplements for french bulldog skin
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 4 impressions'
+- id: q12
+  text: I have a french bulldog about 2 years old she's acting funny like she's forgetting how to come up the steps breathing
+    heavy shedding a lot of hair what could be wrong
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 4 impressions'
+- id: q13
+  text: Safe food for french bulldogs
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 4 impressions'
+- id: q14
+  text: Why is my frenchie screamming when she gets up and when we walk by her it is her arm ut6yuughghyghthdebfbdfjbrbhg
+    bmmkggtgjerhur;hglrfgryrrhhfhrebfjhtrnhghrhgbhb fnhhifregjndhgtthehebcf n fjfjgmdnfnfnfndnrrhfnjfnfurjer vmrekkfriewejjhfrhuhrfbbfshalhfdwj;iw[q'heubgr
+    fgrslbgskgbydggrtggrhghhgvdffkmfklvdkmvnvmvxdmdgkmlgfkladfkerkmvnjdnjfnjfnjfvgnbvbvb b b b b  b  bb b bret5tjijtuwruea  gjgututhw;'q35htu5;qth4uateu[t498q7318erudffjnehjfygbdkheyte6t636666i9942[g67yytgshzygrt5kyru6758949ht5tgyeratshkhkgfryqgry3qigr3eqitreywogqe7r428qyrrgrrgrgrggrgfuagfyerygygryrfg
+    yrgyeeyte7swuwlijlzmajjkldhfvbvnbnnbmb nmvmvkvkfldklsllwaa maaabbbbccccdddddeeeefffggghhhiiijjjjkkklllknmmmmnnnnooopppppqqqqqrrrssssssttttuuuuvvv
+    hyyklokthughthttututututtutututuutututttthhgtuisp;aiy'utjgwefv;d,.157ijhtwq21.999999696969584wa2q1
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 4 impressions'
+- id: q15
+  text: How do you know when 13 week french bulldog unwell
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 4 impressions'
+- id: q16
+  text: Do french bulldogs drink a lot of water
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 4 impressions'
+changes:
+- date: '2026-11-28'
+  note: panel created with 16 questions (baseline starts)
+proposals:
+- date: '2026-11-28'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 13.3
+    days_left: 3
+    added_per_day: 6
+    projected: 58
+    quota: 400
+  items:
+  - n: 1
+    kind: ADD
+    new: Is it normal for french bulldogs to sleep alot
+    monitor: buyer
+    from: is it normal for french bulldogs to sleep alot
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 2
+    kind: ADD
+    new: Do french bulldogs have tails
+    monitor: buyer
+    from: do french bulldogs have tails
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 3
+    kind: ADD
+    new: French bulldogs average price
+    monitor: buyer
+    from: french bulldogs average price
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 4
+    kind: ADD
+    new: How many deaths are bulldogs known for
+    monitor: buyer
+    from: how many deaths are bulldogs known for
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 5
+    kind: ADD
+    new: How the heck do i care for 10 week old french bulldog puppy???????¿??????????
+    monitor: buyer
+    from: how the heck do i care for 10 week old french bulldog puppy???????¿??????????
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 6
+    kind: ADD
+    new: Why do frenchies have no tail
+    monitor: buyer
+    from: why do frenchies have no tail
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+run_notes: []

@@ -81,6 +81,8 @@ def test_robots_longest_match_and_groups():
     assert r.allowed("ClaudeBot", "/post/") and not r.allowed("ClaudeBot", "/wp-admin/x")
     assert r.allowed("Googlebot", "/wp-admin/admin-ajax.php")
     assert "GPTBot" in r.blocked_ai() and "ClaudeBot" not in r.blocked_ai()
+    assert r.blocked_retrieval() == []  # GPTBot/CCBot are training crawlers: a policy choice, not scored
+    assert parse_robots("User-agent: OAI-SearchBot\nDisallow: /").blocked_retrieval() == ["OAI-SearchBot"]
     assert r.sitemaps == ["https://x.com/sitemap_index.xml"]
 
 
@@ -303,3 +305,15 @@ def test_answer_rotation_prefers_unasked_and_respects_budget(tmp_path, monkeypat
     assert ("q1", "chatgpt") not in {(q["id"], e.name) for q, e in jobs}   # asked yesterday: goes last
     assert jobs[0][0]["id"] == "q3"                                        # brand questions break ties
     assert {e.name for _, e in jobs} == {"chatgpt", "gemini"}              # only engines with keys
+
+
+def test_title_template_and_bare_llms_links():
+    from aeo.modules.opportunities import title_template
+    rows = {str(i): {"title": f"A fairly long article title number {i} about running shoes | GearUpToFit",
+                     "issues": [{"code": "title_length"}]} for i in range(12)}
+    t = title_template(rows)
+    assert t and '"| GearUpToFit"' in t["action"] and "12 titles" in t["action"]
+    assert title_template({"1": {"title": "x" * 70, "issues": [{"code": "title_length"}]}}) is None
+    l = parse_llms("# X\n- How to get rid of mice (Safe Plan): https://micegoneguide.com/how-to-get-rid-of-mice/\nSitemap: https://x.com/sitemap.xml.")
+    assert ("How to get rid of mice (Safe Plan)", "https://micegoneguide.com/how-to-get-rid-of-mice/") in l.links
+    assert "x.com/sitemap.xml" in l.urls

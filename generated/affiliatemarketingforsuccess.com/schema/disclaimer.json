@@ -1,0 +1,23 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://affiliatemarketingforsuccess.com/disclaimer/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Are the software reviews on this site biased?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "While we may receive commissions for purchases through affiliate links, our reviews prioritize accuracy and value for affiliate marketers. We recommend verifying current pricing and features directly with providers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you guarantee earnings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Affiliate marketing involves risk and results depend on individual effort, budget, and market conditions."
+   }
+  }
+ ]
+}

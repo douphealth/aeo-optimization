@@ -1,0 +1,44 @@
+{
+ "day": "2026-11-28",
+ "slot": "panel",
+ "steps": {
+  "panel": {
+   "gearuptofit.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "plantastichaven.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "micegoneguide.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "gearuptogrow.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "affiliatemarketingforsuccess.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "frenchyfab.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "mysticaldigits.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "outdoormisting.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "efficientgptprompts.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   }
+  }
+ }
+}

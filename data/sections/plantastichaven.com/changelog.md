@@ -1,0 +1,40 @@
+- 2026-11-28 published https://plantastichaven.com/plants-that-look-like-spider-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/string-of-pearls-plant-care/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (77 chars); add to llms.txt
+- 2026-11-28 published https://plantastichaven.com/dripping-water-in-philodendron-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/can-spider-plants-live-outside/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://plantastichaven.com/blue-house-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (2 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/troubleshooting-philodendron-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/african-house-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (2 Q&A visible); fix og:image (404)
+- 2026-11-28 published https://plantastichaven.com/maranta-vs-calathea/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (74 chars); add FAQPage schema (4 Q&A visible); add to llms.txt
+- 2026-11-28 published https://plantastichaven.com/spider-cactus-plant/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/best-environment-for-philodendron-care/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (71 chars); add FAQPage schema (6 Q&A visible); fix og:image (404)
+- 2026-11-28 published https://plantastichaven.com/brick-planter-in-front-of-house/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://plantastichaven.com/house-plants-in-fish-tank/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (404)
+- 2026-11-28 published https://plantastichaven.com/house-plants-with-white-flowers/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); fix og:image (404)
+- 2026-11-28 published https://plantastichaven.com/houseplants-with-colorful-foliage/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/japanese-house-plants/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://plantastichaven.com/philodendron-splendid/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/rare-houseplants-2025-guide/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (66 chars)
+- 2026-11-28 published https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/snake-plant-propagation/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/brown-spots-on-houseplant-leaves/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (67 chars)
+- 2026-11-28 published https://plantastichaven.com/pothos-care-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (10 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/snake-plant-mushy-leaves/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (68 chars); add FAQPage schema (3 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/monstera-light-requirements/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/pothos-light-requirements/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/indoor-plant-care/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (7 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/kitchen-houseplants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); fix og:image (404)
+- 2026-11-28 published https://plantastichaven.com/houseplants-for-bedrooms/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/houseplants-for-bathrooms/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/houseplants-for-mental-health/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (404)
+- 2026-11-28 published https://plantastichaven.com/philodendron-plants-pests-and-diseases/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/philodendron-silver-stripe-care/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (2 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/white-princess-philodendron-care/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (67 chars); add FAQPage schema (4 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/philodendron-burle-marx/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://plantastichaven.com/how-to-stake-philodendron/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://plantastichaven.com/how-to-repot-a-philodendron/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/pruning-spider-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
+- 2026-11-28 published https://plantastichaven.com/transplanting-spider-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); fix og:image (404)

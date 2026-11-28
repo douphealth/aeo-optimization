@@ -1,0 +1,12 @@
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the meta description (168 chars); add FAQPage schema (6 Q&A visible); fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing-strategies/
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the meta description (174 chars); add FAQPage schema (5 Q&A visible)
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
+- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-growth-checklist/; indexing: IndexNow report-only, GSC not inspected

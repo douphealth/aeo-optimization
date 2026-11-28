@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can this workflow generate a redline to send to a counterparty?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It can organize draft language options for qualified counsel to consider, but it should not be treated as a final legal redline or sent without attorney approval."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should we upload a whole contract to a public AI tool?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only use an AI environment that your organization has approved for that document and data type. Follow your confidentiality, privacy, retention, and access-control requirements before uploading anything."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the playbook has no answer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record the missing rule and escalate it. A model should not fill a policy gap by inventing legal or commercial positions."
+   }
+  }
+ ]
+}

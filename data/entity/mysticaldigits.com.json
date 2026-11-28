@@ -1,0 +1,24 @@
+{
+ "updated": "2026-11-28",
+ "surfaces": 2,
+ "conflicts": [
+  {
+   "surface": "homepage schema",
+   "field": "name",
+   "theirs": "MysticalDigits.com",
+   "canonical": "Mystical Digits",
+   "owner": "Eng",
+   "url": "https://mysticaldigits.com/",
+   "status": "open"
+  }
+ ],
+ "variants": {
+  "MysticalDigits": 1
+ },
+ "unchecked": [],
+ "canonical": {
+  "name": "Mystical Digits",
+  "url": "https://mysticaldigits.com/"
+ },
+ "note": "no canonical description in sites.yaml; homepage says \"Free numerology calculators, Life Path and angel number guides, and compatibility readings. Transparent methods, private in-browser tools, honest limi\""
+}

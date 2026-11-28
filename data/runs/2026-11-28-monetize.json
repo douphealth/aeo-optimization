@@ -1,0 +1,107 @@
+{
+ "day": "2026-11-28",
+ "slot": "monetize",
+ "steps": {
+  "monetize": {
+   "gearuptofit.com": {
+    "items": 25,
+    "summary": {
+     "pages": 530,
+     "monetized": 508,
+     "affiliate_pages": 302,
+     "ad_pages": 481,
+     "no_disclosure": 0
+    },
+    "seconds": 0.2
+   },
+   "plantastichaven.com": {
+    "items": 3,
+    "summary": {
+     "pages": 161,
+     "monetized": 138,
+     "affiliate_pages": 137,
+     "ad_pages": 0,
+     "no_disclosure": 0
+    },
+    "seconds": 0.1
+   },
+   "micegoneguide.com": {
+    "items": 0,
+    "summary": {
+     "pages": 46,
+     "monetized": 44,
+     "affiliate_pages": 34,
+     "ad_pages": 0,
+     "no_disclosure": 0
+    },
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "items": 5,
+    "summary": {
+     "pages": 109,
+     "monetized": 42,
+     "affiliate_pages": 39,
+     "ad_pages": 1,
+     "no_disclosure": 0
+    },
+    "seconds": 0.1
+   },
+   "affiliatemarketingforsuccess.com": {
+    "items": 50,
+    "summary": {
+     "pages": 120,
+     "monetized": 118,
+     "affiliate_pages": 23,
+     "ad_pages": 2,
+     "no_disclosure": 0
+    },
+    "seconds": 0.2
+   },
+   "frenchyfab.com": {
+    "items": 3,
+    "summary": {
+     "pages": 161,
+     "monetized": 161,
+     "affiliate_pages": 92,
+     "ad_pages": 3,
+     "no_disclosure": 0
+    },
+    "seconds": 0.2
+   },
+   "mysticaldigits.com": {
+    "items": 6,
+    "summary": {
+     "pages": 474,
+     "monetized": 181,
+     "affiliate_pages": 181,
+     "ad_pages": 0,
+     "no_disclosure": 1
+    },
+    "seconds": 0.3
+   },
+   "outdoormisting.com": {
+    "items": 7,
+    "summary": {
+     "pages": 21,
+     "monetized": 1,
+     "affiliate_pages": 1,
+     "ad_pages": 0,
+     "no_disclosure": 1
+    },
+    "seconds": 0.1
+   },
+   "efficientgptprompts.com": {
+    "items": 8,
+    "summary": {
+     "pages": 492,
+     "monetized": 47,
+     "affiliate_pages": 45,
+     "ad_pages": 1,
+     "no_disclosure": 0
+    },
+    "seconds": 0.1
+   }
+  }
+ }
+}

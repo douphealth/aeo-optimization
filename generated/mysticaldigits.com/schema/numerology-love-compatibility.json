@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://mysticaldigits.com/numerology-love-compatibility/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Q1: What is Numerology Love Compatibility?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Numerology Love Compatibility is a method of assessing the potential for long-term compatibility between two individuals based on their numerological profiles, particularly their Life Path and Expression Numbers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q2: How does Numerology affect relationships?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Numerology can provide deep insights into one’s personality traits, emotional needs, strengths, and weaknesses. Understanding these aspects can help individuals navigate their relationships more effectively and build stronger bonds."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q3: How can I calculate my Expression Number?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can calculate your Expression Number by assigning each letter of your full birth name a specific numerical value, using the Pythagorean system. Then, reduce the total to a single digit or master number (11, 22, 33)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q4: Can Numerology help me find my ideal partner?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "While numerology can’t predict who your ideal partner would be, it can provide insights into the type of personalities you are most likely to be compatible with. This knowledge can guide your dating decisions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Q5: Are some numbers more compatible than others in Numerology?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, certain numbers tend to be more compatible than others. However, individual experiences can vary based on other numerological and personal factors."
+   }
+  }
+ ]
+}

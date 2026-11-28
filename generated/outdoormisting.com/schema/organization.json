@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://outdoormisting.com/#organization",
+  "name": "Outdoor Misting",
+  "url": "https://outdoormisting.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://outdoormisting.com/#website",
+  "name": "Outdoor Misting",
+  "url": "https://outdoormisting.com/",
+  "publisher": {
+   "@id": "https://outdoormisting.com/#organization"
+  }
+ }
+]

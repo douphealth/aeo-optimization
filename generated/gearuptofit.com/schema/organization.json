@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://gearuptofit.com/#organization",
+  "name": "GearUpToFit",
+  "url": "https://gearuptofit.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://gearuptofit.com/#website",
+  "name": "GearUpToFit",
+  "url": "https://gearuptofit.com/",
+  "publisher": {
+   "@id": "https://gearuptofit.com/#organization"
+  }
+ }
+]

@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-eye-care-protocol/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Are French Bulldogs prone to blindness?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Untreated corneal ulcers, proptosis, and advanced pigmentary keratitis can each cost an eye. With prompt care most Frenchie eyes are saveable — speed is the variable owners control."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is tear staining a health problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The staining itself is cosmetic — excess tears contain porphyrins that redden fur. But sudden increase in tearing usually signals irritation, an ingrown lash, or a blocked duct, so a change merits an eye check rather than just more wiping."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can cherry eye fix itself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rarely, and massage-and-tape home remedies delay proper treatment. The gland needs surgical pocket replacement; removal of the gland — an outdated approach — sets up lifelong dry eye later."
+   }
+  }
+ ]
+}

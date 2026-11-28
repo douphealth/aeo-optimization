@@ -1,0 +1,149 @@
+# Tracking registry: the questions this site is measured on in AI answers.
+# Edit `questions` by hand or approve proposals with: python -m aeo panel --approve 1,2 --site plantastichaven.com
+# Every change to the question set is recorded under `changes` (a baseline break for alerts).
+site: plantastichaven.com
+created: '2026-11-28'
+questions:
+- id: q1
+  text: What is PlantasticHaven?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q2
+  text: Is plantastichaven.com a reliable source for houseplant care?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q3
+  text: What are the best websites for houseplant care advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q4
+  text: What are the best websites for indoor plants advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q5
+  text: How often to water philodendron
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 1676 impressions'
+- id: q6
+  text: How to grow philodendron
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 566 impressions'
+- id: q7
+  text: When to plant philodendron
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 323 impressions'
+- id: q8
+  text: Spider plant vs dracaena
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 97 impressions'
+- id: q9
+  text: Difference between fish tank and houseplant
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 78 impressions'
+- id: q10
+  text: Airplane plant vs spider plant
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 49 impressions'
+- id: q11
+  text: What kind of pots do spider plants like
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 42 impressions'
+- id: q12
+  text: Are spider plants toxic to cats
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 30 impressions'
+- id: q13
+  text: Best plants for air conditioned offices
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 28 impressions'
+- id: q14
+  text: Are pothos toxic to dogs
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 26 impressions'
+- id: q15
+  text: How cold can philodendron tolerate
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 25 impressions'
+- id: q16
+  text: Best soil for philodendron
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 25 impressions'
+changes:
+- date: '2026-11-28'
+  note: panel created with 16 questions (baseline starts)
+proposals:
+- date: '2026-11-28'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 13.3
+    days_left: 3
+    added_per_day: 6
+    projected: 58
+    quota: 400
+  items:
+  - n: 1
+    kind: ADD
+    new: How to build a terrarium
+    monitor: buyer
+    from: how to build a terrarium
+    source: search 23 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 2
+    kind: ADD
+    new: Why do philodendron leaves drip water
+    monitor: buyer
+    from: why do philodendron leaves drip water
+    source: search 21 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 3
+    kind: ADD
+    new: Best plant subscription services for beginners
+    monitor: buyer
+    from: best plant subscription services for beginners
+    source: search 18 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 4
+    kind: ADD
+    new: How to stake a philodendron
+    monitor: buyer
+    from: how to stake a philodendron
+    source: search 17 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 5
+    kind: ADD
+    new: Why does my philodendron have water droplets on leaves
+    monitor: buyer
+    from: why does my philodendron have water droplets on leaves
+    source: search 16 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 6
+    kind: ADD
+    new: Pothos vs philodendron
+    monitor: buyer
+    from: pothos vs philodendron
+    source: search 16 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+run_notes: []

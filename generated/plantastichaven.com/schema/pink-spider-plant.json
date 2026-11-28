@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/pink-spider-plant/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is a pink spider plant the same as a normal spider plant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Often no. The label is used loosely, so confirm the real species before assuming classic spider-plant care applies exactly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my plant look orange instead of pink?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many plants sold with pink-style labels actually show orange or salmon tones in the stems rather than true pink leaves."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it grow in low light?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It may survive in moderate light, but brighter indirect light usually gives better color and sturdier growth."
+   }
+  }
+ ]
+}

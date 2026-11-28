@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-winter-care-bible/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How cold is too cold for a French Bulldog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no single safe temperature, because wind, wet and your dog’s age and health all matter. Follow the ASPCA’s rule of thumb: if it is too cold for you, it is probably too cold for your pet. Keep walks short and use a coat in cold, wet or windy weather."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are my Frenchie’s ears cold?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Thin, upright ears lose heat quickly, so cool ears on their own are common in cold weather. If your dog is also shivering or sluggish, bring it inside to warm up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much exercise does a French Bulldog need in winter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Kennel Club suggests up to an hour a day for the breed. In winter, split it into shorter outings and make up the rest with indoor games."
+   }
+  }
+ ]
+}

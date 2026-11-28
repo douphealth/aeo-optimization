@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/monstera-light-requirements/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can Monstera live in low light?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It can tolerate lower light better than some houseplants, but it usually looks smaller, slower, and less dramatic there."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is morning sun okay for Monstera?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gentler morning sun is often fine indoors, depending on climate and window intensity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are my Monstera leaves small?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weak light, young growth, root crowding, and inconsistent feeding can all contribute, but poor light is a common cause indoors."
+   }
+  }
+ ]
+}

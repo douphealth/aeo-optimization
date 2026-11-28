@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/philodendron-birkin/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Philodendron Birkin need bright light?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It does best in bright indirect light. Too little light can reduce growth and patterning, while harsh direct sun can scorch leaves."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my Birkin losing white stripes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lower light, natural variation, or reversion can reduce striping. Improve bright indirect light and prune only when the plant is healthy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Philodendron Birkin toxic to pets?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Philodendrons are generally not considered safe for chewing pets. Keep Birkin away from cats and dogs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I water Birkin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Water when the top part of the potting mix has dried. Frequency depends on light, pot size, season, and soil."
+   }
+  }
+ ]
+}

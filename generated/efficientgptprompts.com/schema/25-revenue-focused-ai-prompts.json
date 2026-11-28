@@ -1,0 +1,55 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What are revenue-focused AI prompts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are prompts designed to create or improve assets that can affect leads, sales, conversion, retention, or monetization, such as offers, pages, emails, CTAs, lead magnets, and audits."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which revenue prompt should I use first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with the asset closest to the bottleneck. If the offer is unclear, fix positioning. If the page is weak, improve the landing page. If leads are not converting, improve emails and follow-up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can these prompts guarantee more revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. They can improve execution quality, but revenue depends on market demand, offer strength, traffic, proof, price, timing, and follow-through."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use these prompts with ChatGPT, Claude, or Gemini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They can be adapted for any capable AI assistant. The quality depends on context, source material, and review."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I stop AI from writing generic sales copy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Provide audience specifics, real objections, proof, current copy, offer details, constraints, and a required output format. Then review and revise."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I upgrade to the Operator Pack?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Upgrade when you want a fuller system with workflows, quality gates, and implementation logic instead of individual free prompts."
+   }
+  }
+ ]
+}

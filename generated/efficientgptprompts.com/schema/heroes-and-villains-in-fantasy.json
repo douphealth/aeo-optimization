@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between high fantasy and low fantasy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "High fantasy uses invented worlds. Low fantasy places magical elements in the real world."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do fantasy prompts need extensive world-building?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Brief world-building context helps, but the prompt should focus on a specific character moment or situation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make fantasy writing feel fresh?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Focus on unique cultural elements, unexpected magic systems, or characters who break traditional archetypes."
+   }
+  }
+ ]
+}

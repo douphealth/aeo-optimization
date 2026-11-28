@@ -1,0 +1,107 @@
+{
+ "day": "2026-11-28",
+ "slot": "opportunities",
+ "steps": {
+  "opportunities": {
+   "gearuptofit.com": {
+    "items": 1,
+    "counts": {
+     "striking": 0,
+     "ctr": 0,
+     "gap": 0,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.1
+   },
+   "plantastichaven.com": {
+    "items": 18,
+    "counts": {
+     "striking": 16,
+     "ctr": 2,
+     "gap": 0,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "items": 1,
+    "counts": {
+     "striking": 0,
+     "ctr": 0,
+     "gap": 1,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "items": 1,
+    "counts": {
+     "striking": 1,
+     "ctr": 0,
+     "gap": 0,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "items": 0,
+    "counts": {
+     "striking": 0,
+     "ctr": 0,
+     "gap": 0,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "items": 0,
+    "counts": {
+     "striking": 0,
+     "ctr": 0,
+     "gap": 0,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "items": 0,
+    "counts": {
+     "striking": 0,
+     "ctr": 0,
+     "gap": 0,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.1
+   },
+   "outdoormisting.com": {
+    "items": 3,
+    "counts": {
+     "striking": 2,
+     "ctr": 0,
+     "gap": 0,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "items": 1,
+    "counts": {
+     "striking": 0,
+     "ctr": 0,
+     "gap": 0,
+     "decay": 0
+    },
+    "drafted": 0,
+    "seconds": 0.0
+   }
+  }
+ }
+}

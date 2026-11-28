@@ -42,15 +42,24 @@ def surface_facts(url: str, label: str) -> dict:
     if f.status != 200 or not f.is_html:
         return {"surface": label, "url": url, "checked": False, "status": f.status or f.error, "final": f.final_url}
     p = parse(url, f.text, f.status, f.headers)
-    org = (p.schema_of("Organization", "Corporation", "Person", "LocalBusiness") or [{}])[0]
+    # The publisher entity: an Organization when there is one (an author's Person block is not the site's name)
+    def types(b):
+        t = b.get("@type", [])
+        return t if isinstance(t, list) else [t]
+    orgs = p.schema_of("Organization", "Corporation", "LocalBusiness", "NewsMediaOrganization")
+    pure = [b for b in orgs if "Person" not in types(b)]
+    person_publisher = next((b.get("name", "") for b in orgs if "Person" in types(b)), "")
+    org = pure[0] if pure else {}
     web = (p.schema_of("WebSite") or [{}])[0]
+    names = sorted({str(b["name"]) for b in pure + p.schema_of("WebSite") if b.get("name")})
     logo = org.get("logo")
     logo = logo.get("url", "") if isinstance(logo, dict) else (logo or "")
     founder = org.get("founder")
     founder = founder.get("name", "") if isinstance(founder, dict) else (founder[0].get("name", "") if isinstance(founder, list) and founder and isinstance(founder[0], dict) else str(founder or ""))
     return {"surface": label, "url": url, "checked": True, "final": f.final_url, "title": p.title, "h1": p.h1,
             "description": org.get("description") or p.meta_description or p.og_description, "og_title": p.og_title,
-            "name": org.get("name") or web.get("name") or "", "logo": logo, "founder": founder,
+            "name": org.get("name") or web.get("name") or "", "names": names, "person_publisher": person_publisher,
+            "logo": logo, "founder": founder,
             "founding_year": str(org.get("foundingDate", ""))[:4], "same_as": org.get("sameAs", []), "links": p.external_links}
 
 
@@ -86,8 +95,14 @@ def run(ctx: Ctx, site: Site) -> dict:
 
     # homepage hero vs Organization schema vs canonical: disagreement is finding #1
     home_f = facts[0] if facts and facts[0].get("checked") else None
-    if home_f and home_f.get("name") and home_f["name"] != canon["name"]:
-        conflict("homepage schema", "name", home_f["name"], "Eng", site.home)
+    if home_f:
+        for n in home_f.get("names", []):
+            if n != canon["name"]:
+                conflict("homepage schema", "name", n, "Eng", site.home)
+        if home_f.get("person_publisher") and home_f["person_publisher"] != canon["name"]:
+            conflicts.append({"surface": "homepage schema", "field": "publisher", "theirs": f"Person+Organization \"{home_f['person_publisher']}\"",
+                              "canonical": f"Organization \"{canon['name']}\" (decide which entity publishes the site)", "owner": "owner",
+                              "url": site.home, "status": "open"})
     for f in facts + profiles:
         if not f.get("checked"):
             continue

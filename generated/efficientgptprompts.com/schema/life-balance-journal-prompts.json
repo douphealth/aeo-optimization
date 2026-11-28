@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/life-balance-journal-prompts/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is life balance journaling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is reflection on priorities, energy, roles, boundaries, and time so you can choose practical adjustments."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is perfect balance realistic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually no. Aim for better alignment and recovery, not a flawless schedule."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I choose a first step?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick one boundary, one task to simplify, or one source of energy to protect this week. Daily Success Journal Prompts Career Journal Prompts Personal Values Journal Prompts Last reviewed: 2026-04-26."
+   }
+  }
+ ]
+}

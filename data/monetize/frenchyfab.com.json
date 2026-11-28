@@ -1,0 +1,30 @@
+{
+ "updated": "2026-11-28",
+ "summary": {
+  "pages": 161,
+  "monetized": 161,
+  "affiliate_pages": 92,
+  "ad_pages": 3,
+  "no_disclosure": 0
+ },
+ "items": [
+  {
+   "url": "https://frenchyfab.com/review-methodology/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.8
+  },
+  {
+   "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.5
+  },
+  {
+   "url": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  }
+ ]
+}

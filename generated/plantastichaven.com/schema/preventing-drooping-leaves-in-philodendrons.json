@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Should I water my philodendron when it droops?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if the soil is actually dry. If soil is wet and the plant droops, check drainage and roots instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does a philodendron take to perk up?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A dry but healthy plant may perk up within a day. A plant with damaged roots may take weeks to stabilize."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can low light cause drooping?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Low light weakens growth and keeps soil wet longer, which can lead to droop and root stress."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I mist drooping philodendron leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Misting is not a reliable fix. Check watering, roots, light, temperature, and humidity instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are philodendrons pet safe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Many philodendrons are irritating or toxic if chewed because of calcium oxalate crystals."
+   }
+  }
+ ]
+}

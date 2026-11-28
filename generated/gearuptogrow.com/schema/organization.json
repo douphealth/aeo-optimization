@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://gearuptogrow.com/#organization",
+  "name": "Gear Up to Grow",
+  "url": "https://gearuptogrow.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://gearuptogrow.com/#website",
+  "name": "Gear Up to Grow",
+  "url": "https://gearuptogrow.com/",
+  "publisher": {
+   "@id": "https://gearuptogrow.com/#organization"
+  }
+ }
+]

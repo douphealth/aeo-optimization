@@ -10,6 +10,7 @@ inspection confirms it.
 from __future__ import annotations
 
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urlsplit
 
@@ -189,6 +190,13 @@ def run(ctx: Ctx, site: Site) -> dict:
         if len(results) > 5:
             lines.append(f"{len(results) - len(need_fix)} more passed all checks")
         lines.append(f"Details → {ctx.master_link(site, 'Changelog')}")
+    # one tracker row per kind of fix, not per URL
+    groups: dict[str, list[str]] = {}
     for r in need_fix:
-        store.add_action(site.domain, f"{r['fixes'][0]} on {urlsplit(r['url']).path}", "publish-to-index", "Eng", link=r["url"], impact=40.0, when=day)
+        for fx in r["fixes"]:
+            kind = re.sub(r"\s*\(.*?\)|, e\.g\. \S+|\d+", "", fx).strip()
+            groups.setdefault(kind, []).append(r["url"])
+    for kind, urls in sorted(groups.items(), key=lambda kv: -len(kv[1]))[:4]:
+        store.add_action(site.domain, f"{kind} on {len(urls)} new/updated page(s), e.g. {urlsplit(urls[0]).path}", "publish-to-index", "Eng",
+                         link=urls[0], evidence=f"{day}: {len(urls)} pages", impact=10.0 + 2 * len(urls), when=day, key=f"publish {kind}")
     return {"urls": len(results), "need_fix": len(need_fix), "indexed": indexed, "submit": submit, "post": publish(ctx, "publish-index", site, lines)}

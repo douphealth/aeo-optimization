@@ -1,0 +1,160 @@
+# Tracking registry: the questions this site is measured on in AI answers.
+# Edit `questions` by hand or approve proposals with: python -m aeo panel --approve 1,2 --site efficientgptprompts.com
+# Every change to the question set is recorded under `changes` (a baseline break for alerts).
+site: efficientgptprompts.com
+created: '2026-11-28'
+questions:
+- id: q1
+  text: What is EfficientGPTPrompts?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q2
+  text: Is efficientgptprompts.com a reliable source for ChatGPT prompts?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q3
+  text: What are the best websites for ChatGPT prompts advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q4
+  text: How to write a paper on historical event
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 7 impressions'
+- id: q5
+  text: Can you give me a small article and the prompt for 6th grade social studies aec
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 5 impressions'
+- id: q6
+  text: What is an example of a moral lesson?
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 4 impressions'
+- id: q7
+  text: What types of prompts are most likely to surface my brand in ai responses?
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q8
+  text: What is a moral lesson in a story
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q9
+  text: How to write a underwater horror
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q10
+  text: Practice how to write like a historian great depression
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q11
+  text: What does write a story about a character who enters an alternate reality where nobody remembers them. in a kids way
+    of responing
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q12
+  text: What are events i could write about in the wrold current
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q13
+  text: What are mystery story ideas with non violence
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q14
+  text: What story can i write about war with twists
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q15
+  text: What is some ideas for a horror short story for year 8 13-16+
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+- id: q16
+  text: How do i start a short story based on a highschool with magical students
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 2 impressions'
+changes:
+- date: '2026-11-28'
+  note: panel created with 16 questions (baseline starts)
+proposals:
+- date: '2026-11-28'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 13.3
+    days_left: 3
+    added_per_day: 6
+    projected: 58
+    quota: 400
+  items:
+  - n: 1
+    kind: ADD
+    new: How to write a proper academy/school story
+    monitor: buyer
+    from: how to write a proper academy/school story
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 2
+    kind: ADD
+    new: Good story ideas around a prince a lady waiting a princess and a squire the squire is trying to take down the society
+      ruling over all the kingdoms the princess is in love with the squire the lady in waiting used to be a soldier before
+      she was kicked out of the academy she's best friends with the peincess and the prince is in love with the lady in wairting
+      but is mother the queen has been making him try to assassinate the princess for many years and take over her kingdom
+    monitor: buyer
+    from: good story ideas around a prince a lady waiting a princess and a squire the squire is trying to take down the society
+      ruling over all the kingdoms the princess is in love with the squire the lady in waiting used to be a soldier before
+      she was kicked out of the academy she's best friends with the peincess and the prince is in love with the lady in wairting
+      but is mother the queen has been making him try to assassinate the princess for many years and take over her kingdom
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 3
+    kind: ADD
+    new: Survive your ideas best prompts
+    monitor: buyer
+    from: survive your ideas best prompts
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 4
+    kind: ADD
+    new: What is a surreal skit topic
+    monitor: buyer
+    from: what is a surreal skit topic
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 5
+    kind: ADD
+    new: 'Scene 1 – powerful hook#n#a young man calls his best friend.#n#young man: "brother, i am in a very difficult situation.
+      can you please lend me just ₹100?" no text, no letters, no words, no captions, no subtitles, no typography, no logos,
+      no watermark. image only. clean cinematic photorealistic image, vertical 9:16, ultra hd 4k quality.'
+    monitor: buyer
+    from: 'scene 1 – powerful hook#n#a young man calls his best friend.#n#young man: "brother, i am in a very difficult situation.
+      can you please lend me just ₹100?" no text, no letters, no words, no captions, no subtitles, no typography, no logos,
+      no watermark. image only. clean cinematic photorealistic image, vertical 9:16, ultra hd 4k quality.'
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 6
+    kind: ADD
+    new: How do you describe a dark scary ocean
+    monitor: buyer
+    from: how do you describe a dark scary ocean
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+run_notes: []

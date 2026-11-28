@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-tantrum-management/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why do French Bulldogs scream?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually from excitement, frustration, demand for attention or protest at handling. Sudden screaming, or screaming when touched, can mean pain and needs a vet check."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the French Bulldog “death scream”?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a nickname owners use for the breed’s dramatic protest scream, often during nail trims or baths. It is usually protest rather than injury, but if you are unsure whether your dog is hurt, check with your vet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will my Frenchie grow out of tantrums?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Puppy tantrums often ease with training, routine and maturity, but only if the screaming stops being rewarded."
+   }
+  }
+ ]
+}

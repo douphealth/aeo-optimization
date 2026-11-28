@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://efficientgptprompts.com/#organization",
+  "name": "EfficientGPTPrompts",
+  "url": "https://efficientgptprompts.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://efficientgptprompts.com/#website",
+  "name": "EfficientGPTPrompts",
+  "url": "https://efficientgptprompts.com/",
+  "publisher": {
+   "@id": "https://efficientgptprompts.com/#organization"
+  }
+ }
+]

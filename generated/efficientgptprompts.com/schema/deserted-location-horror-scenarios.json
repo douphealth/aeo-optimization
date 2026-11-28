@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/deserted-location-horror-scenarios/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What makes a good horror prompt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A strong horror prompt establishes atmosphere quickly, introduces an unsettling situation, and gives the writer a clear starting point for building dread."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make horror prompts effective?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Focus on sensory details, isolate your characters, and hint at the worst. Horror prompts work best when they create a feeling rather than describe a monster."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can horror prompts be age-appropriate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Focus on suspense and mystery rather than graphic content. Many effective horror prompts rely on psychological tension instead of explicit violence."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should horror prompts include monsters?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not necessarily. Often the most effective horror prompts focus on atmosphere, isolation, or moral dilemmas. Monsters can be metaphorical rather than physical."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many horror prompts do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For regular practice, having 20–40 prompts across different horror subgenres (psychological, cosmic, folk, creature) gives you enough variety to explore your range."
+   }
+  }
+ ]
+}

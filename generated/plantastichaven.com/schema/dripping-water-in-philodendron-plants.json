@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/dripping-water-in-philodendron-plants/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does my philodendron have water droplets on leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Water droplets on philodendron leaves are usually guttation: root pressure pushes excess moisture out through pores at the leaf edges, mostly overnight or early morning. Clear droplets that appear after watering and dry by midday are normal. Act only if droplets are sticky (possible pest honeydew), the soil stays soggy for days, or leaves yellow — those point to overwatering or pests, not guttation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is philodendron guttation bad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Occasional guttation is normal and not bad by itself. It becomes a warning sign when it happens constantly with wet soil, yellowing, or root stress."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my philodendron crying?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "People often call guttation crying. The plant is releasing water droplets through leaf edges because root pressure is high."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are clear droplets on philodendron leaves poisonous?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Treat all houseplant droplets as something to wipe away, especially around children and pets. Philodendrons contain calcium oxalate and should not be chewed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I tell guttation from pest honeydew?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Guttation is usually watery and appears at leaf tips or edges. Honeydew is sticky, often shiny, and may come with pests, ants, or black sooty mold."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I water less if my philodendron drips water?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If dripping is frequent or soil stays wet, yes, water less often and improve light, airflow, drainage, or soil structure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do philodendron leaves drip water?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Philodendron leaves drip water because of guttation: root pressure pushes excess moisture out through tiny pores at the leaf edges and tips, usually overnight or in the early morning after watering or in humid, low-airflow conditions. It is a normal process, not a disease. Occasional clear droplets need no action; frequent dripping alongside wet soil or yellowing leaves points to overwatering or a dense potting mix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does it mean when a philodendron has water droplets on the leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Clear, water-like droplets on philodendron leaves are almost always guttation — the plant releasing excess water through leaf-edge pores when roots absorb more than the leaves transpire. Wipe a drop and check the timing: clear morning droplets after watering are harmless. Sticky residue instead of watery drops is different — that is pest honeydew, and it calls for an inspection for scale, aphids, or mealybugs."
+   }
+  }
+ ]
+}

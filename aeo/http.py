@@ -27,6 +27,10 @@ ROBOTS_TOKENS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude
                  "PerplexityBot", "Google-Extended", "CCBot", "Bingbot", "Googlebot", "Applebot-Extended")
 AI_TOKENS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "anthropic-ai",
              "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended")
+# Crawlers that fetch pages to answer a user's question right now (blocking them removes citations).
+# The other AI tokens (GPTBot, ClaudeBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended) govern
+# training and are a policy choice, reported but not scored.
+RETRIEVAL_TOKENS = ("OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot", "Googlebot", "Bingbot")
 BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 _local = threading.local()

@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-weight-guide/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should an adult French Bulldog weigh?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is a range, but the better question is whether the dog has a healthy body condition and good function at that weight."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know if my Frenchie is overweight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Look for ribs that are hard to feel, a disappearing waist, heavier panting, and reduced comfort or stamina."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a French Bulldog be too thin even if active?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. If body coverage is poor or weight is dropping unexpectedly, investigate rather than assuming it is normal."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I weigh my dog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Monthly works well for stable adults, and weekly or biweekly can help during weight-change efforts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What matters more, food amount or exercise?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both matter, but calorie control usually drives weight change faster than exercise alone—especially in compact companion breeds."
+   }
+  }
+ ]
+}

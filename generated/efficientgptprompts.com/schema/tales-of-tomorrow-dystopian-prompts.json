@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/tales-of-tomorrow-dystopian-prompts/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do sci-fi prompts need scientific accuracy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always. Good sci-fi balances imagination with plausibility — one well-researched concept is often enough."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between hard and soft science fiction?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hard sci-fi focuses on accurate science. Soft sci-fi emphasizes character, society, and emotion over technical accuracy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can sci-fi prompts include fantasy elements?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sci-fi and fantasy frequently overlap. Science fantasy is an increasingly popular subgenre."
+   }
+  }
+ ]
+}

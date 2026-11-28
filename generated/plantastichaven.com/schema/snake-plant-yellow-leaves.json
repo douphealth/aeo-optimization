@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/snake-plant-yellow-leaves/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Should I cut yellow leaves off my snake plant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cut fully yellow, mushy, or collapsing leaves. If only a small area is yellow and the rest is firm, you can wait while fixing the cause."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can yellow snake plant leaves turn green again?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually no. Once a snake plant leaf is fully yellow, focus on stopping the cause and protecting new growth."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does yellow mean overwatering?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Often, but not always. Check soil moisture, drainage, leaf softness, cold exposure, and dryness before deciding."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can too much sun turn snake plant leaves yellow?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Harsh direct sun can bleach, yellow, or burn exposed leaves, especially after sudden movement from shade."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is one yellow leaf normal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One older outer leaf can yellow naturally if the rest of the plant is firm and healthy."
+   }
+  }
+ ]
+}

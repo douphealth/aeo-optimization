@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why is my French bulldog so hyper at night?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "French bulldogs often get a “zoomies” burst when they’ve spent the day dozing and haven’t burned off their energy. Give your dog two brisk 15-minute walks or play sessions before dinner, then a calm chew or sniff game an hour before bed; keep the lights low and ignore frantic bids for attention so he learns nights are for sleeping."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can French bulldogs have ADHD?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "French bulldogs don’t get human ADHD, but they can act hyper, impulsive, or spacey if they are bored, under-exercised, or anxious. A good walk, play session, and steady routine usually settle the zoomies."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much exercise does a hyper Frenchie need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two brisk 20-minute walks a day, plus a short play session inside or in a cool yard, is usually enough to burn off their zoomies without risking overheating. Keep them on grass or shade, stop at the first heavy pant, and save longer outings for early morning or late evening."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do calming treats really work for French bulldogs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Calming treats with L-theanine, melatonin, or hemp oil can take the edge off a nervous Frenchie, but they rarely fix deep-rooted anxiety on their own. For best results, pair the treat with daily exercise, a predictable routine, and, if the jitters persist, a vet-recommended behavior plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is crate training good for hyper puppies?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Crate training is great for hyper puppies because it gives them a safe place to calm down and teaches them to relax. A crate stops them from running wild, chewing everything, and hurting themselves when you can’t watch them. Just keep the trips short at first and give them toys so they learn it’s a comfy spot, not a punishment."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What foods make French bulldogs hyper?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "French bulldogs often bounce off the walls after eating anything rich in sugar, cheap corn-based kibble, or table scraps like bacon and sausage. Swap those out for plain, protein-focused meals and the zoomies usually calm right down."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will neutering calm my French bulldog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Neutering can slightly reduce roaming, urine-marking, and frustration-driven barking, but it is not a quick fix for general hyperactivity or poor manners. True calm comes from daily exercise, consistent training, and mental games, so plan on putting in that work whether or not your Frenchie is fixed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which toys drain the most energy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Battery-powered ride-on cars drain the most energy, followed by talking dolls, interactive robots, and high-speed remote-control vehicles that need frequent recharges or fresh batteries. You now own the playbook. Short obedience games beat marathon walks. Puzzle bowls beat extra treats. Use the plan tonight. Watch your Frenchie flop into a calm, happy heap. Peace returns. You both win. Helpful References Use these authoritative resources for deeper research and practical next steps. AVSAB: Separation anxiety and behavior resources ASPCA: Separation anxiety in dogs VCA: Separation anxiety in do"
+   }
+  }
+ ]
+}

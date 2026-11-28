@@ -1,0 +1,23 @@
+{
+ "gsc": {
+  "source": "github:douphealth/amazon-optimization",
+  "property": "sc-domain:efficientgptprompts.com",
+  "start": "2026-10-28",
+  "end": "2026-11-24",
+  "pulled": "2026-11-27"
+ },
+ "ga4": {
+  "source": "github:douphealth/amazon-optimization",
+  "property": "546666742",
+  "start": "2026-10-29",
+  "end": "2026-11-25",
+  "pulled": "2026-11-27"
+ },
+ "bing": {
+  "source": "github:douphealth/amazon-optimization",
+  "site_url": "https://efficientgptprompts.com/",
+  "pulled": "2026-11-27",
+  "start": "2026-10-23",
+  "end": "2026-11-19"
+ }
+}

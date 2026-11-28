@@ -1,0 +1,63 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://mysticaldigits.com/what-zodiac-sign-was-jesus/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What zodiac sign was Jesus born under?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Based on biblical timelines, Jesus was likely born in late December or early January, placing his birth date around December 25 or January 6. This would make him a Capricorn (Dec 22-Jan 19). However, no biblical or historical records confirm his exact birth date or zodiac sign."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was Jesus Capricorn or Aries?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scholars debate Jesus’s birth date, but most place it between 4-6 BCE in winter. If born in late December, he’d be Capricorn; if in late March, Aries. The “Lamb of God” symbolism connects to Aries, but the December 25 tradition aligns with Capricorn. No definitive evidence exists."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the astrology of Jesus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jesus’s astrological analysis is speculative since his exact birth time, date, and location are unknown. Biblical references like the Star of Bethlehem are debated—some link it to planetary alignments in 4-6 BCE. Modern astrology creates hypothetical charts, but these lack historical basis and rely on symbolic interpretation rather than factual data."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the zodiac sign of Jesus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The zodiac sign of Jesus is unknown due to lack of historical records. If he was born on December 25, he’d be Capricorn; if on January 6, he’d be Capricorn or Aquarius. Some traditions associate him with Pisces or Aries based on symbolism, but these are interpretations, not confirmed facts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the biblical astrology of Jesus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Biblical astrology refers to interpretations of celestial events in scripture, like the Star of Bethlehem in Matthew 2:2. Modern astrologers sometimes link this to planetary conjunctions in 4-6 BCE, such as Jupiter and Saturn aligning in Pisces. However, the Bible doesn’t assign Jesus a zodiac sign, and these connections are speculative."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is Jesus’s horoscope?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jesus’s horoscope cannot be accurately calculated without his birth date, time, and location—information absent from historical records. Some astrologers create hypothetical charts using December 25, 4-6 BCE, and Bethlehem, but these are symbolic, not factual. The Bible focuses on spiritual teachings, not astrological predictions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the star sign of Jesus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The star sign of Jesus is not documented in any historical or biblical text. Based on the December 25 birth tradition, he would be a Capricorn. Some alternative theories suggest Aries due to the “Lamb of God” symbolism, but this is interpretive, not based on recorded birth data. No official star sign exists."
+   }
+  }
+ ]
+}

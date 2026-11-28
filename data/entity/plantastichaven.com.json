@@ -1,0 +1,24 @@
+{
+ "updated": "2026-11-28",
+ "surfaces": 4,
+ "conflicts": [
+  {
+   "surface": "homepage schema",
+   "field": "name",
+   "theirs": "Plantastic Haven",
+   "canonical": "PlantasticHaven",
+   "owner": "Eng",
+   "url": "https://plantastichaven.com/",
+   "status": "open"
+  }
+ ],
+ "variants": {
+  "Plantastic Haven": 3
+ },
+ "unchecked": [],
+ "canonical": {
+  "name": "PlantasticHaven",
+  "url": "https://plantastichaven.com/"
+ },
+ "note": "no canonical description in sites.yaml; homepage says \"PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and qual\""
+}

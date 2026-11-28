@@ -1,0 +1,23 @@
+{
+ "day": "2026-11-28",
+ "slot": "crawl",
+ "steps": {
+  "crawl": {
+   "frenchyfab.com": {
+    "checked": 161,
+    "fetches": 326,
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 161,
+    "llms_share": 99,
+    "blocked_ai": [
+     "Google-Extended",
+     "Applebot-Extended"
+    ],
+    "sitemap_urls": 161,
+    "seconds": 27.2
+   }
+  }
+ }
+}

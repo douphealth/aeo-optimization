@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/promptgrade/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is PromptGrade?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PromptGrade is a free prompt analyzer and optimizer utility that scores AI instructions on a 0–100 scale across 8 evaluation dimensions and rewrites them for business use cases. It works with prompts from our AI Prompt Library or any custom instructions you create."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is PromptGrade free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The live app currently presents a daily scan allowance and a $7.99 premium option. Confirm current limits and pricing in the app before relying on commercial copy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is the tool hosted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The web app runs on promptgrade.efficientgptprompts.com . It is accessible from any browser with no installation required."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which AI models does PromptGrade support?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The scoring rubric can be applied to prompts intended for ChatGPT, Claude, Gemini, and other large language models. Review the output in the target model and treat the testing methodology as an explanation of the approach, not a guarantee of accuracy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use PromptGrade for team standardization?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Absolutely. PromptGrade is designed for team-wide deployment. Run every internal SOP prompt through the analyzer before sharing it across your organization to ensure consistent quality — especially useful for agency teams and consulting practices ."
+   }
+  }
+ ]
+}

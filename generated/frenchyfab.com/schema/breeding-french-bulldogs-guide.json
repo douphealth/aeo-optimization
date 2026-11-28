@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/breeding-french-bulldogs-guide/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can French Bulldogs give birth naturally?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some can, but most cannot do so safely. More than 80% of French Bulldog litters in a large UK survey were delivered by caesarean section, so plan for surgery."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What health tests should French Bulldogs have before breeding?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At minimum, an airway (BOAS) assessment and a DNA panel for conditions known in the breed, plus the orthopaedic, spinal and eye checks your vet recommends."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "At what age can a French Bulldog be bred?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Discuss timing with your vet. The UK BOAS grading scheme assesses dogs from 12 months of age, and many health checks cannot be completed on younger dogs, so breeding very young dogs means breeding without key information."
+   }
+  }
+ ]
+}

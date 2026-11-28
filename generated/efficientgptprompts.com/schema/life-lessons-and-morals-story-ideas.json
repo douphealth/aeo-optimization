@@ -1,0 +1,63 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is an example of a moral lesson in a story?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Honesty builds trust: a character admits a mistake, accepts the consequences and takes action to make things right."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I teach a moral without sounding preachy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give the protagonist a real choice between what is easy and what is right. Show the consequences and let the reader infer the lesson."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are these writing prompts for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Think of each one as a compressed brief — it names the life lessons and morals story ideas setup, the conflict , and the unresolved question your draft has to answer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How should I use these prompts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Skim until one prompt sticks, then commit a single session to it. Most writers get further in one focused sitting than in three half-distracted ones."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I modify or combine prompts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are starting points, not assignments. Change the point of view, swap the ending, merge two ideas — the only rule is that the final draft is yours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are these suitable for beginning writers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Beginners can start with any prompt and write badly on purpose — drafts are supposed to be rough. Experienced writers use the same prompts as deliberate drills for weak spots."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I practice with prompts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Consistent practice matters more than volume. Choose a frequency you will actually keep, then hold it; skill compounds on schedule, not on motivation."
+   }
+  }
+ ]
+}

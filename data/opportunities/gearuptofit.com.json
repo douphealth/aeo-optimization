@@ -1,0 +1,15 @@
+{
+ "updated": "2026-11-28",
+ "items": [
+  {
+   "type": "template",
+   "page": "",
+   "query": "",
+   "clicks": 0,
+   "impressions": 0,
+   "position": 0,
+   "action": "drop \"| GearUpToFit\" from the SEO title template (fixes 435 titles over 65 characters at once)",
+   "impact": 60.0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://micegoneguide.com/#organization",
+  "name": "Mice Gone Guide",
+  "url": "https://micegoneguide.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://micegoneguide.com/#website",
+  "name": "Mice Gone Guide",
+  "url": "https://micegoneguide.com/",
+  "publisher": {
+   "@id": "https://micegoneguide.com/#organization"
+  }
+ }
+]

@@ -1,0 +1,63 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-vaccination-guide/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What happens if I miss a vaccination deadline for my Frenchie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Contact your veterinarian immediately. For most vaccines, you can restart the series without starting over completely. However, if more than 3 years have passed since the last DHPP or rabies vaccine, your vet may recommend restarting the puppy series to ensure adequate immunity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are French Bulldogs more prone to vaccine reactions than other breeds?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "French Bulldogs do not have a significantly higher reaction rate than other breeds overall. However, their brachycephalic anatomy means that any respiratory distress from a reaction can be more serious. This is why pre-vaccination health screening and post-vaccination monitoring are particularly important for Frenchies."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I delay vaccines if my Frenchie has a current illness?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, absolutely. Any fever, respiratory infection, gastrointestinal upset, or other illness is a valid reason to postpone vaccination. A healthy immune system responds better to vaccines. Reschedule once your Frenchie has been symptom-free for at least 3-5 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What’s the difference between 1-year and 3-year rabies vaccines?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both are equally effective. The difference is legal recognition—many jurisdictions only accept the 3-year vaccine for multi-year certification. The 1-year vaccine is typically used for the initial vaccination in puppies, then the 3-year version is given at the first booster. Check your local laws."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I expect to spend on French Bulldog vaccinations?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Puppy series (16-20 weeks): $300-$500 total. Adult annual vaccines: $80-$150 per visit. 3-year DHPP/Rabies cycle: $150-$250. Non-core vaccines add $20-$40 each. Titer testing: $150-$250 per panel. Prices vary by region and clinic type (low-cost clinics vs. full-service hospitals)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can vaccines cause long-term health problems in French Bulldogs ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Extensive research shows no evidence of vaccines causing chronic diseases. The concern about “over-vaccination” primarily applies to unnecessary repeat vaccinations, not the initial puppy series. Modern vaccine protocols emphasize appropriate timing and avoiding unnecessary boosters."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to quarantine my puppy after first vaccines?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You don’t need full quarantine, but avoid high-risk areas (dog parks, pet stores, public sidewalks) until 1 week after the final 16-week vaccine. Safe socialization includes: meeting healthy, fully vaccinated adult dogs at home, carrying through pet-friendly stores, and puppy classes requiring proof of vaccination."
+   }
+  }
+ ]
+}

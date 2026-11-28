@@ -1,0 +1,24 @@
+{
+ "updated": "2026-11-28",
+ "surfaces": 4,
+ "conflicts": [
+  {
+   "surface": "homepage schema",
+   "field": "name",
+   "theirs": "Gear Up to Fit",
+   "canonical": "GearUpToFit",
+   "owner": "Eng",
+   "url": "https://gearuptofit.com/",
+   "status": "open"
+  }
+ ],
+ "variants": {
+  "Gear Up to Fit": 8
+ },
+ "unchecked": [],
+ "canonical": {
+  "name": "GearUpToFit",
+  "url": "https://gearuptofit.com/"
+ },
+ "note": "no canonical description in sites.yaml; homepage says \"Independent running shoe reviews, GPS watch guides and 16+ free fitness calculators. Find the right shoe for your foot, surface and mileage in two min\""
+}

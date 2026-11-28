@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptofit.com/review/garmin-forerunner-45-review/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is the Garmin Forerunner 45 good for beginners?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Its simple interface, Garmin Coach training plans, and essential metrics like heart rate and GPS make it an excellent first running watch. It provides guidance without overwhelming complexity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What’s the difference between the Forerunner 45 and 45S?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Forerunner 45 has a 42mm case diameter and a 1.2″ strap. The 45S has a 39mm case and a 1.1″ strap, designed for smaller wrists. All features and battery life are identical."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I track swimming with the Forerunner 45?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is water-resistant to 50 meters, so you can wear it for pool swimming. However, it lacks a dedicated swim-tracking mode, so it won’t record laps or stroke type like a dedicated multisport watch."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it have built-in music storage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The Forerunner 45 does not store music. It can only control playback on your connected smartphone. For onboard music, consider the Garmin Forerunner 245 Music or 645 Music."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How accurate is the wrist heart rate monitor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The optical heart rate sensor is accurate for steady-state runs and daily metrics. For high-intensity interval training (HIIT) or maximum precision, pairing a Garmin HRM-Dual chest strap is recommended."
+   }
+  }
+ ]
+}

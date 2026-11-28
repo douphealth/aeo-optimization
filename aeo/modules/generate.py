@@ -83,11 +83,16 @@ def run(ctx: Ctx, site: Site) -> dict:
         return {"pages": 0}
     out = store.path("generated", site.domain)
     store.write_text(out / "llms.txt", llms_txt(site, rows))
-    store.write_text(out / "llms-full.txt", llms_txt(site, rows, full=True))
+    store.write_text(out / "llms-full.txt", llms_txt(site, rows, full=True, limit=150))
+    # paste-ready FAQPage drafts for the pages with the most demand (the fixer builds the rest itself)
+    schema_dir = out / "schema"
+    if schema_dir.exists():
+        for old in schema_dir.glob("*.json"):
+            old.unlink()
     n_schema = 0
-    for r in rows:
+    for r in sorted(rows, key=lambda r: -(r.get("demand") or 0)):
         pairs = r.get("faq_pairs") or []
-        if len(pairs) >= 2 and "FAQPage" not in (r.get("types") or []):
+        if n_schema < 40 and len(pairs) >= 2 and "FAQPage" not in (r.get("types") or []):
             slug = re.sub(r"[^a-z0-9]+", "-", urlsplit(r["url"]).path.lower()).strip("-") or "home"
             store.write_text(out / "schema" / f"{slug}.json", json.dumps(faq_jsonld(r["url"], pairs), indent=1, ensure_ascii=False) + "\n")
             n_schema += 1

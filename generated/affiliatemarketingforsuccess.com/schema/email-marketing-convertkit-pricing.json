@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What’s the difference between Creator and Creator Pro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Creator Pro adds advanced analytics, Facebook custom audiences, newsletter referral program, team member access (3 seats), and priority support. For 90% of creators, Creator has everything you need."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I switch between plans?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, you can upgrade or downgrade at any time. When downgrading from Pro to Creator, you’ll lose Pro features immediately but keep your subscriber count and data. When upgrading, you’ll gain access to new features instantly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if I exceed my subscriber limit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ConvertKit will notify you and automatically upgrade you to the next pricing tier. You won’t lose access to your account, but your billing will increase. Clean your list proactively to avoid this."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are there any setup fees?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, there are zero setup fees for any ConvertKit plan. What you see on the pricing page is what you pay, plus any applicable taxes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I get a refund?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ConvertKit offers a 30-day money-back guarantee on annual plans only. Monthly plans are not refundable. If you’re unsure, start monthly, test it, then switch to annual once you’re committed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do they charge transaction fees?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "0% on digital products sold through ConvertKit Commerce. If you integrate with external tools like Gumroad, Shopify, or ThriveCart, you’ll pay those platforms’ transaction fees."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if I have multiple brands or newsletters?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ConvertKit allows multiple “forms” and “sequences” under one account, but all subscribers count toward your total. For truly separate brands, you need separate accounts, which means paying for multiple plans."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the free plan handle deliverability?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Free and Creator plans use the same sending infrastructure. Deliverability is identical. Pro adds deliverability reporting, but not better sending reputation."
+   }
+  }
+ ]
+}

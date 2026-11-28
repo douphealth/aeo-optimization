@@ -1,0 +1,30 @@
+{"date": "2026-11-28", "module": "crawler", "site": "gearuptofit.com", "summary": "baseline created: 530 pages × crawlers"}
+{"date": "2026-11-28", "module": "crawler", "site": "plantastichaven.com", "summary": "baseline created: 161 pages × crawlers"}
+{"date": "2026-11-28", "module": "crawler", "site": "micegoneguide.com", "summary": "baseline created: 47 pages × crawlers"}
+{"date": "2026-11-28", "module": "crawler", "site": "gearuptogrow.com", "summary": "baseline created: 109 pages × crawlers"}
+{"date": "2026-11-28", "module": "crawler", "site": "affiliatemarketingforsuccess.com", "summary": "baseline created: 120 pages × crawlers"}
+{"date": "2026-11-28", "module": "crawler", "site": "frenchyfab.com", "summary": "baseline created: 161 pages × crawlers"}
+{"date": "2026-11-28", "module": "crawler", "site": "mysticaldigits.com", "summary": "baseline created: 474 pages × crawlers"}
+{"date": "2026-11-28", "module": "crawler", "site": "outdoormisting.com", "summary": "baseline created: 22 pages × crawlers"}
+{"date": "2026-11-28", "module": "crawler", "site": "efficientgptprompts.com", "summary": "baseline created: 492 pages × crawlers"}
+{"date": "2026-11-28", "module": "publish_index", "site": "outdoormisting.com", "summary": "no public URLs changed"}
+{"date": "2026-11-28", "module": "generate", "site": "gearuptofit.com", "summary": "llms.txt with 529 pages (520 missing from the live file); 146 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "plantastichaven.com", "summary": "llms.txt with 160 pages (16 missing from the live file); 88 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "micegoneguide.com", "summary": "llms.txt with 45 pages (32 missing from the live file); 10 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "gearuptogrow.com", "summary": "llms.txt with 108 pages (3 missing from the live file); 6 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "affiliatemarketingforsuccess.com", "summary": "llms.txt with 119 pages (0 missing from the live file); 42 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "frenchyfab.com", "summary": "llms.txt with 160 pages (2 missing from the live file); 79 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "mysticaldigits.com", "summary": "llms.txt with 473 pages (458 missing from the live file); 318 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "outdoormisting.com", "summary": "llms.txt with 20 pages (20 missing from the live file); 4 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "efficientgptprompts.com", "summary": "llms.txt with 491 pages (466 missing from the live file); 184 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "crawler", "site": "frenchyfab.com", "summary": "no regressions on 161 pages"}
+{"date": "2026-11-28", "module": "publish_index", "site": "outdoormisting.com", "summary": "no public URLs changed"}
+{"date": "2026-11-28", "module": "generate", "site": "gearuptofit.com", "summary": "llms.txt with 529 pages (520 missing from the live file); 40 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "plantastichaven.com", "summary": "llms.txt with 160 pages (16 missing from the live file); 40 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "micegoneguide.com", "summary": "llms.txt with 45 pages (32 missing from the live file); 10 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "gearuptogrow.com", "summary": "llms.txt with 108 pages (3 missing from the live file); 6 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "affiliatemarketingforsuccess.com", "summary": "llms.txt with 119 pages (0 missing from the live file); 40 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "frenchyfab.com", "summary": "llms.txt with 160 pages (2 missing from the live file); 40 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "mysticaldigits.com", "summary": "llms.txt with 473 pages (458 missing from the live file); 40 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "outdoormisting.com", "summary": "llms.txt with 20 pages (20 missing from the live file); 4 FAQ schema drafts"}
+{"date": "2026-11-28", "module": "generate", "site": "efficientgptprompts.com", "summary": "llms.txt with 491 pages (466 missing from the live file); 40 FAQ schema drafts"}

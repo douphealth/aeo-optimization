@@ -1,0 +1,149 @@
+# Tracking registry: the questions this site is measured on in AI answers.
+# Edit `questions` by hand or approve proposals with: python -m aeo panel --approve 1,2 --site gearuptogrow.com
+# Every change to the question set is recorded under `changes` (a baseline break for alerts).
+site: gearuptogrow.com
+created: '2026-11-28'
+questions:
+- id: q1
+  text: What is Gear Up to Grow?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q2
+  text: Is gearuptogrow.com a reliable source for productivity?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q3
+  text: What are the best websites for productivity advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q4
+  text: What are the best websites for habits advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q5
+  text: Best habit tracker app
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 42 impressions'
+- id: q6
+  text: Weekly review template
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 11 impressions'
+- id: q7
+  text: How to reduce context switching
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 9 impressions'
+- id: q8
+  text: What is active recall
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 7 impressions'
+- id: q9
+  text: Stress vs burnout
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 7 impressions'
+- id: q10
+  text: Best habit tracking app
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 7 impressions'
+- id: q11
+  text: Weekly review productivity
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 7 impressions'
+- id: q12
+  text: Where can i purchase a subscription for a phone-based reflection and habit tracker?
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 6 impressions'
+- id: q13
+  text: What adhd telehealth option fits my busy work schedule?
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 6 impressions'
+- id: q14
+  text: Weekly review document
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 6 impressions'
+- id: q15
+  text: Pomodoro vs deep work
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 5 impressions'
+- id: q16
+  text: Weekly review checklist
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 5 impressions'
+changes:
+- date: '2026-11-28'
+  note: panel created with 16 questions (baseline starts)
+proposals:
+- date: '2026-11-28'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 13.3
+    days_left: 3
+    added_per_day: 6
+    projected: 58
+    quota: 400
+  items:
+  - n: 1
+    kind: ADD
+    new: Are habit-building learning apps worth the subscription?
+    monitor: buyer
+    from: are habit-building learning apps worth the subscription?
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 2
+    kind: ADD
+    new: Weekly schedule review routine
+    monitor: buyer
+    from: weekly schedule review routine
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 3
+    kind: ADD
+    new: How many self developments pland should i focus on at a time
+    monitor: buyer
+    from: how many self developments pland should i focus on at a time
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 4
+    kind: ADD
+    new: Habbit tracker app price
+    monitor: buyer
+    from: habbit tracker app price
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 5
+    kind: ADD
+    new: What is active recalling
+    monitor: buyer
+    from: what is active recalling
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 6
+    kind: ADD
+    new: Which guided focus routines work best before long writing sessions? comparison
+    monitor: buyer
+    from: which guided focus routines work best before long writing sessions? comparison
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+run_notes: []

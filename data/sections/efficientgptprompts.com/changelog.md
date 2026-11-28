@@ -1,0 +1,20 @@
+- 2026-11-28 published https://efficientgptprompts.com/parody-prompts-based-on-popular-books-movies-or-tv-shows/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/overcoming-writers-block-techniques-to-get-your-creative-juices-flowing/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/designing-a-new-form-of-government-for-a-fictional-world/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/mythos-and-lore-creation-for-fantasy-worlds/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/creative-nonfiction-blending-fact-and-imagination/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (67 chars); fix og:image (404)
+- 2026-11-28 published https://efficientgptprompts.com/the-american-frontier-pioneers-and-natives/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (403)
+- 2026-11-28 published https://efficientgptprompts.com/undercover-in-a-criminal-syndicate/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/summer-romance-and-seasonal-love/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (403)
+- 2026-11-28 published https://efficientgptprompts.com/love-in-the-digital-age/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/inventor-and-innovation-story-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/detective-stories-for-children/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (403)
+- 2026-11-28 published https://efficientgptprompts.com/true-crime-inspired-horror-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/haunted-house-horror-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/the-tangle-of-technology/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (403)
+- 2026-11-28 published https://efficientgptprompts.com/the-assassins-last-target/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-28 published https://efficientgptprompts.com/the-missing-heiress-puzzle/; indexing: IndexNow report-only, GSC not inspected

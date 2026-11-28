@@ -1,0 +1,12 @@
+{
+ "updated": "2026-11-28",
+ "surfaces": 3,
+ "conflicts": [],
+ "variants": {},
+ "unchecked": [],
+ "canonical": {
+  "name": "Frenchy Fab",
+  "url": "https://frenchyfab.com/"
+ },
+ "note": "no canonical description in sites.yaml; homepage says \"Breed-specific French Bulldog care guides covering breathing and heat safety, feeding, training, puppy care and gear. Educational, not veterinary advi\""
+}

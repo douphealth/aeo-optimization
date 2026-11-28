@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/magical-realism-writing-prompts/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can magical realism work in any genre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. You can blend magical realism with literary fiction, mystery, romance, and thriller. The magical elements should enhance the main narrative, not replace it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is magical realism the same as urban fantasy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Urban fantasy typically features characters who are aware that magic is unusual and often supernatural beings exist in secret. In magical realism, no one questions the magical — it is simply part of everyday life, as normal as the weather."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are famous examples of magical realism?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Key works include Gabriel García Márquez’s One Hundred Years of Solitude , Isabel Allende’s The House of the Spirits , and Toni Morrison’s Beloved . These novels demonstrate how the magical can illuminate the deepest truths of human experience. For writers who enjoy bending reality, explore our fourth wall break storytelling prompts and dystopian world-building prompts for additional creative frameworks."
+   }
+  }
+ ]
+}

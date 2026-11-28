@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/monstera-yellow-leaves/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Should I cut yellow Monstera leaves off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cut fully yellow, dying, or damaged leaves. If the leaf is partly green and firm, you can wait while fixing the cause."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can yellow Monstera leaves turn green again?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually no. Focus on correcting the cause so future growth is healthy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does yellow mean overwatering?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Often, but not always. Check soil moisture, drainage, light, pests, and recent changes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are lower Monstera leaves yellowing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One old lower leaf may be normal aging. Multiple lower leaves yellowing together often suggests root or light stress."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can pests cause yellow Monstera leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Spider mites, scale, mealybugs, and thrips can cause yellowing, speckling, or general decline."
+   }
+  }
+ ]
+}

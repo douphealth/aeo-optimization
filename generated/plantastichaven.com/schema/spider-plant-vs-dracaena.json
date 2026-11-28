@@ -1,0 +1,63 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/spider-plant-vs-dracaena/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is dracaena a spider plant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No — dracaena is not a spider plant. They are different plant genera: spider plants are Chlorophytum comosum , while dracaenas belong to the genus Dracaena (and modern classification has moved the snake plants, formerly Sansevieria , into Dracaena ). They look similar because both have long, arching, strappy leaves, but dracaenas grow on thicker woody canes, never produce baby plantlets on runners, and are mildly toxic to pets — unlike non-toxic spider plants."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between a dracaena and a spider plant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dracaena vs spider plant comes down to three visible traits: stems, plantlets, and pet safety. Spider plants grow in a stemless rosette of arching striped leaves and produce baby plantlets on long runners; dracaenas grow on thicker, often woody canes with solid or red-edged leaves and never make plantlets. Spider plants are non-toxic to cats and dogs, while dracaenas are mildly toxic to pets."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I put a spider plant and a dracaena in the same room?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — both have similar light and temperature needs and can thrive in the same room. Just keep the dracaena out of reach of pets."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do my spider plant’s leaves have brown tips?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Brown tips on spider plants are usually caused by fluoride or chlorine in tap water, over-fertilizing, very dry air, or direct sunlight on variegated leaves. Switch to filtered or distilled water, reduce fertilizer, and increase humidity. Trim brown tips with clean scissors — they will not turn green again but trimming keeps the plant looking tidy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do my dracaena’s leaves have brown tips?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dracaena brown tips are very common and typically caused by fluoride in tap water, low humidity, overwatering, or salt buildup in the soil. Use filtered water, maintain 40–60% humidity, water only when the top half of soil is dry, and flush the pot with clean water monthly to remove salt buildup."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do spider plants really purify air?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spider plants were among the plants tested in NASA’s 1989 Clean Air Study, which measured removal of some compounds in sealed chambers. Those results do not show that houseplants clean the air of an ordinary occupied room: a review of the research from Drexel University concluded that potted plants do not meaningfully improve indoor air quality at realistic plant densities. Choose either plant for how it looks and grows, and rely on ventilation, filtration and removing pollution sources for air quality."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which is easier to propagate — spider plant or dracaena?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spider plant propagation is the easiest of almost any houseplant: cut the baby plantlets from the mother plant’s arching stems, place in water for 1–2 weeks until roots appear, then pot in soil. Dracaena propagation requires stem cuttings (8–15 cm sections) placed in water or soil — it works well but takes longer (4–8 weeks) and success rates vary more than spider plant propagation."
+   }
+  }
+ ]
+}

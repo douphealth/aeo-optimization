@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptofit.com/fitness-and-health-calculators/ideal-body-weight-ibw-calculator/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What’s the most accurate IBW formula?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No single formula is most accurate for everyone. The Devine and Robinson formulas are most common. For a more modern approach, the 2016 Peterson equation is gaining clinical traction. The best method is to use a calculator that considers frame size and compare results with BMI and body fat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my IBW different from a healthy BMI weight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "IBW and BMI are different tools. IBW gives a single weight estimate based on height/gender. BMI provides a healthy weight *range* based on height. They often disagree. Always prioritize the BMI healthy range (18.5-24.9) as it’s a broader, more researched health indicator."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I’m muscular. Is IBW useless for me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, IBW has limited value for highly muscular individuals. It will likely underestimate your healthy weight. Focus on body composition metrics instead: aim for a body fat percentage under 15% for men or 25% for women, and ensure your waist circumference is within healthy limits."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I measure my frame size accurately?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wrap a measuring tape around your dominant wrist at the bony prominence. Use the height and wrist circumference tables provided in this article (or in our calculator) to classify your frame as small, medium, or large. This refines your IBW estimate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use IBW to plan my weight loss?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use it as one reference point, not the sole target. If your current weight is above your IBW range, it may indicate a goal. However, create your plan based on a sustainable calorie deficit, strength training to preserve muscle, and non-scale victories like improved stamina and clothing fit."
+   }
+  }
+ ]
+}

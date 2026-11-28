@@ -1,0 +1,23 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/african-house-plants/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the easiest African house plant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Snake plant and ZZ plant are among the easiest for many homes because they tolerate missed watering and lower light."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are African violets easy indoors?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They can be easy when given bright indirect light, consistent moisture, and protection from cold drafts."
+   }
+  }
+ ]
+}

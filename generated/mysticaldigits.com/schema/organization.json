@@ -1,0 +1,19 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://mysticaldigits.com/#organization",
+  "name": "Mystical Digits",
+  "url": "https://mysticaldigits.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://mysticaldigits.com/#website",
+  "name": "Mystical Digits",
+  "url": "https://mysticaldigits.com/",
+  "publisher": {
+   "@id": "https://mysticaldigits.com/#organization"
+  }
+ }
+]

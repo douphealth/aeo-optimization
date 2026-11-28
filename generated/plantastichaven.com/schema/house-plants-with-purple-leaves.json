@@ -1,0 +1,55 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/house-plants-with-purple-leaves/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What houseplant has purple leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oxalis triangularis, Tradescantia zebrina, purple waffle plant, Persian shield, African violet, and some begonias or calatheas can have purple foliage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my purple plant turning green?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Low light is a common reason. Move the plant to brighter indirect light and check whether the species normally changes color with age or season."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are purple houseplants easy to care for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some are easy, such as many Tradescantia varieties. Others need more humidity, steady moisture, and careful light."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are purple houseplants safe for pets?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Safety depends on the exact species. Always verify the botanical name with a trusted toxicity resource."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do purple plants need direct sun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most prefer bright indirect light. Some tolerate gentle direct sun, but harsh sun can scorch leaves."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I propagate purple houseplants?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many trailing purple plants propagate well from stem cuttings with nodes. Oxalis usually spreads through bulbs or corm-like structures rather than ordinary stem cuttings."
+   }
+  }
+ ]
+}

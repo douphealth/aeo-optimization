@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/troubleshooting-philodendron-plants/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why is my philodendron turning yellow?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yellowing usually points to overwatering, poor drainage, weak light, or normal aging if it is only one older leaf. Look at the soil, root condition, and growth pattern before deciding."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my philodendron drooping even though the soil is wet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That often means root stress from too much water or poor aeration, not thirst. Wet soil plus drooping is a warning sign, not a cue to water again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know if my philodendron has root rot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Root rot is likely when the pot smells sour, the soil stays wet too long, leaves keep yellowing, and the roots are soft or deteriorating rather than firm; color alone is insufficient."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can philodendrons recover from pests?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if you catch the problem early and treat consistently. The biggest mistake is waiting too long or stopping treatment after one quick spray."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What fixes most philodendron problems fastest?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Correcting light, watering rhythm, drainage, and pest issues solves most problems faster than fertilizers or random supplements."
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "day": "2026-11-28",
+ "slot": "weekly",
+ "steps": {
+  "weekly": {
+   "gearuptofit.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-gearuptofit.com.md",
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-plantastichaven.com.md",
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-micegoneguide.com.md",
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-gearuptogrow.com.md",
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-affiliatemarketingforsuccess.com.md",
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-frenchyfab.com.md",
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-mysticaldigits.com.md",
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-outdoormisting.com.md",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "published": false,
+    "draft": "reports\\2026-11-28\\weekly-draft-efficientgptprompts.com.md",
+    "seconds": 0.0
+   }
+  }
+ }
+}

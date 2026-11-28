@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/offer-positioning-prompt/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the best way to use this ChatGPT prompt template for offer positioning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start by filling in the business context, audience, offer, proof, and constraints. Then ask the model to produce one complete draft, critique it, and revise it using the quality checklist. For stronger results, run the finished prompt through PromptGrade before publishing or sending the output to a client."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this work with ChatGPT, Claude, and Gemini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The structure is model-agnostic because it gives role, context, inputs, constraints, desired output, and evaluation criteria. Claude often performs well with longer strategy context, ChatGPT is strong for iterative rewriting, and Gemini can be useful when your workflow connects to Google-style research or workspace documents."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I avoid generic AI-written output?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add specific audience details, proof, examples, objections, tone guidance, exclusions, and examples of what good output looks like. Generic prompts create generic outputs. Structured prompts with real business context create useful drafts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I publish AI-assisted content directly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Treat AI output as a draft. Review facts, examples, claims, tone, brand fit, originality, legal/compliance requirements, and user value before publishing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How should this page be internally linked?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Link this page from the AI prompt library , relevant audience guides, and related workflow pages using descriptive anchors that explain the use case rather than repeated generic anchors like ‘click here’."
+   }
+  }
+ ]
+}

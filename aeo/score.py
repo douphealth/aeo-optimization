@@ -41,7 +41,7 @@ class PageContext:
     in_sitemap: bool = True
     in_llms: bool | None = None          # None: the site has no llms.txt
     inlinks: int | None = None           # internal links pointing here (None: unknown)
-    ai_blocked: list[str] = field(default_factory=list)
+    ai_blocked: list[str] = field(default_factory=list)   # retrieval crawlers robots.txt blocks for this path
     question: str = ""                   # the question the page should answer (top search query or H1)
     today: date = field(default_factory=date.today)
     ai_shell: bool = False               # an AI crawler got an empty shell while Googlebot got the page
@@ -122,7 +122,8 @@ def audit(p: PageFacts, ctx: PageContext) -> PageAudit:
     if p.canonical and norm_url(p.canonical) != norm_url(p.final_url or p.url):
         add(Issue("canonical_elsewhere", "crawl", 25, f"canonical points to {p.canonical}", "make the canonical self-referencing, or remove this URL from the sitemap", "Eng"))
     if ctx.ai_blocked:
-        add(Issue("ai_blocked", "crawl", 30, f"robots.txt blocks {', '.join(ctx.ai_blocked[:4])}", "allow the AI crawler tokens in robots.txt", "Eng"))
+        add(Issue("ai_blocked", "crawl", 30, f"robots.txt blocks {', '.join(ctx.ai_blocked[:4])}: AI search cannot fetch or cite it",
+                  "allow these answer-engine crawlers in robots.txt", "Eng"))
     if not ctx.in_sitemap and kind != "home":
         add(Issue("not_in_sitemap", "crawl", 5, "not listed in any sitemap", "add the URL to the XML sitemap", "Eng"))
     if p.elapsed_ms > 3500:

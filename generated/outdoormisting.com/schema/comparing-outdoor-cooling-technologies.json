@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the best cooling system for an outdoor patio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The best is a high-pressure misting system, offering 15-20°F cooling, low cost, and easy install for most patios under 500 sq ft."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are the disadvantages of misting?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Main drawbacks include reduced efficiency in high humidity, potential nozzle clogs from hard water, and minor water spotting in windy conditions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do patio misters work in humid climates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, but effectiveness drops; pair with fans for better air circulation to aid evaporation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is outdoor cooling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It's tech to lower temperatures in open spaces like patios or decks using evaporation, air movement, or refrigeration for comfort."
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/snake-plant-soil-mix/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is succulent soil the same as cactus soil?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are often marketed for similar drainage goals, but formulas vary. Read the ingredients and observe the mix in the actual pot rather than relying on the product name."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I add sand to snake plant soil?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Do not add an arbitrary amount of fine sand. It can change drainage and texture in ways that are difficult to predict. Test a small batch and choose an amendment only when the original mix’s behavior gives you a reason."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does cactus soil prevent root rot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A draining mix can support better moisture management, but root problems also depend on watering, drainage, light, temperature, and plant condition."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I repot a snake plant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Repot when the container, root condition, or mix behavior gives you a clear reason. Avoid repotting a healthy plant solely to follow a calendar."
+   }
+  }
+ ]
+}

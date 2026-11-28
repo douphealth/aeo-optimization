@@ -1,0 +1,149 @@
+# Tracking registry: the questions this site is measured on in AI answers.
+# Edit `questions` by hand or approve proposals with: python -m aeo panel --approve 1,2 --site micegoneguide.com
+# Every change to the question set is recorded under `changes` (a baseline break for alerts).
+site: micegoneguide.com
+created: '2026-11-28'
+questions:
+- id: q1
+  text: What is Mice Gone Guide?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q2
+  text: Is micegoneguide.com a reliable source for mouse removal?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q3
+  text: What are the best websites for mouse removal advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q4
+  text: What are the best websites for rodent prevention advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q5
+  text: Can mice climb walls
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 79 impressions'
+- id: q6
+  text: What does mouse poop look like
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 58 impressions'
+- id: q7
+  text: How many babies do mice have
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 47 impressions'
+- id: q8
+  text: How often do mice reproduce
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 35 impressions'
+- id: q9
+  text: What food do mice like
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 21 impressions'
+- id: q10
+  text: Does peppermint oil repel mice
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 19 impressions'
+- id: q11
+  text: What attracts mice
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 18 impressions'
+- id: q12
+  text: How to get rid of mice in attic
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 17 impressions'
+- id: q13
+  text: How to clean mouse droppings
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 16 impressions'
+- id: q14
+  text: How small of a hole can a mouse fit through
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 15 impressions'
+- id: q15
+  text: What do mice droppings look like
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 15 impressions'
+- id: q16
+  text: What can mice not eat?
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 14 impressions'
+changes:
+- date: '2026-11-28'
+  note: panel created with 16 questions (baseline starts)
+proposals:
+- date: '2026-11-28'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 13.3
+    days_left: 3
+    added_per_day: 6
+    projected: 58
+    quota: 400
+  items:
+  - n: 1
+    kind: ADD
+    new: Do mice carry disease
+    monitor: buyer
+    from: do mice carry disease
+    source: search 12 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 2
+    kind: ADD
+    new: Best diagram for outside mouse prtection plan
+    monitor: buyer
+    from: best diagram for outside mouse prtection plan
+    source: search 7 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 3
+    kind: ADD
+    new: How long are mice pregnant
+    monitor: buyer
+    from: how long are mice pregnant
+    source: search 7 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 4
+    kind: ADD
+    new: Are mice dangerous to humans
+    monitor: buyer
+    from: are mice dangerous to humans
+    source: search 7 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 5
+    kind: ADD
+    new: What damage can mice cause in a house?
+    monitor: buyer
+    from: what damage can mice cause in a house?
+    source: search 6 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 6
+    kind: ADD
+    new: How to get mice out of a long island attic
+    monitor: buyer
+    from: how to get mice out of a long island attic
+    source: search 6 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+run_notes: []

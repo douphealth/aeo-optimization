@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-labor-whelping-guide/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can French Bulldogs give birth naturally?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A minority do, but attempting natural birth as the plan is widely considered irresponsible in this breed because fetal head size routinely exceeds pelvic capacity. The standard of care is a scheduled C-section with a vet who knows the breed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many puppies are in a Frenchie litter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Typically 2–4, smaller than most breeds. Very small litters (1–2 puppies) carry a higher C-section urgency because a single large puppy is more likely to become stuck."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How soon can a Frenchie be spayed after a C-section?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many vets perform the spay during the C-section itself if the owner does not plan future litters — ask before surgery day, since it changes anesthesia planning only minimally but saves a second operation."
+   }
+  }
+ ]
+}

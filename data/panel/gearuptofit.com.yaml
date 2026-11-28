@@ -1,0 +1,149 @@
+# Tracking registry: the questions this site is measured on in AI answers.
+# Edit `questions` by hand or approve proposals with: python -m aeo panel --approve 1,2 --site gearuptofit.com
+# Every change to the question set is recorded under `changes` (a baseline break for alerts).
+site: gearuptofit.com
+created: '2026-11-28'
+questions:
+- id: q1
+  text: What is GearUpToFit?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q2
+  text: Is gearuptofit.com a reliable source for running shoes?
+  monitor: brand
+  added: '2026-11-28'
+  source: seed
+- id: q3
+  text: What are the best websites for running shoes advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q4
+  text: What are the best websites for fitness equipment advice?
+  monitor: category
+  added: '2026-11-28'
+  source: seed
+- id: q5
+  text: Best yoga mats for beginners
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 124 impressions'
+- id: q6
+  text: Best budget-friendly smartwatches
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 22 impressions'
+- id: q7
+  text: Best running shoes for metatarsal pain
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 20 impressions'
+- id: q8
+  text: Best weight loss pills that actually work over the counter
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 18 impressions'
+- id: q9
+  text: How to choose running shoes
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 16 impressions'
+- id: q10
+  text: How to lose weight in 2 weeks
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 13 impressions'
+- id: q11
+  text: Best weight loss medication over the counter
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 13 impressions'
+- id: q12
+  text: Best muscle building supplements for over 60
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 11 impressions'
+- id: q13
+  text: Evo sl exo vs evo sl
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 9 impressions'
+- id: q14
+  text: Best otc weight loss pills
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 8 impressions'
+- id: q15
+  text: Water weight loss vs fat
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 8 impressions'
+- id: q16
+  text: Best fat burner 2025
+  monitor: buyer
+  added: '2026-11-28'
+  source: 'search: 8 impressions'
+changes:
+- date: '2026-11-28'
+  note: panel created with 16 questions (baseline starts)
+proposals:
+- date: '2026-11-28'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 13.3
+    days_left: 3
+    added_per_day: 6
+    projected: 58
+    quota: 400
+  items:
+  - n: 1
+    kind: ADD
+    new: What good diet pill is good over the counter for
+    monitor: buyer
+    from: what good diet pill is good over the counter for
+    source: search 6 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 2
+    kind: ADD
+    new: Best strength training exercises
+    monitor: buyer
+    from: best strength training exercises
+    source: search 6 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 3
+    kind: ADD
+    new: What is the set of diet for an anaerobic athletes
+    monitor: buyer
+    from: what is the set of diet for an anaerobic athletes
+    source: search 6 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 4
+    kind: ADD
+    new: Best running shoes for high arches
+    monitor: buyer
+    from: best running shoes for high arches
+    source: search 5 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 5
+    kind: ADD
+    new: Dropset pro  review
+    monitor: buyer
+    from: dropset pro  review
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+  - n: 6
+    kind: ADD
+    new: Best smart watches for running
+    monitor: buyer
+    from: best smart watches for running
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 1
+run_notes: []

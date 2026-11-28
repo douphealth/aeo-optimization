@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/french-bulldog-health-101-guide/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the average French Bulldog lifespan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Recent UK studies place the breed average around 10–12 years, shorter than small-breed averages largely due to airway-related mortality. Lean body weight, heat discipline, and early airway intervention are the owner-controlled factors associated with the longer end."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do all French Bulldogs need airway surgery?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Severity varies widely. Mildly affected dogs may never need surgery; dogs with severe stenotic nares or palatal elongation benefit enormously from early correction before secondary swelling develops. An airway grading exam tells you which dog you have."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is pet insurance worth it for a French Bulldog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "This breed generates insurance claims at higher rates than almost any other — airways, eyes, spines, skin. Insurance enrolled young, before symptoms, converts four-figure emergencies into deductibles. Enrolled after a vet notes breathing issues, those become pre-existing exclusions. The economics favor enrolling at puppy age."
+   }
+  }
+ ]
+}

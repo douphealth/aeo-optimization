@@ -1,0 +1,55 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/houseplants-with-colorful-foliage/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the most colorful indoor plant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Croton is one of the boldest colorful indoor foliage plants, with red, orange, yellow, and green leaves, but it needs bright light and consistent care."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What colorful plant is easiest indoors?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Golden pothos, lemon-lime philodendron, colorful aglaonema, and some peperomias are easier starting points than calathea or alocasia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do colorful houseplants need direct sun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most prefer bright indirect light. Some tolerate gentle morning sun, but harsh direct sun can scorch leaves."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are colorful foliage plants pet-safe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some are, some are not. Many aroids are toxic if chewed. Verify exact species with ASPCA before placing plants around pets."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What houseplant has the most colorful leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Croton is one of the boldest indoor foliage plants, while calathea and tradescantia offer strong patterns and purple tones."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my colorful houseplant losing color?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Low light is the common reason. Age, stress, nutrient issues, or too much direct sun can also change leaf color."
+   }
+  }
+ ]
+}

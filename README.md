@@ -8,7 +8,31 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills in [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule, and adds SEO traffic and monetization work on top. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
-<!-- LIVE-RESULTS -->
+## First run: 2026-11-28
+
+2,114 pages on 9 sites were crawled as Googlebot and GPTBot, scored and turned into a ranked action list. Full detail is in [`master/`](master/) and [`reports/2026-11-28/`](reports/2026-11-28/).
+
+| Site | Pages | AEO score | Don't answer first | FAQ without FAQPage | llms.txt covers | Brand written differently |
+|---|---|---|---|---|---|---|
+| GearUpToFit | 530 | 86 | 169 | 146 | 96% | "Gear Up to Fit" in schema (8 uses) |
+| PlantasticHaven | 161 | 86 | 52 | 88 | 89% | "Plantastic Haven" in schema |
+| Mice Gone Guide | 46 | 88 | 12 | 10 | 52% | — |
+| Gear Up to Grow | 109 | 89 | 34 | 6 | 100% | — |
+| Affiliate Marketing for Success | 120 | 89 | 27 | 42 | 100% | — |
+| Frenchy Fab | 161 | 86 | 67 | 79 | 99% | — |
+| Mystical Digits | 474 | 83 | 181 | 318 | 3% | "MysticalDigits.com" in schema |
+| Outdoor Misting | 21 | 68 | 8 | 4 | no llms.txt | "outdoormisting" in 23 titles |
+| EfficientGPTPrompts | 492 | 82 | 83 | 184 | 99% | two WebSite names, Person+Organization publisher |
+
+What it found:
+
+1. **877 pages show a real FAQ section but carry no FAQPage markup.** The `faq_schema` fixer adds it from the visible Q&A (up to 25 posts per site per run) once a site's `WP_AUTH_<DOMAIN>` secret is set. Paste-ready drafts for the top pages are in `generated/<domain>/schema/`.
+2. **633 articles do not answer their question in the first 70 words.** The question used is the page's top Search Console query. The monthly answerability pass drafts answer-first intros for these from each page's own text.
+3. **692 titles run over 65 characters.** On GearUpToFit, 435 of them end in "| GearUpToFit", so one change to the SEO title template fixes all of them.
+4. **No site blocks an AI retrieval crawler.** Frenchy Fab disallows `Google-Extended` and `Applebot-Extended` on purpose (its robots.txt says ai-train=no, ai-input=yes). That is reported as policy, not scored.
+5. **Outdoor Misting has no llms.txt** (`www.outdoormisting.com/llms.txt` returns 404), and all 21 of its pages have a wrong number of H1s. `generated/outdoormisting.com/llms.txt` is ready to upload.
+6. **Brand names disagree in structured data on 5 sites.** EfficientGPTPrompts declares two WebSite entities ("Efficientgptprompts" and "EfficientGPTPrompts") and a Person+Organization publisher named after the founder, next to its own Organization. Answer engines read that as different entities.
+7. **No AI answers measured yet.** The tracker starts as soon as one engine key is added (see Secrets). Every site already has a 16-question panel built from its real search queries in `data/panel/`.
 
 ## What runs when
 

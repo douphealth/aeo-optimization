@@ -1,0 +1,63 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/indoor-plant-care/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why is my new plant dropping a few lower leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Acclimation leaf shedding is normal. Greenhouse nurseries grow plants under intense overhead light and 80% humidity. When brought into a home, the plant sheds older, inefficient lower leaves to balance its reduced energy intake. As long as new central growth remains healthy, shedding 1 or 2 lower leaves is not an emergency."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does misting plants with a spray bottle increase humidity?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Misting elevates relative humidity around the plant for only 5 to 10 minutes before evaporating. Furthermore, leaving moisture sitting on cool foliage in stagnant air encourages fungal leaf spot diseases. To genuinely raise humidity, use an ultrasonic room humidifier or group plants closely together."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use regular tap water for my houseplants?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For most common houseplants, yes — municipal tap water is fine. Two exceptions: sensitive species like calatheas, spider plants, and dracaenas can develop brown leaf tips from fluoride, which does not dissipate by sitting water out; and very hard water can leave mineral crusts on soil over time. If you notice persistent tip browning, switch to filtered, distilled, or rainwater for a month and compare. Always water with room-temperature water — cold water straight from the tap can shock tropical roots."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know if my plant is dead or just struggling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Do the scratch test: gently scratch a small patch of bark on a stem with your fingernail. Green, moist tissue underneath means it is alive; brown, dry tissue means that stem is dead — try lower down near the base. Then check the roots by sliding the plant out of its pot: white or tan firm roots are alive, while brown, mushy, foul-smelling roots indicate advanced rot. A plant with some live roots and a green stem base can often recover with corrected care, even if every leaf looks terrible."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I cut off yellow or brown leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — a fully yellow leaf will not turn green again, and removing it lets you monitor whether the problem is spreading or stabilizing. Cut the leaf stem back to its base with clean scissors. Leave partially green leaves alone if more than half the leaf is still healthy, since they are still photosynthesizing. Never remove more than about a third of the foliage at once on a stressed plant."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How close to the window should my plant sit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For bright indirect light lovers (most tropicals), right on the sill of an east or north window, or a few feet back from a south or west window where direct sun is filtered by a sheer curtain. Direct midday sun through glass scorches shade-grown nursery leaves, so acclimate gradually if you are moving a plant into a sunnier spot. Use the shadow test above to verify the actual light at leaf level rather than guessing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are the leaf tips turning brown?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The four usual suspects, in order: inconsistent watering (alternating drought and flood), very dry indoor air, fluoride or mineral buildup from tap water, and fertilizer salt accumulation. Diagnose by pattern — browning right after a missed watering points to drought; gradual browning on fluoride-sensitive species despite good watering points to water quality. Flush the soil thoroughly every few months to wash out accumulated salts, always letting excess drain away."
+   }
+  }
+ ]
+}

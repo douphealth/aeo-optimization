@@ -1,0 +1,12 @@
+{
+ "updated": "2026-11-28",
+ "surfaces": 4,
+ "conflicts": [],
+ "variants": {},
+ "unchecked": [],
+ "canonical": {
+  "name": "Gear Up to Grow",
+  "url": "https://gearuptogrow.com/"
+ },
+ "note": "no canonical description in sites.yaml; homepage says \"Evidence-informed productivity, habit building, focus improvement, and mental wellness guidance built around practical systems that are easier to appl\""
+}

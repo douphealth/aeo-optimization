@@ -1,0 +1,48 @@
+{
+ "updated": "2026-11-28",
+ "summary": {
+  "pages": 474,
+  "monetized": 181,
+  "affiliate_pages": 181,
+  "ad_pages": 0,
+  "no_disclosure": 1
+ },
+ "items": [
+  {
+   "url": "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
+   "issue": "affiliate links, no disclosure",
+   "action": "add an affiliate disclosure above the first link (FTC)",
+   "impact": 4.0
+  },
+  {
+   "url": "https://mysticaldigits.com/best-numerology-calculator/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.2
+  },
+  {
+   "url": "https://mysticaldigits.com/life-path-numbers/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.2
+  },
+  {
+   "url": "https://mysticaldigits.com/what-zodiac-sign-has-the-best-attitude/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-business-names-for-success/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  },
+  {
+   "url": "https://mysticaldigits.com/review-methodology/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  }
+ ]
+}

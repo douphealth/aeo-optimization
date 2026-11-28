@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://mysticaldigits.com/house-numerology-calculator-guide/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do I use the apartment number or the building number?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use your apartment or unit number for the personal reading in this guide. For example, Flat 14 at 42 High Road gives 1 + 4 = 5. The building number gives a separate 4 + 2 = 6 reading. Different traditions use different conventions; do not confuse these results."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What about letters in my address, like 14B?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some numerologists convert the letter using numerology’s letter-to-number chart (A=1 through Z=8/J=1, K=2, etc.), then add it to the street number. Others simply ignore letters and use the number only. Both approaches are used in practice. If you prefer a simple method, ignore the letter. If you want to include it, use the standard numerology letter chart."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does house number 8 really mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In numerology traditions, house number 8 is commonly associated with abundance, ambition, and material themes — business, finance, and manifestation. This does not mean living in an 8-home will make you wealthy. It means that if this theme resonates with you, you might feel particularly inspired to focus on practical, ambitious projects while at home. The number 8 does not predict financial outcomes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do zeros count in house number numerology?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zeros add nothing in numerology. If your address is 105, adding the digits as 1+0+5 = 6 is the same result as adding 1+5 = 6. Some calculators include zeros in the sum, but the practical result is identical."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I choose my home based on numerology?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Numerology is a symbolic reflection tool, not a property selection strategy. Factors like budget, location, safety, commute, natural light, and lease terms are far more consequential than a house number. If you are already living in a home and want to explore what the number means to you, that is the appropriate use of this framework."
+   }
+  }
+ ]
+}

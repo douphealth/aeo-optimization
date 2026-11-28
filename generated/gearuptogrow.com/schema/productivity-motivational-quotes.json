@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptogrow.com/productivity/motivational-quotes/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What makes a motivational quote effective?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fit and usefulness. A line is more likely to help when it matches the real situation, expresses a value you recognize, and points toward a specific next action. Emotional intensity alone is not a reliable test."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I use motivational quotes every day?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose one recurring cue, place one line where the cue occurs, and attach it to a small if–then action. Review it weekly so the reminder stays connected to behavior instead of becoming visual noise."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should motivational quotes be from famous people?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. An original, accurate line can be more useful than a misattributed quote. If you publish or share a quote from someone else, verify the wording and attribution from a reliable source."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should I read when I feel stuck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with one short line, then reduce the task to the next visible action. You can also use the practical motivation guide or the self-discipline guide for a more structured next step."
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/houseplants-for-air-conditioning/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What are the best indoor plants for an aircon room?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The best indoor plants for an aircon room are those that tolerate ordinary indoor humidity when protected from drafts: snake plant, ZZ plant, pothos, spider plant, and rubber plant all handle low humidity well. Keep every plant out of direct vent airflow; distance alone is not a reliable rule, and check the soil more often because moving dry air speeds up drying. Avoid thin-leaved tropicals such as ferns and calatheas in rooms where the air conditioner runs for hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can houseplants survive in air conditioning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if they are kept away from direct vents and matched to the room’s light and humidity. Tough plants such as ZZ plant, snake plant, pothos, and peperomia are better choices."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does AC make plants need more water?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always. Dry air can dry leaves, but cooler rooms may slow soil drying. Always check the potting mix before watering."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What plants hate air conditioning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Thin-leaved humidity-sensitive plants such as some calatheas, ferns, and alocasias may struggle near vents unless humidity and placement are controlled."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How far should plants be from an AC vent?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Far enough that leaves are not in direct airflow. In practice, move the plant until leaves stop fluttering and temperature swings are reduced."
+   }
+  }
+ ]
+}

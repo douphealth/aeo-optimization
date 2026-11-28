@@ -1,0 +1,31 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the most common cause of death in French Bulldogs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In a 2025 owner survey in Germany, one of the few studies to report causes of death for the breed, cancer was the leading cause (47% of deaths). Breathing problems, spinal disease and heatstroke are the breed-specific risks behind many serious illnesses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "At what age do French Bulldogs usually die?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Estimates vary. The German survey reported an average age at death of 8.3 years among dogs that had died. A UK study estimated a life expectancy at birth of 4.53 years, but that figure is pulled down by how young the UK French Bulldog population was, so it should not be read as a typical lifespan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can French Bulldogs die suddenly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sudden deaths are usually linked to emergencies such as heatstroke, a severe breathing crisis or complications during anaesthesia or birth. Knowing the emergency signs above and acting quickly makes a difference."
+   }
+  }
+ ]
+}

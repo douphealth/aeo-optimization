@@ -1,0 +1,23 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/houseplants-for-low-light/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can fertilizer compensate for inadequate light?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Fertilizer provides mineral building blocks (nitrogen, phosphorus, potassium), not energy. Sunlight provides energy. Applying fertilizer to a light-starved plant causes fertilizer burn, salt buildup, and root damage because the plant cannot metabolize the excess minerals."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a snake plant live in a windowless bathroom?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if the bathroom ceiling lights provide sufficient illuminance for 10+ hours daily or a dedicated grow light is installed. Standard bathroom lights used for 20 minutes a day while showering cannot sustain living plants long-term."
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://gearuptofit.com/fitness/breathing-exercises-for-runners/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What’s the single most effective breathing exercise for a beginner runner?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Diaphragmatic breathing. Master this lying down first. It rewires your default breathing pattern, increasing oxygen intake by 15-20% from day one. It’s the foundation for everything else."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I get side stitches constantly. Will rhythmic breathing help?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Absolutely. A 3:2 pattern is clinically shown to reduce side stitch incidence by ~40%. It alternates the impact force of exhalation between sides of your body, preventing the diaphragm spasms that cause stitches."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I breathe through my nose or mouth while running?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Inhale through your nose if possible (it filters/warms air). Exhale through your mouth. At high intensities, you’ll naturally switch to mouth breathing. Don’t fight it—the goal is oxygen delivery."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long until I see performance benefits from breathwork?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Immediate improvements in perceived effort can happen in days. Measurable changes in running economy or lactate threshold typically require 6-8 weeks of consistent, daily practice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are there any wearables that actually help with breathing technique?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The WHOOP 5.0 and Garmin Forerunner 975 provide real-time breathing rate and coherence scores. The Lumen device measures metabolic fuel usage through your breath, offering direct feedback on your efficiency."
+   }
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://plantastichaven.com/what-does-philodendron-look-like/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I know if my plant is a Philodendron?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Look for growth habit, nodes, aerial roots, leaf shape, and new growth structure. Compare multiple features instead of relying on one leaf."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is pothos a Philodendron?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Pothos and Philodendron are different plants, although common names and similar heart-shaped leaves cause confusion."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are all Philodendrons toxic to pets?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Philodendrons are generally treated as unsafe for pets that chew plants. Verify species and keep them out of reach."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the easiest Philodendron?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Heartleaf philodendron is one of the easiest. Birkin is manageable with proper light and watering, while some collector types are more demanding."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How can I tell philodendron from pothos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Philodendron leaves are often thinner and more heart-shaped with a pronounced node and sheath behavior, while pothos leaves are usually thicker and waxier."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are all philodendrons climbing plants?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Some climb or trail, while self-heading philodendrons grow more upright from a central base."
+   }
+  }
+ ]
+}

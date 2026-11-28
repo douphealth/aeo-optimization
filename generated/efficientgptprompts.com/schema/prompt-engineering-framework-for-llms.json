@@ -1,0 +1,47 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://efficientgptprompts.com/prompt-engineering-framework-for-llms/#aeo-faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is there one best prompt engineering technique?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The useful technique depends on the task, model, tools, and evaluation. A small test set and clear acceptance criteria are more reliable than copying a prompt that solved a different problem."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a longer prompt produce a better answer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not necessarily. Add context that changes the decision, remove repetition, and keep the output contract explicit. Very long prompts can also make maintenance and testing harder."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I ask the model to “think step by step”?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Focus on the observable result you need: assumptions, checks, calculations, citations, or a concise rationale. The best instruction depends on the model and workflow; do not treat one phrase as a universal quality control."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How can I reduce hallucinations?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use authoritative source material, require uncertainty labels, ask for claim-to-source mapping, constrain the output, and verify important claims independently. Prompt wording alone cannot create evidence that was never supplied."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can the same prompt work across providers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The framework can transfer, but model capabilities, context limits, tool APIs, and instruction priorities differ. Test the prompt with the actual model and version used in production. A clear output contract helps a model serve an audience without hiding uncertainty."
+   }
+  }
+ ]
+}
