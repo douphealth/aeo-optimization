@@ -1,0 +1,214 @@
+"""Where the engine keeps state, and the shared records every module reads and writes.
+
+Layout (relative to the repository, or $AEO_HOME):
+
+  data/                      machine state, the source of truth
+    actions.json             the Action tracker for every site
+    alerts/<domain>.jsonl    Alert log entries (LOST NAME, LOST CITE, TAKEOVER, WIN, NEW SOURCE)
+    answers/<domain>/<date>.jsonl   AI answers collected by the tracker
+    panel/<domain>.yaml      the tracking registry: active questions, changes, proposals
+    crawl/<domain>.json      crawler baseline; audit/<domain>.json the latest page audit
+    sections/<domain>/*.md   narrative sections a module owns (entity audit, weekly results...)
+    runlog.jsonl             one line per module run
+  reports/<date>/<module>.md the posts each run produced ("Do next" first)
+  master/<domain>.md         the AEO master doc, rendered from data/ after every run
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(os.environ.get("AEO_HOME", "."))
+
+
+def path(*parts: str) -> Path:
+    return ROOT.joinpath(*parts)
+
+
+def data(*parts: str) -> Path:
+    return path("data", *parts)
+
+
+def read_json(p: Path, default=None):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return default
+
+
+def write_json(p: Path, obj, indent: int | None = 1) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=indent, ensure_ascii=False, sort_keys=False, default=str) + "\n", encoding="utf-8")
+    tmp.replace(p)
+
+
+def write_rows(p: Path, obj: dict) -> None:
+    """A JSON object with one top-level key per line: small git diffs for big, slowly changing maps."""
+    p.parent.mkdir(parents=True, exist_ok=True)
+    body = ",\n".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False, default=str, separators=(',', ':'))}"
+                      for k, v in obj.items())
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text("{\n" + body + "\n}\n", encoding="utf-8")
+    tmp.replace(p)
+
+
+def append_jsonl(p: Path, rows) -> None:
+    rows = list(rows)
+    if not rows:
+        return
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False, default=str) + "\n")
+
+
+def read_jsonl(p: Path) -> list[dict]:
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line:
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    return out
+
+
+def write_text(p: Path, text: str) -> bool:
+    """Write only when the content changed. Returns True when the file changed."""
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if p.exists() and p.read_text(encoding="utf-8") == text:
+        return False
+    p.write_text(text, encoding="utf-8")
+    return True
+
+
+# ---------------- time ----------------
+
+def now(tz: str = "UTC") -> datetime:
+    override = os.environ.get("AEO_NOW")  # for tests and replays: 2026-11-30T06:00
+    if override:
+        return datetime.fromisoformat(override).replace(tzinfo=ZoneInfo(tz))
+    return datetime.now(ZoneInfo(tz))
+
+
+def today(tz: str = "UTC") -> date:
+    return now(tz).date()
+
+
+def fmt_day(d: date) -> str:
+    return f"{d:%A, %b} {d.day}"
+
+
+def fmt_short(d: date) -> str:
+    return f"{d:%b} {d.day}"
+
+
+def last_full_week(d: date) -> tuple[date, date]:
+    """The last completed Sunday-Saturday week before `d`."""
+    end = d - timedelta(days=(d.weekday() + 2) % 7 or 7)
+    return end - timedelta(days=6), end
+
+
+# ---------------- run log and posts ----------------
+
+def log_run(module: str, site: str, summary: str, when: date | None = None) -> None:
+    append_jsonl(data("runlog.jsonl"), [{"date": str(when or date.today()), "module": module, "site": site, "summary": summary}])
+
+
+def cap(lines: list[str], limit: int) -> list[str]:
+    """Hard line cap for posts: keep the first `limit` non-empty lines."""
+    return [l for l in lines if l.strip()][:limit]
+
+
+def write_post(day: date, module: str, site: str, lines: list[str]) -> Path:
+    """Append one site's post to reports/<date>/<module>.md."""
+    p = path("reports", str(day), f"{module}.md")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    header = f"\n## {site}\n\n" if p.exists() else f"# {module} — {day}\n\n## {site}\n\n"
+    with p.open("a", encoding="utf-8") as f:
+        f.write(header + "\n".join(lines) + "\n")
+    return p
+
+
+# ---------------- Action tracker ----------------
+
+ACTIONS = "actions.json"
+
+
+def actions() -> list[dict]:
+    return read_json(data(ACTIONS), []) or []
+
+
+def save_actions(rows: list[dict]) -> None:
+    write_json(data(ACTIONS), rows)
+
+
+def _key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()[:160]
+
+
+def add_action(site: str, action: str, source: str, owner: str = "unassigned", link: str = "",
+               evidence: str = "", impact: float = 0.0, when: date | None = None, key: str = "") -> tuple[dict, bool]:
+    """Add an open action unless the same one is already open. Returns (row, created)."""
+    rows = actions()
+    k = key or _key(action)
+    for r in rows:
+        if r["site"] == site and r.get("key") == k and r["status"] != "done":
+            return r, False
+    row = {"id": max([r["id"] for r in rows] or [0]) + 1, "site": site, "action": action, "source": source,
+           "owner": owner, "status": "open", "added": str(when or date.today()), "done": "",
+           "link": link, "evidence": evidence, "impact": round(impact, 2), "key": k}
+    rows.append(row)
+    save_actions(rows)
+    return row, True
+
+
+def close_action(action_id: int, when: date | None = None, evidence: str = "") -> bool:
+    rows = actions()
+    for r in rows:
+        if r["id"] == action_id and r["status"] != "done":
+            r["status"], r["done"] = "done", str(when or date.today())
+            if evidence:
+                r["evidence"] = (r.get("evidence", "") + f" · done: {evidence}").strip(" ·")
+            save_actions(rows)
+            return True
+    return False
+
+
+def open_actions(site: str | None = None) -> list[dict]:
+    return [r for r in actions() if r["status"] != "done" and (site is None or r["site"] == site)]
+
+
+# ---------------- Alert log ----------------
+
+def alerts(domain: str) -> list[dict]:
+    return read_jsonl(data("alerts", f"{domain}.jsonl"))
+
+
+def add_alerts(domain: str, rows: list[dict]) -> None:
+    append_jsonl(data("alerts", f"{domain}.jsonl"), rows)
+
+
+# ---------------- module-owned narrative sections ----------------
+
+def set_section(domain: str, name: str, body: str) -> None:
+    write_text(data("sections", domain, f"{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}.md"), body.rstrip() + "\n")
+
+
+def get_section(domain: str, name: str) -> str:
+    p = data("sections", domain, f"{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}.md")
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+def prepend_section(domain: str, name: str, lines: list[str], keep: int = 400) -> None:
+    """Newest-first log section: put `lines` on top, keep the newest `keep` lines."""
+    old = [l for l in get_section(domain, name).splitlines() if l.strip()]
+    set_section(domain, name, "\n".join((lines + old)[:keep]))

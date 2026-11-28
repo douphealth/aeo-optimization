@@ -1,0 +1,8 @@
+{
+  "name": "aeo-engine-dashboard",
+  "private": true,
+  "description": "Builds the static AEO dashboard from data/. The engine itself is Python; see README.md.",
+  "scripts": {
+    "build": "(python3 -m pip install -q -r requirements.txt || pip install -q -r requirements.txt || true) && (python3 -m aeo site --site-out dist || python -m aeo site --site-out dist)"
+  }
+}

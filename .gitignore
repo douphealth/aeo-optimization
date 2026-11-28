@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+*.key
+*.pem
+*credentials*
+service-account*.json
+*-sa.json
+indexnow.key*
+*.tmp
+# dashboard build output
+/dist/
+/build/
+/public/
+/out/
+/_site/
+node_modules/
+.claude/launch.json
+.claude/settings.local.json
+
+# source download (extracted into .claude/skills/)
+/answer-engine-optimization.zip

@@ -1,0 +1,305 @@
+"""Unit tests for the rules every module depends on. No network: HTTP is never called."""
+from __future__ import annotations
+
+import json
+from datetime import date, timedelta
+
+import pytest
+
+from aeo import store
+from aeo.config import Engine, Site, clean_url, load, norm_url
+from aeo.discover import parse_llms, parse_robots, parse_sitemap
+from aeo.page import parse
+from aeo.score import PageContext, answers_first, audit
+
+SITE = Site(domain="plantastichaven.com", name="PlantasticHaven", brand_names=["PlantasticHaven", "Plantastic Haven"],
+            brand_exclusions=["Plantastic Havens Nursery"], topics=["houseplant care"], competitors=["thespruce.com"])
+
+ARTICLE = """<!doctype html><html lang="en"><head><title>How Cold Can Philodendron Tolerate? | PlantasticHaven</title>
+<meta name="description" content="Philodendrons tolerate temperatures down to about 55°F (13°C); below 50°F leaves get damaged. Here is how to protect them.">
+<link rel="canonical" href="https://plantastichaven.com/how-cold-can-philodendron-tolerate/">
+<meta property="og:image" content="https://plantastichaven.com/img.jpg">
+<meta property="article:published_time" content="2026-01-10T10:00:00+00:00">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"x","author":{"@type":"Person","name":"Ana"},"datePublished":"2026-01-10"},{"@type":"BreadcrumbList"}]}</script>
+<script>var x = "lots of javascript";</script></head><body><nav><a href="/">Home</a></nav>
+<article><div class="entry-content"><h1>How Cold Can Philodendron Tolerate?</h1>
+<p>Philodendrons tolerate temperatures down to about 55°F (13°C). Below 50°F the leaves are damaged, and frost kills the plant within hours.</p>
+<div class="ez-toc-container"><p>Table of contents lorem</p></div>
+<h2>What temperature is too cold for a philodendron?</h2><p>Anything below 50°F (10°C) for more than a few hours is too cold for most philodendron varieties and causes leaf damage.</p>
+<h2>How do I protect a philodendron in winter?</h2><p>Move it away from drafty windows, keep it above 60°F and water less often because growth slows down in winter months.</p>
+<ul><li>Keep above 60°F</li><li>Avoid drafts</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>Can a philodendron survive frost?</h3><p>No. Frost damages the leaf cells within hours and usually kills the plant outright.</p>
+<h3>Should I mist my philodendron in winter?</h3><p>Misting adds little humidity; a pebble tray or humidifier works better in heated rooms.</p>
+<p>Sources: <a href="https://extension.umn.edu/houseplants/philodendron">University of Minnesota Extension</a> and
+<a href="https://www.amazon.com/dp/B000?tag=papalex-ph-20">this thermometer</a>.</p>
+</div></article><footer>As an Amazon Associate we earn from qualifying purchases.</footer></body></html>"""
+
+
+def test_parse_article_facts():
+    p = parse("https://plantastichaven.com/how-cold-can-philodendron-tolerate/", ARTICLE)
+    assert p.title.startswith("How Cold Can Philodendron")
+    assert p.h1s == ["How Cold Can Philodendron Tolerate?"]
+    assert {"BlogPosting", "BreadcrumbList"} <= set(p.jsonld_types)
+    assert p.author == "Ana" and p.published == "2026-01-10"
+    assert p.intro.startswith("Philodendrons tolerate temperatures")
+    assert "Table of contents" not in p.main_text  # TOC is chrome, not copy
+    assert [q.question for q in p.faq] == ["Can a philodendron survive frost?", "Should I mist my philodendron in winter?"]
+    assert p.faq[0].answer.startswith("No. Frost")
+    assert p.affiliate_links == 1 and p.affiliate_unsponsored == 1 and p.disclosure
+    assert p.authority_links == 1
+    assert p.question_headings == 4 and p.lists == 1
+    assert not p.app_shell  # short, but real copy
+    from aeo.page import is_shell
+    assert is_shell(17, "<html><body><div id=\"root\"></div></body></html>") and is_shell(900, '<div id="__next"></div>')
+    assert not is_shell(1225, "<p>Contact us</p>")
+
+
+def test_answers_first():
+    ok, _ = answers_first("Philodendrons tolerate temperatures down to about 55°F before leaves are damaged.", "how cold can philodendron tolerate")
+    assert ok
+    bad, why = answers_first("In this article we will explore everything about plants and more.", "how cold can philodendron tolerate")
+    assert not bad and "filler" in why
+    off, why = answers_first("Plants are wonderful companions that brighten every home and office space.", "how cold can philodendron tolerate")
+    assert not off and "terms" in why
+
+
+def test_audit_flags_faq_schema_and_noindex():
+    p = parse("https://plantastichaven.com/how-cold-can-philodendron-tolerate/", ARTICLE.replace("Anything below", "Anything below " + "word " * 700))
+    a = audit(p, PageContext(site=SITE, question="how cold can philodendron tolerate", today=date(2026, 11, 28)))
+    codes = a.codes()
+    assert "faq_schema_missing" in codes and next(i for i in a.issues if i.code == "faq_schema_missing").auto == "faq_schema"
+    assert "no_direct_answer" not in codes
+    assert a.kind == "article" and 0 < a.score < 100
+    p2 = parse("https://plantastichaven.com/x/", ARTICLE.replace("<head>", '<head><meta name="robots" content="noindex,follow">'))
+    assert audit(p2, PageContext(site=SITE)).score == 0
+
+
+def test_robots_longest_match_and_groups():
+    r = parse_robots("User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nUser-agent: GPTBot\nUser-agent: CCBot\nDisallow: /\n\nSitemap: https://x.com/sitemap_index.xml")
+    assert not r.allowed("GPTBot", "/post/") and not r.allowed("CCBot", "/")
+    assert r.allowed("ClaudeBot", "/post/") and not r.allowed("ClaudeBot", "/wp-admin/x")
+    assert r.allowed("Googlebot", "/wp-admin/admin-ajax.php")
+    assert "GPTBot" in r.blocked_ai() and "ClaudeBot" not in r.blocked_ai()
+    assert r.sitemaps == ["https://x.com/sitemap_index.xml"]
+
+
+def test_sitemap_and_llms_parsing():
+    idx = '<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://x.com/post-sitemap.xml</loc></sitemap></sitemapindex>'
+    assert parse_sitemap(idx)[0] == ["https://x.com/post-sitemap.xml"]
+    urlset = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://x.com/a/</loc><lastmod>2026-11-20T10:00:00+00:00</lastmod></url></urlset>'
+    pages = parse_sitemap(urlset)[1]
+    assert pages[0].url == "https://x.com/a/" and pages[0].lastmod.startswith("2026-11-20")
+    l = parse_llms("# X\n\n> Summary line\n\n## Guides\n- [A](https://x.com/a/): about a\n")
+    assert l.title == "X" and l.summary == "Summary line" and "x.com/a" in l.urls
+
+
+def test_url_normalisation():
+    assert norm_url("https://www.X.com/a/?utm_source=z") == "x.com/a"
+    assert clean_url("https://www.x.com/a/?utm_source=z&id=3") == "x.com/a?id=3"
+    assert SITE.owns("https://www.plantastichaven.com/x") and not SITE.owns("thespruce.com")
+
+
+# ---------------- crawler monitor rules ----------------
+
+def test_crawler_regression_rules():
+    from aeo.modules.crawler import compare_fetch
+    old = {"status": 200, "bytes": 41200, "text": 9000, "shell": False, "robots": "", "canonical": "https://x.com/a/", "jsonld": 2,
+           "types": ["Article", "FAQPage"], "faq": True, "org": True, "title": "A", "h1": "A", "redirects": 0}
+    new = dict(old, bytes=3195, text=17, shell=True, robots="noindex,nofollow,noarchive", jsonld=0, faq=False, org=False, types=[])
+    google = dict(old)
+    regs, fixes = compare_fetch("https://x.com/a/", "GPTBot", old, new, google, critical=True)
+    codes = {r["code"] for r in regs}
+    assert {"robots_meta", "bytes_drop", "app_shell", "ua_mismatch", "jsonld_removed", "faq_removed", "org_removed"} <= codes
+    regs, fixes = compare_fetch("https://x.com/a/", "GPTBot", new, old, google, critical=True)
+    assert {"app_shell", "jsonld_added", "faq_added"} <= {f["code"] for f in fixes}
+    regs, _ = compare_fetch("https://x.com/a/", "Googlebot", old, {"status": 503, "error": ""}, None, critical=False)
+    assert regs[0]["code"] == "status"
+    assert compare_fetch("u", "GPTBot", None, new, google, False) == ([], [])
+
+
+def test_page_set_rotation_covers_every_url_weekly():
+    from aeo.discover import SitemapEntry
+    from aeo.modules.crawler import build_page_set
+    site = Site(domain="x.com", max_pages=40)
+    sitemap = {f"https://x.com/p{i}/": SitemapEntry(f"https://x.com/p{i}/", "2025-01-01") for i in range(300)}
+    seen = set()
+    for d in range(7):
+        urls, full = build_page_set(site, sitemap, {}, __import__("collections").Counter(), date(2026, 11, 23) + timedelta(days=d))
+        seen |= set(urls)
+        assert "https://x.com/" in urls and "https://x.com/" in full
+    assert set(sitemap) <= seen
+
+
+# ---------------- answers and the lost-citation alert ----------------
+
+def _ans(qid, engine, day, named=False, cited=False, text="", cites=()):
+    return {"qid": qid, "engine": engine, "question": f"question {qid}", "monitor": "buyer", "created": f"{day}T07:00:00+00:00",
+            "named": named, "cited": cited, "text": text, "citations": [{"url": u, "title": ""} for u in cites]}
+
+
+def test_brand_detection():
+    from aeo.modules.answers import named
+    assert named("Try Plantastic Haven's guide", SITE)
+    assert named("plantastichaven.com explains it", SITE)
+    assert named("see plantastic-haven for tips", SITE)
+    assert not named("Plantastic Havens Nursery sells plants", SITE)
+    assert not named("Fantastic haven for plants", SITE)
+
+
+def test_lost_citation_rules():
+    from aeo.modules.lost_citation import detect
+    y = date(2026, 11, 28)
+    reg = {"questions": [{"id": "q1", "text": "question q1", "monitor": "brand", "added": "2026-10-01"},
+                         {"id": "q2", "text": "question q2", "monitor": "buyer", "added": "2026-10-01"},
+                         {"id": "q3", "text": "question q3", "monitor": "buyer", "added": "2026-11-26"}]}
+    b = [_ans("q1", "chatgpt", y - timedelta(days=d), named=True, cited=True, cites=["https://plantastichaven.com/a/"]) for d in (2, 3, 4)]
+    b += [_ans("q2", "gemini", y - timedelta(days=d)) for d in (2, 3)]
+    b += [_ans("q3", "claude", y - timedelta(days=1), named=True)]
+    yrows = [_ans("q1", "chatgpt", y, text="The Spruce says", cites=["https://thespruce.com/x", "https://newsite.com/1"]),
+             _ans("q2", "gemini", y, named=True, cites=["https://plantastichaven.com/b/", "https://newsite.com/2"]),
+             _ans("q3", "claude", y, cites=["https://newsite.com/3"])]
+    flags = detect(SITE, yrows, b, reg, ["thespruce.com"], y)
+    types = sorted(f["type"] for f in flags)
+    assert types == ["LOST CITE", "LOST NAME", "NEW SOURCE", "TAKEOVER", "WIN"]
+    assert next(f for f in flags if f["type"] == "TAKEOVER")["competitor"] == "thespruce.com"
+    assert not any(f["qid"] == "q3" for f in flags)  # new question, insufficient baseline
+
+
+# ---------------- citation hunt rubric ----------------
+
+def test_citation_score_and_classes():
+    from aeo.modules.citation_hunt import classify, priority, score
+    s = score(cites=8, engines=3, fit=3, feasibility="High")  # 12 + 4.5 + 9 + 6
+    assert s == 31.5 and priority("High", s) == "P1"
+    assert priority("Medium", score(2, 2, 3, "Medium")) == "P2"   # 4+3+9+3 = 19
+    assert priority("Low", score(1, 1, 1, "Low")) == "P3"
+    assert classify("https://www.reddit.com/r/houseplants/comments/abc/x/", "x", SITE, [], True, False) == ("Reddit thread", "High")
+    assert classify("https://extension.umn.edu/x", "x", SITE, [], True, False)[1] == "Not possible"
+    assert classify("https://garden.org/best-houseplants", "10 Best Houseplants for Beginners", SITE, [], True, False) == ("Listicle/review", "High")
+    assert classify("https://www.thespruce.com/best-x", "Best X", SITE, ["thespruce.com"], True, False) == ("Competitor listicle", "Low odds")
+    assert classify("https://github.com/acme/sdk", "sdk", SITE, [], True, False)[1] == "Not possible"
+
+
+# ---------------- SEO opportunities ----------------
+
+def test_opportunities():
+    from aeo.modules.opportunities import expected_ctr, find
+    from aeo.searchdata import SearchData
+    sd = SearchData(domain="x.com", queries=[
+        {"page": "https://x.com/a/", "query": "how cold can philodendron tolerate", "clicks": 2, "impressions": 400, "position": 7.2},
+        {"page": "https://x.com/b/", "query": "spider plant look alike", "clicks": 1, "impressions": 300, "position": 2.1},
+        {"page": "https://x.com/c/", "query": "how often to water a snake plant in winter", "clicks": 0, "impressions": 120, "position": 34.0}])
+    audit_rows = {"x.com/a": {"url": "https://x.com/a/", "title": "Philodendron cold", "kind": "article"},
+                  "x.com/c": {"url": "https://x.com/c/", "title": "Monstera care", "kind": "article"}}
+    items = find(SITE, sd, audit_rows, {"x.com/a": 40})
+    kinds = {i["type"] for i in items}
+    assert {"striking", "ctr", "gap", "decay"} <= kinds
+    assert expected_ctr(1) > expected_ctr(5) > expected_ctr(15)
+
+
+# ---------------- scheduler ----------------
+
+def test_autopilot_cadence(tmp_path):
+    from aeo.cli import due
+    cfg = load("sites.yaml")
+    monday, first_tue, third_tue = date(2026, 11, 30), date(2026, 12, 1), date(2026, 12, 15)
+    assert {"weekly", "opportunities", "monetize", "reddit", "crawl", "alert", "standup"} <= set(due(monday, "morning", cfg))
+    assert "answerability" in due(first_tue, "morning", cfg) and "hunt" in due(first_tue, "morning", cfg)
+    assert "answerability" not in due(third_tue, "morning", cfg)
+    assert "reddit" not in due(date(2026, 12, 5), "morning", cfg)  # Saturday
+    assert due(monday, "afternoon", cfg) == ["publish-index"]
+    steps = due(monday, "morning", cfg)
+    assert steps.index("crawl") < steps.index("alert") < steps.index("standup")
+
+
+# ---------------- fixer output ----------------
+
+def test_fixer_blocks_are_safe():
+    from aeo.modules.fixer import answer_block, faq_block
+    blk = faq_block("https://x.com/a/", [{"q": "Is it </script> safe?", "a": "Yes."}, {"q": "Q2?", "a": "A2"}], gutenberg=True)
+    assert "<!-- wp:html -->" in blk and '"FAQPage"' in blk and "</script> safe" not in blk
+    data = json.loads(blk.split('ld+json">', 1)[1].split("</script>")[0].replace("<\\/", "</"))
+    assert data["mainEntity"][0]["acceptedAnswer"]["text"] == "Yes."
+    ab = answer_block("Water <b>weekly</b>.", gutenberg=False)
+    assert "&lt;b&gt;" in ab and "aeo-quick-answer" in ab
+
+
+def test_numbers_grounded():
+    from aeo.modules.answerability import numbers_grounded
+    assert numbers_grounded("Keep it above 55°F.", "philodendrons like 55 degrees")
+    assert not numbers_grounded("Keep it above 45°F.", "philodendrons like 55 degrees")
+
+
+# ---------------- engines (no network) ----------------
+
+def test_openai_and_gemini_parsing(monkeypatch):
+    from aeo import engines
+    openai_out = {"output": [{"type": "web_search_call", "action": {"sources": [{"type": "url", "url": "https://a.com/x"}]}},
+                             {"type": "message", "content": [{"type": "output_text", "text": "Answer [a](https://a.com/x)",
+                                                              "annotations": [{"type": "url_citation", "url": "https://a.com/x", "title": "A"}]}]}]}
+    gemini_out = {"candidates": [{"content": {"parts": [{"text": "thinking", "thought": True}, {"text": "Final answer"}]},
+                                  "groundingMetadata": {"groundingChunks": [{"web": {"uri": "https://b.com/y", "title": "b.com"}}],
+                                                        "groundingSupports": [{"groundingChunkIndices": [0]}]}}]}
+    monkeypatch.setenv("OPENAI_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(engines, "_post", lambda url, h, b: openai_out if "openai" in url else gemini_out)
+    a = engines.ask(Engine("chatgpt", "openai", "gpt-6-luna"), "q?", "x.com", "q1", "buyer")
+    assert a.text.startswith("Answer") and a.citations[0]["url"] == "https://a.com/x" and not a.error
+    g = engines.ask(Engine("gemini", "gemini", "gemini-3.8-flash"), "q?")
+    assert g.text == "Final answer" and g.citations[0]["url"] == "https://b.com/y"
+    monkeypatch.setattr(engines, "_post", lambda *a: (_ for _ in ()).throw(RuntimeError("HTTP 500: boom")))
+    assert "boom" in engines.ask(Engine("chatgpt", "openai", "m"), "q?").error  # never raises
+
+
+# ---------------- records and the master doc ----------------
+
+def test_actions_dedupe_and_master_doc(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    row, created = store.add_action("plantastichaven.com", "add FAQPage schema to https://plantastichaven.com/a/", "test", "Eng")
+    _, again = store.add_action("plantastichaven.com", "Add FAQPage schema to https://plantastichaven.com/a/ ", "test", "Eng")
+    assert created and not again and len(store.open_actions()) == 1
+    store.add_alerts("plantastichaven.com", [{"date": "2026-11-28", "type": "WIN", "engine": "gemini", "question": "q", "detail": "d", "fix": "keep"}])
+    from aeo import masterdoc
+    cfg = load("sites.yaml")
+    masterdoc.render_all(cfg, [cfg.site("plantastichaven.com")], date(2026, 11, 28))
+    doc = (tmp_path / "master" / "plantastichaven.com.md").read_text(encoding="utf-8")
+    assert "## Action tracker" in doc and "add FAQPage schema" in doc and "## Alert log" in doc and "WIN" in doc
+    assert store.close_action(row["id"]) and not store.open_actions()
+
+
+def test_standup_verifies_done_from_audit():
+    from aeo.modules.standup import verify_done
+    row = {"action": "add FAQPage schema to https://x.com/a/", "added": "2026-11-20", "link": "", "evidence": ""}
+    audit_rows = {"x.com/a": {"url": "https://x.com/a/", "checked": "2026-11-27", "issues": []}}
+    assert "faq_schema_missing resolved" in verify_done(row, audit_rows, [], "2026-11-20")
+    audit_rows["x.com/a"]["issues"] = [{"code": "faq_schema_missing"}]
+    assert verify_done(row, audit_rows, [], "2026-11-20") == ""
+
+
+def test_llms_txt_generation():
+    from aeo.modules.generate import llms_txt
+    rows = [{"url": "https://x.com/", "kind": "home", "status": 200, "score": 80, "meta_description": "Plant care guides.", "issues": []},
+            {"url": "https://x.com/a/", "kind": "article", "status": 200, "score": 70, "title": "Guide [A]", "meta_description": "About A", "demand": 9, "issues": []},
+            {"url": "https://x.com/n/", "kind": "article", "status": 200, "score": 0, "title": "Hidden", "issues": [{"code": "noindex"}]}]
+    txt = llms_txt(SITE, rows)
+    assert txt.startswith("# PlantasticHaven") and "> Plant care guides." in txt
+    assert "- [Guide (A)](https://x.com/a/): About A" in txt and "Hidden" not in txt
+
+
+def test_answer_rotation_prefers_unasked_and_respects_budget(tmp_path, monkeypatch):
+    from aeo.modules.answers import plan
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setenv("OPENAI_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    cfg = load("sites.yaml")
+    site = cfg.site("plantastichaven.com")
+    reg = {"questions": [{"id": f"q{i}", "text": f"question {i}", "monitor": "brand" if i == 3 else "buyer"} for i in range(1, 5)]}
+    day = date(2026, 11, 28)
+    store.append_jsonl(store.data("answers", site.domain, "2026-11-27.jsonl"),
+                       [{"qid": "q1", "engine": "chatgpt", "created": "2026-11-27T07:00:00+00:00", "error": ""}])
+    jobs = plan(cfg, site, reg, day, budget=5)
+    assert len(jobs) == 5
+    assert ("q1", "chatgpt") not in {(q["id"], e.name) for q, e in jobs}   # asked yesterday: goes last
+    assert jobs[0][0]["id"] == "q3"                                        # brand questions break ties
+    assert {e.name for _, e in jobs} == {"chatgpt", "gemini"}              # only engines with keys

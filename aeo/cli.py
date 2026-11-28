@@ -1,0 +1,165 @@
+"""Command line: python -m aeo <command> [--site domain ...] [--no-post]
+
+  autopilot [--slot morning|afternoon]   run whatever the cadence says is due now (the scheduler)
+  daily                                  pull → crawl → answers → alert → standup
+  pull | crawl | answers | alert | standup | publish-index | reddit | weekly [--publish]
+  hunt | panel [--approve 1,3|all|skip] | compare | entity | answerability
+  opportunities | monetize | generate | fix [--apply]
+  site [--site-out dist] [--mirror build ...]   build the dashboard
+  status | done <id> | init
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+import traceback
+from datetime import timedelta
+from pathlib import Path
+
+from . import masterdoc, notify, store
+from .config import load
+from .llm import Drafter, has_credentials
+from .modules import Ctx
+from .modules import (answerability, answers, citation_hunt, comparison, crawler, entity, fixer, generate, lost_citation,
+                      monetize, opportunities, panel, publish_index, reddit, standup, weekly)
+
+PER_SITE = {
+    "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
+    "reddit": reddit.run, "hunt": citation_hunt.run, "panel": panel.run, "compare": comparison.run, "entity": entity.run,
+    "answerability": answerability.run, "opportunities": opportunities.run, "monetize": monetize.run, "generate": generate.run,
+}
+
+
+def due(day, slot: str, cfg) -> list[str]:
+    """The skillset's cadence, in the configured timezone."""
+    if slot == "afternoon":
+        return ["publish-index"]
+    wd = day.weekday()  # Monday = 0
+    steps = ["pull", "crawl", "answers", "alert"]
+    if any(cfg.fixes_for(s) for s in cfg.sites):
+        steps.append("fix")
+    steps.append("standup")
+    if wd < 5:
+        steps.append("reddit")
+    if wd == 0:
+        steps += ["weekly", "opportunities", "monetize"]
+    if wd == 1:
+        steps.append("hunt")
+        if day.day <= 7:  # first Tuesday of the month (cron cannot express this reliably)
+            steps.append("answerability")
+    if wd == 2:
+        steps += ["panel", "compare"]
+    if wd == 3:
+        steps.append("entity")
+    if wd == 4:
+        steps.append("generate")
+    return steps
+
+
+def run_step(step: str, ctx: Ctx, sites, args) -> dict:
+    out = {}
+    if step == "pull":
+        from .searchdata import pull
+        return pull(ctx.cfg, sites, ctx.day, log=ctx.log)
+    if step == "answers":
+        return answers.run(ctx, sites)
+    for site in sites:
+        started = time.monotonic()
+        try:
+            if step == "weekly":
+                res = weekly.run(ctx, site, publish_now=getattr(args, "publish", False))
+            elif step == "fix":
+                res = fixer.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
+            else:
+                res = PER_SITE[step](ctx, site)
+        except Exception as exc:  # one site failing must never stop the portfolio
+            ctx.log(f"[{site.domain}] {step} FAILED: {type(exc).__name__}: {exc}")
+            traceback.print_exc(file=sys.stderr)
+            res = {"error": f"{type(exc).__name__}: {exc}"}
+        res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log")} | {"seconds": round(time.monotonic() - started, 1)}
+        out[site.domain] = res
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="aeo", description="Answer Engine Optimization engine for a portfolio of websites")
+    ap.add_argument("command")
+    ap.add_argument("rest", nargs="*")
+    ap.add_argument("--config", default="sites.yaml")
+    ap.add_argument("--site", action="append", help="limit to one or more domains")
+    ap.add_argument("--no-post", action="store_true", help="write reports but deliver nothing")
+    ap.add_argument("--slot", default="morning", choices=["morning", "afternoon"])
+    ap.add_argument("--publish", action="store_true", help="weekly: publish the approved report")
+    ap.add_argument("--apply", action="store_true", help="fix: save changes to WordPress")
+    ap.add_argument("--approve", help="panel: approve proposals (1,3 | all | skip)")
+    ap.add_argument("--no-fix", action="store_true", help="autopilot: skip the WordPress fixer this run")
+    ap.add_argument("--full", action="store_true", help="crawl: check every sitemap URL today (ignore max_pages)")
+    ap.add_argument("--site-out", default="dist")
+    ap.add_argument("--mirror", nargs="*", default=[])
+    args = ap.parse_args(argv)
+
+    cfg = load(store.path(args.config) if not Path(args.config).is_absolute() else args.config)
+    day = store.today(cfg.timezone)
+    sites = cfg.select(args.site)
+    if args.full:
+        for s in sites:
+            s.max_pages = 100000
+    if args.no_post:
+        notify.disable()
+    ctx = Ctx(cfg=cfg, day=day, drafter=Drafter(cfg.drafting_model, cfg.drafting_effort, cfg.max_drafts_per_run), deliver=not args.no_post)
+    cmd = args.command
+
+    if cmd == "site":
+        from .site import build
+        out = build(Path(args.site_out), args.mirror)
+        print(f"dashboard written to {out}")
+        return 0
+    if cmd == "status":
+        print(json.dumps({"day": str(day), "sites": [s.domain for s in sites], "engines": [e.name for e in cfg.live_engines],
+                          "claude_drafting": has_credentials(), "delivery": notify.configured(),
+                          "open_actions": {s.domain: len(store.open_actions(s.domain)) for s in sites}}, indent=1))
+        return 0
+    if cmd == "done":
+        ok = store.close_action(int(args.rest[0]), day, "closed by hand")
+        print("closed" if ok else "no open action with that id")
+        masterdoc.render_all(cfg, cfg.sites, day)
+        return 0 if ok else 1
+    if cmd == "init":
+        for s in sites:
+            reg = panel.ensure(s, cfg.questions_per_site, day)
+            print(f"[{s.domain}] panel: {len(reg.get('questions', []))} questions")
+        masterdoc.render_all(cfg, sites, day)
+        return 0
+    if cmd == "panel" and args.approve:
+        for s in sites:
+            print(f"[{s.domain}] " + "; ".join(panel.approve(s, args.approve, day)))
+        return 0
+
+    aliases = {"alert": "alert", "lost-citation": "alert", "comparison": "compare", "citation-hunt": "hunt", "llms": "generate", "schema": "generate",
+               "publish": "publish-index"}
+    if cmd == "daily":
+        steps = ["pull", "crawl", "answers", "alert", "standup"]
+    elif cmd == "autopilot":
+        args.autopilot = True
+        steps = [s for s in due(day, args.slot, cfg) if not (args.no_fix and s == "fix")]
+    else:
+        steps = [aliases.get(cmd, cmd)]
+    unknown = [s for s in steps if s not in PER_SITE and s not in ("pull", "answers", "weekly", "fix")]
+    if unknown:
+        ap.error(f"unknown command: {cmd}")
+    summary = {"day": str(day), "slot": args.slot if cmd == "autopilot" else cmd, "steps": {}}
+    for step in steps:
+        ctx.log(f"== {step} ==")
+        t = time.monotonic()
+        summary["steps"][step] = run_step(step, ctx, sites, args)
+        ctx.log(f"== {step} done in {time.monotonic() - t:.0f}s")
+    masterdoc.render_all(cfg, cfg.sites, day)
+    store.write_json(store.data("runs", f"{day}-{summary['slot']}.json"), summary)
+    print(json.dumps(summary, indent=1, default=str)[:6000])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

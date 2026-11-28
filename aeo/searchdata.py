@@ -1,0 +1,329 @@
+"""Search and analytics data: Google Search Console, Bing Webmaster and GA4 (AI referrals).
+
+Sources, first that works wins:
+ 1. The official APIs, with the same secrets as the portfolio's other engines:
+    GSC_SERVICE_ACCOUNT_JSON (Search Console + GA4, read-only) and BING_API_KEY.
+ 2. `search_data_repo` in sites.yaml: a repository that already publishes these CSVs
+    (data/gsc|bing|ga4/<domain>/...), e.g. douphealth/amazon-optimization. Read-only, no secret.
+
+Everything lands in data/search/<domain>/ as CSV plus meta.json saying where it came from.
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.parse import quote
+
+import requests
+
+from . import store
+from .config import Config, Site, norm_url
+
+AI_SOURCES = re.compile(r"(chatgpt\.com|chat\.openai\.com|openai|perplexity|claude\.ai|anthropic|gemini\.google|bard\.google|copilot\.microsoft|bing\.com/chat|you\.com|phind|mistral|grok|deepseek|meta\.ai)", re.I)
+GA4_AI_REGEX = r"chatgpt\.com|chat\.openai\.com|perplexity|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|you\.com|phind\.com|mistral\.ai|grok\.com|deepseek|meta\.ai"
+SC = "https://www.googleapis.com/auth/webmasters.readonly"
+GA = "https://www.googleapis.com/auth/analytics.readonly"
+LAG = 3
+
+
+def folder(domain: str) -> Path:
+    return store.data("search", domain)
+
+
+def _write_csv(p: Path, fields: list[str], rows: list[dict]) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def _read_csv(p: Path) -> list[dict]:
+    if not p.exists():
+        return []
+    with p.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+# ---------------- Google auth ----------------
+
+def google_info() -> dict | None:
+    raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip()
+    if raw:
+        return json.loads(raw)
+    p = os.environ.get("GSC_SERVICE_ACCOUNT_FILE", "").strip()
+    return json.loads(Path(p).read_text()) if p and Path(p).exists() else None
+
+
+def google_session(*scopes: str):
+    from google.auth.transport.requests import AuthorizedSession
+    from google.oauth2 import service_account
+    creds = service_account.Credentials.from_service_account_info(google_info(), scopes=list(scopes))
+    return AuthorizedSession(creds)
+
+
+# ---------------- Search Console ----------------
+
+def _gsc_query(sess, prop: str, body: dict) -> list[dict]:
+    url = f"https://www.googleapis.com/webmasters/v3/sites/{quote(prop, safe='')}/searchAnalytics/query"
+    rows, start = [], 0
+    while True:
+        r = sess.post(url, json={**body, "rowLimit": 25000, "startRow": start}, timeout=120)
+        r.raise_for_status()
+        batch = r.json().get("rows", [])
+        rows += batch
+        if len(batch) < 25000:
+            return rows
+        start += 25000
+
+
+def gsc_property(sess, site: Site) -> str | None:
+    r = sess.get("https://www.googleapis.com/webmasters/v3/sites", timeout=60)
+    r.raise_for_status()
+    have = [e["siteUrl"] for e in r.json().get("siteEntry", []) if e.get("permissionLevel") != "siteUnverifiedUser"]
+    for c in (site.gsc_property, f"sc-domain:{site.domain}", f"https://{site.domain}/", f"https://www.{site.domain}/"):
+        if c and c in have:
+            return c
+    return None
+
+
+def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
+    prop = gsc_property(sess, site)
+    if not prop:
+        log(f"[{site.domain}] Search Console: no property this service account can read")
+        return False
+    end = today - timedelta(days=LAG)
+    start = end - timedelta(days=days - 1)
+    rng = {"startDate": str(start), "endDate": str(end), "type": "web"}
+    pages = [{"page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 2)}
+             for r in _gsc_query(sess, prop, {**rng, "dimensions": ["page"]})]
+    pq = [{"page": r["keys"][0], "query": r["keys"][1], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 2)}
+          for r in _gsc_query(sess, prop, {**rng, "dimensions": ["page", "query"]})]
+    daily = [{"date": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 2)}
+             for r in _gsc_query(sess, prop, {"startDate": str(end - timedelta(days=89)), "endDate": str(end), "type": "web", "dimensions": ["date"]})]
+    # query x date for the weekly report (country-filtered later if configured)
+    qd = [{"date": r["keys"][0], "query": r["keys"][1], "country": r["keys"][2], "clicks": r["clicks"], "impressions": r["impressions"]}
+          for r in _gsc_query(sess, prop, {"startDate": str(end - timedelta(days=20)), "endDate": str(end), "type": "web", "dimensions": ["date", "query", "country"]})]
+    f = folder(site.domain)
+    _write_csv(f / "gsc_pages.csv", ["page", "clicks", "impressions", "position"], pages)
+    _write_csv(f / "gsc_queries.csv", ["page", "query", "clicks", "impressions", "position"], pq)
+    _write_csv(f / "gsc_daily.csv", ["date", "clicks", "impressions", "position"], daily)
+    _write_csv(f / "gsc_query_daily.csv", ["date", "query", "country", "clicks", "impressions"], qd)
+    _meta(site.domain, "gsc", {"source": "api", "property": prop, "start": str(start), "end": str(end)})
+    log(f"[{site.domain}] Search Console: {len(pages)} pages, {len(pq)} page-queries from {prop}")
+    return True
+
+
+# ---------------- GA4 AI referrals ----------------
+
+def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
+    if not site.ga4_properties:
+        return False
+    start, end = today - timedelta(days=35), today - timedelta(days=1)
+    for prop in site.ga4_properties:
+        body = {
+            "dateRanges": [{"startDate": str(start), "endDate": str(end)}],
+            "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "landingPage"}],
+            "metrics": [{"name": "sessions"}, {"name": "newUsers"}, {"name": "keyEvents"}],
+            "dimensionFilter": {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": GA4_AI_REGEX, "caseSensitive": False}}},
+            "limit": 100000,
+        }
+        try:
+            r = sess.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport", json=body, timeout=120)
+            r.raise_for_status()
+        except Exception as exc:
+            log(f"[{site.domain}] GA4 {prop}: {exc}")
+            continue
+        rows = []
+        for row in r.json().get("rows", []) or []:
+            d, src, landing = (v["value"] for v in row["dimensionValues"])
+            sessions, new_users, key_events = (float(v["value"]) for v in row["metricValues"])
+            rows.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "source": src, "landing": landing,
+                         "sessions": int(sessions), "new_users": int(new_users), "key_events": int(key_events)})
+        _write_csv(folder(site.domain) / "ai_referrals.csv", ["date", "source", "landing", "sessions", "new_users", "key_events"], rows)
+        _meta(site.domain, "ga4", {"source": "api", "property": str(prop), "start": str(start), "end": str(end)})
+        log(f"[{site.domain}] GA4: {sum(x['sessions'] for x in rows)} AI-referral sessions in 35 days ({prop})")
+        return True
+    return False
+
+
+# ---------------- Bing Webmaster ----------------
+
+def pull_bing(site: Site, key: str, log=print) -> bool:
+    base = "https://ssl.bing.com/webmaster/api.svc/json"
+    site_url = site.bing_site or f"https://{site.domain}/"
+    out = {}
+    for method, fname in (("GetQueryStats", "bing_queries.csv"), ("GetPageStats", "bing_pages.csv")):
+        try:
+            r = requests.get(f"{base}/{method}", params={"siteUrl": site_url, "apikey": key}, timeout=60)
+            r.raise_for_status()
+            rows = r.json().get("d", []) or []
+        except Exception as exc:
+            log(f"[{site.domain}] Bing {method}: {exc}")
+            return False
+        agg: dict[str, dict] = {}
+        for x in rows[-400:]:
+            k = x.get("Query", "")
+            a = agg.setdefault(k, {"key": k, "clicks": 0, "impressions": 0, "position": 0.0, "n": 0})
+            a["clicks"] += int(x.get("Clicks", 0) or 0)
+            a["impressions"] += int(x.get("Impressions", 0) or 0)
+            a["position"] += float(x.get("AvgImpressionPosition", 0) or 0)
+            a["n"] += 1
+        col = "query" if method == "GetQueryStats" else "page"
+        out[fname] = [{col: a["key"], "clicks": a["clicks"], "impressions": a["impressions"], "position": round(a["position"] / max(a["n"], 1), 1)} for a in agg.values()]
+        _write_csv(folder(site.domain) / fname, [col, "clicks", "impressions", "position"], out[fname])
+    _meta(site.domain, "bing", {"source": "api", "site_url": site_url})
+    log(f"[{site.domain}] Bing: {len(out.get('bing_queries.csv', []))} queries")
+    return True
+
+
+# ---------------- fallback: a repository that already publishes the data ----------------
+
+SIBLING_FILES = {
+    "gsc/{d}/pages.csv": "gsc_pages.csv",
+    "gsc/{d}/queries.csv": "gsc_queries.csv",
+    "gsc/{d}/daily.csv": "gsc_daily.csv",
+    "bing/{d}/queries.csv": "bing_queries.csv",
+    "bing/{d}/pages.csv": "bing_pages.csv",
+    "ga4/{d}/sources.csv": "ga4_sources.csv",
+    "ga4/{d}/sessions.csv": "ga4_sessions.csv",
+}
+
+
+def pull_sibling(site: Site, repo: str, log=print) -> int:
+    got = 0
+    for remote, local in SIBLING_FILES.items():
+        url = f"https://raw.githubusercontent.com/{repo}/main/data/{remote.format(d=site.domain)}"
+        try:
+            r = requests.get(url, timeout=30)
+        except requests.RequestException:
+            continue
+        if r.status_code == 200 and r.text.strip():
+            p = folder(site.domain) / local
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(r.text, encoding="utf-8")
+            got += 1
+    if got:
+        meta = {}
+        for kind in ("gsc", "ga4", "bing"):
+            try:
+                m = requests.get(f"https://raw.githubusercontent.com/{repo}/main/data/{kind}/{site.domain}/meta.json", timeout=30)
+                if m.status_code == 200:
+                    meta[kind] = {"source": f"github:{repo}", **{k: v for k, v in m.json().items() if k in ("property", "start", "end", "pulled", "site_url")}}
+            except (requests.RequestException, ValueError):
+                pass
+        for kind, value in meta.items():
+            _meta(site.domain, kind, value)
+        log(f"[{site.domain}] search data: {got} files from {repo}")
+    return got
+
+
+def _meta(domain: str, kind: str, value: dict) -> None:
+    p = folder(domain) / "meta.json"
+    meta = store.read_json(p, {}) or {}
+    meta[kind] = value
+    store.write_json(p, meta)
+
+
+def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, str]:
+    """Refresh search data for `sites`. Returns {domain: what was used}."""
+    status = {}
+    sess_sc = sess_ga = None
+    if google_info():
+        try:
+            sess_sc, sess_ga = google_session(SC), google_session(GA)
+        except Exception as exc:
+            log(f"Google auth failed: {exc}")
+    bing_key = os.environ.get("BING_API_KEY", "").strip()
+    for site in sites:
+        used = []
+        try:
+            if sess_sc and pull_gsc(site, sess_sc, today, log=log):
+                used.append("gsc-api")
+            if sess_ga and pull_ga4(site, sess_ga, today, log=log):
+                used.append("ga4-api")
+            if bing_key and pull_bing(site, bing_key, log=log):
+                used.append("bing-api")
+        except Exception as exc:  # one site failing must not stop the rest
+            log(f"[{site.domain}] API pull failed: {exc}")
+        if len(used) < 2 and cfg.search_data_repo:
+            if pull_sibling(site, cfg.search_data_repo, log=log):
+                used.append(f"repo:{cfg.search_data_repo}")
+        status[site.domain] = ", ".join(used) or "none"
+    return status
+
+
+# ---------------- reading ----------------
+
+def _num(v) -> float:
+    try:
+        return float(v or 0)
+    except ValueError:
+        return 0.0
+
+
+@dataclass
+class SearchData:
+    domain: str
+    pages: dict[str, dict] = field(default_factory=dict)        # norm url -> {url, clicks, impressions, position}
+    queries: list[dict] = field(default_factory=list)          # GSC page x query
+    bing_pages: dict[str, dict] = field(default_factory=dict)
+    bing_queries: list[dict] = field(default_factory=list)
+    daily: list[dict] = field(default_factory=list)
+    query_daily: list[dict] = field(default_factory=list)
+    ai_referrals: list[dict] = field(default_factory=list)     # daily rows when GA4 API pulled
+    ga4_sources: list[dict] = field(default_factory=list)      # window totals per source (fallback)
+    meta: dict = field(default_factory=dict)
+
+    @property
+    def has_gsc(self) -> bool:
+        return bool(self.pages or self.queries)
+
+    def page_value(self, url: str) -> float:
+        """Demand for a page: clicks plus a share of impressions, Google and Bing together."""
+        k = norm_url(url)
+        g, b = self.pages.get(k, {}), self.bing_pages.get(k, {})
+        return _num(g.get("clicks")) + _num(b.get("clicks")) + (_num(g.get("impressions")) + _num(b.get("impressions"))) / 40
+
+    def top_query(self, url: str) -> str:
+        k = norm_url(url)
+        rows = [q for q in self.queries if norm_url(q["page"]) == k]
+        rows.sort(key=lambda q: (-_num(q["impressions"]), -_num(q["clicks"])))
+        return rows[0]["query"] if rows else ""
+
+    def queries_for(self, url: str) -> list[dict]:
+        k = norm_url(url)
+        return [q for q in self.queries if norm_url(q["page"]) == k]
+
+    def ai_sessions(self, start: date | None = None, end: date | None = None) -> int:
+        if self.ai_referrals:
+            return sum(int(_num(r["sessions"])) for r in self.ai_referrals
+                       if (start is None or r["date"] >= str(start)) and (end is None or r["date"] <= str(end)))
+        return sum(int(_num(r.get("sessions"))) for r in self.ga4_sources if AI_SOURCES.search(r.get("source", "")))
+
+
+def load(domain: str) -> SearchData:
+    f = folder(domain)
+    sd = SearchData(domain=domain, meta=store.read_json(f / "meta.json", {}) or {})
+    for r in _read_csv(f / "gsc_pages.csv"):
+        sd.pages[norm_url(r["page"])] = {"url": r["page"], "clicks": _num(r["clicks"]), "impressions": _num(r["impressions"]), "position": _num(r["position"])}
+    sd.queries = [{**r, "clicks": _num(r["clicks"]), "impressions": _num(r["impressions"]), "position": _num(r["position"])} for r in _read_csv(f / "gsc_queries.csv")]
+    for r in _read_csv(f / "bing_pages.csv"):
+        if r.get("page"):
+            sd.bing_pages[norm_url(r["page"])] = {"url": r["page"], "clicks": _num(r.get("clicks")), "impressions": _num(r.get("impressions")), "position": _num(r.get("position"))}
+    sd.bing_queries = [{**r, "clicks": _num(r.get("clicks")), "impressions": _num(r.get("impressions")), "position": _num(r.get("position"))} for r in _read_csv(f / "bing_queries.csv")]
+    sd.daily = _read_csv(f / "gsc_daily.csv")
+    sd.query_daily = _read_csv(f / "gsc_query_daily.csv")
+    sd.ai_referrals = _read_csv(f / "ai_referrals.csv")
+    sd.ga4_sources = _read_csv(f / "ga4_sources.csv")
+    return sd
+
+
+def csv_rows(text: str) -> list[dict]:
+    return list(csv.DictReader(io.StringIO(text)))

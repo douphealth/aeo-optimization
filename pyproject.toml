@@ -1,0 +1,18 @@
+[project]
+name = "aeo-engine"
+version = "1.0.0"
+description = "Answer Engine Optimization for a portfolio of websites: crawler visibility, AI-answer tracking, lost-citation alerts, page fixes, SEO and monetization opportunities."
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31", "PyYAML>=6.0", "google-auth>=2.30", "beautifulsoup4>=4.12", "lxml>=5.0", "anthropic>=2.14", "tzdata"]
+
+[project.scripts]
+aeo = "aeo.cli:main"
+
+[tool.setuptools]
+packages = ["aeo", "aeo.modules"]
+
+[tool.setuptools.package-data]
+aeo = ["dashboard/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

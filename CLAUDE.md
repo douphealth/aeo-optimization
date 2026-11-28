@@ -1,0 +1,36 @@
+# AEO engine — working notes for Claude
+
+This repository runs Answer Engine Optimization for the portfolio in `sites.yaml`. The eleven AEO
+skills in `.claude/skills/` are the specifications; `aeo/modules/` implements each one as code that
+GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
+
+| Skill (`.claude/skills/…`) | Module | Command |
+|---|---|---|
+| aeo-crawler-visibility-monitor | `aeo/modules/crawler.py` (+ page audit) | `python -m aeo crawl` |
+| aeo-lost-citation-alert | `aeo/modules/lost_citation.py` | `python -m aeo alert` |
+| aeo-daily-standup | `aeo/modules/standup.py` | `python -m aeo standup` |
+| aeo-publish-to-index-pipeline | `aeo/modules/publish_index.py` | `python -m aeo publish-index` |
+| reddit-aeo-engagement-tracker | `aeo/modules/reddit.py` | `python -m aeo reddit` |
+| weekly-aeo-seo-report | `aeo/modules/weekly.py` | `python -m aeo weekly [--publish]` |
+| ai-citation-target-hunt | `aeo/modules/citation_hunt.py` | `python -m aeo hunt` |
+| aeo-question-panel-refresh | `aeo/modules/panel.py` | `python -m aeo panel [--approve 1,3]` |
+| aeo-comparison-page-monitor | `aeo/modules/comparison.py` | `python -m aeo compare` |
+| aeo-entity-consistency-audit | `aeo/modules/entity.py` | `python -m aeo entity` |
+| docs-answerability-pass | `aeo/modules/answerability.py` | `python -m aeo answerability` |
+
+Beyond the skills: `answers.py` (the AI-answer tracker), `opportunities.py` (SEO), `monetize.py`,
+`generate.py` (llms.txt + JSON-LD), `fixer.py` (WordPress fixes, opt-in).
+
+## Rules that carry over from the skills
+- Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
+  Drafts (Reddit replies, outreach) are for the owner to review and send by hand.
+- Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
+  weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
+- Never invent baselines, history or canonical facts. Missing data is reported as missing.
+- The only writes to live sites are the fixes named in `auto_fix`, on sites whose
+  `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check.
+
+## Working here
+- `python -m pytest -q` before committing. Tests never touch the network.
+- `master/*.md` is generated from `data/`; change data or code, never the master docs.
+- Add `--no-post` to any command to write reports without delivering them.

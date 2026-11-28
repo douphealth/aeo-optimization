@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "aeo-crawler-visibility-monitor",
+    "updatedAt": "2026-10-22T20:32:33.231Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "a6db77324e7e70db50785589642b3187f23da0083560332318e858b7ed1a8eb0"
+      }
+    ]
+  },
+  {
+    "slug": "aeo-lost-citation-alert",
+    "updatedAt": "2026-10-22T20:32:44.402Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "bb2ac1643cf115de329be099820df9c48513d1241aa3ebf9017d7b023afc6381"
+      }
+    ]
+  },
+  {
+    "slug": "aeo-daily-standup",
+    "updatedAt": "2026-10-22T20:32:55.777Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "d9ff62ab3cdbc1f39e87364f239187f7fe711bfda16068baf3b94acb4833e6d0"
+      }
+    ]
+  },
+  {
+    "slug": "aeo-publish-to-index-pipeline",
+    "updatedAt": "2026-10-22T20:33:08.346Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "b1fa25c076d8b8a85b2bb67e07b57672df7d721d001cf964e1c85f3b4c1d22ff"
+      }
+    ]
+  },
+  {
+    "slug": "reddit-aeo-engagement-tracker",
+    "updatedAt": "2026-10-22T20:33:19.794Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "85a377509ccea27c7e2d2ecaa42115bc3f91545f38cfa4aa89abd009307ba81e"
+      }
+    ]
+  },
+  {
+    "slug": "weekly-aeo-seo-report",
+    "updatedAt": "2026-10-22T20:33:32.825Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "fd152ffa308c794a7f1e11740f459e32bb6b6893439a8ae408ee8dd59e34bde0"
+      }
+    ]
+  },
+  {
+    "slug": "ai-citation-target-hunt",
+    "updatedAt": "2026-10-22T20:33:43.841Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "8090b1acae1fc70392e66b6e91b54035cdb206ce1fd1af4a43279cb862028a19"
+      }
+    ]
+  },
+  {
+    "slug": "aeo-question-panel-refresh",
+    "updatedAt": "2026-10-22T20:33:56.277Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "45cb98cde7c43f1d23e31935b32e9ae7942ab3691a61a92bc00a6315b13c3d97"
+      }
+    ]
+  },
+  {
+    "slug": "aeo-comparison-page-monitor",
+    "updatedAt": "2026-10-22T20:34:09.394Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "3dfa855449bc37a28786e8f0131e538822410ffded8efcf48d254c959c61505e"
+      }
+    ]
+  },
+  {
+    "slug": "aeo-entity-consistency-audit",
+    "updatedAt": "2026-10-22T20:34:21.567Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "d84c251c3c1230c62299d3b94bf1941629eb67eb0ff1530b259169cc232cc46b"
+      }
+    ]
+  },
+  {
+    "slug": "docs-answerability-pass",
+    "updatedAt": "2026-10-22T20:34:33.190Z",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "c6cc8a442937a283fc07ee12ea9479ed50e86a3357756460d1855e462cb5d4c7"
+      }
+    ]
+  }
+]

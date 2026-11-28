@@ -1,0 +1,120 @@
+# AEO engine configuration: the portfolio, the AI answer engines it is measured on, and what the
+# engine may do on its own. Secrets never go here (see README "Secrets").
+
+repository: douphealth/aeo-optimization
+timezone: Europe/Athens          # schedule and report dates
+owner: owner                     # the label used for owner actions; DMs go only to the owner destination
+
+# Search Console / Bing / GA4 data. Pulled from the official APIs when GSC_SERVICE_ACCOUNT_JSON and
+# BING_API_KEY are set; otherwise read from this repository, which already publishes them.
+search_data_repo: douphealth/amazon-optimization
+search_country: ""               # e.g. "usa" to filter the weekly report's Google numbers; "" = all countries
+
+# AI answer engines the tracker asks the panel questions. Each runs only while its API key secret is
+# set. Model ids verified against the providers' docs on 2026-11-28.
+engines:
+  chatgpt:    {provider: openai,     model: gpt-6-luna}        # OPENAI_API_KEY  (Responses API + web_search)
+  perplexity: {provider: perplexity, model: fast}              # PERPLEXITY_API_KEY (Agent API, effort "fast")
+  gemini:     {provider: gemini,     model: gemini-3.8-flash}  # GEMINI_API_KEY  (google_search grounding)
+  claude:     {provider: anthropic,  model: claude-opus-5-5}   # ANTHROPIC_API_KEY (web search tool)
+
+answers:
+  daily_budget: 120              # engine calls per day across all sites (cost cap)
+  questions_per_site: 16         # panel size when a site's registry is first created
+
+# Claude drafts answer-first intros, FAQs, outlines, titles and Reddit replies (ANTHROPIC_API_KEY).
+drafting:
+  model: claude-opus-5-5
+  effort: medium
+  max_drafts_per_run: 40
+
+# Fixes the engine may apply to WordPress on its own, only on sites whose WP_AUTH_<DOMAIN> secret is
+# set. faq_schema: FAQPage JSON-LD from a page's own visible Q&A. answer_box (off): a Claude-drafted,
+# number-checked "Quick answer" paragraph at the top of pages that do not answer their question.
+auto_fix: [faq_schema]
+
+# Submit new/changed URLs that pass every check to IndexNow (INDEXNOW_KEY). Off: the portfolio's
+# Amazon engine already submits weekly; switch on for same-day submission.
+submit_to_index: false
+
+defaults:
+  max_pages: 250
+  concurrency: 4
+  critical_pages: ["/"]
+  skip_sitemaps: "(category|post_tag|tag|author|product_cat)-sitemap|sitemap-(categories|tags|authors)"
+
+sites:
+  - domain: gearuptofit.com
+    name: GearUpToFit
+    brand_names: [GearUpToFit, Gear Up To Fit]
+    topics: [running shoes, fitness equipment, training plans]
+    subreddits: [running, RunningShoeGeeks, homegym]
+    gsc_property: "https://gearuptofit.com/"
+    ga4_properties: [250003756, 375653719]
+
+  - domain: plantastichaven.com
+    name: PlantasticHaven
+    brand_names: [PlantasticHaven, Plantastic Haven]
+    topics: [houseplant care, indoor plants, philodendron care]
+    subreddits: [houseplants, IndoorGarden, plantclinic]
+    gsc_property: "sc-domain:plantastichaven.com"
+    ga4_properties: [378647208]
+
+  - domain: micegoneguide.com
+    name: Mice Gone Guide
+    brand_names: [Mice Gone Guide, MiceGoneGuide]
+    topics: [mouse removal, rodent prevention, pest control]
+    subreddits: [pestcontrol, HomeImprovement]
+    gsc_property: "sc-domain:micegoneguide.com"
+    ga4_properties: [546636374]
+
+  - domain: gearuptogrow.com
+    name: Gear Up to Grow
+    brand_names: [Gear Up to Grow, GearUpToGrow]
+    topics: [productivity, habits, focus, learning]
+    subreddits: [productivity, getdisciplined]
+    gsc_property: "sc-domain:gearuptogrow.com"
+    ga4_properties: [300847192]
+
+  - domain: affiliatemarketingforsuccess.com
+    name: Affiliate Marketing for Success
+    brand_names: [Affiliate Marketing for Success, AffiliateMarketingForSuccess]
+    topics: [affiliate marketing, niche websites, SEO for bloggers]
+    subreddits: [Affiliatemarketing, juststart, Blogging]
+    gsc_property: "sc-domain:affiliatemarketingforsuccess.com"
+    ga4_properties: [260509481]
+
+  - domain: frenchyfab.com
+    name: Frenchy Fab
+    brand_names: [Frenchy Fab, FrenchyFab]
+    topics: [French bulldog care, French bulldog health, dog training]
+    subreddits: [Frenchbulldogs, dogs]
+    gsc_property: "sc-domain:frenchyfab.com"
+    ga4_properties: [409497113, 407291494]
+
+  - domain: mysticaldigits.com
+    name: Mystical Digits
+    brand_names: [Mystical Digits, MysticalDigits]
+    topics: [numerology, angel numbers, life path numbers]
+    subreddits: [numerology, AngelNumbers]
+    gsc_property: "sc-domain:mysticaldigits.com"
+    ga4_properties: [387055444]
+    concurrency: 2               # its server times out under parallel load (seen 2026-11-28)
+    max_fixes_per_run: 10
+    fix_pause: 8
+
+  - domain: outdoormisting.com
+    name: Outdoor Misting
+    brand_names: [Outdoor Misting, OutdoorMisting]
+    topics: [outdoor misting systems, patio cooling]
+    subreddits: [HomeImprovement]
+    gsc_property: "sc-domain:outdoormisting.com"
+    wordpress: false
+
+  - domain: efficientgptprompts.com
+    name: EfficientGPTPrompts
+    brand_names: [EfficientGPTPrompts, Efficient GPT Prompts]
+    topics: [ChatGPT prompts, AI prompt writing, creative writing prompts]
+    subreddits: [ChatGPT, ChatGPTPromptGenius, PromptEngineering]
+    gsc_property: "sc-domain:efficientgptprompts.com"
+    ga4_properties: [546666742]
