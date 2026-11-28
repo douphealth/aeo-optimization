@@ -394,3 +394,47 @@ def test_cloudflare_bypass_script(monkeypatch, capsys):
     assert body["action"] == "skip" and body["expression"] == '(http.request.headers["x-aeo-engine"][0] eq "t0k")'
     assert "http_request_sbfm" not in body["action_parameters"]["phases"]  # Free plan has no Super Bot Fight Mode
     assert "t0k" not in capsys.readouterr().out  # the token is never printed
+
+
+def test_setup_secrets_flow(monkeypatch, capsys):
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("setup_secrets", Path(__file__).resolve().parents[1] / "infra" / "setup_secrets.py")
+    ss = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(__import__("sys").modules, "setup_secrets", ss)  # dataclasses look the module up
+    spec.loader.exec_module(ss)
+
+    class Resp:
+        def __init__(self, code, body=None):
+            self.status_code, self._body, self.text = code, body or {}, json.dumps(body or {})
+
+        def json(self):
+            return self._body
+
+    sets = []
+
+    def fake_gh(*args, value=None):
+        if args[:2] == ("secret", "list"):
+            return type("R", (), {"returncode": 0, "stdout": "AEO_BYPASS_TOKEN\t2026-11-28\n", "stderr": ""})()
+        sets.append((args, value))
+        return type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
+    keys = iter(["sk-good", "sk-bad"])
+    monkeypatch.setattr(ss, "gh", fake_gh)
+    monkeypatch.setattr(ss.sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(ss.getpass, "getpass", lambda prompt="": next(keys))
+    monkeypatch.setattr("builtins.input", lambda prompt="": "n")
+    monkeypatch.setattr(ss.requests, "get", lambda url, **kw: Resp(200 if kw["headers"]["Authorization"].endswith("good") else 401))
+
+    assert ss.main(["--only", "OPENAI_API_KEY"]) == 0          # good key: checked, then saved
+    assert sets == [(("secret", "set", "OPENAI_API_KEY", "--repo", ss.REPO), "sk-good")]
+    assert ss.main(["--only", "OPENAI_API_KEY", "--all"]) == 0  # rejected key, "save anyway?" -> n
+    assert len(sets) == 1
+    out = capsys.readouterr().out
+    assert "sk-good" not in out and "sk-bad" not in out and "rejected (401)" in out
+
+    # WordPress: an author account cannot run the fixer
+    monkeypatch.setattr(ss.requests, "get", lambda url, **kw: Resp(200, {"name": "Ana", "roles": ["author"], "capabilities": {"edit_posts": True}}))
+    ok, msg = ss.check_wp("frenchyfab.com")({"WP_AUTH_FRENCHYFAB_COM": "ana:abcd efgh"})
+    assert ok is False and "Editor or Administrator" in msg

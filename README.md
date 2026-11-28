@@ -82,7 +82,14 @@ python -m aeo site                 # dashboard into dist/
 python -m pytest -q
 ```
 
-Then add the secrets below to the repository (Settings > Secrets and variables > Actions). Every source is optional: each step skips cleanly while its secret is missing.
+Then switch everything on with one command. It shows which secrets are set and asks for the missing ones with hidden input. It tests each value against the real service before saving it to the repository with `gh secret set`. Values are never printed or written to disk. It finishes with the Cloudflare bypass rule and offers to start a full run:
+
+```powershell
+.venv\Scripts\python.exe infra\setup_secrets.py            # set what is missing (Enter skips one)
+.venv\Scripts\python.exe infra\setup_secrets.py --check    # status only
+```
+
+You can also add them by hand under Settings > Secrets and variables > Actions. Every source is optional: each step skips cleanly while its secret is missing.
 
 | Secret | Unlocks |
 |---|---|

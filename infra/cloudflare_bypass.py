@@ -95,7 +95,7 @@ def main(argv=None) -> int:
     domains = [s.domain for s in cfg.sites if not args.site or s.domain in args.site]
     seen, failed = set(), 0
     mode = "remove" if args.remove else "apply" if args.apply else "dry run"
-    print(f"Cloudflare bypass rule — {mode}\n")
+    print(f"Cloudflare bypass rule - {mode}\n")
     for domain in domains:
         zone = find_zone(cf, domain)
         if not zone:
