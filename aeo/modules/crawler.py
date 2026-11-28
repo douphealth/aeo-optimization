@@ -229,7 +229,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     jobs = [(u, ua) for u in urls for ua in (CRAWLERS if u in full_set else ("Googlebot", "GPTBot"))]
     fetched = dict(zip(jobs, pmap(lambda j: fetch_as(j[0], j[1], timeout=20), jobs, workers=site.concurrency)))
     facts = {f"{u}|{ua}": quick_facts(f) for (u, ua), f in fetched.items()}
-    unverifiable = vantage_check(site, facts, log)
+    unverifiable, vantage_why = vantage_check(site, facts, log)
     if unverifiable:
         jobs = [j for j in jobs if j[0] not in unverifiable]
         facts = {k: v for k, v in facts.items() if k.split("|")[0] not in unverifiable}
@@ -305,11 +305,10 @@ def run(ctx: Ctx, site: Site) -> dict:
     in_sitemap_share = 100.0
     llms_share = (100.0 * sum(1 for u in urls if norm_url(u) in llms_urls) / len(urls)) if (llms_urls and urls) else 0.0
     if unverifiable:
-        store.add_action(site.domain, f"Bot protection refuses the autopilot runner on {len(unverifiable)} page(s), so their crawler checks "
-                         f"were skipped: add a WAF rule that skips challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN secret",
+        store.add_action(site.domain, f"Bot protection stops the autopilot's crawler checks on {len(unverifiable)} page(s), so they were "
+                         f"skipped: add a WAF rule that skips challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN secret",
                          "crawler monitor", "Owner", link=sorted(unverifiable)[0],
-                         evidence="a normal browser fetch from the same runner was refused too", impact=150.0, when=day,
-                         key=f"crawler vantage {site.domain}")
+                         evidence=vantage_why, impact=150.0, when=day, key=f"crawler vantage {site.domain}")
     result = {"checked": len(urls) - len(unverifiable), "unverifiable": len(unverifiable),
               "fetches": len(jobs), "regressions": len(regs), "fixes": len(fixes), "first_run": first_run,
               "audited": len(audits), "llms_share": round(llms_share), "blocked_ai": now_state["blocked_ai"], "sitemap_urls": len(sitemap)}
@@ -366,27 +365,40 @@ def run(ctx: Ctx, site: Site) -> dict:
     return result
 
 
-def vantage_check(site: Site, facts: dict, log=print) -> set[str]:
-    """URLs whose crawler fetches were refused because of where this runner sits, not because of
-    the User-Agent. Bot protection (Cloudflare and similar) often challenges datacenter IPs such as
-    CI runners. A refused crawler fetch counts only when a normal browser fetch of the same URL
-    from the same runner gets through; otherwise the result is unverifiable and the baseline row
-    is left as it was."""
+def vantage_check(site: Site, facts: dict, log=print) -> tuple[set[str], str]:
+    """URLs whose crawler fetches say more about this runner than about the page, and why.
+
+    A crawler check sends a crawler's User-Agent from somewhere that is not the crawler's network.
+    Two kinds of refusal therefore prove nothing about what the real crawler gets:
+    - a challenge interstitial ("Just a moment..."): Cloudflare and similar verify crawlers by IP
+      and let real ones skip it, while a crawler name from any other network looks like a fake bot;
+    - a hard refusal that a normal browser fetch from the same runner gets too: the runner's IP is
+      what is blocked.
+    A hard refusal that a browser does not get is reported as a regression. Unverifiable pages keep
+    yesterday's baseline row."""
     suspect = sorted({k.split("|")[0] for k, v in facts.items() if blocked(v)})
     if not suspect:
-        return set()
-    probe = suspect[:3]
-    control = dict(zip(probe, (quick_facts(f) for f in pmap(lambda u: fetch(u, tries=2, timeout=20), probe, workers=3))))
-    if all(blocked(c) for c in control.values()):
-        log(f"[{site.domain}] bot protection refuses this runner (a browser fetch is refused too): "
-            f"{len(suspect)} pages unverifiable today")
-        return set(suspect)
-    rest = suspect[3:]
-    control.update(zip(rest, (quick_facts(f) for f in pmap(lambda u: fetch(u, tries=2, timeout=20), rest, workers=site.concurrency))))
-    out = {u for u, c in control.items() if blocked(c)}
+        return set(), ""
+    challenged = {k.split("|")[0] for k, v in facts.items() if v.get("challenge")}
+    hard = [u for u in suspect if u not in challenged]
+    out, why = set(challenged), []
+    if challenged:
+        why.append(f"{len(challenged)} pages answer crawler User-Agents from this runner with a bot challenge")
+    if hard:
+        probe = hard[:3]
+        control = dict(zip(probe, (quick_facts(f) for f in pmap(lambda u: fetch(u, tries=2, timeout=20), probe, workers=3))))
+        if not all(blocked(c) for c in control.values()):
+            rest = hard[3:]
+            control.update(zip(rest, (quick_facts(f) for f in pmap(lambda u: fetch(u, tries=2, timeout=20), rest, workers=site.concurrency))))
+        else:
+            control.update({u: {"status": 403} for u in hard[3:]})  # the runner is refused: no need to ask again
+        refused = {u for u, c in control.items() if blocked(c)}
+        if refused:
+            why.append(f"{len(refused)} pages refuse a normal browser from this runner too")
+        out |= refused
     if out:
-        log(f"[{site.domain}] {len(out)} pages refuse a browser from this runner too: unverifiable today")
-    return out
+        log(f"[{site.domain}] {len(out)} pages unverifiable today: {'; '.join(why)}")
+    return out, "; ".join(why)
 
 
 def _days_since_last_regression(domain: str, day) -> str:

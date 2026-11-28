@@ -99,9 +99,14 @@ Without a delivery secret, every post is still written to `reports/<date>/<step>
 
 ### Bot protection
 
-The crawler check sends crawler User-Agents (GPTBot, Googlebot and others) from GitHub's servers. Cloudflare can challenge that combination even when real crawlers get through. On the first Actions run, plantastichaven.com answered all 161 pages with 403, while the same check from a home connection got 200.
+The crawler check sends crawler User-Agents (GPTBot, Googlebot and others) from GitHub's servers. Cloudflare verifies real crawlers by their IP addresses, so a crawler name arriving from GitHub's network looks like a fake bot. On the first Actions run, plantastichaven.com answered all 161 pages with Cloudflare's "Just a moment..." challenge (HTTP 403). A normal browser from the same runner got through, and so did the crawler check from a home connection.
 
-When a crawler fetch is refused, the engine fetches the same URL as a normal browser from the same runner. If the browser is refused too, the runner is what is being blocked. Those pages are marked unverifiable for the day: no regression is reported, the baseline keeps yesterday's values, and one action asks you to allow the runner. If the browser gets through, the crawler block is real and is reported.
+So the engine treats two kinds of refusal as unverifiable, not as regressions:
+
+- a bot challenge page, because the real crawler skips it;
+- a plain refusal that a normal browser fetch from the same runner also gets, because then the runner itself is blocked.
+
+Unverifiable pages are skipped for the day. The baseline keeps yesterday's values, and one action asks you to let the runner through. A plain refusal that a browser does not get is a real crawler block and is reported.
 
 To let the runner through, put any long random string in the `AEO_BYPASS_TOKEN` secret. Then add a Cloudflare WAF custom rule to each zone, with the action **Skip** (all remaining custom rules, plus Super Bot Fight Mode where your plan offers it):
 

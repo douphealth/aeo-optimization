@@ -335,19 +335,23 @@ def test_challenge_detection_and_vantage_check(monkeypatch):
     wall = Fetched(url="u", status=403, final_url="u", text=cf, headers={"content-type": "text/html"}, bytes=len(cf))
     assert crawler.quick_facts(wall).get("challenge") and crawler.blocked(crawler.quick_facts(wall))
 
+    forbidden = Fetched(url="u", status=403, final_url="u", text="<html><title>Forbidden</title></html>",
+                        headers={"content-type": "text/html"}, bytes=40)
     urls = [f"https://plantastichaven.com/p{i}/" for i in range(5)]
-    facts = {f"{u}|{ua}": crawler.quick_facts(wall) for u in urls for ua in ("Googlebot", "GPTBot")}
-    facts[f"{urls[0]}|Googlebot"] = crawler.quick_facts(page)
 
-    def run_with(browser_gets):
+    def run_with(crawler_gets, browser_gets):
+        facts = {f"{u}|{ua}": crawler.quick_facts(crawler_gets) for u in urls for ua in ("Googlebot", "GPTBot")}
+        facts[f"{urls[0]}|Googlebot"] = crawler.quick_facts(page)
         monkeypatch.setattr(crawler, "fetch", lambda u, **kw: browser_gets)
         monkeypatch.setattr(crawler, "pmap", lambda fn, items, workers=1: [fn(i) for i in items])
-        return crawler.vantage_check(SITE, facts, log=lambda *_: None)
+        return crawler.vantage_check(SITE, facts, log=lambda *_: None)[0]
 
-    # the runner itself is refused: every refused page is unverifiable, nothing is a regression
-    assert run_with(wall) == set(urls)
-    # a browser gets through from the same runner: the crawler refusals are real
-    assert run_with(page) == set()
+    # a bot challenge to a crawler name from a non-crawler network proves nothing, even when a browser gets through
+    assert run_with(wall, page) == set(urls)
+    # a plain 403 that a browser from the same runner gets too: the runner is blocked
+    assert run_with(forbidden, forbidden) == set(urls)
+    # a plain 403 that a browser does not get: the crawler block is real and stays a regression
+    assert run_with(forbidden, page) == set()
 
     monkeypatch.setenv("AEO_BYPASS_TOKEN", "t0k")
     monkeypatch.setattr(http, "OWNED_HOSTS", {"plantastichaven.com"})

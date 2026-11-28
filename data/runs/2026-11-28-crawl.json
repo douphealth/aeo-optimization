@@ -3,18 +3,20 @@
  "slot": "crawl",
  "steps": {
   "crawl": {
-   "plantastichaven.com": {
+   "frenchyfab.com": {
     "checked": 161,
-    "unverifiable": 0,
     "fetches": 326,
-    "regressions": 326,
+    "regressions": 0,
     "fixes": 0,
     "first_run": false,
     "audited": 161,
-    "llms_share": 89,
-    "blocked_ai": [],
+    "llms_share": 99,
+    "blocked_ai": [
+     "Google-Extended",
+     "Applebot-Extended"
+    ],
     "sitemap_urls": 161,
-    "seconds": 13.8
+    "seconds": 27.2
    }
   }
  }
