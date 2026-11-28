@@ -796,5 +796,19 @@
   "evidence": "",
   "impact": 15.0,
   "key": "set publisher on homepage schema to organization efficientgptprompts decide which entity publishes the site"
+ },
+ {
+  "id": 58,
+  "site": "plantastichaven.com",
+  "action": "Bot protection stops the autopilot's crawler checks on 161 page(s), so they were skipped: add a WAF rule that skips challenges when header X-AEO-Engine equals the AEO_BYPASS_TOKEN secret",
+  "source": "crawler monitor",
+  "owner": "Owner",
+  "status": "open",
+  "added": "2026-11-28",
+  "done": "",
+  "link": "https://plantastichaven.com/",
+  "evidence": "161 pages answer crawler User-Agents from this runner with a bot challenge",
+  "impact": 150.0,
+  "key": "crawler vantage plantastichaven.com"
  }
 ]
