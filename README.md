@@ -108,13 +108,16 @@ So the engine treats two kinds of refusal as unverifiable, not as regressions:
 
 Unverifiable pages are skipped for the day. The baseline keeps yesterday's values, and one action asks you to let the runner through. A plain refusal that a browser does not get is a real crawler block and is reported.
 
-To let the runner through, put any long random string in the `AEO_BYPASS_TOKEN` secret. Then add a Cloudflare WAF custom rule to each zone, with the action **Skip** (all remaining custom rules, plus Super Bot Fight Mode where your plan offers it):
+To let the runner through, the repository's `AEO_BYPASS_TOKEN` secret holds a random token, with a git-ignored copy in `.secrets/aeo-bypass-token`. The engine sends it as an `X-AEO-Engine` header, only to the domains in `sites.yaml`. One Cloudflare WAF rule per zone, placed first, lets requests with that exact header skip the remaining custom rules, rate limiting, managed rules and the legacy security checks, plus Super Bot Fight Mode on Pro plans and above. `infra/cloudflare_bypass.py` adds or updates that rule on every zone. It needs a Cloudflare API token with Zone > Zone > Read and Zone > WAF > Edit; add Zone > Bot Management > Read to also see the Bot Fight Mode status:
 
-```
-(http.request.headers["x-aeo-engine"][0] eq "<the same token>")
+```powershell
+$env:CLOUDFLARE_API_TOKEN = "<your Cloudflare API token>"
+.venv\Scripts\python.exe infra\cloudflare_bypass.py            # show what would change
+.venv\Scripts\python.exe infra\cloudflare_bypass.py --apply    # add or update the rule on all zones
+.venv\Scripts\python.exe infra\cloudflare_bypass.py --remove   # take it out again
 ```
 
-The header is sent only to the domains in `sites.yaml`, never to any other host. On Cloudflare's Free plan, Bot Fight Mode cannot be skipped by a rule, so those pages stay unverifiable from GitHub. Run `python -m aeo crawl` from your own machine to check them.
+On Cloudflare's Free plan, Bot Fight Mode cannot be skipped by any rule, and the script says so for each zone where it is on. Pages on those zones stay unverifiable from GitHub. Run `python -m aeo crawl` from your own machine to check them.
 
 ## Commands
 

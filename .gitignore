@@ -22,3 +22,6 @@ node_modules/
 
 # source download (extracted into .claude/skills/)
 /answer-engine-optimization.zip
+
+# local secrets (never committed)
+/.secrets/

@@ -357,3 +357,40 @@ def test_challenge_detection_and_vantage_check(monkeypatch):
     monkeypatch.setattr(http, "OWNED_HOSTS", {"plantastichaven.com"})
     assert http._extra_headers("https://www.plantastichaven.com/x") == {"X-AEO-Engine": "t0k"}
     assert http._extra_headers("https://example.com/") == {}
+
+
+def test_cloudflare_bypass_script(monkeypatch, capsys):
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("cfb", Path(__file__).resolve().parents[1] / "infra" / "cloudflare_bypass.py")
+    cfb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cfb)
+    calls, state = [], {"rules": [{"id": "r0", "description": "block bad bots", "expression": "x"}]}
+
+    def fake(self, method, path, body=None):
+        calls.append((method, path, body))
+        if path.startswith("/zones?name="):
+            name = path.split("=", 1)[1]
+            return 200, {"result": [{"id": "z-" + name, "name": name, "plan": {"legacy_id": "free", "name": "Free Website"}}]}
+        if path.endswith("/bot_management"):
+            return 200, {"result": {"fight_mode": False}}
+        if path.endswith("/entrypoint"):
+            return 200, {"result": {"id": "rs1", "rules": state["rules"]}}
+        if method == "POST":
+            return 200, {"result": {}}
+        return 404, {}
+
+    monkeypatch.setattr(cfb.CF, "call", fake)
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "cf")
+    monkeypatch.setenv("AEO_BYPASS_TOKEN", "t0k")
+    assert cfb.main(["--site", "plantastichaven.com"]) == 0  # dry run: reads only
+    assert all(m == "GET" for m, _, _ in calls) and "would add the rule first" in capsys.readouterr().out
+    calls.clear()
+    assert cfb.main(["--apply", "--site", "plantastichaven.com"]) == 0
+    post = [c for c in calls if c[0] == "POST"]
+    assert len(post) == 1 and post[0][2]["position"] == {"before": ""}
+    body = post[0][2]
+    assert body["action"] == "skip" and body["expression"] == '(http.request.headers["x-aeo-engine"][0] eq "t0k")'
+    assert "http_request_sbfm" not in body["action_parameters"]["phases"]  # Free plan has no Super Bot Fight Mode
+    assert "t0k" not in capsys.readouterr().out  # the token is never printed
