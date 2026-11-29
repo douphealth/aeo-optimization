@@ -8,16 +8,16 @@ _Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 109 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 4
+- Open actions: 2
 
 ## Action tracker
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 6 | answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title on /productivity/time-blocking-guide/ | seo:striking | agent | open | 2026-11-28 |  |
-| 39 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | owner | open | 2026-11-28 |  |
+| 6 | answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title on /productivity/time-blocking-guide/ | seo:striking | agent | done | 2026-11-28 | 2026-11-28 |
+| 39 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-28 |
 
 ## Alert log
 

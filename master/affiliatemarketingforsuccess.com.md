@@ -8,7 +8,7 @@ _Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 7
+- Open actions: 6
 
 ## Action tracker
 
@@ -16,11 +16,11 @@ _Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 40 | add FAQPage schema on 8 new/updated page(s), e.g. /how-to-start/how-to-choose-your-niche/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 59 | shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/ | publish-to-index | Eng | open | 2026-11-29 |  |
-| 41 | shorten the meta description on 2 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 43 | fix  broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | owner | open | 2026-11-28 |  |
 | 18 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/ | monetization | owner | open | 2026-11-28 |  |
+| 41 | shorten the meta description on 2 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-28 |
 
 ## Alert log
 

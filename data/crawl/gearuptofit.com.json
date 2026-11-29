@@ -1,7 +1,7 @@
 {
  "site": "gearuptofit.com",
  "created": "2026-11-28",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "robots_status": 200,
  "robots_text": "# GearUpToFit robots.txt - Hermes recovery override 2026-06-17\n# Agent discovery manifest: https://gearuptofit.com/.well-known/ai-catalog.json\n\nUser-agent: *\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nUser-agent: GPTBot\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nUser-agent: ChatGPT-User\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nUser-agent: OAI-SearchBot\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nUser-agent: ClaudeBot\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nUser-agent: Claude-User\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nUser-agent: PerplexityBot\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nUser-agent: Google-Extended\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nUser-agent: CCBot\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nSitemap: https://gearuptofit.com/sitemap_index.xml\n\nAgentmap: https://gearuptofit.com/.well-known/ai-catalog.json\n",
  "blocked_ai": [],

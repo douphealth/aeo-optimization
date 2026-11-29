@@ -8,12 +8,13 @@ _Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 492 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 8
+- Open actions: 9
 
 ## Action tracker
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
+| 61 | fix or remove dead llms.txt links on 1 page(s), e.g. https://efficientgptprompts.com/sitemap_index.xml\n | crawler monitor | Eng | open | 2026-11-29 |  |
 | 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once) | seo:template | Eng | open | 2026-11-28 |  |
 | 60 | add FAQPage schema on 15 new/updated page(s), e.g. /scene-building-crafting-vivid-and-immersive-scenes/ | publish-to-index | Eng | open | 2026-11-29 |  |
 | 51 | fix og:image on 5 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/ | publish-to-index | Eng | open | 2026-11-28 |  |
@@ -27,6 +28,11 @@ _Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change 
 
 _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the daily lost-citation alert._
 
+
+## Crawler change history
+
+- 2026-11-29 · 1 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/sitemap_index.xml\n ·  · llms.txt link returns 404
 
 ## Changelog
 

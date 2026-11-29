@@ -8,17 +8,17 @@ _Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
-- Open actions: 5
+- Open actions: 4
 
 ## Action tracker
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 44 | add FAQPage schema on 21 new/updated page(s), e.g. /noise-fear-in-french-bulldogs/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 45 | shorten the meta description on 1 new/updated page(s), e.g. /french-bulldog-winter-care-bible/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | owner | open | 2026-11-28 |  |
 | 20 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /cost-of-owning-a-french-bulldog/ | monetization | owner | open | 2026-11-28 |  |
+| 45 | shorten the meta description on 1 new/updated page(s), e.g. /french-bulldog-winter-care-bible/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-28 |
 
 ## Alert log
 
