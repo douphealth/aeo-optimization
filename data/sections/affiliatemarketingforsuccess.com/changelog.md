@@ -1,3 +1,5 @@
+- 2026-11-30 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-11-30 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)

@@ -1,6 +1,6 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -36,6 +36,16 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## Changelog
 
+- 2026-11-30 published https://efficientgptprompts.com/the-human-connection-relationship-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://efficientgptprompts.com/ya-sci-fi-writing-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://efficientgptprompts.com/survival-horror-scenario-prompts/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://efficientgptprompts.com/the-wilderness-within/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://efficientgptprompts.com/culturally-diverse-narratives/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://efficientgptprompts.com/psychological-thriller-elements/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://efficientgptprompts.com/character-conflict-scenarios/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://efficientgptprompts.com/cosmic-encounters-alien-prompts/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (403)
+- 2026-11-30 published https://efficientgptprompts.com/childrens-literature-prompts-for-engaging-and-educational-stories/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://efficientgptprompts.com/environmental-ya-story-themes/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (403)
 - 2026-11-29 published https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-29 published https://efficientgptprompts.com/revision-and-editing-polishing-your-writing-for-maximum-impact/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-29 published https://efficientgptprompts.com/gratitude-journal-prompts/; indexing: IndexNow report-only, GSC not inspected

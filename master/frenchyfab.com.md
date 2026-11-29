@@ -1,6 +1,6 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -27,6 +27,9 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## Changelog
 
+- 2026-11-30 published https://frenchyfab.com/french-bulldog-life-jacket-guide/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://frenchyfab.com/french-bulldog-stress-signs-fixes/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://frenchyfab.com/french-bulldog-social-interaction-training/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://frenchyfab.com/french-bulldog-mixes-guide/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://frenchyfab.com/noise-fear-in-french-bulldogs/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)

@@ -1,3 +1,6 @@
+- 2026-11-30 published https://frenchyfab.com/french-bulldog-life-jacket-guide/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/; indexing: IndexNow report-only, GSC not inspected
+- 2026-11-30 published https://frenchyfab.com/french-bulldog-stress-signs-fixes/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://frenchyfab.com/french-bulldog-social-interaction-training/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://frenchyfab.com/french-bulldog-mixes-guide/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://frenchyfab.com/noise-fear-in-french-bulldogs/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)

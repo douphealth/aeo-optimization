@@ -1,6 +1,6 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-11-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -29,6 +29,11 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## Changelog
 
+- 2026-11-30 published https://mysticaldigits.com/blog-articles/; indexing: IndexNow skipped, GSC not inspected; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image; add to llms.txt
+- 2026-11-30 published https://mysticaldigits.com/why-do-i-keep-seeing-1111/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (79 chars); shorten the meta description (201 chars); add to llms.txt
+- 2026-11-30 published https://mysticaldigits.com/numerological-analysis-of-historical-events/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible); add to llms.txt
+- 2026-11-30 published https://mysticaldigits.com/astrology-and-spiritual-growth/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (90 chars); add FAQPage schema (8 Q&A visible); add to llms.txt
+- 2026-11-30 published https://mysticaldigits.com/the-intriguing-secrets-behind-1212-numerology/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible); add to llms.txt
 - 2026-11-28 published https://mysticaldigits.com/blog-articles/; indexing: IndexNow skipped, GSC not inspected; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image; add to llms.txt
 - 2026-11-28 published https://mysticaldigits.com/numerology-spiritual-guidance/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (68 chars); add to llms.txt
 - 2026-11-28 published https://mysticaldigits.com/the-role-of-birthdays-in-relationships/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (79 chars); add to llms.txt
