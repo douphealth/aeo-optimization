@@ -21,6 +21,7 @@ from urllib.parse import urlsplit
 from .. import store
 from ..config import Site, norm_url
 from . import Ctx, publish
+from .triage import queue as triage_queue
 
 # confidence haircut and effort (weeks) per gap type: the engine's opinion, stated openly
 PROFILES = {
@@ -40,6 +41,8 @@ PROFILES = {
     "page1_opportunity": (0.30, 4, "Rankings"),
     "gap":               (0.25, 4, "New content"),
     "index_concentrate": (0.30, 4, "Indexation"),
+    "bing_index":        (0.50, 1, "Indexation"),
+    "url_triage":        (0.50, 1, "Indexation"),
 }
 WORKSTREAMS = {
     "Indexation": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
@@ -85,6 +88,13 @@ def gather(site: Site) -> list[dict]:
             out.append(gap("index_technical", f"{p['action']}: {urlsplit(p['url']).path}", p["url"], p["est_clicks"], p["reason"], p["owner"], v))
         elif p["bucket"] == "crawled" and p["est_clicks"] > 0:
             out.append(gap("index_quality", f"{p['action']}: {urlsplit(p['url']).path}", p["url"], p["est_clicks"], p["reason"], p["owner"], v))
+    bg = store.read_json(store.data("bing", f"{d}.json"), {}) or {}
+    for f in bg.get("findings", []):   # Bing reports counts, not clicks: listed, never valued
+        out.append(gap("bing_index", f["action"], "", 0.0, f"{f['evidence']}; not valued in clicks", f["owner"], v))
+    tr = store.read_json(store.data("triage", f"{d}.json"), {}) or {}
+    for r in (triage_queue(tr) if tr.get("review") else [])[:10]:
+        out.append(gap("url_triage", f"review {urlsplit(r['url']).path or '/'} ({r['class']}): {r['review'].replace('-', ' ')}", r["url"],
+                       r.get("gsc_clicks", 0.0), r["reason"], "owner", v))
     links = store.read_json(store.data("links", f"{d}.json"), {}) or {}
     for s in links.get("suggestions", []):
         src = s["sources"][0]["url"] if s.get("sources") else ""

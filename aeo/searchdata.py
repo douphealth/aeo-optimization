@@ -278,31 +278,16 @@ def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
 
 # ---------------- Bing Webmaster ----------------
 
-def pull_bing(site: Site, key: str, log=print) -> bool:
-    base = "https://ssl.bing.com/webmaster/api.svc/json"
-    site_url = site.bing_site or f"https://{site.domain}/"
-    out = {}
-    for method, fname in (("GetQueryStats", "bing_queries.csv"), ("GetPageStats", "bing_pages.csv")):
-        try:
-            r = requests.get(f"{base}/{method}", params={"siteUrl": site_url, "apikey": key}, timeout=60)
-            r.raise_for_status()
-            rows = r.json().get("d", []) or []
-        except Exception as exc:
-            log(f"[{site.domain}] Bing {method}: {exc}")
-            return False
-        agg: dict[str, dict] = {}
-        for x in rows[-400:]:
-            k = x.get("Query", "")
-            a = agg.setdefault(k, {"key": k, "clicks": 0, "impressions": 0, "position": 0.0, "n": 0})
-            a["clicks"] += int(x.get("Clicks", 0) or 0)
-            a["impressions"] += int(x.get("Impressions", 0) or 0)
-            a["position"] += float(x.get("AvgImpressionPosition", 0) or 0)
-            a["n"] += 1
-        col = "query" if method == "GetQueryStats" else "page"
-        out[fname] = [{col: a["key"], "clicks": a["clicks"], "impressions": a["impressions"], "position": round(a["position"] / max(a["n"], 1), 1)} for a in agg.values()]
-        _write_csv(folder(site.domain) / fname, [col, "clicks", "impressions", "position"], out[fname])
-    _meta(site.domain, "bing", {"source": "api", "site_url": site_url})
-    log(f"[{site.domain}] Bing: {len(out.get('bing_queries.csv', []))} queries")
+def pull_bing(site: Site, client, user_sites: list[str], today: date, log=print) -> bool:
+    """Every Bing file for one site through the API (aeo/bingapi.py). False when the site is not verified."""
+    from . import bingapi
+    site_url = bingapi.resolve_site(site, user_sites)
+    if not site_url:
+        log(f"[{site.domain}] Bing: not a verified site in this Bing Webmaster account")
+        return False
+    meta = bingapi.pull_site(client, site, site_url, folder(site.domain), today, log=log)
+    _meta(site.domain, "bing", meta)
+    _meta(site.domain, "bingcrawl", {"source": "api", "pulled": str(today), "crawl_end": meta.get("crawl_end"), "daily_end": meta.get("daily_end")})
     return True
 
 
@@ -317,6 +302,10 @@ SIBLING_FILES = {
     "gsc/{d}/sitemaps.csv": ("gsc_sitemaps.csv", "sitemaps"),
     "bing/{d}/queries.csv": ("bing_queries.csv", "bing"),
     "bing/{d}/pages.csv": ("bing_pages.csv", "bing"),
+    "bing/{d}/page_queries.csv": ("bing_page_queries.csv", "bing"),
+    "bing/{d}/daily.csv": ("bing_daily.csv", "bingcrawl"),
+    "bing/{d}/crawl.csv": ("bing_crawl.csv", "bingcrawl"),
+    "bing/{d}/crawl_issues.csv": ("bing_crawl_issues.csv", "bingcrawl"),
     "ga4/{d}/sources.csv": ("ga4_sources.csv", "ga4"),
     "ga4/{d}/sessions.csv": ("ga4_sessions.csv", "ga4"),
 }
@@ -345,7 +334,7 @@ def pull_sibling(site: Site, repo: str, log=print, skip: frozenset = frozenset()
             pass
     for remote, (local, kind) in SIBLING_FILES.items():
         # files of a dated kind without readable meta would sit under the old meta's dates: leave the old pair alone
-        if kind in skip or (kind in ("gsc", "ga4", "bing") and kind not in meta):
+        if kind in skip or (kind == "bingcrawl" and "bing" in skip) or (kind in ("gsc", "ga4", "bing") and kind not in meta):
             continue
         url = f"https://raw.githubusercontent.com/{repo}/main/data/{remote.format(d=site.domain)}"
         try:
@@ -359,8 +348,10 @@ def pull_sibling(site: Site, repo: str, log=print, skip: frozenset = frozenset()
                 _write_csv(p, INDEX_FIELDS, merge_index(_read_csv(p), csv_rows(r.text)))
             else:
                 p.write_text(r.text, encoding="utf-8")
-                if kind == "sitemaps":
-                    meta["sitemaps"] = {"source": f"github:{repo}", "pulled": str(date.today())}
+                if kind in ("sitemaps", "bingcrawl"):
+                    # these files carry their own dates; record where and when they came from
+                    pulled = (meta.get("bing") or {}).get("pulled") if kind == "bingcrawl" else None
+                    meta[kind] = {"source": f"github:{repo}", "pulled": pulled or str(date.today())}
             got += 1
     if got:
         for kind, value in meta.items():
@@ -385,7 +376,16 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, st
             sess_sc, sess_ga = google_session(SC), google_session(GA)
         except Exception as exc:
             log(f"Google auth failed: {exc}")
-    bing_key = os.environ.get("BING_API_KEY", "").strip()
+    bing_client, bing_sites = None, []
+    if os.environ.get("BING_API_KEY", "").strip():
+        from . import bingapi
+        try:
+            bing_client = bingapi.Client()
+            bing_sites = bingapi.verified_sites(bing_client)
+            log(f"Bing Webmaster: {len(bing_sites)} verified sites on this key")
+        except Exception as exc:
+            log(f"Bing auth failed: {exc}")
+            bing_client = None
     for site in sites:
         used = []
         try:
@@ -393,7 +393,7 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, st
                 used.append("gsc-api")
             if sess_ga and pull_ga4(site, sess_ga, today, log=log):
                 used.append("ga4-api")
-            if bing_key and pull_bing(site, bing_key, log=log):
+            if bing_client and pull_bing(site, bing_client, bing_sites, today, log=log):
                 used.append("bing-api")
         except Exception as exc:  # one site failing must not stop the rest
             log(f"[{site.domain}] API pull failed: {exc}")
@@ -428,6 +428,10 @@ class SearchData:
     queries: list[dict] = field(default_factory=list)          # GSC page x query
     bing_pages: dict[str, dict] = field(default_factory=dict)
     bing_queries: list[dict] = field(default_factory=list)
+    bing_page_queries: list[dict] = field(default_factory=list)
+    bing_daily: list[dict] = field(default_factory=list)       # complete daily site totals
+    bing_crawl: list[dict] = field(default_factory=list)       # per day: crawled, in_index, status codes
+    bing_issues: list[dict] = field(default_factory=list)      # URLs Bing had trouble crawling
     daily: list[dict] = field(default_factory=list)
     query_daily: list[dict] = field(default_factory=list)
     ai_referrals: list[dict] = field(default_factory=list)     # daily rows when GA4 API pulled
@@ -473,6 +477,10 @@ def load(domain: str) -> SearchData:
         if r.get("page"):
             sd.bing_pages[norm_url(r["page"])] = {"url": r["page"], "clicks": _num(r.get("clicks")), "impressions": _num(r.get("impressions")), "position": _num(r.get("position"))}
     sd.bing_queries = [{**r, "clicks": _num(r.get("clicks")), "impressions": _num(r.get("impressions")), "position": _num(r.get("position"))} for r in _read_csv(f / "bing_queries.csv")]
+    sd.bing_page_queries = _read_csv(f / "bing_page_queries.csv")
+    sd.bing_daily = sorted(_read_csv(f / "bing_daily.csv"), key=lambda r: r.get("date", ""))
+    sd.bing_crawl = sorted(_read_csv(f / "bing_crawl.csv"), key=lambda r: r.get("date", ""))
+    sd.bing_issues = _read_csv(f / "bing_crawl_issues.csv")
     sd.daily = _read_csv(f / "gsc_daily.csv")
     sd.query_daily = _read_csv(f / "gsc_query_daily.csv")
     sd.ai_referrals = _read_csv(f / "ai_referrals.csv")

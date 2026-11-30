@@ -1,10 +1,11 @@
 """Command line: python -m aeo <command> [--site domain ...] [--no-post]
 
   autopilot [--slot morning|afternoon]   run whatever the cadence says is due now (the scheduler)
-  daily                                  pull → crawl → answers → alert → standup
+  daily                                  pull → doctor → crawl → answers → alert → standup
   pull | crawl | answers | alert | standup | publish-index | reddit | weekly [--publish]
   hunt | panel [--approve 1,3|all|skip] | compare | entity | answerability
   gsc | indexation | links | plan | impact          search-console-seo, index coverage, internal links, 90-day plan, results
+  bing | bing-submit | triage | doctor           Bing index and crawl health, Bing URL submission, URL triage, data freshness
   opportunities | monetize | generate | fix [--apply]
   pitch <build_pitch.py flags>                  new-business-pitch-builder for a prospect (see .claude/skills/)
   pitch-seo --site domain [--site-out file]     seo_pages.csv for the pitch builder from a site's Search Console data
@@ -25,14 +26,16 @@ from . import http, masterdoc, notify, store
 from .config import load
 from .llm import Drafter, has_credentials
 from .modules import Ctx
-from .modules import (answerability, answers, citation_hunt, comparison, crawler, entity, fixer, generate, gsc, impact, indexation,
-                      links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit, standup, weekly)
+from .modules import (answerability, answers, bing, citation_hunt, comparison, crawler, doctor, entity, fixer, generate, gsc, impact,
+                      indexation, links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit, standup,
+                      triage, weekly)
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
     "reddit": reddit.run, "hunt": citation_hunt.run, "panel": panel.run, "compare": comparison.run, "entity": entity.run,
     "answerability": answerability.run, "opportunities": opportunities.run, "monetize": monetize.run, "generate": generate.run,
     "gsc": gsc.run, "indexation": indexation.run, "links": links.run, "plan": plan.run, "impact": impact.run,
+    "bing": bing.run, "bing-submit": bing.submit_run, "triage": triage.run,
 }
 
 
@@ -41,7 +44,9 @@ def due(day, slot: str, cfg) -> list[str]:
     if slot == "afternoon":
         return ["publish-index"]
     wd = day.weekday()  # Monday = 0
-    steps = ["pull", "crawl", "answers", "alert"]
+    steps = ["pull", "doctor", "crawl", "answers", "alert"]
+    if any(cfg.submit_for(s) for s in cfg.sites):
+        steps.append("bing-submit")
     if any(cfg.fixes_for(s) for s in cfg.sites):
         steps.append("fix")
     steps.append("standup")
@@ -50,7 +55,7 @@ def due(day, slot: str, cfg) -> list[str]:
     if wd == 0:
         # search-console-seo first: opportunities skips what it covers, links targets its page-1 finds,
         # the plan values everything, and the weekly report picks its three actions from the result
-        steps += ["gsc", "opportunities", "indexation", "links", "monetize", "plan", "impact", "weekly"]
+        steps += ["gsc", "opportunities", "indexation", "bing", "triage", "links", "monetize", "plan", "impact", "weekly"]
     if wd == 1:
         steps.append("hunt")
         if day.day <= 7:  # first Tuesday of the month (cron cannot express this reliably)
@@ -71,6 +76,8 @@ def run_step(step: str, ctx: Ctx, sites, args) -> dict:
         return pull(ctx.cfg, sites, ctx.day, log=ctx.log)
     if step == "answers":
         return answers.run(ctx, sites)
+    if step == "doctor":
+        return doctor.run(ctx.cfg, sites, ctx.day, log=ctx.log)
     for site in sites:
         started = time.monotonic()
         try:
@@ -158,13 +165,13 @@ def main(argv: list[str] | None = None) -> int:
     aliases = {"alert": "alert", "lost-citation": "alert", "comparison": "compare", "citation-hunt": "hunt", "llms": "generate", "schema": "generate",
                "publish": "publish-index"}
     if cmd == "daily":
-        steps = ["pull", "crawl", "answers", "alert", "standup"]
+        steps = ["pull", "doctor", "crawl", "answers", "alert", "standup"]
     elif cmd == "autopilot":
         args.autopilot = True
         steps = [s for s in due(day, args.slot, cfg) if not (args.no_fix and s == "fix")]
     else:
         steps = [aliases.get(cmd, cmd)]
-    unknown = [s for s in steps if s not in PER_SITE and s not in ("pull", "answers", "weekly", "fix")]
+    unknown = [s for s in steps if s not in PER_SITE and s not in ("pull", "doctor", "answers", "weekly", "fix")]
     if unknown:
         ap.error(f"unknown command: {cmd}")
     summary = {"day": str(day), "slot": args.slot if cmd == "autopilot" else cmd, "steps": {}}

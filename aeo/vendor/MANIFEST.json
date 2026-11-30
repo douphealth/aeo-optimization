@@ -2,12 +2,21 @@
  "note": "Byte-for-byte copies of the skill scripts in .claude/skills/. tests/test_growth.py checks these hashes; never edit the files.",
  "source": {
   "search_console_seo": ".claude/skills/search-console-seo/",
-  "pitch_builder": ".claude/skills/new-business-pitch-builder/scripts/"
+  "pitch_builder": ".claude/skills/new-business-pitch-builder/scripts/",
+  "portfolio_growth": ".claude/skills/portfolio-growth-command-center/scripts/"
  },
  "files": {
   "pitch_builder/build_pitch.py": {
    "bytes": 42908,
    "sha256": "4e4c7a2b80af48a544f446f3e65ef0c918f7517b7b5890cf017731439ded55c5"
+  },
+  "portfolio_growth/classify_url_inventory.py": {
+   "bytes": 6448,
+   "sha256": "87de04d33aa4a773e69b759fc660cf34dc6142a9da8cb6727014279d035748ad"
+  },
+  "portfolio_growth/validate_action_plan.py": {
+   "bytes": 5259,
+   "sha256": "d6e1299ee0a982c09aaf42fc565de9bebf711ac747766a518f805eb414ae29d8"
   },
   "search_console_seo/ctr_curve.json": {
    "bytes": 771,

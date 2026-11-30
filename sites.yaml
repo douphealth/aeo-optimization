@@ -38,9 +38,11 @@ auto_fix: [faq_schema, internal_links]
 # Optional per site: value_per_visit (revenue per organic visit, e.g. RPM / 1000) turns the 90-day plan's
 # click estimates into money. Left unset, the plan reports clicks only; it never guesses a value.
 
-# Submit new/changed URLs that pass every check to IndexNow (INDEXNOW_KEY). Off: the portfolio's
-# Amazon engine already submits weekly; switch on for same-day submission.
-submit_to_index: false
+# Owned-site indexing submissions. On: URLs the crawler saw answer 200, indexable and self-canonical
+# go to Bing's URL Submission API daily within its quota (BING_API_KEY; never-submitted and changed pages
+# first), and new pages that pass every publish check go to IndexNow (INDEXNOW_KEY). Nothing is sent
+# while those secrets are missing. Bing's index also feeds Copilot and ChatGPT search.
+submit_to_index: true
 
 defaults:
   max_pages: 250

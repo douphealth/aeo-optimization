@@ -6,7 +6,38 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 - **Alert** the morning anything moves (lost names and citations, competitor takeovers, crawler regressions), with the cause.
 - **Act** on a short list of owned fixes: edit this page, publish that answer, pitch this listicle, fix this profile. Two safe fixes are applied to WordPress automatically.
 
-It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo** and **new-business-pitch-builder**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
+It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
+
+## Search connections, Bing and URL triage: 2026-11-30
+
+Bing data for all nine sites now flows into the engine, and it changes the picture:
+
+| Site | Google clicks, 28 days | Bing clicks, 28 days (prior 28) | URLs in Bing's index | Sitemap URLs |
+|---|---|---|---|---|
+| GearUpToFit | 2 | 577 (647) | 99,067 | 530 |
+| MiceGoneGuide | 0 | 277 (358) | 1,024 | 46 |
+| PlantasticHaven | 188 | 17 (22) | 2,341 | 161 |
+| FrenchyFab | 0 | 104 (150) | 447 | 161 |
+| EfficientGPTPrompts | 8 | 39 (41) | 546 | 492 |
+| Affiliate Marketing for Success | 4 | 29 (40) | 14,379 | 120 |
+| Outdoor Misting | 11 | 1 (4) | 27 | 21 |
+| GearUpToGrow | 5 | 2 (2) | 2,541 | 109 |
+| Mystical Digits | 0 | 4 (15) | 3,687 | 474 |
+
+1. **Bing sends 83% of the portfolio's search clicks** (1,050 of 1,268), and it fell 18% from 1,279. Bing's index also feeds Copilot and ChatGPT search, so Bing is now first-class: crawl, index, errors and URL submission.
+2. **Index bloat on six sites.** Bing holds 8x to 187x more URLs than the sitemaps list (old product pages, `?product=` parameters, tag archives, http:// variants). The owner decides per pattern: 410, noindex or keep.
+3. **Server errors to bots.** In one week Bing got a 5xx on 1.3% of its FrenchyFab requests and 1.2% of its Mystical Digits requests; repeated 5xx make crawlers slow down.
+4. **Bing's crawl-issue codes are often stale.** Of 50 URLs Bing listed as 5xx on one site, a live re-check found most now redirect or answer 404. The triage re-checks before it reports anything.
+
+What was added:
+- **`doctor` (daily):** where each site's Search Console, URL Inspection, Bing and GA4 data comes from and how old it is. Stale or missing data becomes a line in the standup, so no report silently runs on old numbers.
+- **`bing` (Monday):** Bing index coverage against the sitemap, index drops, the 5xx share of Bing's crawl, sitemap URLs that still fail or redirect (exact addresses, so an http:// variant is never mistaken for the page), and pages that earn Bing clicks but are missing from the sitemap.
+- **`bing-submit` (daily):** sitemap URLs the crawler saw answer 200, indexable and self-canonical go to Bing's URL Submission API within its daily quota (at most 100 a site): URLs Bing last saw failing first, then never-submitted pages, then changed ones. Needs `BING_API_KEY`.
+- **`triage` (Monday), from portfolio-growth-command-center:** one URL inventory per site from the crawl, URL Inspection and Google + Bing traffic, classified by the skill's own script (vendored unchanged). It queues an owner review only for URLs with search history and a current status. Classifications are provisional and never trigger a redirect, delete or noindex.
+- **Fixer safety gate, from the same skill:** before any live write, the run's changes are written as an action plan and checked by the skill's `validate_action_plan.py`. A destructive change without approval, or a validator that cannot run, blocks every write.
+- **Bing pull ported from `douphealth/amazon-optimization`:** weekly buckets, impression-weighted positions, throttling, crawl stats and crawl issues, in the same files the sibling repository publishes.
+
+**Still not live:** neither engine has the Google or Bing API keys on GitHub. The data above is the sibling repository's copy from one local pull on 2026-11-27, and it ages from here. `python infra/setup_secrets.py --search` asks for both keys, tests them against the real APIs, and offers to save them to `douphealth/amazon-optimization` too, which reads the same secrets for its weekly pull.
 
 ## Growth loop: 2026-11-30
 
@@ -94,15 +125,19 @@ What it found:
 | When | Step | Skill | Output |
 |---|---|---|---|
 | Daily, morning | search data | — | Search Console, Bing and GA4 data, from the APIs or from `douphealth/amazon-optimization`; URL Inspection with the API secret; 28-day windows archived (one every 3+ days, kept 150 days) for later comparisons |
+| Daily, morning | doctor | — | Source and age of every site's Search Console, URL Inspection, Bing and GA4 data; stale data is named in the standup |
 | Daily, morning | crawler monitor + page audit | aeo-crawler-visibility-monitor | Fetches the page set as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot and Bingbot, then compares with the baseline. Posts only regressions (all-clear on Mondays) and scores every page |
 | Daily, morning | AI answers | (the tracker) | Asks each site's question panel to every engine, within the daily budget |
 | Daily, morning | lost-citation alert | aeo-lost-citation-alert | Posts LOST NAME, LOST CITE, TAKEOVER, WIN and NEW SOURCE, each with one concrete fix |
-| Daily, morning | fixer | — | FAQPage schema and internal links (and, if enabled, answer boxes) saved to WordPress |
+| Daily, morning | Bing submission | — | New, changed and recovered sitemap URLs submitted to Bing within its quota (`BING_API_KEY`, `submit_to_index: true`) |
+| Daily, morning | fixer | — | FAQPage schema and internal links (and, if enabled, answer boxes) saved to WordPress, after the action-plan safety check |
 | Daily, morning | standup | aeo-daily-standup | Top 3 actions; closes tracker rows that the latest evidence proves done. On Mondays: the weekly priorities thread |
 | Weekdays | Reddit | reddit-aeo-engagement-tracker | Reddit threads engines cite, plus up to 3 fresh threads with reply drafts. It never posts |
 | Monday | Search Console analysis | search-console-seo | CTR gaps (titles drafted), page-1 pushes, split queries, declining pages, rising queries |
 | Monday | SEO opportunities | — | Striking-distance queries and content gaps the analysis does not already cover |
 | Monday | indexation | — | Why each page is out of Google's index and what moves it in |
+| Monday | Bing | — | Bing index vs sitemap, index drops, 5xx share of Bing's crawl, failing or redirecting sitemap URLs, Bing-earning pages missing from the sitemap |
+| Monday | URL triage | portfolio-growth-command-center | Every known URL classified by the skill's script; owner reviews for broken or suppressed URLs with search history |
 | Monday | internal links | — | Link plan for not-indexed pages, page-1 pushes and orphans; the fixer applies it |
 | Monday | monetization | — | Pages with demand that earn nothing, affiliate links missing `rel=sponsored` or a disclosure, AI-cited pages without a next step |
 | Monday | 90-day plan | new-business-pitch-builder (method) | Every finding valued, discounted and ranked by value per week of effort; three 30-day phases |
@@ -145,14 +180,17 @@ Then switch everything on with one command. It shows which secrets are set and a
 ```powershell
 .venv\Scripts\python.exe infra\setup_secrets.py            # set what is missing (Enter skips one)
 .venv\Scripts\python.exe infra\setup_secrets.py --check    # status only
+.venv\Scripts\python.exe infra\setup_secrets.py --search   # only Search Console, Bing and IndexNow
 ```
+
+The Search Console and Bing keys are read-only data keys. When a sibling repository's workflows read the same secret (the Amazon engine does), setup offers to save it there too, so one pass connects both engines. Write access (`WP_AUTH_*`) is never shared.
 
 You can also add them by hand under Settings > Secrets and variables > Actions. Every source is optional: each step skips cleanly while its secret is missing.
 
 | Secret | Unlocks |
 |---|---|
 | `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | The AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY` also enables drafting: intros, FAQs, outlines, titles and Reddit replies |
-| `GSC_SERVICE_ACCOUNT_JSON`, `BING_API_KEY` | Live Search Console, GA4 and Bing data, the same secrets as the Amazon engine. With the Google secret, the Search Console analysis compares the two windows page by page and URL Inspection runs daily. Without it, data is read from `douphealth/amazon-optimization` |
+| `GSC_SERVICE_ACCOUNT_JSON`, `BING_API_KEY` | Live Search Console, GA4 and Bing data (traffic, crawl stats, crawl issues), the same secrets as the Amazon engine. With the Google secret, the Search Console analysis compares the two windows page by page and URL Inspection runs daily. With the Bing key, URLs are submitted to Bing daily. Without them, data is read from `douphealth/amazon-optimization` |
 | `WP_AUTH_<DOMAIN>` (e.g. `WP_AUTH_PLANTASTICHAVEN_COM` = `user:application password`) | The WordPress fixer for that site |
 | `INDEXNOW_KEY` | Same-day IndexNow submission when `submit_to_index: true` |
 | `SLACK_WEBHOOK_URL` / `DISCORD_WEBHOOK_URL` / `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | Posts to the report channel |
@@ -193,6 +231,7 @@ python -m aeo answers | alert | standup | publish-index | reddit
 python -m aeo weekly [--publish]          # --publish only after the owner approved the draft
 python -m aeo hunt | compare | entity | answerability | opportunities | monetize | generate
 python -m aeo gsc | indexation | links | plan | impact
+python -m aeo bing | bing-submit | triage | doctor
 python -m aeo pitch --paid p.csv --seo s.csv --funnel f.csv --benchmarks b.csv --prospect "Name" --aov 85 --gross-margin 55 --as-of 2026-12-01
 python -m aeo pitch-seo --site plantastichaven.com   # seo_pages.csv for the pitch builder
 python -m aeo panel --approve 1,3         # or all | skip
@@ -215,6 +254,10 @@ Add `--no-post` to write reports without delivering them.
 | `data/actions.json`, `data/alerts/` | The Action tracker and the Alert log |
 | `data/opportunities/`, `data/monetize/`, `data/targets/`, `data/comparison/`, `data/entity/` | Each weekly module's full results |
 | `data/gsc/`, `data/indexation/`, `data/links/`, `data/plan/`, `data/impact/` | Search Console findings, index coverage per URL, the link plan, the 90-day plan (and `portfolio.json`), measured results |
+| `data/bing/<domain>.json`, `data/bing/submitted/` | Bing index and crawl findings; every URL submitted to Bing and when |
+| `data/triage/<domain>.csv` and `.json` | Every known URL with the skill's classification, risk and the source of its status |
+| `data/connections.json` | Source and age of each site's search data, checked daily |
+| `data/fixes/plans/` | Each fixer run's action plan and the safety check's verdict |
 | `data/search/<domain>/windows/` | 28-day query x page windows (one every 3+ days, kept 150 days), for period-over-period comparisons and impact |
 | `reports/<date>/search-console/<domain>.md`, `reports/pitches/` | The skill's full Search Console report (with a prior window) and pitches |
 | `generated/<domain>/` | llms.txt, llms-full.txt and JSON-LD drafts |
@@ -222,7 +265,7 @@ Add `--no-post` to write reports without delivering them.
 
 ## Dashboard
 
-`python -m aeo site` builds a static dashboard into `dist/`. It has ten views: Overview, Plan, Actions, Indexation, Pages, AI answers, Opportunities (with the Search Console analysis), Citations, Crawlers and Reports. It is plain HTML, CSS and JS with no outside requests, works in light and dark mode and on a phone, and sends `noindex`. `package.json` lets Cloudflare Pages build it: the build command is `npm run build` and the output folder is `dist`. Put it behind Cloudflare Access, as with the Amazon engine's dashboard. The data in this repository is public while the repository is public.
+`python -m aeo site` builds a static dashboard into `dist/`. It has ten views: Overview, Plan, Actions, Indexation (with Bing, URL triage and data freshness), Pages, AI answers, Opportunities (with the Search Console analysis), Citations, Crawlers and Reports. It is plain HTML, CSS and JS with no outside requests, works in light and dark mode and on a phone, and sends `noindex`. `package.json` lets Cloudflare Pages build it: the build command is `npm run build` and the output folder is `dist`. Put it behind Cloudflare Access, as with the Amazon engine's dashboard. The data in this repository is public while the repository is public.
 
 ## Safety
 
@@ -239,6 +282,9 @@ The rules from the skills, enforced in code:
 - Answer boxes use only facts from the page itself. Every number must already appear in the page, or the box is not saved.
 - Internal links go only on a phrase that already sits in a paragraph of the source page: never in headings, existing links or the answer box. At most 3 engine links per post, 10 per site per run, one per source per run, two per target.
 - Estimates are labelled: est. on every projection, confidence and effort stated per gap type, overlapping findings counted once, clicks, AI visibility and money never added together.
+- Before any live write, the fixer's batch passes the portfolio-growth-command-center action-plan check; a blocked plan or a validator that cannot run stops every write.
+- URL submissions go only to Bing and IndexNow, only for the site's own URLs that the crawler saw answer 200, indexable and self-canonical, within Bing's quota and at most 100 a site a day.
+- URL triage is provisional by the skill's rule: it reports and queues reviews, and never redirects, deletes or noindexes anything.
 - The vendored skill scripts are never edited; a test checks their hashes.
 - No secret is ever written to a file, post or log.
 

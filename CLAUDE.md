@@ -1,7 +1,7 @@
 # AEO engine — working notes for Claude
 
 This repository runs Answer Engine Optimization for the portfolio in `sites.yaml`. The eleven AEO
-skills in `.claude/skills/`, plus search-console-seo and new-business-pitch-builder, are the specifications; `aeo/modules/` implements each one as code that
+skills in `.claude/skills/`, plus search-console-seo, new-business-pitch-builder and portfolio-growth-command-center, are the specifications; `aeo/modules/` implements each one as code that
 GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
 
 | Skill (`.claude/skills/…`) | Module | Command |
@@ -19,10 +19,12 @@ GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
 | docs-answerability-pass | `aeo/modules/answerability.py` | `python -m aeo answerability` |
 | search-console-seo | `aeo/modules/gsc.py` (runs `aeo/vendor/search_console_seo/gsc_analyze.py`) | `python -m aeo gsc` |
 | new-business-pitch-builder | `aeo/modules/pitch.py` (runs `aeo/vendor/pitch_builder/build_pitch.py`); its method drives `plan.py` | `python -m aeo pitch …`, `python -m aeo plan` |
+| portfolio-growth-command-center | `aeo/modules/triage.py` (runs `aeo/vendor/portfolio_growth/classify_url_inventory.py`); `fixer.py` gates writes with its `validate_action_plan.py` | `python -m aeo triage` |
 
 Beyond the skills: `answers.py` (the AI-answer tracker), `opportunities.py` (SEO), `monetize.py`,
 `generate.py` (llms.txt + JSON-LD), `fixer.py` (WordPress fixes, opt-in), `indexation.py` (Google index
-coverage per URL), `links.py` (internal-link plan), `impact.py` (before/after results).
+coverage per URL), `links.py` (internal-link plan), `impact.py` (before/after results), `bing.py` (Bing index and
+crawl health, URL submission; API client in `aeo/bingapi.py`), `doctor.py` (data sources and freshness).
 
 ## Rules that carry over from the skills
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
@@ -33,6 +35,8 @@ coverage per URL), `links.py` (internal-link plan), `impact.py` (before/after re
 - The only writes to live sites are the fixes named in `auto_fix`, on sites whose
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check.
 
+- Bing crawl-issue codes are Bing's last crawl, not the current state: re-check before reporting a URL as broken.
+  Compare addresses with `exact_key` when http/https/www variants matter; `norm_url` deliberately merges them.
 - Estimates say est., state their confidence and effort, count overlapping findings once, and never add
   clicks, AI visibility and money together. A value the data cannot support is left unvalued.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`

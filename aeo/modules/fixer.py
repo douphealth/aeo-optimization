@@ -21,9 +21,12 @@ import csv
 import html
 import json
 import re
+import subprocess
+import sys
 import time
 from collections import Counter
 from datetime import timedelta
+from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 from .. import store
@@ -294,6 +297,47 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
     return rec
 
 
+VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "validate_action_plan.py"
+PLAN_TYPES = {"faq_schema": "schema-change", "answer_box": "content-edit", "internal_links": "internal-link"}
+PLAN_TEXT = {
+    "faq_schema": ("the page shows 2+ Q&A pairs and has no FAQPage markup (engine audit)",
+                   "re-fetch the live page as Googlebot and find FAQPage JSON-LD"),
+    "answer_box": ("the page's question has no direct answer in its opening; draft grounded in the page text",
+                   "re-fetch the live page as Googlebot and find the answer block"),
+    "internal_links": ("the target needs crawl or ranking help and the source is an indexed page on the same topic (links plan)",
+                       "re-fetch the live source page as Googlebot and find the link to the target"),
+}
+
+
+def action_plan(ctx: Ctx, site: Site, jobs: list[dict]) -> list[dict]:
+    """The run's writes in the portfolio-growth-command-center action-plan format."""
+    out = []
+    for j in jobs:
+        evidence, validation = PLAN_TEXT.get(j["fix"], ("", ""))
+        out.append({"title": f"{j['fix']} on {j['url']}", "target": j["url"], "action_type": PLAN_TYPES.get(j["fix"], j["fix"]),
+                    "evidence": evidence, "validation": validation, "permission_level": "P3", "risk": "low",
+                    "backup": f"backups/{site.domain}/<post id>-{ctx.day}.html before the save; WordPress keeps a revision",
+                    "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+                    "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+                    "observation_window": "28 days"})
+    return out
+
+
+def validate_plan(actions: list[dict]) -> dict:
+    """Run the skill's validator; anything but a clean answer blocks the writes (fail closed)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "plan.json"
+        f.write_text(json.dumps({"actions": actions}), encoding="utf-8")
+        try:
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(VALIDATOR), str(f), "--json"],
+                               capture_output=True, text=True, encoding="utf-8", timeout=120)
+            res = json.loads(r.stdout)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            return {"status": "blocked", "errors": [f"validator did not run: {type(exc).__name__}"], "warnings": []}
+    return res
+
+
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     allowed = ctx.cfg.fixes_for(site)
     if not allowed or not site.wordpress:
@@ -301,6 +345,14 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if apply and not auth_for(site.domain):
         return {"planned": 0, "reason": f"no WP_AUTH_{re.sub(r'[^A-Za-z0-9]', '_', site.domain).upper()} secret"}
     jobs = plan(ctx, site, allowed)
+    if apply and jobs:
+        actions = action_plan(ctx, site, jobs)
+        check = validate_plan(actions)
+        store.write_json(store.data("fixes", "plans", f"{site.domain}-{ctx.day}.json"), {"actions": actions, "validation": check})
+        if check.get("status") == "blocked":
+            ctx.log(f"[{site.domain}] fixer blocked by the action-plan check: {'; '.join(check.get('errors', []))[:300]}")
+            store.log_run("fix", site.domain, "blocked by the action-plan safety check", ctx.day)
+            return {"planned": len(jobs), "applied": 0, "reason": "blocked by the action-plan safety check"}
     wp = WordPress(site.domain)
     log = []
     touched: set[str] = set()

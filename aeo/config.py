@@ -178,6 +178,15 @@ def norm_url(url: str) -> str:
     return f"{host}{parts.path.rstrip('/')}"
 
 
+def exact_key(url: str) -> str:
+    """Key for one exact address: scheme, host (www kept), path without trailing slash, query.
+    Unlike norm_url, http:// and www variants stay separate, so a redirecting variant is never
+    mistaken for the page it redirects to."""
+    p = urlsplit(url.strip())
+    path = p.path.rstrip("/") or "/"
+    return f"{p.scheme.lower()}://{(p.hostname or '').lower()}{path}" + (f"?{p.query}" if p.query else "")
+
+
 _TRACKING = re.compile(r"^(utm_|trk|fbclid|gclid|mc_|ref$|ref_src)")
 
 

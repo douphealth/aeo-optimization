@@ -1,0 +1,101 @@
+"""Connection doctor (daily, after the pull): where each site's search data comes from and how old it is.
+
+Reports per site and source (Search Console, URL Inspection, Bing, GA4) the source (API, the portfolio
+repository's copy, none), the last day the data covers, and its age. Stale or missing sources become
+one line in the standup and a table on the dashboard, so no report silently runs on old numbers.
+Secrets are only ever checked for presence, never read out.
+"""
+from __future__ import annotations
+
+import os
+import re
+from datetime import date
+
+from .. import store
+from ..config import Config
+from ..searchdata import load as load_search
+
+STALE_DAYS = 10            # Search Console data lags 2-3 days; a weekly copy is up to 10 days old
+SECRETS = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
+           "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "AEO_BYPASS_TOKEN")
+FIX = "run infra/setup_secrets.py --search"
+
+
+def _d(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10]) if v else None
+    except ValueError:
+        return None
+
+
+def _source(meta: dict) -> str:
+    s = (meta or {}).get("source", "")
+    return "api" if s == "api" else (s.replace("github:", "copy from ") if s else "none")
+
+
+def _entry(source: str, end: date | None, today: date, extra: dict | None = None) -> dict:
+    age = (today - end).days if end else None
+    status = "missing" if not end else ("stale" if age > STALE_DAYS else "ok")
+    return {"source": source, "end": str(end) if end else None, "age_days": age, "status": status, **(extra or {})}
+
+
+def site_status(domain: str, today: date, wordpress: bool) -> dict:
+    sd = load_search(domain)
+    m = sd.meta
+    out = {"gsc": _entry(_source(m.get("gsc")), _d((m.get("gsc") or {}).get("end")), today,
+                         {"pages": len(sd.pages), "page_queries": len(sd.queries)})}
+    inspected = [r.get("inspected", "") for r in sd.index.values() if r.get("inspected")]
+    crawl = store.read_json(store.data("crawl", f"{domain}.json"), {}) or {}
+    sitemap = len(crawl.get("sitemap_urls") or [])
+    out["url_inspection"] = _entry(_source(m.get("index") or m.get("gsc")), _d(max(inspected)) if inspected else None, today,
+                                   {"urls": len(sd.index), "sitemap_urls": sitemap})
+    bing_end = _d((m.get("bing") or {}).get("end"))
+    crawl_end = _d(sd.bing_crawl[-1]["date"]) if sd.bing_crawl else None
+    out["bing"] = _entry(_source(m.get("bing")), max([d for d in (bing_end, crawl_end) if d], default=None), today,
+                         {"window_end": str(bing_end) if bing_end else None, "crawl_end": str(crawl_end) if crawl_end else None,
+                          "pages": len(sd.bing_pages), "crawl_issue_urls": len(sd.bing_issues)})
+    if m.get("ga4") or sd.ga4_sources or sd.ai_referrals:
+        out["ga4"] = _entry(_source(m.get("ga4")), _d((m.get("ga4") or {}).get("end")), today)
+    if wordpress:
+        name = "WP_AUTH_" + re.sub(r"[^A-Za-z0-9]", "_", domain).upper()
+        out["wordpress"] = {"secret": name, "set_in_this_run": bool(os.environ.get(name, "").strip())}
+    return out
+
+
+def run(cfg: Config, sites, today: date, log=print) -> dict:
+    env = {k: bool(os.environ.get(k, "").strip()) for k in SECRETS}
+    report = {"checked": str(today), "secrets_in_this_run": env, "sites": {}, "problems": []}
+    for s in sites:
+        report["sites"][s.domain] = site_status(s.domain, today, s.wordpress)
+    problems = report["problems"]
+    for kind, label, secret in (("gsc", "Search Console", "GSC_SERVICE_ACCOUNT_JSON"), ("bing", "Bing Webmaster", "BING_API_KEY")):
+        stale = [(d, v[kind]) for d, v in report["sites"].items() if v[kind]["status"] != "ok"]
+        if stale:
+            worst = max((v.get("age_days") or 0) for _, v in stale)
+            missing = sum(1 for _, v in stale if v["status"] == "missing")
+            problems.append({"kind": kind, "sites": [d for d, _ in stale],
+                             "text": f"{label}: {len(stale)} site(s) on data up to {worst} days old" + (f", {missing} with none" if missing else "")
+                                     + ("" if env[secret] else f"; no {secret} in this run ({FIX})")})
+    store.write_json(store.data("connections.json"), report)
+    for p in problems:
+        log("doctor: " + p["text"])
+    if not problems:
+        log(f"doctor: search data fresh on all {len(sites)} sites")
+    return {"problems": len(problems), "api": {k: v for k, v in env.items() if k in ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY")}}
+
+
+def freshness_line(domain: str) -> str:
+    """One standup line when this site's search data is stale or missing; empty when fresh."""
+    rep = store.read_json(store.data("connections.json"), {}) or {}
+    v = (rep.get("sites") or {}).get(domain)
+    if not v:
+        return ""
+    bad = [(k, v[k]) for k in ("gsc", "bing") if k in v and v[k]["status"] != "ok"]
+    if not bad:
+        return ""
+    parts = []
+    for k, e in bad:
+        label = "Search Console" if k == "gsc" else "Bing"
+        end = _d(e["end"])
+        parts.append(f"{label} missing" if not end else f"{label} to {store.fmt_short(end)} ({e['age_days']}d old)")
+    return "⚠ Data: " + ", ".join(parts) + f" → {FIX}"

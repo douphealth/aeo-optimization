@@ -11,7 +11,7 @@
     opps: { sort: "impact", dir: -1, msort: "impact", mdir: -1 },
     targets: { sort: "priority", dir: 1, q: "" },
     plan: { sort: "score", dir: -1, isort: "date", idir: -1 },
-    idx: { sort: "bucket", dir: 1, q: "", bucket: "", fsort: "est_clicks", fdir: -1 },
+    idx: { sort: "bucket", dir: 1, q: "", bucket: "", fsort: "est_clicks", fdir: -1, bsort: "site", bdir: 1, tsort: "risk", tdir: 1, csort: "site", cdir: 1 },
     gsc: { sort: "est_clicks", dir: -1 },
   };
   const main = document.getElementById("main");
@@ -537,6 +537,54 @@
         { key: "action", label: "Action", cls: "title-cell" },
       ], findings, st, ["fsort", "fdir"])));
     }
+    const bsites = Object.entries(DATA.bing || {}).filter(([d]) => !state.site || d === state.site);
+    if (bsites.length) {
+      out.push(section("Bing index (feeds Copilot and ChatGPT search)", "Bing's own crawl and index counts. Far more indexed URLs than the sitemap lists means old, parameter or archive URLs compete for crawl and quality signals.",
+        h("div", { class: "cards" }, bsites.map(([d, x]) => {
+          const t = x.traffic || {}, ago = x.in_index_28d_ago;
+          const errs = Object.entries(x.errors_by_type || {}).map(([k, v]) => `${k} ${v}`).join(", ");
+          return h("div", { class: "card" }, h("h3", null, siteName(d)), h("div", { class: "lines" },
+            line("In Bing's index", x.in_index == null ? "—" : num(x.in_index) + (ago != null ? ` (${x.in_index - ago >= 0 ? "+" : ""}${num(x.in_index - ago)} in 28d)` : "")),
+            line("Sitemap URLs", num(x.sitemap_urls || 0)),
+            line("Bing clicks, 28d", t.clicks == null ? "—" : `${num(t.clicks)} (prior ${num(t.clicks_prior)})`),
+            line("Crawl issues (Bing's last crawl)", errs || "none"),
+            line("Submitted to Bing", x.submitted_total ? `${num(x.submitted_7d)} this week, ${num(x.submitted_total)} total` : "—"),
+            line("Data", `${x.source || "?"} · crawl to ${x.crawl_end || "?"}`)));
+        }))));
+      const bf = bsites.flatMap(([d, x]) => (x.findings || []).map((f) => ({ ...f, site: d })));
+      if (bf.length) out.push(section("Bing fixes", "From Bing's own numbers; not valued in clicks.", table([
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "owner", label: "Owner" },
+        { key: "action", label: "Action", cls: "title-cell" },
+        { key: "evidence", label: "Evidence", cls: "title-cell" },
+      ], bf, st, ["bsort", "bdir"])));
+    }
+    const trows = Object.entries(DATA.triage || {}).filter(([d]) => !state.site || d === state.site)
+      .flatMap(([d, x]) => (x.review || []).map((r) => ({ ...r, site: d })));
+    if (trows.length) {
+      out.push(section("URL triage: protect historical value", "Broken, suppressed or canonicalized URLs that earned clicks or impressions (Google + Bing). Provisional: review each one; never an automatic redirect, delete or noindex.", table([
+        { key: "risk", label: "Risk", render: (r) => badge(r.risk, r.risk === "critical" ? "bad" : r.risk === "high" ? "warn" : "muted"), sort: (r) => ["critical", "high", "medium", "low"].indexOf(r.risk) },
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "url", label: "URL", render: (r) => link(r.url, path(r.url), "url") },
+        { key: "class", label: "State" },
+        { key: "clicks", label: "Clicks", num: true },
+        { key: "impressions", label: "Impr.", num: true },
+        { key: "reason", label: "Why", cls: "title-cell" },
+      ], trows, st, ["tsort", "tdir"], null, 300)));
+    }
+    const conn = DATA.connections || {};
+    const crow = Object.entries(conn.sites || {}).filter(([d]) => !state.site || d === state.site).flatMap(([d, v]) =>
+      Object.entries(v).filter(([k]) => k !== "wordpress").map(([k, e]) => ({ site: d, kind: k, ...e })));
+    if (crow.length) {
+      out.push(section("Data sources and freshness", `Checked ${conn.checked || "—"}. Stale or missing sources are named in the standup; connect them with infra/setup_secrets.py --search.`, table([
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "kind", label: "Source" },
+        { key: "status", label: "Status", render: (r) => badge(r.status, r.status === "ok" ? "good" : r.status === "stale" ? "warn" : "bad") },
+        { key: "source", label: "From" },
+        { key: "end", label: "Data to" },
+        { key: "age_days", label: "Age (days)", num: true },
+      ], crow, st, ["csort", "cdir"], null, 200)));
+    }
     const q = st.q.toLowerCase();
     const buckets = ["technical", "discovered", "unknown", "crawled", "utility", "other"];
     const tone = { technical: "bad", discovered: "warn", unknown: "warn", crawled: "info", utility: "muted" };
@@ -608,7 +656,7 @@
   fetch("data.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => {
     DATA = d;
     for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows"]) DATA[k] = DATA[k] || [];
-    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact"]) DATA[k] = DATA[k] || {};
+    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections"]) DATA[k] = DATA[k] || {};
     DATA.sites.forEach((s) => { s.answers7 = s.answers7 || {}; s.search = s.search || {}; siteSel.appendChild(h("option", { value: s.domain }, s.name)); });
     try { const saved = localStorage.getItem("aeo-site"); if (saved && DATA.sites.some((s) => s.domain === saved)) { state.site = saved; siteSel.value = saved; } } catch (e) { /* ignore */ }
     const lr = DATA.last_run;

@@ -11,6 +11,12 @@ and can start a full run on GitHub.
     .venv\\Scripts\\python.exe infra\\setup_secrets.py --only OPENAI_API_KEY WP_AUTH_FRENCHYFAB_COM
     .venv\\Scripts\\python.exe infra\\setup_secrets.py --all      # re-enter secrets that are already set
 
+    --search   only the Search Console, Bing and IndexNow keys
+
+Search Console and Bing keys are read-only data keys. When another portfolio repository's workflows
+read the same secret (douphealth/amazon-optimization pulls the same data weekly), the setup offers to
+save it there too, so one pass connects every engine.
+
 Press Enter at any prompt to skip that secret.
 """
 from __future__ import annotations
@@ -33,6 +39,9 @@ from aeo.config import load  # noqa: E402
 from aeo.http import BROWSER  # noqa: E402
 
 REPO = "douphealth/aeo-optimization"
+SIBLINGS = ("douphealth/amazon-optimization", "douphealth/index-engine")
+SEARCH = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY")
+SHARED = {"GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY"}   # read-only data keys, safe to share with sibling engines
 Check = tuple[bool | None, str]  # (True ok / False wrong / None could not check, message)
 
 
@@ -279,6 +288,29 @@ def existing(repo: str) -> set[str]:
     return {line.split("\t", 1)[0] for line in r.stdout.splitlines() if line.strip()}
 
 
+def readers(repo: str) -> set[str]:
+    """Secret names a repository's workflow files reference (empty when gh cannot read them)."""
+    r = gh("api", f"repos/{repo}/contents/.github/workflows", "--jq", ".[].path")
+    names: set[str] = set()
+    if r.returncode != 0:
+        return names
+    for path in r.stdout.split():
+        f = gh("api", f"repos/{repo}/contents/{path}", "-H", "Accept: application/vnd.github.raw")
+        if f.returncode == 0:
+            names |= set(re.findall(r"secrets\.([A-Z0-9_]+)", f.stdout))
+    return names
+
+
+def sibling_targets(name: str, siblings: tuple[str, ...], cache: dict[str, set[str]]) -> list[str]:
+    """Sibling repositories whose workflows read this shared data key."""
+    if name not in SHARED:
+        return []
+    for repo in siblings:
+        if repo not in cache:
+            cache[repo] = readers(repo)
+    return [repo for repo in siblings if name in cache[repo]]
+
+
 def save(repo: str, vals: dict[str, str]) -> bool:
     ok = True
     for name, value in vals.items():
@@ -296,12 +328,16 @@ def main(argv=None) -> int:
     ap.add_argument("--all", action="store_true", help="also re-enter secrets that are already set")
     ap.add_argument("--only", nargs="*", help="only these secret names")
     ap.add_argument("--repo", default=REPO)
+    ap.add_argument("--search", action="store_true", help="only the Search Console, Bing and IndexNow keys")
+    ap.add_argument("--siblings", nargs="*", default=list(SIBLINGS), help="other portfolio repositories to offer shared data keys to")
     ap.add_argument("--no-cloudflare", action="store_true", help="skip the Cloudflare bypass rule step")
     args = ap.parse_args(argv)
 
     cfg = load(ROOT / "sites.yaml")
     have = existing(args.repo)
-    items = [s for s in catalogue(cfg) if not args.only or s.name in args.only]
+    only = list(args.only or []) + (list(SEARCH) if args.search else [])
+    items = [s for s in catalogue(cfg) if not only or s.name in only]
+    args.only = only or None
     print(f"AEO engine secrets for {args.repo}: {sum(s.name in have for s in items)} of {len(items)} set\n")
     if args.check:
         group = ""
@@ -311,19 +347,26 @@ def main(argv=None) -> int:
                 print(group)
             print(f"  {'set    ' if s.name in have else 'missing'}  {s.name:42} {s.unlocks}")
         print(f"\n  {'set    ' if 'AEO_BYPASS_TOKEN' in have else 'missing'}  {'AEO_BYPASS_TOKEN':42} crawler check past Cloudflare bot challenges")
+        cache: dict[str, set[str]] = {}
+        for name in sorted(SHARED):
+            for repo in sibling_targets(name, tuple(args.siblings), cache):
+                r = gh("secret", "list", "--repo", repo)
+                there = {line.split("\t", 1)[0] for line in r.stdout.splitlines()} if r.returncode == 0 else set()
+                print(f"  {'set    ' if name in there else 'missing'}  {name:42} also read by {repo}")
         return 0
     if not sys.stdin.isatty():
         print("This setup asks for secrets: run it in a terminal (or use --check).")
         return 2
     try:
-        return interactive(args, items, have)
+        return interactive(args, items, have, tuple(args.siblings))
     except (EOFError, KeyboardInterrupt):
         print("\nStopped. Secrets saved before this point are kept; nothing else was changed.")
         return 1
 
 
-def interactive(args, items: list[Secret], have: set[str]) -> int:
+def interactive(args, items: list[Secret], have: set[str], siblings: tuple[str, ...] = ()) -> int:
     saved, group, cf_done = [], "", False
+    cache: dict[str, set[str]] = {}
     for s in items:
         if s.name in have and not args.all:
             continue
@@ -342,6 +385,10 @@ def interactive(args, items: list[Secret], have: set[str]) -> int:
             continue
         if save(args.repo, vals):
             saved.append(s.name)
+            for name, value in vals.items():
+                for repo in sibling_targets(name, siblings, cache):
+                    if yes(f"{repo} reads {name} too (its weekly data pull). Save it there as well?", True):
+                        save(repo, {name: value})
 
     if not args.no_cloudflare and not args.only:
         print("\n== Cloudflare bypass rule ==\nLets the GitHub runner's crawler check past bot challenges on your zones.")

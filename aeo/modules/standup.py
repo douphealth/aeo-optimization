@@ -12,7 +12,7 @@ from datetime import date, timedelta
 
 from .. import store
 from ..config import Site, norm_url
-from . import Ctx, publish
+from . import Ctx, doctor, publish
 
 ISSUE_WORDS = {
     "faq_schema_missing": ("faqpage schema",), "no_direct_answer": ("direct answer", "answer-first", "drafted answer", "replace the intro"),
@@ -123,6 +123,9 @@ def run(ctx: Ctx, site: Site) -> dict:
         if gaps:
             lines.append("*Biggest gaps*")
             lines += [f"• {n} of the top {min(50, len(weak))} pages: {code.replace('_', ' ')}" for code, n in gaps.most_common(3)]
+        stale = doctor.freshness_line(site.domain)
+        if stale:
+            lines.append(stale)
         lines.append(f"Details → {details}")
         reply = publish(ctx, "standup", site, lines, limit=20)
         return {"closed": len(closed), "post": [title, reply]}
@@ -134,5 +137,6 @@ def run(ctx: Ctx, site: Site) -> dict:
     n_shipped = next((int(m.group(1)) for l in shipped for m in [re.search(r"shipped: (\d+)", l)] if m), 0)
     lines = [f"*AEO daily — {store.fmt_day(day)}* · {n_shipped} shipped yesterday · {len(open_rows)} open actions ({mine} on {ctx.owner})", "*Do today*"]
     lines += [_action_line(i, r) for i, r in enumerate(actions, 1)] or ["Nothing open."]
-    lines += ["*Yesterday*"] + (shipped[:5] or ["• nothing shipped or flagged yesterday"]) + [f"Details → {details}"]
+    stale = doctor.freshness_line(site.domain)
+    lines += ["*Yesterday*"] + (shipped[:5 if not stale else 4] or ["• nothing shipped or flagged yesterday"]) + ([stale] if stale else []) + [f"Details → {details}"]
     return {"closed": len(closed), "post": publish(ctx, "standup", site, lines)}

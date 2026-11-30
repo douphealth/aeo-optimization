@@ -1,0 +1,228 @@
+"""Bing Webmaster Tools API: search data, crawl and index data, and URL submission for owned sites.
+
+Bing's index feeds Bing, Yahoo, DuckDuckGo, Ecosia, Microsoft Copilot and ChatGPT search, so a page
+Bing has not indexed cannot be found or cited there. Key: Bing Webmaster Tools > Settings > API
+access, in BING_API_KEY. One key covers every site verified in that Bing account.
+
+The reading half is ported from douphealth/amazon-optimization `ace/bing.py`, which was checked
+against all nine sites (weekly bucket offset, throttling). Files land in data/search/<domain>/ with
+the same columns the sibling repository publishes, so both sources read the same way:
+
+  bing_daily.csv          date, clicks, impressions          complete daily site totals
+  bing_pages.csv          page, clicks, impressions, position the last WEEKS weekly buckets
+  bing_queries.csv        query, clicks, impressions, position
+  bing_page_queries.csv   page, query, clicks, impressions, position   top queries of the busiest pages
+  bing_crawl.csv          date, crawled_pages, in_index, code_2xx, ... per day
+  bing_crawl_issues.csv   url, http_code, issues, in_links  URLs Bing had trouble with
+"""
+from __future__ import annotations
+
+import csv
+import os
+import re
+import time
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+from .config import norm_url
+
+API = "https://ssl.bing.com/webmaster/api.svc/json/"
+WEEKS = 4
+QUERIES_PER_PAGE = 10
+MAX_PAGE_QUERY_CALLS = 40
+PAUSE = 1.0                  # Bing throttles bursts ("ThrottleHost"/"ThrottleUser")
+THROTTLE_WAITS = (30, 60, 120, 240)
+
+CRAWL_ISSUES = {
+    1: "redirect_301", 2: "redirect_302", 4: "4xx", 8: "5xx", 16: "blocked_by_robots", 32: "malware",
+    64: "important_url_blocked_by_robots", 128: "dns_error", 256: "timeout",
+}
+# a page Bing could not read, as opposed to a redirect it followed
+CRAWL_ERRORS = {"4xx", "5xx", "blocked_by_robots", "important_url_blocked_by_robots", "dns_error", "timeout", "malware"}
+CRAWL_FIELDS = ["date", "crawled_pages", "in_index", "code_2xx", "code_301", "code_302", "code_4xx", "code_5xx",
+                "crawl_errors", "blocked_by_robots", "in_links"]
+
+
+def api_key() -> str:
+    return os.environ.get("BING_API_KEY", "").strip()
+
+
+class Throttled(RuntimeError):
+    """Bing kept refusing calls for being too frequent."""
+
+
+class Client:
+    def __init__(self, key: str | None = None, session: requests.Session | None = None, pause: float = PAUSE,
+                 waits: tuple = THROTTLE_WAITS, sleep=time.sleep):
+        self.key = key or api_key()
+        if not self.key:
+            raise RuntimeError("BING_API_KEY is not set")
+        self.session = session or requests.Session()
+        self.pause, self.waits, self.sleep = pause, waits, sleep
+
+    def _call(self, method: str, patient: bool, send):
+        last, throttled = None, False
+        waits = list(self.waits if patient else ())
+        for attempt in range(len(waits) + 2):
+            try:
+                resp = send()
+            except requests.RequestException as exc:
+                last, throttled = str(exc), False
+            else:
+                if self.pause:
+                    self.sleep(self.pause)
+                if resp.ok:
+                    try:
+                        return (resp.json() or {}).get("d")
+                    except ValueError:
+                        return None
+                last = f"HTTP {resp.status_code}: {resp.text[:200]}"
+                throttled = "Throttle" in resp.text or resp.status_code == 429
+                if not throttled and resp.status_code < 500:
+                    break
+            if throttled and waits:
+                self.sleep(waits.pop(0))
+            elif throttled:
+                break
+            elif attempt < 2:
+                self.sleep(3 * (attempt + 1))
+            else:
+                break
+        message = f"Bing {method} failed: {(last or '').replace(self.key, '<key>')}"
+        raise Throttled(message) if throttled else RuntimeError(message)
+
+    def get(self, method: str, patient: bool = True, **params):
+        return self._call(method, patient, lambda: self.session.get(API + method, params={"apikey": self.key, **params}, timeout=90))
+
+    def post(self, method: str, body: dict, patient: bool = True):
+        return self._call(method, patient, lambda: self.session.post(API + method, params={"apikey": self.key}, json=body, timeout=90))
+
+
+def bing_date(value: str) -> date:
+    """Bing's "/Date(1763596800000)/" (milliseconds since 1970, UTC) as a date."""
+    ms = int(re.search(r"-?\d+", value).group())
+    return datetime.fromtimestamp(ms / 1000, timezone.utc).date()
+
+
+def verified_sites(client: Client) -> list[str]:
+    return [s["Url"] for s in client.get("GetUserSites") or [] if s.get("IsVerified")]
+
+
+def resolve_site(site, user_sites: list[str]) -> str | None:
+    """The Bing site URL for a site: the configured one, or the verified site with the same host."""
+    if getattr(site, "bing_site", ""):
+        return site.bing_site
+    host = site.domain.lower().removeprefix("www.")
+    for url in user_sites:
+        if norm_url(url).split("/")[0].removeprefix("www.") == host:
+            return url
+    return None
+
+
+def aggregate(rows: list[dict], key: str, buckets: set[date]) -> dict[str, dict]:
+    """Sum weekly rows per `key` over the chosen buckets; position is impression-weighted."""
+    out: dict[str, dict] = defaultdict(lambda: {"clicks": 0, "impressions": 0, "_pos": 0.0})
+    for r in rows:
+        if bing_date(r["Date"]) not in buckets:
+            continue
+        e = out[r[key]]
+        e["clicks"] += r.get("Clicks", 0)
+        e["impressions"] += r.get("Impressions", 0)
+        pos = r.get("AvgImpressionPosition", -1)
+        if pos and pos > 0:
+            e["_pos"] += pos * r.get("Impressions", 0)
+    for e in out.values():
+        e["position"] = round(e.pop("_pos") / e["impressions"], 1) if e["impressions"] else ""
+    return dict(out)
+
+
+def decode_issues(flags: int) -> list[str]:
+    return [name for bit, name in CRAWL_ISSUES.items() if flags & bit]
+
+
+def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def pull_site(client: Client, site, site_url: str, folder: Path, today: date, weeks: int = WEEKS, log=print) -> dict:
+    """Every Bing file for one site. Returns the meta for the "bing" key (window, totals)."""
+    daily = sorted(({"date": bing_date(r["Date"]).isoformat(), "clicks": r["Clicks"], "impressions": r["Impressions"]}
+                    for r in client.get("GetRankAndTrafficStats", siteUrl=site_url) or []), key=lambda r: r["date"])
+    page_rows = client.get("GetPageStats", siteUrl=site_url) or []
+    query_rows = client.get("GetQueryStats", siteUrl=site_url) or []
+    buckets = sorted({bing_date(r["Date"]) for r in page_rows + query_rows})
+    window = set(buckets[-weeks:])
+    pages = aggregate(page_rows, "Query", window)
+    queries = aggregate(query_rows, "Query", window)
+    page_list = sorted(({"page": k, **v} for k, v in pages.items()), key=lambda r: (-r["clicks"], -r["impressions"]))
+
+    pq, done = [], 0
+    for url in [p["page"] for p in page_list if p["impressions"]][:MAX_PAGE_QUERY_CALLS]:
+        try:
+            rows = client.get("GetPageQueryStats", patient=False, siteUrl=site_url, page=url) or []
+        except Throttled:
+            log(f"[{site.domain}] Bing throttled per-page queries after {done} pages; the rest next run")
+            break
+        except RuntimeError as exc:
+            log(f"[{site.domain}] {exc}")
+            continue
+        done += 1
+        agg = aggregate(rows, "Query", window)
+        pq += sorted(({"page": url, "query": q, **v} for q, v in agg.items() if v["impressions"]),
+                     key=lambda r: (-r["clicks"], -r["impressions"]))[:QUERIES_PER_PAGE]
+
+    crawl = sorted(({
+        "date": bing_date(r["Date"]).isoformat(), "crawled_pages": r.get("CrawledPages", 0), "in_index": r.get("InIndex", 0),
+        "code_2xx": r.get("Code2xx", 0), "code_301": r.get("Code301", 0), "code_302": r.get("Code302", 0), "code_4xx": r.get("Code4xx", 0),
+        "code_5xx": r.get("Code5xx", 0), "crawl_errors": r.get("CrawlErrors", 0), "blocked_by_robots": r.get("BlockedByRobotsTxt", 0),
+        "in_links": r.get("InLinks", 0),
+    } for r in client.get("GetCrawlStats", siteUrl=site_url) or []), key=lambda r: r["date"])
+    issues = [{"url": r["Url"], "http_code": r.get("HttpCode", ""), "issues": " ".join(decode_issues(r.get("Issues", 0) or 0)),
+               "in_links": r.get("InLinks", 0)} for r in client.get("GetCrawlIssues", siteUrl=site_url) or []]
+
+    # every call succeeded: write the set together
+    _write(folder / "bing_daily.csv", ["date", "clicks", "impressions"], daily)
+    _write(folder / "bing_pages.csv", ["page", "clicks", "impressions", "position"], page_list)
+    _write(folder / "bing_queries.csv", ["query", "clicks", "impressions", "position"],
+           sorted(({"query": k, **v} for k, v in queries.items()), key=lambda r: (-r["clicks"], -r["impressions"])))
+    _write(folder / "bing_page_queries.csv", ["page", "query", "clicks", "impressions", "position"], pq)
+    _write(folder / "bing_crawl.csv", CRAWL_FIELDS, crawl)
+    _write(folder / "bing_crawl_issues.csv", ["url", "http_code", "issues", "in_links"], issues)
+
+    # a weekly bucket dated D covers D-7..D-1 (checked by the sibling engine against daily totals on all nine sites)
+    first, last = (min(window) - timedelta(days=7), max(window) - timedelta(days=1)) if window else (None, None)
+    site_clicks = sum(d["clicks"] for d in daily if first and str(first) <= d["date"] <= str(last))
+    page_clicks = sum(p["clicks"] for p in page_list)
+    meta = {"source": "api", "site_url": site_url, "pulled": str(today), "weeks": len(window),
+            "start": str(first) if first else None, "end": str(last) if last else None,
+            "daily_end": daily[-1]["date"] if daily else None, "crawl_end": crawl[-1]["date"] if crawl else None,
+            "site_clicks_in_window": site_clicks, "page_clicks_in_window": page_clicks}
+    errors = sum(1 for i in issues if set(i["issues"].split()) & CRAWL_ERRORS)
+    log(f"[{site.domain}] Bing: {len(page_list)} pages, {len(pq)} page queries, {len(crawl)} crawl days, "
+        f"{len(issues)} crawl-issue URLs ({errors} errors)")
+    return meta
+
+
+# ---------------- URL submission (owned sites only, within Bing's quota) ----------------
+
+def quota(client: Client, site_url: str) -> int:
+    """URLs Bing will still accept today for this site (DailyQuota, which Bing lowers as you submit)."""
+    q = client.get("GetUrlSubmissionQuota", siteUrl=site_url) or {}
+    return int(q.get("DailyQuota") or 0)
+
+
+def submit(client: Client, site_url: str, urls: list[str], batch: int = 100) -> int:
+    """Submit URLs in batches; returns how many Bing accepted (a failed batch stops the rest)."""
+    sent = 0
+    for i in range(0, len(urls), batch):
+        chunk = urls[i:i + batch]
+        client.post("SubmitUrlBatch", {"siteUrl": site_url, "urlList": chunk})
+        sent += len(chunk)
+    return sent

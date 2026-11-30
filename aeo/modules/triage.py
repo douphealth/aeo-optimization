@@ -1,0 +1,266 @@
+"""URL triage (Monday), the portfolio-growth-command-center way: protect historical value first.
+
+Builds one URL inventory per site from what the engine already holds: the crawler's audit (status,
+noindex, canonical), Google's URL Inspection verdicts, Google and Bing clicks and impressions, and the
+URLs Bing reports crawl issues for. The skill's own script (aeo/vendor/portfolio_growth/
+classify_url_inventory.py, unchanged) classifies every URL. Its classifications are provisional: the
+skill forbids using them as automatic redirect, delete, canonical or noindex decisions, so this module
+only reports and queues owner reviews.
+
+Evidence rules on top of the script:
+  - URLs are kept apart by exact address (http://, https:// and www variants are different rows),
+    so a variant that redirects is never mistaken for the page it redirects to.
+  - Bing's crawl-issue status is its last crawl, often months old. Before classifying, up to LIVE_MAX
+    such URLs per site (busiest first) are fetched live as Bingbot; a Cloudflare challenge or a failed
+    fetch leaves Bing's code in place, labelled as such.
+  - The script reads a missing index verdict as "not indexed"; URLs Google has not inspected yet are
+    relabelled `index-unknown`.
+  - Owner reviews are queued only for URLs with search history (clicks or impressions) whose status
+    comes from a current source; confirmed 5xx URLs without history become one site-level action.
+"""
+from __future__ import annotations
+
+import csv
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from datetime import date
+from pathlib import Path
+from typing import Callable
+from urllib.parse import urlsplit
+
+from .. import store
+from ..config import Site, exact_key, norm_url
+from ..http import fetch_as, is_challenge, pmap
+from ..searchdata import load as load_search
+from . import Ctx, publish
+
+SCRIPT = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "classify_url_inventory.py"
+FIELDS = ["url", "http_status", "status_source", "indexable", "indexed", "robots_blocked", "soft_404", "noindex", "canonical",
+          "impressions", "clicks", "bing_clicks", "gsc_clicks", "index_known", "sources"]
+REVIEW = {"server-error", "historical-missing", "suppressed-historical", "canonicalized-historical", "robots-blocked"}
+CURRENT = {"crawl", "live", "google-inspection"}
+RISK_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+CANON = re.compile(r"canonical points to (\S+)")
+LIVE_MAX = 50
+
+
+def _status_from_coverage(cov: str) -> tuple[int, bool]:
+    """(HTTP status implied by Google's coverage state, soft 404?)."""
+    c = (cov or "").lower()
+    if "soft 404" in c:
+        return 200, True
+    if "not found" in c or "404" in c:
+        return 404, False
+    if "server error" in c or "5xx" in c:
+        return 500, False
+    if "redirect" in c:
+        return 301, False
+    return 0, False
+
+
+def _n(v) -> float:
+    try:
+        return float(v or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def inventory(site: Site, sd, audit_rows: dict) -> dict[str, dict]:
+    rows: dict[str, dict] = {}
+    host = site.domain.lower().removeprefix("www.")
+
+    def row(url: str) -> dict | None:
+        if (urlsplit(url).hostname or "").lower().removeprefix("www.") != host:
+            return None
+        k = exact_key(url)
+        if k not in rows:
+            rows[k] = {f: "" for f in FIELDS} | {"url": url, "sources": set(), "impressions": 0.0, "clicks": 0.0,
+                                                  "bing_clicks": 0.0, "gsc_clicks": 0.0}
+        return rows[k]
+
+    for r in sd.bing_issues:              # weakest status evidence first; stronger sources overwrite it
+        x = row(r.get("url") or "")
+        if x is None:
+            continue
+        x["sources"].add("bing-issue")
+        code = str(r.get("http_code") or "")
+        if code.isdigit() and int(code):
+            x["http_status"], x["status_source"] = int(code), "bing-last-crawl"
+        if "blocked_by_robots" in (r.get("issues") or ""):
+            x["robots_blocked"] = "yes"
+    for r in sd.index.values():
+        x = row(r.get("url") or "")
+        if x is None:
+            continue
+        x["sources"].add("gsc-inspection")
+        x["index_known"] = "yes"
+        x["indexed"] = "yes" if r.get("verdict") == "PASS" else "no"
+        status, soft = _status_from_coverage(r.get("coverage", ""))
+        if (r.get("page_fetch") or "").upper() == "SUCCESSFUL" and not status:
+            status = 200
+        if status:
+            x["http_status"], x["status_source"] = status, "google-inspection"
+        if soft:
+            x["soft_404"] = "yes"
+        if "noindex" in (r.get("coverage") or "").lower():
+            x["noindex"] = "yes"
+        if (r.get("robots_txt") or "").upper() == "DISALLOWED":
+            x["robots_blocked"] = "yes"
+        uc = r.get("user_canonical") or ""
+        if uc and exact_key(uc) != exact_key(r["url"]):
+            x["canonical"] = uc
+    for r in audit_rows.values():         # the engine's own crawl is the freshest status evidence
+        x = row(r.get("url") or "")
+        if x is None:
+            continue
+        x["sources"].add("crawl")
+        if r.get("status"):
+            x["http_status"], x["status_source"] = int(r["status"]), "crawl"
+        for i in r.get("issues") or []:
+            code = i.get("code") if isinstance(i, dict) else ""
+            if code == "noindex":
+                x["noindex"] = "yes"
+            elif code == "canonical_elsewhere":
+                m = CANON.search(i.get("message", ""))
+                if m:
+                    x["canonical"] = m.group(1)
+    for p in sd.pages.values():
+        x = row(p["url"])
+        if x is not None:
+            x["sources"].add("gsc-clicks")
+            x["clicks"] += p["clicks"]
+            x["gsc_clicks"] += p["clicks"]
+            x["impressions"] += p["impressions"]
+    for p in sd.bing_pages.values():
+        x = row(p["url"])
+        if x is not None:
+            x["sources"].add("bing-clicks")
+            x["bing_clicks"] += p["clicks"]
+            x["clicks"] += p["clicks"]
+            x["impressions"] += p["impressions"]
+    return rows
+
+
+def live_check(urls: list[str]) -> dict[str, int]:
+    """Current status as Bingbot sees it: a redirect counts as 301; challenges and failures are left out."""
+    def one(u: str):
+        f = fetch_as(u, "Bingbot", tries=1, timeout=10)
+        if f.error or not f.status or is_challenge(f.status, f.headers, f.text):
+            return u, 0
+        return u, 301 if f.redirects else f.status
+    return {u: s for u, s in pmap(one, urls, workers=2) if s}
+
+
+def finish(rows: dict[str, dict], checker: Callable[[list[str]], dict[str, int]] | None) -> list[dict]:
+    stale = sorted((x for x in rows.values() if x["status_source"] == "bing-last-crawl"),
+                   key=lambda x: (-(x["clicks"] + x["impressions"]), -int(x["http_status"] or 0), x["url"]))[:LIVE_MAX]
+    if stale and checker:
+        for u, status in checker([x["url"] for x in stale]).items():
+            x = rows[exact_key(u)]
+            x["http_status"], x["status_source"] = status, "live"
+            x["sources"].add("live")
+    out = []
+    for x in rows.values():
+        x["indexable"] = "no" if x["noindex"] == "yes" else "yes"
+        x["index_known"] = x["index_known"] or "no"
+        x["sources"] = " ".join(sorted(x["sources"]))
+        out.append(x)
+    return sorted(out, key=lambda r: r["url"])
+
+
+def classify(rows: list[dict]) -> list[dict]:
+    """Run the skill's script on the inventory (isolated interpreter, temp files)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        src, dst = Path(tmp) / "urls.csv", Path(tmp) / "triage.csv"
+        with src.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS)
+            w.writeheader()
+            w.writerows(rows)
+        subprocess.run([sys.executable, "-I", "-X", "utf8", str(SCRIPT), str(src), "--output", str(dst)],
+                       check=True, capture_output=True, text=True, encoding="utf-8", timeout=300)
+        with dst.open(newline="", encoding="utf-8") as f:
+            out = list(csv.DictReader(f))
+    for r in out:
+        if r["triage_classification"] == "indexable-not-indexed" and r.get("index_known") != "yes":
+            r.update(triage_classification="index-unknown", triage_risk="low", recommended_review="inspect-when-quota-allows",
+                     triage_reason="Google has not inspected this URL yet, so its index status is unknown.")
+    return out
+
+
+def analyze(site: Site, sd, audit_rows: dict, technical: set[str], day: date,
+            checker: Callable[[list[str]], dict[str, int]] | None = live_check) -> dict | None:
+    rows = inventory(site, sd, audit_rows)
+    if not rows:
+        return None
+    out = classify(finish(rows, checker))
+    out.sort(key=lambda r: (RISK_ORDER.get(r["triage_risk"], 9), -_n(r["impressions"]), r["url"]))
+    review = [{"url": r["url"], "class": r["triage_classification"], "risk": r["triage_risk"], "review": r["recommended_review"],
+               "reason": r["triage_reason"], "http_status": r["http_status"], "status_source": r["status_source"],
+               "clicks": _n(r["clicks"]), "impressions": _n(r["impressions"]), "gsc_clicks": _n(r["gsc_clicks"]),
+               "sources": r["sources"], "in_indexation": norm_url(r["url"]) in technical}
+              for r in out if r["triage_classification"] in REVIEW]
+    confirmed_5xx = [r for r in review if r["class"] == "server-error" and r["status_source"] in CURRENT]
+    return {"updated": str(day), "urls": len(out),
+            "counts": dict(Counter(r["triage_classification"] for r in out)),
+            "risk": dict(Counter(r["triage_risk"] for r in out)),
+            "status_sources": dict(Counter(r["status_source"] or "none" for r in out)),
+            "live_checked": sum(1 for r in out if r["status_source"] == "live"),
+            "confirmed_5xx": [r["url"] for r in confirmed_5xx][:50],
+            "review": review[:200], "rows": out}
+
+
+def queue(res: dict) -> list[dict]:
+    """Reviews worth an owner's time: search history, a current status, not already queued by indexation."""
+    return [r for r in res["review"] if not r["in_indexation"] and r["risk"] in ("critical", "high")
+            and r["status_source"] in CURRENT and r["clicks"] + r["impressions"] > 0]
+
+
+def run(ctx: Ctx, site: Site) -> dict:
+    day = ctx.day
+    sd = load_search(site.domain)
+    audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
+    idx = store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}
+    technical = {norm_url(p["url"]) for p in idx.get("pages", []) if p.get("bucket") == "technical"}
+    res = analyze(site, sd, audit_rows, technical, day)
+    if not res:
+        store.log_run("triage", site.domain, "no URLs to triage yet (crawl and search data first)", day)
+        return {"urls": 0}
+    rows = res.pop("rows")
+    p = store.data("triage", f"{site.domain}.csv")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    store.write_json(store.data("triage", f"{site.domain}.json"), res)
+    todo = queue(res)
+    for r in todo[:5]:
+        store.add_action(site.domain, f"review {urlsplit(r['url']).path or '/'} ({r['class']}): {r['review'].replace('-', ' ')}",
+                         f"triage:{r['class']}", "owner", link=r["url"],
+                         evidence=f"{r['reason']} · {int(r['clicks'])} clicks, {int(r['impressions'])} impr. (Google + Bing) · "
+                                  f"status from {r['status_source']}",
+                         impact=r["gsc_clicks"], when=day, key=f"triage-{exact_key(r['url'])}")
+    n5 = len(res["confirmed_5xx"])
+    if n5 >= 3:
+        eg = ", ".join(urlsplit(u).path for u in res["confirmed_5xx"][:3])
+        store.add_action(site.domain, f"{n5} URLs answer crawlers with a server error (5xx): make removed pages return 404/410 and fix the rest",
+                         "triage:server-error", "owner", evidence=f"confirmed by the crawl, Google or a live fetch · e.g. {eg}",
+                         when=day, key="triage-5xx")
+    c = res["counts"]
+    lines = ["*Do next*"]
+    for i, r in enumerate(todo[:3], 1):
+        lines.append(f"{i}. owner: {r['review'].replace('-', ' ')} · {urlsplit(r['url']).path or '/'} ({r['class']}, "
+                     f"{int(r['clicks'])} clicks, {int(r['impressions'])} impr.)")
+    if n5 >= 3:
+        lines.append(f"{len(lines)}. owner: {n5} URLs answer 5xx to crawlers: return 404/410 for removed pages")
+    if len(lines) == 1:
+        lines.append("1. nothing with search history is broken or suppressed")
+    lines.append(f"*URL triage — {store.fmt_short(day)}* · {res['urls']} URLs · {c.get('healthy-indexed', 0)} healthy-indexed · "
+                 f"{c.get('indexable-not-indexed', 0)} indexable-not-indexed · {c.get('index-unknown', 0)} not inspected · "
+                 f"{res['live_checked']} re-checked live")
+    lines.append("Provisional (portfolio-growth-command-center): never an automatic redirect, delete or noindex decision")
+    lines.append(f"Details → {ctx.link(f'data/triage/{site.domain}.csv')}")
+    return {"urls": res["urls"], "queued": min(len(todo), 5), "confirmed_5xx": n5, "post": publish(ctx, "triage", site, lines)}

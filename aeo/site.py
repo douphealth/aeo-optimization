@@ -274,7 +274,7 @@ def collect(today: date | None = None) -> dict:
     since7 = str(today - timedelta(days=6))
     all_pages, all_alerts, opportunities, monetize_items, targets = [], [], [], [], []
     answers, comparison, entity, monetize = {}, {}, {}, {}
-    gsc, indexation, plans, impact = {}, {}, {}, {}
+    gsc, indexation, plans, impact, bing, triage = {}, {}, {}, {}, {}, {}
     gsc_items, index_pages, impact_rows = [], [], []
     site_rows = []
     actions = [a for a in (_json(store.data("actions.json"), []) or []) if isinstance(a, dict)]
@@ -319,6 +319,14 @@ def collect(today: date | None = None) -> dict:
         if isinstance(ix, dict) and ix.get("total"):
             indexation[d] = {k: ix.get(k) for k in ("updated", "inspected", "total", "indexed", "rate", "counts", "findings", "value_basis", "source")}
             index_pages += [{**pg, "site": d} for pg in (ix.get("pages") or []) if isinstance(pg, dict)]
+        bx = _json(store.data("bing", f"{d}.json"), {}) or {}
+        if isinstance(bx, dict) and bx.get("updated"):
+            bing[d] = {k: bx.get(k) for k in ("updated", "in_index", "in_index_28d_ago", "sitemap_urls", "crawl_end", "crawled_per_day",
+                                              "traffic", "errors_by_type", "findings", "source", "pulled", "submitted_7d", "submitted_total")}
+        tx = _json(store.data("triage", f"{d}.json"), {}) or {}
+        if isinstance(tx, dict) and tx.get("urls"):
+            triage[d] = {"updated": tx.get("updated"), "urls": tx.get("urls"), "counts": tx.get("counts"), "risk": tx.get("risk"),
+                         "review": [r for r in (tx.get("review") or []) if isinstance(r, dict)][:40]}
         pl = _json(store.data("plan", f"{d}.json"), {}) or {}
         if isinstance(pl, dict) and isinstance(pl.get("headline"), dict):
             plans[d] = {k: pl.get(k) for k in ("updated", "headline", "headline_value", "phases", "other")}
@@ -401,7 +409,8 @@ def collect(today: date | None = None) -> dict:
         "indexation": indexation, "index_pages": index_pages[:6000], "plans": plans,
         "plan_top": [r for r in ((_json(store.data("plan", "portfolio.json"), {}) or {}).get("top") or []) if isinstance(r, dict)][:30]
         if isinstance(_json(store.data("plan", "portfolio.json"), {}), dict) else [],
-        "impact": impact, "impact_rows": impact_rows,
+        "impact": impact, "impact_rows": impact_rows, "bing": bing, "triage": triage,
+        "connections": _json(store.data("connections.json"), {}) or {},
         "reports": _reports(repo), "runlog": list(reversed(runlog)),
     }
 
