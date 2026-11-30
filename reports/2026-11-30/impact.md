@@ -251,3 +251,66 @@ Gain = clicks after minus clicks before scaled by the rest of the site's change.
 1. nothing to act on: results are still accumulating
 *Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
 Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## gearuptofit.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## plantastichaven.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## micegoneguide.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## gearuptogrow.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## affiliatemarketingforsuccess.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## frenchyfab.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## mysticaldigits.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## outdoormisting.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.
+
+## efficientgptprompts.com
+
+*Do next*
+1. nothing to act on: results are still accumulating
+*Impact — Nov 30* · 0 changes tracked · 0 measured · 0 new this run
+Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.

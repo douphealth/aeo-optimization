@@ -2,7 +2,7 @@
  "updated": "2026-11-30",
  "headline": {
   "adjusted_monthly_clicks": 0.0,
-  "pages": 7,
+  "pages": 8,
   "site_wide_items": 5
  },
  "phases": [
@@ -184,6 +184,11 @@
    {
     "id": 22,
     "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /best-numerology-calculator/",
+    "owner": "owner"
+   },
+   {
+    "id": 134,
+    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /life-path-numbers/",
     "owner": "owner"
    }
   ],
@@ -441,6 +446,19 @@
    "area": "Internal links",
    "title": "link /discover-compatibility-between-life-path-3-and-11/ from /the-power-of-life-path-number-1-2/",
    "page": "https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /numerology-mastery-number-33-meaning/ from /the-power-trio-decoding-numerology-numbers-11-22-and-33/",
+   "page": "https://mysticaldigits.com/numerology-mastery-number-33-meaning/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,

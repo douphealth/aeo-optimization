@@ -1860,5 +1860,19 @@
   "evidence": "clicks 53→27 · Impressions −38% at stable position (consistent with lower demand) · observed loss 26 clicks/28d",
   "impact": 26.0,
   "key": "position held but impressions fell on dripping water in philodendron plants likely lower demand monitor no on page fix indicated by the data"
+ },
+ {
+  "id": 134,
+  "site": "mysticaldigits.com",
+  "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /life-path-numbers/",
+  "source": "monetization",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-11-30",
+  "done": "",
+  "link": "https://mysticaldigits.com/life-path-numbers/",
+  "evidence": "commercial intent, no affiliate links",
+  "impact": 8.2,
+  "key": "add 2 3 recommended products with rel sponsored links near the answer on life path numbers"
  }
 ]

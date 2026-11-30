@@ -3,7 +3,7 @@
  "summary": {
   "pages": 530,
   "monetized": 516,
-  "affiliate_pages": 364,
+  "affiliate_pages": 362,
   "ad_pages": 481,
   "no_disclosure": 0
  },
@@ -37,6 +37,12 @@
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3.5
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.3
   },
   {
    "url": "https://gearuptofit.com/running/best-running-routes/",
@@ -94,6 +100,12 @@
   },
   {
    "url": "https://gearuptofit.com/fitness/the-best-cardio-for-weight-loss/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3

@@ -1,8 +1,8 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 88.1,
-  "pages": 24,
+  "adjusted_monthly_clicks": 130.9,
+  "pages": 27,
   "site_wide_items": 1
  },
  "phases": [
@@ -112,14 +112,14 @@
    "focus": "Refreshes, consolidation and pages Google knows but skips.",
    "workstreams": [
     {
+     "workstream": "Refresh pages that lost clicks: facts, dates, answer-first intro, internal links",
+     "driver": "Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+     "area": "Content refresh"
+    },
+    {
      "workstream": "Expand near-page-1 pages with what the top results have and they lack",
      "driver": "answer \"how often to water philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
      "area": "Rankings"
-    },
-    {
-     "workstream": "Refresh pages that lost clicks: facts, dates, answer-first intro, internal links",
-     "driver": "Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for \"plant that looks like a spider plant but isn t\".",
-     "area": "Content refresh"
     },
     {
      "workstream": "One URL per query: merge split pages and redirect the rest",
@@ -128,6 +128,19 @@
     }
    ],
    "items": [
+    {
+     "type": "declining_page",
+     "area": "Content refresh",
+     "title": "Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+     "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+     "evidence": "clicks 138→68 · Impressions −31% at stable position (consistent with lower demand)",
+     "owner": "agent",
+     "raw_monthly_clicks": 75.0,
+     "confidence": 0.4,
+     "adjusted_monthly_clicks": 30.0,
+     "effort_weeks": 2,
+     "score": 180.0
+    },
     {
      "type": "striking",
      "area": "Rankings",
@@ -144,15 +157,15 @@
     {
      "type": "declining_page",
      "area": "Content refresh",
-     "title": "Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for \"plant that looks like a spider plant but isn t\".",
-     "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-     "evidence": "clicks 37→13 · Avg position 4.8→6.2; impressions −26%",
+     "title": "Position held but impressions fell on /dripping-water-in-philodendron-plants/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+     "page": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+     "evidence": "clicks 53→27 · Impressions −38% at stable position (consistent with lower demand)",
      "owner": "agent",
-     "raw_monthly_clicks": 25.7,
+     "raw_monthly_clicks": 27.9,
      "confidence": 0.4,
-     "adjusted_monthly_clicks": 10.3,
+     "adjusted_monthly_clicks": 11.1,
      "effort_weeks": 2,
-     "score": 61.71
+     "score": 66.86
     },
     {
      "type": "cannibalization",
@@ -168,6 +181,19 @@
      "score": 44.23
     },
     {
+     "type": "declining_page",
+     "area": "Content refresh",
+     "title": "Position held but impressions fell on /how-to-stake-philodendron/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+     "page": "https://plantastichaven.com/how-to-stake-philodendron/",
+     "evidence": "clicks 19→2 · Impressions −73% at stable position (consistent with lower demand)",
+     "owner": "agent",
+     "raw_monthly_clicks": 18.2,
+     "confidence": 0.4,
+     "adjusted_monthly_clicks": 7.3,
+     "effort_weeks": 2,
+     "score": 43.71
+    },
+    {
      "type": "rising_query",
      "area": "Rankings",
      "title": "Build on momentum for \"indoor plants low light\": strengthen the ranking page or create a dedicated page.",
@@ -179,32 +205,6 @@
      "adjusted_monthly_clicks": 7.0,
      "effort_weeks": 2,
      "score": 41.85
-    },
-    {
-     "type": "striking",
-     "area": "Rankings",
-     "title": "answer \"pink spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-     "page": "https://plantastichaven.com/pink-spider-plant/",
-     "evidence": "174 impr.",
-     "owner": "agent",
-     "raw_monthly_clicks": 16.8,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 5.9,
-     "effort_weeks": 2,
-     "score": 35.32
-    },
-    {
-     "type": "rising_query",
-     "area": "Rankings",
-     "title": "Build on momentum for \"string of pearls indoor care\": strengthen the ranking page or create a dedicated page.",
-     "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
-     "evidence": "Impr +15767%, pos ↑70.8",
-     "owner": "agent",
-     "raw_monthly_clicks": 12.1,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 4.2,
-     "effort_weeks": 2,
-     "score": 25.42
     }
    ]
   },
@@ -437,6 +437,19 @@
  },
  "gaps": [
   {
+   "type": "declining_page",
+   "area": "Content refresh",
+   "title": "Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "clicks 138→68 · Impressions −31% at stable position (consistent with lower demand)",
+   "owner": "agent",
+   "raw_monthly_clicks": 75.0,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 30.0,
+   "effort_weeks": 2,
+   "score": 180.0
+  },
+  {
    "type": "ctr_opportunity",
    "area": "Search snippets",
    "title": "Rewrite the title and meta description for \"indoor plants low light\" (ranks 4.46, CTR -7.1pp vs. benchmark).",
@@ -491,15 +504,15 @@
   {
    "type": "declining_page",
    "area": "Content refresh",
-   "title": "Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for \"plant that looks like a spider plant but isn t\".",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "evidence": "clicks 37→13 · Avg position 4.8→6.2; impressions −26%",
+   "title": "Position held but impressions fell on /dripping-water-in-philodendron-plants/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+   "page": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "evidence": "clicks 53→27 · Impressions −38% at stable position (consistent with lower demand)",
    "owner": "agent",
-   "raw_monthly_clicks": 25.7,
+   "raw_monthly_clicks": 27.9,
    "confidence": 0.4,
-   "adjusted_monthly_clicks": 10.3,
+   "adjusted_monthly_clicks": 11.1,
    "effort_weeks": 2,
-   "score": 61.71
+   "score": 66.86
   },
   {
    "type": "ctr_opportunity",
@@ -526,6 +539,19 @@
    "adjusted_monthly_clicks": 11.1,
    "effort_weeks": 3,
    "score": 44.23
+  },
+  {
+   "type": "declining_page",
+   "area": "Content refresh",
+   "title": "Position held but impressions fell on /how-to-stake-philodendron/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+   "page": "https://plantastichaven.com/how-to-stake-philodendron/",
+   "evidence": "clicks 19→2 · Impressions −73% at stable position (consistent with lower demand)",
+   "owner": "agent",
+   "raw_monthly_clicks": 18.2,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 7.3,
+   "effort_weeks": 2,
+   "score": 43.71
   },
   {
    "type": "rising_query",
@@ -578,6 +604,19 @@
    "adjusted_monthly_clicks": 5.9,
    "effort_weeks": 2,
    "score": 35.32
+  },
+  {
+   "type": "declining_page",
+   "area": "Content refresh",
+   "title": "Check /can-spider-plants-live-outside/ for recent edits, indexing or canonical changes; refresh content for \"7a\".",
+   "page": "https://plantastichaven.com/can-spider-plants-live-outside/",
+   "evidence": "clicks 14→3 · Avg position 6.9→9.5; impressions −59%",
+   "owner": "agent",
+   "raw_monthly_clicks": 11.8,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 4.7,
+   "effort_weeks": 2,
+   "score": 28.29
   },
   {
    "type": "page1_opportunity",

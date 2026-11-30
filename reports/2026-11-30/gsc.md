@@ -447,3 +447,89 @@ Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/ou
 Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
 0 CTR · 0 page-1 · 1 split queries · 0 declining · 0 rising
 Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/efficientgptprompts.com.json
+
+## gearuptofit.com
+
+*Do next*
+1. nothing to fix this week
+*Search Console — Nov 30* · clicks 2 · impr. 35 (-17%) · pos 13.1
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+0 CTR · 0 page-1 · 0 split queries · 0 declining · 0 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/gearuptofit.com.json
+
+## plantastichaven.com
+
+*Do next*
+1. Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data. · observed loss +70 clicks/28d
+2. Push "string of pearls indoor care" from position 8.83 onto page 1: expand /string-of-pearls-plant-care/ and add internal links. · est. +29 clicks/28d
+3. Position held but impressions fell on /dripping-water-in-philodendron-plants/; likely lower demand. Monitor; no on-page fix indicated by the data. · observed loss +26 clicks/28d
+*Search Console — Nov 30* · clicks 171 (-49%) · impr. 19781 (-26%) · pos 17.4
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+5 CTR · 5 page-1 · 1 split queries · 4 declining · 7 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/plantastichaven.com.json
+
+## micegoneguide.com
+
+*Do next*
+1. nothing to fix this week
+*Search Console — Nov 30* · clicks 1 (+0%) · impr. 1299 (+198%) · pos 41.6
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+0 CTR · 0 page-1 · 0 split queries · 0 declining · 0 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/micegoneguide.com.json
+
+## gearuptogrow.com
+
+*Do next*
+1. Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. · est. +18 clicks/28d
+2. Build on momentum for "context switching": strengthen the ranking page or create a dedicated page. · est. +0 clicks/28d
+3. Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. · est. +0 clicks/28d
+*Search Console — Nov 30* · clicks 5 (+150%) · impr. 1597 (+195%) · pos 34.3
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+0 CTR · 0 page-1 · 0 split queries · 0 declining · 4 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/gearuptogrow.com.json
+
+## affiliatemarketingforsuccess.com
+
+*Do next*
+1. nothing to fix this week
+*Search Console — Nov 30* · clicks 4 · impr. 36 (+57%) · pos 4.5
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+0 CTR · 0 page-1 · 0 split queries · 0 declining · 0 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/affiliatemarketingforsuccess.com.json
+
+## frenchyfab.com
+
+*Do next*
+1. nothing to fix this week
+*Search Console — Nov 30* · clicks 0 · impr. 96 (+81%) · pos 9.1
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+0 CTR · 0 page-1 · 0 split queries · 0 declining · 0 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/frenchyfab.com.json
+
+## mysticaldigits.com
+
+*Do next*
+1. nothing to fix this week
+*Search Console — Nov 30* · clicks 1 · impr. 495 (+8150%) · pos 53.9
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+0 CTR · 0 page-1 · 0 split queries · 0 declining · 0 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/mysticaldigits.com.json
+
+## outdoormisting.com
+
+*Do next*
+1. Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. · est. +2 clicks/28d
+2. Build on momentum for "outdoor cooling system": strengthen the ranking page or create a dedicated page. · est. +0 clicks/28d
+*Search Console — Nov 30* · clicks 11 (+450%) · impr. 1794 (+32%) · pos 23.9
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+0 CTR · 0 page-1 · 1 split queries · 0 declining · 1 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/outdoormisting.com.json
+
+## efficientgptprompts.com
+
+*Do next*
+1. Consolidate "prompt score" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check. · est. +0 clicks/28d
+*Search Console — Nov 30* · clicks 11 (+267%) · impr. 1486 (+79%) · pos 27.4
+Low volume: under 1000 clicks, so patterns are unreliable and no priorities are set.
+0 CTR · 0 page-1 · 1 split queries · 0 declining · 0 rising
+Details → https://github.com/douphealth/aeo-optimization/blob/main/data/gsc/efficientgptprompts.com.json

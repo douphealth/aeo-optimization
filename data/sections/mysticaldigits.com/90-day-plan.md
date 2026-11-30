@@ -1,4 +1,4 @@
-Non-overlapping estimate: **+0 organic clicks a month** across 7 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+0 organic clicks a month** across 8 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
 - Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /what-are-my-astrology-houses/ from /house-numerology-calculator-guide/)
@@ -23,6 +23,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 7 pages after con
 **Monetization** (not valued in clicks)
 - #21 owner: add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/
 - #22 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/
+- #134 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/
 
 **Search hygiene** (not valued in clicks)
 - #49 Eng: shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/
