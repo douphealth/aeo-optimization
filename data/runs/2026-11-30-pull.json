@@ -1,0 +1,17 @@
+{
+ "day": "2026-11-30",
+ "slot": "pull",
+ "steps": {
+  "pull": {
+   "gearuptofit.com": "bing-api, repo:douphealth/amazon-optimization",
+   "plantastichaven.com": "bing-api, repo:douphealth/amazon-optimization",
+   "micegoneguide.com": "bing-api, repo:douphealth/amazon-optimization",
+   "gearuptogrow.com": "bing-api, repo:douphealth/amazon-optimization",
+   "affiliatemarketingforsuccess.com": "bing-api, repo:douphealth/amazon-optimization",
+   "frenchyfab.com": "bing-api, repo:douphealth/amazon-optimization",
+   "mysticaldigits.com": "bing-api, repo:douphealth/amazon-optimization",
+   "outdoormisting.com": "bing-api, repo:douphealth/amazon-optimization",
+   "efficientgptprompts.com": "bing-api, repo:douphealth/amazon-optimization"
+  }
+ }
+}

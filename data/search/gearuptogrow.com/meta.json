@@ -14,18 +14,25 @@
   "pulled": "2026-11-27"
  },
  "bing": {
-  "source": "github:douphealth/amazon-optimization",
+  "source": "api",
   "site_url": "https://gearuptogrow.com/",
-  "pulled": "2026-11-27",
-  "start": "2026-10-23",
-  "end": "2026-11-19"
+  "pulled": "2026-11-30",
+  "weeks": 4,
+  "start": "2026-10-30",
+  "end": "2026-11-26",
+  "daily_end": "2026-11-28",
+  "crawl_end": "2026-11-29",
+  "crawl_ok": true,
+  "site_clicks_in_window": 3,
+  "page_clicks_in_window": 1
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
   "pulled": "2026-11-30"
  },
  "bingcrawl": {
-  "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-11-27"
+  "source": "api",
+  "pulled": "2026-11-30",
+  "crawl_end": "2026-11-29"
  }
 }
