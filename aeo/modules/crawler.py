@@ -214,7 +214,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     day, log = ctx.day, ctx.log
     log(f"[{site.domain}] crawler monitor")
     robots = read_robots(site)
-    sitemap = read_sitemaps(site, robots)
+    sitemap_failures: list[str] = []
+    sitemap = read_sitemaps(site, robots, failures=sitemap_failures)
     llms = read_llms(site)
     llms_main = next((l for l in llms if l.url.endswith("llms.txt") and l.status == 200), None)
     llms_urls = set().union(*(l.urls for l in llms if l.status == 200)) if llms else set()
@@ -247,7 +248,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         robots_state = {"robots_status": robots.status, "robots_text": robots.text[:20000], "blocked_ai": robots.blocked_ai("/")}
     now_state = {
         **robots_state,
-        "sitemap_urls": sorted(norm_url(u) for u in sitemap), "llms_urls": sorted(llms_urls),
+        "sitemap_urls": sorted(norm_url(u) for u in sitemap), "sitemap_complete": not sitemap_failures,
+        "sitemap_failures": sitemap_failures[:20], "llms_urls": sorted(llms_urls),
         "llms_status": llms_main.status if llms_main else 0,
     }
     regs, fixes = [], []
@@ -457,7 +459,7 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
             "affiliate_links": p.affiliate_links, "affiliate_unsponsored": p.affiliate_unsponsored, "ads": p.ads,
             "disclosure": p.disclosure, "email_capture": p.email_capture, "intro": p.intro[:600],
             "faq_pairs": [{"q": x.question, "a": x.answer} for x in p.faq[:8]],
-            "status": p.status, "final_url": p.final_url or u, "redirects": p.redirects,
+            "status": p.status, "final_url": p.final_url or u, "redirects": p.redirects, "canonical": p.canonical,
             "inlinks": inlinks.get(k, 0), "links": links.get(k, []),
             "gptbot_status": gpt.get("status"), "gptbot_text": gpt.get("text"),
         }

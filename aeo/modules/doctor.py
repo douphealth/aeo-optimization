@@ -86,7 +86,11 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     report = {"checked": str(today), "secrets_in_this_run": env, "problems": [],
               "sites": {d: v for d, v in (old.get("sites") or {}).items() if d in known}}
     for s in sites:
-        report["sites"][s.domain] = site_status(s.domain, today, s.wordpress)
+        try:
+            report["sites"][s.domain] = site_status(s.domain, today, s.wordpress)
+        except Exception as exc:   # one site's unreadable file must not hide the others
+            report["sites"][s.domain] = {"error": f"{type(exc).__name__}: {exc}"}
+            log(f"doctor: [{s.domain}] could not read its data: {type(exc).__name__}: {exc}")
     problems = report["problems"]
     for kind, label, secret in KINDS:
         stale = [(d, v[kind]) for d, v in report["sites"].items() if kind in v and v[kind]["status"] != "ok"]
@@ -107,15 +111,15 @@ def freshness_line(domain: str) -> str:
     v = (rep.get("sites") or {}).get(domain)
     if not v:
         return ""
-    bad = [(k, v[k]) for k in ("gsc", "bing") if k in v and v[k]["status"] != "ok"]
+    bad = [(k, v[k]) for k in ("gsc", "url_inspection", "bing", "ga4") if isinstance(v.get(k), dict) and v[k].get("status") != "ok"]
     if not bad:
         return ""
     env = rep.get("secrets_in_this_run") or {}
-    need = {"gsc": "GSC_SERVICE_ACCOUNT_JSON", "bing": "BING_API_KEY"}
+    need = {"gsc": "GSC_SERVICE_ACCOUNT_JSON", "url_inspection": "GSC_SERVICE_ACCOUNT_JSON", "bing": "BING_API_KEY", "ga4": "GSC_SERVICE_ACCOUNT_JSON"}
     hint = FIX if any(not env.get(need[k]) for k, _ in bad) else "keys are set: check the pull step's log"
     parts = []
     for k, e in bad:
-        label = "Search Console" if k == "gsc" else "Bing"
+        label = {"gsc": "Search Console", "url_inspection": "URL Inspection", "bing": "Bing", "ga4": "GA4"}[k]
         end = _d(e["end"])
         parts.append(f"{label} missing" if not end else f"{label} to {store.fmt_short(end)} ({e['age_days']}d old)")
     return "⚠ Data: " + ", ".join(parts) + f" → {hint}"

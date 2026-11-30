@@ -68,8 +68,8 @@ def stale_verdict(row: dict, audit: dict | None) -> bool:
     if bucket(row) != "technical" or not a or a.get("status") != 200 or a.get("redirects"):
         return False
     cov = (row.get("coverage") or "").lower()
-    if not any(k in cov for k in ("noindex", "404", "not found", "server error", "5xx", "redirect")):
-        return False
+    if "soft 404" in cov or not any(k in cov for k in ("noindex", "404", "not found", "server error", "5xx", "redirect")):
+        return False                      # a soft 404 is a 200 by definition: today's 200 does not contradict it
     if any((i.get("code") if isinstance(i, dict) else "") == "noindex" for i in a.get("issues") or []):
         return False
     seen = row.get("last_crawl") or ""
@@ -285,12 +285,22 @@ def run(ctx: Ctx, site: Site) -> dict:
     for f in res["findings"]:
         store.add_action(site.domain, f["action"], f"index:{f['key']}", f["owner"], evidence=f"{res['indexed']}/{res['total']} indexed",
                          impact=f["est_clicks"], when=day, key=f"index-{f['key']}")
-    # a site-level finding that no longer appears is closed, with the reason, so the queue never carries a stale ask
-    live = {f"index-{f['key']}" for f in res["findings"]}
-    for a in store.open_actions(site.domain):
-        k = a.get("key") or ""
-        if str(a.get("source", "")).startswith("index:") and k.startswith("index-") and k not in live and "/" not in k:
-            store.close_action(a["id"], day, f"no longer found by the indexation check on {day}")
+    # asks that no longer apply are closed with the reason, but only after a complete read: a missing or partial
+    # sitemap makes findings vanish without anything having changed
+    last_total = prev[-2]["total"] if len(prev) >= 2 else res["total"]
+    reliable = bool(crawl_state.get("sitemap_urls")) and crawl_state.get("sitemap_complete", True) is not False \
+        and res["total"] >= 0.8 * last_total
+    if reliable:
+        live = {f"index-{f['key']}" for f in res["findings"]}
+        fine = {norm_url(p["url"]): p["bucket"] for p in res["pages"] if p["bucket"] == "stale"}
+        fine.update({k: "indexed" for k, r in sd.index.items() if bucket(r) == "indexed"})
+        for a in store.open_actions(site.domain):
+            k, src = a.get("key") or "", str(a.get("source", ""))
+            if src.startswith("index:") and k.startswith("index-") and k not in live and "/" not in k:
+                store.close_action(a["id"], day, f"no longer found by the indexation check on {day}")
+            elif src == "index:technical" and a.get("link") and norm_url(a["link"]) in fine:
+                why = "indexed" if fine[norm_url(a["link"])] == "indexed" else "the page answers 200 and is indexable; Google's verdict is outdated"
+                store.close_action(a["id"], day, f"{why} ({day})")
     for p in [p for p in res["pages"] if p["bucket"] == "technical"][:5]:
         store.add_action(site.domain, f"{p['action']}: {urlsplit(p['url']).path}", "index:technical", p["owner"], link=p["url"],
                          evidence=p["reason"], impact=p["est_clicks"] + 1, when=day)

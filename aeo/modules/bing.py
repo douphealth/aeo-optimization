@@ -83,6 +83,12 @@ def answers_200(row: dict) -> bool:
     return row.get("status") == 200 and not redirected(row)
 
 
+def self_canonical(row: dict) -> bool:
+    """No canonical, or one naming exactly this address (scheme and host included)."""
+    c = row.get("canonical") or ""
+    return not c or exact_key(c) == exact_key(row["url"])
+
+
 def sitemap_exact(crawl_state: dict, audit_rows: dict) -> dict[str, dict]:
     """{exact address: audit row} for sitemap URLs the crawler has seen (the sitemap lists exact addresses)."""
     out = {}
@@ -145,7 +151,7 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
     res["issue_urls"] = len(issues)
     res["errors_by_type"] = dict(Counter(t for r in errors for t in _codes(r) if t in bingapi.CRAWL_ERRORS))
     sm_err = [r for r in errors if exact_key(r["url"]) in exact]
-    still = [r for r in sm_err if not answers_200(exact[exact_key(r["url"])])]
+    still = [r for r in sm_err if not answers_200(exact[exact_key(r["url"])]) and not redirected(exact[exact_key(r["url"])])]
     recovered = [r for r in sm_err if answers_200(exact[exact_key(r["url"])])]
     sm_redirects = [r for r in redirects if exact_key(r["url"]) in exact]
     seen = {exact_key(r["url"]) for r in sm_redirects}
@@ -164,7 +170,8 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
                          "evidence": "; ".join(urlsplit(r["url"]).path or "/" for r in sm_redirects[:3])})
 
     # pages that earn Bing clicks but are not in the sitemap: Google may never discover them
-    outside = sorted((p for k, p in sd.bing_pages.items() if sitemap and k not in sitemap and p["clicks"] >= 1
+    complete = bool(sitemap) and crawl_state.get("sitemap_complete", True) is not False
+    outside = sorted((p for k, p in sd.bing_pages.items() if complete and k not in sitemap and p["clicks"] >= 1
                       and (urlsplit(p["url"]).hostname or "").lower().removeprefix("www.") == host.removeprefix("www.")),
                      key=lambda p: -p["clicks"])
     res["bing_pages_outside_sitemap"] = [{"url": p["url"], "clicks": p["clicks"], "impressions": p["impressions"]} for p in outside[:50]]
@@ -213,7 +220,7 @@ def candidates(site: Site, audit_rows: dict, crawl_state: dict, sd, submitted: d
     recrawl, fresh, changed = [], [], []
     for k, r in exact.items():
         url = r["url"]
-        if not answers_200(r) or (urlsplit(url).hostname or "").lower().removeprefix("www.") != host:
+        if not answers_200(r) or not self_canonical(r) or (urlsplit(url).hostname or "").lower().removeprefix("www.") != host:
             continue
         codes = {(i.get("code") if isinstance(i, dict) else "") for i in r.get("issues") or []}
         if codes & {"noindex", "canonical_elsewhere"}:

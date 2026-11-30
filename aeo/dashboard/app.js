@@ -525,6 +525,7 @@
           line("Discovered, not crawled", num(c.discovered || 0)),
           line("Unknown to Google", num(c.unknown || 0)),
           line("Technical", num(c.technical || 0)),
+          line("Outdated Google verdict", num(c.stale || 0)),
           line("Inspected", x.inspected || "—")),
           h("p", { class: "note" }, "Value per newly indexed page: " + (x.value_basis || "—")));
       }))));
@@ -567,6 +568,7 @@
         { key: "site", label: "Site", render: (r) => siteName(r.site) },
         { key: "url", label: "URL", render: (r) => link(r.url, path(r.url), "url") },
         { key: "class", label: "State" },
+        { key: "status_source", label: "Status from" },
         { key: "clicks", label: "Clicks", num: true },
         { key: "impressions", label: "Impr.", num: true },
         { key: "reason", label: "Why", cls: "title-cell" },

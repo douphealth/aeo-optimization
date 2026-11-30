@@ -131,10 +131,13 @@ def sitemap_roots(site: Site, robots: Robots | None = None) -> list[str]:
     return list(dict.fromkeys(roots))
 
 
-def read_sitemaps(site: Site, robots: Robots | None = None, cap: int = 20000) -> dict[str, SitemapEntry]:
-    """Every page URL in the site's sitemaps (child sitemaps followed), keyed by URL."""
+def read_sitemaps(site: Site, robots: Robots | None = None, cap: int = 20000, failures: list | None = None) -> dict[str, SitemapEntry]:
+    """Every page URL in the site's sitemaps (child sitemaps followed), keyed by URL. Child sitemaps that could not
+    be read are appended to `failures` (and "(no sitemap)" when nothing was read), so callers can tell a partial
+    read from a real change."""
     skip = re.compile(site.skip_sitemaps) if site.skip_sitemaps else None
     queue, seen, found = sitemap_roots(site, robots), set(), {}
+    child_maps: set[str] = set()
     tried_alt = False
     while queue and len(found) < cap:
         sm = queue.pop(0)
@@ -143,6 +146,8 @@ def read_sitemaps(site: Site, robots: Robots | None = None, cap: int = 20000) ->
         seen.add(sm)
         r = fetch(sm, tries=2)
         if r.status != 200:
+            if failures is not None and sm in child_maps:
+                failures.append(sm)
             # Some platforms serve /sitemap-index.xml rather than /sitemap.xml: try both.
             if not tried_alt and sm.rstrip("/").endswith(("sitemap.xml", "sitemap-index.xml")):
                 tried_alt = True
@@ -150,10 +155,13 @@ def read_sitemaps(site: Site, robots: Robots | None = None, cap: int = 20000) ->
                 queue.append(alt)
             continue
         children, pages = parse_sitemap(r.text)
+        child_maps.update(children)
         queue.extend(children)
         for entry in pages:
             entry.sitemap = sm
             found.setdefault(entry.url, entry)
+    if failures is not None and not found:
+        failures.append("(no sitemap)")
     return found
 
 
