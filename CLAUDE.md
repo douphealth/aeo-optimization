@@ -1,7 +1,7 @@
 # AEO engine — working notes for Claude
 
 This repository runs Answer Engine Optimization for the portfolio in `sites.yaml`. The eleven AEO
-skills in `.claude/skills/` are the specifications; `aeo/modules/` implements each one as code that
+skills in `.claude/skills/`, plus search-console-seo and new-business-pitch-builder, are the specifications; `aeo/modules/` implements each one as code that
 GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
 
 | Skill (`.claude/skills/…`) | Module | Command |
@@ -17,9 +17,12 @@ GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
 | aeo-comparison-page-monitor | `aeo/modules/comparison.py` | `python -m aeo compare` |
 | aeo-entity-consistency-audit | `aeo/modules/entity.py` | `python -m aeo entity` |
 | docs-answerability-pass | `aeo/modules/answerability.py` | `python -m aeo answerability` |
+| search-console-seo | `aeo/modules/gsc.py` (runs `aeo/vendor/search_console_seo/gsc_analyze.py`) | `python -m aeo gsc` |
+| new-business-pitch-builder | `aeo/modules/pitch.py` (runs `aeo/vendor/pitch_builder/build_pitch.py`); its method drives `plan.py` | `python -m aeo pitch …`, `python -m aeo plan` |
 
 Beyond the skills: `answers.py` (the AI-answer tracker), `opportunities.py` (SEO), `monetize.py`,
-`generate.py` (llms.txt + JSON-LD), `fixer.py` (WordPress fixes, opt-in).
+`generate.py` (llms.txt + JSON-LD), `fixer.py` (WordPress fixes, opt-in), `indexation.py` (Google index
+coverage per URL), `links.py` (internal-link plan), `impact.py` (before/after results).
 
 ## Rules that carry over from the skills
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
@@ -29,6 +32,11 @@ Beyond the skills: `answers.py` (the AI-answer tracker), `opportunities.py` (SEO
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
 - The only writes to live sites are the fixes named in `auto_fix`, on sites whose
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check.
+
+- Estimates say est., state their confidence and effort, count overlapping findings once, and never add
+  clicks, AI visibility and money together. A value the data cannot support is left unvalued.
+- `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
+  checks their hashes against `aeo/vendor/MANIFEST.json`.
 
 ## Working here
 - `python -m pytest -q` before committing. Tests never touch the network.

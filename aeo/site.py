@@ -274,6 +274,8 @@ def collect(today: date | None = None) -> dict:
     since7 = str(today - timedelta(days=6))
     all_pages, all_alerts, opportunities, monetize_items, targets = [], [], [], [], []
     answers, comparison, entity, monetize = {}, {}, {}, {}
+    gsc, indexation, plans, impact = {}, {}, {}, {}
+    gsc_items, index_pages, impact_rows = [], [], []
     site_rows = []
     actions = [a for a in (_json(store.data("actions.json"), []) or []) if isinstance(a, dict)]
     open_actions = [a for a in actions if a.get("status") != "done"]
@@ -309,6 +311,21 @@ def collect(today: date | None = None) -> dict:
         if isinstance(ent, dict) and ent:
             entity[d] = {"updated": ent.get("updated", ""), "surfaces": ent.get("surfaces", 0), "conflicts": ent.get("conflicts", [])}
         reg = _yaml(store.data("panel", f"{d}.yaml"))
+        g = _json(store.data("gsc", f"{d}.json"), {}) or {}
+        if isinstance(g, dict) and isinstance(g.get("items"), list):
+            gsc[d] = {k: g.get(k) for k in ("updated", "mode", "window", "prior", "summary", "low_volume", "not_evaluated")}
+            gsc_items += [{**it, "site": d} for it in g["items"][:150] if isinstance(it, dict)]
+        ix = _json(store.data("indexation", f"{d}.json"), {}) or {}
+        if isinstance(ix, dict) and ix.get("total"):
+            indexation[d] = {k: ix.get(k) for k in ("updated", "inspected", "total", "indexed", "rate", "counts", "findings", "value_basis", "source")}
+            index_pages += [{**pg, "site": d} for pg in (ix.get("pages") or [])[:250] if isinstance(pg, dict)]
+        pl = _json(store.data("plan", f"{d}.json"), {}) or {}
+        if isinstance(pl, dict) and isinstance(pl.get("headline"), dict):
+            plans[d] = {k: pl.get(k) for k in ("updated", "headline", "headline_value", "phases", "other")}
+        im = _json(store.data("impact", f"{d}.json"), {}) or {}
+        if isinstance(im, dict) and isinstance(im.get("changes"), list):
+            impact[d] = {"updated": im.get("updated"), "by_type": im.get("by_type") or {}}
+            impact_rows += [{**c, "site": d} for c in im["changes"][-150:] if isinstance(c, dict)]
 
         scored = [p for p in pages if isinstance(p.get("score"), (int, float))]
         demand_total = sum(_num(p.get("demand")) for p in scored)
@@ -331,6 +348,8 @@ def collect(today: date | None = None) -> dict:
                          "named_rate": _rate(e7["named"], e7["answers"]), "cited_rate": _rate(e7["cited"], e7["answers"])},
             "alerts7": dict(Counter(a["type"] for a in alerts if a["date"] >= since7)),
             "search": search,
+            "index": {k: indexation[d][k] for k in ("indexed", "total", "rate")} if d in indexation else None,
+            "plan_clicks": plans[d]["headline"].get("adjusted_monthly_clicks") if d in plans else None,
             "open_actions": sum(1 for a in open_actions if a.get("site") == d),
             "questions": len(reg.get("questions", []) or []),
             "proposals": [p for p in (reg.get("proposals", []) or [])[:1] if isinstance(p, dict) and str(p.get("status", "")).startswith("awaiting")],
@@ -361,6 +380,10 @@ def collect(today: date | None = None) -> dict:
         "ai_referrals": sum(referrals) if referrals else None,
         "clicks_28": sum(s["search"]["clicks_28"] for s in site_rows),
         "issues": len(queue), "auto_fixable": sum(1 for q in queue if q["auto"]),
+        "indexed": sum(v["indexed"] or 0 for v in indexation.values()) if indexation else None,
+        "index_total": sum(v["total"] or 0 for v in indexation.values()) if indexation else None,
+        "plan_clicks": round(sum(_num(v["headline"].get("adjusted_monthly_clicks")) for v in plans.values()), 1) if plans else None,
+        "changes": len(impact_rows), "measured": sum(1 for c in impact_rows if c.get("status") == "measured"),
     }
     opportunities.sort(key=lambda r: -_num(r.get("impact")))
     monetize_items.sort(key=lambda r: -_num(r.get("impact")))
@@ -374,6 +397,11 @@ def collect(today: date | None = None) -> dict:
         "actions": open_actions + recent_done, "queue": queue[:600], "alerts": all_alerts,
         "answers": answers, "opportunities": opportunities[:500], "monetize": monetize, "monetize_items": monetize_items[:400],
         "targets": targets[:400], "comparison": comparison, "entity": entity,
+        "gsc": gsc, "gsc_items": sorted(gsc_items, key=lambda r: -_num(r.get("est_clicks")))[:400],
+        "indexation": indexation, "index_pages": index_pages[:1500], "plans": plans,
+        "plan_top": [r for r in ((_json(store.data("plan", "portfolio.json"), {}) or {}).get("top") or []) if isinstance(r, dict)][:30]
+        if isinstance(_json(store.data("plan", "portfolio.json"), {}), dict) else [],
+        "impact": impact, "impact_rows": impact_rows,
         "reports": _reports(repo), "runlog": list(reversed(runlog)),
     }
 

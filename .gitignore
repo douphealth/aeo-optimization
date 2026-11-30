@@ -22,6 +22,9 @@ node_modules/
 
 # source download (extracted into .claude/skills/)
 /answer-engine-optimization.zip
+/search-console-seo.zip
+/weekly-aeo-seo-report.zip
+/new-business-pitch-builder.zip
 
 # local secrets (never committed)
 /.secrets/

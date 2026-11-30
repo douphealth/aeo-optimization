@@ -6,6 +6,10 @@ Fixes (enable by name under `auto_fix` in sites.yaml, globally or per site):
   answer_box   pages whose first 70 words do not answer their question get a 40-70 word
                "Quick answer" paragraph at the top, drafted by Claude from the page's own text.
                Every number in it must appear in the page (otherwise it is not applied).
+  internal_links  one contextual link to a page that needs it (not indexed, page-1 push, orphan; see
+               links.py) from an indexed page on the same topic, on a phrase that already sits in one of
+               the source's paragraphs. No new copy; at most 3 engine links per post, 10 per site per run,
+               one per source per run, and two per target in total.
 
 Safety: dry run unless --apply; only sites whose WP_AUTH_<DOMAIN> secret is set; a copy of the old
 content goes to backups/<domain>/<post id>-<date>.html and WordPress keeps a revision; markers make
@@ -17,6 +21,7 @@ import csv
 import json
 import re
 import time
+from collections import Counter
 
 from .. import store
 from ..config import Site, norm_url
@@ -29,6 +34,52 @@ from .generate import faq_jsonld
 
 FAQ_MARK = "aeo-faq"
 ANSWER_MARK = "aeo-quick-answer"
+LINK_MARK = "aeo-link"
+MAX_ENGINE_LINKS_PER_POST = 3
+MAX_LINKS_PER_RUN = 10
+TAG = re.compile(r"(<[^>]+>)")
+HREF = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.I)
+
+
+def insert_link(raw: str, target_url: str, anchors: list[str]) -> tuple[str, str] | None:
+    """Link the first natural occurrence of an anchor phrase inside a paragraph's own text.
+
+    Never inside an existing link, a heading, the quick-answer box or an attribute; never when the post
+    already links to the target or already carries MAX_ENGINE_LINKS_PER_POST engine links.
+    Returns (new_raw, anchor_text) or None.
+    """
+    target = norm_url(target_url)
+    if any(norm_url(h) == target for h in HREF.findall(raw) if h.startswith("http")):
+        return None
+    if raw.count(f'class="{LINK_MARK}"') >= MAX_ENGINE_LINKS_PER_POST:
+        return None
+    href = target_url.replace('"', "%22")
+    for anchor in anchors:
+        words = anchor.split()
+        if not words:
+            continue
+        pat = re.compile(r"(?<![\w-])(" + r"\s+".join(re.escape(w) for w in words) + r")(?![\w-])", re.I)
+        for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p>", raw, re.S | re.I):
+            if ANSWER_MARK in pm.group(1):
+                continue
+            parts = TAG.split(pm.group(2))
+            depth = 0
+            for i, part in enumerate(parts):
+                if part.startswith("<"):
+                    low = part.lower()
+                    if re.match(r"<(a|code|button)\b", low):
+                        depth += 1
+                    elif re.match(r"</(a|code|button)\s*>", low):
+                        depth = max(0, depth - 1)
+                    continue
+                if depth:
+                    continue
+                m = pat.search(part)
+                if m:
+                    parts[i] = part[:m.start()] + f'<a class="{LINK_MARK}" href="{href}">{m.group(1)}</a>' + part[m.end():]
+                    s, e = pm.span(2)
+                    return raw[:s] + "".join(parts) + raw[e:], m.group(1)
+    return None
 
 
 def faq_block(url: str, pairs: list[dict], gutenberg: bool) -> str:
@@ -52,7 +103,49 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
             fix = issue.get("auto")
             if fix in allowed and (r["url"], fix) not in done and fix in ("faq_schema", "answer_box"):
                 out.append({"url": r["url"], "fix": fix, "row": r})
-    return out[: site.max_fixes_per_run]
+    out = out[: site.max_fixes_per_run]
+    if "internal_links" in allowed:
+        linked = Counter(f.get("target") for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+                         if f.get("fix") == "internal_links" and f.get("result") in ("live", "saved"))
+        jobs = [{"url": s["target"], "fix": "internal_links", "row": {}, "target": s["target"], "anchors": s.get("anchors", []),
+                 "sources": [c["url"] for c in s.get("sources", [])]}
+                for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
+                if linked[s["target"]] < 2 and s.get("anchors")]
+        out += jobs[:MAX_LINKS_PER_RUN]
+    return out
+
+
+def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str]) -> dict:
+    """internal_links: add one contextual link to the target from the first source where an anchor already reads naturally."""
+    target = job["target"]
+    rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped",
+           "detail": "no source paragraph contains an anchor phrase"}
+    for src in job["sources"]:
+        if norm_url(src) in touched:
+            continue
+        post = wp.find(src)
+        if not post:
+            continue
+        hit = insert_link(post["raw"], target, job["anchors"])
+        if not hit:
+            continue
+        new, anchor = hit
+        rec.update(url=src, anchor=anchor)
+        if not apply:
+            rec.update(result="planned", detail=f'would link "{anchor}" → {target} in post {post["id"]}')
+            return rec
+        backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}.html")
+        if not backup.exists():
+            store.write_text(backup, post["raw"])
+        wp.save(post["kind"], post["id"], new)
+        touched.add(norm_url(src))
+        rec["post_id"] = post["id"]
+        time.sleep(3)
+        live = fetch_as(src, "Googlebot")
+        ok = live.status == 200 and norm_url(target) in {norm_url(u) for u in parse(src, live.text).internal_links}
+        rec.update(result="live" if ok else "saved", detail=f'"{anchor}" → {target}' + ("" if ok else " (not visible yet)"))
+        return rec
+    return rec
 
 
 def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> dict:
@@ -117,9 +210,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     jobs = plan(ctx, site, allowed)
     wp = WordPress(site.domain)
     log = []
+    touched: set[str] = set()
     for job in jobs:
         try:
-            rec = apply_one(ctx, site, wp, job, apply)
+            rec = link_one(ctx, site, wp, job, apply, touched) if job["fix"] == "internal_links" else apply_one(ctx, site, wp, job, apply)
         except NoAccess as exc:
             log.append({"date": str(ctx.day), "url": job["url"], "fix": job["fix"], "result": "no access", "detail": str(exc)})
             break

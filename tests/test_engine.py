@@ -196,7 +196,9 @@ def test_opportunities():
                   "x.com/c": {"url": "https://x.com/c/", "title": "Monstera care", "kind": "article"}}
     items = find(SITE, sd, audit_rows, {"x.com/a": 40})
     kinds = {i["type"] for i in items}
-    assert {"striking", "ctr", "gap", "decay"} <= kinds
+    assert {"striking", "gap", "decay"} <= kinds and "ctr" not in kinds   # CTR fixes come from search-console-seo
+    covered = find(SITE, sd, audit_rows, {}, covered={("x.com/a", "how cold can philodendron tolerate")})
+    assert not any(i["query"] == "how cold can philodendron tolerate" for i in covered)
     assert expected_ctr(1) > expected_ctr(5) > expected_ctr(15)
 
 

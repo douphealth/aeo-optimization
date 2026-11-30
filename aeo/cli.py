@@ -4,7 +4,10 @@
   daily                                  pull → crawl → answers → alert → standup
   pull | crawl | answers | alert | standup | publish-index | reddit | weekly [--publish]
   hunt | panel [--approve 1,3|all|skip] | compare | entity | answerability
+  gsc | indexation | links | plan | impact          search-console-seo, index coverage, internal links, 90-day plan, results
   opportunities | monetize | generate | fix [--apply]
+  pitch <build_pitch.py flags>                  new-business-pitch-builder for a prospect (see .claude/skills/)
+  pitch-seo --site domain [--site-out file]     seo_pages.csv for the pitch builder from a site's Search Console data
   site [--site-out dist] [--mirror build ...]   build the dashboard
   status | done <id> | init
 """
@@ -22,13 +25,14 @@ from . import http, masterdoc, notify, store
 from .config import load
 from .llm import Drafter, has_credentials
 from .modules import Ctx
-from .modules import (answerability, answers, citation_hunt, comparison, crawler, entity, fixer, generate, lost_citation,
-                      monetize, opportunities, panel, publish_index, reddit, standup, weekly)
+from .modules import (answerability, answers, citation_hunt, comparison, crawler, entity, fixer, generate, gsc, impact, indexation,
+                      links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit, standup, weekly)
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
     "reddit": reddit.run, "hunt": citation_hunt.run, "panel": panel.run, "compare": comparison.run, "entity": entity.run,
     "answerability": answerability.run, "opportunities": opportunities.run, "monetize": monetize.run, "generate": generate.run,
+    "gsc": gsc.run, "indexation": indexation.run, "links": links.run, "plan": plan.run, "impact": impact.run,
 }
 
 
@@ -44,7 +48,9 @@ def due(day, slot: str, cfg) -> list[str]:
     if wd < 5:
         steps.append("reddit")
     if wd == 0:
-        steps += ["weekly", "opportunities", "monetize"]
+        # search-console-seo first: opportunities skips what it covers, links targets its page-1 finds,
+        # the plan values everything, and the weekly report picks its three actions from the result
+        steps += ["gsc", "opportunities", "indexation", "links", "monetize", "plan", "impact", "weekly"]
     if wd == 1:
         steps.append("hunt")
         if day.day <= 7:  # first Tuesday of the month (cron cannot express this reliably)
@@ -80,10 +86,15 @@ def run_step(step: str, ctx: Ctx, sites, args) -> dict:
             res = {"error": f"{type(exc).__name__}: {exc}"}
         res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log")} | {"seconds": round(time.monotonic() - started, 1)}
         out[site.domain] = res
+    if step == "plan":
+        out["portfolio"] = {k: v for k, v in plan.portfolio(ctx.cfg, ctx.day).items() if k != "top"}
     return out
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["pitch"]:
+        return pitch.main(argv[1:])
     ap = argparse.ArgumentParser(prog="aeo", description="Answer Engine Optimization engine for a portfolio of websites")
     ap.add_argument("command")
     ap.add_argument("rest", nargs="*")
@@ -112,6 +123,10 @@ def main(argv: list[str] | None = None) -> int:
     ctx = Ctx(cfg=cfg, day=day, drafter=Drafter(cfg.drafting_model, cfg.drafting_effort, cfg.max_drafts_per_run), deliver=not args.no_post)
     cmd = args.command
 
+    if cmd == "pitch-seo":
+        for s in sites:
+            print(pitch.seo_export(s, Path(args.site_out) if args.site_out != "dist" else None))
+        return 0
     if cmd == "site":
         from .site import build
         out = build(Path(args.site_out), args.mirror)

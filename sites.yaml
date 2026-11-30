@@ -29,9 +29,14 @@ drafting:
   max_drafts_per_run: 40
 
 # Fixes the engine may apply to WordPress on its own, only on sites whose WP_AUTH_<DOMAIN> secret is
-# set. faq_schema: FAQPage JSON-LD from a page's own visible Q&A. answer_box (off): a Claude-drafted,
-# number-checked "Quick answer" paragraph at the top of pages that do not answer their question.
-auto_fix: [faq_schema]
+# set. faq_schema: FAQPage JSON-LD from a page's own visible Q&A. internal_links: one contextual link to
+# a page that needs it (not indexed, page-1 push, orphan) from an indexed page on the same subject, on a
+# phrase already in the source's text (max 10 per site per run, 3 per post). answer_box (off): a
+# Claude-drafted, number-checked "Quick answer" paragraph at the top of pages that do not answer their question.
+auto_fix: [faq_schema, internal_links]
+
+# Optional per site: value_per_visit (revenue per organic visit, e.g. RPM / 1000) turns the 90-day plan's
+# click estimates into money. Left unset, the plan reports clicks only; it never guesses a value.
 
 # Submit new/changed URLs that pass every check to IndexNow (INDEXNOW_KEY). Off: the portfolio's
 # Amazon engine already submits weekly; switch on for same-day submission.

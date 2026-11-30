@@ -64,6 +64,9 @@ class Site:
     public_profiles: list[str] = field(default_factory=list)
     subreddits: list[str] = field(default_factory=list)
     submit_to_index: bool | None = None
+    inspect_per_day: int = 300               # URL Inspection API checks per day (Google's quota: 2,000)
+    value_per_visit: float | None = None     # revenue per organic visit (e.g. RPM / 1000); None = value in clicks only
+    brand_terms: list[str] = field(default_factory=list)     # extra brand spellings kept out of CTR/page-1 lists
 
     def __post_init__(self):
         self.domain = self.domain.lower().strip().removeprefix("www.")

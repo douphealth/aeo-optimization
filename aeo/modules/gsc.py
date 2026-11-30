@@ -1,0 +1,318 @@
+"""search-console-seo (weekly, Monday): period-over-period Search Console analysis.
+
+Runs the skill's own analyzer, unchanged (aeo/vendor/search_console_seo/gsc_analyze.py), on the
+engine's Search Console data and turns its findings into tracked actions:
+
+  declining pages     clicks down >20%, with the metric that moved alongside (never a guessed cause)
+  CTR opportunities   positions 1-5 earning fewer clicks than the CTR curve: title/snippet rewrites
+  rising queries      momentum to build on
+  cannibalization     queries split across 2+ URLs: consolidate
+  page-1 pushes       positions 8-12 with the est. gain at position 5
+
+Inputs (the skill's DATA_CONTRACT.md):
+  current   query x page for the latest 28-day window
+  prior     the 28 days before: from the API, or an archived window ending 1-4 days before the current
+            one starts (searchdata.archive_window keeps every window the engine has seen)
+  totals    both windows summed from the daily series, which includes anonymized queries
+  devices / countries   API only
+Without a prior window the run is current-only: CTR, page-1 and cannibalization findings stand, and
+declining pages and rising queries are reported as not evaluated. Never compares against an empty or
+partial window. Every projection carries "est."; the skill's markdown report is kept untruncated in
+reports/<date>/search-console/<domain>.md.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from .. import store
+from ..config import Site, norm_url
+from ..searchdata import folder, load as load_search, windows_archived
+from . import Ctx, publish
+
+VENDOR = Path(__file__).resolve().parents[1] / "vendor" / "search_console_seo"
+ANALYZER = VENDOR / "gsc_analyze.py"
+LAG = 3
+FIELDS = ["query", "page", "clicks", "impressions", "position"]
+
+
+# ---------------- inputs ----------------
+
+def settings_for(site: Site, prop: str, period: int) -> dict:
+    cfg = json.loads((VENDOR / "settings.json").read_text(encoding="utf-8"))
+    terms = set()
+    for b in [*site.brand_names, *site.brand_terms, site.domain.split(".")[0]]:
+        b = " ".join(str(b).lower().split())
+        if b:
+            terms.add(b)
+            joined = re.sub(r"[^a-z0-9]+", "", b)
+            if joined:
+                terms.add(joined)
+    cfg.update(gsc_property=prop, compare_period=period, data_lag_days=LAG, brand_terms=sorted(terms),
+               exclude_query_patterns=[r"^(site|inurl|intitle|cache|related|info):"])
+    return cfg
+
+
+def curve():
+    data = json.loads((VENDOR / "ctr_curve.json").read_text(encoding="utf-8"))["positions"]
+    pts = sorted((float(k), float(v)) for k, v in data.items())
+
+    def at(pos: float) -> float:
+        if pos <= pts[0][0]:
+            return pts[0][1]
+        for (p1, c1), (p2, c2) in zip(pts, pts[1:]):
+            if pos <= p2:
+                return c1 + (c2 - c1) * (pos - p1) / (p2 - p1)
+        return pts[-1][1]
+    return at
+
+
+def _clean_rows(path: Path) -> list[dict]:
+    """query x page rows exactly as stored; blank queries (anonymized) are not part of the contract."""
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        return [{k: r.get(k, "") for k in FIELDS} for r in csv.DictReader(f) if (r.get("query") or "").strip()]
+
+
+def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def totals(daily: list[dict], start: date, end: date) -> dict | None:
+    """Window totals from the daily series; None unless every day of the window is present."""
+    days = {r["date"]: r for r in daily}
+    clicks = impr = weighted = 0.0
+    d = start
+    while d <= end:
+        r = days.get(str(d))
+        if r is None:
+            return None
+        c, i = float(r.get("clicks") or 0), float(r.get("impressions") or 0)
+        clicks, impr, weighted = clicks + c, impr + i, weighted + float(r.get("position") or 0) * i
+        d += timedelta(days=1)
+    if impr <= 0:
+        return None
+    return {"clicks": int(round(clicks)), "impressions": int(round(impr)), "position": round(weighted / impr, 2)}
+
+
+def find_prior(domain: str, start: date, end: date, api_meta: dict) -> tuple[Path | None, date | None, date | None, str]:
+    period = (end - start).days + 1
+    f = folder(domain)
+    if api_meta.get("prior_start") and (f / "gsc_queries_prior.csv").exists():
+        return f / "gsc_queries_prior.csv", date.fromisoformat(api_meta["prior_start"]), date.fromisoformat(api_meta["prior_end"]), "api"
+    best = None
+    for a, b, p in windows_archived(domain):
+        if (b - a).days + 1 == period and start - timedelta(days=4) <= b < start:
+            if best is None or b > best[1]:
+                best = (a, b, p)
+    if best:
+        return best[2], best[0], best[1], "archive"
+    return None, None, None, ""
+
+
+def run_analyzer(args: list[str]) -> tuple[int, str, str]:
+    proc = subprocess.run([sys.executable, "-I", "-X", "utf8", str(ANALYZER), *args], capture_output=True, text=True,
+                          encoding="utf-8", timeout=600)
+    return proc.returncode, proc.stdout, proc.stderr.strip()
+
+
+# ---------------- findings → items ----------------
+
+def _path(url: str) -> str:
+    return urlsplit(url).path or "/" if url.startswith("http") else url
+
+
+def items_from(res: dict, rows: list[dict], cfg: dict, current_only: bool) -> list[dict]:
+    """One flat, value-ranked list. est_clicks is per 28 days; observed losses are labelled as such."""
+    ctr_at = curve()
+    by_query: dict[str, list[dict]] = {}
+    for r in rows:
+        by_query.setdefault(r["query"], []).append(r)
+
+    def ranking_page(q: str) -> str:
+        cands = by_query.get(q, [])
+        return max(cands, key=lambda r: float(r["impressions"] or 0))["page"] if cands else ""
+
+    fa = cfg["finding_actions"]
+    out = []
+    if not current_only:
+        for d in (res.get("declining_pages") or []):
+            code = d.get("cause_code") or "unexplained"
+            text = fa.get(f"declining_page:{code}", fa["declining_page:unexplained"]).format(page=_path(d["page"]), query=d.get("top_query") or "its top query")
+            out.append({"type": "declining_page", "page": d["page"], "query": d.get("top_query", ""), "priority": d.get("priority"),
+                        "est_clicks": float(d["click_loss"]), "basis": "observed loss", "evidence": f"clicks {d['clicks_prior']}→{d['clicks_now']} · {d.get('likely_cause', '')}",
+                        "action": text})
+        for q in (res.get("rising_queries") or []):
+            page = ranking_page(q["query"])
+            pos = q.get("position_now") or 10
+            est = q["impression_gain"] * ctr_at(pos)
+            out.append({"type": "rising_query", "page": page, "query": q["query"], "priority": q.get("priority"),
+                        "est_clicks": round(est, 1), "basis": "est.", "evidence": q.get("trend", ""),
+                        "action": fa["rising_query"].format(query=q["query"])})
+    for c in (res.get("ctr_opportunities") or []):
+        page = ranking_page(c["query"])
+        out.append({"type": "ctr_opportunity", "page": page, "query": c["query"], "priority": c.get("priority"),
+                    "est_clicks": float(c["est_click_gain"]), "basis": "est.",
+                    "evidence": f"position {c['position']} · CTR {c['ctr']:.1%} vs {c['expected_ctr']:.1%} expected · {c['impressions']} impr.",
+                    "action": fa["ctr_opportunity"].format(query=c["query"], position=c["position"], gap=f"{c['gap_pp']}pp")})
+    for c in (res.get("cannibalization") or []):
+        urls = c.get("urls", [])
+        best = c.get("best_page") or (urls[0]["page"] if urls else "")
+        best_pos = min((u.get("position") or 99 for u in urls), default=10)
+        clicks = sum(u.get("clicks", 0) for u in urls)
+        est = max(0.0, c["query_impressions"] * ctr_at(best_pos) - clicks)
+        out.append({"type": "cannibalization", "page": best, "query": c["query"], "priority": c.get("priority"),
+                    "est_clicks": round(est, 1), "basis": "est.",
+                    "evidence": f"{len(urls)} URLs share {c['query_impressions']} impr.: " + ", ".join(f"{_path(u['page'])} {u['share']:.0%}" for u in urls[:3]),
+                    "action": fa["cannibalization"].format(query=c["query"], page=_path(best))})
+    for p in (res.get("page1_opportunities") or []):
+        out.append({"type": "page1_opportunity", "page": p.get("ranking_page", ""), "query": p["query"], "priority": p.get("priority"),
+                    "est_clicks": float(p["est_click_gain"]), "basis": "est.",
+                    "evidence": f"position {p['position']} · {p['impressions']} impr. · {p['clicks']} clicks",
+                    "action": fa["page1_opportunity"].format(query=p["query"], position=p["position"], page=_path(p.get("ranking_page", "")))})
+    rank = {"critical": 0, "high": 1, "medium": 2}
+    out.sort(key=lambda i: (rank.get(i.get("priority") or "", 3), -i["est_clicks"]))
+    return out
+
+
+# ---------------- run ----------------
+
+def analyze(site: Site, day: date, log=print) -> dict:
+    """Build the inputs, run the analyzer, return {mode, result, markdown, items, ...} or {error}."""
+    sd = load_search(site.domain)
+    meta = sd.meta.get("gsc", {}) or {}
+    if not (meta.get("start") and meta.get("end")):
+        return {"error": "no Search Console window on record (run `aeo pull`)"}
+    start, end = date.fromisoformat(meta["start"]), date.fromisoformat(meta["end"])
+    period = (end - start).days + 1
+    cur_rows = _clean_rows(folder(site.domain) / "gsc_queries.csv")
+    if not cur_rows:
+        return {"error": f"no query rows for {start}..{end}"}
+    prior_path, p_start, p_end, prior_src = find_prior(site.domain, start, end, meta)
+    current_only = prior_path is None
+    prop = meta.get("property") or site.gsc_property or f"sc-domain:{site.domain}"
+    cfg = settings_for(site, prop, period)
+    as_of = end + timedelta(days=LAG)
+    with tempfile.TemporaryDirectory(prefix="aeo-gsc-") as tmp:
+        t = Path(tmp)
+        _write(t / "current.csv", FIELDS, cur_rows)
+        prior_rows = cur_rows if current_only else _clean_rows(prior_path)
+        if not prior_rows:
+            current_only, prior_rows = True, cur_rows
+        _write(t / "prior.csv", FIELDS, prior_rows)
+        (t / "settings.json").write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+        args = ["--current", str(t / "current.csv"), "--prior", str(t / "prior.csv"), "--config", str(t / "settings.json"),
+                "--property", prop, "--as-of", str(as_of)]
+        cur_tot = totals(sd.daily, start, end)
+        pri_tot = totals(sd.daily, start - timedelta(days=period), start - timedelta(days=1))
+        if cur_tot and (pri_tot or current_only):
+            _write(t / "totals.csv", ["period", "clicks", "impressions", "position"],
+                   [{"period": "current", **cur_tot}, {"period": "prior", **(cur_tot if current_only else pri_tot)}])
+            args += ["--totals", str(t / "totals.csv")]
+        f = folder(site.domain)
+        for flag, fname, dim in (("--devices", "gsc_devices.csv", "device"), ("--countries", "gsc_countries.csv", "country")):
+            if not current_only and prior_src == "api" and (f / fname).exists() and (f / fname).stat().st_size > 40:
+                with (f / fname).open(newline="", encoding="utf-8") as fh:
+                    rows = [r for r in csv.DictReader(fh) if (r.get("query") or "").strip()]
+                if rows:
+                    _write(t / fname, ["query", dim, "clicks", "impressions", "position"], rows)
+                    args += [flag, str(t / fname)]
+        code, out, err = run_analyzer(args + ["--json"])
+        if code != 0:
+            return {"error": err or f"analyzer exit {code}"}
+        res = json.loads(out)
+        markdown = ""
+        if not current_only:
+            code, markdown, err = run_analyzer(args)
+            markdown = markdown if code == 0 else ""
+    if current_only:
+        for k in ("declining_pages", "rising_queries"):
+            res[k] = []
+        # property totals for the prior window come from the daily series (real data, site level only);
+        # page and query changes stay "not evaluated" until a prior query x page window exists
+        res["summary"] = {**res.get("summary", {}), "clicks_prior": (pri_tot or {}).get("clicks"),
+                          "impressions_prior": (pri_tot or {}).get("impressions"), "position_prior": (pri_tot or {}).get("position"),
+                          "prior_source": "daily totals" if pri_tot else ""}
+    items = items_from(res, cur_rows, cfg, current_only)
+    return {"mode": "current-only" if current_only else f"period-over-period ({prior_src})", "result": res, "markdown": markdown,
+            "items": items, "window": [str(start), str(end)], "prior": [str(p_start), str(p_end)] if p_start else None,
+            "property": prop, "low_volume": bool(res.get("summary", {}).get("low_volume"))}
+
+
+def _pct(now, prior) -> str:
+    if prior in (None, 0) or now is None:
+        return ""
+    return f" ({(now - prior) / prior:+.0%})"
+
+
+def run(ctx: Ctx, site: Site) -> dict:
+    day = ctx.day
+    out = analyze(site, day, log=ctx.log)
+    if out.get("error"):
+        store.log_run("gsc", site.domain, out["error"], day)
+        ctx.log(f"[{site.domain}] search-console-seo: {out['error']}")
+        return {"error": out["error"]}
+    res, items = out["result"], out["items"]
+    audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
+    # Claude drafts paste-ready titles and descriptions for the top CTR fixes
+    drafted = 0
+    for it in [i for i in items if i["type"] == "ctr_opportunity"][:5]:
+        row = audit_rows.get(norm_url(it["page"]), {})
+        d = ctx.drafter.json(
+            "You write search result titles and meta descriptions for a content website. Be factual and specific; no clickbait, no claims the page does not support, no dates unless given.",
+            f"Query people search: {it['query']}\nThe page ranks {it['evidence']}.\nCurrent title: {row.get('title', '')}\n"
+            f"Current meta description: {row.get('meta_description', '')}\nPage intro: {row.get('intro', '')[:600]}\n\n"
+            "Write a title (max 60 characters, the query's words early) and a meta description (120-155 characters) that answers the query directly.",
+            {"type": "object", "properties": {"title": {"type": "string"}, "meta_description": {"type": "string"}},
+             "required": ["title", "meta_description"], "additionalProperties": False}, max_tokens=2000)
+        if d:
+            it["draft"], drafted = d, drafted + 1
+    s = res.get("summary", {})
+    store.write_json(store.data("gsc", f"{site.domain}.json"), {
+        "updated": str(day), "mode": out["mode"], "property": out["property"], "window": out["window"], "prior": out["prior"],
+        "summary": s, "counts": res.get("counts", {}), "low_volume": out["low_volume"], "items": items[:300],
+        "breakdown": (res.get("breakdown") or [])[:5],
+        "not_evaluated": ["declining pages", "rising queries"] if out["mode"] == "current-only" else [],
+    })
+    if out["markdown"]:
+        store.write_text(store.path("reports", str(day), "search-console", f"{site.domain}.md"), out["markdown"])
+    # critical and high findings become actions; low-volume sites (no priorities) get their top 3 by est. value
+    picked = [i for i in items if i.get("priority") in ("critical", "high")] or (items[:3] if out["low_volume"] else [])
+    for it in picked[:8]:
+        store.add_action(site.domain, it["action"], f"gsc:{it['type']}", "agent" if it["type"] != "declining_page" else ctx.owner,
+                         link=it["page"], evidence=f"{it['evidence']} · {it['basis']} {it['est_clicks']:.0f} clicks/28d",
+                         impact=it["est_clicks"], when=day)
+    cp, cn = s.get("clicks_prior"), s.get("clicks")
+    if out["mode"] == "current-only" and cp and cn is not None and cp >= 100 and (cp - cn) / cp >= 0.25:
+        store.add_action(site.domain, f"clicks fell {(cp - cn) / cp:.0%} ({cp}→{cn}, 28 days vs the 28 before): add the GSC_SERVICE_ACCOUNT_JSON "
+                         "secret so next Monday's run names the pages and queries that lost them", "gsc:site_drop", ctx.owner,
+                         evidence=f"Search Console daily totals {out['window'][0]}..{out['window'][1]}", impact=float(cp - cn), when=day, key="gsc-site-drop")
+    counts = {t: sum(1 for i in items if i["type"] == t) for t in ("declining_page", "ctr_opportunity", "rising_query", "cannibalization", "page1_opportunity")}
+    lines = ["*Do next*"]
+    for n, it in enumerate(items[:3], 1):
+        lines.append(f"{n}. {it['action']} · {it['basis']} +{it['est_clicks']:.0f} clicks/28d")
+    if len(lines) == 1:
+        lines.append("1. nothing to fix this week")
+    head = (f"*Search Console — {store.fmt_short(day)}* · clicks {s.get('clicks', 0)}{_pct(s.get('clicks'), s.get('clicks_prior'))}"
+            f" · impr. {s.get('impressions', 0)}{_pct(s.get('impressions'), s.get('impressions_prior'))} · pos {s.get('position') or 0:.1f}")
+    lines.append(head)
+    if out["low_volume"]:
+        lines.append(f"Low volume: under {s.get('low_volume_threshold', 1000)} clicks, so patterns are unreliable and no priorities are set.")
+    if out["mode"] == "current-only":
+        lines.append("Current window only: declining pages and rising queries need a prior window (GSC API secret, or the next window in 4 weeks).")
+    lines.append(f"{counts['ctr_opportunity']} CTR · {counts['page1_opportunity']} page-1 · {counts['cannibalization']} split queries"
+                 + ("" if out["mode"] == "current-only" else f" · {counts['declining_page']} declining · {counts['rising_query']} rising"))
+    lines.append(f"Details → {ctx.link(f'data/gsc/{site.domain}.json')}")
+    return {"mode": out["mode"], "items": len(items), "counts": counts, "drafted": drafted, "low_volume": out["low_volume"],
+            "post": publish(ctx, "gsc", site, lines)}

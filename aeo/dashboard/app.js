@@ -10,6 +10,9 @@
     actions: { q: "", owner: "", source: "", auto: false, sort: "impact", dir: -1, qsort: "impact", qdir: -1 },
     opps: { sort: "impact", dir: -1, msort: "impact", mdir: -1 },
     targets: { sort: "priority", dir: 1, q: "" },
+    plan: { sort: "score", dir: -1, isort: "date", idir: -1 },
+    idx: { sort: "bucket", dir: 1, q: "", bucket: "", fsort: "est_clicks", fdir: -1 },
+    gsc: { sort: "est_clicks", dir: -1 },
   };
   const main = document.getElementById("main");
 
@@ -151,6 +154,18 @@
   function kv(k, v) { return [h("dt", null, k), h("dd", null, v === null || v === undefined || v === "" ? "—" : v)]; }
 
   /* ---------------- views ---------------- */
+  function indexRate(one, p) {
+    if (one) return one.index ? pct(one.index.rate) : "—";
+    return p.index_total ? pct(p.indexed / p.index_total) : "—";
+  }
+  function indexSub(one, p) {
+    if (one) return one.index ? `${num(one.index.indexed)} of ${num(one.index.total)} sitemap URLs` : "no URL Inspection data";
+    return p.index_total ? `${num(p.indexed)} of ${num(p.index_total)} sitemap URLs` : "no URL Inspection data";
+  }
+  function planClicks(one, p) {
+    const v = one ? one.plan_clicks : p.plan_clicks;
+    return v === null || v === undefined ? "—" : "+" + num(v);
+  }
   function overview() {
     const p = DATA.portfolio, sites = state.site ? DATA.sites.filter((s) => s.domain === state.site) : DATA.sites;
     const kpi = (label, value, sub) => h("div", { class: "kpi" }, h("div", { class: "label" }, label), h("div", { class: "value" }, value), sub ? h("div", { class: "sub" }, sub) : null);
@@ -163,7 +178,9 @@
       kpi("Open actions", num(one ? one.open_actions : p.open_actions), `${num(p.auto_fixable)} page fixes are automatic`),
       kpi("Alerts (7d)", num(one ? Object.values(one.alerts7 || {}).reduce((a, b) => a + b, 0) : p.alerts7), one ? null : `${num(p.lost7)} lost · ${num(p.wins7)} wins`),
       kpi("AI referrals", num(one ? one.search.ai_referrals : p.ai_referrals), one ? one.search.ai_window : "sessions from AI assistants"),
-      kpi("Search clicks (28d)", num(one ? one.search.clicks_28 : p.clicks_28), "Google Search Console"));
+      kpi("Search clicks (28d)", num(one ? one.search.clicks_28 : p.clicks_28), "Google Search Console"),
+      kpi("Google index", indexRate(one, p), indexSub(one, p)),
+      kpi("90-day plan", planClicks(one, p), "organic clicks/month, est. after haircuts"));
     if (!DATA.sites.length) return [kpis, empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
     const actions = DATA.actions.filter((a) => a.status !== "done");
     const cards = h("div", { class: "cards" }, sites.map((s) => {
@@ -303,6 +320,7 @@
 
   function opportunitiesView() {
     const st = state.opps, out = [];
+    out.push(gscSection());
     const opps = bySite(DATA.opportunities);
     out.push(section("Search opportunities", "Striking-distance queries, low click-through, content gaps and decaying pages (Search Console + Bing).",
       opps.length ? table([
@@ -420,8 +438,130 @@
     return out;
   }
 
+  function gscSection() {
+    const gitems = bySite(DATA.gsc_items || []);
+    const gsums = Object.entries(DATA.gsc || {}).filter(([d]) => !state.site || d === state.site);
+    const tone = { ctr_opportunity: "warn", page1_opportunity: "info", cannibalization: "bad", declining_page: "bad", rising_query: "good" };
+    const change = (a, b) => (b ? ` (${a >= b ? "+" : ""}${Math.round(((a - b) / b) * 100)}%)` : "");
+    const cards = gsums.length ? h("div", { class: "cards" }, gsums.map(([d, g]) => {
+      const s = g.summary || {};
+      return h("div", { class: "card" }, h("h3", null, siteName(d)), h("div", { class: "lines" },
+        h("div", { class: "line" }, h("span", null, "Window"), h("span", null, (g.window || []).join(" → "))),
+        h("div", { class: "line" }, h("span", null, "Clicks"), h("span", null, num(s.clicks) + change(s.clicks, s.clicks_prior))),
+        h("div", { class: "line" }, h("span", null, "Impressions"), h("span", null, num(s.impressions) + change(s.impressions, s.impressions_prior))),
+        h("div", { class: "line" }, h("span", null, "Mode"), h("span", null, (g.mode || "") + (g.low_volume ? " · low volume" : "")))));
+    })) : null;
+    const rows = gitems.length ? table([
+      { key: "est_clicks", label: "Est. clicks/28d", num: true },
+      { key: "type", label: "Type", render: (r) => badge(r.type.replace(/_/g, " "), tone[r.type] || "muted") },
+      { key: "action", label: "Action", cls: "title-cell", render: (r) => [h("div", null, r.action), r.draft ? h("div", { class: "note" }, `Draft title: ${r.draft.title} · ${r.draft.meta_description}`) : null] },
+      { key: "query", label: "Query", render: (r) => (r.query ? `“${r.query}”` : "—") },
+      { key: "evidence", label: "Evidence", cls: "title-cell" },
+      { key: "page", label: "Page", render: (r) => (r.page ? link(r.page, path(r.page), "url") : "—") },
+    ], gitems, state.gsc) : empty("No Search Console findings yet.", "python -m aeo pull && python -m aeo gsc");
+    return section("Search Console analysis", "search-console-seo: CTR gaps, page-1 pushes, split queries, declining pages and rising queries. Every projection is est.", cards, rows);
+  }
+
+  function planView() {
+    const out = [];
+    const plans = Object.entries(DATA.plans || {}).filter(([d]) => !state.site || d === state.site);
+    if (!plans.length) return [empty("No 90-day plan yet. It is built every Monday from the Search Console, indexation and link findings;", "python -m aeo plan")];
+    const top = state.site
+      ? plans.flatMap(([d, p]) => (p.phases || []).flatMap((ph) => (ph.items || []).map((x) => ({ ...x, site: d }))))
+      : (DATA.plan_top || []);
+    out.push(section(state.site ? "Highest-value work" : "Where the next week pays most",
+      "Ranked by adjusted annual clicks per week of effort, the new-business-pitch-builder way. Estimates against a CTR curve after confidence haircuts, not a forecast.",
+      table([
+        { key: "score", label: "Score", num: true },
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "area", label: "Area", render: (r) => badge(r.area, "info") },
+        { key: "title", label: "Work", cls: "title-cell", render: (r) => [h("div", null, r.title), r.evidence ? h("div", { class: "url" }, r.evidence) : null] },
+        { key: "adjusted_monthly_clicks", label: "Clicks/mo (adj.)", num: true },
+        { key: "raw_monthly_clicks", label: "Raw", num: true },
+        { key: "confidence", label: "Conf.", render: (r) => pct(r.confidence), sort: (r) => r.confidence },
+        { key: "effort_weeks", label: "Weeks", num: true },
+        { key: "owner", label: "Owner" },
+      ], top, state.plan)));
+    for (const [d, p] of plans) {
+      const hd = p.headline || {};
+      const sub = `+${num(hd.adjusted_monthly_clicks)} organic clicks a month est. across ${num(hd.pages)} pages (non-overlapping; ${num(hd.site_wide_items)} site-wide items listed, not added)` +
+        (p.headline_value ? ` · ≈ ${num(p.headline_value)} a month` : "");
+      const phaseCards = h("div", { class: "cards" }, (p.phases || []).map((ph) => h("div", { class: "card" },
+        h("h3", null, ph.title), h("p", { class: "note" }, ph.focus),
+        h("ul", null, (ph.workstreams || []).map((w) => h("li", null, h("strong", null, w.workstream), h("div", { class: "url" }, "driver: " + w.driver)))),
+        (ph.items || []).length ? h("div", { class: "lines" }, ph.items.slice(0, 6).map((x) => h("div", { class: "line" }, h("span", null, x.title), h("span", null, "+" + num(x.adjusted_monthly_clicks))))) : null)));
+      const other = p.other || {};
+      const streams = [["ai_visibility", "AI visibility (not valued in clicks)"], ["monetization", "Monetization (not valued in clicks)"]]
+        .filter(([k]) => (other[k] || []).length)
+        .map(([k, label]) => h("div", { class: "card" }, h("h3", null, label), h("ul", null, other[k].map((a) => h("li", null, `#${a.id} ${a.owner}: ${a.action}`)))));
+      out.push(section(`${siteName(d)}: 90-day plan`, sub, phaseCards, streams.length ? h("div", { class: "cards", style: "margin-top:12px" }, streams) : null));
+    }
+    const imp = bySite(DATA.impact_rows || []);
+    out.push(section("Impact", "Before/after Search Console clicks for every change, against the rest of the site over the same windows. Correlation, not proof.",
+      imp.length ? table([
+        { key: "date", label: "Changed" },
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "type", label: "Change", render: (r) => badge(r.type, r.source === "fixer" ? "good" : "info") },
+        { key: "url", label: "Page", render: (r) => link(r.url, path(r.url), "url") },
+        { key: "status", label: "Status", cls: "title-cell" },
+        { key: "clicks", label: "Clicks before → after", render: (r) => (r.before && r.after ? `${num(r.before.clicks)} → ${num(r.after.clicks)}` : "—"), sort: (r) => (r.after ? r.after.clicks : null) },
+        { key: "lift", label: "Lift vs site", render: (r) => (r.lift === null || r.lift === undefined ? "—" : (r.lift >= 0 ? "+" : "") + Math.round(r.lift * 100) + "%"), sort: (r) => r.lift },
+      ], imp, state.plan, ["isort", "idir"]) : empty("No changes tracked yet. The fixer's saves and the title or description edits the crawler sees are measured here.")));
+    return out;
+  }
+
+  function indexationView() {
+    const st = state.idx, out = [];
+    const sites = Object.entries(DATA.indexation || {}).filter(([d]) => !state.site || d === state.site);
+    if (!sites.length) return [empty("No index data yet. It comes from Search Console URL Inspection (API secret or the portfolio repository);", "python -m aeo pull && python -m aeo indexation")];
+    const line = (k, v) => h("div", { class: "line" }, h("span", null, k), h("span", null, v));
+    out.push(section("Google index coverage", "Google's own verdict per sitemap URL, joined with the crawl of the same page. A page that is not indexed cannot rank or be cited.",
+      h("div", { class: "cards" }, sites.map(([d, x]) => {
+        const c = x.counts || {};
+        return h("div", { class: "card" }, h("h3", null, siteName(d)), bar(x.rate), h("div", { class: "lines" },
+          line("Indexed", `${num(x.indexed)} of ${num(x.total)} (${pct(x.rate)})`),
+          line("Crawled, not indexed", num(c.crawled || 0)),
+          line("Discovered, not crawled", num(c.discovered || 0)),
+          line("Unknown to Google", num(c.unknown || 0)),
+          line("Technical", num(c.technical || 0)),
+          line("Inspected", x.inspected || "—")),
+          h("p", { class: "note" }, "Value per newly indexed page: " + (x.value_basis || "—")));
+      }))));
+    const findings = sites.flatMap(([d, x]) => (x.findings || []).map((f) => ({ ...f, site: d })));
+    if (findings.length) {
+      out.push(section("What moves pages into the index", "Site-level fixes, ranked by the clicks they unlock (est.).", table([
+        { key: "est_clicks", label: "Est. clicks/28d", num: true },
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "owner", label: "Owner" },
+        { key: "action", label: "Action", cls: "title-cell" },
+      ], findings, st, ["fsort", "fdir"])));
+    }
+    const q = st.q.toLowerCase();
+    const buckets = ["technical", "discovered", "unknown", "crawled", "utility", "other"];
+    const tone = { technical: "bad", discovered: "warn", unknown: "warn", crawled: "info", utility: "muted" };
+    const rows = bySite(DATA.index_pages || []).filter((r) => (!st.bucket || r.bucket === st.bucket) &&
+      (!q || (r.url + " " + (r.title || "") + " " + (r.reason || "")).toLowerCase().includes(q)));
+    const toolbar = h("div", { class: "toolbar" },
+      h("input", { type: "search", placeholder: "Search pages…", value: st.q, "aria-label": "Search index pages", oninput: debounce((e) => { st.q = e.target.value; render(true); }) }),
+      h("select", { "aria-label": "Index state", onchange: (e) => { st.bucket = e.target.value; render(); } },
+        h("option", { value: "" }, "All states"), buckets.map((b) => h("option", { value: b, selected: st.bucket === b }, b))),
+      h("span", { class: "count" }, `${rows.length} pages`));
+    out.push(section("Pages out of the index", "Why each page is out and what moves it in.", toolbar,
+      rows.length ? table([
+        { key: "bucket", label: "State", render: (r) => badge(r.bucket, tone[r.bucket] || "muted"), sort: (r) => buckets.indexOf(r.bucket) },
+        { key: "url", label: "Page", render: (r) => link(r.url, path(r.url), "url") },
+        { key: "reason", label: "Why", cls: "title-cell" },
+        { key: "action", label: "Do", cls: "title-cell" },
+        { key: "words", label: "Words", num: true },
+        { key: "score", label: "AEO", num: true },
+        { key: "inlinks", label: "Inlinks", num: true },
+        { key: "last_crawl", label: "Last crawl" },
+      ], rows.slice(0, 600), st) : empty("No pages match.")));
+    return out;
+  }
+
   /* ---------------- routing ---------------- */
-  const VIEWS = { overview, actions: actionsView, pages: pagesView, answers: answersView, opportunities: opportunitiesView, citations: citationsView, crawlers: crawlersView, reports: reportsView };
+  const VIEWS = { overview, plan: planView, actions: actionsView, indexation: indexationView, pages: pagesView, answers: answersView, opportunities: opportunitiesView, citations: citationsView, crawlers: crawlersView, reports: reportsView };
   function debounce(fn, ms) { let t; return (e) => { clearTimeout(t); t = setTimeout(() => fn(e), ms || 180); }; }
 
   function render(keepFocus) {
@@ -466,8 +606,8 @@
 
   fetch("data.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => {
     DATA = d;
-    for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog"]) DATA[k] = DATA[k] || [];
-    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio"]) DATA[k] = DATA[k] || {};
+    for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows"]) DATA[k] = DATA[k] || [];
+    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact"]) DATA[k] = DATA[k] || {};
     DATA.sites.forEach((s) => { s.answers7 = s.answers7 || {}; s.search = s.search || {}; siteSel.appendChild(h("option", { value: s.domain }, s.name)); });
     try { const saved = localStorage.getItem("aeo-site"); if (saved && DATA.sites.some((s) => s.domain === saved)) { state.site = saved; siteSel.value = saved; } } catch (e) { /* ignore */ }
     const lr = DATA.last_run;

@@ -93,6 +93,12 @@ def gsc_property(sess, site: Site) -> str | None:
     return None
 
 
+def _pq_rows(sess, prop: str, start: date, end: date) -> list[dict]:
+    body = {"startDate": str(start), "endDate": str(end), "type": "web", "dataState": "final", "dimensions": ["page", "query"]}
+    return [{"page": r["keys"][0], "query": r["keys"][1], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
+             "position": round(r["position"], 2)} for r in _gsc_query(sess, prop, body)]
+
+
 def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
     prop = gsc_property(sess, site)
     if not prop:
@@ -100,24 +106,124 @@ def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
         return False
     end = today - timedelta(days=LAG)
     start = end - timedelta(days=days - 1)
+    prior_end = start - timedelta(days=1)
+    prior_start = prior_end - timedelta(days=days - 1)
     rng = {"startDate": str(start), "endDate": str(end), "type": "web"}
     pages = [{"page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 2)}
              for r in _gsc_query(sess, prop, {**rng, "dimensions": ["page"]})]
-    pq = [{"page": r["keys"][0], "query": r["keys"][1], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 2)}
-          for r in _gsc_query(sess, prop, {**rng, "dimensions": ["page", "query"]})]
+    pq = _pq_rows(sess, prop, start, end)
+    # the search-console-seo analysis: the prior window, plus query x device and query x country (current window)
+    f = folder(site.domain)
+    _write_csv(f / "gsc_queries_prior.csv", ["page", "query", "clicks", "impressions", "position"], _pq_rows(sess, prop, prior_start, prior_end))
+    for dim, fname in (("device", "gsc_devices.csv"), ("country", "gsc_countries.csv")):
+        body = {**rng, "dataState": "final", "dimensions": ["query", dim]}
+        _write_csv(f / fname, ["query", dim, "clicks", "impressions", "position"],
+                   [{"query": r["keys"][0], dim: r["keys"][1], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
+                     "position": round(r["position"], 2)} for r in _gsc_query(sess, prop, body)])
     daily = [{"date": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 2)}
              for r in _gsc_query(sess, prop, {"startDate": str(end - timedelta(days=89)), "endDate": str(end), "type": "web", "dimensions": ["date"]})]
     # query x date for the weekly report (country-filtered later if configured)
     qd = [{"date": r["keys"][0], "query": r["keys"][1], "country": r["keys"][2], "clicks": r["clicks"], "impressions": r["impressions"]}
           for r in _gsc_query(sess, prop, {"startDate": str(end - timedelta(days=20)), "endDate": str(end), "type": "web", "dimensions": ["date", "query", "country"]})]
-    f = folder(site.domain)
     _write_csv(f / "gsc_pages.csv", ["page", "clicks", "impressions", "position"], pages)
     _write_csv(f / "gsc_queries.csv", ["page", "query", "clicks", "impressions", "position"], pq)
     _write_csv(f / "gsc_daily.csv", ["date", "clicks", "impressions", "position"], daily)
     _write_csv(f / "gsc_query_daily.csv", ["date", "query", "country", "clicks", "impressions"], qd)
-    _meta(site.domain, "gsc", {"source": "api", "property": prop, "start": str(start), "end": str(end)})
-    log(f"[{site.domain}] Search Console: {len(pages)} pages, {len(pq)} page-queries from {prop}")
+    _meta(site.domain, "gsc", {"source": "api", "property": prop, "start": str(start), "end": str(end),
+                               "prior_start": str(prior_start), "prior_end": str(prior_end)})
+    log(f"[{site.domain}] Search Console: {len(pages)} pages, {len(pq)} page-queries from {prop} (+ prior window, devices, countries)")
     return True
+
+
+# ---------------- URL Inspection (index status per URL) ----------------
+
+INDEX_FIELDS = ["url", "inspected", "verdict", "coverage", "indexing_state", "robots_txt", "page_fetch",
+                "google_canonical", "user_canonical", "last_crawl", "crawled_as"]
+
+
+def inspect_urls(sess, prop: str, urls: list[str], today: date, log=print) -> list[dict]:
+    """Search Console URL Inspection API (read-only; quota 2,000 URLs a day per property)."""
+    out = []
+    for url in urls:
+        try:
+            r = sess.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                          json={"inspectionUrl": url, "siteUrl": prop}, timeout=60)
+            if r.status_code == 429:
+                log(f"URL Inspection quota reached after {len(out)} URLs")
+                break
+            r.raise_for_status()
+        except requests.RequestException as exc:
+            log(f"URL Inspection {url}: {exc}")
+            continue
+        s = (r.json().get("inspectionResult") or {}).get("indexStatusResult") or {}
+        out.append({"url": url, "inspected": str(today), "verdict": s.get("verdict", ""), "coverage": s.get("coverageState", ""),
+                    "indexing_state": s.get("indexingState", ""), "robots_txt": s.get("robotsTxtState", ""),
+                    "page_fetch": s.get("pageFetchState", ""), "google_canonical": s.get("googleCanonical", ""),
+                    "user_canonical": s.get("userCanonical", ""), "last_crawl": (s.get("lastCrawlTime") or "")[:10],
+                    "crawled_as": s.get("crawledAs", "")})
+    return out
+
+
+def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print) -> int:
+    """Re-inspect the URLs whose index status matters most: never inspected, not indexed, then the oldest checks."""
+    prop = gsc_property(sess, site)
+    if not prop:
+        return 0
+    f = folder(site.domain)
+    known = {norm_url(r["url"]): r for r in _read_csv(f / "gsc_index.csv")}
+    # exact URLs: the crawler's audit rows, then earlier inspections (sitemap keys are normalized, not exact)
+    exact = {norm_url(r["url"]): r["url"] for r in known.values()}
+    exact.update({k: r["url"] for k, r in (store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}).items() if r.get("url")})
+    live = set((store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}).get("sitemap_urls", [])) or set(exact)
+    wanted = [exact[k] for k in live if k in exact]
+
+    def rank(u: str) -> tuple:
+        r = known.get(norm_url(u))
+        if r is None:
+            return (0, "")
+        indexed = r.get("verdict") == "PASS"
+        return (2 if indexed else 1, r.get("inspected", ""))
+    todo = sorted(wanted, key=rank)[:limit]
+    todo = [u for u in todo if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today - timedelta(days=6))]
+    rows = inspect_urls(sess, prop, todo, today, log=log)
+    for r in rows:
+        known[norm_url(r["url"])] = r
+    _write_csv(f / "gsc_index.csv", INDEX_FIELDS, sorted(known.values(), key=lambda r: r["url"]))
+    if rows:
+        _meta(site.domain, "index", {"source": "api", "property": prop, "inspected": str(today), "count": len(known)})
+        log(f"[{site.domain}] URL Inspection: {len(rows)} URLs re-checked ({len(known)} known)")
+    return len(rows)
+
+
+# ---------------- window archive (period-over-period without the API) ----------------
+
+def archive_window(domain: str, keep: int = 8) -> str:
+    """Keep each 28-day query x page window once, named by its dates, so a later run can compare against it."""
+    f = folder(domain)
+    meta = (store.read_json(f / "meta.json", {}) or {}).get("gsc", {})
+    src = f / "gsc_queries.csv"
+    if not (meta.get("start") and meta.get("end") and src.exists() and src.stat().st_size > 60):
+        return ""
+    arch = f / "windows"
+    arch.mkdir(parents=True, exist_ok=True)
+    name = f"{meta['start']}_{meta['end']}.csv"
+    if not (arch / name).exists():
+        (arch / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    for old in sorted(arch.glob("*.csv"))[:-keep]:
+        old.unlink()
+    return name
+
+
+def windows_archived(domain: str) -> list[tuple[date, date, Path]]:
+    arch = folder(domain) / "windows"
+    out = []
+    for p in sorted(arch.glob("*_*.csv")) if arch.exists() else []:
+        try:
+            a, b = p.stem.split("_")
+            out.append((date.fromisoformat(a), date.fromisoformat(b), p))
+        except ValueError:
+            continue
+    return out
 
 
 # ---------------- GA4 AI referrals ----------------
@@ -189,6 +295,8 @@ SIBLING_FILES = {
     "gsc/{d}/pages.csv": "gsc_pages.csv",
     "gsc/{d}/queries.csv": "gsc_queries.csv",
     "gsc/{d}/daily.csv": "gsc_daily.csv",
+    "gsc/{d}/index.csv": "gsc_index.csv",
+    "gsc/{d}/sitemaps.csv": "gsc_sitemaps.csv",
     "bing/{d}/queries.csv": "bing_queries.csv",
     "bing/{d}/pages.csv": "bing_pages.csv",
     "ga4/{d}/sources.csv": "ga4_sources.csv",
@@ -255,6 +363,13 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, st
         if len(used) < 2 and cfg.search_data_repo:
             if pull_sibling(site, cfg.search_data_repo, log=log):
                 used.append(f"repo:{cfg.search_data_repo}")
+        if sess_sc:
+            try:
+                if refresh_index(site, sess_sc, today, limit=site.inspect_per_day, log=log):
+                    used.append("url-inspection")
+            except Exception as exc:
+                log(f"[{site.domain}] URL Inspection failed: {exc}")
+        archive_window(site.domain)
         status[site.domain] = ", ".join(used) or "none"
     return status
 
@@ -279,6 +394,8 @@ class SearchData:
     query_daily: list[dict] = field(default_factory=list)
     ai_referrals: list[dict] = field(default_factory=list)     # daily rows when GA4 API pulled
     ga4_sources: list[dict] = field(default_factory=list)      # window totals per source (fallback)
+    index: dict[str, dict] = field(default_factory=dict)       # norm url -> URL Inspection row
+    sitemaps: list[dict] = field(default_factory=list)         # Search Console sitemap report
     meta: dict = field(default_factory=dict)
 
     @property
@@ -322,6 +439,8 @@ def load(domain: str) -> SearchData:
     sd.query_daily = _read_csv(f / "gsc_query_daily.csv")
     sd.ai_referrals = _read_csv(f / "ai_referrals.csv")
     sd.ga4_sources = _read_csv(f / "ga4_sources.csv")
+    sd.index = {norm_url(r["url"]): r for r in _read_csv(f / "gsc_index.csv") if r.get("url")}
+    sd.sitemaps = _read_csv(f / "gsc_sitemaps.csv")
     return sd
 
 

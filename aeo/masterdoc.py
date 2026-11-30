@@ -9,7 +9,7 @@ from datetime import timedelta
 from . import store
 from .config import Config, Site
 
-SECTION_ORDER = ["Crawler change history", "Changelog", "Entity audit", "Comparison gaps", "Citation targets",
+SECTION_ORDER = ["90-day plan", "Crawler change history", "Changelog", "Entity audit", "Comparison gaps", "Citation targets",
                  "Weekly results", "Reddit log", "Cited Reddit threads (weekly)"]
 SECTION_LIMIT = {"Crawler change history": 60, "Changelog": 80, "Citation targets": 120, "Reddit log": 30}
 
@@ -29,6 +29,20 @@ def _status(site: Site, day) -> list[str]:
              f"- Crawlers: {len(base.get('sitemap_urls', []))} sitemap URLs · AI tokens blocked in robots.txt: {', '.join(base.get('blocked_ai', [])) or 'none'} · "
              f"llms.txt {base.get('llms_status', 'n/a')}",
              f"- Open actions: {len(store.open_actions(site.domain))}"]
+    idx = store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}
+    if idx.get("total"):
+        c = idx.get("counts", {})
+        lines.append(f"- Google index: {idx['indexed']}/{idx['total']} sitemap URLs indexed ({idx['rate']:.0%}) · "
+                     f"{c.get('crawled', 0)} crawled-not-indexed · {c.get('discovered', 0)} discovered · {c.get('unknown', 0)} unknown "
+                     f"(inspected {idx.get('inspected', '')})")
+    g = store.read_json(store.data("gsc", f"{site.domain}.json"), {}) or {}
+    if g.get("summary"):
+        s = g["summary"]
+        lines.append(f"- Search Console {g['window'][0]}..{g['window'][1]}: {s.get('clicks', 0)} clicks · {s.get('impressions', 0)} impressions · "
+                     f"position {s.get('position') or 0:.1f} · {len(g.get('items', []))} findings ({g.get('mode', '')})")
+    p = store.read_json(store.data("plan", f"{site.domain}.json"), {}) or {}
+    if p.get("headline"):
+        lines.append(f"- 90-day plan: +{p['headline']['adjusted_monthly_clicks']:.0f} organic clicks/month est. (non-overlapping, after confidence haircuts)")
     return lines
 
 
