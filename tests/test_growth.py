@@ -113,6 +113,43 @@ def test_gsc_uses_an_adjacent_archived_window(tmp_path, monkeypatch):
     assert out["markdown"].startswith("#") or "Search Console" in out["markdown"]
 
 
+def test_gsc_declines_come_from_page_totals_when_the_api_has_them(tmp_path, monkeypatch):
+    """Query x page rows leave out anonymized queries. A page that lost 120 clicks, nearly all of them on
+    anonymized queries, shows a loss of 3 in those rows; page totals show the real loss."""
+    from aeo.modules import gsc
+    start, end = _gsc_site(tmp_path, monkeypatch, prior=False)
+    f = store.data("search", "example.com")
+    p_start, p_end = start - timedelta(days=28), start - timedelta(days=1)
+    store.write_json(f / "meta.json", {"gsc": {"source": "api", "property": "sc-domain:example.com", "start": str(start), "end": str(end),
+                                                "prior_start": str(p_start), "prior_end": str(p_end), "pages_prior": True}})
+    pq_fields = ["page", "query", "clicks", "impressions", "position"]
+    cur = list(csv.DictReader((f / "gsc_queries.csv").open(encoding="utf-8")))
+    cur.append({"query": "spider plant lookalikes", "page": "https://example.com/spider/", "clicks": 2, "impressions": 300, "position": 6.2})
+    _csv(f / "gsc_queries.csv", pq_fields, cur)
+    prior = [dict(r) for r in cur if not r["page"].endswith("/spider/")]
+    prior.append({"query": "spider plant lookalikes", "page": "https://example.com/spider/", "clicks": 5, "impressions": 320, "position": 4.8})
+    _csv(f / "gsc_queries_prior.csv", pq_fields, prior)
+    pages = lambda spider: [{"page": "https://example.com/trail/", "clicks": 50, "impressions": 10500, "position": 3.6},
+                            {"page": "https://example.com/flat/", "clicks": 30, "impressions": 3000, "position": 9.5},
+                            {"page": "https://example.com/", "clicks": 900, "impressions": 2000, "position": 1.0},
+                            {"page": "https://example.com/spider/", "clicks": spider, "impressions": 4800, "position": 6.2}]
+    _csv(f / "gsc_pages.csv", ["page", "clicks", "impressions", "position"],
+         pages(30) + [{"page": "https://example.com/spider/#faq", "clicks": 1, "impressions": 900, "position": 6.0}])   # jump link: same page
+    _csv(f / "gsc_pages_prior.csv", ["page", "clicks", "impressions", "position"], pages(151))
+    out = gsc.analyze(SITE, date(2026, 11, 30))
+    assert out["mode"] == "period-over-period (api)"
+    assert out["result"]["declining_source"] == "page totals"
+    d = [i for i in out["items"] if i["type"] == "declining_page"]
+    assert [i["page"] for i in d] == ["https://example.com/spider/"]
+    assert d[0]["est_clicks"] == 120 and d[0]["query"] == "spider plant lookalikes"   # 151 → 31, not 5 → 2
+    assert '"spider plant lookalikes"' in out["markdown"] and "n/a (no query x page data)" not in out["markdown"]
+    assert "CTR opportunities" in out["markdown"]                     # the rest of the report is untouched
+    # without the page totals (e.g. the portfolio copy) it falls back to the query x page rows
+    store.write_json(f / "meta.json", {"gsc": {"source": "api", "property": "sc-domain:example.com", "start": str(start), "end": str(end),
+                                                "prior_start": str(p_start), "prior_end": str(p_end)}})
+    assert gsc.analyze(SITE, date(2026, 11, 30))["result"]["declining_source"] == "query x page rows"
+
+
 def test_gsc_never_compares_against_a_misaligned_window(tmp_path, monkeypatch):
     from aeo.modules import gsc
     start, end = _gsc_site(tmp_path, monkeypatch, prior=False)

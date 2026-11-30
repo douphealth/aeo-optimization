@@ -99,6 +99,12 @@ def _pq_rows(sess, prop: str, start: date, end: date) -> list[dict]:
              "position": round(r["position"], 2)} for r in _gsc_query(sess, prop, body)]
 
 
+def _page_rows(sess, prop: str, start: date, end: date) -> list[dict]:
+    body = {"startDate": str(start), "endDate": str(end), "type": "web", "dataState": "final", "dimensions": ["page"]}
+    return [{"page": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
+             "position": round(r["position"], 2)} for r in _gsc_query(sess, prop, body)]
+
+
 def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
     prop = gsc_property(sess, site)
     if not prop:
@@ -109,11 +115,13 @@ def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
     prior_end = start - timedelta(days=1)
     prior_start = prior_end - timedelta(days=days - 1)
     rng = {"startDate": str(start), "endDate": str(end), "type": "web"}
-    pages = [{"page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 2)}
-             for r in _gsc_query(sess, prop, {**rng, "dimensions": ["page"]})]
+    pages = _page_rows(sess, prop, start, end)
     pq = _pq_rows(sess, prop, start, end)
-    # the search-console-seo analysis: the prior window, plus query x device and query x country (current window)
+    # the search-console-seo analysis: the prior window, plus query x device and query x country (current window).
+    # Page totals for both windows too: query x page rows leave out anonymized queries (often most of a page's
+    # clicks), so only page totals show how much each page really lost.
     prior = _pq_rows(sess, prop, prior_start, prior_end)
+    pages_prior = _page_rows(sess, prop, prior_start, prior_end)
     splits = {}
     for dim, fname in (("device", "gsc_devices.csv"), ("country", "gsc_countries.csv")):
         body = {**rng, "dataState": "final", "dimensions": ["query", dim]}
@@ -127,6 +135,7 @@ def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
     # every call succeeded: write the set together, then the meta that describes it
     f = folder(site.domain)
     _write_csv(f / "gsc_queries_prior.csv", ["page", "query", "clicks", "impressions", "position"], prior)
+    _write_csv(f / "gsc_pages_prior.csv", ["page", "clicks", "impressions", "position"], pages_prior)
     for (dim, fname), rows in splits.items():
         _write_csv(f / fname, ["query", dim, "clicks", "impressions", "position"], rows)
     _write_csv(f / "gsc_pages.csv", ["page", "clicks", "impressions", "position"], pages)
@@ -134,7 +143,7 @@ def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
     _write_csv(f / "gsc_daily.csv", ["date", "clicks", "impressions", "position"], daily)
     _write_csv(f / "gsc_query_daily.csv", ["date", "query", "country", "clicks", "impressions"], qd)
     _meta(site.domain, "gsc", {"source": "api", "property": prop, "start": str(start), "end": str(end),
-                               "prior_start": str(prior_start), "prior_end": str(prior_end)})
+                               "prior_start": str(prior_start), "prior_end": str(prior_end), "pages_prior": True})
     log(f"[{site.domain}] Search Console: {len(pages)} pages, {len(pq)} page-queries from {prop} (+ prior window, devices, countries)")
     return True
 

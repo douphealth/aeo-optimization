@@ -113,6 +113,94 @@ def _clean_rows(path: Path) -> list[dict]:
     return list(merged.values())
 
 
+def _clean_pages(path: Path) -> list[dict]:
+    """Page totals (they include anonymized queries). Jump-link URLs (#fragment) are one page, merged the same
+    way as _clean_rows: clicks summed, impressions and position from the row with the most impressions."""
+    if not path.exists():
+        return []
+    merged: dict[str, dict] = {}
+    num = lambda v: float(v or 0)
+    with path.open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            page = urldefrag(r.get("page", "")).url
+            if not page:
+                continue
+            row = {"page": page, "clicks": r.get("clicks", ""), "impressions": r.get("impressions", ""), "position": r.get("position", "")}
+            a = merged.get(page)
+            if a is None:
+                merged[page] = row
+                continue
+            best = row if num(row["impressions"]) > num(a["impressions"]) else a
+            clicks = min(num(a["clicks"]) + num(row["clicks"]), num(best["impressions"]))
+            merged[page] = {**best, "clicks": int(clicks) if clicks == int(clicks) else clicks}
+    return list(merged.values())
+
+
+def _query_totals(rows: list[dict]) -> list[dict]:
+    """query x page rows → one row per query (the shape the analyzer's page-level mode expects)."""
+    agg: dict[str, list[float]] = {}
+    for r in rows:
+        a = agg.setdefault(r["query"], [0.0, 0.0, 0.0])
+        i = float(r["impressions"] or 0)
+        a[0] += float(r["clicks"] or 0)
+        a[1] += i
+        a[2] += float(r["position"] or 0) * i
+    return [{"query": q, "clicks": int(c) if c == int(c) else c, "impressions": int(i), "position": round(w / i, 2) if i else ""}
+            for q, (c, i, w) in agg.items() if i > 0]
+
+
+def _top_query(page: str, cur_rows: list[dict], prior_rows: list[dict]) -> str | None:
+    """The analyzer's own rule: the page's query with the largest click loss, then the most prior clicks, then A-Z."""
+    now = {r["query"]: float(r["clicks"] or 0) for r in cur_rows if r["page"] == page}
+    best = None
+    for r in prior_rows:
+        if r["page"] != page:
+            continue
+        a = float(r["clicks"] or 0)
+        cand = (a - now.get(r["query"], 0.0), a, r["query"])
+        if best is None or (cand[0], cand[1]) > (best[0], best[1]) or ((cand[0], cand[1]) == (best[0], best[1]) and cand[2] < best[2]):
+            best = cand
+    return best[2] if best else None
+
+
+def page_level_declines(t: Path, cur_rows: list[dict], prior_rows: list[dict], cur_pages: list[dict], prior_pages: list[dict],
+                        common: list[str]) -> tuple[list[dict] | None, str]:
+    """Declining pages from page totals, by the same analyzer in its page-level (reduced) mode.
+
+    Its full mode adds a page's clicks up from query x page rows, which leave out anonymized queries; on a
+    content site that is often most of the clicks, so real losses look small or vanish. Returns the declining
+    pages (top query filled in from the query x page rows) and that section of the markdown report."""
+    d = t / "pages"
+    d.mkdir()
+    _write(d / "q_cur.csv", ["query", "clicks", "impressions", "position"], _query_totals(cur_rows))
+    _write(d / "q_pri.csv", ["query", "clicks", "impressions", "position"], _query_totals(prior_rows))
+    _write(d / "p_cur.csv", ["page", "clicks", "impressions", "position"], cur_pages)
+    _write(d / "p_pri.csv", ["page", "clicks", "impressions", "position"], prior_pages)
+    args = ["--current", str(d / "q_cur.csv"), "--prior", str(d / "q_pri.csv"),
+            "--current-pages", str(d / "p_cur.csv"), "--prior-pages", str(d / "p_pri.csv"), *common]
+    code, out, _ = run_analyzer(args + ["--json"])
+    if code != 0:
+        return None, ""
+    declining = json.loads(out).get("declining_pages")
+    if declining is None:
+        return None, ""
+    for x in declining:
+        x["top_query"] = x.get("top_query") or _top_query(x["page"], cur_rows, prior_rows)
+    code, md, _ = run_analyzer(args)
+    section = ""
+    if code == 0:
+        m = re.search(r"\*\*\U0001f53b Declining pages\*\*.*?(?=\n\n\*\*|\Z)", md, re.S)
+        if m:
+            from ..vendor.search_console_seo.gsc_analyze import md_cell
+            section = m.group(0)
+            for x in declining:   # table rows are in list order; put the filled-in top query where it said n/a
+                if x["top_query"]:
+                    section = section.replace("| n/a (no query x page data) |", f"| {md_cell(chr(34) + x['top_query'] + chr(34))} |", 1)
+                elif "| n/a (no query x page data) |" in section:
+                    section = section.replace("| n/a (no query x page data) |", "| (anonymized queries only) |", 1)
+    return declining, section
+
+
 def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
@@ -270,6 +358,23 @@ def analyze(site: Site, day: date, log=print) -> dict:
         if not current_only:
             code, markdown, err = run_analyzer(args)
             markdown = markdown if code == 0 else ""
+        res["declining_source"] = "query x page rows"
+        if not current_only and prior_src == "api" and meta.get("pages_prior"):
+            cur_pages, prior_pages = _clean_pages(f / "gsc_pages.csv"), _clean_pages(f / "gsc_pages_prior.csv")
+            if cur_pages and prior_pages:
+                common = ["--config", str(t / "settings.json"), "--property", prop, "--as-of", str(as_of)]
+                if "--totals" in args:
+                    common += ["--totals", str(t / "totals.csv")]
+                declining, section = page_level_declines(t, cur_rows, prior_rows, cur_pages, prior_pages, common)
+                if declining is not None:
+                    counts = res.setdefault("counts", {})
+                    for old, sign in ((res.get("declining_pages") or [], -1), (declining, 1)):
+                        for d in old:
+                            if d.get("priority") in counts:
+                                counts[d["priority"]] += sign
+                    res["declining_pages"], res["declining_source"] = declining, "page totals"
+                    if markdown and section:
+                        markdown = re.sub(r"\*\*\U0001f53b Declining pages\*\*.*?(?=\n\n\*\*|\Z)", lambda _: section, markdown, count=1, flags=re.S)
     if not current_only and p_start and p_end != start - timedelta(days=1):
         # the analyzer labels the prior window as the 28 days right before; say which window was really used
         from ..vendor.search_console_seo.gsc_analyze import frange
@@ -323,6 +428,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     store.write_json(store.data("gsc", f"{site.domain}.json"), {
         "updated": str(day), "mode": out["mode"], "property": out["property"], "window": out["window"], "prior": out["prior"],
         "summary": s, "counts": res.get("counts", {}), "low_volume": out["low_volume"], "items": items[:300],
+        "declining_source": res.get("declining_source", ""),
         "breakdown": (res.get("breakdown") or [])[:5],
         "not_evaluated": ["declining pages", "rising queries"] if out["mode"] == "current-only" else [],
     })
