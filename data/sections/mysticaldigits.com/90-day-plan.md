@@ -13,7 +13,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 8 pages after con
   - 2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
-  - concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best · +0/mo adj. · 30% conf. · 4w
+  - concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 12 (thin or low-scoring) and point internal links at the best · +0/mo adj. · 30% conf. · 4w
 
 **AI visibility** (not valued in clicks)
 - #47 Eng: add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/

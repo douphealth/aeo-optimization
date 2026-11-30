@@ -1,0 +1,703 @@
+<!-- wp:html -->
+<style id="amfs-tool-script-timer-css">.single-post.postid-207944130 .entry-header.post-title { display: none !important; }
+#amfs-tool-script-timer {
+  --ink: #242b3b;
+  --muted: #59657c;
+  --line: #dce2ec;
+  --brand: #3459b7;
+  --brand-hover: #24418d;
+  --soft: #f0f4ff;
+  --dark: #242b3b;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 16px;
+  max-width: 1180px;
+  margin: 0 auto 40px;
+}
+#amfs-tool-script-timer * { box-sizing: border-box; }
+#amfs-tool-script-timer a { color: var(--brand); text-underline-offset: 3px; }
+#amfs-tool-script-timer :focus-visible { outline: 3px solid #b56c00; outline-offset: 3px; }
+#amfs-tool-script-timer [hidden] { display: none !important; }
+#amfs-tool-script-timer .hero {
+  background: var(--dark);
+  color: #ffffff;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+#amfs-tool-script-timer .eyebrow {
+  color: #c7d6ff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+#amfs-tool-script-timer h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+  margin: 10px 0 18px !important;
+  font-weight: 800 !important;
+}
+#amfs-tool-script-timer h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem) !important;
+  line-height: 1.25 !important;
+  color: var(--dark) !important;
+  margin: 0 0 14px !important;
+  font-weight: 800 !important;
+}
+#amfs-tool-script-timer h3 {
+  font-size: 1.25rem !important;
+  line-height: 1.35 !important;
+  color: var(--dark) !important;
+  margin: 22px 0 10px !important;
+  font-weight: 700 !important;
+}
+#amfs-tool-script-timer .hero p {
+  max-width: 76ch;
+  margin: 12px 0;
+  color: #e0e8f8;
+  font-size: 1.05rem;
+}
+#amfs-tool-script-timer .hero a { color: #cfddff; font-weight: 600; }
+#amfs-tool-script-timer .answer {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #96b5ff;
+  padding: 18px 22px;
+  border-radius: 0 12px 12px 0;
+  margin: 22px 0;
+  color: #f2f6ff;
+}
+#amfs-tool-script-timer .panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 30px);
+  margin: 24px 0;
+  box-shadow: 0 6px 24px rgba(36, 43, 59, 0.04);
+}
+#amfs-tool-script-timer .workspace {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+#amfs-tool-script-timer .grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+#amfs-tool-script-timer .wide { grid-column: 1 / -1; }
+#amfs-tool-script-timer label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+#amfs-tool-script-timer input, #amfs-tool-script-timer select, #amfs-tool-script-timer textarea, #amfs-tool-script-timer button { font: inherit; }
+#amfs-tool-script-timer input:not([type=checkbox]), #amfs-tool-script-timer select, #amfs-tool-script-timer textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #a9b7cf;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--ink);
+  margin-top: 6px;
+}
+#amfs-tool-script-timer textarea { resize: vertical; }
+#amfs-tool-script-timer #script { min-height: 390px; line-height: 1.75; }
+#amfs-tool-script-timer small, #amfs-tool-script-timer .muted { font-size: 0.86rem; color: var(--muted); }
+#amfs-tool-script-timer label small { display: block; font-weight: 400; margin-top: 4px; }
+#amfs-tool-script-timer .check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+#amfs-tool-script-timer .check input {
+  width: 19px;
+  height: 19px;
+  margin-top: 4px;
+  accent-color: var(--brand);
+}
+#amfs-tool-script-timer .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0;
+}
+#amfs-tool-script-timer button {
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid var(--brand);
+  border-radius: 9px;
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+#amfs-tool-script-timer button:hover { background: var(--brand-hover); }
+#amfs-tool-script-timer button.secondary { background: #ffffff; color: var(--brand); }
+#amfs-tool-script-timer button.secondary:hover { background: var(--soft); }
+#amfs-tool-script-timer button:disabled { opacity: 0.5; cursor: not-allowed; }
+#amfs-tool-script-timer .status { min-height: 1.5em; color: var(--muted); font-size: 0.9rem; }
+#amfs-tool-script-timer .notice {
+  background: #fff5df;
+  border-left: 4px solid #b87917;
+  padding: 15px 18px;
+  border-radius: 0 10px 10px 0;
+  margin: 18px 0;
+  font-size: 0.94rem;
+}
+#amfs-tool-script-timer .notice.good {
+  background: #edf8f2;
+  border-left-color: #237150;
+}
+#amfs-tool-script-timer .kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+#amfs-tool-script-timer .kpi {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+#amfs-tool-script-timer .kpi span { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+#amfs-tool-script-timer .kpi strong {
+  display: block;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  line-height: 1.25;
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dark);
+}
+#amfs-tool-script-timer .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 20px 0;
+}
+#amfs-tool-script-timer table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background: #ffffff;
+}
+#amfs-tool-script-timer caption { text-align: left; padding: 14px; font-weight: 750; color: var(--dark); }
+#amfs-tool-script-timer th, #amfs-tool-script-timer td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+#amfs-tool-script-timer th { background: #edf2fc; white-space: nowrap; font-weight: 700; color: var(--dark); }
+#amfs-tool-script-timer tbody tr:nth-child(even) { background: #fafcff; }
+#amfs-tool-script-timer .rehearsal {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 26px 0;
+}
+#amfs-tool-script-timer .clock {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--brand);
+  margin: 12px 0;
+}
+#amfs-tool-script-timer details {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+#amfs-tool-script-timer summary {
+  cursor: pointer;
+  font-weight: 750;
+  color: var(--dark);
+  padding: 6px 0;
+}
+#amfs-tool-script-timer details p { margin: 10px 0 0; color: var(--ink); }
+#amfs-tool-script-timer .guide { max-width: 88ch; }
+#amfs-tool-script-timer code { background: #edf2fa; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+#amfs-tool-script-timer .related { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+#amfs-tool-script-timer .related a { font-weight: 600; }
+@media (max-width: 800px) {
+  #amfs-tool-script-timer .workspace { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #amfs-tool-script-timer .grid, #amfs-tool-script-timer .kpis { grid-template-columns: 1fr; }
+  #amfs-tool-script-timer .hero { border-radius: 14px; }
+}
+@media print {
+  #amfs-tool-script-timer form, #amfs-tool-script-timer .actions, #amfs-tool-script-timer .status, #amfs-tool-script-timer .rehearsal, #amfs-tool-script-timer .related { display: none !important; }
+  #amfs-tool-script-timer .hero { background: white; color: black; padding: 0; }
+  #amfs-tool-script-timer .hero .eyebrow { color: black; }
+  #amfs-tool-script-timer .panel { border: 0; padding: 0; }
+  #amfs-tool-script-timer .table-wrap { overflow: visible; }
+}</style>
+
+<div id="amfs-tool-script-timer" class="amfs-tool-root">
+<header class="hero">
+  <div class="eyebrow">Estimate the Read &middot; Rehearse the Delivery</div>
+  <h1>Make your script fit the time&mdash;without rushing the message.</h1>
+  <p>Count spoken words, add planned pauses, compare your draft with a target duration, and see a paragraph-by-paragraph timing plan. Then calibrate the estimate with a real rehearsal.</p>
+  <div class="answer"><strong>How do you calculate script duration?</strong> Divide spoken words by your speaking rate in words per minute, then multiply by 60. Add planned pauses and any timing buffer. A complete read aloud remains the best final check.</div>
+  <p><a href="#timer" style="display:inline-block; margin-top:8px; padding:10px 18px; background:#3459b7; color:#fff; border-radius:8px; text-decoration:none; font-weight:700;">Time your script &darr;</a></p>
+</header>
+
+<section class="panel" id="timer" aria-labelledby="timer-title">
+  <h2 id="timer-title">Script Timer and Speaking-Time Calculator</h2>
+  <p class="muted">Text and uploaded files are processed by this tool in your browser. No microphone access or audio recording is required.</p>
+
+  <form id="script-form">
+    <div class="workspace">
+      <div>
+        <label>Your script
+          <textarea id="script" maxlength="100000" required placeholder="Paste your script here.&#10;&#10;Use blank lines between sections. Add [pause:2] for a two-second pause."></textarea>
+          <small>Maximum 100,000 characters. Separate timed sections with blank lines.</small>
+        </label>
+        <label style="margin-top:16px">Load a plain-text file
+          <input id="file" type="file" accept=".txt,text/plain">
+          <small>Maximum 1 MB and 100,000 text characters. The file is not uploaded by this tool.</small>
+        </label>
+      </div>
+
+      <div class="grid">
+        <label>Speaking pace: words/minute
+          <input id="pace" type="number" min="60" max="300" step="1" value="150" required>
+          <small>150 is a starting assumption, not a universal ideal.</small>
+        </label>
+
+        <label>Target duration: seconds
+          <input id="target" type="number" min="1" max="86400" step="any" placeholder="Optional">
+          <small>Example: 90 for a 1½-minute script.</small>
+        </label>
+
+        <label>Extra pause between sections: seconds
+          <input id="gap" type="number" min="0" max="60" step="any" value="0" required>
+          <small>Additional time between nonempty timed sections.</small>
+        </label>
+
+        <label>Planning buffer: %
+          <input id="buffer" type="number" min="0" max="50" step="any" value="0" required>
+          <small>Applied to speech plus entered pauses.</small>
+        </label>
+
+        <label class="wide">Word-segmentation language
+          <select id="language">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ar">Arabic</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese</option>
+            <option value="auto">Browser default / other</option>
+          </select>
+          <small>Word-based timing can be less reliable across languages. Calibrate with a full read.</small>
+        </label>
+
+        <label class="check wide">
+          <input id="directions" type="checkbox" checked>
+          <span>Exclude one-line square-bracket stage directions, such as [show chart].</span>
+        </label>
+
+        <label class="check wide">
+          <input id="speakers" type="checkbox">
+          <span>Exclude short ALL-CAPS speaker labels at the start of a line, such as NARRATOR:.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Update timing</button>
+      <button type="button" class="secondary" id="example">Load example</button>
+      <button type="button" class="secondary" id="reset">Reset</button>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">Enable JavaScript to calculate timing or use the rehearsal stopwatch.</p></noscript>
+
+  <section id="results" tabindex="-1" aria-label="Script timing results" hidden></section>
+
+  <div class="actions">
+    <button type="button" class="secondary" id="export" disabled>Download section timing CSV</button>
+    <button type="button" class="secondary" id="copy" disabled>Copy timing summary</button>
+    <button type="button" class="secondary" id="print">Print page</button>
+  </div>
+
+  <section class="rehearsal" aria-labelledby="rehearsal-title">
+    <h3 id="rehearsal-title">Rehearse and calibrate your pace</h3>
+    <p class="muted">Read the complete script and follow your entered pauses. Pause the stopwatch when finished. Calibration subtracts the planned pause time and sets the planning buffer to zero.</p>
+    <div id="clock" class="clock" aria-live="off" aria-label="Rehearsal elapsed time">0:00.0</div>
+    <div class="actions">
+      <button type="button" id="start">Start rehearsal</button>
+      <button type="button" class="secondary" id="reset-clock">Reset stopwatch</button>
+      <button type="button" class="secondary" id="calibrate" disabled>Use rehearsed pace</button>
+    </div>
+    <p id="rehearsal-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <label id="copy-fallback" hidden>Copy timing summary
+    <textarea id="copy-text" rows="8" readonly></textarea>
+  </label>
+</section>
+
+<article class="panel guide">
+  <h2>Choose a pace that fits the material</h2>
+  <p>For many English-language scripts, 130&ndash;160 words per minute is a reasonable starting range. Dense explanations, unfamiliar terminology, emotional delivery, and accessibility needs may call for a slower pace. A fast promotional read can be shorter, but clarity should come first.</p>
+  <p>The faster and slower estimates change your chosen pace by 15%. They are planning scenarios, not measured confidence intervals. The calculator does not hear your voice or infer your actual delivery style.</p>
+
+  <h3>Add deliberate pauses without counting them as speech</h3>
+  <p>Use <code>[pause:2]</code> for two seconds or <code>[pause:0.5]</code> for half a second. Pause markers always add time and never add spoken words. Other one-line square-bracket directions are omitted when the stage-direction option is enabled.</p>
+  <p>Your selected speaking pace should already reflect ordinary breathing and punctuation. Add explicit pauses for extra silence, demonstrations, transitions, or emphasis&mdash;not automatically after every sentence.</p>
+
+  <h3>A timing example</h3>
+  <p>A 450-word script at 150 words per minute takes three minutes before extra pauses. Add ten seconds of planned pauses and the estimate becomes three minutes and ten seconds. A 5% planning buffer brings the result to approximately <strong>three minutes and twenty seconds</strong>.</p>
+
+  <h3>Use the target check to edit, not just accelerate</h3>
+  <p>The target word budget subtracts entered pauses from the available time and accounts for your buffer. If the draft is too long, remove repetition, shorten the setup, and move nonessential details to an on-screen asset or supporting page.</p>
+  <p>Do not assume that a much faster read will remain understandable. A required pace outside the tool&rsquo;s supported 60&ndash;300 words-per-minute range is a warning to review the script, not an instruction to rush.</p>
+
+  <h3>Why rehearsal matters</h3>
+  <p>Numbers, abbreviations, URLs, unfamiliar names, and language-specific word boundaries can make automatic estimates less reliable. &ldquo;2026&rdquo; counts as a numeric segment, but its spoken duration depends on how you say it. A full rehearsal captures those differences better than word count alone.</p>
+  <p>The stopwatch does not record audio. Its calibration assumes you read the complete, unchanged script and followed the entered pauses. If you skipped material or paused the stopwatch mid-sentence, the resulting pace may not represent a natural full read.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details>
+    <summary>How many words fit in one minute?</summary>
+    <p>At 150 words per minute, approximately 150 spoken words fit before extra pauses. A slower delivery or additional silence reduces the word budget.</p>
+  </details>
+  <details>
+    <summary>Does the timer count stage directions?</summary>
+    <p>One-line square-bracket directions are excluded when that option is enabled. Explicit pause markers are always excluded from word count and included in duration.</p>
+  </details>
+  <details>
+    <summary>Is the result exact?</summary>
+    <p>No. It is a word-based model. Pronunciation, emphasis, breathing, delivery style, and nonverbal presentation time affect the real duration. Confirm important limits with a complete rehearsal.</p>
+  </details>
+  <details>
+    <summary>How does word counting work?</summary>
+    <p>The tool uses the browser&rsquo;s international word segmenter when available. Otherwise, it uses a Unicode-aware word pattern. Counts can differ between implementations and languages.</p>
+  </details>
+</article>
+
+<nav class="panel related" aria-label="Related tools and guides">
+  <span style="font-weight:750; color:var(--dark); margin-right:8px">Explore More Free Tools:</span>
+  <a href="/tools/content-idea-generator/">Content Idea Generator</a>
+  <a href="/tools/email-marketing-template-generator/">Email Marketing Generator</a>
+  <a href="/tools/seo-keyword-research-tool/">Keyword Research Tool</a>
+  <a href="/tools/commission-calculator/">Affiliate Commission Calculator</a>
+  <a href="/tools/">All Tools Hub</a>
+  <a href="/start-here/">Start Here</a>
+  <a href="/about-us/">About Us</a>
+</nav>
+</div>
+
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "@id":"https://affiliatemarketingforsuccess.com/tools/script-timer-tool/#application",
+  "name":"Script Timer and Speaking-Time Calculator",
+  "url":"https://affiliatemarketingforsuccess.com/tools/script-timer-tool/",
+  "description":"Estimate script duration with explicit pauses, target-time checks, paragraph timelines, and rehearsal-based pace calibration.",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "isAccessibleForFree":true,
+  "author":{
+    "@type":"Person",
+    "name":"Alexios Papaioannou",
+    "url":"https://affiliatemarketingforsuccess.com/about-us/"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"Affiliate Marketing for Success",
+    "url":"https://affiliatemarketingforsuccess.com/"
+  }
+}</script>
+
+<script>(() => {
+"use strict";
+const root = document.getElementById("amfs-tool-script-timer");
+if(!root) return;
+const $ = id => root.querySelector("#" + id);
+const form = $("script-form"), out = $("results");
+const E = v => String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n = id => Number($(id).value);
+let plan = null, summary = "", csv = "", debounce = null;
+let running = false, elapsed = 0, started = 0, interval = null, snapshot = null;
+function time(seconds){
+  if(!Number.isFinite(seconds)) return "Unavailable";
+  const total = Math.max(0, Math.round(seconds));
+  const h = Math.floor(total / 3600), m = Math.floor(total % 3600 / 60), s = total % 60;
+  return h ? `${h}h ${m}m ${s}s` : m ? `${m}m ${s}s` : `${s}s`;
+}
+function signature(){
+  return JSON.stringify([
+    $("script").value, $("directions").checked, $("speakers").checked,
+    $("gap").value, $("language").value
+  ]);
+}
+function countWords(text, segmenter){
+  if(segmenter) return [...segmenter.segment(text)].filter(x=>x.isWordLike).length;
+  return (text.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length;
+}
+function cell(v){
+  let text = String(v??"");
+  if(typeof v !== "number" && /^\s*[=+\-@]/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+function valid(loud){
+  if(loud) return form.reportValidity();
+  return form.checkValidity();
+}
+function calculate(loud=false, focus=false){
+  $("export").disabled = true; $("copy").disabled = true;
+  if(!valid(loud)){
+    plan = null;
+    if(!$("script").value.trim()) out.hidden = true;
+    return false;
+  }
+  try{
+    const raw = $("script").value.replace(/\r\n?/g, "\n");
+    if(raw.length > 100000) throw Error("Use no more than 100,000 script characters.");
+    const rate = n("pace"), gap = n("gap"), buffer = n("buffer") / 100, factor = 1 + buffer;
+    const target = $("target").value.trim() === "" ? null : n("target");
+    const language = $("language").value;
+    let segmenter = null;
+    if(typeof Intl.Segmenter === "function"){
+      segmenter = new Intl.Segmenter(language === "auto" ? undefined : language, {granularity: "word"});
+    }
+    const paragraphs = raw.split(/\n\s*\n/);
+    const parts = [];
+    for(const paragraph of paragraphs){
+      let pause = 0;
+      let spoken = paragraph.replace(/\[pause[^\]\n]*\]/gi, marker => {
+        const match = marker.match(/^\[pause\s*:\s*(\d+(?:\.\d+)?)\s*\]$/i);
+        if(!match) throw Error(`Invalid pause marker: ${marker}. Use [pause:2] or [pause:0.5].`);
+        const seconds = Number(match[1]);
+        if(seconds > 3600) throw Error("A single pause marker cannot exceed 3,600 seconds.");
+        pause += seconds;
+        return " ";
+      });
+      if(/\[pause\b/i.test(spoken)){
+        throw Error("A pause marker is incomplete. Use a complete marker such as [pause:2].");
+      }
+      if($("directions").checked) spoken = spoken.replace(/\[[^\]\n]*\]/g, " ");
+      if($("speakers").checked) spoken = spoken.replace(/^[A-Z][A-Z0-9 _-]{0,30}:\s*/gm, "");
+      spoken = spoken.trim().replace(/[ \t]+/g, " ");
+      const words = countWords(spoken, segmenter);
+      if(words || pause) parts.push({text: spoken, words, pause});
+    }
+    if(!parts.length) throw Error("Add spoken text or a valid pause marker.");
+    const words = parts.reduce((sum, p) => sum + p.words, 0);
+    const explicit = parts.reduce((sum, p) => sum + p.pause, 0);
+    const between = Math.max(0, parts.length - 1) * gap;
+    const pauses = explicit + between;
+    const speech = words * 60 / rate;
+    const total = (speech + pauses) * factor;
+    const faster = (words * 60 / (rate * 1.15) + pauses) * factor;
+    const slower = (words * 60 / (rate * 0.85) + pauses) * factor;
+    let cursor = 0;
+    const rows = parts.map((p, i) => {
+      const extra = p.pause + (i < parts.length - 1 ? gap : 0);
+      const seconds = (p.words * 60 / rate + extra) * factor;
+      const row = {...p, index: i + 1, extra, start: cursor, end: cursor + seconds, seconds};
+      cursor += seconds; return row;
+    });
+    let targetHTML = "", targetText = "";
+    if(target !== null){
+      const available = target / factor - pauses;
+      const budget = Math.floor(Math.max(0, available) * rate / 60);
+      const difference = total - target;
+      const required = words > 0 && available > 0 ? words * 60 / available : null;
+      const editing = available < 0
+        ? "Entered pauses and buffer already exceed target. Reduce non-speaking time first."
+        : words > budget
+          ? `Remove approximately ${words - budget} spoken words at this pace, or revise pauses and structure.`
+          : `The model has room for approximately ${budget - words} additional spoken words at this pace.`;
+      targetText = `Target: ${time(target)}. ${Math.abs(difference) < 0.5 ? "Approximately on target" : difference > 0 ? time(difference) + " over target" : time(-difference) + " under target"}. ${editing}`;
+      targetHTML = `<div class="notice ${difference <= 0 ? "good" : ""}">
+        <strong>${E(targetText)}</strong>
+        <p>Target word budget: ${budget}.
+        ${required === null ? "No speaking-pace requirement is available for this combination of words and pauses."
+          : `Required pace for the unchanged script: approximately ${Math.ceil(required)} words/minute.`}
+        ${required !== null && (required < 60 || required > 300) ? "That is outside the tool’s supported pace range. Review the script and assumptions." : ""}
+        </p></div>`;
+    }
+    const special = (parts.map(p => p.text).join(" ").match(/https?:\/\/\S+|\b\d+(?:[.,]\d+)*\b|\b[A-Z]{2,}\b/g) || []).length;
+    const cards = [
+      ["Estimated total duration", time(total)],
+      ["Spoken words", words.toLocaleString()],
+      ["Speech before extra pauses", time(speech)],
+      ["Entered pause time", time(pauses)],
+      ["Faster-pace scenario", time(faster)],
+      ["Slower-pace scenario", time(slower)]
+    ];
+    out.innerHTML = `
+      <h2>Your timing plan</h2>
+      <div class="kpis">${cards.map(([label, value]) => `
+        <div class="kpi"><span>${E(label)}</span><strong>${E(value)}</strong></div>`).join("")}</div>
+      <p class="muted">Main estimate: ${rate} words/minute.
+      Extra pauses: ${explicit.toFixed(1)} seconds in markers + ${between.toFixed(1)} seconds between sections.
+      Buffer: ${(buffer * 100).toFixed(1)}%.
+      Pace scenarios use &plusmn;15% of your selected rate; they are not confidence intervals.</p>
+      ${targetHTML}
+      ${special ? `<p class="notice">The script contains ${special} numeric, URL, or uppercase token matches.
+      These may take longer to say than their word count suggests. Check them aloud.</p>` : ""}
+      ${["ja","zh"].includes(language) ? `<p class="notice">Word-based timing is especially sensitive to segmentation and delivery in this language. Use a complete rehearsal to calibrate the estimate.</p>` : ""}
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Section timing plan">
+      <table><caption>Section timeline&mdash;including pauses and buffer</caption>
+      <thead><tr>${["Section", "Words", "Extra pause", "Start", "End", "Duration", "Text preview"].map(x => `<th scope="col">${E(x)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r => `<tr>
+        <td>${r.index}</td><td>${r.words}</td><td>${r.extra.toFixed(1)}s</td>
+        <td>${time(r.start)}</td><td>${time(r.end)}</td><td>${time(r.seconds)}</td>
+        <td>${E(r.text.slice(0, 100))}${r.text.length > 100 ? "&hellip;" : ""}</td>
+      </tr>`).join("")}</tbody></table></div>
+      <p class="muted">Section display times are rounded; exported seconds retain precision.
+      Empty non-speaking directions do not create timed sections. Normal sentence pauses should already be reflected in your chosen speaking pace.</p>`;
+    plan = {words, pauses, total, signature: signature()};
+    summary = [
+      "SCRIPT TIMING SUMMARY",
+      `Spoken words: ${words}`,
+      `Speaking pace: ${rate} words/minute`,
+      `Speech duration: ${time(speech)}`,
+      `Explicit pauses: ${explicit.toFixed(2)} seconds`,
+      `Between-section pauses: ${between.toFixed(2)} seconds`,
+      `Planning buffer: ${(buffer * 100).toFixed(2)}%`,
+      `Estimated duration: ${time(total)}`,
+      `Faster-pace scenario: ${time(faster)}`,
+      `Slower-pace scenario: ${time(slower)}`,
+      targetText,
+      "",
+      "This is an estimate. Rehearse the complete script to confirm timing."
+    ].filter(Boolean).join("\n");
+    const csvRows = [["Section", "Words", "Explicit pause seconds", "Total extra pause seconds",
+      "Start seconds", "End seconds", "Duration seconds", "Spoken text", "Pace WPM", "Buffer percent"],
+      ...rows.map(r => [r.index, r.words, r.pause, r.extra, r.start, r.end, r.seconds, r.text, rate, buffer * 100])];
+    csv = "\uFEFF" + csvRows.map(r => r.map(cell).join(",")).join("\r\n");
+    out.hidden = false; $("export").disabled = false; $("copy").disabled = false;
+    if(loud) $("status").textContent = `Timing updated: ${time(total)} for ${words} spoken words.`;
+    if(focus) out.focus();
+    return true;
+  } catch(err){
+    plan = null; $("status").textContent = err.message;
+    return false;
+  }
+}
+function resetClock(){
+  clearInterval(interval); running = false; elapsed = 0; started = 0; snapshot = null;
+  $("clock").textContent = "0:00.0"; $("start").textContent = "Start rehearsal";
+  $("calibrate").disabled = true; $("rehearsal-status").textContent = "";
+}
+function milliseconds(){ return elapsed + (running ? performance.now() - started : 0); }
+function drawClock(){
+  const tenths = Math.floor(milliseconds() / 100);
+  const minutes = Math.floor(tenths / 600);
+  const seconds = Math.floor(tenths % 600 / 10);
+  const decimal = tenths % 10;
+  $("clock").textContent = `${minutes}:${String(seconds).padStart(2, "0")}.${decimal}`;
+}
+form.addEventListener("submit", e => {
+  e.preventDefault(); clearTimeout(debounce); calculate(true, true);
+});
+form.addEventListener("input", e => {
+  if(e.target.id === "file") return;
+  $("export").disabled = true; $("copy").disabled = true;
+  $("status").textContent = "Editing… timing updates after a short pause.";
+  clearTimeout(debounce);
+  debounce = setTimeout(() => {
+    const ok = calculate(false, false);
+    if(ok) $("status").textContent = "Timing updated.";
+  }, 350);
+});
+$("example").addEventListener("click", () => {
+  clearTimeout(debounce); form.reset(); resetClock();
+  $("script").value =
+`NARRATOR: A useful marketing tool should help someone make a better decision, not just produce a larger number. [pause:1]
+Start with a clear question. Choose the inputs you can support, explain the assumptions, and show how the result changes when those assumptions change.
+[show comparison]
+Then give the reader a practical next step. That might be testing a different conversion rate, checking a source, or simplifying an overlong script. [pause:2]
+The goal is not to remove judgment. It is to make the judgment easier to understand.`;
+  $("speakers").checked = true; $("target").value = "45";
+  calculate(true, true);
+});
+$("reset").addEventListener("click", () => {
+  clearTimeout(debounce); form.reset(); resetClock(); plan = null; out.hidden = true;
+  $("export").disabled = true; $("copy").disabled = true; $("copy-fallback").hidden = true;
+  $("status").textContent = "Script workspace cleared.";
+});
+$("file").addEventListener("change", async e => {
+  const file = e.target.files[0]; if(!file) return;
+  try{
+    if(file.size > 1048576) throw Error("Choose a plain-text file smaller than 1 MB.");
+    const text = await file.text();
+    if(text.length > 100000) throw Error("The file exceeds 100,000 text characters.");
+    clearTimeout(debounce); resetClock(); $("script").value = text; calculate(true, true);
+  } catch(err){ $("status").textContent = err.message; }
+});
+$("start").addEventListener("click", () => {
+  if(running){
+    elapsed += performance.now() - started; running = false; clearInterval(interval);
+    drawClock(); $("start").textContent = "Resume rehearsal";
+    $("calibrate").disabled = false;
+    $("rehearsal-status").textContent = "Rehearsal paused. Calibrate only after reading the complete script.";
+    return;
+  }
+  if(elapsed === 0){
+    if(!calculate(true, false) || !plan || !plan.words){
+      $("rehearsal-status").textContent = "Add a valid script with spoken words before rehearsing."; return;
+    }
+    snapshot = {...plan};
+  }
+  running = true; started = performance.now(); interval = setInterval(drawClock, 100);
+  $("start").textContent = "Pause rehearsal"; $("calibrate").disabled = true;
+  $("rehearsal-status").textContent = "Read the complete script and follow the entered pauses.";
+});
+$("reset-clock").addEventListener("click", resetClock);
+$("calibrate").addEventListener("click", () => {
+  if(running || !snapshot || elapsed <= 0) return;
+  if(signature() !== snapshot.signature){
+    $("rehearsal-status").textContent = "The script or pause settings changed. Reset and rehearse the current version."; return;
+  }
+  const speakingSeconds = elapsed / 1000 - snapshot.pauses;
+  if(speakingSeconds <= 0){
+    $("rehearsal-status").textContent = "Elapsed time does not exceed the entered pauses. Complete a full rehearsal first."; return;
+  }
+  const pace = Math.round(snapshot.words * 60 / speakingSeconds);
+  if(pace < 60 || pace > 300){
+    $("rehearsal-status").textContent = `Measured pace is approximately ${pace} words/minute, outside the supported 60–300 range. Check that you read the full script and followed the pauses.`; return;
+  }
+  $("pace").value = pace; $("buffer").value = 0; calculate(true, false);
+  $("rehearsal-status").textContent = `Pace set to ${pace} words/minute and buffer set to 0%. This assumes the full script and all entered pauses were included in your rehearsal.`;
+});
+$("export").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  const a = document.createElement("a"); a.href = url; a.download = "script-section-timing.csv";
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$("copy").addEventListener("click", async () => {
+  try{ await navigator.clipboard.writeText(summary); $("status").textContent = "Timing summary copied to clipboard."; }
+  catch(_){
+    $("copy-fallback").hidden = false; $("copy-text").value = summary;
+    $("copy-text").focus(); $("copy-text").select();
+    $("status").textContent = "Use your device’s copy command to copy the selected summary.";
+  }
+});
+$("print").addEventListener("click", () => window.print());
+})();</script>
+<!-- /wp:html -->

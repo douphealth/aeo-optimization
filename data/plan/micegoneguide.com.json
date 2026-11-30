@@ -11,30 +11,17 @@
    "focus": "Fixes that need no new content and pay back fastest.",
    "workstreams": [
     {
-     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
-     "driver": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
-     "area": "Internal links"
-    },
-    {
      "workstream": "Scope and baseline the indexation work so month 3 starts from evidence",
      "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
      "area": "Indexation"
+    },
+    {
+     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
+     "driver": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
+     "area": "Internal links"
     }
    ],
    "items": [
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
-     "page": "https://micegoneguide.com/mice-allergy-risks/",
-     "evidence": "not indexed (discovered)",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.1,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.0,
-     "effort_weeks": 1,
-     "score": 0.45
-    },
     {
      "type": "bing_index",
      "area": "Indexation",
@@ -44,6 +31,19 @@
      "owner": "owner",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
+     "page": "https://micegoneguide.com/mice-allergy-risks/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.35,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
      "score": 0.0
@@ -269,19 +269,6 @@
  },
  "gaps": [
   {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
-   "page": "https://micegoneguide.com/mice-allergy-risks/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 1,
-   "score": 0.45
-  },
-  {
    "type": "index_quality",
    "area": "Indexation",
    "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
@@ -407,6 +394,19 @@
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
+   "page": "https://micegoneguide.com/mice-allergy-risks/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
    "score": 0.0

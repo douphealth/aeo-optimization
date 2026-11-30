@@ -1,0 +1,619 @@
+<!-- wp:html -->
+<style id="amfs-tool-email-templates-css">.single-post.postid-207945273 .entry-header.post-title { display: none !important; }
+#amfs-tool-email-templates {
+  --ink: #172b43;
+  --muted: #566b82;
+  --line: #d9e3ed;
+  --brand: #185ca6;
+  --brand-hover: #10477f;
+  --soft: #eff6ff;
+  --dark: #172b43;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 16px;
+  max-width: 1160px;
+  margin: 0 auto 40px;
+}
+#amfs-tool-email-templates * { box-sizing: border-box; }
+#amfs-tool-email-templates a { color: var(--brand); text-underline-offset: 3px; }
+#amfs-tool-email-templates :focus-visible { outline: 3px solid #b46a00; outline-offset: 3px; }
+#amfs-tool-email-templates [hidden] { display: none !important; }
+#amfs-tool-email-templates .hero {
+  background: var(--dark);
+  color: #ffffff;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+#amfs-tool-email-templates .eyebrow {
+  color: #aed5ff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+#amfs-tool-email-templates h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+  margin: 10px 0 18px !important;
+  font-weight: 800 !important;
+}
+#amfs-tool-email-templates h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem) !important;
+  line-height: 1.25 !important;
+  color: var(--dark) !important;
+  margin: 0 0 14px !important;
+  font-weight: 800 !important;
+}
+#amfs-tool-email-templates h3 {
+  font-size: 1.25rem !important;
+  line-height: 1.35 !important;
+  color: var(--dark) !important;
+  margin: 22px 0 10px !important;
+  font-weight: 700 !important;
+}
+#amfs-tool-email-templates .hero p {
+  max-width: 76ch;
+  margin: 12px 0;
+  color: #dceaf7;
+  font-size: 1.05rem;
+}
+#amfs-tool-email-templates .hero a { color: #bfdeff; font-weight: 600; }
+#amfs-tool-email-templates .answer {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #80baff;
+  padding: 18px 22px;
+  border-radius: 0 12px 12px 0;
+  margin: 22px 0;
+  color: #f0f7ff;
+}
+#amfs-tool-email-templates .panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 30px);
+  margin: 24px 0;
+  box-shadow: 0 6px 24px rgba(23, 43, 67, 0.04);
+}
+#amfs-tool-email-templates .grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+#amfs-tool-email-templates .wide { grid-column: 1 / -1; }
+#amfs-tool-email-templates label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+#amfs-tool-email-templates input, #amfs-tool-email-templates select, #amfs-tool-email-templates textarea, #amfs-tool-email-templates button { font: inherit; }
+#amfs-tool-email-templates input:not([type=checkbox]), #amfs-tool-email-templates select, #amfs-tool-email-templates textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #a7b9ce;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--ink);
+  margin-top: 6px;
+}
+#amfs-tool-email-templates textarea { resize: vertical; }
+#amfs-tool-email-templates label small { display: block; font-weight: 400; margin-top: 4px; }
+#amfs-tool-email-templates small, #amfs-tool-email-templates .muted { font-size: 0.86rem; color: var(--muted); }
+#amfs-tool-email-templates .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+#amfs-tool-email-templates .check input {
+  width: 19px;
+  height: 19px;
+  margin-top: 4px;
+  accent-color: var(--brand);
+}
+#amfs-tool-email-templates .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0;
+}
+#amfs-tool-email-templates button {
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid var(--brand);
+  border-radius: 9px;
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+#amfs-tool-email-templates button:hover { background: var(--brand-hover); }
+#amfs-tool-email-templates button.secondary { background: #ffffff; color: var(--brand); }
+#amfs-tool-email-templates button.secondary:hover { background: var(--soft); }
+#amfs-tool-email-templates button:disabled { opacity: 0.5; cursor: not-allowed; }
+#amfs-tool-email-templates .status { min-height: 1.5em; color: var(--muted); font-size: 0.9rem; }
+#amfs-tool-email-templates .notice {
+  background: #fff5df;
+  border-left: 4px solid #b47815;
+  padding: 15px 18px;
+  border-radius: 0 10px 10px 0;
+  margin: 18px 0;
+  font-size: 0.94rem;
+}
+#amfs-tool-email-templates .notice ul { margin: 8px 0 0; padding-left: 20px; }
+#amfs-tool-email-templates .notice li { margin-bottom: 4px; }
+#amfs-tool-email-templates .subject {
+  padding: 14px 18px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 10px 0;
+}
+#amfs-tool-email-templates .subject small { display: block; color: var(--muted); margin-top: 4px; }
+#amfs-tool-email-templates iframe {
+  width: 100%;
+  height: 600px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f4f7fb;
+  margin: 16px 0;
+}
+#amfs-tool-email-templates .output {
+  min-height: 300px;
+  font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+}
+#amfs-tool-email-templates details {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+#amfs-tool-email-templates summary {
+  cursor: pointer;
+  font-weight: 750;
+  color: var(--dark);
+  padding: 6px 0;
+}
+#amfs-tool-email-templates details p { margin: 10px 0 0; color: var(--ink); }
+#amfs-tool-email-templates .guide { max-width: 88ch; }
+#amfs-tool-email-templates .related { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+#amfs-tool-email-templates .related a { font-weight: 600; }
+#amfs-tool-email-templates code { background: #eef3f8; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+@media (max-width: 650px) {
+  #amfs-tool-email-templates .grid { grid-template-columns: 1fr; }
+  #amfs-tool-email-templates .hero { border-radius: 14px; }
+}
+@media print {
+  #amfs-tool-email-templates form, #amfs-tool-email-templates .actions, #amfs-tool-email-templates .status, #amfs-tool-email-templates .related, #amfs-tool-email-templates iframe { display: none !important; }
+  #amfs-tool-email-templates .hero { background: white; color: black; padding: 0; }
+  #amfs-tool-email-templates .hero .eyebrow { color: black; }
+  #amfs-tool-email-templates .panel { border: 0; padding: 0; }
+}</style>
+
+<div id="amfs-tool-email-templates" class="amfs-tool-root">
+<header class="hero">
+  <div class="eyebrow">Clear Copy &middot; Honest Recommendations &middot; Usable Exports</div>
+  <h1>Write the email your reader actually needs.</h1>
+  <p>Build a welcome message, practical lesson, transparent recommendation, re-engagement note, or follow-up. Get subject options, preview text, plain text, and simple HTML without invented testimonials or false urgency.</p>
+  <div class="answer"><strong>What belongs in a marketing email?</strong> An honest subject, a clear reason for contacting the reader, useful content, and an appropriate next step. Commercial messages also need the sender identification, mailing information, and opt-out controls required by applicable law.</div>
+  <p><a href="#generator" style="display:inline-block; margin-top:8px; padding:10px 18px; background:#185ca6; color:#fff; border-radius:8px; text-decoration:none; font-weight:700;">Create your email draft &darr;</a></p>
+</header>
+
+<section class="panel" id="generator" aria-labelledby="generator-title">
+  <h2 id="generator-title">Email Marketing Template Generator</h2>
+  <p class="muted">Drafts are assembled locally from your inputs. This tool does not send email, contact an AI service, verify consent, or guarantee deliverability.</p>
+
+  <form id="email-form">
+    <div class="grid">
+      <label>Email purpose
+        <select id="purpose">
+          <option value="welcome">Welcome / resource delivery</option>
+          <option value="education">Educational email</option>
+          <option value="recommendation">Product or affiliate recommendation</option>
+          <option value="reengagement">Permission-conscious re-engagement</option>
+          <option value="followup">Simple follow-up</option>
+        </select>
+      </label>
+
+      <label>Tone
+        <select id="tone">
+          <option value="warm">Warm and professional</option>
+          <option value="direct">Direct and concise</option>
+          <option value="formal">More formal</option>
+        </select>
+      </label>
+
+      <label>Sender name
+        <input id="sender" maxlength="100" required placeholder="Your name">
+      </label>
+
+      <label>Brand or publication
+        <input id="brand" maxlength="120" required placeholder="Your publication">
+      </label>
+
+      <label class="wide">Resource, product, or topic
+        <input id="topic" maxlength="160" required placeholder="Welcome sequence checklist">
+      </label>
+
+      <label class="wide">Reader’s goal or intended use
+        <input id="benefit" maxlength="300" required placeholder="Plan a short welcome sequence with one clear purpose per email">
+        <small>Describe a reasonable goal&mdash;not a guaranteed result.</small>
+      </label>
+
+      <label class="wide">Useful points or details
+        <textarea id="points" rows="4" maxlength="5000" placeholder="Define one purpose for each email&#10;Check every recommendation and link&#10;Choose a meaningful action to measure"></textarea>
+        <small>One point per line, up to 8. Use claims you can support.</small>
+      </label>
+
+      <label>Primary button text
+        <input id="cta" maxlength="100" placeholder="Open the checklist">
+      </label>
+
+      <label>Primary destination URL
+        <input id="url" type="url" maxlength="2000" placeholder="https://example.com/resource">
+        <small>Use a complete HTTP or HTTPS URL. Blank creates a visible placeholder.</small>
+      </label>
+
+      <label class="wide">Why this person receives your email
+        <input id="permission" maxlength="400" placeholder="You subscribed to our email planning resources">
+        <small>Use the real relationship. Do not claim a subscription or purchase that did not happen.</small>
+      </label>
+
+      <label>Valid mailing information
+        <textarea id="address" rows="3" maxlength="700" placeholder="Your valid mailing address"></textarea>
+      </label>
+
+      <label>Unsubscribe URL
+        <input id="unsubscribe" type="url" maxlength="2000" placeholder="https://your-platform.example/unsubscribe">
+        <small>Leave blank to insert {{unsubscribe_url}}, then replace it with your platform’s actual mechanism.</small>
+      </label>
+
+      <label class="check wide">
+        <input id="affiliate" type="checkbox">
+        <span>This message contains an affiliate link or compensated recommendation. Include a clear disclosure near the call to action.</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Generate email draft</button>
+      <button type="button" class="secondary" id="example">Load fictional example</button>
+      <button type="button" class="secondary" id="reset">Reset</button>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">Enable JavaScript to generate and preview email templates.</p></noscript>
+
+  <section id="results" tabindex="-1" aria-label="Generated email draft" hidden></section>
+</section>
+
+<article class="panel guide">
+  <h2>Start with the relationship, not a sales formula</h2>
+  <p>A welcome email should help the reader understand what they signed up for and how to use the promised resource. An educational message should teach something useful. A recommendation should explain its relevance and leave room for the reader to decide.</p>
+  <p>The generator uses deliberately restrained copy. It does not invent customer stories, income results, discounts, stock shortages, or deadlines. Add those details only when they are accurate, relevant, and supportable.</p>
+
+  <h3>Make the next step easy to understand</h3>
+  <p>A clear button such as &ldquo;Open the checklist&rdquo; is more informative than a vague &ldquo;Click here.&rdquo; Make sure the destination delivers what the button promises. If the email is primarily educational, the useful explanation should not be hidden behind an unrelated purchase request.</p>
+
+  <h3>Keep affiliate relationships visible</h3>
+  <p>When you enable the disclosure, the generated message places it near the recommendation and call to action. The wording does not claim that buying through your link has no extra cost, because that depends on the actual arrangement.</p>
+  <p>Review the disclosure rules that apply to your audience and relationship. Do not imply first-hand use, independent testing, or guaranteed results unless those claims are true and properly supported.</p>
+
+  <h3>A placeholder is not a working unsubscribe mechanism</h3>
+  <p>If you leave sending details blank, the draft includes obvious double-brace placeholders. Replace them in your email platform before sending. In particular, <code>{{unsubscribe_url}}</code> must become the platform&rsquo;s functioning unsubscribe link or merge field.</p>
+  <p>A re-engagement email is still an email. Do not use it as a workaround for missing permission, prior opt-outs, or a platform&rsquo;s sending restrictions.</p>
+
+  <h3>Test the final message in your sending platform</h3>
+  <p>The HTML uses a simple table layout, inline styles, and no external images or tracking pixels. Email-client rendering still varies. Import the draft, map the required fields, check the mobile view, verify every link, and send a test to yourself.</p>
+  <p>Deliverability depends on more than wording: consent, authentication, sender reputation, list quality, complaint rates, and platform configuration all matter. This generator cannot validate those conditions.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details>
+    <summary>Does the generator send or store my email?</summary>
+    <p>No. This page&rsquo;s code assembles the draft in your browser and lets you copy or download it. Other scripts on an embedding website may have separate data practices.</p>
+  </details>
+  <details>
+    <summary>Can I edit the generated email?</summary>
+    <p>Yes. Change the form inputs and regenerate, or copy the output into your email platform and edit it there. Check that plain text and HTML still communicate the same message.</p>
+  </details>
+  <details>
+    <summary>Will the HTML work in every email client?</summary>
+    <p>No universal template can guarantee identical rendering. The layout is intentionally simple, but you should test it in your actual sending platform and the clients your audience uses.</p>
+  </details>
+  <details>
+    <summary>Does this make my campaign legally compliant?</summary>
+    <p>No. Compliance depends on your location, recipients, relationship, content, and actual sending practices. Use the reminders as a review checklist, not legal certification.</p>
+  </details>
+</article>
+
+<nav class="panel related" aria-label="Related tools and guides">
+  <span style="font-weight:750; color:var(--dark); margin-right:8px">Explore More Free Tools:</span>
+  <a href="/tools/content-idea-generator/">Content Idea Generator</a>
+  <a href="/tools/seo-keyword-research-tool/">Keyword Research Tool</a>
+  <a href="/tools/commission-calculator/">Affiliate Commission Calculator</a>
+  <a href="/tools/script-timer-tool/">Script Timing Tool</a>
+  <a href="/tools/">All Tools Hub</a>
+  <a href="/affiliate-marketing/">Affiliate Marketing Hub</a>
+  <a href="/start-here/">Start Here</a>
+</nav>
+</div>
+
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "@id":"https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/#application",
+  "name":"Email Marketing Template Generator",
+  "url":"https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/",
+  "description":"Create editable email drafts with subject options, preview text, plain text, HTML, and sending-readiness reminders.",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "isAccessibleForFree":true,
+  "author":{
+    "@type":"Person",
+    "name":"Alexios Papaioannou",
+    "url":"https://affiliatemarketingforsuccess.com/about-us/"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"Affiliate Marketing for Success",
+    "url":"https://affiliatemarketingforsuccess.com/"
+  }
+}</script>
+
+<script>(() => {
+"use strict";
+const root = document.getElementById("amfs-tool-email-templates");
+if(!root) return;
+const $ = id => root.querySelector("#" + id);
+const form = $("email-form"), out = $("results");
+const E = v => String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const value = id => {
+  const el = $(id);
+  return el ? el.value.trim() : "";
+};
+let files = {};
+function safeURL(raw, placeholder){
+  if(!raw) return placeholder;
+  try {
+    const url = new URL(raw);
+    if(!["https:","http:"].includes(url.protocol) || url.username || url.password){
+      throw Error("Use an HTTP or HTTPS URL without embedded login credentials.");
+    }
+    return url.href;
+  } catch(e){
+    throw Error("Invalid URL format. Please use a valid http:// or https:// URL.");
+  }
+}
+function paragraph(text){
+  return `<p style="margin:0 0 18px;font-size:16px;line-height:1.7;color:#20334d">${E(text).replace(/\n/g,"<br>")}</p>`;
+}
+function download(name,text,type){
+  const url = URL.createObjectURL(new Blob([text],{type}));
+  const a = document.createElement("a"); a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function build(){
+  if(!form.reportValidity()) return;
+  try{
+    const p = {
+      purpose: value("purpose"),
+      tone: value("tone"),
+      sender: value("sender"),
+      brand: value("brand"),
+      topic: value("topic"),
+      benefit: value("benefit"),
+      points: value("points").split(/\n+/).map(x=>x.trim()).filter(Boolean),
+      cta: value("cta") || "View the details",
+      url: safeURL(value("url"), "{{primary_url}}"),
+      permission: value("permission") || "{{permission_context}}",
+      address: value("address") || "{{mailing_address}}",
+      unsubscribe: safeURL(value("unsubscribe"), "{{unsubscribe_url}}"),
+      affiliate: $("affiliate").checked
+    };
+    if(!p.sender || !p.brand || !p.topic || !p.benefit){
+      throw Error("Enter a sender, brand, topic, and reader goal.");
+    }
+    if(p.points.length > 8) throw Error("Use no more than 8 useful points.");
+    if(!p.points.length) p.points = ["{{useful_point_1}}","{{useful_point_2}}"];
+    const greeting = {warm:"Hi there,", direct:"Hi,", formal:"Hello,"}[p.tone];
+    const openings = {
+      welcome: `Welcome to ${p.brand}. Here is the starting point for ${p.topic}.`,
+      education: `Let’s make ${p.topic} easier to put into practice.`,
+      recommendation: `Here is an option to evaluate: ${p.topic}.`,
+      reengagement: `Would resources about ${p.topic} still be useful to you?`,
+      followup: `A brief follow-up about ${p.topic}.`
+    };
+    const transitions = {
+      welcome: "Here are the points to start with:",
+      education: "Work through these practical points:",
+      recommendation: "Consider these details when deciding whether it fits your needs:",
+      reengagement: "Here is the kind of material you can expect:",
+      followup: "Here are the main points in one place:"
+    };
+    const closings = {
+      welcome: "Start with the part that is most relevant to your current situation.",
+      education: "Try one step first, then check what changed before adding more.",
+      recommendation: "Check current pricing, limitations, and terms before deciding. Choose it only if it fits your needs.",
+      reengagement: "If these emails are no longer useful, you can unsubscribe using the link below.",
+      followup: "Review the details when useful, and decide whether the next step fits your priorities."
+    };
+    const subjects = {
+      welcome: [`Welcome to ${p.brand}`, `${p.topic}: your starting point`, `A practical next step from ${p.brand}`],
+      education: [`${p.topic}: practical next steps`, `A clearer approach to ${p.topic}`, `One useful lesson from ${p.brand}`],
+      recommendation: [`${p.topic}: is it a fit?`, `What to check before choosing ${p.topic}`, `An option to consider from ${p.brand}`],
+      reengagement: [`Still interested in ${p.topic}?`, `Should we keep this useful for you?`, `A quick note from ${p.brand}`],
+      followup: [`A brief follow-up on ${p.topic}`, `${p.topic}: the key details`, `Your next step, when it makes sense`]
+    }[p.purpose];
+    const preheader = `A practical next step for ${p.topic}.`;
+    const disclosure = "Disclosure: I may earn a commission if you buy through this link.";
+    const goal = `The goal: ${p.benefit}`;
+    const bulletText = p.points.map(x => "- " + x).join("\n");
+    const blocks = [
+      greeting, openings[p.purpose], goal, transitions[p.purpose], bulletText,
+      closings[p.purpose], ...(p.affiliate ? [disclosure] : []),
+      `${p.cta}: ${p.url}`, `Thanks,\n${p.sender}\n${p.brand}`,
+      `Why you are receiving this: ${p.permission}`,
+      p.address, `Unsubscribe: ${p.unsubscribe}`
+    ];
+    const body = blocks.join("\n\n");
+    const text = `Subject: ${subjects[0]}\nPreview text: ${preheader}\n\n${body}`;
+    const placeholders = [...new Set(text.match(/\{\{[^}]+\}\}/g) || [])];
+    const warnings = [];
+    if(placeholders.length) warnings.push("Replace these placeholders before sending: " + placeholders.join(", "));
+    if(/https?:\/\/(?:www\.)?example\.com\b/i.test(text)){
+      warnings.push("The draft contains an example.com URL. Replace it with the real destination.");
+    }
+    if(subjects[0].length > 60){
+      warnings.push("The first subject is longer than 60 characters. Check how it truncates on mobile devices.");
+    }
+    warnings.push("Verify consent or applicable lawful basis, claims, sender details, opt-out functionality, and final rendering.");
+    function htmlEmail(preview=false){
+      const buttonStyle = "display:inline-block;background:#185ca6;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;padding:14px 22px;border-radius:7px";
+      const button = preview
+        ? `<span style="${buttonStyle}">${E(p.cta)}</span>`
+        : `<a href="${E(p.url)}" style="${buttonStyle}">${E(p.cta)}</a>`;
+      const unsubscribe = preview
+        ? `<span style="color:#185ca6;text-decoration:underline">Unsubscribe</span>`
+        : `<a href="${E(p.unsubscribe)}" style="color:#185ca6;text-decoration:underline">Unsubscribe</a>`;
+      return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+${preview?`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';">`:""}
+<title>${E(subjects[0])}</title>
+</head>
+<body style="margin:0;padding:0;background:#f2f6fb;font-family:Arial,sans-serif">
+<div aria-hidden="true" style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px">${E(preheader)}</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f2f6fb">
+<tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid #dbe4ef;border-radius:12px">
+<tr><td style="padding:32px 26px">
+<p style="margin:0 0 24px;font-size:13px;letter-spacing:1px;font-weight:bold;color:#185ca6">${E(p.brand)}</p>
+${paragraph(greeting)}
+${paragraph(openings[p.purpose])}
+${paragraph(goal)}
+${paragraph(transitions[p.purpose])}
+<ul style="padding-left:23px;margin:0 0 20px;color:#20334d;font-size:16px;line-height:1.7">
+${p.points.map(point => `<li style="margin-bottom:8px">${E(point)}</li>`).join("")}
+</ul>
+${paragraph(closings[p.purpose])}
+${p.affiliate?`<p style="font-size:14px;line-height:1.6;color:#42556d;margin:0 0 14px">${E(disclosure)}</p>`:""}
+<p style="margin:0 0 26px">${button}</p>
+${paragraph(`Thanks,\n${p.sender}\n${p.brand}`)}
+<hr style="border:0;border-top:1px solid #dbe4ef;margin:24px 0">
+<p style="font-size:12px;line-height:1.7;color:#586a80;margin:0 0 12px">Why you are receiving this: ${E(p.permission)}</p>
+<p style="font-size:12px;line-height:1.7;color:#586a80;margin:0 0 12px">${E(p.address).replace(/\n/g,"<br>")}</p>
+<p style="font-size:12px;line-height:1.7;margin:0">${unsubscribe}</p>
+</td></tr></table>
+</td></tr></table>
+</body></html>`;
+    }
+    const html = htmlEmail(false);
+    files = {
+      text: {name:"email-draft.txt", type:"text/plain;charset=utf-8", content:text},
+      html: {name:"email-template.html", type:"text/html;charset=utf-8", content:html}
+    };
+    out.innerHTML = `
+      <h2>Your email draft</h2>
+      <p class="muted">${body.split(/\s+/).filter(Boolean).length} approximate words &middot;
+      ${placeholders.length} unresolved placeholder types &middot; No email has been sent.</p>
+      <div class="notice"><strong>Pre-send review</strong>
+        <ul>${warnings.map(w => `<li>${E(w)}</li>`).join("")}</ul>
+      </div>
+      <h3>Subject options</h3>
+      ${subjects.map((s,i) => `<div class="subject"><strong>${E(s)}</strong>
+        <small>${[...s].length} characters${i===0 ? " &middot; Used in the exported draft" : ""}</small></div>`).join("")}
+      <p><strong>Preview text:</strong> ${E(preheader)}</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-copy="text">Copy subject + email text</button>
+        <button type="button" class="secondary" data-download="text">Download plain text</button>
+        <button type="button" class="secondary" data-copy="html">Copy HTML</button>
+        <button type="button" class="secondary" data-download="html">Download HTML email</button>
+      </div>
+      <h3>Noninteractive preview</h3>
+      <p class="muted">Links are disabled in this local preview. Test the exported email in your sending platform.</p>
+      <iframe id="email-preview" title="Noninteractive preview of the generated email" sandbox=""></iframe>
+      <details open>
+        <summary>Plain-text draft</summary>
+        <label>Subject, preview text, and email body
+          <textarea id="text-output" class="output" readonly></textarea>
+        </label>
+      </details>
+      <details>
+        <summary>HTML source</summary>
+        <label>Complete generated HTML email
+          <textarea id="html-output" class="output" readonly></textarea>
+        </label>
+      </details>
+      <p class="muted">To edit, change the inputs and regenerate, or copy the draft into your email editor.
+      This check does not certify legal compliance or deliverability.</p>`;
+    root.querySelector("#text-output").value = text;
+    root.querySelector("#html-output").value = html;
+    root.querySelector("#email-preview").srcdoc = htmlEmail(true);
+    out.hidden = false; out.focus();
+    $("status").textContent = "Draft generated. Review every placeholder and sending detail before use.";
+  } catch(err){ $("status").textContent = err.message; }
+}
+form.addEventListener("submit", e => { e.preventDefault(); build(); });
+form.addEventListener("input", () => {
+  out.querySelectorAll("[data-copy],[data-download]").forEach(b => b.disabled = true);
+  if(!out.hidden) $("status").textContent = "Inputs changed. Generate again to update the preview and exports.";
+});
+$("purpose").addEventListener("change", () => {
+  if(value("purpose") === "recommendation"){
+    $("affiliate").checked = true;
+    $("status").textContent = "Affiliate disclosure enabled by default. Adjust only to match the actual relationship.";
+  }
+});
+$("example").addEventListener("click", () => {
+  const sample = {
+    purpose:"welcome", tone:"warm", sender:"Maya", brand:"Example Studio",
+    topic:"Welcome sequence checklist",
+    benefit:"Plan a short, permission-based welcome sequence",
+    points:"Define one purpose for each email\nCheck every recommendation and link\nChoose a meaningful reader action to measure",
+    cta:"Open the checklist", url:"https://example.com/email-checklist",
+    permission:"You subscribed to our email planning resources",
+    address:"", unsubscribe:""
+  };
+  Object.entries(sample).forEach(([id,v]) => {
+    const el = $(id);
+    if(el) el.value = v;
+  });
+  $("affiliate").checked = false; build();
+  $("status").textContent = "Fictional example loaded. Replace identity, relationship, destination, and sending details.";
+});
+$("reset").addEventListener("click", () => {
+  form.reset(); files = {}; out.hidden = true; out.innerHTML = "";
+  $("status").textContent = "Draft workspace cleared.";
+});
+out.addEventListener("click", async e => {
+  const button = e.target.closest("[data-copy],[data-download]"); if(!button) return;
+  const key = button.dataset.copy || button.dataset.download;
+  const file = files[key]; if(!file) return;
+  if(button.hasAttribute("data-download")){
+    download(file.name, file.content, file.type); return;
+  }
+  try{
+    await navigator.clipboard.writeText(file.content);
+    $("status").textContent = "Copied to clipboard.";
+  } catch(_){
+    const box = root.querySelector(key === "html" ? "#html-output" : "#text-output");
+    if(box){
+      box.closest("details").open = true; box.focus(); box.select();
+      $("status").textContent = "Use your device’s copy command to copy the selected output.";
+    }
+  }
+});
+})();</script>
+<!-- /wp:html -->

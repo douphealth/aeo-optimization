@@ -20,6 +20,7 @@ Non-overlapping estimate: **+9 organic clicks a month** across 22 pages after co
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/focus-at-work-w · +0/mo adj. · 25% conf. · 4w
 
 **AI visibility** (not valued in clicks)
+- #136 Eng: put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg
 - #120 owner: Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or k
 
 **Monetization** (not valued in clicks)

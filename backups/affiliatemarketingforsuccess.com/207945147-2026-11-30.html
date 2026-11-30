@@ -1,0 +1,586 @@
+<!-- wp:html -->
+<style id="amfs-tool-commission-css">.single-post.postid-207945147 .entry-header.post-title { display: none !important; }
+#amfs-tool-commission {
+  --ink: #17253c;
+  --muted: #52627a;
+  --line: #d8e1ee;
+  --blue: #194fc4;
+  --blue-hover: #123b95;
+  --soft: #f1f6ff;
+  --navy: #13213b;
+  --green: #176045;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 16px;
+  max-width: 1180px;
+  margin: 0 auto 40px;
+}
+#amfs-tool-commission * { box-sizing: border-box; }
+#amfs-tool-commission a { color: var(--blue); text-underline-offset: 3px; }
+#amfs-tool-commission button, #amfs-tool-commission input, #amfs-tool-commission select, #amfs-tool-commission textarea { font: inherit; }
+#amfs-tool-commission :focus-visible { outline: 3px solid #be6700; outline-offset: 3px; }
+#amfs-tool-commission [hidden] { display: none !important; }
+#amfs-tool-commission .hero {
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: clamp(24px, 5vw, 48px);
+  margin-bottom: 24px;
+}
+#amfs-tool-commission .eyebrow {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bcd6ff;
+  margin-bottom: 10px;
+}
+#amfs-tool-commission h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.03em !important;
+  margin: 10px 0 18px !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+#amfs-tool-commission h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--navy) !important;
+  margin: 0 0 14px !important;
+  font-weight: 800 !important;
+}
+#amfs-tool-commission h3 {
+  font-size: 1.25rem !important;
+  line-height: 1.35 !important;
+  color: var(--navy) !important;
+  margin: 24px 0 10px !important;
+  font-weight: 700 !important;
+}
+#amfs-tool-commission .hero p {
+  max-width: 76ch;
+  margin: 12px 0;
+  color: #e2ebf8;
+  font-size: 1.05rem;
+}
+#amfs-tool-commission .hero a { color: #c5ddff; font-weight: 600; }
+#amfs-tool-commission .answer {
+  padding: 18px 22px;
+  border-left: 4px solid #79b1ff;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0 12px 12px 0;
+  margin: 22px 0;
+  color: #f0f6ff;
+}
+#amfs-tool-commission .panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 32px);
+  margin: 24px 0;
+  box-shadow: 0 6px 24px rgba(18, 35, 59, 0.04);
+}
+#amfs-tool-commission .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#amfs-tool-commission label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+#amfs-tool-commission input, #amfs-tool-commission select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #aab9cd;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: var(--ink);
+  margin-top: 6px;
+}
+#amfs-tool-commission small, #amfs-tool-commission .muted {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+#amfs-tool-commission label small {
+  display: block;
+  font-weight: 400;
+  margin-top: 4px;
+}
+#amfs-tool-commission .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0;
+}
+#amfs-tool-commission button, #amfs-tool-commission .jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--blue);
+  border-radius: 9px;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+#amfs-tool-commission button:hover, #amfs-tool-commission .jump:hover { background: var(--blue-hover); color: #ffffff; }
+#amfs-tool-commission button.secondary { background: #ffffff; color: var(--blue); }
+#amfs-tool-commission button.secondary:hover { background: var(--soft); }
+#amfs-tool-commission button:disabled { opacity: 0.5; cursor: not-allowed; }
+#amfs-tool-commission .status { min-height: 1.5em; font-size: 0.9rem; color: var(--muted); }
+#amfs-tool-commission .kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+#amfs-tool-commission .kpi {
+  padding: 18px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#amfs-tool-commission .kpi span { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+#amfs-tool-commission .kpi strong {
+  display: block;
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  line-height: 1.25;
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--navy);
+}
+#amfs-tool-commission .notice {
+  background: #fff5df;
+  border-left: 4px solid #b77812;
+  padding: 15px 18px;
+  border-radius: 0 10px 10px 0;
+  margin: 18px 0;
+  font-size: 0.94rem;
+}
+#amfs-tool-commission .notice.good {
+  background: #eaf8f1;
+  border-left-color: var(--green);
+}
+#amfs-tool-commission .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 20px 0;
+}
+#amfs-tool-commission table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background: #ffffff;
+}
+#amfs-tool-commission caption { text-align: left; padding: 14px; font-weight: 750; color: var(--navy); }
+#amfs-tool-commission th, #amfs-tool-commission td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+#amfs-tool-commission th { background: #edf3fc; white-space: nowrap; font-weight: 700; color: var(--navy); }
+#amfs-tool-commission tbody tr:nth-child(even) { background: #fafcff; }
+#amfs-tool-commission .guide { max-width: 86ch; }
+#amfs-tool-commission details {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+#amfs-tool-commission details summary {
+  font-weight: 750;
+  cursor: pointer;
+  color: var(--navy);
+  padding: 6px 0;
+}
+#amfs-tool-commission details p { margin: 10px 0 0; color: var(--ink); }
+#amfs-tool-commission .related { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+#amfs-tool-commission .related a { font-weight: 600; }
+#amfs-tool-commission code { background: #edf2fa; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+@media (max-width: 800px) {
+  #amfs-tool-commission .grid, #amfs-tool-commission .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  #amfs-tool-commission .grid, #amfs-tool-commission .kpis { grid-template-columns: 1fr; }
+  #amfs-tool-commission .hero { border-radius: 14px; }
+}
+@media print {
+  #amfs-tool-commission .hero { background: white; color: black; padding: 0; }
+  #amfs-tool-commission .hero .eyebrow { color: black; }
+  #amfs-tool-commission .panel { box-shadow: none; border: 0; padding: 0; }
+  #amfs-tool-commission form, #amfs-tool-commission .actions, #amfs-tool-commission .status, #amfs-tool-commission .related, #amfs-tool-commission .jump { display: none !important; }
+  #amfs-tool-commission .table-wrap { overflow: visible; }
+  #amfs-tool-commission .kpi { break-inside: avoid; }
+}</style>
+
+<div id="amfs-tool-commission" class="amfs-tool-root">
+<header class="hero">
+  <div class="eyebrow">Free Planning Tool &middot; No Signup Required</div>
+  <h1>Know what your affiliate funnel could earn&mdash;and what it could cost.</h1>
+  <p>Model one-time commissions or recurring subscriptions. Include traffic growth, refunds, churn, and acquisition costs, then compare three scenarios before committing your budget.</p>
+  <div class="answer"><strong>How do you calculate affiliate commission?</strong> Multiply eligible sales by the commission earned per sale. For percentage-based programs, commission per sale equals order value &times; commission rate. Retained commission also subtracts reversals; profit subtracts your costs.</div>
+  <p><a href="#calculator" class="jump">Build your forecast &darr;</a></p>
+</header>
+
+<section class="panel" id="calculator" aria-labelledby="calculator-title">
+  <h2 id="calculator-title">Affiliate Commission Calculator</h2>
+  <p class="muted">The starting values are an illustrative example, not an earnings claim. This page&rsquo;s tool processes inputs locally in your browser.</p>
+
+  <form id="commission-form">
+    <div class="grid">
+      <label>Commission model
+        <select id="model">
+          <option value="sale">Percentage of each sale</option>
+          <option value="bounty">Fixed bounty per approved action</option>
+          <option value="recurring">Recurring subscription percentage</option>
+        </select>
+      </label>
+
+      <label>Display currency
+        <select id="currency">
+          <option>USD</option><option>EUR</option><option>GBP</option>
+          <option>CAD</option><option>AUD</option><option>INR</option>
+        </select>
+        <small>Formatting only; no currency conversion.</small>
+      </label>
+
+      <label>Forecast length: months
+        <input id="months" type="number" min="1" max="60" step="1" value="12" required>
+      </label>
+
+      <label>Visitors in month 1
+        <input id="visitors" type="number" min="0" max="1000000000" step="1" value="10000" required>
+      </label>
+
+      <label>Monthly traffic growth: %
+        <input id="growth" type="number" min="-90" max="100" step="any" value="0" required>
+        <small>Compounded monthly. Negative values model decline.</small>
+      </label>
+
+      <label>Visitor &rarr; affiliate click rate: %
+        <input id="ctr" type="number" min="0" max="100" step="any" value="10" required>
+      </label>
+
+      <label>Affiliate click &rarr; customer rate: %
+        <input id="conversion" type="number" min="0" max="100" step="any" value="3" required>
+        <small>For bounties, use approved, payable actions.</small>
+      </label>
+
+      <label id="price-field">Order / monthly subscription value
+        <input id="price" type="number" min="0" max="10000000" step="any" value="80" required>
+      </label>
+
+      <label id="rate-field">Commission rate: %
+        <input id="rate" type="number" min="0" max="100" step="any" value="25" required>
+      </label>
+
+      <label id="bounty-field" hidden>Fixed bounty per approved action
+        <input id="bounty" type="number" min="0" max="10000000" step="any" value="40" disabled required>
+      </label>
+
+      <label>Commission reversal rate: %
+        <input id="reversals" type="number" min="0" max="100" step="any" value="5" required>
+        <small>Refunds, chargebacks, and other lost commissions.</small>
+      </label>
+
+      <label id="churn-field" hidden>Monthly customer churn: %
+        <input id="churn" type="number" min="0" max="100" step="any" value="5" disabled required>
+        <small>Applied after a customer&rsquo;s first billing month.</small>
+      </label>
+
+      <label id="cap-field" hidden>Maximum paid months per customer
+        <input id="cap" type="number" min="0" max="60" step="1" value="0" disabled required>
+        <small>0 = no commission-term limit within this forecast.</small>
+      </label>
+
+      <label>Fixed monthly costs
+        <input id="fixed" type="number" min="0" max="1000000000" step="any" value="200" required>
+        <small>Software, contractors, content, and other recurring costs.</small>
+      </label>
+
+      <label>Variable cost per affiliate click
+        <input id="cpc" type="number" min="0" max="1000000" step="any" value="0" required>
+        <small>Optional attributed acquisition cost for each outbound click.</small>
+      </label>
+
+      <label>One-time setup cost
+        <input id="setup" type="number" min="0" max="1000000000" step="any" value="0" required>
+        <small>Deducted in month 1 only.</small>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Calculate forecast</button>
+      <button type="button" class="secondary" id="restore">Restore example</button>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">Enable JavaScript to use the calculator. The methodology below remains available.</p></noscript>
+
+  <section id="results" aria-label="Forecast results" tabindex="-1" hidden></section>
+
+  <div class="actions">
+    <button type="button" class="secondary" id="export" disabled>Download all scenarios CSV</button>
+    <button type="button" class="secondary" id="print">Print page</button>
+  </div>
+</section>
+
+<article class="panel guide">
+  <h2>Read the forecast as a decision model&mdash;not an income promise</h2>
+  <p>The calculator follows your funnel: visitors &rarr; affiliate clicks &rarr; new customers &rarr; commission. It keeps those steps separate so you can identify which assumption deserves investigation. A higher payout does not necessarily make an offer more profitable if it converts poorly, reverses frequently, or costs more to promote.</p>
+
+  <h3>A simple worked example</h3>
+  <p>10,000 visitors at a 10% click-through rate produce 1,000 affiliate clicks. A 3% click-to-customer conversion rate produces 30 expected customers. At an $80 order value and 25% commission, gross commission is $600. After 5% reversals, retained commission is $570. Subtract $200 in monthly costs and modeled profit is <strong>$370 per month</strong>.</p>
+
+  <h3>How recurring commissions are modeled</h3>
+  <p>Each month creates a new customer cohort. New customers receive their first bill in their acquisition month. Older cohorts shrink according to the monthly churn rate, and stop generating commission when they reach your entered paid-month limit.</p>
+  <p>For a cohort acquired <em>a</em> months ago, expected eligible customers equal <code>new customers &times; (1 &minus; churn)<sup>a</sup></code>, provided the cohort remains within the commission term. Fractional customer counts represent expected averages, not partial transactions.</p>
+
+  <h3>Use the sensitivity comparison correctly</h3>
+  <p>The lower and higher scenarios change only the click-to-customer conversion rate by &minus;25% and +25%, capped at 100%. They are not statistical confidence intervals. Traffic, payout rules, churn, and costs stay unchanged. For a more cautious forecast, also test weaker traffic growth, higher reversals, and shorter commission eligibility.</p>
+
+  <h3>What this forecast does not include</h3>
+  <p>This is an earned-commission model, not a cash-flow statement. It excludes existing subscribers, payout delays, taxes, exchange rates, minimum payout thresholds, tiered payouts, attribution loss, upgrades, and program-specific approval timing. Reconcile the assumptions with your affiliate agreement and actual platform reports.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details>
+    <summary>Is affiliate commission the same as profit?</summary>
+    <p>No. Commission is revenue from the program. Profit subtracts costs. This calculator deducts fixed monthly costs, the entered cost per affiliate click, and a one-time setup cost.</p>
+  </details>
+  <details>
+    <summary>What is the difference between churn and reversals?</summary>
+    <p>Churn reduces future recurring customers. Reversals reduce commission from an otherwise modeled bill or sale. The calculator applies them separately; avoid counting the same loss twice in your assumptions.</p>
+  </details>
+  <details>
+    <summary>Why can customer counts contain decimals?</summary>
+    <p>Forecasts calculate expected outcomes across many possible periods. An expectation of 7.5 customers does not mean half a person can buy; actual monthly results will be whole numbers and can vary substantially.</p>
+  </details>
+</article>
+
+<nav class="panel related" aria-label="Related tools and guides">
+  <span style="font-weight:750; color:var(--navy); margin-right:8px">Explore More Free Tools:</span>
+  <a href="/tools/seo-keyword-research-tool/">Keyword Research & Intent Planner</a>
+  <a href="/tools/content-idea-generator/">Evidence-First Content Briefs</a>
+  <a href="/tools/email-marketing-template-generator/">Email Marketing Generator</a>
+  <a href="/tools/script-timer-tool/">Script Timing & Rehearsal Tool</a>
+  <a href="/tools/">All Tools Hub</a>
+  <a href="/affiliate-marketing/">Affiliate Guides</a>
+  <a href="/start-here/">Start Here</a>
+</nav>
+</div>
+
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "@id":"https://affiliatemarketingforsuccess.com/tools/commission-calculator/#application",
+  "name":"Affiliate Commission Calculator",
+  "url":"https://affiliatemarketingforsuccess.com/tools/commission-calculator/",
+  "description":"A browser-based affiliate commission, recurring revenue, and profit forecasting calculator.",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "isAccessibleForFree":true,
+  "author":{
+    "@type":"Person",
+    "name":"Alexios Papaioannou",
+    "url":"https://affiliatemarketingforsuccess.com/about-us/"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"Affiliate Marketing for Success",
+    "url":"https://affiliatemarketingforsuccess.com/"
+  }
+}</script>
+
+<script>(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const root = $("amfs-tool-commission");
+if(!root) return;
+const form = root.querySelector("#commission-form");
+const out = root.querySelector("#results");
+const E = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n = id => Number(root.querySelector("#" + id).value);
+const fmt = (x,d=0) => new Intl.NumberFormat("en-US",{maximumFractionDigits:d}).format(x);
+let exportData = "";
+function sync(){
+  const model = root.querySelector("#model").value;
+  [["price",model!=="bounty"],["rate",model!=="bounty"],
+   ["bounty",model==="bounty"],["churn",model==="recurring"],
+   ["cap",model==="recurring"]].forEach(([id,show])=>{
+    const f = root.querySelector("#" + id + "-field");
+    const inp = root.querySelector("#" + id);
+    if(f) f.hidden = !show;
+    if(inp) inp.disabled = !show;
+  });
+}
+function table(caption,headers,rows){
+  return `<div class="table-wrap" role="region" tabindex="0" aria-label="${E(caption)}">
+  <table><caption>${E(caption)}</caption><thead><tr>
+  ${headers.map(h=>`<th scope="col">${E(h)}</th>`).join("")}
+  </tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join("")}</tr>`).join("")}
+  </tbody></table></div>`;
+}
+function csvCell(value){
+  let text=String(value??"");
+  if(typeof value!=="number" && /^\s*[=+\-@]/.test(text)) text="'"+text;
+  return '"'+text.replace(/"/g,'""')+'"';
+}
+function calculate(focus=true){
+  if(!form.reportValidity()) return;
+  const p={
+    model:root.querySelector("#model").value,
+    currency:root.querySelector("#currency").value,
+    months:n("months"),
+    visitors:n("visitors"),
+    growth:n("growth")/100,
+    ctr:n("ctr")/100,
+    conversion:n("conversion")/100,
+    price:n("price"),
+    rate:n("rate")/100,
+    bounty:n("bounty"),
+    reversals:n("reversals")/100,
+    churn:n("churn")/100,
+    cap:n("cap"),
+    fixed:n("fixed"),
+    cpc:n("cpc"),
+    setup:n("setup")
+  };
+  const money=x=>new Intl.NumberFormat("en-US",{
+    style:"currency",currency:p.currency,maximumFractionDigits:2
+  }).format(x);
+  function simulate(multiplier){
+    const conversion=Math.min(1,p.conversion*multiplier);
+    const unit=p.model==="bounty"?p.bounty:p.price*p.rate;
+    const cohorts=[],rows=[];
+    let cumulative=0,totalCommission=0,totalClicks=0,totalNew=0,totalCosts=0;
+    for(let month=0;month<p.months;month++){
+      const visitors=p.visitors*Math.pow(1+p.growth,month);
+      const clicks=visitors*p.ctr;
+      const customers=clicks*conversion;
+      cohorts.push(customers);
+      let billed=customers;
+      if(p.model==="recurring"){
+        billed=0;
+        for(let j=0;j<=month;j++){
+          const age=month-j;
+          if(p.cap===0 || age<p.cap){
+            billed+=cohorts[j]*Math.pow(1-p.churn,age);
+          }
+        }
+      }
+      const gross=billed*unit;
+      const reversals=gross*p.reversals;
+      const retained=gross-reversals;
+      const costs=p.fixed+clicks*p.cpc+(month===0?p.setup:0);
+      const profit=retained-costs;
+      cumulative+=profit;
+      totalCommission+=retained;
+      totalClicks+=clicks;
+      totalNew+=customers;
+      totalCosts+=costs;
+      rows.push({month:month+1,visitors,clicks,customers,billed,gross,
+        reversals,retained,costs,profit,cumulative});
+    }
+    return {conversion,rows,totalCommission,totalClicks,totalNew,totalCosts,profit:cumulative};
+  }
+  const scenarios=[
+    {name:"Lower conversion",data:simulate(.75)},
+    {name:"Entered assumptions",data:simulate(1)},
+    {name:"Higher conversion",data:simulate(1.25)}
+  ];
+  const base=scenarios[1].data;
+  const last=base.rows[base.rows.length-1];
+  const maxCPC=base.totalClicks>0
+    ?(base.totalCommission-p.fixed*p.months-p.setup)/base.totalClicks:null;
+  const epc=base.totalClicks>0?base.totalCommission/base.totalClicks:null;
+  const cards=[
+    ["Retained commission",money(base.totalCommission)],
+    ["Total modeled costs",money(base.totalCosts)],
+    ["Modeled profit",money(base.profit)],
+    ["New customers across forecast",fmt(base.totalNew,2)],
+    ["Retained earnings per affiliate click",epc===null?"Not available":money(epc)],
+    [`Month ${p.months} retained commission`,money(last.retained)]
+  ];
+  out.innerHTML=`
+    <h2>Your ${p.months}-month forecast</h2>
+    <div class="kpis">${cards.map(([label,value])=>`
+      <div class="kpi"><span>${E(label)}</span><strong>${E(value)}</strong></div>`).join("")}</div>
+    <p class="notice ${base.profit>=0?"good":""}">
+      ${base.profit>=0
+        ?`Retained commissions exceed entered costs by ${E(money(base.profit))}.`
+        :`Entered costs exceed retained commissions by ${E(money(-base.profit))}.`}
+      This is the outcome of your assumptions, not an income guarantee.
+    </p>
+    <p><strong>Break-even variable cost per affiliate click:</strong>
+      ${maxCPC===null?"Unavailable because the forecast contains no affiliate clicks."
+        :maxCPC<0?"Fixed and setup costs are not covered even at zero variable click cost."
+        :`${E(money(maxCPC))} across this forecast, after fixed and setup costs.`}
+      This is a horizon-specific planning threshold, not a recommended advertising bid.
+    </p>
+    ${table("Conversion sensitivity—not a confidence interval",
+      ["Scenario","Click → customer rate","Retained commission","Modeled profit"],
+      scenarios.map(s=>[s.name,fmt(s.data.conversion*100,3)+"%",
+        money(s.data.totalCommission),money(s.data.profit)]))}
+    ${table("Month-by-month forecast using your entered assumptions",
+      ["Month","Visitors","Clicks","New customers","Eligible bills / actions",
+       "Gross commission","Reversals","Retained commission","Costs","Profit","Cumulative profit"],
+      base.rows.map(r=>[r.month,fmt(r.visitors,1),fmt(r.clicks,1),fmt(r.customers,2),
+        fmt(r.billed,2),money(r.gross),money(r.reversals),money(r.retained),
+        money(r.costs),money(r.profit),money(r.cumulative)]))}
+    <p class="muted">Recurring billing includes only customers acquired during this forecast.
+    Earnings per click divides total retained commission by total affiliate clicks within the
+    same horizon. It is not unlimited lifetime value.</p>`;
+  const headers=["Scenario","Month","Visitors","Affiliate clicks","New customers",
+    "Eligible bills or actions","Gross commission","Reversals","Retained commission",
+    "Costs","Profit","Cumulative profit","Currency","Model","Conversion percent",
+    "Monthly growth percent","CTR percent","Churn percent","Reversal percent",
+    "Commission-term months; 0 means uncapped","Fixed monthly costs",
+    "Variable cost per click","Setup cost"];
+  const rows=[];
+  scenarios.forEach(s=>s.data.rows.forEach(r=>rows.push([
+    s.name,r.month,r.visitors,r.clicks,r.customers,r.billed,r.gross,r.reversals,
+    r.retained,r.costs,r.profit,r.cumulative,p.currency,p.model,s.data.conversion*100,
+    p.growth*100,p.ctr*100,p.model==="recurring"?p.churn*100:"",
+    p.reversals*100,p.model==="recurring"?p.cap:"",p.fixed,p.cpc,p.setup
+  ])));
+  exportData="\uFEFF"+[headers,...rows].map(r=>r.map(csvCell).join(",")).join("\r\n");
+  out.hidden=false;
+  root.querySelector("#export").disabled=false;
+  root.querySelector("#status").textContent="Forecast updated. Three scenarios are ready to export.";
+  if(focus) out.focus();
+}
+form.addEventListener("submit",e=>{e.preventDefault();calculate();});
+form.addEventListener("change",sync);
+form.addEventListener("input",()=>{
+  root.querySelector("#export").disabled=true;
+  root.querySelector("#status").textContent="Inputs changed. Calculate again to update the forecast and export.";
+});
+root.querySelector("#restore").addEventListener("click",()=>{
+  form.reset();sync();calculate();
+});
+root.querySelector("#export").addEventListener("click",()=>{
+  const url=URL.createObjectURL(new Blob([exportData],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");
+  a.href=url;a.download="affiliate-commission-scenarios.csv";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+root.querySelector("#print").addEventListener("click",()=>window.print());
+sync();calculate(false);
+})();</script>
+<!-- /wp:html -->

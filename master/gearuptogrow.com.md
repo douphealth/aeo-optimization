@@ -8,7 +8,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 109 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 11
+- Open actions: 12
 - Google index: 38/109 sitemap URLs indexed (35%) · 18 crawled-not-indexed · 38 discovered · 14 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 5 clicks · 1597 impressions · position 34.3 · 4 findings (period-over-period (api))
 - 90-day plan: +9 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,6 +17,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
+| 136 | put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg | crawler monitor | Eng | open | 2026-11-30 |  |
 | 70 | answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title on /productivity/time-blocking-guide/ | seo:striking | agent | open | 2026-11-30 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
@@ -62,11 +63,17 @@ Non-overlapping estimate: **+9 organic clicks a month** across 22 pages after co
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/focus-at-work-w · +0/mo adj. · 25% conf. · 4w
 
 **AI visibility** (not valued in clicks)
+- #136 Eng: put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg
 - #120 owner: Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or k
 
 **Monetization** (not valued in clicks)
 - #15 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/
 - #16 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/
+
+## Crawler change history
+
+- 2026-11-30 · 1 regressions · 0 fixes
+  - REGRESSION https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg ·  · dropped from llms.txt
 
 ## Changelog
 
@@ -126,6 +133,7 @@ Unchecked (blocked or down): none
 
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 402.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 402.0}
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 402.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 346.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 346.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 346.0}
@@ -133,6 +141,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)

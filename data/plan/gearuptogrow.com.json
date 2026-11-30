@@ -230,6 +230,11 @@
  "other": {
   "ai_visibility": [
    {
+    "id": 136,
+    "action": "put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg",
+    "owner": "Eng"
+   },
+   {
     "id": 120,
     "action": "Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
     "owner": "owner"

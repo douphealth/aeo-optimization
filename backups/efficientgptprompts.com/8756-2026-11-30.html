@@ -1,0 +1,81 @@
+
+<section aria-labelledby="contract-review-guide" class="egp-guide">
+<h2 id="contract-review-guide">What is a safe use of an AI prompt for contract review?</h2>
+<figure class="wp-block-image size-full egp-workflow-diagram"><img alt="Internal contract issue-spotting workflow for authorized teams: materials, issue log, escalation, and qualified human review." decoding="async" height="630" loading="lazy" src="https://efficientgptprompts.com/wp-content/uploads/2026/08/contract-issue-spotting-workflow.webp" width="1200"/><figcaption>Internal Contract Issue-Spotting Workflow</figcaption></figure>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ImageObject",
+  "name": "Claude Legal Contract Redlining Constraint Framework Diagram",
+  "contentUrl": "https://efficientgptprompts.com/wp-content/uploads/2026/08/claude-contract-redlining-constraint-framework.webp",
+  "url": "https://efficientgptprompts.com/wp-content/uploads/2026/08/claude-contract-redlining-constraint-framework.webp",
+  "description": "Deterministic contract review architecture: clause segmentation, risk classification, and structured diff markup.",
+  "caption": "Deterministic contract review architecture: clause segmentation, risk classification, and structured diff markup.",
+  "width": "1200",
+  "height": "630",
+  "encodingFormat": "image/webp"
+}
+</script>
+<p>A safe AI contract-review prompt helps an authorized team organize visible clause text against its own approved playbook, create an issue log, and prepare questions for qualified counsel. It does not determine enforceability, replace legal judgment, approve terms, or create a redline that should be relied on without attorney review.</p>
+<div class="egp-answer-box"><strong>Important legal limitation:</strong> Contract obligations, risk positions, and enforceability depend on the parties, jurisdiction, governing law, and facts. This workflow is for internal issue spotting and draft organization only; it is not legal advice. Have qualified counsel review any agreement, negotiation position, or redline before reliance.</div>
+<h2>Decide whether the document is suitable for AI-assisted issue spotting</h2>
+<table class="egp-table"><thead><tr><th>Proceed only if</th><th>Escalate before using an AI tool if</th></tr></thead><tbody>
+<tr><td>You are authorized to handle the document and to use the selected AI environment for it.</td><td>The document contains regulated, privileged, highly confidential, personal, or third-party data without a documented approval path.</td></tr>
+<tr><td>An approved playbook, fallback positions, and escalation contacts exist.</td><td>The agreement is governed by an unfamiliar jurisdiction, involves litigation, employment, securities, privacy, public-sector, or other specialist issues.</td></tr>
+<tr><td>A qualified reviewer will make the final decision.</td><td>The output is being used as a substitute for attorney review or to send a counterparty a final redline.</td></tr>
+</tbody></table>
+<h2>Prepare the review packet before prompting</h2>
+<p>Do not ask a model to “find every legal risk” without a decision standard. Prepare the exact contract version, approved clause playbook, business context, deal value, acceptable fallback positions, unresolved commercial decisions, and a named reviewer. Remove or minimize data that is not needed for the review and follow your organization’s approved AI, privacy, retention, and confidentiality rules.</p>
+<h2>Copy-ready prompt: issue log against an approved playbook</h2>
+<pre><code>ROLE
+You are an internal contract-review assistant. You organize clause-level issues for review by qualified counsel; you do not provide legal advice or final negotiation positions.
+
+AUTHORIZED MATERIALS
+- Agreement type and version: [TYPE / VERSION]
+- Clauses to review: [PASTE ONLY APPROVED TEXT OR REFERENCE AN APPROVED PROJECT FILE]
+- Organization-approved playbook: [APPROVED POSITIONS, FALLBACKS, AND ESCALATION RULES]
+- Commercial context: [DEAL VALUE, TERM, PRODUCT/SERVICE, BUSINESS OWNER]
+- Governing-law or jurisdiction information supplied by counsel: [IF AVAILABLE]
+- Known non-negotiables: [LIST]
+
+TASK
+Create an internal issue log. For each relevant clause, return:
+1. Section number and exact quoted clause excerpt.
+2. Playbook position that applies, or “no approved position supplied.”
+3. Observed variance from the playbook.
+4. Business impact question for the deal owner.
+5. Escalation level: counsel required, commercial decision required, or routine review.
+6. A neutral question or drafting option for counsel to consider, clearly labelled as a draft for review.
+
+GUARDRAILS
+Do not state that a clause is enforceable, illegal, standard, or acceptable. Do not invent law, precedent, market practice, authority, or a playbook rule. Do not give final legal advice, make a final redline, or recommend sending text to a counterparty. Flag missing jurisdiction, missing playbook rules, and ambiguous clauses.
+
+OUTPUT
+Start with a short scope-and-missing-information note. Then produce the issue log in a table. End with an escalation list and a checklist for attorney review.</code></pre><aside class="egp-service-cta" style="margin:2rem 0;padding:1.5rem;border:2px solid #3768ff;border-radius:12px;background:#eff4ff;color:#0b1437;">
+<h2 style="margin-top:0;color:#0b1437;">Need a human review of your B2B website, offer, or revenue workflow?</h2>
+<p>The <a href="https://efficientgptprompts.com/product/24-hour-ai-revenue-audit/"><strong>24-Hour AI Revenue Audit</strong></a> is a fixed-scope €149 review of your website, offer, CTAs, SEO pages, and AI workflow. You receive a prioritized action plan with revenue-friction notes, copy fixes, and SEO/AEO/GEO opportunities within 24 hours.</p>
+<p style="margin-bottom:0;"><a href="https://efficientgptprompts.com/product/24-hour-ai-revenue-audit/" style="display:inline-block;padding:0.7rem 1rem;border-radius:8px;background:#1456e8;color:#ffffff;text-decoration:none;font-weight:700;">View the 24-Hour AI Revenue Audit</a></p>
+</aside>
+<h2>Use a clear escalation taxonomy</h2>
+<table class="egp-table"><thead><tr><th>Escalation</th><th>Typical trigger</th><th>Appropriate next action</th></tr></thead><tbody>
+<tr><td>Counsel required</td><td>No approved position, unusual law/jurisdiction, material liability, IP, privacy, security, employment, regulatory, or dispute issue.</td><td>Preserve the clause excerpt, context, and question; send it to the designated attorney or specialist.</td></tr>
+<tr><td>Commercial decision required</td><td>The playbook allows options but the acceptable trade-off depends on price, scope, service levels, timing, or risk appetite.</td><td>Ask the accountable business owner to select an approved fallback before counsel drafts language.</td></tr>
+<tr><td>Routine review</td><td>The clause matches an approved position and no material context is missing.</td><td>Record the comparison for the reviewer; do not treat the AI output as final approval.</td></tr>
+</tbody></table>
+<h2>Human review checklist</h2>
+<ol>
+<li>Confirm the model received the correct document version and only authorized material.</li>
+<li>Verify every clause quote and section reference against the source agreement.</li>
+<li>Check every playbook comparison against the current, approved playbook.</li>
+<li>Ensure missing context and jurisdiction limits are visible rather than guessed.</li>
+<li>Route all counsel-required items and record the final human decision outside the model output.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<details><summary>Can this workflow generate a redline to send to a counterparty?</summary><p>It can organize draft language options for qualified counsel to consider, but it should not be treated as a final legal redline or sent without attorney approval.</p></details>
+<details><summary>Should we upload a whole contract to a public AI tool?</summary><p>Only use an AI environment that your organization has approved for that document and data type. Follow your confidentiality, privacy, retention, and access-control requirements before uploading anything.</p></details>
+<details><summary>What if the playbook has no answer?</summary><p>Record the missing rule and escalate it. A model should not fill a policy gap by inventing legal or commercial positions.</p></details>
+<h2>Related workflow resources</h2>
+<p>For a general structure for clear instructions, constraints, and review points, see <a href="https://efficientgptprompts.com/prompt-engineering-framework-for-llms/">The Enterprise LLM Prompt Engineering Framework</a>. Use <a href="https://promptgrade.efficientgptprompts.com/">PromptGrade</a> only to inspect prompt structure; it is not a legal-review tool.</p>
+<h2>Editorial and use standard</h2>
+<p>Use this workflow to create a reviewable first draft, not to replace the judgment of the person accountable for the result. Verify facts, claims, sources, permissions, brand fit, and the final decision before publishing, sending, or acting on any AI-assisted output.</p>
+</section>

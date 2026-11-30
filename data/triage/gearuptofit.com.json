@@ -1,22 +1,22 @@
 {
  "updated": "2026-11-30",
- "urls": 1468,
+ "urls": 1470,
  "counts": {
-  "indexable-not-indexed": 531,
-  "unclassified": 294,
+  "indexable-not-indexed": 532,
+  "unclassified": 295,
   "redirect": 542,
   "missing-no-known-value": 100,
   "healthy-indexed": 1
  },
  "risk": {
-  "high": 139,
-  "medium": 1328,
+  "high": 140,
+  "medium": 1329,
   "low": 1
  },
  "status_sources": {
   "crawl": 530,
-  "google-inspection": 2,
-  "none": 294,
+  "google-inspection": 3,
+  "none": 295,
   "bing-last-crawl": 592,
   "live": 50
  },

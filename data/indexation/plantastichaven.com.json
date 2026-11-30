@@ -13,15 +13,6 @@
  "value_basis": "measured: 88 clicks over 152 indexed pages in 28 days",
  "sitemaps": [
   {
-   "path": "https://plantastichaven.com/feed/",
-   "last_submitted": "2026-11-30",
-   "last_downloaded": "2026-11-30",
-   "pending": "False",
-   "errors": "0",
-   "warnings": "0",
-   "web_urls": "11"
-  },
-  {
    "path": "https://plantastichaven.com/post-sitemap.xml",
    "last_submitted": "2026-11-30",
    "last_downloaded": "2026-11-30",
@@ -38,6 +29,15 @@
    "errors": "0",
    "warnings": "0",
    "web_urls": "172"
+  },
+  {
+   "path": "https://plantastichaven.com/feed/",
+   "last_submitted": "2026-11-30",
+   "last_downloaded": "2026-11-30",
+   "pending": "False",
+   "errors": "0",
+   "warnings": "0",
+   "web_urls": "11"
   }
  ],
  "findings": [],

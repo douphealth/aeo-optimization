@@ -1,5 +1,119 @@
 {
  "updated": "2026-11-30",
- "changes": [],
- "by_type": {}
+ "changes": [
+  {
+   "date": "2026-11-30",
+   "since": "2026-11-30",
+   "url": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
+   "type": "edit:meta",
+   "from": "Advanced Numerology · Calculator Guide Direct answer: Karmic debt numbers are 13, 14, 16, and 19. They are written as 13/4, 14/5, 16/7, and 19/1 because",
+   "to": "Advanced Numerology · Calculator Guide Quick picks Helpful picks for Karmic Debt Numbers As an Amazon Associate, Mystical Digits earns from qualifying",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/house-numerology-calculator-guide/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/angel-number-999-meaning/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/angel-number-777-meaning/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/zodiac-12-september-sign/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  }
+ ],
+ "by_type": {
+  "edit:meta": {
+   "changes": 1,
+   "measured": 0,
+   "median_lift": null,
+   "click_gain": 0.0
+  },
+  "fix:faq_schema": {
+   "changes": 10,
+   "measured": 0,
+   "median_lift": null,
+   "click_gain": 0.0
+  }
+ }
 }

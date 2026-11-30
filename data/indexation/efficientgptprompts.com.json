@@ -17,15 +17,6 @@
  "value_basis": "measured: 10 clicks over 66 indexed pages in 28 days",
  "sitemaps": [
   {
-   "path": "https://efficientgptprompts.com/feed/",
-   "last_submitted": "2026-11-30",
-   "last_downloaded": "2026-11-30",
-   "pending": "False",
-   "errors": "0",
-   "warnings": "0",
-   "web_urls": "11"
-  },
-  {
    "path": "https://efficientgptprompts.com/sitemap_index.xml",
    "last_submitted": "2026-11-30",
    "last_downloaded": "2026-11-30",
@@ -33,6 +24,15 @@
    "errors": "0",
    "warnings": "0",
    "web_urls": "519"
+  },
+  {
+   "path": "https://efficientgptprompts.com/feed/",
+   "last_submitted": "2026-11-30",
+   "last_downloaded": "2026-11-30",
+   "pending": "False",
+   "errors": "0",
+   "warnings": "0",
+   "web_urls": "11"
   },
   {
    "path": "https://efficientgptprompts.com/page-sitemap.xml",

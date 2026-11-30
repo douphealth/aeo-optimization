@@ -144,7 +144,7 @@
     {
      "type": "index_concentrate",
      "area": "Indexation",
-     "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+     "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 12 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
      "page": "",
      "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
      "owner": "owner",
@@ -314,7 +314,7 @@
   {
    "type": "index_concentrate",
    "area": "Indexation",
-   "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+   "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 12 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
    "page": "",
    "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
    "owner": "owner",

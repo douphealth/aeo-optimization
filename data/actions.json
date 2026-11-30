@@ -1888,5 +1888,33 @@
   "evidence": "",
   "impact": 0.0,
   "key": "add the wp auth plantastichaven com secret so approved content refreshes can publish venv scripts python exe infra setup secrets py wordpress"
+ },
+ {
+  "id": 136,
+  "site": "gearuptogrow.com",
+  "action": "put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg",
+  "source": "crawler monitor",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-11-30",
+  "done": "",
+  "link": "https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg",
+  "evidence": "dropped from llms.txt",
+  "impact": 300.0,
+  "key": "crawler llms_drop 2026-11-30"
+ },
+ {
+  "id": 137,
+  "site": "gearuptofit.com",
+  "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /fitness/the-best-sports-to-play-for-a-good-workout/",
+  "source": "monetization",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-11-30",
+  "done": "",
+  "link": "https://gearuptofit.com/fitness/the-best-sports-to-play-for-a-good-workout/",
+  "evidence": "commercial intent, no affiliate links",
+  "impact": 11.2,
+  "key": "add 2 3 recommended products with rel sponsored links near the answer on fitness the best sports to play for a good workout"
  }
 ]

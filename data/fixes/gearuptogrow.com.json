@@ -1,0 +1,58 @@
+[
+ {
+  "date": "2026-11-30",
+  "url": "https://gearuptogrow.com/productivity/productivity-extensions/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 35021
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://gearuptogrow.com/productivity/productivity-and-success/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 35015
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://gearuptogrow.com/productivity/motivational-quotes/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 35022
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://gearuptogrow.com/focus-habit-reset/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 72662
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://gearuptogrow.com/learning-development/self-expression/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1158
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1045
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/blog/: no paragraph with an anchor phrase"
+ }
+]

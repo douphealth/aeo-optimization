@@ -1,0 +1,146 @@
+[
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 2463
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 251
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 6807
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 4616
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 6554
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/house-numerology-calculator-guide/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 12149
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/angel-number-999-meaning/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 16358
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/angel-number-777-meaning/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 16356
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/zodiac-12-september-sign/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 6419
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 245
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://mysticaldigits.com/what-are-my-astrology-houses/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/house-numerology-calculator-guide/: no paragraph with an anchor phrase; /numerology-calculators/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://mysticaldigits.com/what-is-my-master-number-in-numerology/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/the-power-trio-decoding-numerology-numbers-11-22-and-33/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/the-power-of-life-path-number-1-2/: no paragraph with an anchor phrase; /life-path-number-7/: no paragraph with an anchor phrase; /compatibility/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://mysticaldigits.com/compatibility-check-life-path-numbers-6-and-9/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/the-power-of-life-path-number-1-2/: no paragraph with an anchor phrase; /life-path-number-7/: no paragraph with an anchor phrase; /compatibility/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://mysticaldigits.com/how-calculate-numerology-for-name/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/calculate-destiny-number-by-name/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://mysticaldigits.com/numerology-house-number-1-meaning/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/house-numerology-calculator-guide/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/the-power-of-life-path-number-1-2/: no paragraph with an anchor phrase; /life-path-number-7/: no paragraph with an anchor phrase; /compatibility/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "",
+  "target": "https://mysticaldigits.com/numerology-mastery-number-33-meaning/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "/the-power-trio-decoding-numerology-numbers-11-22-and-33/: no paragraph with an anchor phrase"
+ }
+]

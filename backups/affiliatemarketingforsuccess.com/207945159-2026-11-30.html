@@ -1,0 +1,628 @@
+<!-- wp:html -->
+<style id="amfs-tool-content-ideas-css">.single-post.postid-207945159 .entry-header.post-title { display: none !important; }
+#amfs-tool-content-ideas {
+  --ink: #29213b;
+  --muted: #665b77;
+  --line: #e1dbea;
+  --brand: #6940b3;
+  --brand-hover: #4e2d89;
+  --soft: #f6f1ff;
+  --dark: #281d45;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 16px;
+  max-width: 1140px;
+  margin: 0 auto 40px;
+}
+#amfs-tool-content-ideas * { box-sizing: border-box; }
+#amfs-tool-content-ideas a { color: #6335aa; text-underline-offset: 3px; }
+#amfs-tool-content-ideas [hidden] { display: none !important; }
+#amfs-tool-content-ideas :focus-visible { outline: 3px solid #aa6500; outline-offset: 3px; }
+#amfs-tool-content-ideas .hero {
+  background: var(--dark);
+  color: #ffffff;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+#amfs-tool-content-ideas .eyebrow {
+  color: #d8c3ff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+#amfs-tool-content-ideas h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+  margin: 10px 0 18px !important;
+  font-weight: 800 !important;
+}
+#amfs-tool-content-ideas h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem) !important;
+  line-height: 1.25 !important;
+  color: var(--dark) !important;
+  margin: 0 0 14px !important;
+  font-weight: 800 !important;
+}
+#amfs-tool-content-ideas h3 {
+  font-size: 1.25rem !important;
+  line-height: 1.35 !important;
+  color: var(--dark) !important;
+  margin: 12px 0 !important;
+  font-weight: 700 !important;
+}
+#amfs-tool-content-ideas .hero p {
+  max-width: 76ch;
+  margin: 12px 0;
+  color: #e9e0fa;
+  font-size: 1.05rem;
+}
+#amfs-tool-content-ideas .hero a { color: #e0ccff; font-weight: 600; }
+#amfs-tool-content-ideas .answer {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #bc91ff;
+  border-radius: 0 12px 12px 0;
+  padding: 18px 22px;
+  margin: 22px 0;
+  color: #f7f3ff;
+}
+#amfs-tool-content-ideas .panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 30px);
+  margin: 24px 0;
+  box-shadow: 0 6px 24px rgba(40, 29, 69, 0.04);
+}
+#amfs-tool-content-ideas .grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+#amfs-tool-content-ideas .wide { grid-column: 1 / -1; }
+#amfs-tool-content-ideas label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+#amfs-tool-content-ideas input, #amfs-tool-content-ideas select, #amfs-tool-content-ideas textarea, #amfs-tool-content-ideas button { font: inherit; }
+#amfs-tool-content-ideas input:not([type=checkbox]), #amfs-tool-content-ideas select, #amfs-tool-content-ideas textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #b6a8cb;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--ink);
+  margin-top: 6px;
+}
+#amfs-tool-content-ideas textarea { resize: vertical; }
+#amfs-tool-content-ideas small, #amfs-tool-content-ideas .muted { color: var(--muted); font-size: 0.86rem; }
+#amfs-tool-content-ideas label small { display: block; font-weight: 400; margin-top: 4px; }
+#amfs-tool-content-ideas .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0;
+}
+#amfs-tool-content-ideas button {
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid var(--brand);
+  border-radius: 9px;
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+#amfs-tool-content-ideas button:hover { background: var(--brand-hover); }
+#amfs-tool-content-ideas button.secondary { background: #ffffff; color: var(--brand); }
+#amfs-tool-content-ideas button.secondary:hover { background: var(--soft); }
+#amfs-tool-content-ideas button:disabled { opacity: 0.5; cursor: not-allowed; }
+#amfs-tool-content-ideas .status { min-height: 1.5em; color: var(--muted); font-size: 0.9rem; }
+#amfs-tool-content-ideas .notice {
+  padding: 15px 18px;
+  background: #fff5df;
+  border-left: 4px solid #b77b18;
+  border-radius: 0 10px 10px 0;
+  margin: 18px 0;
+  font-size: 0.94rem;
+}
+#amfs-tool-content-ideas .cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+#amfs-tool-content-ideas .card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+#amfs-tool-content-ideas .card h3 { font-size: 1.22rem !important; margin: 12px 0 !important; }
+#amfs-tool-content-ideas .card p { font-size: 0.94rem; margin: 8px 0; }
+#amfs-tool-content-ideas .tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--soft);
+  color: #593092;
+  font-weight: 750;
+  font-size: 0.78rem;
+  align-self: flex-start;
+}
+#amfs-tool-content-ideas .pick {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: auto;
+  padding-top: 14px;
+}
+#amfs-tool-content-ideas .pick input {
+  width: 19px;
+  height: 19px;
+  margin-top: 3px;
+  accent-color: var(--brand);
+}
+#amfs-tool-content-ideas .card details { font-size: 0.93rem; }
+#amfs-tool-content-ideas details {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+#amfs-tool-content-ideas summary {
+  font-weight: 750;
+  cursor: pointer;
+  color: var(--brand);
+}
+#amfs-tool-content-ideas .selection {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 18px 22px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+#amfs-tool-content-ideas .guide { max-width: 88ch; }
+#amfs-tool-content-ideas .related { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+#amfs-tool-content-ideas .related a { font-weight: 600; }
+#amfs-tool-content-ideas .output {
+  font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 0.86rem;
+  min-height: 260px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  #amfs-tool-content-ideas .grid, #amfs-tool-content-ideas .cards { grid-template-columns: 1fr; }
+  #amfs-tool-content-ideas .hero { border-radius: 14px; }
+}
+@media print {
+  #amfs-tool-content-ideas form, #amfs-tool-content-ideas .actions, #amfs-tool-content-ideas .pick, #amfs-tool-content-ideas .related, #amfs-tool-content-ideas .status { display: none !important; }
+  #amfs-tool-content-ideas .hero { background: white; color: black; padding: 0; }
+  #amfs-tool-content-ideas .hero .eyebrow { color: black; }
+  #amfs-tool-content-ideas .panel { border: 0; padding: 0; }
+  #amfs-tool-content-ideas .cards { display: block; }
+  #amfs-tool-content-ideas .card { break-inside: avoid; margin: 16px 0; }
+}</style>
+
+<div id="amfs-tool-content-ideas" class="amfs-tool-root">
+<header class="hero">
+  <div class="eyebrow">From Topic to Useful Deliverable</div>
+  <h1>Don&rsquo;t just generate a headline. Plan something worth publishing.</h1>
+  <p>Create content angles with a reader job, an evidence asset, a practical outline, and an appropriate next step. Shortlist the ideas you can genuinely support.</p>
+  <div class="answer"><strong>What makes a strong content idea?</strong> A strong idea helps a specific audience answer a question, make a decision, or complete a task. Its value comes from the explanation and evidence&mdash;not a clever title alone.</div>
+  <p><a href="#generator" style="display:inline-block; margin-top:8px; padding:10px 18px; background:#6940b3; color:#fff; border-radius:8px; text-decoration:none; font-weight:700;">Build your content briefs &darr;</a></p>
+</header>
+
+<section class="panel" id="generator" aria-labelledby="generator-title">
+  <h2 id="generator-title">Evidence-First Content Idea Generator</h2>
+  <p class="muted">This tool combines your inputs with transparent editorial frameworks. It runs locally and does not claim to discover live trends or guarantee original ideas.</p>
+
+  <form id="idea-form">
+    <div class="grid">
+      <label>Focused topic
+        <input id="topic" maxlength="130" required placeholder="Affiliate welcome sequences">
+      </label>
+      <label>Specific audience
+        <input id="audience" maxlength="150" required placeholder="New affiliate publishers">
+      </label>
+      <label class="wide">What should the reader be able to do afterward?
+        <input id="outcome" maxlength="240" required placeholder="Plan a short welcome sequence with a clear purpose for every email">
+      </label>
+      <label>Primary format
+        <select id="format">
+          <option value="article">Blog article</option>
+          <option value="video">Video</option>
+          <option value="newsletter">Newsletter</option>
+          <option value="social">Social carousel or thread</option>
+        </select>
+      </label>
+      <label>Reader journey stage
+        <select id="stage">
+          <option value="all">All stages</option>
+          <option value="learn">Learn: understand the problem</option>
+          <option value="evaluate">Evaluate: compare approaches</option>
+          <option value="act">Act: prepare and implement</option>
+        </select>
+      </label>
+      <label class="wide">Evidence, experience, or assets you actually have
+        <textarea id="assets" rows="3" maxlength="2500" placeholder="A sequence map, screenshots from my own setup, and notes from a small test"></textarea>
+        <small>Optional. These remain user-supplied claims; the tool does not verify them.</small>
+      </label>
+      <label class="wide">Existing titles to check for wording overlap
+        <textarea id="existing" rows="4" maxlength="18000" placeholder="How to Build an Affiliate Welcome Sequence&#10;My Email Automation Checklist"></textarea>
+        <small>Optional. One title per line, up to 100. This is a word-overlap check&mdash;not a plagiarism, originality, or search-intent audit.</small>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Generate actionable briefs</button>
+      <button type="button" class="secondary" id="example">Load example</button>
+      <button type="button" class="secondary" id="reset">Reset</button>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">Enable JavaScript to generate briefs. The planning guidance below is still available.</p></noscript>
+
+  <section id="results" tabindex="-1" aria-label="Generated content briefs" hidden>
+    <h2 id="result-title">Your content ideas</h2>
+    <p class="notice">Suggested evidence is work to create or verify&mdash;not a claim that you have already done it. Do not publish generated plans as finished research.</p>
+
+    <div class="selection">
+      <strong id="selected-count" aria-live="polite">0 ideas selected</strong>
+      <div class="actions">
+        <button type="button" class="secondary" id="select-all">Select all</button>
+        <button type="button" class="secondary" id="clear-selection">Clear selection</button>
+        <button type="button" class="secondary" id="download-md" disabled>Download selected briefs</button>
+        <button type="button" class="secondary" id="download-csv" disabled>Download planning CSV</button>
+        <button type="button" class="secondary" id="copy" disabled>Copy selected briefs</button>
+      </div>
+    </div>
+
+    <div id="cards" class="cards" style="margin-top:20px"></div>
+
+    <label id="copy-fallback" hidden>Copy your selected briefs
+      <textarea id="copy-text" class="output" readonly></textarea>
+    </label>
+  </section>
+</section>
+
+<article class="panel guide">
+  <h2>Use the generator to improve your editorial decisions</h2>
+  <p>The most important input is the reader&rsquo;s desired outcome. &ldquo;Email marketing&rdquo; is a subject. &ldquo;Help a new affiliate publisher plan a useful welcome sequence&rdquo; is a job your content can perform. That difference makes the eventual page easier to structure and evaluate.</p>
+
+  <h3>Choose evidence before polishing the headline</h3>
+  <p>A troubleshooting guide needs reliable diagnostic steps. A comparison needs explicit criteria and current information. A worked example needs visible inputs, decisions, and outputs. The tool makes those evidence requirements part of the brief so you can decide whether an idea is ready to produce.</p>
+  <p>If you lack the evidence, either create it, narrow the claim, or choose a different angle. Do not imply that you tested software, interviewed users, or achieved a result when you did not.</p>
+
+  <h3>Example: turn a broad topic into a useful asset</h3>
+  <p>Instead of another &ldquo;Email Marketing Tips&rdquo; article, consider <strong>&ldquo;Before You Launch an Affiliate Welcome Sequence: A Practical Checklist.&rdquo;</strong> The deliverable could include consent checks, one purpose per email, affiliate-disclosure placement, link testing, and a measurement plan.</p>
+  <p>The checklist is what makes the idea useful. An original sequence map or annotated example can make it more distinctive. Repeating a keyword in the title cannot replace those assets.</p>
+
+  <h3>Use one core idea across formats&mdash;without duplicating everything</h3>
+  <p>An article can explain the complete workflow. A video can demonstrate the most confusing step. A newsletter can share one lesson and link to the detailed resource. A social carousel can summarize the checklist. Adapt the experience to the channel rather than pasting identical copy everywhere.</p>
+
+  <h3>Publish fewer unsupported claims, not more pages</h3>
+  <p>Before assigning a new URL, check whether an existing page already serves the same reader need. The wording-overlap check is only a reminder to review your content; it cannot determine whether pages compete in search. Use actual search results, your content inventory, and page-level performance data for that decision.</p>
+  <p>Clear headings, direct answers, useful examples, and verifiable claims can make content easier for readers and automated systems to understand. They do not guarantee inclusion in AI-generated answers or higher rankings.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details>
+    <summary>Are these ideas guaranteed to be unique?</summary>
+    <p>No. Common topics and editorial frameworks can produce similar ideas elsewhere. Distinctiveness comes from your research, experience, evidence, examples, and point of view.</p>
+  </details>
+  <details>
+    <summary>Does this generator write complete articles?</summary>
+    <p>No. It creates planning briefs. You still need to research, verify, write or record, edit, and review the final content.</p>
+  </details>
+  <details>
+    <summary>Why do repeated inputs produce the same ideas?</summary>
+    <p>The generator is deterministic. It uses visible editorial frameworks rather than a remote generative model. Change the topic, audience, outcome, or stage to change the planning context.</p>
+  </details>
+</article>
+
+<nav class="panel related" aria-label="Related tools and guides">
+  <span style="font-weight:750; color:var(--dark); margin-right:8px">Explore More Free Tools:</span>
+  <a href="/tools/seo-keyword-research-tool/">Keyword Research Tool</a>
+  <a href="/tools/email-marketing-template-generator/">Email Marketing Generator</a>
+  <a href="/tools/commission-calculator/">Affiliate Commission Calculator</a>
+  <a href="/tools/script-timer-tool/">Script Timing Tool</a>
+  <a href="/tools/">All Tools Hub</a>
+  <a href="/affiliate-marketing/">Affiliate Marketing Hub</a>
+  <a href="/start-here/">Start Here</a>
+</nav>
+</div>
+
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "@id":"https://affiliatemarketingforsuccess.com/tools/content-idea-generator/#application",
+  "name":"Content Idea and Evidence-First Brief Generator",
+  "url":"https://affiliatemarketingforsuccess.com/tools/content-idea-generator/",
+  "description":"Create content ideas with reader goals, evidence requirements, outlines, and downloadable planning briefs.",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "isAccessibleForFree":true,
+  "author":{
+    "@type":"Person",
+    "name":"Alexios Papaioannou",
+    "url":"https://affiliatemarketingforsuccess.com/about-us/"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"Affiliate Marketing for Success",
+    "url":"https://affiliatemarketingforsuccess.com/"
+  }
+}</script>
+
+<script>(() => {
+"use strict";
+const root = document.getElementById("amfs-tool-content-ideas");
+if(!root) return;
+const $ = id => root.querySelector("#" + id);
+const E = v => String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clean = v => String(v??"").normalize("NFKC").trim().replace(/\s+/g," ");
+const form = $("idea-form");
+let briefs = [], selected = new Set(), dirty = true;
+const recipes = [
+  {
+    stage:"learn",name:"Quick start",
+    title:t=>`${t}: A Practical Quick-Start Guide`,
+    job:"Help a newcomer complete the smallest useful first task.",
+    evidence:"An annotated first-run example with prerequisites and a completed output.",
+    sections:["Define the task and who the guide is for","Show the minimum setup","Demonstrate the first useful action","Explain how to verify the result"],
+    answer:"Define the topic, name the first useful action, and state the main condition for success.",
+    next:"Invite the reader to complete the first task and record the outcome."
+  },
+  {
+    stage:"learn",name:"Worked example",
+    title:t=>`${t}, Explained Through a Worked Example`,
+    job:"Make an abstract process understandable through a concrete demonstration.",
+    evidence:"A labeled example with inputs, intermediate decisions, outputs, and limitations.",
+    sections:["Label the example as real or hypothetical","Show the starting conditions","Explain each decision in sequence","Provide a blank version to adapt"],
+    answer:"Explain the process plainly, then show the smallest example that demonstrates it.",
+    next:"Invite the reader to repeat the example using their own situation."
+  },
+  {
+    stage:"learn",name:"Troubleshooting",
+    title:t=>`When ${t} Is Not Working: What to Check First`,
+    job:"Help readers distinguish symptoms from causes before changing everything.",
+    evidence:"A verified symptom → diagnostic check → possible fix table.",
+    sections:["Define what failure looks like","Check prerequisites and measurement","Work through the most important diagnostic steps","Explain when the problem needs specialist help"],
+    answer:"Name the first checks and explain why the same symptom can have different causes.",
+    next:"Ask the reader to run one diagnostic check before making a large change."
+  },
+  {
+    stage:"evaluate",name:"Decision framework",
+    title:t=>`How to Choose an Approach to ${t}`,
+    job:"Help readers compare suitable approaches using explicit criteria.",
+    evidence:"A decision matrix with criteria, trade-offs, and source notes.",
+    sections:["Define the decision and constraints","Explain the evaluation criteria","Compare approaches against the same criteria","Identify who should avoid each approach"],
+    answer:"State which criteria matter most and when the recommendation changes.",
+    next:"Ask the reader to score their own options using the matrix."
+  },
+  {
+    stage:"evaluate",name:"Measurement plan",
+    title:t=>`How to Measure ${t} Without Chasing the Wrong Metrics`,
+    job:"Connect measurement to a meaningful outcome and a real decision.",
+    evidence:"A measurement sheet with definitions, denominators, sources, and review intervals.",
+    sections:["Define the intended outcome","Separate leading indicators from outcomes","Specify each metric and its source","Explain which decisions different results would trigger"],
+    answer:"Name the outcome metric, its denominator, and the decision it supports.",
+    next:"Invite the reader to establish a baseline before optimizing."
+  },
+  {
+    stage:"evaluate",name:"Documented experiment",
+    title:t=>`A Small, Documented Experiment for Improving ${t}`,
+    job:"Help readers test a hypothesis without presenting it as a proven result.",
+    evidence:"An experiment log with a baseline, method, observations, and limitations.",
+    sections:["State the question and hypothesis","Document the baseline and constraints","Describe the change and measurement method","Report observations and possible confounders"],
+    answer:"State the testable question and method; add findings only after collecting evidence.",
+    next:"Invite the reader to adapt the test and document what actually happened."
+  },
+  {
+    stage:"evaluate",name:"Capability boundaries",
+    title:t=>`What ${t} Can—and Cannot—Do`,
+    job:"Set realistic expectations and separate supported claims from assumptions.",
+    evidence:"A claim-review table linking statements to credible sources or direct tests.",
+    sections:["Define the capability in scope","Show supported use cases","Examine common overstatements","Explain constraints and counterexamples"],
+    answer:"State the main capability alongside its most important limitation.",
+    next:"Ask the reader to verify one important assumption before committing."
+  },
+  {
+    stage:"act",name:"Pre-launch checklist",
+    title:t=>`Before You Launch ${t}: A Practical Checklist`,
+    job:"Reduce avoidable implementation errors before launch or handoff.",
+    evidence:"A reusable checklist with pass/fail criteria and named responsibilities.",
+    sections:["Define launch scope and ownership","Verify setup and permissions","Test the critical user journey","Create a monitoring and rollback plan"],
+    answer:"Summarize the checks that must pass and who should verify them.",
+    next:"Ask the reader to resolve failed checks before launching."
+  },
+  {
+    stage:"act",name:"Resource plan",
+    title:t=>`${t}: A Realistic Time, Cost, and Resource Plan`,
+    job:"Help readers understand the work required before they commit.",
+    evidence:"An editable estimate with explicit assumptions and essential versus optional costs.",
+    sections:["Define scope and deliverables","Separate setup from ongoing work","Estimate required resources","Compare conservative and optimistic scenarios"],
+    answer:"Give an assumption-based estimate only after defining the scope.",
+    next:"Invite the reader to replace example assumptions with their own numbers."
+  },
+  {
+    stage:"act",name:"Repeatable workflow",
+    title:t=>`A Repeatable ${t} Workflow You Can Adapt`,
+    job:"Turn a one-off task into a documented process with quality checks.",
+    evidence:"A workflow template with triggers, inputs, owners, outputs, and review checkpoints.",
+    sections:["Define the trigger and required inputs","Map steps and responsibilities","Specify outputs and quality checks","Explain maintenance and version updates"],
+    answer:"Summarize the trigger, core steps, and completion criteria.",
+    next:"Ask the reader to test the adapted workflow on one real task."
+  }
+];
+const formatNotes = {
+  article:"Open with a direct answer. Use descriptive sections and put evidence beside the claims it supports.",
+  video:"Open with the reader problem. Demonstrate the evidence on screen and turn outline sections into scenes.",
+  newsletter:"Focus on one takeaway and one practical action. Link to supporting detail rather than overloading the email.",
+  social:"Use one idea per card or post. Show the process, qualify claims, and end with a usable summary."
+};
+function tokens(text){
+  const stop = new Set(["a","an","the","and","or","to","of","for","in","on","with","your","how","you","can"]);
+  return new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w => !stop.has(w)));
+}
+function overlap(a,b){
+  const A = tokens(a), B = tokens(b);
+  const union = new Set([...A, ...B]).size;
+  return union ? [...A].filter(w => B.has(w)).length / union : 0;
+}
+function selectionState(){
+  $("selected-count").textContent = `${selected.size} of ${briefs.length} ideas selected`;
+  ["download-md","download-csv","copy"].forEach(id => {
+    const el = $(id);
+    if(el) el.disabled = dirty || !selected.size;
+  });
+}
+form.addEventListener("input", () => {
+  dirty = true; selectionState();
+  if(briefs.length) $("status").textContent = "Inputs changed. Generate again before exporting your shortlist.";
+});
+function build(){
+  if(!form.reportValidity()) return;
+  const topic = clean($("topic").value), audience = clean($("audience").value);
+  const outcome = clean($("outcome").value), assets = clean($("assets").value);
+  const stage = $("stage").value, format = $("format").value;
+  const existing = $("existing").value.split(/\n+/).map(clean).filter(Boolean);
+  if(!topic || !audience || !outcome){
+    $("status").textContent = "Enter a topic, audience, and reader outcome."; return;
+  }
+  if(existing.length > 100){
+    $("status").textContent = "Use no more than 100 existing titles."; return;
+  }
+  briefs = recipes.filter(r => stage === "all" || r.stage === stage).map(r => {
+    const title = r.title(topic);
+    const matches = existing.map(t => ({title: t, score: overlap(title, t)})).sort((a,b) => b.score - a.score);
+    return {...r, title, audience, outcome, assets, format,
+      match: matches[0] && matches[0].score >= 0.55 ? matches[0].title : ""};
+  });
+  selected = new Set(); dirty = false;
+  $("result-title").textContent = `${briefs.length} ideas built around your reader’s next step`;
+  $("cards").innerHTML = briefs.map((b,i) => `
+    <article class="card">
+      <span class="tag">${E(b.stage)} &middot; ${E(b.name)}</span>
+      <h3>${E(b.title)}</h3>
+      <p><strong>Reader job:</strong> ${E(b.job)}</p>
+      <p><strong>Useful deliverable:</strong> ${E(b.evidence)}</p>
+      ${b.match ? `<p class="notice"><strong>Review possible wording overlap:</strong> ${E(b.match)}</p>` : ""}
+      <details>
+        <summary>Open the complete brief</summary>
+        <p><strong>Audience:</strong> ${E(b.audience)}</p>
+        <p><strong>Desired outcome:</strong> ${E(b.outcome)}</p>
+        <p><strong>Assets you supplied:</strong> ${E(b.assets || "None supplied. Plan the evidence before making claims.")}</p>
+        <h4>Suggested outline</h4>
+        <ol>${b.sections.map(s => `<li>${E(s)}</li>`).join("")}</ol>
+        <p><strong>Direct-answer instruction:</strong> ${E(b.answer)}</p>
+        <p><strong>Format adaptation:</strong> ${E(formatNotes[b.format])}</p>
+        <p><strong>Next step:</strong> ${E(b.next)}</p>
+        <p><strong>Internal links:</strong> Connect to a prerequisite explanation, a relevant tool or example, and the next logical task. Use real existing URLs.</p>
+        <p class="muted">Before publication: verify claims, label hypothetical examples, review existing page ownership, and disclose material affiliate relationships.</p>
+      </details>
+      <label class="pick">
+        <input type="checkbox" data-pick="${i}" aria-label="${E("Add to shortlist: " + b.title)}">
+        <span>Add this idea to my shortlist</span>
+      </label>
+    </article>`).join("");
+  $("results").hidden = false; $("copy-fallback").hidden = true;
+  selectionState();
+  $("status").textContent = "Briefs created. Wording matches use at least 55% token-set overlap; absence of a match is not an originality check.";
+  $("results").focus();
+}
+function chosen(){ return [...selected].sort((a,b) => a-b).map(i => briefs[i]); }
+function markdown(){
+  return chosen().map((b,i) => `# ${i+1}. ${b.title}
+- Audience: ${b.audience}
+- Reader outcome: ${b.outcome}
+- Journey stage: ${b.stage}
+- Format: ${b.format}
+- Reader job: ${b.job}
+## Evidence to create or verify
+${b.evidence}
+## User-supplied assets
+${b.assets || "None supplied."}
+## Outline
+${b.sections.map((s,j) => `${j+1}. ${s}`).join("\n")}
+## Direct-answer instruction
+${b.answer}
+## Format adaptation
+${formatNotes[b.format]}
+## Next step
+${b.next}
+## Existing-title review
+${b.match || "No close wording match found. This does not establish originality or distinct search intent."}
+## Publication gate
+Verify facts and evidence. Label hypothetical examples. Check existing page ownership.
+Add useful internal links. Disclose affiliate relationships where relevant.
+`).join("\n---\n\n");
+}
+function download(name,text,type){
+  const url = URL.createObjectURL(new Blob([text],{type}));
+  const a = document.createElement("a"); a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+form.addEventListener("submit", e => { e.preventDefault(); build(); });
+$("example").addEventListener("click", () => {
+  $("topic").value = "Affiliate welcome sequences";
+  $("audience").value = "New affiliate publishers";
+  $("outcome").value = "Plan a short welcome sequence with a clear purpose for every email";
+  $("assets").value = "A sequence map and screenshots from my own setup";
+  $("existing").value = ""; $("format").value = "article"; $("stage").value = "all"; build();
+});
+$("reset").addEventListener("click", () => {
+  form.reset(); briefs = []; selected.clear(); dirty = true; $("results").hidden = true;
+  $("status").textContent = "Workspace cleared.";
+});
+$("cards").addEventListener("change", e => {
+  if(!e.target.matches("[data-pick]")) return;
+  const i = Number(e.target.dataset.pick);
+  if(e.target.checked) selected.add(i); else selected.delete(i);
+  selectionState();
+});
+$("select-all").addEventListener("click", () => {
+  selected = new Set(briefs.map((_,i) => i));
+  root.querySelectorAll("[data-pick]").forEach(x => x.checked = true); selectionState();
+});
+$("clear-selection").addEventListener("click", () => {
+  selected.clear(); root.querySelectorAll("[data-pick]").forEach(x => x.checked = false); selectionState();
+});
+$("download-md").addEventListener("click", () => download("content-briefs.md", markdown(), "text/markdown;charset=utf-8"));
+$("download-csv").addEventListener("click", () => {
+  const cell = v => {
+    let s = String(v??""); if(/^\s*[=+\-@]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const rows = [["Title", "Audience", "Reader outcome", "Stage", "Format", "Reader job",
+    "Evidence asset", "Outline", "Next step", "Possible title overlap"],
+    ...chosen().map(b => [b.title, b.audience, b.outcome, b.stage, b.format, b.job,
+      b.evidence, b.sections.join(" | "), b.next, b.match])];
+  download("content-plan.csv", "\uFEFF" + rows.map(r => r.map(cell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+});
+$("copy").addEventListener("click", async () => {
+  const text = markdown();
+  try{ await navigator.clipboard.writeText(text); $("status").textContent = "Selected briefs copied to clipboard."; }
+  catch(_){
+    $("copy-fallback").hidden = false; $("copy-text").value = text;
+    $("copy-text").focus(); $("copy-text").select();
+    $("status").textContent = "Use your device’s copy command to copy the selected text.";
+  }
+});
+})();</script>
+<!-- /wp:html -->

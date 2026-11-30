@@ -1,5 +1,229 @@
 {
  "updated": "2026-11-30",
- "changes": [],
- "by_type": {}
+ "changes": [
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/cozy-mystery-story-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/dark-fantasy-and-horror-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/folklore-and-myth-horror-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/magical-realism-in-love-stories/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/flash-fiction-horror-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/dystopian-world-ya-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/promptgrade/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/magical-realism-writing-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/outreach-email-prompt/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/landing-page-copy-prompt/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/prompt-engineering-framework-for-llms/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/underwater-world-story-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/second-chance-at-romance/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/tales-of-tomorrow-dystopian-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/love-in-the-time-of-war/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/lead-magnet-prompt/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  }
+ ],
+ "by_type": {
+  "fix:faq_schema": {
+   "changes": 24,
+   "measured": 0,
+   "median_lift": null,
+   "click_gain": 0.0
+  }
+ }
 }
