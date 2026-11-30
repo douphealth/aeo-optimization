@@ -1916,5 +1916,33 @@
   "evidence": "commercial intent, no affiliate links",
   "impact": 11.2,
   "key": "add 2 3 recommended products with rel sponsored links near the answer on fitness the best sports to play for a good workout"
+ },
+ {
+  "id": 138,
+  "site": "gearuptofit.com",
+  "action": "add internal links to 29 pages that need them (plan: data/links/gearuptofit.com.json) · the fixer adds them where the anchor already appears",
+  "source": "links",
+  "owner": "agent",
+  "status": "open",
+  "added": "2026-12-01",
+  "done": "",
+  "link": "",
+  "evidence": "28 not indexed · 38 orphans",
+  "impact": 12.2,
+  "key": "links-plan"
+ },
+ {
+  "id": 139,
+  "site": "outdoormisting.com",
+  "action": "add internal links to 10 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears",
+  "source": "links",
+  "owner": "agent",
+  "status": "open",
+  "added": "2026-12-01",
+  "done": "",
+  "link": "",
+  "evidence": "10 not indexed · 1 orphans",
+  "impact": 3.0,
+  "key": "links-plan"
  }
 ]

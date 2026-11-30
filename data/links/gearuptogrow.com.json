@@ -1,23 +1,385 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "suggestions": [
   {
-   "target": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
-   "title": "Mental Wellness: What It Means & How to Support It Daily",
+   "target": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+   "title": "Time Blocking Template: Build a Weekly Schedule",
+   "reason": "rising query: \"time blocking\"",
+   "est_clicks": 18.5,
+   "anchors": [
+    "time blocking example",
+    "blocking schedule",
+    "asana time blocking",
+    "block of time it support plan"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/",
+   "title": "Personal Development: The Complete Practical System",
+   "reason": "not indexed (stale)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Personal Development Hub"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/health/mental-health-sleep/",
+   "title": "Sleep and Mental Health: How Rest Affects Mood & Clarity",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.2,
    "anchors": [
-    "Mental Wellness"
+    "Sleep and Mental Health"
    ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
+   "title": "Self-Improvement Steps: Simple Personal Growth Plan",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Self-Improvement Steps"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/mini-habits/",
+   "title": "Mini Habits: Build Consistency with Tiny Actions",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Mini Habits"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/comfort-zone/",
+   "title": "How to Leave Your Comfort Zone Safely | Gear Up to Grow",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "How to Leave Your Comfort Zone Safely"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
+   "title": "Journaling for Self-Improvement: A Practical Guide",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Journaling for Self-Improvement"
+   ],
+   "context": {},
    "sources": [
     {
-     "url": "https://gearuptogrow.com/blog/",
-     "title": "Latest Guides on Focus, Habits, Productivity & Learning",
-     "relevance": 0.38,
-     "strength": 2.1,
-     "score": 1.175
+     "url": "https://gearuptogrow.com/personal-development/self-improvement/",
+     "title": "Self-Improvement: Useful & Practical Guide | Gear Up to Grow",
+     "relevance": 0.39,
+     "strength": 0.0,
+     "score": 0.392
+    },
+    {
+     "url": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
+     "title": "Self-Improvement Steps: Simple Personal Growth Plan",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "score": 0.316
     }
    ]
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/stress-creativity/",
+   "title": "Stress and Creativity: Use Pressure for Peak Ideas",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Stress and Creativity"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+   "title": "Journaling Benefits: 9 Evidence-Backed Ways to Reduce Stress",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Journaling Benefits"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/reward-yourself/",
+   "title": "How to Reward Yourself: A Monthly Self-Reward System",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "How to Reward Yourself"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
+   "title": "How to Stop Comparing Yourself to Other People",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "How to Stop Comparing Yourself to Other People",
+    "Comparing Yourself"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/stress-response/",
+   "title": "Stress Response: What Happens in Your Mind and Body",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Stress Response"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/gratitude-depression/",
+   "title": "Gratitude and Depression: What It Can and Can’t Do",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Gratitude and Depression"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
+   "title": "Growth Mindset: A Practical Guide | Gear Up to Grow",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Growth Mindset"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/learning-development/employee-empowerment/",
+   "title": "Employee Empowerment: Boost Ownership & Productivity",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Employee Empowerment"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/time-management/",
+   "title": "Time Management: Practical Weekly System | Gear Up to Grow",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Time Management System for Real Workweeks"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/development-plan/",
+   "title": "Personal Development Plan Template (12-Month Example)",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "personal devlopment plan",
+    "personal development plant tables",
+    "personal development plan template",
+    "how to set out personal development plan",
+    "personal developmnet plan layout",
+    "Personal Development Plan Template (12-Month Example)"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/task-priority/",
+   "title": "Task Prioritization: A Decision Framework | Gear Up to Grow",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Task Prioritization"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/stop-excuses/",
+   "title": "Stop Making Excuses & Take Action | Gear Up to Grow",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Stop Making Excuses & Take Action"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
+   "title": "Chronic Stress Management: Symptoms & Solutions",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Chronic Stress Management"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/learning-development/chunking-method/",
+   "title": "Chunking Method: Learn Faster & Improve Recall",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "The Chunking Method",
+    "Chunking Method"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/goal-achievement/",
+   "title": "Goal Achievement: A 7-Step Framework to Finish Goals",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Goal Achievement"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/stress-relief/",
+   "title": "Stress Relief Ideas: Calm Now | Gear Up to Grow",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Stress Relief Ideas"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
+   "title": "How to Recover from Burnout While Working",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "How to Recover from Burnout While Working",
+    "Recover from Burnout While Working"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
+   "title": "Neuroplastic Micro-Habits for Stress & Focus",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "60-Second Micro-Habits for Stress and Focus",
+    "Neuroplastic Micro-Habits for Stress & Focus",
+    "60-Second Micro-Habits for Stress"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/morning-routine/",
+   "title": "Morning Routine: Realistic Guide | Gear Up to Grow",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Morning Routine"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+   "title": "Burnout at Work: Signs, Support, and Next Steps",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Burnout at Work"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/success-habits/",
+   "title": "Success Habits That Actually Compound Over Time",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Success Habits That Actually Compound Over Time"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/learning-development/rapid-skill-learning/",
+   "title": "Rapid Skill Learning: Master New Abilities Faster",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Rapid Skill Learning"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/goal-setting/",
+   "title": "Goal Setting: Follow Through & Achieve Your Goals",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Goal Setting"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/",
+   "title": "Slow Breathing Before Deep Work: What It Can and Cannot Do",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Slow Breathing Before Deep Work"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/learning-development/learn-faster/",
+   "title": "Accelerated Learning: Learn Faster & Retain More",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Accelerated Learning"
+   ],
+   "context": {},
+   "sources": []
   }
  ],
  "targets": 74,

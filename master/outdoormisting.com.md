@@ -1,6 +1,6 @@
 # Outdoor Misting — AEO master doc
 
-_Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 21 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 0
-- Open actions: 9
+- Open actions: 10
 - Google index: 7/21 sitemap URLs indexed (33%) · 4 crawled-not-indexed · 8 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 11 clicks · 1794 impressions · position 23.9 · 2 findings (period-over-period (api))
 - 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -20,6 +20,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 | 7 | drop "- outdoormisting.com" from the SEO title template (fixes 18 titles over 65 characters at once) | seo:template | Eng | open | 2026-11-28 |  |
 | 23 | add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ | monetization | owner | open | 2026-11-28 |  |
 | 24 | add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ | monetization | owner | open | 2026-11-28 |  |
+| 139 | add internal links to 10 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-12-01 |  |
 | 71 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-cooling-solutions/ | seo:striking | agent | open | 2026-11-30 |  |
 | 92 | 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 67 | Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-11-30 |  |

@@ -1,23 +1,337 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "suggestions": [
   {
-   "target": "https://frenchyfab.com/french-bulldog-health-and-wellness/",
-   "title": "French Bulldog Health: Daily Care Tips for Owners",
+   "target": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
+   "title": "French Bulldog History: Origins and What They Were Bred For",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "French Bulldog Health"
+    "french bulldog history",
+    "why were french bulldogs bred",
+    "how did french bulldogs originate",
+    "french bulldog origin",
+    "Bulldog History"
    ],
+   "context": {
+    "Bulldog History": [
+     "French"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
+   "title": "French Bulldog Reverse Sneezing vs Choking: Sounds",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Reverse Sneezing vs Choking",
+    "Bulldog Reverse Sneezing vs Choking",
+    "Reverse Sneezing vs Choking"
+   ],
+   "context": {
+    "Bulldog Reverse Sneezing vs Choking": [
+     "French"
+    ],
+    "Reverse Sneezing vs Choking": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Best Hypoallergenic Dog Food for French Bulldogs",
+    "Hypoallergenic Dog Food"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-colors-guide/",
+   "title": "French Bulldog Colors: Standard and Rare Coats Explained",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Coat Colors and Patterns",
+    "French Bulldog Colors",
+    "Bulldog Coat Colors and Patterns",
+    "Coat Colors and Patterns"
+   ],
+   "context": {
+    "Bulldog Coat Colors and Patterns": [
+     "French"
+    ],
+    "Coat Colors and Patterns": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/stop-french-bulldog-barking/",
+   "title": "Stop French Bulldog Barking: Causes and Calm Training Steps",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Stop French Bulldog Barking",
+    "French Bulldog Barking",
+    "Bulldog Barking"
+   ],
+   "context": {
+    "Bulldog Barking": [
+     "French"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-names-2025-guide/",
+   "title": "174 French Bulldog Names: Practical Naming Framework",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "174 French Bulldog Names"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
+   "title": "Can French Bulldogs Eat a Vegan Diet?",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Can French Bulldogs Eat a Vegan Diet?"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+   "title": "How Much Water Should a French Bulldog Drink? Hydration Guide",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "bulldog drinking water",
+    "how much water should a french bulldog drink",
+    "how much water does the frenchie bulldogs drink",
+    "french bulldog drinking lots of water",
+    "why is my frenchy drinking so much water",
+    "French Bulldog Hydration Tips",
+    "French Bulldog Hydration",
+    "Bulldog Hydration Tips",
+    "Bulldog Hydration",
+    "Hydration Tips",
+    "Hydration Guide"
+   ],
+   "context": {
+    "Bulldog Hydration Tips": [
+     "French"
+    ],
+    "Bulldog Hydration": [
+     "French"
+    ],
+    "Hydration Tips": [
+     "French",
+     "Bulldog"
+    ],
+    "Hydration Guide": [
+     "Water",
+     "French",
+     "Bulldog",
+     "Drink?"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+   "title": "Senior French Bulldog Nutrition: Step-by-Step Guide",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Senior French Bulldog Nutrition"
+   ],
+   "context": {},
    "sources": [
     {
-     "url": "https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/",
-     "title": "French Bulldog vs Pug vs Boston Terrier: Traits, Health",
-     "relevance": 0.3,
-     "strength": 2.0,
-     "score": 0.915
+     "url": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
+     "title": "Senior French Bulldog Care: Health, Diet, and Happiness Tips",
+     "relevance": 0.4,
+     "strength": 3.1,
+     "score": 1.651
     }
    ]
+  },
+  {
+   "target": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+   "title": "Managing French Bulldog Hyperactivity",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Managing French Bulldog Hyperactivity"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
+   "title": "French Bulldog Rescue And Adoption",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Rescue And Adoption",
+    "Bulldog Rescue And Adoption",
+    "Rescue And Adoption"
+   ],
+   "context": {
+    "Bulldog Rescue And Adoption": [
+     "French"
+    ],
+    "Rescue And Adoption": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
+   "title": "French Bulldog Food Sensitivities: Diagnosis and Diet",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Food Sensitivities",
+    "Bulldog Food Sensitivities",
+    "Food Sensitivities"
+   ],
+   "context": {
+    "Bulldog Food Sensitivities": [
+     "French"
+    ],
+    "Food Sensitivities": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/",
+   "title": "French Bulldog Vitamins: Nutrition Basics, Deficiencies",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Vitamins",
+    "Bulldog Vitamins"
+   ],
+   "context": {
+    "Bulldog Vitamins": [
+     "French"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
+   "title": "French Bulldog Sleeping Habits: How Much They Sleep & Why",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "how much sleep do french bulldogs need",
+    "baby french bulldog sleepijn",
+    "french bulldog sleeping posture",
+    "why does my frenchie sleep all day",
+    "frwnchie restless at night",
+    "how many hours do french bulldogs sleep",
+    "French Bulldog Sleeping Habits",
+    "Bulldog Sleeping Habits",
+    "Sleeping Habits"
+   ],
+   "context": {
+    "Bulldog Sleeping Habits": [
+     "French"
+    ],
+    "Sleeping Habits": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
+   "title": "Probiotics for French Bulldogs: Do They Help? What to Know",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Probiotics for French Bulldogs"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
+   "title": "Homemade French Bulldog Treats: 4 Safe, Simple Recipes",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "frenchie treat recipes",
+    "homemade dog biscuit recipes for frenchies",
+    "homemade dog treats for french bulldog",
+    "frnchie blueberry or sweet potaoe treats with yogurt",
+    "french bulldog snack crime at school ideas",
+    "Homemade Dog Treat Recipes for French Bulldogs",
+    "Homemade French Bulldog Treats",
+    "Homemade Dog Treat Recipes"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/legal-considerations-for-french-bulldog-ownership/",
+   "title": "French Bulldog Ownership: 7 Legal Facts You Need to Know",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Ownership",
+    "Bulldog Ownership"
+   ],
+   "context": {
+    "Bulldog Ownership": [
+     "French"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
+   "title": "French Bulldog Licking Paws at Night: Allergy, Yeast, Pain",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Licking Paws at Night",
+    "Bulldog Licking Paws at Night",
+    "Licking Paws at Night"
+   ],
+   "context": {
+    "Bulldog Licking Paws at Night": [
+     "French"
+    ],
+    "Licking Paws at Night": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
   },
   {
    "target": "https://frenchyfab.com/french-bulldog-behavior-modification/",
@@ -25,15 +339,263 @@
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "French Bulldog Behavior Problems"
+    "frenchy behavior issues",
+    "why frenchie puppy is so naughty dog",
+    "why frenchie puppy is so naughty",
+    "frenchie acting strange like they dont know me"
    ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+   "title": "Safe Human Foods for French Bulldogs: List",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Safe Human Foods for French Bulldogs",
+    "Safe Human Foods"
+   ],
+   "context": {},
    "sources": [
     {
-     "url": "https://frenchyfab.com/french-bulldog-training-hub/",
-     "title": "French Bulldog Training & Behavior Hub",
-     "relevance": 0.31,
-     "strength": 2.4,
-     "score": 1.044
+     "url": "https://frenchyfab.com/french-bulldog-puppy-nutrition/",
+     "title": "French Bulldog Puppy Nutrition: Feeding Schedule, Portions",
+     "relevance": 0.36,
+     "strength": 4.1,
+     "score": 1.835
+    },
+    {
+     "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+     "title": "Best Hypoallergenic Dog Food for French Bulldogs",
+     "relevance": 0.36,
+     "strength": 3.0,
+     "score": 1.458
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-weight-guide/",
+   "title": "French Bulldog Weight: Healthy Range and Body Condition",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "french bulldog healthy weight",
+    "average weight for a french bulldog",
+    "french bulldog ideal weight",
+    "french bulldog adult weight kg"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-celebrities/",
+   "title": "Celebrity French Bulldogs: Famous Owners and Lessons",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Celebrity French Bulldogs"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-chewing-solutions/",
+   "title": "French Bulldog Chewing: Why They Chew and How to Stop It",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "1 year old french bulldog chewing",
+    "why does my french bouldogue eat wood",
+    "frenchie puppy gags on sharp treats",
+    "French Bulldogs Chew Everything",
+    "Bulldogs Chew Everything",
+    "Chew Everything"
+   ],
+   "context": {
+    "Bulldogs Chew Everything": [
+     "French"
+    ],
+    "Chew Everything": [
+     "French",
+     "Bulldogs"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/training-games-and-fun-activities-for-french-bulldogs/",
+   "title": "French Bulldog Games: Fun, Safe Games to Play at Home",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Games to Play With Your French Bulldog",
+    "Games to Play"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
+   "title": "Fish Oil for French Bulldogs: Omega-3 Benefits and Safety",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Fish Oil and Omega-3 for French Bulldogs",
+    "Fish Oil for French Bulldogs",
+    "Fish Oil and Omega-3"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-tantrum-management/",
+   "title": "French Bulldog Screaming and Tantrums: Why and How to Calm",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "frenchie scream",
+    "frenchie dog screming",
+    "why do french bulldogs scream",
+    "French Bulldog Tantrums and Screaming",
+    "French Bulldog Screaming and Tantrums",
+    "Bulldog Tantrums and Screaming",
+    "Tantrums and Screaming",
+    "Bulldog Screaming and Tantrums",
+    "Screaming and Tantrums"
+   ],
+   "context": {
+    "Bulldog Tantrums and Screaming": [
+     "French"
+    ],
+    "Tantrums and Screaming": [
+     "French",
+     "Bulldog"
+    ],
+    "Bulldog Screaming and Tantrums": [
+     "French"
+    ],
+    "Screaming and Tantrums": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
+   "title": "French Bulldog Supplements Guide: Joints, Skin, Gut and Calm",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "best supplements for french bulldog skin",
+    "supplements to give a french bulldog",
+    "good omega-3 products for french bulldogs",
+    "best supplement for french bulldogs legs"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
+   "title": "French Bulldog in Snow: Winter Care, Coats and Paw Safety",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "french bulldog cold weather",
+    "walk french bull dog in cold weather",
+    "do french bull dogs get a winter coat",
+    "frenchies programation hivernale",
+    "French Bulldog Winter Care",
+    "French Bulldog in Snow",
+    "Bulldog Winter Care",
+    "Winter Care"
+   ],
+   "context": {
+    "Bulldog Winter Care": [
+     "French"
+    ],
+    "Winter Care": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-apartment-living/",
+   "title": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldogs in Apartments",
+    "French Bulldog Apartment Living Guide",
+    "Bulldogs in Apartments",
+    "French Bulldog Apartment Living",
+    "Bulldog Apartment Living Guide",
+    "Bulldog Apartment Living",
+    "Apartment Living Guide",
+    "Apartment Living"
+   ],
+   "context": {
+    "Bulldogs in Apartments": [
+     "French"
+    ],
+    "Bulldog Apartment Living Guide": [
+     "French"
+    ],
+    "Bulldog Apartment Living": [
+     "French"
+    ],
+    "Apartment Living Guide": [
+     "French",
+     "Bulldog"
+    ],
+    "Apartment Living": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",
+   "title": "Best Pet Insurance for French Bulldogs: BOAS, Hereditary Conditions, and Policy Checks",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Best Pet Insurance for French Bulldogs",
+    "Pet Insurance for French Bulldogs",
+    "Pet Insurance"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-care-guide/",
+   "title": "French Bulldog Care Guide: Health, Feeding & Safety | Frenchy Fab",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "what protects a french bulldog",
+    "french bulldog special care needs",
+    "french bulldog care and maintenance"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/fluffy-french-bulldog-guide/",
+     "title": "Fluffy French Bulldog: Long-Haired Coat, Care and Health",
+     "relevance": 0.36,
+     "strength": 4.7,
+     "score": 2.05
+    },
+    {
+     "url": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
+     "title": "Senior French Bulldog Care: Health, Diet, and Happiness Tips",
+     "relevance": 0.36,
+     "strength": 3.1,
+     "score": 1.457
     }
    ]
   }
