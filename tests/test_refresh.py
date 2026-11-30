@@ -198,3 +198,20 @@ def test_decisions_apply_once_and_switches_override_sites_yaml(tmp_path, monkeyp
     assert cfg.fixes_for(cfg.sites[0]) == ["faq_schema", "refresh"] and cfg.fixes_for(cfg.sites[1]) == ["faq_schema"]
     control.record("site", "frenchyfab.com", "resume")
     assert control.settings()["paused"] == []
+
+
+@pytest.mark.parametrize("has_key", [False, True])
+def test_monday_drafting_runs_with_the_real_drafter(tmp_path, monkeypatch, has_key):
+    """The Monday branch (draft_new) must run with the real Drafter, key or no key: a TypeError here once
+    stopped the refresh step on every site after the publishing part."""
+    from types import SimpleNamespace
+    from aeo import llm
+    from aeo.config import Site
+    from aeo.modules import Ctx
+
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setattr(llm, "has_credentials", lambda: has_key)
+    cfg = SimpleNamespace(fixes_for=lambda site: [], owner="owner")
+    ctx = Ctx(cfg=cfg, day=date(2026, 11, 30), drafter=llm.Drafter(), log=lambda *a: None)
+    out = R.run(ctx, Site(domain="example.com", name="E", wordpress=False), apply=True, draft_new=True)
+    assert out == {"previewed": 0, "published": 0, "drafted": 0, "waiting": 0, "errors": 0}

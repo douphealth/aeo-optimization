@@ -613,3 +613,36 @@ def test_setup_offers_only_read_only_data_keys_to_sibling_repos(monkeypatch):
     assert mod.sibling_targets("GSC_SERVICE_ACCOUNT_JSON", ("o/a", "o/b"), cache) == ["o/a"]
     assert mod.sibling_targets("WP_AUTH_EXAMPLE_COM", ("o/a",), cache) == []     # write access is never shared
     assert mod.sibling_targets("INDEXNOW_KEY", ("o/a",), cache) == []
+
+
+def test_fixer_reports_faq_markup_the_live_page_never_shows(tmp_path, monkeypatch):
+    """A post that holds FAQPage while its live page shows none is reported (one owner action per site),
+    never given a second copy."""
+    from aeo.http import Fetched
+    from aeo.modules import fixer
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setattr(fixer, "auth_for", lambda domain: ("u", "p"))
+    monkeypatch.setattr(fixer, "validate_plan", lambda actions: {"status": "ready"})
+    jobs = [{"url": f"https://example.com/{p}/", "fix": "faq_schema", "row": {"faq_pairs": [["Q1?", "A1"], ["Q2?", "A2"]]}}
+            for p in ("hidden", "shown")]
+    monkeypatch.setattr(fixer, "plan", lambda ctx, site, allowed: jobs)
+    raw = '<p>Text</p><script type="application/ld+json">{"@type":"FAQPage"}</script>'
+
+    class WP:
+        def __init__(self, *a):
+            pass
+
+        def find(self, url):
+            return {"id": 7, "kind": "posts", "raw": raw}
+
+        def save(self, *a):
+            raise AssertionError("must not save")
+    monkeypatch.setattr(fixer, "WordPress", WP)
+    monkeypatch.setattr(fixer, "fetch_as", lambda url, ua: Fetched(url=url, status=200,
+                        text="<html>no markup</html>" if "hidden" in url else '<script>{"@type":"FAQPage"}</script>'))
+    ctx = SimpleNamespace(cfg=Config(sites=[SITE], auto_fix=["faq_schema"]), day=DAY, log=lambda *a: None, owner="owner")
+    out = fixer.run(ctx, Site(domain="example.com", name="E", wordpress=True), apply=True)
+    assert out["applied"] == 0
+    assert [r["detail"] for r in out["log"]] == [fixer.HIDDEN_FAQ, "FAQPage already in the post"]
+    acts = [a for a in store.actions() if a["site"] == "example.com"]
+    assert len(acts) == 1 and acts[0]["action"].startswith("1 post has FAQPage markup") and acts[0]["link"] == "https://example.com/hidden/"

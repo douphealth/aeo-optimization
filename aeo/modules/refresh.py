@@ -1024,7 +1024,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
             rec.setdefault("preview", {})["error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
             ctx.log(f"[{site.domain}] refresh {rec.get('id')}: {type(exc).__name__}: {str(exc)[:160]}")
         save(site.domain, items)
-    if draft_new and ctx.drafter.available():
+    if draft_new and ctx.drafter.available:   # a property, not a method
         from ..wp import post_ids
         for cand in candidates(site, ctx.day, items)[:MAX_DRAFTS_PER_SITE]:
             try:

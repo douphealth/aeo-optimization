@@ -244,6 +244,9 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
     return rec
 
 
+HIDDEN_FAQ = "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+
+
 def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> dict:
     url, fix, row = job["url"], job["fix"], job["row"]
     rec = {"date": str(ctx.day), "url": url, "fix": fix, "result": "", "detail": ""}
@@ -255,7 +258,12 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
     gutenberg = "<!-- wp:" in raw
     if fix == "faq_schema":
         if "FAQPage" in raw or FAQ_MARK in raw:
-            rec.update(result="skipped", detail="FAQPage already in the post")
+            live = fetch_as(url, "Googlebot")
+            if live.status == 200 and "FAQPage" not in live.text:
+                # never a second copy: once the filter is found, the first one would show up too
+                rec.update(result="skipped", detail=HIDDEN_FAQ)
+            else:
+                rec.update(result="skipped", detail="FAQPage already in the post")
             return rec
         pairs = row.get("faq_pairs") or []
         if len(pairs) < 2:
@@ -371,6 +379,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
         if apply and rec["result"] in ("live", "saved"):
             time.sleep(site.fix_pause)
+    hidden = [r["url"] for r in log if r.get("detail") == HIDDEN_FAQ]
+    if apply and hidden:
+        store.add_action(site.domain, (f"{len(hidden)} posts have" if len(hidden) != 1 else "1 post has") + " FAQPage markup in WordPress that never reaches the live page: "
+                         "find the plugin or theme setting that strips <script> from post content, e.g. "
+                         f"{hidden[0]}", "fix", ctx.owner, link=hidden[0],
+                         evidence=f"{len(hidden)} posts on {ctx.day}", key=f"hidden-faqpage-{site.domain}")
     if apply:
         history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
         store.write_json(store.data("fixes", f"{site.domain}.json"), history + [r for r in log if r["result"] not in ("planned", "deferred")])
