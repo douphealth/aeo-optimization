@@ -22,7 +22,7 @@
      "area": "Indexation",
      "title": "drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
      "page": "",
-     "evidence": "47/474 indexed · value measured: 0 clicks over 47 indexed pages in 28 days",
+     "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
      "owner": "Eng",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
@@ -33,9 +33,9 @@
     {
      "type": "bing_index",
      "area": "Indexation",
-     "title": "Bing indexes 3,687 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "title": "Bing indexes 3,692 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
      "page": "",
-     "evidence": "3,687 in Bing's index vs 474 sitemap URLs (8x); not valued in clicks",
+     "evidence": "3,692 in Bing's index vs 474 sitemap URLs (8x); not valued in clicks",
      "owner": "owner",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
@@ -103,7 +103,7 @@
    "workstreams": [
     {
      "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
-     "driver": "2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
+     "driver": "175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "area": "Indexation"
     }
    ],
@@ -111,28 +111,28 @@
     {
      "type": "index_discovery",
      "area": "Indexation",
-     "title": "2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
+     "title": "175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "page": "",
-     "evidence": "47/474 indexed · value measured: 0 clicks over 47 indexed pages in 28 days",
+     "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
      "owner": "agent",
-     "raw_monthly_clicks": 0.0,
+     "raw_monthly_clicks": 0.8,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 0.0,
+     "adjusted_monthly_clicks": 0.2,
      "effort_weeks": 2,
-     "score": 0.0
+     "score": 1.44
     },
     {
      "type": "index_discovery",
      "area": "Indexation",
-     "title": "175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "title": "2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
      "page": "",
-     "evidence": "47/474 indexed · value measured: 0 clicks over 47 indexed pages in 28 days",
+     "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
      "owner": "agent",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.3,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 2,
-     "score": 0.0
+     "score": 0.02
     }
    ]
   },
@@ -146,13 +146,13 @@
      "area": "Indexation",
      "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
      "page": "",
-     "evidence": "47/474 indexed · value measured: 0 clicks over 47 indexed pages in 28 days",
+     "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
      "owner": "owner",
-     "raw_monthly_clicks": 0.0,
+     "raw_monthly_clicks": 0.3,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 0.0,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 0.0
+     "score": 0.31
     }
    ]
   }
@@ -296,22 +296,48 @@
   {
    "type": "index_discovery",
    "area": "Indexation",
+   "title": "175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+   "page": "",
+   "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.8,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 2,
+   "score": 1.44
+  },
+  {
+   "type": "index_concentrate",
+   "area": "Indexation",
+   "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+   "page": "",
+   "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+   "owner": "owner",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.31
+  },
+  {
+   "type": "index_discovery",
+   "area": "Indexation",
    "title": "2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
    "page": "",
-   "evidence": "47/474 indexed · value measured: 0 clicks over 47 indexed pages in 28 days",
+   "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.3,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 2,
-   "score": 0.0
+   "score": 0.02
   },
   {
    "type": "index_utility",
    "area": "Indexation",
    "title": "drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
    "page": "",
-   "evidence": "47/474 indexed · value measured: 0 clicks over 47 indexed pages in 28 days",
+   "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
    "owner": "Eng",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.5,
@@ -320,37 +346,11 @@
    "score": 0.0
   },
   {
-   "type": "index_concentrate",
-   "area": "Indexation",
-   "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
-   "page": "",
-   "evidence": "47/474 indexed · value measured: 0 clicks over 47 indexed pages in 28 days",
-   "owner": "owner",
-   "raw_monthly_clicks": 0.0,
-   "confidence": 0.3,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 4,
-   "score": 0.0
-  },
-  {
-   "type": "index_discovery",
-   "area": "Indexation",
-   "title": "175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
-   "page": "",
-   "evidence": "47/474 indexed · value measured: 0 clicks over 47 indexed pages in 28 days",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.0,
-   "confidence": 0.3,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 2,
-   "score": 0.0
-  },
-  {
    "type": "bing_index",
    "area": "Indexation",
-   "title": "Bing indexes 3,687 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "title": "Bing indexes 3,692 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
    "page": "",
-   "evidence": "3,687 in Bing's index vs 474 sitemap URLs (8x); not valued in clicks",
+   "evidence": "3,692 in Bing's index vs 474 sitemap URLs (8x); not valued in clicks",
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.5,

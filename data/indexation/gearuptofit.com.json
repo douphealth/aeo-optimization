@@ -1,7 +1,7 @@
 {
  "updated": "2026-11-30",
  "inspected": "2026-11-27",
- "source": "github:douphealth/amazon-optimization",
+ "source": "api",
  "total": 530,
  "indexed": 1,
  "rate": 0.002,
@@ -13,6 +13,24 @@
  "per_page_clicks": 0.29,
  "value_basis": "portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
  "sitemaps": [
+  {
+   "path": "https://gearuptofit.com/feed/",
+   "last_submitted": "2026-11-29",
+   "last_downloaded": "2026-11-29",
+   "pending": "False",
+   "errors": "0",
+   "warnings": "0",
+   "web_urls": "11"
+  },
+  {
+   "path": "https://gearuptofit.com/sitemap_index.xml",
+   "last_submitted": "2026-11-28",
+   "last_downloaded": "2026-11-28",
+   "pending": "False",
+   "errors": "0",
+   "warnings": "0",
+   "web_urls": "1262"
+  },
   {
    "path": "https://gearuptofit.com/sitemap-lovable.xml",
    "last_submitted": "2026-11-27",
@@ -48,33 +66,6 @@
    "errors": "0",
    "warnings": "0",
    "web_urls": "501"
-  },
-  {
-   "path": "https://gearuptofit.com/sitemap_index.xml",
-   "last_submitted": "2026-11-26",
-   "last_downloaded": "2026-11-26",
-   "pending": "False",
-   "errors": "0",
-   "warnings": "0",
-   "web_urls": "1262"
-  },
-  {
-   "path": "https://gearuptofit.com/feed/",
-   "last_submitted": "2026-11-15",
-   "last_downloaded": "2026-11-15",
-   "pending": "False",
-   "errors": "0",
-   "warnings": "0",
-   "web_urls": "11"
-  },
-  {
-   "path": "https://gearuptofit.com/watch-match/sitemap.xml",
-   "last_submitted": "2026-10-20",
-   "last_downloaded": "2026-11-21",
-   "pending": "False",
-   "errors": "0",
-   "warnings": "0",
-   "web_urls": "273"
   }
  ],
  "findings": [
@@ -95,12 +86,6 @@
    "owner": "Eng",
    "est_clicks": 0.0,
    "action": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages"
-  },
-  {
-   "key": "sitemap_bloat",
-   "owner": "Eng",
-   "est_clicks": 0.0,
-   "action": "Search Console reads 817 URLs from 5 sitemaps, but the content crawl found 530 pages: check each lists only pages you want indexed (/sitemap-posts.xml (501), /watch-match/sitemap.xml (273), /sitemap-pages.xml (28), /category-sitemap.xml (12))"
   }
  ],
  "pages": [
@@ -253,21 +238,6 @@
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
    "est_clicks": 0.3
-  },
-  {
-   "url": "https://gearuptofit.com/review/apple-watch-series-12/",
-   "bucket": "unknown",
-   "coverage": "URL is unknown to Google",
-   "last_crawl": "",
-   "inspected": "2026-11-27",
-   "words": 8368,
-   "score": 97,
-   "inlinks": 6,
-   "title": "Apple Watch Series 12 Review: Worth It for Runners in 2026? | GearUpToFit",
-   "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
-   "action": "link to it from 2-3 indexed pages on the same topic",
-   "owner": "agent",
-   "est_clicks": 0.4
   },
   {
    "url": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
@@ -757,7 +727,7 @@
    "inspected": "2026-11-27",
    "words": 2177,
    "score": 97,
-   "inlinks": 3,
+   "inlinks": 2,
    "title": "2025 Guide to Effective Home Workouts Using AMRAP Training | GearUpToFit",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
@@ -990,6 +960,36 @@
    "est_clicks": 0.3
   },
   {
+   "url": "https://gearuptofit.com/review/apple-watch-series-12/",
+   "bucket": "unknown",
+   "coverage": "URL is unknown to Google",
+   "last_crawl": "",
+   "inspected": "2026-11-27",
+   "words": 8368,
+   "score": 95,
+   "inlinks": 6,
+   "title": "Apple Watch Series 12 Review: Worth It for Runners in 2026? | GearUpToFit",
+   "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
+   "action": "link to it from 2-3 indexed pages on the same topic",
+   "owner": "agent",
+   "est_clicks": 0.4
+  },
+  {
+   "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
+   "bucket": "unknown",
+   "coverage": "URL is unknown to Google",
+   "last_crawl": "",
+   "inspected": "2026-11-27",
+   "words": 6239,
+   "score": 95,
+   "inlinks": 4,
+   "title": "Apple Watch Ultra 4 Review: Worth $799 for Runners in 2026? | GearUpToFit",
+   "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
+   "action": "link to it from 2-3 indexed pages on the same topic",
+   "owner": "agent",
+   "est_clicks": 0.4
+  },
+  {
    "url": "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/",
    "bucket": "unknown",
    "coverage": "URL is unknown to Google",
@@ -1192,7 +1192,7 @@
    "inspected": "2026-11-27",
    "words": 1442,
    "score": 95,
-   "inlinks": 3,
+   "inlinks": 2,
    "title": "ASICS Sonicblast: Long Runs Supertrainer, Tempo - Marathon | GearUpToFit",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
@@ -1273,21 +1273,6 @@
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
    "est_clicks": 0.3
-  },
-  {
-   "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
-   "bucket": "unknown",
-   "coverage": "URL is unknown to Google",
-   "last_crawl": "",
-   "inspected": "2026-11-27",
-   "words": 6239,
-   "score": 93,
-   "inlinks": 4,
-   "title": "Apple Watch Ultra 4 Review: Worth $799 for Runners in 2026? | GearUpToFit",
-   "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
-   "action": "link to it from 2-3 indexed pages on the same topic",
-   "owner": "agent",
-   "est_clicks": 0.4
   },
   {
    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-that-gain-weight/",
@@ -3712,7 +3697,7 @@
    "inspected": "2026-11-27",
    "words": 3561,
    "score": 82,
-   "inlinks": 4,
+   "inlinks": 3,
    "title": "Top Dumbbell Sets for Home Fitness in 2025: Our Expert Guide | GearUpToFit",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
@@ -5840,11 +5825,11 @@
    "coverage": "Crawled - currently not indexed",
    "last_crawl": "2026-06-14",
    "inspected": "2026-11-27",
-   "words": 49,
+   "words": 47,
    "score": 98,
    "inlinks": 523,
    "title": "Reviews Hub | Running Shoes, Watches & Fitness Gear | GearUpToFit",
-   "reason": "crawled, not indexed: thin (49 words)",
+   "reason": "crawled, not indexed: thin (47 words)",
    "action": "merge it into the strongest page on the topic (301), or noindex it",
    "owner": "agent",
    "est_clicks": 0.3
@@ -6425,11 +6410,11 @@
    "coverage": "Crawled - currently not indexed",
    "last_crawl": "2026-10-05",
    "inspected": "2026-11-27",
-   "words": 51,
+   "words": 47,
    "score": 95,
    "inlinks": 121,
    "title": "Fitness Articles | Workouts, HIIT, Strength Training & Exercise Guides | GearUpToFit",
-   "reason": "crawled, not indexed: thin (51 words)",
+   "reason": "crawled, not indexed: thin (47 words)",
    "action": "merge it into the strongest page on the topic (301), or noindex it",
    "owner": "agent",
    "est_clicks": 0.3
@@ -7260,6 +7245,21 @@
    "est_clicks": 0.4
   },
   {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
+   "bucket": "crawled",
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-10-15",
+   "inspected": "2026-11-27",
+   "words": 3186,
+   "score": 82,
+   "inlinks": 4,
+   "title": "Garmin Forerunner 165 Review (2026): Specs, Price & vs 265 | GearUpToFit",
+   "reason": "crawled, not indexed: Google judged it not worth indexing yet",
+   "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
+   "owner": "agent",
+   "est_clicks": 0.4
+  },
+  {
    "url": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/",
    "bucket": "crawled",
    "coverage": "Crawled - currently not indexed",
@@ -7389,21 +7389,6 @@
    "score": 80,
    "inlinks": 517,
    "title": "How to Choose Running Shoes: 6-Step Fit & Gait Guide (2026) | GearUpToFit",
-   "reason": "crawled, not indexed: Google judged it not worth indexing yet",
-   "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
-   "owner": "agent",
-   "est_clicks": 0.3
-  },
-  {
-   "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
-   "bucket": "crawled",
-   "coverage": "Crawled - currently not indexed",
-   "last_crawl": "2026-10-15",
-   "inspected": "2026-11-27",
-   "words": 3186,
-   "score": 80,
-   "inlinks": 4,
-   "title": "Garmin Forerunner 165 Review (2026): Specs, Price & vs 265 | GearUpToFit",
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",

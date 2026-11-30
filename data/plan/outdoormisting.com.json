@@ -58,6 +58,11 @@
      "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
      "driver": "10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "area": "Indexation"
+    },
+    {
+     "workstream": "Expand near-page-1 pages with what the top results have and they lack",
+     "driver": "Build on momentum for \"outdoor cooling system\": strengthen the ranking page or create a dedicated page.",
+     "area": "Rankings"
     }
    ],
    "items": [
@@ -66,7 +71,7 @@
      "area": "Consolidation",
      "title": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
      "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-     "evidence": "3 URLs share 112 impr.: /popular-outdoor-cooling-brands/ 62%, /future-trends-outdoor-cooling-solutions/ 27%, /outdoor-cooling-solutions-humid-climates/ 12%",
+     "evidence": "3 URLs share 108 impr.: /popular-outdoor-cooling-brands/ 61%, /future-trends-outdoor-cooling-solutions/ 25%, /outdoor-cooling-solutions-humid-climates/ 14%",
      "owner": "agent",
      "raw_monthly_clicks": 1.6,
      "confidence": 0.4,
@@ -86,6 +91,19 @@
      "adjusted_monthly_clicks": 0.2,
      "effort_weeks": 2,
      "score": 1.12
+    },
+    {
+     "type": "rising_query",
+     "area": "Rankings",
+     "title": "Build on momentum for \"outdoor cooling system\": strengthen the ranking page or create a dedicated page.",
+     "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+     "evidence": "Impr +30%, pos ↓4.5",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 2,
+     "score": 0.0
     },
     {
      "type": "index_discovery",
@@ -276,7 +294,7 @@
    "area": "Consolidation",
    "title": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-   "evidence": "3 URLs share 112 impr.: /popular-outdoor-cooling-brands/ 62%, /future-trends-outdoor-cooling-solutions/ 27%, /outdoor-cooling-solutions-humid-climates/ 12%",
+   "evidence": "3 URLs share 108 impr.: /popular-outdoor-cooling-brands/ 61%, /future-trends-outdoor-cooling-solutions/ 25%, /outdoor-cooling-solutions-humid-climates/ 14%",
    "owner": "agent",
    "raw_monthly_clicks": 1.6,
    "confidence": 0.4,
@@ -348,6 +366,19 @@
    "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
    "score": 0.16
+  },
+  {
+   "type": "rising_query",
+   "area": "Rankings",
+   "title": "Build on momentum for \"outdoor cooling system\": strengthen the ranking page or create a dedicated page.",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "evidence": "Impr +30%, pos ↓4.5",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 2,
+   "score": 0.0
   },
   {
    "type": "index_utility",

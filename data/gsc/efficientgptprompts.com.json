@@ -1,23 +1,25 @@
 {
  "updated": "2026-11-30",
- "mode": "current-only",
+ "mode": "period-over-period (api)",
  "property": "sc-domain:efficientgptprompts.com",
  "window": [
-  "2026-10-28",
-  "2026-11-24"
+  "2026-10-31",
+  "2026-11-27"
  ],
- "prior": null,
+ "prior": [
+  "2026-10-03",
+  "2026-10-30"
+ ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 8,
-  "clicks_prior": 1,
-  "impressions": 1403,
-  "impressions_prior": 926,
-  "position": 26.71,
-  "position_prior": 48.79,
+  "clicks": 11,
+  "clicks_prior": 3,
+  "impressions": 1486,
+  "impressions_prior": 830,
+  "position": 27.38,
+  "position_prior": 47.16,
   "low_volume": true,
-  "low_volume_threshold": 1000,
-  "prior_source": "daily totals"
+  "low_volume_threshold": 1000
  },
  "counts": {
   "critical": 0,
@@ -29,18 +31,81 @@
  "items": [
   {
    "type": "cannibalization",
-   "page": "https://efficientgptprompts.com/promptgrade/",
+   "page": "https://efficientgptprompts.com/prompt-testing-methodology/",
    "query": "prompt score",
    "priority": "unrated",
    "est_clicks": 0.2,
    "basis": "est.",
-   "evidence": "3 URLs share 67 impr.: /promptgrade/ 31%, /prompt-testing-methodology/ 16%, / 52%",
-   "action": "Consolidate \"prompt score\" onto /promptgrade/; merge or redirect the competing URLs after an intent check."
+   "evidence": "3 URLs share 70 impr.: /prompt-testing-methodology/ 14%, /promptgrade/ 33%, / 53%",
+   "action": "Consolidate \"prompt score\" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check."
   }
  ],
- "breakdown": [],
- "not_evaluated": [
-  "declining pages",
-  "rising queries"
- ]
+ "breakdown": [
+  {
+   "query": "ai consultancy project template",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 98.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "ai earnings preview workflow",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 18.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "ai prompt analyzer",
+   "clicks": 0,
+   "devices": {
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 46.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "ai prompt libraries for customer service workflows",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 85.33
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "ai prompt library for business",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 88.73
+    }
+   },
+   "countries": [],
+   "note": ""
+  }
+ ],
+ "not_evaluated": []
 }

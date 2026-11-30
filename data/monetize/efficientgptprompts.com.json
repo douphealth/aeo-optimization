@@ -12,19 +12,19 @@
    "url": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
    "issue": "demand 12, earns nothing",
    "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
-   "impact": 12.3
+   "impact": 11.7
   },
   {
    "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
-   "issue": "demand 6, earns nothing",
+   "issue": "demand 7, earns nothing",
    "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
-   "impact": 5.9
+   "impact": 6.8
   },
   {
    "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
-   "issue": "demand 6, earns nothing",
+   "issue": "demand 5, earns nothing",
    "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
-   "impact": 5.5
+   "impact": 5.0
   },
   {
    "url": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
@@ -36,13 +36,7 @@
    "url": "https://efficientgptprompts.com/best-ai-prompts-for-agencies-2026-guide/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.1
-  },
-  {
-   "url": "https://efficientgptprompts.com/alternative-reality-plots/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.1
+   "impact": 3.2
   },
   {
    "url": "https://efficientgptprompts.com/best-ai-prompts-for-founders-2026-guide/",
@@ -52,6 +46,12 @@
   },
   {
    "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  },
+  {
+   "url": "https://efficientgptprompts.com/alternative-reality-plots/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3

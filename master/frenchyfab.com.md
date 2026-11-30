@@ -10,7 +10,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
 - Open actions: 8
 - Google index: 32/161 sitemap URLs indexed (20%) · 34 crawled-not-indexed · 70 discovered · 25 unknown (inspected 2026-11-27)
-- Search Console 2026-10-28..2026-11-24: 0 clicks · 106 impressions · position 6.2 · 0 findings (current-only)
+- Search Console 2026-10-31..2026-11-27: 0 clicks · 96 impressions · position 9.1 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
@@ -116,6 +116,7 @@ Unchecked (blocked or down): none
 
 ## Weekly results
 
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 8.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 3.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 3.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 3.0}
@@ -123,6 +124,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)

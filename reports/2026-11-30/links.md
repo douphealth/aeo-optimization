@@ -211,3 +211,73 @@ Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/out
 2. agent: link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/ (anchor "Climate Fiction Prompts") · not indexed (unknown)
 *Internal links — Nov 30* · 2 pages to link · 0 orphans · auto-fix on
 Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/efficientgptprompts.com.json
+
+## gearuptofit.com
+
+*Do next*
+1. no internal links needed this week
+*Internal links — Nov 30* · 0 pages to link · 38 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/gearuptofit.com.json
+
+## plantastichaven.com
+
+*Do next*
+1. agent: link /houseplants-for-low-light/ from /houseplants-for-air-conditioning/ (anchor "indoor plants low light") · rising query: "indoor plants low light"
+2. agent: link /how-to-start-a-philodendron/ from /monstera-care-guide/ (anchor "how to grow philodendron") · rising query: "when to plant philodendron"
+3. agent: link /prince-of-orange-philodendron/ from /philodendron-pink-princess-care/ (anchor "Prince of Orange Philodendron Care") · not indexed (crawled)
+*Internal links — Nov 30* · 5 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/plantastichaven.com.json
+
+## micegoneguide.com
+
+*Do next*
+1. agent: link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/ (anchor "Mouse Allergy Risks") · not indexed (discovered)
+*Internal links — Nov 30* · 1 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/micegoneguide.com.json
+
+## gearuptogrow.com
+
+*Do next*
+1. agent: link /mental-wellness/mental-wellness-guide/ from /blog/ (anchor "Mental Wellness") · not indexed (discovered)
+*Internal links — Nov 30* · 1 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/gearuptogrow.com.json
+
+## affiliatemarketingforsuccess.com
+
+*Do next*
+1. no internal links needed this week
+*Internal links — Nov 30* · 0 pages to link · 1 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/affiliatemarketingforsuccess.com.json
+
+## frenchyfab.com
+
+*Do next*
+1. agent: link /french-bulldog-health-and-wellness/ from /french-bulldog-vs-other-breeds-a-comparison/ (anchor "French Bulldog Health") · not indexed (discovered)
+2. agent: link /french-bulldog-behavior-modification/ from /french-bulldog-training-hub/ (anchor "French Bulldog Behavior Problems") · not indexed (discovered)
+*Internal links — Nov 30* · 2 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/frenchyfab.com.json
+
+## mysticaldigits.com
+
+*Do next*
+1. agent: link /what-are-my-astrology-houses/ from /house-numerology-calculator-guide/ (anchor "What Are My Astrology Houses?") · not indexed (discovered)
+2. agent: link /what-is-my-master-number-in-numerology/ from /the-power-trio-decoding-numerology-numbers-11-22-and-33/ (anchor "Master Number Numerology") · not indexed (discovered)
+3. agent: link /exploring-compatibility-with-life-path-number-33/ from /the-power-of-life-path-number-1-2/ (anchor "Life Path 33 Compatibility") · not indexed (discovered)
+*Internal links — Nov 30* · 7 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/mysticaldigits.com.json
+
+## outdoormisting.com
+
+*Do next*
+1. no internal links needed this week
+*Internal links — Nov 30* · 0 pages to link · 1 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/outdoormisting.com.json
+
+## efficientgptprompts.com
+
+*Do next*
+1. agent: link /travel-reflection-journal-prompts/ from /nature-and-environment-journal-prompts/ (anchor "Travel Reflection Journal Prompts") · not indexed (stale)
+2. agent: link /nature-and-environment-story-ideas/ from /nature-and-environment-journal-prompts/ (anchor "Nature and Environment Story Ideas") · not indexed (stale)
+3. agent: link /small-town-secrets-rural-prompts/ from /the-small-town-with-big-secrets/ (anchor "Small Town Secrets Writing Prompts") · not indexed (stale)
+*Internal links — Nov 30* · 3 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/efficientgptprompts.com.json

@@ -8,21 +8,24 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 109 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 8
+- Open actions: 11
 - Google index: 38/109 sitemap URLs indexed (35%) · 18 crawled-not-indexed · 38 discovered · 14 unknown (inspected 2026-11-27)
-- Search Console 2026-10-28..2026-11-24: 5 clicks · 1479 impressions · position 34.5 · 0 findings (current-only)
-- 90-day plan: +11 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- Search Console 2026-10-31..2026-11-27: 5 clicks · 1597 impressions · position 34.3 · 4 findings (period-over-period (api))
+- 90-day plan: +9 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 70 | answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title on /productivity/time-blocking-guide/ | seo:striking | agent | open | 2026-11-30 |  |
+| 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 76 | concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 77 | 52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 106 | add internal links to 4 pages that need them (plan: data/links/gearuptogrow.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 127 | Build on momentum for "context switching": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
+| 128 | Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
 | 114 | 1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
 | 120 | Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
 | 78 | decide on 1 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank | index:noindex_in_sitemap | owner | done | 2026-11-30 | 2026-11-30 |
@@ -37,19 +40,20 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+11 organic clicks a month** across 20 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+9 organic clicks a month** across 22 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
 - Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /mental-wellness/mental-wellness-guide/ from /blog/)
   - link /mental-wellness/mental-wellness-guide/ from /blog/ · +0/mo adj. · 35% conf. · 1w
-  - Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or k · +0/mo adj. · 50% conf. · 1w
+  - Bing indexes 2,539 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or k · +0/mo adj. · 50% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
-- Expand near-page-1 pages with what the top results have and they lack (driver: answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title)
+- Expand near-page-1 pages with what the top results have and they lack (driver: Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page.)
 - Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link )
-  - answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title · +9/mo adj. · 35% conf. · 2w
+  - Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. · +7/mo adj. · 35% conf. · 2w
   - 52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
-  - 1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod · +0/mo adj. · 30% conf. · 2w
+  - Build on momentum for "context switching": strengthen the ranking page or create a dedicated page. · +0/mo adj. · 35% conf. · 2w
+  - Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. · +0/mo adj. · 35% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
   - concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best  · +1/mo adj. · 30% conf. · 4w
@@ -120,6 +124,7 @@ Unchecked (blocked or down): none
 
 ## Weekly results
 
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 402.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 346.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 346.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 346.0}
@@ -127,6 +132,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)

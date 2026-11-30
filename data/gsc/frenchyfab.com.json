@@ -1,23 +1,25 @@
 {
  "updated": "2026-11-30",
- "mode": "current-only",
+ "mode": "period-over-period (api)",
  "property": "sc-domain:frenchyfab.com",
  "window": [
-  "2026-10-28",
-  "2026-11-24"
+  "2026-10-31",
+  "2026-11-27"
  ],
- "prior": null,
+ "prior": [
+  "2026-10-03",
+  "2026-10-30"
+ ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 0,
   "clicks_prior": 0,
-  "impressions": 106,
-  "impressions_prior": 43,
-  "position": 6.18,
-  "position_prior": 6.88,
+  "impressions": 96,
+  "impressions_prior": 53,
+  "position": 9.12,
+  "position_prior": 6.02,
   "low_volume": true,
-  "low_volume_threshold": 1000,
-  "prior_source": "daily totals"
+  "low_volume_threshold": 1000
  },
  "counts": {
   "critical": 0,
@@ -27,9 +29,72 @@
  },
  "low_volume": true,
  "items": [],
- "breakdown": [],
- "not_evaluated": [
-  "declining pages",
-  "rising queries"
- ]
+ "breakdown": [
+  {
+   "query": "best french bulldog harness",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 29.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "best harness for frenchies",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 45.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "best low-calorie dog food for french bulldogs",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 1.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "bulldog hypoallergenic",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 21.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "dog food for french bulldog",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 29.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  }
+ ],
+ "not_evaluated": []
 }

@@ -10,7 +10,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 11
 - Google index: 1/120 sitemap URLs indexed (1%) · 17 crawled-not-indexed · 0 discovered · 102 unknown (inspected 2026-11-27)
-- Search Console 2026-10-28..2026-11-24: 4 clicks · 37 impressions · position 4.4 · 0 findings (current-only)
+- Search Console 2026-10-31..2026-11-27: 4 clicks · 36 impressions · position 4.5 · 0 findings (period-over-period (api))
 - 90-day plan: +2 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
@@ -41,7 +41,7 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
   - drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
-  - Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or  · +0/mo adj. · 50% conf. · 1w
+  - Bing indexes 14,099 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or  · +0/mo adj. · 50% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 - Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link)
@@ -126,6 +126,7 @@ Unchecked (blocked or down): none
 
 ## Weekly results
 
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0, 'weekday': 0, 'nonbrand': 0, 'impressions': 0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 0.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 0.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 0.0}
@@ -133,6 +134,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)

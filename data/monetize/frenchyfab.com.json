@@ -9,16 +9,16 @@
  },
  "items": [
   {
-   "url": "https://frenchyfab.com/review-methodology/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.8
-  },
-  {
    "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.5
+   "impact": 4.0
+  },
+  {
+   "url": "https://frenchyfab.com/review-methodology/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.7
   },
   {
    "url": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",

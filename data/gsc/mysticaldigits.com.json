@@ -1,23 +1,25 @@
 {
  "updated": "2026-11-30",
- "mode": "current-only",
+ "mode": "period-over-period (api)",
  "property": "sc-domain:mysticaldigits.com",
  "window": [
-  "2026-10-28",
-  "2026-11-24"
+  "2026-10-31",
+  "2026-11-27"
  ],
- "prior": null,
+ "prior": [
+  "2026-10-03",
+  "2026-10-30"
+ ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 0,
+  "clicks": 1,
   "clicks_prior": 0,
-  "impressions": 181,
-  "impressions_prior": 9,
-  "position": 40.75,
+  "impressions": 495,
+  "impressions_prior": 6,
+  "position": 53.86,
   "position_prior": 1.0,
   "low_volume": true,
-  "low_volume_threshold": 1000,
-  "prior_source": "daily totals"
+  "low_volume_threshold": 1000
  },
  "counts": {
   "critical": 0,
@@ -27,9 +29,77 @@
  },
  "low_volume": true,
  "items": [],
- "breakdown": [],
- "not_evaluated": [
-  "declining pages",
-  "rising queries"
- ]
+ "breakdown": [
+  {
+   "query": "0707 angel number meaning",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 66.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "0808 angel number meaning",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 88.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "111 angel number career",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 48.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "111 angel number meaning love",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 58.33
+    },
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 67.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "111 angel number twin flame separation",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 43.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  }
+ ],
+ "not_evaluated": []
 }

@@ -6,7 +6,7 @@ Tracker: 7 added last week, 0 done, 0 open >14 days
 ```
 EfficientGPTPrompts AEO & SEO: Nov 22–Nov 28 vs Nov 15–Nov 21
 Notes
-- Search: all countries · daily totals only (non-brand needs the Search Console API)
+- Search: all countries
 - AEO: no AI answers collected yet (add an answer-engine key); baseline not recorded
 AI answers (same questions & engines both weeks)
 Engine         Answers   Name   Cite  WoW
@@ -18,11 +18,11 @@ AI referrals (GA4)
 Sessions              n/a     n/a
 Google search (all countries)
                      Last   Prior  WoW
-Clicks                  1       0  new
-Clicks Mon–Fri          1       0  new
-Non-brand clicks      n/a     n/a  
-Impressions           210     726  -71%
+Clicks                  0       0  0%
+Clicks Mon–Fri          0       0  0%
+Non-brand clicks        0       0  0%
+Impressions           141     133  +6%
 ```
 What moved
 - alerts: 0 lost, 0 takeovers, 0 wins
-- Google: 1 clicks (new), 210 impressions
+- Google: 0 clicks (0%), 141 impressions

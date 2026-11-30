@@ -1,29 +1,31 @@
 {
  "updated": "2026-11-30",
- "mode": "current-only",
+ "mode": "period-over-period (api)",
  "property": "sc-domain:plantastichaven.com",
  "window": [
-  "2026-10-28",
-  "2026-11-24"
+  "2026-10-31",
+  "2026-11-27"
  ],
- "prior": null,
+ "prior": [
+  "2026-10-03",
+  "2026-10-30"
+ ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 188,
-  "clicks_prior": 331,
-  "impressions": 21707,
-  "impressions_prior": 25030,
-  "position": 15.07,
-  "position_prior": 11.52,
+  "clicks": 171,
+  "clicks_prior": 334,
+  "impressions": 19781,
+  "impressions_prior": 26717,
+  "position": 17.43,
+  "position_prior": 11.17,
   "low_volume": true,
-  "low_volume_threshold": 1000,
-  "prior_source": "daily totals"
+  "low_volume_threshold": 1000
  },
  "counts": {
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 8
+  "unrated": 20
  },
  "low_volume": true,
  "items": [
@@ -32,85 +34,333 @@
    "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
    "query": "string of pearls indoor care",
    "priority": "unrated",
-   "est_clicks": 28.0,
+   "est_clicks": 29.0,
    "basis": "est.",
-   "evidence": "position 8.86 · 470 impr. · 0 clicks",
-   "action": "Push \"string of pearls indoor care\" from position 8.86 onto page 1: expand /string-of-pearls-plant-care/ and add internal links."
+   "evidence": "position 8.83 · 476 impr. · 0 clicks",
+   "action": "Push \"string of pearls indoor care\" from position 8.83 onto page 1: expand /string-of-pearls-plant-care/ and add internal links."
   },
   {
    "type": "cannibalization",
    "page": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
    "query": "how to grow philodendron",
    "priority": "unrated",
-   "est_clicks": 25.4,
+   "est_clicks": 25.8,
    "basis": "est.",
-   "evidence": "2 URLs share 566 impr.: /philodendron-propagation-methods-guide/ 22%, /how-to-start-a-philodendron/ 78%",
+   "evidence": "2 URLs share 575 impr.: /philodendron-propagation-methods-guide/ 22%, /how-to-start-a-philodendron/ 78%",
    "action": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check."
   },
   {
+   "type": "declining_page",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "query": "plant that looks like a spider plant but isn t",
+   "priority": "unrated",
+   "est_clicks": 24.0,
+   "basis": "observed loss",
+   "evidence": "clicks 37→13 · Avg position 4.8→6.2; impressions −26%",
+   "action": "Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for \"plant that looks like a spider plant but isn t\"."
+  },
+  {
    "type": "page1_opportunity",
-   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "page": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
    "query": "when to plant philodendron",
    "priority": "unrated",
-   "est_clicks": 19.0,
+   "est_clicks": 20.0,
    "basis": "est.",
-   "evidence": "position 8.15 · 323 impr. · 0 clicks",
-   "action": "Push \"when to plant philodendron\" from position 8.15 onto page 1: expand /how-to-start-a-philodendron/ and add internal links."
+   "evidence": "position 8.08 · 325 impr. · 0 clicks",
+   "action": "Push \"when to plant philodendron\" from position 8.08 onto page 1: expand /how-cold-can-philodendron-tolerate/ and add internal links."
   },
   {
    "type": "ctr_opportunity",
-   "page": "https://plantastichaven.com/blue-house-plants/",
-   "query": "blue indoor plants",
+   "page": "https://plantastichaven.com/houseplants-for-low-light/",
+   "query": "indoor plants low light",
    "priority": "unrated",
-   "est_clicks": 7.0,
+   "est_clicks": 19.0,
    "basis": "est.",
-   "evidence": "position 2.87 · CTR 0.0% vs 11.6% expected · 63 impr.",
-   "action": "Rewrite the title and meta description for \"blue indoor plants\" (ranks 2.87, CTR -11.6pp vs. benchmark)."
+   "evidence": "position 4.46 · CTR 0.0% vs 7.1% expected · 263 impr.",
+   "action": "Rewrite the title and meta description for \"indoor plants low light\" (ranks 4.46, CTR -7.1pp vs. benchmark)."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://plantastichaven.com/houseplants-for-low-light/",
+   "query": "indoor plants low light",
+   "priority": "unrated",
+   "est_clicks": 18.6,
+   "basis": "est.",
+   "evidence": "New this period",
+   "action": "Build on momentum for \"indoor plants low light\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "ctr_opportunity",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "query": "comosum alternatives",
+   "priority": "unrated",
+   "est_clicks": 14.0,
+   "basis": "est.",
+   "evidence": "position 1.08 · CTR 0.0% vs 27.0% expected · 50 impr.",
+   "action": "Rewrite the title and meta description for \"comosum alternatives\" (ranks 1.08, CTR -27.0pp vs. benchmark)."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "query": "string of pearls indoor care",
+   "priority": "unrated",
+   "est_clicks": 11.3,
+   "basis": "est.",
+   "evidence": "Impr +15767%, pos ↑70.8",
+   "action": "Build on momentum for \"string of pearls indoor care\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "query": "when to plant philodendron",
+   "priority": "unrated",
+   "est_clicks": 9.0,
+   "basis": "est.",
+   "evidence": "Impr +5317%, pos ↑68.4",
+   "action": "Build on momentum for \"when to plant philodendron\": strengthen the ranking page or create a dedicated page."
   },
   {
    "type": "ctr_opportunity",
    "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
    "query": "plants that look like spider plants",
    "priority": "unrated",
-   "est_clicks": 6.0,
+   "est_clicks": 7.0,
    "basis": "est.",
-   "evidence": "position 2.96 · CTR 2.7% vs 11.2% expected · 75 impr.",
-   "action": "Rewrite the title and meta description for \"plants that look like spider plants\" (ranks 2.96, CTR -8.5pp vs. benchmark)."
+   "evidence": "position 3.09 · CTR 1.4% vs 10.7% expected · 74 impr.",
+   "action": "Rewrite the title and meta description for \"plants that look like spider plants\" (ranks 3.09, CTR -9.4pp vs. benchmark)."
   },
   {
-   "type": "page1_opportunity",
-   "page": "https://plantastichaven.com/yellow-house-plants/",
-   "query": "yellow indoor plants",
+   "type": "rising_query",
+   "page": "https://plantastichaven.com/houseplants-for-mental-health/",
+   "query": "quiet houseplant ideas",
+   "priority": "unrated",
+   "est_clicks": 6.3,
+   "basis": "est.",
+   "evidence": "Impr +419%, pos ↑1.8",
+   "action": "Build on momentum for \"quiet houseplant ideas\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "ctr_opportunity",
+   "page": "https://plantastichaven.com/blue-house-plants/",
+   "query": "blue indoor plants",
    "priority": "unrated",
    "est_clicks": 6.0,
    "basis": "est.",
-   "evidence": "position 10.78 · 100 impr. · 0 clicks",
-   "action": "Push \"yellow indoor plants\" from position 10.78 onto page 1: expand /yellow-house-plants/ and add internal links."
+   "evidence": "position 3.48 · CTR 0.0% vs 9.6% expected · 61 impr.",
+   "action": "Rewrite the title and meta description for \"blue indoor plants\" (ranks 3.48, CTR -9.6pp vs. benchmark)."
   },
   {
    "type": "page1_opportunity",
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "query": "difference between fish tank and houseplant",
    "priority": "unrated",
+   "est_clicks": 6.0,
+   "basis": "est.",
+   "evidence": "position 8.47 · 99 impr. · 0 clicks",
+   "action": "Push \"difference between fish tank and houseplant\" from position 8.47 onto page 1: expand /house-plants-in-fish-tank/ and add internal links."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "query": "philodendron growing guide",
+   "priority": "unrated",
+   "est_clicks": 5.6,
+   "basis": "est.",
+   "evidence": "Impr +5467%, pos ↑79.1",
+   "action": "Build on momentum for \"philodendron growing guide\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "page1_opportunity",
+   "page": "https://plantastichaven.com/yellow-house-plants/",
+   "query": "yellow indoor plants",
+   "priority": "unrated",
    "est_clicks": 5.0,
    "basis": "est.",
-   "evidence": "position 8.71 · 78 impr. · 0 clicks",
-   "action": "Push \"difference between fish tank and houseplant\" from position 8.71 onto page 1: expand /house-plants-in-fish-tank/ and add internal links."
+   "evidence": "position 10.88 · 78 impr. · 0 clicks",
+   "action": "Push \"yellow indoor plants\" from position 10.88 onto page 1: expand /yellow-house-plants/ and add internal links."
+  },
+  {
+   "type": "page1_opportunity",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "query": "fish tank vs houseplant",
+   "priority": "unrated",
+   "est_clicks": 3.0,
+   "basis": "est.",
+   "evidence": "position 8.17 · 52 impr. · 0 clicks",
+   "action": "Push \"fish tank vs houseplant\" from position 8.17 onto page 1: expand /house-plants-in-fish-tank/ and add internal links."
   },
   {
    "type": "ctr_opportunity",
    "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
    "query": "plants similar to spider plant",
    "priority": "unrated",
-   "est_clicks": 3.0,
+   "est_clicks": 2.0,
    "basis": "est.",
-   "evidence": "position 3.55 · CTR 5.0% vs 9.3% expected · 60 impr.",
-   "action": "Rewrite the title and meta description for \"plants similar to spider plant\" (ranks 3.55, CTR -4.3pp vs. benchmark)."
+   "evidence": "position 3.55 · CTR 5.7% vs 9.3% expected · 53 impr.",
+   "action": "Rewrite the title and meta description for \"plants similar to spider plant\" (ranks 3.55, CTR -3.7pp vs. benchmark)."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://plantastichaven.com/philodendron-red-emerald-care/",
+   "query": "philodendron red emerald",
+   "priority": "unrated",
+   "est_clicks": 0.3,
+   "basis": "est.",
+   "evidence": "Impr +477%, pos ↓11.6",
+   "action": "Build on momentum for \"philodendron red emerald\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://plantastichaven.com/philodendron-cordatum-care/",
+   "query": "philodendron cordatum",
+   "priority": "unrated",
+   "est_clicks": 0.1,
+   "basis": "est.",
+   "evidence": "Impr +79%, pos ↑9.0",
+   "action": "Build on momentum for \"philodendron cordatum\": strengthen the ranking page or create a dedicated page."
   }
  ],
- "breakdown": [],
- "not_evaluated": [
-  "declining pages",
-  "rising queries"
- ]
+ "breakdown": [
+  {
+   "query": "plants similar to spider plant",
+   "clicks": 3,
+   "devices": {
+    "desktop": {
+     "clicks": 2,
+     "share": 0.667,
+     "position": 2.74
+    },
+    "mobile": {
+     "clicks": 1,
+     "share": 0.333,
+     "position": 4.09
+    },
+    "tablet": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 1.0
+    }
+   },
+   "countries": [
+    {
+     "country": "usa",
+     "clicks": 2,
+     "share": 0.667
+    },
+    {
+     "country": "can",
+     "clicks": 1,
+     "share": 0.333
+    }
+   ],
+   "note": ""
+  },
+  {
+   "query": "philodendron dripping water from leaves",
+   "clicks": 2,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 2.0
+    },
+    "mobile": {
+     "clicks": 2,
+     "share": 1.0,
+     "position": 4.28
+    },
+    "tablet": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 1.0
+    }
+   },
+   "countries": [
+    {
+     "country": "gbr",
+     "clicks": 1,
+     "share": 0.5
+    },
+    {
+     "country": "usa",
+     "clicks": 1,
+     "share": 0.5
+    }
+   ],
+   "note": ""
+  },
+  {
+   "query": "spider plant similar",
+   "clicks": 2,
+   "devices": {
+    "desktop": {
+     "clicks": 1,
+     "share": 0.5,
+     "position": 2.75
+    },
+    "mobile": {
+     "clicks": 1,
+     "share": 0.5,
+     "position": 4.2
+    },
+    "tablet": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 6.5
+    }
+   },
+   "countries": [
+    {
+     "country": "usa",
+     "clicks": 2,
+     "share": 1.0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "query": "african indoor plants",
+   "clicks": 1,
+   "devices": {
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 12.67
+    },
+    "tablet": {
+     "clicks": 1,
+     "share": 1.0,
+     "position": 34.0
+    }
+   },
+   "countries": [
+    {
+     "country": "usa",
+     "clicks": 1,
+     "share": 1.0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "query": "dracaena",
+   "clicks": 1,
+   "devices": {
+    "mobile": {
+     "clicks": 1,
+     "share": 1.0,
+     "position": 3.0
+    }
+   },
+   "countries": [
+    {
+     "country": "usa",
+     "clicks": 1,
+     "share": 1.0
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "not_evaluated": []
 }

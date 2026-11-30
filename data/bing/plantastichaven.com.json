@@ -1,39 +1,45 @@
 {
  "updated": "2026-11-30",
  "sitemap_urls": 161,
- "source": "github:douphealth/amazon-optimization",
- "pulled": "2026-11-27",
- "crawl_end": "2026-11-26",
- "in_index": 2341,
- "in_index_28d_ago": 2438,
- "crawled_7d": 3667,
+ "source": "api",
+ "pulled": "2026-11-30",
+ "crawl_end": "2026-11-29",
+ "in_index": 2367,
+ "in_index_28d_ago": 2402,
+ "crawled_7d": 4958,
  "code_5xx": 1,
- "code_4xx": 13,
- "blocked_by_robots": 16,
+ "code_4xx": 10,
+ "blocked_by_robots": 14,
  "code_5xx_7d_ago": 1,
  "code_5xx_28d_ago": 13,
- "crawled_per_day": 524,
+ "crawled_per_day": 708,
  "issue_urls": 0,
  "errors_by_type": {},
  "sitemap_errors": [],
  "sitemap_recovered": [],
  "sitemap_redirects": [],
- "bing_pages_outside_sitemap": [],
+ "bing_pages_outside_sitemap": [
+  {
+   "url": "https://plantastichaven.com/wp-content/uploads/2026/08/plant-care-checklist-v1.0-20260802.pdf",
+   "clicks": 2.0,
+   "impressions": 72.0
+  }
+ ],
  "traffic": {
-  "end": "2026-11-25",
-  "clicks": 17,
+  "end": "2026-11-28",
+  "clicks": 16,
   "clicks_prior": 22,
-  "impressions": 3313,
-  "impressions_prior": 2849
+  "impressions": 3142,
+  "impressions_prior": 2961
  },
- "submitted_7d": 0,
- "submitted_total": 0,
+ "submitted_7d": 100,
+ "submitted_total": 100,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 2,341 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "2,341 in Bing's index vs 161 sitemap URLs (15x)"
+   "action": "Bing indexes 2,367 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "2,367 in Bing's index vs 161 sitemap URLs (15x)"
   }
  ]
 }

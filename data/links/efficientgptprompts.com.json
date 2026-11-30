@@ -14,26 +14,45 @@
      "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
      "title": "Nature Journal Prompts: Observation & Reflection Ideas",
      "relevance": 0.63,
-     "strength": 4.0,
-     "score": 3.161
+     "strength": 7.1,
+     "score": 5.108
     }
    ]
   },
   {
-   "target": "https://efficientgptprompts.com/climate-fiction-prompts/",
-   "title": "Climate Fiction Prompts: 35 Cli-Fi Story Ideas",
-   "reason": "not indexed (unknown)",
+   "target": "https://efficientgptprompts.com/nature-and-environment-story-ideas/",
+   "title": "Nature Story Ideas for Writers: Prompts, Settings & Conflict",
+   "reason": "not indexed (stale)",
    "est_clicks": 0.2,
    "anchors": [
-    "Climate Fiction Prompts"
+    "Nature and Environment Story Ideas",
+    "Nature Story Ideas for Writers"
    ],
    "sources": [
     {
-     "url": "https://efficientgptprompts.com/a-glimpse-into-the-future-futuristic-prompts/",
-     "title": "Futuristic Writing Prompts: 75 AI & Society Ideas",
+     "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
+     "title": "Nature Journal Prompts: Observation & Reflection Ideas",
+     "relevance": 0.47,
+     "strength": 7.1,
+     "score": 3.76
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
+   "title": "Small Town Secrets Writing Prompts: 25 Rural Story Ideas",
+   "reason": "not indexed (stale)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Small Town Secrets Writing Prompts"
+   ],
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-small-town-with-big-secrets/",
+     "title": "The Small Town with Big Secrets | EfficientGPTPrompts",
      "relevance": 0.38,
-     "strength": 2.0,
-     "score": 1.13
+     "strength": 2.1,
+     "score": 1.167
     }
    ]
   }

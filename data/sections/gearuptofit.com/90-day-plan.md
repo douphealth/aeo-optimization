@@ -3,8 +3,7 @@ Non-overlapping estimate: **+15 organic clicks a month** across 151 pages after 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
 - Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "| GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once))
   - drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
-  - Search Console reads 817 URLs from 5 sitemaps, but the content crawl found 530 pages: check each lists only pages you want indexed (/sitemap · +0/mo adj. · 50% conf. · 1w
-  - Bing indexes 99,067 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or  · +0/mo adj. · 50% conf. · 1w
+  - Bing indexes 99,003 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or  · +0/mo adj. · 50% conf. · 1w
   - drop "| GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once) · +0/mo adj. · 50% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.

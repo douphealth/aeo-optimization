@@ -1,8 +1,8 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 11.0,
-  "pages": 20,
+  "adjusted_monthly_clicks": 8.7,
+  "pages": 22,
   "site_wide_items": 4
  },
  "phases": [
@@ -33,9 +33,9 @@
     {
      "type": "bing_index",
      "area": "Indexation",
-     "title": "Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "title": "Bing indexes 2,539 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
      "page": "",
-     "evidence": "2,541 in Bing's index vs 109 sitemap URLs (23x); redirecting URLs Bing still crawls: top-level pages (82), ?page&product= parameters (51), ?product= parameters (22); not valued in clicks",
+     "evidence": "2,539 in Bing's index vs 109 sitemap URLs (23x); redirecting URLs Bing still crawls: top-level pages (82), ?page&product= parameters (51), ?product= parameters (22); not valued in clicks",
      "owner": "owner",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
@@ -51,7 +51,7 @@
    "workstreams": [
     {
      "workstream": "Expand near-page-1 pages with what the top results have and they lack",
-     "driver": "answer \"time blocking\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "driver": "Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page.",
      "area": "Rankings"
     },
     {
@@ -62,17 +62,17 @@
    ],
    "items": [
     {
-     "type": "striking",
+     "type": "rising_query",
      "area": "Rankings",
-     "title": "answer \"time blocking\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "title": "Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page.",
      "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
-     "evidence": "411 impr.",
+     "evidence": "Impr +5800%, pos ↑78.0",
      "owner": "agent",
-     "raw_monthly_clicks": 26.5,
+     "raw_monthly_clicks": 19.8,
      "confidence": 0.35,
-     "adjusted_monthly_clicks": 9.3,
+     "adjusted_monthly_clicks": 6.9,
      "effort_weeks": 2,
-     "score": 55.57
+     "score": 41.62
     },
     {
      "type": "index_discovery",
@@ -86,6 +86,45 @@
      "adjusted_monthly_clicks": 0.4,
      "effort_weeks": 2,
      "score": 2.64
+    },
+    {
+     "type": "rising_query",
+     "area": "Rankings",
+     "title": "Build on momentum for \"context switching\": strengthen the ranking page or create a dedicated page.",
+     "page": "https://gearuptogrow.com/productivity/context-switching/",
+     "evidence": "Impr +862%, pos ↑18.7",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 2,
+     "score": 0.45
+    },
+    {
+     "type": "rising_query",
+     "area": "Rankings",
+     "title": "Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page.",
+     "page": "https://gearuptogrow.com/learning/active-recall/",
+     "evidence": "Impr +191%, pos ↑35.4",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 2,
+     "score": 0.22
+    },
+    {
+     "type": "rising_query",
+     "area": "Rankings",
+     "title": "Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedicated page.",
+     "page": "https://gearuptogrow.com/productivity/context-switching/",
+     "evidence": "Impr +317%, pos ↑5.2",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 2,
+     "score": 0.22
     },
     {
      "type": "index_discovery",
@@ -304,17 +343,17 @@
  },
  "gaps": [
   {
-   "type": "striking",
+   "type": "rising_query",
    "area": "Rankings",
-   "title": "answer \"time blocking\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "title": "Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page.",
    "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
-   "evidence": "411 impr.",
+   "evidence": "Impr +5800%, pos ↑78.0",
    "owner": "agent",
-   "raw_monthly_clicks": 26.5,
+   "raw_monthly_clicks": 19.8,
    "confidence": 0.35,
-   "adjusted_monthly_clicks": 9.3,
+   "adjusted_monthly_clicks": 6.9,
    "effort_weeks": 2,
-   "score": 55.57
+   "score": 41.62
   },
   {
    "type": "index_discovery",
@@ -354,6 +393,45 @@
    "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 1,
    "score": 0.9
+  },
+  {
+   "type": "rising_query",
+   "area": "Rankings",
+   "title": "Build on momentum for \"context switching\": strengthen the ranking page or create a dedicated page.",
+   "page": "https://gearuptogrow.com/productivity/context-switching/",
+   "evidence": "Impr +862%, pos ↑18.7",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 2,
+   "score": 0.45
+  },
+  {
+   "type": "rising_query",
+   "area": "Rankings",
+   "title": "Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page.",
+   "page": "https://gearuptogrow.com/learning/active-recall/",
+   "evidence": "Impr +191%, pos ↑35.4",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 2,
+   "score": 0.22
+  },
+  {
+   "type": "rising_query",
+   "area": "Rankings",
+   "title": "Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedicated page.",
+   "page": "https://gearuptogrow.com/productivity/context-switching/",
+   "evidence": "Impr +317%, pos ↑5.2",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 2,
+   "score": 0.22
   },
   {
    "type": "index_quality",
@@ -605,9 +683,9 @@
   {
    "type": "bing_index",
    "area": "Indexation",
-   "title": "Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "title": "Bing indexes 2,539 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
    "page": "",
-   "evidence": "2,541 in Bing's index vs 109 sitemap URLs (23x); redirecting URLs Bing still crawls: top-level pages (82), ?page&product= parameters (51), ?product= parameters (22); not valued in clicks",
+   "evidence": "2,539 in Bing's index vs 109 sitemap URLs (23x); redirecting URLs Bing still crawls: top-level pages (82), ?page&product= parameters (51), ?product= parameters (22); not valued in clicks",
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.5,

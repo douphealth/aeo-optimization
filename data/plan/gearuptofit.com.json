@@ -3,7 +3,7 @@
  "headline": {
   "adjusted_monthly_clicks": 15.1,
   "pages": 151,
-  "site_wide_items": 6
+  "site_wide_items": 5
  },
  "phases": [
   {
@@ -31,24 +31,11 @@
      "score": 0.0
     },
     {
-     "type": "sitemap",
-     "area": "Indexation",
-     "title": "Search Console reads 817 URLs from 5 sitemaps, but the content crawl found 530 pages: check each lists only pages you want indexed (/sitemap-posts.xml (501), /watch-match/sitemap.xml (273), /sitemap-pages.xml (28), /category-sitemap.xml (12))",
-     "page": "",
-     "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
-     "owner": "Eng",
-     "raw_monthly_clicks": 0.0,
-     "confidence": 0.5,
-     "adjusted_monthly_clicks": 0.0,
-     "effort_weeks": 1,
-     "score": 0.0
-    },
-    {
      "type": "bing_index",
      "area": "Indexation",
-     "title": "Bing indexes 99,067 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "title": "Bing indexes 99,003 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
      "page": "",
-     "evidence": "99,067 in Bing's index vs 530 sitemap URLs (187x); redirecting URLs Bing still crawls: top-level pages (517), /tag/ archives (18), /2019/... pages (3); not valued in clicks",
+     "evidence": "99,003 in Bing's index vs 530 sitemap URLs (187x); redirecting URLs Bing still crawls: top-level pages (517), /tag/ archives (18), /2019/... pages (3); not valued in clicks",
      "owner": "owner",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
@@ -1627,6 +1614,19 @@
   {
    "type": "index_quality",
    "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-forerunner-165/",
+   "page": "https://gearuptofit.com/review/garmin-forerunner-165/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.4,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.32
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
    "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/treadmill-workouts-for-beginners/",
    "page": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
@@ -1681,7 +1681,7 @@
    "area": "Indexation",
    "title": "merge it into the strongest page on the topic (301), or noindex it: /reviews/",
    "page": "https://gearuptofit.com/reviews/",
-   "evidence": "crawled, not indexed: thin (49 words)",
+   "evidence": "crawled, not indexed: thin (47 words)",
    "owner": "agent",
    "raw_monthly_clicks": 0.3,
    "confidence": 0.25,
@@ -1707,7 +1707,7 @@
    "area": "Indexation",
    "title": "merge it into the strongest page on the topic (301), or noindex it: /fitness/",
    "page": "https://gearuptofit.com/fitness/",
-   "evidence": "crawled, not indexed: thin (51 words)",
+   "evidence": "crawled, not indexed: thin (47 words)",
    "owner": "agent",
    "raw_monthly_clicks": 0.3,
    "confidence": 0.25,
@@ -1785,19 +1785,6 @@
    "area": "Indexation",
    "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/how-to-choose-the-right-running-shoes/",
    "page": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 4,
-   "score": 0.24
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-forerunner-165/",
-   "page": "https://gearuptofit.com/review/garmin-forerunner-165/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
    "raw_monthly_clicks": 0.3,
@@ -2327,24 +2314,11 @@
    "score": 0.0
   },
   {
-   "type": "sitemap",
-   "area": "Indexation",
-   "title": "Search Console reads 817 URLs from 5 sitemaps, but the content crawl found 530 pages: check each lists only pages you want indexed (/sitemap-posts.xml (501), /watch-match/sitemap.xml (273), /sitemap-pages.xml (28), /category-sitemap.xml (12))",
-   "page": "",
-   "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 0.0,
-   "confidence": 0.5,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 1,
-   "score": 0.0
-  },
-  {
    "type": "bing_index",
    "area": "Indexation",
-   "title": "Bing indexes 99,067 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "title": "Bing indexes 99,003 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
    "page": "",
-   "evidence": "99,067 in Bing's index vs 530 sitemap URLs (187x); redirecting URLs Bing still crawls: top-level pages (517), /tag/ archives (18), /2019/... pages (3); not valued in clicks",
+   "evidence": "99,003 in Bing's index vs 530 sitemap URLs (187x); redirecting URLs Bing still crawls: top-level pages (517), /tag/ archives (18), /2019/... pages (3); not valued in clicks",
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.5,

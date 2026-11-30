@@ -1,22 +1,22 @@
 {
  "updated": "2026-11-30",
- "urls": 501,
+ "urls": 502,
  "counts": {
   "indexable-not-indexed": 71,
   "robots-blocked": 1,
-  "unclassified": 3,
+  "unclassified": 4,
   "redirect": 246,
   "missing-no-known-value": 142,
   "healthy-indexed": 38
  },
  "risk": {
-  "high": 12,
+  "high": 13,
   "medium": 451,
   "low": 38
  },
  "status_sources": {
   "crawl": 109,
-  "none": 4,
+  "none": 5,
   "bing-last-crawl": 338,
   "live": 50
  },

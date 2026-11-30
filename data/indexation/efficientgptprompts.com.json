@@ -1,25 +1,25 @@
 {
  "updated": "2026-11-30",
- "inspected": "2026-11-27",
- "source": "github:douphealth/amazon-optimization",
- "total": 491,
+ "inspected": "2026-11-30",
+ "source": "api",
+ "total": 492,
  "indexed": 66,
  "rate": 0.134,
  "counts": {
   "indexed": 66,
   "crawled": 100,
-  "discovered": 136,
+  "discovered": 137,
   "technical": 0,
   "unknown": 57,
   "stale": 132
  },
- "per_page_clicks": 0.11,
- "value_basis": "measured: 7 clicks over 66 indexed pages in 28 days",
+ "per_page_clicks": 0.15,
+ "value_basis": "measured: 10 clicks over 66 indexed pages in 28 days",
  "sitemaps": [
   {
    "path": "https://efficientgptprompts.com/feed/",
-   "last_submitted": "2026-11-26",
-   "last_downloaded": "2026-11-26",
+   "last_submitted": "2026-11-30",
+   "last_downloaded": "2026-11-30",
    "pending": "False",
    "errors": "0",
    "warnings": "0",
@@ -27,8 +27,8 @@
   },
   {
    "path": "https://efficientgptprompts.com/sitemap_index.xml",
-   "last_submitted": "2026-11-26",
-   "last_downloaded": "2026-11-26",
+   "last_submitted": "2026-11-30",
+   "last_downloaded": "2026-11-30",
    "pending": "False",
    "errors": "0",
    "warnings": "0",
@@ -46,7 +46,7 @@
   {
    "path": "https://efficientgptprompts.com/post-sitemap.xml",
    "last_submitted": "2026-11-25",
-   "last_downloaded": "2026-11-25",
+   "last_downloaded": "2026-11-29",
    "pending": "False",
    "errors": "0",
    "warnings": "0",
@@ -55,7 +55,7 @@
   {
    "path": "https://efficientgptprompts.com/category-sitemap.xml",
    "last_submitted": "2026-11-09",
-   "last_downloaded": "2026-11-24",
+   "last_downloaded": "2026-11-28",
    "pending": "False",
    "errors": "0",
    "warnings": "0",
@@ -66,20 +66,20 @@
   {
    "key": "discovery",
    "owner": "agent",
-   "est_clicks": 4.093939393939394,
-   "action": "193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only"
+   "est_clicks": 5.878787878787879,
+   "action": "194 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only"
   },
   {
    "key": "stale_verdicts",
    "owner": "agent",
-   "est_clicks": 2.8000000000000003,
+   "est_clicks": 4.0,
    "action": "132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)"
   },
   {
    "key": "concentrate",
    "owner": "owner",
-   "est_clicks": 1.5909090909090908,
-   "action": "concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and point internal links at the best 20 not-indexed pages"
+   "est_clicks": 2.272727272727273,
+   "action": "concentrate: Google indexes 66 of 492 URLs (13%). Merge or noindex the weakest 19 (thin or low-scoring) and point internal links at the best 20 not-indexed pages"
   }
  ],
  "pages": [
@@ -261,7 +261,7 @@
    "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-rhythm-of-the-rain/",
@@ -276,7 +276,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/current-events-journaling-prompts/",
@@ -291,7 +291,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/",
@@ -306,7 +306,7 @@
    "reason": "Google's last crawl (2026-09-08) saw: Not found (404); the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/labyrinth-of-the-mind-psychological-prompts/",
@@ -321,7 +321,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/survival-scenario-challenges/",
@@ -336,7 +336,7 @@
    "reason": "Google's last crawl (2026-08-26) saw: Not found (404); the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/childhood-memories-journal-prompts/",
@@ -351,7 +351,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
@@ -366,7 +366,7 @@
    "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/biographical-story-ideas/",
@@ -381,7 +381,7 @@
    "reason": "Google's last crawl (2026-09-01) saw: Not found (404); the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
@@ -396,7 +396,7 @@
    "reason": "Google's last crawl (2026-09-08) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mindful-eating-journal-prompts/",
@@ -411,7 +411,7 @@
    "reason": "Google's last crawl (2026-09-07) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
@@ -426,7 +426,7 @@
    "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/horror-comedy-writing-prompts/",
@@ -441,7 +441,7 @@
    "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
@@ -456,7 +456,7 @@
    "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mystery-island-exploration-stories/",
@@ -471,7 +471,7 @@
    "reason": "Google's last crawl (2026-08-31) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/victorian-era-horror-writing-prompts/",
@@ -486,7 +486,7 @@
    "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/teen-detective-story-ideas/",
@@ -501,7 +501,7 @@
    "reason": "Google's last crawl (2026-05-08) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
@@ -516,7 +516,7 @@
    "reason": "Google's last crawl (2026-09-08) saw: Not found (404); the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
@@ -531,7 +531,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/nature-and-environment-story-ideas/",
@@ -546,7 +546,7 @@
    "reason": "Google's last crawl (2026-09-02) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
@@ -561,7 +561,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
@@ -576,7 +576,7 @@
    "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-romance-ya-writing-prompts/",
@@ -591,7 +591,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/cultivating-resilience-journal-prompts/",
@@ -606,7 +606,7 @@
    "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/",
@@ -621,7 +621,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/body-horror-writing-ideas/",
@@ -636,7 +636,7 @@
    "reason": "Google's last crawl (2026-09-09) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/space-opera-drama-prompts/",
@@ -651,7 +651,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ya-sci-fi-writing-prompts/",
@@ -666,7 +666,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/inventor-and-innovation-story-prompts/",
@@ -681,7 +681,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/summer-romance-and-seasonal-love/",
@@ -696,7 +696,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/undercover-in-a-criminal-syndicate/",
@@ -711,7 +711,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/detective-stories-for-children/",
@@ -726,7 +726,7 @@
    "reason": "Google's last crawl (2026-08-30) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions/",
@@ -741,7 +741,7 @@
    "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-future-of-space-exploration/",
@@ -756,7 +756,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/fairy-tale-rewriting-ideas/",
@@ -771,7 +771,7 @@
    "reason": "Google's last crawl (2026-08-21) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/futuristic-tech-scenarios/",
@@ -779,14 +779,14 @@
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
-   "words": 5217,
+   "words": 5220,
    "score": 85,
    "inlinks": 5,
    "title": "Futuristic Technology Writing Prompts | EfficientGPTPrompts",
    "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/virtual-reality-and-simulated-worlds/",
@@ -801,7 +801,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/artificial-intelligence-and-consciousness/",
@@ -816,7 +816,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-significance-of-historical-events/",
@@ -831,7 +831,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-human-impact-on-oceans/",
@@ -846,7 +846,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/",
@@ -861,7 +861,7 @@
    "reason": "Google's last crawl (2026-08-20) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/into-the-abyss-horror-prompts/",
@@ -876,7 +876,7 @@
    "reason": "Google's last crawl (2026-09-11) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/creative-book-report-ideas/",
@@ -891,7 +891,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-spys-last-mission/",
@@ -906,7 +906,7 @@
    "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts/",
@@ -921,7 +921,7 @@
    "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/love-in-the-countryside/",
@@ -936,7 +936,7 @@
    "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/historical-stories-for-young-readers/",
@@ -951,7 +951,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ya-horror-story-ideas/",
@@ -966,7 +966,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
@@ -981,7 +981,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/college-application-personal-statement-ideas/",
@@ -996,7 +996,7 @@
    "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mythos-and-lore-creation-for-fantasy-worlds/",
@@ -1011,7 +1011,7 @@
    "reason": "Google's last crawl (2026-08-30) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/alien-encounter-ya-story-prompts/",
@@ -1026,7 +1026,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/life-balance-journal-prompts/",
@@ -1041,7 +1041,7 @@
    "reason": "Google's last crawl (2026-05-09) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/",
@@ -1049,14 +1049,14 @@
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-23",
    "inspected": "2026-11-27",
-   "words": 2073,
+   "words": 2074,
    "score": 83,
    "inlinks": 12,
    "title": "Mystery Writing Prompts: 100 Detective & Cold Case Ideas",
    "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/historical-fiction-prompts-for-ya/",
@@ -1071,7 +1071,7 @@
    "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/",
@@ -1086,7 +1086,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/magical-realism-writing-prompts/",
@@ -1101,7 +1101,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/friendship-and-teamwork-story-ideas/",
@@ -1116,7 +1116,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/magical-realism-in-love-stories/",
@@ -1128,10 +1128,10 @@
    "score": 83,
    "inlinks": 2,
    "title": "Magical Realism Love Stories: Prompts & Story Ideas",
-   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/animal-adventure-story-prompts/",
@@ -1146,7 +1146,7 @@
    "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
@@ -1161,7 +1161,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/teen-spy-and-espionage-prompts/",
@@ -1176,7 +1176,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/overcoming-challenges-journal-prompts/",
@@ -1191,7 +1191,7 @@
    "reason": "Google's last crawl (2026-08-20) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/holiday-romance-adventures/",
@@ -1206,7 +1206,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/friends-to-lovers-transition/",
@@ -1221,7 +1221,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/time-travel-adventure-ideas/",
@@ -1236,7 +1236,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-language-of-colors/",
@@ -1251,7 +1251,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-unsolved-case-of-a-vanishing-town/",
@@ -1266,7 +1266,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/futuristic-and-sci-fi-stories-for-kids/",
@@ -1281,7 +1281,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/creepy-urban-legends-prompts/",
@@ -1296,7 +1296,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/beyond-reality-surrealism-prompts/",
@@ -1311,7 +1311,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dark-fantasy-and-gothic-tales/",
@@ -1326,7 +1326,7 @@
    "reason": "Google's last crawl (2026-09-08) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/crime-and-law-enforcement-plots/",
@@ -1341,7 +1341,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-haunted-village-whispers/",
@@ -1356,7 +1356,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/teen-mystery-and-thriller-ideas/",
@@ -1371,7 +1371,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-canvas-of-the-sky/",
@@ -1386,7 +1386,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/",
@@ -1401,7 +1401,7 @@
    "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/building-vocabulary-story-prompts/",
@@ -1416,7 +1416,7 @@
    "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-power-of-love-romance-prompts/",
@@ -1431,7 +1431,7 @@
    "reason": "Google's last crawl (2026-08-21) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-power-of-language-and-communication/",
@@ -1446,7 +1446,7 @@
    "reason": "Google's last crawl (2026-08-20) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/royal-love-affairs/",
@@ -1461,7 +1461,7 @@
    "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/survival-horror-scenario-prompts/",
@@ -1476,7 +1476,7 @@
    "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-missing-heiress-puzzle/",
@@ -1491,7 +1491,7 @@
    "reason": "Google's last crawl (2026-09-01) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/satirical-prompts-that-poke-fun-at-current-events-or-societal-trends/",
@@ -1506,7 +1506,7 @@
    "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/historical-drama-inspirations/",
@@ -1521,7 +1521,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/crossroads-of-life-decision-making-prompts/",
@@ -1536,7 +1536,7 @@
    "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/alien-civilizations-and-first-contact/",
@@ -1551,7 +1551,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/supernatural-and-paranormal-themes/",
@@ -1566,7 +1566,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-ancient-curse-unleashed/",
@@ -1581,7 +1581,7 @@
    "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/echoes-of-the-past-historical-prompts/",
@@ -1596,7 +1596,7 @@
    "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dystopian-world-ya-prompts/",
@@ -1608,10 +1608,10 @@
    "score": 78,
    "inlinks": 4,
    "title": "Dystopian World YA Prompts | EfficientGPTPrompts",
-   "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mythical-creatures-and-legends/",
@@ -1626,7 +1626,7 @@
    "reason": "Google's last crawl (2026-08-30) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/second-chance-at-romance/",
@@ -1641,7 +1641,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/futuristic-technology-and-innovations/",
@@ -1656,7 +1656,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/travel-writing-capturing-the-essence-of-new-places-and-cultures/",
@@ -1671,7 +1671,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/monster-and-creature-horror-prompts/",
@@ -1686,7 +1686,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mythical-creatures-prompts-for-children/",
@@ -1701,7 +1701,7 @@
    "reason": "Google's last crawl (2026-09-13) saw: Not found (404); the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/letting-go-journal-prompts/",
@@ -1716,7 +1716,7 @@
    "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/heros-journey-story-prompts-for-kids/",
@@ -1731,7 +1731,7 @@
    "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/war-and-conflict-storylines/",
@@ -1746,7 +1746,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/opposites-attract-unlikely-couples/",
@@ -1761,7 +1761,7 @@
    "reason": "Google's last crawl (2026-09-05) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-serenade-of-the-wind/",
@@ -1776,7 +1776,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/social-studies-exploration-prompts/",
@@ -1791,7 +1791,7 @@
    "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-lost-treasure-of-the-deep/",
@@ -1806,7 +1806,7 @@
    "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/isolated-island-mystery/",
@@ -1821,7 +1821,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/high-school-reflective-essay-prompts/",
@@ -1836,7 +1836,7 @@
    "reason": "Google's last crawl (2026-08-21) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-relationship-between-science-and-religion/",
@@ -1851,7 +1851,7 @@
    "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
@@ -1866,7 +1866,7 @@
    "reason": "Google's last crawl (2026-09-07) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/coming-of-age-ya-story-prompts/",
@@ -1881,7 +1881,7 @@
    "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/",
@@ -1896,7 +1896,7 @@
    "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/apocalyptic-horror-writing-prompts/",
@@ -1911,7 +1911,7 @@
    "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/underwater-world-story-prompts/",
@@ -1926,7 +1926,7 @@
    "reason": "Google's last crawl (2026-08-18) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/designing-a-new-form-of-government-for-a-fictional-world/",
@@ -1941,7 +1941,7 @@
    "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/supernatural-ya-story-ideas/",
@@ -1956,7 +1956,7 @@
    "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-kingdom-story-ideas/",
@@ -1971,7 +1971,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/comedic-situations-and-setups/",
@@ -1986,7 +1986,7 @@
    "reason": "Google's last crawl (2026-08-20) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/alien-and-space-creature-stories/",
@@ -2001,7 +2001,7 @@
    "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
    "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/lovecraftian-horror-prompts/",
@@ -2241,7 +2241,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/exploring-different-perspectives-writing-from-diverse-viewpoints/",
@@ -2256,7 +2256,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/neurodiversity-in-fiction/",
@@ -2271,7 +2271,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/family-drama-dynamics/",
@@ -2286,7 +2286,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/post-apocalyptic-survival-stories/",
@@ -2301,7 +2301,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/daily-successes-journal-prompts/",
@@ -2316,7 +2316,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
@@ -2331,7 +2331,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/",
@@ -2346,7 +2346,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ai-workflow-saas-churn-prediction-retention-emails/",
@@ -2361,7 +2361,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/bedtime-story-writing-ideas/",
@@ -2376,7 +2376,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/health-and-wellness-journal-prompts/",
@@ -2391,7 +2391,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/lost-civilization-adventure-prompts/",
@@ -2406,7 +2406,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/arranged-marriage-dynamics/",
@@ -2421,7 +2421,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-tangle-of-technology/",
@@ -2436,7 +2436,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/creative-nonfiction-blending-fact-and-imagination/",
@@ -2451,7 +2451,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-american-frontier-pioneers-and-natives/",
@@ -2466,7 +2466,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/culturally-diverse-narratives/",
@@ -2481,7 +2481,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/unconventional-love-stories/",
@@ -2496,7 +2496,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/interstellar-exploration-prompts/",
@@ -2511,7 +2511,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/love-in-the-time-of-war/",
@@ -2526,7 +2526,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/parallel-universe-exploration/",
@@ -2541,7 +2541,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/urban-rhythms-and-cityscapes/",
@@ -2556,7 +2556,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/personal-growth-journal-prompts/",
@@ -2571,7 +2571,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-detectives-forgotten-case/",
@@ -2586,7 +2586,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/love-across-cultures/",
@@ -2601,7 +2601,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-ancient-manuscript-mystery/",
@@ -2616,7 +2616,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/language-arts-poetic-devices-prompts/",
@@ -2631,7 +2631,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/introspection-and-inner-dialogue-prompts/",
@@ -2646,7 +2646,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/environmental-awareness-essay-prompts/",
@@ -2661,7 +2661,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-magic-within-fantasy-prompts/",
@@ -2676,7 +2676,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/teen-road-trip-story-prompts/",
@@ -2691,7 +2691,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/a-narrative-that-unfolds-backwards-in-time/",
@@ -2706,7 +2706,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
@@ -2721,7 +2721,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/understanding-civics-and-government-prompts/",
@@ -2736,7 +2736,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/episodic-series-concepts/",
@@ -2751,7 +2751,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dark-horizons-apocalyptic-prompts/",
@@ -2766,7 +2766,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/time-travel-ya-writing-ideas/",
@@ -2781,7 +2781,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-disguised-heirs-revenge/",
@@ -2796,7 +2796,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-world-of-mythology-writing-prompts/",
@@ -2811,7 +2811,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-great-depression-struggle-and-survival/",
@@ -2826,7 +2826,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/reflections-in-a-cup-of-coffee/",
@@ -2841,7 +2841,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-wild-west-lawmen-and-outlaws/",
@@ -2856,7 +2856,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-mysterious-strangers-proposition/",
@@ -2871,7 +2871,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-human-condition/",
@@ -2886,7 +2886,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/navigating-love-and-career-ambitions/",
@@ -2901,7 +2901,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-changing-landscape-of-news-media/",
@@ -2916,7 +2916,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/humorous-prompts-that-encourage-wordplay-and-clever-storytelling/",
@@ -2931,7 +2931,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-ghost-ships-voyage/",
@@ -2946,7 +2946,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ya-fantasy-adventure-ideas/",
@@ -2961,7 +2961,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners/",
@@ -2976,7 +2976,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/shadows-and-light/",
@@ -2991,7 +2991,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-golden-age-of-piracy-adventures-at-sea/",
@@ -3006,7 +3006,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/supernatural-abilities-and-powers/",
@@ -3021,7 +3021,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-mysterious-lighthouse-riddle/",
@@ -3036,7 +3036,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-language-of-nature/",
@@ -3051,7 +3051,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/unrequited-love-and-coping/",
@@ -3066,7 +3066,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/relationship-reflection-journal-prompts/",
@@ -3081,7 +3081,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/a-different-lens-diverse-perspectives-prompts/",
@@ -3096,7 +3096,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-spanish-armada-naval-battles-and-strategy/",
@@ -3111,7 +3111,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/heartstrings-emotional-drama-prompts/",
@@ -3126,7 +3126,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/historical-horror-writing-ideas/",
@@ -3141,7 +3141,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/whispers-of-the-past/",
@@ -3156,7 +3156,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/holiday-themed-story-prompts/",
@@ -3171,7 +3171,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-journey-of-healing/",
@@ -3186,7 +3186,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-rise-of-renewable-energy/",
@@ -3201,7 +3201,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/lessons-learned-from-past-experiences/",
@@ -3216,7 +3216,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/love-and-heartbreak/",
@@ -3231,7 +3231,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/business-writing-effective-communication-for-the-workplace/",
@@ -3246,7 +3246,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-last-message-of-the-missing-journalist/",
@@ -3261,7 +3261,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/holiday-themed-horror-prompts/",
@@ -3276,7 +3276,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/middle-school-debate-topics/",
@@ -3291,7 +3291,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-mystery-of-the-night-sky/",
@@ -3306,7 +3306,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-magic-of-dialogue-creating-natural-and-engaging-conversations/",
@@ -3321,7 +3321,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/emotional-healing-journal-prompts/",
@@ -3336,7 +3336,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/",
@@ -3351,7 +3351,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dragons-and-mythical-beasts/",
@@ -3366,7 +3366,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-wisdom-of-trees/",
@@ -3381,7 +3381,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-hidden-chamber-of-the-old-mansion/",
@@ -3396,7 +3396,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/future-visualization-journal-prompts/",
@@ -3411,7 +3411,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/virtual-reality-ya-story-ideas/",
@@ -3426,7 +3426,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-abandoned-asylum-secrets/",
@@ -3441,7 +3441,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings/",
@@ -3456,7 +3456,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/science-fiction-writing-prompts/",
@@ -3471,7 +3471,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-symphony-of-the-streets/",
@@ -3486,7 +3486,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-celebritys-last-night/",
@@ -3501,7 +3501,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/tales-of-tomorrow-dystopian-prompts/",
@@ -3516,7 +3516,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-psychology-behind-consumer-behavior/",
@@ -3531,7 +3531,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
@@ -3546,7 +3546,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/",
@@ -3561,7 +3561,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/life-lessons-journal-prompts/",
@@ -3576,7 +3576,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-corporate-espionage-game/",
@@ -3591,7 +3591,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mindfulness-journaling-ideas/",
@@ -3606,7 +3606,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-importance-of-sustainable-living/",
@@ -3621,7 +3621,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-power-of-imagination-prompts-to-unleash-your-creativity/",
@@ -3636,7 +3636,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/psychological-horror-writing-ideas/",
@@ -3651,7 +3651,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/",
@@ -3666,7 +3666,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/haunted-house-horror-prompts/",
@@ -3681,7 +3681,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
@@ -3696,7 +3696,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/post-apocalyptic-ya-survival-prompts/",
@@ -3711,7 +3711,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
@@ -3726,7 +3726,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/futuristic-utopia-ya-ideas/",
@@ -3741,7 +3741,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-wilderness-within/",
@@ -3756,7 +3756,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
@@ -3771,7 +3771,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/overcoming-fear-journal-prompts/",
@@ -3786,7 +3786,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/echoes-of-the-ancestors/",
@@ -3801,7 +3801,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/realistic-fiction-ya-prompts/",
@@ -3816,7 +3816,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/space-exploration-childrens-prompts/",
@@ -3831,7 +3831,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-renaissance-era-art-and-discovery/",
@@ -3846,7 +3846,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-art-heist-puzzle/",
@@ -3861,7 +3861,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-cryptic-journal-enigma/",
@@ -3876,7 +3876,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/historical-romance-in-different-eras/",
@@ -3891,7 +3891,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
@@ -3906,7 +3906,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-cryptic-code-in-the-painting/",
@@ -3921,7 +3921,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-regency-era-romance-and-manners/",
@@ -3936,7 +3936,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/deserted-location-horror-scenarios/",
@@ -4083,6 +4083,21 @@
    "score": 58,
    "inlinks": 2,
    "title": "Exploring the implications of contact with an alien",
+   "reason": "Google knows it but has not crawled it (crawl demand)",
+   "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
+   "owner": "agent",
+   "est_clicks": 0.1
+  },
+  {
+   "url": "https://efficientgptprompts.com/shop/",
+   "bucket": "discovered",
+   "coverage": "Discovered - currently not indexed",
+   "last_crawl": "",
+   "inspected": "2026-11-30",
+   "words": 43,
+   "score": 0,
+   "inlinks": 1,
+   "title": "Prompt Packs & AI Workflow Tools | EfficientGPTPrompts",
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
@@ -4251,7 +4266,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
@@ -4266,7 +4281,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/teen-adventure-and-survival-prompts/",
@@ -4281,7 +4296,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-quests-for-young-adventurers/",
@@ -4296,7 +4311,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/gratitude-journal-prompts/",
@@ -4311,7 +4326,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/spiritual-reflection-journal-prompts/",
@@ -4326,7 +4341,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/lgbtq-ya-story-ideas/",
@@ -4341,7 +4356,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/workplace-romance-complications/",
@@ -4356,7 +4371,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/inner-reflections-and-self-discovery/",
@@ -4371,7 +4386,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/alien-encounter-horror-prompts/",
@@ -4386,7 +4401,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/nonfiction-crafting-informative-and-captivating-narratives/",
@@ -4401,7 +4416,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/underwater-worlds-and-aquatic-civilizations/",
@@ -4416,7 +4431,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/crafting-compelling-characters-creating-depth-and-relatability/",
@@ -4431,7 +4446,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-cold-war-espionage-and-intrigue/",
@@ -4446,7 +4461,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/alternative-reality-plots/",
@@ -4461,7 +4476,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/gothic-romance-story-prompts/",
@@ -4476,7 +4491,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/art-and-inspiration-journal-prompts/",
@@ -4491,7 +4506,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-experiment-gone-wrong/",
@@ -4506,7 +4521,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
@@ -4521,7 +4536,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/love-and-art-creative-partnerships/",
@@ -4536,7 +4551,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/magical-kingdoms-and-enchanted-realms/",
@@ -4551,7 +4566,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/first-love-rediscovered/",
@@ -4566,7 +4581,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/opening-scene-hooks/",
@@ -4581,7 +4596,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/",
@@ -4596,7 +4611,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/sports-drama-inspirations/",
@@ -4611,7 +4626,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-politicians-deadly-secret/",
@@ -4626,7 +4641,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/self-discovery-journal-questions/",
@@ -4641,7 +4656,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ya-mythology-and-legend-prompts/",
@@ -4656,7 +4671,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/true-crime-inspired-horror-prompts/",
@@ -4671,7 +4686,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-science-of-happiness/",
@@ -4686,7 +4701,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-melody-of-the-ocean/",
@@ -4701,7 +4716,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-serial-killers-mind-games/",
@@ -4716,7 +4731,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/horror-spine-tingling-scares-supernatural-phenomena-and-psychological-thrills/",
@@ -4731,7 +4746,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/love-triangle-tensions/",
@@ -4746,7 +4761,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-dance-of-time/",
@@ -4761,7 +4776,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/medieval-times-life-in-castles/",
@@ -4776,7 +4791,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/celebrating-everyday-moments/",
@@ -4791,7 +4806,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mythology-and-legends/",
@@ -4806,7 +4821,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/science-and-discovery-writing-prompts/",
@@ -4821,7 +4836,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/creating-a-unique-magic-system-for-a-fantasy-setting/",
@@ -4836,7 +4851,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
@@ -4851,7 +4866,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-industrial-revolution-progress-and-turmoil/",
@@ -4866,7 +4881,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-role-of-art-in-society/",
@@ -5046,7 +5061,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/heist-and-conspiracy-plots/",
@@ -5061,7 +5076,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/exploring-personal-values-and-beliefs/",
@@ -5076,7 +5091,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/princess-and-prince-story-prompts/",
@@ -5091,7 +5106,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/film-noir-style-stories/",
@@ -5106,7 +5121,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/talking-animals-and-their-adventures/",
@@ -5121,7 +5136,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/forbidden-love-scenarios/",
@@ -5136,7 +5151,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/math-in-real-life-writing-prompts/",
@@ -5151,7 +5166,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/writing-for-social-impact-using-your-writing-to-make-a-difference-in-the-world/",
@@ -5166,7 +5181,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/childrens-literature-prompts-for-engaging-and-educational-stories/",
@@ -5181,7 +5196,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
@@ -5196,7 +5211,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-secret-society-conspiracy/",
@@ -5211,7 +5226,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dream-journaling-guide/",
@@ -5226,7 +5241,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/daily-reflection-prompts/",
@@ -5241,7 +5256,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/humorous-writing-finding-the-funny-in-everyday-life/",
@@ -5256,7 +5271,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/first-love-ya-writing-prompts/",
@@ -5271,7 +5286,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dystopian-world-building/",
@@ -5286,7 +5301,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mystery-and-suspense-setups/",
@@ -5301,7 +5316,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/uncharted-worlds-sci-fi-prompts/",
@@ -5316,7 +5331,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ai-future-tech-writing-prompts/",
@@ -5331,7 +5346,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-power-of-writing-groups-connecting-with-other-writers-for-support-and-growth/",
@@ -5346,7 +5361,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-importance-of-reading-exploring-different-writing-styles-and-techniques/",
@@ -5361,7 +5376,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ancient-civilizations-myths-and-realities/",
@@ -5376,7 +5391,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/overcoming-writers-block-techniques-to-get-your-creative-juices-flowing/",
@@ -5391,7 +5406,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dark-fantasy-and-horror-prompts/",
@@ -5406,7 +5421,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/superhero-adventure-prompts-for-kids/",
@@ -5421,7 +5436,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/cosmic-wonder-and-space-exploration/",
@@ -5436,7 +5451,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/exploring-the-human-brain-and-its-mysteries/",
@@ -5451,7 +5466,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-enigmatic-escape-room-game/",
@@ -5466,7 +5481,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/writing-as-a-career-insights-into-the-writing-profession/",
@@ -5481,7 +5496,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/mystery-and-thriller-unraveling-enigmas-suspenseful-plots-and-intriguing-characters/",
@@ -5496,7 +5511,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/environmental-ya-story-themes/",
@@ -5511,7 +5526,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/cultural-and-folk-tales-for-children/",
@@ -5526,7 +5541,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/love-beyond-time-time-travel-romance/",
@@ -5541,7 +5556,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
@@ -5556,7 +5571,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/creative-storytelling-prompts-for-kids/",
@@ -5571,7 +5586,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/parody-prompts-based-on-popular-books-movies-or-tv-shows/",
@@ -5586,7 +5601,7 @@
    "reason": "crawled, not indexed: thin (480 words)",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-human-connection-relationship-prompts/",
@@ -5601,7 +5616,7 @@
    "reason": "crawled, not indexed: thin (435 words)",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-impact-of-fake-news-and-misinformation/",
@@ -5616,7 +5631,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/high-school-sweethearts-reunion/",
@@ -5631,7 +5646,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dreams-and-aspirations/",
@@ -5646,7 +5661,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/magical-world-prompts-for-kids/",
@@ -5661,7 +5676,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/psychological-thriller-elements/",
@@ -5676,7 +5691,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/rebellion-and-revolution-in-dystopian-settings/",
@@ -5691,7 +5706,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/sports-and-teamwork-ya-prompts/",
@@ -5706,7 +5721,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear/",
@@ -5721,7 +5736,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/social-media-and-youth-essay-topics/",
@@ -5736,7 +5751,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/overcoming-personal-fears-and-challenges/",
@@ -5751,7 +5766,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/utopian-worlds-and-ideal-societies/",
@@ -5766,7 +5781,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/cult-and-ritual-horror-writing-ideas/",
@@ -5781,7 +5796,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/",
@@ -5796,7 +5811,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/flash-fiction-horror-prompts/",
@@ -5811,7 +5826,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/equality-and-social-justice/",
@@ -5826,7 +5841,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/character-development-building-memorable-and-relatable-characters/",
@@ -5841,7 +5856,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/cyberpunk-dystopian-visions/",
@@ -5856,7 +5871,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/gothic-horror-inspiration/",
@@ -5871,7 +5886,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/aging-and-love-romance-in-later-years/",
@@ -5886,7 +5901,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/small-town-love-stories/",
@@ -5901,7 +5916,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/",
@@ -5916,7 +5931,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-age-of-discovery-new-worlds-and-conflicts/",
@@ -5931,7 +5946,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
@@ -5946,7 +5961,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/everyday-heroes-childrens-stories/",
@@ -5961,7 +5976,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/",
@@ -5976,7 +5991,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/long-distance-relationship-challenges/",
@@ -5991,7 +6006,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/technology-and-society-essay-prompts/",
@@ -6006,7 +6021,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/creativity-boosting-journal-prompts/",
@@ -6021,7 +6036,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dystopian-society-scenarios/",
@@ -6036,7 +6051,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/silent-film-script-ideas/",
@@ -6051,7 +6066,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/plot-development-creating-compelling-story-arcs-and-twists/",
@@ -6066,7 +6081,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/high-school-drama-ya-prompts/",
@@ -6081,7 +6096,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/sci-fi-universe-concepts/",
@@ -6096,7 +6111,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/jungle-adventure-writing-ideas/",
@@ -6111,7 +6126,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/dialogue-driven-scenes/",
@@ -6126,7 +6141,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
@@ -6141,7 +6156,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-gilded-age-wealth-and-contrast/",
@@ -6156,7 +6171,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-role-of-activism-in-society/",
@@ -6171,7 +6186,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/revision-and-editing-polishing-your-writing-for-maximum-impact/",
@@ -6186,7 +6201,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/romantic-comedy-twists/",
@@ -6201,7 +6216,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-puzzle-of-identity/",
@@ -6216,7 +6231,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-world-of-cryptocurrencies/",
@@ -6231,7 +6246,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/sci-fi-horror-crossover-prompts/",
@@ -6246,7 +6261,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/character-conflict-scenarios/",
@@ -6261,7 +6276,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/character-development-story-prompts/",
@@ -6276,7 +6291,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-psychology-of-social-media/",
@@ -6291,7 +6306,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/world-literature-comparative-essay-prompts/",
@@ -6306,7 +6321,7 @@
    "reason": "crawled, not indexed: AEO score 68",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/a-choose-your-own-adventure-style-story-with-multiple-endings/",
@@ -6321,7 +6336,7 @@
    "reason": "crawled, not indexed: AEO score 68",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
@@ -6336,7 +6351,7 @@
    "reason": "crawled, not indexed: AEO score 67",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/science-fiction-futuristic-visions-space-exploration-and-technological-advancements/",
@@ -6351,7 +6366,7 @@
    "reason": "crawled, not indexed: AEO score 66",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.1
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/",

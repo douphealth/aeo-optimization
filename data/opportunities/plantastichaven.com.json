@@ -6,70 +6,60 @@
    "page": "https://plantastichaven.com/watering-needs-of-philodendrons/",
    "query": "how often to water philodendron",
    "clicks": 0.0,
-   "impressions": 1676.0,
-   "position": 6.41,
+   "impressions": 495.0,
+   "position": 7.84,
    "action": "answer \"how often to water philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 100.6
+   "impact": 37.1
   },
   {
    "type": "striking",
    "page": "https://plantastichaven.com/pink-spider-plant/",
    "query": "pink spider plant",
    "clicks": 0.0,
-   "impressions": 187.0,
-   "position": 12.04,
+   "impressions": 174.0,
+   "position": 14.26,
    "action": "answer \"pink spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 16.8
-  },
-  {
-   "type": "striking",
-   "page": "https://plantastichaven.com/houseplants-for-mental-health/",
-   "query": "quiet houseplant ideas",
-   "clicks": 0.0,
-   "impressions": 199.0,
-   "position": 6.77,
-   "action": "answer \"quiet houseplant ideas\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 13.9
+   "impact": 15.7
   },
   {
    "type": "striking",
    "page": "https://plantastichaven.com/purple-spider-plant/",
    "query": "purple spider plant",
    "clicks": 0.0,
-   "impressions": 165.0,
-   "position": 7.45,
+   "impressions": 147.0,
+   "position": 7.54,
    "action": "answer \"purple spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 11.6
-  },
-  {
-   "type": "striking",
-   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
-   "query": "philodendron growing guide",
-   "clicks": 0.0,
-   "impressions": 160.0,
-   "position": 7.45,
-   "action": "answer \"philodendron growing guide\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 11.2
+   "impact": 11.0
   },
   {
    "type": "striking",
    "page": "https://plantastichaven.com/yellow-house-plants/",
    "query": "yellow house plants",
    "clicks": 0.0,
-   "impressions": 87.0,
-   "position": 12.28,
+   "impressions": 84.0,
+   "position": 13.14,
    "action": "answer \"yellow house plants\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 7.8
+   "impact": 7.6
   },
   {
    "type": "striking",
    "page": "https://plantastichaven.com/blue-house-plants/",
    "query": "blue house plants",
    "clicks": 0.0,
-   "impressions": 120.0,
-   "position": 5.54,
+   "impressions": 103.0,
+   "position": 5.38,
    "action": "answer \"blue house plants\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 7.2
+   "impact": 5.2
+  },
+  {
+   "type": "striking",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "query": "houseplant vs fish tank",
+   "clicks": 0.0,
+   "impressions": 45.0,
+   "position": 9.38,
+   "action": "answer \"houseplant vs fish tank\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 3.6
   },
   {
    "type": "striking",
@@ -84,22 +74,12 @@
   {
    "type": "striking",
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-   "query": "houseplant vs fish tank",
+   "query": "difference between houseplant and fish tank",
    "clicks": 0.0,
-   "impressions": 34.0,
-   "position": 9.79,
-   "action": "answer \"houseplant vs fish tank\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 2.8
-  },
-  {
-   "type": "striking",
-   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-   "query": "fish tank vs houseplant",
-   "clicks": 0.0,
-   "impressions": 33.0,
-   "position": 8.79,
-   "action": "answer \"fish tank vs houseplant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "impact": 2.6
+   "impressions": 37.0,
+   "position": 10.08,
+   "action": "answer \"difference between houseplant and fish tank\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "impact": 3.0
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 0.9,
-  "pages": 103,
+  "adjusted_monthly_clicks": 9.8,
+  "pages": 104,
   "site_wide_items": 4
  },
  "phases": [
@@ -38,9 +38,22 @@
     {
      "type": "links",
      "area": "Internal links",
-     "title": "link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/",
-     "page": "https://efficientgptprompts.com/climate-fiction-prompts/",
-     "evidence": "not indexed (unknown)",
+     "title": "link /nature-and-environment-story-ideas/ from /nature-and-environment-journal-prompts/",
+     "page": "https://efficientgptprompts.com/nature-and-environment-story-ideas/",
+     "evidence": "not indexed (stale)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 1,
+     "score": 0.9
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /small-town-secrets-rural-prompts/ from /the-small-town-with-big-secrets/",
+     "page": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
+     "evidence": "not indexed (stale)",
      "owner": "agent",
      "raw_monthly_clicks": 0.2,
      "confidence": 0.35,
@@ -69,12 +82,12 @@
    "workstreams": [
     {
      "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
-     "driver": "193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "driver": "194 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "area": "Indexation"
     },
     {
      "workstream": "One URL per query: merge split pages and redirect the rest",
-     "driver": "Consolidate \"prompt score\" onto /promptgrade/; merge or redirect the competing URLs after an intent check.",
+     "driver": "Consolidate \"prompt score\" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check.",
      "area": "Consolidation"
     }
    ],
@@ -82,35 +95,35 @@
     {
      "type": "index_discovery",
      "area": "Indexation",
-     "title": "193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "title": "194 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "page": "",
-     "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
+     "evidence": "66/492 indexed · value measured: 10 clicks over 66 indexed pages in 28 days",
      "owner": "agent",
-     "raw_monthly_clicks": 4.4,
+     "raw_monthly_clicks": 6.3,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 1.3,
+     "adjusted_monthly_clicks": 1.9,
      "effort_weeks": 2,
-     "score": 7.9
+     "score": 11.34
     },
     {
      "type": "index_discovery",
      "area": "Indexation",
      "title": "132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
      "page": "",
-     "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
+     "evidence": "66/492 indexed · value measured: 10 clicks over 66 indexed pages in 28 days",
      "owner": "agent",
-     "raw_monthly_clicks": 3.0,
+     "raw_monthly_clicks": 4.3,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 0.9,
+     "adjusted_monthly_clicks": 1.3,
      "effort_weeks": 2,
-     "score": 5.4
+     "score": 7.71
     },
     {
      "type": "cannibalization",
      "area": "Consolidation",
-     "title": "Consolidate \"prompt score\" onto /promptgrade/; merge or redirect the competing URLs after an intent check.",
-     "page": "https://efficientgptprompts.com/promptgrade/",
-     "evidence": "3 URLs share 67 impr.: /promptgrade/ 31%, /prompt-testing-methodology/ 16%, / 52%",
+     "title": "Consolidate \"prompt score\" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check.",
+     "page": "https://efficientgptprompts.com/prompt-testing-methodology/",
+     "evidence": "3 URLs share 70 impr.: /prompt-testing-methodology/ 14%, /promptgrade/ 33%, / 53%",
      "owner": "agent",
      "raw_monthly_clicks": 0.2,
      "confidence": 0.4,
@@ -128,15 +141,15 @@
     {
      "type": "index_concentrate",
      "area": "Indexation",
-     "title": "concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+     "title": "concentrate: Google indexes 66 of 492 URLs (13%). Merge or noindex the weakest 19 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
      "page": "",
-     "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
+     "evidence": "66/492 indexed · value measured: 10 clicks over 66 indexed pages in 28 days",
      "owner": "owner",
-     "raw_monthly_clicks": 1.7,
+     "raw_monthly_clicks": 2.4,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 0.5,
+     "adjusted_monthly_clicks": 0.7,
      "effort_weeks": 4,
-     "score": 1.53
+     "score": 2.19
     },
     {
      "type": "index_quality",
@@ -345,41 +358,41 @@
   {
    "type": "index_discovery",
    "area": "Indexation",
-   "title": "193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+   "title": "194 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
    "page": "",
-   "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
+   "evidence": "66/492 indexed · value measured: 10 clicks over 66 indexed pages in 28 days",
    "owner": "agent",
-   "raw_monthly_clicks": 4.4,
+   "raw_monthly_clicks": 6.3,
    "confidence": 0.3,
-   "adjusted_monthly_clicks": 1.3,
+   "adjusted_monthly_clicks": 1.9,
    "effort_weeks": 2,
-   "score": 7.9
+   "score": 11.34
   },
   {
    "type": "index_discovery",
    "area": "Indexation",
    "title": "132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
    "page": "",
-   "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
+   "evidence": "66/492 indexed · value measured: 10 clicks over 66 indexed pages in 28 days",
    "owner": "agent",
-   "raw_monthly_clicks": 3.0,
+   "raw_monthly_clicks": 4.3,
    "confidence": 0.3,
-   "adjusted_monthly_clicks": 0.9,
+   "adjusted_monthly_clicks": 1.3,
    "effort_weeks": 2,
-   "score": 5.4
+   "score": 7.71
   },
   {
    "type": "index_concentrate",
    "area": "Indexation",
-   "title": "concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+   "title": "concentrate: Google indexes 66 of 492 URLs (13%). Merge or noindex the weakest 19 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
    "page": "",
-   "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
+   "evidence": "66/492 indexed · value measured: 10 clicks over 66 indexed pages in 28 days",
    "owner": "owner",
-   "raw_monthly_clicks": 1.7,
+   "raw_monthly_clicks": 2.4,
    "confidence": 0.3,
-   "adjusted_monthly_clicks": 0.5,
+   "adjusted_monthly_clicks": 0.7,
    "effort_weeks": 4,
-   "score": 1.53
+   "score": 2.19
   },
   {
    "type": "links",
@@ -397,9 +410,22 @@
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/",
-   "page": "https://efficientgptprompts.com/climate-fiction-prompts/",
-   "evidence": "not indexed (unknown)",
+   "title": "link /nature-and-environment-story-ideas/ from /nature-and-environment-journal-prompts/",
+   "page": "https://efficientgptprompts.com/nature-and-environment-story-ideas/",
+   "evidence": "not indexed (stale)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 1,
+   "score": 0.9
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /small-town-secrets-rural-prompts/ from /the-small-town-with-big-secrets/",
+   "page": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
+   "evidence": "not indexed (stale)",
    "owner": "agent",
    "raw_monthly_clicks": 0.2,
    "confidence": 0.35,
@@ -410,9 +436,9 @@
   {
    "type": "cannibalization",
    "area": "Consolidation",
-   "title": "Consolidate \"prompt score\" onto /promptgrade/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://efficientgptprompts.com/promptgrade/",
-   "evidence": "3 URLs share 67 impr.: /promptgrade/ 31%, /prompt-testing-methodology/ 16%, / 52%",
+   "title": "Consolidate \"prompt score\" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://efficientgptprompts.com/prompt-testing-methodology/",
+   "evidence": "3 URLs share 70 impr.: /prompt-testing-methodology/ 14%, /promptgrade/ 33%, / 53%",
    "owner": "agent",
    "raw_monthly_clicks": 0.2,
    "confidence": 0.4,
@@ -505,11 +531,11 @@
    "page": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -518,11 +544,11 @@
    "page": "https://efficientgptprompts.com/heist-and-conspiracy-plots/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -531,11 +557,11 @@
    "page": "https://efficientgptprompts.com/exploring-personal-values-and-beliefs/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -544,11 +570,11 @@
    "page": "https://efficientgptprompts.com/princess-and-prince-story-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -557,11 +583,11 @@
    "page": "https://efficientgptprompts.com/film-noir-style-stories/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -570,11 +596,11 @@
    "page": "https://efficientgptprompts.com/talking-animals-and-their-adventures/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -583,11 +609,11 @@
    "page": "https://efficientgptprompts.com/forbidden-love-scenarios/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -596,11 +622,11 @@
    "page": "https://efficientgptprompts.com/math-in-real-life-writing-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -609,11 +635,11 @@
    "page": "https://efficientgptprompts.com/writing-for-social-impact-using-your-writing-to-make-a-difference-in-the-world/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -622,11 +648,11 @@
    "page": "https://efficientgptprompts.com/childrens-literature-prompts-for-engaging-and-educational-stories/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -635,11 +661,11 @@
    "page": "https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -648,11 +674,11 @@
    "page": "https://efficientgptprompts.com/the-secret-society-conspiracy/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -661,11 +687,11 @@
    "page": "https://efficientgptprompts.com/dream-journaling-guide/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -674,11 +700,11 @@
    "page": "https://efficientgptprompts.com/daily-reflection-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -687,11 +713,11 @@
    "page": "https://efficientgptprompts.com/humorous-writing-finding-the-funny-in-everyday-life/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -700,11 +726,11 @@
    "page": "https://efficientgptprompts.com/first-love-ya-writing-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -713,11 +739,11 @@
    "page": "https://efficientgptprompts.com/dystopian-world-building/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -726,11 +752,11 @@
    "page": "https://efficientgptprompts.com/mystery-and-suspense-setups/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -739,11 +765,11 @@
    "page": "https://efficientgptprompts.com/uncharted-worlds-sci-fi-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -752,11 +778,11 @@
    "page": "https://efficientgptprompts.com/ai-future-tech-writing-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -765,11 +791,11 @@
    "page": "https://efficientgptprompts.com/the-power-of-writing-groups-connecting-with-other-writers-for-support-and-growth/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -778,11 +804,11 @@
    "page": "https://efficientgptprompts.com/the-importance-of-reading-exploring-different-writing-styles-and-techniques/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -791,11 +817,11 @@
    "page": "https://efficientgptprompts.com/ancient-civilizations-myths-and-realities/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -804,11 +830,11 @@
    "page": "https://efficientgptprompts.com/overcoming-writers-block-techniques-to-get-your-creative-juices-flowing/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -817,11 +843,11 @@
    "page": "https://efficientgptprompts.com/dark-fantasy-and-horror-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -830,11 +856,11 @@
    "page": "https://efficientgptprompts.com/superhero-adventure-prompts-for-kids/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -843,11 +869,11 @@
    "page": "https://efficientgptprompts.com/cosmic-wonder-and-space-exploration/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -856,11 +882,11 @@
    "page": "https://efficientgptprompts.com/exploring-the-human-brain-and-its-mysteries/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -869,11 +895,11 @@
    "page": "https://efficientgptprompts.com/the-enigmatic-escape-room-game/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -882,11 +908,11 @@
    "page": "https://efficientgptprompts.com/writing-as-a-career-insights-into-the-writing-profession/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -895,11 +921,11 @@
    "page": "https://efficientgptprompts.com/mystery-and-thriller-unraveling-enigmas-suspenseful-plots-and-intriguing-characters/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -908,11 +934,11 @@
    "page": "https://efficientgptprompts.com/environmental-ya-story-themes/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -921,11 +947,11 @@
    "page": "https://efficientgptprompts.com/cultural-and-folk-tales-for-children/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -934,11 +960,11 @@
    "page": "https://efficientgptprompts.com/love-beyond-time-time-travel-romance/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -947,11 +973,11 @@
    "page": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -960,11 +986,11 @@
    "page": "https://efficientgptprompts.com/creative-storytelling-prompts-for-kids/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -973,11 +999,11 @@
    "page": "https://efficientgptprompts.com/parody-prompts-based-on-popular-books-movies-or-tv-shows/",
    "evidence": "crawled, not indexed: thin (480 words)",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -986,11 +1012,11 @@
    "page": "https://efficientgptprompts.com/the-human-connection-relationship-prompts/",
    "evidence": "crawled, not indexed: thin (435 words)",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -999,11 +1025,11 @@
    "page": "https://efficientgptprompts.com/the-impact-of-fake-news-and-misinformation/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1012,11 +1038,11 @@
    "page": "https://efficientgptprompts.com/high-school-sweethearts-reunion/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1025,11 +1051,11 @@
    "page": "https://efficientgptprompts.com/dreams-and-aspirations/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1038,11 +1064,11 @@
    "page": "https://efficientgptprompts.com/magical-world-prompts-for-kids/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1051,11 +1077,11 @@
    "page": "https://efficientgptprompts.com/psychological-thriller-elements/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1064,11 +1090,11 @@
    "page": "https://efficientgptprompts.com/rebellion-and-revolution-in-dystopian-settings/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1077,11 +1103,11 @@
    "page": "https://efficientgptprompts.com/sports-and-teamwork-ya-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1090,11 +1116,11 @@
    "page": "https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1103,11 +1129,11 @@
    "page": "https://efficientgptprompts.com/social-media-and-youth-essay-topics/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1116,11 +1142,11 @@
    "page": "https://efficientgptprompts.com/overcoming-personal-fears-and-challenges/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1129,11 +1155,11 @@
    "page": "https://efficientgptprompts.com/utopian-worlds-and-ideal-societies/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1142,11 +1168,11 @@
    "page": "https://efficientgptprompts.com/cult-and-ritual-horror-writing-ideas/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1155,11 +1181,11 @@
    "page": "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1168,11 +1194,11 @@
    "page": "https://efficientgptprompts.com/flash-fiction-horror-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1181,11 +1207,11 @@
    "page": "https://efficientgptprompts.com/equality-and-social-justice/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1194,11 +1220,11 @@
    "page": "https://efficientgptprompts.com/character-development-building-memorable-and-relatable-characters/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1207,11 +1233,11 @@
    "page": "https://efficientgptprompts.com/cyberpunk-dystopian-visions/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1220,11 +1246,11 @@
    "page": "https://efficientgptprompts.com/gothic-horror-inspiration/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1233,11 +1259,11 @@
    "page": "https://efficientgptprompts.com/aging-and-love-romance-in-later-years/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1246,11 +1272,11 @@
    "page": "https://efficientgptprompts.com/small-town-love-stories/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1259,11 +1285,11 @@
    "page": "https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1272,11 +1298,11 @@
    "page": "https://efficientgptprompts.com/the-age-of-discovery-new-worlds-and-conflicts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1285,11 +1311,11 @@
    "page": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1298,11 +1324,11 @@
    "page": "https://efficientgptprompts.com/everyday-heroes-childrens-stories/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1311,11 +1337,11 @@
    "page": "https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1324,11 +1350,11 @@
    "page": "https://efficientgptprompts.com/long-distance-relationship-challenges/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1337,11 +1363,11 @@
    "page": "https://efficientgptprompts.com/technology-and-society-essay-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1350,11 +1376,11 @@
    "page": "https://efficientgptprompts.com/creativity-boosting-journal-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1363,11 +1389,11 @@
    "page": "https://efficientgptprompts.com/dystopian-society-scenarios/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1376,11 +1402,11 @@
    "page": "https://efficientgptprompts.com/silent-film-script-ideas/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1389,11 +1415,11 @@
    "page": "https://efficientgptprompts.com/plot-development-creating-compelling-story-arcs-and-twists/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1402,11 +1428,11 @@
    "page": "https://efficientgptprompts.com/high-school-drama-ya-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1415,11 +1441,11 @@
    "page": "https://efficientgptprompts.com/sci-fi-universe-concepts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1428,11 +1454,11 @@
    "page": "https://efficientgptprompts.com/jungle-adventure-writing-ideas/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1441,11 +1467,11 @@
    "page": "https://efficientgptprompts.com/dialogue-driven-scenes/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1454,11 +1480,11 @@
    "page": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1467,11 +1493,11 @@
    "page": "https://efficientgptprompts.com/the-gilded-age-wealth-and-contrast/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1480,11 +1506,11 @@
    "page": "https://efficientgptprompts.com/the-role-of-activism-in-society/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1493,11 +1519,11 @@
    "page": "https://efficientgptprompts.com/revision-and-editing-polishing-your-writing-for-maximum-impact/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1506,11 +1532,11 @@
    "page": "https://efficientgptprompts.com/romantic-comedy-twists/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1519,11 +1545,11 @@
    "page": "https://efficientgptprompts.com/the-puzzle-of-identity/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1532,11 +1558,11 @@
    "page": "https://efficientgptprompts.com/the-world-of-cryptocurrencies/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1545,11 +1571,11 @@
    "page": "https://efficientgptprompts.com/sci-fi-horror-crossover-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1558,11 +1584,11 @@
    "page": "https://efficientgptprompts.com/character-conflict-scenarios/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1571,11 +1597,11 @@
    "page": "https://efficientgptprompts.com/character-development-story-prompts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1584,11 +1610,11 @@
    "page": "https://efficientgptprompts.com/the-psychology-of-social-media/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1597,11 +1623,11 @@
    "page": "https://efficientgptprompts.com/world-literature-comparative-essay-prompts/",
    "evidence": "crawled, not indexed: AEO score 68",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1610,11 +1636,11 @@
    "page": "https://efficientgptprompts.com/a-choose-your-own-adventure-style-story-with-multiple-endings/",
    "evidence": "crawled, not indexed: AEO score 68",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1623,11 +1649,11 @@
    "page": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
    "evidence": "crawled, not indexed: AEO score 67",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",
@@ -1636,11 +1662,11 @@
    "page": "https://efficientgptprompts.com/science-fiction-futuristic-visions-space-exploration-and-technological-advancements/",
    "evidence": "crawled, not indexed: AEO score 66",
    "owner": "agent",
-   "raw_monthly_clicks": 0.1,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.16
   },
   {
    "type": "index_quality",

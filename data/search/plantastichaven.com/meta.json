@@ -1,17 +1,17 @@
 {
  "gsc": {
-  "source": "github:douphealth/amazon-optimization",
+  "source": "api",
   "property": "sc-domain:plantastichaven.com",
-  "start": "2026-10-28",
-  "end": "2026-11-24",
-  "pulled": "2026-11-27"
+  "start": "2026-10-31",
+  "end": "2026-11-27",
+  "prior_start": "2026-10-03",
+  "prior_end": "2026-10-30"
  },
  "ga4": {
-  "source": "github:douphealth/amazon-optimization",
+  "source": "api",
   "property": "378647208",
-  "start": "2026-10-29",
-  "end": "2026-11-25",
-  "pulled": "2026-11-27"
+  "start": "2026-10-26",
+  "end": "2026-11-29"
  },
  "bing": {
   "source": "api",

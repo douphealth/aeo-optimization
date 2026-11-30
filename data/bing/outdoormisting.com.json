@@ -1,14 +1,14 @@
 {
  "updated": "2026-11-30",
  "sitemap_urls": 21,
- "source": "github:douphealth/amazon-optimization",
- "pulled": "2026-11-27",
- "crawl_end": "2026-11-26",
+ "source": "api",
+ "pulled": "2026-11-30",
+ "crawl_end": "2026-11-29",
  "in_index": 27,
  "in_index_28d_ago": 27,
- "crawled_7d": 50,
+ "crawled_7d": 48,
  "code_5xx": 0,
- "code_4xx": 1,
+ "code_4xx": 0,
  "blocked_by_robots": 0,
  "code_5xx_7d_ago": 0,
  "code_5xx_28d_ago": 0,
@@ -20,13 +20,13 @@
  "sitemap_redirects": [],
  "bing_pages_outside_sitemap": [],
  "traffic": {
-  "end": "2026-11-25",
+  "end": "2026-11-28",
   "clicks": 1,
   "clicks_prior": 4,
-  "impressions": 203,
-  "impressions_prior": 226
+  "impressions": 204,
+  "impressions_prior": 218
  },
- "submitted_7d": 0,
- "submitted_total": 0,
+ "submitted_7d": 21,
+ "submitted_total": 21,
  "findings": []
 }

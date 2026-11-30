@@ -6,8 +6,8 @@ Tracker: 6 added last week, 1 done, 0 open >14 days
 ```
 Affiliate Marketing for Success AEO & SEO: Nov 22–Nov 28 vs Nov 15–Nov 21
 Notes
-- Search: all countries · daily totals only (non-brand needs the Search Console API)
-- AEO: GA4 daily split unavailable; AI referrals 15 sessions over the last 28 days
+- Search: all countries
+- AEO: no AI answers collected yet (add an answer-engine key); baseline not recorded
 AI answers (same questions & engines both weeks)
 Engine         Answers   Name   Cite  WoW
 (no answers collected: set an answer-engine key)
@@ -15,13 +15,15 @@ Buyer questions: named 0/0, cited 0
 Daily alerts: 0 lost, 0 takeovers, 0 wins, 0 new sources
 AI referrals (GA4)
                      Last   Prior  WoW
-Sessions              n/a     n/a
+Sessions                3       4  -25%
+Signups                 0       0  0%
+Top landing: /review/impact-affiliate-network-review
 Google search (all countries)
                      Last   Prior  WoW
 Clicks                  0       2  -100%
 Clicks Mon–Fri          0       1  -100%
-Non-brand clicks      n/a     n/a  
-Impressions             0      13  -100%
+Non-brand clicks        0       0  0%
+Impressions             0       6  -100%
 ```
 What moved
 - alerts: 0 lost, 0 takeovers, 0 wins

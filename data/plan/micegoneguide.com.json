@@ -2,8 +2,8 @@
  "updated": "2026-11-30",
  "headline": {
   "adjusted_monthly_clicks": 0.0,
-  "pages": 1,
-  "site_wide_items": 2
+  "pages": 10,
+  "site_wide_items": 1
  },
  "phases": [
   {
@@ -11,13 +11,8 @@
    "focus": "Fixes that need no new content and pay back fastest.",
    "workstreams": [
     {
-     "workstream": "Scope and baseline the new content work so month 3 starts from evidence",
-     "driver": "publish an answer page for \"how many babies do mice have\" (answer-first intro, table, FAQ)",
-     "area": "New content"
-    },
-    {
-     "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
-     "driver": "Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "workstream": "Scope and baseline the indexation work so month 3 starts from evidence",
+     "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
      "area": "Indexation"
     },
     {
@@ -30,9 +25,9 @@
     {
      "type": "bing_index",
      "area": "Indexation",
-     "title": "Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "title": "Bing indexes 1,022 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
      "page": "",
-     "evidence": "1,024 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
+     "evidence": "1,022 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
      "owner": "owner",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
@@ -66,24 +61,89 @@
    "focus": "Slower work started now so it lands in months 4 to 6.",
    "workstreams": [
     {
-     "workstream": "Publish answer pages for questions with demand and no page",
-     "driver": "publish an answer page for \"how many babies do mice have\" (answer-first intro, table, FAQ)",
-     "area": "New content"
+     "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
+     "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
+     "area": "Indexation"
     }
    ],
    "items": [
     {
-     "type": "gap",
-     "area": "New content",
-     "title": "publish an answer page for \"how many babies do mice have\" (answer-first intro, table, FAQ)",
-     "page": "",
-     "evidence": "47 impr.",
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
+     "page": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 2.6,
+     "raw_monthly_clicks": 0.1,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.6,
+     "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 4,
-     "score": 1.93
+     "score": 0.08
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /natural-mouse-repellents/",
+     "page": "https://micegoneguide.com/natural-mouse-repellents/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 4,
+     "score": 0.08
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /safely-remove-mice/",
+     "page": "https://micegoneguide.com/safely-remove-mice/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 4,
+     "score": 0.08
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /rodent-infestation-cleanup-protocols/",
+     "page": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 4,
+     "score": 0.08
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /diy-mouse-traps/",
+     "page": "https://micegoneguide.com/diy-mouse-traps/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 4,
+     "score": 0.08
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /role-of-cats-in-controlling-mice-populations/",
+     "page": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 4,
+     "score": 0.08
     }
    ]
   }
@@ -209,24 +269,128 @@
  },
  "gaps": [
   {
-   "type": "gap",
-   "area": "New content",
-   "title": "publish an answer page for \"how many babies do mice have\" (answer-first intro, table, FAQ)",
-   "page": "",
-   "evidence": "47 impr.",
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
+   "page": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 2.6,
+   "raw_monthly_clicks": 0.1,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.6,
+   "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 4,
-   "score": 1.93
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /natural-mouse-repellents/",
+   "page": "https://micegoneguide.com/natural-mouse-repellents/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /safely-remove-mice/",
+   "page": "https://micegoneguide.com/safely-remove-mice/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /rodent-infestation-cleanup-protocols/",
+   "page": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /diy-mouse-traps/",
+   "page": "https://micegoneguide.com/diy-mouse-traps/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /role-of-cats-in-controlling-mice-populations/",
+   "page": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /humane-mouse-traps/",
+   "page": "https://micegoneguide.com/humane-mouse-traps/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /diseases-from-mice/",
+   "page": "https://micegoneguide.com/diseases-from-mice/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /rats-vs-mice-whats-the-difference/",
+   "page": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
   },
   {
    "type": "bing_index",
    "area": "Indexation",
-   "title": "Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "title": "Bing indexes 1,022 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
    "page": "",
-   "evidence": "1,024 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
+   "evidence": "1,022 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.5,

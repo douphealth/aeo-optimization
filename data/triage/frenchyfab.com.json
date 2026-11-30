@@ -1,19 +1,19 @@
 {
  "updated": "2026-11-30",
- "urls": 180,
+ "urls": 181,
  "counts": {
   "indexable-not-indexed": 129,
-  "unclassified": 19,
+  "unclassified": 20,
   "healthy-indexed": 32
  },
  "risk": {
-  "high": 66,
-  "medium": 82,
+  "high": 69,
+  "medium": 80,
   "low": 32
  },
  "status_sources": {
   "crawl": 161,
-  "none": 19
+  "none": 20
  },
  "live_checked": 0,
  "confirmed_5xx_count": 0,

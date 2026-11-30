@@ -8,8 +8,10 @@ Non-overlapping estimate: **+1 organic clicks a month** across 5 pages after con
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 - One URL per query: merge split pages and redirect the rest (driver: Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing)
 - Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link )
+- Expand near-page-1 pages with what the top results have and they lack (driver: Build on momentum for "outdoor cooling system": strengthen the ranking page or create a dedicated page.)
   - Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. · +1/mo adj. · 40% conf. · 3w
   - 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
+  - Build on momentum for "outdoor cooling system": strengthen the ranking page or create a dedicated page. · +0/mo adj. · 35% conf. · 2w
   - remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02) · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.

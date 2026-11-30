@@ -1,35 +1,163 @@
 {
  "updated": "2026-11-30",
- "mode": "current-only",
+ "mode": "period-over-period (api)",
  "property": "sc-domain:gearuptogrow.com",
  "window": [
-  "2026-10-28",
-  "2026-11-24"
+  "2026-10-31",
+  "2026-11-27"
  ],
- "prior": null,
+ "prior": [
+  "2026-10-03",
+  "2026-10-30"
+ ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 5,
   "clicks_prior": 2,
-  "impressions": 1479,
-  "impressions_prior": 529,
-  "position": 34.45,
-  "position_prior": 57.95,
+  "impressions": 1597,
+  "impressions_prior": 541,
+  "position": 34.28,
+  "position_prior": 57.25,
   "low_volume": true,
-  "low_volume_threshold": 1000,
-  "prior_source": "daily totals"
+  "low_volume_threshold": 1000
  },
  "counts": {
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 0
+  "unrated": 4
  },
  "low_volume": true,
- "items": [],
- "breakdown": [],
- "not_evaluated": [
-  "declining pages",
-  "rising queries"
- ]
+ "items": [
+  {
+   "type": "rising_query",
+   "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+   "query": "time blocking",
+   "priority": "unrated",
+   "est_clicks": 18.5,
+   "basis": "est.",
+   "evidence": "Impr +5800%, pos ↑78.0",
+   "action": "Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://gearuptogrow.com/productivity/context-switching/",
+   "query": "context switching",
+   "priority": "unrated",
+   "est_clicks": 0.2,
+   "basis": "est.",
+   "evidence": "Impr +862%, pos ↑18.7",
+   "action": "Build on momentum for \"context switching\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://gearuptogrow.com/learning/active-recall/",
+   "query": "active recall",
+   "priority": "unrated",
+   "est_clicks": 0.1,
+   "basis": "est.",
+   "evidence": "Impr +191%, pos ↑35.4",
+   "action": "Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://gearuptogrow.com/productivity/context-switching/",
+   "query": "content switching productivity solutions",
+   "priority": "unrated",
+   "est_clicks": 0.1,
+   "basis": "est.",
+   "evidence": "Impr +317%, pos ↑5.2",
+   "action": "Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedicated page."
+  }
+ ],
+ "breakdown": [
+  {
+   "query": "habit hub booster",
+   "clicks": 2,
+   "devices": {
+    "mobile": {
+     "clicks": 2,
+     "share": 1.0,
+     "position": 29.88
+    }
+   },
+   "countries": [
+    {
+     "country": "deu",
+     "clicks": 1,
+     "share": 0.5
+    },
+    {
+     "country": "ind",
+     "clicks": 1,
+     "share": 0.5
+    }
+   ],
+   "note": ""
+  },
+  {
+   "query": "best to do list app 2026",
+   "clicks": 1,
+   "devices": {
+    "mobile": {
+     "clicks": 1,
+     "share": 1.0,
+     "position": 155.0
+    }
+   },
+   "countries": [
+    {
+     "country": "bhs",
+     "clicks": 1,
+     "share": 1.0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "query": "active recall",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 58.45
+    },
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 26.5
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "active recall definition",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 7.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "active recall explained",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 15.5
+    }
+   },
+   "countries": [],
+   "note": ""
+  }
+ ],
+ "not_evaluated": []
 }
