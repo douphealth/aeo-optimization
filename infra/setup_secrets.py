@@ -12,6 +12,9 @@ and can start a full run on GitHub.
     .venv\\Scripts\\python.exe infra\\setup_secrets.py --all      # re-enter secrets that are already set
 
     --search   only the Search Console, Bing and IndexNow keys
+    --wordpress-file PATH   the WordPress logins for every site at once, from a table with Website,
+               Username and Rest API (application password) columns. A wp-admin password column is never
+               read; each login is checked against its site before it is saved.
 
 When another portfolio repository's workflows read the Search Console or Bing key
 (douphealth/amazon-optimization pulls the same data weekly), the setup offers to save it there too, so
@@ -285,6 +288,69 @@ def wp_name(domain: str) -> str:
     return "WP_AUTH_" + re.sub(r"[^A-Za-z0-9]", "_", domain).upper()
 
 
+# Column headers the WordPress credentials file may use. Only the application-password column is read: a
+# column that holds the wp-admin login password (or is just called "password") is never touched.
+SITE_COLS = ("website", "site", "url", "domain")
+USER_COLS = ("username", "user name", "user", "login")
+APP_COLS = ("rest api", "application password", "app password", "rest", "api")
+APP_PASSWORD = re.compile(r"[A-Za-z0-9]{4}( ?[A-Za-z0-9]{4}){5}")  # WordPress: 24 characters, groups of 4
+
+
+def _host(value: str) -> str:
+    from urllib.parse import urlparse
+    v = value.strip()
+    host = (urlparse(v if "://" in v else "https://" + v).hostname or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def _column(header: list[str], names: tuple[str, ...]) -> int | None:
+    norm = [re.sub(r"[^a-z ]", " ", h.lower()).strip() for h in header]
+    for name in names:                       # most specific name first
+        for i, h in enumerate(norm):
+            if h == name or (len(name) > 4 and name in h and "admin" not in h):
+                return i
+    return None
+
+
+def read_wp_file(path: str | Path, domains: list[str]) -> tuple[dict[str, str], list[str]]:
+    """{WP_AUTH_<DOMAIN>: "user:application password"} for each configured site in a credentials table,
+    plus notes about rows that were not used. Tab- or comma-separated, with a header row naming the site,
+    user name and application-password ("Rest API") columns. No value is ever put in a note."""
+    import csv
+    text = Path(str(path).strip().strip('"')).read_text(encoding="utf-8-sig", errors="replace")
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return {}, ["the file is empty"]
+    delim = "\t" if "\t" in lines[0] else ","
+    rows = list(csv.reader(lines, delimiter=delim))
+    header = rows[0]
+    site_i, user_i, app_i = _column(header, SITE_COLS), _column(header, USER_COLS), _column(header, APP_COLS)
+    if None in (site_i, user_i, app_i):
+        return {}, ["the header row needs a site column, a user name column and an application-password "
+                    "column (named e.g. Website, Username, Rest API)"]
+    wanted = {_host(d): d for d in domains}
+    out: dict[str, str] = {}
+    notes: list[str] = []
+    for n, row in enumerate(rows[1:], start=2):
+        if len(row) <= max(site_i, user_i, app_i):
+            notes.append(f"row {n}: too few columns")
+            continue
+        host, user, app = _host(row[site_i]), row[user_i].strip(), row[app_i].strip()
+        domain = wanted.get(host)
+        if not domain:
+            notes.append(f"row {n}: {host or 'no site'} is not in sites.yaml")
+        elif not user or not app:
+            notes.append(f"{domain}: user name or application password is empty")
+        elif not APP_PASSWORD.fullmatch(app):
+            notes.append(f"{domain}: the application-password value is not in WordPress's format "
+                         "(24 letters and digits, in groups of 4); not used")
+        else:
+            out[wp_name(domain)] = f"{user}:{app}"
+    missing = [d for d in domains if wp_name(d) not in out and not any(d in note for note in notes)]
+    notes += [f"{d}: not in the file" for d in missing]
+    return out, notes
+
+
 # ---------------- catalogue ----------------
 
 def catalogue(cfg) -> list[Secret]:
@@ -370,6 +436,9 @@ def main(argv=None) -> int:
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--search", action="store_true", help="only the Search Console, Bing and IndexNow keys")
     ap.add_argument("--wordpress", action="store_true", help="only the WordPress application passwords (fixes and content refreshes)")
+    ap.add_argument("--wordpress-file", metavar="PATH",
+                    help="read the WordPress user names and application passwords from a table (columns e.g. "
+                         "Website, Username, Rest API); any login-password column is never read")
     ap.add_argument("--siblings", nargs="*", default=list(SIBLINGS), help="other portfolio repositories to offer shared data keys to")
     ap.add_argument("--no-cloudflare", action="store_true", help="skip the Cloudflare bypass rule step")
     args = ap.parse_args(argv)
@@ -377,9 +446,21 @@ def main(argv=None) -> int:
     cfg = load(ROOT / "sites.yaml")
     have = existing(args.repo)
     only = list(args.only or []) + (list(SEARCH) if args.search else [])
-    if args.wordpress:
+    if args.wordpress or args.wordpress_file:
         only += [wp_name(s.domain) for s in cfg.sites if s.wordpress]
     items = [s for s in catalogue(cfg) if not only or s.name in only]
+    if args.wordpress_file:
+        try:
+            from_file, notes = read_wp_file(args.wordpress_file, [s.domain for s in cfg.sites if s.wordpress])
+        except OSError as exc:
+            print(f"cannot read {args.wordpress_file}: {type(exc).__name__}")
+            return 2
+        print(f"Read {len(from_file)} WordPress login(s) from the file (user name + application password only).")
+        for note in notes:
+            print(f"  note: {note}")
+        for s in items:
+            if s.name.startswith("WP_AUTH_"):
+                s.ask = (lambda name: lambda: ({name: from_file[name]} if name in from_file else None))(s.name)
     args.only = only or None
     print(f"AEO engine secrets for {args.repo}: {sum(s.name in have for s in items)} of {len(items)} set\n")
     if args.check:

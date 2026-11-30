@@ -440,3 +440,58 @@ def test_setup_secrets_flow(monkeypatch, capsys):
     monkeypatch.setattr(ss.requests, "get", lambda url, **kw: Resp(200, {"name": "Ana", "roles": ["author"], "capabilities": {"edit_posts": True}}))
     ok, msg = ss.check_wp("frenchyfab.com")({"WP_AUTH_FRENCHYFAB_COM": "ana:abcd efgh"})
     assert ok is False and "Editor or Administrator" in msg
+
+
+def test_setup_secrets_reads_wordpress_logins_from_a_file(tmp_path, monkeypatch, capsys):
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("setup_secrets", Path(__file__).resolve().parents[1] / "infra" / "setup_secrets.py")
+    ss = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(__import__("sys").modules, "setup_secrets", ss)
+    spec.loader.exec_module(ss)
+
+    app1, app2 = "Abcd 1234 Efgh 5678 Ijkl 9012", "Zzzz Yyyy Xxxx Wwww Vvvv Uuuu"
+    login = "Adm!nL0gin#Secret"
+    f = tmp_path / "creds.txt"
+    f.write_text("Website\tUsername\tRest API\twp-admin\n"
+                 f"https://frenchyfab.com\tAlex\t{app1}\t{login}\n"
+                 f"https://www.plantastichaven.com/\tAdmin\t{app2}\t{login}\n"
+                 f"https://notmine.example\tx\t{app1}\t{login}\n"
+                 f"https://gearuptofit.com\tadmin\t{login}\t{login}\n", encoding="utf-8")
+    domains = ["frenchyfab.com", "plantastichaven.com", "gearuptofit.com", "micegoneguide.com"]
+    vals, notes = ss.read_wp_file(f'"{f}"', domains)
+    assert vals == {"WP_AUTH_FRENCHYFAB_COM": f"Alex:{app1}", "WP_AUTH_PLANTASTICHAVEN_COM": f"Admin:{app2}"}
+    assert login not in json.dumps(vals) and login not in " ".join(notes)       # the wp-admin column is never used
+    assert any("gearuptofit.com" in n and "format" in n for n in notes)          # a login password in the API column is refused
+    assert any("notmine.example" in n for n in notes) and "micegoneguide.com: not in the file" in notes
+
+    # no application-password column at all: nothing is read
+    g = tmp_path / "bad.csv"
+    g.write_text("Site,User,Password\nfrenchyfab.com,Alex,whatever\n", encoding="utf-8")
+    assert ss.read_wp_file(g, domains)[0] == {}
+
+    # end to end: values go to `gh secret set` only, never to the screen
+    sets = []
+
+    def fake_gh(*args, value=None):
+        if args[:2] == ("secret", "list"):
+            return type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+        sets.append((args[2], value))
+        return type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
+    class Resp:
+        status_code, text = 200, "{}"
+
+        def json(self):
+            return {"name": "Owner", "roles": ["administrator"]}
+
+    monkeypatch.setattr(ss, "gh", fake_gh)
+    monkeypatch.setattr(ss.sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(ss.requests, "get", lambda url, **kw: Resp())
+    monkeypatch.setattr("builtins.input", lambda prompt="": "n")
+    monkeypatch.setattr(ss.getpass, "getpass", lambda prompt="": (_ for _ in ()).throw(AssertionError("asked for a password")))
+    assert ss.main(["--wordpress-file", str(f)]) == 0
+    assert ("WP_AUTH_FRENCHYFAB_COM", f"Alex:{app1}") in sets and ("WP_AUTH_PLANTASTICHAVEN_COM", f"Admin:{app2}") in sets
+    out = capsys.readouterr().out
+    assert app1 not in out and app2 not in out and login not in out
