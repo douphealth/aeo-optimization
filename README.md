@@ -72,6 +72,7 @@ What each new module does:
   - It finds CTR gaps on positions 1-5, page-1 pushes at positions 8-12, queries split across several URLs, and declining pages and rising queries.
   - Every projection is labelled est., and brand queries are kept out.
   - The prior window comes from the API, or from the window archive the engine now keeps. Until one exists, declining pages and rising queries are reported as not evaluated. The site-level change comes from the daily totals.
+  - Declining pages are measured on page totals when the API supplies them, by a second run of the same analyzer in its page-level mode. Query x page rows leave out anonymized queries: on PlantasticHaven they hold 26 of 171 clicks, so page losses measured on them alone look far smaller than they are.
   - Claude drafts titles and descriptions for the top CTR fixes.
 - **Indexation** ([`indexation.py`](aeo/modules/indexation.py), Monday): joins Google's verdict per URL with the crawl of that page and says why each page is out.
   - The reasons it names: technical rejections, never discovered, discovered but not crawled, or crawled and judged thin, duplicate, low-scoring or orphaned.
@@ -92,7 +93,7 @@ What each new module does:
   - `python -m aeo pitch-seo --site <domain>` writes its `seo_pages.csv` from a site's Search Console data. Volume is labelled as a floor.
   - The paid, funnel and benchmark files must come from the prospect, never from guesses.
 
-The biggest single unlock is the `GSC_SERVICE_ACCOUNT_JSON` secret. It gives period-over-period page and query analysis, which would explain PlantasticHaven's −43%, plus daily URL Inspection to track indexation week by week.
+The `GSC_SERVICE_ACCOUNT_JSON` secret has been set since 2026-11-30. Search Console, GA4 and URL Inspection now come live from Google's APIs for all 9 sites, with period-over-period page and query analysis. URL Inspection re-checks up to 300 URLs per site per day, once the portfolio's 2026-11-27 checks are 6 days old.
 
 ## First run: 2026-11-28
 
