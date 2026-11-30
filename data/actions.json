@@ -1874,5 +1874,19 @@
   "evidence": "commercial intent, no affiliate links",
   "impact": 8.2,
   "key": "add 2 3 recommended products with rel sponsored links near the answer on life path numbers"
+ },
+ {
+  "id": 135,
+  "site": "plantastichaven.com",
+  "action": "Add the WP_AUTH_PLANTASTICHAVEN_COM secret so approved content refreshes can publish (.venv\\Scripts\\python.exe infra\\setup_secrets.py --wordpress)",
+  "source": "refresh",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-11-30",
+  "done": "",
+  "link": "",
+  "evidence": "",
+  "impact": 0.0,
+  "key": "add the wp auth plantastichaven com secret so approved content refreshes can publish venv scripts python exe infra setup secrets py wordpress"
  }
 ]
