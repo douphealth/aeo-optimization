@@ -30,4 +30,10 @@ node_modules/
 /.secrets/
 # loose text files at the root are notes or credentials; only requirements.txt belongs in the repo
 /*.txt
+# key files: never committed, wherever they were saved in the project root
+/*service-account*.json
+/*service_account*.json
+/*credentials*.json
+/*secret*.json
+/gsc*.json
 !/requirements.txt

@@ -571,6 +571,36 @@ def test_bing_client_treats_html_200_as_failure_and_trips_after_throttling():
     assert len(calls) == n                                                    # no further calls, no further waits
 
 
+def _setup_module():
+    import importlib.util
+    import sys
+    spec = importlib.util.spec_from_file_location("setup_secrets", ROOT / "infra" / "setup_secrets.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["setup_secrets"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_setup_reads_the_service_account_key_in_every_common_wrapping():
+    mod = _setup_module()
+    key = {"type": "service_account", "client_email": "x@p.iam.gserviceaccount.com",
+           "private_key": "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n", "project_id": "p"}
+    plain = json.dumps(key, indent=2)
+    cases = {
+        "as is": plain,
+        "bom": "\ufeff" + plain,
+        "doubled": 'GSC service account "' + plain.replace('"', '""') + '"',          # spreadsheet / CSV export
+        "escaped": "GSC_SERVICE_ACCOUNT_JSON=\"" + json.dumps(key).replace('"', '\\"') + "\"",   # quoted .env line
+        "in a note": "Bing key: abc123\n\nGoogle:\n" + plain + "\n\nother notes {not json}",
+    }
+    for name, text in cases.items():
+        info, how = mod.extract_service_account(text)
+        assert info == key, name
+    assert mod.extract_service_account("Bing key: abc123")[0] is None
+    assert mod.extract_service_account('{"client_email": "x", "private_key": "not a key"}')[0] is None
+    assert "abc" not in mod.extract_service_account(cases["doubled"])[1]                       # the note never echoes values
+
+
 def test_setup_offers_only_read_only_data_keys_to_sibling_repos(monkeypatch):
     import importlib.util
     spec = importlib.util.spec_from_file_location("setup_secrets", ROOT / "infra" / "setup_secrets.py")

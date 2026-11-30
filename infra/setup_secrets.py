@@ -155,18 +155,54 @@ def check_gsc(domains: list[str]) -> Callable[[dict], Check]:
     return check
 
 
+REQUIRED = {"client_email", "private_key"}
+
+
+def extract_service_account(text: str) -> tuple[dict | None, str]:
+    """The service-account key in `text`, plus how it had to be read (never its values).
+
+    Accepts the plain JSON file, and the same key with a label or other lines around it, a byte-order mark,
+    doubled quotes ("" as spreadsheets and CSV exports write them) or backslash-escaped quotes (\" as in a
+    quoted .env line)."""
+    text = text.lstrip("\ufeff")
+    variants = [("as is", text), ("doubled quotes undone", text.replace('""', '"')), ("escaped quotes undone", text.replace('\\"', '"'))]
+    dec = json.JSONDecoder()
+    for how, t in variants:
+        start = t.find("{")
+        while start != -1:
+            try:
+                obj, _ = dec.raw_decode(t, start)
+            except ValueError:
+                obj = None
+            if isinstance(obj, dict) and REQUIRED <= set(obj) and "BEGIN PRIVATE KEY" in str(obj.get("private_key", "")):
+                surrounded = t[:start].strip() or t[start:].strip()[-1:] != "}"
+                return obj, how + (", text around it ignored" if surrounded else "")
+            start = t.find("{", start + 1)
+    return None, "no service-account key found (it needs client_email and a private_key)"
+
+
 def ask_gsc() -> dict | None:
-    p = visible("Path to the service-account JSON file (Enter to skip)").strip('"')
+    p = visible("Path to the service-account key (.json, or a text file that contains it; Enter to skip)").strip('"').strip("'")
     if not p:
         return None
     try:
-        info = json.loads(Path(p).expanduser().read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
+        raw = Path(p).expanduser().read_bytes()
+    except OSError as exc:
         print(f"  cannot read it: {type(exc).__name__}")
         return None
-    if not {"client_email", "private_key"} <= set(info):
-        print("  not a service-account key file (no client_email/private_key)")
+    text = None
+    for enc in ("utf-8-sig", "utf-16"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    info, how = extract_service_account(text or "")
+    if info is None:
+        print(f"  {how}")
         return None
+    if how != "as is":
+        print(f"  read the key ({how})")
     return {"GSC_SERVICE_ACCOUNT_JSON": json.dumps(info, separators=(",", ":"))}
 
 
