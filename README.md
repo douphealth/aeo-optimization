@@ -107,8 +107,8 @@ What each new module does:
   - It says what moves each page in, and flags utility pages and noindexed URLs that sit in sitemaps.
   - When most URLs are out, it recommends concentrating quality: merge or noindex the weakest pages. Pruning is never automatic.
   - With the API secret, it re-inspects up to 300 URLs per site per day.
-- **Internal links** ([`links.py`](aeo/modules/links.py), Monday; fixer `internal_links`, daily): targets pages that are not indexed, page-1 pushes and orphans.
-  - The sources are indexed pages on the same subject, matched on distinctive words and strongest first.
+- **Internal links** ([`links.py`](aeo/modules/links.py), Monday; fixer `internal_links`, daily): targets pages that are not indexed, page-1 pushes and orphans. Anchors are the target's own Google and Bing queries that point at it alone, its title, and shorter names that keep what sets it apart ("Pink Princess", never "House Plants" for a fish-tank page). The fixer reads every published post once per run and links from any post whose paragraph already uses that wording. A dry run on the sites' public text on Dec 1 found 19 such links across 213 targets; the old plan found 1 in 20.
+  - The planner's sources (pages on the same subject, strongest by Google and Bing demand) are tried first, then every other published post.
   - The fixer links a phrase only where it already appears in one of the source's paragraphs. It writes no new copy and puts at most 3 engine links in a post.
 - **90-day plan** ([`plan.py`](aeo/modules/plan.py), Monday): the pitch builder's method, applied to your own sites.
   - Each finding gets a raw monthly value in clicks, plus money when `value_per_visit` is set, a stated confidence haircut and an effort in weeks.
@@ -324,7 +324,7 @@ The rules from the skills, enforced in code:
 - Content refreshes publish only after the owner approves them (unless `refresh` is in a site's `auto_fix`). Each one is a list of exact edits found by visible text. Required edits all apply or nothing is saved. Every image, affiliate link and product box survives, and so does every other link unless an edit names it. New text may link only to the site's own live pages. The post may not shrink by more than 10%. A refresh whose anchors no longer match the live post is marked stale, never forced.
 - The dashboard's buttons write only through Cloudflare Access (a verified login) and only write a decision file to `control/decisions/` or start a run; the engine applies decisions with the same rules as the CLI.
 - Answer boxes use only facts from the page itself. Every number must already appear in the page, or the box is not saved.
-- Internal links go only on a phrase that already sits in a paragraph of the source page: never in headings, existing links or the answer box. At most 3 engine links per post, 10 per site per run, one per source per run, two per target.
+- Internal links go only on a phrase that already sits in a paragraph of the source page: never in headings, existing links, the answer box, callouts, quotes, tables, product or affiliate boxes, reference lists, or pages about the site (about, editorial policy, methodology, disclaimers). The edit is made in a fresh copy of the post, and a post gets at most one engine edit per run, each with its own backup. At most 3 engine links per post, 10 per site per run, two per target.
 - Estimates are labelled: est. on every projection, confidence and effort stated per gap type, overlapping findings counted once, clicks, AI visibility and money never added together.
 - Before any live write, the fixer's batch passes the portfolio-growth-command-center action-plan check; a blocked plan or a validator that cannot run stops every write.
 - URL submissions go only to Bing and IndexNow, only for the site's own URLs that the crawler saw answer 200, indexable and self-canonical, within Bing's quota and at most 100 a site a day.

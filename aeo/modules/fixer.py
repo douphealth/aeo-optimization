@@ -34,6 +34,7 @@ from .. import store
 from ..config import Site, norm_url
 from ..http import fetch_as
 from ..page import parse
+from ..score import key_terms
 from ..wp import NoAccess, WordPress, auth_for
 from . import Ctx
 from .answerability import draft_for, numbers_grounded
@@ -55,7 +56,19 @@ BLOCK = re.compile(r"<!--\s+(/?)wp:([a-z0-9][a-z0-9/_-]*)\b.*?(/?)-->", re.S)
 QUOTED = re.compile(r"""("[^"]*"|'[^']*')""")
 SHORTCODE = re.compile(r"\[/?[A-Za-z][\w-]*(?:[\s/=][^\]]*)?\]")
 # the text goes on with a numeral or model code: the phrase is part of a longer name ("World War" in "World War I")
-CODE_AFTER = re.compile(r"\s+(?:[IVXLCivxlc]{1,4}|\d+[A-Za-z]{0,2}|[A-Za-z]\d[A-Za-z\d]*)(?![\w-])")
+CODE_AFTER = re.compile(r"\s+(?!(?:19|20)\d\d(?![\w-]))(?:[IVXLC]{1,4}|\d+[A-Za-z]{0,2}|[A-Za-z]\d[A-Za-z\d]*)(?![\w-])")
+# not running text: callouts, quotes, tables, navigation; a paragraph inside one is never linked
+NOT_PROSE = ("aside", "figure", "table", "blockquote", "nav", "header", "footer", "form", "details")
+CONTAINER = re.compile(r"<(/?)(div|section|article|main|aside|figure|table|blockquote|nav|header|footer|form|details)\b[^>]*?(/?)>", re.I)
+# a product or affiliate box (Amazon picks, AAWP, Lasso): its text is the box's, not the article's
+AFFILIATE_BOX = re.compile(r"check price|\brel\s*=\s*[\"'][^\"']*sponsored|[?&]tag=[\w-]+-2\d|amzn\.to|amazon\.[a-z.]+/|"
+                           r"data-asins?\b|quick-picks|product-box|\baawp|\blasso", re.I)
+BOX_MARK = re.compile(r"data-asins?|quick-picks|product-box|product-card|aawp|lasso|affiliate-box|amazon-box", re.I)
+# reference lists: a link there would read as part of someone else's title
+REFERENCE_TEXT = re.compile(r"^\s*(\[\d+\]|\(\d+\)|sources?\b|references?\b|citations?\b|further reading\b|bibliography\b|"
+                            r"works cited\b|notes?:)", re.I)
+REFERENCE_CLASS = re.compile(r"\bclass\s*=\s*[\"'][^\"']*\b(muted|references?|sources?|citations?|footnotes?|bibliography)\b", re.I)
+REFERENCE_HEADING = re.compile(r"^\s*(sources?|references?|citations?|further reading|bibliography|works cited|notes)\b", re.I)
 HREF = re.compile(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""", re.I)
 TAG = re.compile(r"<[^>]*>")
 # elements a paragraph or phrase must not sit inside when it is linked
@@ -112,39 +125,117 @@ def links_to(raw: str, target_url: str, base: str = "") -> bool:
     return False
 
 
-def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "") -> tuple[str, str] | None:
+def _open_containers(masked: str, pos: int) -> list[tuple[str, int]]:
+    """Container elements open at `pos`, outermost first, as (tag, start)."""
+    stack: list[tuple[str, int]] = []
+    for m in CONTAINER.finditer(masked, 0, pos):
+        closing, tag, selfclose = m.group(1), m.group(2).lower(), m.group(3)
+        if selfclose:
+            continue
+        if closing:
+            for i in range(len(stack) - 1, -1, -1):
+                if stack[i][0] == tag:
+                    del stack[i:]
+                    break
+        else:
+            stack.append((tag, m.start()))
+    return stack
+
+
+def _element_end(masked: str, tag: str, start: int) -> int:
+    depth = 0
+    for m in re.finditer(rf"<(/?){tag}\b[^>]*?(/?)>", masked[start:], re.I):
+        if m.group(2):
+            continue
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return start + m.end()
+    return len(masked)
+
+
+def _prose(raw: str, masked: str, pm: re.Match) -> bool:
+    """Is this <p> running text of the article: not in a callout, quote, table or product box, not a reference
+    line, not under a Sources or References heading, not carrying an affiliate link itself?"""
+    attrs, inner = raw[pm.start(1):pm.end(1)], raw[pm.start(2):pm.end(2)]
+    if AFFILIATE_BOX.search(inner) or REFERENCE_CLASS.search(attrs) or "doi.org/" in inner:
+        return False
+    text = html.unescape(TAG.sub(" ", masked[pm.start(2):pm.end(2)]))
+    if REFERENCE_TEXT.match(text):
+        return False
+    heads = list(re.finditer(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]\s*>", masked[:pm.start()], re.S | re.I))
+    if heads and REFERENCE_HEADING.match(html.unescape(TAG.sub(" ", heads[-1].group(1)))):
+        return False
+    stack = _open_containers(masked, pm.start())
+    if any(tag in NOT_PROSE for tag, _ in stack):
+        return False
+    for tag, at in stack:
+        opening = raw[at:masked.index(">", at) + 1]
+        if BOX_MARK.search(opening):          # a product box says so in its own markup, whatever its size
+            return False
+    if stack:
+        tag, at = stack[-1]
+        stop = _element_end(masked, tag, at)
+        # a box inside the article (not a wrapper around most of it) that holds affiliate links
+        if stop - at < 0.5 * len(raw) and AFFILIATE_BOX.search(raw[at:stop]):
+            return False
+    return True
+
+
+def _has_words(text: str, words: list[str]) -> bool:
+    found = set(key_terms(text))
+    return any(set(key_terms(w)) & found for w in words)
+
+
+def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "",
+                context: dict[str, list[str]] | None = None) -> tuple[str, str] | None:
     """Link the first natural occurrence of an anchor phrase in a paragraph's visible text.
 
     Never inside an existing link, a heading, a button or label, the quick-answer box, a comment, a script,
     style or code block, an attribute value, a paragraph with a shortcode, or any Gutenberg block other than a
-    core paragraph or the Classic block (a plugin block's HTML must keep matching its saved attributes). Never when the post already
-    links to the target (absolute, relative or unquoted href) or carries MAX_ENGINE_LINKS_PER_POST engine
-    links. Returns (new_raw, anchor_text) or None.
+    core paragraph or the Classic block (a plugin block's HTML must keep matching its saved attributes). Never in
+    a callout, quote, table, product or affiliate box, or reference list, and never where the text goes on with a
+    numeral or model code ("World War" in "World War I"). An anchor with `context` words (a shorter name cut
+    from the target's title, e.g. "Pink Princess" needing "philodendron") is linked only in a paragraph that
+    also holds one of them. Never when the post already links to the target (absolute, relative or unquoted
+    href) or carries MAX_ENGINE_LINKS_PER_POST engine links. Returns (new_raw, anchor_text) or None.
     """
     if links_to(raw, target_url, base) or engine_links(raw) >= MAX_ENGINE_LINKS_PER_POST:
         return None
     masked = mask(raw)
     href = html.escape(target_url, quote=True)
+    context = {k.lower(): v for k, v in (context or {}).items()}
+    paragraphs = None
     for anchor in anchors:
         words = anchor.split()
         if not words:
             continue
+        need = context.get(" ".join(words).lower())
         pat = re.compile(r"(?<![\w-])(" + r"\s+".join(re.escape(w) for w in words) + r")(?![\w-])", re.I)
-        for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p\s*>", masked, re.S | re.I):
+        if paragraphs is None:   # the linkable paragraphs, worked out once per post
+            paragraphs = []
+            for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p\s*>", masked, re.S | re.I):
+                s, e = pm.span(2)
+                if ANSWER_MARK in raw[pm.start(1):pm.end(1)] or SHORTCODE.search(raw[s:e]):
+                    continue
+                if block_at(raw, pm.start()) not in (None, "paragraph"):   # None: classic content or a top-level Classic block
+                    continue
+                if not _prose(raw, masked, pm):
+                    continue
+                paragraphs.append(pm)
+        for pm in paragraphs:
             s, e = pm.span(2)
-            if ANSWER_MARK in raw[pm.start(1):pm.end(1)] or SHORTCODE.search(raw[s:e]):
-                continue
-            if block_at(raw, pm.start()) not in (None, "paragraph"):   # None: classic content or a top-level Classic block
+            if need and not _has_words(html.unescape(TAG.sub(" ", masked[s:e])), need):
                 continue
             depth, pos = 0, s
             for tm in list(TAG.finditer(masked, s, e)) + [None]:
                 end = tm.start() if tm else e
-                m = pat.search(masked, pos, end) if not depth else None
-                if m and CODE_AFTER.match(masked, m.end(), end):
-                    m = None
-                if m and raw[m.start():m.end()] == masked[m.start():m.end()] and not _inside(masked, m.start()):
-                    text = raw[m.start():m.end()]
-                    return raw[:m.start()] + f'<a class="{LINK_MARK}" href="{href}">{text}</a>' + raw[m.end():], text
+                if not depth:
+                    for m in pat.finditer(masked, pos, end):
+                        if CODE_AFTER.match(masked, m.end(), end):
+                            continue
+                        if raw[m.start():m.end()] == masked[m.start():m.end()] and not _inside(masked, m.start()):
+                            text = raw[m.start():m.end()]
+                            return raw[:m.start()] + f'<a class="{LINK_MARK}" href="{href}">{text}</a>' + raw[m.end():], text
                 if tm is None:
                     break
                 low = tm.group(0).lower()
@@ -187,7 +278,7 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
         waiting = {(f.get("target"), f.get("anchors_sig")) for f in history
                    if f.get("result") in ("skipped", "error") and f.get("date", "") > recent}
         jobs = [{"url": s["target"], "fix": "internal_links", "row": {}, "target": s["target"], "anchors": s.get("anchors", []),
-                 "sources": [c["url"] for c in s.get("sources", [])]}
+                 "context": s.get("context") or {}, "sources": [c["url"] for c in s.get("sources", [])]}
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
                 if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting]
         out += jobs[:MAX_LINKS_PER_RUN]
@@ -204,18 +295,21 @@ def flat_text(raw: str) -> str:
 
 
 # pages about the site itself: a contextual link to an article does not belong there
-NOT_A_LINK_SOURCE = re.compile(r"/(about(-us)?|about-[a-z-]+|editorial[a-z-]*|fact-check[a-z-]*|corrections?|our-team|team|"
-                               r"meet-[a-z-]+|start-here|advertise[a-z-]*|write-for-us|work-with-us|newsletter|subscribe|"
-                               r"how-we-[a-z-]+|methodology|disclaimer[a-z-]*)(/|$)", re.I)
+NOT_A_LINK_SOURCE = re.compile(r"/(about(-[a-z0-9-]*)?|editorial[a-z0-9-]*|[a-z0-9-]*methodology[a-z0-9-]*|[a-z0-9-]*disclaimer[a-z0-9-]*|"
+                               r"[a-z0-9-]*-polic(y|ies)(-[a-z0-9-]*)?|polic(y|ies)|fact-check[a-z0-9-]*|corrections?(-[a-z0-9-]*)?|"
+                               r"refund[a-z0-9-]*|testing-log|our-team|team|meet-[a-z0-9-]+|start-here|advertise[a-z0-9-]*|"
+                               r"write-for-us|work-with-us|newsletter|subscribe|how-we-[a-z0-9-]+)(/|$)", re.I)
 
 
-def site_posts(wp: WordPress) -> dict[str, dict]:
+def site_posts(wp: WordPress, exclude: set[str] = frozenset()) -> dict[str, dict]:
     """norm url -> {post, flat} for every published post and page a link may go into: not the homepage, utility
-    pages (contact, privacy) or pages about the site itself (about, editorial policy, start here)."""
+    pages (contact, privacy), pages about the site itself (about, editorial policy, methodology, disclaimers)
+    or `exclude` (pages Google rejected: noindex, 404, redirect)."""
     out = {}
     for post in wp.all_posts():
         path = urlsplit(post["link"]).path
-        if path.strip("/") and not is_utility(post["link"]) and not NOT_A_LINK_SOURCE.search(path):
+        if (path.strip("/") and not is_utility(post["link"]) and not NOT_A_LINK_SOURCE.search(path)
+                and norm_url(post["link"]) not in exclude):
             out[norm_url(post["link"])] = {"post": post, "flat": flat_text(post["raw"])}
     return out
 
@@ -258,16 +352,24 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
                 if hint:
                     why.append(f"{urlsplit(src).path}: no anchor phrase in its text")
                 continue
+            # the copy read at the start of the run only says where to look; check it against that copy first
+            # (cheap), then edit a fresh read, so a save made earlier in this run is never written over
+            if (links_to(entry["post"]["raw"], target, src) or engine_links(entry["post"]["raw"]) >= MAX_ENGINE_LINKS_PER_POST
+                    or not insert_link(entry["post"]["raw"], target, job["anchors"], base=src, context=job.get("context"))):
+                if hint:
+                    why.append(f"{urlsplit(src).path}: no linkable paragraph with an anchor phrase")
+                continue
             post = entry["post"]
         if key in touched:
             busy = True
             why.append(f"{urlsplit(src).path}: already edited this run")
             continue
-        if post is None:
-            post = wp.find(src)
-            if not post:
+        if post is None or corpus is not None:
+            fresh = wp.get(post["kind"], post["id"]) if post is not None else wp.find(src)
+            if not fresh:
                 why.append(f"{urlsplit(src).path}: no WordPress post or page at this URL")
                 continue
+            post = fresh
         looked += 1
         if links_to(post["raw"], target, src):
             if hint or corpus is None:
@@ -277,7 +379,7 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
             if hint or corpus is None:
                 why.append(f"{urlsplit(src).path}: already has {MAX_ENGINE_LINKS_PER_POST} engine links")
             continue
-        hit = insert_link(post["raw"], target, job["anchors"], base=src)
+        hit = insert_link(post["raw"], target, job["anchors"], base=src, context=job.get("context"))
         if not hit:
             if hint or corpus is None:
                 why.append(f"{urlsplit(src).path}: no paragraph with an anchor phrase")
@@ -288,7 +390,7 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
         if not apply:
             rec.update(result="planned", detail=f'would link "{anchor}" → {target} in post {post["id"]}')
             return rec
-        backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}.html")
+        backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-internal_links.html")
         if not backup.exists():
             store.write_text(backup, post["raw"])
         rec["post_id"] = post["id"]
@@ -315,7 +417,7 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
         return rec
     if corpus is not None:
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
-                      f"({len(corpus)} posts searched, {looked} read closely)")
+                      f"({len(corpus)} posts searched, {looked} read again)")
     rec["detail"] = "; ".join(why) or "no sources"
     if busy:
         rec["result"] = "deferred"   # a source was busy, not unusable: try again next run, do not park the target
@@ -371,7 +473,7 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
     if not apply:
         rec.update(result="planned", detail=f"would save post {post['id']}")
         return rec
-    backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}.html")
+    backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-{fix}.html")
     if not backup.exists():
         store.write_text(backup, raw)
     wp.save(post["kind"], post["id"], new)
@@ -390,7 +492,8 @@ PLAN_TEXT = {
                    "re-fetch the live page as Googlebot and find FAQPage JSON-LD"),
     "answer_box": ("the page's question has no direct answer in its opening; draft grounded in the page text",
                    "re-fetch the live page as Googlebot and find the answer block"),
-    "internal_links": ("the target needs crawl or ranking help and the source is an indexed page on the same topic (links plan)",
+    "internal_links": ("the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph "
+                       "already holds an anchor phrase naming the target",
                        "re-fetch the live source page as Googlebot and find the link to the target"),
 }
 
@@ -400,12 +503,12 @@ def action_plan(ctx: Ctx, site: Site, jobs: list[dict]) -> list[dict]:
     out = []
     for j in jobs:
         evidence, validation = PLAN_TEXT.get(j["fix"], ("", ""))
-        written = ((" | ".join(j.get("sources") or []) or f"any published post on {site.domain} whose paragraph holds an anchor phrase")
-                   if j["fix"] == "internal_links" else j["url"])
+        anywhere = f"any published post on {site.domain} whose paragraph already holds an anchor phrase"
+        written = (" | ".join([*(j.get("sources") or []), anywhere]) if j["fix"] == "internal_links" else j["url"])
         out.append({"title": f"{j['fix']} on {j['url']}", "target": written or j["url"], "link_target": j["url"] if j["fix"] == "internal_links" else "",
                     "action_type": PLAN_TYPES.get(j["fix"], j["fix"]),
                     "evidence": evidence, "validation": validation, "permission_level": "P3", "risk": "low",
-                    "backup": f"backups/{site.domain}/<post id>-{ctx.day}.html before the save; WordPress keeps a revision",
+                    "backup": f"backups/{site.domain}/<post id>-{ctx.day}-{j['fix']}.html before the save; WordPress keeps a revision",
                     "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
                     "success_metric": "page clicks and impressions against the rest of the site (impact module)",
                     "observation_window": "28 days"})
@@ -446,20 +549,32 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     log = []
     touched: set[str] = set()
     corpus = rank = None
+    listing_failed = False
     if any(j["fix"] == "internal_links" for j in jobs):
         try:
-            corpus = site_posts(wp)
             from ..searchdata import load as load_search
+            from .indexation import bucket
             sd = load_search(site.domain)
+            stale = {norm_url(p["url"]) for p in (store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}).get("pages", [])
+                     if p.get("bucket") == "stale"}
+            rejected = {k for k, r in sd.index.items() if bucket(r) == "technical" and k not in stale}
+            corpus = site_posts(wp, exclude=rejected)
             rank = lambda k: sd.page_value(corpus[k]["post"]["link"])
             ctx.log(f"[{site.domain}] internal_links: searching {len(corpus)} published posts and pages")
+        except NoAccess:
+            raise
         except Exception as exc:      # fall back to the planner's sources, read one by one
             ctx.log(f"[{site.domain}] internal_links: could not read all posts ({type(exc).__name__}); trying the planned sources only")
             corpus = rank = None
+            listing_failed = True
     for job in jobs:
         try:
             rec = (link_one(ctx, site, wp, job, apply, touched, corpus, rank) if job["fix"] == "internal_links"
                    else apply_one(ctx, site, wp, job, apply))
+            if job["fix"] == "internal_links" and listing_failed and rec["result"] == "skipped":
+                rec["result"] = "deferred"   # the post list could not be read: not a verdict on this wording
+            if job["fix"] != "internal_links" and rec.get("result") in ("live", "saved", "planned"):
+                touched.add(norm_url(job["url"]))   # one edit per post per run
         except NoAccess as exc:
             log.append({"date": str(ctx.day), "url": job["url"], "fix": job["fix"], "result": "no access", "detail": str(exc)})
             break

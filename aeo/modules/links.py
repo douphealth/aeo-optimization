@@ -61,12 +61,18 @@ def _fragment_ok(frag: str, next_word: str) -> bool:
     return next_word.lower() in BOUNDARY
 
 
-# a numeral or model code belongs to the words before it ("World War II", "Suunto Vertical 2", "angel number 777")
-CODE = re.compile(r"(?i)[ivxlc]{1,4}|\d+[a-z]{0,2}|[a-z]\d[a-z\d]*")
+# a numeral or model code belongs to the words before it ("World War II", "Suunto Vertical 2", "angel number 777");
+# a year is not part of a name. A bare "I" counts too: a missed link costs nothing, a wrong one misleads
+CODE = re.compile(r"[IVXLC]{1,4}|\d+[a-zA-Z]{0,2}|[a-zA-Z]\d[a-zA-Z\d]*")
+# a title may name its subject and then say what kind of page it is: a shorter name may stop before these
+TYPE_WORDS = set("""care guide guides tips review reviews ideas prompts examples checklist basics explained meaning meanings
+benefits calculator chart varieties types recipes recipe questions facts essentials insights overview tutorial list
+lists strategies mistakes steps faq faqs comparison alternatives""".split())
 
 
 def _code(word: str) -> bool:
-    return bool(CODE.fullmatch(word.strip("()[],.:;!?\"'")))
+    w = word.strip("()[],.:;!?\"'")
+    return bool(CODE.fullmatch(w)) and not re.fullmatch(r"(19|20)\d\d", w)
 
 
 def _names(phrase: str) -> int:
@@ -90,12 +96,16 @@ def _usable(words: list[str], sub: bool) -> bool:
     return sum(w.lower() not in WEAK for w in words) >= 2
 
 
-def anchors_for(row: dict, queries, brand_terms: list[str], distinctive=None, unique=None) -> list[str]:
+def anchors_for(row: dict, queries, brand_terms: list[str], distinctive=None, unique=None,
+                context: dict[str, list[str]] | None = None) -> list[str]:
     """Anchor phrases for a target, most specific first: its search queries, H1 and title as they read, then
     shorter phrases cut from the title. With `unique` (the site's other pages), a query must point at this page
     alone, and a shorter phrase must keep every word that sets the title apart (`distinctive`) and point at no
     other page: "Pink Princess" for "Philodendron Pink Princess Care", never "House Plants" for "House Plants in
-    a Fish Tank". Without `unique` only title prefixes that end at a phrase boundary are cut. `queries` is one
+    a Fish Tank". A shorter name ends where the title ends or before a page-type word ("care", "guide"); one that
+    drops leading name words ("Pink Princess" without "Philodendron") is recorded in `context` with those words,
+    and the fixer links it only in a paragraph that also holds one. A title cut at its colon must point at this
+    page alone too. Without `unique` only title prefixes that end at a phrase boundary are cut. `queries` is one
     query or a list."""
     queries = [queries] if isinstance(queries, str) else list(queries or [])
     brand = [re.compile(r"(?<![\w])" + re.escape(b.strip()) + r"(?![\w])", re.I) for b in brand_terms if b and b.strip()]
@@ -108,7 +118,14 @@ def anchors_for(row: dict, queries, brand_terms: list[str], distinctive=None, un
     qs = [_phrase(q) for q in queries if q and not re.match(r"^(site|inurl|intitle):", q.strip(), re.I)]
     # a broad query the page also shows for ("spider plant" for a lookalikes page) must not become its anchor
     qs = [q for q in qs if unique is None or (unique(q) and _usable(q.split(), sub=False))]
-    bases = qs + [_phrase(_clean_title(row.get("h1", ""))), _phrase(_clean_title(row.get("title", "")))]
+    heads = []
+    for field in ("h1", "title"):
+        full = _phrase(row.get(field, ""))
+        head = _phrase(_clean_title(full))
+        # a head cut at its colon ("Strength Training for Runners: …") may name another page's topic
+        if head and (head == full or unique is None or unique(head)):
+            heads.append(head)
+    bases = qs + heads
     # "2026 Guide" or "Numerology 2026" is a title head, not a name for the page
     bases = [b for b in bases if 2 <= len(b.split()) <= 8 and _names(b) >= 2]
     for cand in bases:          # the page's own title, H1 and specific queries, as they read
@@ -134,18 +151,45 @@ def anchors_for(row: dict, queries, brand_terms: list[str], distinctive=None, un
             elif _usable(frag.split(), sub=True) and keeps_subject(frag) and unique(frag):
                 take(frag)
     if unique is not None:  # any shorter run of the title or H1 that still names this page alone
-        cuts = []
+        cuts: list[tuple[str, list[str]]] = []
+        soft = WEAK | BOUNDARY
+
+        def tail_is_type(rest: list[str]) -> bool:
+            """The words after a cut, up to the next joining word, say what kind of page it is: they end with a
+            page-type word and the rest are the site's everyday words ("Writing Prompts", "Plant Care")."""
+            tail = []
+            for w in rest:
+                if w.lower() in soft:
+                    break
+                tail.append(w.lower())
+            if not tail or tail[-1] not in TYPE_WORDS:
+                return False
+            return all(not key_terms(w) or w in TYPE_WORDS or (distinctive is not None and not any(distinctive(t) for t in key_terms(w)))
+                       for w in tail[:-1])
         for base in [_phrase(_clean_title(row.get("h1", ""))), _phrase(_clean_title(row.get("title", "")))]:
             words = base.split()
             for n in range(min(5, len(words) - 1), 1, -1):
                 for i in range(len(words) - n + 1):
                     sub = words[i:i + n]
                     frag = " ".join(sub)
-                    cut_off = (i > 0 and _code(words[i - 1])) or (i + n < len(words) and _code(words[i + n]))
-                    if not cut_off and _usable(sub, sub=True) and keeps_subject(frag) and unique(frag):
-                        cuts.append(frag)
-        for frag in cuts:
+                    after = words[i + n] if i + n < len(words) else ""
+                    # it must not stop inside the name ("Blue House" | Plants) or cut a numeral off it; it may stop
+                    # before what kind of page it is ("Pink Princess" | Care, "String of Pearls" | Plant Care)
+                    if after and (_code(after) or not (after.lower() in soft or tail_is_type(words[i + n:]))):
+                        continue
+                    if i > 0 and _code(words[i - 1]):
+                        continue
+                    if not (_usable(sub, sub=True) and keeps_subject(frag) and unique(frag)):
+                        continue
+                    # leading name words it drops ("Philodendron" | Pink Princess) must be in the same paragraph
+                    dropped = [] if i == 0 or words[i - 1].lower() in soft else \
+                        [w for w in words[:i] if w.lower() not in soft and key_terms(w)]
+                    cuts.append((frag, dropped))
+        for frag, dropped in cuts:
+            before = len(out)
             take(frag)
+            if len(out) > before and dropped and context is not None:
+                context[frag] = dropped
     return out[:MAX_ANCHORS]
 
 
@@ -242,14 +286,16 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
                           "strength": round(strength(sk), 1), "score": round(rel * (1 + strength(sk)), 3)})
         cands.sort(key=lambda c: -c["score"])
         cands = cands[:SOURCES_PER_TARGET]
+        needs: dict[str, list[str]] = {}
         anchors = anchors_for(row, queries, site.brand_names + site.brand_terms, distinctive,
-                              unique=lambda ph, k=k: owners(ph) <= {k} and set(key_terms(ph)) <= terms(row, " ".join(queries)))
+                              unique=lambda ph, k=k: owners(ph) <= {k} and set(key_terms(ph)) <= terms(row, " ".join(queries)),
+                              context=needs)
         if not anchors:
             continue
         for c in cands:
             used[norm_url(c["url"])] += 1
         out.append({"target": row["url"], "title": row.get("title", ""), "reason": t["reason"], "est_clicks": round(t["value"], 1),
-                    "anchors": anchors, "sources": cands})
+                    "anchors": anchors, "context": {a: w for a, w in needs.items() if a in anchors}, "sources": cands})
     orphans = sum(1 for r in pages.values() if r.get("inlinks") == 0 and r.get("kind") == "article")
     return {"suggestions": out, "targets": len(targets), "orphans": orphans}
 

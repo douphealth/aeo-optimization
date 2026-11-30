@@ -42,6 +42,9 @@ approval) and `aeo/control.py` (owner decisions from the dashboard's control API
   Bing's crawl stats code_* columns (and in_index) are running counts of URLs, not events per day: compare, never sum.
   Google's URL Inspection verdict is only as new as its last_crawl: today's crawl overrules an older one.
   Compare addresses with `exact_key` when http/https/www variants matter; `norm_url` deliberately merges them.
+- Internal links: the fixer finds sources by searching every published post's text, but edits a fresh copy (`wp.get`), never
+  the copy read at the start of the run; one engine edit per post per run, one backup per fix (`<id>-<day>-<fix>.html`).
+  Never in a callout, quote, table, product box or reference list. A failed post listing defers, it never parks a target.
 - A content refresh never replaces or removes anything holding an image, an affiliate link, a shortcode or a
   plugin block; required edits all apply or none; a stale anchor marks the refresh stale, never forced.
   WordPress posts can have custom permalinks: find them with `WordPress.find(url)` (falls back to the post id
