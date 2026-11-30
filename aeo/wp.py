@@ -26,6 +26,21 @@ def auth_for(domain: str) -> tuple[str, str] | None:
     return (user, password) if sep and user and password else None
 
 
+def post_ids(html: str) -> list[tuple[str, int]]:
+    """(kind, id) candidates a WordPress page names for itself: the body class, then the shortlink."""
+    out: list[tuple[str, int]] = []
+    body = re.search(r"<body[^>]*class=[\"']([^\"']*)", html or "", re.I)
+    classes = body.group(1) if body else ""
+    for kind, pat in (("posts", r"(?:^|\s)postid-(\d+)"), ("pages", r"(?:^|\s)page-id-(\d+)")):
+        for m in re.finditer(pat, classes):
+            out.append((kind, int(m.group(1))))
+    m = re.search(r"<link[^>]+rel=[\"']shortlink[\"'][^>]+href=[\"'][^\"']*[?&](?:p|page_id)=(\d+)", html or "", re.I)
+    if m:
+        pid = int(m.group(1))
+        out += [(k, pid) for k in ("posts", "pages") if (k, pid) not in out]
+    return list(dict.fromkeys(out))
+
+
 class WordPress:
     FIELDS = "id,link,modified,content,status"
 
@@ -42,16 +57,40 @@ class WordPress:
         resp.raise_for_status()
         return resp
 
-    def find(self, url: str) -> dict | None:
+    @staticmethod
+    def _as_post(kind: str, item: dict) -> dict:
+        return {"kind": kind, "id": item["id"], "link": item["link"], "modified": item["modified"], "raw": item["content"]["raw"]}
+
+    def find(self, url: str, html: str | None = None) -> dict | None:
+        """The published post or page at `url`. Tries the URL's last path segment as the slug first; sites
+        with custom permalinks (the slug differs from the address) are found through the post id the live
+        page carries (body class postid-N / page-id-N, or the ?p=N shortlink)."""
         slug = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
-        if not slug:
-            return None
-        for kind in ("posts", "pages"):
-            resp = self._check(self.session.get(f"{self.base}/{kind}", params={"slug": slug, "context": "edit", "_fields": self.FIELDS}, timeout=40))
-            for item in resp.json():
-                if norm_url(item["link"]) == norm_url(url) and item.get("status") == "publish":
-                    return {"kind": kind, "id": item["id"], "link": item["link"], "modified": item["modified"], "raw": item["content"]["raw"]}
+        if slug:
+            for kind in ("posts", "pages"):
+                resp = self._check(self.session.get(f"{self.base}/{kind}", params={"slug": slug, "context": "edit", "_fields": self.FIELDS}, timeout=40))
+                for item in resp.json():
+                    if norm_url(item["link"]) == norm_url(url) and item.get("status") == "publish":
+                        return self._as_post(kind, item)
+        if html is None:
+            try:
+                r = requests.get(url, headers={"User-Agent": BROWSER}, timeout=40)
+                html = r.text if r.status_code == 200 else ""
+            except requests.RequestException:
+                html = ""
+        ids = post_ids(html)
+        for kind, post_id in ids:
+            got = self.get(kind, post_id)
+            if got and norm_url(got["link"]) == norm_url(url):
+                return got
         return None
+
+    def get(self, kind: str, post_id: int) -> dict | None:
+        resp = self.session.get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": self.FIELDS}, timeout=40)
+        if resp.status_code == 404:
+            return None
+        item = self._check(resp).json()
+        return self._as_post(kind, item) if item.get("status") == "publish" else None
 
     def save(self, kind: str, post_id: int, content: str) -> str:
         resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content"},

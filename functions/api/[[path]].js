@@ -1,0 +1,153 @@
+// Remote control for the AEO dashboard (Cloudflare Pages Functions). See docs/control-and-refresh.md.
+//
+// GET  /api/session   {write, user, reason}
+// POST /api/decide    {kind, target, decision, note}  -> writes control/decisions/<id>.json, starts a "control" run
+// POST /api/run       {command, site}                  -> starts a workflow run (allow-listed commands)
+// GET  /api/runs      the last 10 runs of the autopilot workflow (signed-in users only)
+//
+// Writes need ALL of: a Cloudflare Access login (the JWT is verified here, not just trusted), the Pages
+// secrets GITHUB_TOKEN, GITHUB_REPO, CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD, and (if set) an email in
+// ALLOWED_EMAILS. Anything missing means read-only, and the dashboard shows the equivalent command instead.
+// With DASHBOARD_HOST set, requests to any other host (e.g. a preview deployment's hash.<project>.pages.dev)
+// are refused. The committed decision says "owner", never the login email: the repository is public.
+
+const WORKFLOW = "aeo-autopilot.yml";
+const KINDS = {
+  refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
+  site: ["pause", "resume"], fix: ["enable", "disable"],
+};
+const FIXES = ["faq_schema", "answer_box", "internal_links", "refresh"];
+const COMMANDS = ["autopilot", "daily", "control", "refresh", "crawl", "pull", "gsc", "indexation", "links", "plan",
+  "standup", "weekly", "bing", "bing-submit", "triage", "fix", "publish-index", "generate"];
+
+const json = (body, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+});
+
+function b64url(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(s + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+}
+
+let certCache = { at: 0, team: "", keys: [] };
+
+async function accessUser(request, env) {
+  const team = (env.CF_ACCESS_TEAM_DOMAIN || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  if (!team || !env.CF_ACCESS_AUD) return { error: "Cloudflare Access is not configured for remote control" };
+  const token = request.headers.get("cf-access-jwt-assertion");
+  if (!token) return { error: "no Cloudflare Access login on this request" };
+  const [h, p, sig] = token.split(".");
+  if (!h || !p || !sig) return { error: "malformed Access token" };
+  let header, payload;
+  try {
+    header = JSON.parse(new TextDecoder().decode(b64url(h)));
+    payload = JSON.parse(new TextDecoder().decode(b64url(p)));
+  } catch { return { error: "malformed Access token" }; }
+  if (certCache.team !== team || Date.now() - certCache.at > 3600e3) {
+    const r = await fetch(`https://${team}/cdn-cgi/access/certs`);
+    if (!r.ok) return { error: "could not load Access signing keys" };
+    certCache = { at: Date.now(), team, keys: (await r.json()).keys || [] };
+  }
+  const jwk = certCache.keys.find((k) => k.kid === header.kid);
+  if (!jwk || header.alg !== "RS256") return { error: "unknown Access signing key" };
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(sig), new TextEncoder().encode(`${h}.${p}`));
+  if (!ok) return { error: "Access token signature is invalid" };
+  const now = Math.floor(Date.now() / 1000);
+  const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+  if (!aud.includes(env.CF_ACCESS_AUD)) return { error: "Access token is for another application" };
+  if (payload.exp && payload.exp < now) return { error: "Access login expired" };
+  if (payload.iss && payload.iss !== `https://${team}`) return { error: "Access token from another team" };
+  const email = (payload.email || "").toLowerCase();
+  const allowed = (env.ALLOWED_EMAILS || "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+  if (allowed.length && !allowed.includes(email)) return { error: `${email || "this account"} may not make changes` };
+  return { email: email || "access-user" };
+}
+
+async function session(request, env) {
+  const user = await accessUser(request, env);
+  if (user.error) return { write: false, user: null, reason: user.error };
+  if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { write: false, user: user.email, reason: "GITHUB_TOKEN and GITHUB_REPO are not set on the Pages project" };
+  return { write: true, user: user.email, reason: "" };
+}
+
+async function gh(env, path, init = {}) {
+  return fetch(`https://api.github.com/repos/${env.GITHUB_REPO}${path}`, {
+    ...init,
+    headers: {
+      authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json",
+      "x-github-api-version": "2022-11-28", "user-agent": "aeo-dashboard", ...(init.body ? { "content-type": "application/json" } : {}),
+    },
+  });
+}
+
+function enc(s) {
+  const bytes = new TextEncoder().encode(s);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+const dec = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+
+async function writeDecision(env, rec) {
+  const r = await gh(env, `/contents/control/decisions/${rec.id}.json`, {
+    method: "PUT",
+    body: JSON.stringify({ message: `Dashboard: ${rec.kind} ${rec.target} ${rec.decision}`, content: enc(JSON.stringify(rec, null, 1) + "\n"), branch: "main" }),
+  });
+  return r.ok ? "" : `GitHub write failed (${r.status})`;
+}
+
+async function dispatch(env, inputs) {
+  const r = await gh(env, `/actions/workflows/${WORKFLOW}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs }) });
+  return r.status === 204 ? "" : `could not start the run (${r.status})`;
+}
+
+function sameOrigin(request) {
+  const origin = request.headers.get("origin");
+  return !origin || origin === new URL(request.url).origin;
+}
+
+export async function onRequest({ request, env, params }) {
+  const route = (params.path || []).join("/");
+  const host = new URL(request.url).hostname.toLowerCase();
+  if (env.DASHBOARD_HOST && host !== String(env.DASHBOARD_HOST).toLowerCase()) return json({ error: `use https://${env.DASHBOARD_HOST}` }, 403);
+  try {
+    if (route === "session" && request.method === "GET") return json(await session(request, env));
+    if (route === "runs" && request.method === "GET") {
+      const user = await accessUser(request, env);
+      if (user.error) return json({ runs: [], reason: user.error }, 403);
+      if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return json({ runs: [], reason: "GITHUB_TOKEN and GITHUB_REPO are not set on the Pages project" });
+      const r = await gh(env, `/actions/workflows/${WORKFLOW}/runs?per_page=10`);
+      if (!r.ok) return json({ runs: [], reason: `GitHub ${r.status}` });
+      const j = await r.json();
+      return json({ runs: (j.workflow_runs || []).map((x) => ({ id: x.id, status: x.status, conclusion: x.conclusion, event: x.event,
+        started: x.run_started_at || x.created_at, updated: x.updated_at, url: x.html_url, title: x.display_title })) });
+    }
+    if (request.method !== "POST" || !["decide", "run"].includes(route)) return json({ error: "not found" }, 404);
+    if (!sameOrigin(request) || !(request.headers.get("content-type") || "").includes("application/json")) return json({ error: "bad request" }, 400);
+    const s = await session(request, env);
+    if (!s.write) return json({ error: s.reason }, 403);
+    const body = await request.json().catch(() => ({}));
+    if (route === "decide") {
+      const kind = String(body.kind || ""), target = String(body.target || "").slice(0, 200), decision = String(body.decision || "");
+      if (!KINDS[kind] || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
+      if (kind === "fix" && !FIXES.includes(target.split(":")[1] || "")) return json({ error: "fix target is site:fix" }, 400);
+      const at = new Date().toISOString();
+      const id = "d-" + [...new Uint8Array(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(`${at}|${kind}|${target}|${decision}|${s.user}`)))]
+        .slice(0, 5).map((b) => b.toString(16).padStart(2, "0")).join("");
+      const rec = { id, at, by: "owner", kind, target, decision, note: String(body.note || "").slice(0, 500) };
+      const err = await writeDecision(env, rec);
+      if (err) return json({ error: err }, 502);
+      const runErr = await dispatch(env, { command: "control" });
+      return json({ ok: true, decision: rec, run: runErr ? { error: runErr } : { started: true } });
+    }
+    const command = String(body.command || "");
+    if (!COMMANDS.includes(command)) return json({ error: "command not allowed" }, 400);
+    const site = String(body.site || "").trim();
+    if (site && !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(site)) return json({ error: "bad site" }, 400);
+    const err = await dispatch(env, { command, ...(site ? { site } : {}) });
+    return err ? json({ error: err }, 502) : json({ ok: true, started: command });
+  } catch (e) {
+    return json({ error: "server error" }, 500);
+  }
+}

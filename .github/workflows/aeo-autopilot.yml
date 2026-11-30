@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "autopilot, daily, crawl, answers, alert, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit"
+        description: "autopilot, control, decide, refresh, daily, crawl, pull, gsc, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit"
         default: autopilot
       slot:
         description: "autopilot slot"
@@ -22,6 +22,9 @@ on:
         default: morning
       site:
         description: "limit to one domain (empty = every site)"
+        default: ""
+      args:
+        description: "extra arguments, e.g. for decide: refresh r-3426-20261130 approve"
         default: ""
       publish_weekly:
         description: "weekly: publish the approved report to the channel"
@@ -87,6 +90,8 @@ jobs:
       WP_AUTH_EFFICIENTGPTPROMPTS_COM: ${{ secrets.WP_AUTH_EFFICIENTGPTPROMPTS_COM }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main   # a queued run starts from the latest data, not from the commit that triggered it
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
@@ -99,15 +104,18 @@ jobs:
           CMD: ${{ github.event_name == 'workflow_dispatch' && inputs.command || 'autopilot' }}
           SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || (github.event.schedule == '30 15 * * *' && 'afternoon' || 'morning') }}
           SITE: ${{ github.event_name == 'workflow_dispatch' && inputs.site || '' }}
+          EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.args || '' }}
           PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_weekly || false }}
           APPLY: ${{ github.event_name != 'workflow_dispatch' || inputs.apply_fixes }}
           FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full_crawl || false }}
           POST: ${{ github.event_name != 'workflow_dispatch' || inputs.post }}
         run: |
-          args=("$CMD" --slot "$SLOT")
+          args=("$CMD")
+          if [ -n "$EXTRA" ]; then read -r -a extra <<< "$EXTRA"; args+=("${extra[@]}"); fi
+          args+=(--slot "$SLOT")
           [ -n "$SITE" ] && args+=(--site "$SITE")
           [ "$PUBLISH" = "true" ] && args+=(--publish)
-          [ "$APPLY" = "true" ] && [ "$CMD" = "fix" ] && args+=(--apply)
+          [ "$APPLY" = "true" ] && { [ "$CMD" = "fix" ] || [ "$CMD" = "refresh" ]; } && args+=(--apply)
           [ "$APPLY" != "true" ] && args+=(--no-fix)
           [ "$FULL" = "true" ] && args+=(--full)
           [ "$POST" != "true" ] && args+=(--no-post)
@@ -122,6 +130,12 @@ jobs:
           JSON
           git config user.name "aeo-autopilot"
           git config user.email "actions@users.noreply.github.com"
-          for d in data reports master generated backups; do if [ -e "$d" ]; then git add "$d"; fi; done
+          for d in data reports master generated backups control; do if [ -e "$d" ]; then git add "$d"; fi; done
           git diff --cached --quiet || git commit -q -m "AEO autopilot $(date -u +%F) (${{ github.event_name }})"
-          for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && break; sleep $((i * 5)); done
+          pushed=no
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash -q && git push -q; then pushed=yes; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != yes ]; then echo "::error::could not push this run's results (conflicting commits); nothing was saved"; exit 1; fi

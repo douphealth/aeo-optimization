@@ -1,22 +1,45 @@
-/* AEO Command Center: a read-only view of data.json. No network calls besides data.json. */
+/* AEO Command Center. Renders data.json (built by aeo/site.py). The only other requests go to the
+   same-origin control API (/api/session, /api/decide, /api/run, /api/runs; docs/control-and-refresh.md).
+   Without that API, every button shows the equivalent command and the GitHub Actions route instead.
+   Data values are only ever inserted as text; refresh HTML goes through sanitize() and nothing else. */
 (function () {
   "use strict";
 
   let DATA = null;
   const state = {
-    site: "",
-    view: "overview",
-    pages: { q: "", kind: "", code: "", sort: "demand", dir: -1 },
-    actions: { q: "", owner: "", source: "", auto: false, sort: "impact", dir: -1, qsort: "impact", qdir: -1 },
-    opps: { sort: "impact", dir: -1, msort: "impact", mdir: -1 },
-    targets: { sort: "priority", dir: 1, q: "" },
-    plan: { sort: "score", dir: -1, isort: "date", idir: -1 },
-    idx: { sort: "bucket", dir: 1, q: "", bucket: "", fsort: "est_clicks", fdir: -1, bsort: "site", bdir: 1, tsort: "risk", tdir: 1, csort: "site", cdir: 1 },
-    gsc: { sort: "est_clicks", dir: -1 },
+    site: "", view: "today", param: "",
+    pages: { q: "", kind: "", code: "", sort: "demand", dir: -1, page: 0 },
+    actions: { q: "", owner: "", source: "", auto: false, sort: "impact", dir: -1, page: 0, qsort: "impact", qdir: -1, qpage: 0 },
+    opps: { sort: "impact", dir: -1, page: 0, msort: "impact", mdir: -1, mpage: 0 },
+    targets: { sort: "priority", dir: 1, q: "", page: 0 },
+    plan: { sort: "score", dir: -1, page: 0, isort: "date", idir: -1, ipage: 0 },
+    idx: { sort: "bucket", dir: 1, page: 0, q: "", bucket: "", fsort: "est_clicks", fdir: -1, fpage: 0, bsort: "site", bdir: 1, bpage: 0, tsort: "risk", tdir: 1, tpage: 0 },
+    gsc: { sort: "est_clicks", dir: -1, page: 0 },
+    refresh: { filter: null },
+    settings: { csort: "site", cdir: 1, cpage: 0 },
+    auto: { sort: "date", dir: -1, page: 0, hsort: "name", hdir: -1, hpage: 0 },
+    decisions: { sort: "applied", dir: -1, page: 0 },
   };
   const main = document.getElementById("main");
+  const FIXES = ["faq_schema", "internal_links", "answer_box", "refresh"];
+  const FIX_LABEL = { faq_schema: "FAQ schema", internal_links: "Internal links", answer_box: "Answer boxes", refresh: "Auto-publish refreshes" };
+  const STEP = {
+    control: "Apply your decisions", pull: "Search data pull", doctor: "Data freshness check", crawl: "Crawler check + page audit",
+    answers: "AI answers", alert: "Lost-citation alert", "bing-submit": "Bing URL submission", fix: "WordPress fixes", standup: "Daily standup",
+    reddit: "Reddit threads", gsc: "Search Console analysis", opportunities: "SEO opportunities", indexation: "Indexation", bing: "Bing index check",
+    triage: "URL triage", links: "Internal-link plan", monetize: "Monetization", plan: "90-day plan", impact: "Impact", weekly: "Weekly report draft",
+    refresh: "Content refreshes", hunt: "Citation hunt", answerability: "Answerability pass", panel: "Question panel refresh",
+    compare: "Comparison monitor", entity: "Entity audit", generate: "llms.txt + schema", "publish-index": "Publish-to-index check",
+  };
+  const RUNS = [
+    { command: "autopilot", label: "Autopilot", desc: "Everything the schedule says is due now, in order" },
+    { command: "crawl", label: "Crawl", desc: "Crawler check and page audit" },
+    { command: "pull", label: "Search data pull", desc: "Google Search Console, Bing and GA4 data" },
+    { command: "gsc", label: "Search Console analysis", desc: "CTR gaps, page-1 pushes, declining pages" },
+    { command: "refresh", label: "Content refreshes", desc: "Check open refreshes, publish the approved ones", local: "refresh --apply" },
+  ];
 
-  /* ---------------- tiny DOM helpers ---------------- */
+  /* ---------------- DOM helpers ---------------- */
   function h(tag, props, ...kids) {
     const el = document.createElement(tag);
     if (props) {
@@ -24,6 +47,7 @@
         if (v === null || v === undefined || v === false) continue;
         if (k === "class") el.className = v;
         else if (k === "text") el.textContent = v;
+        else if (k === "css") Object.assign(el.style, v);   // CSSOM, allowed by the CSP (no style attributes)
         else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
         else el.setAttribute(k, v === true ? "" : String(v));
       }
@@ -34,59 +58,293 @@
     }
     return el;
   }
-  const safeHref = (u) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : null);
+  // replaceChildren does not flatten arrays or skip nulls; this does, like h()
+  function fill(el, ...kids) {
+    el.replaceChildren(...kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false));
+    return el;
+  }
+  const SVGNS = "http://www.w3.org/2000/svg";
+  function sv(tag, attrs, ...kids) {
+    const el = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) el.setAttribute(k, String(v));
+    kids.flat().forEach((k) => k && el.appendChild(k));
+    return el;
+  }
+  const ICONS = {
+    home: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
+    inbox: "M3 13h5l1.5 3h5l1.5-3h5M5.5 5h13l2.5 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z",
+    edit: "M4 20h4L19 9l-4-4L4 16zM14 6l4 4",
+    trend: "M3 17l6-6 4 4 8-8M15 7h6v6",
+    check: "M4 12.5l5 5L20 6.5",
+    layers: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+    search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
+    spark: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",
+    link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+    users: "M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM21 20v-1a4 4 0 0 0-3-3.9M15.5 3.1a4 4 0 0 1 0 7.8",
+    bot: "M5 9h14v10H5zM12 5v4M9 14h.01M15 14h.01M2 13v2M22 13v2",
+    file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+    coin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5",
+    clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+    doc: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h4",
+    gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
+    menu: "M4 6h16M4 12h16M4 18h16",
+    play: "M7 4.5l12 7.5-12 7.5z",
+    moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",
+    sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+    x: "M6 6l12 12M18 6L6 18",
+    copy: "M9 9h11v11H9zM5 15V4h11",
+    external: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
+    arrow: "M5 12h14M13 6l6 6-6 6",
+    back: "M19 12H5M11 6l-6 6 6 6",
+    alert: "M12 3l10 18H2zM12 10v4M12 17h.01",
+    key: "M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.8 12.2L20 3M16.5 6.5l2.5 2.5M14.5 8.5l2 2",
+    pause: "M9 5v14M15 5v14",
+    globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z",
+    mail: "M3 6h18v12H3zM3 7l9 6 9-6",
+  };
+  function icon(name, cls) {
+    return sv("svg", { viewBox: "0 0 24 24", class: "icon" + (cls ? " " + cls : ""), "aria-hidden": "true", focusable: "false" }, sv("path", { d: ICONS[name] || "" }));
+  }
+  const safeHref = (u, base) => {
+    if (typeof u !== "string" || !u.trim()) return null;
+    try {
+      const url = new URL(u.trim(), base || undefined);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+    } catch (e) { return null; }
+  };
   function link(u, label, cls) {
+    if (typeof u === "string" && u.startsWith("#/")) return h("a", { href: u, class: cls }, label || u);
     const href = safeHref(u);
     if (!href) return h("span", { class: cls }, label || u || "");
     return h("a", { href, target: "_blank", rel: "noopener noreferrer", class: cls }, label || u);
   }
+
+  /* ---------------- the refresh HTML sanitizer ---------------- */
+  // Parse inertly, then rebuild from scratch: only these tags survive, only a[href] (http/https) keeps an
+  // attribute. Elements that carry code or embedded content are dropped with everything inside them;
+  // any other element is unwrapped (its text stays). Nothing is ever assigned through innerHTML.
+  const KEEP = new Set(["P", "H2", "H3", "H4", "UL", "OL", "LI", "STRONG", "EM", "A", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD", "BR"]);
+  const DROP = new Set(["SCRIPT", "STYLE", "TEMPLATE", "IFRAME", "FRAME", "FRAMESET", "OBJECT", "EMBED", "APPLET", "NOSCRIPT", "SVG", "MATH",
+    "TEXTAREA", "SELECT", "OPTION", "BUTTON", "FORM", "INPUT", "HEAD", "TITLE", "LINK", "META", "BASE", "IMG", "PICTURE", "SOURCE",
+    "VIDEO", "AUDIO", "TRACK", "CANVAS", "MAP", "AREA", "PORTAL", "DIALOG"]);
+  function sanitize(html, base) {
+    const frag = document.createDocumentFragment();
+    let doc;
+    try { doc = new DOMParser().parseFromString(String(html || ""), "text/html"); } catch (e) { frag.appendChild(document.createTextNode(String(html || ""))); return frag; }
+    (function walk(src, dst, depth) {
+      if (!src || depth > 32) return;
+      for (const node of Array.from(src.childNodes)) {
+        if (node.nodeType === 3) { dst.appendChild(document.createTextNode(node.nodeValue)); continue; }
+        if (node.nodeType !== 1) continue;
+        const tag = String(node.tagName).toUpperCase();
+        if (DROP.has(tag)) continue;
+        if (!KEEP.has(tag)) { walk(node, dst, depth + 1); continue; }
+        if (tag === "A") {
+          const href = safeHref(node.getAttribute("href"), base);
+          if (!href) { walk(node, dst, depth + 1); continue; }
+          const a = document.createElement("a");
+          a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer nofollow";
+          walk(node, a, depth + 1);
+          dst.appendChild(a);
+          continue;
+        }
+        const el = document.createElement(tag.toLowerCase());
+        walk(node, el, depth + 1);
+        dst.appendChild(el);
+      }
+    })(doc.body, frag, 0);
+    return frag;
+  }
+  function rendered(text, base, cls) {
+    const box = h("div", { class: "rendered" + (cls ? " " + cls : "") });
+    if (/<[a-z!/]/i.test(String(text || ""))) box.appendChild(sanitize(text, base));
+    else box.appendChild(h("p", null, String(text || "")));
+    return box;
+  }
+
+  /* ---------------- formatting ---------------- */
+  const isNum = (v) => typeof v === "number" && isFinite(v);
   const num = (v) => (v === null || v === undefined || v === "" || isNaN(v) ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 }));
-  const pct = (r) => (r === null || r === undefined ? "—" : Math.round(r * 100) + "%");
+  const pct = (r) => (r === null || r === undefined || r === "" || isNaN(r) ? "—" : Math.round(r * 100) + "%");
+  function change(cur, prior) {
+    if (!isNum(cur) || !isNum(prior)) return null;
+    if (prior === 0) return null;
+    return (cur - prior) / prior;
+  }
+  function signed(r) {
+    if (r === null || r === undefined) return "—";
+    const v = Math.round(r * 100);
+    return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v) + "%";
+  }
   const short = (u) => String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-  const path = (u) => { try { const p = new URL(u).pathname; return p === "/" ? "/ (home)" : p; } catch (e) { return u; } };
+  const pagePath = (u) => { try { const p = new URL(u).pathname; return p === "/" ? "/ (home)" : p; } catch (e) { return String(u || ""); } };
+  const cap = (s) => String(s || "").charAt(0).toUpperCase() + String(s || "").slice(1);
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtDay(d) {
+    const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${MON[+m[2] - 1]} ${+m[3]}` : (d ? String(d) : "—");
+  }
+  const tz = () => (DATA && DATA.timezone) || "UTC";
+  const city = () => tz().split("/").pop().replace(/_/g, " ");
+  function fmtWhen(iso) {
+    const t = Date.parse(iso);
+    if (isNaN(t)) return String(iso || "—");
+    try {
+      return new Intl.DateTimeFormat("en-GB", { timeZone: tz(), weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(t));
+    } catch (e) { return new Date(t).toUTCString(); }
+  }
+  function rel(iso) {
+    const t = Date.parse(iso);
+    if (isNaN(t)) return "";
+    const diff = (t - Date.now()) / 1000, abs = Math.abs(diff);
+    const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+    if (abs < 60) return "just now";
+    if (abs < 3600) return rtf.format(Math.round(diff / 60), "minute");
+    if (abs < 86400) return rtf.format(Math.round(diff / 3600), "hour");
+    return rtf.format(Math.round(diff / 86400), "day");
+  }
+  function daysBefore(day, n) {
+    const t = Date.parse(String(day) + "T00:00:00Z");
+    return isNaN(t) ? "" : new Date(t - n * 864e5).toISOString().slice(0, 10);
+  }
   function badge(text, tone) { return h("span", { class: "badge b-" + (tone || "muted") }, text); }
   function scoreBadge(s) {
     if (s === null || s === undefined) return badge("—", "muted");
     const tone = s >= 80 ? "good" : s >= 55 ? "warn" : "bad";
     return h("span", { class: "badge score b-" + tone, title: "AEO score " + s + "/100" }, String(Math.round(s)));
   }
-  function empty(msg, cmd) {
-    return h("div", { class: "empty" }, msg, cmd ? [" Run ", h("code", null, cmd), "."] : null);
+  function empty(msg, cmd) { return h("div", { class: "empty" }, msg, cmd ? [" Run ", h("code", null, cmd), "."] : null); }
+  function block(o, ...body) {
+    return h("section", { class: "section " + (o.cls || ""), id: o.id || null, "aria-labelledby": o.id ? o.id + "-h" : null },
+      o.title ? h("div", { class: "section-head" }, h("div", null, h("h2", { id: o.id ? o.id + "-h" : null }, o.title), o.sub ? h("p", null, o.sub) : null),
+        o.actions ? h("div", { class: "head-actions" }, o.actions) : null) : null, body);
   }
-  function section(title, sub, ...body) {
-    return h("section", { class: "section" }, h("div", { class: "section-head" }, h("div", null, h("h2", null, title), sub ? h("p", null, sub) : null)), body);
-  }
+  const section = (title, sub, ...body) => block({ title, sub }, ...body);
+  const card = (...kids) => h("div", { class: "card" }, kids);
+  function kv(k, v) { return [h("dt", null, k), h("dd", null, v === null || v === undefined || v === "" ? "—" : v)]; }
+  const line = (k, v) => h("div", { class: "line" }, h("span", null, k), h("span", null, v));
   const bySite = (rows) => (state.site ? rows.filter((r) => r.site === state.site) : rows);
-  const siteName = (d) => ((DATA.sites.find((s) => s.domain === d) || {}).name || d);
-
-  function sparkline(points) {
-    if (!points || points.length < 2) return null;
-    const w = 300, hgt = 34, vals = points.map((p) => +p[1] || 0), max = Math.max(...vals, 1);
-    const xy = vals.map((v, i) => [(i / (vals.length - 1)) * w, hgt - 2 - (v / max) * (hgt - 4)]);
-    const d = "M" + xy.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", `0 0 ${w} ${hgt}`);
-    svg.setAttribute("preserveAspectRatio", "none");
-    svg.setAttribute("class", "spark");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", `Search clicks per day, ${points[0][0]} to ${points[points.length - 1][0]}, peak ${max}`);
-    const area = document.createElementNS(ns, "path");
-    area.setAttribute("d", d + ` L${w} ${hgt} L0 ${hgt} Z`);
-    area.setAttribute("class", "area");
-    const line = document.createElementNS(ns, "path");
-    line.setAttribute("d", d);
-    svg.append(area, line);
-    return svg;
-  }
+  const siteRow = (d) => DATA.sites.find((s) => s.domain === d);
+  const siteName = (d) => ((siteRow(d) || {}).name || d);
   function bar(rate) {
     const v = rate === null || rate === undefined ? 0 : Math.max(0, Math.min(1, rate));
-    return h("div", { class: "bar", role: "img", "aria-label": pct(rate) }, h("span", { style: `width:${(v * 100).toFixed(1)}%` }));
+    return h("div", { class: "bar", role: "img", "aria-label": pct(rate) }, h("span", { css: { width: (v * 100).toFixed(1) + "%" } }));
+  }
+  function announce(text) {
+    const t = document.getElementById("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(announce.timer);
+    announce.timer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+  async function copyText(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const ta = h("textarea", { class: "sr", readonly: true, "aria-hidden": "true" });
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      ta.remove();
+    }
+    announce(ok ? "Copied to the clipboard" : "Copy failed: select the text and press Ctrl+C");
+    if (btn && ok) {
+      const old = btn.lastChild.textContent;
+      btn.lastChild.textContent = "Copied";
+      setTimeout(() => { btn.lastChild.textContent = old; }, 1600);
+    }
+  }
+  function copyBtn(text, label) {
+    const b = h("button", { type: "button", class: "btn small", "aria-label": label || "Copy" }, icon("copy"), h("span", null, "Copy"));
+    b.addEventListener("click", () => copyText(text, b));
+    return b;
+  }
+  function codeBlock(text, label) { return h("div", { class: "code" }, h("code", null, text), copyBtn(text, label || "Copy command")); }
+  const repo = () => (DATA && DATA.repository) || "";
+  const actionsUrl = () => (DATA.schedule && DATA.schedule.url) || (repo() ? `https://github.com/${repo()}/actions/workflows/aeo-autopilot.yml` : "");
+  const docUrl = (anchor) => (repo() ? `https://github.com/${repo()}/blob/main/docs/control-and-refresh.md#${anchor || "remote-control-cloudflare-pages-functions-functionsapi"}` : "");
+
+  /* ---------------- charts ---------------- */
+  function series(daily) {
+    if (!daily || !daily.start || !Array.isArray(daily.clicks)) return [];
+    const t0 = Date.parse(daily.start + "T00:00:00Z");
+    return daily.clicks.map((v, i) => [new Date(t0 + i * 864e5).toISOString().slice(0, 10), v]);
+  }
+  function sumSeries(list) {
+    const m = new Map();
+    for (const s of list) for (const [d, v] of s) if (v !== null && v !== undefined) m.set(d, (m.get(d) || 0) + v);
+    return [...m.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  }
+  // list: [{name, cls ("s1"|"s2"), points: [[date, value|null]]}]
+  function chart(list, opts) {
+    opts = opts || {};
+    list = list.filter((s) => s.points && s.points.some((p) => p[1] !== null && p[1] !== undefined));
+    const dates = [...new Set(list.flatMap((s) => s.points.map((p) => p[0])))].sort();
+    if (dates.length < 2) return opts.emptyText ? h("p", { class: "note" }, opts.emptyText) : null;
+    const W = 600, H = opts.height || 60, pad = 3;
+    const max = Math.max(1, ...list.flatMap((s) => s.points.map((p) => p[1] || 0)));
+    const ix = new Map(dates.map((d, i) => [d, i]));
+    const x = (i) => (i / (dates.length - 1)) * W;
+    const y = (v) => pad + (1 - v / max) * (H - 2 * pad);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", class: "chart", role: "img", "aria-label": opts.label || "" });
+    if (opts.grid) for (const f of [0, 0.5, 1]) svg.appendChild(sv("line", { x1: 0, x2: W, y1: y(max * f), y2: y(max * f), class: "grid", "vector-effect": "non-scaling-stroke" }));
+    list.forEach((s, k) => {
+      let d = "", pen = false, first = null, last = null;
+      for (const [day, v] of s.points) {
+        if (v === null || v === undefined) { pen = false; continue; }
+        const px = x(ix.get(day)).toFixed(1), py = y(v).toFixed(1);
+        d += (pen ? "L" : "M") + px + " " + py;
+        pen = true;
+        if (first === null) first = px;
+        last = px;
+      }
+      if (k === 0 && opts.area && first !== null) {
+        const area = d.replace(/M/g, "L").replace(/^L/, "M") + `L${last} ${H}L${first} ${H}Z`;
+        svg.appendChild(sv("path", { d: area, class: "area " + s.cls }));
+      }
+      svg.appendChild(sv("path", { d, class: "line " + s.cls, "vector-effect": "non-scaling-stroke" }));
+    });
+    if (!opts.interactive) return svg;
+    // larger chart: axis labels, a hover / arrow-key read-out
+    const box = h("div", { class: "chart-box", tabindex: "0", "aria-label": (opts.label || "") + ". Use the arrow keys to read daily values." });
+    const guide = h("div", { class: "guide", hidden: true });
+    const tip = h("div", { class: "tip", hidden: true });
+    box.append(h("span", { class: "y-max", "aria-hidden": "true" }, num(max)), svg, guide, tip,
+      h("div", { class: "axis", "aria-hidden": "true" }, h("span", null, fmtDay(dates[0])), h("span", null, fmtDay(dates[dates.length - 1]))));
+    const lookup = list.map((s) => new Map(s.points));
+    let cur = -1;
+    const show = (i) => {
+      cur = Math.max(0, Math.min(dates.length - 1, i));
+      const w = svg.getBoundingClientRect().width || 1;
+      const px = (cur / (dates.length - 1)) * w;
+      guide.hidden = false; tip.hidden = false;
+      guide.style.left = px + "px";
+      fill(tip, h("strong", null, fmtDay(dates[cur])), list.map((s, k) => {
+        const v = lookup[k].get(dates[cur]);
+        return h("span", null, h("i", { class: "swatch " + (s.cls === "s1" ? "g" : "b"), "aria-hidden": "true" }), `${s.name}: ${v === null || v === undefined ? "no data" : num(v)}`);
+      }));
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(w - tw, px + 10 > w - tw ? px - tw - 10 : px + 10)) + "px";
+    };
+    const hide = () => { guide.hidden = true; tip.hidden = true; };
+    box.addEventListener("pointermove", (e) => { const r = svg.getBoundingClientRect(); show(Math.round(((e.clientX - r.left) / r.width) * (dates.length - 1))); });
+    box.addEventListener("pointerleave", hide);
+    box.addEventListener("blur", hide);
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show((cur < 0 ? dates.length - 1 : cur) + (e.key === "ArrowRight" ? 1 : -1)); }
+      else if (e.key === "Home") { e.preventDefault(); show(0); } else if (e.key === "End") { e.preventDefault(); show(dates.length - 1); }
+      else if (e.key === "Escape") hide();
+    });
+    return box;
+  }
+  function legend(items) {
+    return h("div", { class: "legend" }, items.map(([cls, text]) => h("span", null, h("i", { class: "swatch " + cls, "aria-hidden": "true" }), text)));
   }
 
-  /* ---------------- sortable table ---------------- */
-  function table(cols, rows, st, keys, onRow, limit) {
-    const [sk, dk] = keys || ["sort", "dir"];
+  /* ---------------- sortable, paginated table ---------------- */
+  function table(cols, rows, st, keys, onRow, opts) {
+    opts = typeof opts === "number" ? { limit: opts } : (opts || {});
+    const [sk, dk, pk] = keys || ["sort", "dir", "page"];
     const col = cols.find((c) => c.key === st[sk]) || cols[0];
     const val = col.sort || ((r) => r[col.key]);
     const sorted = rows.slice().sort((a, b) => {
@@ -94,49 +352,884 @@
       if (x === y) return 0;
       if (x === null || x === undefined || x === "") return 1;
       if (y === null || y === undefined || y === "") return -1;
-      return (x > y ? 1 : -1) * st[dk];
+      return (x > y ? 1 : -1) * (st[dk] || 1);
     });
+    const size = opts.pageSize || 0;
+    let view = opts.limit ? sorted.slice(0, opts.limit) : sorted;
+    let pager = null;
+    if (size && view.length > size) {
+      const pages = Math.ceil(view.length / size);
+      const page = Math.max(0, Math.min(pages - 1, st[pk] || 0));
+      st[pk] = page;
+      const go = (p) => { st[pk] = p; render(); const t = document.getElementById(opts.id); if (t) t.scrollIntoView({ block: "nearest" }); };
+      pager = h("div", { class: "pager" },
+        h("span", null, `${num(page * size + 1)}–${num(Math.min(view.length, (page + 1) * size))} of ${num(view.length)}`),
+        h("button", { type: "button", class: "btn small", disabled: page === 0, onclick: () => go(0), "aria-label": "First page" }, "«"),
+        h("button", { type: "button", class: "btn small", disabled: page === 0, onclick: () => go(page - 1) }, "Previous"),
+        h("span", null, `Page ${page + 1} of ${pages}`),
+        h("button", { type: "button", class: "btn small", disabled: page >= pages - 1, onclick: () => go(page + 1) }, "Next"),
+        h("button", { type: "button", class: "btn small", disabled: page >= pages - 1, onclick: () => go(pages - 1), "aria-label": "Last page" }, "»"));
+      view = view.slice(page * size, (page + 1) * size);
+    }
     const head = h("tr", null, cols.map((c) => {
       const sort = st[sk] === c.key ? (st[dk] > 0 ? "ascending" : "descending") : null;
       return h("th", { class: c.num ? "num" : null, "aria-sort": sort, scope: "col" },
-        c.nosort ? c.label : h("button", { type: "button", onclick: () => { if (st[sk] === c.key) st[dk] *= -1; else { st[sk] = c.key; st[dk] = c.num ? -1 : 1; } render(); } }, c.label));
+        c.nosort ? c.label : h("button", { type: "button", onclick: () => { if (st[sk] === c.key) st[dk] *= -1; else { st[sk] = c.key; st[dk] = c.num ? -1 : 1; } st[pk] = 0; render(); } }, c.label));
     }));
-    const body = (limit ? sorted.slice(0, limit) : sorted).map((r) => {
-      const tr = h("tr", onRow ? { class: "click", tabindex: "0", onclick: () => onRow(r), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onRow(r); } } } : null,
-        cols.map((c) => h("td", { class: (c.num ? "num " : "") + (c.cls || "") }, c.render ? c.render(r) : (c.num ? num(r[c.key]) : (r[c.key] ?? "")))));
-      return tr;
-    });
-    return h("div", { class: "table-wrap" }, h("table", null, h("thead", null, head), h("tbody", null, body)));
+    const body = view.map((r) => h("tr", onRow ? { class: "click", tabindex: "0", onclick: (e) => { if (!e.target.closest("a,button")) onRow(r); }, onkeydown: (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); onRow(r); } } } : null,
+      cols.map((c) => h("td", { class: (c.num ? "num " : "") + (c.cls || "") }, c.render ? c.render(r) : (c.num ? num(r[c.key]) : (r[c.key] ?? ""))))));
+    return h("div", { class: "table-wrap", id: opts.id || null },
+      h("table", null, opts.caption ? h("caption", { class: "sr" }, opts.caption) : null, h("thead", null, head), h("tbody", null, body)), pager);
   }
 
-  /* ---------------- detail panel ---------------- */
+  /* ---------------- dialog panel ---------------- */
   const panel = document.getElementById("panel");
   let lastFocus = null;
   function openPanel(title, body) {
-    lastFocus = document.activeElement;
+    if (panel.hidden) lastFocus = document.activeElement;
     document.getElementById("panel-title").textContent = title;
-    const pb = document.getElementById("panel-body");
-    pb.replaceChildren(body);
+    document.getElementById("panel-body").replaceChildren(body);
     panel.hidden = false;
+    document.body.style.overflow = "hidden";
     document.getElementById("panel-close").focus();
   }
   function closePanel() {
     panel.hidden = true;
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.isConnected && lastFocus.focus) lastFocus.focus();
   }
+  document.getElementById("panel-close").appendChild(icon("x"));
   document.getElementById("panel-close").addEventListener("click", closePanel);
   panel.addEventListener("click", (e) => { if (e.target === panel) closePanel(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) closePanel(); });
+  panel.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const f = [...panel.querySelectorAll("a[href],button:not([disabled]),input,select,textarea,[tabindex='0']")].filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
 
+  /* ---------------- remote control ---------------- */
+  const remote = { checked: false, available: false, write: false, user: null, reason: "checking" };
+  const sent = new Map();   // decisions sent from this browser that data.json does not show yet
+  try {
+    const raw = JSON.parse(localStorage.getItem("aeo-sent") || "[]");
+    for (const d of raw) if (d && d.key && Date.now() - (d.ts || 0) < 3 * 864e5) sent.set(d.key, d);
+  } catch (e) { /* storage blocked */ }
+  function saveSent() { try { localStorage.setItem("aeo-sent", JSON.stringify([...sent.values()])); } catch (e) { /* ignore */ } }
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function api(path, opts) {
+    opts = opts || {};
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), opts.timeout || 15000);
+    try {
+      const r = await fetch(path, {
+        method: opts.method || "GET", credentials: "same-origin", cache: "no-store", signal: ctrl.signal,
+        headers: Object.assign({ accept: "application/json" }, opts.body ? { "content-type": "application/json" } : {}),
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+      });
+      const ct = r.headers.get("content-type") || "";
+      const j = ct.includes("application/json") ? await r.json().catch(() => null) : null;
+      if (!j) throw new Error(r.ok ? "no control API at this address" : "HTTP " + r.status);
+      if (!r.ok || j.error) throw new Error(j.error || "HTTP " + r.status);
+      return j;
+    } catch (e) {
+      throw e.name === "AbortError" ? new Error("timed out") : e;
+    } finally { clearTimeout(timer); }
+  }
+  async function checkSession() {
+    if (location.protocol === "file:") {
+      Object.assign(remote, { available: false, write: false, reason: "this page was opened as a local file" });
+    } else {
+      try {
+        const j = await api("/api/session", { timeout: 8000 });
+        Object.assign(remote, { available: true, write: j.write === true, user: j.user || null, reason: j.write === true ? "" : (j.reason || "read-only") });
+      } catch (e) {
+        Object.assign(remote, { available: false, write: false, reason: "the control API is not deployed at this address" });
+      }
+    }
+    remote.checked = true;
+    paintRemote();
+    if (DATA) render(true);
+  }
+  function paintRemote() {
+    const chip = document.getElementById("remote-chip");
+    chip.classList.toggle("on", remote.write);
+    chip.querySelector(".chip-text").textContent = !remote.checked ? "Checking…" : remote.write ? "Remote control on" : "Read-only";
+    chip.setAttribute("title", remote.write ? `Signed in as ${remote.user || "owner"}: buttons act directly` : `Buttons show the command: ${remote.reason}`);
+    chip.setAttribute("aria-label", remote.write ? `Remote control on, signed in as ${remote.user || "owner"}` : `Read-only: ${remote.reason}. Open settings`);
+  }
+  function remoteLine() {
+    if (!remote.checked) return "Checking whether this page can act for you…";
+    if (remote.write) return `Signed in as ${remote.user || "owner"}.`;
+    if (remote.available) return `This page is read-only for you (${remote.reason}), so here is the same step to run yourself.`;
+    return `Remote control is off here (${remote.reason}), so here is the same step to run yourself.`;
+  }
+  function progressList() {
+    const ol = h("ol", { class: "progress", "aria-live": "polite" });
+    return {
+      el: ol,
+      add(text) {
+        const st = h("span", { class: "st run", "aria-hidden": "true" });
+        const tx = h("span", null, text);
+        ol.appendChild(h("li", null, st, tx));
+        const set = (cls, mark, t) => { st.className = "st " + cls; st.textContent = mark; if (t !== undefined) fill(tx, t); };
+        return { ok: (t) => set("ok", "✓", t), fail: (t) => set("fail", "!", t), update: (t) => fill(tx, t) };
+      },
+    };
+  }
+  function confirmPanel(o) {
+    const id = "note-" + Math.random().toString(36).slice(2, 8);
+    const note = o.note === false ? null : h("textarea", { id, rows: "2", placeholder: "Optional. Stored in the repository, which is public: no personal details" });
+    const prog = progressList();
+    const go = h("button", { type: "button", class: "btn " + (o.danger ? "danger" : "primary") }, o.cta || "Confirm");
+    const cancel = h("button", { type: "button", class: "btn ghost", onclick: closePanel }, "Cancel");
+    go.addEventListener("click", async () => {
+      go.disabled = true;
+      cancel.textContent = "Close";
+      try { await o.send(note ? note.value.trim() : "", prog); } catch (e) { prog.add("").fail("Failed: " + e.message); go.disabled = false; }
+    });
+    openPanel(o.title, h("div", { class: "panel-body" }, o.what ? h("p", null, o.what) : null, h("p", { class: "note" }, remoteLine()),
+      note ? [h("label", { for: id }, "Note (public)"), note] : null, h("div", { class: "row-actions" }, go, cancel), prog.el));
+  }
+  function commandPanel(o) {
+    const url = actionsUrl();
+    openPanel(o.title, h("div", { class: "panel-body" },
+      o.what ? h("p", null, o.what) : null,
+      h("p", { class: "note" }, remoteLine()),
+      h("h3", null, "From GitHub (works in the GitHub mobile app)"),
+      h("ol", { class: "plain-steps" },
+        h("li", null, "Open ", url ? link(url, "Actions → AEO autopilot") : "Actions → AEO autopilot", " and choose ", h("strong", null, "Run workflow"), "."),
+        h("li", null, "Command: ", h("code", null, o.command)),
+        o.args ? h("li", null, "Args: ", h("code", null, o.args), " ", copyBtn(o.args, "Copy args")) : null,
+        o.site ? h("li", null, "Site: ", h("code", null, o.site)) : null,
+        h("li", null, "Press ", h("strong", null, "Run workflow"), ". The result is committed and shows here after the next dashboard build.")),
+      h("h3", null, "Or on your computer, in the repository folder"),
+      codeBlock(o.local),
+      h("p", { class: "note" }, "To use these buttons directly, put the dashboard behind Cloudflare Access and set the Pages secrets: ",
+        docUrl() ? link(docUrl(), "how to enable remote control") : "docs/control-and-refresh.md", ".")));
+  }
+  // d: {kind, target, decision, title, what, cta, danger}
+  function decide(d) {
+    const args = `${d.kind} ${d.target} ${d.decision}`;
+    if (!remote.write) return commandPanel({ title: d.title, what: d.what, command: "decide", args, local: `python -m aeo decide ${args}` });
+    confirmPanel({
+      title: d.title, what: d.what, cta: d.cta || cap(d.decision), danger: d.danger,
+      send: async (note, prog) => {
+        const step = prog.add("Recording the decision in the repository…");
+        const j = await api("/api/decide", { method: "POST", body: { kind: d.kind, target: d.target, decision: d.decision, note } });
+        step.ok("Decision recorded" + (j.decision && j.decision.id ? ` (${j.decision.id})` : ""));
+        sent.set(d.kind + "|" + d.target, { key: d.kind + "|" + d.target, kind: d.kind, target: d.target, decision: d.decision, at: new Date().toISOString(), by: remote.user, ts: Date.now() });
+        saveSent();
+        render(true);
+        if (j.run && j.run.error) { prog.add("").fail(`The control run did not start (${j.run.error}). The decision applies on the next scheduled run.`); return; }
+        await watchRuns(prog);
+      },
+    });
+  }
+  function runNow(r) {
+    const site = state.site;
+    const what = `${r.desc}, for ${site ? siteName(site) : "every site"}. It runs as a GitHub Actions run of the autopilot workflow.`;
+    if (!remote.write) return commandPanel({ title: `Run: ${r.label}`, what, command: r.command, site, local: `python -m aeo ${r.local || r.command}` + (site ? ` --site ${site}` : "") });
+    confirmPanel({
+      title: `Run: ${r.label}`, what, cta: "Start run", note: false,
+      send: async (note, prog) => {
+        const step = prog.add("Asking GitHub to start the run…");
+        await api("/api/run", { method: "POST", body: { command: r.command, site } });
+        step.ok("Run requested");
+        await watchRuns(prog);
+      },
+    });
+  }
+  async function watchRuns(prog) {
+    const since = Date.now() - 2 * 60 * 1000;
+    const step = prog.add("Waiting for GitHub to pick up the run…");
+    for (let i = 0; i < 48; i++) {
+      await sleep(i === 0 ? 4000 : 8000);
+      let j;
+      try { j = await api("/api/runs", { timeout: 10000 }); } catch (e) { step.update("Could not read the run list: " + e.message); continue; }
+      const runs = (Array.isArray(j) ? j : j.runs || []).filter((r) => Date.parse(r.started) >= since).sort((a, b) => Date.parse(b.started) - Date.parse(a.started));
+      const run = runs[0];
+      if (!run) continue;
+      const lk = link(run.url, "open the run");
+      if (run.status !== "completed") { step.update([`Run ${String(run.status || "queued").replace(/_/g, " ")}, started ${rel(run.started)} · `, lk]); continue; }
+      runsCache = null;
+      if (run.conclusion === "success") { step.ok(["Run finished: success · ", lk, ". The dashboard shows the result after its next build."]); announce("Run finished: success"); }
+      else { step.fail([`Run finished: ${run.conclusion || "unknown"} · `, lk]); announce("Run finished: " + (run.conclusion || "unknown")); }
+      return;
+    }
+    step.update(["Still running after 6 minutes. ", link(actionsUrl(), "Follow it on GitHub"), "."]);
+  }
+  function pendingMap() {
+    const m = new Map();
+    for (const d of (DATA.decisions.pending || [])) m.set(d.kind + "|" + d.target, d);
+    for (const [k, v] of sent) if (!m.has(k)) m.set(k, v);
+    return m;
+  }
+  function sentBadge(p) { return badge(`${cap(p.decision)} sent${p.at ? " " + rel(p.at) : ""}: applies on the next run`, "info"); }
+  function describe(d) {
+    const t = String(d.target || "");
+    if (d.kind === "refresh") { const r = DATA.refreshes.find((x) => x.id === t); return `${cap(d.decision)} refresh ${r ? pagePath(r.url) : t}`; }
+    if (d.kind === "action") return `Mark action #${t} ${d.decision === "dismiss" ? "dismissed" : "done"}`;
+    if (d.kind === "panel") { const [dom, picks] = t.split(":"); return `Approve question panel changes ${picks === "all" ? "(all)" : picks || ""} on ${siteName(dom)}`; }
+    if (d.kind === "weekly") return `Publish the weekly report for ${siteName(t)}`;
+    if (d.kind === "site") return `${cap(d.decision)} ${siteName(t)}`;
+    if (d.kind === "fix") { const [dom, fix] = t.split(":"); return `${d.decision === "enable" ? "Turn on" : "Turn off"} ${FIX_LABEL[fix] || fix} on ${siteName(dom)}`; }
+    return `${d.kind} ${t} ${d.decision}`;
+  }
+
+  /* ---------------- derived: inbox, health, scope ---------------- */
+  function refreshDecision(r, decision) {
+    const n = (r.ops || []).length;
+    return {
+      kind: "refresh", target: r.id, decision, danger: decision === "reject",
+      title: `${decision === "approve" ? "Approve" : "Reject"} the refresh of ${pagePath(r.url)}`,
+      cta: decision === "approve" ? "Approve refresh" : "Reject refresh",
+      what: decision === "approve"
+        ? `The engine publishes ${n} edit${n === 1 ? "" : "s"} to ${short(r.url)} on its next run, with a backup and a live re-check. The SEO title and meta description stay manual (Yoast).`
+        : `The refresh is marked rejected. Nothing on ${short(r.url)} changes.`,
+    };
+  }
+  const refreshTone = { drafted: "warn", approved: "info", published: "good", failed: "bad", stale: "warn", rejected: "muted" };
+  const refreshLabel = { drafted: "awaiting approval", approved: "approved", published: "published", failed: "failed", stale: "stale", rejected: "rejected" };
+  function panelChooser(sites) {
+    const pm = pendingMap();
+    openPanel("Question panel proposals", h("div", { class: "panel-body" },
+      h("p", null, "Each site's tracker got new question proposals from real search queries. Review a site to pick which ones to approve."),
+      h("ul", { class: "inbox" }, sites.map((s) => {
+        const pend = [...pm.entries()].find(([k]) => k.startsWith("panel|" + s.domain + ":"));
+        const n = (s.proposals || []).reduce((a, p) => a + (p.items || []).length, 0);
+        return h("li", null, h("span", { class: "kind t-warn" }, icon("users")),
+          h("div", { class: "min0" }, h("div", { class: "title" }, s.name), h("div", { class: "detail" }, `${n} proposed change${n === 1 ? "" : "s"}`)),
+          h("div", { class: "acts" }, pend ? sentBadge(pend[1]) : h("button", { type: "button", class: "btn small", onclick: () => panelReview(s, s.proposals[0]) }, "Review")));
+      }))));
+  }
+  function inbox(only, grouped) {
+    const pm = pendingMap(), items = [];
+    for (const r of DATA.refreshes) {
+      if (r.status !== "drafted" || (only && r.site !== only)) continue;
+      const p = pm.get("refresh|" + r.id);
+      const href = "#/refresh/" + encodeURIComponent(r.id);
+      items.push({
+        group: "decision", tone: "info", icon: "edit", sent: !!p,
+        title: h("a", { href }, "Content refresh: " + pagePath(r.url)), detail: r.why,
+        meta: [badge(siteName(r.site), "muted"), badge(`${(r.ops || []).length} edits`, "muted"),
+          r.preview ? badge(r.preview.ok ? "preview applies" : "preview: needs a look", r.preview.ok ? "good" : "warn") : null, p ? sentBadge(p) : null],
+        acts: p ? [h("a", { class: "btn small", href }, "View")] : [h("a", { class: "btn small", href }, "Review"),
+          h("button", { type: "button", class: "btn small primary", onclick: () => decide(refreshDecision(r, "approve")) }, "Approve")],
+      });
+    }
+    const panelSites = DATA.sites.filter((s) => (!only || s.domain === only) && (s.proposals || []).length);
+    if (grouped && panelSites.length > 2) {
+      const open = panelSites.filter((s) => ![...pm.keys()].some((k) => k.startsWith("panel|" + s.domain + ":")));
+      const n = panelSites.reduce((a, s) => a + s.proposals.reduce((b, p) => b + (p.items || []).length, 0), 0);
+      items.push({
+        group: "decision", tone: "warn", icon: "users", sent: !open.length,
+        title: `Question panels: ${n} proposed changes on ${panelSites.length} sites`,
+        detail: "New questions for the AI-answer tracker, taken from real search queries. Nothing changes until you approve.",
+        meta: [badge(`${open.length} site${open.length === 1 ? "" : "s"} waiting`, "muted")],
+        acts: [h("button", { type: "button", class: "btn small", onclick: () => panelChooser(panelSites) }, "Review")],
+      });
+    }
+    for (const s of grouped && panelSites.length > 2 ? [] : panelSites) {
+      for (const p of s.proposals || []) {
+        const pend = [...pm.entries()].find(([k]) => k.startsWith("panel|" + s.domain + ":"));
+        const n = (p.items || []).length;
+        items.push({
+          group: "decision", tone: "warn", icon: "users", sent: !!pend,
+          title: `Question panel: ${n} proposed change${n === 1 ? "" : "s"} on ${s.name}`,
+          detail: (p.items || []).slice(0, 3).map((it) => it.new).filter(Boolean).join(" · "),
+          meta: [badge(fmtDay(p.date), "muted"), p.quota ? badge(`quota after: ${num(p.quota.projected)}/${num(p.quota.quota)}`, "muted") : null, pend ? sentBadge(pend[1]) : null],
+          acts: pend ? [] : [h("button", { type: "button", class: "btn small", onclick: () => panelReview(s, p) }, "Review")],
+        });
+      }
+    }
+    const wk = DATA.weekly || {};
+    const drafts = (wk.drafts || []).filter((d) => !d.published && (!only || d.site === only));
+    if (drafts.length) {
+      const waiting = drafts.filter((d) => !pm.get("weekly|" + d.site));
+      items.push({
+        group: "decision", tone: "info", icon: "mail", sent: !waiting.length,
+        title: drafts.length === 1 ? `Weekly report draft: ${drafts[0].name}` : `Weekly report drafts: ${drafts.length} sites`,
+        detail: "Drafted for you; nothing is published to the report channel until you approve it.",
+        meta: [badge(fmtDay(wk.date), "muted"), waiting.length < drafts.length ? badge(`${drafts.length - waiting.length} approved, waiting for the run`, "info") : null],
+        acts: [h("button", { type: "button", class: "btn small", onclick: () => weeklyReview(drafts) }, "Review")],
+      });
+    }
+    const su = DATA.setup || {};
+    if (!only && su.ai_connected === false) {
+      items.push({ group: "setup", tone: "muted", icon: "key", title: "Connect an AI answer engine",
+        detail: "No answer-engine key in the last run, so AI answer visibility (named and cited rates) is not measured.",
+        meta: [badge("any one of 4 engine keys", "muted")],
+        acts: [h("a", { class: "btn small", href: "#/settings/secrets" }, "How to connect")] });
+    }
+    const otherMissing = (su.items || []).filter((i) => i.set === false && i.group !== "AI answers");
+    if (!only && otherMissing.length) {
+      items.push({ group: "setup", tone: "muted", icon: "key", title: `${otherMissing.length} more engine secret${otherMissing.length === 1 ? "" : "s"} missing`,
+        detail: otherMissing.map((i) => `${i.secret}: ${i.unlocks}`).join(" · "),
+        acts: [h("a", { class: "btn small", href: "#/settings/secrets" }, "Settings")] });
+    }
+    const wp = (su.wordpress || []).filter((w) => !w.set && (!only || w.site === only));
+    if (wp.length) {
+      items.push({ group: "setup", tone: "muted", icon: "key", title: wp.length === 1 ? `WordPress fixer is off on ${siteName(wp[0].site)}` : `WordPress fixer is off on ${wp.length} sites`,
+        detail: `No ${wp.length === 1 ? wp[0].secret : "WP_AUTH_<DOMAIN>"} secret in the last run, so fixes and approved refreshes cannot be saved there.`,
+        acts: [h("a", { class: "btn small", href: "#/settings/secrets" }, "How to connect")] });
+    }
+    for (const p of su.problems || []) {
+      if (only && !(p.sites || []).includes(only)) continue;
+      items.push({ group: "setup", tone: "warn", icon: "alert", title: "Search data is stale or missing", detail: p.text,
+        acts: [h("a", { class: "btn small", href: "#/settings/data" }, "Data sources")] });
+    }
+    return items;
+  }
+  const openDecisions = (only) => inbox(only).filter((i) => i.group === "decision" && !i.sent).length;
+  function inboxList(items, emptyText) {
+    if (!items.length) return h("div", { class: "inbox-empty" }, h("span", { class: "kind t-good" }, icon("check")), emptyText || "Nothing needs your decision.");
+    return h("ul", { class: "inbox" }, items.map((it) => h("li", null,
+      h("span", { class: "kind t-" + it.tone }, icon(it.icon)),
+      h("div", { class: "min0" }, h("div", { class: "title" }, it.title), it.detail ? h("div", { class: "detail" }, it.detail) : null,
+        it.meta && it.meta.filter(Boolean).length ? h("div", { class: "meta" }, it.meta) : null),
+      h("div", { class: "acts" }, it.acts || []))));
+  }
+  function health(s) {
+    const sig = [];
+    const ix = s.index ? s.index.rate : null;
+    const blocked = ((s.crawler || {}).blocked_ai || []).length;
+    if (blocked) sig.push([3, "bad", `${blocked} AI bot${blocked === 1 ? "" : "s"} blocked`]);
+    if (ix !== null && ix !== undefined) {
+      if (ix < 0.25) sig.push([3, "bad", `${pct(ix)} indexed`]);
+      else if (ix < 0.6) sig.push([2, "warn", `${pct(ix)} indexed`]);
+    }
+    for (const [name, w] of [["Google", (s.search || {}).google], ["Bing", (s.search || {}).bing]]) {
+      const r = w ? change(w.clicks, w.prior) : null;
+      if (r !== null && r <= -0.25 && w.prior >= 20) sig.push([2, "warn", `${name} clicks ${signed(r)}`]);
+    }
+    const stale = Object.entries(s.data_status || {}).filter(([, v]) => v && v !== "ok").length;
+    if (stale) sig.push([1, "warn", `${stale} data source${stale === 1 ? "" : "s"} stale`]);
+    sig.sort((a, b) => b[0] - a[0]);
+    if (sig.length) return { tone: sig[0][1], text: sig[0][2], all: sig.map((x) => x[2]) };
+    return { tone: "good", text: ix !== null && ix !== undefined ? `${pct(ix)} indexed` : "No flags", all: [] };
+  }
+  function topAction(domain) {
+    return DATA.actions.filter((a) => a.site === domain && a.status !== "done").sort((a, b) => (b.impact || 0) - (a.impact || 0))[0] || null;
+  }
+  function indexPriorOf(s) {
+    const cutoff = daysBefore(DATA.today, 7);
+    const earlier = (s.index_history || []).filter((x) => String(x[0]) <= cutoff && x[2]);
+    if (!earlier.length) return null;
+    const [d, i, t] = earlier[earlier.length - 1];
+    return { indexed: i, total: t, rate: t ? i / t : null, date: d };
+  }
+  function scope(one) {
+    const since = daysBefore(DATA.today, 6);
+    if (one) {
+      const s = one.search || {};
+      const acts = DATA.actions.filter((a) => a.site === one.domain);
+      return {
+        google: s.google, bing: s.bing, ai: s.ai, index: one.index, indexPrior: indexPriorOf(one), answers: one.answers7 || {},
+        actions: one.open_actions, added7: acts.filter((a) => String(a.added || "") >= since).length,
+        closed7: acts.filter((a) => a.status === "done" && String(a.done || "") >= since).length, plan: one.plan_clicks,
+        gSeries: series(s.daily && s.daily.google), bSeries: series(s.daily && s.daily.bing), name: one.name,
+      };
+    }
+    const p = DATA.portfolio;
+    return {
+      google: p.google, bing: p.bing, ai: p.ai,
+      index: p.index_total ? { indexed: p.indexed, total: p.index_total, rate: p.indexed / p.index_total } : null,
+      indexPrior: p.index_prior, answers: { answers: p.answers7, named_rate: p.named_rate7, cited_rate: p.cited_rate7 },
+      actions: p.open_actions, added7: p.actions_added7, closed7: p.actions_closed7, plan: p.plan_clicks,
+      gSeries: sumSeries(DATA.sites.map((s) => series(s.search && s.search.daily && s.search.daily.google))),
+      bSeries: sumSeries(DATA.sites.map((s) => series(s.search && s.search.daily && s.search.daily.bing))),
+      name: `${DATA.sites.length} sites`,
+    };
+  }
+
+  /* ---------------- Today ---------------- */
+  function deltaChip(cur, prior, noPrior) {
+    if (prior === null || prior === undefined) return h("span", { class: "delta none" }, noPrior || "no prior window yet");
+    const r = change(cur, prior);
+    if (r === null) return h("span", { class: "delta none" }, prior === 0 ? "prior was 0" : "—");
+    const dir = Math.abs(r) < 0.005 ? "flat" : r > 0 ? "up" : "down";
+    return h("span", { class: "delta " + dir }, (dir === "up" ? "▲ " : dir === "down" ? "▼ " : "") + signed(r), h("span", { class: "sr" }, " vs the prior 28 days"));
+  }
+  function kpi(o) {
+    return h("div", { class: "kpi" },
+      h("div", { class: "label" }, o.swatch ? h("span", { class: "swatch " + o.swatch, "aria-hidden": "true" }) : null, o.label),
+      o.off ? [h("div", { class: "value off" }, o.off), o.fix ? h("div", { class: "sub" }, o.fix) : null]
+        : [h("div", { class: "value" }, o.value, o.unit ? h("small", null, o.unit) : null), o.trend ? h("div", { class: "trend-row" }, o.trend) : null,
+          o.sub ? h("div", { class: "sub" }, o.sub) : null],
+      o.chart || null);
+  }
+  function kpiGrid(one) {
+    const sc = scope(one), su = DATA.setup || {};
+    const g = sc.google, b = sc.bing, ai = sc.ai, ix = sc.index, a = sc.answers || {};
+    const fix = (text) => h("a", { href: "#/settings/secrets" }, text);
+    const cards = [];
+    cards.push(g ? kpi({ label: "Google organic clicks · 28d", swatch: "g", value: num(g.clicks), trend: deltaChip(g.clicks, g.prior, "prior 28 days not pulled"),
+      sub: `${g.prior !== null && g.prior !== undefined ? `vs ${num(g.prior)} before · ` : ""}to ${fmtDay(g.end)}`,
+      chart: chart([{ name: "Google", cls: "s1", points: sc.gSeries }], { area: true, height: 44, label: `Google clicks per day, last ${sc.gSeries.length} days` }) })
+      : kpi({ label: "Google organic clicks · 28d", swatch: "g", off: "Not connected", fix: fix("Connect Search Console (GSC_SERVICE_ACCOUNT_JSON)") }));
+    cards.push(b ? kpi({ label: "Bing organic clicks · 28d", swatch: "b", value: num(b.clicks), trend: deltaChip(b.clicks, b.prior, "prior 28 days not pulled"),
+      sub: `${b.prior !== null && b.prior !== undefined ? `vs ${num(b.prior)} before · ` : ""}to ${fmtDay(b.end)}`,
+      chart: chart([{ name: "Bing", cls: "s2", points: sc.bSeries }], { height: 44, label: `Bing clicks per day, last ${sc.bSeries.length} days` }) })
+      : kpi({ label: "Bing organic clicks · 28d", swatch: "b", off: "Not connected", fix: fix("Connect Bing Webmaster (BING_API_KEY)") }));
+    if (ix && ix.total) {
+      const pr = sc.indexPrior;
+      const pts = pr && pr.rate !== null && pr.rate !== undefined ? Math.round((ix.rate - pr.rate) * 100) : null;
+      cards.push(kpi({ label: "Sitemap URLs indexed by Google", value: pct(ix.rate), sub: `${num(ix.indexed)} of ${num(ix.total)} sitemap URLs`,
+        trend: pts === null ? h("span", { class: "delta none" }, "no earlier check to compare")
+          : h("span", { class: "delta " + (pts > 0 ? "up" : pts < 0 ? "down" : "flat") }, `${pts > 0 ? "+" : pts < 0 ? "−" : "±"}${Math.abs(pts)} pts since ${fmtDay(pr.date)}`),
+        chart: h("div", { class: "kpi-bar" }, bar(ix.rate)) }));
+    } else cards.push(kpi({ label: "Sitemap URLs indexed by Google", off: "No URL Inspection data", fix: fix("Needs GSC_SERVICE_ACCOUNT_JSON") }));
+    if (ai && ai.sessions !== null && ai.sessions !== undefined) {
+      cards.push(kpi({ label: "AI-referral sessions · 28d (GA4)", value: num(ai.sessions), trend: deltaChip(ai.sessions, ai.prior, "prior 28 days not in GA4 pull"),
+        sub: `${ai.sites ? `${ai.sites} site${ai.sites === 1 ? "" : "s"} with GA4 · ` : ""}${ai.end ? "to " + fmtDay(ai.end) : (ai.basis || "")}` }));
+    } else cards.push(kpi({ label: "AI-referral sessions · 28d (GA4)", off: "Not connected", fix: fix("Connect GA4 (GSC_SERVICE_ACCOUNT_JSON)") }));
+    if (a.answers > 0) {
+      cards.push(kpi({ label: "AI answer visibility · 7d", value: pct(a.named_rate), unit: "named", trend: badge(`${pct(a.cited_rate)} cited`, "info"),
+        sub: `${num(a.answers)} answers across the tracked engines` }));
+    } else if (su.ai_connected === false || !(DATA.engines || []).length) {
+      cards.push(kpi({ label: "AI answer visibility · 7d", off: "Not connected", fix: fix("Add an answer-engine key to measure it") }));
+    } else cards.push(kpi({ label: "AI answer visibility · 7d", off: "No answers in 7 days", fix: "The tracker asks the panel every morning." }));
+    cards.push(kpi({ label: "Open actions", value: num(sc.actions), sub: `${num(sc.added7)} added · ${num(sc.closed7)} closed in 7 days`,
+      trend: h("a", { href: "#/actions", class: "small-link" }, "See the list") }));
+    cards.push(sc.plan !== null && sc.plan !== undefined
+      ? kpi({ label: "90-day plan", value: "+" + num(sc.plan), unit: "est. clicks/mo", sub: "Organic clicks a month after confidence haircuts (est.), not a forecast" })
+      : kpi({ label: "90-day plan", off: "No plan yet", fix: "Built every Monday from the Search Console findings" }));
+    return h("div", { class: "kpis" }, cards);
+  }
+  function clicksWord(w) {
+    if (!w) return "no data";
+    const r = change(w.clicks, w.prior);
+    return [h("strong", null, `${num(w.clicks)} clicks`), r === null ? "" : ` (${signed(r)})`];
+  }
+  function hero(one) {
+    const dec = openDecisions(one ? one.domain : "");
+    const lr = DATA.last_run, sc = scope(one);
+    const bits = [];
+    bits.push(dec ? [h("strong", null, `${dec} decision${dec === 1 ? "" : "s"}`), dec === 1 ? " waits for you." : " wait for you."] : "Nothing waits for your decision.");
+    if (lr && lr.finished) bits.push([" The last autopilot run ", h("strong", null, lr.outcome === "success" ? "succeeded" : `ended: ${lr.outcome || "unknown"}`), ` ${rel(lr.finished)}.`]);
+    if (sc.google || sc.bing) bits.push([" Over 28 days Google sent ", clicksWord(sc.google), " and Bing ", clicksWord(sc.bing), ", each vs the 28 days before."]);
+    const problems = (DATA.setup.problems || []).length;
+    if (problems && !one) bits.push(` ${problems} data source${problems === 1 ? " is" : "s are"} stale or missing.`);
+    const tone = lr && lr.outcome && lr.outcome !== "success" ? "bad" : dec || problems ? "warn" : "good";
+    return h("section", { class: "hero tone-" + tone, "aria-label": "Status" }, h("p", { class: "hero-line" }, bits),
+      h("p", { class: "hero-meta" }, `Data as of ${fmtDay(DATA.today)} · ${one ? one.name : DATA.sites.length + " sites"} · built ${rel(DATA.generated)}`));
+  }
+  function upcoming(n) {
+    const now = Date.now();
+    return ((DATA.schedule || {}).next || []).filter((r) => Date.parse(r.at) > now).slice(0, n);
+  }
+  function dailySteps() {
+    const mornings = ((DATA.schedule || {}).week || []).map((w) => new Set(w.morning || []));
+    if (!mornings.length) return new Set();
+    // "the morning chain": steps on at least 5 of the 7 mornings (Reddit runs on weekdays only)
+    const all = new Set(mornings.flatMap((m) => [...m]));
+    return new Set([...all].filter((s) => mornings.filter((m) => m.has(s)).length >= Math.min(5, mornings.length)));
+  }
+  function slotSummary(r) {
+    if (r.slot === "afternoon" || (r.steps || []).length <= 2) return (r.steps || []).map((s) => STEP[s] || s).join(", ") || "nothing scheduled";
+    const base = dailySteps();
+    const extra = (r.steps || []).filter((s) => !base.has(s)).map((s) => STEP[s] || s);
+    return `Morning chain (${(r.steps || []).length} steps)` + (extra.length ? ` plus ${extra.join(", ")}` : "");
+  }
+  function lastRunBlock() {
+    const lr = DATA.last_run;
+    if (!lr || !lr.finished) return h("p", { class: "note" }, "No run recorded yet (data/last-run.json).");
+    const ok = lr.outcome === "success";
+    return h("div", { class: "run-status" }, h("span", { class: "big-dot " + (ok ? "good" : lr.outcome === "cancelled" ? "warn" : "bad"), "aria-hidden": "true" }),
+      h("div", null, h("div", null, h("strong", null, ok ? "Succeeded" : cap(lr.outcome || "unknown")), ` ${rel(lr.finished)}`),
+        h("div", { class: "meta" }, `Run #${lr.run_number || "?"} · ${lr.event === "schedule" ? "scheduled" : lr.event === "workflow_dispatch" ? "started by hand" : lr.event || ""} · ${fmtWhen(lr.finished)} ${city()}`, " · ", link(lr.url, "open run"))));
+  }
+  function tile(label, v, missing) {
+    return h("div", { class: "tile" }, h("div", { class: "n" + (v === null || v === undefined ? " off" : "") }, v === null || v === undefined ? (missing || "not recorded") : num(v)), h("div", { class: "l" }, label));
+  }
+  function fixesMissing() {
+    const wp = (DATA.setup || {}).wordpress || [];
+    return wp.length && wp.every((w) => !w.set) ? "fixer off: no WP secret" : "no fixer log yet";
+  }
+  function activityTiles() {
+    const a = DATA.activity || {};
+    return h("div", { class: "tiles" },
+      tile("Fixes saved to WordPress", a.fixes_saved, fixesMissing()),
+      tile("URLs submitted to Bing", a.bing_submitted, "no submission log"),
+      tile("Refreshes published", a.refreshes_published, "none drafted yet"),
+      tile("Actions closed", a.actions_closed));
+  }
+  function runNowButton(cls) {
+    return h("button", { type: "button", class: "btn " + (cls || ""), onclick: (e) => openRunMenu(e.currentTarget) }, icon("play"), "Run now");
+  }
+  function autopilotCard() {
+    const next = upcoming(3);
+    return h("section", { class: "card", "aria-labelledby": "ap-h" },
+      h("div", { class: "card-head" }, h("h2", { id: "ap-h" }, "Autopilot"), h("a", { href: "#/autopilot", class: "small-link" }, "Runs & schedule")),
+      lastRunBlock(),
+      h("h3", { class: "mini-h" }, `Next runs (${city()})`),
+      next.length ? h("ul", { class: "next-runs" }, next.map((r) => h("li", null, h("span", { class: "when" }, fmtWhen(r.at)), h("span", { class: "what" }, slotSummary(r)))))
+        : h("p", { class: "note" }, "No upcoming run in this build's schedule. Rebuild the dashboard to refresh it."),
+      h("h3", { class: "mini-h" }, `Last 7 days (since ${fmtDay((DATA.activity || {}).since)})`),
+      activityTiles(),
+      h("div", { class: "row-actions" }, runNowButton("primary"), h("a", { class: "btn", href: "#/decisions" }, "Decisions")));
+  }
+  function clicksCard(one) {
+    const sc = scope(one);
+    const c = chart([{ name: "Google", cls: "s1", points: sc.gSeries }, { name: "Bing", cls: "s2", points: sc.bSeries }],
+      { interactive: true, grid: true, height: 200, area: true, label: `Organic clicks per day for ${sc.name}, Google and Bing, last 90 days`, emptyText: "No daily search data yet." });
+    return h("section", { class: "card section", "aria-labelledby": "clicks-h" },
+      h("div", { class: "card-head" }, h("div", null, h("h2", { id: "clicks-h" }, "Organic clicks per day"),
+        h("p", { class: "meta" }, "Google Search Console and Bing Webmaster daily totals, 90 days. Shown side by side, never added.")),
+      legend([["g", "Google"], ["b", "Bing"]])), c);
+  }
+  function siteCard(s) {
+    const g = (s.search || {}).google, b = (s.search || {}).bing, hl = health(s);
+    const top = topAction(s.domain), issue = !top && (s.top_issues || [])[0];
+    const mini = (w) => {
+      if (!w) return h("span", { class: "mini-delta none" }, "not connected");
+      const r = change(w.clicks, w.prior);
+      return h("span", { class: "mini-delta " + (r === null ? "none" : r > 0.005 ? "up" : r < -0.005 ? "down" : "none") }, r === null ? "no prior" : signed(r));
+    };
+    const metric = (label, sw, n, extra) => h("div", { class: "m" }, h("div", { class: "l" }, sw ? h("i", { class: "swatch " + sw, "aria-hidden": "true" }) : null, label), h("div", { class: "n" }, n, extra));
+    const href = "#/site/" + encodeURIComponent(s.domain);
+    return h("article", { class: "card site-card", "aria-labelledby": "sc-" + s.domain.replace(/\W/g, "") },
+      h("div", { class: "card-head" },
+        h("div", { class: "min0" }, h("h3", { id: "sc-" + s.domain.replace(/\W/g, "") }, h("a", { href }, s.name)), h("p", { class: "meta" }, link("https://" + s.domain + "/", s.domain))),
+        h("div", { class: "pill-list right" }, s.paused ? badge("Paused", "muted") : null, h("span", { class: "badge b-" + hl.tone, title: hl.all.join(" · ") || "No flags" }, hl.text))),
+      h("div", { class: "site-metrics" },
+        metric("Google 28d", "g", g ? num(g.clicks) : "—", mini(g)),
+        metric("Bing 28d", "b", b ? num(b.clicks) : "—", mini(b)),
+        metric("Indexed", null, s.index ? pct(s.index.rate) : "—", s.index ? null : h("span", { class: "mini-delta none" }, "no data"))),
+      s.index ? bar(s.index.rate) : null,
+      chart([{ name: "Google", cls: "s1", points: series(((s.search || {}).daily || {}).google) }, { name: "Bing", cls: "s2", points: series(((s.search || {}).daily || {}).bing) }],
+        { height: 48, label: `${s.name}: Google and Bing clicks per day, 90 days` }),
+      h("div", { class: "do-next" }, h("div", { class: "mini-h flush" }, "Top issue"),
+        h("div", { class: "clip" }, top ? top.action : issue ? `${issue.code.replace(/_/g, " ")} on ${num(issue.count)} pages` : "No open actions.")),
+      h("div", { class: "foot" }, h("span", { class: "meta" }, `${num(s.open_actions)} open actions · AEO score ${s.score ?? "—"}`),
+        h("a", { href, class: "btn small" }, "Open site", icon("arrow"))));
+  }
+  function todayView() {
+    if (!DATA.sites.length) return [empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
+    const one = state.site ? siteRow(state.site) : null;
+    const items = inbox(state.site, true);
+    const decisions = items.filter((i) => i.group === "decision"), setup = items.filter((i) => i.group !== "decision");
+    const shown = decisions.filter((i) => !i.sent).concat(setup, decisions.filter((i) => i.sent)).slice(0, 7);
+    const sites = one ? [one] : DATA.sites;
+    return [
+      hero(one),
+      kpiGrid(one),
+      h("div", { class: "grid-2" },
+        h("section", { class: "card", "aria-labelledby": "inbox-h" },
+          h("div", { class: "card-head" }, h("div", null, h("h2", { id: "inbox-h" }, "Needs your decision"),
+            h("p", { class: "meta" }, remote.write ? "Buttons act directly." : "Buttons show the command or the GitHub route.")),
+            h("a", { href: "#/decisions", class: "small-link" }, `All (${items.length})`)),
+          inboxList(shown)),
+        autopilotCard()),
+      clicksCard(one),
+      block({ title: one ? "This site" : "Sites", sub: "Health names the biggest flag: index share, AI bots blocked, a 25%+ click drop (on 20+ prior clicks) or stale data. Lines: Google and Bing clicks per day." },
+        h("div", { class: "cards" }, sites.map(siteCard))),
+    ];
+  }
+
+  /* ---------------- Decisions ---------------- */
+  function decisionsView() {
+    const items = inbox(state.site);
+    const decisions = items.filter((i) => i.group === "decision"), setup = items.filter((i) => i.group !== "decision");
+    const pm = pendingMap();
+    const pending = [...pm.values()].filter((d) => !state.site || String(d.target || "").split(":")[0] === state.site || d.kind === "refresh" || d.kind === "action");
+    const applied = (DATA.decisions.applied || []);
+    return [
+      block({ title: "Waiting for you", sub: "Refreshes to approve, question-panel proposals and weekly report drafts. Nothing changes on a site until you decide." },
+        card(inboxList(decisions, "Nothing waits for your decision."))),
+      block({ title: "Sent, waiting for the engine", sub: "Recorded decisions the engine has not applied yet. It applies them at the start of its next run (the control API starts one right away)." },
+        pending.length ? table([
+          { key: "at", label: "Sent", render: (d) => (d.at ? `${fmtWhen(d.at)} (${rel(d.at)})` : "—") },
+          { key: "what", label: "Decision", cls: "title-cell", sort: (d) => describe(d), render: (d) => [h("div", null, describe(d)), h("div", { class: "url" }, `${d.kind} ${d.target} ${d.decision}`)] },
+          { key: "by", label: "By", render: (d) => d.by || "—" },
+          { key: "note", label: "Note", render: (d) => d.note || "—" },
+        ], pending, { sort: "at", dir: -1 }) : empty("No decisions in flight.")),
+      block({ title: "Setup and data", sub: "Connections that unlock more of the engine." }, card(inboxList(setup, "Every engine secret the last run checked is set, and search data is fresh."))),
+      block({ title: "Recently applied", sub: "The last 50 decisions the engine applied, with its outcome." },
+        applied.length ? table([
+          { key: "applied", label: "Applied", render: (d) => fmtDay(d.applied) },
+          { key: "what", label: "Decision", cls: "title-cell", sort: (d) => describe(d), render: (d) => describe(d) },
+          { key: "result", label: "Outcome", cls: "title-cell" },
+          { key: "by", label: "By", render: (d) => d.by || "—" },
+        ], applied, state.decisions, null, null, { pageSize: 25 }) : empty("No decision applied yet.")),
+    ];
+  }
+  function panelReview(s, p) {
+    const boxes = (p.items || []).map((it) => {
+      const id = `pp-${s.domain.replace(/\W/g, "")}-${it.n}`;
+      const box = h("input", { type: "checkbox", id, checked: true });
+      return { it, box, el: h("li", null, h("label", { for: id }, box, h("span", null,
+        h("strong", null, `#${it.n} ${it.kind === "SWAP" ? "Replace" : it.kind === "ADD" ? "Add" : cap(String(it.kind || "").toLowerCase())}: `), it.new || "",
+        it.old ? h("div", { class: "note" }, `replaces: ${it.old}`) : null,
+        h("div", { class: "note" }, [it.why, it.source].filter(Boolean).join(" · ")))) ) };
+    });
+    const go = h("button", { type: "button", class: "btn primary" }, "Approve selected");
+    go.addEventListener("click", () => {
+      const picks = boxes.filter((b) => b.box.checked).map((b) => b.it.n);
+      if (!picks.length) { announce("Select at least one proposal"); return; }
+      const target = `${s.domain}:${picks.length === boxes.length ? "all" : picks.join(",")}`;
+      decide({ kind: "panel", target, decision: "approve", title: `Approve panel changes on ${s.name}`, cta: "Approve",
+        what: `${picks.length} question change${picks.length === 1 ? "" : "s"} (${picks.join(", ")}) go into the tracker's panel. Each one is a baseline break for alerts.` });
+    });
+    const q = p.quota || {};
+    openPanel(`Question panel proposals: ${s.name}`, h("div", { class: "panel-body" },
+      h("p", null, `Proposed ${fmtDay(p.date)} from real search queries. Approving changes which questions the AI-answer tracker asks.`),
+      q.quota ? h("p", { class: "note" }, `Quota: ${num(q.used)} used, ${num(q.per_day)} a day now; ${num(q.projected)} of ${num(q.quota)} projected after these changes.`) : null,
+      h("ul", { class: "check-list" }, boxes.map((b) => b.el)),
+      h("div", { class: "row-actions" }, go),
+      h("p", { class: "note" }, "To skip them all instead: ", h("code", null, `python -m aeo panel --approve skip --site ${s.domain}`))));
+  }
+  function weeklyReview(drafts) {
+    let cur = 0;
+    const holder = h("div", { class: "panel-body" });
+    const pick = drafts.length > 1 ? h("select", { id: "weekly-site", "aria-label": "Site" }, drafts.map((d, i) => h("option", { value: String(i) }, d.name))) : null;
+    const draw = () => {
+      const d = drafts[cur];
+      const p = pendingMap().get("weekly|" + d.site);
+      fill(holder,
+        pick ? [h("label", { for: "weekly-site" }, "Site"), pick] : null,
+        h("p", { class: "note" }, `Draft for ${d.name}, ${fmtDay(DATA.weekly.date)}. `, link(d.url, "open on GitHub")),
+        h("pre", { class: "draft" }, d.text || ""),
+        p ? sentBadge(p) : h("div", { class: "row-actions" }, h("button", { type: "button", class: "btn primary", onclick: () => decide({
+          kind: "weekly", target: d.site, decision: "approve", title: `Publish the weekly report for ${d.name}`, cta: "Approve and publish",
+          what: "The engine rebuilds this report from the latest data and posts it to the report channel on its next run." }) }, "Approve and publish")));
+    };
+    if (pick) pick.addEventListener("change", () => { cur = +pick.value; draw(); pick.focus(); });
+    draw();
+    openPanel(drafts.length > 1 ? `Weekly report drafts (${drafts.length})` : `Weekly report draft: ${drafts[0].name}`, holder);
+  }
+
+  /* ---------------- Content refreshes ---------------- */
+  const REFRESH_FILTERS = [
+    ["open", "Awaiting approval", (r) => r.status === "drafted"],
+    ["approved", "Approved", (r) => r.status === "approved"],
+    ["published", "Published", (r) => r.status === "published"],
+    ["problem", "Failed or stale", (r) => r.status === "failed" || r.status === "stale"],
+    ["rejected", "Rejected", (r) => r.status === "rejected"],
+    ["all", "All", () => true],
+  ];
+  function refreshListView() {
+    const rows = bySite(DATA.refreshes);
+    if (!DATA.refreshes.length) return [empty("No content refreshes yet. The engine drafts them on Mondays from declining pages; ask for one any time, or run", "python -m aeo refresh --draft")];
+    const st = state.refresh;
+    const pm = pendingMap();
+    if (!st.filter) {   // open on the first status that has refreshes in it
+      const firstFull = ["open", "approved", "problem", "published"].find((k) => rows.some(REFRESH_FILTERS.find((x) => x[0] === k)[2]));
+      st.filter = firstFull || "all";
+    }
+    const f = REFRESH_FILTERS.find((x) => x[0] === st.filter) || REFRESH_FILTERS[0];
+    const shown = rows.filter(f[2]);
+    const filters = h("div", { class: "filters", role: "group", "aria-label": "Filter by status" }, REFRESH_FILTERS.map(([key, label, fn]) =>
+      h("button", { type: "button", "aria-pressed": String(st.filter === key), onclick: () => { st.filter = key; render(); } }, `${label} (${rows.filter(fn).length})`)));
+    return [
+      h("p", { class: "note lead" }, "A refresh is a set of exact edits to one post. Approve it and the engine publishes it with a backup and a live re-check; the SEO title and meta description you paste into Yoast yourself."),
+      filters,
+      shown.length ? h("div", { class: "refresh-list" }, shown.map((r) => {
+        const p = pm.get("refresh|" + r.id);
+        return h("a", { class: "card refresh-item", href: "#/refresh/" + encodeURIComponent(r.id) },
+          h("div", { class: "top" }, badge(refreshLabel[r.status] || r.status, refreshTone[r.status]), p ? sentBadge(p) : null, badge(siteName(r.site), "muted"),
+            h("span", { class: "meta" }, `${fmtDay(r.created)} · ${r.source || ""} · ${(r.ops || []).length} edits`)),
+          h("div", { class: "page" }, pagePath(r.url)),
+          r.why ? h("div", { class: "why clip" }, r.why) : null);
+      })) : empty(`No refresh is ${f[1].toLowerCase()}.`),
+    ];
+  }
+  const OP_LABEL = {
+    replace_paragraph: "Replace paragraph", insert_after_paragraph: "Insert after paragraph", insert_before_heading: "Insert before heading",
+    insert_after_heading: "Insert after heading", replace_heading: "Replace heading", remove_section: "Remove section",
+    remove_paragraph: "Remove paragraph", remove_jsonld: "Remove JSON-LD block",
+  };
+  function opCard(op, i, r) {
+    const kind = String(op.op || "");
+    const skipped = ((r.preview || {}).skipped || []).find((s) => Number(s.op) === i + 1);
+    const removal = kind.startsWith("remove_"), insert = kind.startsWith("insert_");
+    let beforeSide, afterSide;
+    if (kind === "remove_section") {
+      beforeSide = h("div", { class: "op-side before" }, h("div", { class: "side-label" }, "Removed"),
+        h("div", { class: "rendered removed" }, h("h3", null, op.match || "")), h("p", { class: "note" }, "The heading and everything under it, up to the next heading of the same or higher level."));
+    } else if (kind === "remove_jsonld") {
+      beforeSide = h("div", { class: "op-side before" }, h("div", { class: "side-label" }, "Removed"), h("pre", { class: "source" }, op.match || ""));
+    } else {
+      beforeSide = h("div", { class: "op-side " + (insert ? "anchor" : "before") }, h("div", { class: "side-label" }, insert ? (kind.includes("heading") ? "Next to heading" : "After paragraph") : removal ? "Removed" : "Before"),
+        rendered(op.match, r.url, removal ? "removed" : ""), insert ? null : h("p", { class: "note" }, "Matched by its visible text in the live post."));
+    }
+    afterSide = removal ? h("div", { class: "op-side after" }, h("div", { class: "side-label" }, "After"), h("div", { class: "rendered gone" }, "Removed from the page."))
+      : h("div", { class: "op-side after" }, h("div", { class: "side-label" }, insert ? "Inserted" : "After"), rendered(op.html || "", r.url));
+    const src = h("div", { hidden: true }, op.match ? [h("div", { class: "mini-h flush" }, "Match"), h("pre", { class: "source" }, op.match)] : null,
+      op.html ? [h("div", { class: "mini-h flush" }, "New HTML"), h("pre", { class: "source" }, op.html)] : null);
+    const toggle = h("button", { type: "button", class: "btn small ghost", "aria-expanded": "false" }, "Show source");
+    toggle.addEventListener("click", () => { src.hidden = !src.hidden; toggle.setAttribute("aria-expanded", String(!src.hidden)); toggle.textContent = src.hidden ? "Show source" : "Hide source"; });
+    const drops = (op.allow_drop || []).filter(Boolean);
+    return h("article", { class: "card op" },
+      h("div", { class: "op-head" }, h("h3", null, `Edit ${i + 1} · ${OP_LABEL[kind] || cap(kind.replace(/_/g, " "))}`),
+        badge(op.required === false ? "optional" : "required", op.required === false ? "muted" : "info"),
+        skipped ? badge("skipped in preview", "warn") : null),
+      h("div", { class: "op-body" }, beforeSide, afterSide),
+      h("div", { class: "op-foot" }, toggle,
+        skipped ? h("span", { class: "note" }, `Preview: ${skipped.reason || "skipped"}`) : null,
+        drops.length ? h("span", { class: "note" }, "May drop links: ", drops.map((u, k) => [k ? ", " : "", link(u, short(u))])) : null),
+      h("div", { class: "op-src" }, src));
+  }
+  function seoField(label, proposed, current, max) {
+    if (!proposed) return null;
+    const len = [...String(proposed)].length;
+    return h("div", { class: "copy-field" },
+      h("div", { class: "label-row" }, h("strong", null, label), h("span", { class: "pill-list" }, badge(`${len} characters`, len > max ? "warn" : "muted"), copyBtn(proposed, "Copy " + label.toLowerCase()))),
+      h("div", { class: "val" }, proposed),
+      current !== undefined ? h("div", { class: "note" }, "Now: ", current ? current : h("em", null, "empty")) : null);
+  }
+  function decisionBar(r) {
+    const p = pendingMap().get("refresh|" + r.id);
+    const msg = (t) => h("p", { class: "msg" }, t);
+    if (p) return h("div", { class: "decision-bar" }, msg(`${cap(p.decision)} sent ${p.at ? rel(p.at) : ""}${p.by ? " by " + p.by : ""}. The engine applies it at the start of its next run.`));
+    if (r.status === "drafted") {
+      return h("div", { class: "decision-bar" }, msg("This refresh needs your decision."),
+        h("div", { class: "pill-list" },
+          h("button", { type: "button", class: "btn danger", onclick: () => decide(refreshDecision(r, "reject")) }, "Reject"),
+          h("button", { type: "button", class: "btn primary", onclick: () => decide(refreshDecision(r, "approve")) }, icon("check"), "Approve")));
+    }
+    const ap = r.approved || {}, res = r.result || {};
+    const wpNeed = ((DATA.setup || {}).wordpress || []).find((w) => w.site === r.site && !w.set);
+    const text = r.status === "approved" ? `Approved ${ap.on ? "on " + fmtDay(ap.on) : ""}${ap.via ? " via " + ap.via : ""}. ` +
+        (wpNeed ? `Waiting for WordPress access: add the ${wpNeed.secret} secret (${wpNeed.command.replace(/--only \S+/, "--wordpress")}) and it publishes on the next run.`
+          : "The engine publishes it on its next run.")
+      : r.status === "published" ? `Published ${res.date ? "on " + fmtDay(res.date) : ""}${res.status ? ` (${res.status})` : ""}.`
+      : r.status === "failed" ? `Publishing failed${res.detail ? ": " + res.detail : ""}.`
+      : r.status === "stale" ? "Stale: its anchors no longer match the live post. The engine redrafts it; nothing is forced."
+      : r.status === "rejected" ? "Rejected. Nothing on the page changed." : cap(r.status || "");
+    return h("div", { class: "decision-bar" }, msg(text), safeHref(r.url) ? link(r.url, "Open the live page", "btn small") : null);
+  }
+  function refreshDetailView(id) {
+    const r = DATA.refreshes.find((x) => x.id === id);
+    if (!r) return [h("a", { class: "back", href: "#/refresh" }, icon("back"), "All refreshes"), empty(`No refresh with id ${id} in this build.`)];
+    const pv = r.preview, res = r.result, ops = r.ops || [];
+    const out = [h("a", { class: "back", href: "#/refresh" }, icon("back"), "All refreshes")];
+    out.push(h("div", { class: "card" },
+      h("div", { class: "card-head" }, h("div", { class: "min0" }, h("h2", null, pagePath(r.url)), h("p", { class: "meta" }, link(r.url, short(r.url)))),
+        h("div", { class: "pill-list right" }, badge(refreshLabel[r.status] || r.status || "?", refreshTone[r.status]))),
+      h("dl", { class: "kv" }, kv("Site", siteName(r.site)), kv("Created", fmtDay(r.created)), kv("Source", r.source), kv("Post ID", r.post_id), kv("Refresh ID", h("code", null, r.id))),
+      r.why ? [h("h3", { class: "mini-h" }, "Why"), h("p", null, r.why)] : null,
+      (r.target_queries || []).length ? [h("h3", { class: "mini-h" }, "Target queries"), h("div", { class: "chips" }, r.target_queries.map((q) => badge(`“${q}”`, "accent")))] : null));
+    out.push(decisionBar(r));
+    const cur = r.seo_current || {};
+    if (r.seo_title || r.meta_description || (r.manual || []).length) {
+      out.push(block({ title: "SEO title and meta description", sub: "Applied by hand in Yoast: copy each one into the post's Yoast SEO box." },
+        h("div", { class: "card stack" }, seoField("SEO title", r.seo_title, cur.title, 60), seoField("Meta description", r.meta_description, cur.meta_description, 160),
+          (r.manual || []).length ? [h("h3", { class: "mini-h flush" }, "Manual steps"), h("ul", { class: "plain" }, r.manual.map((m) => h("li", null, m)))] : null)));
+    }
+    out.push(block({ title: `Edits (${ops.length})`, sub: "Before is the live text the edit is anchored on; after is the new HTML as it will render (only safe tags are shown)." },
+      ops.length ? h("div", { class: "stack" }, ops.map((op, i) => opCard(op, i, r))) : empty("This refresh has no edits.")));
+    const facts = [];
+    if (pv) {
+      facts.push(h("section", { class: "card", "aria-label": "Preview" }, h("h3", null, "Preview"),
+        h("div", { class: "lines" },
+          line("Result", badge(pv.ok ? "all required edits apply" : "does not apply cleanly", pv.ok ? "good" : "warn")),
+          pv.date ? line("Checked", fmtDay(pv.date) + (pv.against ? ` against ${pv.against}` : "")) : null,
+          pv.applied !== undefined ? line("Edits applied", `${num(pv.applied)} of ${num(ops.length)}`) : null,
+          pv.words_before !== undefined ? line("Words", `${num(pv.words_before)} → ${num(pv.words_after)}${isNum(pv.words_before) && isNum(pv.words_after) ? ` (${pv.words_after - pv.words_before >= 0 ? "+" : "−"}${num(Math.abs(pv.words_after - pv.words_before))})` : ""}`) : null,
+          (pv.added_headings || []).length ? line("Headings added", pv.added_headings.join(", ")) : null,
+          (pv.removed_headings || []).length ? line("Headings removed", pv.removed_headings.join(", ")) : null,
+          pv.stale ? line("Stale", String(pv.stale === true ? "anchors no longer match" : pv.stale)) : null,
+          pv.error ? line("Error", pv.error) : null),
+        (pv.skipped || []).length ? h("ul", { class: "plain note" }, pv.skipped.map((s) => h("li", null, `Edit ${s.op}: ${s.reason || "skipped"}`))) : null));
+    } else facts.push(h("section", { class: "card" }, h("h3", null, "Preview"), h("p", { class: "note" }, "Not previewed yet. The engine checks every draft against the live page before it asks you.")));
+    facts.push(h("section", { class: "card", "aria-label": "Publish result" }, h("h3", null, "Publish result"), res ? h("div", { class: "lines" },
+      line("Status", badge(res.status || "?", res.status === "live" || res.status === "saved" ? "good" : res.status === "stale" ? "warn" : "bad")),
+      line("Date", fmtDay(res.date)), res.detail ? line("Detail", res.detail) : null, res.backup ? line("Backup", h("code", null, res.backup)) : null)
+      : h("p", { class: "note" }, r.status === "approved" ? "Waiting for the next run." : "Not published.")));
+    out.push(block({ title: "Checks" }, h("div", { class: "grid-even" }, facts)));
+    if ((r.sources || []).length) out.push(block({ title: "Sources" }, card(h("ul", { class: "plain" }, r.sources.map((s) => h("li", null, link(s.url, short(s.url)), s.supports ? h("span", { class: "note" }, ` · supports: ${s.supports}`) : null))))));
+    if ((r.history || []).length) out.push(block({ title: "History" }, card(h("ol", { class: "timeline" }, r.history.map((e) => h("li", null, h("span", { class: "d" }, fmtDay(e.date)), h("span", null, h("strong", null, cap(e.event)), e.detail ? ` · ${e.detail}` : "")))))));
+    if (r.status === "drafted" && !pendingMap().get("refresh|" + r.id)) {
+      // phones: the decision stays in reach at the bottom of the screen
+      out.push(h("div", { class: "dock-spacer", "aria-hidden": "true" }), h("div", { class: "action-dock", role: "group", "aria-label": "Decide on this refresh" },
+        h("button", { type: "button", class: "btn danger", onclick: () => decide(refreshDecision(r, "reject")) }, "Reject"),
+        h("button", { type: "button", class: "btn primary", onclick: () => decide(refreshDecision(r, "approve")) }, icon("check"), "Approve")));
+    }
+    return out;
+  }
+
+  /* ---------------- Site ---------------- */
+  function fixSwitch(s, f) {
+    const pm = pendingMap();
+    const p = pm.get(`fix|${s.domain}:${f}`);
+    const on = (s.fixes || []).includes(f);
+    return h("button", { type: "button", role: "switch", "aria-checked": String(on), class: "switch" + (p ? " pending" : ""),
+      title: p ? `${cap(p.decision)} sent; applies on the next run` : null,
+      onclick: () => decide({ kind: "fix", target: `${s.domain}:${f}`, decision: on ? "disable" : "enable", cta: on ? "Turn off" : "Turn on",
+        title: `${on ? "Turn off" : "Turn on"} ${FIX_LABEL[f]} on ${s.name}`,
+        what: f === "refresh" ? (on ? "Engine-drafted refreshes will wait for your approval again." : "Engine-drafted refreshes publish without asking you first. Owner requests still follow the same checks.")
+          : `${on ? "Stops" : "Starts"} the ${FIX_LABEL[f]} fixer on this site from the next run${on ? "" : " (it needs the site's WP_AUTH secret)"}. This overrides sites.yaml.` }) },
+    h("span", { class: "track", "aria-hidden": "true" }), h("span", null, FIX_LABEL[f]), p ? badge("sent", "info") : null);
+  }
+  function pauseButton(s) {
+    const p = pendingMap().get("site|" + s.domain);
+    if (p) return badge(`${cap(p.decision)} sent`, "info");
+    const d = s.paused ? "resume" : "pause";
+    return h("button", { type: "button", class: "btn small" + (s.paused ? " primary" : ""), onclick: () => decide({ kind: "site", target: s.domain, decision: d,
+      title: `${cap(d)} ${s.name}`, cta: cap(d),
+      what: d === "pause" ? "The engine skips this site on every run (no crawls, fixes or refreshes) until you resume it." : "The engine includes this site again from its next run." }) },
+    icon(s.paused ? "play" : "pause"), s.paused ? "Resume" : "Pause");
+  }
+  function actionButtons(a) {
+    const p = pendingMap().get("action|" + a.id);
+    if (p) return sentBadge(p);
+    const mk = (d, label) => h("button", { type: "button", class: "btn small" + (d === "done" ? "" : " ghost"), onclick: (e) => { e.stopPropagation(); decide({ kind: "action", target: String(a.id), decision: d,
+      title: `${d === "done" ? "Mark done" : "Dismiss"}: action #${a.id}`, cta: label, what: a.action }); } }, label);
+    return h("span", { class: "pill-list" }, mk("done", "Done"), mk("dismiss", "Dismiss"));
+  }
+  function siteView(domain) {
+    const s = siteRow(domain);
+    if (!s) return [empty(`No site ${domain} in this build.`)];
+    const hl = health(s), c = s.crawler || {}, ix = (DATA.indexation || {})[domain], bx = (DATA.bing || {})[domain];
+    const acts = DATA.actions.filter((a) => a.site === domain && a.status !== "done").sort((a, b) => (b.impact || 0) - (a.impact || 0)).slice(0, 6);
+    const wp = ((DATA.setup || {}).wordpress || []).find((w) => w.site === domain);
+    return [
+      h("div", { class: "card site-head" },
+        h("div", { class: "card-head" }, h("div", { class: "min0" }, h("h2", null, s.name),
+          h("p", { class: "meta" }, link("https://" + domain + "/", domain), s.master ? [" · ", link(s.master, "master doc")] : null)),
+          h("div", { class: "pill-list right" }, s.paused ? badge("Paused", "muted") : null, badge(hl.text, hl.tone), scoreBadge(s.score), pauseButton(s))),
+        hl.all.length > 1 ? h("p", { class: "note" }, "Flags: " + hl.all.join(" · ")) : null),
+      kpiGrid(s),
+      clicksCard(s),
+      h("div", { class: "grid-2" },
+        h("section", { class: "card", "aria-labelledby": "s-inbox" }, h("div", { class: "card-head" }, h("h2", { id: "s-inbox" }, "Needs your decision")), inboxList(inbox(domain))),
+        h("section", { class: "card", "aria-labelledby": "s-act" }, h("div", { class: "card-head" }, h("h2", { id: "s-act" }, "Do next"), h("a", { class: "small-link", href: "#/actions" }, "All actions")),
+          acts.length ? h("ul", { class: "inbox" }, acts.map((a) => h("li", null, h("span", { class: "kind t-muted" }, icon("check")),
+            h("div", { class: "min0" }, h("div", { class: "title" }, a.action), h("div", { class: "meta" }, badge(a.owner || "—", "muted"), badge(`impact ${num(a.impact)}`, "muted"), a.added ? badge(fmtDay(a.added), "muted") : null)),
+            h("div", { class: "acts" }, actionButtons(a))))) : h("p", { class: "note" }, "No open actions."))),
+      block({ title: "Search, index and crawlers" }, h("div", { class: "grid-even" },
+        h("section", { class: "card" }, h("h3", null, "Google index"), ix ? [bar(ix.rate), h("div", { class: "lines" },
+          line("Indexed", `${num(ix.indexed)} of ${num(ix.total)} (${pct(ix.rate)})`), line("Crawled, not indexed", num((ix.counts || {}).crawled)),
+          line("Discovered, not crawled", num((ix.counts || {}).discovered)), line("Unknown to Google", num((ix.counts || {}).unknown)), line("Inspected", fmtDay(ix.inspected)))]
+          : h("p", { class: "note" }, "No URL Inspection data."), h("p", { class: "note" }, h("a", { href: "#/indexation" }, "Indexation details"))),
+        h("section", { class: "card" }, h("h3", null, "Bing"), bx ? h("div", { class: "lines" },
+          line("In Bing's index", bx.in_index == null ? "—" : num(bx.in_index)), line("Sitemap URLs", num(bx.sitemap_urls)),
+          line("Clicks, 28d (Bing's window)", (bx.traffic || {}).clicks == null ? "—" : `${num(bx.traffic.clicks)} (prior ${num(bx.traffic.clicks_prior)})`),
+          line("Submitted this week", num(bx.submitted_7d)), line("Crawl to", fmtDay(bx.crawl_end))) : h("p", { class: "note" }, "No Bing data.")),
+        h("section", { class: "card" }, h("h3", null, "Crawlers"), c.updated ? h("div", { class: "lines" },
+          line("Checked", fmtDay(c.updated)), line("Pages in baseline", num(c.pages)), line("AI bots blocked", (c.blocked_ai || []).join(", ") || "none"),
+          line("llms.txt", c.llms_status === 200 ? `covers ${pct(c.llms_coverage)} of the sitemap` : `missing (HTTP ${c.llms_status || "—"})`)) : h("p", { class: "note" }, "No crawler baseline yet.")),
+        h("section", { class: "card" }, h("h3", null, "Automatic fixes"),
+          h("p", { class: "note" }, wp ? (wp.set ? `${wp.secret} is set.` : `${wp.secret} is not set, so nothing is saved to WordPress yet.`) : "WordPress status unknown."),
+          h("div", { class: "controls-grid" }, FIXES.map((f) => fixSwitch(s, f)))))),
+      h("p", { class: "note" }, "Filtered views for this site: ", h("a", { href: "#/pages" }, "pages"), " · ", h("a", { href: "#/actions" }, "actions"), " · ",
+        h("a", { href: "#/indexation" }, "indexation"), " · ", h("a", { href: "#/refresh" }, "refreshes")),
+    ];
+  }
+
+  /* ---------------- existing analysis views ---------------- */
   function issueBox(i) {
     return h("div", { class: "issue" },
       h("div", { class: "row" }, badge(i.category || "", "info"), h("strong", null, i.code), badge("−" + (i.points || 0), "muted"),
         i.owner ? badge(i.owner, "muted") : null, i.auto ? badge("auto-fix: " + i.auto, "good") : null),
-      h("p", { class: "fix" }, i.fix || ""), h("p", { class: "msg" }, i.message || ""));
+      h("p", null, i.fix || ""), h("p", { class: "msg" }, i.message || ""));
   }
   function pagePanel(p) {
     const parts = p.parts || {};
-    const body = h("div", null,
+    openPanel(p.title || short(p.url), h("div", { class: "panel-body" },
       h("p", null, link(p.url, short(p.url))),
       h("div", { class: "parts" }, h("div", null, h("div", { class: "n" }, p.score ?? "—"), h("div", { class: "l" }, "score")),
         ["crawl", "answer", "structure", "authority"].map((k) => h("div", null, h("div", { class: "n" }, parts[k] ?? "—"), h("div", { class: "l" }, k)))),
@@ -148,67 +1241,12 @@
         kv("Affiliate links", num(p.affiliate_links) + (p.ads ? " · ads" : "") + (p.disclosure ? " · disclosure" : "")),
         kv("Inlinks", num(p.inlinks)), kv("Last checked", p.checked || "—")),
       h("h3", null, `${(p.issues || []).length} fixes`),
-      (p.issues || []).length ? p.issues.slice().sort((a, b) => b.points - a.points).map(issueBox) : h("p", { class: "note" }, "No issues found."));
-    openPanel(p.title || short(p.url), body);
+      (p.issues || []).length ? p.issues.slice().sort((a, b) => b.points - a.points).map(issueBox) : h("p", { class: "note" }, "No issues found.")));
   }
-  function kv(k, v) { return [h("dt", null, k), h("dd", null, v === null || v === undefined || v === "" ? "—" : v)]; }
-
-  /* ---------------- views ---------------- */
-  function indexRate(one, p) {
-    if (one) return one.index ? pct(one.index.rate) : "—";
-    return p.index_total ? pct(p.indexed / p.index_total) : "—";
-  }
-  function indexSub(one, p) {
-    if (one) return one.index ? `${num(one.index.indexed)} of ${num(one.index.total)} sitemap URLs` : "no URL Inspection data";
-    return p.index_total ? `${num(p.indexed)} of ${num(p.index_total)} sitemap URLs` : "no URL Inspection data";
-  }
-  function planClicks(one, p) {
-    const v = one ? one.plan_clicks : p.plan_clicks;
-    return v === null || v === undefined ? "—" : "+" + num(v);
-  }
-  function overview() {
-    const p = DATA.portfolio, sites = state.site ? DATA.sites.filter((s) => s.domain === state.site) : DATA.sites;
-    const kpi = (label, value, sub) => h("div", { class: "kpi" }, h("div", { class: "label" }, label), h("div", { class: "value" }, value), sub ? h("div", { class: "sub" }, sub) : null);
-    const one = state.site ? sites[0] : null;
-    const kpis = h("div", { class: "kpis" },
-      kpi("AEO score", one ? (one.score ?? "—") : (p.score ?? "—"), "average of audited pages"),
-      kpi("Pages audited", num(one ? one.pages : p.pages), one ? null : `${p.sites} sites`),
-      kpi("Named by AI (7d)", pct(one ? one.answers7.named_rate : p.named_rate7), `${num(one ? one.answers7.answers : p.answers7)} answers`),
-      kpi("Cited by AI (7d)", pct(one ? one.answers7.cited_rate : p.cited_rate7), "answers linking to us"),
-      kpi("Open actions", num(one ? one.open_actions : p.open_actions), `${num(p.auto_fixable)} page fixes are automatic`),
-      kpi("Alerts (7d)", num(one ? Object.values(one.alerts7 || {}).reduce((a, b) => a + b, 0) : p.alerts7), one ? null : `${num(p.lost7)} lost · ${num(p.wins7)} wins`),
-      kpi("AI referrals", num(one ? one.search.ai_referrals : p.ai_referrals), one ? one.search.ai_window : "sessions from AI assistants"),
-      kpi("Search clicks (28d)", num(one ? one.search.clicks_28 : p.clicks_28), "Google Search Console"),
-      kpi("Google index", indexRate(one, p), indexSub(one, p)),
-      kpi("90-day plan", planClicks(one, p), "organic clicks/month, est. after haircuts"));
-    if (!DATA.sites.length) return [kpis, empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
-    const actions = DATA.actions.filter((a) => a.status !== "done");
-    const cards = h("div", { class: "cards" }, sites.map((s) => {
-      const c = s.crawler || {};
-      const blocked = (c.blocked_ai || []).length;
-      const crawl = !c.updated ? badge("not checked", "muted") : blocked ? badge(`${blocked} AI bots blocked`, "bad") :
-        Object.values(c.shells || {}).some((n) => n > 0) ? badge("empty shells", "warn") : badge("crawlers OK", "good");
-      const top = actions.filter((a) => a.site === s.domain).sort((a, b) => (b.impact || 0) - (a.impact || 0)).slice(0, 3);
-      const issues = (s.top_issues || []).slice(0, 3);
-      return h("article", { class: "card" },
-        h("div", { class: "card-head" },
-          h("div", null, h("h3", null, s.name), h("p", { class: "meta" }, link("https://" + s.domain + "/", s.domain), s.master ? [" · ", link(s.master, "master doc")] : null)),
-          scoreBadge(s.score)),
-        h("div", { class: "stats" },
-          h("div", { class: "stat" }, h("div", { class: "n" }, num(s.pages)), h("div", { class: "l" }, "pages audited")),
-          h("div", { class: "stat" }, h("div", { class: "n" }, pct(s.answers7.named_rate)), h("div", { class: "l" }, `named · ${num(s.answers7.answers)} answers`)),
-          h("div", { class: "stat" }, h("div", { class: "n" }, pct(s.answers7.cited_rate)), h("div", { class: "l" }, "cited by AI"))),
-        h("div", { class: "pill-list" }, crawl,
-          c.llms_status === 200 ? badge("llms.txt " + pct(c.llms_coverage), "info") : c.updated ? badge("no llms.txt", "warn") : null,
-          s.search.ai_referrals !== null && s.search.ai_referrals !== undefined ? badge(num(s.search.ai_referrals) + " AI visits", "muted") : null,
-          s.proposals && s.proposals.length ? badge("panel proposal waiting", "warn") : null),
-        sparkline(s.search.trend),
-        top.length ? [h("h3", { style: "margin-top:10px" }, "Do next"), h("ul", null, top.map((a) => h("li", null, a.action, " ", badge(a.owner || "", "muted"))))]
-          : issues.length ? [h("h3", { style: "margin-top:10px" }, "Most common fixes"), h("ul", null, issues.map((i) => h("li", null, `${i.code} · ${i.count} pages`)))]
-          : h("p", { class: "note" }, "No open actions."));
-    }));
-    return [kpis, section("Sites", "Score is the average AEO score of audited pages (crawl, answer-first, structure, authority).", cards)];
-  }
+  const sel = (value, options, label, on) => h("select", { "aria-label": label, onchange: (e) => { on(e.target.value); render(); } },
+    h("option", { value: "" }, label), options.map((o) => h("option", { value: o, selected: o === value }, o)));
+  const searchBox = (st, placeholder, label) => h("input", { type: "search", placeholder, value: st.q, "aria-label": label,
+    oninput: debounce((e) => { st.q = e.target.value; for (const k of Object.keys(st)) if (/page$/.test(k)) st[k] = 0; render(true); }) });
 
   function actionsView() {
     const st = state.actions;
@@ -218,14 +1256,11 @@
     const q = st.q.toLowerCase();
     const match = (txt) => !q || String(txt).toLowerCase().includes(q);
     const tracked = acts.filter((a) => (!st.owner || a.owner === st.owner) && (!st.source || a.source === st.source) && match(a.action + " " + (a.evidence || "")));
-    const queue = bySite(DATA.queue).filter((r) => (!st.owner || r.owner === st.owner) && (!st.auto || r.auto) && match(r.fix + " " + r.url + " " + r.code)).slice(0, 300);
-    const sel = (value, options, label, on) => h("select", { "aria-label": label, onchange: (e) => { on(e.target.value); render(); } },
-      h("option", { value: "" }, label), options.map((o) => h("option", { value: o, selected: o === value }, o)));
-    const toolbar = h("div", { class: "toolbar" },
-      h("input", { type: "search", placeholder: "Search actions, pages, fixes…", value: st.q, "aria-label": "Search actions", oninput: debounce((e) => { st.q = e.target.value; render(true); }) }),
-      sel(st.owner, owners, "All owners", (v) => (st.owner = v)),
-      sel(st.source, sources, "All sources", (v) => (st.source = v)),
-      h("label", null, h("input", { type: "checkbox", checked: st.auto, onchange: (e) => { st.auto = e.target.checked; render(); } }), " automatic fixes only"));
+    const queue = bySite(DATA.queue).filter((r) => (!st.owner || r.owner === st.owner) && (!st.auto || r.auto) && match(r.fix + " " + r.url + " " + r.code));
+    const toolbar = h("div", { class: "toolbar" }, searchBox(st, "Search actions, pages, fixes…", "Search actions"),
+      sel(st.owner, owners, "All owners", (v) => { st.owner = v; st.page = 0; st.qpage = 0; }),
+      sel(st.source, sources, "All sources", (v) => { st.source = v; st.page = 0; }),
+      h("label", null, h("input", { type: "checkbox", checked: st.auto, onchange: (e) => { st.auto = e.target.checked; st.qpage = 0; render(); } }), " automatic fixes only"));
     const trackedTable = tracked.length ? table([
       { key: "impact", label: "Impact", num: true },
       { key: "action", label: "Action", cls: "title-cell", render: (a) => [h("div", null, a.action), a.evidence ? h("div", { class: "url" }, a.evidence) : null] },
@@ -234,50 +1269,50 @@
       { key: "source", label: "Source" },
       { key: "added", label: "Added" },
       { key: "id", label: "#", num: true },
-    ], tracked, st) : empty("No open tracked actions. The daily alert, comparison monitor and docs pass add them;", "python -m aeo daily");
+      { key: "decide", label: "Close", nosort: true, render: actionButtons },
+    ], tracked, st, ["sort", "dir", "page"], null, { pageSize: 40, id: "t-actions" }) : empty("No open tracked actions. The daily alert, comparison monitor and docs pass add them;", "python -m aeo daily");
     const queueTable = queue.length ? table([
       { key: "impact", label: "Impact", num: true },
       { key: "fix", label: "Fix", cls: "title-cell", render: (r) => [h("div", null, r.fix), h("div", { class: "url" }, r.message)] },
-      { key: "url", label: "Page", render: (r) => link(r.url, path(r.url), "url") },
+      { key: "url", label: "Page", render: (r) => link(r.url, pagePath(r.url), "url") },
       { key: "code", label: "Check", render: (r) => [badge(r.code, "info"), r.auto ? [" ", badge("auto", "good")] : null] },
       { key: "owner", label: "Owner" },
-    ], queue, st, ["qsort", "qdir"], (r) => { const p = DATA.pages.find((x) => x.url === r.url); if (p) pagePanel(p); })
+    ], queue, st, ["qsort", "qdir", "qpage"], (r) => { const p = DATA.pages.find((x) => x.url === r.url); if (p) pagePanel(p); }, { pageSize: 50, id: "t-queue" })
       : empty("No page fixes yet. The crawler audit fills this;", "python -m aeo crawl");
     return [toolbar,
-      section("Tracked actions", `${tracked.length} open · from alerts, comparison monitor, weekly report and docs pass`, trackedTable),
-      section("Page fixes", `Top ${queue.length} fixes ranked by points × search demand. "auto" fixes are applied by \`python -m aeo fix --apply\` when enabled.`, queueTable)];
+      section("Tracked actions", `${tracked.length} open · from alerts, the comparison monitor, the weekly report and the docs pass. Done or Dismiss goes through the decision log.`, trackedTable),
+      section("Page fixes", `${num(queue.length)} fixes ranked by points × search demand. "auto" fixes are applied by the WordPress fixer when it is on for the site.`, queueTable)];
   }
 
   function pagesView() {
     const st = state.pages;
     let rows = bySite(DATA.pages);
+    if (!DATA.pages.length) return [empty("No pages audited yet.", "python -m aeo crawl")];
     const kinds = [...new Set(rows.map((r) => r.kind).filter(Boolean))].sort();
     const codes = [...new Set(rows.flatMap((r) => (r.issues || []).map((i) => i.code)))].sort();
     const q = st.q.toLowerCase();
     rows = rows.filter((r) => (!st.kind || r.kind === st.kind) && (!st.code || (r.issues || []).some((i) => i.code === st.code)) &&
       (!q || (r.url + " " + (r.title || "") + " " + (r.question || "")).toLowerCase().includes(q)));
-    const toolbar = h("div", { class: "toolbar" },
-      h("input", { type: "search", placeholder: "Search URL, title or question…", value: st.q, "aria-label": "Search pages", oninput: debounce((e) => { st.q = e.target.value; render(true); }) }),
-      h("select", { "aria-label": "Kind", onchange: (e) => { st.kind = e.target.value; render(); } }, h("option", { value: "" }, "All kinds"), kinds.map((k) => h("option", { value: k, selected: k === st.kind }, k))),
-      h("select", { "aria-label": "Check", onchange: (e) => { st.code = e.target.value; render(); } }, h("option", { value: "" }, "Any finding"), codes.map((k) => h("option", { value: k, selected: k === st.code }, k))),
-      h("span", { class: "count" }, `${rows.length} pages`));
-    if (!DATA.pages.length) return [empty("No pages audited yet.", "python -m aeo crawl")];
+    const toolbar = h("div", { class: "toolbar" }, searchBox(st, "Search URL, title or question…", "Search pages"),
+      sel(st.kind, kinds, "All kinds", (v) => { st.kind = v; st.page = 0; }),
+      sel(st.code, codes, "Any finding", (v) => { st.code = v; st.page = 0; }),
+      h("span", { class: "count" }, `${num(rows.length)} pages`));
     return [toolbar, table([
       { key: "score", label: "Score", num: true, render: (r) => scoreBadge(r.score) },
-      { key: "title", label: "Page", cls: "title-cell", render: (r) => [h("div", { class: "clip" }, r.title || path(r.url)), h("div", { class: "url" }, short(r.url))] },
+      { key: "title", label: "Page", cls: "title-cell", render: (r) => [h("div", { class: "clip" }, r.title || pagePath(r.url)), h("div", { class: "url" }, short(r.url))] },
       { key: "kind", label: "Kind" },
       { key: "demand", label: "Demand", num: true },
       { key: "clicks", label: "Clicks", num: true },
       { key: "words", label: "Words", num: true },
-      { key: "issues", label: "Top fixes", nosort: true, sort: (r) => (r.issues || []).length, render: (r) => h("div", { class: "pill-list" }, (r.issues || []).slice().sort((a, b) => b.points - a.points).slice(0, 3).map((i) => badge(i.code, i.points >= 10 ? "bad" : "warn"))) },
-    ], rows.slice(0, 1500), st, null, pagePanel)];
+      { key: "issues", label: "Top fixes", nosort: true, render: (r) => h("div", { class: "pill-list" }, (r.issues || []).slice().sort((a, b) => b.points - a.points).slice(0, 3).map((i) => badge(i.code, i.points >= 10 ? "bad" : "warn"))) },
+    ], rows, st, null, pagePanel, { pageSize: 50, id: "t-pages", caption: "Audited pages" })];
   }
 
   function answersView() {
     const sites = (state.site ? [state.site] : Object.keys(DATA.answers));
     if (!sites.length || !sites.some((d) => DATA.answers[d])) {
       const live = (DATA.engines || []).filter((e) => e.live).map((e) => e.name);
-      return [empty(live.length ? "No answers collected in the last 28 days." : "No answer engine is configured. Set OPENAI_API_KEY, PERPLEXITY_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY, then", "python -m aeo answers")];
+      return [empty(live.length || DATA.setup.ai_connected ? "No answers collected in the last 28 days." : "No answer engine is connected. Set OPENAI_API_KEY, PERPLEXITY_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY (Settings), then", "python -m aeo answers")];
     }
     return sites.filter((d) => DATA.answers[d]).map((d) => {
       const a = DATA.answers[d];
@@ -302,75 +1337,99 @@
           if (!c) return h("td", { class: "cell" }, h("span", { class: "note" }, "—"));
           const marks = c.error ? h("span", { class: "dot err", title: c.error }, "!") :
             h("span", { class: "mark" }, h("span", { class: "dot " + (c.named ? "on-n" : "off") }, "N"), h("span", { class: "dot " + (c.cited ? "on-c" : "off") }, "C"));
-          return h("td", { class: "cell" }, h("button", { type: "button", class: "ghost", style: "min-height:0;padding:2px 6px", "aria-label": `${e}: ${c.error ? "error" : (c.named ? "named" : "not named") + ", " + (c.cited ? "cited" : "not cited")}`, onclick: () => answerPanel(q, e, c) }, marks));
+          return h("td", { class: "cell" }, h("button", { type: "button", class: "btn ghost small", "aria-label": `${e}: ${c.error ? "error" : (c.named ? "named" : "not named") + ", " + (c.cited ? "cited" : "not cited")}`, onclick: () => answerPanel(q, e, c) }, marks));
         })));
       const matrix = h("div", { class: "table-wrap matrix" }, h("table", null, h("thead", null, head), h("tbody", null, rows)));
       const doms = h("div", { class: "pill-list" }, (a.top_domains || []).map((t) => badge(`${t.domain} · ${t.count}`, t.domain.endsWith(d) ? "good" : "muted")));
       return section(siteName(d), "Latest answer per question and engine. N = brand named, C = our page cited.",
         rates, h("div", { class: "legend" }, h("span", null, h("span", { class: "dot on-n" }, "N"), " named"), h("span", null, h("span", { class: "dot on-c" }, "C"), " cited"), h("span", null, h("span", { class: "dot err" }, "!"), " engine error")),
-        matrix, h("h3", { style: "margin:14px 0 6px" }, "Most cited domains (28 days)"), doms);
+        matrix, h("h3", { class: "mini-h" }, "Most cited domains (28 days)"), doms);
     });
   }
   function answerPanel(q, engine, c) {
-    openPanel(`${engine}: ${q.question}`, h("div", null,
+    openPanel(`${engine}: ${q.question}`, h("div", { class: "panel-body" },
       h("p", null, badge(c.named ? "brand named" : "not named", c.named ? "good" : "muted"), " ", badge(c.cited ? "our page cited" : "not cited", c.cited ? "info" : "muted"), " ", h("span", { class: "note" }, `${c.date} · ${c.model || ""}`)),
       c.error ? h("p", { class: "msg" }, c.error) : h("blockquote", null, c.snippet + (c.snippet && c.snippet.length >= 300 ? "…" : "")),
-      h("h3", null, "Cited pages"), c.citations && c.citations.length ? h("ul", null, c.citations.map((u) => h("li", null, link(u, short(u))))) : h("p", { class: "note" }, "None.")));
+      h("h3", null, "Cited pages"), c.citations && c.citations.length ? h("ul", { class: "plain" }, c.citations.map((u) => h("li", null, link(u, short(u))))) : h("p", { class: "note" }, "None.")));
   }
 
+  function gscSection() {
+    const gitems = bySite(DATA.gsc_items || []);
+    const gsums = Object.entries(DATA.gsc || {}).filter(([d]) => !state.site || d === state.site);
+    const tone = { ctr_opportunity: "warn", page1_opportunity: "info", cannibalization: "bad", declining_page: "bad", rising_query: "good" };
+    const chg = (a, b) => (b ? ` (${a >= b ? "+" : "−"}${Math.abs(Math.round(((a - b) / b) * 100))}%)` : "");
+    const cards = gsums.length ? h("div", { class: "cards" }, gsums.map(([d, g]) => {
+      const s = g.summary || {};
+      return h("div", { class: "card" }, h("h3", null, siteName(d)), h("div", { class: "lines" },
+        line("Window", (g.window || []).join(" → ")),
+        line("Clicks", num(s.clicks) + chg(s.clicks, s.clicks_prior)),
+        line("Impressions", num(s.impressions) + chg(s.impressions, s.impressions_prior)),
+        line("Mode", (g.mode || "") + (g.low_volume ? " · low volume" : ""))));
+    })) : null;
+    const rows = gitems.length ? table([
+      { key: "est_clicks", label: "Est. clicks/28d", num: true },
+      { key: "type", label: "Type", render: (r) => badge(String(r.type || "").replace(/_/g, " "), tone[r.type] || "muted") },
+      { key: "action", label: "Action", cls: "title-cell", render: (r) => [h("div", null, r.action), r.draft ? h("div", { class: "note" }, `Draft title: ${r.draft.title} · ${r.draft.meta_description}`) : null] },
+      { key: "query", label: "Query", render: (r) => (r.query ? `“${r.query}”` : "—") },
+      { key: "evidence", label: "Evidence", cls: "title-cell" },
+      { key: "page", label: "Page", render: (r) => (r.page ? link(r.page, pagePath(r.page), "url") : "—") },
+    ], gitems, state.gsc, null, null, { pageSize: 40, id: "t-gsc" }) : empty("No Search Console findings yet.", "python -m aeo pull && python -m aeo gsc");
+    return section("Search Console analysis", "search-console-seo: CTR gaps, page-1 pushes, split queries, declining pages and rising queries. Every projection is est.", cards, h("div", { class: "gap" }), rows);
+  }
   function opportunitiesView() {
-    const st = state.opps, out = [];
-    out.push(gscSection());
+    const st = state.opps;
     const opps = bySite(DATA.opportunities);
-    out.push(section("Search opportunities", "Striking-distance queries, low click-through, content gaps and decaying pages (Search Console + Bing).",
+    return [gscSection(), section("Search opportunities", "Striking-distance queries, low click-through, content gaps and decaying pages (Search Console + Bing).",
       opps.length ? table([
         { key: "impact", label: "Impact", num: true },
         { key: "type", label: "Type", render: (r) => badge(r.type, { striking: "info", ctr: "warn", gap: "good", decay: "bad" }[r.type] || "muted") },
         { key: "action", label: "Action", cls: "title-cell", render: (r) => [h("div", null, r.action), r.query ? h("div", { class: "url" }, `“${r.query}”`) : null] },
-        { key: "page", label: "Page", render: (r) => r.page ? link(r.page, path(r.page), "url") : "—" },
+        { key: "page", label: "Page", render: (r) => r.page ? link(r.page, pagePath(r.page), "url") : "—" },
         { key: "impressions", label: "Impr.", num: true },
         { key: "position", label: "Pos.", num: true },
         { key: "ctr", label: "CTR", render: (r) => (r.ctr !== undefined && r.ctr !== null ? pct(r.ctr) : "—") + (r.expected_ctr ? ` / ${pct(r.expected_ctr)}` : ""), sort: (r) => r.ctr },
-      ], opps.slice(0, 300), st) : empty("No search opportunities yet. They need Search Console data;", "python -m aeo pull && python -m aeo opportunities")));
+      ], opps, st, null, null, { pageSize: 40, id: "t-opps" }) : empty("No search opportunities yet. They need Search Console data;", "python -m aeo pull && python -m aeo opportunities"))];
+  }
+  function monetizationView() {
+    const st = state.opps;
     const mons = state.site ? (DATA.monetize[state.site] ? { [state.site]: DATA.monetize[state.site] } : {}) : DATA.monetize;
     const items = bySite(DATA.monetize_items);
-    out.push(section("Monetization", "Pages with demand but no affiliate links, ads or email capture; affiliate links without rel=sponsored or a disclosure.",
+    return [section("Monetization", "Pages with demand but no affiliate links, ads or email capture; affiliate links without rel=sponsored or a disclosure. Not valued in clicks, and never added to them.",
       Object.keys(mons).length ? h("div", { class: "cards" }, Object.entries(mons).map(([d, m]) => {
         const s = m.summary || {};
         return h("div", { class: "card" }, h("h3", null, siteName(d)), h("div", { class: "lines" },
-          ["pages", "monetized", "affiliate_pages", "ad_pages", "no_disclosure"].filter((k) => s[k] !== undefined).map((k) => h("div", { class: "line" }, h("span", null, k.replace(/_/g, " ")), h("span", null, num(s[k]))))));
-      })) : null,
+          ["pages", "monetized", "affiliate_pages", "ad_pages", "no_disclosure"].filter((k) => s[k] !== undefined).map((k) => line(cap(k.replace(/_/g, " ")), num(s[k])))));
+      })) : null, h("div", { class: "gap" }),
       items.length ? table([
         { key: "impact", label: "Impact", num: true },
         { key: "issue", label: "Issue", render: (r) => badge(r.issue, "warn") },
         { key: "action", label: "Action", cls: "title-cell" },
-        { key: "url", label: "Page", render: (r) => link(r.url, path(r.url), "url") },
-      ], items.slice(0, 300), st, ["msort", "mdir"]) : empty("No monetization findings yet.", "python -m aeo monetize")));
+        { key: "url", label: "Page", render: (r) => link(r.url, pagePath(r.url), "url") },
+      ], items, st, ["msort", "mdir", "mpage"], null, { pageSize: 40, id: "t-money" }) : empty("No monetization findings yet.", "python -m aeo monetize"))];
+  }
+  function brandView() {
+    const out = [];
     const comps = state.site ? (DATA.comparison[state.site] ? { [state.site]: DATA.comparison[state.site] } : {}) : DATA.comparison;
-    if (Object.keys(comps).length) {
-      out.push(section("Competitors in AI answers", "Who engines name next to you, and whether you have a page that earns the citation.",
-        Object.entries(comps).map(([d, c]) => h("div", { style: "margin-bottom:12px" }, h("h3", { style: "margin-bottom:6px" }, siteName(d)), table([
-          { key: "name", label: "Competitor" },
-          { key: "named", label: "Named", num: true },
-          { key: "absent", label: "We were absent", num: true },
-          { key: "status", label: "Status", render: (r) => badge(r.status || "—", /NO PAGE/.test(r.status) ? "bad" : /NOT CITED/.test(r.status) ? "warn" : "good") },
-          { key: "page", label: "Our page", render: (r) => r.page ? link(r.page, path(r.page), "url") : "—" },
-          { key: "cited30", label: "Cited 30d", num: true },
-        ], (c.competitors || []).slice(0, 15), { sort: "named", dir: -1 })))));
-    }
+    out.push(section("Competitors in AI answers", "Who engines name next to you, and whether you have a page that earns the citation.",
+      Object.keys(comps).length ? Object.entries(comps).map(([d, c]) => h("div", { class: "sub-block" }, h("h3", { class: "mini-h" }, siteName(d)), table([
+        { key: "name", label: "Competitor" },
+        { key: "named", label: "Named", num: true },
+        { key: "absent", label: "We were absent", num: true },
+        { key: "status", label: "Status", render: (r) => badge(r.status || "—", /NO PAGE/.test(r.status) ? "bad" : /NOT CITED/.test(r.status) ? "warn" : "good") },
+        { key: "page", label: "Our page", render: (r) => r.page ? link(r.page, pagePath(r.page), "url") : "—" },
+        { key: "cited30", label: "Cited 30d", num: true },
+      ], (c.competitors || []).slice(0, 15), { sort: "named", dir: -1 }))) : empty("No comparison data yet. It needs AI answers;", "python -m aeo compare")));
     const ents = state.site ? (DATA.entity[state.site] ? { [state.site]: DATA.entity[state.site] } : {}) : DATA.entity;
     const conflicts = Object.entries(ents).flatMap(([d, e]) => (e.conflicts || []).map((c) => ({ ...c, site: d })));
-    if (Object.keys(ents).length) {
-      out.push(section("Entity consistency", "How your brand is described across your pages and profiles, against the canonical facts.",
-        conflicts.length ? table([
-          { key: "site", label: "Site", render: (r) => siteName(r.site) },
-          { key: "surface", label: "Surface", render: (r) => link(r.surface, short(r.surface), "url") },
-          { key: "field", label: "Field" },
-          { key: "theirs", label: "Says", cls: "title-cell" },
-          { key: "canonical", label: "Should say", cls: "title-cell" },
-          { key: "owner", label: "Owner" },
-        ], conflicts, { sort: "site", dir: 1 }) : empty("No conflicts found in the last entity audit.")));
-    }
+    out.push(section("Entity consistency", "How your brand is described across your pages and profiles, against the canonical facts.",
+      !Object.keys(ents).length ? empty("No entity audit yet.", "python -m aeo entity") : conflicts.length ? table([
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "surface", label: "Surface", render: (r) => link(r.surface, short(r.surface), "url") },
+        { key: "field", label: "Field" },
+        { key: "theirs", label: "Says", cls: "title-cell" },
+        { key: "canonical", label: "Should say", cls: "title-cell" },
+        { key: "owner", label: "Owner" },
+      ], conflicts, { sort: "site", dir: 1 }) : empty("No conflicts found in the last entity audit.")));
     return out;
   }
 
@@ -379,7 +1438,7 @@
     const q = st.q.toLowerCase();
     const rows = bySite(DATA.targets).filter((r) => !q || (r.url + " " + (r.title || "") + " " + (r.domain || "")).toLowerCase().includes(q));
     if (!DATA.targets.length) return [empty("No citation targets yet. The weekly hunt fills this from the pages AI engines cite;", "python -m aeo hunt")];
-    return [h("div", { class: "toolbar" }, h("input", { type: "search", placeholder: "Search targets…", value: st.q, "aria-label": "Search targets", oninput: debounce((e) => { st.q = e.target.value; render(true); }) }), h("span", { class: "count" }, `${rows.length} targets`)),
+    return [h("div", { class: "toolbar" }, searchBox(st, "Search targets…", "Search targets"), h("span", { class: "count" }, `${rows.length} targets`)),
       section("Citation targets", "Pages engines cite for your questions, ranked by feasibility and citation impact. Outreach is a human step: nothing is sent.",
         table([
           { key: "priority", label: "Priority", render: (r) => badge(r.priority || "—", r.priority === "P1" ? "good" : r.priority === "P2" ? "info" : "muted") },
@@ -391,7 +1450,7 @@
           { key: "engines", label: "Engines", render: (r) => (r.engines || []).join(", "), sort: (r) => (r.engines || []).length },
           { key: "contact", label: "Contact", render: (r) => safeHref(r.contact) ? link(r.contact, "route") : (r.contact || "—") },
           { key: "status", label: "Status", render: (r) => badge(r.status || "—", r.status === "Listed" ? "good" : r.status === "Dropped" ? "bad" : "muted") },
-        ], rows, st))];
+        ], rows, st, null, null, { pageSize: 40, id: "t-targets" }))];
   }
 
   function crawlersView() {
@@ -408,58 +1467,17 @@
       const c = s.crawler;
       const uas = Object.keys(c.user_agents || {}).sort();
       return h("div", { class: "card" },
-        h("div", { class: "card-head" }, h("h3", null, s.name), h("span", { class: "meta" }, "checked " + c.updated)),
+        h("div", { class: "card-head" }, h("h3", null, s.name), h("span", { class: "meta" }, "checked " + fmtDay(c.updated))),
         h("div", { class: "lines" },
-          h("div", { class: "line" }, h("span", null, "Pages in baseline"), h("span", null, num(c.pages))),
-          h("div", { class: "line" }, h("span", null, "Sitemap URLs"), h("span", null, num(c.sitemap_urls))),
-          h("div", { class: "line" }, h("span", null, "llms.txt"), h("span", null, c.llms_status === 200 ? `${num(c.llms_urls)} links · covers ${pct(c.llms_coverage)} of sitemap` : `missing (HTTP ${c.llms_status || "—"})`)),
-          c.llms_dead ? h("div", { class: "line" }, h("span", null, "Dead llms.txt links"), h("span", null, num(c.llms_dead))) : null,
-          h("div", { class: "line" }, h("span", null, "AI bots blocked"), h("span", null, (c.blocked_ai || []).join(", ") || "none"))),
-        h("table", { style: "margin-top:10px" }, h("thead", null, h("tr", null, h("th", null, "Crawler"), h("th", { class: "num" }, "Fetches"), h("th", { class: "num" }, "Empty shell"), h("th", { class: "num" }, "Not 200"))),
+          line("Pages in baseline", num(c.pages)), line("Sitemap URLs", num(c.sitemap_urls)),
+          line("llms.txt", c.llms_status === 200 ? `${num(c.llms_urls)} links · covers ${pct(c.llms_coverage)} of sitemap` : `missing (HTTP ${c.llms_status || "—"})`),
+          c.llms_dead ? line("Dead llms.txt links", num(c.llms_dead)) : null,
+          line("AI bots blocked", (c.blocked_ai || []).join(", ") || "none")),
+        h("div", { class: "table-wrap flat" }, h("table", null, h("thead", null, h("tr", null, h("th", { scope: "col" }, "Crawler"), h("th", { class: "num", scope: "col" }, "Fetches"), h("th", { class: "num", scope: "col" }, "Empty shell"), h("th", { class: "num", scope: "col" }, "Not 200"))),
           h("tbody", null, uas.map((u) => h("tr", null, h("td", null, u), h("td", { class: "num" }, num(c.user_agents[u])),
-            h("td", { class: "num" }, (c.shells || {})[u] ? badge(String(c.shells[u]), "warn") : "0"), h("td", { class: "num" }, (c.errors || {})[u] ? badge(String(c.errors[u]), "bad") : "0"))))));
+            h("td", { class: "num" }, (c.shells || {})[u] ? badge(String(c.shells[u]), "warn") : "0"), h("td", { class: "num" }, (c.errors || {})[u] ? badge(String(c.errors[u]), "bad") : "0")))))));
     }));
     return [robots, section("Crawler fetches", "Each page fetched as Googlebot and GPTBot daily; critical and most-cited pages as all six crawlers.", cards)];
-  }
-
-  function reportsView() {
-    const out = [];
-    const repo = DATA.repository;
-    out.push(section("Posts by day", "Every post the engine wrote (\"Do next\" first). The same text goes to Slack, Discord or Telegram when configured.",
-      DATA.reports.length ? h("div", { class: "reports" }, DATA.reports.map((r) => h("div", { class: "card" }, h("h3", null, r.date),
-        h("ul", null, r.files.map((f) => h("li", null, f.url ? link(f.url, f.name) : f.name)))))) : empty("No reports yet.", "python -m aeo daily")));
-    out.push(section("Master docs", "One AEO master doc per site: action tracker, alert log, changelog, entity audit, weekly results.",
-      h("div", { class: "pill-list" }, DATA.sites.map((s) => s.master ? link(s.master, s.name, "badge b-info") : badge(s.name, "muted")))));
-    const log = bySite(DATA.runlog || []).slice(0, 40);
-    if (log.length) out.push(section("Run log", "Most recent module runs.", table([
-      { key: "date", label: "Date" }, { key: "module", label: "Module" }, { key: "site", label: "Site" }, { key: "summary", label: "Summary", cls: "title-cell" },
-    ], log, { sort: "date", dir: -1 })));
-    if (repo) out.push(h("p", { class: "note" }, "Repository: ", link(`https://github.com/${repo}`, repo), " · ", link(`https://github.com/${repo}/actions`, "workflow runs")));
-    return out;
-  }
-
-  function gscSection() {
-    const gitems = bySite(DATA.gsc_items || []);
-    const gsums = Object.entries(DATA.gsc || {}).filter(([d]) => !state.site || d === state.site);
-    const tone = { ctr_opportunity: "warn", page1_opportunity: "info", cannibalization: "bad", declining_page: "bad", rising_query: "good" };
-    const change = (a, b) => (b ? ` (${a >= b ? "+" : ""}${Math.round(((a - b) / b) * 100)}%)` : "");
-    const cards = gsums.length ? h("div", { class: "cards" }, gsums.map(([d, g]) => {
-      const s = g.summary || {};
-      return h("div", { class: "card" }, h("h3", null, siteName(d)), h("div", { class: "lines" },
-        h("div", { class: "line" }, h("span", null, "Window"), h("span", null, (g.window || []).join(" → "))),
-        h("div", { class: "line" }, h("span", null, "Clicks"), h("span", null, num(s.clicks) + change(s.clicks, s.clicks_prior))),
-        h("div", { class: "line" }, h("span", null, "Impressions"), h("span", null, num(s.impressions) + change(s.impressions, s.impressions_prior))),
-        h("div", { class: "line" }, h("span", null, "Mode"), h("span", null, (g.mode || "") + (g.low_volume ? " · low volume" : "")))));
-    })) : null;
-    const rows = gitems.length ? table([
-      { key: "est_clicks", label: "Est. clicks/28d", num: true },
-      { key: "type", label: "Type", render: (r) => badge(r.type.replace(/_/g, " "), tone[r.type] || "muted") },
-      { key: "action", label: "Action", cls: "title-cell", render: (r) => [h("div", null, r.action), r.draft ? h("div", { class: "note" }, `Draft title: ${r.draft.title} · ${r.draft.meta_description}`) : null] },
-      { key: "query", label: "Query", render: (r) => (r.query ? `“${r.query}”` : "—") },
-      { key: "evidence", label: "Evidence", cls: "title-cell" },
-      { key: "page", label: "Page", render: (r) => (r.page ? link(r.page, path(r.page), "url") : "—") },
-    ], gitems, state.gsc) : empty("No Search Console findings yet.", "python -m aeo pull && python -m aeo gsc");
-    return section("Search Console analysis", "search-console-seo: CTR gaps, page-1 pushes, split queries, declining pages and rising queries. Every projection is est.", cards, rows);
   }
 
   function planView() {
@@ -470,31 +1488,31 @@
       ? plans.flatMap(([d, p]) => (p.phases || []).flatMap((ph) => (ph.items || []).map((x) => ({ ...x, site: d }))))
       : (DATA.plan_top || []);
     out.push(section(state.site ? "Highest-value work" : "Where the next week pays most",
-      "Ranked by adjusted annual clicks per week of effort, the new-business-pitch-builder way. Estimates against a CTR curve after confidence haircuts, not a forecast.",
+      "Ranked by adjusted annual clicks per week of effort, the new-business-pitch-builder way. Estimates against a CTR curve after confidence haircuts (est.), not a forecast.",
       table([
         { key: "score", label: "Score", num: true },
         { key: "site", label: "Site", render: (r) => siteName(r.site) },
         { key: "area", label: "Area", render: (r) => badge(r.area, "info") },
         { key: "title", label: "Work", cls: "title-cell", render: (r) => [h("div", null, r.title), r.evidence ? h("div", { class: "url" }, r.evidence) : null] },
-        { key: "adjusted_monthly_clicks", label: "Clicks/mo (adj.)", num: true },
-        { key: "raw_monthly_clicks", label: "Raw", num: true },
+        { key: "adjusted_monthly_clicks", label: "Est. clicks/mo (adj.)", num: true },
+        { key: "raw_monthly_clicks", label: "Est. raw", num: true },
         { key: "confidence", label: "Conf.", render: (r) => pct(r.confidence), sort: (r) => r.confidence },
         { key: "effort_weeks", label: "Weeks", num: true },
         { key: "owner", label: "Owner" },
-      ], top, state.plan)));
+      ], top, state.plan, null, null, { pageSize: 30, id: "t-plan" })));
     for (const [d, p] of plans) {
       const hd = p.headline || {};
       const sub = `+${num(hd.adjusted_monthly_clicks)} organic clicks a month est. across ${num(hd.pages)} pages (non-overlapping; ${num(hd.site_wide_items)} site-wide items listed, not added)` +
-        (p.headline_value ? ` · ≈ ${num(p.headline_value)} a month` : "");
+        (p.headline_value ? ` · separately ≈ ${num(p.headline_value)} a month in money (est.)` : "");
       const phaseCards = h("div", { class: "cards" }, (p.phases || []).map((ph) => h("div", { class: "card" },
         h("h3", null, ph.title), h("p", { class: "note" }, ph.focus),
-        h("ul", null, (ph.workstreams || []).map((w) => h("li", null, h("strong", null, w.workstream), h("div", { class: "url" }, "driver: " + w.driver)))),
-        (ph.items || []).length ? h("div", { class: "lines" }, ph.items.slice(0, 6).map((x) => h("div", { class: "line" }, h("span", null, x.title), h("span", null, "+" + num(x.adjusted_monthly_clicks))))) : null)));
+        h("ul", { class: "plain" }, (ph.workstreams || []).map((w) => h("li", null, h("strong", null, w.workstream), h("div", { class: "note flush" }, "driver: " + w.driver)))),
+        (ph.items || []).length ? h("div", { class: "lines" }, ph.items.slice(0, 6).map((x) => line(x.title, "+" + num(x.adjusted_monthly_clicks) + " est."))) : null)));
       const other = p.other || {};
       const streams = [["ai_visibility", "AI visibility (not valued in clicks)"], ["monetization", "Monetization (not valued in clicks)"], ["search_hygiene", "Search hygiene (not valued in clicks)"]]
         .filter(([k]) => (other[k] || []).length)
-        .map(([k, label]) => h("div", { class: "card" }, h("h3", null, label), h("ul", null, other[k].map((a) => h("li", null, `#${a.id} ${a.owner}: ${a.action}`)))));
-      out.push(section(`${siteName(d)}: 90-day plan`, sub, phaseCards, streams.length ? h("div", { class: "cards", style: "margin-top:12px" }, streams) : null));
+        .map(([k, label]) => h("div", { class: "card" }, h("h3", null, label), h("ul", { class: "plain" }, other[k].map((a) => h("li", null, `#${a.id} ${a.owner}: ${a.action}`)))));
+      out.push(section(`${siteName(d)}: 90-day plan`, sub, phaseCards, streams.length ? [h("div", { class: "gap" }), h("div", { class: "cards" }, streams)] : null));
     }
     const imp = bySite(DATA.impact_rows || []);
     out.push(section("Impact", "Before/after Search Console clicks for every change, against the rest of the site over the same windows. Correlation, not proof.",
@@ -502,12 +1520,12 @@
         { key: "date", label: "Changed" },
         { key: "site", label: "Site", render: (r) => siteName(r.site) },
         { key: "type", label: "Change", render: (r) => badge(r.type, r.source === "fixer" ? "good" : "info") },
-        { key: "url", label: "Page", render: (r) => link(r.url, path(r.url), "url") },
+        { key: "url", label: "Page", render: (r) => link(r.url, pagePath(r.url), "url") },
         { key: "status", label: "Status", cls: "title-cell" },
         { key: "clicks", label: "Clicks before → after", render: (r) => (r.before && r.after ? `${num(r.before.clicks)} → ${num(r.after.clicks)}` : "—"), sort: (r) => (r.after ? r.after.clicks : null) },
         { key: "click_gain", label: "Gain vs site trend", render: (r) => (r.click_gain === null || r.click_gain === undefined ? "—" : (r.click_gain >= 0 ? "+" : "") + num(r.click_gain)), sort: (r) => r.click_gain },
         { key: "lift", label: "Lift vs site", render: (r) => (r.lift === null || r.lift === undefined ? "—" : (r.lift >= 0 ? "+" : "") + Math.round(r.lift * 100) + "%"), sort: (r) => r.lift },
-      ], imp, state.plan, ["isort", "idir"]) : empty("No changes tracked yet. The fixer's saves and the title or description edits the crawler sees are measured here.")));
+      ], imp, state.plan, ["isort", "idir", "ipage"], null, { pageSize: 30, id: "t-impact" }) : empty("No changes tracked yet. The fixer's saves, published refreshes and the title or description edits the crawler sees are measured here.")));
     return out;
   }
 
@@ -515,7 +1533,6 @@
     const st = state.idx, out = [];
     const sites = Object.entries(DATA.indexation || {}).filter(([d]) => !state.site || d === state.site);
     if (!sites.length) out.push(empty("No Google index data yet. It comes from Search Console URL Inspection (API secret or the portfolio repository);", "python -m aeo pull && python -m aeo indexation"));
-    const line = (k, v) => h("div", { class: "line" }, h("span", null, k), h("span", null, v));
     if (sites.length) out.push(section("Google index coverage", "Google's own verdict per sitemap URL, joined with the crawl of the same page. A page that is not indexed cannot rank or be cited.",
       h("div", { class: "cards" }, sites.map(([d, x]) => {
         const c = x.counts || {};
@@ -536,7 +1553,7 @@
         { key: "site", label: "Site", render: (r) => siteName(r.site) },
         { key: "owner", label: "Owner" },
         { key: "action", label: "Action", cls: "title-cell" },
-      ], findings, st, ["fsort", "fdir"])));
+      ], findings, st, ["fsort", "fdir", "fpage"], null, { pageSize: 30, id: "t-findings" })));
     }
     const bsites = Object.entries(DATA.bing || {}).filter(([d]) => !state.site || d === state.site);
     if (bsites.length) {
@@ -545,7 +1562,7 @@
           const t = x.traffic || {}, ago = x.in_index_28d_ago;
           const errs = Object.entries(x.errors_by_type || {}).map(([k, v]) => `${k} ${v}`).join(", ");
           return h("div", { class: "card" }, h("h3", null, siteName(d)), h("div", { class: "lines" },
-            line("In Bing's index", x.in_index == null ? "—" : num(x.in_index) + (ago != null ? ` (${x.in_index - ago >= 0 ? "+" : ""}${num(x.in_index - ago)} in 28d)` : "")),
+            line("In Bing's index", x.in_index == null ? "—" : num(x.in_index) + (ago != null ? ` (${x.in_index - ago >= 0 ? "+" : "−"}${num(Math.abs(x.in_index - ago))} in 28d)` : "")),
             line("Sitemap URLs", num(x.sitemap_urls || 0)),
             line("Bing clicks, 28d", t.clicks == null ? "—" : `${num(t.clicks)} (prior ${num(t.clicks_prior)})`),
             line("Crawl issues (Bing's last crawl)", errs || "none"),
@@ -558,7 +1575,7 @@
         { key: "owner", label: "Owner" },
         { key: "action", label: "Action", cls: "title-cell" },
         { key: "evidence", label: "Evidence", cls: "title-cell" },
-      ], bf, st, ["bsort", "bdir"])));
+      ], bf, st, ["bsort", "bdir", "bpage"], null, { pageSize: 30, id: "t-bing" })));
     }
     const trows = Object.entries(DATA.triage || {}).filter(([d]) => !state.site || d === state.site)
       .flatMap(([d, x]) => (x.review || []).map((r) => ({ ...r, site: d })));
@@ -566,106 +1583,362 @@
       out.push(section("URL triage: protect historical value", "Broken, suppressed or canonicalized URLs that earned clicks or impressions (Google + Bing). Provisional: review each one; never an automatic redirect, delete or noindex.", table([
         { key: "risk", label: "Risk", render: (r) => badge(r.risk, r.risk === "critical" ? "bad" : r.risk === "high" ? "warn" : "muted"), sort: (r) => ["critical", "high", "medium", "low"].indexOf(r.risk) },
         { key: "site", label: "Site", render: (r) => siteName(r.site) },
-        { key: "url", label: "URL", render: (r) => link(r.url, path(r.url), "url") },
+        { key: "url", label: "URL", render: (r) => link(r.url, pagePath(r.url), "url") },
         { key: "class", label: "State" },
         { key: "status_source", label: "Status from" },
         { key: "clicks", label: "Clicks", num: true },
         { key: "impressions", label: "Impr.", num: true },
         { key: "reason", label: "Why", cls: "title-cell" },
-      ], trows, st, ["tsort", "tdir"], null, 300)));
-    }
-    const conn = DATA.connections || {};
-    const crow = Object.entries(conn.sites || {}).filter(([d]) => !state.site || d === state.site).flatMap(([d, v]) =>
-      Object.entries(v).filter(([k]) => k !== "wordpress").map(([k, e]) => ({ site: d, kind: k, ...e })));
-    if (crow.length) {
-      out.push(section("Data sources and freshness", `Checked ${conn.checked || "—"}. Stale or missing sources are named in the standup; connect them with infra/setup_secrets.py --search.`, table([
-        { key: "site", label: "Site", render: (r) => siteName(r.site) },
-        { key: "kind", label: "Source" },
-        { key: "status", label: "Status", render: (r) => badge(r.status, r.status === "ok" ? "good" : r.status === "stale" ? "warn" : "bad") },
-        { key: "source", label: "From" },
-        { key: "end", label: "Data to" },
-        { key: "age_days", label: "Age (days)", num: true },
-      ], crow, st, ["csort", "cdir"], null, 200)));
+      ], trows, st, ["tsort", "tdir", "tpage"], null, { pageSize: 30, id: "t-triage" })));
     }
     const q = st.q.toLowerCase();
     const buckets = ["technical", "stale", "discovered", "unknown", "crawled", "utility", "other"];
     const tone = { technical: "bad", stale: "warn", discovered: "warn", unknown: "warn", crawled: "info", utility: "muted" };
     const rows = bySite(DATA.index_pages || []).filter((r) => (!st.bucket || r.bucket === st.bucket) &&
       (!q || (r.url + " " + (r.title || "") + " " + (r.reason || "")).toLowerCase().includes(q)));
-    const toolbar = h("div", { class: "toolbar" },
-      h("input", { type: "search", placeholder: "Search pages…", value: st.q, "aria-label": "Search index pages", oninput: debounce((e) => { st.q = e.target.value; render(true); }) }),
-      h("select", { "aria-label": "Index state", onchange: (e) => { st.bucket = e.target.value; render(); } },
-        h("option", { value: "" }, "All states"), buckets.map((b) => h("option", { value: b, selected: st.bucket === b }, b))),
-      h("span", { class: "count" }, rows.length > 600 ? `showing 600 of ${rows.length} pages (sorted; filter to see the rest)` : `${rows.length} pages`));
+    const toolbar = h("div", { class: "toolbar" }, searchBox(st, "Search pages…", "Search index pages"),
+      sel(st.bucket, buckets, "All states", (v) => { st.bucket = v; st.page = 0; }),
+      h("span", { class: "count" }, `${num(rows.length)} pages`));
     if (sites.length) out.push(section("Pages out of the index", "Why each page is out and what moves it in.", toolbar,
       rows.length ? table([
         { key: "bucket", label: "State", render: (r) => badge(r.bucket, tone[r.bucket] || "muted"), sort: (r) => buckets.indexOf(r.bucket) },
-        { key: "url", label: "Page", render: (r) => link(r.url, path(r.url), "url") },
+        { key: "url", label: "Page", render: (r) => link(r.url, pagePath(r.url), "url") },
         { key: "reason", label: "Why", cls: "title-cell" },
         { key: "action", label: "Do", cls: "title-cell" },
         { key: "words", label: "Words", num: true },
         { key: "score", label: "AEO", num: true },
         { key: "inlinks", label: "Inlinks", num: true },
         { key: "last_crawl", label: "Last crawl" },
-      ], rows, st, null, null, 600) : empty("No pages match.")));
+      ], rows, st, null, null, { pageSize: 50, id: "t-index" }) : empty("No pages match.")));
+    out.push(h("p", { class: "note" }, "Where each number comes from and how fresh it is: ", h("a", { href: "#/settings/data" }, "Settings → Data sources"), "."));
     return out;
   }
 
-  /* ---------------- routing ---------------- */
-  const VIEWS = { overview, plan: planView, actions: actionsView, indexation: indexationView, pages: pagesView, answers: answersView, opportunities: opportunitiesView, citations: citationsView, crawlers: crawlersView, reports: reportsView };
-  function debounce(fn, ms) { let t; return (e) => { clearTimeout(t); t = setTimeout(() => fn(e), ms || 180); }; }
+  /* ---------------- Autopilot + reports ---------------- */
+  let runsCache = null;
+  function runsBox() {
+    const box = h("div", null, h("p", { class: "note" }, "Loading workflow runs…"));
+    if (!remote.available) {
+      box.replaceChildren(card(h("p", null, "Live run status comes from the control API, which is not available here. ", actionsUrl() ? link(actionsUrl(), "See every run on GitHub") : "", ".")));
+      return box;
+    }
+    const draw = (rows, err) => box.replaceChildren(err ? card(h("p", { class: "note" }, `Could not load runs (${err}). `, link(actionsUrl(), "Open GitHub Actions"), "."))
+      : rows.length ? table([
+        { key: "started", label: "Started", render: (r) => `${fmtWhen(r.started)} (${rel(r.started)})` },
+        { key: "title", label: "Run", cls: "title-cell", render: (r) => r.title || r.event || "—" },
+        { key: "status", label: "Status", render: (r) => r.status === "completed" ? badge(r.conclusion || "done", r.conclusion === "success" ? "good" : r.conclusion === "cancelled" ? "muted" : "bad") : badge(String(r.status || "").replace(/_/g, " "), "info") },
+        { key: "event", label: "Trigger" },
+        { key: "url", label: "", nosort: true, render: (r) => link(r.url, "open") },
+      ], rows, { sort: "started", dir: -1 }) : empty("No runs returned."));
+    if (runsCache && Date.now() - runsCache.at < 30000) draw(runsCache.rows, runsCache.err);
+    else api("/api/runs", { timeout: 10000 }).then((j) => { runsCache = { at: Date.now(), rows: j.runs || [], err: j.reason || null }; draw(runsCache.rows, runsCache.err); })
+      .catch((e) => { runsCache = { at: Date.now(), rows: [], err: e.message }; draw([], e.message); });
+    return box;
+  }
+  function autopilotView() {
+    const sc = DATA.schedule || {};
+    const base = dailySteps();
+    const chips = (steps) => h("div", { class: "steps" }, (steps || []).map((s) => h("span", { class: "step" + (base.has(s) ? "" : " extra") }, STEP[s] || s)));
+    const slots = (sc.slots || []).map((s) => s.slot);
+    const week = sc.week || [];
+    const next = upcoming(10);
+    const hist = DATA.run_history || [];
+    const log = bySite(DATA.runlog || []);
+    return [
+      h("div", { class: "grid-even" },
+        h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, "Last run"), runNowButton("primary small")), lastRunBlock(),
+          h("p", { class: "note" }, "Schedule: ", (sc.slots || []).map((s, i) => [i ? " · " : "", `${s.slot} ${s.local} ${city()} (${s.utc} UTC)`]), ". ", actionsUrl() ? link(actionsUrl(), "Workflow on GitHub") : "")),
+        h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, `Last 7 days`)), activityTiles(),
+          h("p", { class: "note" }, "Counts come from the fix history, Bing's submission log, refresh records and the action tracker."))),
+      block({ title: "Workflow runs", sub: "The last 10 runs of the autopilot workflow, live from GitHub through the control API." }, runsBox()),
+      block({ title: "Next runs", sub: `Times in ${city()}. GitHub may start a scheduled run a few minutes late.` },
+        next.length ? table([
+          { key: "at", label: "When", render: (r) => h("span", { class: "nowrap" }, fmtWhen(r.at)) },
+          { key: "slot", label: "Slot", render: (r) => badge(r.slot, r.slot === "morning" ? "accent" : "muted") },
+          { key: "steps", label: "Runs", cls: "title-cell", nosort: true, render: (r) => chips(r.steps) },
+        ], next, { sort: "at", dir: 1 }) : empty("No upcoming runs in this build's schedule. Rebuild the dashboard.")),
+      block({ title: "Weekly schedule", sub: "What each slot runs by weekday, from the workflow's cron slots and the engine's cadence. Highlighted steps run only that day; the answerability pass runs on the first Tuesday of the month only." },
+        week.length ? h("div", { class: "table-wrap" }, h("table", null, h("thead", null, h("tr", null, h("th", { scope: "col" }, "Day"), slots.map((s) => h("th", { scope: "col" }, cap(s))))),
+          h("tbody", null, week.map((w) => h("tr", null, h("th", { scope: "row" }, w.day), slots.map((s) => h("td", null, chips(w[s])))))))) : empty("The workflow file was not found when the dashboard was built.")),
+      block({ title: "Engine runs", sub: "Steps each run executed (data/runs/)." },
+        hist.length ? table([
+          { key: "name", label: "Run", render: (r) => `${fmtDay(r.day)} · ${r.slot}` },
+          { key: "steps", label: "Steps", cls: "title-cell", nosort: true, render: (r) => chips(r.steps) },
+        ], hist, state.auto, ["hsort", "hdir", "hpage"], null, { pageSize: 10, id: "t-hist" }) : empty("No run summaries yet.")),
+      block({ title: "Run log", sub: "One line per module run, newest first." },
+        log.length ? table([
+          { key: "date", label: "Date" }, { key: "module", label: "Module" }, { key: "site", label: "Site", render: (r) => siteName(r.site) }, { key: "summary", label: "Summary", cls: "title-cell" },
+        ], log, state.auto, null, null, { pageSize: 25, id: "t-runlog" }) : empty("No module runs logged yet.")),
+    ];
+  }
+  function reportsView() {
+    const out = [];
+    out.push(section("Posts by day", "Every post the engine wrote (\"Do next\" first). The same text goes to Slack, Discord or Telegram when configured.",
+      DATA.reports.length ? h("div", { class: "cards" }, DATA.reports.map((r) => h("div", { class: "card" }, h("h3", null, fmtDay(r.date) + ", " + r.date.slice(0, 4)),
+        h("ul", { class: "plain" }, r.files.map((f) => h("li", null, f.url ? link(f.url, f.name) : f.name)))))) : empty("No reports yet.", "python -m aeo daily")));
+    out.push(section("Master docs", "One AEO master doc per site: action tracker, alert log, changelog, entity audit, weekly results.",
+      h("div", { class: "pill-list" }, DATA.sites.map((s) => s.master ? link(s.master, s.name, "badge b-info") : badge(s.name, "muted")))));
+    if (repo()) out.push(h("p", { class: "note" }, "Repository: ", link(`https://github.com/${repo()}`, repo()), " · ", link(`https://github.com/${repo()}/actions`, "workflow runs")));
+    return out;
+  }
 
+  /* ---------------- Settings ---------------- */
+  function settingsView() {
+    const su = DATA.setup || {};
+    const conn = DATA.connections || {};
+    const status = (v) => (v === true ? badge("set", "good") : v === false ? badge("missing", "bad") : badge("unknown", "muted"));
+    const crow = Object.entries(conn.sites || {}).filter(([d]) => !state.site || d === state.site).flatMap(([d, v]) =>
+      Object.entries(v || {}).filter(([k, e]) => k !== "wordpress" && e && typeof e === "object").map(([k, e]) => ({ site: d, kind: k, ...e })));
+    const kindLabel = { gsc: "Search Console", url_inspection: "URL Inspection", bing: "Bing Webmaster", ga4: "GA4" };
+    const theme = (() => { try { return localStorage.getItem("aeo-theme") || ""; } catch (e) { return ""; } })();
+    const sites = state.site ? DATA.sites.filter((s) => s.domain === state.site) : DATA.sites;
+    return [
+      block({ id: "remote", title: "Remote control", sub: "Approve, reject, pause and run from this page, on any device." },
+        card(h("div", { class: "run-status" }, h("span", { class: "big-dot " + (remote.write ? "good" : "warn"), "aria-hidden": "true" }),
+          h("div", null, h("strong", null, remote.write ? `On: signed in as ${remote.user || "owner"}` : remote.available ? "Read-only" : "Off on this address"),
+            h("div", { class: "meta" }, remote.write ? "Buttons record each decision in control/decisions/ and start GitHub Actions runs." : `Reason: ${remote.reason}. Buttons show the command and the GitHub route instead.`))),
+          h("h3", { class: "mini-h" }, "How to turn it on"),
+          h("ol", { class: "plain-steps" },
+            h("li", null, "Deploy the dashboard with its ", h("code", null, "functions/api"), " folder (Cloudflare Pages does this from the repository)."),
+            h("li", null, "Put the Pages project behind Cloudflare Access (Zero Trust → Access → Applications) for your email only."),
+            h("li", null, "In Pages → Settings → Variables and Secrets, set ", ["GITHUB_TOKEN", "GITHUB_REPO", "CF_ACCESS_TEAM_DOMAIN", "CF_ACCESS_AUD"].map((k, i) => [i ? ", " : "", h("code", null, k)]),
+              " and optionally ", h("code", null, "ALLOWED_EMAILS"), ".")),
+          docUrl() ? h("p", { class: "note" }, link(docUrl(), "Full instructions: docs/control-and-refresh.md")) : null,
+          h("p", { class: "note" }, "Without it, every decision still works from GitHub (mobile app included): ", actionsUrl() ? link(actionsUrl(), "Actions → AEO autopilot → Run workflow") : "Actions → AEO autopilot → Run workflow",
+            ", command ", h("code", null, "decide"), ", args such as ", h("code", null, "refresh r-3426-20261130 approve"), "."))),
+      block({ id: "secrets", title: "Engine secrets", sub: su.checked ? `As seen by the engine's last data check on ${fmtDay(su.checked)} (data/connections.json). Values are never shown, only whether they are set.` : "The engine has not recorded a data check yet (python -m aeo doctor)." },
+        (su.items || []).length ? table([
+          { key: "secret", label: "Secret", render: (r) => h("code", null, r.secret) },
+          { key: "set", label: "Status", render: (r) => status(r.set), sort: (r) => (r.set === false ? 0 : r.set === true ? 2 : 1) },
+          { key: "unlocks", label: "Unlocks", cls: "title-cell" },
+          { key: "command", label: "Set it (PowerShell)", nosort: true, render: (r) => (r.set === true ? h("span", { class: "note flush" }, "—") : copyBtn(r.command, `Copy the setup command for ${r.secret}`)) },
+        ], su.items, { sort: "set", dir: 1 }) : empty("No secret status recorded yet.", "python -m aeo doctor"),
+        (su.wordpress || []).length ? [h("h3", { class: "mini-h" }, "WordPress logins (one per site)"), table([
+          { key: "site", label: "Site", render: (r) => siteName(r.site) },
+          { key: "secret", label: "Secret", render: (r) => h("code", null, r.secret) },
+          { key: "set", label: "Status", render: (r) => status(r.set) },
+          { key: "unlocks", label: "Unlocks", cls: "title-cell" },
+          { key: "command", label: "Set it", nosort: true, render: (r) => (r.set ? "—" : copyBtn(r.command, `Copy the setup command for ${r.secret}`)) },
+        ], su.wordpress, { sort: "site", dir: 1 })] : null),
+      block({ id: "setup", title: "Setup commands (PowerShell, in the repository folder)", sub: "The setup script asks for each missing secret with hidden input, tests it against the real service, and saves it to GitHub. Nothing is printed or written to disk." },
+        h("div", { class: "stack" },
+          h("div", null, h("div", { class: "mini-h flush" }, "Set everything that is missing"), codeBlock(su.command || ".venv\\Scripts\\python.exe infra\\setup_secrets.py")),
+          h("div", null, h("div", { class: "mini-h flush" }, "Only Search Console, Bing and IndexNow"), codeBlock((su.command || ".venv\\Scripts\\python.exe infra\\setup_secrets.py") + " --search")),
+          h("div", null, h("div", { class: "mini-h flush" }, "Show what is set, ask nothing"), codeBlock((su.command || ".venv\\Scripts\\python.exe infra\\setup_secrets.py") + " --check")))),
+      block({ id: "data", title: "Data sources and freshness", sub: `Checked ${fmtDay(conn.checked)}. Stale (over 10 days) or missing sources are named in the standup.` },
+        crow.length ? table([
+          { key: "site", label: "Site", render: (r) => siteName(r.site) },
+          { key: "kind", label: "Source", render: (r) => kindLabel[r.kind] || r.kind },
+          { key: "status", label: "Status", render: (r) => badge(r.status || "?", r.status === "ok" ? "good" : r.status === "stale" ? "warn" : "bad") },
+          { key: "source", label: "From" },
+          { key: "end", label: "Data to", render: (r) => fmtDay(r.end) },
+          { key: "age_days", label: "Age (days)", num: true },
+        ], crow, state.settings, ["csort", "cdir", "cpage"], null, { pageSize: 40, id: "t-conn" }) : empty("No data check recorded yet.", "python -m aeo doctor")),
+      block({ id: "sites", title: "Site controls", sub: "Pause a site, or switch its automatic fixes. Each switch is a decision the engine applies on its next run; it overrides sites.yaml." },
+        h("div", { class: "cards" }, sites.map((s) => {
+          const wp = (su.wordpress || []).find((w) => w.site === s.domain);
+          return h("div", { class: "card" }, h("div", { class: "card-head" }, h("div", { class: "min0" }, h("h3", null, h("a", { href: "#/site/" + encodeURIComponent(s.domain) }, s.name)),
+            h("p", { class: "meta" }, s.paused ? "Paused" : "Active", wp ? ` · ${wp.set ? "WordPress login set" : "no WordPress login"}` : "", s.submit ? " · Bing submission on" : "")), pauseButton(s)),
+            h("div", { class: "controls-grid" }, FIXES.map((f) => fixSwitch(s, f))));
+        }))),
+      block({ id: "appearance", title: "Appearance" }, card(h("div", { class: "filters", role: "radiogroup", "aria-label": "Colour theme" },
+        [["", "Match the system"], ["light", "Light"], ["dark", "Dark"]].map(([v, label]) => h("button", { type: "button", role: "radio", "aria-checked": String(theme === v),
+          onclick: () => { setTheme(v); render(); } }, label))))),
+    ];
+  }
+
+  /* ---------------- navigation and routing ---------------- */
+  const NAV = [
+    { items: [["today", "Today", "home"]] },
+    { label: "Decisions", items: [["decisions", "Inbox", "inbox"], ["refresh", "Content refreshes", "edit"]] },
+    { label: "Growth plan", items: [["plan", "90-day plan", "trend"], ["actions", "Actions", "check"]] },
+    { label: "Search & indexation", items: [["indexation", "Indexation", "layers"], ["opportunities", "Search opportunities", "search"]] },
+    { label: "AI answers", items: [["answers", "AI answers", "spark"], ["citations", "Citation targets", "link"], ["brand", "Brand & competitors", "users"], ["crawlers", "Crawlers", "bot"]] },
+    { label: "Pages", items: [["pages", "Pages", "file"]] },
+    { label: "Monetization", items: [["monetization", "Monetization", "coin"]] },
+    { label: "Autopilot", items: [["autopilot", "Runs & schedule", "clock"], ["reports", "Reports", "doc"]] },
+    { label: "Settings", items: [["settings", "Settings & connections", "gear"]] },
+  ];
+  const TITLES = { today: "Today", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
+    opportunities: "Search opportunities", answers: "AI answers", citations: "Citation targets", brand: "Brand & competitors", crawlers: "Crawlers", pages: "Pages",
+    monetization: "Monetization", autopilot: "Runs & schedule", reports: "Reports", settings: "Settings & connections", site: "Site" };
+  const VIEWS = { today: todayView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
+    site: () => siteView(state.param), plan: planView, actions: actionsView, indexation: indexationView, opportunities: opportunitiesView,
+    answers: answersView, citations: citationsView, brand: brandView, crawlers: crawlersView, pages: pagesView, monetization: monetizationView,
+    autopilot: autopilotView, reports: reportsView, settings: settingsView };
+  const ALIAS = { overview: "today" };
+  const navLinks = [];
+  function buildNav() {
+    const nav = document.getElementById("nav");
+    nav.replaceChildren(...NAV.map((g) => h("div", { class: "nav-group" }, g.label ? h("div", { class: "nav-label", id: "ng-" + g.label.replace(/\W/g, "") }, g.label) : null,
+      h("ul", { class: "nav-list", "aria-labelledby": g.label ? "ng-" + g.label.replace(/\W/g, "") : null }, g.items.map(([view, label, ic]) => {
+        const count = h("span", { class: "nav-count", hidden: true });
+        const a = h("a", { href: "#/" + view, "data-view": view }, icon(ic), h("span", null, label), count);
+        a.addEventListener("click", () => closeDrawer());
+        navLinks.push({ a, view, count });
+        return h("li", null, a);
+      })))));
+  }
+  function paintNav() {
+    const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter((r) => r.status === "drafted").length };
+    for (const { a, view, count } of navLinks) {
+      if ((view === state.view) || (state.view === "site" && view === "today")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      const n = counts[view] || 0;
+      count.hidden = !n;
+      count.textContent = n ? String(n) : "";
+      if (n) count.setAttribute("aria-label", `${n} waiting`);
+    }
+  }
+  function debounce(fn, ms) { let t; return (e) => { clearTimeout(t); t = setTimeout(() => fn(e), ms || 180); }; }
   function render(keepFocus) {
     if (!DATA) return;
     const active = document.activeElement;
-    const restore = keepFocus && active && active.tagName === "INPUT" ? { label: active.getAttribute("aria-label"), pos: active.selectionStart } : null;
-    const view = VIEWS[state.view] ? state.view : "overview";
-    document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const restore = keepFocus && active && active.tagName === "INPUT" && main.contains(active) ? { label: active.getAttribute("aria-label"), pos: active.selectionStart } : null;
+    const view = VIEWS[state.view] ? state.view : "today";
+    const title = view === "site" ? siteName(state.param) : view === "refresh" && state.param ? "Refresh review" : TITLES[view];
+    document.getElementById("view-title").textContent = title;
+    document.title = `${title} · AEO Command Center`;
+    paintNav();
     let content;
     try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
-    main.replaceChildren(...[].concat(content).flat().filter(Boolean));
+    fill(main, content);
     if (restore) {
-      const el = main.querySelector(`input[aria-label="${restore.label}"]`);
+      const el = [...main.querySelectorAll("input")].find((x) => x.getAttribute("aria-label") === restore.label);
       if (el) { el.focus(); try { el.setSelectionRange(restore.pos, restore.pos); } catch (e) { /* ignore */ } }
     }
   }
+  let firstRoute = true;
   function route() {
-    const m = location.hash.match(/^#\/([a-z]+)/);
-    state.view = m ? m[1] : "overview";
-    render();
+    const m = location.hash.match(/^#\/([a-z-]+)(?:\/([^?]*))?(?:\?(.*))?$/);
+    let view = m ? m[1] : "today";
+    view = ALIAS[view] || view;
+    const param = m && m[2] ? decodeURIComponent(m[2]) : "";
+    const query = new URLSearchParams(m && m[3] ? m[3] : "");
+    if (view === "site" && param && siteRow(param)) setSite(param);
+    else if (query.get("site") !== null) setSite(siteRow(query.get("site")) ? query.get("site") : "");
+    const section = view === "settings" ? param : "";
+    state.view = VIEWS[view] ? view : "today";
+    state.param = view === "settings" ? "" : param;
     if (!panel.hidden) closePanel();
+    render();
+    if (section) { const el = document.getElementById(section); if (el) el.scrollIntoView(); }
+    else if (!firstRoute) window.scrollTo(0, 0);
+    if (!firstRoute) main.focus({ preventScroll: true });
+    firstRoute = false;
+  }
+  function setSite(d) {
+    state.site = d || "";
+    const s = document.getElementById("site-filter");
+    s.value = state.site;
+    try { localStorage.setItem("aeo-site", state.site); } catch (e) { /* ignore */ }
   }
 
-  /* ---------------- theme ---------------- */
-  function applyTheme(t) { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }
-  try { applyTheme(localStorage.getItem("aeo-theme")); } catch (e) { /* storage blocked */ }
-  document.getElementById("theme").addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = cur === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { localStorage.setItem("aeo-theme", next); } catch (e) { /* storage blocked */ }
+  /* ---------------- drawer, run menu, theme ---------------- */
+  const sidebar = document.getElementById("sidebar"), scrim = document.getElementById("scrim"), menuBtn = document.getElementById("menu");
+  menuBtn.appendChild(icon("menu"));
+  function openDrawer() {
+    sidebar.classList.add("open"); scrim.hidden = false; menuBtn.setAttribute("aria-expanded", "true"); menuBtn.setAttribute("aria-label", "Close menu");
+    const cur = sidebar.querySelector("a[aria-current]") || sidebar.querySelector("a");
+    if (cur) setTimeout(() => cur.focus(), 50);
+  }
+  function closeDrawer(refocus) {
+    if (!sidebar.classList.contains("open")) return;
+    sidebar.classList.remove("open"); scrim.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Open menu");
+    if (refocus) menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", () => (sidebar.classList.contains("open") ? closeDrawer(true) : openDrawer()));
+  scrim.addEventListener("click", () => closeDrawer(true));
+
+  const runBtn = document.getElementById("run-btn"), runMenu = document.getElementById("run-menu");
+  runBtn.prepend(icon("play"));
+  let runReturn = runBtn;
+  function openRunMenu(from) {
+    runReturn = from || runBtn;
+    fill(runMenu, h("div", { class: "menu-head" }, `Start a run for ${state.site ? siteName(state.site) : "every site"}${remote.write ? "" : " (shows how, since this page is read-only)"}`),
+      RUNS.map((r) => h("button", { type: "button", role: "menuitem", onclick: () => { closeRunMenu(); runNow(r); } }, h("strong", null, r.label), h("span", null, r.desc))));
+    runMenu.setAttribute("role", "menu");
+    runMenu.hidden = false;
+    runBtn.setAttribute("aria-expanded", "true");
+    if (from && from !== runBtn) runBtn.scrollIntoView({ block: "nearest" });
+    const first = runMenu.querySelector("button");
+    if (first) first.focus();
+  }
+  function closeRunMenu(refocus) {
+    if (runMenu.hidden) return;
+    runMenu.hidden = true;
+    runBtn.setAttribute("aria-expanded", "false");
+    if (refocus && runReturn) runReturn.focus();
+  }
+  runBtn.addEventListener("click", () => (runMenu.hidden ? openRunMenu(runBtn) : closeRunMenu(true)));
+  runMenu.addEventListener("keydown", (e) => {
+    const items = [...runMenu.querySelectorAll("button")];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === "Tab") closeRunMenu(false);
   });
+  document.addEventListener("click", (e) => {
+    if (runMenu.hidden || runMenu.contains(e.target) || runBtn.contains(e.target) || (runReturn && runReturn.contains(e.target))) return;
+    closeRunMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!runMenu.hidden) { closeRunMenu(true); return; }
+    if (!panel.hidden) { closePanel(); return; }
+    closeDrawer(true);
+  });
+
+  const themeBtn = document.getElementById("theme");
+  const currentTheme = () => document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  function paintTheme() {
+    const dark = currentTheme() === "dark";
+    themeBtn.replaceChildren(icon(dark ? "sun" : "moon"));
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    themeBtn.setAttribute("title", dark ? "Light theme" : "Dark theme");
+  }
+  function setTheme(t) {
+    if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
+    try { if (t) localStorage.setItem("aeo-theme", t); else localStorage.removeItem("aeo-theme"); } catch (e) { /* storage blocked */ }
+    paintTheme();
+  }
+  try { const t = localStorage.getItem("aeo-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) { /* storage blocked */ }
+  paintTheme();
+  themeBtn.addEventListener("click", () => setTheme(currentTheme() === "dark" ? "light" : "dark"));
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTheme); } catch (e) { /* old browsers */ }
 
   /* ---------------- boot ---------------- */
   const siteSel = document.getElementById("site-filter");
   siteSel.addEventListener("change", () => {
-    state.site = siteSel.value;
-    try { localStorage.setItem("aeo-site", state.site); } catch (e) { /* ignore */ }
+    setSite(siteSel.value);
+    if (state.view === "site") { location.hash = state.site ? "#/site/" + encodeURIComponent(state.site) : "#/today"; return; }
+    for (const st of Object.values(state)) if (st && typeof st === "object") for (const k of Object.keys(st)) if (/page$/.test(k)) st[k] = 0;
     render();
   });
   window.addEventListener("hashchange", route);
+  buildNav();
+  paintRemote();
 
   fetch("data.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => {
     DATA = d;
-    for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows"]) DATA[k] = DATA[k] || [];
-    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections"]) DATA[k] = DATA[k] || {};
+    for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
+    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
+    DATA.decisions = Object.assign({ pending: [], applied: [] }, DATA.decisions || {});
+    DATA.control = Object.assign({ paused: [], fixes: {} }, DATA.control || {});
+    DATA.setup = Object.assign({ items: [], wordpress: [], missing: [], problems: [] }, DATA.setup || {});
+    // a decision that data.json now shows (pending or applied) no longer needs the local "sent" marker
+    const seen = new Set([...(DATA.decisions.pending || []), ...(DATA.decisions.applied || [])].map((x) => x.kind + "|" + x.target));
+    for (const k of [...sent.keys()]) if (seen.has(k) && Date.parse((sent.get(k) || {}).at || 0) < Date.parse(DATA.generated || 0)) sent.delete(k);
+    saveSent();
     DATA.sites.forEach((s) => { s.answers7 = s.answers7 || {}; s.search = s.search || {}; siteSel.appendChild(h("option", { value: s.domain }, s.name)); });
-    try { const saved = localStorage.getItem("aeo-site"); if (saved && DATA.sites.some((s) => s.domain === saved)) { state.site = saved; siteSel.value = saved; } } catch (e) { /* ignore */ }
+    try { const saved = localStorage.getItem("aeo-site"); if (saved && siteRow(saved)) setSite(saved); } catch (e) { /* ignore */ }
     const lr = DATA.last_run;
-    document.getElementById("updated").textContent = `Data as of ${DATA.today}` + (lr && lr.finished ? ` · last run ${String(lr.finished).replace("T", " ").replace("Z", " UTC")}` : "") + (DATA.timezone ? ` · ${DATA.timezone}` : "");
+    document.getElementById("updated").textContent = `Data as of ${fmtDay(DATA.today)}` + (lr && lr.finished ? ` · last run ${rel(lr.finished)}` : "") + ` · times in ${city()}`;
+    document.getElementById("brand-sub").textContent = `${DATA.sites.length} sites · ${repo() || "local build"}`;
+    fill(document.getElementById("sidebar-foot"), h("div", null, `Built ${fmtWhen(DATA.generated)}`), repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     route();
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));
     document.getElementById("updated").textContent = "No data";
   });
+  checkSession();
 })();

@@ -1,15 +1,21 @@
 """Build the static dashboard: dist/index.html, app.css, app.js and one data.json.
 
-The build only reads files the engine already wrote (data/, reports/, master/, sites.yaml); it
-never crawls or calls an API. Every input is optional, so a first run renders empty states that say
-which command fills them. Pages ask search engines not to index them (_headers + robots.txt).
+The build only reads files the engine already wrote (data/, reports/, master/, control/, sites.yaml
+and the autopilot workflow); it never crawls or calls an API. Every input is optional, so a first run
+renders empty states that say which command fills them. Pages ask search engines not to index them
+(_headers + robots.txt) and run under a strict Content-Security-Policy: same-origin scripts, styles and
+requests only (the control API at /api is same-origin), no inline code, no outside fonts or CDNs.
 
     python -m aeo site                         # -> dist/
     python -m aeo site --mirror build public   # extra copies for static hosts
+
+The payload's control keys follow docs/control-and-refresh.md: `refreshes`, `decisions`, `control`,
+`setup` and `schedule`.
 """
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
 import re
@@ -28,8 +34,29 @@ ASSET_FILES = ("index.html", "app.css", "app.js")
 HEAVY = {"links", "intro", "faq_pairs", "meta_description"}
 ALERT_TYPES = ("LOST NAME", "LOST CITE", "TAKEOVER", "WIN", "NEW SOURCE")
 AI_SOURCE = re.compile(r"(chatgpt|openai|perplexity|claude\.ai|anthropic|gemini|bard|copilot|you\.com|phind|mistral|grok|deepseek|meta\.ai)", re.I)
-HEADERS = "/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n"
+# Same-origin only: data.json and the control API (/api/session, /api/decide, /api/run, /api/runs).
+# No inline script or style (the app sets sizes through the CSSOM), no outside hosts at all.
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; "
+       "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+HEADERS = ("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n"
+           f"  Content-Security-Policy: {CSP}\n  X-Frame-Options: DENY\n"
+           "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
+           "/data.json\n  Cache-Control: no-store\n")
 ROBOTS = "User-agent: *\nDisallow: /\n"
+WORKFLOW = ".github/workflows/aeo-autopilot.yml"
+SETUP_CMD = r".venv\Scripts\python.exe infra\setup_secrets.py"
+# what each engine secret unlocks (README, Secrets); doctor.py records which ones the last run had
+SECRET_INFO = (
+    ("GSC_SERVICE_ACCOUNT_JSON", "Search data", "Live Google Search Console, GA4 and URL Inspection data, and daily re-checks of up to 300 URLs a site", "--search"),
+    ("BING_API_KEY", "Search data", "Live Bing Webmaster data (traffic, crawl, index) and daily URL submission to Bing", "--search"),
+    ("INDEXNOW_KEY", "Search data", "Same-day IndexNow submission for new and changed pages (with submit_to_index: true)", "--search"),
+    ("OPENAI_API_KEY", "AI answers", "ChatGPT in the AI-answer tracker (named and cited rates)", "--only OPENAI_API_KEY"),
+    ("PERPLEXITY_API_KEY", "AI answers", "Perplexity in the AI-answer tracker", "--only PERPLEXITY_API_KEY"),
+    ("GEMINI_API_KEY", "AI answers", "Gemini in the AI-answer tracker", "--only GEMINI_API_KEY"),
+    ("ANTHROPIC_API_KEY", "AI answers", "Claude in the AI-answer tracker, plus drafting: answer-first intros, FAQs, outlines, titles, refreshes and Reddit replies", "--only ANTHROPIC_API_KEY"),
+    ("AEO_BYPASS_TOKEN", "Crawling", "Lets the GitHub runner past Cloudflare bot challenges on your own sites, so crawler checks verify every page", "--only AEO_BYPASS_TOKEN"),
+)
+AI_KEYS = ("OPENAI_API_KEY", "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY")
 
 
 # ---------------- small readers (all tolerant of missing or broken files) ----------------
@@ -67,13 +94,14 @@ def _rate(n: int, d: int) -> float | None:
 # ---------------- config ----------------
 
 def _config():
-    """(sites, repository, owner, timezone, engines). Falls back to the domains found in data/."""
+    """(sites, repository, owner, timezone, engines, cfg). Falls back to the domains found in data/ (cfg None)."""
     try:
         from .config import load
         cfg = load(store.path("sites.yaml"))
-        sites = [{"domain": s.domain, "name": s.name, "topics": list(s.topics)} for s in cfg.sites]
+        sites = [{"domain": s.domain, "name": s.name, "topics": list(s.topics), "auto_fix": cfg.fixes_for(s),
+                  "wordpress": bool(s.wordpress), "submit": cfg.submit_for(s)} for s in cfg.sites]
         engines = [{"name": e.name, "provider": e.provider, "model": e.model, "live": e.available} for e in cfg.engines]
-        return sites, cfg.repository, cfg.owner, cfg.timezone, engines
+        return sites, cfg.repository, cfg.owner, cfg.timezone, engines, cfg
     except Exception:
         found = set()
         for kind in ("audit", "crawl", "alerts", "answers", "opportunities", "targets"):
@@ -83,7 +111,7 @@ def _config():
                     name = p.stem if p.is_file() else p.name
                     if "." in name:
                         found.add(name)
-        return [{"domain": d, "name": d, "topics": []} for d in sorted(found)], "", "owner", "UTC", []
+        return [{"domain": d, "name": d, "topics": []} for d in sorted(found)], "", "owner", "UTC", [], None
 
 
 def _gh(repo: str, rel: str) -> str:
@@ -210,9 +238,59 @@ def _alerts(domain: str, today: date) -> list[dict]:
     return out
 
 
+def _day(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10]) if v else None
+    except ValueError:
+        return None
+
+
+def _daily(rows: list[dict], field: str = "clicks") -> dict[date, float]:
+    out: dict[date, float] = {}
+    for r in rows:
+        d = _day(r.get("date"))
+        if d:
+            out[d] = out.get(d, 0.0) + _num(r.get(field))
+    return out
+
+
+def _windows(by_day: dict[date, float], days: int = 28) -> dict | None:
+    """Last `days` days of a daily file vs the `days` before, ending on the file's last day.
+
+    A day inside the file's range with no row counts as 0 (the APIs omit days without data); the
+    prior window is None unless the file reaches back to its first day, so a short file is never
+    compared against a guess."""
+    if not by_day:
+        return None
+    first, end = min(by_day), max(by_day)
+    start, prior_start = end - timedelta(days=days - 1), end - timedelta(days=2 * days - 1)
+    cur = sum(v for d, v in by_day.items() if d >= start)
+    prior = sum(v for d, v in by_day.items() if prior_start <= d < start) if first <= prior_start else None
+    return {"start": str(start), "end": str(end), "clicks": int(round(cur)), "prior": int(round(prior)) if prior is not None else None,
+            "days": (end - max(first, start)).days + 1}
+
+
+def _compact(by_day: dict[date, float], days: int = 90) -> dict | None:
+    """The last `days` days as one array from `start` (null before the file's first day): small in data.json."""
+    if not by_day:
+        return None
+    first, end = min(by_day), max(by_day)
+    start = end - timedelta(days=days - 1)
+    vals = []
+    for i in range(days):
+        d = start + timedelta(days=i)
+        vals.append(None if d < first else int(round(by_day.get(d, 0.0))))
+    return {"start": str(start), "end": str(end), "clicks": vals}
+
+
 def _search(domain: str, today: date) -> dict:
     folder = store.data("search", domain)
     meta = _json(folder / "meta.json", {}) or {}
+    google_days = _daily(_csv(folder / "gsc_daily.csv"))
+    bing_days = _daily(_csv(folder / "bing_daily.csv"))
+    extra = {"google": _windows(google_days), "bing": _windows(bing_days),
+             "daily": {"google": _compact(google_days), "bing": _compact(bing_days)},
+             "ai": _ai_windows(folder, meta, today)}
     daily = [(r.get("date", ""), _num(r.get("clicks")), _num(r.get("impressions"))) for r in _csv(folder / "gsc_daily.csv") if r.get("date")]
     daily.sort()
     daily = daily[-90:]
@@ -247,7 +325,31 @@ def _search(domain: str, today: date) -> dict:
         "ai_landing": [{"page": p, "sessions": n} for p, n in landing.most_common(5)],
         "source": {k: (v.get("source", "") if isinstance(v, dict) else "") for k, v in (meta.items() if isinstance(meta, dict) else [])},
         "gsc_window": f"{gsc.get('start', '')} to {gsc.get('end', '')}".strip(" to") if isinstance(gsc, dict) else "",
+        **extra,
     }
+
+
+def _ai_windows(folder: Path, meta: dict, today: date) -> dict | None:
+    """AI-assistant sessions (GA4), last 28 days vs the 28 before. None when GA4 is not connected.
+
+    The prior window is reported only when GA4's pull reaches back over all of it (meta ga4.start);
+    days without a row inside the pulled range are days without AI sessions."""
+    ga = meta.get("ga4") if isinstance(meta, dict) and isinstance(meta.get("ga4"), dict) else {}
+    path = folder / "ai_referrals.csv"
+    if not path.exists():
+        src = _csv(folder / "ga4_sources.csv")
+        if not src:
+            return None
+        total = sum(int(_num(r.get("sessions"))) for r in src if AI_SOURCE.search(r.get("source", "")))
+        return {"sessions": total, "prior": None, "end": ga.get("end"), "basis": "GA4 sources (no daily split)"}
+    by_day = _daily(_csv(path), "sessions")
+    end = _day(ga.get("end")) or (max(by_day) if by_day else today)
+    start, prior_start = end - timedelta(days=27), end - timedelta(days=55)
+    first = _day(ga.get("start"))
+    cur = sum(v for d, v in by_day.items() if start <= d <= end)
+    prior = sum(v for d, v in by_day.items() if prior_start <= d < start) if first and first <= prior_start else None
+    return {"sessions": int(cur), "prior": int(prior) if prior is not None else None, "start": str(start), "end": str(end),
+            "basis": "GA4 AI-assistant sessions"}
 
 
 def _reports(repo: str, limit: int = 14) -> list[dict]:
@@ -266,12 +368,284 @@ def _impact(points, demand) -> float:
     return round(_num(points) * (1 + math.log1p(max(_num(demand), 0))), 2)
 
 
+# ---------------- control plane (docs/control-and-refresh.md) ----------------
+
+def _refreshes() -> list[dict]:
+    """Every content refresh from data/refresh/<domain>.json, newest first."""
+    folder = store.data("refresh")
+    out = []
+    if folder.is_dir():
+        for p in sorted(folder.glob("*.json")):
+            doc = _json(p, {}) or {}
+            items = doc.get("items") if isinstance(doc, dict) else doc if isinstance(doc, list) else []
+            for it in items or []:
+                if isinstance(it, dict) and it.get("id"):
+                    out.append({**it, "site": it.get("site") or p.stem})
+    out.sort(key=lambda r: (str(r.get("created") or ""), str(r.get("id"))), reverse=True)
+    return out
+
+
+def _applied() -> list[dict]:
+    """data/control/applied.json: {"applied": [{id, at, applied, kind, target, decision, result}]} (aeo/control.py).
+    A bare list of ids is tolerated too."""
+    raw = _json(store.data("control", "applied.json"), None)
+    rows = raw.get("applied") if isinstance(raw, dict) else raw
+    out = []
+    for v in rows if isinstance(rows, list) else []:
+        if isinstance(v, dict) and v.get("id"):
+            out.append({**v, "id": str(v["id"])})
+        elif isinstance(v, (str, int)) and not isinstance(v, bool):
+            out.append({"id": str(v)})
+    return out
+
+
+def _decisions() -> dict:
+    """Owner decisions (control/decisions/<id>.json, plus the older control/decisions.json) split into pending
+    (not yet applied by the engine) and the last 50 applied, newest first. Applied rows carry the engine's
+    outcome (`applied` day, `result`) next to who decided."""
+    from .control import decisions as all_decisions
+    try:
+        rows = [{**r, "id": str(r["id"])} for r in all_decisions()]
+    except Exception:   # a broken decision file never breaks the dashboard
+        rows = []
+    by_id = {r["id"]: r for r in rows}
+    applied = _applied()
+    done = {a["id"] for a in applied}
+    pending = [r for r in rows if r["id"] not in done]
+    merged = [{**by_id.get(a["id"], {}), **a} for a in applied]
+    newest = lambda r: (str(r.get("at") or ""), str(r.get("applied") or ""))
+    return {"pending": sorted(pending, key=newest, reverse=True), "applied": sorted(merged, key=newest, reverse=True)[:50]}
+
+
+def _control() -> dict:
+    """control/settings.json: pauses and per-site fix switches that override sites.yaml."""
+    raw = _json(store.path("control", "settings.json"), {}) or {}
+    if not isinstance(raw, dict):
+        raw = {}
+    paused = [str(d) for d in raw.get("paused") or [] if isinstance(d, str)]
+    fixes = raw.get("fixes") if isinstance(raw.get("fixes"), dict) else {}
+    return {**raw, "paused": paused, "fixes": {str(k): [str(f) for f in v] for k, v in fixes.items() if isinstance(v, list)}}
+
+
+def _setup(conn: dict, sites: list[dict]) -> dict:
+    """Engine secrets the last run did not have and what each unlocks, from the doctor's record."""
+    env = conn.get("secrets_in_this_run") if isinstance(conn.get("secrets_in_this_run"), dict) else {}
+    items = []
+    for name, group, unlocks, flag in SECRET_INFO:
+        state = env.get(name) if name in env else None
+        items.append({"secret": name, "group": group, "unlocks": unlocks, "set": state,
+                      "command": f"{SETUP_CMD} {flag}"})
+    wp = []
+    per_site = conn.get("sites") if isinstance(conn.get("sites"), dict) else {}
+    for s in sites:
+        w = (per_site.get(s["domain"]) or {}).get("wordpress") if isinstance(per_site.get(s["domain"]), dict) else None
+        if isinstance(w, dict) and w.get("secret"):
+            wp.append({"site": s["domain"], "secret": w["secret"], "set": bool(w.get("set_in_this_run")),
+                       "unlocks": f"The WordPress fixer and refresh publishing on {s.get('name') or s['domain']}",
+                       "command": f"{SETUP_CMD} --only {w['secret']}"})
+    missing = [i["secret"] for i in items if i["set"] is False] + [w["secret"] for w in wp if not w["set"]]
+    return {"checked": conn.get("checked") or None, "known": bool(env), "command": SETUP_CMD, "items": items, "wordpress": wp,
+            "missing": missing, "ai_connected": any(env.get(k) for k in AI_KEYS) if env else None,
+            "problems": [p for p in conn.get("problems") or [] if isinstance(p, dict)]}
+
+
+def _expand(field: str, lo: int, hi: int) -> set[int]:
+    out: set[int] = set()
+    for part in field.split(","):
+        rng, _, step = part.partition("/")
+        if rng == "*":
+            a, b = lo, hi
+        elif "-" in rng:
+            a, b = (int(x) for x in rng.split("-", 1))
+        else:
+            a = b = int(rng)
+        out.update(range(a, b + 1, int(step) if step else 1))
+    return out
+
+
+def _cron_times(cron: str, start: datetime, days: int) -> list[datetime]:
+    """UTC run times of a 5-field cron expression from `start` over `days` days."""
+    try:
+        minute, hour, dom, month, dow = cron.split()
+        mins, hours = sorted(_expand(minute, 0, 59)), sorted(_expand(hour, 0, 23))
+        doms, months = _expand(dom, 1, 31), _expand(month, 1, 12)
+        dows = {d % 7 for d in _expand(dow, 0, 7)}
+    except ValueError:
+        return []
+    out = []
+    for i in range(days + 1):
+        d = (start + timedelta(days=i)).date()
+        cron_dow = (d.weekday() + 1) % 7
+        day_ok = d.day in doms and cron_dow in dows if dom == "*" or dow == "*" else (d.day in doms or cron_dow in dows)
+        if not day_ok or d.month not in months:
+            continue
+        for h in hours:
+            for m in mins:
+                t = datetime(d.year, d.month, d.day, h, m, tzinfo=timezone.utc)
+                if t >= start:
+                    out.append(t)
+    return out
+
+
+def _schedule(cfg, tz: str, repo: str, now: datetime) -> dict:
+    """The autopilot's cron slots, what runs in each by weekday, and the next two weeks of runs."""
+    try:
+        text = store.path(WORKFLOW).read_text(encoding="utf-8")
+    except (FileNotFoundError, UnicodeDecodeError):
+        text = ""
+    out = {"workflow": WORKFLOW, "url": f"https://github.com/{repo}/actions/workflows/{Path(WORKFLOW).name}" if repo else "",
+           "timezone": tz, "slots": [], "week": [], "next": []}
+    if not text:
+        return out
+    named = dict(re.findall(r"github\.event\.schedule\s*==\s*'([^']+)'\s*&&\s*'(\w+)'", text))
+    try:
+        from zoneinfo import ZoneInfo
+        zone = ZoneInfo(tz)
+    except Exception:
+        zone = timezone.utc
+    try:
+        from .cli import due
+    except Exception:
+        due = None
+
+    class _NoConfig:   # the cadence without sites.yaml: nothing site-specific is due
+        sites: list = []
+        fixes_for = staticmethod(lambda s: [])
+        submit_for = staticmethod(lambda s: False)
+
+    def steps(day: date, slot: str) -> list[str]:
+        if due is None:
+            return []
+        try:
+            return list(due(day, slot, cfg or _NoConfig()))
+        except Exception:
+            return []
+
+    for cron, note in re.findall(r"^\s*-\s*cron:\s*[\"']([^\"']+)[\"']\s*(?:#\s*(.*))?$", text, re.M):
+        slot = named.get(cron) or ("afternoon" if "afternoon" in (note or "").lower() else "morning")
+        times = _cron_times(cron, now.replace(hour=0, minute=0, second=0, microsecond=0), 1)
+        local = times[0].astimezone(zone).strftime("%H:%M") if times else ""
+        out["slots"].append({"cron": cron, "slot": slot, "note": (note or "").strip(), "utc": times[0].strftime("%H:%M") if times else "",
+                             "local": local})
+        for t in _cron_times(cron, now, 14):
+            lt = t.astimezone(zone)
+            out["next"].append({"at": t.isoformat(), "local": lt.strftime("%Y-%m-%d %H:%M"), "weekday": lt.strftime("%A"),
+                                "slot": slot, "steps": steps(lt.date(), slot)})
+    out["next"].sort(key=lambda r: r["at"])
+    # one representative week (from the next Monday); the first Tuesday of a month adds the answerability pass
+    monday = now.astimezone(zone).date() + timedelta(days=(7 - now.astimezone(zone).weekday()) % 7)
+    slots = sorted({s["slot"] for s in out["slots"]}, key=lambda s: (s != "morning", s))
+    for i in range(7):
+        d = monday + timedelta(days=i)
+        out["week"].append({"day": d.strftime("%A"), **{s: steps(d, s) for s in slots}})
+    return out
+
+
+def _activity(sites: list[dict], actions: list[dict], refreshes: list[dict], today: date) -> dict:
+    """What the engine did in the last 7 days. None means the record does not exist (not zero)."""
+    since = today - timedelta(days=6)
+    fixes, fix_types, fix_seen = 0, Counter(), False
+    for s in sites:
+        hist = _json(store.data("fixes", f"{s['domain']}.json"), None)
+        if isinstance(hist, list):
+            fix_seen = True
+            for r in hist:
+                if isinstance(r, dict) and r.get("result") in ("live", "saved") and (_day(r.get("date")) or date.min) >= since:
+                    fixes += 1
+                    fix_types[str(r.get("fix") or "")] += 1
+    if not fix_seen:   # no history file yet: fall back to this week's fix logs
+        for i in range(7):
+            rows = _csv(store.path("reports", str(today - timedelta(days=i)), "fix-log.csv"))
+            if rows:
+                fix_seen = True
+            for r in rows:
+                if r.get("result") in ("live", "saved"):
+                    fixes += 1
+                    fix_types[r.get("fix", "")] += 1
+    bing, bing_seen = 0, False
+    for s in sites:
+        rows = _csv(store.data("bing", "submitted", f"{s['domain']}.csv"))
+        if rows:
+            bing_seen = True
+        bing += sum(1 for r in rows if (_day(r.get("submitted")) or date.min) >= since)
+    published = None
+    if store.data("refresh").is_dir():
+        published = 0
+        for r in refreshes:
+            res = r.get("result") if isinstance(r.get("result"), dict) else {}
+            if r.get("status") == "published" and (_day(res.get("date")) or _day(r.get("created")) or date.min) >= since:
+                published += 1
+    return {"since": str(since), "fixes_saved": fixes if fix_seen else None, "fix_types": dict(fix_types),
+            "bing_submitted": bing if bing_seen else None, "refreshes_published": published,
+            "actions_closed": sum(1 for a in actions if a.get("status") == "done" and (_day(a.get("done")) or date.min) >= since),
+            "actions_added": sum(1 for a in actions if (_day(a.get("added")) or date.min) >= since)}
+
+
+def _weekly_drafts(repo: str, sites: list[dict], today: date) -> dict:
+    """The latest weekly report draft per site from the last 7 days, and whether each was published since."""
+    root = store.path("reports")
+    if not root.exists():
+        return {}
+    days = sorted((p for p in root.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name)
+                   and (_day(p.name) or date.min) >= today - timedelta(days=7)), key=lambda p: p.name)
+    names = {s["domain"]: s.get("name") or s["domain"] for s in sites}
+    latest: dict[str, tuple] = {}
+    for d in days:
+        for p in d.glob("weekly-draft-*.md"):
+            latest[p.stem.removeprefix("weekly-draft-")] = (d, p)     # later days overwrite earlier ones
+    if not latest:
+        return {}
+    out = []
+    for domain, (d, p) in sorted(latest.items()):
+        posted = "".join((x / "weekly.md").read_text(encoding="utf-8", errors="replace") for x in days
+                         if x.name >= d.name and (x / "weekly.md").exists())
+        out.append({"site": domain, "name": names.get(domain, domain), "date": d.name, "url": _gh(repo, f"reports/{d.name}/{p.name}"),
+                    "published": f"## {domain}\n" in posted, "text": p.read_text(encoding="utf-8", errors="replace")[:8000]})
+    return {"date": max(x["date"] for x in out), "drafts": out}
+
+
+def _index_history(domain: str) -> list[list]:
+    rows = _json(store.data("indexation", "history", f"{domain}.json"), []) or []
+    out = [[r.get("date"), r.get("indexed"), r.get("total")] for r in rows if isinstance(r, dict) and r.get("date") and r.get("total")]
+    return sorted(out)[-26:]
+
+
+def _run_history(limit: int = 20) -> list[dict]:
+    folder = store.data("runs")
+    if not folder.is_dir():
+        return []
+    out = []
+    for p in sorted(folder.glob("*.json"), reverse=True)[:limit]:
+        doc = _json(p, {}) or {}
+        if isinstance(doc, dict):
+            out.append({"name": p.stem, "day": doc.get("day", p.stem[:10]), "slot": doc.get("slot", ""),
+                        "steps": list((doc.get("steps") or {}).keys()) if isinstance(doc.get("steps"), dict) else []})
+    return out
+
+
+def _window_total(sites: list[dict], key: str) -> dict | None:
+    """Portfolio sum of one 28-day window; the prior is None unless every contributing site has one."""
+    rows = [s["search"].get(key) for s in sites if isinstance(s["search"].get(key), dict)]
+    if not rows:
+        return None
+    field = "sessions" if key == "ai" else "clicks"
+    priors = [r.get("prior") for r in rows]
+    return {field: sum(r.get(field) or 0 for r in rows), "prior": sum(priors) if all(p is not None for p in priors) else None,
+            "sites": len(rows), "end": max((r.get("end") or "") for r in rows) or None}
+
+
 # ---------------- build ----------------
 
 def collect(today: date | None = None) -> dict:
-    sites, repo, owner, tz, engines = _config()
+    sites, repo, owner, tz, engines, cfg = _config()
+    now = datetime(today.year, today.month, today.day, tzinfo=timezone.utc) if today else datetime.now(timezone.utc)
     today = today or store.today(tz)
     since7 = str(today - timedelta(days=6))
+    control = _control()
+    connections = _json(store.data("connections.json"), {}) or {}
+    if not isinstance(connections, dict):
+        connections = {}
+    refreshes = _refreshes()
     all_pages, all_alerts, opportunities, monetize_items, targets = [], [], [], [], []
     answers, comparison, entity, monetize = {}, {}, {}, {}
     gsc, indexation, plans, impact, bing, triage = {}, {}, {}, {}, {}, {}
@@ -363,6 +737,12 @@ def collect(today: date | None = None) -> dict:
             "open_actions": sum(1 for a in open_actions if a.get("site") == d),
             "questions": len(reg.get("questions", []) or []),
             "proposals": [p for p in (reg.get("proposals", []) or [])[:1] if isinstance(p, dict) and str(p.get("status", "")).startswith("awaiting")],
+            "paused": d in control["paused"],
+            "fixes": control["fixes"].get(d, s.get("auto_fix", [])),
+            "index_history": _index_history(d),
+            "data_status": {k: v.get("status") for k, v in ((connections.get("sites") or {}).get(d) or {}).items()
+                            if isinstance(v, dict) and v.get("status")},
+            "refreshes": dict(Counter(r.get("status", "") for r in refreshes if r.get("site") == d)),
         })
 
     queue = []
@@ -394,6 +774,11 @@ def collect(today: date | None = None) -> dict:
         "index_total": sum(v["total"] or 0 for v in indexation.values()) if indexation else None,
         "plan_clicks": round(sum(_num(v["headline"].get("adjusted_monthly_clicks")) for v in plans.values()), 1) if plans else None,
         "changes": len(impact_rows), "measured": sum(1 for c in impact_rows if c.get("status") == "measured"),
+        # 28-day windows vs the 28 days before, kept apart: Google and Bing clicks, GA4 AI-assistant sessions
+        "google": _window_total(site_rows, "google"), "bing": _window_total(site_rows, "bing"), "ai": _window_total(site_rows, "ai"),
+        "index_prior": _index_prior(site_rows, indexation, today),
+        "actions_added7": sum(1 for a in actions if str(a.get("added", "")) >= since7),
+        "actions_closed7": sum(1 for a in actions if a.get("status") == "done" and str(a.get("done", "")) >= since7),
     }
     opportunities.sort(key=lambda r: -_num(r.get("impact")))
     monetize_items.sort(key=lambda r: -_num(r.get("impact")))
@@ -412,9 +797,34 @@ def collect(today: date | None = None) -> dict:
         "plan_top": [r for r in ((_json(store.data("plan", "portfolio.json"), {}) or {}).get("top") or []) if isinstance(r, dict)][:30]
         if isinstance(_json(store.data("plan", "portfolio.json"), {}), dict) else [],
         "impact": impact, "impact_rows": impact_rows, "bing": bing, "triage": triage,
-        "connections": _json(store.data("connections.json"), {}) or {},
+        "connections": connections,
         "reports": _reports(repo), "runlog": list(reversed(runlog)),
+        # control plane (docs/control-and-refresh.md)
+        "refreshes": refreshes, "decisions": _decisions(), "control": control,
+        "setup": _setup(connections, sites), "schedule": _schedule(cfg, tz, repo, now),
+        "activity": _activity(sites, actions, refreshes, today), "weekly": _weekly_drafts(repo, sites, today),
+        "run_history": _run_history(),
     }
+
+
+def _index_prior(site_rows: list[dict], indexation: dict, today: date) -> dict | None:
+    """Portfolio index share at least 7 days ago, from each site's indexation history; None unless every
+    site with a current figure also has an earlier one (a partial sum would fake a trend)."""
+    if not indexation:
+        return None
+    cutoff = str(today - timedelta(days=7))
+    indexed = total = 0
+    dates = []
+    for s in site_rows:
+        if s["domain"] not in indexation:
+            continue
+        earlier = [h for h in s.get("index_history") or [] if str(h[0]) <= cutoff and h[2]]
+        if not earlier:
+            return None
+        d, i, t = earlier[-1]
+        indexed, total = indexed + (i or 0), total + (t or 0)
+        dates.append(str(d))
+    return {"indexed": indexed, "total": total, "rate": _rate(indexed, total), "date": min(dates)} if total else None
 
 
 def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), today: date | None = None) -> Path:
@@ -424,6 +834,12 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
     payload = collect(today)
     for name in ASSET_FILES:
         shutil.copyfile(ASSETS / name, out / name)
+    # cache busting: index.html asks for app.css/app.js by content hash, so a new build is never served stale
+    index = (out / "index.html").read_text(encoding="utf-8")
+    for name in ("app.css", "app.js"):
+        digest = hashlib.sha1((out / name).read_bytes()).hexdigest()[:10]
+        index = re.sub(rf'(["\']){re.escape(name)}(\?v=[0-9a-f]*)?(["\'])', rf"\g<1>{name}?v={digest}\g<3>", index)
+    (out / "index.html").write_text(index, encoding="utf-8")
     (out / "data.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")

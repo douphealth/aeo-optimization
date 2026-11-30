@@ -25,6 +25,9 @@ Beyond the skills: `answers.py` (the AI-answer tracker), `opportunities.py` (SEO
 `generate.py` (llms.txt + JSON-LD), `fixer.py` (WordPress fixes, opt-in), `indexation.py` (Google index
 coverage per URL), `links.py` (internal-link plan), `impact.py` (before/after results), `bing.py` (Bing index and
 crawl health, URL submission; API client in `aeo/bingapi.py`), `doctor.py` (data sources and freshness).
+`refresh.py` (content refreshes: exact edits to a post, drafted by Claude or written by hand, published after
+approval) and `aeo/control.py` (owner decisions from the dashboard's control API in `functions/api/`, or
+`aeo decide`). The contract between them and the dashboard is `docs/control-and-refresh.md`.
 
 ## Rules that carry over from the skills
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
@@ -39,6 +42,11 @@ crawl health, URL submission; API client in `aeo/bingapi.py`), `doctor.py` (data
   Bing's crawl stats code_* columns (and in_index) are running counts of URLs, not events per day: compare, never sum.
   Google's URL Inspection verdict is only as new as its last_crawl: today's crawl overrules an older one.
   Compare addresses with `exact_key` when http/https/www variants matter; `norm_url` deliberately merges them.
+- A content refresh never replaces or removes anything holding an image, an affiliate link, a shortcode or a
+  plugin block; required edits all apply or none; a stale anchor marks the refresh stale, never forced.
+  WordPress posts can have custom permalinks: find them with `WordPress.find(url)` (falls back to the post id
+  the live page carries), never by guessing the slug.
+- The control API writes only behind a verified Cloudflare Access login, and only appends decisions or starts runs.
 - Estimates say est., state their confidence and effort, count overlapping findings once, and never add
   clicks, AI visibility and money together. A value the data cannot support is left unvalued.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`

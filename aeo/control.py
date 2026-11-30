@@ -1,0 +1,183 @@
+"""Owner decisions and switches, from the dashboard, the CLI or a GitHub Actions run.
+
+control/decisions/<id>.json  one decision per file (written by the dashboard's control API, `aeo decide`, or by
+                             hand); one file each means two writers never conflict. control/decisions.json (a list
+                             under "decisions") is still read for decisions written before this layout.
+control/settings.json        switches: {"paused": ["domain", ...], "fixes": {"domain": ["faq_schema", ...]}}
+data/control/applied.json    which decisions the engine has applied, with the outcome
+
+Decisions are applied once, at the start of every run (and by `aeo control`). A paused site gets no writes and
+no runs. See docs/control-and-refresh.md.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime, timezone
+
+from . import store
+from .config import Config
+
+KINDS = {"refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
+         "site": {"pause", "resume"}, "fix": {"enable", "disable"}}
+FIXES = ("faq_schema", "answer_box", "internal_links", "refresh")
+
+
+def _dir():
+    return store.path("control", "decisions")
+
+
+def _legacy_path():
+    return store.path("control", "decisions.json")
+
+
+def _settings_path():
+    return store.path("control", "settings.json")
+
+
+def _applied_path():
+    return store.data("control", "applied.json")
+
+
+def decisions() -> list[dict]:
+    """Every decision on record, oldest first. Unreadable files are skipped, never rewritten."""
+    rows = []
+    legacy = store.read_json(_legacy_path(), {}) or {}
+    rows += [x for x in (legacy.get("decisions") if isinstance(legacy, dict) else []) or [] if isinstance(x, dict) and x.get("id")]
+    d = _dir()
+    for p in sorted(d.glob("*.json")) if d.exists() else []:
+        x = store.read_json(p, None)
+        if isinstance(x, dict) and x.get("id"):
+            rows.append(x)
+    seen, out = set(), []
+    for x in sorted(rows, key=lambda r: (str(r.get("at", "")), str(r["id"]))):
+        if x["id"] not in seen:
+            seen.add(x["id"])
+            out.append(x)
+    return out
+
+
+def applied() -> list[dict]:
+    d = store.read_json(_applied_path(), {}) or {}
+    return [x for x in (d.get("applied") if isinstance(d, dict) else []) or [] if isinstance(x, dict)]
+
+
+def pending() -> list[dict]:
+    done = {a.get("id") for a in applied()}
+    return [d for d in decisions() if d["id"] not in done]
+
+
+def settings() -> dict:
+    s = store.read_json(_settings_path(), {}) or {}
+    s = s if isinstance(s, dict) else {}
+    return {"paused": [p for p in s.get("paused") or [] if isinstance(p, str)],
+            "fixes": {k: [f for f in v if f in FIXES] for k, v in (s.get("fixes") or {}).items() if isinstance(v, list)}}
+
+
+def apply_settings(cfg: Config) -> set[str]:
+    """Per-site fix switches override sites.yaml (and a removed switch restores sites.yaml); returns the paused
+    domains. Safe to call again after decisions changed the switches."""
+    s = settings()
+    for site in cfg.sites:
+        if not hasattr(site, "_yaml_auto_fix"):
+            site._yaml_auto_fix = site.auto_fix
+        site.auto_fix = list(s["fixes"][site.domain]) if site.domain in s["fixes"] else site._yaml_auto_fix
+    return set(s["paused"])
+
+
+def validate(kind: str, target: str, decision: str) -> str | None:
+    if kind not in KINDS:
+        return f"unknown kind {kind!r} (one of {', '.join(KINDS)})"
+    if decision not in KINDS[kind]:
+        return f"{kind}: decision must be one of {', '.join(sorted(KINDS[kind]))}"
+    if not str(target).strip():
+        return "target is empty"
+    if kind == "fix" and (":" not in target or target.split(":", 1)[1] not in FIXES):
+        return f"fix target is site:fix, fix one of {', '.join(FIXES)}"
+    return None
+
+
+def record(kind: str, target: str, decision: str, by: str = "owner", note: str = "", cfg: Config | None = None) -> dict:
+    err = validate(kind, target, decision)
+    if err:
+        raise ValueError(err)
+    at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    rec = {"id": "d-" + hashlib.sha1(f"{at}|{kind}|{target}|{decision}".encode()).hexdigest()[:10], "at": at, "by": by,
+           "kind": kind, "target": str(target), "decision": decision, "note": note[:500]}
+    store.write_json(_dir() / f"{rec['id']}.json", rec)
+    if kind in ("site", "fix"):
+        _switch(rec, cfg)
+    return rec
+
+
+def _switch(d: dict, cfg: Config | None = None) -> None:
+    s = settings()
+    if d["kind"] == "site":
+        paused = [p for p in s["paused"] if p != d["target"]]
+        s["paused"] = paused + [d["target"]] if d["decision"] == "pause" else paused
+    else:
+        domain, fix = d["target"].split(":", 1)
+        cur = s["fixes"].get(domain)
+        if cur is None:
+            if cfg is None and store.path("sites.yaml").exists():
+                from .config import load
+                cfg = load(store.path("sites.yaml"))
+            site = next((x for x in cfg.sites if x.domain == domain), None) if cfg else None
+            cur = list(getattr(site, "_yaml_auto_fix", None) or (cfg.fixes_for(site) if site else []))
+        cur = [f for f in cur if f != fix] + ([fix] if d["decision"] == "enable" else [])
+        s["fixes"][domain] = cur
+    store.write_json(_settings_path(), s)
+
+
+def _mark(row: dict) -> None:
+    store.write_json(_applied_path(), {"applied": (applied() + [row])[-1000:]})
+
+
+def apply(ctx, cfg: Config, log=print) -> list[dict]:
+    """Apply every pending decision once, recording each as soon as it is applied (a crash never re-applies one).
+    A weekly approval waits for a run that delivers posts. Returns [{id, kind, target, decision, result}]."""
+    from .modules import panel, refresh, weekly
+    out = []
+    by_domain = {s.domain: s for s in cfg.sites}
+    for d in pending():
+        kind, target, decision = d.get("kind"), str(d.get("target", "")), d.get("decision")
+        try:
+            err = validate(kind, target, decision)
+            if err:
+                result = f"ignored: {err}"
+            elif kind == "refresh":
+                result = refresh.decide(target, decision, ctx.day, by=d.get("by", "owner"), via="dashboard", note=d.get("note", ""))
+            elif kind == "action":
+                ok = store.close_action(int(target), ctx.day, f"{'dismissed' if decision == 'dismiss' else 'done'} by {d.get('by', 'owner')} via dashboard")
+                result = f"action {target} closed" if ok else f"no open action {target}"
+            elif kind == "panel":
+                domain, _, picks = target.partition(":")
+                site = by_domain.get(domain)
+                result = "; ".join(panel.approve(site, picks or "all", ctx.day)) if site else f"unknown site {domain}"
+            elif kind == "weekly":
+                site = by_domain.get(target)
+                if site is None:
+                    result = f"unknown site {target}"
+                elif not getattr(ctx, "deliver", True):
+                    log(f"decision {d['id']}: weekly {target} approve waits for a run that delivers posts")
+                    continue
+                else:
+                    res = weekly.run(ctx, site, publish_now=True) or {}
+                    sent = ((res.get("post") or {}).get("receipts") if isinstance(res, dict) else None)
+                    result = (f"weekly report published for {target}" if sent
+                              else f"weekly report for {target} approved and saved to reports/; no delivery channel is set up")
+            else:
+                _switch(d, cfg)
+                result = f"{target} {decision}d" if decision.endswith("e") else f"{target} {decision}ed"
+            log(f"decision {d['id']}: {kind} {target} {decision} -> {result}")
+        except Exception as exc:   # one bad decision must not stop the rest
+            result = f"failed: {type(exc).__name__}: {str(exc)[:200]}"
+            log(f"decision {d.get('id')}: {result}")
+        row = {"id": d["id"], "at": d.get("at"), "applied": str(ctx.day), "kind": kind, "target": target, "decision": decision, "result": result}
+        _mark(row)
+        out.append(row)
+    return out
+
+
+def summary() -> str:
+    return json.dumps({"pending": len(pending()), "paused": settings()["paused"]})

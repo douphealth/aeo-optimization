@@ -289,7 +289,7 @@ def wp_name(domain: str) -> str:
 
 def catalogue(cfg) -> list[Secret]:
     domains = [s.domain for s in cfg.sites]
-    out = [Secret(wp_name(s.domain), "WordPress fixer", f"automatic fixes on {s.domain} ({', '.join(cfg.fixes_for(s)) or 'none configured'}), with backups",
+    out = [Secret(wp_name(s.domain), "WordPress fixer", f"automatic fixes on {s.domain} ({', '.join(cfg.fixes_for(s)) or 'none configured'}) and approved content refreshes, with backups",
                   ask_wp(s.domain), check_wp(s.domain)) for s in cfg.sites if s.wordpress]
     out += [
         Secret("OPENAI_API_KEY", "AI answer engines", "ChatGPT answers in the AI-answer tracker", one("OPENAI_API_KEY", "OpenAI API key"), check_openai),
@@ -369,6 +369,7 @@ def main(argv=None) -> int:
     ap.add_argument("--only", nargs="*", help="only these secret names")
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--search", action="store_true", help="only the Search Console, Bing and IndexNow keys")
+    ap.add_argument("--wordpress", action="store_true", help="only the WordPress application passwords (fixes and content refreshes)")
     ap.add_argument("--siblings", nargs="*", default=list(SIBLINGS), help="other portfolio repositories to offer shared data keys to")
     ap.add_argument("--no-cloudflare", action="store_true", help="skip the Cloudflare bypass rule step")
     args = ap.parse_args(argv)
@@ -376,6 +377,8 @@ def main(argv=None) -> int:
     cfg = load(ROOT / "sites.yaml")
     have = existing(args.repo)
     only = list(args.only or []) + (list(SEARCH) if args.search else [])
+    if args.wordpress:
+        only += [wp_name(s.domain) for s in cfg.sites if s.wordpress]
     items = [s for s in catalogue(cfg) if not only or s.name in only]
     args.only = only or None
     print(f"AEO engine secrets for {args.repo}: {sum(s.name in have for s in items)} of {len(items)} set\n")

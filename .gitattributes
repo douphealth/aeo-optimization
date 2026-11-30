@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.png binary
+# append-only logs: concurrent runs add lines, never conflict
+data/**/*.jsonl merge=union

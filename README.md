@@ -8,6 +8,34 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Content refreshes, remote control and the new dashboard: 2026-11-30
+
+**Two PlantasticHaven pages that lost rankings have refreshes ready, approved by the owner.** In Search Console page totals, `/philodendron-light-requirements/` fell from position 9.4 to 20.8 (710 to 173 impressions) and `/houseplants-for-air-conditioning/` from 8.6 to 17.2 (471 to 218).
+- **What each refresh fixes:** both pages answered their main question without a number. On Nov 28 another automated tool had stacked filler onto the philodendron post: a "Clear takeaway", "How to use this guide" and FAQ markup with throwaway questions (`#hermes-faq`). The air-conditioning post showed readers lines such as "not evidence of an AC tolerance experiment".
+- **How they were written:** each was researched against the current top results and checked by three independent reviewers (plant-care accuracy, fit to the live post, search coverage), then revised. Every claim is sourced to university extension services, the EPA or the ASPCA.
+- **What they add:** answer-first openings with foot-candles, window distances, hours and humidity ranges; new sections for the lost queries (sun, grow lights, offices, dry winter air); new FAQs. The filler and the junk markup come out. Every image, Amazon link and product box stays.
+- **Size:** 15 edits each. The philodendron page grows from 2,157 to 3,888 words, the air-conditioning page from 1,081 to 3,101. All 15 edits apply to the live pages as they are today.
+- **Status:** they publish on the first run after the `WP_AUTH_PLANTASTICHAVEN_COM` secret is set (`.venv\Scripts\python.exe infra\setup_secrets.py --wordpress`). The new SEO titles and meta descriptions go into Yoast by hand; the dashboard shows them with copy buttons.
+
+**The refresh engine** ([`refresh.py`](aeo/modules/refresh.py)) does this for any page from now on.
+- **Weekly drafting:** every Monday Claude drafts refreshes for pages that lost 3+ positions on real impressions (`ANTHROPIC_API_KEY`).
+- **What a refresh is:** a list of exact edits, each found by its visible text, so it can be checked against the public page and applied to the raw WordPress post (blocks or classic).
+- **Publishing:** after approval it publishes with a backup and a live re-check, and `impact.py` measures it.
+- **Safety rules:** see Safety below.
+
+**Remote control.**
+- **What the dashboard can do:** approve or reject refreshes, close actions, approve question-panel changes and the weekly report, pause a site, switch a fix on or off per site, and start a run.
+- **How it writes:** through a small API ([`functions/api/`](functions/api/)) that only works behind a Cloudflare Access login and only writes a decision file to `control/decisions/` or starts a GitHub Actions run. The committed decision says "owner", never your login email.
+- **Setup:** one command, `infra/setup_remote.py`, after you create a Cloudflare API token and a GitHub fine-grained token (the script lists the permissions).
+- **Without that setup:** every button shows the same decision as a GitHub "Run workflow" (works from the GitHub mobile app) and as a local `python -m aeo decide …` command.
+
+**The dashboard was rebuilt.**
+- **Today:** Google and Bing clicks against the prior 28 days, index share, AI referrals, open actions and the 90-day plan's est. value; one inbox of decisions; what the autopilot did this week and runs next.
+- **Other views:** a page per site, a review screen for each refresh with every edit as before/after, and Settings with each missing secret and the command that sets it.
+- **Technical:** strict CSP, works at phone width in light and dark, and a content hash on every asset so a new build is never served stale.
+
+**Fixed:** WordPress posts with custom permalinks (PlantasticHaven's AC post has the slug `10-best-houseplants-for-air-conditioned-rooms-2025` at `/houseplants-for-air-conditioning/`) were invisible to the fixer. It now finds them by the post id the live page carries.
+
 ## Search connections, Bing and URL triage: 2026-11-30
 
 Bing data for all nine sites now flows into the engine, and it changes the picture:
@@ -127,6 +155,7 @@ What it found:
 
 | When | Step | Skill | Output |
 |---|---|---|---|
+| Every run, first | control | — | Applies the owner's decisions from the dashboard or `aeo decide` (approve or reject refreshes, close actions, approve panel changes, publish the weekly report, pause a site, switch a fix) |
 | Daily, morning | search data | — | Search Console, Bing and GA4 data, from the APIs or from `douphealth/amazon-optimization`; URL Inspection with the API secret; 28-day windows archived (one every 3+ days, kept 150 days) for later comparisons |
 | Daily, morning | doctor | — | Source and age of every site's Search Console, URL Inspection, Bing and GA4 data; stale data is named in the standup |
 | Daily, morning | crawler monitor + page audit | aeo-crawler-visibility-monitor | Fetches the page set as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot and Bingbot, then compares with the baseline. Posts only regressions (all-clear on Mondays) and scores every page |
@@ -134,6 +163,7 @@ What it found:
 | Daily, morning | lost-citation alert | aeo-lost-citation-alert | Posts LOST NAME, LOST CITE, TAKEOVER, WIN and NEW SOURCE, each with one concrete fix |
 | Daily, morning | Bing submission | — | New, changed and recovered sitemap URLs submitted to Bing within its quota (`BING_API_KEY`, `submit_to_index: true`) |
 | Daily, morning | fixer | — | FAQPage schema and internal links (and, if enabled, answer boxes) saved to WordPress, after the action-plan safety check |
+| Daily, morning | content refresh | — | Checks every open refresh against the live post; publishes the approved ones with a backup and a live re-check. On Mondays, after the Search Console analysis, Claude drafts refreshes for pages that lost 3+ positions (approval needed) |
 | Daily, morning | standup | aeo-daily-standup | Top 3 actions; closes tracker rows that the latest evidence proves done. On Mondays: the weekly priorities thread |
 | Weekdays | Reddit | reddit-aeo-engagement-tracker | Reddit threads engines cite, plus up to 3 fresh threads with reply drafts. It never posts |
 | Monday | Search Console analysis | search-console-seo | CTR gaps (titles drafted), page-1 pushes, split queries, declining pages, rising queries |
@@ -239,6 +269,9 @@ python -m aeo pitch --paid p.csv --seo s.csv --funnel f.csv --benchmarks b.csv -
 python -m aeo pitch-seo --site plantastichaven.com   # seo_pages.csv for the pitch builder
 python -m aeo panel --approve 1,3         # or all | skip
 python -m aeo fix [--apply]               # dry run without --apply
+python -m aeo refresh [--apply] [--draft]  # check open refreshes; publish approved ones; draft new ones
+python -m aeo decide refresh r-3426-20261130 approve   # or reject; action 12 done; site frenchyfab.com pause; fix plantastichaven.com:refresh enable
+python -m aeo control                     # apply pending decisions, then publish approved refreshes
 python -m aeo status | done <action id> | site
 ```
 
@@ -264,11 +297,17 @@ Add `--no-post` to write reports without delivering them.
 | `data/search/<domain>/windows/` | 28-day query x page windows (one every 3+ days, kept 150 days), for period-over-period comparisons and impact |
 | `reports/<date>/search-console/<domain>.md`, `reports/pitches/` | The skill's full Search Console report (with a prior window) and pitches |
 | `generated/<domain>/` | llms.txt, llms-full.txt and JSON-LD drafts |
-| `backups/<domain>/` | Post content before every fixer save |
+| `backups/<domain>/` | Post content before every fixer save and every refresh |
+| `data/refresh/<domain>.json` | Content refreshes: why, target queries, every edit, sources, approval, the check against the live post, the publish result and history |
+| `control/decisions/`, `control/settings.json`, `data/control/applied.json` | Owner decisions (from the dashboard or `aeo decide`), pauses and per-site fix switches, and what the engine did with each decision |
 
 ## Dashboard
 
-`python -m aeo site` builds a static dashboard into `dist/`. It has ten views: Overview, Plan, Actions, Indexation (with Bing, URL triage and data freshness), Pages, AI answers, Opportunities (with the Search Console analysis), Citations, Crawlers and Reports. It is plain HTML, CSS and JS with no outside requests, works in light and dark mode and on a phone, and sends `noindex`. `package.json` lets Cloudflare Pages build it: the build command is `npm run build` and the output folder is `dist`. Put it behind Cloudflare Access, as with the Amazon engine's dashboard. The data in this repository is public while the repository is public.
+`python -m aeo site` builds a static dashboard into `dist/`; Cloudflare Pages builds it on every push (`npm run build`, output `dist`) at https://aeo-optimization.pages.dev.
+- **Views:** Today, Decisions (inbox and content refreshes), Growth plan (90-day plan, actions), Search & indexation, AI answers (answers, citation targets, brand and competitors, crawlers), Pages, Monetization, Autopilot (runs and schedule, reports) and Settings, plus one page per site. Deep links (`#/refresh/<id>`, `#/site/<domain>`) work.
+- **Technical:** plain HTML, CSS and JS with a strict Content-Security-Policy and no outside requests; light and dark, phone width, keyboard accessible.
+- **Buttons:** they act through the control API when remote control is on (see `docs/control-and-refresh.md` and `infra/setup_remote.py`). Until then, each shows the equivalent GitHub "Run workflow" and CLI command.
+- **Privacy:** `infra/setup_remote.py` also puts the dashboard behind a Cloudflare Access login. The data in this repository is public while the repository is public.
 
 ## Safety
 
@@ -282,6 +321,8 @@ The rules from the skills, enforced in code:
   - keeps a backup and a WordPress revision;
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
+- Content refreshes publish only after the owner approves them (unless `refresh` is in a site's `auto_fix`). Each one is a list of exact edits found by visible text. Required edits all apply or nothing is saved. Every image, affiliate link and product box survives, and so does every other link unless an edit names it. New text may link only to the site's own live pages. The post may not shrink by more than 10%. A refresh whose anchors no longer match the live post is marked stale, never forced.
+- The dashboard's buttons write only through Cloudflare Access (a verified login) and only write a decision file to `control/decisions/` or start a run; the engine applies decisions with the same rules as the CLI.
 - Answer boxes use only facts from the page itself. Every number must already appear in the page, or the box is not saved.
 - Internal links go only on a phrase that already sits in a paragraph of the source page: never in headings, existing links or the answer box. At most 3 engine links per post, 10 per site per run, one per source per run, two per target.
 - Estimates are labelled: est. on every projection, confidence and effort stated per gap type, overlapping findings counted once, clicks, AI visibility and money never added together.

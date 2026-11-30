@@ -1,0 +1,102 @@
+// The dashboard's control API (functions/api/[[path]].js): Access JWT verification and GitHub writes.
+// Run: node --test tests/   (no network: fetch is faked)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+
+const { onRequest } = await import(pathToFileURL(resolve("functions/api/[[path]].js")).href);
+
+const TEAM = "acme.cloudflareaccess.com";
+const AUD = "aud-123";
+const { publicKey, privateKey } = await crypto.subtle.generateKey(
+  { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+const jwk = { ...(await crypto.subtle.exportKey("jwk", publicKey)), kid: "k1" };
+const other = await crypto.subtle.generateKey(
+  { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign"]);
+
+const b64u = (bytes) => Buffer.from(bytes).toString("base64url");
+async function jwt(payload, key = privateKey) {
+  const h = b64u(new TextEncoder().encode(JSON.stringify({ alg: "RS256", kid: "k1" })));
+  const p = b64u(new TextEncoder().encode(JSON.stringify(payload)));
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(`${h}.${p}`));
+  return `${h}.${p}.${b64u(new Uint8Array(sig))}`;
+}
+const good = () => jwt({ aud: [AUD], email: "Owner@Example.com", iss: `https://${TEAM}`, exp: Math.floor(Date.now() / 1000) + 600 });
+const ENV = { CF_ACCESS_TEAM_DOMAIN: TEAM, CF_ACCESS_AUD: AUD, GITHUB_TOKEN: "t", GITHUB_REPO: "o/r" };
+
+let calls = [];
+let stored = {};
+globalThis.fetch = async (url, init = {}) => {
+  calls.push({ url: String(url), method: init.method || "GET", body: init.body });
+  if (String(url).endsWith("/cdn-cgi/access/certs")) return Response.json({ keys: [jwk] });
+  const m = String(url).match(/\/contents\/control\/decisions\/(d-[0-9a-f]+)\.json$/);
+  if (m && init.method === "PUT") {
+    if (stored[m[1]]) return Response.json({ message: "exists" }, { status: 422 });
+    stored[m[1]] = JSON.parse(init.body).content;
+    return Response.json({ content: {} }, { status: 201 });
+  }
+  if (String(url).includes("/dispatches")) return new Response(null, { status: 204 });
+  if (String(url).includes("/runs?")) return Response.json({ workflow_runs: [{ id: 9, status: "completed", conclusion: "success", event: "schedule", run_started_at: "t", updated_at: "u", html_url: "h", display_title: "AEO" }] });
+  return new Response("", { status: 404 });
+};
+
+function req(path, { method = "GET", token, body, origin } = {}) {
+  const headers = new Headers();
+  if (token) headers.set("cf-access-jwt-assertion", token);
+  if (body) headers.set("content-type", "application/json");
+  if (origin) headers.set("origin", origin);
+  return new Request(`https://aeo.pages.dev/api/${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+}
+const call = async (path, opts = {}, env = ENV) =>
+  (await onRequest({ request: req(path, opts), env, params: { path: path.split("/") } })).json();
+
+test("read-only without Access, a token, a valid signature, the right audience or an allowed email", async () => {
+  assert.equal((await call("session", {}, {})).write, false);
+  assert.match((await call("session")).reason, /no Cloudflare Access login/);
+  assert.match((await call("session", { token: await jwt({ aud: [AUD], email: "a@b.c" }, other.privateKey) })).reason, /signature/);
+  assert.match((await call("session", { token: await jwt({ aud: ["x"], email: "a@b.c" }) })).reason, /another application/);
+  assert.match((await call("session", { token: await jwt({ aud: [AUD], exp: 1 }) })).reason, /expired/);
+  assert.match((await call("session", { token: await good() }, { ...ENV, ALLOWED_EMAILS: "boss@example.com" })).reason, /may not make changes/);
+  assert.match((await call("session", { token: await good() }, { ...ENV, GITHUB_TOKEN: "" })).reason, /GITHUB_TOKEN/);
+});
+
+test("a signed-in owner can decide; the decision is committed and a control run starts", async () => {
+  calls = []; stored = {};
+  const s = await call("session", { token: await good() });
+  assert.deepEqual(s, { write: true, user: "owner@example.com", reason: "" });
+  const out = await call("decide", { method: "POST", token: await good(), body: { kind: "refresh", target: "r-3426-20261130", decision: "approve" } });
+  assert.equal(out.ok, true);
+  assert.equal(out.decision.by, "owner");                                        // the login email is never committed
+  const saved = JSON.parse(Buffer.from(stored[out.decision.id], "base64").toString("utf8"));
+  assert.equal(saved.target, "r-3426-20261130");
+  assert.ok(!JSON.stringify(saved).includes("example.com"));
+  const dispatch = calls.find((c) => c.url.includes("/dispatches"));
+  assert.deepEqual(JSON.parse(dispatch.body), { ref: "main", inputs: { command: "control" } });
+  await call("decide", { method: "POST", token: await good(), body: { kind: "action", target: "12", decision: "done" } });
+  assert.equal(Object.keys(stored).length, 2);                                  // one file per decision
+});
+
+test("bad requests are refused", async () => {
+  const t = await good();
+  assert.match((await call("decide", { method: "POST", token: t, body: { kind: "refresh", target: "x", decision: "publish" } })).error, /unknown decision/);
+  assert.match((await call("decide", { method: "POST", token: t, body: { kind: "fix", target: "a.com:delete_all", decision: "enable" } })).error, /site:fix/);
+  assert.equal((await call("decide", { method: "POST", token: t, origin: "https://evil.example", body: { kind: "action", target: "1", decision: "done" } })).error, "bad request");
+  assert.match((await call("decide", { method: "POST", body: { kind: "action", target: "1", decision: "done" } })).error, /no Cloudflare Access login/);
+  assert.match((await call("run", { method: "POST", token: t, body: { command: "rm -rf" } })).error, /not allowed/);
+  assert.equal((await call("run", { method: "POST", token: t, body: { command: "crawl", site: "plantastichaven.com" } })).started, "crawl");
+  assert.equal((await call("nope")).error, "not found");
+});
+
+test("runs are listed to signed-in users only", async () => {
+  const out = await call("runs", { token: await good() });
+  assert.equal(out.runs[0].conclusion, "success");
+  assert.match((await call("runs")).reason, /no Cloudflare Access login/);
+  assert.deepEqual((await call("runs", { token: await good() }, { ...ENV, GITHUB_TOKEN: "" })).runs, []);
+});
+
+test("only the configured dashboard host is served", async () => {
+  const out = await call("session", { token: await good() }, { ...ENV, DASHBOARD_HOST: "aeo-optimization.pages.dev" });
+  assert.match(out.error, /use https:\/\/aeo-optimization\.pages\.dev/);
+  assert.equal((await call("session", { token: await good() }, { ...ENV, DASHBOARD_HOST: "aeo.pages.dev" })).write, true);
+});
