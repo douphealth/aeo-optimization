@@ -28,3 +28,6 @@ node_modules/
 
 # local secrets (never committed)
 /.secrets/
+# loose text files at the root are notes or credentials; only requirements.txt belongs in the repo
+/*.txt
+!/requirements.txt
