@@ -1,0 +1,35 @@
+{
+ "updated": "2026-11-30",
+ "mode": "current-only",
+ "property": "sc-domain:micegoneguide.com",
+ "window": [
+  "2026-10-28",
+  "2026-11-24"
+ ],
+ "prior": null,
+ "summary": {
+  "source": "property totals (--totals)",
+  "clicks": 0,
+  "clicks_prior": 1,
+  "impressions": 1100,
+  "impressions_prior": 502,
+  "position": 40.24,
+  "position_prior": 65.81,
+  "low_volume": true,
+  "low_volume_threshold": 1000,
+  "prior_source": "daily totals"
+ },
+ "counts": {
+  "critical": 0,
+  "high": 0,
+  "medium": 0,
+  "unrated": 0
+ },
+ "low_volume": true,
+ "items": [],
+ "breakdown": [],
+ "not_evaluated": [
+  "declining pages",
+  "rising queries"
+ ]
+}

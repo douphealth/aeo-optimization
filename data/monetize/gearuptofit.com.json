@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "summary": {
   "pages": 530,
-  "monetized": 508,
-  "affiliate_pages": 302,
+  "monetized": 516,
+  "affiliate_pages": 365,
   "ad_pages": 481,
   "no_disclosure": 0
  },
@@ -88,48 +88,6 @@
   },
   {
    "url": "https://gearuptofit.com/fitness/the-best-cardio-for-weight-loss/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://gearuptofit.com/review/best-budget-gps-running-watch-under-200/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/calorie-counter-and-meal-planner/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://gearuptofit.com/running/core-exercises-for-runners/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/crossfit-vs-orangetheory/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3

@@ -1,0 +1,928 @@
+{
+ "updated": "2026-11-30",
+ "headline": {
+  "adjusted_monthly_clicks": 111.0,
+  "pages": 20,
+  "site_wide_items": 0
+ },
+ "phases": [
+  {
+   "title": "Days 1-30: stop the leaks",
+   "focus": "Fixes that need no new content and pay back fastest.",
+   "workstreams": [
+    {
+     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
+     "driver": "link /how-to-start-a-philodendron/ from /monstera-care-guide/",
+     "area": "Internal links"
+    },
+    {
+     "workstream": "Rewrite titles and descriptions where the position earns more clicks than the page gets",
+     "driver": "Rewrite the title and meta description for \"blue indoor plants\" (ranks 2.87, CTR -11.6pp vs. benchmark).",
+     "area": "Search snippets"
+    },
+    {
+     "workstream": "Scope and baseline the indexation work so month 3 starts from evidence",
+     "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prince-of-orange-philodendron/",
+     "area": "Indexation"
+    }
+   ],
+   "items": [
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /how-to-start-a-philodendron/ from /monstera-care-guide/",
+     "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+     "evidence": "page1 opportunity: \"when to plant philodendron\"",
+     "owner": "agent",
+     "raw_monthly_clicks": 20.4,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 7.1,
+     "effort_weeks": 1,
+     "score": 85.5
+    },
+    {
+     "type": "ctr_opportunity",
+     "area": "Search snippets",
+     "title": "Rewrite the title and meta description for \"blue indoor plants\" (ranks 2.87, CTR -11.6pp vs. benchmark).",
+     "page": "https://plantastichaven.com/blue-house-plants/",
+     "evidence": "position 2.87 · CTR 0.0% vs 11.6% expected · 63 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 7.5,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 3.8,
+     "effort_weeks": 1,
+     "score": 45.0
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /blue-house-plants/ from /easy-indoor-plants-for-beginners/",
+     "page": "https://plantastichaven.com/blue-house-plants/",
+     "evidence": "striking distance: \"blue house plants\" at 6",
+     "owner": "agent",
+     "raw_monthly_clicks": 7.7,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 2.7,
+     "effort_weeks": 1,
+     "score": 32.4
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /yellow-house-plants/ from /house-plants-with-purple-leaves/",
+     "page": "https://plantastichaven.com/yellow-house-plants/",
+     "evidence": "page1 opportunity: \"yellow indoor plants\"",
+     "owner": "agent",
+     "raw_monthly_clicks": 6.4,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 2.2,
+     "effort_weeks": 1,
+     "score": 27.0
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /prince-of-orange-philodendron/ from /philodendron-pink-princess-care/",
+     "page": "https://plantastichaven.com/prince-of-orange-philodendron/",
+     "evidence": "not indexed (crawled)",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.3,
+     "effort_weeks": 1,
+     "score": 4.05
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /silver-sword-philodendron/ from /philodendron-silver-stripe-care/",
+     "page": "https://plantastichaven.com/silver-sword-philodendron/",
+     "evidence": "not indexed (crawled)",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.3,
+     "effort_weeks": 1,
+     "score": 4.05
+    }
+   ]
+  },
+  {
+   "title": "Days 31-60: convert what already ranks",
+   "focus": "Refreshes, consolidation and pages Google knows but skips.",
+   "workstreams": [
+    {
+     "workstream": "Expand near-page-1 pages with what the top results have and they lack",
+     "driver": "answer \"how often to water philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "area": "Rankings"
+    },
+    {
+     "workstream": "One URL per query: merge split pages and redirect the rest",
+     "driver": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check.",
+     "area": "Consolidation"
+    }
+   ],
+   "items": [
+    {
+     "type": "striking",
+     "area": "Rankings",
+     "title": "answer \"how often to water philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "page": "https://plantastichaven.com/watering-needs-of-philodendrons/",
+     "evidence": "1676 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 107.8,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 37.7,
+     "effort_weeks": 2,
+     "score": 226.35
+    },
+    {
+     "type": "striking",
+     "area": "Rankings",
+     "title": "answer \"how to grow philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+     "evidence": "443 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 37.9,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 13.3,
+     "effort_weeks": 2,
+     "score": 79.65
+    },
+    {
+     "type": "cannibalization",
+     "area": "Consolidation",
+     "title": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check.",
+     "page": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
+     "evidence": "2 URLs share 566 impr.: /philodendron-propagation-methods-guide/ 22%, /how-to-start-a-philodendron/ 78%",
+     "owner": "agent",
+     "raw_monthly_clicks": 27.2,
+     "confidence": 0.4,
+     "adjusted_monthly_clicks": 10.9,
+     "effort_weeks": 3,
+     "score": 43.54
+    },
+    {
+     "type": "striking",
+     "area": "Rankings",
+     "title": "answer \"pink spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "page": "https://plantastichaven.com/pink-spider-plant/",
+     "evidence": "187 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 18.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 6.3,
+     "effort_weeks": 2,
+     "score": 37.8
+    },
+    {
+     "type": "cannibalization",
+     "area": "Consolidation",
+     "title": "Consolidate \"plants that look like spider plants\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+     "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+     "evidence": "5 URLs share 202 impr.: /plants-that-look-like-spider-plants/ 37%, /plants-that-look-like-spider-plants/ 17%, /plants-that-look-like-spider-plants/ 17%",
+     "owner": "agent",
+     "raw_monthly_clicks": 22.1,
+     "confidence": 0.4,
+     "adjusted_monthly_clicks": 8.8,
+     "effort_weeks": 3,
+     "score": 35.31
+    },
+    {
+     "type": "cannibalization",
+     "area": "Consolidation",
+     "title": "Consolidate \"plants similar to spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+     "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+     "evidence": "5 URLs share 237 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
+     "owner": "agent",
+     "raw_monthly_clicks": 20.6,
+     "confidence": 0.4,
+     "adjusted_monthly_clicks": 8.2,
+     "effort_weeks": 3,
+     "score": 32.91
+    }
+   ]
+  },
+  {
+   "title": "Days 61-90: compound",
+   "focus": "Slower work started now so it lands in months 4 to 6.",
+   "workstreams": [
+    {
+     "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
+     "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prince-of-orange-philodendron/",
+     "area": "Indexation"
+    }
+   ],
+   "items": [
+    {
+     "type": "page1_opportunity",
+     "area": "Rankings",
+     "title": "Push \"string of pearls indoor care\" from position 8.86 onto page 1: expand /string-of-pearls-plant-care/ and add internal links.",
+     "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+     "evidence": "position 8.86 · 470 impr. · 0 clicks",
+     "owner": "agent",
+     "raw_monthly_clicks": 30.0,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 9.0,
+     "effort_weeks": 4,
+     "score": 27.0
+    },
+    {
+     "type": "page1_opportunity",
+     "area": "Rankings",
+     "title": "Push \"when to plant philodendron\" from position 8.15 onto page 1: expand /how-to-start-a-philodendron/ and add internal links.",
+     "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+     "evidence": "position 8.15 · 323 impr. · 0 clicks",
+     "owner": "agent",
+     "raw_monthly_clicks": 20.4,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 6.1,
+     "effort_weeks": 4,
+     "score": 18.32
+    },
+    {
+     "type": "page1_opportunity",
+     "area": "Rankings",
+     "title": "Push \"yellow indoor plants\" from position 10.78 onto page 1: expand /yellow-house-plants/ and add internal links.",
+     "page": "https://plantastichaven.com/yellow-house-plants/",
+     "evidence": "position 10.78 · 100 impr. · 0 clicks",
+     "owner": "agent",
+     "raw_monthly_clicks": 6.4,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 1.9,
+     "effort_weeks": 4,
+     "score": 5.79
+    },
+    {
+     "type": "page1_opportunity",
+     "area": "Rankings",
+     "title": "Push \"difference between fish tank and houseplant\" from position 8.71 onto page 1: expand /house-plants-in-fish-tank/ and add internal links.",
+     "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+     "evidence": "position 8.71 · 78 impr. · 0 clicks",
+     "owner": "agent",
+     "raw_monthly_clicks": 5.4,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 1.6,
+     "effort_weeks": 4,
+     "score": 4.82
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prince-of-orange-philodendron/",
+     "page": "https://plantastichaven.com/prince-of-orange-philodendron/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.0,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.2,
+     "effort_weeks": 4,
+     "score": 0.72
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /silver-sword-philodendron/",
+     "page": "https://plantastichaven.com/silver-sword-philodendron/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.0,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.2,
+     "effort_weeks": 4,
+     "score": 0.72
+    }
+   ]
+  }
+ ],
+ "other": {
+  "ai_visibility": [
+   {
+    "id": 58,
+    "action": "Bot protection stops the autopilot's crawler checks on 161 page(s), so they were skipped: add a WAF rule that skips challenges when header X-AEO-Engine equals the AEO_BYPASS_TOKEN secret",
+    "owner": "Owner"
+   },
+   {
+    "id": 31,
+    "action": "add FAQPage schema on 29 new/updated page(s), e.g. /plants-that-look-like-spider-plants/",
+    "owner": "Eng"
+   },
+   {
+    "id": 32,
+    "action": "shorten the title on 7 new/updated page(s), e.g. /string-of-pearls-plant-care/",
+    "owner": "Eng"
+   }
+  ],
+  "monetization": [
+   {
+    "id": 13,
+    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /blue-house-plants/",
+    "owner": "owner"
+   },
+   {
+    "id": 14,
+    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /california-house-plants/",
+    "owner": "owner"
+   }
+  ]
+ },
+ "profiles": {
+  "index_technical": {
+   "confidence": 0.6,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "index_utility": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "sitemap": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "ctr_opportunity": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "template": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "links": {
+   "confidence": 0.35,
+   "effort_weeks": 1,
+   "area": "Internal links"
+  },
+  "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "rising_query": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "striking": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "index_discovery": {
+   "confidence": 0.3,
+   "effort_weeks": 2,
+   "area": "Indexation"
+  },
+  "cannibalization": {
+   "confidence": 0.4,
+   "effort_weeks": 3,
+   "area": "Consolidation"
+  },
+  "index_quality": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  },
+  "page1_opportunity": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Rankings"
+  },
+  "gap": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "New content"
+  },
+  "index_concentrate": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  }
+ },
+ "gaps": [
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"how often to water philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/watering-needs-of-philodendrons/",
+   "evidence": "1676 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 107.8,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 37.7,
+   "effort_weeks": 2,
+   "score": 226.35
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /how-to-start-a-philodendron/ from /monstera-care-guide/",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "evidence": "page1 opportunity: \"when to plant philodendron\"",
+   "owner": "agent",
+   "raw_monthly_clicks": 20.4,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 7.1,
+   "effort_weeks": 1,
+   "score": 85.5
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"how to grow philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "evidence": "443 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 37.9,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 13.3,
+   "effort_weeks": 2,
+   "score": 79.65
+  },
+  {
+   "type": "ctr_opportunity",
+   "area": "Search snippets",
+   "title": "Rewrite the title and meta description for \"blue indoor plants\" (ranks 2.87, CTR -11.6pp vs. benchmark).",
+   "page": "https://plantastichaven.com/blue-house-plants/",
+   "evidence": "position 2.87 · CTR 0.0% vs 11.6% expected · 63 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 7.5,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 3.8,
+   "effort_weeks": 1,
+   "score": 45.0
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
+   "evidence": "2 URLs share 566 impr.: /philodendron-propagation-methods-guide/ 22%, /how-to-start-a-philodendron/ 78%",
+   "owner": "agent",
+   "raw_monthly_clicks": 27.2,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 10.9,
+   "effort_weeks": 3,
+   "score": 43.54
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"pink spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/pink-spider-plant/",
+   "evidence": "187 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 18.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 6.3,
+   "effort_weeks": 2,
+   "score": 37.8
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"plants that look like spider plants\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "5 URLs share 202 impr.: /plants-that-look-like-spider-plants/ 37%, /plants-that-look-like-spider-plants/ 17%, /plants-that-look-like-spider-plants/ 17%",
+   "owner": "agent",
+   "raw_monthly_clicks": 22.1,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 8.8,
+   "effort_weeks": 3,
+   "score": 35.31
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"plants similar to spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "5 URLs share 237 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
+   "owner": "agent",
+   "raw_monthly_clicks": 20.6,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 8.2,
+   "effort_weeks": 3,
+   "score": 32.91
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /blue-house-plants/ from /easy-indoor-plants-for-beginners/",
+   "page": "https://plantastichaven.com/blue-house-plants/",
+   "evidence": "striking distance: \"blue house plants\" at 6",
+   "owner": "agent",
+   "raw_monthly_clicks": 7.7,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 2.7,
+   "effort_weeks": 1,
+   "score": 32.4
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"quiet houseplant ideas\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/houseplants-for-mental-health/",
+   "evidence": "199 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 14.9,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 5.2,
+   "effort_weeks": 2,
+   "score": 31.27
+  },
+  {
+   "type": "page1_opportunity",
+   "area": "Rankings",
+   "title": "Push \"string of pearls indoor care\" from position 8.86 onto page 1: expand /string-of-pearls-plant-care/ and add internal links.",
+   "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "evidence": "position 8.86 · 470 impr. · 0 clicks",
+   "owner": "agent",
+   "raw_monthly_clicks": 30.0,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 9.0,
+   "effort_weeks": 4,
+   "score": 27.0
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /yellow-house-plants/ from /house-plants-with-purple-leaves/",
+   "page": "https://plantastichaven.com/yellow-house-plants/",
+   "evidence": "page1 opportunity: \"yellow indoor plants\"",
+   "owner": "agent",
+   "raw_monthly_clicks": 6.4,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 2.2,
+   "effort_weeks": 1,
+   "score": 27.0
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"purple spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/purple-spider-plant/",
+   "evidence": "165 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 12.4,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 4.3,
+   "effort_weeks": 2,
+   "score": 26.1
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"philodendron growing guide\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "evidence": "160 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 12.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 4.2,
+   "effort_weeks": 2,
+   "score": 25.2
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"plant that looks like a spider plant but isn t\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/#complete-lookalike-identification-guide",
+   "evidence": "4 URLs share 106 impr.: /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 26%",
+   "owner": "agent",
+   "raw_monthly_clicks": 11.6,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 4.6,
+   "effort_weeks": 3,
+   "score": 18.51
+  },
+  {
+   "type": "page1_opportunity",
+   "area": "Rankings",
+   "title": "Push \"when to plant philodendron\" from position 8.15 onto page 1: expand /how-to-start-a-philodendron/ and add internal links.",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "evidence": "position 8.15 · 323 impr. · 0 clicks",
+   "owner": "agent",
+   "raw_monthly_clicks": 20.4,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 6.1,
+   "effort_weeks": 4,
+   "score": 18.32
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"yellow house plants\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/yellow-house-plants/",
+   "evidence": "87 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 8.4,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 2.9,
+   "effort_weeks": 2,
+   "score": 17.55
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"spider plant look alike\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "5 URLs share 121 impr.: /plants-that-look-like-spider-plants/ 22%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
+   "owner": "agent",
+   "raw_monthly_clicks": 10.6,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 4.2,
+   "effort_weeks": 3,
+   "score": 16.97
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"spider plant vs dracaena\" onto /spider-plant-vs-dracaena/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/spider-plant-vs-dracaena/",
+   "evidence": "5 URLs share 97 impr.: /spider-plant-vs-dracaena/ 28%, /spider-plant-vs-dracaena/ 18%, /spider-plant-vs-dracaena/ 18%",
+   "owner": "agent",
+   "raw_monthly_clicks": 10.3,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 4.1,
+   "effort_weeks": 3,
+   "score": 16.46
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"blue house plants\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/blue-house-plants/",
+   "evidence": "120 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 7.7,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 2.7,
+   "effort_weeks": 2,
+   "score": 16.2
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"outdoor plant that looks like a spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "5 URLs share 73 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
+   "owner": "agent",
+   "raw_monthly_clicks": 8.5,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 3.4,
+   "effort_weeks": 3,
+   "score": 13.54
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"plants that look like spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "5 URLs share 59 impr.: /plants-that-look-like-spider-plants/ 24%, /plants-that-look-like-spider-plants/ 15%, /plants-that-look-like-spider-plants/ 20%",
+   "owner": "agent",
+   "raw_monthly_clicks": 6.1,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 2.4,
+   "effort_weeks": 3,
+   "score": 9.77
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"spider plant similar\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "5 URLs share 74 impr.: /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 18%, /plants-that-look-like-spider-plants/ 19%",
+   "owner": "agent",
+   "raw_monthly_clicks": 5.4,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 2.1,
+   "effort_weeks": 3,
+   "score": 8.57
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"plant similar to spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/#complete-lookalike-identification-guide",
+   "evidence": "4 URLs share 95 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 25%",
+   "owner": "agent",
+   "raw_monthly_clicks": 4.9,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 2.0,
+   "effort_weeks": 3,
+   "score": 7.89
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"airplane plant vs spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
+   "evidence": "49 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 3.6,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 1.3,
+   "effort_weeks": 2,
+   "score": 7.65
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"houseplant vs fish tank\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "evidence": "34 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 3.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 1.0,
+   "effort_weeks": 2,
+   "score": 6.3
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"fish tank vs houseplant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "evidence": "33 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 2.8,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 1.0,
+   "effort_weeks": 2,
+   "score": 5.85
+  },
+  {
+   "type": "page1_opportunity",
+   "area": "Rankings",
+   "title": "Push \"yellow indoor plants\" from position 10.78 onto page 1: expand /yellow-house-plants/ and add internal links.",
+   "page": "https://plantastichaven.com/yellow-house-plants/",
+   "evidence": "position 10.78 · 100 impr. · 0 clicks",
+   "owner": "agent",
+   "raw_monthly_clicks": 6.4,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 1.9,
+   "effort_weeks": 4,
+   "score": 5.79
+  },
+  {
+   "type": "page1_opportunity",
+   "area": "Rankings",
+   "title": "Push \"difference between fish tank and houseplant\" from position 8.71 onto page 1: expand /house-plants-in-fish-tank/ and add internal links.",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "evidence": "position 8.71 · 78 impr. · 0 clicks",
+   "owner": "agent",
+   "raw_monthly_clicks": 5.4,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 1.6,
+   "effort_weeks": 4,
+   "score": 4.82
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /prince-of-orange-philodendron/ from /philodendron-pink-princess-care/",
+   "page": "https://plantastichaven.com/prince-of-orange-philodendron/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.3,
+   "effort_weeks": 1,
+   "score": 4.05
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /silver-sword-philodendron/ from /philodendron-silver-stripe-care/",
+   "page": "https://plantastichaven.com/silver-sword-philodendron/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.3,
+   "effort_weeks": 1,
+   "score": 4.05
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /snake-plant-toxic-to-cats-and-dogs/ from /are-spider-plants-toxic-to-cats/",
+   "page": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.3,
+   "effort_weeks": 1,
+   "score": 4.05
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /white-princess-philodendron-care/ from /philodendron-pink-princess-care/",
+   "page": "https://plantastichaven.com/white-princess-philodendron-care/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.7,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.3,
+   "effort_weeks": 1,
+   "score": 3.15
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prince-of-orange-philodendron/",
+   "page": "https://plantastichaven.com/prince-of-orange-philodendron/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.72
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /silver-sword-philodendron/",
+   "page": "https://plantastichaven.com/silver-sword-philodendron/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.72
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /philodendron-splendid/",
+   "page": "https://plantastichaven.com/philodendron-splendid/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.72
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /snake-plant-toxic-to-cats-and-dogs/",
+   "page": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.72
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /plant-house-nursery/",
+   "page": "https://plantastichaven.com/plant-house-nursery/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.9,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.64
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /philodendron-melanochrysum/",
+   "page": "https://plantastichaven.com/philodendron-melanochrysum/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.7,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.56
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /white-princess-philodendron-care/",
+   "page": "https://plantastichaven.com/white-princess-philodendron-care/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.7,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.56
+  }
+ ]
+}

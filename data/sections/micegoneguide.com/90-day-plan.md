@@ -1,0 +1,17 @@
+Non-overlapping estimate: **+0 organic clicks a month** across 1 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+
+**Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
+- Scope and baseline the new content work so month 3 starts from evidence (driver: publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ))
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/)
+  - link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/ · +0/mo adj. · 35% conf. · 1w
+
+**Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
+
+**Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
+- Publish answer pages for questions with demand and no page (driver: publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ))
+  - publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) · +1/mo adj. · 25% conf. · 4w
+
+**AI visibility** (not valued in clicks)
+- #35 Eng: add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/
+- #36 Eng: add FAQPage schema on 9 new/updated page(s), e.g. /mouse-droppings/
+- #37 Eng: shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/

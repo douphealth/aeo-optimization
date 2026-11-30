@@ -1,0 +1,46 @@
+{
+ "updated": "2026-11-30",
+ "mode": "current-only",
+ "property": "sc-domain:outdoormisting.com",
+ "window": [
+  "2026-10-28",
+  "2026-11-24"
+ ],
+ "prior": null,
+ "summary": {
+  "source": "property totals (--totals)",
+  "clicks": 11,
+  "clicks_prior": 2,
+  "impressions": 1700,
+  "impressions_prior": 1310,
+  "position": 23.58,
+  "position_prior": 21.82,
+  "low_volume": true,
+  "low_volume_threshold": 1000,
+  "prior_source": "daily totals"
+ },
+ "counts": {
+  "critical": 0,
+  "high": 0,
+  "medium": 0,
+  "unrated": 1
+ },
+ "low_volume": true,
+ "items": [
+  {
+   "type": "cannibalization",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "query": "outdoor cooling solutions",
+   "priority": "unrated",
+   "est_clicks": 1.5,
+   "basis": "est.",
+   "evidence": "3 URLs share 112 impr.: /popular-outdoor-cooling-brands/ 62%, /future-trends-outdoor-cooling-solutions/ 27%, /outdoor-cooling-solutions-humid-climates/ 12%",
+   "action": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check."
+  }
+ ],
+ "breakdown": [],
+ "not_evaluated": [
+  "declining pages",
+  "rising queries"
+ ]
+}

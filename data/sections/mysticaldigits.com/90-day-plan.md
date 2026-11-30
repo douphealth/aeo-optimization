@@ -1,0 +1,24 @@
+Non-overlapping estimate: **+0 organic clicks a month** across 14 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+
+**Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: decide on 2 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the one)
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /how-to-learn-vedic-numerology-at-home/ from /house-numerology-calculator-guide/)
+  - decide on 2 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank · +0/mo adj. · 50% conf. · 1w
+  - drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
+  - link /how-to-learn-vedic-numerology-at-home/ from /house-numerology-calculator-guide/ · +0/mo adj. · 35% conf. · 1w
+  - link /how-to-use-astrology-dice/ from /astrology/ · +0/mo adj. · 35% conf. · 1w
+
+**Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
+  - 175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to · +0/mo adj. · 30% conf. · 2w
+
+**Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
+  - concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best · +0/mo adj. · 30% conf. · 4w
+
+**AI visibility** (not valued in clicks)
+- #47 Eng: add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/
+- #48 Eng: add FAQPage schema on 31 new/updated page(s), e.g. /the-numerology-of-angel-numbers-what-do-angel-numbers-mean/
+- #49 Eng: shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/
+
+**Monetization** (not valued in clicks)
+- #21 owner: add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/
+- #22 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/

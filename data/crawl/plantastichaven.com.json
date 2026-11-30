@@ -1,7 +1,7 @@
 {
  "site": "plantastichaven.com",
  "created": "2026-11-28",
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "robots_status": 200,
  "robots_text": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /xmlrpc.php\n\nSitemap: https://plantastichaven.com/sitemap_index.xml\nSitemap: https://plantastichaven.com/post-sitemap.xml\n# IndexNow key file: https://plantastichaven.com/f056ff60bfd5f28b9a4fe565e1215afa.txt\n\n# AI crawlers: explicitly allowed (GEO/AEO)\nUser-agent: GPTBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: CCBot\nAllow: /\n",
  "blocked_ai": [],

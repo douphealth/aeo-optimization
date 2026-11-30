@@ -1,0 +1,329 @@
+{
+ "updated": "2026-11-30",
+ "headline": {
+  "adjusted_monthly_clicks": 0.0,
+  "pages": 4,
+  "site_wide_items": 3
+ },
+ "phases": [
+  {
+   "title": "Days 1-30: stop the leaks",
+   "focus": "Fixes that need no new content and pay back fastest.",
+   "workstreams": [
+    {
+     "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
+     "driver": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+     "area": "Indexation"
+    },
+    {
+     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
+     "driver": "link /french-bulldog-diet-for-seniors/ from /complete-guide-french-bulldog-nutrition/",
+     "area": "Internal links"
+    }
+   ],
+   "items": [
+    {
+     "type": "index_utility",
+     "area": "Indexation",
+     "title": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+     "page": "",
+     "evidence": "32/161 indexed · value measured: 0 clicks over 32 indexed pages in 28 days",
+     "owner": "Eng",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /french-bulldog-diet-for-seniors/ from /complete-guide-french-bulldog-nutrition/",
+     "page": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /french-bulldog-health-and-wellness/ from /french-bulldog-vs-other-breeds-a-comparison/",
+     "page": "https://frenchyfab.com/french-bulldog-health-and-wellness/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /french-bulldog-behavior-modification/ from /best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
+     "page": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /french-bulldog-care-guide/ from /",
+     "page": "https://frenchyfab.com/french-bulldog-care-guide/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "title": "Days 31-60: convert what already ranks",
+   "focus": "Refreshes, consolidation and pages Google knows but skips.",
+   "workstreams": [],
+   "items": [
+    {
+     "type": "index_discovery",
+     "area": "Indexation",
+     "title": "95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "page": "",
+     "evidence": "32/161 indexed · value measured: 0 clicks over 32 indexed pages in 28 days",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 2,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "title": "Days 61-90: compound",
+   "focus": "Slower work started now so it lands in months 4 to 6.",
+   "workstreams": [],
+   "items": [
+    {
+     "type": "index_concentrate",
+     "area": "Indexation",
+     "title": "concentrate: Google indexes 32 of 161 URLs (20%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+     "page": "",
+     "evidence": "32/161 indexed · value measured: 0 clicks over 32 indexed pages in 28 days",
+     "owner": "owner",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 4,
+     "score": 0.0
+    }
+   ]
+  }
+ ],
+ "other": {
+  "ai_visibility": [
+   {
+    "id": 44,
+    "action": "add FAQPage schema on 21 new/updated page(s), e.g. /noise-fear-in-french-bulldogs/",
+    "owner": "Eng"
+   },
+   {
+    "id": 46,
+    "action": "add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/",
+    "owner": "Eng"
+   }
+  ],
+  "monetization": [
+   {
+    "id": 19,
+    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /review-methodology/",
+    "owner": "owner"
+   },
+   {
+    "id": 20,
+    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /cost-of-owning-a-french-bulldog/",
+    "owner": "owner"
+   }
+  ]
+ },
+ "profiles": {
+  "index_technical": {
+   "confidence": 0.6,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "index_utility": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "sitemap": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "ctr_opportunity": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "template": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "links": {
+   "confidence": 0.35,
+   "effort_weeks": 1,
+   "area": "Internal links"
+  },
+  "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "rising_query": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "striking": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "index_discovery": {
+   "confidence": 0.3,
+   "effort_weeks": 2,
+   "area": "Indexation"
+  },
+  "cannibalization": {
+   "confidence": 0.4,
+   "effort_weeks": 3,
+   "area": "Consolidation"
+  },
+  "index_quality": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  },
+  "page1_opportunity": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Rankings"
+  },
+  "gap": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "New content"
+  },
+  "index_concentrate": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  }
+ },
+ "gaps": [
+  {
+   "type": "index_utility",
+   "area": "Indexation",
+   "title": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+   "page": "",
+   "evidence": "32/161 indexed · value measured: 0 clicks over 32 indexed pages in 28 days",
+   "owner": "Eng",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  },
+  {
+   "type": "index_concentrate",
+   "area": "Indexation",
+   "title": "concentrate: Google indexes 32 of 161 URLs (20%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+   "page": "",
+   "evidence": "32/161 indexed · value measured: 0 clicks over 32 indexed pages in 28 days",
+   "owner": "owner",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.0
+  },
+  {
+   "type": "index_discovery",
+   "area": "Indexation",
+   "title": "95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+   "page": "",
+   "evidence": "32/161 indexed · value measured: 0 clicks over 32 indexed pages in 28 days",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 2,
+   "score": 0.0
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /french-bulldog-diet-for-seniors/ from /complete-guide-french-bulldog-nutrition/",
+   "page": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /french-bulldog-health-and-wellness/ from /french-bulldog-vs-other-breeds-a-comparison/",
+   "page": "https://frenchyfab.com/french-bulldog-health-and-wellness/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /french-bulldog-behavior-modification/ from /best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
+   "page": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /french-bulldog-care-guide/ from /",
+   "page": "https://frenchyfab.com/french-bulldog-care-guide/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  }
+ ]
+}

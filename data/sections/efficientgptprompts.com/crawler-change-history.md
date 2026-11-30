@@ -1,2 +1,4 @@
+- 2026-11-30 · 1 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/\nSitemap: ·  · llms.txt link returns 404
 - 2026-11-29 · 1 regressions · 0 fixes
   - REGRESSION https://efficientgptprompts.com/sitemap_index.xml\n ·  · llms.txt link returns 404

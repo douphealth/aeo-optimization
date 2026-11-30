@@ -1,0 +1,649 @@
+{
+ "updated": "2026-11-30",
+ "headline": {
+  "adjusted_monthly_clicks": 11.3,
+  "pages": 23,
+  "site_wide_items": 3
+ },
+ "phases": [
+  {
+   "title": "Days 1-30: stop the leaks",
+   "focus": "Fixes that need no new content and pay back fastest.",
+   "workstreams": [
+    {
+     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
+     "driver": "link /mental-wellness/mental-wellness-guide/ from /blog/",
+     "area": "Internal links"
+    }
+   ],
+   "items": [
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /mental-wellness/mental-wellness-guide/ from /blog/",
+     "page": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 1,
+     "score": 0.9
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /mental-wellness/growth-mindset/ from /about/",
+     "page": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 1,
+     "score": 0.9
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /productivity/how-to-recover-from-burnout-while-working/ from /mental-wellness/burnout-vs-stress/",
+     "page": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 1,
+     "score": 0.9
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /personal-development/success-habits/ from /productivity/time-blocking-guide/",
+     "page": "https://gearuptogrow.com/personal-development/success-habits/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 1,
+     "score": 0.9
+    },
+    {
+     "type": "sitemap",
+     "area": "Indexation",
+     "title": "decide on 1 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank",
+     "page": "",
+     "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+     "owner": "owner",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "title": "Days 31-60: convert what already ranks",
+   "focus": "Refreshes, consolidation and pages Google knows but skips.",
+   "workstreams": [
+    {
+     "workstream": "Expand near-page-1 pages with what the top results have and they lack",
+     "driver": "answer \"time blocking\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "area": "Rankings"
+    },
+    {
+     "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
+     "driver": "52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "area": "Indexation"
+    }
+   ],
+   "items": [
+    {
+     "type": "striking",
+     "area": "Rankings",
+     "title": "answer \"time blocking\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+     "evidence": "411 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 26.5,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 9.3,
+     "effort_weeks": 2,
+     "score": 55.57
+    },
+    {
+     "type": "index_discovery",
+     "area": "Indexation",
+     "title": "52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "page": "",
+     "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.5,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.4,
+     "effort_weeks": 2,
+     "score": 2.64
+    }
+   ]
+  },
+  {
+   "title": "Days 61-90: compound",
+   "focus": "Slower work started now so it lands in months 4 to 6.",
+   "workstreams": [],
+   "items": [
+    {
+     "type": "index_concentrate",
+     "area": "Indexation",
+     "title": "concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+     "page": "",
+     "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+     "owner": "owner",
+     "raw_monthly_clicks": 2.1,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.6,
+     "effort_weeks": 4,
+     "score": 1.9
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/free-time-blocking-template/",
+     "page": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 4,
+     "score": 0.16
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/deep-work-schedule-examples/",
+     "page": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 4,
+     "score": 0.16
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/focus-at-work-when-interrupted/",
+     "page": "https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 4,
+     "score": 0.16
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /personal-development/habit-stacking/",
+     "page": "https://gearuptogrow.com/personal-development/habit-stacking/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 4,
+     "score": 0.16
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /mental-wellness/positive-affirmations/",
+     "page": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 4,
+     "score": 0.16
+    }
+   ]
+  }
+ ],
+ "other": {
+  "ai_visibility": [],
+  "monetization": [
+   {
+    "id": 15,
+    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /productivity/best-todo-list-apps/",
+    "owner": "owner"
+   },
+   {
+    "id": 16,
+    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /productivity/best-habit-tracker-apps/",
+    "owner": "owner"
+   }
+  ]
+ },
+ "profiles": {
+  "index_technical": {
+   "confidence": 0.6,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "index_utility": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "sitemap": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "ctr_opportunity": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "template": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "links": {
+   "confidence": 0.35,
+   "effort_weeks": 1,
+   "area": "Internal links"
+  },
+  "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "rising_query": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "striking": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "index_discovery": {
+   "confidence": 0.3,
+   "effort_weeks": 2,
+   "area": "Indexation"
+  },
+  "cannibalization": {
+   "confidence": 0.4,
+   "effort_weeks": 3,
+   "area": "Consolidation"
+  },
+  "index_quality": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  },
+  "page1_opportunity": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Rankings"
+  },
+  "gap": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "New content"
+  },
+  "index_concentrate": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  }
+ },
+ "gaps": [
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"time blocking\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+   "evidence": "411 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 26.5,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 9.3,
+   "effort_weeks": 2,
+   "score": 55.57
+  },
+  {
+   "type": "index_discovery",
+   "area": "Indexation",
+   "title": "52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+   "page": "",
+   "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.5,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.4,
+   "effort_weeks": 2,
+   "score": 2.64
+  },
+  {
+   "type": "index_concentrate",
+   "area": "Indexation",
+   "title": "concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+   "page": "",
+   "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+   "owner": "owner",
+   "raw_monthly_clicks": 2.1,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.6,
+   "effort_weeks": 4,
+   "score": 1.9
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /mental-wellness/mental-wellness-guide/ from /blog/",
+   "page": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 1,
+   "score": 0.9
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /mental-wellness/growth-mindset/ from /about/",
+   "page": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 1,
+   "score": 0.9
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /productivity/how-to-recover-from-burnout-while-working/ from /mental-wellness/burnout-vs-stress/",
+   "page": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 1,
+   "score": 0.9
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /personal-development/success-habits/ from /productivity/time-blocking-guide/",
+   "page": "https://gearuptogrow.com/personal-development/success-habits/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 1,
+   "score": 0.9
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/free-time-blocking-template/",
+   "page": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/deep-work-schedule-examples/",
+   "page": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/focus-at-work-when-interrupted/",
+   "page": "https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /personal-development/habit-stacking/",
+   "page": "https://gearuptogrow.com/personal-development/habit-stacking/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /mental-wellness/positive-affirmations/",
+   "page": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /mental-wellness/gratitude-power/",
+   "page": "https://gearuptogrow.com/mental-wellness/gratitude-power/",
+   "evidence": "crawled, not indexed: thin (485 words)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
+   "page": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /mental-wellness/mindfulness-exercises/",
+   "page": "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /personal-development/self-esteem/",
+   "page": "https://gearuptogrow.com/personal-development/self-esteem/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/productivity-mindset/",
+   "page": "https://gearuptogrow.com/productivity/productivity-mindset/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /personal-development/visualization/",
+   "page": "https://gearuptogrow.com/personal-development/visualization/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/productivity-secrets/",
+   "page": "https://gearuptogrow.com/productivity/productivity-secrets/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /learning-development/conscious-practice/",
+   "page": "https://gearuptogrow.com/learning-development/conscious-practice/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /personal-development/build-confidence/",
+   "page": "https://gearuptogrow.com/personal-development/build-confidence/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /health/focus-supplements/",
+   "page": "https://gearuptogrow.com/health/focus-supplements/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /productivity/ditch-todo-lists/",
+   "page": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.16
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /personal-development/boost-motivation/",
+   "page": "https://gearuptogrow.com/personal-development/boost-motivation/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /focus-habit-reset/",
+   "page": "https://gearuptogrow.com/focus-habit-reset/",
+   "evidence": "crawled, not indexed: AEO score 68",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "sitemap",
+   "area": "Indexation",
+   "title": "decide on 1 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank",
+   "page": "",
+   "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+   "owner": "owner",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  }
+ ]
+}

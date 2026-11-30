@@ -1,0 +1,198 @@
+{
+ "updated": "2026-11-30",
+ "headline": {
+  "adjusted_monthly_clicks": 0.0,
+  "pages": 1,
+  "site_wide_items": 1
+ },
+ "phases": [
+  {
+   "title": "Days 1-30: stop the leaks",
+   "focus": "Fixes that need no new content and pay back fastest.",
+   "workstreams": [
+    {
+     "workstream": "Scope and baseline the new content work so month 3 starts from evidence",
+     "driver": "publish an answer page for \"how many babies do mice have\" (answer-first intro, table, FAQ)",
+     "area": "New content"
+    },
+    {
+     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
+     "driver": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
+     "area": "Internal links"
+    }
+   ],
+   "items": [
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
+     "page": "https://micegoneguide.com/mice-allergy-risks/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "title": "Days 31-60: convert what already ranks",
+   "focus": "Refreshes, consolidation and pages Google knows but skips.",
+   "workstreams": [],
+   "items": []
+  },
+  {
+   "title": "Days 61-90: compound",
+   "focus": "Slower work started now so it lands in months 4 to 6.",
+   "workstreams": [
+    {
+     "workstream": "Publish answer pages for questions with demand and no page",
+     "driver": "publish an answer page for \"how many babies do mice have\" (answer-first intro, table, FAQ)",
+     "area": "New content"
+    }
+   ],
+   "items": [
+    {
+     "type": "gap",
+     "area": "New content",
+     "title": "publish an answer page for \"how many babies do mice have\" (answer-first intro, table, FAQ)",
+     "page": "",
+     "evidence": "47 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 2.6,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.6,
+     "effort_weeks": 4,
+     "score": 1.93
+    }
+   ]
+  }
+ ],
+ "other": {
+  "ai_visibility": [
+   {
+    "id": 35,
+    "action": "add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/",
+    "owner": "Eng"
+   },
+   {
+    "id": 36,
+    "action": "add FAQPage schema on 9 new/updated page(s), e.g. /mouse-droppings/",
+    "owner": "Eng"
+   },
+   {
+    "id": 37,
+    "action": "shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/",
+    "owner": "Eng"
+   }
+  ],
+  "monetization": []
+ },
+ "profiles": {
+  "index_technical": {
+   "confidence": 0.6,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "index_utility": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "sitemap": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "ctr_opportunity": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "template": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "links": {
+   "confidence": 0.35,
+   "effort_weeks": 1,
+   "area": "Internal links"
+  },
+  "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "rising_query": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "striking": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "index_discovery": {
+   "confidence": 0.3,
+   "effort_weeks": 2,
+   "area": "Indexation"
+  },
+  "cannibalization": {
+   "confidence": 0.4,
+   "effort_weeks": 3,
+   "area": "Consolidation"
+  },
+  "index_quality": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  },
+  "page1_opportunity": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Rankings"
+  },
+  "gap": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "New content"
+  },
+  "index_concentrate": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  }
+ },
+ "gaps": [
+  {
+   "type": "gap",
+   "area": "New content",
+   "title": "publish an answer page for \"how many babies do mice have\" (answer-first intro, table, FAQ)",
+   "page": "",
+   "evidence": "47 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 2.6,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.6,
+   "effort_weeks": 4,
+   "score": 1.93
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
+   "page": "https://micegoneguide.com/mice-allergy-risks/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  }
+ ]
+}

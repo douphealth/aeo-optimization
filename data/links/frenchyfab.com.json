@@ -1,0 +1,96 @@
+{
+ "updated": "2026-11-30",
+ "suggestions": [
+  {
+   "target": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+   "title": "Senior French Bulldog Nutrition: Step-by-Step Guide",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Senior French Bulldog Nutrition",
+    "Senior French Bulldog"
+   ],
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/complete-guide-french-bulldog-nutrition/",
+     "title": "What Do French Bulldogs Eat? Diet, Portions & Food Guide",
+     "relevance": 0.34,
+     "strength": 2.5,
+     "score": 1.174
+    },
+    {
+     "url": "https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/",
+     "title": "French Bulldog Nutrition for Picky Eaters: Food Toppers",
+     "relevance": 0.34,
+     "strength": 2.2,
+     "score": 1.092
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-health-and-wellness/",
+   "title": "French Bulldog Health: Daily Care Tips for Owners",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Health"
+   ],
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/",
+     "title": "French Bulldog vs Pug vs Boston Terrier: Traits, Health",
+     "relevance": 0.3,
+     "strength": 2.0,
+     "score": 0.915
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+   "title": "French Bulldog Behavior Problems: Triggers, Training Plans",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Behavior Problems",
+    "French Bulldog Behavior"
+   ],
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
+     "title": "Best Dog Food for a French Bulldog With a Sensitive Stomach",
+     "relevance": 0.35,
+     "strength": 2.1,
+     "score": 1.074
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-training-hub/",
+     "title": "French Bulldog Training & Behavior Hub",
+     "relevance": 0.31,
+     "strength": 2.5,
+     "score": 1.062
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-care-guide/",
+   "title": "French Bulldog Care Guide: Health, Feeding & Safety | Frenchy Fab",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Care Guide",
+    "French Bulldog Care"
+   ],
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/",
+     "title": "Frenchy Fab: French Bulldog Care, Health and Training",
+     "relevance": 0.44,
+     "strength": 2.7,
+     "score": 1.618
+    }
+   ]
+  }
+ ],
+ "targets": 126,
+ "orphans": 0
+}

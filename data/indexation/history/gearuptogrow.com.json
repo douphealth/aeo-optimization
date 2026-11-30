@@ -1,0 +1,15 @@
+[
+ {
+  "date": "2026-11-30",
+  "inspected": "2026-11-27",
+  "total": 109,
+  "indexed": 38,
+  "counts": {
+   "indexed": 38,
+   "crawled": 18,
+   "unknown": 14,
+   "discovered": 38,
+   "technical": 1
+  }
+ }
+]

@@ -1,0 +1,407 @@
+{
+ "updated": "2026-11-30",
+ "headline": {
+  "adjusted_monthly_clicks": 2.5,
+  "pages": 6,
+  "site_wide_items": 4
+ },
+ "phases": [
+  {
+   "title": "Days 1-30: stop the leaks",
+   "focus": "Fixes that need no new content and pay back fastest.",
+   "workstreams": [
+    {
+     "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
+     "driver": "Search Console reads 41 URLs from the sitemaps but 21 are content pages: drop feeds, tag/category and other non-content sitemaps from the index",
+     "area": "Indexation"
+    },
+    {
+     "workstream": "Rewrite titles and descriptions where the position earns more clicks than the page gets",
+     "driver": "drop \"- outdoormisting.com\" from the SEO title template (fixes 18 titles over 65 characters at once)",
+     "area": "Search snippets"
+    }
+   ],
+   "items": [
+    {
+     "type": "sitemap",
+     "area": "Indexation",
+     "title": "Search Console reads 41 URLs from the sitemaps but 21 are content pages: drop feeds, tag/category and other non-content sitemaps from the index",
+     "page": "",
+     "evidence": "7/21 indexed · value assumed 1 click per page per 28 days (7 indexed pages, too few to measure)",
+     "owner": "Eng",
+     "raw_monthly_clicks": 2.1,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 1.1,
+     "effort_weeks": 1,
+     "score": 12.86
+    },
+    {
+     "type": "index_utility",
+     "area": "Indexation",
+     "title": "drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+     "page": "",
+     "evidence": "7/21 indexed · value assumed 1 click per page per 28 days (7 indexed pages, too few to measure)",
+     "owner": "Eng",
+     "raw_monthly_clicks": 1.1,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.5,
+     "effort_weeks": 1,
+     "score": 6.43
+    },
+    {
+     "type": "template",
+     "area": "Search snippets",
+     "title": "drop \"- outdoormisting.com\" from the SEO title template (fixes 18 titles over 65 characters at once)",
+     "page": "",
+     "evidence": "sitewide title template; not valued in clicks",
+     "owner": "Eng",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "title": "Days 31-60: convert what already ranks",
+   "focus": "Refreshes, consolidation and pages Google knows but skips.",
+   "workstreams": [
+    {
+     "workstream": "Expand near-page-1 pages with what the top results have and they lack",
+     "driver": "answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "area": "Rankings"
+    },
+    {
+     "workstream": "One URL per query: merge split pages and redirect the rest",
+     "driver": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
+     "area": "Consolidation"
+    }
+   ],
+   "items": [
+    {
+     "type": "striking",
+     "area": "Rankings",
+     "title": "answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+     "evidence": "30 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 2.9,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 1.0,
+     "effort_weeks": 2,
+     "score": 6.07
+    },
+    {
+     "type": "index_discovery",
+     "area": "Indexation",
+     "title": "10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "page": "",
+     "evidence": "7/21 indexed · value assumed 1 click per page per 28 days (7 indexed pages, too few to measure)",
+     "owner": "agent",
+     "raw_monthly_clicks": 2.1,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.6,
+     "effort_weeks": 2,
+     "score": 3.86
+    },
+    {
+     "type": "cannibalization",
+     "area": "Consolidation",
+     "title": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
+     "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+     "evidence": "3 URLs share 112 impr.: /popular-outdoor-cooling-brands/ 62%, /future-trends-outdoor-cooling-solutions/ 27%, /outdoor-cooling-solutions-humid-climates/ 12%",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.6,
+     "confidence": 0.4,
+     "adjusted_monthly_clicks": 0.6,
+     "effort_weeks": 3,
+     "score": 2.57
+    }
+   ]
+  },
+  {
+   "title": "Days 61-90: compound",
+   "focus": "Slower work started now so it lands in months 4 to 6.",
+   "workstreams": [],
+   "items": [
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /cost-efficiency-outdoor-cooling-solutions/",
+     "page": "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.3,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.3,
+     "effort_weeks": 4,
+     "score": 0.96
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /environmental-impact-outdoor-cooling/",
+     "page": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
+     "evidence": "crawled, not indexed: AEO score 59",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.0,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.2,
+     "effort_weeks": 4,
+     "score": 0.72
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /outdoor-cooling-solutions-hot-climates/",
+     "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
+     "evidence": "crawled, not indexed: AEO score 58",
+     "owner": "agent",
+     "raw_monthly_clicks": 1.0,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.2,
+     "effort_weeks": 4,
+     "score": 0.72
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /installation-tips-outdoor-cooling-solutions/",
+     "page": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/",
+     "evidence": "crawled, not indexed: AEO score 54",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.9,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.2,
+     "effort_weeks": 4,
+     "score": 0.64
+    }
+   ]
+  }
+ ],
+ "other": {
+  "ai_visibility": [],
+  "monetization": [
+   {
+    "id": 23,
+    "action": "add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/",
+    "owner": "owner"
+   },
+   {
+    "id": 24,
+    "action": "add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/",
+    "owner": "owner"
+   }
+  ]
+ },
+ "profiles": {
+  "index_technical": {
+   "confidence": 0.6,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "index_utility": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "sitemap": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "ctr_opportunity": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "template": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Search snippets"
+  },
+  "links": {
+   "confidence": 0.35,
+   "effort_weeks": 1,
+   "area": "Internal links"
+  },
+  "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "rising_query": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "striking": {
+   "confidence": 0.35,
+   "effort_weeks": 2,
+   "area": "Rankings"
+  },
+  "index_discovery": {
+   "confidence": 0.3,
+   "effort_weeks": 2,
+   "area": "Indexation"
+  },
+  "cannibalization": {
+   "confidence": 0.4,
+   "effort_weeks": 3,
+   "area": "Consolidation"
+  },
+  "index_quality": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  },
+  "page1_opportunity": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Rankings"
+  },
+  "gap": {
+   "confidence": 0.25,
+   "effort_weeks": 4,
+   "area": "New content"
+  },
+  "index_concentrate": {
+   "confidence": 0.3,
+   "effort_weeks": 4,
+   "area": "Indexation"
+  }
+ },
+ "gaps": [
+  {
+   "type": "sitemap",
+   "area": "Indexation",
+   "title": "Search Console reads 41 URLs from the sitemaps but 21 are content pages: drop feeds, tag/category and other non-content sitemaps from the index",
+   "page": "",
+   "evidence": "7/21 indexed · value assumed 1 click per page per 28 days (7 indexed pages, too few to measure)",
+   "owner": "Eng",
+   "raw_monthly_clicks": 2.1,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 1.1,
+   "effort_weeks": 1,
+   "score": 12.86
+  },
+  {
+   "type": "index_utility",
+   "area": "Indexation",
+   "title": "drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+   "page": "",
+   "evidence": "7/21 indexed · value assumed 1 click per page per 28 days (7 indexed pages, too few to measure)",
+   "owner": "Eng",
+   "raw_monthly_clicks": 1.1,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.5,
+   "effort_weeks": 1,
+   "score": 6.43
+  },
+  {
+   "type": "striking",
+   "area": "Rankings",
+   "title": "answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+   "page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "evidence": "30 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 2.9,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 1.0,
+   "effort_weeks": 2,
+   "score": 6.07
+  },
+  {
+   "type": "index_discovery",
+   "area": "Indexation",
+   "title": "10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+   "page": "",
+   "evidence": "7/21 indexed · value assumed 1 click per page per 28 days (7 indexed pages, too few to measure)",
+   "owner": "agent",
+   "raw_monthly_clicks": 2.1,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.6,
+   "effort_weeks": 2,
+   "score": 3.86
+  },
+  {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "evidence": "3 URLs share 112 impr.: /popular-outdoor-cooling-brands/ 62%, /future-trends-outdoor-cooling-solutions/ 27%, /outdoor-cooling-solutions-humid-climates/ 12%",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.6,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 0.6,
+   "effort_weeks": 3,
+   "score": 2.57
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /cost-efficiency-outdoor-cooling-solutions/",
+   "page": "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.3,
+   "effort_weeks": 4,
+   "score": 0.96
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /environmental-impact-outdoor-cooling/",
+   "page": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
+   "evidence": "crawled, not indexed: AEO score 59",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.72
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /outdoor-cooling-solutions-hot-climates/",
+   "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
+   "evidence": "crawled, not indexed: AEO score 58",
+   "owner": "agent",
+   "raw_monthly_clicks": 1.0,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.72
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /installation-tips-outdoor-cooling-solutions/",
+   "page": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/",
+   "evidence": "crawled, not indexed: AEO score 54",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.9,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.2,
+   "effort_weeks": 4,
+   "score": 0.64
+  },
+  {
+   "type": "template",
+   "area": "Search snippets",
+   "title": "drop \"- outdoormisting.com\" from the SEO title template (fixes 18 titles over 65 characters at once)",
+   "page": "",
+   "evidence": "sitewide title template; not valued in clicks",
+   "owner": "Eng",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  }
+ ]
+}
