@@ -221,5 +221,296 @@
   "fix": "internal_links",
   "result": "skipped",
   "detail": "/the-small-town-with-big-secrets/: already links to it"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage already in the post"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1561
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1687
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/deserted-location-horror-scenarios/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1745
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/coming-of-age-ya-story-prompts/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1752
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/overcoming-fear-journal-prompts/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 1470
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 3719
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/time-dilation-and-space-travel-consequences/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1564
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-harlem-renaissance-culture-and-creativity/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1590
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1593
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 3734
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1578
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 1577
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/life-balance-journal-prompts/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1473
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/dystopian-society-scenarios/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 1539
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/futuristic-technology-and-innovations/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1542
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1572
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-secret-society-conspiracy/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1628
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-art-of-letting-go/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 1660
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/celebrating-everyday-moments/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1672
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/echoes-of-the-ancestors/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 1675
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-symphony-of-the-streets/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1677
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-fabric-of-friendship/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1682
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-ethics-of-artificial-intelligence/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1692
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-influence-of-music-on-culture/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1697
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/post-apocalyptic-horror-scenarios/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /post-apocalyptic-ya-survival-prompts/: no linkable paragraph with an anchor phrase",
+  "anchors_sig": "5e5855ab56"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/feudal-japan-samurai-and-shoguns/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "99ff7f1be9"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/exploring-idioms-and-phrases-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "1ff51a962a"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /nature-and-environment-journal-prompts/: no anchor phrase in its text; /current-events-journaling-prompts/: no anchor phrase in its text; /letting-go-journal-prompts/: no anchor phrase in its text; /childhood-memories-journal-prompts/: no anchor phrase in its text; /overcoming-challenges-journal-prompts/: no anchor phrase in its text; /daily-successes-journal-prompts/: no anchor phrase in its text; /legacy-and-life-impact-journal-prompts/: no anchor phrase in its text; /daily-reflection-prompts/: no anchor phrase in its text",
+  "anchors_sig": "2126c5ddba"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /alien-encounter-ya-story-prompts/: no anchor phrase in its text; /cosmic-wonder-and-space-exploration/: no anchor phrase in its text; /sci-fi-horror-and-cosmic-fear/: no anchor phrase in its text",
+  "anchors_sig": "d84008aa35"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/seasons-of-life/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /cultivating-resilience-journal-prompts/: no anchor phrase in its text",
+  "anchors_sig": "a4bc63d383"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "46b613857b"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://efficientgptprompts.com/the-regency-era-romance-and-manners/",
+  "target": "https://efficientgptprompts.com/world-war-ii-untold-stories/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"World War II\" → https://efficientgptprompts.com/world-war-ii-untold-stories/ (not visible yet)",
+  "anchors_sig": "17d552db65",
+  "anchor": "World War II",
+  "post_id": 1579
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/forgiveness-and-reconciliation-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "e1686e4bd4"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "e5df54d5f2"
  }
 ]

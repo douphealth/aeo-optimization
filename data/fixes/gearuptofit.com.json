@@ -184,5 +184,276 @@
   "fix": "faq_schema",
   "result": "skipped",
   "detail": "FAQPage already in the post"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness-and-health-calculators/ideal-body-weight-ibw-calculator/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness/the-best-sports-to-play-for-a-good-workout/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/nutrition/difference-between-dieting-and-healthy-eating/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness/is-hiit-bad-for-you/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/running-stress-management/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/nutrition/700-calories-a-day/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness/swimming-workouts-for-runners/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/tapering-strategies/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/review/oneplus-watch-3/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/is-running-30-minutes-a-day-enough/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/running-gut-health/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness/breathing-exercises-for-runners/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 73002
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 71901
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 67444
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/review/best-running-shoes/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 83106
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/best-running-routes/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/how-to-increase-stamina-for-running/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/review/garmin-forerunner-45-review/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/nutrition/stop-eating-refined-carbs/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/fitness/rpt-workout/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/how-long-does-it-take-for-hiit-results/: no anchor phrase in its text",
+  "anchors_sig": "94786cd3dc"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/fitness/hiit-for-flexibility/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/mobility-training/: no anchor phrase in its text",
+  "anchors_sig": "5e364cac59"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "c9d3c1d58a"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/fitness/sample-weekly-gym-workout-routines-for-men-over-40/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "d5aefea33c"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/nutrition/free-food-scanner-app/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "184515150d"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/review/nike-pegasus-trail-5/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /review/nike-acg-pegasus-trail/: no linkable paragraph with an anchor phrase",
+  "anchors_sig": "330686ff63"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/video-workout/10-min-intense-full-upper-body-workout/: no anchor phrase in its text",
+  "anchors_sig": "2a8edbb8dd"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
+  "target": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Thermogenic supplements\" → https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/ (not visible yet)",
+  "anchors_sig": "8e61bf46db",
+  "anchor": "Thermogenic supplements",
+  "post_id": 47868
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/nutrition/best-vitamin-e-supplements/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "94592570f1"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/crossfit-vs-weightlifting/: no anchor phrase in its text",
+  "anchors_sig": "921d4249be"
  }
 ]

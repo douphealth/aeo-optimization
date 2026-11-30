@@ -213,5 +213,293 @@
   "fix": "internal_links",
   "result": "skipped",
   "detail": "/french-bulldog-training-hub/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/how-to-cut-french-bulldog-nails/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage already in the post"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/leash-training-french-bulldogs/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 8819
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 3591
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 7065
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 123
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 5185
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 207
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1815
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/why-do-french-bulldogs-have-no-tail/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage already in the post"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 224
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 3555
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 9434
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/french-bulldog-health-101-guide/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 3914
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 115
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/crate-training-french-bulldog-guide/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 165
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/contact-us/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 851
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 7058
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1899
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 3725
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 3600
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 193
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 3695
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 226
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/french-bulldog-celebrities/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 7170
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1920
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "2b375863db"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "9f452d0a84"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "7a39e7ad54"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-colors-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "a05534fdbd"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/stop-french-bulldog-barking/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "6edcca0296"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-names-2025-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "2436bf458c"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "909b3b975a"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "19da5bd66e"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); /senior-french-bulldog-care-guide/: no anchor phrase in its text",
+  "anchors_sig": "f3470b26f1"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "08c3f15b59"
  }
 ]

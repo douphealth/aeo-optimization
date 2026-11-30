@@ -142,5 +142,175 @@
   "fix": "internal_links",
   "result": "skipped",
   "detail": "/the-power-trio-decoding-numerology-numbers-11-22-and-33/: no paragraph with an anchor phrase"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/angel-number-919-meaning/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 16383
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/angel-number-1111-meaning/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 16353
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/understanding-the-essence-of-house-three/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/life-path-numbers/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/the-zodiac-signs-in-numerology/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 6812
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/revealing-insights-into-16-numerology/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 1483
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 2347
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 274
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/astrology-and-self-discovery/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 5925
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/angel-number-1221-meaning/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 16387
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "68f13b84d2"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "b58187982a"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/attitude-number-insights/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "1531104f59"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/how-to-use-astrology-dice/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "52e37086f7"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://mysticaldigits.com/the-vibrant-energy-of-life-path-twenty-one/",
+  "target": "https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"manifest your dreams\" → https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/ (not visible yet)",
+  "anchors_sig": "790906e191",
+  "anchor": "manifest your dreams",
+  "post_id": 311
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/what-are-my-astrology-houses/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /house-numerology-calculator-guide/: no anchor phrase in its text; /numerology-calculators/: no anchor phrase in its text; /how-to-read-astrology-houses/: no anchor phrase in its text; /astrology-for-beginners-guide/: no linkable paragraph with an anchor phrase; /astrology-what-are-my-houses/: no anchor phrase in its text; /understanding-the-essence-of-house-three/: no anchor phrase in its text; /street-address-residence-number-compatibility-calculator/: no anchor phrase in its text; /astrological-birth-chart/: no anchor phrase in its text",
+  "anchors_sig": "44da0f7256"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/numerology-name-change-after-divorce/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "0d2c91516e"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/exploring-the-meaning-of-angel-numbers-in-numerology/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /understanding-the-essence-decoding-numerology-6/: no anchor phrase in its text; /zodiac-compatibility-a-comprehensive-guide-to-love-and-relationships/: no anchor phrase in its text; /the-art-of-electional-astrology/: no anchor phrase in its text",
+  "anchors_sig": "f1f6722d27"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/numerology-for-career-change/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "31e04dbfcf"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://mysticaldigits.com/how-calculate-numerology-for-name/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /calculate-destiny-number-by-name/: no anchor phrase in its text; /numerology-business-name-calculator-boost-your-success/: no anchor phrase in its text",
+  "anchors_sig": "0841d6b734"
  }
 ]

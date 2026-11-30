@@ -198,5 +198,231 @@
   "result": "saved",
   "detail": "saved; not visible yet (cache?)",
   "post_id": 207943615
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 207950696
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 207943842
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 207945795
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 26027
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 852
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 207940019
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 34642
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 33391
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 35015
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 34435
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 33285
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
+  "fix": "faq_schema",
+  "result": "saved",
+  "detail": "saved; not visible yet (cache?)",
+  "post_id": 207950111
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/disclaimer/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 33087
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/privacy-policy/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 7404
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/content-strategy-guide/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage already in the post"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
+  "fix": "faq_schema",
+  "result": "live",
+  "detail": "confirmed on the live page",
+  "post_id": 207967223
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/cookie-policy/",
+  "fix": "faq_schema",
+  "result": "skipped",
+  "detail": "FAQPage already in the post"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "4f886a10eb"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/struggling-with-wordpress/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"best affiliate programs for beginners\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+  "anchors_sig": "8cbcca362b",
+  "anchor": "best affiliate programs for beginners",
+  "post_id": 245
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "30645021dd"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "f1ddada4f5"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "4c00afcdea"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/skool-affiliate-program-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "71e6d982cf"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "f53ea641e1"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "84853d55f2"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/surfer-ai/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "02abc1beda"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "371626ddd1"
  }
 ]

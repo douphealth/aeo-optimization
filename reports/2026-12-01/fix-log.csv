@@ -1,0 +1,208 @@
+date,site,url,target,fix,result,detail
+2026-12-01,gearuptofit.com,https://gearuptofit.com/review/nike-acg-pegasus-trail/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness-and-health-calculators/ideal-body-weight-ibw-calculator/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness/the-best-sports-to-play-for-a-good-workout/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/nutrition/difference-between-dieting-and-healthy-eating/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness/is-hiit-bad-for-you/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/running-stress-management/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/nutrition/700-calories-a-day/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness/swimming-workouts-for-runners/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/tapering-strategies/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/review/oneplus-watch-3/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/is-running-30-minutes-a-day-enough/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/running-gut-health/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness/breathing-exercises-for-runners/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/review/best-running-shoes/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/best-running-routes/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/how-to-increase-stamina-for-running/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/review/garmin-forerunner-45-review/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/nutrition/stop-eating-refined-carbs/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,https://gearuptofit.com/fitness/rpt-workout/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/how-long-does-it-take-for-hiit-results/: no anchor phrase in its text"
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/fitness/hiit-for-flexibility/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/mobility-training/: no anchor phrase in its text"
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/review/li-ning-feidian-6-elite/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)"
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/fitness/sample-weekly-gym-workout-routines-for-men-over-40/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)"
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/nutrition/free-food-scanner-app/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)"
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/review/nike-pegasus-trail-5/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /review/nike-acg-pegasus-trail/: no linkable paragraph with an anchor phrase"
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/video-workout/10-min-intense-full-upper-body-workout/: no anchor phrase in its text"
+2026-12-01,gearuptofit.com,https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/,https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/,internal_links,saved,"""Thermogenic supplements"" → https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/ (not visible yet)"
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/nutrition/best-vitamin-e-supplements/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)"
+2026-12-01,gearuptofit.com,,https://gearuptofit.com/review/best-smartwatches-for-weightlifters/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/crossfit-vs-weightlifting/: no anchor phrase in its text"
+2026-12-01,plantastichaven.com,https://plantastichaven.com/philodendron-birkin/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/snake-plant-mushy-leaves/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/easy-indoor-plants-for-beginners/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/spider-plant-vs-dracaena/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/african-house-plants/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/spider-cactus-plant/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/maranta-vs-calathea/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/monstera-light-requirements/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/how-often-to-water-indoor-plants/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/monstera-not-splitting/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/lemon-lime-philodendron-care/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/why-is-philodendron-turning-yellow/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/philodendron-mayoi/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/monstera-care-guide/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/snake-plant-yellow-leaves/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/plant-care-starter/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/pruning-spider-plants/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/pothos-and-philodendron-differences/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/snake-plant-watering-guide/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/philodendron-leaves-curling-and-yellow/,,faq_schema,skipped,FAQPage already in the post
+2026-12-01,plantastichaven.com,https://plantastichaven.com/houseplants-for-bathrooms/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/house-plant-appreciation-day/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/houseplant-subscription-boxes/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,https://plantastichaven.com/spider-plant-leaves-curling/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,plantastichaven.com,,https://plantastichaven.com/watering-needs-of-philodendrons/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)"
+2026-12-01,plantastichaven.com,https://plantastichaven.com/houseplants-for-low-light/,https://plantastichaven.com/string-of-pearls-plant-care/,internal_links,saved,"""string of pearls"" → https://plantastichaven.com/string-of-pearls-plant-care/ (not visible yet)"
+2026-12-01,plantastichaven.com,,https://plantastichaven.com/how-cold-can-philodendron-tolerate/,internal_links,deferred,"no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again); /lemon-lime-philodendron-care/: already edited this run"
+2026-12-01,plantastichaven.com,,https://plantastichaven.com/houseplants-for-low-light/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again); /houseplants-for-air-conditioning/: no anchor phrase in its text"
+2026-12-01,plantastichaven.com,,https://plantastichaven.com/pink-spider-plant/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)"
+2026-12-01,plantastichaven.com,,https://plantastichaven.com/purple-spider-plant/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)"
+2026-12-01,plantastichaven.com,,https://plantastichaven.com/how-to-start-a-philodendron/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again); /monstera-care-guide/: no anchor phrase in its text"
+2026-12-01,plantastichaven.com,https://plantastichaven.com/japanese-house-plants/,https://plantastichaven.com/houseplants-for-mental-health/,internal_links,saved,"""mental health"" → https://plantastichaven.com/houseplants-for-mental-health/ (not visible yet)"
+2026-12-01,plantastichaven.com,,https://plantastichaven.com/house-plants-in-fish-tank/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)"
+2026-12-01,plantastichaven.com,,https://plantastichaven.com/blue-house-plants/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/snap-traps-for-mice/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/best-bait-for-mouse-traps/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/natural-mouse-repellents/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/safely-remove-mice/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/rodent-infestation-cleanup-protocols/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/diy-mouse-traps/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/humane-mouse-traps/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/diseases-from-mice/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,micegoneguide.com,,https://micegoneguide.com/rats-vs-mice-whats-the-difference/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/productivity/time-blocking-guide/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/personal-development/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/health/mental-health-sleep/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/personal-development/self-improvement-steps/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/personal-development/mini-habits/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/personal-development/comfort-zone/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/personal-development/journaling-self-improvement/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again); /personal-development/self-improvement/: no anchor phrase in its text; /personal-development/self-improvement-steps/: no anchor phrase in its text"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/mental-wellness/stress-creativity/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/mental-wellness/journaling-benefits/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,gearuptogrow.com,,https://gearuptogrow.com/personal-development/reward-yourself/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/ai/agility-writer-review/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/disclaimer/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/privacy-policy/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/content-strategy-guide/,,faq_schema,skipped,FAQPage already in the post
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/affiliate-tools/,,faq_schema,live,confirmed on the live page
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/cookie-policy/,,faq_schema,skipped,FAQPage already in the post
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,https://affiliatemarketingforsuccess.com/affiliate-marketing/struggling-with-wordpress/,https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/,internal_links,live,"""best affiliate programs for beginners"" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/"
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/review/skool-affiliate-program-review/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/ai/originality-ai-review/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/review/surfer-ai/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,affiliatemarketingforsuccess.com,,https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,https://frenchyfab.com/how-to-cut-french-bulldog-nails/,,faq_schema,skipped,FAQPage already in the post
+2026-12-01,frenchyfab.com,https://frenchyfab.com/leash-training-french-bulldogs/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/cost-of-owning-a-french-bulldog/,,faq_schema,live,confirmed on the live page
+2026-12-01,frenchyfab.com,https://frenchyfab.com/omega-3-supplements-french-bulldogs/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/managing-french-bulldog-hyperactivity/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/raw-food-diet-for-french-bulldogs/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/why-do-french-bulldogs-have-no-tail/,,faq_schema,skipped,FAQPage already in the post
+2026-12-01,frenchyfab.com,https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/french-bulldog-health-101-guide/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/french-bulldog-eye-care-protocol/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/crate-training-french-bulldog-guide/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/contact-us/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/are-french-bulldogs-good-with-kids/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/french-bulldog-healthy-treats-guide/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/what-can-french-bulldogs-not-eat/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/french-bulldog-celebrities/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/french-bulldog-colors-guide/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/stop-french-bulldog-barking/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/french-bulldog-names-2025-guide/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/french-bulldog-hydration-tips/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/french-bulldog-diet-for-seniors/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); /senior-french-bulldog-care-guide/: no anchor phrase in its text"
+2026-12-01,frenchyfab.com,,https://frenchyfab.com/managing-french-bulldog-hyperactivity/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)"
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/angel-number-919-meaning/,,faq_schema,live,confirmed on the live page
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/angel-number-1111-meaning/,,faq_schema,live,confirmed on the live page
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/understanding-the-essence-of-house-three/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/life-path-numbers/,,faq_schema,skipped,FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/the-zodiac-signs-in-numerology/,,faq_schema,live,confirmed on the live page
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/revealing-insights-into-16-numerology/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3/,,faq_schema,live,confirmed on the live page
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/astrology-and-self-discovery/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/angel-number-1221-meaning/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)"
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)"
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/attitude-number-insights/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)"
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/how-to-use-astrology-dice/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)"
+2026-12-01,mysticaldigits.com,https://mysticaldigits.com/the-vibrant-energy-of-life-path-twenty-one/,https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/,internal_links,saved,"""manifest your dreams"" → https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/ (not visible yet)"
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/what-are-my-astrology-houses/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /house-numerology-calculator-guide/: no anchor phrase in its text; /numerology-calculators/: no anchor phrase in its text; /how-to-read-astrology-houses/: no anchor phrase in its text; /astrology-for-beginners-guide/: no linkable paragraph with an anchor phrase; /astrology-what-are-my-houses/: no anchor phrase in its text; /understanding-the-essence-of-house-three/: no anchor phrase in its text; /street-address-residence-number-compatibility-calculator/: no anchor phrase in its text; /astrological-birth-chart/: no anchor phrase in its text"
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/numerology-name-change-after-divorce/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)"
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/exploring-the-meaning-of-angel-numbers-in-numerology/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /understanding-the-essence-decoding-numerology-6/: no anchor phrase in its text; /zodiac-compatibility-a-comprehensive-guide-to-love-and-relationships/: no anchor phrase in its text; /the-art-of-electional-astrology/: no anchor phrase in its text"
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/numerology-for-career-change/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)"
+2026-12-01,mysticaldigits.com,,https://mysticaldigits.com/how-calculate-numerology-for-name/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /calculate-destiny-number-by-name/: no anchor phrase in its text; /numerology-business-name-calculator-boost-your-success/: no anchor phrase in its text"
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/25-revenue-focused-ai-prompts/,,faq_schema,skipped,FAQPage already in the post
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/heroes-and-villains-in-fantasy/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-impact-of-technology-on-society/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/deserted-location-horror-scenarios/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/coming-of-age-ya-story-prompts/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/overcoming-fear-journal-prompts/,,faq_schema,live,confirmed on the live page
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/time-dilation-and-space-travel-consequences/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-harlem-renaissance-culture-and-creativity/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/,,faq_schema,live,confirmed on the live page
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners/,,faq_schema,live,confirmed on the live page
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/life-balance-journal-prompts/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/dystopian-society-scenarios/,,faq_schema,live,confirmed on the live page
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/futuristic-technology-and-innovations/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-secret-society-conspiracy/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-art-of-letting-go/,,faq_schema,live,confirmed on the live page
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/celebrating-everyday-moments/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/echoes-of-the-ancestors/,,faq_schema,live,confirmed on the live page
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-symphony-of-the-streets/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-fabric-of-friendship/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-ethics-of-artificial-intelligence/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-influence-of-music-on-culture/,,faq_schema,saved,saved; not visible yet (cache?)
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/post-apocalyptic-horror-scenarios/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /post-apocalyptic-ya-survival-prompts/: no linkable paragraph with an anchor phrase"
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/feudal-japan-samurai-and-shoguns/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)"
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/exploring-idioms-and-phrases-prompts/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)"
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/travel-reflection-journal-prompts/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /nature-and-environment-journal-prompts/: no anchor phrase in its text; /current-events-journaling-prompts/: no anchor phrase in its text; /letting-go-journal-prompts/: no anchor phrase in its text; /childhood-memories-journal-prompts/: no anchor phrase in its text; /overcoming-challenges-journal-prompts/: no anchor phrase in its text; /daily-successes-journal-prompts/: no anchor phrase in its text; /legacy-and-life-impact-journal-prompts/: no anchor phrase in its text; /daily-reflection-prompts/: no anchor phrase in its text"
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/cosmic-encounters-alien-prompts/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /alien-encounter-ya-story-prompts/: no anchor phrase in its text; /cosmic-wonder-and-space-exploration/: no anchor phrase in its text; /sci-fi-horror-and-cosmic-fear/: no anchor phrase in its text"
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/seasons-of-life/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /cultivating-resilience-journal-prompts/: no anchor phrase in its text"
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)"
+2026-12-01,efficientgptprompts.com,https://efficientgptprompts.com/the-regency-era-romance-and-manners/,https://efficientgptprompts.com/world-war-ii-untold-stories/,internal_links,saved,"""World War II"" → https://efficientgptprompts.com/world-war-ii-untold-stories/ (not visible yet)"
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/forgiveness-and-reconciliation-prompts/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)"
+2026-12-01,efficientgptprompts.com,,https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/,internal_links,skipped,"no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)"

@@ -1944,5 +1944,33 @@
   "evidence": "10 not indexed · 1 orphans",
   "impact": 3.0,
   "key": "links-plan"
+ },
+ {
+  "id": 140,
+  "site": "gearuptofit.com",
+  "action": "21 posts have FAQPage markup in WordPress that never reaches the live page: find the plugin or theme setting that strips <script> from post content, e.g. https://gearuptofit.com/review/nike-acg-pegasus-trail/",
+  "source": "fix",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-11-30",
+  "done": "",
+  "link": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
+  "evidence": "21 posts on 2026-12-01",
+  "impact": 0.0,
+  "key": "hidden-faqpage-gearuptofit.com"
+ },
+ {
+  "id": 141,
+  "site": "mysticaldigits.com",
+  "action": "2 posts have FAQPage markup in WordPress that never reaches the live page: find the plugin or theme setting that strips <script> from post content, e.g. https://mysticaldigits.com/understanding-the-essence-of-house-three/",
+  "source": "fix",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-11-30",
+  "done": "",
+  "link": "https://mysticaldigits.com/understanding-the-essence-of-house-three/",
+  "evidence": "2 posts on 2026-12-01",
+  "impact": 0.0,
+  "key": "hidden-faqpage-mysticaldigits.com"
  }
 ]

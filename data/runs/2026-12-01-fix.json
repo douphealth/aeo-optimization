@@ -1,0 +1,53 @@
+{
+ "day": "2026-12-01",
+ "slot": "fix",
+ "steps": {
+  "fix": {
+   "gearuptofit.com": {
+    "planned": 35,
+    "applied": 5,
+    "seconds": 91.9
+   },
+   "plantastichaven.com": {
+    "planned": 35,
+    "applied": 26,
+    "seconds": 170.0
+   },
+   "micegoneguide.com": {
+    "planned": 10,
+    "applied": 0,
+    "seconds": 2.5
+   },
+   "gearuptogrow.com": {
+    "planned": 10,
+    "applied": 0,
+    "seconds": 2.9
+   },
+   "affiliatemarketingforsuccess.com": {
+    "planned": 27,
+    "applied": 16,
+    "seconds": 353.5
+   },
+   "frenchyfab.com": {
+    "planned": 35,
+    "applied": 23,
+    "seconds": 141.2
+   },
+   "mysticaldigits.com": {
+    "planned": 20,
+    "applied": 9,
+    "seconds": 134.7
+   },
+   "outdoormisting.com": {
+    "planned": 0,
+    "reason": "not WordPress",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "planned": 35,
+    "applied": 25,
+    "seconds": 208.4
+   }
+  }
+ }
+}
