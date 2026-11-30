@@ -33,6 +33,20 @@ def _clean_title(t: str) -> str:
     return re.split(r"\s*[:|]\s|\s[-–—]\s", t or "")[0].strip()
 
 
+FUNCTION_WORDS = set("""a an the and or of to in on for with without by at from vs versus your our my their its is are
+was be that which than as how what why when where who into about over under after before per via""".split())
+JOINERS = {"&", "and", "or", "vs", "vs.", "for", "with", "of", "to", "in", "on", "+", "-", "–", "—"}
+
+
+def _fragment_ok(frag: str, next_word: str) -> bool:
+    """A title prefix is a usable anchor only if it is a whole phrase: no punctuation inside, no dangling
+    function word, and the title continues with a joiner, so the cut is a real phrase boundary."""
+    words = frag.split()
+    if re.search(r"[^\w\s'-]", frag) or words[-1].lower() in FUNCTION_WORDS or words[0].lower() in FUNCTION_WORDS - {"how", "what", "why"}:
+        return False
+    return next_word.lower() in JOINERS   # the prefix ends where the title itself turns ("Snap Traps | for Mice")
+
+
 def anchors_for(row: dict, top_query: str, brand_terms: list[str]) -> list[str]:
     out = []
     brand = [b.lower() for b in brand_terms if b]
@@ -45,13 +59,13 @@ def anchors_for(row: dict, top_query: str, brand_terms: list[str]) -> list[str]:
             continue
         if cand.lower() not in (a.lower() for a in out):
             out.append(cand)
-    # shorter fallbacks: the first 3-4 key words of the title, in order, as they read
-    t = _clean_title(row.get("h1") or row.get("title", ""))
-    words = re.findall(r"[A-Za-z0-9']+", t)
-    for n in (4, 3):
+    # shorter fallbacks: the title's first 3-4 words exactly as they read, only when they form a whole phrase
+    words = _clean_title(row.get("h1") or row.get("title", "")).split()
+    for n in (4, 3, 2):
         if len(words) > n:
             frag = " ".join(words[:n])
-            if len(key_terms(frag)) >= 2 and frag.lower() not in (a.lower() for a in out):
+            if (len(key_terms(frag)) >= 2 and _fragment_ok(frag, words[n]) and not any(b in frag.lower() for b in brand)
+                    and frag.lower() not in (a.lower() for a in out)):
                 out.append(frag)
     return out[:5]
 
@@ -62,13 +76,17 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         return {}
     has_index = bool(sd.index)
     indexed = {k for k, r in sd.index.items() if bucket(r) == "indexed"}
+    rejected = {k for k, r in sd.index.items() if bucket(r) == "technical"}   # noindex, 404, redirect: never a link target
+    names = sorted({n.lower() for n in [*site.brand_names, *site.brand_terms, site.domain] if n and n.strip()}, key=len, reverse=True)
+    brand_re = re.compile("|".join(r"(?<![\w])" + re.escape(n) + r"(?![\w])" for n in names), re.I) if names else None
 
     def strength(k: str) -> float:
         g = sd.pages.get(k) or {}
         return 3 * g.get("clicks", 0) + g.get("impressions", 0) / 50 + (2 if k in indexed else 0)
 
     def terms(r: dict, q: str = "") -> set[str]:
-        return set(key_terms(" ".join([r.get("title", ""), r.get("h1", ""), r.get("question", ""), q])))
+        text = " ".join([r.get("title", ""), r.get("h1", ""), r.get("question", ""), q])
+        return set(key_terms(brand_re.sub(" ", text) if brand_re else text))   # topic words, not the site's name
 
     # words on most of the site's pages ("plant", "care", "guide") say nothing about topic: weight by rarity
     page_terms = {k: terms(r) for k, r in pages.items()}
@@ -80,7 +98,7 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
     targets: dict[str, dict] = {}
 
     def add(k: str, reason: str, value: float) -> None:
-        if k in pages and k not in targets:
+        if k in pages and k not in targets and k not in rejected:
             targets[k] = {"reason": reason, "value": value}
 
     for p in (index_state or {}).get("pages", []):
@@ -109,13 +127,17 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         t_weight = sum(idf(x) for x in tt)
         # the target's subject (title head and top query), so pages that only share aspects like "soil" don't match
         subject = {x for x in set(key_terms(_clean_title(row.get("h1") or row.get("title", "")))) | set(key_terms(q)) if distinctive(x)}
+        s_weight = sum(idf(x) for x in subject)
         for sk, sr in pages.items():
             if sk == k or k in set(sr.get("links") or []) or used[sk] >= MAX_PER_SOURCE:
+                continue
+            if not urlsplit(sr["url"]).path.strip("/"):   # the homepage is not a WordPress post the fixer can edit
                 continue
             if has_index and sk not in indexed:
                 continue
             shared = tt & page_terms[sk]
-            if not shared & subject:
+            hit = shared & subject
+            if not hit or sum(idf(x) for x in hit) < 0.5 * s_weight:   # the source must share the subject, not one stray word
                 continue
             rel = sum(idf(x) for x in shared) / t_weight if t_weight else 0
             if rel < 0.3:

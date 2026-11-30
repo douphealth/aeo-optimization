@@ -48,9 +48,14 @@ def _pct(now: float, before: float) -> float | None:
     return None if before <= 0 else (now - before) / before
 
 
-def measure(change: dict, windows: list[tuple[date, date, Path]], cache: dict) -> dict:
+def measure(change: dict, windows: list[tuple[date, date, Path]], cache: dict, others: list[tuple[str, str]] = ()) -> dict:
+    """Before/after for one change. `others` are (date, norm url) of every tracked change: pages changed between
+    the two windows are left out of the control, so a sitewide edit is not compared with itself."""
     d = date.fromisoformat(change["date"])
-    before = [w for w in windows if w[1] < d]
+    # a crawl-detected edit happened after `since` (the old value's last sighting) and by `date` (the first sighting
+    # of the new one): the before window must end by `since`
+    since = date.fromisoformat(change["since"]) if change.get("since") else d - timedelta(days=1)
+    before = [w for w in windows if w[1] <= since]
     after = [w for w in windows if w[0] >= d + timedelta(days=SETTLE_DAYS)]
     if not before:
         return {**change, "status": "no window before the change"}
@@ -62,34 +67,38 @@ def measure(change: dict, windows: list[tuple[date, date, Path]], cache: dict) -
         if w[2] not in cache:
             cache[w[2]] = page_metrics(w[2])
     k = norm_url(change["url"])
+    excluded = {u for dd, u in others if str(b[1]) < dd <= str(a[1])} | {k}
     pb, pa = cache[b[2]].get(k), cache[a[2]].get(k)
-    site_b = sum(v["clicks"] for kk, v in cache[b[2]].items() if kk != k)
-    site_a = sum(v["clicks"] for kk, v in cache[a[2]].items() if kk != k)
+    site_b = sum(v["clicks"] for kk, v in cache[b[2]].items() if kk not in excluded)
+    site_a = sum(v["clicks"] for kk, v in cache[a[2]].items() if kk not in excluded)
     sb, sa = _summ(pb), _summ(pa)
     page_change, control = _pct(sa["clicks"], sb["clicks"]), _pct(site_a, site_b)
     lift = None if page_change is None or control is None else round(page_change - control, 3)
+    # absolute gain against what the site's trend predicts; defined even when the page had 0 clicks before
+    gain = round(sa["clicks"] - sb["clicks"] * (1 + (control or 0)), 1)
     return {**change, "status": "measured", "before_window": f"{b[0]}..{b[1]}", "after_window": f"{a[0]}..{a[1]}",
             "before": sb, "after": sa, "page_change": None if page_change is None else round(page_change, 3),
-            "control_change": None if control is None else round(control, 3), "lift": lift}
+            "control_change": None if control is None else round(control, 3), "lift": lift, "click_gain": gain}
 
 
 def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
     """Title / H1 / meta description changes since the last run, as changes to measure."""
     p = store.data("impact", "seen", f"{site.domain}.json")
     seen = store.read_json(p, {}) or {}
-    now = {k: {"title": r.get("title", ""), "h1": r.get("h1", ""), "meta": r.get("meta_description", "")}
+    now = {k: {"title": r.get("title", ""), "h1": r.get("h1", ""), "meta": r.get("meta_description", ""), "checked": r.get("checked") or str(day)}
            for k, r in audit_rows.items() if r.get("status") == 200}
     changes = []
-    if seen:
-        for k, cur in now.items():
-            old = seen.get(k)
-            if not old:
-                continue
-            for field in ("title", "h1", "meta"):
-                if old[field] and cur[field] and old[field] != cur[field]:
-                    changes.append({"date": str(day), "url": audit_rows[k]["url"], "type": f"edit:{field}", "from": old[field][:160],
-                                    "to": cur[field][:160], "source": "crawl"})
-    store.write_json(p, now, indent=None)
+    for k, cur in now.items():
+        old = seen.get(k)
+        if not old:
+            continue
+        for field in ("title", "h1", "meta"):
+            if old.get(field) and cur[field] and old[field] != cur[field]:
+                # the edit happened after the old value was last seen and by the crawl that first saw the new one
+                changes.append({"date": cur["checked"], "since": old.get("checked") or "", "url": audit_rows[k]["url"],
+                                "type": f"edit:{field}", "from": old[field][:160], "to": cur[field][:160], "source": "crawl"})
+    # pages missing from this audit keep their last known values, so a page that drops out and returns is not an "edit"
+    store.write_json(p, {**seen, **now}, indent=None)
     return changes
 
 
@@ -104,40 +113,51 @@ def run(ctx: Ctx, site: Site) -> dict:
         if f.get("result") in ("live", "saved"):
             url = f.get("target") or f.get("url")
             new.append({"date": f["date"], "url": url, "type": f"fix:{f['fix']}", "from": "", "to": f.get("detail", "")[:160], "source": "fixer"})
+    added = []
     for c in new:
         key = (c["date"], norm_url(c["url"]), c["type"])
         if key not in known:
             known.add(key)
             changes.append(c)
+            added.append(c)
     windows = windows_archived(site.domain)
     cache: dict = {}
-    measured = [measure(c, windows, cache) for c in changes[-500:]]
+    others = [(c["date"], norm_url(c["url"])) for c in changes]
+    # a measured change keeps its result: the windows it used are eventually pruned from the archive
+    measured = [c if c.get("status") == "measured" else measure(c, windows, cache, others) for c in changes]
     by_type: dict[str, dict] = {}
     for m in measured:
-        t = by_type.setdefault(m["type"], {"changes": 0, "measured": 0, "lifts": []})
+        t = by_type.setdefault(m["type"], {"changes": 0, "measured": 0, "lifts": [], "gain": 0.0})
         t["changes"] += 1
         if m.get("status") == "measured":
             t["measured"] += 1
+            t["gain"] += m.get("click_gain") or 0
             if m.get("lift") is not None:
                 t["lifts"].append(m["lift"])
-    summary = {t: {"changes": v["changes"], "measured": v["measured"], "median_lift": round(median(v["lifts"]), 3) if v["lifts"] else None}
+    summary = {t: {"changes": v["changes"], "measured": v["measured"], "median_lift": round(median(v["lifts"]), 3) if v["lifts"] else None,
+                   "click_gain": round(v["gain"], 1)}
                for t, v in by_type.items()}
     store.write_json(store.data("impact", f"{site.domain}.json"), {"updated": str(day), "changes": measured, "by_type": summary})
     done = [m for m in measured if m.get("status") == "measured"]
     lines = ["*Do next*"]
-    wins = sorted([m for m in done if (m.get("lift") or 0) > 0.1], key=lambda m: -(m["lift"] or 0))
-    flops = sorted([m for m in done if (m.get("lift") or 0) < -0.1], key=lambda m: m["lift"] or 0)
+    clicks = lambda m: f"{(m.get('before') or {}).get('clicks', '?')}→{(m.get('after') or {}).get('clicks', '?')}"
+    site_move = lambda m: f"site {m['control_change']:+.0%}" if m.get("control_change") is not None else "site trend unknown"
+    wins = sorted([m for m in done if (m.get("click_gain") or 0) >= 3], key=lambda m: -m["click_gain"])
+    flops = sorted([m for m in done if (m.get("click_gain") or 0) <= -3], key=lambda m: m["click_gain"])
     if flops:
         f = flops[0]
-        lines.append(f"1. owner: review {f['type']} on {f['url']}: clicks {f['before']['clicks']}→{f['after']['clicks']} while the site moved {f['control_change']:+.0%}")
+        lines.append(f"1. owner: review {f['type']} on {f['url']}: clicks {clicks(f)} ({site_move(f)})")
     if wins:
         w = wins[0]
-        lines.append(f"{len(lines)}. agent: repeat {w['type']} on similar pages: {w['url']} clicks {w['before']['clicks']}→{w['after']['clicks']} (site {w['control_change']:+.0%})")
+        lines.append(f"{len(lines)}. agent: repeat {w['type']} on similar pages: {w['url']} clicks {clicks(w)} ({site_move(w)})")
     if len(lines) == 1:
         lines.append("1. nothing to act on: results are still accumulating")
-    lines.append(f"*Impact — {store.fmt_short(day)}* · {len(changes)} changes tracked · {len(done)} measured · {len(new)} new this run")
+    lines.append(f"*Impact — {store.fmt_short(day)}* · {len(changes)} changes tracked · {len(done)} measured · {len(added)} new this run")
     for t, v in sorted(summary.items(), key=lambda kv: -kv[1]["changes"])[:4]:
-        lift = f"median lift {v['median_lift']:+.0%}" if v["median_lift"] is not None else "no result yet"
+        if v["measured"]:
+            lift = f"{v['click_gain']:+.0f} clicks vs the site trend" + (f", median lift {v['median_lift']:+.0%}" if v["median_lift"] is not None else "")
+        else:
+            lift = "no result yet"
         lines.append(f"• {t}: {v['changes']} changes · {v['measured']} measured · {lift}")
-    lines.append("Lift = page change minus the rest of the site over the same windows. Correlation, not proof.")
-    return {"changes": len(changes), "measured": len(done), "new": len(new), "post": publish(ctx, "impact", site, lines)}
+    lines.append("Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.")
+    return {"changes": len(changes), "measured": len(done), "new": len(added), "post": publish(ctx, "impact", site, lines)}

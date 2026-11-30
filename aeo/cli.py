@@ -124,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
     cmd = args.command
 
     if cmd == "pitch-seo":
+        if args.site_out != "dist" and len(sites) != 1:
+            ap.error("pitch-seo --site-out needs exactly one --site (without it, each site gets its own file)")
         for s in sites:
             print(pitch.seo_export(s, Path(args.site_out) if args.site_out != "dist" else None))
         return 0

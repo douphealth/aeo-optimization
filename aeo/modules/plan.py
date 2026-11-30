@@ -14,6 +14,7 @@ Honest arithmetic, from the skill:
 """
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from urllib.parse import urlsplit
 
@@ -30,6 +31,7 @@ PROFILES = {
     "template":          (0.50, 1, "Search snippets"),
     "links":             (0.35, 1, "Internal links"),
     "declining_page":    (0.40, 2, "Content refresh"),
+    "decay":             (0.40, 2, "Content refresh"),
     "rising_query":      (0.35, 2, "Rankings"),
     "striking":          (0.35, 2, "Rankings"),
     "index_discovery":   (0.30, 2, "Indexation"),
@@ -89,7 +91,7 @@ def gather(site: Site) -> list[dict]:
         out.append(gap("links", f"link {urlsplit(s['target']).path} from {urlsplit(src).path}", s["target"], s["est_clicks"], s["reason"], "agent", v))
     opp = store.read_json(store.data("opportunities", f"{d}.json"), {}) or {}
     for it in opp.get("items", []):
-        if it.get("type") in ("striking", "gap"):
+        if it.get("type") in ("striking", "gap", "decay"):
             out.append(gap(it["type"], it["action"], it.get("page", ""), it.get("impact", 0), f"{int(it.get('impressions', 0))} impr.", "agent", v))
         elif it.get("type") == "template":   # real fix, but no click estimate the data supports
             out.append(gap("template", it["action"], "", 0.0, "sitewide title template; not valued in clicks", "Eng", v))
@@ -124,13 +126,20 @@ def build_plan(gaps: list[dict], per_phase: int = 6) -> list[dict]:
     return phases
 
 
+AI_WORK = re.compile(r"llms\.txt|faqpage|schema|json-ld|gptbot|claudebot|perplexity|crawler|ai (answer|engine|crawler)|answer[- ]first|"
+                     r"quick answer|cited|citation|entity|brand|reddit|panel|comparison|listicle|profile", re.I)
+
+
 def other_streams(site: Site) -> dict:
-    """AI visibility and monetization: ranked by their own impact score, never converted into clicks."""
+    """Work the plan cannot value in clicks, ranked by its own impact score and never converted: AI visibility,
+    monetization, and search hygiene (titles, noindex, sitemaps) that has no click estimate."""
     acts = store.open_actions(site.domain)
     money = [a for a in acts if a["source"].startswith("monetization")]
-    ai = [a for a in acts if not a["source"].startswith(("monetization", "seo:", "gsc:", "index:", "links"))]
+    rest = [a for a in acts if not a["source"].startswith(("monetization", "seo:", "gsc:", "index:", "links"))]
+    ai = [a for a in rest if a["source"] != "publish-to-index" or AI_WORK.search(a["action"])]
+    hygiene = [a for a in rest if a not in ai]
     pick = lambda rows: [{"id": a["id"], "action": a["action"], "owner": a["owner"]} for a in sorted(rows, key=lambda a: -a.get("impact", 0))[:3]]
-    return {"ai_visibility": pick(ai), "monetization": pick(money)}
+    return {"ai_visibility": pick(ai), "monetization": pick(money), "search_hygiene": pick(hygiene)}
 
 
 def markdown(site: Site, res: dict) -> str:
@@ -145,7 +154,8 @@ def markdown(site: Site, res: dict) -> str:
         for x in ph["items"][:4]:
             out.append(f"  - {x['title'][:140]} · +{x['adjusted_monthly_clicks']:.0f}/mo adj. · {x['confidence']:.0%} conf. · {x['effort_weeks']}w")
         out.append("")
-    for name, rows in (("AI visibility", res["other"]["ai_visibility"]), ("Monetization", res["other"]["monetization"])):
+    for name, rows in (("AI visibility", res["other"]["ai_visibility"]), ("Monetization", res["other"]["monetization"]),
+                       ("Search hygiene", res["other"].get("search_hygiene", []))):
         if rows:
             out.append(f"**{name}** (not valued in clicks)")
             out += [f"- #{r['id']} {r['owner']}: {r['action'][:140]}" for r in rows]

@@ -162,12 +162,15 @@ def test_indexation_diagnoses_and_values_honestly():
     assert "no internal links" in by[urls[31]]["reason"] or "orphan" in by[urls[31]]["reason"]
 
 
-def test_indexation_assumes_only_with_too_few_indexed_pages():
+def test_indexation_values_small_sites_from_measured_data_only():
     from aeo.modules.indexation import analyze
     index = {norm_url(f"https://example.com/p{i}/"): _idx(f"https://example.com/p{i}/", "URL is unknown to Google") for i in range(5)}
     index[norm_url("https://example.com/")] = _idx("https://example.com/", "Submitted and indexed", "PASS")
-    res = analyze(SITE, SearchData(domain="example.com", index=index), {}, {}, date(2026, 11, 30))
-    assert res["value_basis"].startswith("assumed")
+    sd = SearchData(domain="example.com", index=index)
+    res = analyze(SITE, sd, {}, {}, date(2026, 11, 30))
+    assert res["value_basis"].startswith("not valued") and all(p["est_clicks"] == 0 for p in res["pages"])
+    res = analyze(SITE, sd, {}, {}, date(2026, 11, 30), fallback=(0.5, 60.0, 120))
+    assert res["value_basis"].startswith("portfolio average") and res["per_page_clicks"] == 0.5
 
 
 # ---------------- internal links ----------------
@@ -276,3 +279,129 @@ def test_monday_runs_the_growth_chain_in_order():
     order = ["gsc", "opportunities", "indexation", "links", "monetize", "plan", "impact", "weekly"]
     assert [s for s in steps if s in order] == order
     assert "fix" in steps and steps.index("fix") < steps.index("standup")
+
+
+# ---------------- review fixes (adversarial review of the growth loop) ----------------
+
+HOSTILE = {
+    "jsonld": '<!-- wp:html --><script type="application/ld+json">{"text":"<p>Blue house plants are rare.</p>"}</script><!-- /wp:html -->',
+    "escaped": '<script type="application/ld+json">{"text":"<p>Blue house plants<\\/p>"}</script>',
+    "attribute": '<span data-tip="<p>Blue house plants</p>">x</span>',
+    "comment": '<!-- <p>old blue house plants</p> -->',
+    "shortcode": '<p>[aawp box="B0" title="blue house plants"] and blue house plants</p>',
+    "wrapper": '<a href="/x/"><p>blue house plants card</p></a>',
+    "heading": '<h2><p>blue house plants</p></h2>',
+    "code": '<p><code>blue house plants</code></p>',
+}
+
+
+@pytest.mark.parametrize("case", sorted(HOSTILE))
+def test_insert_link_never_writes_outside_visible_paragraph_text(case):
+    from aeo.modules.fixer import LINK_MARK, insert_link
+    raw = HOSTILE[case] + '<p>We grow blue house plants indoors.</p>'
+    new, anchor = insert_link(raw, "https://example.com/blue-house-plants/", ["blue house plants"], base="https://example.com/post/")
+    assert new.startswith(HOSTILE[case]), case                     # the hostile part is untouched
+    assert new.endswith(f'<p>We grow <a class="{LINK_MARK}" href="https://example.com/blue-house-plants/">blue house plants</a> indoors.</p>')
+
+
+@pytest.mark.parametrize("href", ['/blue-house-plants/', 'https://www.example.com/blue-house-plants', '//example.com/blue-house-plants/'])
+def test_insert_link_sees_existing_links_in_any_form(href):
+    from aeo.modules.fixer import insert_link
+    for quoted in (f'href="{href}"', f"href='{href}'", f"href={href}"):
+        raw = f'<p>See <a {quoted}>this</a>. More blue house plants.</p>'
+        assert insert_link(raw, "https://example.com/blue-house-plants/", ["blue house plants"], base="https://example.com/post/") is None
+
+
+def test_anchor_fallbacks_are_whole_phrases():
+    from aeo.modules.links import anchors_for
+    assert anchors_for({"title": "Snap Traps for Mice", "h1": ""}, "", []) == ["Snap Traps for Mice", "Snap Traps"]
+    assert anchors_for({"title": "Love in the Digital Age: Prompts", "h1": ""}, "", []) == ["Love in the Digital Age"]
+    assert anchors_for({"title": "Example Shoes for Runners", "h1": ""}, "", ["Example Shoes"]) == []
+
+
+def test_window_archive_keeps_weekly_windows_by_age(tmp_path, monkeypatch):
+    from aeo.searchdata import archive_window, windows_archived
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    f = store.data("search", "example.com")
+    _csv(f / "gsc_queries.csv", ["page", "query", "clicks", "impressions", "position"],
+         [{"page": "https://example.com/a/", "query": "q", "clicks": 1, "impressions": 100, "position": 3}])
+    end = date(2026, 6, 1)
+    for day in range(0, 200):                                  # a daily-moving API window for 200 days
+        e = end + timedelta(days=day)
+        store.write_json(f / "meta.json", {"gsc": {"start": str(e - timedelta(days=27)), "end": str(e)}})
+        archive_window("example.com")
+    ends = [b for _, b, _ in windows_archived("example.com")]
+    assert all((b2 - b1).days >= 6 for b1, b2 in zip(ends, ends[1:]))          # about one a week, not 200
+    assert timedelta(days=140) <= ends[-1] - ends[0] <= timedelta(days=150)
+
+
+def test_sibling_index_rows_never_replace_newer_own_inspections():
+    from aeo.searchdata import merge_index
+    own = [{"url": "https://example.com/a/", "inspected": "2026-11-29", "coverage": "Submitted and indexed"}]
+    sib = [{"url": "https://example.com/a/", "inspected": "2026-11-27", "coverage": "Crawled - currently not indexed"},
+           {"url": "https://example.com/b/", "inspected": "2026-11-27", "coverage": "URL is unknown to Google"}]
+    rows = {r["url"]: r for r in merge_index(own, sib)}
+    assert rows["https://example.com/a/"]["coverage"] == "Submitted and indexed" and "https://example.com/b/" in rows
+
+
+def test_refresh_index_reinspects_once_recent_urls_are_skipped(tmp_path, monkeypatch):
+    from aeo import searchdata
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    f = store.data("search", "example.com")
+    urls = [f"https://example.com/p{i}/" for i in range(6)]
+    _csv(f / "gsc_index.csv", searchdata.INDEX_FIELDS,
+         [{"url": u, "inspected": "2026-11-29" if i < 4 else "2026-11-01", "verdict": "NEUTRAL", "coverage": "Crawled - currently not indexed"}
+          for i, u in enumerate(urls)])
+    store.write_json(store.data("audit", "example.com.json"), {norm_url(u): {"url": u} for u in urls})
+    asked = []
+    monkeypatch.setattr(searchdata, "gsc_property", lambda sess, site: "sc-domain:example.com")
+    monkeypatch.setattr(searchdata, "inspect_urls", lambda sess, prop, todo, today, log=print: asked.extend(todo) or [])
+    searchdata.refresh_index(SITE, object(), date(2026, 11, 30), limit=2, log=lambda *a: None)
+    assert sorted(asked) == urls[4:]                           # the two stale URLs, not the four checked yesterday
+
+
+def test_gsc_merges_jump_link_urls(tmp_path):
+    from aeo.modules.gsc import _clean_rows
+    p = tmp_path / "q.csv"
+    _csv(p, ["page", "query", "clicks", "impressions", "position"], [
+        {"page": "https://example.com/a/", "query": "q", "clicks": 3, "impressions": 100, "position": 4},
+        {"page": "https://example.com/a/#faq", "query": "q", "clicks": 2, "impressions": 90, "position": 5}])
+    assert _clean_rows(p) == [{"query": "q", "page": "https://example.com/a/", "clicks": 5, "impressions": "100", "position": "4"}]
+
+
+def test_impact_gain_with_zero_baseline_and_changed_pages_out_of_control(tmp_path):
+    from aeo.modules.impact import measure
+    fields = ["page", "query", "clicks", "impressions", "position"]
+    w1, w2 = tmp_path / "w1.csv", tmp_path / "w2.csv"
+    _csv(w1, fields, [{"page": "https://example.com/a/", "query": "q", "clicks": 0, "impressions": 50, "position": 12},
+                      {"page": "https://example.com/b/", "query": "r", "clicks": 100, "impressions": 4000, "position": 4},
+                      {"page": "https://example.com/c/", "query": "s", "clicks": 100, "impressions": 4000, "position": 4}])
+    _csv(w2, fields, [{"page": "https://example.com/a/", "query": "q", "clicks": 6, "impressions": 300, "position": 7},
+                      {"page": "https://example.com/b/", "query": "r", "clicks": 100, "impressions": 4000, "position": 4},
+                      {"page": "https://example.com/c/", "query": "s", "clicks": 300, "impressions": 4000, "position": 2}])
+    windows = [(date(2026, 9, 1), date(2026, 9, 28), w1), (date(2026, 10, 10), date(2026, 11, 6), w2)]
+    others = [("2026-10-01", "example.com/a"), ("2026-10-02", "example.com/c")]
+    m = measure({"date": "2026-10-01", "url": "https://example.com/a/", "type": "fix:internal_links"}, windows, {}, others)
+    assert m["lift"] is None and m["click_gain"] == 6.0 and m["control_change"] == 0.0   # c changed too: not in the control
+
+
+def test_impact_keeps_measured_results(tmp_path, monkeypatch):
+    from aeo.modules import impact
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setattr(impact, "publish", lambda ctx, module, site, lines: {"lines": lines})
+    frozen = {"date": "2026-01-05", "url": "https://example.com/a/", "type": "fix:faq_schema", "status": "measured", "click_gain": 4.0}
+    store.write_json(store.data("impact", "example.com.json"), {"changes": [frozen]})
+
+    class Ctx:
+        day = date(2026, 11, 30)
+    impact.run(Ctx(), SITE)
+    saved = store.read_json(store.data("impact", "example.com.json"))
+    assert saved["changes"][0] == frozen and saved["by_type"]["fix:faq_schema"]["click_gain"] == 4.0
+
+
+def test_split_queries_are_not_also_striking_items():
+    from aeo.modules.opportunities import find
+    sd = SearchData(domain="x.com", queries=[
+        {"page": "https://x.com/a/", "query": "how to grow philodendron", "clicks": 1, "impressions": 400, "position": 7.0},
+        {"page": "https://x.com/b/", "query": "how to grow philodendron", "clicks": 0, "impressions": 120, "position": 11.0}])
+    assert not find(SITE, sd, {}, {}, covered=set(), covered_queries={"how to grow philodendron"})

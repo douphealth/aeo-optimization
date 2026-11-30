@@ -113,18 +113,22 @@ def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
              for r in _gsc_query(sess, prop, {**rng, "dimensions": ["page"]})]
     pq = _pq_rows(sess, prop, start, end)
     # the search-console-seo analysis: the prior window, plus query x device and query x country (current window)
-    f = folder(site.domain)
-    _write_csv(f / "gsc_queries_prior.csv", ["page", "query", "clicks", "impressions", "position"], _pq_rows(sess, prop, prior_start, prior_end))
+    prior = _pq_rows(sess, prop, prior_start, prior_end)
+    splits = {}
     for dim, fname in (("device", "gsc_devices.csv"), ("country", "gsc_countries.csv")):
         body = {**rng, "dataState": "final", "dimensions": ["query", dim]}
-        _write_csv(f / fname, ["query", dim, "clicks", "impressions", "position"],
-                   [{"query": r["keys"][0], dim: r["keys"][1], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
-                     "position": round(r["position"], 2)} for r in _gsc_query(sess, prop, body)])
+        splits[(dim, fname)] = [{"query": r["keys"][0], dim: r["keys"][1], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
+                                 "position": round(r["position"], 2)} for r in _gsc_query(sess, prop, body)]
     daily = [{"date": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 2)}
              for r in _gsc_query(sess, prop, {"startDate": str(end - timedelta(days=89)), "endDate": str(end), "type": "web", "dimensions": ["date"]})]
     # query x date for the weekly report (country-filtered later if configured)
     qd = [{"date": r["keys"][0], "query": r["keys"][1], "country": r["keys"][2], "clicks": r["clicks"], "impressions": r["impressions"]}
           for r in _gsc_query(sess, prop, {"startDate": str(end - timedelta(days=20)), "endDate": str(end), "type": "web", "dimensions": ["date", "query", "country"]})]
+    # every call succeeded: write the set together, then the meta that describes it
+    f = folder(site.domain)
+    _write_csv(f / "gsc_queries_prior.csv", ["page", "query", "clicks", "impressions", "position"], prior)
+    for (dim, fname), rows in splits.items():
+        _write_csv(f / fname, ["query", dim, "clicks", "impressions", "position"], rows)
     _write_csv(f / "gsc_pages.csv", ["page", "clicks", "impressions", "position"], pages)
     _write_csv(f / "gsc_queries.csv", ["page", "query", "clicks", "impressions", "position"], pq)
     _write_csv(f / "gsc_daily.csv", ["date", "clicks", "impressions", "position"], daily)
@@ -183,8 +187,8 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print) ->
             return (0, "")
         indexed = r.get("verdict") == "PASS"
         return (2 if indexed else 1, r.get("inspected", ""))
-    todo = sorted(wanted, key=rank)[:limit]
-    todo = [u for u in todo if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today - timedelta(days=6))]
+    cutoff = str(today - timedelta(days=6))
+    todo = [u for u in sorted(wanted, key=rank) if (known.get(norm_url(u)) or {}).get("inspected", "") < cutoff][:limit]
     rows = inspect_urls(sess, prop, todo, today, log=log)
     for r in rows:
         known[norm_url(r["url"])] = r
@@ -197,8 +201,15 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print) ->
 
 # ---------------- window archive (period-over-period without the API) ----------------
 
-def archive_window(domain: str, keep: int = 8) -> str:
-    """Keep each 28-day query x page window once, named by its dates, so a later run can compare against it."""
+ARCHIVE_EVERY_DAYS = 6      # the API window moves daily; one window a week is enough and keeps the repo small
+ARCHIVE_KEEP_DAYS = 150     # long enough for a prior window (28-32 days back) and impact's before window (~45 days)
+
+
+def archive_window(domain: str) -> str:
+    """Keep 28-day query x page windows, named by their dates, so later runs can compare against them.
+
+    A new window is stored when it ends at least ARCHIVE_EVERY_DAYS after the newest stored one; windows are
+    deleted by age (ARCHIVE_KEEP_DAYS before the newest end), never by count."""
     f = folder(domain)
     meta = (store.read_json(f / "meta.json", {}) or {}).get("gsc", {})
     src = f / "gsc_queries.csv"
@@ -206,11 +217,16 @@ def archive_window(domain: str, keep: int = 8) -> str:
         return ""
     arch = f / "windows"
     arch.mkdir(parents=True, exist_ok=True)
+    end = date.fromisoformat(meta["end"])
+    have = windows_archived(domain)
     name = f"{meta['start']}_{meta['end']}.csv"
-    if not (arch / name).exists():
+    newest = max((b for _, b, _ in have), default=None)
+    if not (arch / name).exists() and (newest is None or end >= newest + timedelta(days=ARCHIVE_EVERY_DAYS) or end < newest):
         (arch / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-    for old in sorted(arch.glob("*.csv"))[:-keep]:
-        old.unlink()
+    latest = max([end] + [b for _, b, _ in have])
+    for _, b, path in have:
+        if b < latest - timedelta(days=ARCHIVE_KEEP_DAYS):
+            path.unlink()
     return name
 
 
@@ -291,22 +307,36 @@ def pull_bing(site: Site, key: str, log=print) -> bool:
 
 # ---------------- fallback: a repository that already publishes the data ----------------
 
+# remote path -> (local file, kind). Kinds the API already pulled this run are skipped; index rows are merged.
 SIBLING_FILES = {
-    "gsc/{d}/pages.csv": "gsc_pages.csv",
-    "gsc/{d}/queries.csv": "gsc_queries.csv",
-    "gsc/{d}/daily.csv": "gsc_daily.csv",
-    "gsc/{d}/index.csv": "gsc_index.csv",
-    "gsc/{d}/sitemaps.csv": "gsc_sitemaps.csv",
-    "bing/{d}/queries.csv": "bing_queries.csv",
-    "bing/{d}/pages.csv": "bing_pages.csv",
-    "ga4/{d}/sources.csv": "ga4_sources.csv",
-    "ga4/{d}/sessions.csv": "ga4_sessions.csv",
+    "gsc/{d}/pages.csv": ("gsc_pages.csv", "gsc"),
+    "gsc/{d}/queries.csv": ("gsc_queries.csv", "gsc"),
+    "gsc/{d}/daily.csv": ("gsc_daily.csv", "gsc"),
+    "gsc/{d}/index.csv": ("gsc_index.csv", "index"),
+    "gsc/{d}/sitemaps.csv": ("gsc_sitemaps.csv", "sitemaps"),
+    "bing/{d}/queries.csv": ("bing_queries.csv", "bing"),
+    "bing/{d}/pages.csv": ("bing_pages.csv", "bing"),
+    "ga4/{d}/sources.csv": ("ga4_sources.csv", "ga4"),
+    "ga4/{d}/sessions.csv": ("ga4_sessions.csv", "ga4"),
 }
 
 
-def pull_sibling(site: Site, repo: str, log=print) -> int:
+def merge_index(old: list[dict], new: list[dict]) -> list[dict]:
+    """URL Inspection rows from two sources: per URL, the most recent inspection wins."""
+    rows = {norm_url(r["url"]): r for r in old if r.get("url")}
+    for r in new:
+        if r.get("url"):
+            k = norm_url(r["url"])
+            if k not in rows or (r.get("inspected") or "") >= (rows[k].get("inspected") or ""):
+                rows[k] = {f: r.get(f, "") for f in INDEX_FIELDS}
+    return sorted(rows.values(), key=lambda r: r["url"])
+
+
+def pull_sibling(site: Site, repo: str, log=print, skip: frozenset = frozenset()) -> int:
     got = 0
-    for remote, local in SIBLING_FILES.items():
+    for remote, (local, kind) in SIBLING_FILES.items():
+        if kind in skip:
+            continue
         url = f"https://raw.githubusercontent.com/{repo}/main/data/{remote.format(d=site.domain)}"
         try:
             r = requests.get(url, timeout=30)
@@ -315,11 +345,14 @@ def pull_sibling(site: Site, repo: str, log=print) -> int:
         if r.status_code == 200 and r.text.strip():
             p = folder(site.domain) / local
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(r.text, encoding="utf-8")
+            if kind == "index":
+                _write_csv(p, INDEX_FIELDS, merge_index(_read_csv(p), csv_rows(r.text)))
+            else:
+                p.write_text(r.text, encoding="utf-8")
             got += 1
     if got:
         meta = {}
-        for kind in ("gsc", "ga4", "bing"):
+        for kind in [k for k in ("gsc", "ga4", "bing") if k not in skip]:
             try:
                 m = requests.get(f"https://raw.githubusercontent.com/{repo}/main/data/{kind}/{site.domain}/meta.json", timeout=30)
                 if m.status_code == 200:
@@ -360,8 +393,9 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, st
                 used.append("bing-api")
         except Exception as exc:  # one site failing must not stop the rest
             log(f"[{site.domain}] API pull failed: {exc}")
-        if len(used) < 2 and cfg.search_data_repo:
-            if pull_sibling(site, cfg.search_data_repo, log=log):
+        if cfg.search_data_repo:
+            api = frozenset(u.split("-")[0] for u in used if u.endswith("-api"))
+            if pull_sibling(site, cfg.search_data_repo, log=log, skip=api):
                 used.append(f"repo:{cfg.search_data_repo}")
         if sess_sc:
             try:

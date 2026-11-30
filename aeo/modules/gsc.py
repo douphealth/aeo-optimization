@@ -30,7 +30,7 @@ import sys
 import tempfile
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urldefrag, urlsplit
 
 from .. import store
 from ..config import Site, norm_url
@@ -48,13 +48,17 @@ FIELDS = ["query", "page", "clicks", "impressions", "position"]
 def settings_for(site: Site, prop: str, period: int) -> dict:
     cfg = json.loads((VENDOR / "settings.json").read_text(encoding="utf-8"))
     terms = set()
+    topics = " ".join(t.lower() for t in site.topics)
     for b in [*site.brand_names, *site.brand_terms, site.domain.split(".")[0]]:
         b = " ".join(str(b).lower().split())
-        if b:
+        if not b:
+            continue
+        joined = re.sub(r"[^a-z0-9]+", "", b)
+        if joined:
+            terms.add(joined)
+        generic = " " in b and re.search(r"(?<![a-z0-9])" + re.escape(b) + r"(?![a-z0-9])", topics)
+        if b != joined and not generic:
             terms.add(b)
-            joined = re.sub(r"[^a-z0-9]+", "", b)
-            if joined:
-                terms.add(joined)
     cfg.update(gsc_property=prop, compare_period=period, data_lag_days=LAG, brand_terms=sorted(terms),
                exclude_query_patterns=[r"^(site|inurl|intitle|cache|related|info):"])
     return cfg
@@ -75,11 +79,30 @@ def curve():
 
 
 def _clean_rows(path: Path) -> list[dict]:
-    """query x page rows exactly as stored; blank queries (anonymized) are not part of the contract."""
+    """query x page rows; blank queries (anonymized) are not part of the contract. URLs that differ only by a
+    #fragment (jump links) are one page: clicks are summed, impressions and position come from the row with
+    the most impressions (Search Console counts an impression for each jump-link URL on the same result)."""
     if not path.exists():
         return []
+    merged: dict[tuple[str, str], dict] = {}
     with path.open(newline="", encoding="utf-8") as f:
-        return [{k: r.get(k, "") for k in FIELDS} for r in csv.DictReader(f) if (r.get("query") or "").strip()]
+        for r in csv.DictReader(f):
+            q = (r.get("query") or "").strip()
+            if not q:
+                continue
+            page = urldefrag(r.get("page", "")).url
+            row = {"query": r.get("query", ""), "page": page, "clicks": r.get("clicks", ""), "impressions": r.get("impressions", ""),
+                   "position": r.get("position", "")}
+            key = (row["query"], page)
+            if key not in merged:
+                merged[key] = row
+                continue
+            a = merged[key]
+            num = lambda v: float(v or 0)
+            clicks = num(a["clicks"]) + num(row["clicks"])
+            best = row if num(row["impressions"]) > num(a["impressions"]) else a
+            merged[key] = {**best, "clicks": int(clicks) if clicks == int(clicks) else clicks}
+    return list(merged.values())
 
 
 def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
@@ -155,8 +178,8 @@ def items_from(res: dict, rows: list[dict], cfg: dict, current_only: bool) -> li
                         "action": text})
         for q in (res.get("rising_queries") or []):
             page = ranking_page(q["query"])
-            pos = q.get("position_now") or 10
-            est = q["impression_gain"] * ctr_at(pos)
+            pos, prior_pos = q.get("position_now") or 10, q.get("position_prior")
+            est = max(0.0, q["impressions"] * ctr_at(pos) - (q.get("impressions_prior") or 0) * ctr_at(prior_pos or pos))
             out.append({"type": "rising_query", "page": page, "query": q["query"], "priority": q.get("priority"),
                         "est_clicks": round(est, 1), "basis": "est.", "evidence": q.get("trend", ""),
                         "action": fa["rising_query"].format(query=q["query"])})
@@ -215,7 +238,7 @@ def analyze(site: Site, day: date, log=print) -> dict:
         args = ["--current", str(t / "current.csv"), "--prior", str(t / "prior.csv"), "--config", str(t / "settings.json"),
                 "--property", prop, "--as-of", str(as_of)]
         cur_tot = totals(sd.daily, start, end)
-        pri_tot = totals(sd.daily, start - timedelta(days=period), start - timedelta(days=1))
+        pri_tot = totals(sd.daily, p_start, p_end) if p_start else totals(sd.daily, start - timedelta(days=period), start - timedelta(days=1))
         if cur_tot and (pri_tot or current_only):
             _write(t / "totals.csv", ["period", "clicks", "impressions", "position"],
                    [{"period": "current", **cur_tot}, {"period": "prior", **(cur_tot if current_only else pri_tot)}])

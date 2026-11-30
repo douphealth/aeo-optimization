@@ -18,10 +18,13 @@ every fix idempotent; the live page is re-fetched after each save and the result
 from __future__ import annotations
 
 import csv
+import html
 import json
 import re
 import time
 from collections import Counter
+from datetime import timedelta
+from urllib.parse import urljoin, urlsplit
 
 from .. import store
 from ..config import Site, norm_url
@@ -37,48 +40,85 @@ ANSWER_MARK = "aeo-quick-answer"
 LINK_MARK = "aeo-link"
 MAX_ENGINE_LINKS_PER_POST = 3
 MAX_LINKS_PER_RUN = 10
-TAG = re.compile(r"(<[^>]+>)")
-HREF = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.I)
+RETRY_SKIPPED_AFTER_DAYS = 7
+# never link inside these: comments (Gutenberg block comments too), raw-text and embedded elements
+OPAQUE = re.compile(r"<!--.*?-->|<(script|style|textarea|template|code|pre|svg|noscript|iframe|object|math)\b.*?</\1\s*>", re.S | re.I)
+# a start tag whose quoted attribute values may contain "<p>" or ">" (both are legal there)
+START_TAG = re.compile(r"""<[A-Za-z][^\s/>]*(?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*/?>""")
+QUOTED = re.compile(r"""("[^"]*"|'[^']*')""")
+SHORTCODE = re.compile(r"\[/?[A-Za-z][\w-]*(?:[\s/=][^\]]*)?\]")
+HREF = re.compile(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""", re.I)
+TAG = re.compile(r"<[^>]*>")
+# elements a paragraph or phrase must not sit inside when it is linked
+BLOCKERS = ("a", "button", "label", "summary", "figcaption", "select", "h1", "h2", "h3", "h4", "h5", "h6")
 
 
-def insert_link(raw: str, target_url: str, anchors: list[str]) -> tuple[str, str] | None:
-    """Link the first natural occurrence of an anchor phrase inside a paragraph's own text.
+def _blank(m: re.Match) -> str:
+    return re.sub(r"[^\n]", " ", m.group(0))
 
-    Never inside an existing link, a heading, the quick-answer box or an attribute; never when the post
-    already links to the target or already carries MAX_ENGINE_LINKS_PER_POST engine links.
-    Returns (new_raw, anchor_text) or None.
-    """
+
+def mask(raw: str) -> str:
+    """Same length as raw, with comments, raw-text elements and quoted attribute values blanked, so a
+    search on it only sees real markup and visible text, and its positions map 1:1 onto raw."""
+    m = OPAQUE.sub(_blank, raw)
+    return START_TAG.sub(lambda t: QUOTED.sub(lambda q: q.group(0)[0] + " " * (len(q.group(0)) - 2) + q.group(0)[-1], t.group(0)), m)
+
+
+def _inside(masked: str, pos: int) -> bool:
+    before = masked[:pos]
+    for t in BLOCKERS:
+        if len(re.findall(rf"<{t}\b", before, re.I)) > len(re.findall(rf"</{t}\s*>", before, re.I)):
+            return True
+    return False
+
+
+def links_to(raw: str, target_url: str, base: str = "") -> bool:
     target = norm_url(target_url)
-    if any(norm_url(h) == target for h in HREF.findall(raw) if h.startswith("http")):
+    for groups in HREF.findall(raw):
+        h = html.unescape(next((g for g in groups if g), "")).strip()
+        if not h or h.startswith(("#", "mailto:", "tel:", "javascript:")):
+            continue
+        if norm_url(urljoin(base or target_url, h)) == target:
+            return True
+    return False
+
+
+def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "") -> tuple[str, str] | None:
+    """Link the first natural occurrence of an anchor phrase in a paragraph's visible text.
+
+    Never inside an existing link, a heading, a button or label, the quick-answer box, a comment, a script,
+    style or code block, an attribute value or a paragraph with a shortcode. Never when the post already
+    links to the target (absolute, relative or unquoted href) or carries MAX_ENGINE_LINKS_PER_POST engine
+    links. Returns (new_raw, anchor_text) or None.
+    """
+    if links_to(raw, target_url, base) or raw.count(f'class="{LINK_MARK}"') >= MAX_ENGINE_LINKS_PER_POST:
         return None
-    if raw.count(f'class="{LINK_MARK}"') >= MAX_ENGINE_LINKS_PER_POST:
-        return None
-    href = target_url.replace('"', "%22")
+    masked = mask(raw)
+    href = html.escape(target_url, quote=True)
     for anchor in anchors:
         words = anchor.split()
         if not words:
             continue
         pat = re.compile(r"(?<![\w-])(" + r"\s+".join(re.escape(w) for w in words) + r")(?![\w-])", re.I)
-        for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p>", raw, re.S | re.I):
-            if ANSWER_MARK in pm.group(1):
+        for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p\s*>", masked, re.S | re.I):
+            s, e = pm.span(2)
+            if ANSWER_MARK in raw[pm.start(1):pm.end(1)] or SHORTCODE.search(raw[s:e]):
                 continue
-            parts = TAG.split(pm.group(2))
-            depth = 0
-            for i, part in enumerate(parts):
-                if part.startswith("<"):
-                    low = part.lower()
-                    if re.match(r"<(a|code|button)\b", low):
-                        depth += 1
-                    elif re.match(r"</(a|code|button)\s*>", low):
-                        depth = max(0, depth - 1)
-                    continue
-                if depth:
-                    continue
-                m = pat.search(part)
-                if m:
-                    parts[i] = part[:m.start()] + f'<a class="{LINK_MARK}" href="{href}">{m.group(1)}</a>' + part[m.end():]
-                    s, e = pm.span(2)
-                    return raw[:s] + "".join(parts) + raw[e:], m.group(1)
+            depth, pos = 0, s
+            for tm in list(TAG.finditer(masked, s, e)) + [None]:
+                end = tm.start() if tm else e
+                m = pat.search(masked, pos, end) if not depth else None
+                if m and raw[m.start():m.end()] == masked[m.start():m.end()] and not _inside(masked, m.start()):
+                    text = raw[m.start():m.end()]
+                    return raw[:m.start()] + f'<a class="{LINK_MARK}" href="{href}">{text}</a>' + raw[m.end():], text
+                if tm is None:
+                    break
+                low = tm.group(0).lower()
+                if re.match(r"<(a|button|label)\b", low):
+                    depth += 1
+                elif re.match(r"</(a|button|label)\s*>", low):
+                    depth = max(0, depth - 1)
+                pos = tm.end()
     return None
 
 
@@ -105,12 +145,15 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
                 out.append({"url": r["url"], "fix": fix, "row": r})
     out = out[: site.max_fixes_per_run]
     if "internal_links" in allowed:
-        linked = Counter(f.get("target") for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
-                         if f.get("fix") == "internal_links" and f.get("result") in ("live", "saved"))
+        history = [f for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or [] if f.get("fix") == "internal_links"]
+        linked = Counter(f.get("target") for f in history if f.get("result") in ("live", "saved"))
+        # a target that found no usable source recently waits, so it does not hold a slot every run
+        recent = str(ctx.day - timedelta(days=RETRY_SKIPPED_AFTER_DAYS))
+        waiting = {f.get("target") for f in history if f.get("result") in ("skipped", "error") and f.get("date", "") > recent}
         jobs = [{"url": s["target"], "fix": "internal_links", "row": {}, "target": s["target"], "anchors": s.get("anchors", []),
                  "sources": [c["url"] for c in s.get("sources", [])]}
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
-                if linked[s["target"]] < 2 and s.get("anchors")]
+                if linked[s["target"]] < 2 and s.get("anchors") and s["target"] not in waiting]
         out += jobs[:MAX_LINKS_PER_RUN]
     return out
 
@@ -118,33 +161,49 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
 def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str]) -> dict:
     """internal_links: add one contextual link to the target from the first source where an anchor already reads naturally."""
     target = job["target"]
-    rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped",
-           "detail": "no source paragraph contains an anchor phrase"}
+    rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped", "detail": ""}
+    why = []
     for src in job["sources"]:
         if norm_url(src) in touched:
+            why.append(f"{urlsplit(src).path}: already edited this run")
             continue
         post = wp.find(src)
         if not post:
+            why.append(f"{urlsplit(src).path}: no WordPress post or page at this URL")
             continue
-        hit = insert_link(post["raw"], target, job["anchors"])
+        if links_to(post["raw"], target, src):
+            why.append(f"{urlsplit(src).path}: already links to it")
+            continue
+        hit = insert_link(post["raw"], target, job["anchors"], base=src)
         if not hit:
+            why.append(f"{urlsplit(src).path}: no paragraph with an anchor phrase")
             continue
         new, anchor = hit
         rec.update(url=src, anchor=anchor)
+        touched.add(norm_url(src))          # dry runs choose sources exactly as --apply would
         if not apply:
             rec.update(result="planned", detail=f'would link "{anchor}" → {target} in post {post["id"]}')
             return rec
         backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}.html")
         if not backup.exists():
             store.write_text(backup, post["raw"])
-        wp.save(post["kind"], post["id"], new)
-        touched.add(norm_url(src))
         rec["post_id"] = post["id"]
+        try:
+            wp.save(post["kind"], post["id"], new)
+        except NoAccess:
+            raise
+        except Exception as exc:
+            # a save can commit and still fail (timeout, a hook's 500): look before calling it an error
+            after = wp.find(src)
+            if not (after and links_to(after["raw"], target, src)):
+                rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
+                return rec
         time.sleep(3)
         live = fetch_as(src, "Googlebot")
         ok = live.status == 200 and norm_url(target) in {norm_url(u) for u in parse(src, live.text).internal_links}
         rec.update(result="live" if ok else "saved", detail=f'"{anchor}" → {target}' + ("" if ok else " (not visible yet)"))
         return rec
+    rec["detail"] = "; ".join(why) or "no sources"
     return rec
 
 
@@ -230,7 +289,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     path.parent.mkdir(parents=True, exist_ok=True)
     new_file = not path.exists()
     with path.open("a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["date", "site", "url", "fix", "result", "detail"], extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=["date", "site", "url", "target", "fix", "result", "detail"], extrasaction="ignore")
         if new_file:
             w.writeheader()
         for r in log:

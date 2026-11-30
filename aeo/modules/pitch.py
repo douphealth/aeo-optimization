@@ -14,6 +14,7 @@ without real inputs is a confident fiction.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import re
 import subprocess
@@ -35,9 +36,13 @@ def main(argv: list[str]) -> int:
     if proc.returncode != 0:
         sys.stderr.write(proc.stderr)
         return proc.returncode
-    get = lambda flag: argv[argv.index(flag) + 1] if flag in argv and argv.index(flag) + 1 < len(argv) else ""
-    slug = re.sub(r"[^a-z0-9]+", "-", get("--prospect").lower()).strip("-") or "prospect"
-    out = store.path("reports", "pitches", f"{slug}-{get('--as-of')}.{'json' if '--json' in argv else 'md'}")
+    ap = argparse.ArgumentParser(add_help=False, allow_abbrev=True)
+    ap.add_argument("--prospect", default="")
+    ap.add_argument("--as-of", dest="as_of", default="")
+    ap.add_argument("--json", action="store_true")
+    known, _ = ap.parse_known_args(argv)
+    slug = re.sub(r"[^a-z0-9]+", "-", known.prospect.lower()).strip("-") or "prospect"
+    out = store.path("reports", "pitches", f"{slug}-{known.as_of}.{'json' if known.json else 'md'}")
     store.write_text(out, proc.stdout)
     sys.stdout.write(proc.stdout)
     sys.stderr.write(f"\nsaved to {out}\n")

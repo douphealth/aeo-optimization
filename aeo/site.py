@@ -318,7 +318,7 @@ def collect(today: date | None = None) -> dict:
         ix = _json(store.data("indexation", f"{d}.json"), {}) or {}
         if isinstance(ix, dict) and ix.get("total"):
             indexation[d] = {k: ix.get(k) for k in ("updated", "inspected", "total", "indexed", "rate", "counts", "findings", "value_basis", "source")}
-            index_pages += [{**pg, "site": d} for pg in (ix.get("pages") or [])[:250] if isinstance(pg, dict)]
+            index_pages += [{**pg, "site": d} for pg in (ix.get("pages") or []) if isinstance(pg, dict)]
         pl = _json(store.data("plan", f"{d}.json"), {}) or {}
         if isinstance(pl, dict) and isinstance(pl.get("headline"), dict):
             plans[d] = {k: pl.get(k) for k in ("updated", "headline", "headline_value", "phases", "other")}
@@ -398,7 +398,7 @@ def collect(today: date | None = None) -> dict:
         "answers": answers, "opportunities": opportunities[:500], "monetize": monetize, "monetize_items": monetize_items[:400],
         "targets": targets[:400], "comparison": comparison, "entity": entity,
         "gsc": gsc, "gsc_items": sorted(gsc_items, key=lambda r: -_num(r.get("est_clicks")))[:400],
-        "indexation": indexation, "index_pages": index_pages[:1500], "plans": plans,
+        "indexation": indexation, "index_pages": index_pages[:6000], "plans": plans,
         "plan_top": [r for r in ((_json(store.data("plan", "portfolio.json"), {}) or {}).get("top") or []) if isinstance(r, dict)][:30]
         if isinstance(_json(store.data("plan", "portfolio.json"), {}), dict) else [],
         "impact": impact, "impact_rows": impact_rows,

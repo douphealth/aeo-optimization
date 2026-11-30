@@ -491,7 +491,7 @@
         h("ul", null, (ph.workstreams || []).map((w) => h("li", null, h("strong", null, w.workstream), h("div", { class: "url" }, "driver: " + w.driver)))),
         (ph.items || []).length ? h("div", { class: "lines" }, ph.items.slice(0, 6).map((x) => h("div", { class: "line" }, h("span", null, x.title), h("span", null, "+" + num(x.adjusted_monthly_clicks))))) : null)));
       const other = p.other || {};
-      const streams = [["ai_visibility", "AI visibility (not valued in clicks)"], ["monetization", "Monetization (not valued in clicks)"]]
+      const streams = [["ai_visibility", "AI visibility (not valued in clicks)"], ["monetization", "Monetization (not valued in clicks)"], ["search_hygiene", "Search hygiene (not valued in clicks)"]]
         .filter(([k]) => (other[k] || []).length)
         .map(([k, label]) => h("div", { class: "card" }, h("h3", null, label), h("ul", null, other[k].map((a) => h("li", null, `#${a.id} ${a.owner}: ${a.action}`)))));
       out.push(section(`${siteName(d)}: 90-day plan`, sub, phaseCards, streams.length ? h("div", { class: "cards", style: "margin-top:12px" }, streams) : null));
@@ -505,6 +505,7 @@
         { key: "url", label: "Page", render: (r) => link(r.url, path(r.url), "url") },
         { key: "status", label: "Status", cls: "title-cell" },
         { key: "clicks", label: "Clicks before → after", render: (r) => (r.before && r.after ? `${num(r.before.clicks)} → ${num(r.after.clicks)}` : "—"), sort: (r) => (r.after ? r.after.clicks : null) },
+        { key: "click_gain", label: "Gain vs site trend", render: (r) => (r.click_gain === null || r.click_gain === undefined ? "—" : (r.click_gain >= 0 ? "+" : "") + num(r.click_gain)), sort: (r) => r.click_gain },
         { key: "lift", label: "Lift vs site", render: (r) => (r.lift === null || r.lift === undefined ? "—" : (r.lift >= 0 ? "+" : "") + Math.round(r.lift * 100) + "%"), sort: (r) => r.lift },
       ], imp, state.plan, ["isort", "idir"]) : empty("No changes tracked yet. The fixer's saves and the title or description edits the crawler sees are measured here.")));
     return out;

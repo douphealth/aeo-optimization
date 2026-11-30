@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from urllib.parse import urlsplit
 
 from .. import store
@@ -76,8 +76,18 @@ def diagnose(row: dict, audit: dict | None, dup_titles: set[str], in_sitemap: bo
             return cov, "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap", "Eng"
         if "redirect" in low:
             return cov, "list the final URL in the sitemap instead of the redirecting one", "Eng"
-        if "robots" in low or "blocked" in low:
+        if "robots" in low:
             return cov, "unblock it in robots.txt or drop it from the sitemap", "Eng"
+        if "401" in low or "unauthorized" in low:
+            return cov, "the page asks Googlebot to log in: make it public or drop it from the sitemap", "Eng"
+        if "403" in low or "forbidden" in low or "access" in low:
+            return cov, "Googlebot is refused (403): let verified Googlebot through the firewall or bot protection", "Eng"
+        if "removal" in low:
+            return cov, "a removal request hides it: cancel it in Search Console > Removals if the page should show", "owner"
+        if "5xx" in low or "server error" in low:
+            return cov, "the server errors for Googlebot: check the logs for this URL and fix the error", "Eng"
+        if "4xx" in low or "blocked" in low:
+            return cov, "the page returns an error to Googlebot: fix it or drop it from the sitemap", "Eng"
         if "duplicate" in low:
             gc = row.get("google_canonical") or "another URL"
             return f"{cov} (Google chose {gc})", "make the canonical, internal links and sitemap agree on one URL, or merge the two pages", "agent"
@@ -114,7 +124,19 @@ def diagnose(row: dict, audit: dict | None, dup_titles: set[str], in_sitemap: bo
     return cov or "unknown state", "check URL Inspection", "owner"
 
 
-def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date) -> dict:
+def portfolio_per_page(cfg) -> tuple[float, float, int] | None:
+    """Clicks per indexed page across the sites that have enough indexed pages to measure it."""
+    clicks, pages = 0.0, 0
+    for s in cfg.sites:
+        sd = load_search(s.domain)
+        idx = [k for k, r in sd.index.items() if bucket(r) == "indexed"]
+        if len(idx) >= MIN_MEASURED:
+            clicks += sum((sd.pages.get(k) or {}).get("clicks", 0) for k in idx)
+            pages += len(idx)
+    return (clicks / pages, clicks, pages) if pages else None
+
+
+def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fallback: tuple | None = None) -> dict:
     sitemap = set(crawl_state.get("sitemap_urls", []))
     rows = {k: r for k, r in sd.index.items() if not sitemap or k in sitemap}
     if not rows:
@@ -125,12 +147,16 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date) -> d
     counts = Counter(bucket(r) for r in rows.values())
     indexed = counts["indexed"]
     indexed_clicks = sum(clicks_by_page.get(k, 0) for k, r in rows.items() if bucket(r) == "indexed")
-    # what one more indexed page is worth: this site's own clicks per indexed page when it has enough of them,
-    # otherwise a stated assumption of 1 click per 28 days
+    # what one more indexed page is worth, always from measured clicks: this site's own when it has enough
+    # indexed pages, else the portfolio's, else not valued
     if indexed >= MIN_MEASURED:
         per_page, basis = indexed_clicks / indexed, f"measured: {indexed_clicks:.0f} clicks over {indexed} indexed pages in 28 days"
+    elif fallback:
+        per_page = fallback[0]
+        basis = (f"portfolio average: {fallback[1]:.0f} clicks over {fallback[2]} indexed pages in 28 days "
+                 f"({indexed} indexed here, too few to measure)")
     else:
-        per_page, basis = 1.0, f"assumed 1 click per page per 28 days ({indexed} indexed pages, too few to measure)"
+        per_page, basis = 0.0, f"not valued: {indexed} indexed pages, too few to measure"
     pages = []
     for k, r in rows.items():
         b = bucket(r)
@@ -162,7 +188,7 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date) -> d
                                    "or remove noindex from the ones that should rank"})
     utility = [p for p in pages if p["bucket"] == "utility"]
     if len(utility) >= 2:
-        findings.append({"key": "utility_in_sitemap", "owner": "Eng", "est_clicks": per_page,
+        findings.append({"key": "utility_in_sitemap", "owner": "Eng", "est_clicks": 0.0,
                          "action": f"drop {len(utility)} utility URLs (search, archive, legal, contact) from the sitemap; "
                                    "Google will not index them and they dilute crawl of content pages"})
     thin = [p for p in pages if p["bucket"] == "crawled" and (p["words"] or 9999) < 300]
@@ -175,15 +201,26 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date) -> d
         findings.append({"key": "discovery", "owner": "agent", "est_clicks": per_page * (counts["unknown"] + counts["discovered"]) * 0.2,
                          "action": f"{counts['unknown'] + counts['discovered']} URLs are unknown to Google or not crawled yet: "
                                    "add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only"})
-    sm_errors = [s for s in sd.sitemaps if int(float(s.get("errors") or 0)) or int(float(s.get("warnings") or 0))]
-    sm_urls = sum(int(float(s.get("web_urls") or 0)) for s in sd.sitemaps if not s.get("path", "").endswith("sitemap_index.xml"))
+    # sitemaps Search Console still reads (index files and feeds aside): stale ones and URL counts far above the content set
+    num = lambda v: int(float(v or 0))
+    maps = [m for m in sd.sitemaps if not m.get("path", "").endswith("sitemap_index.xml") and "/feed" not in m.get("path", "")]
+    cut = str(day - timedelta(days=90))
+    stale = [m for m in maps if (m.get("last_downloaded") or "") < cut]
+    fresh = [m for m in maps if m not in stale]
+    sm_errors = [m for m in sd.sitemaps if num(m.get("errors")) or num(m.get("warnings"))]
     if sm_errors:
-        findings.append({"key": "sitemap_errors", "owner": "Eng", "est_clicks": per_page,
-                         "action": "fix the errors Search Console reports in " + ", ".join(urlsplit(s["path"]).path for s in sm_errors[:3])})
+        findings.append({"key": "sitemap_errors", "owner": "Eng", "est_clicks": 0.0,
+                         "action": "fix the errors Search Console reports in " + ", ".join(urlsplit(m["path"]).path for m in sm_errors[:3])})
+    if stale:
+        findings.append({"key": "sitemap_stale", "owner": "owner", "est_clicks": 0.0,
+                         "action": "remove sitemaps Google stopped reading from Search Console: "
+                                   + ", ".join(f"{urlsplit(m['path']).path} (last read {m.get('last_downloaded') or 'never'})" for m in stale[:3])})
+    sm_urls = sum(num(m.get("web_urls")) for m in fresh)
     if sm_urls and sitemap and sm_urls > 1.5 * len(sitemap):
-        findings.append({"key": "sitemap_bloat", "owner": "Eng", "est_clicks": per_page * 2,
-                         "action": f"Search Console reads {sm_urls} URLs from the sitemaps but {len(sitemap)} are content pages: "
-                                   "drop feeds, tag/category and other non-content sitemaps from the index"})
+        listed = ", ".join(f"{urlsplit(m['path']).path} ({num(m.get('web_urls'))})" for m in sorted(fresh, key=lambda m: -num(m.get("web_urls")))[:4])
+        findings.append({"key": "sitemap_bloat", "owner": "Eng", "est_clicks": 0.0,
+                         "action": f"Search Console reads {sm_urls} URLs from {len(fresh)} sitemaps, but the content crawl found {len(sitemap)} pages: "
+                                   f"check each lists only pages you want indexed ({listed})"})
     findings.sort(key=lambda f: -f["est_clicks"])
     return {"updated": str(day), "inspected": max((r.get("inspected", "") for r in rows.values()), default=""),
             "source": (sd.meta.get("index") or {}).get("source") or (sd.meta.get("gsc") or {}).get("source", ""),
@@ -197,7 +234,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     sd = load_search(site.domain)
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     crawl_state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
-    res = analyze(site, sd, audit_rows, crawl_state, day)
+    res = analyze(site, sd, audit_rows, crawl_state, day, fallback=portfolio_per_page(ctx.cfg))
     if not res:
         store.log_run("indexation", site.domain, "no URL Inspection data (API secret or portfolio repository)", day)
         return {"pages": 0}

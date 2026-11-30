@@ -31,13 +31,17 @@ def expected_ctr(position: float) -> float:
     return CTR.get(max(1, round(position)), 0.01 if position <= 20 else 0.003)
 
 
-def find(site: Site, sd, audit_rows: dict, snapshots: dict | None = None, covered: set | None = None) -> list[dict]:
+def find(site: Site, sd, audit_rows: dict, snapshots: dict | None = None, covered: set | None = None,
+         covered_queries: set | None = None) -> list[dict]:
+    """covered: (page, query) pairs search-console-seo already reports; covered_queries: queries it reports for
+    every page (split queries), so no striking or gap item contradicts a consolidation."""
     items = []
     seen = set(covered or ())
+    skip_q = set(covered_queries or ())
     for q in sorted(sd.queries, key=lambda r: -r["impressions"]):
         pos, imp, clicks = q["position"], q["impressions"], q["clicks"]
         key = (norm_url(q["page"]), q["query"])
-        if key in seen:
+        if key in seen or q["query"] in skip_q:
             continue
         seen.add(key)
         if 4 <= pos <= 15 and imp >= 30:
@@ -52,7 +56,7 @@ def find(site: Site, sd, audit_rows: dict, snapshots: dict | None = None, covere
         a["impressions"] += q["impressions"]
         a["position"] = min(a["position"] or 99, q["position"] or 99)
     for q in by_query.values():
-        if q["impressions"] < 40 or not QUESTIONISH.search(q["query"]) or len(q["query"].split()) < 3:
+        if q["impressions"] < 40 or not QUESTIONISH.search(q["query"]) or len(q["query"].split()) < 3 or q["query"] in skip_q:
             continue
         page = audit_rows.get(norm_url(q["page"])) if q["page"] else best_owned_page(audit_rows, q["query"])
         terms = set(key_terms(q["query"]))
@@ -107,8 +111,9 @@ def run(ctx: Ctx, site: Site) -> dict:
         return {"items": 0}
     gsc = store.read_json(store.data("gsc", f"{site.domain}.json"), {}) or {}
     covered = {(norm_url(i.get("page", "")), i.get("query", "")) for i in gsc.get("items", [])}
+    split = {i.get("query", "") for i in gsc.get("items", []) if i.get("type") == "cannibalization"}
     snaps = _snapshot(site, sd, day)
-    items = find(site, sd, audit_rows, snaps if gsc.get("mode", "current-only") == "current-only" else {}, covered)
+    items = find(site, sd, audit_rows, snaps if gsc.get("mode", "current-only") == "current-only" else {}, covered, split)
     template = title_template(audit_rows)
     if template:
         store.add_action(site.domain, template["action"], "seo:template", "Eng", evidence=template["evidence"], impact=60.0, when=day)
