@@ -1,0 +1,45 @@
+{
+ "updated": "2026-11-30",
+ "sitemap_urls": 120,
+ "source": "github:douphealth/amazon-optimization",
+ "pulled": "2026-11-27",
+ "crawl_end": "2026-11-26",
+ "in_index": 14379,
+ "in_index_28d_ago": 13591,
+ "crawled_7d": 7298,
+ "code_5xx": 6,
+ "code_4xx": 16,
+ "blocked_by_robots": 815,
+ "code_5xx_7d_ago": 8,
+ "code_5xx_28d_ago": 10,
+ "crawled_per_day": 1043,
+ "issue_urls": 837,
+ "errors_by_type": {
+  "4xx": 50,
+  "5xx": 86,
+  "blocked_by_robots": 1
+ },
+ "sitemap_errors": [],
+ "sitemap_recovered": [
+  "https://affiliatemarketingforsuccess.com/about-us/"
+ ],
+ "sitemap_redirects": [],
+ "bing_pages_outside_sitemap": [],
+ "traffic": {
+  "end": "2026-11-25",
+  "clicks": 29,
+  "clicks_prior": 40,
+  "impressions": 2553,
+  "impressions_prior": 2708
+ },
+ "submitted_7d": 0,
+ "submitted_total": 0,
+ "findings": [
+  {
+   "key": "bing_bloat",
+   "owner": "owner",
+   "action": "Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "14,379 in Bing's index vs 120 sitemap URLs (120x); redirecting URLs Bing still crawls: top-level pages (651), http:// variants (33), /category/ archives (13)"
+  }
+ ]
+}

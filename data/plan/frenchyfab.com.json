@@ -211,6 +211,16 @@
    "confidence": 0.3,
    "effort_weeks": 4,
    "area": "Indexation"
+  },
+  "bing_index": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "url_triage": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
   }
  },
  "gaps": [

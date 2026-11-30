@@ -23,5 +23,9 @@
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
   "pulled": "2026-11-30"
+ },
+ "bingcrawl": {
+  "source": "github:douphealth/amazon-optimization",
+  "pulled": "2026-11-27"
  }
 }

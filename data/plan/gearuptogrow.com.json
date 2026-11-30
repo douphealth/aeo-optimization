@@ -3,7 +3,7 @@
  "headline": {
   "adjusted_monthly_clicks": 11.0,
   "pages": 20,
-  "site_wide_items": 3
+  "site_wide_items": 4
  },
  "phases": [
   {
@@ -31,11 +31,11 @@
      "score": 0.9
     },
     {
-     "type": "sitemap",
+     "type": "bing_index",
      "area": "Indexation",
-     "title": "decide on 1 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank",
+     "title": "Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
      "page": "",
-     "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+     "evidence": "2,541 in Bing's index vs 109 sitemap URLs (23x); redirecting URLs Bing still crawls: top-level pages (82), ?page&product= parameters (51), ?product= parameters (22); not valued in clicks",
      "owner": "owner",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
@@ -86,6 +86,19 @@
      "adjusted_monthly_clicks": 0.4,
      "effort_weeks": 2,
      "score": 2.64
+    },
+    {
+     "type": "index_discovery",
+     "area": "Indexation",
+     "title": "1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
+     "page": "",
+     "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 2,
+     "score": 0.05
     }
    ]
   },
@@ -176,7 +189,13 @@
   }
  ],
  "other": {
-  "ai_visibility": [],
+  "ai_visibility": [
+   {
+    "id": 120,
+    "action": "Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+    "owner": "owner"
+   }
+  ],
   "monetization": [
    {
     "id": 15,
@@ -270,6 +289,16 @@
   "index_concentrate": {
    "confidence": 0.3,
    "effort_weeks": 4,
+   "area": "Indexation"
+  },
+  "bing_index": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "url_triage": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
    "area": "Indexation"
   }
  },
@@ -561,11 +590,24 @@
    "score": 0.08
   },
   {
-   "type": "sitemap",
+   "type": "index_discovery",
    "area": "Indexation",
-   "title": "decide on 1 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank",
+   "title": "1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
    "page": "",
    "evidence": "38/109 indexed · value measured: 5 clicks over 38 indexed pages in 28 days",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 2,
+   "score": 0.05
+  },
+  {
+   "type": "bing_index",
+   "area": "Indexation",
+   "title": "Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "page": "",
+   "evidence": "2,541 in Bing's index vs 109 sitemap URLs (23x); redirecting URLs Bing still crawls: top-level pages (82), ?page&product= parameters (51), ?product= parameters (22); not valued in clicks",
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.5,

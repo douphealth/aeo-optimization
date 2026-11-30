@@ -1,9 +1,9 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 1.3,
-  "pages": 107,
-  "site_wide_items": 5
+  "adjusted_monthly_clicks": 0.9,
+  "pages": 103,
+  "site_wide_items": 4
  },
  "phases": [
   {
@@ -12,7 +12,7 @@
    "workstreams": [
     {
      "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
-     "driver": "link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/",
+     "driver": "link /travel-reflection-journal-prompts/ from /nature-and-environment-journal-prompts/",
      "area": "Internal links"
     },
     {
@@ -23,17 +23,17 @@
    ],
    "items": [
     {
-     "type": "index_technical",
-     "area": "Indexation",
-     "title": "fix 5 URLs Google rejects for technical reasons (404, redirect, canonical, robots) or drop them from the sitemap",
-     "page": "",
-     "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
-     "owner": "Eng",
-     "raw_monthly_clicks": 0.6,
-     "confidence": 0.6,
-     "adjusted_monthly_clicks": 0.3,
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /travel-reflection-journal-prompts/ from /nature-and-environment-journal-prompts/",
+     "page": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
+     "evidence": "not indexed (stale)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 1,
-     "score": 4.09
+     "score": 0.9
     },
     {
      "type": "links",
@@ -49,56 +49,17 @@
      "score": 0.9
     },
     {
-     "type": "index_technical",
-     "area": "Indexation",
-     "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /lost-in-nature-wilderness-prompts/",
-     "page": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/",
-     "evidence": "Not found (404)",
+     "type": "template",
+     "area": "Search snippets",
+     "title": "drop \"| EfficientGPTPrompts\" from the SEO title template (fixes 24 titles over 65 characters at once)",
+     "page": "",
+     "evidence": "sitewide title template; not valued in clicks",
      "owner": "Eng",
-     "raw_monthly_clicks": 0.1,
-     "confidence": 0.6,
-     "adjusted_monthly_clicks": 0.1,
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.77
-    },
-    {
-     "type": "index_technical",
-     "area": "Indexation",
-     "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /survival-scenario-challenges/",
-     "page": "https://efficientgptprompts.com/survival-scenario-challenges/",
-     "evidence": "Not found (404)",
-     "owner": "Eng",
-     "raw_monthly_clicks": 0.1,
-     "confidence": 0.6,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.77
-    },
-    {
-     "type": "index_technical",
-     "area": "Indexation",
-     "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /biographical-story-ideas/",
-     "page": "https://efficientgptprompts.com/biographical-story-ideas/",
-     "evidence": "Not found (404)",
-     "owner": "Eng",
-     "raw_monthly_clicks": 0.1,
-     "confidence": 0.6,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.77
-    },
-    {
-     "type": "index_technical",
-     "area": "Indexation",
-     "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /exploring-poetry-thematic-prompts/",
-     "page": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
-     "evidence": "Not found (404)",
-     "owner": "Eng",
-     "raw_monthly_clicks": 0.1,
-     "confidence": 0.6,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.77
+     "score": 0.0
     }
    ]
   },
@@ -130,6 +91,19 @@
      "adjusted_monthly_clicks": 1.3,
      "effort_weeks": 2,
      "score": 7.9
+    },
+    {
+     "type": "index_discovery",
+     "area": "Indexation",
+     "title": "132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
+     "page": "",
+     "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
+     "owner": "agent",
+     "raw_monthly_clicks": 3.0,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.9,
+     "effort_weeks": 2,
+     "score": 5.4
     },
     {
      "type": "cannibalization",
@@ -355,6 +329,16 @@
    "confidence": 0.3,
    "effort_weeks": 4,
    "area": "Indexation"
+  },
+  "bing_index": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "url_triage": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
   }
  },
  "gaps": [
@@ -372,17 +356,17 @@
    "score": 7.9
   },
   {
-   "type": "index_technical",
+   "type": "index_discovery",
    "area": "Indexation",
-   "title": "fix 5 URLs Google rejects for technical reasons (404, redirect, canonical, robots) or drop them from the sitemap",
+   "title": "132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
    "page": "",
    "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
-   "owner": "Eng",
-   "raw_monthly_clicks": 0.6,
-   "confidence": 0.6,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 1,
-   "score": 4.09
+   "owner": "agent",
+   "raw_monthly_clicks": 3.0,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.9,
+   "effort_weeks": 2,
+   "score": 5.4
   },
   {
    "type": "index_concentrate",
@@ -400,6 +384,19 @@
   {
    "type": "links",
    "area": "Internal links",
+   "title": "link /travel-reflection-journal-prompts/ from /nature-and-environment-journal-prompts/",
+   "page": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
+   "evidence": "not indexed (stale)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 1,
+   "score": 0.9
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
    "title": "link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/",
    "page": "https://efficientgptprompts.com/climate-fiction-prompts/",
    "evidence": "not indexed (unknown)",
@@ -409,71 +406,6 @@
    "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 1,
    "score": 0.9
-  },
-  {
-   "type": "index_technical",
-   "area": "Indexation",
-   "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /lost-in-nature-wilderness-prompts/",
-   "page": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/",
-   "evidence": "Not found (404)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.6,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.77
-  },
-  {
-   "type": "index_technical",
-   "area": "Indexation",
-   "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /survival-scenario-challenges/",
-   "page": "https://efficientgptprompts.com/survival-scenario-challenges/",
-   "evidence": "Not found (404)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.6,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.77
-  },
-  {
-   "type": "index_technical",
-   "area": "Indexation",
-   "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /biographical-story-ideas/",
-   "page": "https://efficientgptprompts.com/biographical-story-ideas/",
-   "evidence": "Not found (404)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.6,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.77
-  },
-  {
-   "type": "index_technical",
-   "area": "Indexation",
-   "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /exploring-poetry-thematic-prompts/",
-   "page": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
-   "evidence": "Not found (404)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.6,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.77
-  },
-  {
-   "type": "index_technical",
-   "area": "Indexation",
-   "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /mythical-creatures-prompts-for-children/",
-   "page": "https://efficientgptprompts.com/mythical-creatures-prompts-for-children/",
-   "evidence": "Not found (404)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.6,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.77
   },
   {
    "type": "cannibalization",
@@ -1787,19 +1719,6 @@
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 4,
    "score": 0.08
-  },
-  {
-   "type": "sitemap",
-   "area": "Indexation",
-   "title": "decide on 127 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank",
-   "page": "",
-   "evidence": "66/491 indexed · value measured: 7 clicks over 66 indexed pages in 28 days",
-   "owner": "owner",
-   "raw_monthly_clicks": 0.0,
-   "confidence": 0.5,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 1,
-   "score": 0.0
   },
   {
    "type": "template",

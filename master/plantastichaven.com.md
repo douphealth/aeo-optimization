@@ -8,7 +8,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 19
+- Open actions: 20
 - Google index: 152/160 sitemap URLs indexed (95%) · 8 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-11-27)
 - Search Console 2026-10-28..2026-11-24: 188 clicks · 21707 impressions · position 15.1 · 8 findings (current-only)
 - 90-day plan: +95 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -36,6 +36,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 | 34 | add to llms.txt on 2 new/updated page(s), e.g. /string-of-pearls-plant-care/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 112 | answer "quiet houseplant ideas" in its own H2 with a 40-60 word direct answer, and use the query in the title on /houseplants-for-mental-health/ | seo:striking | agent | open | 2026-11-30 |  |
 | 14 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /california-house-plants/ | monetization | owner | open | 2026-11-28 |  |
+| 118 | Bing indexes 2,341 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
 
 ## Alert log
 
@@ -142,10 +143,12 @@ Unchecked (blocked or down): none
 
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 11.0, 'weekday': 8.0, 'nonbrand': None, 'impressions': 1228.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 11.0, 'weekday': 8.0, 'nonbrand': None, 'impressions': 1228.0}
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 11.0, 'weekday': 8.0, 'nonbrand': None, 'impressions': 1228.0}
 - 2026-11-15–2026-11-21 · engines:  · alerts {} · search {'clicks': 14.0, 'weekday': 10.0, 'nonbrand': None, 'impressions': 3875.0}
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 

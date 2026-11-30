@@ -8,7 +8,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 6
+- Open actions: 7
 - Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 2 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-28..2026-11-24: 0 clicks · 1100 impressions · position 40.2 · 0 findings (current-only)
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -23,6 +23,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 | 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | agent | open | 2026-11-28 |  |
 | 105 | add internal links to 1 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
 
 ## Alert log
 
@@ -35,7 +36,9 @@ Non-overlapping estimate: **+0 organic clicks a month** across 1 pages after con
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
 - Scope and baseline the new content work so month 3 starts from evidence (driver: publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ))
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer))
 - Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/)
+  - Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or ke · +0/mo adj. · 50% conf. · 1w
   - link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/ · +0/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
@@ -151,10 +154,12 @@ Unchecked (blocked or down): none
 
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 156.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 156.0}
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 156.0}
 - 2026-11-15–2026-11-21 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 687.0}
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 

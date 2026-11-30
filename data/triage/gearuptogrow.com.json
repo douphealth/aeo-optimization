@@ -1,0 +1,42 @@
+{
+ "updated": "2026-11-30",
+ "urls": 501,
+ "counts": {
+  "indexable-not-indexed": 71,
+  "robots-blocked": 1,
+  "unclassified": 3,
+  "redirect": 246,
+  "missing-no-known-value": 142,
+  "healthy-indexed": 38
+ },
+ "risk": {
+  "high": 12,
+  "medium": 451,
+  "low": 38
+ },
+ "status_sources": {
+  "crawl": 109,
+  "none": 4,
+  "bing-last-crawl": 338,
+  "live": 50
+ },
+ "live_checked": 50,
+ "confirmed_5xx_count": 0,
+ "confirmed_5xx": [],
+ "review": [
+  {
+   "url": "https://gearuptogrow.com/wp-admin/customize.php?url=&autofocus%5Bsection%5D=menu_locations",
+   "class": "robots-blocked",
+   "risk": "high",
+   "review": "review-blocking-intent",
+   "reason": "Robots blocking must be confirmed as intentional.",
+   "http_status": "",
+   "status_source": "",
+   "clicks": 0.0,
+   "impressions": 0.0,
+   "gsc_clicks": 0.0,
+   "sources": "bing-issue",
+   "in_indexation": false
+  }
+ ]
+}

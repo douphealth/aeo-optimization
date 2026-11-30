@@ -840,21 +840,6 @@
    "est_clicks": 0.4
   },
   {
-   "url": "https://gearuptofit.com/fitness/fascia-release-methods/",
-   "bucket": "unknown",
-   "coverage": "URL is unknown to Google",
-   "last_crawl": "",
-   "inspected": "2026-11-27",
-   "words": 1688,
-   "score": 97,
-   "inlinks": 3,
-   "title": "Fascia Release Methods: Tools, Techniques & When They Help | GearUpToFit",
-   "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
-   "action": "link to it from 2-3 indexed pages on the same topic",
-   "owner": "agent",
-   "est_clicks": 0.4
-  },
-  {
    "url": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
    "bucket": "unknown",
    "coverage": "URL is unknown to Google",
@@ -864,6 +849,21 @@
    "score": 97,
    "inlinks": 4,
    "title": "Vegan Bodybuilding Tips for Max Muscle Gains and Strength | GearUpToFit",
+   "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
+   "action": "link to it from 2-3 indexed pages on the same topic",
+   "owner": "agent",
+   "est_clicks": 0.4
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/fascia-release-methods/",
+   "bucket": "unknown",
+   "coverage": "URL is unknown to Google",
+   "last_crawl": "",
+   "inspected": "2026-11-27",
+   "words": 1622,
+   "score": 97,
+   "inlinks": 3,
+   "title": "Fascia Release Methods: Tools, Techniques & When They Help | GearUpToFit",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",

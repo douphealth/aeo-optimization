@@ -116,6 +116,8 @@
   "gearuptogrow.com/start-here",
   "gearuptogrow.com/tools"
  ],
+ "sitemap_complete": true,
+ "sitemap_failures": [],
  "llms_urls": [
   "aasm.org/advocacy/position-statements/adult-sleep-duration-health-advisory",
   "aasm.org/consumer-sleep-technology-position-statement",

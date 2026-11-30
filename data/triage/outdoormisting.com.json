@@ -1,0 +1,22 @@
+{
+ "updated": "2026-11-30",
+ "urls": 22,
+ "counts": {
+  "indexable-not-indexed": 14,
+  "unclassified": 1,
+  "healthy-indexed": 7
+ },
+ "risk": {
+  "high": 8,
+  "medium": 7,
+  "low": 7
+ },
+ "status_sources": {
+  "crawl": 21,
+  "none": 1
+ },
+ "live_checked": 0,
+ "confirmed_5xx_count": 0,
+ "confirmed_5xx": [],
+ "review": []
+}

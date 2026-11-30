@@ -2,6 +2,24 @@
  "updated": "2026-11-30",
  "suggestions": [
   {
+   "target": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
+   "title": "Travel Reflection Journal Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Travel Reflection Journal Prompts"
+   ],
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
+     "title": "Nature Journal Prompts: Observation & Reflection Ideas",
+     "relevance": 0.63,
+     "strength": 4.0,
+     "score": 3.161
+    }
+   ]
+  },
+  {
    "target": "https://efficientgptprompts.com/climate-fiction-prompts/",
    "title": "Climate Fiction Prompts: 35 Cli-Fi Story Ideas",
    "reason": "not indexed (unknown)",
@@ -20,6 +38,6 @@
    ]
   }
  ],
- "targets": 289,
+ "targets": 420,
  "orphans": 0
 }

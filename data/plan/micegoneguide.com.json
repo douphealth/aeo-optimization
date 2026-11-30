@@ -3,7 +3,7 @@
  "headline": {
   "adjusted_monthly_clicks": 0.0,
   "pages": 1,
-  "site_wide_items": 1
+  "site_wide_items": 2
  },
  "phases": [
   {
@@ -16,12 +16,30 @@
      "area": "New content"
     },
     {
+     "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
+     "driver": "Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "area": "Indexation"
+    },
+    {
      "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
      "driver": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
      "area": "Internal links"
     }
    ],
    "items": [
+    {
+     "type": "bing_index",
+     "area": "Indexation",
+     "title": "Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "page": "",
+     "evidence": "1,024 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
+     "owner": "owner",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    },
     {
      "type": "links",
      "area": "Internal links",
@@ -177,6 +195,16 @@
    "confidence": 0.3,
    "effort_weeks": 4,
    "area": "Indexation"
+  },
+  "bing_index": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "url_triage": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
   }
  },
  "gaps": [
@@ -192,6 +220,19 @@
    "adjusted_monthly_clicks": 0.6,
    "effort_weeks": 4,
    "score": 1.93
+  },
+  {
+   "type": "bing_index",
+   "area": "Indexation",
+   "title": "Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "page": "",
+   "evidence": "1,024 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
+   "owner": "owner",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
   },
   {
    "type": "links",

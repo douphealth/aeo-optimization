@@ -53,6 +53,8 @@
   "micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity",
   "micegoneguide.com/where-to-place-mouse-traps"
  ],
+ "sitemap_complete": true,
+ "sitemap_failures": [],
  "llms_urls": [
   "cdc.gov/healthy-pets/rodent-control/clean-up.html",
   "cdc.gov/healthy-pets/rodent-control/seal-up.html",

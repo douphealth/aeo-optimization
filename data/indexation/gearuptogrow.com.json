@@ -10,7 +10,8 @@
   "crawled": 18,
   "unknown": 14,
   "discovered": 38,
-  "technical": 1
+  "technical": 0,
+  "stale": 1
  },
  "per_page_clicks": 0.13,
  "value_basis": "measured: 5 clicks over 38 indexed pages in 28 days",
@@ -39,16 +40,16 @@
    "action": "52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only"
   },
   {
-   "key": "noindex_in_sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0,
-   "action": "decide on 1 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank"
+   "key": "stale_verdicts",
+   "owner": "agent",
+   "est_clicks": 0.02631578947368421,
+   "action": "1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)"
   }
  ],
  "pages": [
   {
    "url": "https://gearuptogrow.com/personal-development/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -56,10 +57,10 @@
    "score": 77,
    "inlinks": 108,
    "title": "Personal Development: The Complete Practical System",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://gearuptogrow.com/health/mental-health-sleep/",

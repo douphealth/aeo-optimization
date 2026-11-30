@@ -109,3 +109,57 @@ sitemap coverage 100% · llms.txt coverage 0% · no regression recorded yet
 *AEO crawler check — Monday, Nov 30* · 250 pages × 6 crawlers checked · 0 regressions
 Do next: nothing.
 sitemap coverage 100% · llms.txt coverage 99% · 0 days since the last regression
+
+## gearuptofit.com
+
+*AEO crawler check — Monday, Nov 30* · 527 pages × 6 crawlers checked · 0 regressions
+Do next: nothing.
+sitemap coverage 100% · llms.txt coverage 97% · no regression recorded yet
+
+## plantastichaven.com
+
+*AEO crawler check — Monday, Nov 30* · 0 pages × 6 crawlers checked · 0 regressions
+Do next: Owner: let the autopilot runner past bot protection (161 pages unverifiable, see the action queue).
+sitemap coverage 100% · llms.txt coverage 89% · no regression recorded yet
+
+## micegoneguide.com
+
+*AEO crawler check — Monday, Nov 30* · 47 pages × 6 crawlers checked · 0 regressions
+Do next: nothing.
+sitemap coverage 100% · llms.txt coverage 53% · no regression recorded yet
+
+## gearuptogrow.com
+
+*AEO crawler check — Monday, Nov 30* · 109 pages × 6 crawlers checked · 0 regressions
+Do next: nothing.
+sitemap coverage 100% · llms.txt coverage 100% · no regression recorded yet
+
+## affiliatemarketingforsuccess.com
+
+*AEO crawler check — Monday, Nov 30* · 120 pages × 6 crawlers checked · 0 regressions
+Do next: nothing.
+sitemap coverage 100% · llms.txt coverage 100% · 2 days since the last regression
+
+## frenchyfab.com
+
+*AEO crawler check — Monday, Nov 30* · 161 pages × 6 crawlers checked · 0 regressions
+Do next: nothing.
+sitemap coverage 100% · llms.txt coverage 99% · no regression recorded yet
+
+## mysticaldigits.com
+
+*AEO crawler check — Monday, Nov 30* · 468 pages × 6 crawlers checked · 0 regressions
+Do next: nothing.
+sitemap coverage 100% · llms.txt coverage 3% · no regression recorded yet
+
+## outdoormisting.com
+
+*AEO crawler check — Monday, Nov 30* · 22 pages × 6 crawlers checked · 0 regressions
+Do next: nothing.
+sitemap coverage 100% · llms.txt coverage 0% · no regression recorded yet
+
+## efficientgptprompts.com
+
+*AEO crawler check — Monday, Nov 30* · 250 pages × 6 crawlers checked · 0 regressions
+Do next: nothing.
+sitemap coverage 100% · llms.txt coverage 99% · 0 days since the last regression

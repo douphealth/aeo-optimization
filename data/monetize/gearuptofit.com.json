@@ -3,11 +3,17 @@
  "summary": {
   "pages": 530,
   "monetized": 516,
-  "affiliate_pages": 365,
+  "affiliate_pages": 364,
   "ad_pages": 481,
   "no_disclosure": 0
  },
  "items": [
+  {
+   "url": "https://gearuptofit.com/fitness/fascia-release-methods/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 18.2
+  },
   {
    "url": "https://gearuptofit.com/shoe-finder/",
    "issue": "demand 13, earns nothing",

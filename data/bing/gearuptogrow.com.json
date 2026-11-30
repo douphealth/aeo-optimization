@@ -1,0 +1,43 @@
+{
+ "updated": "2026-11-30",
+ "sitemap_urls": 109,
+ "source": "github:douphealth/amazon-optimization",
+ "pulled": "2026-11-27",
+ "crawl_end": "2026-11-26",
+ "in_index": 2541,
+ "in_index_28d_ago": 2544,
+ "crawled_7d": 463,
+ "code_5xx": 0,
+ "code_4xx": 3,
+ "blocked_by_robots": 79,
+ "code_5xx_7d_ago": 0,
+ "code_5xx_28d_ago": 1,
+ "crawled_per_day": 66,
+ "issue_urls": 389,
+ "errors_by_type": {
+  "4xx": 116,
+  "5xx": 31,
+  "blocked_by_robots": 1
+ },
+ "sitemap_errors": [],
+ "sitemap_recovered": [],
+ "sitemap_redirects": [],
+ "bing_pages_outside_sitemap": [],
+ "traffic": {
+  "end": "2026-11-25",
+  "clicks": 2,
+  "clicks_prior": 2,
+  "impressions": 2076,
+  "impressions_prior": 1813
+ },
+ "submitted_7d": 0,
+ "submitted_total": 0,
+ "findings": [
+  {
+   "key": "bing_bloat",
+   "owner": "owner",
+   "action": "Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "2,541 in Bing's index vs 109 sitemap URLs (23x); redirecting URLs Bing still crawls: top-level pages (82), ?page&product= parameters (51), ?product= parameters (22)"
+  }
+ ]
+}

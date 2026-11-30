@@ -8,7 +8,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 21 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 0
-- Open actions: 9
+- Open actions: 8
 - Google index: 7/21 sitemap URLs indexed (33%) · 4 crawled-not-indexed · 8 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-28..2026-11-24: 11 clicks · 1700 impressions · position 23.6 · 1 findings (current-only)
 - 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -22,10 +22,10 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 | 24 | add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ | monetization | owner | open | 2026-11-28 |  |
 | 71 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-cooling-solutions/ | seo:striking | agent | open | 2026-11-30 |  |
 | 92 | 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
-| 93 | Search Console reads 41 URLs from the sitemaps but 21 are content pages: drop feeds, tag/category and other non-content sitemaps from the index | index:sitemap_bloat | Eng | open | 2026-11-30 |  |
 | 67 | Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-11-30 |  |
 | 94 | drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | Eng | open | 2026-11-30 |  |
 | 113 | remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02) | index:sitemap_stale | owner | open | 2026-11-30 |  |
+| 93 | Search Console reads 41 URLs from the sitemaps but 21 are content pages: drop feeds, tag/category and other non-content sitemaps from the index | index:sitemap_bloat | Eng | done | 2026-11-30 | 2026-11-30 |
 | 8 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /popular-outdoor-cooling-brands/ | seo:striking | agent | done | 2026-11-28 | 2026-11-28 |
 | 9 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-cooling-solutions/ | seo:striking | agent | done | 2026-11-28 | 2026-11-28 |
 
@@ -75,10 +75,12 @@ Unchecked (blocked or down): none
 
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 181.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 181.0}
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 181.0}
 - 2026-11-15–2026-11-21 · engines:  · alerts {} · search {'clicks': 4.0, 'weekday': 3.0, 'nonbrand': None, 'impressions': 441.0}
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 

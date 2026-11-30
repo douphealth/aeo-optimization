@@ -1,0 +1,43 @@
+{
+ "updated": "2026-11-30",
+ "sitemap_urls": 161,
+ "source": "github:douphealth/amazon-optimization",
+ "pulled": "2026-11-27",
+ "crawl_end": "2026-11-26",
+ "in_index": 447,
+ "in_index_28d_ago": 492,
+ "crawled_7d": 4307,
+ "code_5xx": 8,
+ "code_4xx": 5,
+ "blocked_by_robots": 26,
+ "code_5xx_7d_ago": 8,
+ "code_5xx_28d_ago": 16,
+ "crawled_per_day": 615,
+ "issue_urls": 0,
+ "errors_by_type": {},
+ "sitemap_errors": [],
+ "sitemap_recovered": [],
+ "sitemap_redirects": [],
+ "bing_pages_outside_sitemap": [
+  {
+   "url": "https://frenchyfab.com/the-importance-of-proper-hydration-for-french-bulldogs/",
+   "clicks": 1.0,
+   "impressions": 17.0
+  },
+  {
+   "url": "https://frenchyfab.com/homemade-treats-for-french-bulldogs-healthy-and-tasty/",
+   "clicks": 1.0,
+   "impressions": 1.0
+  }
+ ],
+ "traffic": {
+  "end": "2026-11-25",
+  "clicks": 104,
+  "clicks_prior": 150,
+  "impressions": 15033,
+  "impressions_prior": 12044
+ },
+ "submitted_7d": 0,
+ "submitted_total": 0,
+ "findings": []
+}

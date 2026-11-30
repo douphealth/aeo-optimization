@@ -9,8 +9,9 @@
   "indexed": 66,
   "crawled": 100,
   "discovered": 136,
-  "technical": 132,
-  "unknown": 57
+  "technical": 0,
+  "unknown": 57,
+  "stale": 132
  },
  "per_page_clicks": 0.11,
  "value_basis": "measured: 7 clicks over 66 indexed pages in 28 days",
@@ -69,28 +70,22 @@
    "action": "193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only"
   },
   {
+   "key": "stale_verdicts",
+   "owner": "agent",
+   "est_clicks": 2.8000000000000003,
+   "action": "132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)"
+  },
+  {
    "key": "concentrate",
    "owner": "owner",
    "est_clicks": 1.5909090909090908,
    "action": "concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and point internal links at the best 20 not-indexed pages"
-  },
-  {
-   "key": "technical",
-   "owner": "Eng",
-   "est_clicks": 0.5303030303030303,
-   "action": "fix 5 URLs Google rejects for technical reasons (404, redirect, canonical, robots) or drop them from the sitemap"
-  },
-  {
-   "key": "noindex_in_sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0,
-   "action": "decide on 127 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank"
   }
  ],
  "pages": [
   {
    "url": "https://efficientgptprompts.com/post-apocalyptic-horror-scenarios/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -98,14 +93,14 @@
    "score": 100,
    "inlinks": 22,
    "title": "Post-Apocalyptic Horror Scenarios | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/high-stakes-plot-twists/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -113,14 +108,14 @@
    "score": 100,
    "inlinks": 37,
    "title": "Plot Twists: 7 Ways to Write High-Stakes Scenes",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/feudal-japan-samurai-and-shoguns/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -128,14 +123,14 @@
    "score": 100,
    "inlinks": 3,
    "title": "Feudal Japan: Samurai and Shoguns | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/exploring-idioms-and-phrases-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -143,14 +138,14 @@
    "score": 100,
    "inlinks": 22,
    "title": "Idiom Writing Prompts: Story Ideas from Phrases",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -158,14 +153,14 @@
    "score": 98,
    "inlinks": 3,
    "title": "Travel Reflection Journal Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
@@ -173,14 +168,14 @@
    "score": 98,
    "inlinks": 4,
    "title": "Cosmic Encounters: Alien Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/seasons-of-life/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -188,14 +183,14 @@
    "score": 98,
    "inlinks": 2,
    "title": "Seasons of Life | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-29",
    "inspected": "2026-11-27",
@@ -203,14 +198,14 @@
    "score": 98,
    "inlinks": 3,
    "title": "Cyberpunk YA Writing Ideas: Prompts for Near-Future Fiction",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/world-war-ii-untold-stories/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -218,14 +213,14 @@
    "score": 96,
    "inlinks": 10,
    "title": "World War II Writing Prompts: 25 Untold Stories (2026)",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/forgiveness-and-reconciliation-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-31",
    "inspected": "2026-11-27",
@@ -233,14 +228,14 @@
    "score": 96,
    "inlinks": 5,
    "title": "Forgiveness Journal Prompts: 50 Reconciliation Questions",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-31) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
@@ -248,14 +243,14 @@
    "score": 95,
    "inlinks": 3,
    "title": "Inner Demons: Psychological Thriller Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.2
   },
   {
    "url": "https://efficientgptprompts.com/disability-representation-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-06",
    "inspected": "2026-11-27",
@@ -263,14 +258,14 @@
    "score": 92,
    "inlinks": 3,
    "title": "Disability Representation Writing Guide | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-rhythm-of-the-rain/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -278,14 +273,14 @@
    "score": 92,
    "inlinks": 2,
    "title": "The Rhythm of the Rain: Writing Prompts & Narrative Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/current-events-journaling-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -293,14 +288,14 @@
    "score": 91,
    "inlinks": 16,
    "title": "Current Events Journal Prompts: 100 Media Literacy Questions",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Not found (404)",
    "last_crawl": "2026-09-08",
    "inspected": "2026-11-27",
@@ -308,14 +303,14 @@
    "score": 91,
    "inlinks": 8,
    "title": "Wilderness Survival Writing Prompts: 75 Isolation & Rescue Ideas",
-   "reason": "Not found (404)",
-   "action": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap",
-   "owner": "Eng",
+   "reason": "Google's last crawl (2026-09-08) saw: Not found (404); the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
    "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/labyrinth-of-the-mind-psychological-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -323,14 +318,14 @@
    "score": 91,
    "inlinks": 6,
    "title": "Psychological Writing Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/survival-scenario-challenges/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Not found (404)",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
@@ -338,14 +333,14 @@
    "score": 91,
    "inlinks": 9,
    "title": "Survival Scenario Writing Prompts for Scripts & Stories",
-   "reason": "Not found (404)",
-   "action": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap",
-   "owner": "Eng",
+   "reason": "Google's last crawl (2026-08-26) saw: Not found (404); the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
    "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/childhood-memories-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -353,14 +348,14 @@
    "score": 91,
    "inlinks": 6,
    "title": "Childhood Memory Journal Prompts: 75 Reflection Questions",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-04",
    "inspected": "2026-11-27",
@@ -368,14 +363,14 @@
    "score": 91,
    "inlinks": 6,
    "title": "Fantasy Quest Ideas: Adventure Writing Prompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/biographical-story-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Not found (404)",
    "last_crawl": "2026-09-01",
    "inspected": "2026-11-27",
@@ -383,14 +378,14 @@
    "score": 91,
    "inlinks": 6,
    "title": "Biography Writing Prompts: 50 Life Story Ideas",
-   "reason": "Not found (404)",
-   "action": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap",
-   "owner": "Eng",
+   "reason": "Google's last crawl (2026-09-01) saw: Not found (404); the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
    "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-08",
    "inspected": "2026-11-27",
@@ -398,14 +393,14 @@
    "score": 91,
    "inlinks": 4,
    "title": "Young Adult Fiction Writing Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-08) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/mindful-eating-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-07",
    "inspected": "2026-11-27",
@@ -413,14 +408,14 @@
    "score": 91,
    "inlinks": 15,
    "title": "Mindful Eating Journal Prompts: 50 Food Awareness Exercises",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-07) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-03",
    "inspected": "2026-11-27",
@@ -428,14 +423,14 @@
    "score": 91,
    "inlinks": 6,
    "title": "Magical School YA Story Prompts: Academy Fantasy Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/horror-comedy-writing-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
@@ -443,14 +438,14 @@
    "score": 91,
    "inlinks": 4,
    "title": "Horror Comedy Writing Prompts: Scary-Funny Story Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-29",
    "inspected": "2026-11-27",
@@ -458,14 +453,14 @@
    "score": 91,
    "inlinks": 7,
    "title": "Underwater Horror Story Ideas: 25 Deep-Sea Prompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/mystery-island-exploration-stories/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-31",
    "inspected": "2026-11-27",
@@ -473,14 +468,14 @@
    "score": 91,
    "inlinks": 5,
    "title": "Mystery Island Story Prompts: Exploration Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-31) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/victorian-era-horror-writing-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-03",
    "inspected": "2026-11-27",
@@ -488,14 +483,14 @@
    "score": 91,
    "inlinks": 6,
    "title": "Victorian Era Horror Writing Prompts: 25 Gothic Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/teen-detective-story-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-05-08",
    "inspected": "2026-11-27",
@@ -503,14 +498,14 @@
    "score": 90,
    "inlinks": 6,
    "title": "Teen Detective Story Ideas: Prompts for Mystery Writers",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-05-08) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Not found (404)",
    "last_crawl": "2026-09-08",
    "inspected": "2026-11-27",
@@ -518,14 +513,14 @@
    "score": 89,
    "inlinks": 4,
    "title": "Poetry Writing Prompts: 75 Ideas by Theme, Form, Mood, and Image",
-   "reason": "Not found (404)",
-   "action": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap",
-   "owner": "Eng",
+   "reason": "Google's last crawl (2026-09-08) saw: Not found (404); the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
    "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -533,14 +528,14 @@
    "score": 89,
    "inlinks": 4,
    "title": "War and Conflict Writing Prompts: Battle & Resolution Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/nature-and-environment-story-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-02",
    "inspected": "2026-11-27",
@@ -548,14 +543,14 @@
    "score": 89,
    "inlinks": 3,
    "title": "Nature Story Ideas for Writers: Prompts, Settings & Conflict",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-02) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -563,14 +558,14 @@
    "score": 89,
    "inlinks": 7,
    "title": "Small Town Secrets Writing Prompts: 25 Rural Story Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-23",
    "inspected": "2026-11-27",
@@ -578,14 +573,14 @@
    "score": 86,
    "inlinks": 10,
    "title": "Anxiety Journal Prompts: 30 Stress Relief Writing Exercises",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-romance-ya-writing-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -593,14 +588,14 @@
    "score": 86,
    "inlinks": 3,
    "title": "50+ Fantasy Romance YA Writing Prompts to Ignite Your Story",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/cultivating-resilience-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-04",
    "inspected": "2026-11-27",
@@ -608,14 +603,14 @@
    "score": 86,
    "inlinks": 4,
    "title": "Resilience Journal Prompts: 50 Questions for Tough Seasons",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -623,14 +618,14 @@
    "score": 86,
    "inlinks": 2,
    "title": "Philosophical Questions for High Schoolers: Debate Prompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/body-horror-writing-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-09",
    "inspected": "2026-11-27",
@@ -638,14 +633,14 @@
    "score": 86,
    "inlinks": 2,
    "title": "Body Horror Writing Prompts: 25 Ideas & How to Write Them",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-09) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/space-opera-drama-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -653,14 +648,14 @@
    "score": 86,
    "inlinks": 4,
    "title": "Space Opera Writing Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/ya-sci-fi-writing-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -668,14 +663,14 @@
    "score": 86,
    "inlinks": 2,
    "title": "YA Sci-Fi Writing Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/inventor-and-innovation-story-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -683,14 +678,14 @@
    "score": 86,
    "inlinks": 3,
    "title": "Inventor and Innovation Story Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/summer-romance-and-seasonal-love/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -698,14 +693,14 @@
    "score": 86,
    "inlinks": 3,
    "title": "Summer Romance and Seasonal Love | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/undercover-in-a-criminal-syndicate/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -713,14 +708,14 @@
    "score": 86,
    "inlinks": 2,
    "title": "Undercover in a Criminal Syndicate | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/detective-stories-for-children/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-30",
    "inspected": "2026-11-27",
@@ -728,14 +723,14 @@
    "score": 86,
    "inlinks": 2,
    "title": "Detective Stories for Children | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-30) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
@@ -743,14 +738,14 @@
    "score": 86,
    "inlinks": 2,
    "title": "Exploring Different Cultures and Traditions | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-future-of-space-exploration/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -758,14 +753,14 @@
    "score": 86,
    "inlinks": 6,
    "title": "The Future of Space Exploration | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/fairy-tale-rewriting-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-21",
    "inspected": "2026-11-27",
@@ -773,14 +768,14 @@
    "score": 86,
    "inlinks": 3,
    "title": "Fairy Tale Rewriting Ideas: Prompts for Modern Retellings",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-21) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/futuristic-tech-scenarios/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
@@ -788,14 +783,14 @@
    "score": 85,
    "inlinks": 5,
    "title": "Futuristic Technology Writing Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/virtual-reality-and-simulated-worlds/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -803,14 +798,14 @@
    "score": 85,
    "inlinks": 2,
    "title": "Virtual Reality and Simulation Writing Prompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/artificial-intelligence-and-consciousness/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -818,14 +813,14 @@
    "score": 85,
    "inlinks": 2,
    "title": "AI Consciousness Writing Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-significance-of-historical-events/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -833,14 +828,14 @@
    "score": 85,
    "inlinks": 3,
    "title": "The Significance of Historical Events | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-human-impact-on-oceans/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -848,14 +843,14 @@
    "score": 85,
    "inlinks": 2,
    "title": "The Human Impact on Oceans | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-20",
    "inspected": "2026-11-27",
@@ -863,14 +858,14 @@
    "score": 85,
    "inlinks": 3,
    "title": "Ethical Dilemmas in Sci-Fi: Society-Building Prompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-20) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/into-the-abyss-horror-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-11",
    "inspected": "2026-11-27",
@@ -878,14 +873,14 @@
    "score": 85,
    "inlinks": 12,
    "title": "Into the Abyss: Horror Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-11) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/creative-book-report-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -893,14 +888,14 @@
    "score": 85,
    "inlinks": 2,
    "title": "Creative Book Report Ideas | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-spys-last-mission/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-29",
    "inspected": "2026-11-27",
@@ -908,14 +903,14 @@
    "score": 85,
    "inlinks": 2,
    "title": "The Spy's Last Mission | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-03",
    "inspected": "2026-11-27",
@@ -923,14 +918,14 @@
    "score": 85,
    "inlinks": 3,
    "title": "At the Crossroads of Time: Time Travel Prompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/love-in-the-countryside/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-06",
    "inspected": "2026-11-27",
@@ -938,14 +933,14 @@
    "score": 85,
    "inlinks": 2,
    "title": "Love in the Countryside | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/historical-stories-for-young-readers/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -953,14 +948,14 @@
    "score": 84,
    "inlinks": 5,
    "title": "Historical Stories for Young Readers | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/ya-horror-story-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -968,14 +963,14 @@
    "score": 84,
    "inlinks": 2,
    "title": "YA Horror Story Ideas | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -983,14 +978,14 @@
    "score": 84,
    "inlinks": 2,
    "title": "The Disappearance on the Orient Express | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/college-application-personal-statement-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-23",
    "inspected": "2026-11-27",
@@ -998,14 +993,14 @@
    "score": 84,
    "inlinks": 3,
    "title": "College Application Essay Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/mythos-and-lore-creation-for-fantasy-worlds/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-30",
    "inspected": "2026-11-27",
@@ -1013,14 +1008,14 @@
    "score": 84,
    "inlinks": 3,
    "title": "Mythos and Lore Creation for Fantasy Worlds | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-30) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/alien-encounter-ya-story-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1028,14 +1023,14 @@
    "score": 84,
    "inlinks": 2,
    "title": "Alien Encounter YA Story Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/life-balance-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-05-09",
    "inspected": "2026-11-27",
@@ -1043,14 +1038,14 @@
    "score": 83,
    "inlinks": 2,
    "title": "Life Balance Journal Prompts: 75 Questions",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-05-09) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-23",
    "inspected": "2026-11-27",
@@ -1058,14 +1053,14 @@
    "score": 83,
    "inlinks": 12,
    "title": "Mystery Writing Prompts: 100 Detective & Cold Case Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/historical-fiction-prompts-for-ya/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-04",
    "inspected": "2026-11-27",
@@ -1073,14 +1068,14 @@
    "score": 83,
    "inlinks": 4,
    "title": "Historical Fiction Prompts for YA: 50 Teen Story Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1088,14 +1083,14 @@
    "score": 83,
    "inlinks": 2,
    "title": "The Impact of Globalization on Cultures | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/magical-realism-writing-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -1103,14 +1098,14 @@
    "score": 83,
    "inlinks": 11,
    "title": "Magical Realism Writing Prompts: 30 Real-World Magic Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/friendship-and-teamwork-story-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -1118,14 +1113,14 @@
    "score": 83,
    "inlinks": 4,
    "title": "Friendship and Teamwork Story Ideas | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/magical-realism-in-love-stories/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -1133,14 +1128,14 @@
    "score": 83,
    "inlinks": 2,
    "title": "Magical Realism Love Stories: Prompts & Story Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/animal-adventure-story-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-06",
    "inspected": "2026-11-27",
@@ -1148,14 +1143,14 @@
    "score": 83,
    "inlinks": 5,
    "title": "Animal Adventure Story Prompts for Kids & Young Writers",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -1163,14 +1158,14 @@
    "score": 82,
    "inlinks": 6,
    "title": "Epic Fantasy: Quests, Magic, and Ancient Prophecies | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/teen-spy-and-espionage-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -1178,14 +1173,14 @@
    "score": 81,
    "inlinks": 2,
    "title": "Teen Spy and Espionage Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/overcoming-challenges-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-20",
    "inspected": "2026-11-27",
@@ -1193,14 +1188,14 @@
    "score": 81,
    "inlinks": 5,
    "title": "Overcoming Challenges Journal Prompts: 50 Reflection Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-20) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/holiday-romance-adventures/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -1208,14 +1203,14 @@
    "score": 81,
    "inlinks": 2,
    "title": "Holiday Romance Adventures | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/friends-to-lovers-transition/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1223,14 +1218,14 @@
    "score": 81,
    "inlinks": 3,
    "title": "Friends to Lovers Transition | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/time-travel-adventure-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -1238,14 +1233,14 @@
    "score": 81,
    "inlinks": 6,
    "title": "Time Travel Story Ideas and Writing Prompts for Writers",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-language-of-colors/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -1253,14 +1248,14 @@
    "score": 81,
    "inlinks": 2,
    "title": "The Language of Colors | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-unsolved-case-of-a-vanishing-town/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -1268,14 +1263,14 @@
    "score": 81,
    "inlinks": 2,
    "title": "The Unsolved Case of a Vanishing Town | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/futuristic-and-sci-fi-stories-for-kids/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -1283,14 +1278,14 @@
    "score": 81,
    "inlinks": 3,
    "title": "Futuristic and Sci-Fi Stories for Kids | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/creepy-urban-legends-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -1298,14 +1293,14 @@
    "score": 81,
    "inlinks": 3,
    "title": "Creepy Urban Legend Prompts: Modern Horror Story Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/beyond-reality-surrealism-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -1313,14 +1308,14 @@
    "score": 81,
    "inlinks": 3,
    "title": "Surrealism Writing Prompts: Beyond-Reality Story Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/dark-fantasy-and-gothic-tales/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-08",
    "inspected": "2026-11-27",
@@ -1328,14 +1323,14 @@
    "score": 81,
    "inlinks": 2,
    "title": "Dark Fantasy and Gothic Tales | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-08) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/crime-and-law-enforcement-plots/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -1343,14 +1338,14 @@
    "score": 81,
    "inlinks": 4,
    "title": "Crime and Law Enforcement Plots | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-haunted-village-whispers/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1358,14 +1353,14 @@
    "score": 81,
    "inlinks": 2,
    "title": "The Haunted Village Whispers | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/teen-mystery-and-thriller-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -1373,14 +1368,14 @@
    "score": 80,
    "inlinks": 3,
    "title": "Teen Mystery and Thriller Ideas | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-canvas-of-the-sky/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1388,14 +1383,14 @@
    "score": 80,
    "inlinks": 2,
    "title": "The Canvas of the Sky | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-06",
    "inspected": "2026-11-27",
@@ -1403,14 +1398,14 @@
    "score": 80,
    "inlinks": 2,
    "title": "Happiness Journal Prompts: 50 Questions for Gratitude",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/building-vocabulary-story-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-29",
    "inspected": "2026-11-27",
@@ -1418,14 +1413,14 @@
    "score": 79,
    "inlinks": 10,
    "title": "Building Vocabulary Story Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-power-of-love-romance-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-21",
    "inspected": "2026-11-27",
@@ -1433,14 +1428,14 @@
    "score": 79,
    "inlinks": 4,
    "title": "The Power of Love: Romance Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-21) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-power-of-language-and-communication/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-20",
    "inspected": "2026-11-27",
@@ -1448,14 +1443,14 @@
    "score": 79,
    "inlinks": 2,
    "title": "The Power of Language and Communication | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-20) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/royal-love-affairs/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-23",
    "inspected": "2026-11-27",
@@ -1463,14 +1458,14 @@
    "score": 79,
    "inlinks": 5,
    "title": "Royal Love Affairs | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/survival-horror-scenario-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
@@ -1478,14 +1473,14 @@
    "score": 79,
    "inlinks": 9,
    "title": "Survival Horror Scenario Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-missing-heiress-puzzle/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-01",
    "inspected": "2026-11-27",
@@ -1493,14 +1488,14 @@
    "score": 79,
    "inlinks": 2,
    "title": "The Missing Heiress Puzzle | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-01) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/satirical-prompts-that-poke-fun-at-current-events-or-societal-trends/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-22",
    "inspected": "2026-11-27",
@@ -1508,14 +1503,14 @@
    "score": 79,
    "inlinks": 2,
    "title": "Satirical prompts that poke fun at current events or",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-22) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/historical-drama-inspirations/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1523,14 +1518,14 @@
    "score": 78,
    "inlinks": 3,
    "title": "Historical Drama Inspirations | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/crossroads-of-life-decision-making-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-29",
    "inspected": "2026-11-27",
@@ -1538,14 +1533,14 @@
    "score": 78,
    "inlinks": 2,
    "title": "Decision-Making Writing Prompts: Life Crossroads Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/alien-civilizations-and-first-contact/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -1553,14 +1548,14 @@
    "score": 78,
    "inlinks": 3,
    "title": "Alien Civilizations and First Contact | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/supernatural-and-paranormal-themes/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -1568,14 +1563,14 @@
    "score": 78,
    "inlinks": 2,
    "title": "Supernatural and Paranormal Themes | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-ancient-curse-unleashed/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-06",
    "inspected": "2026-11-27",
@@ -1583,14 +1578,14 @@
    "score": 78,
    "inlinks": 2,
    "title": "The Ancient Curse Unleashed | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-06) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/echoes-of-the-past-historical-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-23",
    "inspected": "2026-11-27",
@@ -1598,14 +1593,14 @@
    "score": 78,
    "inlinks": 10,
    "title": "Historical Writing Prompts: Echoes of the Past",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-23) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/dystopian-world-ya-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-29",
    "inspected": "2026-11-27",
@@ -1613,14 +1608,14 @@
    "score": 78,
    "inlinks": 4,
    "title": "Dystopian World YA Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-29) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/mythical-creatures-and-legends/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-30",
    "inspected": "2026-11-27",
@@ -1628,14 +1623,14 @@
    "score": 78,
    "inlinks": 2,
    "title": "Mythical Creatures and Legends | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-30) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/second-chance-at-romance/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -1643,14 +1638,14 @@
    "score": 78,
    "inlinks": 2,
    "title": "Second Chance Romance Prompts: Reunion Story Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/futuristic-technology-and-innovations/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1658,14 +1653,14 @@
    "score": 78,
    "inlinks": 3,
    "title": "Futuristic Technology and Innovations | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/travel-writing-capturing-the-essence-of-new-places-and-cultures/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -1673,14 +1668,14 @@
    "score": 77,
    "inlinks": 3,
    "title": "Travel Writing: Capturing the Essence of New Places and",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/monster-and-creature-horror-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -1688,14 +1683,14 @@
    "score": 76,
    "inlinks": 14,
    "title": "Monster Horror Prompts: Creature Story Ideas for Writers",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/mythical-creatures-prompts-for-children/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Not found (404)",
    "last_crawl": "2026-09-13",
    "inspected": "2026-11-27",
@@ -1703,14 +1698,14 @@
    "score": 76,
    "inlinks": 8,
    "title": "Mythical Creature Writing Prompts for Kids: 60 Ideas",
-   "reason": "Not found (404)",
-   "action": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap",
-   "owner": "Eng",
+   "reason": "Google's last crawl (2026-09-13) saw: Not found (404); the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
    "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/letting-go-journal-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-26",
    "inspected": "2026-11-27",
@@ -1718,14 +1713,14 @@
    "score": 76,
    "inlinks": 4,
    "title": "Letting Go Journal Prompts: 50 Questions for Closure",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-26) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/heros-journey-story-prompts-for-kids/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-03",
    "inspected": "2026-11-27",
@@ -1733,14 +1728,14 @@
    "score": 76,
    "inlinks": 7,
    "title": "Hero's Journey Story Prompts for Kids",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/war-and-conflict-storylines/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1748,14 +1743,14 @@
    "score": 76,
    "inlinks": 5,
    "title": "War Storylines: 25 Conflict Writing Prompts (2026)",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/opposites-attract-unlikely-couples/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-05",
    "inspected": "2026-11-27",
@@ -1763,14 +1758,14 @@
    "score": 76,
    "inlinks": 4,
    "title": "Opposites Attract Prompts: Unlikely Couple Story Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-05) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-serenade-of-the-wind/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1778,14 +1773,14 @@
    "score": 76,
    "inlinks": 2,
    "title": "The Serenade of the Wind | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/social-studies-exploration-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-04",
    "inspected": "2026-11-27",
@@ -1793,14 +1788,14 @@
    "score": 76,
    "inlinks": 2,
    "title": "Social Studies Exploration Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-lost-treasure-of-the-deep/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-03",
    "inspected": "2026-11-27",
@@ -1808,14 +1803,14 @@
    "score": 76,
    "inlinks": 2,
    "title": "The Lost Treasure of the Deep | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/isolated-island-mystery/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -1823,14 +1818,14 @@
    "score": 76,
    "inlinks": 5,
    "title": "Isolated Island Mystery | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/high-school-reflective-essay-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-21",
    "inspected": "2026-11-27",
@@ -1838,14 +1833,14 @@
    "score": 76,
    "inlinks": 3,
    "title": "High School Reflective Essay Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-21) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-relationship-between-science-and-religion/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-28",
    "inspected": "2026-11-27",
@@ -1853,14 +1848,14 @@
    "score": 76,
    "inlinks": 2,
    "title": "The Relationship Between Science and Religion | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-28) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-07",
    "inspected": "2026-11-27",
@@ -1868,14 +1863,14 @@
    "score": 75,
    "inlinks": 3,
    "title": "Twist of Fate: Unexpected Plot Twist Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-07) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/coming-of-age-ya-story-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-03",
    "inspected": "2026-11-27",
@@ -1883,14 +1878,14 @@
    "score": 75,
    "inlinks": 3,
    "title": "Coming of Age Story Prompts for YA Writers",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-03",
    "inspected": "2026-11-27",
@@ -1898,14 +1893,14 @@
    "score": 75,
    "inlinks": 2,
    "title": "Freewriting Prompts: Stream-of-Consciousness Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/apocalyptic-horror-writing-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-03",
    "inspected": "2026-11-27",
@@ -1913,14 +1908,14 @@
    "score": 73,
    "inlinks": 2,
    "title": "Apocalyptic Horror Writing Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-03) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/underwater-world-story-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-18",
    "inspected": "2026-11-27",
@@ -1928,14 +1923,14 @@
    "score": 70,
    "inlinks": 2,
    "title": "Underwater World Story Prompts: Ocean-Bound Ideas",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-18) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/designing-a-new-form-of-government-for-a-fictional-world/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -1943,14 +1938,14 @@
    "score": 69,
    "inlinks": 2,
    "title": "Fictional Government Ideas: Worldbuilding Prompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/supernatural-ya-story-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-24",
    "inspected": "2026-11-27",
@@ -1958,14 +1953,14 @@
    "score": 68,
    "inlinks": 4,
    "title": "Supernatural YA Story Ideas: Plot Prompts for Writers",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-24) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-kingdom-story-ideas/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -1973,14 +1968,14 @@
    "score": 66,
    "inlinks": 7,
    "title": "Fantasy Kingdom Story Ideas: Prompts for Worldbuilders",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/comedic-situations-and-setups/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-20",
    "inspected": "2026-11-27",
@@ -1988,14 +1983,14 @@
    "score": 66,
    "inlinks": 3,
    "title": "Comedy Writing Prompts: Situations and Setups",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-20) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/alien-and-space-creature-stories/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-27",
    "inspected": "2026-11-27",
@@ -2003,14 +1998,14 @@
    "score": 66,
    "inlinks": 4,
    "title": "Alien and Space Creature Stories | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-27) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/lovecraftian-horror-prompts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-31",
    "inspected": "2026-11-27",
@@ -2018,14 +2013,14 @@
    "score": 65,
    "inlinks": 3,
    "title": "Lovecraftian Horror Prompts | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-31) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-28 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/a-story-told-entirely-through-social-media-posts/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -2033,14 +2028,14 @@
    "score": 65,
    "inlinks": 2,
    "title": "Unveil Top Social Media Storytelling Prompts to Boost Engagement",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-influence-of-celebrity-culture-on-society/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-09-04",
    "inspected": "2026-11-27",
@@ -2048,14 +2043,14 @@
    "score": 65,
    "inlinks": 6,
    "title": "Celebrity Culture Essay Prompts: Fame and Society",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-09-04) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-29 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/the-victorian-age-society-and-change/",
-   "bucket": "technical",
+   "bucket": "stale",
    "coverage": "Excluded by ‘noindex’ tag",
    "last_crawl": "2026-08-25",
    "inspected": "2026-11-27",
@@ -2063,10 +2058,10 @@
    "score": 64,
    "inlinks": 5,
    "title": "The Victorian Age: Society and Change | EfficientGPTPrompts",
-   "reason": "Excluded by ‘noindex’ tag",
-   "action": "remove the noindex if this page should rank, otherwise drop it from the sitemap",
-   "owner": "owner",
-   "est_clicks": 0.0
+   "reason": "Google's last crawl (2026-08-25) saw: Excluded by ‘noindex’ tag; the crawl on 2026-11-30 finds it indexable",
+   "action": "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing for the busiest ones in Search Console",
+   "owner": "agent",
+   "est_clicks": 0.1
   },
   {
    "url": "https://efficientgptprompts.com/ancient-egypt-gods-and-pharaohs/",
@@ -2659,7 +2654,7 @@
    "coverage": "Discovered - currently not indexed",
    "last_crawl": "",
    "inspected": "2026-11-27",
-   "words": 628,
+   "words": 629,
    "score": 84,
    "inlinks": 2,
    "title": "Environmental Awareness Essay Prompts | EfficientGPTPrompts",

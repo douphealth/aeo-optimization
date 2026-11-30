@@ -3,7 +3,7 @@
  "headline": {
   "adjusted_monthly_clicks": 94.9,
   "pages": 19,
-  "site_wide_items": 0
+  "site_wide_items": 1
  },
  "phases": [
   {
@@ -418,6 +418,16 @@
    "confidence": 0.3,
    "effort_weeks": 4,
    "area": "Indexation"
+  },
+  "bing_index": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "url_triage": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
   }
  },
  "gaps": [
@@ -784,6 +794,19 @@
    "adjusted_monthly_clicks": 0.2,
    "effort_weeks": 4,
    "score": 0.56
+  },
+  {
+   "type": "bing_index",
+   "area": "Indexation",
+   "title": "Bing indexes 2,341 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "page": "",
+   "evidence": "2,341 in Bing's index vs 161 sitemap URLs (15x); not valued in clicks",
+   "owner": "owner",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
   }
  ]
 }

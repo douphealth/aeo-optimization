@@ -3,7 +3,7 @@
  "headline": {
   "adjusted_monthly_clicks": 1.7,
   "pages": 17,
-  "site_wide_items": 3
+  "site_wide_items": 4
  },
  "phases": [
   {
@@ -18,6 +18,19 @@
      "page": "",
      "evidence": "1/120 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
      "owner": "Eng",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
+    },
+    {
+     "type": "bing_index",
+     "area": "Indexation",
+     "title": "Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "page": "",
+     "evidence": "14,379 in Bing's index vs 120 sitemap URLs (120x); redirecting URLs Bing still crawls: top-level pages (651), http:// variants (33), /category/ archives (13); not valued in clicks",
+     "owner": "owner",
      "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
      "adjusted_monthly_clicks": 0.0,
@@ -149,6 +162,11 @@
     "id": 42,
     "action": "add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/",
     "owner": "Eng"
+   },
+   {
+    "id": 121,
+    "action": "Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+    "owner": "owner"
    }
   ],
   "monetization": [
@@ -255,6 +273,16 @@
   "index_concentrate": {
    "confidence": 0.3,
    "effort_weeks": 4,
+   "area": "Indexation"
+  },
+  "bing_index": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
+   "area": "Indexation"
+  },
+  "url_triage": {
+   "confidence": 0.5,
+   "effort_weeks": 1,
    "area": "Indexation"
   }
  },
@@ -513,6 +541,19 @@
    "page": "",
    "evidence": "1/120 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
    "owner": "Eng",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  },
+  {
+   "type": "bing_index",
+   "area": "Indexation",
+   "title": "Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "page": "",
+   "evidence": "14,379 in Bing's index vs 120 sitemap URLs (120x); redirecting URLs Bing still crawls: top-level pages (651), http:// variants (33), /category/ archives (13); not valued in clicks",
+   "owner": "owner",
    "raw_monthly_clicks": 0.0,
    "confidence": 0.5,
    "adjusted_monthly_clicks": 0.0,

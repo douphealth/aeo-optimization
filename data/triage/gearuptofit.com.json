@@ -1,0 +1,26 @@
+{
+ "updated": "2026-11-30",
+ "urls": 1458,
+ "counts": {
+  "indexable-not-indexed": 529,
+  "unclassified": 286,
+  "redirect": 542,
+  "missing-no-known-value": 100,
+  "healthy-indexed": 1
+ },
+ "risk": {
+  "high": 124,
+  "medium": 1333,
+  "low": 1
+ },
+ "status_sources": {
+  "crawl": 530,
+  "none": 286,
+  "bing-last-crawl": 592,
+  "live": 50
+ },
+ "live_checked": 50,
+ "confirmed_5xx_count": 0,
+ "confirmed_5xx": [],
+ "review": []
+}

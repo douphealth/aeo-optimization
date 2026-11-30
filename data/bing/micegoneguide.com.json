@@ -1,0 +1,45 @@
+{
+ "updated": "2026-11-30",
+ "sitemap_urls": 46,
+ "source": "github:douphealth/amazon-optimization",
+ "pulled": "2026-11-27",
+ "crawl_end": "2026-11-26",
+ "in_index": 1024,
+ "in_index_28d_ago": 1048,
+ "crawled_7d": 658,
+ "code_5xx": 0,
+ "code_4xx": 2,
+ "blocked_by_robots": 4,
+ "code_5xx_7d_ago": 0,
+ "code_5xx_28d_ago": 0,
+ "crawled_per_day": 94,
+ "issue_urls": 0,
+ "errors_by_type": {},
+ "sitemap_errors": [],
+ "sitemap_recovered": [],
+ "sitemap_redirects": [],
+ "bing_pages_outside_sitemap": [
+  {
+   "url": "https://micegoneguide.com/rodent-proofing-for-new-constructions/",
+   "clicks": 1.0,
+   "impressions": 9.0
+  }
+ ],
+ "traffic": {
+  "end": "2026-11-25",
+  "clicks": 277,
+  "clicks_prior": 358,
+  "impressions": 22171,
+  "impressions_prior": 21570
+ },
+ "submitted_7d": 0,
+ "submitted_total": 0,
+ "findings": [
+  {
+   "key": "bing_bloat",
+   "owner": "owner",
+   "action": "Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "1,024 in Bing's index vs 46 sitemap URLs (22x)"
+  }
+ ]
+}

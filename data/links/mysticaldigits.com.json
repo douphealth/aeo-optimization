@@ -27,24 +27,6 @@
    ]
   },
   {
-   "target": "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
-   "title": "Zodiac Signs 2026: Guide to Myths & Legends | Mystical Digits",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Zodiac Signs 2026"
-   ],
-   "sources": [
-    {
-     "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-     "title": "Astrology Across Cultures: The 2026 Guide to Zodiac Signs",
-     "relevance": 0.34,
-     "strength": 2.0,
-     "score": 1.033
-    }
-   ]
-  },
-  {
    "target": "https://mysticaldigits.com/what-is-my-master-number-in-numerology/",
    "title": "Master Number Numerology: Find Your Core Numbers (2026 Guide)",
    "reason": "not indexed (discovered)",
@@ -196,6 +178,6 @@
    ]
   }
  ],
- "targets": 414,
+ "targets": 416,
  "orphans": 0
 }

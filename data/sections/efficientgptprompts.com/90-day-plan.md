@@ -1,17 +1,17 @@
-Non-overlapping estimate: **+1 organic clicks a month** across 107 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+1 organic clicks a month** across 103 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
-- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/)
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /travel-reflection-journal-prompts/ from /nature-and-environment-journal-prompts/)
 - Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "| EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once))
-  - fix 5 URLs Google rejects for technical reasons (404, redirect, canonical, robots) or drop them from the sitemap · +0/mo adj. · 60% conf. · 1w
+  - link /travel-reflection-journal-prompts/ from /nature-and-environment-journal-prompts/ · +0/mo adj. · 35% conf. · 1w
   - link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/ · +0/mo adj. · 35% conf. · 1w
-  - restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /lost-in-nature-wilderness-prompts/ · +0/mo adj. · 60% conf. · 1w
-  - restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /survival-scenario-challenges/ · +0/mo adj. · 60% conf. · 1w
+  - drop "| EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once) · +0/mo adj. · 50% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 - Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link)
 - One URL per query: merge split pages and redirect the rest (driver: Consolidate "prompt score" onto /promptgrade/; merge or redirect the competing URLs after an intent check.)
   - 193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to · +1/mo adj. · 30% conf. · 2w
+  - 132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastm · +1/mo adj. · 30% conf. · 2w
   - Consolidate "prompt score" onto /promptgrade/; merge or redirect the competing URLs after an intent check. · +0/mo adj. · 40% conf. · 3w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.

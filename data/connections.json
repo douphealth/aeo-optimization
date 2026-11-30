@@ -1,0 +1,348 @@
+{
+ "checked": "2026-11-30",
+ "secrets_in_this_run": {
+  "GSC_SERVICE_ACCOUNT_JSON": false,
+  "BING_API_KEY": false,
+  "INDEXNOW_KEY": false,
+  "ANTHROPIC_API_KEY": false,
+  "OPENAI_API_KEY": false,
+  "PERPLEXITY_API_KEY": false,
+  "GEMINI_API_KEY": false,
+  "AEO_BYPASS_TOKEN": true
+ },
+ "problems": [],
+ "sites": {
+  "gearuptofit.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 1,
+    "page_queries": 2
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 807,
+    "sitemap_urls": 530
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 141,
+    "crawl_issue_urls": 642
+   },
+   "ga4": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-25",
+    "age_days": 5,
+    "status": "ok"
+   },
+   "wordpress": {
+    "secret": "WP_AUTH_GEARUPTOFIT_COM",
+    "set_in_this_run": false
+   }
+  },
+  "plantastichaven.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 140,
+    "page_queries": 886
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 160,
+    "sitemap_urls": 161
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 17,
+    "crawl_issue_urls": 0
+   },
+   "ga4": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-25",
+    "age_days": 5,
+    "status": "ok"
+   },
+   "wordpress": {
+    "secret": "WP_AUTH_PLANTASTICHAVEN_COM",
+    "set_in_this_run": false
+   }
+  },
+  "micegoneguide.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 33,
+    "page_queries": 135
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 46,
+    "sitemap_urls": 46
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 31,
+    "crawl_issue_urls": 0
+   },
+   "ga4": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-25",
+    "age_days": 5,
+    "status": "ok"
+   },
+   "wordpress": {
+    "secret": "WP_AUTH_MICEGONEGUIDE_COM",
+    "set_in_this_run": false
+   }
+  },
+  "gearuptogrow.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 40,
+    "page_queries": 92
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 109,
+    "sitemap_urls": 109
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 16,
+    "crawl_issue_urls": 389
+   },
+   "ga4": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-25",
+    "age_days": 5,
+    "status": "ok"
+   },
+   "wordpress": {
+    "secret": "WP_AUTH_GEARUPTOGROW_COM",
+    "set_in_this_run": false
+   }
+  },
+  "affiliatemarketingforsuccess.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 1,
+    "page_queries": 2
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 120,
+    "sitemap_urls": 120
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 20,
+    "crawl_issue_urls": 837
+   },
+   "ga4": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-25",
+    "age_days": 5,
+    "status": "ok"
+   },
+   "wordpress": {
+    "secret": "WP_AUTH_AFFILIATEMARKETINGFORSUCCESS_COM",
+    "set_in_this_run": false
+   }
+  },
+  "frenchyfab.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 40,
+    "page_queries": 21
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 161,
+    "sitemap_urls": 161
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 91,
+    "crawl_issue_urls": 0
+   },
+   "ga4": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-25",
+    "age_days": 5,
+    "status": "ok"
+   },
+   "wordpress": {
+    "secret": "WP_AUTH_FRENCHYFAB_COM",
+    "set_in_this_run": false
+   }
+  },
+  "mysticaldigits.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 31,
+    "page_queries": 62
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 474,
+    "sitemap_urls": 474
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 25,
+    "crawl_issue_urls": 0
+   },
+   "ga4": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-25",
+    "age_days": 5,
+    "status": "ok"
+   },
+   "wordpress": {
+    "secret": "WP_AUTH_MYSTICALDIGITS_COM",
+    "set_in_this_run": false
+   }
+  },
+  "outdoormisting.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 9,
+    "page_queries": 41
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 21,
+    "sitemap_urls": 21
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 12,
+    "crawl_issue_urls": 0
+   }
+  },
+  "efficientgptprompts.com": {
+   "gsc": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-24",
+    "age_days": 6,
+    "status": "ok",
+    "pages": 45,
+    "page_queries": 78
+   },
+   "url_inspection": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-27",
+    "age_days": 3,
+    "status": "ok",
+    "urls": 491,
+    "sitemap_urls": 492
+   },
+   "bing": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-26",
+    "age_days": 4,
+    "status": "ok",
+    "window_end": "2026-11-19",
+    "crawl_end": "2026-11-26",
+    "pages": 97,
+    "crawl_issue_urls": 0
+   },
+   "ga4": {
+    "source": "copy from douphealth/amazon-optimization",
+    "end": "2026-11-25",
+    "age_days": 5,
+    "status": "ok"
+   },
+   "wordpress": {
+    "secret": "WP_AUTH_EFFICIENTGPTPROMPTS_COM",
+    "set_in_this_run": false
+   }
+  }
+ }
+}
