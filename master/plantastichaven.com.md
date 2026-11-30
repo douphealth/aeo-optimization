@@ -8,7 +8,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 25
+- Open actions: 26
 - Google index: 152/161 sitemap URLs indexed (94%) · 9 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-11-30)
 - Search Console 2026-10-31..2026-11-27: 171 clicks · 19781 impressions · position 17.4 · 22 findings (period-over-period (api))
 - 90-day plan: +131 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -42,6 +42,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 | 131 | answer "purple spider plant" in its own H2 with a 40-60 word direct answer, and use the query in the title on /purple-spider-plant/ | seo:striking | agent | open | 2026-11-30 |  |
 | 14 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /california-house-plants/ | monetization | owner | open | 2026-11-28 |  |
 | 118 | Bing indexes 2,341 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 134 | Add the WP_AUTH_PLANTASTICHAVEN_COM secret so approved content refreshes can publish (.venv\Scripts\python.exe infra\setup_secrets.py --wordpress) | refresh | owner | open | 2026-11-30 |  |
 
 ## Alert log
 

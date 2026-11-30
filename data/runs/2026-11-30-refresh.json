@@ -1,0 +1,16 @@
+{
+ "day": "2026-11-30",
+ "slot": "refresh",
+ "steps": {
+  "refresh": {
+   "plantastichaven.com": {
+    "previewed": 2,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 2,
+    "errors": 0,
+    "seconds": 3.1
+   }
+  }
+ }
+}

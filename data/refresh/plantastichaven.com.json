@@ -1,0 +1,541 @@
+{
+ "items": [
+  {
+   "id": "r-3426-20261130",
+   "site": "plantastichaven.com",
+   "url": "https://plantastichaven.com/philodendron-light-requirements/",
+   "post_id": 3426,
+   "status": "approved",
+   "created": "2026-11-30",
+   "source": "owner request (written and reviewed by Claude: 1 writer, 3 reviewers, 1 revision)",
+   "based_on_modified": "2026-11-28T07:49:05",
+   "why": "Google page totals fell from 710 impressions at average position 9.4 (5 clicks, Oct 3-30) to 173 impressions at 20.8 (0 clicks, Oct 31-Nov 27): the main how-much-light queries slid from about 19-23 to 30-42, the sun and direct-sun queries from 18-37 to 46-59, grow-light queries from 21-27 to 38-55, and 'best light for philodendron' (11.6), 'what is the ideal light for a philodendron tree?' (9.3), 'can philodendron grow in low light' (15) and 'philodendron light requirements indoors' (4) dropped out. The page never states a number for light level, window distance or hours, and the 2026-11-28 automated edit (after the drop began) added boilerplate sections and a #hermes-faq FAQPage of non-questions. The refresh puts a numeric answer (100 to 1,000 foot-candles, about 12 hours, window distances) in the first body paragraph and the quick-answer section, adds an extension-sourced light-level table, direct-sun limits, grow light type and timer guidance, four new FAQs and two rewritten FAQ answers, fixes a broken intro sentence, and removes the filler and junk schema while keeping both Amazon product boxes, the table of contents and all images.",
+   "target_queries": [
+    "philodendron light requirements",
+    "how much light does a philodendron need",
+    "do philodendrons need a lot of light",
+    "how much sun does a philodendron need",
+    "do philodendrons like direct sunlight",
+    "do philodendrons need sunlight",
+    "grow lights for philodendron",
+    "philodendron lighting",
+    "best light for philodendron",
+    "can philodendron grow in low light",
+    "philodendron fluorescent light",
+    "philodendron light requirements indoors",
+    "what is the ideal light for a philodendron tree"
+   ],
+   "seo_title": "Philodendron Light Requirements: How Much Light They Need",
+   "meta_description": "Most philodendrons need bright indirect light: 100-1,000 foot-candles for about 12 hours a day. See window distances, sun limits and grow light settings.",
+   "seo_current": {
+    "title": "Philodendron Light Requirements: Best Light for Healthy Growth",
+    "meta_description": "Learn the best light for philodendrons, how to spot low-light or harsh-sun problems, and where to place each variety for stronger indoor growth."
+   },
+   "ops": [
+    {
+     "op": "replace_paragraph",
+     "required": true,
+     "match": "refusing to size up, light is the first thing to check",
+     "html": "<p><strong>Most philodendrons grow best in bright, indirect light: roughly 100 to 1,000 foot-candles (about 1,100 to 10,800 lux) at leaf height for about 12 hours a day, with any direct sun filtered.</strong> In a typical home that means right at a north window, within a few feet of an east window, about 4 to 8 feet back from a south window, or near a west window with a sheer curtain softening the afternoon sun. Heartleaf types survive in lower light, but philodendrons stretch and slow down in a dim corner, and hours of hot direct sun scorch the leaves.</p><p>If your philodendron is stretching, leaning, fading, or refusing to size up, light is the first thing to check. Most philodendron problems that look like watering issues, fertilizer issues, or “bad luck” are really placement problems. Get the light right, and everything else gets easier to manage.</p>",
+     "note": "Answer-first paragraph (fc, lux, hours, window distances) as the first body paragraph after the top box. The top box itself sits in a container with the Amazon quick picks, so the engine cannot edit it; the original intro paragraph is kept word for word after the new answer."
+    },
+    {
+     "op": "replace_paragraph",
+     "required": true,
+     "match": "This guide explains what philodendron light requirements actually look like",
+     "html": "<p>This guide turns bright indirect light into numbers you can check at home: foot-candles, distance from the window, how much direct sun is too much, and grow light settings. It also shows how to tell whether your plant is getting too little or too much light, and how to move it without shocking it. For a room-by-room baseline that applies to every houseplant, start with the broader <a href=\"https://plantastichaven.com/plant-light-requirements/\">houseplant lighting guide</a>.</p>",
+     "note": "Fixes the broken sentence 'adjust placement without the plant'; keeps the houseplant lighting guide link."
+    },
+    {
+     "op": "replace_paragraph",
+     "required": true,
+     "match": "They can survive in lower light, but growth slows, stems stretch",
+     "html": "<p>Most philodendrons grow best in <strong>bright indirect light</strong>, about 100 to 1,000 foot-candles at leaf height. That usually means a spot near an east-facing window, about 4 to 8 feet back from a bright south-facing window, or near a west-facing window with filtered light. They can survive in lower light, but growth slows, stems stretch, and leaves often get smaller over time.</p>",
+     "note": "Adds the foot-candle range to the paragraph under 'Quick answer: what light do philodendrons need?', the likeliest snippet source; 'a few feet back' from a south window becomes 4 to 8 feet to match the sources."
+    },
+    {
+     "op": "insert_after_paragraph",
+     "required": true,
+     "match": "is across the room from a window, it is often getting",
+     "html": "<h2>How much light does a philodendron need? Light levels in numbers</h2><p>Light for houseplants is measured in foot-candles (fc) or lux, and one foot-candle is about 10.8 lux. Extension services sort indoor light into four bands. Most philodendrons do best in the middle two, from about 100 to 1,000 foot-candles:</p><table><thead><tr><th>Light level</th><th>Foot-candles at midday</th><th>Where you usually find it</th><th>What a philodendron does there</th></tr></thead><tbody><tr><td>Low</td><td>25 to 100 fc (about 270 to 1,100 lux)</td><td>More than 8 feet from a window, a few feet back from a north window, hallways, rooms lit only by ceiling lights</td><td>Survives a long time but makes little new growth; heartleaf types tolerate it well</td></tr><tr><td>Medium, indirect</td><td>100 to 500 fc (about 1,100 to 5,400 lux)</td><td>Right at an unshaded north window, a few feet back from an east window, at a shaded east or west window, or about 4 to 8 feet back from a south window</td><td>Steady growth for most philodendrons; heartleaf types do well here</td></tr><tr><td>Bright, filtered</td><td>500 to 1,000 fc (about 5,400 to 10,800 lux)</td><td>Right at an unshaded east window, or near a west or shaded south window with any direct sun softened by a sheer curtain</td><td>Faster, fuller growth for most philodendrons as long as the sun stays filtered; tree philodendrons, which prefer high light, do well here</td></tr><tr><td>Direct sun</td><td>Over 1,000 fc (over 10,800 lux)</td><td>Directly in front of an unshaded south or southwest window</td><td>Too strong for most philodendrons for more than short spells; leaves fade, yellow and scorch</td></tr></tbody></table><p>How long the light lasts matters too. NC State Extension notes that the average houseplant needs about 85 foot-candles for 12 hours a day just to hold its quality for a year, so a spot that is bright for only an hour or two is unlikely to keep a philodendron growing. Longer hours of moderate light can partly make up for lower intensity, which is one reason a grow light on a timer helps in a dim room.</p><p>To check a spot, take a reading at leaf height around midday with a light meter or a phone light meter app. Phone apps are only approximate, but they are good enough to compare two spots in the same room. Measure again in winter, when days are shorter and the light is weaker, and keep the window clean: clean glass with the screen removed can let in as much as 30 percent more light.</p>",
+     "note": "New H2 with the four extension light bands (fc and lux), where each is found, hours, and how to measure."
+    },
+    {
+     "op": "insert_after_paragraph",
+     "required": true,
+     "match": "Some philodendrons tolerate this, but many grow slower and leggier",
+     "html": "<h2>How much sun does a philodendron need?</h2><p>Philodendrons need bright light but very little direct sun. Like many tropical houseplants, they come from forests where the canopy overhead filters the sun, and NC State Extension advises keeping them out of direct sunlight because it can scorch the leaves. A short spell of gentle morning sun through an east window is usually fine. Several hours of hot midday or afternoon sun through an unshaded south or west window is not: in the sun patch itself, light can top 1,000 foot-candles, and the leaves first fade or yellow, then develop brown, dead patches.</p><ul><li><strong>Exceptions:</strong> Philodendron Xanadu tolerates full or part sun, and the tree philodendron (Philodendron bipinnatifidum, also classified as Thaumatophyllum bipinnatifidum and listed in older guides as Philodendron selloum) prefers high light, although full sun can still scorch it.</li><li><strong>Window glass adds heat and cold.</strong> Keep the leaves about 6 inches from the glass so they do not overheat in summer or chill in winter.</li><li><strong>Summer outdoors:</strong> put the pot in shade or dappled light rather than full sun, unless it is a Xanadu. Philodendrons grow best between 65 and 85 degrees F; bring the plant in before nights drop below about 60 degrees F, and expect a few yellow or dropped leaves while it adjusts to indoor light again. Our guide to <a href=\"https://plantastichaven.com/how-cold-can-philodendron-tolerate/\">how cold philodendrons can get</a> covers the temperature limits.</li><li><strong>Already scorched?</strong> Brown, papery patches are dead tissue and will not turn green again. Move the plant back or add a sheer curtain, trim leaves that are mostly brown, and judge recovery by the next new leaves. If the browning starts at the tips or edges instead of on the sun-facing side, work through our guide to <a href=\"https://plantastichaven.com/why-is-my-philodendron-turning-brown/\">philodendron brown leaves</a>.</li></ul>",
+     "note": "New H2 after the window-direction subsections: direct-sun limits, exceptions, glass, outdoors, scorch recovery."
+    },
+    {
+     "op": "replace_paragraph",
+     "required": true,
+     "match": "There is no perfect universal number because window strength changes by orientation",
+     "html": "<p>Window size, trees outside, curtains and the season all shift the numbers, but these starting distances, based on extension light guides, put most philodendrons in the bright indirect range:</p><ul><li><strong>North window:</strong> as close as you can get, with the leaves about 6 inches off the glass. A few feet back is already low light.</li><li><strong>East window:</strong> directly in front of it or up to a few feet back.</li><li><strong>South window:</strong> about 4 to 8 feet back, or closer behind a sheer curtain that filters the direct sun.</li><li><strong>West window:</strong> within a few feet, with a sheer curtain to soften the hot afternoon sun. Guides disagree on how far back it stays bright enough: NC State Extension counts 4 to 8 feet from a west window as medium light, while Illinois Extension counts 3 to 10 feet from an east or west window as low light, so measure before you settle on a spot farther back.</li><li><strong>More than 8 feet from any window:</strong> low light. Plan on a grow light if you want steady growth.</li></ul>",
+     "note": "Replaces 'no perfect universal number' with sourced starting distances per window; west window states the source disagreement."
+    },
+    {
+     "op": "replace_paragraph",
+     "required": true,
+     "match": "if you cannot measure PPFD, put the lamp about",
+     "html": "<p><strong>Quick rule of thumb:</strong> if you cannot measure PPFD, set a fluorescent fixture about 12 inches above the leaves, or follow the maker's height chart for an LED panel, and put the light on a timer for 12 to 14 hours a day. Keep the total, daylight included, to 16 hours or less, because plants need a dark period. Light fades fast with distance: NC State Extension notes that a 40-watt fluorescent tube gives about 120 foot-candles at 1 foot but only about 75 at 2 feet. Shorter gaps between leaves and larger new leaves mean the light is working; long bare stems mean it is still too far away or running too few hours.</p>",
+     "note": "Grow-light rule of thumb: fluorescent 12 in, timer 12-14 h (matches the kept settings table), 16 h total cap."
+    },
+    {
+     "op": "insert_before_heading",
+     "required": true,
+     "match": "How to move a philodendron into better light safely",
+     "html": "<h3>Which grow light works best for a philodendron?</h3><p>Philodendrons are grown for their leaves, so they do not need a special flowering lamp. Extension guides agree that ordinary cool white or full-spectrum white light works well for foliage plants, and it also looks natural in a living room.</p><ul><li><strong>LED:</strong> the best long-term choice. LEDs run much cooler than incandescent bulbs, last much longer than other bulbs and use less electricity for the same amount of light.</li><li><strong>Fluorescent:</strong> works well for foliage plants and gives off little heat, so it can sit close to the leaves. Tubes get dimmer as they age; when you replace them, ease the plant into the brighter light.</li><li><strong>Incandescent:</strong> skip it. It runs hot, wastes energy and gives mostly red light with little blue.</li><li><strong>Office ceiling lights:</strong> a philodendron can live under them, but an office lit only by fluorescent ceiling lights often measures 40 foot-candles or less, and ceiling lights do little for plants on the floor. A fluorescent or LED lamp about a foot above the plant puts far more light on the leaves, because light fades quickly with distance.</li></ul><p>In a room with some window light, use the lamp to stretch short winter days and brighten a dim corner. In a room with no windows it has to do the whole job; the FAQ below covers that setup. Our <a href=\"https://plantastichaven.com/winter-houseplant-care-guide/\">winter houseplant care guide</a> covers the other changes the dim months bring.</p>",
+     "note": "New H3 after the grow light product box: LED vs fluorescent vs incandescent, office ceiling lights."
+    },
+    {
+     "op": "replace_paragraph",
+     "required": true,
+     "match": "many can survive in low light, but they usually grow more slowly",
+     "html": "<p>Yes, for a while. In NC State Extension data, philodendrons remain attractive for about 12 months at 15 to 20 foot-candles and for 30 to 36 months at 25 to 100 foot-candles, but they make little new growth that dim. The heartleaf philodendron is especially forgiving: NC State Extension notes it can survive long periods in extremely low light, and Illinois Extension lists it as a low-light plant. In a dim spot, water less often, cut back on fertilizer, and rotate the plant into a brighter spot every month or so to let it rebuild its reserves. See our <a href=\"https://plantastichaven.com/philodendron-cordatum-care/\">heartleaf philodendron care guide</a> for that plant, or our <a href=\"https://plantastichaven.com/houseplants-for-low-light/\">low-light houseplants guide</a> for plants that suit darker rooms.</p>",
+     "note": "Low-light FAQ answer with NC State survival data, heartleaf tolerance and what to do in a dim spot."
+    },
+    {
+     "op": "replace_paragraph",
+     "required": false,
+     "match": "Most philodendrons do not want long hours of harsh direct sun",
+     "html": "<p>Not for long. A short spell of gentle morning sun is usually fine, but several hours of hot midday or afternoon sun through an unshaded south or west window can scorch the leaves, so filter it with a sheer curtain or move the plant a few feet back. Philodendron Xanadu is the exception: it tolerates full or part sun.</p>",
+     "note": "Direct-sun FAQ answer made specific (east morning sun fine, hours of south/west sun scorch, Xanadu exception). Optional."
+    },
+    {
+     "op": "insert_before_heading",
+     "required": true,
+     "match": "Final takeaway",
+     "html": "<h3>Do philodendrons need a lot of light?</h3><p>Less than sun-loving plants, but more than many spots in a home provide. Full sun outdoors peaks around 10,000 foot-candles, while a philodendron grows well on about 100 to 1,000 foot-candles indoors. The catch is that your eyes are poor judges of light: UF/IFAS Extension notes that a desk by a window may be ten times brighter than a workspace across the hall that looks only slightly darker. If a reading stays under about 100 foot-candles, move the plant closer to a window or add a grow light.</p><h3>How many hours of light does a philodendron need?</h3><p>Plan on about 12 hours of good light a day. In a dim spot, longer days help make up for weaker light, so 14 to 16 hours is better there, but never give more than 16 hours in total, daylight included, so the plant gets at least 8 hours of darkness. Long late-spring and summer days at a bright window come close on their own. From fall through early spring, days are shorter and the sun is weaker, so in those months, or in a dim room, add a grow light on a timer to make up the difference. Our free <a href=\"https://plantastichaven.com/plant-care-plan/\">houseplant care planner</a> includes a light schedule if you want to track it.</p><h3>Can a philodendron live in a room with no windows?</h3><p>Only with a grow light. Rooms lit only by ceiling lights count as low light, and an office lit only by fluorescent ceiling lights often measures 40 foot-candles or less, which keeps a philodendron alive for a while but not growing. Plants can grow entirely under artificial light, so a fluorescent fixture about 12 inches above the leaves, or an LED set at the maker's recommended height, can stand in for the window. Run it on a timer for 12 to 14 hours a day, or up to 16 if the lamp is weak, and keep it close, because its light fades fast with distance.</p><h3>What is the ideal light for a tree or split-leaf philodendron?</h3><p>Bright, filtered light, not full sun. The tree philodendron, also called split-leaf or cut-leaf philodendron (Philodendron bipinnatifidum, also classified as Thaumatophyllum bipinnatifidum and listed in older guides as Philodendron selloum), prefers high light, but full sun can scorch its leaves. Indoors, give it the brightest filtered spot you have, such as near a south or west window behind a sheer curtain. In low light it makes smaller leaves with fewer lobes. Monstera deliciosa is also called split-leaf philodendron; for that plant, see our <a href=\"https://plantastichaven.com/monstera-light-requirements/\">Monstera light requirements guide</a>.</p>",
+     "note": "Four real FAQs at the end of the FAQ section: a lot of light, hours, windowless rooms, tree/split-leaf philodendron."
+    },
+    {
+     "op": "remove_jsonld",
+     "required": true,
+     "match": "#hermes-faq",
+     "note": "Junk FAQPage whose questions are not real questions ('What should I do next?')."
+    },
+    {
+     "op": "remove_section",
+     "required": true,
+     "match": "Clear takeaway: philodendrons prefer bright indirect light, not harsh direct sun",
+     "allow_drop": [],
+     "note": "Duplicate takeaway added on 2026-11-28; the page already has a quick answer and a final takeaway."
+    },
+    {
+     "op": "remove_section",
+     "required": true,
+     "match": "How to use this guide",
+     "allow_drop": [],
+     "note": "Generic boilerplate bullets."
+    },
+    {
+     "op": "replace_heading",
+     "required": false,
+     "match": "Relevant next steps",
+     "html": "<h2>More plant care guides</h2>",
+     "note": "Keeps the four links (removing the section would run past the group's end into the pests callout once the ld+json is gone) and gives the list a plain heading instead of boilerplate."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/18-plants-grown-in-containers",
+     "supports": "Table 18-10 foot-candle bands (medium light to promote growth 150-1,500 fc; high 1,000-3,000+); Table 18-11 rates Philodendron selloum and heartleaf philodendron 'High to medium' and lists Monstera deliciosa as split-leaf philodendron; Table 18-12 philodendron remains attractive 12 months at 15-20 fc, 30 months at 25-50 fc, 36 months at 50-100 fc; low light = more than 8 ft from a window, hallways, rooms facing north, artificial-light-only spaces; medium = 4-8 ft from south and west windows; high = within 4 ft of large south, east or west windows; average houseplant needs about 85 fc for 12 h a day to keep its quality; longer day-length can make up for low intensity; clean windows and removed screens up to 30% more light; about 6 in from the window protects from heat and cold; too much light yellows leaves and causes brown leaf scorch (dead tissue); tropical houseplants grow as understory plants under a filtering canopy; rotate monthly, water less and cut fertilizer in low light; outdoor full sun 10,000 fc; bring plants in before nights drop below 60 F; winter days shorter and sun weaker; plants need a dark period; light from lamps drops sharply with distance; fluorescent fixture about 12 in above plants; 40 W tube 120 fc at 1 ft, 75 fc at 2 ft; ceiling fluorescents give limited benefit to floor plants; tubes dim with age, acclimatize plants to new bulbs; foliage plants grow well under fluorescent; incandescent mostly red, low blue, hot, inefficient; LEDs low-heat when cooled properly and long-lasting"
+    },
+    {
+     "url": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/light-for-houseplants/",
+     "supports": "Midday bands: 25-100 ftc low (overhead lights only, far from windows); 100-500 medium (near windows with no direct sun, unshaded north or shaded east/west windows); 500-1,000 high (unshaded east or west or shaded south windows, any direct sun softened); over 1,000 direct sun (unshaded south or southwest windows); a desk by a window may be ten times brighter than a workspace across the hall; phone apps are approximate but show changes; lux differs from fc by about a factor of 10; offices lit only by fluorescents often 40 ftc or fewer; plants can be grown entirely under artificial light; LEDs last longer and use less electricity for the same light; cool white works, broad spectrum helps"
+    },
+    {
+     "url": "https://extension.umd.edu/resource/lighting-indoor-plants/",
+     "supports": "Low 25-100 FC, medium-bright 100-500 FC (east or west windows), high 500-1,000 FC, direct over 1,000 FC; outdoor direct sun peaks about 10,000 FC; no more than 16 hours of light a day in total, especially when artificial light is combined with natural light; too much direct light makes leaves pale, brown and die; use distance or a sheer curtain in summer; low light causes leggy, leaning growth and faded color; plants moved back indoors after summer drop and yellow leaves"
+    },
+    {
+     "url": "https://extension.illinois.edu/houseplants/lighting",
+     "supports": "Window guide: low (75 fc) = north a few feet away, east/west 3-10 ft away; medium (150 fc) = north directly in front, east/west a few feet away, south 3-10 ft; high (300 fc) = east/west directly in front, south up to 5 ft; direct (1,500 fc) = directly in front of a south window; in low light 14-16 hours of light helps, never more than 16; cool white fluorescent works well for foliage plants; heartleaf philodendron (Philodendron scandens var. oxycardium) listed as a low-light plant"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/philodendron/",
+     "supports": "Philodendrons prefer bright indirect light; avoid direct sunlight because it can scorch the leaves; some varieties need more light than others; native to tropical forests, climbing trees or growing as epiphytes; ideal temperature 65-85 F; Philodendron xanadu tolerates full sun or part sun"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/",
+     "supports": "Heartleaf philodendron prefers medium light, tolerates low light and can survive long periods in extremely low light"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/philodendron-bipinnatifidum/",
+     "supports": "Philodendron bipinnatifidum, previously known as Philodendron selloanum and Thaumatophyllum bipinnatifidum; common names tree, split-leaf and cut-leaf philodendron; prefers high light but tolerates low light; low light gives smaller leaves with fewer or no lobes; full sun can cause leaf scorch; moved indoors when temperatures dip below 60 F"
+    }
+   ],
+   "approved": {
+    "by": "owner",
+    "on": "2026-11-30",
+    "via": "chat",
+    "note": "\"Refresh those two pages that lost rankings end to end\" (owner, 2026-11-30)"
+   },
+   "history": [
+    {
+     "date": "2026-11-30",
+     "event": "drafted",
+     "detail": "owner request (written and reviewed by Claude: 1 writer, 3 reviewers, 1 revision)"
+    },
+    {
+     "date": "2026-11-30",
+     "event": "approved",
+     "detail": "owner via chat"
+    },
+    {
+     "date": "2026-11-30",
+     "event": "previewed",
+     "detail": "15 edits apply to the live page; 2157 → 3888 words"
+    }
+   ],
+   "manual": [
+    "Yoast SEO title → Philodendron Light Requirements: How Much Light They Need",
+    "Yoast meta description → Most philodendrons need bright indirect light: 100-1,000 foot-candles for about 12 hours a day. See window distances, sun limits and grow light settings."
+   ],
+   "preview": {
+    "date": "2026-11-30",
+    "ok": true,
+    "against": "public rendered page",
+    "applied": 15,
+    "skipped": [],
+    "words_before": 2157,
+    "words_after": 3888,
+    "added_headings": [
+     "How much light does a philodendron need? Light levels in numbers",
+     "How much sun does a philodendron need?",
+     "Which grow light works best for a philodendron?",
+     "Do philodendrons need a lot of light?",
+     "How many hours of light does a philodendron need?",
+     "Can a philodendron live in a room with no windows?",
+     "What is the ideal light for a tree or split-leaf philodendron?",
+     "More plant care guides"
+    ],
+    "removed_headings": [
+     "Clear takeaway: philodendrons prefer bright indirect light, not harsh direct sun",
+     "How to use this guide",
+     "Relevant next steps"
+    ]
+   }
+  },
+  {
+   "id": "r-3442-20261130",
+   "site": "plantastichaven.com",
+   "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
+   "post_id": 3442,
+   "status": "approved",
+   "created": "2026-11-30",
+   "source": "owner request (written and reviewed by Claude: 1 writer, 3 reviewers, 1 revision)",
+   "based_on_modified": "2026-10-12T13:11:18",
+   "why": "Google page totals fell from 471 impressions at average position 8.6 (7 clicks, Oct 3-30) to 218 at 17.2 (2 clicks, Oct 31-Nov 27); 'indoor plants for aircon room' slid from 35 to 55, 'best plants for air conditioned offices' from 42 to 81 while its impressions rose, and 'ac tolerant plants' dropped out. The page opens with a subtitle and a Quick answer that ends in a garbled sentence, has no office section, no humidity numbers, a vague vent rule, a dated 'Updated 2026' label and visitor-facing filler ('not evidence of an AC tolerance experiment', 'editorial guardrails'). The refresh makes the Quick answer box the single answer-first opening, adds a sourced dry-air and AC tolerance table, an office section, a hygrometer table that also covers winter heating (keeping the page useful out of AC season), a vent airflow test, brown-tip diagnosis and sourced FAQ answers; all Amazon product boxes and images stay.",
+   "target_queries": [
+    "indoor plants for aircon room",
+    "best plants for air conditioned offices",
+    "plants that survive ac",
+    "ac tolerant plants",
+    "plants that can survive air conditioning",
+    "best plants for an office with air conditioning",
+    "houseplants for dry air",
+    "indoor plants for dry air"
+   ],
+   "seo_title": "Best Indoor Plants for Aircon Rooms, AC Offices and Dry Air",
+   "meta_description": "Snake plant, ZZ and cast iron plant cope best in aircon rooms and offices. Keep leaves out of vent airflow and hold humidity at 40-50%, summer or winter.",
+   "seo_current": {
+    "title": "Best Houseplants for Air-Conditioned Rooms That Handle Dry Air",
+    "meta_description": "Best houseplants for air conditioned rooms: low-humidity-tolerant picks and care tips that keep leaves healthy in dry, cool indoor air."
+   },
+   "ops": [
+    {
+     "op": "remove_paragraph",
+     "match": "PlantasticHaven care guide · Updated 2026",
+     "required": false,
+     "allow_drop": [],
+     "note": "dated eyebrow label; the spec bans 'updated 2026' claims. The whole paragraph is 5 words, so the match cannot reach 6. If the publish preview lists this op as skipped, remove the eyebrow by hand and confirm 'Updated 2026' is gone from the live page"
+    },
+    {
+     "op": "remove_paragraph",
+     "match": "A practical guide for choosing and protecting houseplants in dry",
+     "required": true,
+     "allow_drop": [],
+     "note": "drop the generic subtitle so the Quick answer box is the first body text (no links in it; its itemprop=description microdata goes with it, Yoast's JSON-LD still carries the description)"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "Keep all plants away from direct vent airflow and measure humidity",
+     "html": "<p><strong>Quick answer:</strong> The best indoor plants for an aircon room are snake plant, ZZ plant, cast iron plant, heartleaf philodendron and, in bright light, jade plant, because they tolerate dry air better than thin-leaved tropicals. Keep the leaves out of the vent's airflow and aim for 40 to 50 percent humidity on a hygrometer. Parlor palm, pothos, spider plant, baby rubber plant and rubber plant need a little more care. Snake plant, ZZ plant and cast iron plant also suit dim, air-conditioned offices, and the same picks handle air dried by winter heating.</p>",
+     "required": true,
+     "note": "the Quick answer box (div.ph-answer stays, its inner text is replaced) becomes the one answer-first opening: plants from word 11, jade with its light condition by word 24, vent rule by word 41 and 40-50% humidity by word 46; fixes the garbled last sentence and matches the new table"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "Plant images illustrate placement and care; they are not evidence of",
+     "html": "<h2>Which houseplants handle dry air and AC best?</h2><p>University of New Hampshire Extension puts the comfortable range for most houseplants at 40 to 60 percent relative humidity. Many tropical species do best at 70 to 80 percent, more than a home should hold under the EPA's 60 percent ceiling for mold control, while succulents such as jade plant tolerate less. Many of the most AC-tolerant plants store water in thick leaves or rhizomes, like ZZ plant and jade plant; thin, papery leaves such as a calathea's roll or brown first. Use this table to match plants to your room.</p><table><thead><tr><th>Plant</th><th>Dry-air tolerance</th><th>Watch for</th><th>Cats and dogs</th></tr></thead><tbody><tr><td>Jade plant (<em>Crassula ovata</em>)</td><td>High: a succulent that handles lower humidity than most houseplants</td><td>Needs bright light, about 500 to 1,000 foot-candles (a south-facing window), so it does not suit a dim office</td><td>Toxic</td></tr><tr><td>Snake plant (<em>Dracaena trifasciata</em>)</td><td>High: tolerates low humidity</td><td>Rot from overwatering; in winter it may need water only every 1 to 2 months; handles cool rooms around 50&deg;F (10&deg;C)</td><td>Toxic</td></tr><tr><td>Cast iron plant (<em>Aspidistra elatior</em>)</td><td>High: does not need a humid atmosphere</td><td>Direct sun; keep it above 50&deg;F (10&deg;C) in winter</td><td>Non-toxic</td></tr><tr><td>ZZ plant (<em>Zamioculcas zamiifolia</em>)</td><td>High: leaves and rhizomes store water</td><td>Wet soil, so let the mix dry between waterings; if it summers outdoors, bring it in before temperatures fall below 60&deg;F (16&deg;C)</td><td>Toxic</td></tr><tr><td>Heartleaf philodendron (<em>Philodendron hederaceum</em>)</td><td>Medium to high: tolerates dry air, prefers medium humidity</td><td>Spindly vines in low light</td><td>Toxic</td></tr><tr><td>Parlor palm (<em>Chamaedorea elegans</em>)</td><td>Medium to high: thrives in dry air, prefers low to medium humidity</td><td>Cold drafts near vents, windows or doors, and overwatering</td><td>Non-toxic</td></tr><tr><td>Baby rubber plant (<em>Peperomia obtusifolia</em>)</td><td>Medium: prefers medium to low humidity</td><td>Very drafty spots and wet soil, so keep it off vent lines</td><td>Non-toxic</td></tr><tr><td>Spider plant (<em>Chlorophytum comosum</em>)</td><td>Medium: prefers medium humidity</td><td>Brown tips from dry air, or from chlorine and fluoride in tap water; keep it above 45&deg;F (7&deg;C)</td><td>Non-toxic</td></tr><tr><td>Pothos (<em>Epipremnum aureum</em>)</td><td>Medium: less tolerant of dry air than succulents</td><td>Crispy edges near vents; a humidifier helps most, a pebble tray only a little</td><td>Toxic</td></tr><tr><td>Rubber plant (<em>Ficus elastica</em>)</td><td>Medium: prefers medium humidity</td><td>Leaf drop after cold drafts or temperature drops; keep it above 55&deg;F (13&deg;C)</td><td>Toxic</td></tr><tr><td>Calathea, such as peacock plant (<em>Goeppertia makoyana</em>)</td><td>Low: intolerant of low humidity</td><td>Leaves roll or brown at the edges; wants 65 to 75&deg;F (18 to 24&deg;C) and about 60% humidity</td><td>Non-toxic</td></tr><tr><td>Boston fern (<em>Nephrolepis exaltata</em>)</td><td>Low: needs high humidity</td><td>Soil that dries out; best near a kitchen or bathroom</td><td>Non-toxic</td></tr></tbody></table><p>Tolerance and temperature notes come from NC State Extension, Missouri Botanical Garden and University of New Hampshire Extension; light levels from University of Maryland Extension; pet notes from the ASPCA and NC State Extension. For spider plants in dry rooms, see <a href=\"https://plantastichaven.com/humidity-and-spider-plants/\">spider plant humidity</a>; for calatheas, compare <a href=\"https://plantastichaven.com/maranta-vs-calathea/\">maranta vs calathea</a>.</p><p><strong>Pets at home?</strong> The ASPCA lists spider plant, baby rubber plant (<em>Peperomia obtusifolia</em>), cast iron plant, parlor palm and calatheas as non-toxic to cats and dogs. Snake plant, pothos, heartleaf philodendron and jade plant are toxic to both, and NC State Extension flags ZZ plant and rubber plant as a problem for cats and dogs. Our <a href=\"https://plantastichaven.com/pet-friendly-houseplants/\">pet-safe houseplants guide</a> has more options.</p><h2>Best plants for air-conditioned offices</h2><p>Office plants deal with ceiling diffusers that run all day, light that comes mostly from overhead fixtures, and weekends without care. University of Maryland Extension classes rooms lit mainly by artificial light as low light, about 25 to 100 foot-candles depending on the fixtures, and names ZZ plant, snake plant and cast iron plant among the plants that cope with it. These are the strongest picks for an office with air conditioning:</p><ul><li><strong>ZZ plant:</strong> NC State Extension calls it one of the easiest low-maintenance houseplants and notes it is common in commercial interiors. Water only after the mix has dried out.</li><li><strong>Snake plant:</strong> tolerates low light, low humidity and cool rooms. See our <a href=\"https://plantastichaven.com/snake-plant-care-guide/\">snake plant care guide</a>.</li><li><strong>Heartleaf philodendron:</strong> University of Maryland Extension calls it a favorite office plant under fluorescent lights. Pinch the tips to keep it full; more in our <a href=\"https://plantastichaven.com/philodendron-cordatum-care/\">heartleaf philodendron guide</a>.</li><li><strong>Cast iron plant and parlor palm:</strong> both tolerate low light and are non-toxic to cats and dogs, which helps in offices that welcome pets. Keep the palm out of cold drafts from vents.</li><li><strong>Pothos:</strong> survives long periods in low light and trails well from shelves; keep the vines out of the diffuser's airflow. See <a href=\"https://plantastichaven.com/pothos-care-guide/\">pothos care</a>.</li></ul><p>Set desk plants beside, not under, a ceiling diffuser, and keep them off sills above a wall or floor unit. Before a long weekend, check the mix 2 inches down instead of watering just in case: University of Maryland Extension names overwatering as the main reason indoor plants die in winter, and a cool, dim office dries pots slowly. For more desk and shelf picks, see our <a href=\"https://plantastichaven.com/houseplants-for-office-spaces/\">office plants guide</a> and our <a href=\"https://plantastichaven.com/houseplants-for-low-light/\">low-light houseplants</a>.</p>",
+     "required": true,
+     "note": "replaces the 'not evidence of an experiment' line (after the TOC, outside any section, so TOC anchors stay right) with a sourced dry-air and AC tolerance table, a pet-safety note and an office section for the lost office queries"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "still needs protection from direct cold airflow",
+     "html": "<p>Air conditioning lowers indoor humidity: the EPA lists running an air conditioner as one way to dry out a damp home. Close to the vent, a plant also sits in a stream of cold, moving air. University of Maryland Extension says foliage houseplants grow best at 70 to 80&deg;F (21 to 27&deg;C) by day and 60 to 68&deg;F (16 to 20&deg;C) at night, notes that indoor plants are sensitive to drafts or heat from registers, and advises against placing them near heating or air conditioning sources. The result is a plant that loses water through its leaves while its potting mix, in a cool room, stays wet longer than you expect.</p><p>Where homes are heated in winter, the air dries out then too. Cold outdoor air holds little moisture, and warming it indoors raises how much it could hold without adding any, so relative humidity falls, as University of New Hampshire Extension explains. The dry-air advice in this guide applies to a heated room as well, with one difference: air from a heat register or radiator is warm, so a pot beside it can dry out faster than one in an air-conditioned room. Keep plants away from heat sources and check the mix more often there.</p>",
+     "required": true,
+     "note": "sourced mechanism and temperature ranges; winter heating for year-round relevance, with the heat-register difference"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "Placement is more important than plant choice",
+     "html": "<p>Placement matters as much as plant choice, because even tough plants struggle if cold, dry air hits them all day. There is no single safe distance from a vent, since airflow depends on the vent's direction and fan speed. Instead, hold a strip of tissue at leaf height while the system runs: if it moves, the plant is still in the airflow, so move it sideways or farther away until the tissue stays still. Use the same test on heat registers in winter.</p>",
+     "required": true,
+     "note": "replaces the vague vent rule with a concrete airflow test"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "Do not assume dry air means dry roots",
+     "html": "<p>Do not assume dry air means dry roots. In cool, dim rooms, potting mix may stay wet longer even while leaf tips dry. Water by the soil, not the calendar: push a finger about 2 inches into the mix and water when it is dry at that depth, then empty the saucer, as University of Maryland Extension advises. Succulents such as jade plant need far less water, while Boston ferns and calatheas want mix that stays evenly moist but never soggy. In winter, let most of the mix dry out between waterings; Boston ferns get less water then too, but their mix should never dry out. Our guide to <a href=\"https://plantastichaven.com/how-often-to-water-indoor-plants/\">how often to water indoor plants</a> covers pot size and soil.</p><p>Brown tips have more than one cause. Low humidity is one. Salt buildup from fertilizer is another: University of Maryland Extension lists brown leaf tips and a salt crust on the pot among its signs, and suggests flushing the pot with at least twice its volume of water every 4 to 6 months. Spider plants can burn at the tips from chlorine and fluoride in tap water, and calatheas brown from fluoride, according to NC State Extension, which recommends rainwater or distilled water for calatheas. Overwatering can cause it too: University of Maryland Extension notes that root rot browns leaves and can make a plant wilt even in wet soil. See <a href=\"https://plantastichaven.com/brown-spots-on-houseplant-leaves/\">brown spots on houseplant leaves</a> to tell the causes apart.</p>",
+     "required": true,
+     "note": "keeps the original two sentences, adds the 2-inch check with the succulent and fern exceptions, and brown-tip causes including root rot"
+    },
+    {
+     "op": "insert_after_heading",
+     "match": "Humidity and maintenance tips",
+     "html": "<h3>What humidity do plants need in an AC room?</h3><p>Measure before you buy anything. University of New Hampshire Extension puts most houseplants' comfortable range at 40 to 60 percent relative humidity, and the EPA recommends keeping homes below 60 percent, ideally between 30 and 50 percent, to limit mold. Aim for the overlap, about 40 to 50 percent, and use this table to act on the reading:</p><table><thead><tr><th>Hygrometer reading</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td>Below 30%</td><td>Drier than the EPA's ideal home range; thin-leaved plants brown first</td><td>Run a humidifier near sensitive plants, or move them to a bathroom or kitchen with enough light</td></tr><tr><td>30 to 40%</td><td>Inside the EPA's ideal home range, but below what most houseplants prefer</td><td>Grow the high-tolerance plants above and group humidity lovers together</td></tr><tr><td>40 to 50%</td><td>Plant comfort and the EPA's ideal range overlap</td><td>Keep it here</td></tr><tr><td>50 to 60%</td><td>Comfortable for most houseplants; above the EPA's ideal 30 to 50 percent but under its 60 percent ceiling</td><td>Watch windows for condensation, a sign of high humidity</td></tr><tr><td>Above 60%</td><td>Above the EPA's 60 percent ceiling for mold control</td><td>Add no more humidity; ventilate or run the AC or a dehumidifier</td></tr></tbody></table><p>What raises humidity, from most to least effective: a humidifier placed close to the plants gives the most consistent control and usually needs to run several hours a day, according to University of New Hampshire Extension. Grouping plants creates a small humid pocket, and a pebble tray 2 to 3 inches deep, with the pot above the water, gives a small benefit. Both work best with several plants in a room with little airflow, which a room with the AC running does not have. University of Maryland Extension says it is questionable whether misting really raises humidity. For plants that need more humidity, see our guide to <a href=\"https://plantastichaven.com/houseplants-for-bathrooms/\">houseplants for bathrooms</a>.</p><p>If your home is heated in winter, keep plants away from heat vents, radiators and outside doors, as University of New Hampshire Extension advises. Our <a href=\"https://plantastichaven.com/winter-houseplant-care-guide/\">winter houseplant care guide</a> covers low light and cold drafts too.</p><h3>Spider mites and everyday care</h3><p>Dry conditions favor spider mites, as Colorado State University Extension explains. University of Maryland Extension says a new generation can appear every 1 to 2 weeks, especially at about 70 to 85&deg;F (21 to 29&deg;C), so check leaf undersides weekly: pale stippling and fine webbing are the signs, and tapping a leaf over white paper shows the mites as moving specks. Wipe leaves with a damp cloth or rinse them in the sink, then see our <a href=\"https://plantastichaven.com/houseplant-pest-control/\">houseplant pest control guide</a> if they come back.</p>",
+     "required": true,
+     "note": "h3 on humidity targets with a hygrometer table, what works, heating season; h3 on spider mites that the existing care checklist then sits under"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "aircon room are those that tolerate ordinary indoor humidity",
+     "html": "<p>Snake plant, ZZ plant, cast iron plant, heartleaf philodendron and jade plant (in bright light) handle the dry air of an aircon room best. Parlor palm, pothos, spider plant, baby rubber plant and rubber plant do well with a little more care. Keep every plant out of the vent's airflow, aim for 40 to 50 percent humidity, and water when the mix is dry 2 inches down, less often for jade and snake plant. Skip calatheas and ferns unless you run a humidifier.</p>",
+     "required": false,
+     "note": "FAQ answer aligned with the Quick answer and the table"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "Yes, if they are kept away from direct vents and",
+     "html": "<p>Yes. Snake plant, ZZ plant, cast iron plant, heartleaf philodendron and jade plant (in bright light) cope best, and pothos, spider plant and baby rubber plant (<em>Peperomia obtusifolia</em>) manage with a little more care. Keep their leaves outside the vent's airflow and aim for 40 to 50 percent humidity. University of Maryland Extension advises keeping indoor plants away from air conditioning sources and says most foliage plants grow best at 70 to 80&deg;F (21 to 27&deg;C) by day and 60 to 68&deg;F (16 to 20&deg;C) at night.</p>",
+     "required": false,
+     "note": "FAQ 'Can houseplants survive in air conditioning?', the direct match for 'plants that survive ac'"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "but cooler rooms may slow soil drying",
+     "html": "<p>Not necessarily. Moving dry air dries the leaves and the surface of the mix, but a cool room slows how fast the roots use water, so the mix lower in the pot can stay wet. Check about 2 inches down and water most plants only when the mix is dry at that depth. Brown tips on a plant in wet soil point to dry air, salt buildup or roots damaged by overwatering, not thirst, so do not add more water.</p>",
+     "required": false,
+     "note": "FAQ answer with the soil check and root rot"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "may struggle near vents unless humidity and placement are controlled",
+     "html": "<p>Thin-leaved tropicals. NC State Extension says calatheas such as peacock plant need 65 to 75&deg;F (18 to 24&deg;C) and about 60 percent humidity, and their leaves roll or brown in drier air; Boston fern needs high humidity and soil that never dries out. If you grow these plants, give them a humidifier and the calmest corner of the room. Sturdier plants dislike the vent rather than the AC itself: NC State Extension advises protecting parlor palm from cold drafts near vents, and rubber plant drops leaves after cold drafts, so keep both out of the airflow.</p>",
+     "required": false,
+     "note": "FAQ answer: thin-leaved tropicals hate dry air; parlor palm and rubber plant only dislike the vent"
+    },
+    {
+     "op": "replace_paragraph",
+     "match": "move the plant until leaves stop fluttering and temperature swings",
+     "html": "<p>There is no fixed distance, because airflow depends on the vent's direction and fan speed. Hold a strip of tissue at leaf height while the AC runs: if it moves, the plant is still in the airflow. Move the pot sideways or farther away until the tissue stays still, and repeat the test near heat registers in winter.</p>",
+     "required": false,
+     "note": "FAQ answer with the tissue airflow test"
+    },
+    {
+     "op": "insert_after_heading",
+     "match": "Sources and editorial guardrails",
+     "html": "<p>Besides the extension pages linked below, plant facts on this page come from the NC State Extension Plant Toolbox profiles (snake plant, ZZ plant, heartleaf philodendron, baby rubber plant, parlor palm, spider plant, pothos, rubber plant, jade plant, peacock plant, calathea orbifolia, Boston fern and hoya), the Missouri Botanical Garden Plant Finder (ZZ plant and cast iron plant), University of Maryland Extension pages on temperature and humidity, lighting, selecting indoor plants, winter plant problems and mites, Colorado State University Extension on spider mites, the US EPA guide to mold and moisture, and the ASPCA list of toxic and non-toxic plants.</p>",
+     "required": false,
+     "note": "plain-text credit for the sources the new text cites but the link list does not (external links are not allowed in new html); runs before the heading is renamed"
+    },
+    {
+     "op": "replace_heading",
+     "match": "Sources and editorial guardrails",
+     "html": "<h2>Sources</h2>",
+     "required": true,
+     "note": "drop the 'editorial guardrails' wording; the source links stay"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://extension.unh.edu/blog/2025/01/how-can-i-increase-humidity-indoors-my-houseplants",
+     "supports": "Most houseplants prefer 40-60% RH, tropical species 70-80%; succulents such as cacti and jade tolerate lower RH than pothos; why heated winter air is dry; keep plants away from heat vents, radiators and outside doors; dry, brown, brittle leaf margins can signal low humidity; bathrooms or kitchens if light allows; humidifier near plants is most effective and runs multiple hours a day; grouping and 2-3 inch pebble trays give a small benefit, best with several plants in rooms with low airflow"
+    },
+    {
+     "url": "https://extension.umd.edu/resource/temperature-and-humidity-indoor-plants",
+     "supports": "Foliage plants grow best at 70-80F day and 60-68F night; indoor plants are sensitive to drafts or heat from registers; do not locate plants near heat or air conditioning sources; questionable whether misting really increases humidity; pebble trays and grouping"
+    },
+    {
+     "url": "https://extension.umd.edu/resource/watering-indoor-plants",
+     "supports": "Finger test about 2 inches deep, with succulents and cacti as exceptions that need far less water; empty saucers; soluble salts cause brown leaf tips and a salt crust; leach with at least twice the pot volume every 4-6 months"
+    },
+    {
+     "url": "https://extension.umd.edu/resource/winter-indoor-plant-problems",
+     "supports": "Overwatering is the number one reason indoor plants die in winter; let most of the soil dry between waterings in winter; root rot causes yellowing, browning and dieback of leaves and wilting even when the soil is wet"
+    },
+    {
+     "url": "https://extension.umd.edu/resource/lighting-indoor-plants",
+     "supports": "Low light 25-100 foot-candles for north windows or artificially lit rooms, with artificial light levels varying by lamp type (ZZ, snake, cast iron); jade high light 500-1000 foot-candles, south-facing windows"
+    },
+    {
+     "url": "https://extension.umd.edu/resource/selecting-indoor-plants",
+     "supports": "Philodendron vine (heartleaf) is a favorite office plant under fluorescent lights; growth becomes spindly in lower light; pinch tips"
+    },
+    {
+     "url": "https://extension.umd.edu/resource/mites-home-gardens",
+     "supports": "A new mite generation every one to two weeks, especially at about 70-85F; signs: stippling, fine webbing, white-paper tap test; wipe with a damp cloth or knock off with a jet of water from a hose or sink"
+    },
+    {
+     "url": "https://extension.colostate.edu/resource/spider-mites/",
+     "supports": "Dry conditions greatly favor all spider mites; hose small plants in the sink or shower, wipe larger leaves with a damp cloth"
+    },
+    {
+     "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+     "supports": "Keep indoor humidity below 60%, ideally 30-50%; use air conditioners and/or dehumidifiers when needed; condensation can be a sign of high humidity"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/",
+     "supports": "Snake plant tolerates low humidity and cool temperatures around 50F; overwatering rots roots; water every 1-2 months in winter; problem for cats and dogs"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/",
+     "supports": "ZZ plant leaves and rhizomes store water, highly drought tolerant, one of the easiest low-maintenance houseplants, common in commercial interiorscapes; container plants outdoors come in once temperatures fall below 60F; problem for cats and dogs"
+    },
+    {
+     "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=276468",
+     "supports": "ZZ plant: allow soil to dry between waterings, avoid wet soils, bring indoors in fall when temperatures begin to dip below 60F"
+    },
+    {
+     "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=282290",
+     "supports": "Cast iron plant does not require a humid atmosphere, tolerates low light and a wide range of temperatures, minimum 50F in winter, avoid direct sun"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/",
+     "supports": "Heartleaf philodendron tolerates dry air but prefers medium relative humidity; survives very low light"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/peperomia-obtusifolia/",
+     "supports": "Baby rubber plant prefers medium to low relative humidity; intolerant of wet soil, very dry soil and very drafty sites"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/",
+     "supports": "Parlor palm needs low to medium humidity and tolerates low light; thrives in interior conditions (dry air, dim light); protect from cold drafts near windows, doors or vents; overwatering is a problem"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/",
+     "supports": "Spider plant prefers medium humidity, tolerates drought; keep above 45F; chlorine and fluorides in tap water can cause leaf tip burn"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/",
+     "supports": "Pothos survives long periods in low light; use a humidifier or wet pebble tray to raise humidity"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/ficus-elastica/",
+     "supports": "Rubber plant prefers medium humidity, temperatures above 55F, does not do well with drafts or cold temperatures; leaf loss from temperature drops or cold drafts; problem for cats and dogs"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+     "supports": "Jade plant needs bright light and average to cool indoor temperatures"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/",
+     "supports": "Peacock plant (calathea) has papery thin leaves, is intolerant of low humidity and cold drafts; low humidity makes leaves roll or brown; 65-75F and 60% humidity; soil moist but not wet or soggy; distilled or rain water recommended because fluoride browns leaves"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/goeppertia-orbifolia/",
+     "supports": "Calathea orbifolia: consistent 65-75F and at least 60% humidity; brown edges and tips from low humidity or fluoride in tap water"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/",
+     "supports": "Boston fern needs high humidity and moist soil that should never dry out; reduce watering in winter; place near kitchens or bathrooms"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+     "supports": "Spider mites can appear when the air is too dry"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/snake-plant",
+     "supports": "Snake plant toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/golden-pothos",
+     "supports": "Pothos toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron",
+     "supports": "Heartleaf philodendron toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/jade-plant",
+     "supports": "Jade plant toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/spider-plant",
+     "supports": "Spider plant non-toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/baby-rubber-plant",
+     "supports": "Baby rubber plant (Peperomia obtusifolia) non-toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cast-iron-plant",
+     "supports": "Cast iron plant non-toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/parlor-palm",
+     "supports": "Parlor palm non-toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calathea",
+     "supports": "Calathea spp. non-toxic to dogs and cats"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/boston-fern",
+     "supports": "Boston fern non-toxic to dogs and cats"
+    }
+   ],
+   "approved": {
+    "by": "owner",
+    "on": "2026-11-30",
+    "via": "chat",
+    "note": "\"Refresh those two pages that lost rankings end to end\" (owner, 2026-11-30)"
+   },
+   "history": [
+    {
+     "date": "2026-11-30",
+     "event": "drafted",
+     "detail": "owner request (written and reviewed by Claude: 1 writer, 3 reviewers, 1 revision)"
+    },
+    {
+     "date": "2026-11-30",
+     "event": "approved",
+     "detail": "owner via chat"
+    },
+    {
+     "date": "2026-11-30",
+     "event": "previewed",
+     "detail": "15 edits apply to the live page; 1081 → 3101 words"
+    }
+   ],
+   "manual": [
+    "Yoast SEO title → Best Indoor Plants for Aircon Rooms, AC Offices and Dry Air",
+    "Yoast meta description → Snake plant, ZZ and cast iron plant cope best in aircon rooms and offices. Keep leaves out of vent airflow and hold humidity at 40-50%, summer or winter."
+   ],
+   "preview": {
+    "date": "2026-11-30",
+    "ok": true,
+    "against": "public rendered page",
+    "applied": 15,
+    "skipped": [],
+    "words_before": 1081,
+    "words_after": 3101,
+    "added_headings": [
+     "Which houseplants handle dry air and AC best?",
+     "Best plants for air-conditioned offices",
+     "What humidity do plants need in an AC room?",
+     "Spider mites and everyday care",
+     "Sources"
+    ],
+    "removed_headings": [
+     "Sources and editorial guardrails"
+    ]
+   }
+  }
+ ]
+}
