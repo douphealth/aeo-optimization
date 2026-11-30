@@ -8,9 +8,9 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 23
+- Open actions: 25
 - Google index: 152/161 sitemap URLs indexed (94%) · 9 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-11-30)
-- Search Console 2026-10-31..2026-11-27: 171 clicks · 19781 impressions · position 17.4 · 19 findings (period-over-period (api))
+- Search Console 2026-10-31..2026-11-27: 171 clicks · 19781 impressions · position 17.4 · 22 findings (period-over-period (api))
 - 90-day plan: +88 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
@@ -20,12 +20,14 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 | 58 | Bot protection stops the autopilot's crawler checks on 161 page(s), so they were skipped: add a WAF rule that skips challenges when header X-AEO-Engine equals t | crawler monitor | Owner | open | 2026-11-28 |  |
 | 66 | clicks fell 43% (331→188, 28 days vs the 28 before): add the GSC_SERVICE_ACCOUNT_JSON secret so next Monday's run names the pages and queries that lost them | gsc:site_drop | owner | open | 2026-11-30 |  |
 | 2 | answer "how often to water philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /watering-needs-of-philodendrons/ | seo:striking | agent | open | 2026-11-28 |  |
+| 132 | Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data. | gsc:declining_page | owner | open | 2026-11-30 |  |
 | 31 | add FAQPage schema on 29 new/updated page(s), e.g. /plants-that-look-like-spider-plants/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 3 | answer "string of pearls indoor care" in its own H2 with a 40-60 word direct answer, and use the query in the title on /string-of-pearls-plant-care/ | seo:striking | agent | open | 2026-11-28 |  |
 | 104 | add internal links to 7 pages that need them (plan: data/links/plantastichaven.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 4 | answer "how to grow philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /how-to-start-a-philodendron/ | seo:striking | agent | open | 2026-11-28 |  |
 | 124 | Push "string of pearls indoor care" from position 8.83 onto page 1: expand /string-of-pearls-plant-care/ and add internal links. | gsc:page1_opportunity | agent | open | 2026-11-30 |  |
 | 63 | Push "string of pearls indoor care" from position 8.86 onto page 1: expand /string-of-pearls-plant-care/ and add internal links. | gsc:page1_opportunity | agent | open | 2026-11-30 |  |
+| 133 | Position held but impressions fell on /dripping-water-in-philodendron-plants/; likely lower demand. Monitor; no on-page fix indicated by the data. | gsc:declining_page | owner | open | 2026-11-30 |  |
 | 13 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /blue-house-plants/ | monetization | owner | open | 2026-11-28 |  |
 | 64 | Consolidate "how to grow philodendron" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-11-30 |  |
 | 32 | shorten the title on 7 new/updated page(s), e.g. /string-of-pearls-plant-care/ | publish-to-index | Eng | open | 2026-11-28 |  |

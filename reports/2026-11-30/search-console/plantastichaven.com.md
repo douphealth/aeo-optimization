@@ -8,7 +8,10 @@ _As of 2026-11-30; periods end 3 days before as-of for Search Console data lag. 
 **🔻 Declining pages** (sorted by click loss)
 | Page | Clicks now | Clicks prior | Change | Top query | Likely cause |
 |---|---|---|---|---|---|
-| /plants-that-look-like-spider-plants/ | 13 | 37 | −65% | "plant that looks like a spider plant but isn t" | Avg position 4.8→6.2; impressions −26% |
+| /plants-that-look-like-spider-plants/ | 68 | 138 | −51% | "plant that looks like a spider plant but isn t" | Impressions −31% at stable position (consistent with lower demand) |
+| /dripping-water-in-philodendron-plants/ | 27 | 53 | −49% | "guttation philodendron" | Impressions −38% at stable position (consistent with lower demand) |
+| /how-to-stake-philodendron/ | 2 | 19 | −89% | "how do i secure it" | Impressions −73% at stable position (consistent with lower demand) |
+| /can-spider-plants-live-outside/ | 3 | 14 | −79% | "7a" | Avg position 6.9→9.5; impressions −59% |
 _Likely cause lists what the data shows changed; it is an observation, not a confirmed cause._
 → Action: Open each page's top query in a live search and check URL Inspection. Position drops: refresh the content and internal links. Stable position with fewer impressions: demand fell, monitor rather than rewrite.
 

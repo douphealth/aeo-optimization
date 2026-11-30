@@ -1,0 +1,134 @@
+{
+ "day": "2026-11-30",
+ "slot": "gsc",
+ "steps": {
+  "gsc": {
+   "gearuptofit.com": {
+    "mode": "period-over-period (api)",
+    "items": 0,
+    "counts": {
+     "declining_page": 0,
+     "ctr_opportunity": 0,
+     "rising_query": 0,
+     "cannibalization": 0,
+     "page1_opportunity": 0
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.2
+   },
+   "plantastichaven.com": {
+    "mode": "period-over-period (api)",
+    "items": 22,
+    "counts": {
+     "declining_page": 4,
+     "ctr_opportunity": 5,
+     "rising_query": 7,
+     "cannibalization": 1,
+     "page1_opportunity": 5
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.4
+   },
+   "micegoneguide.com": {
+    "mode": "period-over-period (api)",
+    "items": 0,
+    "counts": {
+     "declining_page": 0,
+     "ctr_opportunity": 0,
+     "rising_query": 0,
+     "cannibalization": 0,
+     "page1_opportunity": 0
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.2
+   },
+   "gearuptogrow.com": {
+    "mode": "period-over-period (api)",
+    "items": 4,
+    "counts": {
+     "declining_page": 0,
+     "ctr_opportunity": 0,
+     "rising_query": 4,
+     "cannibalization": 0,
+     "page1_opportunity": 0
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.2
+   },
+   "affiliatemarketingforsuccess.com": {
+    "mode": "period-over-period (api)",
+    "items": 0,
+    "counts": {
+     "declining_page": 0,
+     "ctr_opportunity": 0,
+     "rising_query": 0,
+     "cannibalization": 0,
+     "page1_opportunity": 0
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.2
+   },
+   "frenchyfab.com": {
+    "mode": "period-over-period (api)",
+    "items": 0,
+    "counts": {
+     "declining_page": 0,
+     "ctr_opportunity": 0,
+     "rising_query": 0,
+     "cannibalization": 0,
+     "page1_opportunity": 0
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.2
+   },
+   "mysticaldigits.com": {
+    "mode": "period-over-period (api)",
+    "items": 0,
+    "counts": {
+     "declining_page": 0,
+     "ctr_opportunity": 0,
+     "rising_query": 0,
+     "cannibalization": 0,
+     "page1_opportunity": 0
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.3
+   },
+   "outdoormisting.com": {
+    "mode": "period-over-period (api)",
+    "items": 2,
+    "counts": {
+     "declining_page": 0,
+     "ctr_opportunity": 0,
+     "rising_query": 1,
+     "cannibalization": 1,
+     "page1_opportunity": 0
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.2
+   },
+   "efficientgptprompts.com": {
+    "mode": "period-over-period (api)",
+    "items": 1,
+    "counts": {
+     "declining_page": 0,
+     "ctr_opportunity": 0,
+     "rising_query": 0,
+     "cannibalization": 1,
+     "page1_opportunity": 0
+    },
+    "drafted": 0,
+    "low_volume": true,
+    "seconds": 0.2
+   }
+  }
+ }
+}

@@ -1832,5 +1832,33 @@
   "evidence": "147 impressions, position 7.5",
   "impact": 11.0,
   "key": "answer purple spider plant in its own h2 with a 40 60 word direct answer and use the query in the title on purple spider plant"
+ },
+ {
+  "id": 132,
+  "site": "plantastichaven.com",
+  "action": "Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+  "source": "gsc:declining_page",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-11-30",
+  "done": "",
+  "link": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+  "evidence": "clicks 138→68 · Impressions −31% at stable position (consistent with lower demand) · observed loss 70 clicks/28d",
+  "impact": 70.0,
+  "key": "position held but impressions fell on plants that look like spider plants likely lower demand monitor no on page fix indicated by the data"
+ },
+ {
+  "id": 133,
+  "site": "plantastichaven.com",
+  "action": "Position held but impressions fell on /dripping-water-in-philodendron-plants/; likely lower demand. Monitor; no on-page fix indicated by the data.",
+  "source": "gsc:declining_page",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-11-30",
+  "done": "",
+  "link": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+  "evidence": "clicks 53→27 · Impressions −38% at stable position (consistent with lower demand) · observed loss 26 clicks/28d",
+  "impact": 26.0,
+  "key": "position held but impressions fell on dripping water in philodendron plants likely lower demand monitor no on page fix indicated by the data"
  }
 ]

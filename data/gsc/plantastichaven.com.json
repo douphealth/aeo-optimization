@@ -25,10 +25,20 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 20
+  "unrated": 23
  },
  "low_volume": true,
  "items": [
+  {
+   "type": "declining_page",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "query": "plant that looks like a spider plant but isn t",
+   "priority": "unrated",
+   "est_clicks": 70.0,
+   "basis": "observed loss",
+   "evidence": "clicks 138→68 · Impressions −31% at stable position (consistent with lower demand)",
+   "action": "Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data."
+  },
   {
    "type": "page1_opportunity",
    "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
@@ -40,6 +50,16 @@
    "action": "Push \"string of pearls indoor care\" from position 8.83 onto page 1: expand /string-of-pearls-plant-care/ and add internal links."
   },
   {
+   "type": "declining_page",
+   "page": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "query": "guttation philodendron",
+   "priority": "unrated",
+   "est_clicks": 26.0,
+   "basis": "observed loss",
+   "evidence": "clicks 53→27 · Impressions −38% at stable position (consistent with lower demand)",
+   "action": "Position held but impressions fell on /dripping-water-in-philodendron-plants/; likely lower demand. Monitor; no on-page fix indicated by the data."
+  },
+  {
    "type": "cannibalization",
    "page": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
    "query": "how to grow philodendron",
@@ -48,16 +68,6 @@
    "basis": "est.",
    "evidence": "2 URLs share 575 impr.: /philodendron-propagation-methods-guide/ 22%, /how-to-start-a-philodendron/ 78%",
    "action": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check."
-  },
-  {
-   "type": "declining_page",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "query": "plant that looks like a spider plant but isn t",
-   "priority": "unrated",
-   "est_clicks": 24.0,
-   "basis": "observed loss",
-   "evidence": "clicks 37→13 · Avg position 4.8→6.2; impressions −26%",
-   "action": "Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for \"plant that looks like a spider plant but isn t\"."
   },
   {
    "type": "page1_opportunity",
@@ -90,6 +100,16 @@
    "action": "Build on momentum for \"indoor plants low light\": strengthen the ranking page or create a dedicated page."
   },
   {
+   "type": "declining_page",
+   "page": "https://plantastichaven.com/how-to-stake-philodendron/",
+   "query": "how do i secure it",
+   "priority": "unrated",
+   "est_clicks": 17.0,
+   "basis": "observed loss",
+   "evidence": "clicks 19→2 · Impressions −73% at stable position (consistent with lower demand)",
+   "action": "Position held but impressions fell on /how-to-stake-philodendron/; likely lower demand. Monitor; no on-page fix indicated by the data."
+  },
+  {
    "type": "ctr_opportunity",
    "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
    "query": "comosum alternatives",
@@ -108,6 +128,16 @@
    "basis": "est.",
    "evidence": "Impr +15767%, pos ↑70.8",
    "action": "Build on momentum for \"string of pearls indoor care\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "declining_page",
+   "page": "https://plantastichaven.com/can-spider-plants-live-outside/",
+   "query": "7a",
+   "priority": "unrated",
+   "est_clicks": 11.0,
+   "basis": "observed loss",
+   "evidence": "clicks 14→3 · Avg position 6.9→9.5; impressions −59%",
+   "action": "Check /can-spider-plants-live-outside/ for recent edits, indexing or canonical changes; refresh content for \"7a\"."
   },
   {
    "type": "rising_query",
@@ -220,6 +250,7 @@
    "action": "Build on momentum for \"philodendron cordatum\": strengthen the ranking page or create a dedicated page."
   }
  ],
+ "declining_source": "page totals",
  "breakdown": [
   {
    "query": "plants similar to spider plant",
