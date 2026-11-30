@@ -3,15 +3,15 @@
  "slot": "pull",
  "steps": {
   "pull": {
-   "gearuptofit.com": "bing-api, repo:douphealth/amazon-optimization",
-   "plantastichaven.com": "bing-api, repo:douphealth/amazon-optimization",
-   "micegoneguide.com": "bing-api, repo:douphealth/amazon-optimization",
-   "gearuptogrow.com": "bing-api, repo:douphealth/amazon-optimization",
-   "affiliatemarketingforsuccess.com": "bing-api, repo:douphealth/amazon-optimization",
-   "frenchyfab.com": "bing-api, repo:douphealth/amazon-optimization",
-   "mysticaldigits.com": "bing-api, repo:douphealth/amazon-optimization",
-   "outdoormisting.com": "bing-api, repo:douphealth/amazon-optimization",
-   "efficientgptprompts.com": "bing-api, repo:douphealth/amazon-optimization"
+   "gearuptofit.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "plantastichaven.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "micegoneguide.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "gearuptogrow.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "affiliatemarketingforsuccess.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "frenchyfab.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "mysticaldigits.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "outdoormisting.com": "gsc-api, bing-api, repo:douphealth/amazon-optimization",
+   "efficientgptprompts.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization"
   }
  }
 }

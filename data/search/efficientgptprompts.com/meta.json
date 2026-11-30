@@ -5,7 +5,8 @@
   "start": "2026-10-31",
   "end": "2026-11-27",
   "prior_start": "2026-10-03",
-  "prior_end": "2026-10-30"
+  "prior_end": "2026-10-30",
+  "pages_prior": true
  },
  "ga4": {
   "source": "api",
