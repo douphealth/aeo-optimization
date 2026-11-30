@@ -314,7 +314,9 @@ def action_plan(ctx: Ctx, site: Site, jobs: list[dict]) -> list[dict]:
     out = []
     for j in jobs:
         evidence, validation = PLAN_TEXT.get(j["fix"], ("", ""))
-        out.append({"title": f"{j['fix']} on {j['url']}", "target": j["url"], "action_type": PLAN_TYPES.get(j["fix"], j["fix"]),
+        written = " | ".join(j.get("sources") or []) if j["fix"] == "internal_links" else j["url"]
+        out.append({"title": f"{j['fix']} on {j['url']}", "target": written or j["url"], "link_target": j["url"] if j["fix"] == "internal_links" else "",
+                    "action_type": PLAN_TYPES.get(j["fix"], j["fix"]),
                     "evidence": evidence, "validation": validation, "permission_level": "P3", "risk": "low",
                     "backup": f"backups/{site.domain}/<post id>-{ctx.day}.html before the save; WordPress keeps a revision",
                     "rollback": "restore the backup's content to the post (or its previous WordPress revision)",

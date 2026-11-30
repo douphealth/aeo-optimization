@@ -79,7 +79,8 @@ def gather(site: Site) -> list[dict]:
         out.append(gap(it["type"], it["action"], it.get("page", ""), it["est_clicks"], it.get("evidence", ""), "agent", v))
     idx = store.read_json(store.data("indexation", f"{d}.json"), {}) or {}
     kinds = {"technical": "index_technical", "concentrate": "index_concentrate", "discovery": "index_discovery",
-             "sitemap_errors": "sitemap", "sitemap_bloat": "sitemap", "utility_in_sitemap": "index_utility", "noindex_in_sitemap": "sitemap"}
+             "sitemap_errors": "sitemap", "sitemap_bloat": "sitemap", "utility_in_sitemap": "index_utility", "noindex_in_sitemap": "sitemap",
+             "stale_verdicts": "index_discovery"}
     for f in idx.get("findings", []):
         out.append(gap(kinds.get(f["key"], "index_discovery"), f["action"], "", f["est_clicks"],
                        f"{idx.get('indexed')}/{idx.get('total')} indexed · value {idx.get('value_basis', '')}", f["owner"], v))
@@ -92,9 +93,9 @@ def gather(site: Site) -> list[dict]:
     for f in bg.get("findings", []):   # Bing reports counts, not clicks: listed, never valued
         out.append(gap("bing_index", f["action"], "", 0.0, f"{f['evidence']}; not valued in clicks", f["owner"], v))
     tr = store.read_json(store.data("triage", f"{d}.json"), {}) or {}
-    for r in (triage_queue(tr) if tr.get("review") else [])[:10]:
+    for r in (triage_queue(tr) if tr.get("review") else [])[:10]:   # protects clicks it already has: listed, not valued
         out.append(gap("url_triage", f"review {urlsplit(r['url']).path or '/'} ({r['class']}): {r['review'].replace('-', ' ')}", r["url"],
-                       r.get("gsc_clicks", 0.0), r["reason"], "owner", v))
+                       0.0, f"{r['reason']} · {int(r.get('clicks', 0))} clicks at risk (Google + Bing); not valued as a gain", "owner", v))
     links = store.read_json(store.data("links", f"{d}.json"), {}) or {}
     for s in links.get("suggestions", []):
         src = s["sources"][0]["url"] if s.get("sources") else ""

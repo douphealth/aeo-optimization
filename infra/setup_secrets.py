@@ -13,9 +13,10 @@ and can start a full run on GitHub.
 
     --search   only the Search Console, Bing and IndexNow keys
 
-Search Console and Bing keys are read-only data keys. When another portfolio repository's workflows
-read the same secret (douphealth/amazon-optimization pulls the same data weekly), the setup offers to
-save it there too, so one pass connects every engine.
+When another portfolio repository's workflows read the Search Console or Bing key
+(douphealth/amazon-optimization pulls the same data weekly), the setup offers to save it there too, so
+one pass connects every engine. The Google key is read-only; the Bing key can also submit URLs for your
+own verified sites. WordPress logins are never offered.
 
 Press Enter at any prompt to skip that secret.
 """
@@ -41,7 +42,10 @@ from aeo.http import BROWSER  # noqa: E402
 REPO = "douphealth/aeo-optimization"
 SIBLINGS = ("douphealth/amazon-optimization", "douphealth/index-engine")
 SEARCH = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY")
-SHARED = {"GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY"}   # read-only data keys, safe to share with sibling engines
+# keys a sibling engine reads for its own search-data pull; the Google key is read-only, the Bing key can also
+# submit URLs for the owner's sites. WordPress logins and other write keys are never offered.
+SHARED = {"GSC_SERVICE_ACCOUNT_JSON": "read-only Search Console and GA4 data",
+          "BING_API_KEY": "Bing Webmaster data; the same key can submit URLs for your verified sites"}
 Check = tuple[bool | None, str]  # (True ok / False wrong / None could not check, message)
 
 
@@ -387,7 +391,7 @@ def interactive(args, items: list[Secret], have: set[str], siblings: tuple[str, 
             saved.append(s.name)
             for name, value in vals.items():
                 for repo in sibling_targets(name, siblings, cache):
-                    if yes(f"{repo} reads {name} too (its weekly data pull). Save it there as well?", True):
+                    if yes(f"{repo} reads {name} too ({SHARED[name]}). Save it there as well?", True):
                         save(repo, {name: value})
 
     if not args.no_cloudflare and not args.only:

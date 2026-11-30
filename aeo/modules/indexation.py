@@ -61,11 +61,30 @@ def is_utility(url: str) -> bool:
     return bool(UTILITY.search(urlsplit(url).path or "/"))
 
 
+def stale_verdict(row: dict, audit: dict | None) -> bool:
+    """Google's technical verdict (noindex, 404, 5xx, redirect) is older than today's crawl, which finds the page
+    answering 200 with no redirect and no noindex: Google has simply not recrawled it since the fix."""
+    a = audit or {}
+    if bucket(row) != "technical" or not a or a.get("status") != 200 or a.get("redirects"):
+        return False
+    cov = (row.get("coverage") or "").lower()
+    if not any(k in cov for k in ("noindex", "404", "not found", "server error", "5xx", "redirect")):
+        return False
+    if any((i.get("code") if isinstance(i, dict) else "") == "noindex" for i in a.get("issues") or []):
+        return False
+    seen = row.get("last_crawl") or ""
+    return bool(seen) and str(a.get("checked") or "") > seen
+
+
 def diagnose(row: dict, audit: dict | None, dup_titles: set[str], in_sitemap: bool) -> tuple[str, str, str]:
     """(reason, action, owner) for one URL that is not indexed."""
     b, cov = bucket(row), row.get("coverage", "")
     a = audit or {}
     words, score, inlinks = a.get("words") or 0, a.get("score"), a.get("inlinks")
+    if stale_verdict(row, a):
+        return (f"Google's last crawl ({row.get('last_crawl')}) saw: {cov}; the crawl on {a.get('checked')} finds it indexable",
+                "get it recrawled: keep it in the sitemap with a fresh lastmod, link it from indexed pages, and request indexing "
+                "for the busiest ones in Search Console", "agent")
     if b in ("unknown", "discovered", "crawled") and is_utility(row.get("url", "")):
         return f"{cov} · a utility page, not content", "nothing to win here: keep it out of the sitemap so crawl goes to content pages", "Eng"
     if b == "technical":
@@ -167,14 +186,21 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
         a = audit_rows.get(k)
         reason, action, owner = diagnose(r, a, dup_titles, k in sitemap or not sitemap)
         quality = (a or {}).get("score") or 50
-        noindex = "noindex" in (r.get("coverage") or "").lower()   # an owner decision, not lost traffic
+        stale = stale_verdict(r, a)
+        noindex = "noindex" in (r.get("coverage") or "").lower() and not stale   # an owner decision, not lost traffic
         potential = 0.0 if is_utility(r["url"]) or noindex else per_page * (quality / 100) * (1.5 if (a or {}).get("kind") == "article" else 1.0)
-        pages.append({"url": r["url"], "bucket": "utility" if is_utility(r["url"]) and b != "technical" else b,
+        if stale:
+            b = "stale"
+        pages.append({"url": r["url"], "bucket": "utility" if is_utility(r["url"]) and b not in ("technical", "stale") else b,
                       "coverage": r.get("coverage", ""), "last_crawl": r.get("last_crawl", ""),
                       "inspected": r.get("inspected", ""), "words": (a or {}).get("words"), "score": (a or {}).get("score"),
                       "inlinks": (a or {}).get("inlinks"), "title": (a or {}).get("title", ""), "reason": reason, "action": action,
                       "owner": owner, "est_clicks": round(potential, 1)})
-    order = {"technical": 0, "discovered": 1, "unknown": 2, "crawled": 3, "other": 4, "utility": 5}
+    order = {"technical": 0, "stale": 1, "discovered": 2, "unknown": 3, "crawled": 4, "other": 5, "utility": 6}
+    stale_pages = [p for p in pages if p["bucket"] == "stale"]
+    if stale_pages:   # counted apart from technical: Google's reason no longer holds
+        counts["technical"] -= len(stale_pages)
+        counts["stale"] = len(stale_pages)
     pages.sort(key=lambda p: (order.get(p["bucket"], 9), -(p["score"] or 0), -(p["words"] or 0)))
     total = len(rows)
     rate = indexed / total if total else 0.0
@@ -184,6 +210,12 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
     if tech:
         findings.append({"key": "technical", "owner": "Eng", "est_clicks": per_page * len(tech),
                          "action": f"fix {len(tech)} URLs Google rejects for technical reasons (404, redirect, canonical, robots) or drop them from the sitemap"})
+    if stale_pages:
+        seen = sorted(p["last_crawl"] for p in stale_pages if p["last_crawl"])
+        findings.append({"key": "stale_verdicts", "owner": "agent", "est_clicks": per_page * len(stale_pages) * 0.2,
+                         "action": f"{len(stale_pages)} pages Google last crawled with noindex or an error "
+                                   f"({seen[0] if seen else '?'} to {seen[-1] if seen else '?'}) are indexable now: get them recrawled "
+                                   "(fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)"})
     if noidx:
         findings.append({"key": "noindex_in_sitemap", "owner": "owner", "est_clicks": 0.0,
                          "action": f"decide on {len(noidx)} noindexed URLs listed in the sitemap: take them out of the sitemap, "
@@ -253,6 +285,12 @@ def run(ctx: Ctx, site: Site) -> dict:
     for f in res["findings"]:
         store.add_action(site.domain, f["action"], f"index:{f['key']}", f["owner"], evidence=f"{res['indexed']}/{res['total']} indexed",
                          impact=f["est_clicks"], when=day, key=f"index-{f['key']}")
+    # a site-level finding that no longer appears is closed, with the reason, so the queue never carries a stale ask
+    live = {f"index-{f['key']}" for f in res["findings"]}
+    for a in store.open_actions(site.domain):
+        k = a.get("key") or ""
+        if str(a.get("source", "")).startswith("index:") and k.startswith("index-") and k not in live and "/" not in k:
+            store.close_action(a["id"], day, f"no longer found by the indexation check on {day}")
     for p in [p for p in res["pages"] if p["bucket"] == "technical"][:5]:
         store.add_action(site.domain, f"{p['action']}: {urlsplit(p['url']).path}", "index:technical", p["owner"], link=p["url"],
                          evidence=p["reason"], impact=p["est_clicks"] + 1, when=day)
@@ -266,7 +304,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines.append("1. nothing blocks indexing this week")
     lines.append(f"*Indexation — {store.fmt_short(day)}* · {res['indexed']}/{res['total']} sitemap URLs indexed ({res['rate']:.0%}){trend}")
     lines.append(f"{c.get('crawled', 0)} crawled-not-indexed · {c.get('discovered', 0)} discovered-not-crawled · "
-                 f"{c.get('unknown', 0)} unknown to Google · {c.get('technical', 0)} technical")
+                 f"{c.get('unknown', 0)} unknown to Google · {c.get('technical', 0)} technical"
+                 + (f" · {c['stale']} with an outdated Google verdict" if c.get("stale") else ""))
     for p in res["pages"][:3]:
         lines.append(f"• {urlsplit(p['url']).path} · {p['reason']}")
     lines.append(f"Details → {ctx.link(f'data/indexation/{site.domain}.json')}")

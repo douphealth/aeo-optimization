@@ -36,6 +36,8 @@ crawl health, URL submission; API client in `aeo/bingapi.py`), `doctor.py` (data
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check.
 
 - Bing crawl-issue codes are Bing's last crawl, not the current state: re-check before reporting a URL as broken.
+  Bing's crawl stats code_* columns (and in_index) are running counts of URLs, not events per day: compare, never sum.
+  Google's URL Inspection verdict is only as new as its last_crawl: today's crawl overrules an older one.
   Compare addresses with `exact_key` when http/https/www variants matter; `norm_url` deliberately merges them.
 - Estimates say est., state their confidence and effort, count overlapping findings once, and never add
   clicks, AI visibility and money together. A value the data cannot support is left unvalued.

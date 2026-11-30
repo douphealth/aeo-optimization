@@ -9,7 +9,8 @@ Findings (each from Bing's own numbers or the engine's crawl, never valued in cl
     competing for crawl and quality signals); the owner decides per URL pattern (410, noindex, keep)
   - sitemap URLs that still fail (Bing's error and the engine's crawl agree), and sitemap URLs that
     redirect; addresses are compared exactly, so an http:// or www variant is never taken for the page
-  - server errors: a share of Bing's crawl that is high enough to slow crawling, or rising
+  - server errors: more URLs in Bing's 5xx count than a week earlier (code_* are Bing's running counts of
+    URLs per status, not responses per day, so they are compared, never summed)
   - URLs dropping out of Bing's index; pages that earn Bing clicks but are missing from the sitemap
 Submission: sitemap URLs the crawler saw answer 200, indexable and self-canonical, within Bing's daily
 quota: first those Bing last saw failing (a recrawl clears the error), then never-submitted pages
@@ -29,7 +30,7 @@ from . import Ctx, publish
 
 BLOAT_RATIO = 3.0          # Bing index / sitemap URLs before the gap is worth an owner decision
 BLOAT_MIN_EXTRA = 200
-SHARE_5XX = 0.01           # 1% of Bing's crawl answered with a server error
+MIN_5XX_URLS = 10          # URLs Bing currently records as 5xx before a rise is worth an owner check
 MAX_SUBMIT_PER_DAY = 100   # never more than this per site and day, whatever the quota
 RESUBMIT_FAILED_AFTER_DAYS = 30
 SUBMIT_FIELDS = ["url", "submitted", "modified"]
@@ -73,6 +74,15 @@ def _codes(r: dict) -> set[str]:
     return set((r.get("issues") or "").split())
 
 
+def redirected(row: dict) -> bool:
+    """The crawler's fetch of this address was redirected (audit rows store the final status after redirects)."""
+    return bool(row.get("redirects")) or bool(row.get("final_url") and exact_key(row["final_url"]) != exact_key(row["url"]))
+
+
+def answers_200(row: dict) -> bool:
+    return row.get("status") == 200 and not redirected(row)
+
+
 def sitemap_exact(crawl_state: dict, audit_rows: dict) -> dict[str, dict]:
     """{exact address: audit row} for sitemap URLs the crawler has seen (the sitemap lists exact addresses)."""
     out = {}
@@ -98,12 +108,14 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
         last = crawl[-1]
         end = date.fromisoformat(last["date"])
         then = _row_on_or_before(crawl, str(end - timedelta(days=28)))
-        wk, prev = (str(end - timedelta(days=6)), str(end)), (str(end - timedelta(days=13)), str(end - timedelta(days=7)))
+        wk = (str(end - timedelta(days=6)), str(end))
         res.update(crawl_end=last["date"], in_index=_i(last.get("in_index")),
                    in_index_28d_ago=_i(then.get("in_index")) if then else None,
-                   crawled_7d=_sum(crawl, "crawled_pages", *wk), code_5xx_7d=_sum(crawl, "code_5xx", *wk),
-                   code_5xx_prior_7d=_sum(crawl, "code_5xx", *prev), code_4xx_7d=_sum(crawl, "code_4xx", *wk),
-                   blocked_by_robots=_i(last.get("blocked_by_robots")))
+                   crawled_7d=_sum(crawl, "crawled_pages", *wk), code_5xx=_i(last.get("code_5xx")),
+                   code_4xx=_i(last.get("code_4xx")), blocked_by_robots=_i(last.get("blocked_by_robots")))
+        week_ago = _row_on_or_before(crawl, str(end - timedelta(days=7)))
+        res["code_5xx_7d_ago"] = _i(week_ago.get("code_5xx")) if week_ago else None
+        res["code_5xx_28d_ago"] = _i(then.get("code_5xx")) if then else None
         res["crawled_per_day"] = round(res["crawled_7d"] / 7)
         n = len(sitemap)
         if n and res["in_index"] >= BLOAT_RATIO * n and res["in_index"] - n >= BLOAT_MIN_EXTRA:
@@ -121,22 +133,24 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
                              "action": f"Bing dropped {before - res['in_index']:,} URLs from its index in 28 days: check Bing Webmaster > "
                                        "Site Explorer and recent changes (robots, noindex, redirects, server errors)",
                              "evidence": f"in Bing's index: {before:,} → {res['in_index']:,}"})
-        share = res["code_5xx_7d"] / res["crawled_7d"] if res["crawled_7d"] else 0.0
-        res["share_5xx_7d"] = round(share, 4)
-        if res["code_5xx_7d"] >= 20 and (share >= SHARE_5XX or res["code_5xx_7d"] > 2 * max(res["code_5xx_prior_7d"], 1)):
+        was = res["code_5xx_7d_ago"]
+        if was is not None and res["code_5xx"] >= MIN_5XX_URLS and res["code_5xx"] >= was + max(5, was // 4):
             findings.append({"key": "bing_5xx", "owner": "owner",
-                             "action": f"Bing got {res['code_5xx_7d']} server errors in 7 days ({share:.1%} of its crawl; the week before: "
-                                       f"{res['code_5xx_prior_7d']}): check hosting limits, the firewall and caching for bot traffic",
-                             "evidence": "Bing crawl stats, last 7 days vs the 7 before; repeated 5xx make crawlers slow down"})
+                             "action": f"Bing now records {res['code_5xx']} URLs answering 5xx (a week ago: {was}): check hosting limits, "
+                                       "the firewall and caching for bot traffic",
+                             "evidence": f"Bing crawl stats on {last['date']} vs {week_ago['date']}; repeated 5xx make crawlers slow down"})
 
     errors = [r for r in issues if _codes(r) & bingapi.CRAWL_ERRORS]
     redirects = [r for r in issues if ({"redirect_301", "redirect_302"} & _codes(r)) and not _codes(r) & bingapi.CRAWL_ERRORS]
     res["issue_urls"] = len(issues)
     res["errors_by_type"] = dict(Counter(t for r in errors for t in _codes(r) if t in bingapi.CRAWL_ERRORS))
     sm_err = [r for r in errors if exact_key(r["url"]) in exact]
-    still = [r for r in sm_err if exact[exact_key(r["url"])].get("status") != 200]
-    recovered = [r for r in sm_err if exact[exact_key(r["url"])].get("status") == 200]
+    still = [r for r in sm_err if not answers_200(exact[exact_key(r["url"])])]
+    recovered = [r for r in sm_err if answers_200(exact[exact_key(r["url"])])]
     sm_redirects = [r for r in redirects if exact_key(r["url"]) in exact]
+    seen = {exact_key(r["url"]) for r in sm_redirects}
+    # sitemap URLs the engine's own crawl saw redirect (Bing may not have listed them yet)
+    sm_redirects += [{"url": row["url"], "issues": "redirect (crawl)"} for k, row in exact.items() if redirected(row) and k not in seen]
     res["sitemap_errors"] = [{"url": r["url"], "http_code": r.get("http_code", ""), "issues": r.get("issues", "")} for r in still[:50]]
     res["sitemap_recovered"] = [r["url"] for r in recovered[:50]]
     res["sitemap_redirects"] = [r["url"] for r in sm_redirects[:50]]
@@ -150,7 +164,7 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
                          "evidence": "; ".join(urlsplit(r["url"]).path or "/" for r in sm_redirects[:3])})
 
     # pages that earn Bing clicks but are not in the sitemap: Google may never discover them
-    outside = sorted((p for k, p in sd.bing_pages.items() if k not in sitemap and p["clicks"] >= 1
+    outside = sorted((p for k, p in sd.bing_pages.items() if sitemap and k not in sitemap and p["clicks"] >= 1
                       and (urlsplit(p["url"]).hostname or "").lower().removeprefix("www.") == host.removeprefix("www.")),
                      key=lambda p: -p["clicks"])
     res["bing_pages_outside_sitemap"] = [{"url": p["url"], "clicks": p["clicks"], "impressions": p["impressions"]} for p in outside[:50]]
@@ -199,7 +213,7 @@ def candidates(site: Site, audit_rows: dict, crawl_state: dict, sd, submitted: d
     recrawl, fresh, changed = [], [], []
     for k, r in exact.items():
         url = r["url"]
-        if r.get("status") != 200 or (urlsplit(url).hostname or "").lower().removeprefix("www.") != host:
+        if not answers_200(r) or (urlsplit(url).hostname or "").lower().removeprefix("www.") != host:
             continue
         codes = {(i.get("code") if isinstance(i, dict) else "") for i in r.get("issues") or []}
         if codes & {"noindex", "canonical_elsewhere"}:
@@ -216,7 +230,7 @@ def candidates(site: Site, audit_rows: dict, crawl_state: dict, sd, submitted: d
            [u for _, u in sorted(changed, reverse=True)]
 
 
-_SITES: dict[str, list[str]] = {}
+_SITES: dict[str, list[str] | None] = {}   # None: GetUserSites failed this run, so every site skips at once
 
 
 def submit_run(ctx: Ctx, site: Site, client=None) -> dict:
@@ -224,10 +238,16 @@ def submit_run(ctx: Ctx, site: Site, client=None) -> dict:
         return {"skipped": "submit_to_index is off"}
     if client is None and not bingapi.api_key():
         return {"skipped": "no BING_API_KEY"}
-    client = client or bingapi.Client()
+    client = client or bingapi.shared_client()
     key = getattr(client, "key", "")
     if key not in _SITES:
-        _SITES[key] = bingapi.verified_sites(client)
+        try:
+            _SITES[key] = bingapi.verified_sites(client)
+        except RuntimeError as exc:
+            _SITES[key] = None
+            ctx.log(f"Bing submission skipped this run: {exc}")
+    if _SITES[key] is None:
+        return {"skipped": "Bing did not answer GetUserSites this run"}
     site_url = bingapi.resolve_site(site, _SITES[key])
     if not site_url:
         return {"skipped": "not verified in this Bing account"}
@@ -237,10 +257,11 @@ def submit_run(ctx: Ctx, site: Site, client=None) -> dict:
     todo = candidates(site, audit_rows, crawl_state, load_search(site.domain), submitted, ctx.day)
     if not todo:
         return {"submitted": 0, "reason": "nothing new or changed"}
-    room = min(bingapi.quota(client, site_url), MAX_SUBMIT_PER_DAY)
+    today_sent = sum(1 for r in submitted.values() if r.get("submitted") == str(ctx.day))
+    room = min(bingapi.quota(client, site_url), MAX_SUBMIT_PER_DAY - today_sent)
     batch = todo[:max(room, 0)]
     if not batch:
-        return {"submitted": 0, "reason": "Bing's daily quota is used up", "waiting": len(todo)}
+        return {"submitted": 0, "reason": "today's quota is used up", "waiting": len(todo)}
     sent = bingapi.submit(client, site_url, batch)
     by_key = {exact_key(r["url"]): r for r in audit_rows.values() if r.get("url")}
     for url in batch[:sent]:
@@ -286,7 +307,10 @@ def run(ctx: Ctx, site: Site) -> dict:
                      f"(prior {t['impressions_prior']:,})")
     if res.get("errors_by_type"):
         lines.append("Crawl issues Bing recorded: " + ", ".join(f"{k} {v}" for k, v in sorted(res["errors_by_type"].items(), key=lambda kv: -kv[1]))
-                     + (f" · {len(res['sitemap_recovered'])} sitemap URLs answer 200 again (queued for recrawl)" if res.get("sitemap_recovered") else ""))
+                     + (f" · {len(res['sitemap_recovered'])} sitemap URLs Bing saw failing answer 200 now" if res.get("sitemap_recovered") else ""))
+    if "code_5xx" in res:
+        lines.append(f"URLs Bing records as 5xx: {res['code_5xx']} (a week ago: {res.get('code_5xx_7d_ago')}, 28 days ago: "
+                     f"{res.get('code_5xx_28d_ago')}) · 4xx: {res['code_4xx']}")
     if res.get("submitted_total"):
         lines.append(f"Submitted to Bing: {res['submitted_7d']} this week, {res['submitted_total']} in total")
     lines.append(f"Source: {res['source'] or 'unknown'} (pulled {res['pulled'] or '?'}) · Details → {ctx.link(f'data/bing/{site.domain}.json')}")

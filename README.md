@@ -26,18 +26,20 @@ Bing data for all nine sites now flows into the engine, and it changes the pictu
 
 1. **Bing sends 83% of the portfolio's search clicks** (1,050 of 1,268), and it fell 18% from 1,279. Bing's index also feeds Copilot and ChatGPT search, so Bing is now first-class: crawl, index, errors and URL submission.
 2. **Index bloat on six sites.** Bing holds 8x to 187x more URLs than the sitemaps list (old product pages, `?product=` parameters, tag archives, http:// variants). The owner decides per pattern: 410, noindex or keep.
-3. **Server errors to bots.** In one week Bing got a 5xx on 1.3% of its FrenchyFab requests and 1.2% of its Mystical Digits requests; repeated 5xx make crawlers slow down.
-4. **Bing's crawl-issue codes are often stale.** Of 50 URLs Bing listed as 5xx on one site, a live re-check found most now redirect or answer 404. The triage re-checks before it reports anything.
+3. **132 EfficientGPTPrompts pages are only waiting for Google to recrawl them.** Google last crawled them with noindex or an error (May to September 2026); today's crawl finds them indexable. The engine had asked the owner to "decide on 127 noindexed URLs"; it now asks for a recrawl and points internal links at them instead, and the outdated ask closed itself.
+4. **Server errors to bots are falling.** Bing records 18 Mystical Digits URLs and 8 FrenchyFab URLs answering 5xx, down from 97 and 16 four weeks earlier. (Bing's per-status crawl columns are counts of URLs, not errors per day, so the engine compares them and never adds them up.)
+5. **Bing's crawl-issue codes are often stale.** Of 50 URLs Bing listed as 5xx on one site, a live re-check found most now redirect or answer 404. The triage re-checks before it reports anything.
 
 What was added:
 - **`doctor` (daily):** where each site's Search Console, URL Inspection, Bing and GA4 data comes from and how old it is. Stale or missing data becomes a line in the standup, so no report silently runs on old numbers.
-- **`bing` (Monday):** Bing index coverage against the sitemap, index drops, the 5xx share of Bing's crawl, sitemap URLs that still fail or redirect (exact addresses, so an http:// variant is never mistaken for the page), and pages that earn Bing clicks but are missing from the sitemap.
+- **`bing` (Monday):** Bing index coverage against the sitemap, index drops, a rising count of URLs Bing records as 5xx, sitemap URLs that still fail or redirect (exact addresses, so an http:// or slashless variant is never mistaken for the page), and pages that earn Bing clicks but are missing from the sitemap.
+- **Outdated Google verdicts (indexation):** a page Google last crawled with noindex, a 404, a 5xx or a redirect, which today's crawl finds indexable, is marked for a recrawl and becomes an internal-link target; a site-level ask that no longer applies is closed with the reason.
 - **`bing-submit` (daily):** sitemap URLs the crawler saw answer 200, indexable and self-canonical go to Bing's URL Submission API within its daily quota (at most 100 a site): URLs Bing last saw failing first, then never-submitted pages, then changed ones. Needs `BING_API_KEY`.
 - **`triage` (Monday), from portfolio-growth-command-center:** one URL inventory per site from the crawl, URL Inspection and Google + Bing traffic, classified by the skill's own script (vendored unchanged). It queues an owner review only for URLs with search history and a current status. Classifications are provisional and never trigger a redirect, delete or noindex.
 - **Fixer safety gate, from the same skill:** before any live write, the run's changes are written as an action plan and checked by the skill's `validate_action_plan.py`. A destructive change without approval, or a validator that cannot run, blocks every write.
 - **Bing pull ported from `douphealth/amazon-optimization`:** weekly buckets, impression-weighted positions, throttling, crawl stats and crawl issues, in the same files the sibling repository publishes.
 
-**Still not live:** neither engine has the Google or Bing API keys on GitHub. The data above is the sibling repository's copy from one local pull on 2026-11-27, and it ages from here. `python infra/setup_secrets.py --search` asks for both keys, tests them against the real APIs, and offers to save them to `douphealth/amazon-optimization` too, which reads the same secrets for its weekly pull.
+**Still not live:** neither engine has the Google or Bing API keys on GitHub. The data above is the sibling repository's copy from one local pull on 2026-11-27, and it ages from here (the daily doctor says so in the standup once it is over 10 days old). `python infra/setup_secrets.py --search` asks for both keys, tests them against the real APIs, and offers to save them to `douphealth/amazon-optimization` too, which reads the same secrets for its weekly pull.
 
 ## Growth loop: 2026-11-30
 
@@ -135,8 +137,8 @@ What it found:
 | Weekdays | Reddit | reddit-aeo-engagement-tracker | Reddit threads engines cite, plus up to 3 fresh threads with reply drafts. It never posts |
 | Monday | Search Console analysis | search-console-seo | CTR gaps (titles drafted), page-1 pushes, split queries, declining pages, rising queries |
 | Monday | SEO opportunities | — | Striking-distance queries and content gaps the analysis does not already cover |
-| Monday | indexation | — | Why each page is out of Google's index and what moves it in |
-| Monday | Bing | — | Bing index vs sitemap, index drops, 5xx share of Bing's crawl, failing or redirecting sitemap URLs, Bing-earning pages missing from the sitemap |
+| Monday | indexation | — | Why each page is out of Google's index and what moves it in; Google verdicts that today's crawl contradicts are marked for a recrawl |
+| Monday | Bing | — | Bing index vs sitemap, index drops, rising 5xx counts, failing or redirecting sitemap URLs, Bing-earning pages missing from the sitemap |
 | Monday | URL triage | portfolio-growth-command-center | Every known URL classified by the skill's script; owner reviews for broken or suppressed URLs with search history |
 | Monday | internal links | — | Link plan for not-indexed pages, page-1 pushes and orphans; the fixer applies it |
 | Monday | monetization | — | Pages with demand that earn nothing, affiliate links missing `rel=sponsored` or a disclosure, AI-cited pages without a next step |
@@ -183,7 +185,7 @@ Then switch everything on with one command. It shows which secrets are set and a
 .venv\Scripts\python.exe infra\setup_secrets.py --search   # only Search Console, Bing and IndexNow
 ```
 
-The Search Console and Bing keys are read-only data keys. When a sibling repository's workflows read the same secret (the Amazon engine does), setup offers to save it there too, so one pass connects both engines. Write access (`WP_AUTH_*`) is never shared.
+When a sibling repository's workflows read the Search Console or Bing key (the Amazon engine does), setup offers to save it there too, so one pass connects both engines. The Google key is read-only; the Bing key can also submit URLs for your own verified sites, and the prompt says so. WordPress logins (`WP_AUTH_*`) are never shared.
 
 You can also add them by hand under Settings > Secrets and variables > Actions. Every source is optional: each step skips cleanly while its secret is missing.
 

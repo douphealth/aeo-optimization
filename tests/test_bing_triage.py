@@ -54,7 +54,9 @@ def test_portfolio_scripts_are_vendored_byte_for_byte():
 
 
 def test_exact_key_keeps_scheme_and_www_variants_apart():
-    assert exact_key("https://example.com/a/") == exact_key("https://EXAMPLE.com/a")
+    assert exact_key("https://example.com/a/") == exact_key("https://EXAMPLE.com/a/")
+    assert exact_key("https://example.com/a/") != exact_key("https://example.com/a")      # WordPress redirects /a to /a/
+    assert exact_key("https://example.com") == exact_key("https://example.com/")
     assert exact_key("http://example.com/a") != exact_key("https://example.com/a")
     assert exact_key("https://www.example.com/a") != exact_key("https://example.com/a")
     assert norm_url("http://www.example.com/a/") == norm_url("https://example.com/a")   # the loose key still joins them
@@ -132,10 +134,11 @@ def test_bing_analysis_bloat_5xx_sitemap_and_exact_addresses():
     sitemap = [f"example.com/p{i}" for i in range(50)] + ["example.com/about", "example.com/gone"]
     audit = {k: _audit("https://" + k + "/") for k in sitemap}
     audit["example.com/gone"] = _audit("https://example.com/gone/", status=404)
-    crawl = [{"date": f"2026-11-{d:02d}", "crawled_pages": 100, "in_index": 400, "code_5xx": 3 if d > 19 else 0} for d in range(1, 27)]
-    crawl[0]["in_index"] = 400
+    # code_5xx is Bing's running count of URLs in 5xx: 4 for weeks, then 20 in the last few days
+    crawl = [{"date": f"2026-11-{d:02d}", "crawled_pages": 100, "in_index": 400, "code_5xx": 20 if d > 22 else 4} for d in range(1, 27)]
     issues = [
         {"url": "http://example.com/about/", "http_code": "301", "issues": "redirect_301"},       # variant: not the sitemap URL
+        {"url": "https://example.com/about", "http_code": "301", "issues": "redirect_301"},       # slashless variant: normal too
         {"url": "https://example.com/about/", "http_code": "500", "issues": "5xx"},              # failed once, 200 now
         {"url": "https://example.com/gone/", "http_code": "404", "issues": "4xx"},               # still failing
         {"url": "https://example.com/tag/x/", "http_code": "301", "issues": "redirect_301"},
@@ -144,8 +147,10 @@ def test_bing_analysis_bloat_5xx_sitemap_and_exact_addresses():
              meta={"bing": {"source": "api", "pulled": "2026-11-27"}})
     res = bing.analyze(SITE, sd, {"sitemap_urls": sitemap}, audit, DAY)
     keys = {f["key"] for f in res["findings"]}
-    assert "bing_bloat" in keys and "bing_5xx" in keys                    # 400 vs 52 sitemap URLs; 21 5xx in 700 crawled (3%)
-    assert "bing_sitemap_redirects" not in keys                            # the http:// variant redirecting is normal
+    assert "bing_bloat" in keys and "bing_5xx" in keys                    # 400 vs 52 sitemap URLs; 5xx URLs 4 -> 20
+    assert res["code_5xx"] == 20 and res["code_5xx_7d_ago"] == 4          # levels, never a 7-day sum
+    assert "now records 20 URLs answering 5xx (a week ago: 4)" in next(f["action"] for f in res["findings"] if f["key"] == "bing_5xx")
+    assert "bing_sitemap_redirects" not in keys                            # http:// and slashless variants redirecting is normal
     assert res["sitemap_errors"][0]["url"].endswith("/gone/") and len(res["sitemap_errors"]) == 1
     assert res["sitemap_recovered"] == ["https://example.com/about/"]
     assert res["traffic"]["clicks"] == 7 and res["source"] == "api"
@@ -156,9 +161,30 @@ def test_bing_analysis_bloat_5xx_sitemap_and_exact_addresses():
 def test_bing_analysis_needs_data_and_stays_quiet_when_healthy():
     from aeo.modules import bing
     assert bing.analyze(SITE, _sd(), {"sitemap_urls": []}, {}, DAY) is None
-    crawl = [{"date": "2026-11-25", "crawled_pages": 100, "in_index": 60, "code_5xx": 0}]
+    # a steady count of 8 URLs in 5xx (frenchyfab's real shape) is not 56 "server errors in 7 days"
+    crawl = [{"date": f"2026-11-{d:02d}", "crawled_pages": 600, "in_index": 60, "code_5xx": 8} for d in range(1, 27)]
     res = bing.analyze(SITE, _sd(bing_crawl=crawl), {"sitemap_urls": [f"example.com/p{i}" for i in range(50)]}, {}, DAY)
-    assert res["findings"] == []
+    assert res["findings"] == [] and res["code_5xx"] == 8
+
+
+def test_no_sitemap_means_no_outside_sitemap_finding():
+    from aeo.modules import bing
+    pages = {f"example.com/p{i}": {"url": f"https://example.com/p{i}/", "clicks": 5.0, "impressions": 50.0} for i in range(12)}
+    res = bing.analyze(SITE, _sd(bing_pages=pages, bing_daily=[{"date": "2026-11-25", "clicks": "1", "impressions": "1"}]),
+                       {"sitemap_urls": []}, {}, DAY)
+    assert not any(f["key"] == "bing_outside_sitemap" for f in res["findings"])
+
+
+def test_a_sitemap_url_the_crawl_saw_redirect_is_reported_not_submitted():
+    from aeo.modules import bing
+    old = _audit("https://example.com/old-slug/") | {"final_url": "https://example.com/new-slug/", "redirects": 1}
+    rows = {"example.com/old-slug": old, "example.com/fine": _audit("https://example.com/fine/") | {"final_url": "https://example.com/fine/", "redirects": 0}}
+    state = {"sitemap_urls": list(rows)}
+    issues = [{"url": "https://example.com/old-slug/", "http_code": "404", "issues": "4xx"}]
+    assert bing.candidates(SITE, rows, state, _sd(bing_issues=issues), {}, DAY) == ["https://example.com/fine/"]
+    res = bing.analyze(SITE, _sd(bing_issues=issues, bing_daily=[{"date": "2026-11-25", "clicks": "1", "impressions": "1"}]), state, rows, DAY)
+    assert res["sitemap_recovered"] == [] and res["sitemap_errors"][0]["url"] == "https://example.com/old-slug/"
+    assert "https://example.com/old-slug/" in res["sitemap_redirects"]
 
 
 # ---------------- Bing submission ----------------
@@ -194,6 +220,37 @@ def test_submission_order_filters_quota_and_no_resubmission(tmp_path, monkeypatc
     assert bing.submit_run(off, SITE, client=fake)["skipped"].startswith("submit_to_index")
 
 
+def test_daily_cap_holds_across_reruns(tmp_path, monkeypatch):
+    from aeo.modules import bing
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setattr(bing, "MAX_SUBMIT_PER_DAY", 2)
+    bing._SITES.clear()
+    rows = {f"example.com/p{i}": _audit(f"https://example.com/p{i}/") for i in range(5)}
+    store.write_json(store.data("audit", "example.com.json"), rows)
+    store.write_json(store.data("crawl", "example.com.json"), {"sitemap_urls": list(rows)})
+    ctx = SimpleNamespace(cfg=Config(sites=[SITE], submit_to_index=True), day=DAY, log=lambda *a: None)
+    fake = FakeBing({"GetUserSites": [{"Url": "https://example.com/", "IsVerified": True}]}, quota=50)
+    assert bing.submit_run(ctx, SITE, client=fake)["submitted"] == 2
+    assert bing.submit_run(ctx, SITE, client=fake) == {"submitted": 0, "reason": "today's quota is used up", "waiting": 3}
+
+
+def test_a_failed_user_sites_call_skips_every_site_at_once(monkeypatch):
+    from aeo.modules import bing
+    bing._SITES.clear()
+
+    class Down(FakeBing):
+        calls = 0
+
+        def get(self, method, patient=True, **params):
+            Down.calls += 1
+            raise bingapi.Throttled("Bing GetUserSites failed: ThrottleUser")
+    ctx = SimpleNamespace(cfg=Config(sites=[SITE], submit_to_index=True), day=DAY, log=lambda *a: None)
+    c = Down({})
+    assert bing.submit_run(ctx, SITE, client=c)["skipped"].startswith("Bing did not answer")
+    assert bing.submit_run(ctx, Site(domain="other.com", name="O"), client=c)["skipped"].startswith("Bing did not answer")
+    assert Down.calls == 1
+
+
 def test_changed_pages_are_resubmitted(tmp_path, monkeypatch):
     from aeo.modules import bing
     monkeypatch.setattr(store, "ROOT", tmp_path)
@@ -205,6 +262,15 @@ def test_changed_pages_are_resubmitted(tmp_path, monkeypatch):
 
 
 # ---------------- URL triage ----------------
+
+def _triage_files(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    f = store.data("search", "example.com")
+    f.mkdir(parents=True, exist_ok=True)
+    (f / "gsc_pages.csv").write_text("page,clicks,impressions,position\nhttps://example.com/b/,4,90,8\nhttps://example.com/a/,2,30,5\n",
+                                     encoding="utf-8")
+    (f / "bing_pages.csv").write_text("page,clicks,impressions,position\nhttps://example.com/old/,3,20,4\n", encoding="utf-8")
+
 
 def _triage_sd():
     return _sd(
@@ -218,8 +284,9 @@ def _triage_sd():
         bing_pages={"example.com/old": {"url": "https://example.com/old/", "clicks": 3.0, "impressions": 20.0, "position": 4.0}})
 
 
-def test_triage_keeps_variants_apart_and_rechecks_bing_codes_live():
+def test_triage_keeps_variants_apart_and_rechecks_bing_codes_live(tmp_path, monkeypatch):
     from aeo.modules import triage
+    _triage_files(tmp_path, monkeypatch)
     audit = {"example.com/a": _audit("https://example.com/a/"),
              "example.com/b": _audit("https://example.com/b/", issues=[("noindex", "robots says noindex")])}
     res = triage.analyze(SITE, _triage_sd(), audit, technical=set(), day=DAY,
@@ -233,14 +300,63 @@ def test_triage_keeps_variants_apart_and_rechecks_bing_codes_live():
     assert by["https://example.com/b/"]["class"] == "suppressed-historical"
     queued = {r["url"] for r in triage.queue(res)}
     assert queued == {"https://example.com/b/", "https://example.com/old/"}               # history + a current status
-    assert res["confirmed_5xx"] == []                                                     # a stale 5xx is never "confirmed"
+    assert res["confirmed_5xx"] == [] and res["confirmed_5xx_count"] == 0               # a stale 5xx is never "confirmed"
 
 
-def test_triage_does_not_requeue_what_indexation_owns():
+def test_triage_lets_todays_crawl_overrule_old_google_flags(tmp_path, monkeypatch):
     from aeo.modules import triage
+    _triage_files(tmp_path, monkeypatch)
+    sd = _triage_sd()
+    sd.index["example.com/a"] = {"url": "https://example.com/a/", "verdict": "PASS", "coverage": "Submitted and indexed",
+                                 "page_fetch": "SUCCESSFUL", "user_canonical": "https://example.com/other/", "inspected": "2026-04-16"}
+    audit = {"example.com/a": _audit("https://example.com/a/"),                   # today: indexable, self-canonical
+             "example.com/b": _audit("https://example.com/b/")}                   # today: noindex is gone
+    rows = {r["url"]: r for r in triage.classify(triage.finish(triage.inventory(SITE, sd, audit), None))}
+    assert rows["https://example.com/a/"]["triage_classification"] == "healthy-indexed"
+    assert rows["https://example.com/b/"]["noindex"] == "" and rows["https://example.com/b/"]["triage_classification"] != "suppressed-historical"
+
+
+def test_triage_counts_a_redirected_crawl_as_a_redirect(tmp_path, monkeypatch):
+    from aeo.modules import triage
+    _triage_files(tmp_path, monkeypatch)
+    audit = {"example.com/b": _audit("https://example.com/b/", issues=[("noindex", "robots says noindex")])
+             | {"final_url": "https://example.com/new-b/", "redirects": 1}}
+    rows = {r["url"]: r for r in triage.classify(triage.finish(triage.inventory(SITE, _triage_sd(), audit), None))}
+    assert rows["https://example.com/b/"]["http_status"] == "301" and rows["https://example.com/b/"]["triage_classification"] == "redirect"
+
+
+def test_triage_does_not_requeue_what_indexation_owns(tmp_path, monkeypatch):
+    from aeo.modules import triage
+    _triage_files(tmp_path, monkeypatch)
     audit = {"example.com/b": _audit("https://example.com/b/", issues=[("noindex", "robots says noindex")])}
     res = triage.analyze(SITE, _triage_sd(), audit, technical={"example.com/b"}, day=DAY, checker=None)
     assert all(r["url"] != "https://example.com/b/" for r in triage.queue(res))
+
+
+# ---------------- indexation: outdated Google verdicts ----------------
+
+def test_an_outdated_noindex_verdict_becomes_a_recrawl_and_closes_the_owner_ask(tmp_path, monkeypatch):
+    from aeo.modules import indexation
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    row = {"url": "https://example.com/p/", "verdict": "NEUTRAL", "coverage": "Excluded by 'noindex' tag", "last_crawl": "2026-08-01",
+           "inspected": "2026-11-27"}
+    fixed = _audit("https://example.com/p/") | {"checked": "2026-11-29", "words": 900, "score": 80}
+    still = _audit("https://example.com/p/", issues=[("noindex", "robots says noindex")]) | {"checked": "2026-11-29"}
+    assert indexation.stale_verdict(row, fixed) and not indexation.stale_verdict(row, still)
+    assert not indexation.stale_verdict(row | {"last_crawl": "2026-11-30"}, fixed)          # Google saw it after our crawl
+    assert not indexation.stale_verdict(row, fixed | {"redirects": 1})                       # a redirect is not "fixed"
+    store.add_action("example.com", "decide on 1 noindexed URLs", "index:noindex_in_sitemap", "owner", key="index-noindex_in_sitemap", when=DAY)
+    sd = _sd(index={"example.com/p": row})
+    res = indexation.analyze(SITE, sd, {"example.com/p": fixed}, {"sitemap_urls": ["example.com/p"]}, DAY)
+    assert res["counts"].get("stale") == 1 and res["counts"].get("technical") == 0
+    assert [f["key"] for f in res["findings"]] == ["stale_verdicts"] and res["pages"][0]["owner"] == "agent"
+    monkeypatch.setattr(indexation, "load_search", lambda d: sd)
+    monkeypatch.setattr(indexation, "publish", lambda ctx, module, site, lines: {"lines": lines})
+    store.write_json(store.data("audit", "example.com.json"), {"example.com/p": fixed})
+    store.write_json(store.data("crawl", "example.com.json"), {"sitemap_urls": ["example.com/p"]})
+    indexation.run(SimpleNamespace(day=DAY, cfg=Config(sites=[SITE]), link=lambda p: p), SITE)
+    done = {a["key"]: a["status"] for a in store.actions()}
+    assert done["index-noindex_in_sitemap"] == "done" and done["index-stale_verdicts"] == "open"
 
 
 # ---------------- connection doctor ----------------
@@ -259,7 +375,23 @@ def test_doctor_reports_stale_and_missing_sources(tmp_path, monkeypatch):
     rep = store.read_json(store.data("connections.json"))
     assert rep["sites"]["example.com"]["gsc"] == {**rep["sites"]["example.com"]["gsc"], "status": "stale", "age_days": 20, "source": "copy from o/r"}
     assert rep["sites"]["example.com"]["bing"]["status"] == "missing" and rep["sites"]["fresh.com"]["gsc"]["status"] == "ok"
-    assert out["problems"] == 2 and "setup_secrets.py --search" in rep["problems"][0]["text"]
+    texts = {p["kind"]: p["text"] for p in rep["problems"]}
+    assert set(texts) == {"gsc", "bing", "url_inspection"} and out["problems"] == 3
+    assert texts["gsc"].startswith("Search Console: 1 site(s) on data up to 20 days old") and "setup_secrets.py --search" in texts["gsc"]
+    assert texts["bing"].startswith("Bing Webmaster: 1 site(s) on data up to 4 days old, 1 with no data") or \
+        texts["bing"].startswith("Bing Webmaster: 1 with no data")
+    assert "0 days old" not in texts["url_inspection"]
+    # a run for one site keeps the other site's last check
+    doctor.run(Config(sites=[SITE, fresh]), [fresh], DAY, log=lambda *a: None)
+    assert set(store.read_json(store.data("connections.json"))["sites"]) == {"example.com", "fresh.com"}
+    # with the key set, the advice changes
+    monkeypatch.setenv("GSC_SERVICE_ACCOUNT_JSON", "{}")
+    monkeypatch.setenv("BING_API_KEY", "x")
+    doctor.run(Config(sites=[SITE, fresh]), [SITE, fresh], DAY, log=lambda *a: None)
+    assert doctor.freshness_line("example.com").endswith("keys are set: check the pull step's log")
+    monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON")
+    monkeypatch.delenv("BING_API_KEY")
+    doctor.run(Config(sites=[SITE, fresh]), [SITE, fresh], DAY, log=lambda *a: None)
     line = doctor.freshness_line("example.com")
     assert line.startswith("⚠ Data: Search Console to Nov 10 (20d old), Bing missing")
     assert doctor.freshness_line("fresh.com") == ""
@@ -319,6 +451,75 @@ def test_sibling_bing_crawl_files_are_skipped_when_the_api_pulled_bing(tmp_path,
     assert any(u.endswith("bing/example.com/crawl.csv") for u in fetched)
     meta = store.read_json(store.data("search", "example.com", "meta.json"))
     assert meta["bingcrawl"]["pulled"] == "2026-11-27" and (store.data("search", "example.com") / "bing_crawl.csv").exists()
+
+
+def test_sibling_copy_never_overwrites_newer_local_bing_data(tmp_path, monkeypatch):
+    from aeo import searchdata
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    f = store.data("search", "example.com")
+    f.mkdir(parents=True)
+    (f / "bing_crawl.csv").write_text("date,in_index\n2026-11-29,9\n", encoding="utf-8")
+    store.write_json(f / "meta.json", {"bing": {"source": "api", "pulled": "2026-11-29", "end": "2026-11-26"},
+                                       "bingcrawl": {"source": "api", "pulled": "2026-11-29"}})
+
+    class R:
+        def __init__(self, url):
+            self.status_code = 200
+            self.text = json.dumps({"pulled": "2026-11-27", "start": "2026-10-23", "end": "2026-11-19"}) if url.endswith("meta.json") else "date,x\n2026-11-25,1\n"
+
+        def json(self):
+            return json.loads(self.text)
+    monkeypatch.setattr(searchdata.requests, "get", lambda url, timeout: R(url))
+    searchdata.pull_sibling(SITE, "o/r", log=lambda *a: None)
+    meta = store.read_json(f / "meta.json")
+    assert meta["bing"]["source"] == "api" and meta["bing"]["end"] == "2026-11-26"
+    assert (f / "bing_crawl.csv").read_text(encoding="utf-8").startswith("date,in_index")
+
+
+def test_a_failed_crawl_call_keeps_the_traffic_files(tmp_path):
+    week = ms("2026-11-20")
+
+    class Half(FakeBing):
+        def get(self, method, patient=True, **params):
+            if method == "GetCrawlIssues":
+                raise RuntimeError("Bing GetCrawlIssues failed: HTTP 500")
+            return super().get(method, patient, **params)
+    fake = Half({"GetRankAndTrafficStats": [{"Date": ms("2026-11-18"), "Clicks": 5, "Impressions": 50}],
+                 "GetPageStats": [{"Date": week, "Query": "https://example.com/a/", "Clicks": 1, "Impressions": 10}],
+                 "GetQueryStats": [], "GetCrawlStats": [{"Date": ms("2026-11-25"), "InIndex": 1}]})
+    meta = bingapi.pull_site(fake, SITE, "https://example.com/", tmp_path, DAY, log=lambda *a: None)
+    assert meta["crawl_ok"] is False and (tmp_path / "bing_daily.csv").exists() and not (tmp_path / "bing_crawl.csv").exists()
+
+
+def test_bing_client_treats_html_200_as_failure_and_trips_after_throttling():
+    class Html:
+        ok, status_code, text = True, 200, "<html>maintenance</html>"
+
+        def json(self):
+            raise ValueError("not json")
+
+    class Sess:
+        def get(self, url, params, timeout):
+            return Html()
+    c = bingapi.Client(key="k", session=Sess(), pause=0, waits=(), sleep=lambda s: None)
+    with pytest.raises(RuntimeError, match="without JSON"):
+        c.get("GetCrawlIssues", siteUrl="x")
+
+    class Throttle:
+        ok, status_code, text = False, 400, "ThrottleHost"
+    calls = []
+
+    class Sess2:
+        def get(self, url, params, timeout):
+            calls.append(1)
+            return Throttle()
+    c2 = bingapi.Client(key="k", session=Sess2(), pause=0, waits=(0,), sleep=lambda s: None)
+    with pytest.raises(bingapi.Throttled):
+        c2.get("GetQueryStats", siteUrl="x")
+    n = len(calls)
+    with pytest.raises(bingapi.Throttled, match="throttled earlier"):
+        c2.get("GetPageStats", siteUrl="x")
+    assert len(calls) == n                                                    # no further calls, no further waits
 
 
 def test_setup_offers_only_read_only_data_keys_to_sibling_repos(monkeypatch):

@@ -12,7 +12,7 @@ the same columns the sibling repository publishes, so both sources read the same
   bing_pages.csv          page, clicks, impressions, position the last WEEKS weekly buckets
   bing_queries.csv        query, clicks, impressions, position
   bing_page_queries.csv   page, query, clicks, impressions, position   top queries of the busiest pages
-  bing_crawl.csv          date, crawled_pages, in_index, code_2xx, ... per day
+  bing_crawl.csv          date, crawled_pages (that day), in_index and code_* (Bing's running counts of URLs)
   bing_crawl_issues.csv   url, http_code, issues, in_links  URLs Bing had trouble with
 """
 from __future__ import annotations
@@ -62,8 +62,11 @@ class Client:
             raise RuntimeError("BING_API_KEY is not set")
         self.session = session or requests.Session()
         self.pause, self.waits, self.sleep = pause, waits, sleep
+        self.tripped = False
 
     def _call(self, method: str, patient: bool, send):
+        if self.tripped:   # Bing kept throttling this key earlier in the run: fail fast for the rest of it
+            raise Throttled(f"Bing {method} skipped: the key was throttled earlier in this run")
         last, throttled = None, False
         waits = list(self.waits if patient else ())
         for attempt in range(len(waits) + 2):
@@ -77,8 +80,9 @@ class Client:
                 if resp.ok:
                     try:
                         return (resp.json() or {}).get("d")
-                    except ValueError:
-                        return None
+                    except ValueError:   # an HTML error page with 200: a failure, never "no data"
+                        last, throttled = f"HTTP 200 without JSON: {resp.text[:120]}", False
+                        break
                 last = f"HTTP {resp.status_code}: {resp.text[:200]}"
                 throttled = "Throttle" in resp.text or resp.status_code == 429
                 if not throttled and resp.status_code < 500:
@@ -92,6 +96,8 @@ class Client:
             else:
                 break
         message = f"Bing {method} failed: {(last or '').replace(self.key, '<key>')}"
+        if throttled and patient:
+            self.tripped = True
         raise Throttled(message) if throttled else RuntimeError(message)
 
     def get(self, method: str, patient: bool = True, **params):
@@ -99,6 +105,17 @@ class Client:
 
     def post(self, method: str, body: dict, patient: bool = True):
         return self._call(method, patient, lambda: self.session.post(API + method, params={"apikey": self.key}, json=body, timeout=90))
+
+
+_SHARED: dict[str, Client] = {}
+
+
+def shared_client() -> Client:
+    """One client per key for the whole run, so pull and submission share the throttle state."""
+    key = api_key()
+    if key not in _SHARED:
+        _SHARED[key] = Client(key)
+    return _SHARED[key]
 
 
 def bing_date(value: str) -> date:
@@ -178,23 +195,21 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
         pq += sorted(({"page": url, "query": q, **v} for q, v in agg.items() if v["impressions"]),
                      key=lambda r: (-r["clicks"], -r["impressions"]))[:QUERIES_PER_PAGE]
 
-    crawl = sorted(({
-        "date": bing_date(r["Date"]).isoformat(), "crawled_pages": r.get("CrawledPages", 0), "in_index": r.get("InIndex", 0),
-        "code_2xx": r.get("Code2xx", 0), "code_301": r.get("Code301", 0), "code_302": r.get("Code302", 0), "code_4xx": r.get("Code4xx", 0),
-        "code_5xx": r.get("Code5xx", 0), "crawl_errors": r.get("CrawlErrors", 0), "blocked_by_robots": r.get("BlockedByRobotsTxt", 0),
-        "in_links": r.get("InLinks", 0),
-    } for r in client.get("GetCrawlStats", siteUrl=site_url) or []), key=lambda r: r["date"])
-    issues = [{"url": r["Url"], "http_code": r.get("HttpCode", ""), "issues": " ".join(decode_issues(r.get("Issues", 0) or 0)),
-               "in_links": r.get("InLinks", 0)} for r in client.get("GetCrawlIssues", siteUrl=site_url) or []]
+    try:
+        crawl, issues = _crawl_set(client, site_url)
+    except RuntimeError as exc:
+        log(f"[{site.domain}] Bing crawl data skipped this run: {exc}")
+        crawl = issues = None
 
-    # every call succeeded: write the set together
+    # every traffic call succeeded: write that set together (and the crawl set when it succeeded too)
     _write(folder / "bing_daily.csv", ["date", "clicks", "impressions"], daily)
     _write(folder / "bing_pages.csv", ["page", "clicks", "impressions", "position"], page_list)
     _write(folder / "bing_queries.csv", ["query", "clicks", "impressions", "position"],
            sorted(({"query": k, **v} for k, v in queries.items()), key=lambda r: (-r["clicks"], -r["impressions"])))
     _write(folder / "bing_page_queries.csv", ["page", "query", "clicks", "impressions", "position"], pq)
-    _write(folder / "bing_crawl.csv", CRAWL_FIELDS, crawl)
-    _write(folder / "bing_crawl_issues.csv", ["url", "http_code", "issues", "in_links"], issues)
+    if crawl is not None:
+        _write(folder / "bing_crawl.csv", CRAWL_FIELDS, crawl)
+        _write(folder / "bing_crawl_issues.csv", ["url", "http_code", "issues", "in_links"], issues)
 
     # a weekly bucket dated D covers D-7..D-1 (checked by the sibling engine against daily totals on all nine sites)
     first, last = (min(window) - timedelta(days=7), max(window) - timedelta(days=1)) if window else (None, None)
@@ -203,11 +218,25 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     meta = {"source": "api", "site_url": site_url, "pulled": str(today), "weeks": len(window),
             "start": str(first) if first else None, "end": str(last) if last else None,
             "daily_end": daily[-1]["date"] if daily else None, "crawl_end": crawl[-1]["date"] if crawl else None,
-            "site_clicks_in_window": site_clicks, "page_clicks_in_window": page_clicks}
-    errors = sum(1 for i in issues if set(i["issues"].split()) & CRAWL_ERRORS)
-    log(f"[{site.domain}] Bing: {len(page_list)} pages, {len(pq)} page queries, {len(crawl)} crawl days, "
-        f"{len(issues)} crawl-issue URLs ({errors} errors)")
+            "crawl_ok": crawl is not None, "site_clicks_in_window": site_clicks, "page_clicks_in_window": page_clicks}
+    errors = sum(1 for i in issues or [] if set(i["issues"].split()) & CRAWL_ERRORS)
+    log(f"[{site.domain}] Bing: {len(page_list)} pages, {len(pq)} page queries, {len(crawl or [])} crawl days, "
+        f"{len(issues or [])} crawl-issue URLs ({errors} errors)")
     return meta
+
+
+def _crawl_set(client: Client, site_url: str) -> tuple[list[dict], list[dict]]:
+    """Bing's crawl stats per day and its crawl-issue URLs. The code_* columns are Bing's running counts of URLs
+    in each state on that day (code_2xx exceeds the pages crawled that day), not responses that day."""
+    crawl = sorted(({
+        "date": bing_date(r["Date"]).isoformat(), "crawled_pages": r.get("CrawledPages", 0), "in_index": r.get("InIndex", 0),
+        "code_2xx": r.get("Code2xx", 0), "code_301": r.get("Code301", 0), "code_302": r.get("Code302", 0), "code_4xx": r.get("Code4xx", 0),
+        "code_5xx": r.get("Code5xx", 0), "crawl_errors": r.get("CrawlErrors", 0), "blocked_by_robots": r.get("BlockedByRobotsTxt", 0),
+        "in_links": r.get("InLinks", 0),
+    } for r in client.get("GetCrawlStats", siteUrl=site_url) or []), key=lambda r: r["date"])
+    issues = [{"url": r["Url"], "http_code": r.get("HttpCode", ""), "issues": " ".join(decode_issues(r.get("Issues", 0) or 0)),
+               "in_links": r.get("InLinks", 0)} for r in client.get("GetCrawlIssues", siteUrl=site_url) or []]
+    return crawl, issues
 
 
 # ---------------- URL submission (owned sites only, within Bing's quota) ----------------

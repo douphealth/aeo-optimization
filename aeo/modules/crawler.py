@@ -457,7 +457,8 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
             "affiliate_links": p.affiliate_links, "affiliate_unsponsored": p.affiliate_unsponsored, "ads": p.ads,
             "disclosure": p.disclosure, "email_capture": p.email_capture, "intro": p.intro[:600],
             "faq_pairs": [{"q": x.question, "a": x.answer} for x in p.faq[:8]],
-            "status": p.status, "inlinks": inlinks.get(k, 0), "links": links.get(k, []),
+            "status": p.status, "final_url": p.final_url or u, "redirects": p.redirects,
+            "inlinks": inlinks.get(k, 0), "links": links.get(k, []),
             "gptbot_status": gpt.get("status"), "gptbot_text": gpt.get("text"),
         }
     if sitemap_norms:

@@ -62,20 +62,37 @@ def site_status(domain: str, today: date, wordpress: bool) -> dict:
     return out
 
 
+KINDS = (("gsc", "Search Console", "GSC_SERVICE_ACCOUNT_JSON"), ("url_inspection", "URL Inspection", "GSC_SERVICE_ACCOUNT_JSON"),
+         ("bing", "Bing Webmaster", "BING_API_KEY"), ("ga4", "GA4", "GSC_SERVICE_ACCOUNT_JSON"))
+
+
+def problem_text(label: str, stale: list[dict], secret: str, secret_set: bool) -> str:
+    aged = [v["age_days"] for v in stale if v.get("age_days") is not None]
+    missing = sum(1 for v in stale if v["status"] == "missing")
+    parts = []
+    if aged:
+        parts.append(f"{len(aged)} site(s) on data up to {max(aged)} days old")
+    if missing:
+        parts.append(f"{missing} with no data")
+    hint = f"{secret} is set: check the pull step's log" if secret_set else f"no {secret} in this run ({FIX})"
+    return f"{label}: " + ", ".join(parts) + f"; {hint}"
+
+
 def run(cfg: Config, sites, today: date, log=print) -> dict:
     env = {k: bool(os.environ.get(k, "").strip()) for k in SECRETS}
-    report = {"checked": str(today), "secrets_in_this_run": env, "sites": {}, "problems": []}
+    old = store.read_json(store.data("connections.json"), {}) or {}
+    known = {s.domain for s in cfg.sites}
+    # a run for some sites keeps the others' last check (only sites still in the config)
+    report = {"checked": str(today), "secrets_in_this_run": env, "problems": [],
+              "sites": {d: v for d, v in (old.get("sites") or {}).items() if d in known}}
     for s in sites:
         report["sites"][s.domain] = site_status(s.domain, today, s.wordpress)
     problems = report["problems"]
-    for kind, label, secret in (("gsc", "Search Console", "GSC_SERVICE_ACCOUNT_JSON"), ("bing", "Bing Webmaster", "BING_API_KEY")):
-        stale = [(d, v[kind]) for d, v in report["sites"].items() if v[kind]["status"] != "ok"]
+    for kind, label, secret in KINDS:
+        stale = [(d, v[kind]) for d, v in report["sites"].items() if kind in v and v[kind]["status"] != "ok"]
         if stale:
-            worst = max((v.get("age_days") or 0) for _, v in stale)
-            missing = sum(1 for _, v in stale if v["status"] == "missing")
             problems.append({"kind": kind, "sites": [d for d, _ in stale],
-                             "text": f"{label}: {len(stale)} site(s) on data up to {worst} days old" + (f", {missing} with none" if missing else "")
-                                     + ("" if env[secret] else f"; no {secret} in this run ({FIX})")})
+                             "text": problem_text(label, [v for _, v in stale], secret, env[secret])})
     store.write_json(store.data("connections.json"), report)
     for p in problems:
         log("doctor: " + p["text"])
@@ -93,9 +110,12 @@ def freshness_line(domain: str) -> str:
     bad = [(k, v[k]) for k in ("gsc", "bing") if k in v and v[k]["status"] != "ok"]
     if not bad:
         return ""
+    env = rep.get("secrets_in_this_run") or {}
+    need = {"gsc": "GSC_SERVICE_ACCOUNT_JSON", "bing": "BING_API_KEY"}
+    hint = FIX if any(not env.get(need[k]) for k, _ in bad) else "keys are set: check the pull step's log"
     parts = []
     for k, e in bad:
         label = "Search Console" if k == "gsc" else "Bing"
         end = _d(e["end"])
         parts.append(f"{label} missing" if not end else f"{label} to {store.fmt_short(end)} ({e['age_days']}d old)")
-    return "⚠ Data: " + ", ".join(parts) + f" → {FIX}"
+    return "⚠ Data: " + ", ".join(parts) + f" → {hint}"

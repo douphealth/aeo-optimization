@@ -287,7 +287,8 @@ def pull_bing(site: Site, client, user_sites: list[str], today: date, log=print)
         return False
     meta = bingapi.pull_site(client, site, site_url, folder(site.domain), today, log=log)
     _meta(site.domain, "bing", meta)
-    _meta(site.domain, "bingcrawl", {"source": "api", "pulled": str(today), "crawl_end": meta.get("crawl_end"), "daily_end": meta.get("daily_end")})
+    if meta.get("crawl_ok"):
+        _meta(site.domain, "bingcrawl", {"source": "api", "pulled": str(today), "crawl_end": meta.get("crawl_end")})
     return True
 
 
@@ -332,9 +333,19 @@ def pull_sibling(site: Site, repo: str, log=print, skip: frozenset = frozenset()
                 meta[kind] = {"source": f"github:{repo}", **{k: v for k, v in m.json().items() if k in ("property", "start", "end", "pulled", "site_url")}}
         except (requests.RequestException, ValueError):
             pass
-    for remote, (local, kind) in SIBLING_FILES.items():
+    # never replace newer local data (an earlier API pull) with the repository's older copy
+    local = store.read_json(folder(site.domain) / "meta.json", {}) or {}
+    skip = set(skip)
+    for kind in list(meta):
+        mine, theirs = local.get(kind) or {}, meta[kind]
+        if mine.get("end") and theirs.get("end") and str(mine["end"]) > str(theirs["end"]):
+            skip.add(kind)
+            meta.pop(kind)
+    if str((local.get("bingcrawl") or {}).get("pulled") or "") > str((meta.get("bing") or {}).get("pulled") or ""):
+        skip.add("bingcrawl")
+    for remote, (local_name, kind) in SIBLING_FILES.items():
         # files of a dated kind without readable meta would sit under the old meta's dates: leave the old pair alone
-        if kind in skip or (kind == "bingcrawl" and "bing" in skip) or (kind in ("gsc", "ga4", "bing") and kind not in meta):
+        if kind in skip or (kind == "bingcrawl" and ("bing" in skip or "bing" not in meta)) or                 (kind in ("gsc", "ga4", "bing") and kind not in meta):
             continue
         url = f"https://raw.githubusercontent.com/{repo}/main/data/{remote.format(d=site.domain)}"
         try:
@@ -342,7 +353,7 @@ def pull_sibling(site: Site, repo: str, log=print, skip: frozenset = frozenset()
         except requests.RequestException:
             continue
         if r.status_code == 200 and r.text.strip():
-            p = folder(site.domain) / local
+            p = folder(site.domain) / local_name
             p.parent.mkdir(parents=True, exist_ok=True)
             if kind == "index":
                 _write_csv(p, INDEX_FIELDS, merge_index(_read_csv(p), csv_rows(r.text)))
@@ -350,8 +361,8 @@ def pull_sibling(site: Site, repo: str, log=print, skip: frozenset = frozenset()
                 p.write_text(r.text, encoding="utf-8")
                 if kind in ("sitemaps", "bingcrawl"):
                     # these files carry their own dates; record where and when they came from
-                    pulled = (meta.get("bing") or {}).get("pulled") if kind == "bingcrawl" else None
-                    meta[kind] = {"source": f"github:{repo}", "pulled": pulled or str(date.today())}
+                    pulled = (meta["bing"].get("pulled") or str(date.today())) if kind == "bingcrawl" else str(date.today())
+                    meta[kind] = {"source": f"github:{repo}", "pulled": pulled}
             got += 1
     if got:
         for kind, value in meta.items():
@@ -380,7 +391,7 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, st
     if os.environ.get("BING_API_KEY", "").strip():
         from . import bingapi
         try:
-            bing_client = bingapi.Client()
+            bing_client = bingapi.shared_client()
             bing_sites = bingapi.verified_sites(bing_client)
             log(f"Bing Webmaster: {len(bing_sites)} verified sites on this key")
         except Exception as exc:
@@ -430,7 +441,7 @@ class SearchData:
     bing_queries: list[dict] = field(default_factory=list)
     bing_page_queries: list[dict] = field(default_factory=list)
     bing_daily: list[dict] = field(default_factory=list)       # complete daily site totals
-    bing_crawl: list[dict] = field(default_factory=list)       # per day: crawled, in_index, status codes
+    bing_crawl: list[dict] = field(default_factory=list)       # per day: pages crawled; in_index and code_* are running counts
     bing_issues: list[dict] = field(default_factory=list)      # URLs Bing had trouble crawling
     daily: list[dict] = field(default_factory=list)
     query_daily: list[dict] = field(default_factory=list)

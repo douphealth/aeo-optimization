@@ -81,7 +81,9 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         return {}
     has_index = bool(sd.index)
     indexed = {k for k, r in sd.index.items() if bucket(r) == "indexed"}
-    rejected = {k for k, r in sd.index.items() if bucket(r) == "technical"}   # noindex, 404, redirect: never a link target
+    # noindex, 404, redirect: never a link target, unless today's crawl shows Google's verdict is outdated
+    stale = {norm_url(p["url"]) for p in (index_state or {}).get("pages", []) if p.get("bucket") == "stale"}
+    rejected = {k for k, r in sd.index.items() if bucket(r) == "technical" and k not in stale}
     names = sorted({n.lower() for n in [*site.brand_names, *site.brand_terms, site.domain] if n and n.strip()}, key=len, reverse=True)
     brand_re = re.compile("|".join(r"(?<![\w])" + re.escape(n) + r"(?![\w])" for n in names), re.I) if names else None
 
@@ -107,7 +109,7 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
             targets[k] = {"reason": reason, "value": value}
 
     for p in (index_state or {}).get("pages", []):
-        if p.get("bucket") in ("discovered", "unknown", "crawled") and (p.get("words") or 0) >= 400:
+        if p.get("bucket") in ("stale", "discovered", "unknown", "crawled") and (p.get("words") or 0) >= 400:
             add(norm_url(p["url"]), f"not indexed ({p['bucket']})", p.get("est_clicks", 1.0))
     for it in (gsc_state or {}).get("items", []):
         if it.get("type") in ("page1_opportunity", "rising_query") and it.get("page"):

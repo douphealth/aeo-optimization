@@ -76,8 +76,13 @@ def run_step(step: str, ctx: Ctx, sites, args) -> dict:
         return pull(ctx.cfg, sites, ctx.day, log=ctx.log)
     if step == "answers":
         return answers.run(ctx, sites)
-    if step == "doctor":
-        return doctor.run(ctx.cfg, sites, ctx.day, log=ctx.log)
+    if step == "doctor":   # a report on the data, never a reason to stop the run
+        try:
+            return doctor.run(ctx.cfg, sites, ctx.day, log=ctx.log)
+        except Exception as exc:
+            ctx.log(f"doctor FAILED: {type(exc).__name__}: {exc}")
+            traceback.print_exc(file=sys.stderr)
+            return {"error": f"{type(exc).__name__}: {exc}"}
     for site in sites:
         started = time.monotonic()
         try:

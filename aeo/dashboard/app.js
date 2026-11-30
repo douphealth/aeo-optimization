@@ -514,9 +514,9 @@
   function indexationView() {
     const st = state.idx, out = [];
     const sites = Object.entries(DATA.indexation || {}).filter(([d]) => !state.site || d === state.site);
-    if (!sites.length) return [empty("No index data yet. It comes from Search Console URL Inspection (API secret or the portfolio repository);", "python -m aeo pull && python -m aeo indexation")];
+    if (!sites.length) out.push(empty("No Google index data yet. It comes from Search Console URL Inspection (API secret or the portfolio repository);", "python -m aeo pull && python -m aeo indexation"));
     const line = (k, v) => h("div", { class: "line" }, h("span", null, k), h("span", null, v));
-    out.push(section("Google index coverage", "Google's own verdict per sitemap URL, joined with the crawl of the same page. A page that is not indexed cannot rank or be cited.",
+    if (sites.length) out.push(section("Google index coverage", "Google's own verdict per sitemap URL, joined with the crawl of the same page. A page that is not indexed cannot rank or be cited.",
       h("div", { class: "cards" }, sites.map(([d, x]) => {
         const c = x.counts || {};
         return h("div", { class: "card" }, h("h3", null, siteName(d)), bar(x.rate), h("div", { class: "lines" },
@@ -586,8 +586,8 @@
       ], crow, st, ["csort", "cdir"], null, 200)));
     }
     const q = st.q.toLowerCase();
-    const buckets = ["technical", "discovered", "unknown", "crawled", "utility", "other"];
-    const tone = { technical: "bad", discovered: "warn", unknown: "warn", crawled: "info", utility: "muted" };
+    const buckets = ["technical", "stale", "discovered", "unknown", "crawled", "utility", "other"];
+    const tone = { technical: "bad", stale: "warn", discovered: "warn", unknown: "warn", crawled: "info", utility: "muted" };
     const rows = bySite(DATA.index_pages || []).filter((r) => (!st.bucket || r.bucket === st.bucket) &&
       (!q || (r.url + " " + (r.title || "") + " " + (r.reason || "")).toLowerCase().includes(q)));
     const toolbar = h("div", { class: "toolbar" },
@@ -595,7 +595,7 @@
       h("select", { "aria-label": "Index state", onchange: (e) => { st.bucket = e.target.value; render(); } },
         h("option", { value: "" }, "All states"), buckets.map((b) => h("option", { value: b, selected: st.bucket === b }, b))),
       h("span", { class: "count" }, rows.length > 600 ? `showing 600 of ${rows.length} pages (sorted; filter to see the rest)` : `${rows.length} pages`));
-    out.push(section("Pages out of the index", "Why each page is out and what moves it in.", toolbar,
+    if (sites.length) out.push(section("Pages out of the index", "Why each page is out and what moves it in.", toolbar,
       rows.length ? table([
         { key: "bucket", label: "State", render: (r) => badge(r.bucket, tone[r.bucket] || "muted"), sort: (r) => buckets.indexOf(r.bucket) },
         { key: "url", label: "Page", render: (r) => link(r.url, path(r.url), "url") },

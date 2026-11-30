@@ -326,7 +326,9 @@ def collect(today: date | None = None) -> dict:
         tx = _json(store.data("triage", f"{d}.json"), {}) or {}
         if isinstance(tx, dict) and tx.get("urls"):
             triage[d] = {"updated": tx.get("updated"), "urls": tx.get("urls"), "counts": tx.get("counts"), "risk": tx.get("risk"),
-                         "review": [r for r in (tx.get("review") or []) if isinstance(r, dict)][:40]}
+                         # the dashboard table is about URLs that earned clicks or impressions
+                         "review": [r for r in (tx.get("review") or []) if isinstance(r, dict)
+                                    and (r.get("clicks") or 0) + (r.get("impressions") or 0) > 0][:40]}
         pl = _json(store.data("plan", f"{d}.json"), {}) or {}
         if isinstance(pl, dict) and isinstance(pl.get("headline"), dict):
             plans[d] = {k: pl.get(k) for k in ("updated", "headline", "headline_value", "phases", "other")}

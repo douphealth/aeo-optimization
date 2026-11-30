@@ -8,8 +8,10 @@ skill forbids using them as automatic redirect, delete, canonical or noindex dec
 only reports and queues owner reviews.
 
 Evidence rules on top of the script:
-  - URLs are kept apart by exact address (http://, https:// and www variants are different rows),
-    so a variant that redirects is never mistaken for the page it redirects to.
+  - URLs are kept apart by exact address (http://, https://, www and trailing-slash variants are different
+    rows), so a variant that redirects is never mistaken for the page it redirects to.
+  - For a URL the engine's crawl fetched, the crawl decides status, noindex and canonical (an old Google
+    verdict never outlives today's page); a fetch that was redirected counts as a redirect.
   - Bing's crawl-issue status is its last crawl, often months old. Before classifying, up to LIVE_MAX
     such URLs per site (busiest first) are fetched live as Bingbot; a Cloudflare challenge or a failed
     fetch leaves Bing's code in place, labelled as such.
@@ -34,7 +36,7 @@ from urllib.parse import urlsplit
 from .. import store
 from ..config import Site, exact_key, norm_url
 from ..http import fetch_as, is_challenge, pmap
-from ..searchdata import load as load_search
+from ..searchdata import _read_csv, folder as search_folder, load as load_search
 from . import Ctx, publish
 
 SCRIPT = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "classify_url_inventory.py"
@@ -112,13 +114,17 @@ def inventory(site: Site, sd, audit_rows: dict) -> dict[str, dict]:
         uc = r.get("user_canonical") or ""
         if uc and exact_key(uc) != exact_key(r["url"]):
             x["canonical"] = uc
-    for r in audit_rows.values():         # the engine's own crawl is the freshest status evidence
+    for r in audit_rows.values():         # the engine's own crawl is the freshest evidence: it decides
         x = row(r.get("url") or "")
         if x is None:
             continue
         x["sources"].add("crawl")
+        redirected = bool(r.get("redirects")) or bool(r.get("final_url") and exact_key(r["final_url"]) != exact_key(r["url"]))
         if r.get("status"):
-            x["http_status"], x["status_source"] = int(r["status"]), "crawl"
+            x["http_status"], x["status_source"] = (301 if redirected else int(r["status"])), "crawl"
+        if redirected:
+            continue                       # the page it lands on is not this address: keep Google's flags out of it too
+        x["noindex"], x["canonical"] = "", ""
         for i in r.get("issues") or []:
             code = i.get("code") if isinstance(i, dict) else ""
             if code == "noindex":
@@ -127,20 +133,22 @@ def inventory(site: Site, sd, audit_rows: dict) -> dict[str, dict]:
                 m = CANON.search(i.get("message", ""))
                 if m:
                     x["canonical"] = m.group(1)
-    for p in sd.pages.values():
-        x = row(p["url"])
+    # traffic per exact address, read from the files (the loaded data merges http/https/www variants)
+    f = search_folder(site.domain)
+    for p in _read_csv(f / "gsc_pages.csv"):
+        x = row(p.get("page") or "")
         if x is not None:
             x["sources"].add("gsc-clicks")
-            x["clicks"] += p["clicks"]
-            x["gsc_clicks"] += p["clicks"]
-            x["impressions"] += p["impressions"]
-    for p in sd.bing_pages.values():
-        x = row(p["url"])
+            x["clicks"] += _n(p.get("clicks"))
+            x["gsc_clicks"] += _n(p.get("clicks"))
+            x["impressions"] += _n(p.get("impressions"))
+    for p in _read_csv(f / "bing_pages.csv"):
+        x = row(p.get("page") or "")
         if x is not None:
             x["sources"].add("bing-clicks")
-            x["bing_clicks"] += p["clicks"]
-            x["clicks"] += p["clicks"]
-            x["impressions"] += p["impressions"]
+            x["bing_clicks"] += _n(p.get("clicks"))
+            x["clicks"] += _n(p.get("clicks"))
+            x["impressions"] += _n(p.get("impressions"))
     return rows
 
 
@@ -202,13 +210,15 @@ def analyze(site: Site, sd, audit_rows: dict, technical: set[str], day: date,
                "clicks": _n(r["clicks"]), "impressions": _n(r["impressions"]), "gsc_clicks": _n(r["gsc_clicks"]),
                "sources": r["sources"], "in_indexation": norm_url(r["url"]) in technical}
               for r in out if r["triage_classification"] in REVIEW]
-    confirmed_5xx = [r for r in review if r["class"] == "server-error" and r["status_source"] in CURRENT]
+    # broken URLs without search history: one site-level action (those with history get their own review)
+    confirmed_5xx = [r for r in review if r["class"] == "server-error" and r["status_source"] in CURRENT
+                     and r["clicks"] + r["impressions"] == 0]
     return {"updated": str(day), "urls": len(out),
             "counts": dict(Counter(r["triage_classification"] for r in out)),
             "risk": dict(Counter(r["triage_risk"] for r in out)),
             "status_sources": dict(Counter(r["status_source"] or "none" for r in out)),
             "live_checked": sum(1 for r in out if r["status_source"] == "live"),
-            "confirmed_5xx": [r["url"] for r in confirmed_5xx][:50],
+            "confirmed_5xx_count": len(confirmed_5xx), "confirmed_5xx": [r["url"] for r in confirmed_5xx][:50],
             "review": review[:200], "rows": out}
 
 
@@ -242,8 +252,8 @@ def run(ctx: Ctx, site: Site) -> dict:
                          f"triage:{r['class']}", "owner", link=r["url"],
                          evidence=f"{r['reason']} · {int(r['clicks'])} clicks, {int(r['impressions'])} impr. (Google + Bing) · "
                                   f"status from {r['status_source']}",
-                         impact=r["gsc_clicks"], when=day, key=f"triage-{exact_key(r['url'])}")
-    n5 = len(res["confirmed_5xx"])
+                         when=day, key=f"triage-{exact_key(r['url'])}")
+    n5 = res["confirmed_5xx_count"]
     if n5 >= 3:
         eg = ", ".join(urlsplit(u).path for u in res["confirmed_5xx"][:3])
         store.add_action(site.domain, f"{n5} URLs answer crawlers with a server error (5xx): make removed pages return 404/410 and fix the rest",
@@ -257,7 +267,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     if n5 >= 3:
         lines.append(f"{len(lines)}. owner: {n5} URLs answer 5xx to crawlers: return 404/410 for removed pages")
     if len(lines) == 1:
-        lines.append("1. nothing with search history is broken or suppressed")
+        held = [r for r in res["review"] if r["in_indexation"] and r["clicks"] + r["impressions"] > 0]
+        lines.append(f"1. nothing new: {len(held)} URLs with search history are already in the indexation queue" if held
+                     else "1. nothing with search history is broken or suppressed")
     lines.append(f"*URL triage — {store.fmt_short(day)}* · {res['urls']} URLs · {c.get('healthy-indexed', 0)} healthy-indexed · "
                  f"{c.get('indexable-not-indexed', 0)} indexable-not-indexed · {c.get('index-unknown', 0)} not inspected · "
                  f"{res['live_checked']} re-checked live")
