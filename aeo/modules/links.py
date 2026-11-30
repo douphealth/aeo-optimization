@@ -35,7 +35,9 @@ def _clean_title(t: str) -> str:
 
 FUNCTION_WORDS = set("""a an the and or of to in on for with without by at from vs versus your our my their its is are
 was be that which than as how what why when where who into about over under after before per via""".split())
-JOINERS = {"&", "and", "or", "vs", "vs.", "for", "with", "of", "to", "in", "on", "+", "-", "–", "—"}
+# a title turns to a new part at these words, so the words before them can stand alone ("Snap Traps | for Mice");
+# pairing words ("&", "and", "vs") join two subjects, so cutting there leaves half of the subject
+BOUNDARY = {"for", "with", "in", "on", "-", "–", "—"}
 
 
 def _fragment_ok(frag: str, next_word: str) -> bool:
@@ -44,10 +46,12 @@ def _fragment_ok(frag: str, next_word: str) -> bool:
     words = frag.split()
     if re.search(r"[^\w\s'-]", frag) or words[-1].lower() in FUNCTION_WORDS or words[0].lower() in FUNCTION_WORDS - {"how", "what", "why"}:
         return False
-    return next_word.lower() in JOINERS   # the prefix ends where the title itself turns ("Snap Traps | for Mice")
+    return next_word.lower() in BOUNDARY
 
 
-def anchors_for(row: dict, top_query: str, brand_terms: list[str]) -> list[str]:
+def anchors_for(row: dict, top_query: str, brand_terms: list[str], distinctive=None) -> list[str]:
+    """Anchor phrases for a target: its top query, H1 and title, then whole-phrase title prefixes that still
+    name the subject (`distinctive` decides which words do; without it every key word counts)."""
     out = []
     brand = [b.lower() for b in brand_terms if b]
     for cand in (top_query, _clean_title(row.get("h1", "")), _clean_title(row.get("title", ""))):
@@ -65,6 +69,7 @@ def anchors_for(row: dict, top_query: str, brand_terms: list[str]) -> list[str]:
         if len(words) > n:
             frag = " ".join(words[:n])
             if (len(key_terms(frag)) >= 2 and _fragment_ok(frag, words[n]) and not any(b in frag.lower() for b in brand)
+                    and (distinctive is None or any(distinctive(t) for t in key_terms(frag)))
                     and frag.lower() not in (a.lower() for a in out)):
                 out.append(frag)
     return out[:5]
@@ -126,7 +131,7 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         cands = []
         t_weight = sum(idf(x) for x in tt)
         # the target's subject (title head and top query), so pages that only share aspects like "soil" don't match
-        subject = {x for x in set(key_terms(_clean_title(row.get("h1") or row.get("title", "")))) | set(key_terms(q)) if distinctive(x)}
+        subject = {x for x in set(key_terms(_clean_title(row.get("h1") or row.get("title", "")))) | set(key_terms(q)) if distinctive(x)} & tt
         s_weight = sum(idf(x) for x in subject)
         for sk, sr in pages.items():
             if sk == k or k in set(sr.get("links") or []) or used[sk] >= MAX_PER_SOURCE:
@@ -151,7 +156,7 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         for c in cands:
             used[norm_url(c["url"])] += 1
         out.append({"target": row["url"], "title": row.get("title", ""), "reason": t["reason"], "est_clicks": round(t["value"], 1),
-                    "anchors": anchors_for(row, q, site.brand_names + site.brand_terms), "sources": cands})
+                    "anchors": anchors_for(row, q, site.brand_names + site.brand_terms, distinctive), "sources": cands})
     orphans = sum(1 for r in pages.values() if r.get("inlinks") == 0 and r.get("kind") == "article")
     return {"suggestions": out, "targets": len(targets), "orphans": orphans}
 

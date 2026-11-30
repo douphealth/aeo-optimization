@@ -41,7 +41,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--as-of", dest="as_of", default="")
     ap.add_argument("--json", action="store_true")
     known, _ = ap.parse_known_args(argv)
-    slug = re.sub(r"[^a-z0-9]+", "-", known.prospect.lower()).strip("-") or "prospect"
+    slug = re.sub(r"[\W_]+", "-", known.prospect.lower()).strip("-") or "prospect"   # any script, no reserved characters
     out = store.path("reports", "pitches", f"{slug}-{known.as_of}.{'json' if known.json else 'md'}")
     store.write_text(out, proc.stdout)
     sys.stdout.write(proc.stdout)

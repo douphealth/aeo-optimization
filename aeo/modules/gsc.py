@@ -12,7 +12,8 @@ engine's Search Console data and turns its findings into tracked actions:
 Inputs (the skill's DATA_CONTRACT.md):
   current   query x page for the latest 28-day window
   prior     the 28 days before: from the API, or an archived window ending 1-4 days before the current
-            one starts (searchdata.archive_window keeps every window the engine has seen)
+            one starts (searchdata.archive_window keeps one window every 3+ days for 150 days; when the
+            archived window ends early, the report is relabelled with its real dates)
   totals    both windows summed from the daily series, which includes anonymized queries
   devices / countries   API only
 Without a prior window the run is current-only: CTR, page-1 and cannibalization findings stand, and
@@ -49,8 +50,9 @@ def settings_for(site: Site, prop: str, period: int) -> dict:
     cfg = json.loads((VENDOR / "settings.json").read_text(encoding="utf-8"))
     terms = set()
     topics = " ".join(t.lower() for t in site.topics)
-    for b in [*site.brand_names, *site.brand_terms, site.domain.split(".")[0]]:
-        b = " ".join(str(b).lower().split())
+    norm = lambda b: " ".join(str(b).lower().split())
+    for b in [*site.brand_names, site.domain.split(".")[0]]:
+        b = norm(b)
         if not b:
             continue
         joined = re.sub(r"[^a-z0-9]+", "", b)
@@ -59,6 +61,12 @@ def settings_for(site: Site, prop: str, period: int) -> dict:
         generic = " " in b and re.search(r"(?<![a-z0-9])" + re.escape(b) + r"(?![a-z0-9])", topics)
         if b != joined and not generic:
             terms.add(b)
+    for b in site.brand_terms:   # the owner's explicit brand spellings always count, in both forms
+        b = norm(b)
+        if b:
+            terms.add(b)
+            if re.sub(r"[^a-z0-9]+", "", b):
+                terms.add(re.sub(r"[^a-z0-9]+", "", b))
     cfg.update(gsc_property=prop, compare_period=period, data_lag_days=LAG, brand_terms=sorted(terms),
                exclude_query_patterns=[r"^(site|inurl|intitle|cache|related|info):"])
     return cfg
@@ -99,8 +107,8 @@ def _clean_rows(path: Path) -> list[dict]:
                 continue
             a = merged[key]
             num = lambda v: float(v or 0)
-            clicks = num(a["clicks"]) + num(row["clicks"])
             best = row if num(row["impressions"]) > num(a["impressions"]) else a
+            clicks = min(num(a["clicks"]) + num(row["clicks"]), num(best["impressions"]))   # clicks never exceed impressions
             merged[key] = {**best, "clicks": int(clicks) if clicks == int(clicks) else clicks}
     return list(merged.values())
 
@@ -168,6 +176,7 @@ def items_from(res: dict, rows: list[dict], cfg: dict, current_only: bool) -> li
         return max(cands, key=lambda r: float(r["impressions"] or 0))["page"] if cands else ""
 
     fa = cfg["finding_actions"]
+    split = {c["query"] for c in (res.get("cannibalization") or [])}   # valued once, by the consolidation item
     out = []
     if not current_only:
         for d in (res.get("declining_pages") or []):
@@ -177,6 +186,8 @@ def items_from(res: dict, rows: list[dict], cfg: dict, current_only: bool) -> li
                         "est_clicks": float(d["click_loss"]), "basis": "observed loss", "evidence": f"clicks {d['clicks_prior']}→{d['clicks_now']} · {d.get('likely_cause', '')}",
                         "action": text})
         for q in (res.get("rising_queries") or []):
+            if q["query"] in split:
+                continue
             page = ranking_page(q["query"])
             pos, prior_pos = q.get("position_now") or 10, q.get("position_prior")
             est = max(0.0, q["impressions"] * ctr_at(pos) - (q.get("impressions_prior") or 0) * ctr_at(prior_pos or pos))
@@ -259,6 +270,13 @@ def analyze(site: Site, day: date, log=print) -> dict:
         if not current_only:
             code, markdown, err = run_analyzer(args)
             markdown = markdown if code == 0 else ""
+    if not current_only and p_start and p_end != start - timedelta(days=1):
+        # the analyzer labels the prior window as the 28 days right before; say which window was really used
+        from ..vendor.search_console_seo.gsc_analyze import frange
+        assumed = (start - timedelta(days=period), start - timedelta(days=1))
+        res.setdefault("periods", {})["prior"] = {"start": str(p_start), "end": str(p_end)}
+        if markdown:
+            markdown = markdown.replace(f"vs. {frange(*assumed)}", f"vs. {frange(p_start, p_end)}")
     if current_only:
         for k in ("declining_pages", "rising_queries"):
             res[k] = []

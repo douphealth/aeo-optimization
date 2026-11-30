@@ -152,9 +152,11 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
     if indexed >= MIN_MEASURED:
         per_page, basis = indexed_clicks / indexed, f"measured: {indexed_clicks:.0f} clicks over {indexed} indexed pages in 28 days"
     elif fallback:
-        per_page = fallback[0]
-        basis = (f"portfolio average: {fallback[1]:.0f} clicks over {fallback[2]} indexed pages in 28 days "
-                 f"({indexed} indexed here, too few to measure)")
+        # never value a page above what this site's own indexed pages earn
+        own = indexed_clicks / indexed if indexed else 0.0
+        per_page = min(fallback[0], own)
+        basis = (f"portfolio average {fallback[0]:.2f} ({fallback[1]:.0f} clicks over {fallback[2]} indexed pages in 28 days), "
+                 f"capped at this site's own {own:.2f} ({indexed} indexed here, too few to measure alone)")
     else:
         per_page, basis = 0.0, f"not valued: {indexed} indexed pages, too few to measure"
     pages = []
@@ -204,8 +206,13 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
     # sitemaps Search Console still reads (index files and feeds aside): stale ones and URL counts far above the content set
     num = lambda v: int(float(v or 0))
     maps = [m for m in sd.sitemaps if not m.get("path", "").endswith("sitemap_index.xml") and "/feed" not in m.get("path", "")]
-    cut = str(day - timedelta(days=90))
-    stale = [m for m in maps if (m.get("last_downloaded") or "") < cut]
+    # age is measured from when the report was pulled, so an old copy does not make every sitemap look stale
+    pulled = (sd.meta.get("sitemaps") or {}).get("pulled") or max((m.get("last_downloaded") or "" for m in sd.sitemaps), default="")
+    ref = min(date.fromisoformat(pulled), day) if pulled else day
+    cut = str(ref - timedelta(days=90))
+    pending = lambda m: str(m.get("pending", "")).strip().lower() in ("true", "1", "yes")
+    stale = [m for m in maps if not pending(m) and (m.get("last_downloaded") or "") < cut
+             and (m.get("last_downloaded") or (m.get("last_submitted") or "") < cut)]
     fresh = [m for m in maps if m not in stale]
     sm_errors = [m for m in sd.sitemaps if num(m.get("errors")) or num(m.get("warnings"))]
     if sm_errors:
@@ -238,7 +245,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     if not res:
         store.log_run("indexation", site.domain, "no URL Inspection data (API secret or portfolio repository)", day)
         return {"pages": 0}
-    store.write_json(store.data("indexation", f"{site.domain}.json"), {**res, "pages": res["pages"][:600]})
+    store.write_json(store.data("indexation", f"{site.domain}.json"), res)   # every page: counts and lists must agree
     prev = store.read_json(store.data("indexation", "history", f"{site.domain}.json"), []) or []
     if not prev or prev[-1].get("inspected") != res["inspected"]:
         prev.append({"date": str(day), "inspected": res["inspected"], "total": res["total"], "indexed": res["indexed"], "counts": res["counts"]})

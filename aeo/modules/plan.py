@@ -126,8 +126,8 @@ def build_plan(gaps: list[dict], per_phase: int = 6) -> list[dict]:
     return phases
 
 
-AI_WORK = re.compile(r"llms\.txt|faqpage|schema|json-ld|gptbot|claudebot|perplexity|crawler|ai (answer|engine|crawler)|answer[- ]first|"
-                     r"quick answer|cited|citation|entity|brand|reddit|panel|comparison|listicle|profile", re.I)
+AI_WORK = re.compile(r"\b(?:llms\.txt|faqpage|schema|json-ld|gptbot|claudebot|perplexitybot|crawlers?|ai (?:answers?|engines?|crawlers?)|"
+                     r"answer[- ]first|quick answer|cited|citations?|entity|brand|reddit|panel|comparison|listicle|profiles?)\b", re.I)
 
 
 def other_streams(site: Site) -> dict:
@@ -136,7 +136,9 @@ def other_streams(site: Site) -> dict:
     acts = store.open_actions(site.domain)
     money = [a for a in acts if a["source"].startswith("monetization")]
     rest = [a for a in acts if not a["source"].startswith(("monetization", "seo:", "gsc:", "index:", "links"))]
-    ai = [a for a in rest if a["source"] != "publish-to-index" or AI_WORK.search(a["action"])]
+    # classify a publish-to-index row by its fix, not by the example URL after "e.g."
+    kind = lambda a: re.split(r",? e\.g\. ", a["action"], maxsplit=1)[0]
+    ai = [a for a in rest if a["source"] != "publish-to-index" or AI_WORK.search(kind(a))]
     hygiene = [a for a in rest if a not in ai]
     pick = lambda rows: [{"id": a["id"], "action": a["action"], "owner": a["owner"]} for a in sorted(rows, key=lambda a: -a.get("impact", 0))[:3]]
     return {"ai_visibility": pick(ai), "monetization": pick(money), "search_hygiene": pick(hygiene)}

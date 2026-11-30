@@ -22,6 +22,7 @@ from ..searchdata import windows_archived
 from . import Ctx, publish
 
 SETTLE_DAYS = 7
+MIN_CONTROL_CLICKS = 20
 
 
 def page_metrics(path: Path) -> dict[str, dict]:
@@ -72,13 +73,17 @@ def measure(change: dict, windows: list[tuple[date, date, Path]], cache: dict, o
     site_b = sum(v["clicks"] for kk, v in cache[b[2]].items() if kk not in excluded)
     site_a = sum(v["clicks"] for kk, v in cache[a[2]].items() if kk not in excluded)
     sb, sa = _summ(pb), _summ(pa)
-    page_change, control = _pct(sa["clicks"], sb["clicks"]), _pct(site_a, site_b)
+    # the rest of the site is a usable control only with enough clicks in it
+    control = _pct(site_a, site_b) if site_b >= MIN_CONTROL_CLICKS else None
+    page_change = _pct(sa["clicks"], sb["clicks"])
     lift = None if page_change is None or control is None else round(page_change - control, 3)
-    # absolute gain against what the site's trend predicts; defined even when the page had 0 clicks before
+    # absolute gain against what the site's trend predicts (the raw change when there is no usable control);
+    # defined even when the page had 0 clicks before
     gain = round(sa["clicks"] - sb["clicks"] * (1 + (control or 0)), 1)
     return {**change, "status": "measured", "before_window": f"{b[0]}..{b[1]}", "after_window": f"{a[0]}..{a[1]}",
             "before": sb, "after": sa, "page_change": None if page_change is None else round(page_change, 3),
-            "control_change": None if control is None else round(control, 3), "lift": lift, "click_gain": gain}
+            "control_change": None if control is None else round(control, 3), "lift": lift, "click_gain": gain,
+            "control": "rest of site" if control is not None else f"none (rest of site under {MIN_CONTROL_CLICKS} clicks)"}
 
 
 def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
@@ -142,8 +147,10 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines = ["*Do next*"]
     clicks = lambda m: f"{(m.get('before') or {}).get('clicks', '?')}→{(m.get('after') or {}).get('clicks', '?')}"
     site_move = lambda m: f"site {m['control_change']:+.0%}" if m.get("control_change") is not None else "site trend unknown"
-    wins = sorted([m for m in done if (m.get("click_gain") or 0) >= 3], key=lambda m: -m["click_gain"])
-    flops = sorted([m for m in done if (m.get("click_gain") or 0) <= -3], key=lambda m: m["click_gain"])
+    # a real move: 3+ clicks against the trend and, where a relative lift exists, more than 10% of it
+    moved = lambda m, sign: sign * (m.get("click_gain") or 0) >= 3 and (m.get("lift") is None or sign * m["lift"] > 0.1)
+    wins = sorted([m for m in done if moved(m, 1)], key=lambda m: -m["click_gain"])
+    flops = sorted([m for m in done if moved(m, -1)], key=lambda m: m["click_gain"])
     if flops:
         f = flops[0]
         lines.append(f"1. owner: review {f['type']} on {f['url']}: clicks {clicks(f)} ({site_move(f)})")

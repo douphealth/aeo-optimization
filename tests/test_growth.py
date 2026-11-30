@@ -169,8 +169,12 @@ def test_indexation_values_small_sites_from_measured_data_only():
     sd = SearchData(domain="example.com", index=index)
     res = analyze(SITE, sd, {}, {}, date(2026, 11, 30))
     assert res["value_basis"].startswith("not valued") and all(p["est_clicks"] == 0 for p in res["pages"])
+    sd.pages = {norm_url("https://example.com/"): {"clicks": 2.0, "impressions": 40}}
     res = analyze(SITE, sd, {}, {}, date(2026, 11, 30), fallback=(0.5, 60.0, 120))
     assert res["value_basis"].startswith("portfolio average") and res["per_page_clicks"] == 0.5
+    sd.pages = {}                                   # a site whose own indexed pages earn nothing is not valued higher
+    res = analyze(SITE, sd, {}, {}, date(2026, 11, 30), fallback=(0.5, 60.0, 120))
+    assert res["per_page_clicks"] == 0.0
 
 
 # ---------------- internal links ----------------
@@ -200,7 +204,8 @@ def test_link_plan_needs_a_shared_subject():
 def test_insert_link_only_links_existing_text():
     from aeo.modules.fixer import LINK_MARK, insert_link
     raw = ('<!-- wp:paragraph --><p class="aeo-quick-answer">String of pearls care is easy.</p><!-- /wp:paragraph -->'
-           '<h2>String of pearls care</h2><p>See <a href="/x/">string of pearls care tips</a>. Good string of Pearls care starts with light.</p>')
+           '<!-- wp:heading --><h2>String of pearls care</h2><!-- /wp:heading -->'
+           '<!-- wp:paragraph --><p>See <a href="/x/">string of pearls care tips</a>. Good string of Pearls care starts with light.</p><!-- /wp:paragraph -->')
     new, anchor = insert_link(raw, "https://example.com/string-of-pearls/", ["string of pearls care"])
     assert anchor == "string of Pearls care"
     assert new.count(f'class="{LINK_MARK}"') == 1
@@ -208,7 +213,7 @@ def test_insert_link_only_links_existing_text():
     assert '<a href="/x/">string of pearls care tips</a>' in new
     assert insert_link(new, "https://example.com/string-of-pearls/", ["string of pearls care"]) is None   # already links
     assert insert_link(raw, "https://example.com/other/", ["no such phrase"]) is None
-    capped = raw + "".join(f'<p><a class="{LINK_MARK}" href="/l{i}/">x</a> string of pearls care</p>' for i in range(3))
+    capped = raw + "".join(f'<!-- wp:paragraph --><p><a class="{LINK_MARK}" href="/l{i}/">x</a> string of pearls care</p><!-- /wp:paragraph -->' for i in range(3))
     assert insert_link(capped, "https://example.com/string-of-pearls/", ["string of pearls care"]) is None
 
 
@@ -296,12 +301,25 @@ HOSTILE = {
 
 
 @pytest.mark.parametrize("case", sorted(HOSTILE))
-def test_insert_link_never_writes_outside_visible_paragraph_text(case):
+@pytest.mark.parametrize("editor", ["classic", "gutenberg"])
+def test_insert_link_never_writes_outside_visible_paragraph_text(case, editor):
     from aeo.modules.fixer import LINK_MARK, insert_link
-    raw = HOSTILE[case] + '<p>We grow blue house plants indoors.</p>'
+    para = '<p>We grow blue house plants indoors.</p>'
+    raw = HOSTILE[case] + (f"<!-- wp:paragraph -->{para}<!-- /wp:paragraph -->" if editor == "gutenberg" else para)
     new, anchor = insert_link(raw, "https://example.com/blue-house-plants/", ["blue house plants"], base="https://example.com/post/")
     assert new.startswith(HOSTILE[case]), case                     # the hostile part is untouched
-    assert new.endswith(f'<p>We grow <a class="{LINK_MARK}" href="https://example.com/blue-house-plants/">blue house plants</a> indoors.</p>')
+    linked = f'<p>We grow <a class="{LINK_MARK}" href="https://example.com/blue-house-plants/">blue house plants</a> indoors.</p>'
+    assert linked in new and new.count(LINK_MARK) == 1
+
+
+def test_insert_link_leaves_plugin_blocks_alone():
+    from aeo.modules.fixer import insert_link
+    yoast = ('<!-- wp:yoast/faq-block {"questions":[{"jsonAnswer":"Blue house plants are rare."}]} -->'
+             '<div class="schema-faq"><p class="schema-faq-answer">Blue house plants are rare.</p></div><!-- /wp:yoast/faq-block -->')
+    assert insert_link(yoast, "https://example.com/blue-house-plants/", ["blue house plants"]) is None
+    group = '<!-- wp:group --><div><!-- wp:paragraph --><p>Our blue house plants.</p><!-- /wp:paragraph --></div><!-- /wp:group -->'
+    assert insert_link(yoast + group, "https://example.com/blue-house-plants/", ["blue house plants"])[0].endswith(
+        '<p>Our <a class="aeo-link" href="https://example.com/blue-house-plants/">blue house plants</a>.</p><!-- /wp:paragraph --></div><!-- /wp:group -->')
 
 
 @pytest.mark.parametrize("href", ['/blue-house-plants/', 'https://www.example.com/blue-house-plants', '//example.com/blue-house-plants/'])
@@ -331,8 +349,27 @@ def test_window_archive_keeps_weekly_windows_by_age(tmp_path, monkeypatch):
         store.write_json(f / "meta.json", {"gsc": {"start": str(e - timedelta(days=27)), "end": str(e)}})
         archive_window("example.com")
     ends = [b for _, b, _ in windows_archived("example.com")]
-    assert all((b2 - b1).days >= 6 for b1, b2 in zip(ends, ends[1:]))          # about one a week, not 200
+    assert all((b2 - b1).days >= 3 for b1, b2 in zip(ends, ends[1:]))          # one in three, not 200
     assert timedelta(days=140) <= ends[-1] - ends[0] <= timedelta(days=150)
+
+
+def test_daily_windows_always_leave_a_prior_for_search_console(tmp_path, monkeypatch):
+    from aeo.modules.gsc import find_prior
+    from aeo.searchdata import archive_window
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    f = store.data("search", "example.com")
+    _csv(f / "gsc_queries.csv", ["page", "query", "clicks", "impressions", "position"],
+         [{"page": "https://example.com/a/", "query": "q", "clicks": 1, "impressions": 100, "position": 3}])
+    first = date(2026, 6, 1)
+    misses = []
+    for day in range(0, 120):
+        e = first + timedelta(days=day)
+        s = e - timedelta(days=27)
+        store.write_json(f / "meta.json", {"gsc": {"start": str(s), "end": str(e)}})
+        archive_window("example.com")
+        if day >= 40 and find_prior("example.com", s, e, {})[0] is None:
+            misses.append(str(e))
+    assert misses == []
 
 
 def test_sibling_index_rows_never_replace_newer_own_inspections():
@@ -365,8 +402,12 @@ def test_gsc_merges_jump_link_urls(tmp_path):
     p = tmp_path / "q.csv"
     _csv(p, ["page", "query", "clicks", "impressions", "position"], [
         {"page": "https://example.com/a/", "query": "q", "clicks": 3, "impressions": 100, "position": 4},
-        {"page": "https://example.com/a/#faq", "query": "q", "clicks": 2, "impressions": 90, "position": 5}])
-    assert _clean_rows(p) == [{"query": "q", "page": "https://example.com/a/", "clicks": 5, "impressions": "100", "position": "4"}]
+        {"page": "https://example.com/a/#faq", "query": "q", "clicks": 2, "impressions": 90, "position": 5},
+        {"page": "https://example.com/b/", "query": "r", "clicks": 4, "impressions": 5, "position": 1},
+        {"page": "https://example.com/b/#top", "query": "r", "clicks": 4, "impressions": 4, "position": 1}])
+    rows = _clean_rows(p)
+    assert rows[0] == {"query": "q", "page": "https://example.com/a/", "clicks": 5, "impressions": "100", "position": "4"}
+    assert rows[1]["clicks"] == 5                  # never more clicks than impressions (the analyzer would reject the file)
 
 
 def test_impact_gain_with_zero_baseline_and_changed_pages_out_of_control(tmp_path):

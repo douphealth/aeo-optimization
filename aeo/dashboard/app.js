@@ -85,7 +85,7 @@
   }
 
   /* ---------------- sortable table ---------------- */
-  function table(cols, rows, st, keys, onRow) {
+  function table(cols, rows, st, keys, onRow, limit) {
     const [sk, dk] = keys || ["sort", "dir"];
     const col = cols.find((c) => c.key === st[sk]) || cols[0];
     const val = col.sort || ((r) => r[col.key]);
@@ -101,7 +101,7 @@
       return h("th", { class: c.num ? "num" : null, "aria-sort": sort, scope: "col" },
         c.nosort ? c.label : h("button", { type: "button", onclick: () => { if (st[sk] === c.key) st[dk] *= -1; else { st[sk] = c.key; st[dk] = c.num ? -1 : 1; } render(); } }, c.label));
     }));
-    const body = sorted.map((r) => {
+    const body = (limit ? sorted.slice(0, limit) : sorted).map((r) => {
       const tr = h("tr", onRow ? { class: "click", tabindex: "0", onclick: () => onRow(r), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onRow(r); } } } : null,
         cols.map((c) => h("td", { class: (c.num ? "num " : "") + (c.cls || "") }, c.render ? c.render(r) : (c.num ? num(r[c.key]) : (r[c.key] ?? "")))));
       return tr;
@@ -546,7 +546,7 @@
       h("input", { type: "search", placeholder: "Search pages…", value: st.q, "aria-label": "Search index pages", oninput: debounce((e) => { st.q = e.target.value; render(true); }) }),
       h("select", { "aria-label": "Index state", onchange: (e) => { st.bucket = e.target.value; render(); } },
         h("option", { value: "" }, "All states"), buckets.map((b) => h("option", { value: b, selected: st.bucket === b }, b))),
-      h("span", { class: "count" }, `${rows.length} pages`));
+      h("span", { class: "count" }, rows.length > 600 ? `showing 600 of ${rows.length} pages (sorted; filter to see the rest)` : `${rows.length} pages`));
     out.push(section("Pages out of the index", "Why each page is out and what moves it in.", toolbar,
       rows.length ? table([
         { key: "bucket", label: "State", render: (r) => badge(r.bucket, tone[r.bucket] || "muted"), sort: (r) => buckets.indexOf(r.bucket) },
@@ -557,7 +557,7 @@
         { key: "score", label: "AEO", num: true },
         { key: "inlinks", label: "Inlinks", num: true },
         { key: "last_crawl", label: "Last crawl" },
-      ], rows.slice(0, 600), st) : empty("No pages match.")));
+      ], rows, st, null, null, 600) : empty("No pages match.")));
     return out;
   }
 

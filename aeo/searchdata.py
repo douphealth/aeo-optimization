@@ -201,15 +201,16 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print) ->
 
 # ---------------- window archive (period-over-period without the API) ----------------
 
-ARCHIVE_EVERY_DAYS = 6      # the API window moves daily; one window a week is enough and keeps the repo small
+ARCHIVE_EVERY_DAYS = 3      # never wider than gsc.find_prior's 4-day slot, so a daily-moving window always leaves a prior
 ARCHIVE_KEEP_DAYS = 150     # long enough for a prior window (28-32 days back) and impact's before window (~45 days)
 
 
 def archive_window(domain: str) -> str:
     """Keep 28-day query x page windows, named by their dates, so later runs can compare against them.
 
-    A new window is stored when it ends at least ARCHIVE_EVERY_DAYS after the newest stored one; windows are
-    deleted by age (ARCHIVE_KEEP_DAYS before the newest end), never by count."""
+    A new window is stored when it ends at least ARCHIVE_EVERY_DAYS after the newest stored one (every window
+    when the source moves weekly, one in three when the API moves it daily); windows are deleted by age
+    (ARCHIVE_KEEP_DAYS before the newest end), never by count."""
     f = folder(domain)
     meta = (store.read_json(f / "meta.json", {}) or {}).get("gsc", {})
     src = f / "gsc_queries.csv"
@@ -334,8 +335,17 @@ def merge_index(old: list[dict], new: list[dict]) -> list[dict]:
 
 def pull_sibling(site: Site, repo: str, log=print, skip: frozenset = frozenset()) -> int:
     got = 0
+    meta = {}
+    for kind in [k for k in ("gsc", "ga4", "bing") if k not in skip]:
+        try:
+            m = requests.get(f"https://raw.githubusercontent.com/{repo}/main/data/{kind}/{site.domain}/meta.json", timeout=30)
+            if m.status_code == 200:
+                meta[kind] = {"source": f"github:{repo}", **{k: v for k, v in m.json().items() if k in ("property", "start", "end", "pulled", "site_url")}}
+        except (requests.RequestException, ValueError):
+            pass
     for remote, (local, kind) in SIBLING_FILES.items():
-        if kind in skip:
+        # files of a dated kind without readable meta would sit under the old meta's dates: leave the old pair alone
+        if kind in skip or (kind in ("gsc", "ga4", "bing") and kind not in meta):
             continue
         url = f"https://raw.githubusercontent.com/{repo}/main/data/{remote.format(d=site.domain)}"
         try:
@@ -349,16 +359,10 @@ def pull_sibling(site: Site, repo: str, log=print, skip: frozenset = frozenset()
                 _write_csv(p, INDEX_FIELDS, merge_index(_read_csv(p), csv_rows(r.text)))
             else:
                 p.write_text(r.text, encoding="utf-8")
+                if kind == "sitemaps":
+                    meta["sitemaps"] = {"source": f"github:{repo}", "pulled": str(date.today())}
             got += 1
     if got:
-        meta = {}
-        for kind in [k for k in ("gsc", "ga4", "bing") if k not in skip]:
-            try:
-                m = requests.get(f"https://raw.githubusercontent.com/{repo}/main/data/{kind}/{site.domain}/meta.json", timeout=30)
-                if m.status_code == 200:
-                    meta[kind] = {"source": f"github:{repo}", **{k: v for k, v in m.json().items() if k in ("property", "start", "end", "pulled", "site_url")}}
-            except (requests.RequestException, ValueError):
-                pass
         for kind, value in meta.items():
             _meta(site.domain, kind, value)
         log(f"[{site.domain}] search data: {got} files from {repo}")

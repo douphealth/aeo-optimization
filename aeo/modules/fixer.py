@@ -44,7 +44,9 @@ RETRY_SKIPPED_AFTER_DAYS = 7
 # never link inside these: comments (Gutenberg block comments too), raw-text and embedded elements
 OPAQUE = re.compile(r"<!--.*?-->|<(script|style|textarea|template|code|pre|svg|noscript|iframe|object|math)\b.*?</\1\s*>", re.S | re.I)
 # a start tag whose quoted attribute values may contain "<p>" or ">" (both are legal there)
-START_TAG = re.compile(r"""<[A-Za-z][^\s/>]*(?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*/?>""")
+START_TAG = re.compile(r"""<[A-Za-z][^\s/>]*+(?:\s*+(?:/|[^\s/>][^\s/>=]*+(?:\s*+=\s*+(?:"[^"]*+"|'[^']*+'|[^\s>]++))?+))*+\s*+>""")
+# Gutenberg block delimiters; only core paragraph blocks (or classic content) are edited
+BLOCK = re.compile(r"<!--\s+(/?)wp:([a-z0-9][a-z0-9/_-]*)\b.*?(/?)-->", re.S)
 QUOTED = re.compile(r"""("[^"]*"|'[^']*')""")
 SHORTCODE = re.compile(r"\[/?[A-Za-z][\w-]*(?:[\s/=][^\]]*)?\]")
 HREF = re.compile(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""", re.I)
@@ -72,6 +74,26 @@ def _inside(masked: str, pos: int) -> bool:
     return False
 
 
+def block_at(raw: str, pos: int) -> str | None:
+    """The innermost Gutenberg block open at `pos`, or None for classic content."""
+    stack: list[str] = []
+    for m in BLOCK.finditer(raw, 0, pos):
+        closing, name, selfclose = m.groups()
+        if selfclose:
+            continue
+        if closing:
+            if name in stack:
+                while stack and stack.pop() != name:
+                    pass
+        else:
+            stack.append(name)
+    return stack[-1] if stack else None
+
+
+def engine_links(raw: str) -> int:
+    return raw.count(f'class="{LINK_MARK}"')
+
+
 def links_to(raw: str, target_url: str, base: str = "") -> bool:
     target = norm_url(target_url)
     for groups in HREF.findall(raw):
@@ -87,11 +109,12 @@ def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "") -
     """Link the first natural occurrence of an anchor phrase in a paragraph's visible text.
 
     Never inside an existing link, a heading, a button or label, the quick-answer box, a comment, a script,
-    style or code block, an attribute value or a paragraph with a shortcode. Never when the post already
+    style or code block, an attribute value, a paragraph with a shortcode, or any Gutenberg block other than a
+    core paragraph or the Classic block (a plugin block's HTML must keep matching its saved attributes). Never when the post already
     links to the target (absolute, relative or unquoted href) or carries MAX_ENGINE_LINKS_PER_POST engine
     links. Returns (new_raw, anchor_text) or None.
     """
-    if links_to(raw, target_url, base) or raw.count(f'class="{LINK_MARK}"') >= MAX_ENGINE_LINKS_PER_POST:
+    if links_to(raw, target_url, base) or engine_links(raw) >= MAX_ENGINE_LINKS_PER_POST:
         return None
     masked = mask(raw)
     href = html.escape(target_url, quote=True)
@@ -103,6 +126,8 @@ def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "") -
         for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p\s*>", masked, re.S | re.I):
             s, e = pm.span(2)
             if ANSWER_MARK in raw[pm.start(1):pm.end(1)] or SHORTCODE.search(raw[s:e]):
+                continue
+            if block_at(raw, pm.start()) not in (None, "paragraph"):   # None: classic content or a top-level Classic block
                 continue
             depth, pos = 0, s
             for tm in list(TAG.finditer(masked, s, e)) + [None]:
@@ -146,7 +171,7 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
     out = out[: site.max_fixes_per_run]
     if "internal_links" in allowed:
         history = [f for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or [] if f.get("fix") == "internal_links"]
-        linked = Counter(f.get("target") for f in history if f.get("result") in ("live", "saved"))
+        linked = Counter(f.get("target") for f in history if f.get("result") in ("live", "saved", "unconfirmed"))
         # a target that found no usable source recently waits, so it does not hold a slot every run
         recent = str(ctx.day - timedelta(days=RETRY_SKIPPED_AFTER_DAYS))
         waiting = {f.get("target") for f in history if f.get("result") in ("skipped", "error") and f.get("date", "") > recent}
@@ -174,6 +199,9 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
         if links_to(post["raw"], target, src):
             why.append(f"{urlsplit(src).path}: already links to it")
             continue
+        if engine_links(post["raw"]) >= MAX_ENGINE_LINKS_PER_POST:
+            why.append(f"{urlsplit(src).path}: already has {MAX_ENGINE_LINKS_PER_POST} engine links")
+            continue
         hit = insert_link(post["raw"], target, job["anchors"], base=src)
         if not hit:
             why.append(f"{urlsplit(src).path}: no paragraph with an anchor phrase")
@@ -194,7 +222,11 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
             raise
         except Exception as exc:
             # a save can commit and still fail (timeout, a hook's 500): look before calling it an error
-            after = wp.find(src)
+            try:
+                after = wp.find(src)
+            except Exception as exc2:   # cannot tell whether the write landed: count it, so the cap holds
+                rec.update(result="unconfirmed", detail=f"save raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
+                return rec
             if not (after and links_to(after["raw"], target, src)):
                 rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
                 return rec
@@ -204,6 +236,8 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
         rec.update(result="live" if ok else "saved", detail=f'"{anchor}" → {target}' + ("" if ok else " (not visible yet)"))
         return rec
     rec["detail"] = "; ".join(why) or "no sources"
+    if any(w.endswith("already edited this run") for w in why):
+        rec["result"] = "deferred"   # a source was busy, not unusable: try again next run, do not park the target
     return rec
 
 
@@ -277,14 +311,15 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             log.append({"date": str(ctx.day), "url": job["url"], "fix": job["fix"], "result": "no access", "detail": str(exc)})
             break
         except Exception as exc:  # one post failing must not stop the rest
-            rec = {"date": str(ctx.day), "url": job["url"], "fix": job["fix"], "result": "error", "detail": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": job["fix"], "result": "error",
+                   "detail": f"{type(exc).__name__}: {str(exc)[:200]}"}
         log.append(rec)
         ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
         if apply and rec["result"] in ("live", "saved"):
             time.sleep(site.fix_pause)
     if apply:
         history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
-        store.write_json(store.data("fixes", f"{site.domain}.json"), history + [r for r in log if r["result"] not in ("planned",)])
+        store.write_json(store.data("fixes", f"{site.domain}.json"), history + [r for r in log if r["result"] not in ("planned", "deferred")])
     path = store.path("reports", str(ctx.day), "fix-log.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
     new_file = not path.exists()

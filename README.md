@@ -51,7 +51,7 @@ What each new module does:
 - **90-day plan** ([`plan.py`](aeo/modules/plan.py), Monday): the pitch builder's method, applied to your own sites.
   - Each finding gets a raw monthly value in clicks, plus money when `value_per_visit` is set, a stated confidence haircut and an effort in weeks.
   - Priority is adjusted annual value per week of effort. The headline counts only the largest finding per page, so overlapping fixes are not added twice.
-  - The phases are filled from the gaps that actually scored. The first plan totals about +186 organic clicks a month across the portfolio. That is arithmetic against a CTR curve, not a forecast.
+  - The phases are filled from the gaps that actually scored. Every value comes from measured clicks: the site's own per indexed page, or the portfolio's average capped at the site's own; anything the data cannot support is left unvalued. The first plan totals about +125 organic clicks a month across the portfolio. That is arithmetic against a CTR curve, not a forecast.
 - **Impact** ([`impact.py`](aeo/modules/impact.py), Monday): Search Console before and after for every fixer save and every title, H1 or description edit the crawler sees.
   - The rest of the site over the same two windows is the control, and results are summed per fix type, so the engine learns what works.
   - This is correlation, not proof.
@@ -93,7 +93,7 @@ What it found:
 
 | When | Step | Skill | Output |
 |---|---|---|---|
-| Daily, morning | search data | — | Search Console, Bing and GA4 data, from the APIs or from `douphealth/amazon-optimization`; URL Inspection with the API secret; every 28-day window archived for later comparisons |
+| Daily, morning | search data | — | Search Console, Bing and GA4 data, from the APIs or from `douphealth/amazon-optimization`; URL Inspection with the API secret; 28-day windows archived (one every 3+ days, kept 150 days) for later comparisons |
 | Daily, morning | crawler monitor + page audit | aeo-crawler-visibility-monitor | Fetches the page set as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot and Bingbot, then compares with the baseline. Posts only regressions (all-clear on Mondays) and scores every page |
 | Daily, morning | AI answers | (the tracker) | Asks each site's question panel to every engine, within the daily budget |
 | Daily, morning | lost-citation alert | aeo-lost-citation-alert | Posts LOST NAME, LOST CITE, TAKEOVER, WIN and NEW SOURCE, each with one concrete fix |
@@ -215,7 +215,7 @@ Add `--no-post` to write reports without delivering them.
 | `data/actions.json`, `data/alerts/` | The Action tracker and the Alert log |
 | `data/opportunities/`, `data/monetize/`, `data/targets/`, `data/comparison/`, `data/entity/` | Each weekly module's full results |
 | `data/gsc/`, `data/indexation/`, `data/links/`, `data/plan/`, `data/impact/` | Search Console findings, index coverage per URL, the link plan, the 90-day plan (and `portfolio.json`), measured results |
-| `data/search/<domain>/windows/` | Every 28-day query x page window seen, for period-over-period comparisons |
+| `data/search/<domain>/windows/` | 28-day query x page windows (one every 3+ days, kept 150 days), for period-over-period comparisons and impact |
 | `reports/<date>/search-console/<domain>.md`, `reports/pitches/` | The skill's full Search Console report (with a prior window) and pitches |
 | `generated/<domain>/` | llms.txt, llms-full.txt and JSON-LD drafts |
 | `backups/<domain>/` | Post content before every fixer save |
