@@ -18,6 +18,7 @@ every fix idempotent; the live page is re-fetched after each save and the result
 from __future__ import annotations
 
 import csv
+import hashlib
 import html
 import json
 import re
@@ -37,6 +38,7 @@ from ..wp import NoAccess, WordPress, auth_for
 from . import Ctx
 from .answerability import draft_for, numbers_grounded
 from .generate import faq_jsonld
+from .indexation import is_utility
 
 FAQ_MARK = "aeo-faq"
 ANSWER_MARK = "aeo-quick-answer"
@@ -52,6 +54,8 @@ START_TAG = re.compile(r"""<[A-Za-z][^\s/>]*+(?:\s*+(?:/|[^\s/>][^\s/>=]*+(?:\s*
 BLOCK = re.compile(r"<!--\s+(/?)wp:([a-z0-9][a-z0-9/_-]*)\b.*?(/?)-->", re.S)
 QUOTED = re.compile(r"""("[^"]*"|'[^']*')""")
 SHORTCODE = re.compile(r"\[/?[A-Za-z][\w-]*(?:[\s/=][^\]]*)?\]")
+# the text goes on with a numeral or model code: the phrase is part of a longer name ("World War" in "World War I")
+CODE_AFTER = re.compile(r"\s+(?:[IVXLCivxlc]{1,4}|\d+[A-Za-z]{0,2}|[A-Za-z]\d[A-Za-z\d]*)(?![\w-])")
 HREF = re.compile(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""", re.I)
 TAG = re.compile(r"<[^>]*>")
 # elements a paragraph or phrase must not sit inside when it is linked
@@ -136,6 +140,8 @@ def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "") -
             for tm in list(TAG.finditer(masked, s, e)) + [None]:
                 end = tm.start() if tm else e
                 m = pat.search(masked, pos, end) if not depth else None
+                if m and CODE_AFTER.match(masked, m.end(), end):
+                    m = None
                 if m and raw[m.start():m.end()] == masked[m.start():m.end()] and not _inside(masked, m.start()):
                     text = raw[m.start():m.end()]
                     return raw[:m.start()] + f'<a class="{LINK_MARK}" href="{href}">{text}</a>' + raw[m.end():], text
@@ -177,41 +183,108 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
         linked = Counter(f.get("target") for f in history if f.get("result") in ("live", "saved", "unconfirmed"))
         # a target that found no usable source recently waits, so it does not hold a slot every run
         recent = str(ctx.day - timedelta(days=RETRY_SKIPPED_AFTER_DAYS))
-        waiting = {f.get("target") for f in history if f.get("result") in ("skipped", "error") and f.get("date", "") > recent}
+        # only the same wording waits: a new plan with other anchors is tried at once
+        waiting = {(f.get("target"), f.get("anchors_sig")) for f in history
+                   if f.get("result") in ("skipped", "error") and f.get("date", "") > recent}
         jobs = [{"url": s["target"], "fix": "internal_links", "row": {}, "target": s["target"], "anchors": s.get("anchors", []),
                  "sources": [c["url"] for c in s.get("sources", [])]}
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
-                if linked[s["target"]] < 2 and s.get("anchors") and s["target"] not in waiting]
+                if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting]
         out += jobs[:MAX_LINKS_PER_RUN]
     return out
 
 
-def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str]) -> dict:
-    """internal_links: add one contextual link to the target from the first source where an anchor already reads naturally."""
+def anchors_sig(anchors: list[str]) -> str:
+    return hashlib.sha1("|".join(anchors).encode("utf-8")).hexdigest()[:10]
+
+
+def flat_text(raw: str) -> str:
+    """Lower-case visible text of a post, for a cheap does-it-contain-the-phrase check before insert_link."""
+    return " ".join(html.unescape(TAG.sub(" ", OPAQUE.sub(" ", raw))).lower().split())
+
+
+# pages about the site itself: a contextual link to an article does not belong there
+NOT_A_LINK_SOURCE = re.compile(r"/(about(-us)?|about-[a-z-]+|editorial[a-z-]*|fact-check[a-z-]*|corrections?|our-team|team|"
+                               r"meet-[a-z-]+|start-here|advertise[a-z-]*|write-for-us|work-with-us|newsletter|subscribe|"
+                               r"how-we-[a-z-]+|methodology|disclaimer[a-z-]*)(/|$)", re.I)
+
+
+def site_posts(wp: WordPress) -> dict[str, dict]:
+    """norm url -> {post, flat} for every published post and page a link may go into: not the homepage, utility
+    pages (contact, privacy) or pages about the site itself (about, editorial policy, start here)."""
+    out = {}
+    for post in wp.all_posts():
+        path = urlsplit(post["link"]).path
+        if path.strip("/") and not is_utility(post["link"]) and not NOT_A_LINK_SOURCE.search(path):
+            out[norm_url(post["link"])] = {"post": post, "flat": flat_text(post["raw"])}
+    return out
+
+
+def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str],
+             corpus: dict[str, dict] | None = None, rank=None) -> dict:
+    """internal_links: add one contextual link to the target from a post where an anchor already reads naturally.
+
+    With `corpus` (every published post, read once per run) any post on the site can carry the link: the
+    planner's sources are tried first, then the rest by search demand (`rank`), and only posts whose visible
+    text holds an anchor phrase are looked at closely. Without it, only the planner's sources are tried."""
     target = job["target"]
-    rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped", "detail": ""}
-    why = []
-    for src in job["sources"]:
-        if norm_url(src) in touched:
+    tk = norm_url(target)
+    rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped", "detail": "",
+           "anchors_sig": anchors_sig(job["anchors"])}
+    phrases = [" ".join(a.lower().split()) for a in job["anchors"] if a.strip()]
+    hinted = [norm_url(u) for u in job["sources"]]
+    if corpus is None:
+        order = list(dict.fromkeys(hinted))
+        urls = {norm_url(u): u for u in job["sources"]}
+    else:
+        hint_set = set(hinted)
+        rest = sorted((k for k in corpus if k not in hint_set), key=lambda k: -(rank(k) if rank else 0.0))
+        order = list(dict.fromkeys(hinted + rest))
+        urls = {**{norm_url(u): u for u in job["sources"]}, **{k: corpus[k]["post"]["link"] for k in corpus}}
+    why, busy, looked = [], False, 0
+    for key in order:
+        if key == tk:
+            continue
+        hint = key in hinted
+        src = urls.get(key, key)
+        post = None
+        if corpus is not None:
+            entry = corpus.get(key)
+            if entry is None:
+                if hint:
+                    why.append(f"{urlsplit(src).path}: not a published post or page")
+                continue
+            if not any(ph in entry["flat"] for ph in phrases):
+                if hint:
+                    why.append(f"{urlsplit(src).path}: no anchor phrase in its text")
+                continue
+            post = entry["post"]
+        if key in touched:
+            busy = True
             why.append(f"{urlsplit(src).path}: already edited this run")
             continue
-        post = wp.find(src)
-        if not post:
-            why.append(f"{urlsplit(src).path}: no WordPress post or page at this URL")
-            continue
+        if post is None:
+            post = wp.find(src)
+            if not post:
+                why.append(f"{urlsplit(src).path}: no WordPress post or page at this URL")
+                continue
+        looked += 1
         if links_to(post["raw"], target, src):
-            why.append(f"{urlsplit(src).path}: already links to it")
+            if hint or corpus is None:
+                why.append(f"{urlsplit(src).path}: already links to it")
             continue
         if engine_links(post["raw"]) >= MAX_ENGINE_LINKS_PER_POST:
-            why.append(f"{urlsplit(src).path}: already has {MAX_ENGINE_LINKS_PER_POST} engine links")
+            if hint or corpus is None:
+                why.append(f"{urlsplit(src).path}: already has {MAX_ENGINE_LINKS_PER_POST} engine links")
             continue
         hit = insert_link(post["raw"], target, job["anchors"], base=src)
         if not hit:
-            why.append(f"{urlsplit(src).path}: no paragraph with an anchor phrase")
+            if hint or corpus is None:
+                why.append(f"{urlsplit(src).path}: no paragraph with an anchor phrase")
             continue
         new, anchor = hit
         rec.update(url=src, anchor=anchor)
-        touched.add(norm_url(src))          # dry runs choose sources exactly as --apply would
+        touched.add(key)          # dry runs choose sources exactly as --apply would
         if not apply:
             rec.update(result="planned", detail=f'would link "{anchor}" → {target} in post {post["id"]}')
             return rec
@@ -233,13 +306,18 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
             if not (after and links_to(after["raw"], target, src)):
                 rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
                 return rec
+        if corpus is not None and key in corpus:
+            corpus[key] = {"post": {**post, "raw": new}, "flat": flat_text(new)}
         time.sleep(3)
         live = fetch_as(src, "Googlebot")
         ok = live.status == 200 and norm_url(target) in {norm_url(u) for u in parse(src, live.text).internal_links}
         rec.update(result="live" if ok else "saved", detail=f'"{anchor}" → {target}' + ("" if ok else " (not visible yet)"))
         return rec
+    if corpus is not None:
+        why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
+                      f"({len(corpus)} posts searched, {looked} read closely)")
     rec["detail"] = "; ".join(why) or "no sources"
-    if any(w.endswith("already edited this run") for w in why):
+    if busy:
         rec["result"] = "deferred"   # a source was busy, not unusable: try again next run, do not park the target
     return rec
 
@@ -322,7 +400,8 @@ def action_plan(ctx: Ctx, site: Site, jobs: list[dict]) -> list[dict]:
     out = []
     for j in jobs:
         evidence, validation = PLAN_TEXT.get(j["fix"], ("", ""))
-        written = " | ".join(j.get("sources") or []) if j["fix"] == "internal_links" else j["url"]
+        written = ((" | ".join(j.get("sources") or []) or f"any published post on {site.domain} whose paragraph holds an anchor phrase")
+                   if j["fix"] == "internal_links" else j["url"])
         out.append({"title": f"{j['fix']} on {j['url']}", "target": written or j["url"], "link_target": j["url"] if j["fix"] == "internal_links" else "",
                     "action_type": PLAN_TYPES.get(j["fix"], j["fix"]),
                     "evidence": evidence, "validation": validation, "permission_level": "P3", "risk": "low",
@@ -366,9 +445,21 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     wp = WordPress(site.domain)
     log = []
     touched: set[str] = set()
+    corpus = rank = None
+    if any(j["fix"] == "internal_links" for j in jobs):
+        try:
+            corpus = site_posts(wp)
+            from ..searchdata import load as load_search
+            sd = load_search(site.domain)
+            rank = lambda k: sd.page_value(corpus[k]["post"]["link"])
+            ctx.log(f"[{site.domain}] internal_links: searching {len(corpus)} published posts and pages")
+        except Exception as exc:      # fall back to the planner's sources, read one by one
+            ctx.log(f"[{site.domain}] internal_links: could not read all posts ({type(exc).__name__}); trying the planned sources only")
+            corpus = rank = None
     for job in jobs:
         try:
-            rec = link_one(ctx, site, wp, job, apply, touched) if job["fix"] == "internal_links" else apply_one(ctx, site, wp, job, apply)
+            rec = (link_one(ctx, site, wp, job, apply, touched, corpus, rank) if job["fix"] == "internal_links"
+                   else apply_one(ctx, site, wp, job, apply))
         except NoAccess as exc:
             log.append({"date": str(ctx.day), "url": job["url"], "fix": job["fix"], "result": "no access", "detail": str(exc)})
             break

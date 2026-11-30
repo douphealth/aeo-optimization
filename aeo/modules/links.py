@@ -5,10 +5,14 @@ Targets, most valuable first:
                   the strongest discovery and crawl-priority signal a site controls.
   page-1 pushes   queries at positions 8-20 (search-console-seo page-1 findings, striking distance)
   orphans         pages no other page links to in the crawl
-Sources: indexed pages on the same topic (shared key terms across title, H1 and top query), strongest first
-by Search Console clicks and impressions, that do not already link to the target.
-Anchors: the target's top query, then its title and H1. The fixer (auto_fix: internal_links) only links a
-phrase that already sits in a paragraph of the source, so it never writes new copy.
+Sources: pages on the same topic (shared key terms across title, H1 and top query) that Google has not rejected,
+strongest first by Google and Bing clicks and impressions, that do not already link to the target. These are
+hints: the fixer searches every published post for a paragraph that already holds an anchor phrase.
+Anchors: the target's own search queries (most impressions first), its H1 and title, then shorter phrases cut
+from them that still name only this page on the site ("Pink Princess" for "Philodendron Pink Princess Care", never
+"light requirements" when three pages are about light requirements). The fixer (auto_fix: internal_links) only
+links a phrase that already sits in a paragraph of a source, so it never writes new copy; giving it several real
+phrasings and up to SOURCES_PER_TARGET sources is what lets it find one.
 """
 from __future__ import annotations
 
@@ -25,8 +29,10 @@ from . import Ctx, publish
 from .indexation import bucket, is_utility
 
 MAX_TARGETS = 40
-SOURCES_PER_TARGET = 4
-MAX_PER_SOURCE = 3
+SOURCES_PER_TARGET = 8
+MAX_PER_SOURCE = 6      # targets that may list one source; the fixer still adds at most 3 links per post
+MAX_ANCHORS = 12
+QUERIES_PER_TARGET = 6
 
 
 def _clean_title(t: str) -> str:
@@ -35,6 +41,12 @@ def _clean_title(t: str) -> str:
 
 FUNCTION_WORDS = set("""a an the and or of to in on for with without by at from vs versus your our my their its is are
 was be that which than as how what why when where who into about over under after before per via""".split())
+# words that do not name a subject: a shorter anchor may not start or end with one, and needs two other words
+WEAK = FUNCTION_WORDS | set("""have has had do does did can could will would should may might must get gets got make makes
+made help helps need needs know use using used like look looks want wants keep keeps start stop let lets go goes
+people person other others thing things way ways really very just also more most much many some any all every each
+own new good better great best top easy simple quick ultimate complete essential important real right
+one two three you your yours me my we us our they them it this these those there here not no yes""".split())
 # a title turns to a new part at these words, so the words before them can stand alone ("Snap Traps | for Mice");
 # pairing words ("&", "and", "vs") join two subjects, so cutting there leaves half of the subject
 BOUNDARY = {"for", "with", "in", "on", "-", "–", "—"}
@@ -49,37 +61,98 @@ def _fragment_ok(frag: str, next_word: str) -> bool:
     return next_word.lower() in BOUNDARY
 
 
-def anchors_for(row: dict, top_query: str, brand_terms: list[str], distinctive=None) -> list[str]:
-    """Anchor phrases for a target: its top query, H1 and title, then whole-phrase title prefixes that still
-    name the subject (`distinctive` decides which words do; without it every key word counts)."""
-    out = []
-    brand = [b.lower() for b in brand_terms if b]
-    for cand in (top_query, _clean_title(row.get("h1", "")), _clean_title(row.get("title", ""))):
-        cand = " ".join((cand or "").split())
-        words = cand.split()
-        if not (2 <= len(words) <= 8) or re.match(r"^(site|inurl|intitle):", cand, re.I):
-            continue
-        if any(b in cand.lower() for b in brand):
-            continue
-        if cand.lower() not in (a.lower() for a in out):
+# a numeral or model code belongs to the words before it ("World War II", "Suunto Vertical 2", "angel number 777")
+CODE = re.compile(r"(?i)[ivxlc]{1,4}|\d+[a-z]{0,2}|[a-z]\d[a-z\d]*")
+
+
+def _code(word: str) -> bool:
+    return bool(CODE.fullmatch(word.strip("()[],.:;!?\"'")))
+
+
+def _names(phrase: str) -> int:
+    """How many words in a phrase name something (not weak words, not years or bare numbers)."""
+    return sum(1 for t in key_terms(phrase) if t not in WEAK and not t.isdigit())
+
+
+def _phrase(text: str) -> str:
+    return " ".join((text or "").split())
+
+
+def _usable(words: list[str], sub: bool) -> bool:
+    """A whole phrase: no punctuation inside, two or more words that name something. A cut phrase (`sub`) may
+    not start or end with a weak word ("Mice have", "other people"); a full query may open with how/what/why."""
+    if not 2 <= len(words) <= 8 or re.search(r"[^\w\s'-]", " ".join(words)):
+        return False
+    weak = WEAK if sub else FUNCTION_WORDS
+    edge = weak if sub else weak - {"how", "what", "why"}
+    if words[0].lower() in edge or words[-1].lower() in weak:
+        return False
+    return sum(w.lower() not in WEAK for w in words) >= 2
+
+
+def anchors_for(row: dict, queries, brand_terms: list[str], distinctive=None, unique=None) -> list[str]:
+    """Anchor phrases for a target, most specific first: its search queries, H1 and title as they read, then
+    shorter phrases cut from the title. With `unique` (the site's other pages), a query must point at this page
+    alone, and a shorter phrase must keep every word that sets the title apart (`distinctive`) and point at no
+    other page: "Pink Princess" for "Philodendron Pink Princess Care", never "House Plants" for "House Plants in
+    a Fish Tank". Without `unique` only title prefixes that end at a phrase boundary are cut. `queries` is one
+    query or a list."""
+    queries = [queries] if isinstance(queries, str) else list(queries or [])
+    brand = [re.compile(r"(?<![\w])" + re.escape(b.strip()) + r"(?![\w])", re.I) for b in brand_terms if b and b.strip()]
+    out: list[str] = []
+
+    def take(cand: str) -> None:   # the site's own name is a whole word or phrase, never a letter inside a word
+        if cand and cand.lower() not in (a.lower() for a in out) and not any(b.search(cand) for b in brand):
             out.append(cand)
-    # shorter fallbacks: the title's first 3-4 words exactly as they read, only when they form a whole phrase
-    words = _clean_title(row.get("h1") or row.get("title", "")).split()
-    for n in (4, 3, 2):
-        if len(words) > n:
-            frag = " ".join(words[:n])
-            if (len(key_terms(frag)) >= 2 and _fragment_ok(frag, words[n]) and not any(b in frag.lower() for b in brand)
-                    and (distinctive is None or any(distinctive(t) for t in key_terms(frag)))
-                    and frag.lower() not in (a.lower() for a in out)):
-                out.append(frag)
-    return out[:5]
+
+    qs = [_phrase(q) for q in queries if q and not re.match(r"^(site|inurl|intitle):", q.strip(), re.I)]
+    # a broad query the page also shows for ("spider plant" for a lookalikes page) must not become its anchor
+    qs = [q for q in qs if unique is None or (unique(q) and _usable(q.split(), sub=False))]
+    bases = qs + [_phrase(_clean_title(row.get("h1", ""))), _phrase(_clean_title(row.get("title", "")))]
+    # "2026 Guide" or "Numerology 2026" is a title head, not a name for the page
+    bases = [b for b in bases if 2 <= len(b.split()) <= 8 and _names(b) >= 2]
+    for cand in bases:          # the page's own title, H1 and specific queries, as they read
+        take(cand)
+        bare = re.sub(r"^(the|a|an)\s+", "", cand, flags=re.I)
+        if bare != cand and len(bare.split()) >= 2:
+            take(bare)
+    head = _clean_title(row.get("h1") or row.get("title", "")).split()
+    # the words that set this page apart: every shorter anchor must keep all of them
+    subject = {t for t in key_terms(" ".join(head)) if t not in WEAK and (distinctive is None or distinctive(t))}
+
+    def keeps_subject(frag: str) -> bool:
+        return bool(subject) and subject <= set(key_terms(frag))
+
+    for n in (4, 3, 2):    # title prefixes that end where the title turns ("Snap Traps | for Mice")
+        if len(head) > n:
+            frag = " ".join(head[:n])
+            if not (len(key_terms(frag)) >= 2 and _fragment_ok(frag, head[n])) or _code(head[n]):
+                continue
+            if unique is None:
+                if distinctive is None or any(distinctive(t) for t in key_terms(frag)):
+                    take(frag)
+            elif _usable(frag.split(), sub=True) and keeps_subject(frag) and unique(frag):
+                take(frag)
+    if unique is not None:  # any shorter run of the title or H1 that still names this page alone
+        cuts = []
+        for base in [_phrase(_clean_title(row.get("h1", ""))), _phrase(_clean_title(row.get("title", "")))]:
+            words = base.split()
+            for n in range(min(5, len(words) - 1), 1, -1):
+                for i in range(len(words) - n + 1):
+                    sub = words[i:i + n]
+                    frag = " ".join(sub)
+                    cut_off = (i > 0 and _code(words[i - 1])) or (i + n < len(words) and _code(words[i + n]))
+                    if not cut_off and _usable(sub, sub=True) and keeps_subject(frag) and unique(frag):
+                        cuts.append(frag)
+        for frag in cuts:
+            take(frag)
+    return out[:MAX_ANCHORS]
 
 
 def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, opp_state: dict) -> dict:
     pages = {k: r for k, r in audit_rows.items() if r.get("status") == 200 and not is_utility(r.get("url", ""))}
     if not pages:
         return {}
-    has_index = bool(sd.index)
     indexed = {k for k, r in sd.index.items() if bucket(r) == "indexed"}
     # noindex, 404, redirect: never a link target, unless today's crawl shows Google's verdict is outdated
     stale = {norm_url(p["url"]) for p in (index_state or {}).get("pages", []) if p.get("bucket") == "stale"}
@@ -87,9 +160,16 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
     names = sorted({n.lower() for n in [*site.brand_names, *site.brand_terms, site.domain] if n and n.strip()}, key=len, reverse=True)
     brand_re = re.compile("|".join(r"(?<![\w])" + re.escape(n) + r"(?![\w])" for n in names), re.I) if names else None
 
+    def num(v) -> float:
+        try:
+            return float(v or 0)
+        except (TypeError, ValueError):
+            return 0.0
+
     def strength(k: str) -> float:
-        g = sd.pages.get(k) or {}
-        return 3 * g.get("clicks", 0) + g.get("impressions", 0) / 50 + (2 if k in indexed else 0)
+        g, b = sd.pages.get(k) or {}, sd.bing_pages.get(k) or {}
+        return (3 * (num(g.get("clicks")) + num(b.get("clicks"))) + (num(g.get("impressions")) + num(b.get("impressions"))) / 50
+                + (2 if k in indexed else 0))
 
     def terms(r: dict, q: str = "") -> set[str]:
         text = " ".join([r.get("title", ""), r.get("h1", ""), r.get("question", ""), q])
@@ -121,12 +201,19 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         if r.get("inlinks") == 0 and r.get("kind") == "article":
             add(k, "orphan: no internal links", 1.0)
 
+    def owners(phrase: str) -> set[str]:
+        t = set(key_terms(phrase))
+        return {pk for pk, ts in page_terms.items() if t <= ts}
+
     ranked = sorted(targets.items(), key=lambda kv: -kv[1]["value"])[:MAX_TARGETS]
     used = Counter()
     out = []
     for k, t in ranked:
         row = pages[k]
-        q = sd.top_query(row["url"])
+        bq = [r for r in sd.bing_page_queries if norm_url(r.get("page", "")) == k]
+        qrows = sorted(sd.queries_for(row["url"]) + bq, key=lambda r: (-num(r.get("impressions")), -num(r.get("clicks"))))
+        queries = list(dict.fromkeys(r["query"] for r in qrows if r.get("query")))[:QUERIES_PER_TARGET]
+        q = queries[0] if queries else ""
         tt = terms(row, q)
         if len(tt) < 2:
             continue
@@ -140,7 +227,9 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
                 continue
             if not urlsplit(sr["url"]).path.strip("/"):   # the homepage is not a WordPress post the fixer can edit
                 continue
-            if has_index and sk not in indexed:
+            # Google rejected it (noindex, 404, redirect): no source. Not yet indexed is fine: Googlebot still
+            # crawls it, Bing may index it (on some sites Bing sends most of the clicks) and readers follow it.
+            if sk in rejected:
                 continue
             shared = tt & page_terms[sk]
             hit = shared & subject
@@ -153,12 +242,14 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
                           "strength": round(strength(sk), 1), "score": round(rel * (1 + strength(sk)), 3)})
         cands.sort(key=lambda c: -c["score"])
         cands = cands[:SOURCES_PER_TARGET]
-        if not cands:
+        anchors = anchors_for(row, queries, site.brand_names + site.brand_terms, distinctive,
+                              unique=lambda ph, k=k: owners(ph) <= {k} and set(key_terms(ph)) <= terms(row, " ".join(queries)))
+        if not anchors:
             continue
         for c in cands:
             used[norm_url(c["url"])] += 1
         out.append({"target": row["url"], "title": row.get("title", ""), "reason": t["reason"], "est_clicks": round(t["value"], 1),
-                    "anchors": anchors_for(row, q, site.brand_names + site.brand_terms, distinctive), "sources": cands})
+                    "anchors": anchors, "sources": cands})
     orphans = sum(1 for r in pages.values() if r.get("inlinks") == 0 and r.get("kind") == "article")
     return {"suggestions": out, "targets": len(targets), "orphans": orphans}
 
@@ -186,8 +277,8 @@ def run(ctx: Ctx, site: Site) -> dict:
                          impact=total, when=day, key="links-plan")
     lines = ["*Do next*"]
     for n, s in enumerate(sug[:3], 1):
-        src = s["sources"][0]
-        lines.append(f"{n}. agent: link {urlsplit(s['target']).path} from {urlsplit(src['url']).path} (anchor \"{(s['anchors'] or ['its topic'])[0]}\") · {s['reason']}")
+        frm = urlsplit(s["sources"][0]["url"]).path if s["sources"] else "any post that mentions it"
+        lines.append(f"{n}. agent: link {urlsplit(s['target']).path} from {frm} (anchor \"{(s['anchors'] or ['its topic'])[0]}\") · {s['reason']}")
     if len(lines) == 1:
         lines.append("1. no internal links needed this week")
     lines.append(f"*Internal links — {store.fmt_short(day)}* · {len(sug)} pages to link · {res['orphans']} orphans"

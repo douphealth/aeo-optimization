@@ -85,6 +85,22 @@ class WordPress:
                 return got
         return None
 
+    def all_posts(self, per_page: int = 100, max_pages: int = 50):
+        """Every published post and page with its raw content, `per_page` per request."""
+        for kind in ("posts", "pages"):
+            for page in range(1, max_pages + 1):
+                resp = self.session.get(f"{self.base}/{kind}", timeout=120, params={
+                    "per_page": per_page, "page": page, "status": "publish", "context": "edit", "_fields": self.FIELDS})
+                if resp.status_code == 400 and page > 1:     # WordPress: page number past the last page
+                    break
+                items = self._check(resp).json()
+                for item in items:
+                    if item.get("status") == "publish":
+                        yield self._as_post(kind, item)
+                total = resp.headers.get("X-WP-TotalPages")
+                if len(items) < per_page or (total and str(total).isdigit() and page >= int(total)):
+                    break
+
     def get(self, kind: str, post_id: int) -> dict | None:
         resp = self.session.get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": self.FIELDS}, timeout=40)
         if resp.status_code == 404:
