@@ -1,73 +1,28 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 7.4,
-  "pages": 20,
+  "adjusted_monthly_clicks": 1.7,
+  "pages": 17,
   "site_wide_items": 3
  },
  "phases": [
   {
    "title": "Days 1-30: stop the leaks",
    "focus": "Fixes that need no new content and pay back fastest.",
-   "workstreams": [
-    {
-     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
-     "driver": "link /affiliate-marketing/how-to-promote-affiliate-products-without-a-website/ from /",
-     "area": "Internal links"
-    }
-   ],
+   "workstreams": [],
    "items": [
     {
      "type": "index_utility",
      "area": "Indexation",
      "title": "drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
      "page": "",
-     "evidence": "1/120 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+     "evidence": "1/120 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
      "owner": "Eng",
-     "raw_monthly_clicks": 1.1,
+     "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
-     "adjusted_monthly_clicks": 0.5,
+     "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 6.43
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /affiliate-marketing/how-to-promote-affiliate-products-without-a-website/ from /",
-     "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-     "evidence": "not indexed (unknown)",
-     "owner": "agent",
-     "raw_monthly_clicks": 1.5,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.5,
-     "effort_weeks": 1,
-     "score": 6.3
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /affiliate-marketing/affiliate-marketing-success/ from /",
-     "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-     "evidence": "not indexed (unknown)",
-     "owner": "agent",
-     "raw_monthly_clicks": 1.5,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.5,
-     "effort_weeks": 1,
-     "score": 6.3
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /affiliate-marketing/building-an-affiliate-marketing-website/ from /",
-     "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
-     "evidence": "not indexed (unknown)",
-     "owner": "agent",
-     "raw_monthly_clicks": 1.5,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.5,
-     "effort_weeks": 1,
-     "score": 6.3
+     "score": 0.0
     }
    ]
   },
@@ -87,13 +42,13 @@
      "area": "Indexation",
      "title": "102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "page": "",
-     "evidence": "1/120 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+     "evidence": "1/120 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
      "owner": "agent",
-     "raw_monthly_clicks": 21.9,
+     "raw_monthly_clicks": 6.3,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 6.6,
+     "adjusted_monthly_clicks": 1.9,
      "effort_weeks": 2,
-     "score": 39.34
+     "score": 11.41
     }
    ]
   },
@@ -107,13 +62,13 @@
      "area": "Indexation",
      "title": "concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
      "page": "",
-     "evidence": "1/120 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+     "evidence": "1/120 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
      "owner": "owner",
-     "raw_monthly_clicks": 16.1,
+     "raw_monthly_clicks": 4.7,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 4.8,
+     "adjusted_monthly_clicks": 1.4,
      "effort_weeks": 4,
-     "score": 14.46
+     "score": 4.2
     },
     {
      "type": "index_quality",
@@ -122,11 +77,11 @@
      "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     },
     {
      "type": "index_quality",
@@ -135,11 +90,11 @@
      "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     },
     {
      "type": "index_quality",
@@ -148,11 +103,11 @@
      "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     },
     {
      "type": "index_quality",
@@ -161,11 +116,11 @@
      "page": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     },
     {
      "type": "index_quality",
@@ -174,11 +129,11 @@
      "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     }
    ]
   }
@@ -188,11 +143,6 @@
    {
     "id": 40,
     "action": "add FAQPage schema on 8 new/updated page(s), e.g. /how-to-start/how-to-choose-your-niche/",
-    "owner": "Eng"
-   },
-   {
-    "id": 59,
-    "action": "shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/",
     "owner": "Eng"
    },
    {
@@ -211,6 +161,18 @@
     "id": 18,
     "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /tools/commission-calculator/",
     "owner": "owner"
+   }
+  ],
+  "search_hygiene": [
+   {
+    "id": 59,
+    "action": "shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/",
+    "owner": "Eng"
+   },
+   {
+    "id": 43,
+    "action": "fix  broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/",
+    "owner": "Eng"
    }
   ]
  },
@@ -246,6 +208,11 @@
    "area": "Internal links"
   },
   "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "decay": {
    "confidence": 0.4,
    "effort_weeks": 2,
    "area": "Content refresh"
@@ -297,78 +264,26 @@
    "area": "Indexation",
    "title": "102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
    "page": "",
-   "evidence": "1/120 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+   "evidence": "1/120 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
    "owner": "agent",
-   "raw_monthly_clicks": 21.9,
+   "raw_monthly_clicks": 6.3,
    "confidence": 0.3,
-   "adjusted_monthly_clicks": 6.6,
+   "adjusted_monthly_clicks": 1.9,
    "effort_weeks": 2,
-   "score": 39.34
+   "score": 11.41
   },
   {
    "type": "index_concentrate",
    "area": "Indexation",
    "title": "concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
    "page": "",
-   "evidence": "1/120 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+   "evidence": "1/120 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
    "owner": "owner",
-   "raw_monthly_clicks": 16.1,
+   "raw_monthly_clicks": 4.7,
    "confidence": 0.3,
-   "adjusted_monthly_clicks": 4.8,
+   "adjusted_monthly_clicks": 1.4,
    "effort_weeks": 4,
-   "score": 14.46
-  },
-  {
-   "type": "index_utility",
-   "area": "Indexation",
-   "title": "drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
-   "page": "",
-   "evidence": "1/120 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 1.1,
-   "confidence": 0.5,
-   "adjusted_monthly_clicks": 0.5,
-   "effort_weeks": 1,
-   "score": 6.43
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /affiliate-marketing/how-to-promote-affiliate-products-without-a-website/ from /",
-   "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-   "evidence": "not indexed (unknown)",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.5,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.5,
-   "effort_weeks": 1,
-   "score": 6.3
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /affiliate-marketing/affiliate-marketing-success/ from /",
-   "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-   "evidence": "not indexed (unknown)",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.5,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.5,
-   "effort_weeks": 1,
-   "score": 6.3
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /affiliate-marketing/building-an-affiliate-marketing-website/ from /",
-   "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
-   "evidence": "not indexed (unknown)",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.5,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.5,
-   "effort_weeks": 1,
-   "score": 6.3
+   "score": 4.2
   },
   {
    "type": "index_quality",
@@ -377,11 +292,11 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -390,11 +305,11 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -403,11 +318,11 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -416,11 +331,11 @@
    "page": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -429,11 +344,11 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -442,11 +357,11 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -455,11 +370,11 @@
    "page": "https://affiliatemarketingforsuccess.com/tools/script-timer-tool/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -468,11 +383,11 @@
    "page": "https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -481,11 +396,11 @@
    "page": "https://affiliatemarketingforsuccess.com/blogging/blog-monetization-strategies/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -494,11 +409,11 @@
    "page": "https://affiliatemarketingforsuccess.com/seo/answer-engine-optimization/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -507,11 +422,11 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -520,11 +435,11 @@
    "page": "https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -533,11 +448,11 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -546,11 +461,11 @@
    "page": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -559,11 +474,11 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -572,11 +487,11 @@
    "page": "https://affiliatemarketingforsuccess.com/tools/content-idea-generator/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.3,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.24
   },
   {
    "type": "index_quality",
@@ -585,11 +500,24 @@
    "page": "https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.3,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.24
+  },
+  {
+   "type": "index_utility",
+   "area": "Indexation",
+   "title": "drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+   "page": "",
+   "evidence": "1/120 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
+   "owner": "Eng",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
   }
  ]
 }

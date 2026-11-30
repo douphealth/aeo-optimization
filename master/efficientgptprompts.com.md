@@ -11,7 +11,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - Open actions: 21
 - Google index: 66/491 sitemap URLs indexed (13%) · 100 crawled-not-indexed · 136 discovered · 57 unknown (inspected 2026-11-27)
 - Search Console 2026-10-28..2026-11-24: 8 clicks · 1403 impressions · position 26.7 · 1 findings (current-only)
-- 90-day plan: +2 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
@@ -46,15 +46,15 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+2 organic clicks a month** across 113 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+1 organic clicks a month** across 107 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
-- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /love-in-the-digital-age/ from /family-drama-ya-writing-prompts/)
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/)
 - Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "| EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once))
   - fix 5 URLs Google rejects for technical reasons (404, redirect, canonical, robots) or drop them from the sitemap · +0/mo adj. · 60% conf. · 1w
-  - link /love-in-the-digital-age/ from /family-drama-ya-writing-prompts/ · +0/mo adj. · 35% conf. · 1w
-  - link /legacy-and-life-impact-journal-prompts/ from /nature-and-environment-journal-prompts/ · +0/mo adj. · 35% conf. · 1w
-  - link /journey-through-time-prompts/ from /time-travel-adventures-for-kids/ · +0/mo adj. · 35% conf. · 1w
+  - link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/ · +0/mo adj. · 35% conf. · 1w
+  - restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /lost-in-nature-wilderness-prompts/ · +0/mo adj. · 60% conf. · 1w
+  - restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /survival-scenario-challenges/ · +0/mo adj. · 60% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 - Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link)
@@ -76,6 +76,10 @@ Non-overlapping estimate: **+2 organic clicks a month** across 113 pages after c
 **Monetization** (not valued in clicks)
 - #25 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /family-drama-ya-writing-prompts/
 - #26 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-writers-to-create-bizarre-and-s
+
+**Search hygiene** (not valued in clicks)
+- #51 Eng: fix og:image on 5 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/
+- #52 Eng: shorten the title on 1 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/
 
 ## Crawler change history
 
@@ -172,10 +176,12 @@ Unchecked (blocked or down): none
 ## Weekly results
 
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 210.0}
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 210.0}
 - 2026-11-15–2026-11-21 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 726.0}
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 
 ## Cited Reddit threads (weekly)

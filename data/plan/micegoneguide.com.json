@@ -83,12 +83,19 @@
     "owner": "Eng"
    },
    {
+    "id": 38,
+    "action": "add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/",
+    "owner": "Eng"
+   }
+  ],
+  "monetization": [],
+  "search_hygiene": [
+   {
     "id": 37,
     "action": "shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/",
     "owner": "Eng"
    }
-  ],
-  "monetization": []
+  ]
  },
  "profiles": {
   "index_technical": {
@@ -122,6 +129,11 @@
    "area": "Internal links"
   },
   "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "decay": {
    "confidence": 0.4,
    "effort_weeks": 2,
    "area": "Content refresh"

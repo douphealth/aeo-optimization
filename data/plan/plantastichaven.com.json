@@ -1,8 +1,8 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 111.0,
-  "pages": 20,
+  "adjusted_monthly_clicks": 94.9,
+  "pages": 19,
   "site_wide_items": 0
  },
  "phases": [
@@ -54,30 +54,30 @@
      "score": 45.0
     },
     {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /blue-house-plants/ from /easy-indoor-plants-for-beginners/",
-     "page": "https://plantastichaven.com/blue-house-plants/",
-     "evidence": "striking distance: \"blue house plants\" at 6",
-     "owner": "agent",
-     "raw_monthly_clicks": 7.7,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 2.7,
-     "effort_weeks": 1,
-     "score": 32.4
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /yellow-house-plants/ from /house-plants-with-purple-leaves/",
-     "page": "https://plantastichaven.com/yellow-house-plants/",
-     "evidence": "page1 opportunity: \"yellow indoor plants\"",
+     "type": "ctr_opportunity",
+     "area": "Search snippets",
+     "title": "Rewrite the title and meta description for \"plants that look like spider plants\" (ranks 2.96, CTR -8.5pp vs. benchmark).",
+     "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+     "evidence": "position 2.96 · CTR 2.7% vs 11.2% expected · 75 impr.",
      "owner": "agent",
      "raw_monthly_clicks": 6.4,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 2.2,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 3.2,
      "effort_weeks": 1,
-     "score": 27.0
+     "score": 38.57
+    },
+    {
+     "type": "ctr_opportunity",
+     "area": "Search snippets",
+     "title": "Rewrite the title and meta description for \"plants similar to spider plant\" (ranks 3.55, CTR -4.3pp vs. benchmark).",
+     "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+     "evidence": "position 3.55 · CTR 5.0% vs 9.3% expected · 60 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 3.2,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 1.6,
+     "effort_weeks": 1,
+     "score": 19.29
     },
     {
      "type": "links",
@@ -95,15 +95,15 @@
     {
      "type": "links",
      "area": "Internal links",
-     "title": "link /silver-sword-philodendron/ from /philodendron-silver-stripe-care/",
-     "page": "https://plantastichaven.com/silver-sword-philodendron/",
+     "title": "link /white-princess-philodendron-care/ from /philodendron-pink-princess-care/",
+     "page": "https://plantastichaven.com/white-princess-philodendron-care/",
      "evidence": "not indexed (crawled)",
      "owner": "agent",
-     "raw_monthly_clicks": 1.0,
+     "raw_monthly_clicks": 0.7,
      "confidence": 0.35,
      "adjusted_monthly_clicks": 0.3,
      "effort_weeks": 1,
-     "score": 4.05
+     "score": 3.15
     }
    ]
   },
@@ -137,19 +137,6 @@
      "score": 226.35
     },
     {
-     "type": "striking",
-     "area": "Rankings",
-     "title": "answer \"how to grow philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-     "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
-     "evidence": "443 impr.",
-     "owner": "agent",
-     "raw_monthly_clicks": 37.9,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 13.3,
-     "effort_weeks": 2,
-     "score": 79.65
-    },
-    {
      "type": "cannibalization",
      "area": "Consolidation",
      "title": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check.",
@@ -176,30 +163,43 @@
      "score": 37.8
     },
     {
-     "type": "cannibalization",
-     "area": "Consolidation",
-     "title": "Consolidate \"plants that look like spider plants\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-     "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-     "evidence": "5 URLs share 202 impr.: /plants-that-look-like-spider-plants/ 37%, /plants-that-look-like-spider-plants/ 17%, /plants-that-look-like-spider-plants/ 17%",
+     "type": "striking",
+     "area": "Rankings",
+     "title": "answer \"quiet houseplant ideas\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "page": "https://plantastichaven.com/houseplants-for-mental-health/",
+     "evidence": "199 impr.",
      "owner": "agent",
-     "raw_monthly_clicks": 22.1,
-     "confidence": 0.4,
-     "adjusted_monthly_clicks": 8.8,
-     "effort_weeks": 3,
-     "score": 35.31
+     "raw_monthly_clicks": 14.9,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 5.2,
+     "effort_weeks": 2,
+     "score": 31.27
     },
     {
-     "type": "cannibalization",
-     "area": "Consolidation",
-     "title": "Consolidate \"plants similar to spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-     "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-     "evidence": "5 URLs share 237 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
+     "type": "striking",
+     "area": "Rankings",
+     "title": "answer \"purple spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "page": "https://plantastichaven.com/purple-spider-plant/",
+     "evidence": "165 impr.",
      "owner": "agent",
-     "raw_monthly_clicks": 20.6,
-     "confidence": 0.4,
-     "adjusted_monthly_clicks": 8.2,
-     "effort_weeks": 3,
-     "score": 32.91
+     "raw_monthly_clicks": 12.4,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 4.3,
+     "effort_weeks": 2,
+     "score": 26.1
+    },
+    {
+     "type": "striking",
+     "area": "Rankings",
+     "title": "answer \"philodendron growing guide\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
+     "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+     "evidence": "160 impr.",
+     "owner": "agent",
+     "raw_monthly_clicks": 12.0,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 4.2,
+     "effort_weeks": 2,
+     "score": 25.2
     }
    ]
   },
@@ -308,8 +308,8 @@
     "owner": "Eng"
    },
    {
-    "id": 32,
-    "action": "shorten the title on 7 new/updated page(s), e.g. /string-of-pearls-plant-care/",
+    "id": 54,
+    "action": "set name on homepage schema to \"PlantasticHaven\"",
     "owner": "Eng"
    }
   ],
@@ -323,6 +323,18 @@
     "id": 14,
     "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /california-house-plants/",
     "owner": "owner"
+   }
+  ],
+  "search_hygiene": [
+   {
+    "id": 32,
+    "action": "shorten the title on 7 new/updated page(s), e.g. /string-of-pearls-plant-care/",
+    "owner": "Eng"
+   },
+   {
+    "id": 33,
+    "action": "fix og:image on 7 new/updated page(s), e.g. /african-house-plants/",
+    "owner": "Eng"
    }
   ]
  },
@@ -358,6 +370,11 @@
    "area": "Internal links"
   },
   "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "decay": {
    "confidence": 0.4,
    "effort_weeks": 2,
    "area": "Content refresh"
@@ -431,19 +448,6 @@
    "score": 85.5
   },
   {
-   "type": "striking",
-   "area": "Rankings",
-   "title": "answer \"how to grow philodendron\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
-   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
-   "evidence": "443 impr.",
-   "owner": "agent",
-   "raw_monthly_clicks": 37.9,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 13.3,
-   "effort_weeks": 2,
-   "score": 79.65
-  },
-  {
    "type": "ctr_opportunity",
    "area": "Search snippets",
    "title": "Rewrite the title and meta description for \"blue indoor plants\" (ranks 2.87, CTR -11.6pp vs. benchmark).",
@@ -470,6 +474,19 @@
    "score": 43.54
   },
   {
+   "type": "ctr_opportunity",
+   "area": "Search snippets",
+   "title": "Rewrite the title and meta description for \"plants that look like spider plants\" (ranks 2.96, CTR -8.5pp vs. benchmark).",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "position 2.96 · CTR 2.7% vs 11.2% expected · 75 impr.",
+   "owner": "agent",
+   "raw_monthly_clicks": 6.4,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 3.2,
+   "effort_weeks": 1,
+   "score": 38.57
+  },
+  {
    "type": "striking",
    "area": "Rankings",
    "title": "answer \"pink spider plant\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
@@ -481,45 +498,6 @@
    "adjusted_monthly_clicks": 6.3,
    "effort_weeks": 2,
    "score": 37.8
-  },
-  {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"plants that look like spider plants\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "evidence": "5 URLs share 202 impr.: /plants-that-look-like-spider-plants/ 37%, /plants-that-look-like-spider-plants/ 17%, /plants-that-look-like-spider-plants/ 17%",
-   "owner": "agent",
-   "raw_monthly_clicks": 22.1,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 8.8,
-   "effort_weeks": 3,
-   "score": 35.31
-  },
-  {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"plants similar to spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "evidence": "5 URLs share 237 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
-   "owner": "agent",
-   "raw_monthly_clicks": 20.6,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 8.2,
-   "effort_weeks": 3,
-   "score": 32.91
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /blue-house-plants/ from /easy-indoor-plants-for-beginners/",
-   "page": "https://plantastichaven.com/blue-house-plants/",
-   "evidence": "striking distance: \"blue house plants\" at 6",
-   "owner": "agent",
-   "raw_monthly_clicks": 7.7,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 2.7,
-   "effort_weeks": 1,
-   "score": 32.4
   },
   {
    "type": "striking",
@@ -545,19 +523,6 @@
    "confidence": 0.3,
    "adjusted_monthly_clicks": 9.0,
    "effort_weeks": 4,
-   "score": 27.0
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /yellow-house-plants/ from /house-plants-with-purple-leaves/",
-   "page": "https://plantastichaven.com/yellow-house-plants/",
-   "evidence": "page1 opportunity: \"yellow indoor plants\"",
-   "owner": "agent",
-   "raw_monthly_clicks": 6.4,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 2.2,
-   "effort_weeks": 1,
    "score": 27.0
   },
   {
@@ -587,17 +552,17 @@
    "score": 25.2
   },
   {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"plant that looks like a spider plant but isn t\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/#complete-lookalike-identification-guide",
-   "evidence": "4 URLs share 106 impr.: /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 26%",
+   "type": "ctr_opportunity",
+   "area": "Search snippets",
+   "title": "Rewrite the title and meta description for \"plants similar to spider plant\" (ranks 3.55, CTR -4.3pp vs. benchmark).",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "evidence": "position 3.55 · CTR 5.0% vs 9.3% expected · 60 impr.",
    "owner": "agent",
-   "raw_monthly_clicks": 11.6,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 4.6,
-   "effort_weeks": 3,
-   "score": 18.51
+   "raw_monthly_clicks": 3.2,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 1.6,
+   "effort_weeks": 1,
+   "score": 19.29
   },
   {
    "type": "page1_opportunity",
@@ -626,32 +591,6 @@
    "score": 17.55
   },
   {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"spider plant look alike\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "evidence": "5 URLs share 121 impr.: /plants-that-look-like-spider-plants/ 22%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
-   "owner": "agent",
-   "raw_monthly_clicks": 10.6,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 4.2,
-   "effort_weeks": 3,
-   "score": 16.97
-  },
-  {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"spider plant vs dracaena\" onto /spider-plant-vs-dracaena/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/spider-plant-vs-dracaena/",
-   "evidence": "5 URLs share 97 impr.: /spider-plant-vs-dracaena/ 28%, /spider-plant-vs-dracaena/ 18%, /spider-plant-vs-dracaena/ 18%",
-   "owner": "agent",
-   "raw_monthly_clicks": 10.3,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 4.1,
-   "effort_weeks": 3,
-   "score": 16.46
-  },
-  {
    "type": "striking",
    "area": "Rankings",
    "title": "answer \"blue house plants\" in its own H2 with a 40-60 word direct answer, and use the query in the title",
@@ -663,58 +602,6 @@
    "adjusted_monthly_clicks": 2.7,
    "effort_weeks": 2,
    "score": 16.2
-  },
-  {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"outdoor plant that looks like a spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "evidence": "5 URLs share 73 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
-   "owner": "agent",
-   "raw_monthly_clicks": 8.5,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 3.4,
-   "effort_weeks": 3,
-   "score": 13.54
-  },
-  {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"plants that look like spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "evidence": "5 URLs share 59 impr.: /plants-that-look-like-spider-plants/ 24%, /plants-that-look-like-spider-plants/ 15%, /plants-that-look-like-spider-plants/ 20%",
-   "owner": "agent",
-   "raw_monthly_clicks": 6.1,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 2.4,
-   "effort_weeks": 3,
-   "score": 9.77
-  },
-  {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"spider plant similar\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "evidence": "5 URLs share 74 impr.: /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 18%, /plants-that-look-like-spider-plants/ 19%",
-   "owner": "agent",
-   "raw_monthly_clicks": 5.4,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 2.1,
-   "effort_weeks": 3,
-   "score": 8.57
-  },
-  {
-   "type": "cannibalization",
-   "area": "Consolidation",
-   "title": "Consolidate \"plant similar to spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check.",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/#complete-lookalike-identification-guide",
-   "evidence": "4 URLs share 95 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 25%",
-   "owner": "agent",
-   "raw_monthly_clicks": 4.9,
-   "confidence": 0.4,
-   "adjusted_monthly_clicks": 2.0,
-   "effort_weeks": 3,
-   "score": 7.89
   },
   {
    "type": "striking",
@@ -786,32 +673,6 @@
    "area": "Internal links",
    "title": "link /prince-of-orange-philodendron/ from /philodendron-pink-princess-care/",
    "page": "https://plantastichaven.com/prince-of-orange-philodendron/",
-   "evidence": "not indexed (crawled)",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.0,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 1,
-   "score": 4.05
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /silver-sword-philodendron/ from /philodendron-silver-stripe-care/",
-   "page": "https://plantastichaven.com/silver-sword-philodendron/",
-   "evidence": "not indexed (crawled)",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.0,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 1,
-   "score": 4.05
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /snake-plant-toxic-to-cats-and-dogs/ from /are-spider-plants-toxic-to-cats/",
-   "page": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
    "evidence": "not indexed (crawled)",
    "owner": "agent",
    "raw_monthly_clicks": 1.0,

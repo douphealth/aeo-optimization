@@ -14,4 +14,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 1 pages after con
 **AI visibility** (not valued in clicks)
 - #35 Eng: add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/
 - #36 Eng: add FAQPage schema on 9 new/updated page(s), e.g. /mouse-droppings/
+- #38 Eng: add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/
+
+**Search hygiene** (not valued in clicks)
 - #37 Eng: shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/

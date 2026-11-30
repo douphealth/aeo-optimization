@@ -47,6 +47,9 @@ Non-overlapping estimate: **+0 organic clicks a month** across 1 pages after con
 **AI visibility** (not valued in clicks)
 - #35 Eng: add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/
 - #36 Eng: add FAQPage schema on 9 new/updated page(s), e.g. /mouse-droppings/
+- #38 Eng: add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/
+
+**Search hygiene** (not valued in clicks)
 - #37 Eng: shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/
 
 ## Changelog
@@ -147,10 +150,12 @@ Unchecked (blocked or down): none
 ## Weekly results
 
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 156.0}
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 156.0}
 - 2026-11-15–2026-11-21 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 687.0}
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 
 ## Cited Reddit threads (weekly)

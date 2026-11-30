@@ -22,72 +22,12 @@
    ]
   },
   {
-   "target": "https://plantastichaven.com/blue-house-plants/",
-   "title": "Blue House Plants: The Best Blue-Toned Indoor Plants",
-   "reason": "striking distance: \"blue house plants\" at 6",
-   "est_clicks": 7.2,
-   "anchors": [
-    "blue house plants"
-   ],
-   "sources": [
-    {
-     "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
-     "title": "5 Easy Houseplants for Beginners: Light, Water & Pets",
-     "relevance": 0.31,
-     "strength": 4.0,
-     "score": 1.564
-    }
-   ]
-  },
-  {
-   "target": "https://plantastichaven.com/yellow-house-plants/",
-   "title": "Yellow House Plants: 10 Golden Indoor Plants and Their Light",
-   "reason": "page1 opportunity: \"yellow indoor plants\"",
-   "est_clicks": 6.0,
-   "anchors": [
-    "yellow indoor plants",
-    "Yellow House Plants"
-   ],
-   "sources": [
-    {
-     "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
-     "title": "House Plants With Purple Leaves: Best Indoor Picks and Care Tips",
-     "relevance": 0.36,
-     "strength": 9.6,
-     "score": 3.817
-    },
-    {
-     "url": "https://plantastichaven.com/african-house-plants/",
-     "title": "African House Plants: Easy Indoor Picks for Low-Maintenance Homes",
-     "relevance": 0.36,
-     "strength": 6.1,
-     "score": 2.554
-    },
-    {
-     "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
-     "title": "5 Easy Houseplants for Beginners: Light, Water & Pets",
-     "relevance": 0.35,
-     "strength": 4.0,
-     "score": 1.726
-    },
-    {
-     "url": "https://plantastichaven.com/plant-room-in-house/",
-     "title": "Indoor Plant Room Design: Complete Guide for Lush Spaces",
-     "relevance": 0.47,
-     "strength": 2.0,
-     "score": 1.422
-    }
-   ]
-  },
-  {
    "target": "https://plantastichaven.com/prince-of-orange-philodendron/",
    "title": "Prince of Orange Philodendron Care: Expert Tips for Success",
    "reason": "not indexed (crawled)",
    "est_clicks": 0.9,
    "anchors": [
-    "Prince of Orange Philodendron Care",
-    "Prince of Orange Philodendron",
-    "Prince of Orange"
+    "Prince of Orange Philodendron Care"
    ],
    "sources": [
     {
@@ -100,52 +40,12 @@
    ]
   },
   {
-   "target": "https://plantastichaven.com/silver-sword-philodendron/",
-   "title": "Philodendron Silver Sword Care: The Complete Growing Guide 🪴",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.9,
-   "anchors": [
-    "Philodendron Silver Sword Care",
-    "Philodendron Silver Sword"
-   ],
-   "sources": [
-    {
-     "url": "https://plantastichaven.com/philodendron-silver-stripe-care/",
-     "title": "Philodendron Silver Stripe Care: Light, Soil, and Growth Tips",
-     "relevance": 0.35,
-     "strength": 2.0,
-     "score": 1.07
-    }
-   ]
-  },
-  {
-   "target": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
-   "title": "Is Snake Plant Toxic to Cats and Dogs? What Pet Owners Should Know",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.9,
-   "anchors": [
-    "Is Snake Plant Toxic",
-    "Is Snake Plant"
-   ],
-   "sources": [
-    {
-     "url": "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
-     "title": "Are Spider Plants Toxic to Cats? What the ASPCA Says",
-     "relevance": 0.31,
-     "strength": 5.3,
-     "score": 1.937
-    }
-   ]
-  },
-  {
    "target": "https://plantastichaven.com/white-princess-philodendron-care/",
    "title": "White Princess Philodendron Care Guide (2026): Light, Water, Growth",
    "reason": "not indexed (crawled)",
    "est_clicks": 0.7,
    "anchors": [
-    "White Princess Philodendron Care Guide (2026)",
-    "White Princess Philodendron Care",
-    "White Princess Philodendron"
+    "White Princess Philodendron Care Guide (2026)"
    ],
    "sources": [
     {

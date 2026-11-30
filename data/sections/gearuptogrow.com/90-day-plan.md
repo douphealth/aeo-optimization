@@ -1,11 +1,9 @@
-Non-overlapping estimate: **+11 organic clicks a month** across 23 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+11 organic clicks a month** across 20 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
 - Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /mental-wellness/mental-wellness-guide/ from /blog/)
   - link /mental-wellness/mental-wellness-guide/ from /blog/ · +0/mo adj. · 35% conf. · 1w
-  - link /mental-wellness/growth-mindset/ from /about/ · +0/mo adj. · 35% conf. · 1w
-  - link /productivity/how-to-recover-from-burnout-while-working/ from /mental-wellness/burnout-vs-stress/ · +0/mo adj. · 35% conf. · 1w
-  - link /personal-development/success-habits/ from /productivity/time-blocking-guide/ · +0/mo adj. · 35% conf. · 1w
+  - decide on 1 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank · +0/mo adj. · 50% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 - Expand near-page-1 pages with what the top results have and they lack (driver: answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title)

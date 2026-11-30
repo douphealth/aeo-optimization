@@ -74,3 +74,71 @@ Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/out
 3. agent: link /journey-through-time-prompts/ from /time-travel-adventures-for-kids/ (anchor "Journey Through Time") · not indexed (unknown)
 *Internal links — Nov 30* · 8 pages to link · 0 orphans · auto-fix on
 Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/efficientgptprompts.com.json
+
+## gearuptofit.com
+
+*Do next*
+1. no internal links needed this week
+*Internal links — Nov 30* · 0 pages to link · 38 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/gearuptofit.com.json
+
+## plantastichaven.com
+
+*Do next*
+1. agent: link /how-to-start-a-philodendron/ from /monstera-care-guide/ (anchor "how to grow philodendron") · page1 opportunity: "when to plant philodendron"
+2. agent: link /prince-of-orange-philodendron/ from /philodendron-pink-princess-care/ (anchor "Prince of Orange Philodendron Care") · not indexed (crawled)
+3. agent: link /white-princess-philodendron-care/ from /philodendron-pink-princess-care/ (anchor "White Princess Philodendron Care Guide (2026)") · not indexed (crawled)
+*Internal links — Nov 30* · 3 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/plantastichaven.com.json
+
+## micegoneguide.com
+
+*Do next*
+1. agent: link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/ (anchor "Mouse Allergy Risks") · not indexed (discovered)
+*Internal links — Nov 30* · 1 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/micegoneguide.com.json
+
+## gearuptogrow.com
+
+*Do next*
+1. agent: link /mental-wellness/mental-wellness-guide/ from /blog/ (anchor "Mental Wellness") · not indexed (discovered)
+*Internal links — Nov 30* · 1 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/gearuptogrow.com.json
+
+## affiliatemarketingforsuccess.com
+
+*Do next*
+1. no internal links needed this week
+*Internal links — Nov 30* · 0 pages to link · 1 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/affiliatemarketingforsuccess.com.json
+
+## frenchyfab.com
+
+*Do next*
+1. agent: link /french-bulldog-health-and-wellness/ from /french-bulldog-vs-other-breeds-a-comparison/ (anchor "French Bulldog Health") · not indexed (discovered)
+2. agent: link /french-bulldog-behavior-modification/ from /french-bulldog-training-hub/ (anchor "French Bulldog Behavior Problems") · not indexed (discovered)
+*Internal links — Nov 30* · 2 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/frenchyfab.com.json
+
+## mysticaldigits.com
+
+*Do next*
+1. agent: link /what-are-my-astrology-houses/ from /house-numerology-calculator-guide/ (anchor "What Are My Astrology Houses?") · not indexed (discovered)
+2. agent: link /the-myths-and-legends-of-the-zodiac-signs/ from /the-zodiac-signs-in-other-cultures/ (anchor "Zodiac Signs 2026") · not indexed (discovered)
+3. agent: link /what-is-my-master-number-in-numerology/ from /the-power-trio-decoding-numerology-numbers-11-22-and-33/ (anchor "Master Number Numerology") · not indexed (discovered)
+*Internal links — Nov 30* · 8 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/mysticaldigits.com.json
+
+## outdoormisting.com
+
+*Do next*
+1. no internal links needed this week
+*Internal links — Nov 30* · 0 pages to link · 1 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/outdoormisting.com.json
+
+## efficientgptprompts.com
+
+*Do next*
+1. agent: link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/ (anchor "Climate Fiction Prompts") · not indexed (unknown)
+*Internal links — Nov 30* · 1 pages to link · 0 orphans · auto-fix on
+Plan → https://github.com/douphealth/aeo-optimization/blob/main/data/links/efficientgptprompts.com.json

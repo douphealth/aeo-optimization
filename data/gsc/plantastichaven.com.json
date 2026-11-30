@@ -23,7 +23,7 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 15
+  "unrated": 8
  },
  "low_volume": true,
  "items": [
@@ -48,26 +48,6 @@
    "action": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check."
   },
   {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "query": "plants that look like spider plants",
-   "priority": "unrated",
-   "est_clicks": 20.6,
-   "basis": "est.",
-   "evidence": "5 URLs share 202 impr.: /plants-that-look-like-spider-plants/ 37%, /plants-that-look-like-spider-plants/ 17%, /plants-that-look-like-spider-plants/ 17%",
-   "action": "Consolidate \"plants that look like spider plants\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check."
-  },
-  {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "query": "plants similar to spider plant",
-   "priority": "unrated",
-   "est_clicks": 19.2,
-   "basis": "est.",
-   "evidence": "5 URLs share 237 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
-   "action": "Consolidate \"plants similar to spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check."
-  },
-  {
    "type": "page1_opportunity",
    "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
    "query": "when to plant philodendron",
@@ -76,46 +56,6 @@
    "basis": "est.",
    "evidence": "position 8.15 · 323 impr. · 0 clicks",
    "action": "Push \"when to plant philodendron\" from position 8.15 onto page 1: expand /how-to-start-a-philodendron/ and add internal links."
-  },
-  {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/#complete-lookalike-identification-guide",
-   "query": "plant that looks like a spider plant but isn t",
-   "priority": "unrated",
-   "est_clicks": 10.8,
-   "basis": "est.",
-   "evidence": "4 URLs share 106 impr.: /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 26%",
-   "action": "Consolidate \"plant that looks like a spider plant but isn t\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check."
-  },
-  {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "query": "spider plant look alike",
-   "priority": "unrated",
-   "est_clicks": 9.9,
-   "basis": "est.",
-   "evidence": "5 URLs share 121 impr.: /plants-that-look-like-spider-plants/ 22%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
-   "action": "Consolidate \"spider plant look alike\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check."
-  },
-  {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/spider-plant-vs-dracaena/",
-   "query": "spider plant vs dracaena",
-   "priority": "unrated",
-   "est_clicks": 9.6,
-   "basis": "est.",
-   "evidence": "5 URLs share 97 impr.: /spider-plant-vs-dracaena/ 28%, /spider-plant-vs-dracaena/ 18%, /spider-plant-vs-dracaena/ 18%",
-   "action": "Consolidate \"spider plant vs dracaena\" onto /spider-plant-vs-dracaena/; merge or redirect the competing URLs after an intent check."
-  },
-  {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "query": "outdoor plant that looks like a spider plant",
-   "priority": "unrated",
-   "est_clicks": 7.9,
-   "basis": "est.",
-   "evidence": "5 URLs share 73 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 20%, /plants-that-look-like-spider-plants/ 20%",
-   "action": "Consolidate \"outdoor plant that looks like a spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check."
   },
   {
    "type": "ctr_opportunity",
@@ -128,6 +68,16 @@
    "action": "Rewrite the title and meta description for \"blue indoor plants\" (ranks 2.87, CTR -11.6pp vs. benchmark)."
   },
   {
+   "type": "ctr_opportunity",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "query": "plants that look like spider plants",
+   "priority": "unrated",
+   "est_clicks": 6.0,
+   "basis": "est.",
+   "evidence": "position 2.96 · CTR 2.7% vs 11.2% expected · 75 impr.",
+   "action": "Rewrite the title and meta description for \"plants that look like spider plants\" (ranks 2.96, CTR -8.5pp vs. benchmark)."
+  },
+  {
    "type": "page1_opportunity",
    "page": "https://plantastichaven.com/yellow-house-plants/",
    "query": "yellow indoor plants",
@@ -136,26 +86,6 @@
    "basis": "est.",
    "evidence": "position 10.78 · 100 impr. · 0 clicks",
    "action": "Push \"yellow indoor plants\" from position 10.78 onto page 1: expand /yellow-house-plants/ and add internal links."
-  },
-  {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "query": "plants that look like spider plant",
-   "priority": "unrated",
-   "est_clicks": 5.7,
-   "basis": "est.",
-   "evidence": "5 URLs share 59 impr.: /plants-that-look-like-spider-plants/ 24%, /plants-that-look-like-spider-plants/ 15%, /plants-that-look-like-spider-plants/ 20%",
-   "action": "Consolidate \"plants that look like spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check."
-  },
-  {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "query": "spider plant similar",
-   "priority": "unrated",
-   "est_clicks": 5.0,
-   "basis": "est.",
-   "evidence": "5 URLs share 74 impr.: /plants-that-look-like-spider-plants/ 26%, /plants-that-look-like-spider-plants/ 18%, /plants-that-look-like-spider-plants/ 19%",
-   "action": "Consolidate \"spider plant similar\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check."
   },
   {
    "type": "page1_opportunity",
@@ -168,14 +98,14 @@
    "action": "Push \"difference between fish tank and houseplant\" from position 8.71 onto page 1: expand /house-plants-in-fish-tank/ and add internal links."
   },
   {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/#complete-lookalike-identification-guide",
-   "query": "plant similar to spider plant",
+   "type": "ctr_opportunity",
+   "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "query": "plants similar to spider plant",
    "priority": "unrated",
-   "est_clicks": 4.6,
+   "est_clicks": 3.0,
    "basis": "est.",
-   "evidence": "4 URLs share 95 impr.: /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 25%, /plants-that-look-like-spider-plants/ 25%",
-   "action": "Consolidate \"plant similar to spider plant\" onto /plants-that-look-like-spider-plants/; merge or redirect the competing URLs after an intent check."
+   "evidence": "position 3.55 · CTR 5.0% vs 9.3% expected · 60 impr.",
+   "action": "Rewrite the title and meta description for \"plants similar to spider plant\" (ranks 3.55, CTR -4.3pp vs. benchmark)."
   }
  ],
  "breakdown": [],

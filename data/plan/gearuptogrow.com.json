@@ -1,8 +1,8 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 11.3,
-  "pages": 23,
+  "adjusted_monthly_clicks": 11.0,
+  "pages": 20,
   "site_wide_items": 3
  },
  "phases": [
@@ -22,45 +22,6 @@
      "area": "Internal links",
      "title": "link /mental-wellness/mental-wellness-guide/ from /blog/",
      "page": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
-     "evidence": "not indexed (discovered)",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.2,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.9
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /mental-wellness/growth-mindset/ from /about/",
-     "page": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
-     "evidence": "not indexed (discovered)",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.2,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.9
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /productivity/how-to-recover-from-burnout-while-working/ from /mental-wellness/burnout-vs-stress/",
-     "page": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
-     "evidence": "not indexed (discovered)",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.2,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.9
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /personal-development/success-habits/ from /productivity/time-blocking-guide/",
-     "page": "https://gearuptogrow.com/personal-development/success-habits/",
      "evidence": "not indexed (discovered)",
      "owner": "agent",
      "raw_monthly_clicks": 0.2,
@@ -227,7 +188,8 @@
     "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /productivity/best-habit-tracker-apps/",
     "owner": "owner"
    }
-  ]
+  ],
+  "search_hygiene": []
  },
  "profiles": {
   "index_technical": {
@@ -261,6 +223,11 @@
    "area": "Internal links"
   },
   "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "decay": {
    "confidence": 0.4,
    "effort_weeks": 2,
    "area": "Content refresh"
@@ -351,45 +318,6 @@
    "area": "Internal links",
    "title": "link /mental-wellness/mental-wellness-guide/ from /blog/",
    "page": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.2,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.9
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /mental-wellness/growth-mindset/ from /about/",
-   "page": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.2,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.9
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /productivity/how-to-recover-from-burnout-while-working/ from /mental-wellness/burnout-vs-stress/",
-   "page": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.2,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.9
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /personal-development/success-habits/ from /productivity/time-blocking-guide/",
-   "page": "https://gearuptogrow.com/personal-development/success-habits/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.2,

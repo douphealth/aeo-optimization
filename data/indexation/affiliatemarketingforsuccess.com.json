@@ -10,8 +10,8 @@
   "unknown": 102,
   "crawled": 17
  },
- "per_page_clicks": 1.0,
- "value_basis": "assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+ "per_page_clicks": 0.29,
+ "value_basis": "portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 4.00 (1 indexed here, too few to measure alone)",
  "sitemaps": [
   {
    "path": "https://affiliatemarketingforsuccess.com/category-sitemap.xml",
@@ -63,19 +63,19 @@
   {
    "key": "discovery",
    "owner": "agent",
-   "est_clicks": 20.400000000000002,
+   "est_clicks": 5.917127071823204,
    "action": "102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only"
   },
   {
    "key": "concentrate",
    "owner": "owner",
-   "est_clicks": 15.0,
+   "est_clicks": 4.350828729281767,
    "action": "concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages"
   },
   {
    "key": "utility_in_sitemap",
    "owner": "Eng",
-   "est_clicks": 1.0,
+   "est_clicks": 0.0,
    "action": "drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages"
   }
  ],
@@ -93,7 +93,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
@@ -103,12 +103,12 @@
    "inspected": "2026-11-27",
    "words": 3512,
    "score": 100,
-   "inlinks": 29,
+   "inlinks": 30,
    "title": "Best Affiliate Programs for Beginners (2026): Top 8 Compared",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review/",
@@ -123,7 +123,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
@@ -138,7 +138,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/",
@@ -153,7 +153,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
@@ -168,7 +168,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/skool-affiliate-program-review/",
@@ -178,12 +178,12 @@
    "inspected": "2026-11-27",
    "words": 3285,
    "score": 100,
-   "inlinks": 6,
+   "inlinks": 5,
    "title": "Skool Affiliate Program Review 2026: 40% Recurring",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
@@ -198,7 +198,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
@@ -213,7 +213,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/surfer-ai/",
@@ -228,7 +228,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/is-turnitin-free/",
@@ -243,7 +243,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/about-us/",
@@ -258,7 +258,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/",
@@ -273,7 +273,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
@@ -288,7 +288,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
@@ -303,7 +303,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
@@ -318,7 +318,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/",
@@ -333,7 +333,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
@@ -343,12 +343,12 @@
    "inspected": "2026-11-27",
    "words": 1769,
    "score": 96,
-   "inlinks": 10,
+   "inlinks": 11,
    "title": "Scalenut Review 2026: AI SEO Platform, Pricing, Pros, Cons",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/first-10-affiliate-blog-posts/",
@@ -358,12 +358,12 @@
    "inspected": "2026-11-27",
    "words": 1245,
    "score": 96,
-   "inlinks": 12,
+   "inlinks": 11,
    "title": "First 10 Affiliate Blog Posts: Exact Launch Plan",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
@@ -378,7 +378,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/",
@@ -393,7 +393,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
@@ -408,7 +408,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
@@ -423,7 +423,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
@@ -438,7 +438,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
@@ -453,7 +453,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
@@ -468,7 +468,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
@@ -483,7 +483,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/",
@@ -498,7 +498,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/discover-why-affiliate-marketing-is-the-best-business-model/",
@@ -513,7 +513,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/blogging/update-old-blog-content/",
@@ -528,7 +528,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/",
@@ -543,7 +543,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/katteb-review/",
@@ -553,12 +553,12 @@
    "inspected": "2026-11-27",
    "words": 836,
    "score": 95,
-   "inlinks": 6,
+   "inlinks": 5,
    "title": "Katteb Review 2026: Best Fact-Checked AI Writer for SEO?",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
@@ -573,7 +573,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
@@ -588,7 +588,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
@@ -603,7 +603,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/",
@@ -618,7 +618,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/",
@@ -633,7 +633,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
@@ -648,7 +648,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
@@ -658,12 +658,12 @@
    "inspected": "2026-11-27",
    "words": 1707,
    "score": 94,
-   "inlinks": 4,
+   "inlinks": 5,
    "title": "2026 Affiliate Marketing Business: Build Profits in 30 Days",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/content-strategy-guide/",
@@ -678,7 +678,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/tools/commission-calculator/",
@@ -693,7 +693,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/",
@@ -708,7 +708,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
@@ -718,12 +718,12 @@
    "inspected": "2026-11-27",
    "words": 1703,
    "score": 93,
-   "inlinks": 9,
+   "inlinks": 8,
    "title": "Blogify AI review: quality, automation, risks, and affiliate SEO fit",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert/",
@@ -738,7 +738,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
@@ -753,7 +753,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
@@ -768,7 +768,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
@@ -783,7 +783,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/",
@@ -798,7 +798,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
@@ -813,7 +813,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist/",
@@ -828,7 +828,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison/",
@@ -843,7 +843,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
@@ -858,7 +858,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
@@ -873,7 +873,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/",
@@ -888,7 +888,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
@@ -903,7 +903,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/",
@@ -918,7 +918,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
@@ -933,7 +933,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/",
@@ -948,7 +948,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/",
@@ -963,7 +963,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
@@ -978,7 +978,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/",
@@ -993,7 +993,7 @@
    "reason": "Google has never seen it (no internal links)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
@@ -1008,7 +1008,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
@@ -1023,7 +1023,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
@@ -1038,7 +1038,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/",
@@ -1053,7 +1053,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
@@ -1068,7 +1068,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/seo/programmatic-seo/",
@@ -1083,7 +1083,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/",
@@ -1098,7 +1098,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-costs-to-start-affiliate-marketing/",
@@ -1113,7 +1113,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/writesonic-review/",
@@ -1128,7 +1128,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/seo/",
@@ -1143,7 +1143,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/editorial-policy/",
@@ -1158,7 +1158,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/blog/",
@@ -1173,7 +1173,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/",
@@ -1188,7 +1188,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-funnels/",
@@ -1203,7 +1203,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners/",
@@ -1218,7 +1218,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-disclosure-examples/",
@@ -1233,7 +1233,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
@@ -1248,7 +1248,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/start-here/",
@@ -1263,7 +1263,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
@@ -1278,7 +1278,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
@@ -1288,12 +1288,12 @@
    "inspected": "2026-11-27",
    "words": 5502,
    "score": 79,
-   "inlinks": 8,
+   "inlinks": 9,
    "title": "Social Media for Affiliate Marketing: 2026 Strategy Guide",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
@@ -1303,12 +1303,12 @@
    "inspected": "2026-11-27",
    "words": 4223,
    "score": 79,
-   "inlinks": 9,
+   "inlinks": 8,
    "title": "Affiliate Marketing Compliance: 2026 Rules & Best Practices",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
@@ -1323,7 +1323,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
@@ -1338,7 +1338,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/",
@@ -1353,7 +1353,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
@@ -1368,7 +1368,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review/",
@@ -1383,7 +1383,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
@@ -1398,7 +1398,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
@@ -1408,12 +1408,12 @@
    "inspected": "2026-11-27",
    "words": 2076,
    "score": 77,
-   "inlinks": 4,
+   "inlinks": 5,
    "title": "How to Choose and Join Affiliate Networks",
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/clickfunnels/",
@@ -1428,7 +1428,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.1
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/about-alexios-lead-researcher-editor/",
@@ -1443,7 +1443,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.1
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
@@ -1458,7 +1458,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.1
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
@@ -1473,7 +1473,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.1
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
@@ -1488,7 +1488,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.0
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/how-we-use-ai-in-our-content/",
@@ -1503,7 +1503,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.0
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
@@ -1518,7 +1518,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.0
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/faq/",
@@ -1533,7 +1533,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.9
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
@@ -1548,7 +1548,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
@@ -1563,7 +1563,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
@@ -1578,7 +1578,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
@@ -1593,7 +1593,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
@@ -1608,7 +1608,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.5
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
@@ -1623,7 +1623,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/tools/script-timer-tool/",
@@ -1638,7 +1638,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/",
@@ -1653,7 +1653,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.4
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/blogging/blog-monetization-strategies/",
@@ -1668,7 +1668,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/seo/answer-engine-optimization/",
@@ -1683,7 +1683,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
@@ -1698,7 +1698,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/",
@@ -1713,7 +1713,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.3
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
@@ -1728,7 +1728,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
@@ -1743,7 +1743,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
@@ -1758,7 +1758,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.4
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/tools/content-idea-generator/",
@@ -1773,7 +1773,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/",
@@ -1788,7 +1788,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/disclaimer/",

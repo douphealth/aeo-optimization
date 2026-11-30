@@ -1,7 +1,7 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 52.1,
+  "adjusted_monthly_clicks": 15.1,
   "pages": 151,
   "site_wide_items": 5
  },
@@ -18,30 +18,30 @@
    ],
    "items": [
     {
-     "type": "sitemap",
-     "area": "Indexation",
-     "title": "Search Console reads 828 URLs from the sitemaps but 530 are content pages: drop feeds, tag/category and other non-content sitemaps from the index",
-     "page": "",
-     "evidence": "1/530 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
-     "owner": "Eng",
-     "raw_monthly_clicks": 2.1,
-     "confidence": 0.5,
-     "adjusted_monthly_clicks": 1.1,
-     "effort_weeks": 1,
-     "score": 12.86
-    },
-    {
      "type": "index_utility",
      "area": "Indexation",
      "title": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
      "page": "",
-     "evidence": "1/530 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+     "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
      "owner": "Eng",
-     "raw_monthly_clicks": 1.1,
+     "raw_monthly_clicks": 0.0,
      "confidence": 0.5,
-     "adjusted_monthly_clicks": 0.5,
+     "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 6.43
+     "score": 0.0
+    },
+    {
+     "type": "sitemap",
+     "area": "Indexation",
+     "title": "Search Console reads 817 URLs from 5 sitemaps, but the content crawl found 530 pages: check each lists only pages you want indexed (/sitemap-posts.xml (501), /watch-match/sitemap.xml (273), /sitemap-pages.xml (28), /category-sitemap.xml (12))",
+     "page": "",
+     "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
+     "owner": "Eng",
+     "raw_monthly_clicks": 0.0,
+     "confidence": 0.5,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.0
     },
     {
      "type": "template",
@@ -74,13 +74,13 @@
      "area": "Indexation",
      "title": "378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "page": "",
-     "evidence": "1/530 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+     "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
      "owner": "agent",
-     "raw_monthly_clicks": 81.0,
+     "raw_monthly_clicks": 23.5,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 24.3,
+     "adjusted_monthly_clicks": 7.0,
      "effort_weeks": 2,
-     "score": 145.8
+     "score": 42.29
     }
    ]
   },
@@ -94,13 +94,13 @@
      "area": "Indexation",
      "title": "concentrate: Google indexes 1 of 530 URLs (0%). Merge or noindex the weakest 25 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
      "page": "",
-     "evidence": "1/530 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+     "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
      "owner": "owner",
-     "raw_monthly_clicks": 16.1,
+     "raw_monthly_clicks": 4.7,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 4.8,
+     "adjusted_monthly_clicks": 1.4,
      "effort_weeks": 4,
-     "score": 14.46
+     "score": 4.2
     },
     {
      "type": "index_quality",
@@ -109,11 +109,11 @@
      "page": "https://gearuptofit.com/review/asics-megablast/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     },
     {
      "type": "index_quality",
@@ -122,11 +122,11 @@
      "page": "https://gearuptofit.com/review/asics-novablast-4/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     },
     {
      "type": "index_quality",
@@ -135,11 +135,11 @@
      "page": "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     },
     {
      "type": "index_quality",
@@ -148,11 +148,11 @@
      "page": "https://gearuptofit.com/fitness/the-best-full-body-stretching-routine-for-flexibility/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     },
     {
      "type": "index_quality",
@@ -161,22 +161,17 @@
      "page": "https://gearuptofit.com/health/supplements/ranking-the-best-protein-powder-for-weight-loss-female/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
-     "raw_monthly_clicks": 1.6,
+     "raw_monthly_clicks": 0.4,
      "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.4,
+     "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 1.21
+     "score": 0.32
     }
    ]
   }
  ],
  "other": {
   "ai_visibility": [
-   {
-    "id": 27,
-    "action": "shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/",
-    "owner": "Eng"
-   },
    {
     "id": 28,
     "action": "add FAQPage schema on 4 new/updated page(s), e.g. /fitness/how-to-do-hiit-on-rowing-machine/",
@@ -198,6 +193,18 @@
     "id": 12,
     "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /running/cool-down-stretches-outdoor-running/",
     "owner": "owner"
+   }
+  ],
+  "search_hygiene": [
+   {
+    "id": 27,
+    "action": "shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/",
+    "owner": "Eng"
+   },
+   {
+    "id": 30,
+    "action": "fix  broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/",
+    "owner": "Eng"
    }
   ]
  },
@@ -233,6 +240,11 @@
    "area": "Internal links"
   },
   "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "decay": {
    "confidence": 0.4,
    "effort_weeks": 2,
    "area": "Content refresh"
@@ -284,52 +296,26 @@
    "area": "Indexation",
    "title": "378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
    "page": "",
-   "evidence": "1/530 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+   "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
    "owner": "agent",
-   "raw_monthly_clicks": 81.0,
+   "raw_monthly_clicks": 23.5,
    "confidence": 0.3,
-   "adjusted_monthly_clicks": 24.3,
+   "adjusted_monthly_clicks": 7.0,
    "effort_weeks": 2,
-   "score": 145.8
+   "score": 42.29
   },
   {
    "type": "index_concentrate",
    "area": "Indexation",
    "title": "concentrate: Google indexes 1 of 530 URLs (0%). Merge or noindex the weakest 25 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
    "page": "",
-   "evidence": "1/530 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
+   "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
    "owner": "owner",
-   "raw_monthly_clicks": 16.1,
+   "raw_monthly_clicks": 4.7,
    "confidence": 0.3,
-   "adjusted_monthly_clicks": 4.8,
+   "adjusted_monthly_clicks": 1.4,
    "effort_weeks": 4,
-   "score": 14.46
-  },
-  {
-   "type": "sitemap",
-   "area": "Indexation",
-   "title": "Search Console reads 828 URLs from the sitemaps but 530 are content pages: drop feeds, tag/category and other non-content sitemaps from the index",
-   "page": "",
-   "evidence": "1/530 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 2.1,
-   "confidence": 0.5,
-   "adjusted_monthly_clicks": 1.1,
-   "effort_weeks": 1,
-   "score": 12.86
-  },
-  {
-   "type": "index_utility",
-   "area": "Indexation",
-   "title": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
-   "page": "",
-   "evidence": "1/530 indexed · value assumed 1 click per page per 28 days (1 indexed pages, too few to measure)",
-   "owner": "Eng",
-   "raw_monthly_clicks": 1.1,
-   "confidence": 0.5,
-   "adjusted_monthly_clicks": 0.5,
-   "effort_weeks": 1,
-   "score": 6.43
+   "score": 4.2
   },
   {
    "type": "index_quality",
@@ -338,11 +324,11 @@
    "page": "https://gearuptofit.com/review/asics-megablast/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -351,11 +337,11 @@
    "page": "https://gearuptofit.com/review/asics-novablast-4/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -364,11 +350,11 @@
    "page": "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -377,11 +363,11 @@
    "page": "https://gearuptofit.com/fitness/the-best-full-body-stretching-routine-for-flexibility/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -390,11 +376,11 @@
    "page": "https://gearuptofit.com/health/supplements/ranking-the-best-protein-powder-for-weight-loss-female/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -403,11 +389,11 @@
    "page": "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-to-improve-kidney-function/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -416,11 +402,11 @@
    "page": "https://gearuptofit.com/review/apple-watch-ultra-2/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -429,11 +415,11 @@
    "page": "https://gearuptofit.com/review/apple-watch-ultra-3-vs-apple-watch-series-11/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -442,11 +428,11 @@
    "page": "https://gearuptofit.com/nutrition/best-foods-for-increasing-metabolism/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -455,11 +441,11 @@
    "page": "https://gearuptofit.com/fitness/10-health-benefits-of-wearing-a-fitness-tracker/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -468,11 +454,11 @@
    "page": "https://gearuptofit.com/health/supplements/ranking-the-best-calcium-supplement-for-women/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -481,11 +467,11 @@
    "page": "https://gearuptofit.com/review/garmin-forerunner-970/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -494,11 +480,11 @@
    "page": "https://gearuptofit.com/fitness/push-ups-with-rings/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -507,11 +493,11 @@
    "page": "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -520,11 +506,11 @@
    "page": "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -533,11 +519,11 @@
    "page": "https://gearuptofit.com/review/garmin-venu-x1/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -546,11 +532,11 @@
    "page": "https://gearuptofit.com/fitness/top-10-fitness-trends/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -559,11 +545,11 @@
    "page": "https://gearuptofit.com/review/best-walking-pads-for-weight-loss/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -572,11 +558,11 @@
    "page": "https://gearuptofit.com/review/polar-grit-x-pro-premium/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -585,11 +571,11 @@
    "page": "https://gearuptofit.com/review/new-balance-1080v15/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -598,11 +584,11 @@
    "page": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -611,11 +597,11 @@
    "page": "https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -624,11 +610,11 @@
    "page": "https://gearuptofit.com/fitness/sample-weekly-meal-plan-for-vegetarian-athletes/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -637,11 +623,11 @@
    "page": "https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -650,11 +636,11 @@
    "page": "https://gearuptofit.com/review/asics-superblast-3/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -663,11 +649,11 @@
    "page": "https://gearuptofit.com/running/running-biomechanics-and-injury-prevention/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -676,11 +662,11 @@
    "page": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -689,11 +675,11 @@
    "page": "https://gearuptofit.com/review/garmin-fenix-7x-review/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -702,11 +688,11 @@
    "page": "https://gearuptofit.com/review/best-smartwatches-for-runners/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -715,11 +701,11 @@
    "page": "https://gearuptofit.com/fitness/crossfit-vs-orangetheory/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -728,11 +714,11 @@
    "page": "https://gearuptofit.com/fitness/pistol-squats-exercise/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -741,11 +727,11 @@
    "page": "https://gearuptofit.com/nutrition/is-nutella-healthy/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.6,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.21
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -754,11 +740,11 @@
    "page": "https://gearuptofit.com/nutrition/ranking-the-best-keto-protein-powder/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -767,11 +753,11 @@
    "page": "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -780,11 +766,11 @@
    "page": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -793,11 +779,11 @@
    "page": "https://gearuptofit.com/nutrition/vegan-diet-for-fitness/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -806,11 +792,11 @@
    "page": "https://gearuptofit.com/review/hoka-bondi-9/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -819,11 +805,11 @@
    "page": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -832,11 +818,11 @@
    "page": "https://gearuptofit.com/review/suunto-run/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -845,11 +831,11 @@
    "page": "https://gearuptofit.com/review/galaxy-watch-ultra/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -858,11 +844,11 @@
    "page": "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -871,11 +857,11 @@
    "page": "https://gearuptofit.com/fitness/low-impact-workout/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -884,11 +870,11 @@
    "page": "https://gearuptofit.com/review/amazfit-balance-2/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -897,11 +883,11 @@
    "page": "https://gearuptofit.com/fitness/use-treadmill-to-lose-belly-fat/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -910,11 +896,11 @@
    "page": "https://gearuptofit.com/fitness/tabata-vs-hiit/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -923,11 +909,11 @@
    "page": "https://gearuptofit.com/fitness/the-best-cardio-for-weight-loss/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -936,11 +922,11 @@
    "page": "https://gearuptofit.com/running/the-scientifically-proven-ways-to-run-longer/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -949,11 +935,11 @@
    "page": "https://gearuptofit.com/nutrition/how-to-perform-long-fasts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -962,11 +948,11 @@
    "page": "https://gearuptofit.com/review/adidas-evo-sl/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -975,11 +961,11 @@
    "page": "https://gearuptofit.com/review/best-running-shoes-for-women/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -988,11 +974,11 @@
    "page": "https://gearuptofit.com/review/amazfit-active-max/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1001,11 +987,11 @@
    "page": "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1014,11 +1000,11 @@
    "page": "https://gearuptofit.com/review/hoka-speedgoat-7/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1027,11 +1013,11 @@
    "page": "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1040,11 +1026,11 @@
    "page": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1053,11 +1039,11 @@
    "page": "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
    "evidence": "crawled, not indexed: orphan",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1066,11 +1052,11 @@
    "page": "https://gearuptofit.com/review/puma-magmax-2/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1079,11 +1065,11 @@
    "page": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1092,11 +1078,11 @@
    "page": "https://gearuptofit.com/running/zone-2-running-calculator/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1105,11 +1091,11 @@
    "page": "https://gearuptofit.com/nutrition/protein-intake-for-muscle-growth-2026-science-backed-guide/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1118,11 +1104,11 @@
    "page": "https://gearuptofit.com/running/running-for-seniors/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1131,11 +1117,11 @@
    "page": "https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1144,11 +1130,11 @@
    "page": "https://gearuptofit.com/nutrition/ranking-the-best-paleo-protein-powders/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1157,11 +1143,11 @@
    "page": "https://gearuptofit.com/running/outdoor-running-vs-treadmill/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1170,11 +1156,11 @@
    "page": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1183,11 +1169,11 @@
    "page": "https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1196,11 +1182,11 @@
    "page": "https://gearuptofit.com/fitness/how-good-are-hiit-workouts/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1209,11 +1195,11 @@
    "page": "https://gearuptofit.com/review/coros-pace-3-review/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1222,11 +1208,11 @@
    "page": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1235,11 +1221,11 @@
    "page": "https://gearuptofit.com/review/garmin-fenix-8-vs-enduro-3/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1248,11 +1234,11 @@
    "page": "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-to-reduce-cortisol/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.5,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.4,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.12
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1261,11 +1247,11 @@
    "page": "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1274,11 +1260,11 @@
    "page": "https://gearuptofit.com/review/oneplus-watch-3/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1287,11 +1273,11 @@
    "page": "https://gearuptofit.com/running/mistakes-to-avoid-as-a-beginner-runner/",
    "evidence": "crawled, not indexed: orphan",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1300,11 +1286,11 @@
    "page": "https://gearuptofit.com/weight-loss/the-keto-diet-for-a-beginner/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1313,11 +1299,11 @@
    "page": "https://gearuptofit.com/fitness/crossfit-weight-loss/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1326,11 +1312,11 @@
    "page": "https://gearuptofit.com/nutrition/healthy-food-to-boost-your-energy-levels/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1339,11 +1325,11 @@
    "page": "https://gearuptofit.com/review/most-comfortable-shoes/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1352,11 +1338,11 @@
    "page": "https://gearuptofit.com/fitness/video-workout/abs-workout-challenge/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1365,11 +1351,11 @@
    "page": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1378,11 +1364,11 @@
    "page": "https://gearuptofit.com/fitness/crossfit-vs-weightlifting/",
    "evidence": "crawled, not indexed: orphan",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1391,11 +1377,11 @@
    "page": "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1404,11 +1390,11 @@
    "page": "https://gearuptofit.com/fitness-and-health-calculators/daily-calorie-intake-calculation-tool/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1417,11 +1403,11 @@
    "page": "https://gearuptofit.com/review/adidas-adios-pro-4-vs-nike-alphafly-3/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1430,11 +1416,11 @@
    "page": "https://gearuptofit.com/review/best-crossfit-skipping-rope/",
    "evidence": "crawled, not indexed: thin (171 words)",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1443,11 +1429,11 @@
    "page": "https://gearuptofit.com/nutrition/ranking-the-best-raspberry-ketone-supplements/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1456,11 +1442,11 @@
    "page": "https://gearuptofit.com/review/samsung-galaxy-watch-7/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1469,11 +1455,11 @@
    "page": "https://gearuptofit.com/running/best-running-routes/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1482,11 +1468,11 @@
    "page": "https://gearuptofit.com/review/sports-watch/carbinox-x-ranger-watch-review/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1495,11 +1481,11 @@
    "page": "https://gearuptofit.com/review/adidas-adizero-adios-pro-evo-3/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1508,11 +1494,11 @@
    "page": "https://gearuptofit.com/review/amazfit-band-7/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1521,11 +1507,11 @@
    "page": "https://gearuptofit.com/review/best-running-shoes/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1534,11 +1520,11 @@
    "page": "https://gearuptofit.com/review/garmin-forerunner-570/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1547,11 +1533,11 @@
    "page": "https://gearuptofit.com/review/apple-watch-series-10-vs-ultra-2/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1560,11 +1546,11 @@
    "page": "https://gearuptofit.com/fitness/rpt-workout/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1573,11 +1559,11 @@
    "page": "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 1.04
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1586,11 +1572,11 @@
    "page": "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1599,11 +1585,11 @@
    "page": "https://gearuptofit.com/review/garmin-forerunner-265/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1612,11 +1598,11 @@
    "page": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1625,11 +1611,11 @@
    "page": "https://gearuptofit.com/review/best-fitness-trackers/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1638,11 +1624,11 @@
    "page": "https://gearuptofit.com/review/smartwatch/amazfit-gts-2-mini-review/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -1651,531 +1637,11 @@
    "page": "https://gearuptofit.com/supplement-match/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
-   "raw_monthly_clicks": 1.3,
+   "raw_monthly_clicks": 0.4,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/different-types-of-fitness/",
-   "page": "https://gearuptofit.com/fitness/different-types-of-fitness/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/new-balance-1080-v14/",
-   "page": "https://gearuptofit.com/review/new-balance-1080-v14/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /health/ranking-the-best-cough-drops/",
-   "page": "https://gearuptofit.com/health/ranking-the-best-cough-drops/",
-   "evidence": "crawled, not indexed: orphan",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-compression-boots/",
-   "page": "https://gearuptofit.com/review/best-compression-boots/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/how-to-choose-the-right-running-shoes/",
-   "page": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-forerunner-165/",
-   "page": "https://gearuptofit.com/review/garmin-forerunner-165/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-venu-2-plus-review/",
-   "page": "https://gearuptofit.com/review/garmin-venu-2-plus-review/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/asics-gel-nimbus-28/",
-   "page": "https://gearuptofit.com/review/asics-gel-nimbus-28/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-electrolyte-powders-for-runners/",
-   "page": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/suunto-9-peak-pro/",
-   "page": "https://gearuptofit.com/review/suunto-9-peak-pro/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness-and-health-calculators/macro-calculator/",
-   "page": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /review-methodology/",
-   "page": "https://gearuptofit.com/review-methodology/",
-   "evidence": "crawled, not indexed: thin (430 words)",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-training-readiness-score-body-battery-recovery-fix/",
-   "page": "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /shoe-finder/",
-   "page": "https://gearuptofit.com/shoe-finder/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/how-much-cardio-should-i-do-a-day/",
-   "page": "https://gearuptofit.com/fitness/how-much-cardio-should-i-do-a-day/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/best-running-shoes-outdoor-workouts/",
-   "page": "https://gearuptofit.com/running/best-running-shoes-outdoor-workouts/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/nike-vomero-plus/",
-   "page": "https://gearuptofit.com/review/nike-vomero-plus/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/excuses-for-not-exercising/",
-   "page": "https://gearuptofit.com/fitness/excuses-for-not-exercising/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/crossfit-workouts-for-beginners/",
-   "page": "https://gearuptofit.com/fitness/crossfit-workouts-for-beginners/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/asics-novablast-5/",
-   "page": "https://gearuptofit.com/review/asics-novablast-5/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-instinct-2x-review/",
-   "page": "https://gearuptofit.com/review/garmin-instinct-2x-review/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /nutrition/1250-calorie-meal-plan/",
-   "page": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/smartwatch-awards/",
-   "page": "https://gearuptofit.com/review/smartwatch-awards/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/hiit-for-endurance-athletes/",
-   "page": "https://gearuptofit.com/fitness/hiit-for-endurance-athletes/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.3,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.96
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-protein-powders-for-muscle-gain/",
-   "page": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/interval-training-for-runners/",
-   "page": "https://gearuptofit.com/running/interval-training-for-runners/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/running-is-the-most-convenient-form-of-exercise/",
-   "page": "https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /nutrition/good-vs-bad-calories/",
-   "page": "https://gearuptofit.com/nutrition/good-vs-bad-calories/",
-   "evidence": "crawled, not indexed: orphan",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/google-pixel-watch-4/",
-   "page": "https://gearuptofit.com/review/google-pixel-watch-4/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/amazfit-t-rex-3-pro/",
-   "page": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/the-beginners-guide-to-the-gym/",
-   "page": "https://gearuptofit.com/fitness/the-beginners-guide-to-the-gym/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness-and-health-calculators/body-fat-calculator/",
-   "page": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-budget-smartwatches-for-fitness-tracking/",
-   "page": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-daily-running-shoes/",
-   "page": "https://gearuptofit.com/review/best-daily-running-shoes/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-shoes-for-rowing/",
-   "page": "https://gearuptofit.com/review/best-shoes-for-rowing/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/hoka-clifton-10/",
-   "page": "https://gearuptofit.com/review/hoka-clifton-10/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-massage-guns-for-muscle-recovery/",
-   "page": "https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/saucony-endorphin-azura/",
-   "page": "https://gearuptofit.com/review/saucony-endorphin-azura/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/apple-watch-ultra-3/",
-   "page": "https://gearuptofit.com/review/apple-watch-ultra-3/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-tactix-delta-solar/",
-   "page": "https://gearuptofit.com/review/garmin-tactix-delta-solar/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.2,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.88
+   "score": 0.32
   },
   {
    "type": "index_quality",
@@ -2184,11 +1650,11 @@
    "page": "https://gearuptofit.com/reviews/",
    "evidence": "crawled, not indexed: thin (49 words)",
    "owner": "agent",
-   "raw_monthly_clicks": 1.1,
+   "raw_monthly_clicks": 0.3,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.8
+   "score": 0.24
   },
   {
    "type": "index_quality",
@@ -2197,63 +1663,11 @@
    "page": "https://gearuptofit.com/running/",
    "evidence": "crawled, not indexed: thin (45 words)",
    "owner": "agent",
-   "raw_monthly_clicks": 1.1,
+   "raw_monthly_clicks": 0.3,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.8
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/master-proper-running-form/",
-   "page": "https://gearuptofit.com/running/master-proper-running-form/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.8
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /running/when-was-running-invented/",
-   "page": "https://gearuptofit.com/running/when-was-running-invented/",
-   "evidence": "crawled, not indexed: AEO score 69, orphan",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.8
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /weight-loss/leptitox-review-boost-weight-loss/",
-   "page": "https://gearuptofit.com/weight-loss/leptitox-review-boost-weight-loss/",
-   "evidence": "crawled, not indexed: AEO score 69",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.8
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /review/best-racquetball-glove/",
-   "page": "https://gearuptofit.com/review/best-racquetball-glove/",
-   "evidence": "crawled, not indexed: AEO score 68",
-   "owner": "agent",
-   "raw_monthly_clicks": 1.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.3,
-   "effort_weeks": 4,
-   "score": 0.8
+   "score": 0.24
   },
   {
    "type": "index_quality",
@@ -2262,11 +1676,11 @@
    "page": "https://gearuptofit.com/fitness/",
    "evidence": "crawled, not indexed: thin (51 words)",
    "owner": "agent",
-   "raw_monthly_clicks": 1.0,
+   "raw_monthly_clicks": 0.3,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.2,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.72
+   "score": 0.24
   },
   {
    "type": "index_quality",
@@ -2275,11 +1689,583 @@
    "page": "https://gearuptofit.com/nutrition/",
    "evidence": "crawled, not indexed: thin (49 words)",
    "owner": "agent",
-   "raw_monthly_clicks": 1.0,
+   "raw_monthly_clicks": 0.3,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.2,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.72
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/different-types-of-fitness/",
+   "page": "https://gearuptofit.com/fitness/different-types-of-fitness/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/new-balance-1080-v14/",
+   "page": "https://gearuptofit.com/review/new-balance-1080-v14/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /health/ranking-the-best-cough-drops/",
+   "page": "https://gearuptofit.com/health/ranking-the-best-cough-drops/",
+   "evidence": "crawled, not indexed: orphan",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-compression-boots/",
+   "page": "https://gearuptofit.com/review/best-compression-boots/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/how-to-choose-the-right-running-shoes/",
+   "page": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-forerunner-165/",
+   "page": "https://gearuptofit.com/review/garmin-forerunner-165/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-venu-2-plus-review/",
+   "page": "https://gearuptofit.com/review/garmin-venu-2-plus-review/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/asics-gel-nimbus-28/",
+   "page": "https://gearuptofit.com/review/asics-gel-nimbus-28/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-electrolyte-powders-for-runners/",
+   "page": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/suunto-9-peak-pro/",
+   "page": "https://gearuptofit.com/review/suunto-9-peak-pro/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness-and-health-calculators/macro-calculator/",
+   "page": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /review-methodology/",
+   "page": "https://gearuptofit.com/review-methodology/",
+   "evidence": "crawled, not indexed: thin (430 words)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-training-readiness-score-body-battery-recovery-fix/",
+   "page": "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /shoe-finder/",
+   "page": "https://gearuptofit.com/shoe-finder/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/how-much-cardio-should-i-do-a-day/",
+   "page": "https://gearuptofit.com/fitness/how-much-cardio-should-i-do-a-day/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/best-running-shoes-outdoor-workouts/",
+   "page": "https://gearuptofit.com/running/best-running-shoes-outdoor-workouts/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/nike-vomero-plus/",
+   "page": "https://gearuptofit.com/review/nike-vomero-plus/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/excuses-for-not-exercising/",
+   "page": "https://gearuptofit.com/fitness/excuses-for-not-exercising/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/crossfit-workouts-for-beginners/",
+   "page": "https://gearuptofit.com/fitness/crossfit-workouts-for-beginners/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/asics-novablast-5/",
+   "page": "https://gearuptofit.com/review/asics-novablast-5/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-instinct-2x-review/",
+   "page": "https://gearuptofit.com/review/garmin-instinct-2x-review/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /nutrition/1250-calorie-meal-plan/",
+   "page": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/smartwatch-awards/",
+   "page": "https://gearuptofit.com/review/smartwatch-awards/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/hiit-for-endurance-athletes/",
+   "page": "https://gearuptofit.com/fitness/hiit-for-endurance-athletes/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-protein-powders-for-muscle-gain/",
+   "page": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/interval-training-for-runners/",
+   "page": "https://gearuptofit.com/running/interval-training-for-runners/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/running-is-the-most-convenient-form-of-exercise/",
+   "page": "https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /nutrition/good-vs-bad-calories/",
+   "page": "https://gearuptofit.com/nutrition/good-vs-bad-calories/",
+   "evidence": "crawled, not indexed: orphan",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/google-pixel-watch-4/",
+   "page": "https://gearuptofit.com/review/google-pixel-watch-4/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/amazfit-t-rex-3-pro/",
+   "page": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness/the-beginners-guide-to-the-gym/",
+   "page": "https://gearuptofit.com/fitness/the-beginners-guide-to-the-gym/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /fitness-and-health-calculators/body-fat-calculator/",
+   "page": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-budget-smartwatches-for-fitness-tracking/",
+   "page": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-daily-running-shoes/",
+   "page": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-shoes-for-rowing/",
+   "page": "https://gearuptofit.com/review/best-shoes-for-rowing/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/hoka-clifton-10/",
+   "page": "https://gearuptofit.com/review/hoka-clifton-10/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/best-massage-guns-for-muscle-recovery/",
+   "page": "https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/saucony-endorphin-azura/",
+   "page": "https://gearuptofit.com/review/saucony-endorphin-azura/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/apple-watch-ultra-3/",
+   "page": "https://gearuptofit.com/review/apple-watch-ultra-3/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/garmin-tactix-delta-solar/",
+   "page": "https://gearuptofit.com/review/garmin-tactix-delta-solar/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /running/master-proper-running-form/",
+   "page": "https://gearuptofit.com/running/master-proper-running-form/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /running/when-was-running-invented/",
+   "page": "https://gearuptofit.com/running/when-was-running-invented/",
+   "evidence": "crawled, not indexed: AEO score 69, orphan",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /weight-loss/leptitox-review-boost-weight-loss/",
+   "page": "https://gearuptofit.com/weight-loss/leptitox-review-boost-weight-loss/",
+   "evidence": "crawled, not indexed: AEO score 69",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /review/best-racquetball-glove/",
+   "page": "https://gearuptofit.com/review/best-racquetball-glove/",
+   "evidence": "crawled, not indexed: AEO score 68",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.3,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 4,
+   "score": 0.24
   },
   {
    "type": "index_quality",
@@ -2288,11 +2274,37 @@
    "page": "https://gearuptofit.com/calculators/",
    "evidence": "crawled, not indexed: AEO score 49",
    "owner": "agent",
-   "raw_monthly_clicks": 0.7,
+   "raw_monthly_clicks": 0.2,
    "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.2,
+   "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.56
+   "score": 0.16
+  },
+  {
+   "type": "index_utility",
+   "area": "Indexation",
+   "title": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+   "page": "",
+   "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
+   "owner": "Eng",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
+  },
+  {
+   "type": "sitemap",
+   "area": "Indexation",
+   "title": "Search Console reads 817 URLs from 5 sitemaps, but the content crawl found 530 pages: check each lists only pages you want indexed (/sitemap-posts.xml (501), /watch-match/sitemap.xml (273), /sitemap-pages.xml (28), /category-sitemap.xml (12))",
+   "page": "",
+   "evidence": "1/530 indexed · value portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 2.00 (1 indexed here, too few to measure alone)",
+   "owner": "Eng",
+   "raw_monthly_clicks": 0.0,
+   "confidence": 0.5,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0
   },
   {
    "type": "template",

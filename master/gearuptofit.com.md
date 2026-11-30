@@ -11,7 +11,7 @@ _Generated 2026-11-30 from data/ by the AEO engine. Do not edit by hand: change 
 - Open actions: 11
 - Google index: 1/530 sitemap URLs indexed (0%) · 151 crawled-not-indexed · 0 discovered · 378 unknown (inspected 2026-11-27)
 - Search Console 2026-10-28..2026-11-24: 2 clicks · 35 impressions · position 13.1 · 0 findings (current-only)
-- 90-day plan: +52 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- 90-day plan: +15 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
@@ -37,32 +37,35 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+52 organic clicks a month** across 151 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+15 organic clicks a month** across 151 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
 - Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "| GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once))
-  - Search Console reads 828 URLs from the sitemaps but 530 are content pages: drop feeds, tag/category and other non-content sitemaps from the  · +1/mo adj. · 50% conf. · 1w
   - drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
+  - Search Console reads 817 URLs from 5 sitemaps, but the content crawl found 530 pages: check each lists only pages you want indexed (/sitemap · +0/mo adj. · 50% conf. · 1w
   - drop "| GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once) · +0/mo adj. · 50% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 - Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link)
-  - 378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to · +24/mo adj. · 30% conf. · 2w
+  - 378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to · +7/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
-  - concentrate: Google indexes 1 of 530 URLs (0%). Merge or noindex the weakest 25 (thin or low-scoring) and point internal links at the best 2 · +5/mo adj. · 30% conf. · 4w
+  - concentrate: Google indexes 1 of 530 URLs (0%). Merge or noindex the weakest 25 (thin or low-scoring) and point internal links at the best 2 · +1/mo adj. · 30% conf. · 4w
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/asics-megablast/ · +0/mo adj. · 25% conf. · 4w
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /review/asics-novablast-4/ · +0/mo adj. · 25% conf. · 4w
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /weight-loss/the-metabolic-re · +0/mo adj. · 25% conf. · 4w
 
 **AI visibility** (not valued in clicks)
-- #27 Eng: shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/
 - #28 Eng: add FAQPage schema on 4 new/updated page(s), e.g. /fitness/how-to-do-hiit-on-rowing-machine/
 - #53 Eng: set name on homepage schema to "GearUpToFit"
 
 **Monetization** (not valued in clicks)
 - #11 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /shoe-finder/
 - #12 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/
+
+**Search hygiene** (not valued in clicks)
+- #27 Eng: shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/
+- #30 Eng: fix  broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/
 
 ## Changelog
 
@@ -122,10 +125,12 @@ Unchecked (blocked or down): none
 ## Weekly results
 
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 1.0}
+- 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 1.0}
 - 2026-11-15–2026-11-21 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 11.0}
 
 ## Reddit log
 
+- 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 
 ## Cited Reddit threads (weekly)

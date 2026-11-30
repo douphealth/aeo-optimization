@@ -12,5 +12,9 @@
   "pulled": "2026-11-27",
   "start": "2026-10-23",
   "end": "2026-11-19"
+ },
+ "sitemaps": {
+  "source": "github:douphealth/amazon-optimization",
+  "pulled": "2026-11-30"
  }
 }

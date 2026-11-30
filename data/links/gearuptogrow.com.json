@@ -18,69 +18,6 @@
      "score": 1.183
     }
    ]
-  },
-  {
-   "target": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
-   "title": "Growth Mindset: A Practical Guide | Gear Up to Grow",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Growth Mindset"
-   ],
-   "sources": [
-    {
-     "url": "https://gearuptogrow.com/about/",
-     "title": "About Gear Up to Grow: Evidence-Informed Growth Systems",
-     "relevance": 0.68,
-     "strength": 2.2,
-     "score": 2.147
-    },
-    {
-     "url": "https://gearuptogrow.com/tools/",
-     "title": "Tools and Resources | Gear Up to Grow",
-     "relevance": 0.55,
-     "strength": 2.1,
-     "score": 1.738
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
-   "title": "How to Recover from Burnout While Working",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "How to Recover from Burnout While Working"
-   ],
-   "sources": [
-    {
-     "url": "https://gearuptogrow.com/mental-wellness/burnout-vs-stress/",
-     "title": "Burnout vs Stress: How to Tell the Difference & Recover",
-     "relevance": 0.46,
-     "strength": 2.3,
-     "score": 1.523
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/success-habits/",
-   "title": "Success Habits That Actually Compound Over Time",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Success Habits That Actually Compound Over Time",
-    "Success Habits That Actually",
-    "Success Habits That"
-   ],
-   "sources": [
-    {
-     "url": "https://gearuptogrow.com/productivity/time-blocking-guide/",
-     "title": "Time Blocking Template: Build a Weekly Schedule",
-     "relevance": 0.37,
-     "strength": 10.8,
-     "score": 4.411
-    }
-   ]
   }
  ],
  "targets": 71,

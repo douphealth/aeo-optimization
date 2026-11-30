@@ -11,8 +11,8 @@
   "crawled": 4,
   "unknown": 2
  },
- "per_page_clicks": 1.0,
- "value_basis": "assumed 1 click per page per 28 days (7 indexed pages, too few to measure)",
+ "per_page_clicks": 0.29,
+ "value_basis": "portfolio average 0.29 (105 clicks over 362 indexed pages in 28 days), capped at this site's own 1.57 (7 indexed here, too few to measure alone)",
  "sitemaps": [
   {
    "path": "https://outdoormisting.com/sitemap.xml",
@@ -37,20 +37,20 @@
   {
    "key": "discovery",
    "owner": "agent",
-   "est_clicks": 2.0,
+   "est_clicks": 0.580110497237569,
    "action": "10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only"
-  },
-  {
-   "key": "sitemap_bloat",
-   "owner": "Eng",
-   "est_clicks": 2.0,
-   "action": "Search Console reads 41 URLs from the sitemaps but 21 are content pages: drop feeds, tag/category and other non-content sitemaps from the index"
   },
   {
    "key": "utility_in_sitemap",
    "owner": "Eng",
-   "est_clicks": 1.0,
+   "est_clicks": 0.0,
    "action": "drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages"
+  },
+  {
+   "key": "sitemap_stale",
+   "owner": "owner",
+   "est_clicks": 0.0,
+   "action": "remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02)"
   }
  ],
  "pages": [
@@ -67,7 +67,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/types-outdoor-cooling-solutions/",
@@ -82,7 +82,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 1.1
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/outdoor-cooling-solutions/",
@@ -97,7 +97,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand) · orphan: no internal links",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 1.1
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/",
@@ -112,7 +112,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 1.0
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/",
@@ -127,7 +127,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 1.0
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/",
@@ -142,7 +142,7 @@
    "reason": "Google knows it but has not crawled it (crawl demand)",
    "action": "link to it from indexed pages that get impressions; it competes for crawl with every weaker URL on the site",
    "owner": "agent",
-   "est_clicks": 0.9
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/troubleshooting-outdoor-cooling-solutions/",
@@ -157,7 +157,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 1.1
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/how-outdoor-cooling-solutions-work/",
@@ -172,7 +172,7 @@
    "reason": "Google has never seen it (in the sitemap, so Google has deprioritized it)",
    "action": "link to it from 2-3 indexed pages on the same topic",
    "owner": "agent",
-   "est_clicks": 0.9
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/",
@@ -187,7 +187,7 @@
    "reason": "crawled, not indexed: Google judged it not worth indexing yet",
    "action": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages",
    "owner": "agent",
-   "est_clicks": 1.2
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
@@ -202,7 +202,7 @@
    "reason": "crawled, not indexed: AEO score 59",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.9
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
@@ -217,7 +217,7 @@
    "reason": "crawled, not indexed: AEO score 58",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.9
+   "est_clicks": 0.3
   },
   {
    "url": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/",
@@ -232,7 +232,7 @@
    "reason": "crawled, not indexed: AEO score 54",
    "action": "make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages",
    "owner": "agent",
-   "est_clicks": 0.8
+   "est_clicks": 0.2
   },
   {
    "url": "https://www.outdoormisting.com/archive/",

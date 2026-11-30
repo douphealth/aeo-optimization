@@ -1,8 +1,8 @@
 {
  "updated": "2026-11-30",
  "headline": {
-  "adjusted_monthly_clicks": 1.6,
-  "pages": 113,
+  "adjusted_monthly_clicks": 1.3,
+  "pages": 107,
   "site_wide_items": 5
  },
  "phases": [
@@ -12,7 +12,7 @@
    "workstreams": [
     {
      "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
-     "driver": "link /love-in-the-digital-age/ from /family-drama-ya-writing-prompts/",
+     "driver": "link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/",
      "area": "Internal links"
     },
     {
@@ -38,46 +38,7 @@
     {
      "type": "links",
      "area": "Internal links",
-     "title": "link /love-in-the-digital-age/ from /family-drama-ya-writing-prompts/",
-     "page": "https://efficientgptprompts.com/love-in-the-digital-age/",
-     "evidence": "not indexed (discovered)",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.2,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.9
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /legacy-and-life-impact-journal-prompts/ from /nature-and-environment-journal-prompts/",
-     "page": "https://efficientgptprompts.com/legacy-and-life-impact-journal-prompts/",
-     "evidence": "not indexed (discovered)",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.2,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.9
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /journey-through-time-prompts/ from /time-travel-adventures-for-kids/",
-     "page": "https://efficientgptprompts.com/journey-through-time-prompts/",
-     "evidence": "not indexed (unknown)",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.2,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 0.1,
-     "effort_weeks": 1,
-     "score": 0.9
-    },
-    {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /climate-fiction-prompts/ from /a-story-that-breaks-the-fourth-wall-and-interacts-with-the-reader/",
+     "title": "link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/",
      "page": "https://efficientgptprompts.com/climate-fiction-prompts/",
      "evidence": "not indexed (unknown)",
      "owner": "agent",
@@ -88,17 +49,56 @@
      "score": 0.9
     },
     {
-     "type": "links",
-     "area": "Internal links",
-     "title": "link /horror-writing-prompts-for-beginners/ from /horror-writing-prompts-for-teens/",
-     "page": "https://efficientgptprompts.com/horror-writing-prompts-for-beginners/",
-     "evidence": "not indexed (crawled)",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.2,
-     "confidence": 0.35,
+     "type": "index_technical",
+     "area": "Indexation",
+     "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /lost-in-nature-wilderness-prompts/",
+     "page": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/",
+     "evidence": "Not found (404)",
+     "owner": "Eng",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.6,
      "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 1,
-     "score": 0.9
+     "score": 0.77
+    },
+    {
+     "type": "index_technical",
+     "area": "Indexation",
+     "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /survival-scenario-challenges/",
+     "page": "https://efficientgptprompts.com/survival-scenario-challenges/",
+     "evidence": "Not found (404)",
+     "owner": "Eng",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.6,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 1,
+     "score": 0.77
+    },
+    {
+     "type": "index_technical",
+     "area": "Indexation",
+     "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /biographical-story-ideas/",
+     "page": "https://efficientgptprompts.com/biographical-story-ideas/",
+     "evidence": "Not found (404)",
+     "owner": "Eng",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.6,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 1,
+     "score": 0.77
+    },
+    {
+     "type": "index_technical",
+     "area": "Indexation",
+     "title": "restore the page or 301 it to the closest live page, and drop the old URL from the sitemap: /exploring-poetry-thematic-prompts/",
+     "page": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
+     "evidence": "Not found (404)",
+     "owner": "Eng",
+     "raw_monthly_clicks": 0.1,
+     "confidence": 0.6,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 1,
+     "score": 0.77
     }
    ]
   },
@@ -261,6 +261,18 @@
     "action": "add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
     "owner": "owner"
    }
+  ],
+  "search_hygiene": [
+   {
+    "id": 51,
+    "action": "fix og:image on 5 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/",
+    "owner": "Eng"
+   },
+   {
+    "id": 52,
+    "action": "shorten the title on 1 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/",
+    "owner": "Eng"
+   }
   ]
  },
  "profiles": {
@@ -295,6 +307,11 @@
    "area": "Internal links"
   },
   "declining_page": {
+   "confidence": 0.4,
+   "effort_weeks": 2,
+   "area": "Content refresh"
+  },
+  "decay": {
    "confidence": 0.4,
    "effort_weeks": 2,
    "area": "Content refresh"
@@ -383,61 +400,9 @@
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /love-in-the-digital-age/ from /family-drama-ya-writing-prompts/",
-   "page": "https://efficientgptprompts.com/love-in-the-digital-age/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.2,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.9
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /legacy-and-life-impact-journal-prompts/ from /nature-and-environment-journal-prompts/",
-   "page": "https://efficientgptprompts.com/legacy-and-life-impact-journal-prompts/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.2,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.9
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /journey-through-time-prompts/ from /time-travel-adventures-for-kids/",
-   "page": "https://efficientgptprompts.com/journey-through-time-prompts/",
-   "evidence": "not indexed (unknown)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.2,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.9
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /climate-fiction-prompts/ from /a-story-that-breaks-the-fourth-wall-and-interacts-with-the-reader/",
+   "title": "link /climate-fiction-prompts/ from /a-glimpse-into-the-future-futuristic-prompts/",
    "page": "https://efficientgptprompts.com/climate-fiction-prompts/",
    "evidence": "not indexed (unknown)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.2,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.1,
-   "effort_weeks": 1,
-   "score": 0.9
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /horror-writing-prompts-for-beginners/ from /horror-writing-prompts-for-teens/",
-   "page": "https://efficientgptprompts.com/horror-writing-prompts-for-beginners/",
-   "evidence": "not indexed (crawled)",
    "owner": "agent",
    "raw_monthly_clicks": 0.2,
    "confidence": 0.35,
@@ -509,45 +474,6 @@
    "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 1,
    "score": 0.77
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /neurodiversity-in-fiction/ from /a-story-that-breaks-the-fourth-wall-and-interacts-with-the-reader/",
-   "page": "https://efficientgptprompts.com/neurodiversity-in-fiction/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 1,
-   "score": 0.45
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /creative-nonfiction-prompts-for-students/ from /family-drama-ya-writing-prompts/",
-   "page": "https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 1,
-   "score": 0.45
-  },
-  {
-   "type": "links",
-   "area": "Internal links",
-   "title": "link /the-tangle-of-technology/ from /a-glimpse-into-the-future-futuristic-prompts/",
-   "page": "https://efficientgptprompts.com/the-tangle-of-technology/",
-   "evidence": "not indexed (discovered)",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 1,
-   "score": 0.45
   },
   {
    "type": "cannibalization",
@@ -1072,6 +998,19 @@
   {
    "type": "index_quality",
    "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /love-beyond-time-time-travel-romance/",
+   "page": "https://efficientgptprompts.com/love-beyond-time-time-travel-romance/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
    "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /ancient-magic-and-forgotten-spells/",
    "page": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
@@ -1464,19 +1403,6 @@
    "area": "Indexation",
    "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /technology-and-society-essay-prompts/",
    "page": "https://efficientgptprompts.com/technology-and-society-essay-prompts/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 4,
-   "score": 0.08
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /love-beyond-time-time-travel-romance/",
-   "page": "https://efficientgptprompts.com/love-beyond-time-time-travel-romance/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
    "raw_monthly_clicks": 0.1,
