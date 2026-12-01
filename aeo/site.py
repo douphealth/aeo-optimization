@@ -16,7 +16,8 @@ fields equal to a per-field default the file names (`defaults`; `same_as_url` fi
 
 The payload's control keys follow docs/control-and-refresh.md: `refreshes`, `decisions`, `control`,
 `setup` and `schedule`; `google` and `quality` follow docs/engine-contracts.md (C1, C4), `last_summary`
-carries the newest run summary's errors (C7) and `unlock` the setup steps still open, most valuable first.
+carries the run errors still open across recent summaries and the autopilot slots that started but wrote no
+summary (C7), and `unlock` the setup steps still open, most valuable first.
 """
 from __future__ import annotations
 
@@ -610,14 +611,53 @@ def _cron_times(cron: str, start: datetime, days: int) -> list[datetime]:
     return out
 
 
+# cli.resolve_slot with `--slot auto`: each slot runs once a local day, at the first wake-up from this hour, and the
+# afternoon only after the morning (tests/test_review7_B.py holds these to resolve_slot)
+AUTO_SLOTS = (("morning", 5), ("afternoon", 15))
+
+
+def _auto_runs(crons: list[str], zone, now: datetime, steps) -> dict:
+    """The schedule of the hourly self-deciding autopilot: the wake-ups that run a slot (the others find nothing
+    due and exit), today's slot times and those runs over the next 14 days."""
+    local_today = now.astimezone(zone).date()
+    start = datetime(local_today.year, local_today.month, local_today.day, tzinfo=zone).astimezone(timezone.utc)
+    by_day: dict[date, list[datetime]] = defaultdict(list)
+    for t in sorted({t for cron in crons for t in _cron_times(cron, start, 15)}):
+        by_day[t.astimezone(zone).date()].append(t)
+    runs = []
+    for _, ticks in sorted(by_day.items()):
+        after = None
+        for slot, hour in AUTO_SLOTS:
+            t = next((t for t in ticks if t.astimezone(zone).hour >= hour and (after is None or t > after)), None)
+            if t is None:
+                break
+            runs.append((t, slot))
+            after = t
+    wake = " + ".join(crons)
+    slots = []
+    for slot, hour in AUTO_SLOTS:
+        t = next((t for t, s in runs if s == slot), None)
+        if t:
+            slots.append({"cron": wake, "slot": slot, "note": f"first hourly wake-up from {hour:02d}:00",
+                          "utc": t.strftime("%H:%M"), "local": t.astimezone(zone).strftime("%H:%M")})
+    nxt = []
+    for t, slot in runs:
+        if now <= t <= now + timedelta(days=14):
+            lt = t.astimezone(zone)
+            nxt.append({"at": t.isoformat(), "local": lt.strftime("%Y-%m-%d %H:%M"), "weekday": lt.strftime("%A"),
+                        "slot": slot, "steps": steps(lt.date(), slot)})
+    return {"mode": "auto", "wake": wake, "slots": slots, "next": nxt}
+
+
 def _schedule(cfg, tz: str, repo: str, now: datetime) -> dict:
-    """The autopilot's cron slots, what runs in each by weekday, and the next two weeks of runs."""
+    """The autopilot's slots, what runs in each by weekday, and the next two weeks of runs. `mode` is "cron" when
+    each cron is a slot, "auto" when the crons only wake the self-deciding scheduler (`--slot auto`)."""
     try:
         text = store.path(WORKFLOW).read_text(encoding="utf-8")
     except (FileNotFoundError, UnicodeDecodeError):
         text = ""
     out = {"workflow": WORKFLOW, "url": f"https://github.com/{repo}/actions/workflows/{Path(WORKFLOW).name}" if repo else "",
-           "timezone": tz, "slots": [], "week": [], "next": []}
+           "timezone": tz, "mode": "cron", "wake": "", "slots": [], "week": [], "next": []}
     if not text:
         return out
     named = dict(re.findall(r"github\.event\.schedule\s*==\s*'([^']+)'\s*&&\s*'(\w+)'", text))
@@ -644,7 +684,12 @@ def _schedule(cfg, tz: str, repo: str, now: datetime) -> dict:
         except Exception:
             return []
 
-    for cron, note in re.findall(r"^\s*-\s*cron:\s*[\"']([^\"']+)[\"']\s*(?:#\s*(.*))?$", text, re.M):
+    crons = re.findall(r"^\s*-\s*cron:\s*[\"']([^\"']+)[\"']\s*(?:#\s*(.*))?$", text, re.M)
+    if crons and re.search(r"\bSLOT:[^\n]*'auto'|--slot[ =]auto\b", text):
+        # the self-deciding scheduler (cli.resolve_slot): the crons only wake the engine, which runs each slot once
+        out |= _auto_runs([c for c, _ in crons], zone, now, steps)
+        crons = []
+    for cron, note in crons:
         slot = named.get(cron) or ("afternoon" if "afternoon" in (note or "").lower() else "morning")
         times = _cron_times(cron, now.replace(hour=0, minute=0, second=0, microsecond=0), 1)
         local = times[0].astimezone(zone).strftime("%H:%M") if times else ""
@@ -735,14 +780,18 @@ def _index_history(domain: str) -> list[list]:
 
 def _run_files() -> list[tuple[Path, dict]]:
     """Run summaries (C7), newest first: by day, then the summary's own `finished` time when it has one, then
-    the file's modification time (a run's own file is newer than the checkout's), then the name."""
+    the file's modification time (a run's own file is newer than the checkout's), then the name. Only a file with
+    a `steps` dict is a summary: the autopilot's attempt records (`<day>-<slot>.attempts.json`, or
+    data/runs/attempts/) and anything else in the folder are not runs."""
     folder = store.data("runs")
     if not folder.is_dir():
         return []
     out = []
     for p in folder.glob("*.json"):
+        if p.name.endswith(".attempts.json"):
+            continue
         doc = _json(p, None)
-        if isinstance(doc, dict):
+        if isinstance(doc, dict) and isinstance(doc.get("steps"), dict):
             try:
                 mtime = p.stat().st_mtime
             except OSError:
@@ -767,15 +816,92 @@ def _run_history(limit: int = 20) -> list[dict]:
     return out
 
 
-def _last_summary() -> dict | None:
-    """The newest run summary and its errors (C7): the dashboard's failure banner. None without any summary."""
-    files = _run_files()
-    if not files:
+RUN_LOOKBACK = 35   # days of summaries the failure banner reads: the longest cadence is monthly (answerability)
+
+
+def _when(v) -> datetime | None:
+    try:
+        t = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
         return None
-    p, doc = files[0]
-    errors = _run_errors(doc)
-    return {"name": p.stem, "day": doc.get("day", p.stem[:10]), "slot": doc.get("slot", ""), "seconds": doc.get("seconds"),
-            "finished": doc.get("finished"), "error_count": len(errors), "errors": errors[:40]}
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def _attempt_records() -> dict[str, dict]:
+    """The autopilot's attempt records by "<day>-<slot>" (cli._attempt writes {n, at} as a slot starts, before any
+    step), from data/runs/<day>-<slot>.attempts.json or data/runs/attempts/<day>-<slot>.json."""
+    folder = store.data("runs")
+    out: dict[str, dict] = {}
+    for p in [*folder.glob("*.attempts.json"), *(folder / "attempts").glob("*.json")]:
+        key = p.name.removesuffix(".json").removesuffix(".attempts")
+        doc = _json(p, None)
+        if isinstance(doc, dict) and re.fullmatch(r"\d{4}-\d{2}-\d{2}-[\w-]+", key):
+            old = out.get(key)
+            if old is None or str(doc.get("at") or "") > str(old.get("at") or ""):
+                out[key] = doc
+    return out
+
+
+def _open_errors(files: list[tuple[Path, dict]], since: str) -> list[dict]:
+    """Errors still open (C7), newest first: a step's error on a site stays until a newer summary ran that step
+    on that site (a step-level error: ran that step) again. Each (step, site) counts once, from its newest run."""
+    decided: set[tuple[str, str]] = set()
+    out = []
+    for p, doc in files:
+        day = str(doc.get("day") or p.stem[:10])
+        if day < since:
+            break
+        errors = _run_errors(doc)
+        run = {"run": p.stem, "day": day, "slot": str(doc.get("slot") or "")}
+        out += [e | run for e in errors if (e["step"], e["site"]) not in decided]
+        for step, res in doc["steps"].items():
+            decided.add((step, ""))
+            if isinstance(res, dict):
+                decided.update((step, str(k)) for k in res)
+        decided.update((e["step"], e["site"]) for e in errors)
+    return out
+
+
+def _unfinished(files: list[tuple[Path, dict]], attempts: dict[str, dict], since: str) -> list[dict]:
+    """Autopilot slots that started but wrote no summary (the run crashed or timed out): the slot's newest attempt
+    is later than its summary, and no later day's summary of that slot exists. Newest first."""
+    by_name = {p.stem: doc for p, doc in files}
+    latest: dict[str, str] = {}
+    for p, doc in files:
+        slot, day = str(doc.get("slot") or ""), str(doc.get("day") or p.stem[:10])
+        latest[slot] = max(latest.get(slot, ""), day)
+    out = []
+    for key, rec in attempts.items():
+        day, slot = key[:10], key[11:]
+        if day < since or latest.get(slot, "") > day:
+            continue
+        doc = by_name.get(key)
+        if doc is not None:
+            at, done = _when(rec.get("at")), _when(doc.get("finished"))
+            if at is None or done is None or done >= at:
+                continue
+        out.append({"name": key, "day": day, "slot": slot, "attempts": rec.get("n"), "at": rec.get("at")})
+    return sorted(out, key=lambda r: (r["day"], str(r["at"] or "")), reverse=True)
+
+
+def _last_summary() -> dict | None:
+    """The dashboard's failure banner (C7): the newest run summary, the errors still open across the summaries of
+    the last RUN_LOOKBACK days (a later clean run of another step never hides them) and the autopilot slots that
+    started but wrote no summary. None without any summary or attempt record."""
+    files = _run_files()
+    attempts = _attempt_records() if store.data("runs").is_dir() else {}
+    days = [d for d in (_day(doc.get("day") or p.stem) for p, doc in files) if d] + [d for d in map(_day, attempts) if d]
+    if not files and not attempts:
+        return None
+    since = str(max(days) - timedelta(days=RUN_LOOKBACK)) if days else ""
+    errors = _open_errors(files, since)
+    out = {"name": None, "day": None, "slot": "", "seconds": None, "finished": None}
+    if files:
+        p, doc = files[0]
+        out = {"name": p.stem, "day": doc.get("day", p.stem[:10]), "slot": doc.get("slot", ""), "seconds": doc.get("seconds"),
+               "finished": doc.get("finished")}
+    return out | {"error_count": len(errors), "errors": errors[:40], "runs": len({e["run"] for e in errors}),
+                  "unfinished": _unfinished(files, attempts, since)}
 
 
 # ---------------- Google updates (C1) and quality signals (C4) ----------------
