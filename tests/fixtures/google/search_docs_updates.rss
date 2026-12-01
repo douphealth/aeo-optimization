@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Google Search Central Documentation Updates</title>
+    <link>https://developers.google.com/search/updates</link>
+    <description>The latest major updates made to the Google Search Central documentation.</description>
+    <item>
+      <title>Ported still-relevant guidance from 2005 blog posts</title>
+      <link>https://developers.google.com/search/updates#november-2026</link>
+      <description>&lt;p&gt;
+          &lt;b&gt;What&lt;/b&gt;: Ported information that&#39;s still relevant today from our
+          oldest blog posts (from 2005!) to our
+          &lt;a href=&quot;https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview&quot;&gt;sitemaps&lt;/a&gt;
+          documentation, such as that nested sitemap index files aren&#39;t
+          supported and HTML sitemaps can&#39;t be submitted in Search Console.
+        &lt;/p&gt;&lt;p&gt;
+          &lt;b&gt;Why&lt;/b&gt;: To preserve still-accurate guidance from early Search
+          Central blog posts in our documentation.
+        &lt;/p&gt;</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">2026-11-27-Ported-still-relevant-guidance-from-2005-blog-posts</guid>
+    </item>
+    <item>
+      <title>Expanded guidance on handling 404 errors</title>
+      <link>https://developers.google.com/search/updates#november-2026</link>
+      <description>&lt;p&gt;
+          &lt;b&gt;What&lt;/b&gt;: Updated the
+          &lt;a href=&quot;https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors#pagegone&quot;&gt;crawling errors troubleshooting guide&lt;/a&gt;
+          with a video and guidance on when to ignore &lt;code&gt;404&lt;/code&gt; errors, how
+          &lt;code&gt;404&lt;/code&gt; URLs affect crawl budget, updating sitemaps for removed
+          URLs, and avoiding common pitfalls such as blocking &lt;code&gt;404&lt;/code&gt; pages in
+          &lt;code&gt;robots.txt&lt;/code&gt; or redirecting them to your home page.
+        &lt;/p&gt;&lt;p&gt;
+          &lt;b&gt;Why&lt;/b&gt;: To consolidate our &lt;code&gt;404&lt;/code&gt; troubleshooting guidance from the
+          &lt;a class=&quot;external-link&quot; href=&quot;https://support.google.com/webmasters/answer/2445990&quot;&gt;Search Console Help Center&lt;/a&gt;
+          (now redirecting) into Search Central documentation.
+        &lt;/p&gt;</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">2026-11-27-Expanded-guidance-on-handling-404-errors</guid>
+    </item>
+    <item>
+      <title>Added a ranking section to the Search Central documentation</title>
+      <link>https://developers.google.com/search/updates#november-2026</link>
+      <description>&lt;p&gt;
+          &lt;b&gt;What&lt;/b&gt;: Added a &lt;a href=&quot;https://developers.google.com/search/docs/ranking&quot;&gt;ranking section&lt;/a&gt; to the Search
+          Central documentation, which includes the following new pages:
+        &lt;/p&gt;&lt;p&gt;
+          &lt;b&gt;Why&lt;/b&gt;: To bring information about how Google Search ranks results, how we give notice
+          of ranking and policy changes, and how to submit feedback, all in one place.
+        &lt;/p&gt;</description>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">2026-11-24-Added-a-ranking-section-to-the-Search-Central-documentation</guid>
+    </item>
+    <item>
+      <title>Added documentation about generative AI controls and attribution</title>
+      <link>https://developers.google.com/search/updates#november-2026</link>
+      <description>&lt;p&gt;
+          &lt;b&gt;What&lt;/b&gt;: Added the following new pages to the Search Central documentation:
+        &lt;/p&gt;&lt;p&gt;
+          &lt;b&gt;Why&lt;/b&gt;: To better explain the available controls for managing how content is used for
+          generative AI at Google and how Search generative AI features select and link to sources.
+        &lt;/p&gt;</description>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">2026-11-24-Added-documentation-about-generative-AI-controls-and-attribution</guid>
+    </item>
+    <item>
+      <title>Added an FAQ to the back button hijacking spam policy</title>
+      <link>https://developers.google.com/search/updates#november-2026</link>
+      <description>&lt;p&gt;
+          &lt;b&gt;What&lt;/b&gt;: Added a
+          &lt;a href=&quot;https://developers.google.com/search/docs/essentials/spam-policies#back-button-hijacking-faq&quot;&gt;back button hijacking FAQ section&lt;/a&gt;
+          to the malicious practices section of our spam policies.
+        &lt;/p&gt;&lt;p&gt;
+          &lt;b&gt;Why&lt;/b&gt;: To answer common questions we&#39;ve received about the back button hijacking policy.
+        &lt;/p&gt;</description>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">2026-11-23-Added-an-FAQ-to-the-back-button-hijacking-spam-policy</guid>
+    </item>
+    <item>
+      <title>Removed the Data Feed validation tool from the book actions documentation</title>
+      <link>https://developers.google.com/search/updates#november-2026</link>
+      <description>&lt;p&gt;
+          &lt;b&gt;What&lt;/b&gt;: Replaced the &quot;Test your feed with the Data Feed validation tool&quot; section of the
+          &lt;a href=&quot;https://developers.google.com/search/docs/appearance/structured-data/book&quot;&gt;book actions documentation&lt;/a&gt;
+          with a &lt;a href=&quot;https://developers.google.com/search/docs/appearance/structured-data/book#check-your-feed-for-common-errors&quot;&gt;Check your feed for common errors&lt;/a&gt;
+          section, and removed the link to the Data Feed validation tool.
+        &lt;/p&gt;&lt;p&gt;
+          &lt;b&gt;Why&lt;/b&gt;: The Data Feed validation tool has been turned down and is no longer available.
+        &lt;/p&gt;</description>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">2026-11-18-Removed-the-Data-Feed-validation-tool-from-the-book-actions-documentation</guid>
+    </item>
+  </channel>
+</rss>

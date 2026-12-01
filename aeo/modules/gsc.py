@@ -20,6 +20,8 @@ Without a prior window the run is current-only: CTR, page-1 and cannibalization 
 declining pages and rising queries are reported as not evaluated. Never compares against an empty or
 partial window. Every projection carries "est."; the skill's markdown report is kept untruncated in
 reports/<date>/search-console/<domain>.md.
+While a Google core update rolls out and for 7 days after it ends (updates.evaluation_hold), declining pages and
+rising queries are listed as held and create no actions; CTR, page-1 and split-query findings carry on.
 """
 from __future__ import annotations
 
@@ -36,12 +38,15 @@ from urllib.parse import urldefrag, urlsplit
 from .. import store
 from ..config import Site, norm_url
 from ..searchdata import folder, load as load_search, windows_archived
-from . import Ctx, publish
+from . import Ctx, publish, updates
 
 VENDOR = Path(__file__).resolve().parents[1] / "vendor" / "search_console_seo"
 ANALYZER = VENDOR / "gsc_analyze.py"
 LAG = 3
 FIELDS = ["query", "page", "clicks", "impressions", "position"]
+# Findings that judge a change over time: held while a Google core update rolls out and for 7 days after it
+# (developers.google.com/search/docs/ranking/stay-informed). CTR, page-1 and split-query findings are not.
+HELD_TYPES = ("declining_page", "rising_query")
 
 
 # ---------------- inputs ----------------
@@ -410,6 +415,12 @@ def run(ctx: Ctx, site: Site) -> dict:
         ctx.log(f"[{site.domain}] search-console-seo: {out['error']}")
         return {"error": out["error"]}
     res, items = out["result"], out["items"]
+    hold, why = updates.evaluation_hold(day)
+    if hold:
+        for it in items:
+            if it["type"] in HELD_TYPES:
+                it["held"] = f"held: {why}"
+    active = [i for i in items if not i.get("held")]
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     # Claude drafts paste-ready titles and descriptions for the top CTR fixes
     drafted = 0
@@ -431,11 +442,13 @@ def run(ctx: Ctx, site: Site) -> dict:
         "declining_source": res.get("declining_source", ""),
         "breakdown": (res.get("breakdown") or [])[:5],
         "not_evaluated": ["declining pages", "rising queries"] if out["mode"] == "current-only" else [],
+        "held": f"held: {why}" if hold else "",
     })
     if out["markdown"]:
         store.write_text(store.path("reports", str(day), "search-console", f"{site.domain}.md"), out["markdown"])
-    # critical and high findings become actions; low-volume sites (no priorities) get their top 3 by est. value
-    picked = [i for i in items if i.get("priority") in ("critical", "high")] or (items[:3] if out["low_volume"] else [])
+    # critical and high findings become actions; low-volume sites (no priorities) get their top 3 by est. value;
+    # held findings create none
+    picked = [i for i in active if i.get("priority") in ("critical", "high")] or (active[:3] if out["low_volume"] else [])
     for it in picked[:8]:
         store.add_action(site.domain, it["action"], f"gsc:{it['type']}", "agent" if it["type"] != "declining_page" else ctx.owner,
                          link=it["page"], evidence=f"{it['evidence']} · {it['basis']} {it['est_clicks']:.0f} clicks/28d",
@@ -447,7 +460,7 @@ def run(ctx: Ctx, site: Site) -> dict:
                          evidence=f"Search Console daily totals {out['window'][0]}..{out['window'][1]}", impact=float(cp - cn), when=day, key="gsc-site-drop")
     counts = {t: sum(1 for i in items if i["type"] == t) for t in ("declining_page", "ctr_opportunity", "rising_query", "cannibalization", "page1_opportunity")}
     lines = ["*Do next*"]
-    for n, it in enumerate(items[:3], 1):
+    for n, it in enumerate(active[:3], 1):
         lines.append(f"{n}. {it['action']} · {it['basis']} +{it['est_clicks']:.0f} clicks/28d")
     if len(lines) == 1:
         lines.append("1. nothing to fix this week")
@@ -460,6 +473,10 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines.append("Current window only: declining pages and rising queries need a prior window (GSC API secret, or the next window in 4 weeks).")
     lines.append(f"{counts['ctr_opportunity']} CTR · {counts['page1_opportunity']} page-1 · {counts['cannibalization']} split queries"
                  + ("" if out["mode"] == "current-only" else f" · {counts['declining_page']} declining · {counts['rising_query']} rising"))
+    n_held = len(items) - len(active)
+    if n_held:
+        lines.append(f"{counts['declining_page']} declining · {counts['rising_query']} rising: held: {why}, no actions until then "
+                     f"(Google: wait for completion plus a week, https://developers.google.com/search/docs/ranking/stay-informed)")
     lines.append(f"Details → {ctx.link(f'data/gsc/{site.domain}.json')}")
     return {"mode": out["mode"], "items": len(items), "counts": counts, "drafted": drafted, "low_volume": out["low_volume"],
-            "post": publish(ctx, "gsc", site, lines)}
+            "held": n_held, "post": publish(ctx, "gsc", site, lines)}

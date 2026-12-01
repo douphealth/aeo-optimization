@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Google Search Central Blog</title>
+  <link>https://developers.google.com/search/blog/</link>
+  <description>Official news for web professionals about Google Search, related products, and events</description>
+  <item>
+    <title>New filtering and reporting capabilities in the Search Analytics API</title>
+    <link>https://developers.google.com/search/blog/2026/11/search-analytics-api-update</link>
+    <description>
+      <![CDATA[<p>
+      Over the past year, we introduced several updates to the Search Console Performance report to help
+  you better slice and understand your traffic, including the
+  branded queries filter,
+  web multimodal search reporting, and
+  multi-country and multi-device filtering.
+      </p>]]>
+    </description>
+    <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+    <guid isPermaLink="false">2026-11-16-New-filtering-and-reporting-capabilities-in-the-Search-Analytics-API</guid>
+  </item>
+  <item>
+    <title>Moving to a CDN without overwhelming your origin (or blocking Googlebot)</title>
+    <link>https://developers.google.com/search/blog/2026/11/crawling-cdn</link>
+    <description>
+      <![CDATA[<p>
+      Deploying a Content Delivery Network (CDN) to distribute your site&#39;s assets across fast, globally
+  distributed edge servers closer to users can be a major upgrade for any growing site: it lowers
+  visitor latency and shields your origin server (the backend source of truth holding your original
+  content) from heavy traffic.
+      </p>]]>
+    </description>
+    <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+    <guid isPermaLink="false">2026-11-11-Moving-to-a-CDN-without-overwhelming-your-origin-(or-blocking-Googlebot)</guid>
+  </item>
+  <item>
+    <title>Search Central Live in Zurich is back!</title>
+    <link>https://developers.google.com/search/blog/2026/11/search-central-live-zurich-2026</link>
+    <description>
+      <![CDATA[<p>
+      Search Central Live is coming to Zurich on December 4, 2026!
+      </p>]]>
+    </description>
+    <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+    <guid isPermaLink="false">2026-11-04-Search-Central-Live-in-Zurich-is-back!</guid>
+  </item>
+</channel>
+</rss>

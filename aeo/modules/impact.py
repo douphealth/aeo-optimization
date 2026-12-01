@@ -8,6 +8,8 @@ For each change, "before" is the newest archived 28-day window that ended before
 first window starting 7+ days after it (Google needs time to recrawl). The rest of the site over the same
 two windows is the control, so a sitewide swing is not credited to the change. By fix type: changes
 measured and the median lift (page change minus control change). Correlation, not proof; posts say so.
+A measurement whose span (before window start to after window end) overlaps a Google core or spam rollout is
+marked confounded with the update's name: still listed, never counted as a win, a loss or in the medians.
 """
 from __future__ import annotations
 
@@ -19,7 +21,7 @@ from statistics import median
 from .. import store
 from ..config import Site, norm_url
 from ..searchdata import windows_archived
-from . import Ctx, publish
+from . import Ctx, publish, updates
 
 SETTLE_DAYS = 7
 MIN_CONTROL_CLICKS = 20
@@ -86,6 +88,23 @@ def measure(change: dict, windows: list[tuple[date, date, Path]], cache: dict, o
             "control": "rest of site" if control is not None else f"none (rest of site under {MIN_CONTROL_CLICKS} clicks)"}
 
 
+def confound(m: dict) -> dict:
+    """Mark a measurement whose before..after span overlaps a Google core or spam rollout. Re-checked every run, so
+    results measured before an update was on record are marked too."""
+    if m.get("status") != "measured" or not (m.get("before_window") and m.get("after_window")):
+        return m
+    try:
+        start = date.fromisoformat(m["before_window"].split("..")[0])
+        end = date.fromisoformat(m["after_window"].split("..")[-1])
+    except ValueError:
+        return m
+    hits = updates.overlaps(start, end)
+    out = {k: v for k, v in m.items() if k != "confounded"}
+    if hits:
+        out["confounded"] = ", ".join(u.get("name", "") for u in hits)
+    return out
+
+
 def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
     """Title / H1 / meta description changes since the last run, as changes to measure."""
     p = store.data("impact", "seen", f"{site.domain}.json")
@@ -129,28 +148,33 @@ def run(ctx: Ctx, site: Site) -> dict:
     cache: dict = {}
     others = [(c["date"], norm_url(c["url"])) for c in changes]
     # a measured change keeps its result: the windows it used are eventually pruned from the archive
-    measured = [c if c.get("status") == "measured" else measure(c, windows, cache, others) for c in changes]
+    measured = [confound(c) if c.get("status") == "measured" else confound(measure(c, windows, cache, others)) for c in changes]
     by_type: dict[str, dict] = {}
     for m in measured:
-        t = by_type.setdefault(m["type"], {"changes": 0, "measured": 0, "lifts": [], "gain": 0.0})
+        t = by_type.setdefault(m["type"], {"changes": 0, "measured": 0, "confounded": 0, "lifts": [], "gain": 0.0})
         t["changes"] += 1
         if m.get("status") == "measured":
             t["measured"] += 1
+            if m.get("confounded"):   # listed, never counted
+                t["confounded"] += 1
+                continue
             t["gain"] += m.get("click_gain") or 0
             if m.get("lift") is not None:
                 t["lifts"].append(m["lift"])
-    summary = {t: {"changes": v["changes"], "measured": v["measured"], "median_lift": round(median(v["lifts"]), 3) if v["lifts"] else None,
-                   "click_gain": round(v["gain"], 1)}
+    summary = {t: {"changes": v["changes"], "measured": v["measured"], "confounded": v["confounded"],
+                   "median_lift": round(median(v["lifts"]), 3) if v["lifts"] else None, "click_gain": round(v["gain"], 1)}
                for t, v in by_type.items()}
     store.write_json(store.data("impact", f"{site.domain}.json"), {"updated": str(day), "changes": measured, "by_type": summary})
     done = [m for m in measured if m.get("status") == "measured"]
+    mixed = [m for m in done if m.get("confounded")]
+    clean = [m for m in done if not m.get("confounded")]
     lines = ["*Do next*"]
     clicks = lambda m: f"{(m.get('before') or {}).get('clicks', '?')}→{(m.get('after') or {}).get('clicks', '?')}"
     site_move = lambda m: f"site {m['control_change']:+.0%}" if m.get("control_change") is not None else "site trend unknown"
     # a real move: 3+ clicks against the trend and, where a relative lift exists, more than 10% of it
     moved = lambda m, sign: sign * (m.get("click_gain") or 0) >= 3 and (m.get("lift") is None or sign * m["lift"] > 0.1)
-    wins = sorted([m for m in done if moved(m, 1)], key=lambda m: -m["click_gain"])
-    flops = sorted([m for m in done if moved(m, -1)], key=lambda m: m["click_gain"])
+    wins = sorted([m for m in clean if moved(m, 1)], key=lambda m: -m["click_gain"])
+    flops = sorted([m for m in clean if moved(m, -1)], key=lambda m: m["click_gain"])
     if flops:
         f = flops[0]
         lines.append(f"1. owner: review {f['type']} on {f['url']}: clicks {clicks(f)} ({site_move(f)})")
@@ -161,10 +185,16 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines.append("1. nothing to act on: results are still accumulating")
     lines.append(f"*Impact — {store.fmt_short(day)}* · {len(changes)} changes tracked · {len(done)} measured · {len(added)} new this run")
     for t, v in sorted(summary.items(), key=lambda kv: -kv[1]["changes"])[:4]:
-        if v["measured"]:
+        if v["measured"] > v["confounded"]:
             lift = f"{v['click_gain']:+.0f} clicks vs the site trend" + (f", median lift {v['median_lift']:+.0%}" if v["median_lift"] is not None else "")
+        elif v["measured"]:
+            lift = "every result overlaps a Google update, not counted"
         else:
             lift = "no result yet"
-        lines.append(f"• {t}: {v['changes']} changes · {v['measured']} measured · {lift}")
+        lines.append(f"• {t}: {v['changes']} changes · {v['measured']} measured" + (f" ({v['confounded']} confounded)" if v["confounded"] else "")
+                     + f" · {lift}")
+    if mixed:
+        names = sorted({n.strip() for m in mixed for n in m["confounded"].split(",")})
+        lines.append(f"{len(mixed)} measurements overlap {', '.join(names[:2])}: listed in the data, not counted as wins or losses.")
     lines.append("Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.")
     return {"changes": len(changes), "measured": len(done), "new": len(added), "post": publish(ctx, "impact", site, lines)}
