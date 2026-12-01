@@ -1,11 +1,14 @@
 """Skill: AEO Publish-to-Index Pipeline (daily, afternoon).
 
 What went live: sitemap URLs that are new, or whose <lastmod> moved, since the previous run (these
-sites publish through WordPress, not a repository). Each is fetched as Googlebot and GPTBot and
-checked for indexability, metadata, schema, sitemap and llms.txt coverage. Report-only by default;
-with submit_to_index on, URLs that pass go to IndexNow (owned hosts only, existing key only), and
-Search Console inspection reports whether Google has indexed them. "Indexed" is counted only when
-inspection confirms it.
+sites publish through WordPress, not a repository). A lastmod that moved because of the engine's own save
+(data/fixes/<domain>.json: FAQ markup, answer boxes, internal links) is not a publication: the fixer re-checked
+those pages itself. Each page is fetched as Googlebot and GPTBot and checked for indexability, metadata, schema
+and sitemap coverage (FAQPage markup and llms.txt are not asked for: Google's FAQ rich results ended on
+2026-05-07 and Search does not use llms.txt). A bot challenge from this runner makes a page unverifiable, never a
+fix. Report-only by default; with submit_to_index on, URLs that pass go to IndexNow (owned hosts only, existing
+key only). Search Console inspection runs only on pages edited 2+ days ago: Google cannot have recrawled a page
+edited hours ago. "Indexed" is counted only when inspection confirms it.
 """
 from __future__ import annotations
 
@@ -16,27 +19,78 @@ from urllib.parse import quote, urlsplit
 
 import requests
 
+from datetime import date
+
 from .. import store
 from ..config import Site, norm_url
-from ..discover import read_llms, read_robots, read_sitemaps
-from ..http import fetch, fetch_as, pmap
+from ..discover import read_robots, read_sitemaps
+from ..http import BYPASS_HEADER, fetch, fetch_as, is_challenge, pmap
 from ..page import parse
+from ..quality import engine_saves
 from ..searchdata import google_info, google_session, gsc_property, SC
 from . import Ctx, publish
 
 INDEXNOW = "https://api.indexnow.org/indexnow"
+REFUSED = (401, 403, 429, 503)
+INSPECT_AFTER_DAYS = 2      # URL Inspection only for pages edited at least this many days ago
 
 
-def check_url(site: Site, url: str, in_sitemap: bool, in_llms: bool | None) -> dict:
+def _lastmod_day(lastmod: str) -> date | None:
+    try:
+        return date.fromisoformat((lastmod or "")[:10])
+    except ValueError:
+        return None
+
+
+def engine_saved(lastmod: str, records: list[dict]) -> bool:
+    """Did this lastmod come from an engine save? The save's day must match lastmod's day (one day either way
+    for time zones), and when the record carries a time ("at"), lastmod must be no later than 15 minutes after it.
+    A real edit made in WordPress the same day as an engine save is skipped too; the next one is caught."""
+    d = _lastmod_day(lastmod)
+    if d is None:
+        return False
+    for r in records:
+        rd = _lastmod_day(str(r.get("date", "")))
+        if rd is None or abs((d - rd).days) > 1:
+            continue
+        at = str(r.get("at") or "")
+        if at and lastmod[10:11] == "T":
+            try:
+                saved = datetime.fromisoformat(at.replace("Z", "+00:00"))
+                moved = datetime.fromisoformat(lastmod.replace("Z", "+00:00"))
+                if moved.tzinfo and saved.tzinfo and moved > saved + timedelta(minutes=15):
+                    continue
+            except ValueError:
+                pass
+        return True
+    return False
+
+
+def check_url(site: Site, url: str, in_sitemap: bool = True, in_llms: bool | None = None) -> dict:
+    """Fixes a new or updated page needs. `in_llms` is accepted for old callers and not checked."""
     g = fetch_as(url, "Googlebot")
-    gpt = fetch_as(url, "GPTBot")
-    res = {"url": url, "googlebot": "fail", "gptbot": "fail", "schema": [], "sitemap": in_sitemap, "llms": in_llms, "fixes": []}
+    res = {"url": url, "googlebot": "fail", "gptbot": "fail", "schema": [], "sitemap": in_sitemap, "fixes": [], "unverifiable": ""}
+    if is_challenge(g.status, g.headers, g.text):
+        # Bot protection verifies crawlers by IP: a crawler name from this runner proves nothing about Googlebot.
+        res.update(googlebot="unverifiable", gptbot="unverifiable",
+                   unverifiable=f"bot challenge (HTTP {g.status}) to Googlebot's user agent from this runner")
+        return res
+    if g.status in REFUSED:
+        browser = fetch(url, tries=2)
+        if browser.status != 200 or is_challenge(browser.status, browser.headers, browser.text):
+            res.update(googlebot="unverifiable", gptbot="unverifiable",
+                       unverifiable=f"HTTP {g.status} to Googlebot's user agent and {browser.status or browser.error} to a browser from this runner")
+        else:
+            res["fixes"].append(f"let Googlebot fetch the page (Googlebot's user agent gets {g.status}, a browser gets 200)")
+        return res
     if g.status != 200 or not g.is_html:
         res["fixes"].append(f"restore HTTP 200 (Googlebot got {g.status or g.error})")
         return res
+    gpt = fetch_as(url, "GPTBot")
     p = parse(url, g.text, g.status, g.headers)
     p.final_url = g.final_url
     q = parse(url, gpt.text, gpt.status, gpt.headers) if gpt.status == 200 and gpt.is_html else None
+    gpt_walled = is_challenge(gpt.status, gpt.headers, gpt.text)
     fx = res["fixes"]
     if p.noindex:
         fx.append("remove noindex")
@@ -57,16 +111,16 @@ def check_url(site: Site, url: str, in_sitemap: bool, in_llms: bool | None) -> d
     is_post = bool(p.published) or p.word_count >= 600
     if is_post and not p.has_type("Article", "BlogPosting", "NewsArticle", "Review", "HowTo", "Recipe"):
         fx.append("add Article/BlogPosting schema")
-    if len(p.faq) >= 2 and not p.has_type("FAQPage"):
-        fx.append(f"add FAQPage schema ({len(p.faq)} Q&A visible)")
     if p.og_image:
         og = fetch(p.og_image, head=True, tries=1, timeout=15)
         if og.status != 200:
             fx.append(f"fix og:image ({og.status or og.error})")
+        elif p.og_image_logo:
+            fx.append("set an og:image from the page, not the site logo")
     else:
         fx.append("set an og:image")
     gpt_ok = q is not None and q.text_chars > 1500 and not q.noindex
-    if not gpt_ok:
+    if not gpt_ok and not gpt_walled:
         fx.append(f"serve GPTBot the full page ({q.text_chars if q else gpt.status} chars)")
     brand_ok = any(b.lower() in (p.title + " " + p.og_title + " " + " ".join(str(b2.get('name', '')) for b2 in p.schema_of('Organization', 'WebSite'))).lower()
                    for b in site.brand_names)
@@ -78,9 +132,7 @@ def check_url(site: Site, url: str, in_sitemap: bool, in_llms: bool | None) -> d
         fx.append(f"fix {len(dead)} broken internal link(s), e.g. {dead[0]}")
     if not in_sitemap:
         fx.append("add to the sitemap")
-    if in_llms is False:
-        fx.append("add to llms.txt")
-    res.update({"googlebot": "pass" if not p.noindex else "fail", "gptbot": "pass" if gpt_ok else "fail",
+    res.update({"googlebot": "pass" if not p.noindex else "fail", "gptbot": "unverifiable" if gpt_walled else ("pass" if gpt_ok else "fail"),
                 "schema": p.jsonld_types[:4], "title": p.title})
     return res
 
@@ -145,7 +197,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         return {"urls": 0}
     known: dict[str, str] = state.get("known", {})
     since = state.get("last_run") or (datetime.now(timezone.utc) - timedelta(days=1)).isoformat(timespec="seconds")
-    changed = []
+    saves = engine_saves(site.domain, since[:10]) if known else {}
+    changed, engine_only = [], []
     for u, e in sitemap.items():
         k = norm_url(u)
         if not site.owns(u):
@@ -153,43 +206,63 @@ def run(ctx: Ctx, site: Site) -> dict:
         if known and k not in known:
             changed.append(u)
         elif e.lastmod and e.lastmod != known.get(k) and (e.lastmod >= since[:10] if not known else True):
-            changed.append(u)
+            (engine_only if engine_saved(e.lastmod, saves.get(k, [])) else changed).append(u)
     store.write_json(spath, {"last_run": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                              "known": {norm_url(u): e.lastmod for u, e in sitemap.items()}}, indent=None)
+    if engine_only:
+        ctx.log(f"[{site.domain}] publish-index: {len(engine_only)} lastmod change(s) were the engine's own saves; not re-checked")
     if not changed:
-        store.log_run("publish_index", site.domain, "no public URLs changed", day)
-        return {"urls": 0}
+        store.log_run("publish_index", site.domain, "no public URLs changed" + (f" ({len(engine_only)} engine saves skipped)" if engine_only else ""), day)
+        return {"urls": 0, "engine_saves_skipped": len(engine_only)}
     changed = changed[:40]
-    llms = read_llms(site)
-    llms_ok = any(l.status == 200 for l in llms)
-    llms_urls = set().union(*(l.urls for l in llms if l.status == 200)) if llms_ok else set()
-    results = pmap(lambda u: check_url(site, u, True, (norm_url(u) in llms_urls) if llms_ok else None), changed, workers=min(site.concurrency, 3))
-    passing = [r["url"] for r in results if not r["fixes"] or all(f.startswith(("add to llms", "shorten", "set an og", "write the brand")) for f in r["fixes"])]
+    lastmods = {u: sitemap[u].lastmod for u in changed}
+    results = pmap(lambda u: check_url(site, u, True), changed, workers=min(site.concurrency, 3))
+    checked = [r for r in results if not r["unverifiable"]]
+    unverifiable = [r for r in results if r["unverifiable"]]
+    passing = [r["url"] for r in checked if not r["fixes"] or all(f.startswith(("shorten", "set an og", "write the brand")) for f in r["fixes"])]
     submit = "report-only"
     if ctx.cfg.submit_for(site):
         submit = indexnow_submit(site, passing, ctx.log)
-    gsc = inspect(site, [r["url"] for r in results], ctx.log)
+    cutoff = date.fromordinal(day.toordinal() - INSPECT_AFTER_DAYS)
+    due = [r["url"] for r in checked if (_lastmod_day(lastmods[r["url"]]) or day) <= cutoff]
+    gsc = inspect(site, due, ctx.log)
     indexed = sum(1 for v in gsc.values() if v == "indexed")
-    need_fix = [r for r in results if r["fixes"]]
-    log_lines = [f"- {day} published {r['url']}; indexing: IndexNow {submit if r['url'] in passing else 'skipped'}, GSC {gsc.get(r['url'], 'not inspected')}"
+    need_fix = [r for r in checked if r["fixes"]]
+
+    def gsc_state(u: str) -> str:
+        return gsc.get(u) or (f"not inspected (edited < {INSPECT_AFTER_DAYS} days ago)" if u not in due else "not inspected")
+
+    log_lines = [f"- {day} published {r['url']}; "
+                 + (f"unverifiable from this runner: {r['unverifiable']}" if r["unverifiable"] else
+                    f"indexing: IndexNow {submit if r['url'] in passing else 'skipped'}, GSC {gsc_state(r['url'])}")
                  + (f"; fixes: {'; '.join(r['fixes'])}" if r["fixes"] else "") for r in results]
     store.prepend_section(site.domain, "Changelog", log_lines, keep=1500)
-    head = f"*Publish-to-index — {store.fmt_short(day)}* · {len(results)} URLs live · {indexed} indexed · {len(need_fix)} need a fix"
+    head = (f"*Publish-to-index — {store.fmt_short(day)}* · {len(results)} URLs live · {indexed} indexed · {len(need_fix)} need a fix"
+            + (f" · {len(unverifiable)} unverifiable" if unverifiable else ""))
+    walled = (f"Owner: let the autopilot runner past bot protection ({len(unverifiable)} pages unverifiable, see the action queue)"
+              if unverifiable else "")
     if not need_fix:
-        lines = [head, "Do next: nothing.", f"{len(results)} URLs passed every check · IndexNow {submit}"]
+        lines = [head, f"Do next: {walled or 'nothing.'}",
+                 f"{len(checked)} URLs passed every check · IndexNow {submit}" + (f" · {len(engine_only)} engine saves skipped" if engine_only else "")]
     else:
         lines = [head, "*Do next*"]
         for i, r in enumerate(need_fix[:3], 1):
-            owner = "Eng" if any(w in r["fixes"][0] for w in ("schema", "canonical", "noindex", "200", "GPTBot", "H1", "sitemap", "llms")) else "agent"
+            owner = "Eng" if any(w in r["fixes"][0] for w in ("schema", "canonical", "noindex", "200", "GPTBot", "Googlebot", "H1", "sitemap")) else "agent"
             lines.append(f"{i}. {owner}: {r['fixes'][0]} — {r['url']}")
+        if walled:
+            lines.append(f"{min(len(need_fix), 3) + 1}. {walled}")
         lines.append("*Why*")
-        for r in sorted(results, key=lambda r: -len(r["fixes"]))[:5]:
+        for r in sorted(checked, key=lambda r: -len(r["fixes"]))[:5]:
             lines.append(f"• {r['url']} · Googlebot {r['googlebot']} · GPTBot {r['gptbot']} · schema {'/'.join(r['schema']) or 'none'} · "
-                         f"sitemap {'pass' if r['sitemap'] else 'fail'} · llms {'n/a' if r['llms'] is None else ('pass' if r['llms'] else 'fail')} · "
-                         f"IndexNow {submit} · GSC {gsc.get(r['url'], 'n/a')}")
-        if len(results) > 5:
-            lines.append(f"{len(results) - len(need_fix)} more passed all checks")
+                         f"sitemap {'pass' if r['sitemap'] else 'fail'} · IndexNow {submit} · GSC {gsc_state(r['url'])}")
+        if len(checked) > 5:
+            lines.append(f"{len(checked) - len(need_fix)} more passed all checks")
         lines.append(f"Details → {ctx.master_link(site, 'Changelog')}")
+    if unverifiable:   # same key as the crawler's: one owner action per site, whichever module sees it first
+        store.add_action(site.domain, f"Bot protection stops the autopilot's checks on {len(unverifiable)} new/updated page(s), so they "
+                         f"were not checked: add a WAF rule that skips challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN secret",
+                         "publish-to-index", "Owner", link=unverifiable[0]["url"], evidence=unverifiable[0]["unverifiable"],
+                         impact=150.0, when=day, key=f"crawler vantage {site.domain}")
     # one tracker row per kind of fix, not per URL
     groups: dict[str, list[str]] = {}
     for r in need_fix:
@@ -199,4 +272,5 @@ def run(ctx: Ctx, site: Site) -> dict:
     for kind, urls in sorted(groups.items(), key=lambda kv: -len(kv[1]))[:4]:
         store.add_action(site.domain, f"{kind} on {len(urls)} new/updated page(s), e.g. {urlsplit(urls[0]).path}", "publish-to-index", "Eng",
                          link=urls[0], evidence=f"{day}: {len(urls)} pages", impact=10.0 + 2 * len(urls), when=day, key=f"publish {kind}")
-    return {"urls": len(results), "need_fix": len(need_fix), "indexed": indexed, "submit": submit, "post": publish(ctx, "publish-index", site, lines)}
+    return {"urls": len(results), "need_fix": len(need_fix), "indexed": indexed, "submit": submit, "unverifiable": len(unverifiable),
+            "engine_saves_skipped": len(engine_only), "inspected": len(due), "post": publish(ctx, "publish-index", site, lines)}

@@ -10,7 +10,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from urllib.parse import urlsplit
 
 import requests
@@ -100,11 +100,39 @@ def is_challenge(status: int, headers: dict, text: str) -> bool:
     return False
 
 
-def fetch(url: str, ua: str = BROWSER, timeout: float = 20, tries: int = 3, head: bool = False) -> Fetched:
-    """GET (or HEAD) with backoff. Never raises: failures come back with `error` set."""
+# Run-scoped memo of HEAD answers: publish-index, the crawler and the fixer HEAD the same nav links, og:images
+# and llms.txt targets many times a run (92% repeats measured on 2026-12-01). A process is one run, so it never
+# outlives the run; network failures are not kept, so they are asked again.
+_head_memo: dict[tuple[str, str], Fetched] = {}
+_memo_lock = threading.Lock()
+
+
+def clear_memo() -> None:
+    with _memo_lock:
+        _head_memo.clear()
+
+
+def fetch(url: str, ua: str = BROWSER, timeout: float = 20, tries: int = 3, head: bool = False, headers: dict | None = None) -> Fetched:
+    """GET (or HEAD) with backoff. Never raises: failures come back with `error` set.
+    `headers` adds request headers (conditional GETs send If-None-Match / If-Modified-Since); a 304 comes back
+    as status 304 with no body."""
+    memo_key = (url, ua) if head and not headers else None
+    if memo_key:
+        with _memo_lock:
+            hit = _head_memo.get(memo_key)
+        if hit is not None:
+            return replace(hit, headers=dict(hit.headers))
+    got = _fetch(url, ua, timeout, tries, head, headers)
+    if memo_key and got.status:
+        with _memo_lock:
+            _head_memo[memo_key] = got
+    return got
+
+
+def _fetch(url: str, ua: str, timeout: float, tries: int, head: bool, headers: dict | None) -> Fetched:
     started = time.monotonic()
     last_error = ""
-    extra = _extra_headers(url)
+    extra = {**(headers or {}), **_extra_headers(url)}
     for attempt in range(tries):
         try:
             sess = _session(ua)

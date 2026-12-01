@@ -20,9 +20,47 @@ MONEY = re.compile(r"[$€£]\s?\d")
 AFFILIATE_HOST = re.compile(r"(^|\.)(amazon\.[a-z.]+|amzn\.to|amzn\.eu|shareasale\.com|awin1\.com|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|dpbolvw\.net|kqzyfj\.com|linksynergy\.com|hop\.clickbank\.net|prf\.hn|avantlink\.com|flexlinkspro\.com|skimresources\.com|go\.skimresources\.com|sjv\.io|pxf\.io|7eer\.net|ojrq\.net|partnerstack\.com|impact\.com|shopstyle\.it|rstyle\.me|howl\.me|geni\.us|bit\.ly/amzn)$", re.I)
 AFFILIATE_PATH = re.compile(r"^/(go|recommends?|out|refer|visit|link|aff|affiliate)/", re.I)
 AD_MARKERS = re.compile(r"adsbygoogle|googlesyndication\.com|mediavine|ezoic|adthrive|raptive|scripts\.grow\.me|journeymv|monumetric|sovrn|adsense|pubmatic|amazon-adsystem", re.I)
-DISCLOSURE = re.compile(r"(as an amazon associate|affiliate (link|commission|disclosure)|we (may )?earn (a )?(small )?commission|this (post|article|page) (may )?contains? affiliate|paid commission|disclosure:)", re.I)
+DISCLOSURE = re.compile(r"(as an amazon associate|affiliate (link|commission|disclosure)|we (may )?(earn|receive|get) (a )?(small )?(commission|fee)|"
+                        r"earn from qualifying purchases|this (post|article|page) (may )?contains? affiliate|paid commission|disclosure:)", re.I)
 APP_SHELL_CHARS = 1500
 APP_MARKERS = re.compile(r'<div id="(root|app|__next|__nuxt|svelte)"[^>]*>\s*</div>|please enable javascript|you need to enable javascript|ng-app=', re.I)
+
+# ---- signals of effort, originality and trust (Google's helpful-content attributes) ----
+# First-person statements of use. They show a claim of experience, not proof of it: the score treats their
+# absence as a gap, never their presence as a guarantee.
+FIRST_HAND = re.compile(
+    r"\b(i|we)(\s+have|'ve)?\s+(personally\s+|actually\s+)?(tested|tried|used|measured|timed|weighed|bought|purchased|grown|grew|planted|"
+    r"repotted|propagated|trained|compared|wore|cooked|built|installed|ran)\b|"
+    r"\bin (my|our) (own )?(experience|testing|tests|trials?|garden|home|kitchen|house|apartment|greenhouse)\b|"
+    r"\b(hands-on|first-hand|firsthand)\b|"
+    r"\bafter (\d+|a few|several|two|three|four|six) (days|weeks|months|years) of (using|testing|wearing|growing|running)\b|"
+    r"\bour (test|testing) (results|data|process|team)\b|\bwhen (i|we) (tested|tried|used)\b", re.I)
+NEGATED = re.compile(r"\b(no|not|never|without|nor|don't|doesn't|didn't|haven't|hasn't|cannot|can't)\b[^.!?]{0,60}$", re.I)
+METHOD_TEXT = re.compile(
+    r"\b(how (we|i) (test|tested|review|reviewed|chose|picked|selected|evaluate|evaluated|rate|rated|rank|ranked|research|researched)|"
+    r"our (testing|review|research|selection|evaluation|rating) (process|method|methodology|criteria)|methodology|"
+    r"testing (process|method|criteria)|test (setup|criteria|results)|why (you can )?trust (us|me|our))\b", re.I)
+METHOD_PATH = re.compile(r"/(how-we-(test|review|rate|choose)|methodology|review-(process|policy|methodology)|testing-process)", re.I)
+STOCK_HOST = re.compile(r"(^|\.)(unsplash\.com|pexels\.com|pixabay\.com|shutterstock\.com|istockphoto\.com|gettyimages\.[a-z.]+|depositphotos\.com|"
+                        r"stock\.adobe\.com|ftcdn\.net|dreamstime\.com|freepik\.com|123rf\.com|bigstockphoto\.com|stocksy\.com|alamy\.com|"
+                        r"envato\.com|canva\.com)$", re.I)
+# stock libraries and image generators leave their names in downloaded file names
+STOCK_FILE = re.compile(r"(shutterstock|istock|gettyimages|adobestock|depositphotos|dreamstime|pexels|unsplash|pixabay|freepik|123rf|bigstock|"
+                        r"stocksy|alamy|envato|stock[-_]?photo|dall[-_.]?e|midjourney|ai[-_]generated|firefly|stable[-_]diffusion)", re.I)
+MERCHANT_IMG = re.compile(r"(^|\.)(media-amazon\.com|ssl-images-amazon\.com|images-amazon\.com|amazon-adsystem\.com|alicdn\.com|ebayimg\.com|"
+                          r"walmartimages\.com|scene7\.com)$", re.I)
+ICON_FILE = re.compile(r"(logo|icon|favicon|avatar|gravatar|badge|button|sprite|spacer|pixel|placeholder|emoji|loader|loading)", re.I)
+CAMERA_FILE = re.compile(r"(^|[/_-])(img|dsc|dscn|dscf|pxl|mvimg|gopr|dji|p\d{7})[-_]?\d{3,}", re.I)
+LOGO_FILE = re.compile(r"(^|[/_.-])(logo|logos|favicon|site-?icon|apple-touch-icon)([/_.-]|\d|$)", re.I)
+BYLINE_CLASS = re.compile(r"(^|[\s_-])(byline|by-line|post-author|entry-author|author-name|meta-author|vcard|writer)([\s_-]|$)", re.I)
+YEAR = re.compile(r"\b(20\d{2})\b")
+ROBOTS_DIRECTIVES = {"all", "index", "follow", "noindex", "nofollow", "none", "nosnippet", "indexifembedded", "notranslate", "noimageindex",
+                     "noarchive", "nocache", "max-snippet", "max-image-preview", "max-video-preview", "unavailable_after", "ai-grounding",
+                     "noai", "noimageai"}
+HISTORY_PUSH = re.compile(r"history\.(pushState|replaceState)\s*\(")
+POPSTATE = re.compile(r"""addEventListener\s*\(\s*['"]popstate|onpopstate\s*=|\.on\(\s*['"]popstate""")
+ORG_TYPES = {"organization", "localbusiness", "corporation", "store", "onlinestore", "onlinebusiness", "professionalservice",
+             "homeandconstructionbusiness", "restaurant", "medicalbusiness", "legalservice", "financialservice", "educationalorganization", "ngo"}
 
 
 def is_shell(text_chars: int, html: str) -> bool:
@@ -87,6 +125,27 @@ class PageFacts:
     email_capture: bool = False
     shell: bool = False
     main_text: str = ""
+    # who, how, why (trust) and effort, originality, skill (experience)
+    intent: str = ""             # best | vs | review | alternatives | list | "" (commercial-investigation pages)
+    byline: str = ""             # visible author name next to the copy
+    author_url: str = ""         # the author's bio page (byline link, rel=author or schema author url)
+    author_type: str = ""        # schema type of the article's author (Person, Organization)
+    first_hand: int = 0          # first-person statements of use ("we tested", "in my experience")
+    first_hand_examples: list[str] = field(default_factory=list)
+    images_own: int = 0          # main-content images hosted by the site, not stock, merchant or AI-generated
+    images_camera: int = 0       # own images whose file names come straight from a camera (IMG_1234, DSC_0042)
+    images_stock: int = 0        # stock-library or image-generator images (by host or file name)
+    images_merchant: int = 0     # product images hot-linked from a merchant (Amazon and similar)
+    methodology: bool = False    # a "how we tested" section, or a link to a methodology page
+    citation_domains: list[str] = field(default_factory=list)   # distinct outside sources cited in the copy
+    title_years: list[int] = field(default_factory=list)        # years the title is dated with ("in 2025", "(2025)")
+    snippet_block: str = ""      # nosnippet / max-snippet:0 for Google, and where it was set
+    nosnippet_share: float = 0.0 # share of the main copy inside data-nosnippet
+    bing_grounding: bool = False # Bingbot ai-grounding:disallow (header or meta)
+    back_button: bool = False    # inline script pushes history entries and handles popstate
+    og_image_logo: bool = False  # og:image is the site logo
+    reviews: list[dict] = field(default_factory=list)   # Review markup: item_count, item_types, item_names, author_type, author_name
+    ratings: list[dict] = field(default_factory=list)   # AggregateRating markup: item_types, item_names, count
 
     @property
     def noindex(self) -> bool:
@@ -184,6 +243,12 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
         p.jsonld += _flatten_jsonld(data)
     p.jsonld_types = sorted({t for b in p.jsonld for t in _types(b)})
     p.ads = bool(AD_MARKERS.search(html))
+    p.reviews, p.ratings = _review_markup(p.jsonld)
+    # Back-button hijacking pushes history entries and catches popstate. Only inline scripts are visible
+    # here (external files are not fetched), so this is a "possible", for a person to confirm in a browser.
+    inline = " ".join(t.get_text() for t in soup.find_all("script") if not t.get("src") and "json" not in (t.get("type") or "").lower())
+    p.back_button = bool(HISTORY_PUSH.search(inline) and POPSTATE.search(inline))
+    p.snippet_block, p.bing_grounding = _snippet_controls(soup, p.x_robots)
 
     html_tag = soup.find("html")
     p.lang = (html_tag.get("lang") or "") if html_tag else ""
@@ -195,16 +260,26 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
     p.og_title = _meta(soup, property="og:title")
     p.og_description = _meta(soup, property="og:description")
     p.og_image = _meta(soup, property="og:image")
+    if p.og_image:
+        og = urljoin(url, p.og_image)
+        p.og_image_logo = bool(LOGO_FILE.search(urlsplit(og).path)) or og in _logo_urls(p.jsonld, url)
     p.author = _meta(soup, name="author")
     p.published = _date(_meta(soup, property="article:published_time"))
     p.modified = _date(_meta(soup, property="article:modified_time") or _meta(soup, property="og:updated_time"))
+    by_id = {b["@id"]: b for b in p.jsonld if isinstance(b.get("@id"), str)}
     for block in p.jsonld:
         p.published = p.published or _date(block.get("datePublished"))
         p.modified = p.modified or _date(block.get("dateModified"))
-        if not p.author and block.get("author"):
+        if block.get("author") and not (p.author and p.author_type):
             a = block["author"]
             a = a[0] if isinstance(a, list) and a else a
-            p.author = (a.get("name", "") if isinstance(a, dict) else str(a))[:80]
+            if isinstance(a, dict) and isinstance(a.get("@id"), str) and a["@id"] in by_id:
+                a = {**by_id[a["@id"]], **a}   # Yoast and Rank Math point to a Person node elsewhere in the graph
+            p.author = p.author or (a.get("name", "") if isinstance(a, dict) else str(a))[:80]
+            if isinstance(a, dict):
+                p.author_type = p.author_type or (_types(a) or [""])[0]
+                u = a.get("url") or (a.get("@id") if str(a.get("@id", "")).startswith("http") and "#" not in a.get("@id", "") else "")
+                p.author_url = p.author_url or (str(u) if isinstance(u, str) else "")
     if not p.published:
         t = soup.find("time", attrs={"datetime": True})
         p.published = _date(t.get("datetime")) if t else ""
@@ -215,6 +290,10 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
     body = soup.body or soup
     p.text_chars = len(_text(body))
     p.shell = is_shell(p.text_chars, html)
+    byline, author_link = _byline(soup, body, url, host)
+    p.byline = byline
+    p.author = p.author or byline
+    p.author_url = author_link or p.author_url
 
     for level in range(1, 5):
         for h in body.find_all(f"h{level}"):
@@ -241,11 +320,25 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
     p.stats = len(NUMBER.findall(main_text)) + len(MONEY.findall(main_text))
     p.faq = _faq(main)
     p.disclosure = bool(DISCLOSURE.search(_text(body)))
+    p.intent = page_intent(url, p.title, p.h1)
+    p.title_years = title_years(p.title)
+    # "we do not claim hands-on testing" is a disclaimer, not experience
+    marks = [m.group(0) for m in FIRST_HAND.finditer(main_text) if not NEGATED.search(main_text[max(0, m.start() - 80):m.start()])]
+    p.first_hand, p.first_hand_examples = len(marks), list(dict.fromkeys(marks))[:3]
+    # in the copy itself: a site-wide footer link to a review policy is not a method for this page
+    p.methodology = any(METHOD_TEXT.search(_text(h)) for h in main.find_all(["h2", "h3", "h4", "h5", "strong", "b"])) or any(
+        METHOD_PATH.search(urlsplit(urljoin(url, a["href"])).path) for a in main.find_all("a", href=True))
+    p.nosnippet_share = _nosnippet_share(main, len(main_text))
 
     for img in main.find_all("img"):
         p.images += 1
         if not (img.get("alt") or "").strip():
             p.images_no_alt += 1
+        kind = image_kind(img, url, host)
+        p.images_own += kind in ("own", "camera")
+        p.images_camera += kind == "camera"
+        p.images_stock += kind == "stock"
+        p.images_merchant += kind == "merchant"
 
     internal, external = set(), set()
     for a in body.find_all("a", href=True):
@@ -269,10 +362,222 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
     p.external_links = sorted(external)
     in_main = {urljoin(url, a["href"]).split("#")[0] for a in main.find_all("a", href=True)}
     p.authority_links = sum(1 for u in external if u in in_main and not _social(u))
+    cited = {urlsplit(u).netloc.lower().split(":")[0].removeprefix("www.") for u in external if u in in_main and not _social(u)}
+    p.citation_domains = sorted(d for d in cited if d and not d.endswith("." + host))   # the site's own subdomains cite nothing
     return p
 
 
-SOCIAL = re.compile(r"(facebook|twitter|x\.com|instagram|pinterest|linkedin|tiktok|youtube\.com/(c|channel|@)|whatsapp|t\.me|reddit\.com/(user|u)/|gravatar|wordpress\.org|w\.org)", re.I)
+# ---------------- experience and trust signals ----------------
+
+def page_intent(url: str, title: str, h1: str) -> str:
+    """The commercial-investigation shape of a page: vs, alternatives, best, review, list, or ""."""
+    path = urlsplit(url).path.strip("/").lower()
+    words = path.rsplit("/", 1)[-1].replace("-", " ").replace("_", " ")
+    texts = [words, title.lower().strip(), h1.lower().strip()]
+    if any(re.search(r"(^|\s)(vs\.?|versus)(\s|$)", t) for t in texts):
+        return "vs"
+    if any(re.search(r"\balternatives?\b", t) for t in texts):
+        return "alternatives"
+    if any(re.search(r"^(the\s+)?(\d{1,3}\s+)?best\b|\b(ranking|ranked)\b.*\bbest\b|\btop picks?\b", t) for t in texts):
+        return "best"
+    if path.split("/", 1)[0] in ("review", "reviews") or re.search(r"(^|\s)review(\s20\d\d)?$", words) or \
+            any(re.search(r"\breview\b\s*([:(|–—-]|20\d\d|$)", t) for t in texts[1:]):
+        return "review"
+    if any(re.search(r"^(top\s+)?\d{1,3}\s+[a-z]|\btop\s+\d{1,3}\b", t) for t in texts):
+        return "list"
+    return ""
+
+
+def title_years(title: str) -> list[int]:
+    """Years a title is dated with ("Best X in 2025", "X (2025)", "2025 Guide", "Best X 2025 | Site"); years that
+    name history ("since 2010", "from 2019 to 2024") are not dates of the page."""
+    out = []
+    for m in YEAR.finditer(title):
+        before, after = title[:m.start()].rstrip().lower(), title[m.end():].lstrip().lower()
+        if re.search(r"(\b(since|from|until|till|between|before|after|by|circa|to)|\d{4}\s*[-–])\s*$", before):
+            continue
+        if re.search(r"(\b(in|for|of|updated|update|edition)|[(\[])\s*$", before) or not after or after[0] in ")]|:–—-," \
+                or re.match(r"(guide|update|edition|review|reviews|picks|list|ranking|rankings|buyer)", after) \
+                or re.search(r"\b(best|top)\b", title, re.I):
+            out.append(int(m.group(1)))
+    return out
+
+
+def robots_directives(value: str, ua: str = "*") -> list[tuple[str, str]]:
+    """(user agent, directive) pairs from a robots meta content or an X-Robots-Tag value.
+    "googlebot: nosnippet, otherbot: noindex" scopes directives to a crawler; "max-snippet: 0" is a directive."""
+    out, current = [], ua.lower()
+    for token in value.split(","):
+        t = token.strip().lower()
+        head, sep, rest = t.partition(":")
+        if sep and head.strip() not in ROBOTS_DIRECTIVES:
+            current, t = head.strip(), rest.strip()
+        if t:
+            out.append((current, re.sub(r"\s+", "", t)))
+    return out
+
+
+def _snippet_controls(soup, x_robots: str) -> tuple[str, bool]:
+    """(the nosnippet/max-snippet:0 directive Google gets and where, Bingbot ai-grounding:disallow set)."""
+    found = [(d, "X-Robots-Tag") for d in robots_directives(x_robots)]
+    for tag in soup.find_all("meta", attrs={"name": re.compile(r"^(robots|googlebot|bingbot)$", re.I)}):
+        name = tag.get("name", "").lower()
+        found += [(d, f"meta {name}") for d in robots_directives(tag.get("content") or "", "*" if name == "robots" else name)]
+    block = next((f"{d} ({where})" for (ua, d), where in found if ua in ("*", "googlebot") and (d == "nosnippet" or d == "max-snippet:0")), "")
+    grounding = any(ua in ("*", "bingbot") and d == "ai-grounding:disallow" for (ua, d), _ in found)
+    return block, grounding
+
+
+def _nosnippet_share(main: Tag, main_chars: int) -> float:
+    """Share of the main copy that data-nosnippet hides from snippets and AI Overviews."""
+    if not main_chars:
+        return 0.0
+    if main.has_attr("data-nosnippet") or main.find_parent(attrs={"data-nosnippet": True}):
+        return 1.0
+    hidden = sum(len(_text(t)) for t in main.find_all(attrs={"data-nosnippet": True}) if not t.find_parent(attrs={"data-nosnippet": True}))
+    return round(min(1.0, hidden / main_chars), 2)
+
+
+def _img_src(img: Tag) -> str:
+    """The real image URL: lazy loaders keep it in a data-*src attribute (data-src, data-lazy-src, data-lzl-src…)
+    and put a data: placeholder in src."""
+    lazy = [v for k, v in img.attrs.items() if k.startswith("data-") and k.endswith("src") and isinstance(v, str)]
+    for v in [*lazy, img.get("src") or ""]:
+        v = v.strip()
+        if v and not v.startswith("data:"):
+            return v
+    srcset = next((v for k, v in img.attrs.items() if k.endswith("srcset") and isinstance(v, str) and v.strip()), "").strip()
+    return srcset.split(",")[0].split()[0] if srcset else ""
+
+
+def image_kind(img: Tag, page_url: str, host: str) -> str:
+    """own | camera | stock | merchant | icon | other. File names are the evidence: a stock photo saved under a
+    neutral name still counts as own, so own photos are a ceiling, camera file names a floor."""
+    src = _img_src(img)
+    if not src:
+        return "icon"
+    parts = urlsplit(urljoin(page_url, src))
+    img_host, path = parts.netloc.lower().split(":")[0].removeprefix("www."), parts.path
+    name = path.rsplit("/", 1)[-1]
+    small = any(str(img.get(a, "")).isdigit() and int(img.get(a)) < 100 for a in ("width", "height"))
+    if small or name.lower().endswith((".svg", ".gif")) or ICON_FILE.search(name):
+        return "icon"
+    if STOCK_HOST.search(img_host) or STOCK_FILE.search(name):
+        return "stock"
+    if MERCHANT_IMG.search(img_host):
+        return "merchant"
+    if img_host == host or img_host.endswith("." + host) or f"/{host}/" in path.lower():   # own host, subdomain or image CDN
+        return "camera" if CAMERA_FILE.search(name) else "own"
+    return "other"
+
+
+def _logo_urls(blocks: list[dict], base: str) -> set[str]:
+    """Logo image URLs declared in the structured data (Organization/publisher logo)."""
+    out = set()
+    for node in _walk(blocks):
+        logo = node.get("logo")
+        for v in (logo if isinstance(logo, list) else [logo]):
+            u = v.get("url") or v.get("contentUrl") if isinstance(v, dict) else v
+            if isinstance(u, str) and u:
+                out.add(urljoin(base, u))
+    return out
+
+
+def _walk(node, seen: set | None = None):
+    """Every dict inside parsed JSON-LD, once."""
+    seen = set() if seen is None else seen
+    if isinstance(node, list):
+        for x in node:
+            yield from _walk(x, seen)
+    elif isinstance(node, dict) and id(node) not in seen:
+        seen.add(id(node))
+        yield node
+        for v in node.values():
+            if isinstance(v, (dict, list)):
+                yield from _walk(v, seen)
+
+
+def _named(items) -> tuple[list[str], list[str]]:
+    types, names = [], []
+    for it in items:
+        if isinstance(it, dict):
+            types += _types(it)
+            if it.get("name"):
+                names.append(str(it["name"])[:120])
+        elif isinstance(it, str):
+            names.append(it[:120])
+    return types, names
+
+
+def _review_markup(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Review and AggregateRating markup, summarised for the review-snippet rules: what is reviewed (one item?),
+    by whom (a person?), and how many ratings are claimed."""
+    reviews, ratings, seen = [], [], set()
+
+    def visit(node, parent=None, key=""):
+        if isinstance(node, list):
+            for x in node:
+                visit(x, parent, key)
+            return
+        if not isinstance(node, dict) or id(node) in seen:
+            return
+        seen.add(id(node))
+        types = {t.lower() for t in _types(node)}
+        if types & {"review", "criticreview"}:
+            item = node.get("itemReviewed") or (parent if key in ("review", "reviews") else None)
+            items = item if isinstance(item, list) else ([item] if item else [])
+            count = len(items)
+            for it in items:   # a "review" of a list is a review of many things
+                if isinstance(it, dict) and {t.lower() for t in _types(it)} & {"itemlist", "collectionpage"}:
+                    count = max(count, int(it.get("numberOfItems") or 0) or len(it.get("itemListElement") or []) or 2)
+            a = node.get("author")
+            a = a[0] if isinstance(a, list) and a else a
+            itypes, inames = _named(items)
+            reviews.append({"item_count": count, "item_types": itypes, "item_names": inames,
+                            "item_urls": [str(it.get("url", "")) for it in items if isinstance(it, dict) and it.get("url")],
+                            "author_type": (_types(a) or [""])[0] if isinstance(a, dict) else "",
+                            "author_name": (str(a.get("name", "")) if isinstance(a, dict) else str(a or ""))[:80]})
+        if "aggregaterating" in types or (key == "aggregateRating" and not types):
+            item = node.get("itemReviewed") or (parent if key == "aggregateRating" else None)
+            items = item if isinstance(item, list) else ([item] if item else [])
+            itypes, inames = _named(items)
+            try:
+                count = int(float(str(node.get("ratingCount") or node.get("reviewCount") or 0).replace(",", "")))
+            except ValueError:
+                count = 0
+            ratings.append({"item_types": itypes, "item_names": inames, "count": count,
+                            "item_urls": [str(it.get("url", "")) for it in items if isinstance(it, dict) and it.get("url")]})
+        for k, v in node.items():
+            if isinstance(v, (dict, list)):
+                visit(v, node, k)
+
+    visit(blocks)
+    return reviews, ratings
+
+
+def _byline(soup, body: Tag, url: str, host: str) -> tuple[str, str]:
+    """(visible author name, link to the author's page) from the byline, before chrome is stripped."""
+    link = soup.find("a", rel=lambda v: v and "author" in (v if isinstance(v, list) else [v])) or \
+        next((a for a in body.find_all("a", href=True) if "/author/" in a["href"] and
+              (urlsplit(urljoin(url, a["href"])).netloc.lower().removeprefix("www.") in (host, ""))), None)
+    head_link = soup.find("link", rel=lambda v: v and "author" in (v if isinstance(v, list) else [v]))
+    href = urljoin(url, link["href"]) if link is not None and link.get("href") else (
+        urljoin(url, head_link["href"]) if head_link is not None and head_link.get("href") else "")
+    name = _text(link) if link is not None else ""
+    if not name or len(name) > 60:
+        el = next((t for t in body.find_all(True) if _byline_class(t) and 0 < len(_text(t)) <= 80), None)
+        name = _text(el) if el is not None else ""
+    name = re.sub(r"^(written\s+by|reviewed\s+by|posted\s+by|by|author|about(\s+the\s+author)?)\s*:?\s*", "", name, flags=re.I).strip()
+    return (name[:80] if 1 < len(name) <= 60 else ""), href
+
+
+def _byline_class(tag: Tag) -> bool:
+    cls = " ".join(tag.get("class") or []) + " " + (tag.get("id") or "")
+    return bool(cls.strip()) and bool(BYLINE_CLASS.search(cls))
+
+
+SOCIAL = re.compile(r"(facebook|twitter|x\.com|instagram|pinterest|linkedin|tiktok|youtube\.com/(c|channel|@)|whatsapp|t\.me|reddit\.com/(user|u)/|gravatar|wordpress\.org|w\.org|"
+                    r"quora\.com/profile|tumblr\.com|medium\.com/@|threads\.net|bsky\.app)", re.I)
 
 
 def _social(url: str) -> bool:

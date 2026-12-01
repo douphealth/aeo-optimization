@@ -64,11 +64,11 @@ def test_answers_first():
     assert not off and "terms" in why
 
 
-def test_audit_flags_faq_schema_and_noindex():
+def test_audit_no_longer_scores_faq_markup_and_flags_noindex():
     p = parse("https://plantastichaven.com/how-cold-can-philodendron-tolerate/", ARTICLE.replace("Anything below", "Anything below " + "word " * 700))
     a = audit(p, PageContext(site=SITE, question="how cold can philodendron tolerate", today=date(2026, 11, 28)))
     codes = a.codes()
-    assert "faq_schema_missing" in codes and next(i for i in a.issues if i.code == "faq_schema_missing").auto == "faq_schema"
+    assert "faq_schema_missing" not in codes and not any(i.auto == "faq_schema" for i in a.issues)   # FAQ rich results ended 2026-05-07
     assert "no_direct_answer" not in codes
     assert a.kind == "article" and 0 < a.score < 100
     p2 = parse("https://plantastichaven.com/x/", ARTICLE.replace("<head>", '<head><meta name="robots" content="noindex,follow">'))

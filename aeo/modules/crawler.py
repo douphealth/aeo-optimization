@@ -14,14 +14,19 @@ from collections import Counter
 from dataclasses import asdict
 from urllib.parse import urlsplit
 
-from .. import store
+from datetime import timedelta
+
+from .. import quality, store
 from ..config import Site, norm_url
 from ..discover import read_llms, read_robots, read_sitemaps
-from ..http import AI_CRAWLERS, BYPASS_HEADER, CRAWLERS, fetch, fetch_as, is_challenge, pmap
+from ..http import AI_CRAWLERS, BYPASS_HEADER, CRAWLERS, Fetched, fetch, fetch_as, is_challenge, pmap
 from ..page import is_shell, parse
-from ..score import PageContext, audit
+from ..score import SCORE_VERSION, PageContext, audit
 from ..searchdata import load as load_search
 from . import Ctx, owner_dm, publish
+
+RECENT_DAYS = 14        # a URL first seen in the sitemap this recently is crawled every day
+PROBES = 3              # fetches per crawler before deciding the host challenges that crawler from this runner
 
 COMPARISON = re.compile(r"(^|[/-])(vs|versus|alternatives?|compare|comparison|best)([/-]|$)", re.I)
 _TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
@@ -88,6 +93,10 @@ def quick_facts(f) -> dict:
     }
     if is_challenge(f.status, f.headers, f.text):
         facts["challenge"] = True
+    elif f.status == 200:   # validators for tomorrow's conditional GET, where the site sends them
+        for header, key in (("etag", "etag"), ("last-modified", "last_modified")):
+            if f.headers.get(header):
+                facts[key] = f.headers[header][:200]
     return facts
 
 
@@ -95,8 +104,13 @@ def _hash(s: str) -> int:
     return int(hashlib.sha1(s.encode()).hexdigest()[:8], 16)
 
 
-def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: Counter, day) -> tuple[list[str], set[str]]:
-    """The URLs to check today, and the ones that get the full crawler set."""
+def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: Counter, day,
+                   first_seen: dict[str, str] | None = None) -> tuple[list[str], set[str]]:
+    """The URLs to check today, and the ones that get the full crawler set.
+
+    "Recent" means first seen in the sitemap within RECENT_DAYS, not a recent lastmod: the fixer's own saves move
+    lastmod, which put 98-99% of two sites in the always-crawl set and defeated the weekly rotation. The always set
+    is capped at max_pages; what it cannot hold rotates with the rest, so every URL is still checked weekly."""
     def in_sections(u: str) -> bool:
         path = urlsplit(u).path or "/"
         return not site.page_sections or path == "/" or any(path.startswith(p) for p in site.page_sections)
@@ -104,7 +118,8 @@ def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: C
     urls = [u for u in sitemap if site.owns(u) and in_sections(u)]
     critical = {site.abs(p) for p in site.critical_pages} | {site.home}
     comparisons = {u for u in urls if COMPARISON.search(urlsplit(u).path)}
-    recent = {u for u in urls if sitemap[u].lastmod[:10] >= str(day.fromordinal(day.toordinal() - 60))}
+    since = str(day - timedelta(days=RECENT_DAYS))
+    recent = {u for u in urls if (first_seen or {}).get(norm_url(u), "") >= since}
     top_demand = {u for u, _ in sorted(((u, demand.get(norm_url(u), 0)) for u in urls), key=lambda x: -x[1])[:20] if _ > 0}
     by_norm = {norm_url(u): u for u in urls}
     top_cited = {by_norm[k] for k, _ in cited.most_common(40) if k in by_norm}
@@ -112,12 +127,87 @@ def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: C
     full_set = critical | top_cited
     if len(urls) + len(critical) <= site.max_pages:
         return list(dict.fromkeys([*critical, *urls])), full_set
-    always = list(dict.fromkeys([*critical, *sorted(comparisons), *sorted(recent), *sorted(top_demand), *sorted(top_cited)]))
+    always = list(dict.fromkeys([*critical, *sorted(recent), *sorted(top_cited), *sorted(top_demand), *sorted(comparisons)]))
+    always = always[:max(site.max_pages, len(critical))]
     rest = sorted((u for u in urls if u not in set(always)), key=_hash)
     chunk = math.ceil(len(rest) / 7)
     allowance = max(site.max_pages - len(always), chunk)  # never lose weekly coverage
     start = (day.toordinal() % 7) * chunk
     return always + rest[start:start + allowance], full_set
+
+
+def update_first_seen(base: dict | None, sitemap_norms: set[str], day) -> dict[str, str]:
+    """{norm url: day first seen in the sitemap} for URLs that appeared since tracking began, kept 30 days.
+    URLs already listed when tracking began are not recent. A run after an incomplete or failed sitemap read, or a
+    jump of more than half the sitemap, marks nothing new: that is a read glitch, not publishing."""
+    base = base or {}
+    first_seen = dict(base.get("first_seen") or {})
+    prev = set(base.get("sitemap_urls") or [])
+    if prev and base.get("sitemap_complete", True) and sitemap_norms:
+        new = [k for k in sitemap_norms if k not in prev and k not in first_seen]
+        if len(new) <= max(50, len(prev) // 2):
+            first_seen.update({k: str(day) for k in new})
+    if not sitemap_norms:
+        return first_seen
+    keep = str(day - timedelta(days=30))
+    return {k: v for k, v in sorted(first_seen.items()) if v >= keep and k in sitemap_norms}
+
+
+def conditional_jobs(jobs: list[tuple[str, str]], rows: dict, full_set: set[str], audit_rows: dict, day) -> set[tuple[str, str]]:
+    """Fetches that may be conditional GETs (If-None-Match / If-Modified-Since) because yesterday's row holds
+    validators. Never for full-crawler-set URLs, and each URL gets one full GET a week on its own weekday, since a
+    cache's 304 could hide a change. Googlebot's fetch feeds the audit, so it is conditional only when the audit
+    row was made by this score version."""
+    out = set()
+    for u, ua in jobs:
+        row = rows.get(f"{u}|{ua}") or {}
+        if row.get("status") != 200 or row.get("challenge") or not (row.get("etag") or row.get("last_modified")):
+            continue
+        if u in full_set or (day.toordinal() + _hash(u)) % 7 == 0:
+            continue
+        if ua == "Googlebot" and (audit_rows.get(norm_url(u)) or {}).get("v") != SCORE_VERSION:
+            continue
+        out.add((u, ua))
+    return out
+
+
+def fetch_jobs(jobs: list[tuple[str, str]], rows: dict, conditional: set, workers: int) -> tuple[dict, set[str]]:
+    """Fetch (url, crawler) jobs. PROBES URLs per crawler go first: a crawler whose probes all get a bot challenge
+    is not asked again on this host this run (its other fetches come back as skipped challenges, so the vantage
+    check marks them unverifiable without ~300 wasted GETs a day). Returns ({job: Fetched}, walled crawlers)."""
+    def get(job):
+        u, ua = job
+        row = rows.get(f"{u}|{ua}") or {}
+        headers = {}
+        if job in conditional:
+            if row.get("etag"):
+                headers["If-None-Match"] = row["etag"]
+            if row.get("last_modified"):
+                headers["If-Modified-Since"] = row["last_modified"]
+        return fetch_as(u, ua, timeout=20, headers=headers or None)
+
+    by_ua: dict[str, list[tuple[str, str]]] = {}
+    for j in jobs:
+        by_ua.setdefault(j[1], []).append(j)
+    probes = [j for ua_jobs in by_ua.values() for j in ua_jobs[:PROBES]]
+    fetched = dict(zip(probes, pmap(get, probes, workers=workers)))
+    walled = {ua for ua, ua_jobs in by_ua.items()
+              if all(is_challenge(fetched[j].status, fetched[j].headers, fetched[j].text) for j in ua_jobs[:PROBES])}
+    rest = [j for j in jobs if j not in fetched and j[1] not in walled]
+    fetched.update(zip(rest, pmap(get, rest, workers=workers)))
+    for j in jobs:
+        fetched.setdefault(j, Fetched(url=j[0], error="skipped: bot challenge on every probe"))
+    return fetched, walled
+
+
+def job_facts(job: tuple[str, str], f: Fetched, rows: dict, walled: set[str]) -> dict:
+    """The baseline facts for one fetch: a 304 keeps yesterday's row, a skipped fetch is a challenge."""
+    old = rows.get(f"{job[0]}|{job[1]}")
+    if f.status == 304 and old:
+        return dict(old)
+    if job[1] in walled and not f.status:
+        return {"status": 0, "error": f.error, "challenge": True}
+    return quick_facts(f)
 
 
 def _cited_counts(domain: str, day) -> Counter:
@@ -224,23 +314,34 @@ def run(ctx: Ctx, site: Site) -> dict:
     for k, v in sd.bing_pages.items():
         demand[k] = demand.get(k, 0) + v.get("clicks", 0)
     cited = _cited_counts(site.domain, day)
-    urls, full_set = build_page_set(site, sitemap, demand, cited, day)
+    bpath = store.data("crawl", f"{site.domain}.json")
+    rpath = store.data("crawl", f"{site.domain}-rows.json")
+    base = store.read_json(bpath)
+    if base is not None and "rows" not in base:
+        base["rows"] = store.read_json(rpath, {}) or {}
+    old_rows = (base or {}).get("rows", {})
+    first_seen = update_first_seen(base, {norm_url(u) for u in sitemap}, day)
+    urls, full_set = build_page_set(site, sitemap, demand, cited, day, first_seen)
     log(f"[{site.domain}] {len(sitemap)} sitemap URLs, checking {len(urls)} today ({len(full_set)} with every crawler)")
 
     jobs = [(u, ua) for u in urls for ua in (CRAWLERS if u in full_set else ("Googlebot", "GPTBot"))]
-    fetched = dict(zip(jobs, pmap(lambda j: fetch_as(j[0], j[1], timeout=20), jobs, workers=site.concurrency)))
-    facts = {f"{u}|{ua}": quick_facts(f) for (u, ua), f in fetched.items()}
+    audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
+    conditional = conditional_jobs(jobs, old_rows, full_set, audit_rows, day)
+    fetched, walled = fetch_jobs(jobs, old_rows, conditional, site.concurrency)
+    all_facts = {f"{u}|{ua}": job_facts((u, ua), f, old_rows, walled) for (u, ua), f in fetched.items()}
+    revalidated = sum(1 for f in fetched.values() if f.status == 304)
+    if conditional:
+        log(f"[{site.domain}] {len(conditional)} conditional GETs, {revalidated} unchanged (304)")
+    host_walled = bool(walled) and walled >= {ua for _, ua in jobs}
+    if walled:
+        log(f"[{site.domain}] bot challenge on every probe for {', '.join(sorted(walled))}: their other fetches skipped this run")
+    facts = all_facts
     unverifiable, vantage_why = vantage_check(site, facts, log)
     if unverifiable:
         jobs = [j for j in jobs if j[0] not in unverifiable]
         facts = {k: v for k, v in facts.items() if k.split("|")[0] not in unverifiable}
 
     # ---------- baseline ----------
-    bpath = store.data("crawl", f"{site.domain}.json")
-    rpath = store.data("crawl", f"{site.domain}-rows.json")
-    base = store.read_json(bpath)
-    if base is not None and "rows" not in base:
-        base["rows"] = store.read_json(rpath, {}) or {}
     robots_known = robots.status != 0 and robots.status not in BLOCK_STATUS and robots.status < 500
     if not robots_known and base:  # refused or down: yesterday's rules still stand, nothing to compare
         robots_state = {k: base.get(k) for k in ("robots_status", "robots_text", "blocked_ai")}
@@ -250,11 +351,10 @@ def run(ctx: Ctx, site: Site) -> dict:
         **robots_state,
         "sitemap_urls": sorted(norm_url(u) for u in sitemap), "sitemap_complete": not sitemap_failures,
         "sitemap_failures": sitemap_failures[:20], "llms_urls": sorted(llms_urls),
-        "llms_status": llms_main.status if llms_main else 0,
+        "llms_status": llms_main.status if llms_main else 0, "first_seen": first_seen,
     }
     regs, fixes = [], []
     if base:
-        old_rows = base.get("rows", {})
         for (u, ua) in jobs:
             new = facts[f"{u}|{ua}"]
             g = facts.get(f"{u}|Googlebot")
@@ -296,7 +396,12 @@ def run(ctx: Ctx, site: Site) -> dict:
     store.write_rows(rpath, dict(sorted(rows.items())))
 
     # ---------- page audit (Googlebot fetch) ----------
-    audits = _audit_pages(ctx, site, fetched, facts, [u for u in urls if u not in unverifiable], sitemap, llms_urls if llms_main and llms_main.status == 200 else None, robots, sd)
+    # A page unverifiable only because an AI crawler was challenged is still audited from Googlebot's own fetch.
+    auditable = [u for u in urls if u not in unverifiable or (all_facts.get(f"{u}|Googlebot") or {}).get("status") == 200
+                 and not blocked(all_facts.get(f"{u}|Googlebot") or {})]
+    site_links: set[str] = set()
+    audits = _audit_pages(ctx, site, fetched, facts, auditable, sitemap, robots, sd, site_links)
+    quality_result = quality.run(ctx, site, sitemap, site_links, sd)
 
     # ---------- change history ----------
     if regs or fixes:
@@ -307,13 +412,21 @@ def run(ctx: Ctx, site: Site) -> dict:
     in_sitemap_share = 100.0
     llms_share = (100.0 * sum(1 for u in urls if norm_url(u) in llms_urls) / len(urls)) if (llms_urls and urls) else 0.0
     if unverifiable:
-        store.add_action(site.domain, f"Bot protection stops the autopilot's crawler checks on {len(unverifiable)} page(s), so they were "
-                         f"skipped: add a WAF rule that skips challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN secret",
-                         "crawler monitor", "Owner", link=sorted(unverifiable)[0],
+        if host_walled:
+            text = (f"Add a WAF rule on {site.domain} that skips bot challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN "
+                    f"secret: every crawler check from the autopilot was challenged ({PROBES} probes per crawler), so {len(unverifiable)} "
+                    f"page(s) were skipped")
+        else:
+            text = (f"Bot protection stops the autopilot's crawler checks on {len(unverifiable)} page(s), so they were "
+                    f"skipped: add a WAF rule that skips challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN secret")
+        store.add_action(site.domain, text, "crawler monitor", "Owner", link=sorted(unverifiable)[0],
                          evidence=vantage_why, impact=150.0, when=day, key=f"crawler vantage {site.domain}")
     result = {"checked": len(urls) - len(unverifiable), "unverifiable": len(unverifiable),
-              "fetches": len(jobs), "regressions": len(regs), "fixes": len(fixes), "first_run": first_run,
-              "audited": len(audits), "llms_share": round(llms_share), "blocked_ai": now_state["blocked_ai"], "sitemap_urls": len(sitemap)}
+              "fetches": sum(1 for f in fetched.values() if f.status or not f.error.startswith("skipped")),
+              "revalidated": revalidated, "walled": sorted(walled),
+              "regressions": len(regs), "fixes": len(fixes), "first_run": first_run,
+              "audited": len(audits), "llms_share": round(llms_share), "blocked_ai": now_state["blocked_ai"], "sitemap_urls": len(sitemap),
+              "quality": quality_result}
 
     # ---------- post / DM / silence ----------
     details = ctx.master_link(site, "Crawler change history")
@@ -413,15 +526,17 @@ def _days_since_last_regression(domain: str, day) -> str:
 
 
 def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[str], sitemap: dict,
-                 llms_urls: set | None, robots, sd) -> dict:
-    """Score every page fetched as Googlebot today and merge into data/audit/<domain>.json."""
+                 robots, sd, links_out: set | None = None) -> dict:
+    """Score every page fetched as Googlebot today and merge into data/audit/<domain>.json. A 304 keeps the
+    page's row as it is (the page did not change). `links_out` collects the site's own links seen on the pages
+    (nav and footer included) for the site-level quality signals."""
     apath = store.data("audit", f"{site.domain}.json")
     known = store.read_json(apath, {}) or {}
     sitemap_norms = {norm_url(u) for u in sitemap}
     parsed = {}
     for u in urls:
         f = fetched.get((u, "Googlebot"))
-        if f is None:
+        if f is None or f.status == 304:
             continue
         if f.status == 200 and f.is_html:
             p = parse(u, f.text, f.status, f.headers)
@@ -433,6 +548,9 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
     # internal link graph across the merged audit (today's pages refresh their own out-links)
     links = {k: v.get("links", []) for k, v in known.items()}
     for u, p in parsed.items():
+        if links_out is not None:
+            links_out.update(p.internal_links)
+            links_out.update([p.author_url] if p.author_url else [])
         links[norm_url(u)] = sorted({norm_url(x) for x in p.internal_links if norm_url(x) in sitemap_norms and norm_url(x) != norm_url(u)})
     inlinks = Counter(t for outs in links.values() for t in outs)
     complete = len(links) >= 0.8 * max(len(sitemap_norms), 1)
@@ -441,7 +559,6 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
         gpt = facts.get(f"{u}|GPTBot", {})
         g = facts.get(f"{u}|Googlebot", {})
         pctx = PageContext(site=site, in_sitemap=k in sitemap_norms or not sitemap_norms,
-                           in_llms=(k in llms_urls) if llms_urls is not None else None,
                            inlinks=inlinks.get(k, 0) if complete else None,
                            ai_blocked=robots.blocked_retrieval(urlsplit(u).path or "/"),
                            question=sd.top_query(u), today=ctx.day,
@@ -462,6 +579,10 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
             "status": p.status, "final_url": p.final_url or u, "redirects": p.redirects, "canonical": p.canonical,
             "inlinks": inlinks.get(k, 0), "links": links.get(k, []),
             "gptbot_status": gpt.get("status"), "gptbot_text": gpt.get("text"),
+            # experience and trust signals (score version 2): the quality file's exposed list reads these
+            "v": SCORE_VERSION, "intent": p.intent, "first_hand": p.first_hand, "images_own": p.images_own,
+            "images_camera": p.images_camera, "images_stock": p.images_stock, "methodology": p.methodology,
+            "author_url": p.author_url, "citations": len(p.citation_domains),
         }
     if sitemap_norms:
         known = {k: v for k, v in known.items() if k in sitemap_norms or k == norm_url(site.home)}
