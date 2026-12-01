@@ -34,16 +34,31 @@ def _write(p: Path, text: str) -> None:
     p.write_text(text, encoding="utf-8")
 
 
+def _load(out: Path):
+    """data.json, plus the lazy files unpacked the way the app does."""
+    data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+    pages = site.unpack_rows(json.loads((out / "pages.json").read_text(encoding="utf-8")))
+    index = site.unpack_rows(json.loads((out / "index.json").read_text(encoding="utf-8")))
+    return data, pages, index
+
+
 def test_build_with_no_data_at_all(home, tmp_path):
     out = site.build(tmp_path / "dist", today=date(2026, 11, 30))
-    for name in ("index.html", "app.css", "app.js", "data.json", "_headers", "robots.txt"):
+    for name in ("index.html", "app.css", "app.js", "data.json", "pages.json", "index.json", "_headers", "robots.txt"):
         assert (out / name).exists(), name
-    data = json.loads((out / "data.json").read_text(encoding="utf-8"))
-    assert data["sites"] == [] and data["pages"] == [] and data["portfolio"]["score"] is None
+    data, pages, index = _load(out)
+    assert data["sites"] == [] and pages == [] and index == [] and data["portfolio"]["score"] is None
+    assert "pages" not in data and "index_pages" not in data                # lazy files only
+    assert data["lazy"] == {"pages": {"file": "pages.json", "rows": 0}, "index": {"file": "index.json", "rows": 0}}
     headers = (out / "_headers").read_text()
     assert "noindex" in headers
     assert "Content-Security-Policy:" in headers and "connect-src 'self'" in headers and "script-src 'self';" in headers
     assert "unsafe-inline" not in headers and "unsafe-eval" not in headers
+    assert "/pages.json\n  Cache-Control: no-cache" in headers and "no-store" not in headers   # revalidated, never stale
+    # new keys: missing inputs are "no data", never zero or "quiet"
+    assert data["google"] == {} and data["quality"] == {} and data["last_summary"] is None
+    assert [u["key"] for u in data["unlock"]] == ["anthropic", "helper", "delivery", "bypass"]
+    assert all(u["state"] == "unknown" for u in data["unlock"])            # nothing checked yet
     assert "Disallow: /" in (out / "robots.txt").read_text()
     # the control-plane keys exist and are empty, never errors (docs/control-and-refresh.md)
     assert data["refreshes"] == []
@@ -104,8 +119,8 @@ def test_build_with_synthetic_data(home, tmp_path):
     _write(home / "reports/2026-11-30/crawler.md", "# crawler\n")
 
     out = site.build(tmp_path / "dist", mirror=[str(tmp_path / "public")], today=date(2026, 11, 30))
-    data = json.loads((out / "data.json").read_text(encoding="utf-8"))
-    assert (tmp_path / "public" / "data.json").exists()
+    data, pages, _ = _load(out)
+    assert (tmp_path / "public" / "data.json").exists() and (tmp_path / "public" / "pages.json").exists()
 
     assert [s["domain"] for s in data["sites"]] == ["example.com", "other.org"]
     ex = data["sites"][0]
@@ -117,9 +132,12 @@ def test_build_with_synthetic_data(home, tmp_path):
     assert ex["search"]["ai_referrals"] == 7 and ex["search"]["clicks_28"] == 8
     assert ex["master"] == "https://github.com/example/aeo/blob/main/master/example.com.md"
 
-    page = next(p for p in data["pages"] if p["url"].endswith("/a/"))
+    page = next(p for p in pages if p["url"].endswith("/a/"))
     assert "links" not in page and "intro" not in page and "faq_pairs" not in page
-    assert data["queue"][0]["auto"] == "answer_box" and data["queue"][0]["impact"] > 15
+    assert page["site"] == "example.com" and page["issues"] == ["no_direct_answer"]          # a code; details in the table
+    assert data["issue_types"]["no_direct_answer"]["auto"] == "answer_box"
+    q = data["queue"][0]
+    assert q["code"] == "no_direct_answer" and q["impact"] > 15 and "fix" not in q             # same as its type: left out
     assert [a["id"] for a in data["actions"]] == [1]   # old done actions are left out
 
     matrix = data["answers"]["example.com"]["matrix"]
@@ -238,3 +256,140 @@ def test_search_windows_never_invent_a_prior(home):
     assert s["ai"] is None                                                  # GA4 not connected: missing, not 0
     assert data["portfolio"]["google"]["prior"] is not None and data["portfolio"]["bing"]["prior"] is None
     assert data["sites"][1]["search"]["google"] is None                     # other.org has no data at all
+
+
+def test_packed_rows_round_trip_exactly():
+    rows = [{"site": "a.com", "url": f"https://a.com/{i}/", "final_url": f"https://a.com/{i}/", "canonical": f"https://a.com/{i}/",
+             "status": 200, "ads": False, "author": "", "kind": "article", "words": 100 + i, "types": ["Article"]} for i in range(9)]
+    rows.append({"site": "b.org", "url": "https://b.org/x/", "final_url": "https://b.org/y/", "status": 404, "ads": True, "words": 5})
+    doc = site.pack_rows(rows, same_as_url=("final_url", "canonical"))
+    assert doc["defaults"]["status"] == 200 and doc["defaults"]["ads"] is False and "words" not in doc["defaults"]
+    first = doc["sites"]["a.com"][0]
+    assert "status" not in first and "final_url" not in first and "site" not in first      # defaults and url copies left out
+    back = site.unpack_rows(doc)
+    odd = next(r for r in back if r["url"] == "https://b.org/x/")
+    assert odd["final_url"] == "https://b.org/y/" and odd["status"] == 404 and odd["ads"] is True
+    assert odd["canonical"] is None and odd["kind"] is None and odd["author"] is None      # never had them: null, not invented
+    assert [r for r in back if r["site"] == "a.com"] == rows[:9]
+
+
+def test_issue_codes_and_one_table(home):
+    _write(home / "sites.yaml", SITES_YAML)
+    issue = {"code": "no_direct_answer", "category": "answer", "points": 15, "message": "m", "fix": "f", "owner": "agent", "auto": "answer_box"}
+    audit = {f"p{i}": {"url": f"https://example.com/{i}/", "score": 70, "demand": i, "issues": [issue]} for i in range(3)}
+    audit["odd"] = {"url": "https://example.com/odd/", "score": 50, "demand": 9, "issues": [{**issue, "message": "special", "points": 20}, "title_length"]}
+    _write(home / "data/audit/example.com.json", json.dumps(audit))
+    data = site.collect(date(2026, 11, 30))
+    types = data["issue_types"]
+    assert types["no_direct_answer"] == {"category": "answer", "points": 15, "message": "m", "fix": "f", "owner": "agent", "auto": "answer_box"}
+    assert "title_length" in types                                           # a bare code still gets a row (score.ISSUES fills it)
+    odd = next(p for p in data["pages"] if p["url"].endswith("/odd/"))
+    assert odd["issues"] == [{"code": "no_direct_answer", "points": 20, "message": "special"}, "title_length"]
+    top = data["queue"][0]
+    assert top["url"].endswith("/odd/") and top["points"] == 20 and top["message"] == "special" and "fix" not in top
+    assert data["sites"][0]["top_issues"][0] == {"code": "no_direct_answer", "count": 4}
+
+
+GOOGLE = {"fetched": "2026-11-28T05:00:00Z", "updates": [
+    {"id": "AX", "name": "December 2026 core update", "kind": "core", "state": "preannounced", "start": None, "end": None,
+     "announced": "2026-11-24", "url": "https://status.search.google.com/incidents/AX"},
+    {"id": "WL", "name": "November 2026 core update", "kind": "core", "state": "complete", "start": "2026-11-10", "end": "2026-11-24",
+     "announced": "2026-11-10", "url": "https://status.search.google.com/incidents/WL"},
+    {"id": "SP", "name": "August 2026 spam update", "kind": "spam", "state": "complete", "start": "2026-08-18", "end": "2026-08-21", "url": "u"}],
+    "docs": [{"date": f"2026-11-{d:02d}", "title": f"Change {d}", "url": f"https://developers.google.com/search/updates#{d}", "source": "docs"}
+             for d in range(1, 9)]}
+
+
+def test_google_quality_and_run_errors(home):
+    _write(home / "sites.yaml", SITES_YAML)
+    # November completed on the 24th: settling for 7 more days (Google: wait a week after an update finishes)
+    _write(home / "data/google/updates.json", json.dumps({**GOOGLE, "updates": GOOGLE["updates"][1:]}))
+    p = site.collect(date(2026, 11, 28))["google"]["phase"]
+    assert p["state"] == "settling" and p["update"] == "November 2026 core update"
+    assert p["eval_from"] == "2026-12-01" and p["url"].endswith("/WL")
+    _write(home / "data/google/updates.json", json.dumps(GOOGLE))
+    _write(home / "data/google/impact/WL/example.com.json", json.dumps({
+        "site": "example.com", "update": "November 2026 core update",
+        "pre": {"start": "2026-10-27", "end": "2026-11-09", "clicks": 200, "impressions": 9000},
+        "post": {"start": "2026-12-01", "end": "2026-12-14", "clicks": 175, "impressions": 8000}, "change_pct": -12.5,
+        "pages": [{"url": "https://example.com/a/", "pre_clicks": 50, "post_clicks": 49, "change": -1},
+                  {"url": "https://example.com/b/", "pre_clicks": 80, "post_clicks": 60, "change": -20}], "note": "coincides with the update"}))
+    _write(home / "data/quality/example.com.json", json.dumps({
+        "day": "2026-11-30", "site_signals": {"about": True, "editorial_policy": False, "author_pages": True, "contact": True},
+        "edit_velocity": {"days": [{"date": "2026-11-30", "modified": 120, "share": 0.5}, {"date": "2026-11-29", "modified": 3, "share": 0.01}],
+                          "max_share": 0.5, "alert": True},
+        "exposed": [{"url": "https://example.com/best-x/", "title": "Best X", "intent": "best", "missing": ["first_hand", "author"],
+                     "affiliate_links": 9, "clicks_28d": 14}]}))
+    _write(home / "data/runs/2026-11-30-morning.json", json.dumps({"day": "2026-11-30", "slot": "morning", "steps": {"crawl": {}},
+                                                                   "errors": [{"step": "refresh", "site": "example.com", "error": "TypeError: x"}]}))
+    _write(home / "data/runs/2026-11-29-morning.json", json.dumps({"day": "2026-11-29", "slot": "morning", "steps": {}, "errors": []}))
+    _write(home / "data/connections.json", json.dumps({"secrets_in_this_run": {
+        "ANTHROPIC_API_KEY": False, "AEO_BYPASS_TOKEN": True, "TELEGRAM_BOT_TOKEN": False, "TELEGRAM_OWNER_CHAT_ID": False,
+        "SLACK_OWNER_WEBHOOK_URL": False, "DISCORD_OWNER_WEBHOOK_URL": False}}))
+
+    data = site.collect(date(2026, 11, 28))
+    g = data["google"]
+    assert g["fetched"] == "2026-11-28T05:00:00Z"
+    assert [d["title"] for d in g["docs"]] == ["Change 8", "Change 7", "Change 6", "Change 5", "Change 4"]   # the 5 newest
+    assert [u["id"] for u in g["updates"]] == ["AX", "WL", "SP"]                    # newest first (announced when no start)
+    imp = g["impact"][0]
+    assert imp["update_id"] == "WL" and imp["site"] == "example.com" and imp["change_pct"] == -12.5
+    assert imp["pages"][0]["url"].endswith("/b/")                                  # biggest move first
+    assert site.collect(date(2026, 12, 5))["google"]["phase"]["state"] == "preannounced"
+
+    q = data["quality"]["example.com"]
+    assert q["site_signals"]["editorial_policy"] is False and q["edit_velocity"]["alert"] is True
+    assert [d["date"] for d in q["edit_velocity"]["days"]] == ["2026-11-29", "2026-11-30"] and q["exposed_total"] == 1
+    assert "other.org" not in data["quality"]                                       # no file: no entry, not an empty one
+
+    ls = data["last_summary"]
+    assert ls["day"] == "2026-11-30" and ls["error_count"] == 1 and ls["errors"][0]["step"] == "refresh"
+    assert [r["errors"] for r in data["run_history"]] == [1, 0]
+
+    unlock = {u["key"]: u for u in data["unlock"]}
+    assert list(unlock) == ["anthropic", "helper", "delivery"]                      # the bypass token is set: done
+    assert unlock["anthropic"]["state"] == "missing" and unlock["delivery"]["state"] == "missing"
+    assert unlock["anthropic"]["commands"][0].endswith("setup_secrets.py --only ANTHROPIC_API_KEY")
+    assert unlock["helper"]["state"] == "unknown" and unlock["helper"]["commands"][0].endswith("install_helper.py")
+
+
+def test_phase_while_an_update_rolls_out(home):
+    _write(home / "data/google/updates.json", json.dumps({"updates": [
+        {"id": "WL", "name": "November 2026 core update", "kind": "core", "state": "rolling_out", "start": "2026-11-10", "end": None, "url": "x"}],
+        "docs": []}))
+    p = site.collect(date(2026, 11, 20))["google"]["phase"]
+    assert p["state"] == "rolling_out" and p["update"] == "November 2026 core update" and p["eval_from"] is None
+    assert site.collect(date(2026, 11, 9))["google"]["phase"]["state"] == "quiet"
+
+
+def test_unlock_skips_what_is_done(home):
+    _write(home / "sites.yaml", SITES_YAML)
+    _write(home / "data/connections.json", json.dumps({
+        "secrets_in_this_run": {"ANTHROPIC_API_KEY": True, "AEO_BYPASS_TOKEN": True, "SLACK_OWNER_WEBHOOK_URL": True,
+                                "TELEGRAM_BOT_TOKEN": False, "TELEGRAM_OWNER_CHAT_ID": False}}))
+    [helper] = site.collect(date(2026, 11, 30))["unlock"]                          # one delivery channel is enough
+    assert helper["key"] == "helper" and helper["state"] == "unknown"                # WordPress sites, helper not checked
+    assert helper["detail"].startswith("2 WordPress sites")
+
+
+def test_helper_state_per_wordpress_site():
+    sites = [{"domain": "a.com", "wordpress": True}, {"domain": "b.com", "wordpress": True}, {"domain": "c.com", "wordpress": False}]
+    conn = {"secrets_in_this_run": {"ANTHROPIC_API_KEY": True, "AEO_BYPASS_TOKEN": True, "SLACK_OWNER_WEBHOOK_URL": True},
+            "sites": {"a.com": {"wordpress": {"helper": ["keep_modified", "seo_meta"]}}, "b.com": {"wordpress": {"helper": []}}}}
+    [u] = site._unlock(conn, sites)
+    assert u["key"] == "helper" and u["state"] == "missing" and u["detail"] == "not installed on 1 of 2 WordPress sites checked"
+    conn["sites"]["b.com"]["wordpress"]["helper"] = ["keep_modified", "seo_meta"]
+    assert site._unlock(conn, sites) == []
+
+
+def test_dashboard_has_the_new_views_and_rules():
+    js = (site.ASSETS / "app.js").read_text(encoding="utf-8")
+    for view in ("google: googleView", "quality: qualityView"):
+        assert view in js
+    assert 'fetch(L.file, { cache: "no-cache" })' in js and 'fetch("data.json", { cache: "no-cache" })' in js
+    assert "I fact-checked this draft" in js and "NOTE_MAX = 4000" in js
+    # every Google rule the dashboard states links Google's own page
+    for url in ("ranking/stay-informed", "fundamentals/using-gen-ai-content", "fundamentals/creating-helpful-content",
+                "specialty/ecommerce/write-high-quality-reviews"):
+        assert "https://developers.google.com/search/docs/" + url in js
+    assert "caused by" not in js                                                    # "coincides with", never a cause

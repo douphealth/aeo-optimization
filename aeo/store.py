@@ -156,19 +156,68 @@ def _key(text: str) -> str:
 
 
 def add_action(site: str, action: str, source: str, owner: str = "unassigned", link: str = "",
-               evidence: str = "", impact: float = 0.0, when: date | None = None, key: str = "") -> tuple[dict, bool]:
-    """Add an open action unless the same one is already open. Returns (row, created)."""
+               evidence: str = "", impact: float = 0.0, when: date | None = None, key: str | None = None) -> tuple[dict, bool]:
+    """Add an open action unless the same one is already open. Returns (row, created).
+
+    `key` is a stable identity the caller chooses (C6); without one the key comes from the action text, so a
+    reworded action counts as a new one. Every call stamps `last_seen` with the day, which sweep() reads to
+    tell an action its source raised again from one it no longer finds."""
     rows = actions()
-    k = key or _key(action)
-    for r in rows:
-        if r["site"] == site and r.get("key") == k and r["status"] != "done":
-            return r, False
+    day = str(when or date.today())
+    text_key = _key(action)
+    k = key or text_key
+    match = next((r for r in rows if r["site"] == site and r.get("key") == k and r["status"] != "done"), None)
+    changed = False
+    if match is None and key and key != text_key:
+        # raised before its source passed a stable key: adopt that row instead of opening a twin
+        match = next((r for r in rows if r["site"] == site and r.get("key") == text_key and r["status"] != "done"), None)
+        if match is not None:
+            match["key"], changed = k, True
+    if match is not None:
+        if str(match.get("last_seen") or "") < day:     # never moves back on a replayed day
+            match["last_seen"], changed = day, True
+        if changed:
+            save_actions(rows)
+        return match, False
     row = {"id": max([r["id"] for r in rows] or [0]) + 1, "site": site, "action": action, "source": source,
-           "owner": owner, "status": "open", "added": str(when or date.today()), "done": "",
-           "link": link, "evidence": evidence, "impact": round(impact, 2), "key": k}
+           "owner": owner, "status": "open", "added": day, "done": "",
+           "link": link, "evidence": evidence, "impact": round(impact, 2), "key": k, "last_seen": day}
     rows.append(row)
     save_actions(rows)
     return row, True
+
+
+def sweep(sources_run, day: date | str, sites=None) -> int:
+    """Close open actions whose source ran on `day` but did not raise them again (C6). Returns how many closed.
+
+    `sources_run` holds source names (every site) or (source, site) pairs, for a run limited to some sites;
+    `sites` narrows plain names the same way. Sources that did not run are left alone, and so is an action
+    added or seen on `day`. The evidence says "not re-detected on <day>"."""
+    day = str(day)
+    every, pairs = set(), set()
+    for s in sources_run or ():
+        if isinstance(s, (tuple, list)) and len(s) == 2:
+            pairs.add((str(s[0]), str(s[1])))
+        elif s:
+            every.add(str(s))
+    if not every and not pairs:
+        return 0
+    allowed = set(sites) if sites is not None else None
+    rows = actions()
+    closed = 0
+    for r in rows:
+        if r.get("status") == "done":
+            continue
+        src, site = str(r.get("source", "")), str(r.get("site", ""))
+        ran = (src in every and (allowed is None or site in allowed)) or (src, site) in pairs
+        if not ran or str(r.get("last_seen") or "") >= day or str(r.get("added") or "") >= day:
+            continue
+        r["status"], r["done"] = "done", day
+        r["evidence"] = (r.get("evidence", "") + f" · done: not re-detected on {day}").strip(" ·")
+        closed += 1
+    if closed:
+        save_actions(rows)
+    return closed
 
 
 def close_action(action_id: int, when: date | None = None, evidence: str = "") -> bool:
