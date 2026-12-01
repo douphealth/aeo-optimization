@@ -115,6 +115,20 @@ def switch_off(s: requests.Session, api: str, sid) -> bool:
         return False
 
 
+def snippet_state(s: requests.Session, api: str, sid) -> str:
+    """What Code Snippets says about the snippet when it is on but the helper does not answer: active, scope,
+    priority, network flags and any error it recorded while running it. Never the code."""
+    try:
+        r = s.get(f"{api}/{sid}", params=nocache(), timeout=30)
+    except requests.RequestException as exc:
+        return f"snippet {sid} could not be read back ({type(exc).__name__})"
+    data = _json(r) if r.status_code == 200 else None
+    if not isinstance(data, dict):
+        return f"snippet {sid} could not be read back ({_why(r)})"
+    keys = ("active", "scope", "priority", "network", "shared_network", "code_error")
+    return f"snippet {sid} as Code Snippets reports it: " + ", ".join(f"{k}={data.get(k)!r}" for k in keys if k in data)
+
+
 def replace_old(domain: str, version: int, say=print) -> None:
     say(f"{domain}: another copy of the helper (version {version}, older than this file's {HELPER_VERSION}) loads first, "
         "most likely wp-content/mu-plugins/aeo-engine-helper.php: replace that file with the new one")
@@ -162,6 +176,7 @@ def install_site(domain: str, s: requests.Session, code: str, dry_run: bool = Fa
     if mine and same and mine.get("active"):
         say(f"{domain}: snippet {mine.get('id')} is active with this code, but the ping answers HTTP {status}: open "
             "Snippets in wp-admin for an error, clear any page cache for /wp-json/, or use the manual steps")
+        say("  " + snippet_state(s, api, mine.get("id")))
         manual(domain, say)
         return "failed"
     if dry_run:
@@ -215,6 +230,7 @@ def install_site(domain: str, s: requests.Session, code: str, dry_run: bool = Fa
         return "failed"
     say(f"{domain}: snippet {sid} is {'active' if r is not None else 'probably active (the activation got no answer)'} but the "
         f"ping answers HTTP {status}: clear any page cache for /wp-json/ and run this again, or use the manual steps")
+    say("  " + snippet_state(s, api, sid))
     manual(domain, say)
     return "failed"
 
