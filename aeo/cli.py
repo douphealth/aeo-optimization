@@ -50,7 +50,7 @@ PER_SITE = {
 }
 
 
-WRITES = {"autopilot", "daily", "control", "refresh", "fix", "bing-submit", "publish-index", "weekly"}
+WRITES = {"autopilot", "daily", "control", "refresh", "fix", "bing-submit", "publish-index", "weekly", "helper"}
 
 
 def due(day, slot: str, cfg) -> list[str]:
@@ -298,6 +298,14 @@ def main(argv: list[str] | None = None) -> int:
             Path(os.environ["REPLY_FILE"]).write_text(reply, encoding="utf-8")
         print(reply)
         return 0
+    if cmd == "helper":   # install or check the WordPress helper with the saved WP_AUTH logins; owner-dispatched, never scheduled
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "infra"))
+        import install_helper
+        chosen = [a for s in sites if s.wordpress for a in ("--site", s.domain)]
+        if not chosen:
+            print("no WordPress site selected (paused sites are left out)")
+            return 1
+        return install_helper.main(chosen + (["--dry-run"] if args.no_fix else []))
     if cmd == "panel" and args.approve:
         for s in sites:
             print(f"[{s.domain}] " + "; ".join(panel.approve(s, args.approve, day)))

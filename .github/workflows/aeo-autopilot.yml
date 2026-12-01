@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "autopilot, control, decide, refresh, daily, crawl, pull, gsc, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit"
+        description: "autopilot, control, decide, refresh, daily, crawl, pull, gsc, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit, helper (installs the WordPress helper; apply_fixes off = look only)"
         default: autopilot
       slot:
         description: "autopilot slot (auto = whatever today's run records say is due)"

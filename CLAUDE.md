@@ -51,7 +51,8 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
 - The only writes to live sites are the fixes named in `auto_fix`, on sites whose
-  `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check.
+  `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus the helper install (`aeo helper`,
+  dispatched by the owner, never scheduled; one site first, switched off again if the site stops answering).
 
 - Bing crawl-issue codes are Bing's last crawl, not the current state: re-check before reporting a URL as broken.
   Bing's crawl stats code_* columns (and in_index) are running counts of URLs, not events per day: compare, never sum.
