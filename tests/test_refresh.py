@@ -161,11 +161,12 @@ def test_queue_add_decide_and_waiting_for_wordpress(tmp_path, monkeypatch):
     rec = R.add("plantastichaven.com", spec, day, "engine draft")
     assert rec["status"] == "drafted" and rec["id"] == "r-plantastichaven-3426-20261130"
     assert rec["manual"] == ["Yoast SEO title → T", "Yoast meta description → D"]
-    assert R.decide(rec["id"], "approve", day, by="me", via="dashboard") == "r-plantastichaven-3426-20261130 approved"
+    assert R.decide(rec["id"], "approve", day, by="me", via="dashboard").startswith("r-plantastichaven-3426-20261130 awaiting: blocked")
+    assert R.decide(rec["id"], "approve", day, by="me", via="dashboard", note='{"fact_checked": true}') == "r-plantastichaven-3426-20261130 approved"
     assert R.decide(rec["id"], "approve", day) == "r-plantastichaven-3426-20261130 is approved"
     again = R.add("plantastichaven.com", spec, day, "owner request")          # same page: updates, no duplicate
     assert again["id"] == rec["id"] and len(R.load("plantastichaven.com")) == 1
-    assert [h["event"] for h in R.load("plantastichaven.com")[0]["history"]] == ["drafted", "approved", "updated"]
+    assert [h["event"] for h in R.load("plantastichaven.com")[0]["history"]] == ["drafted", "approval blocked", "approved", "updated"]
     assert R.decide(rec["id"], "reject", day) == "r-plantastichaven-3426-20261130 rejected"
     assert R.decide("r-nope", "approve", day).startswith("no single refresh r-nope")
 
@@ -181,7 +182,7 @@ def test_decisions_apply_once_and_switches_override_sites_yaml(tmp_path, monkeyp
     store.write_json(store.data("actions.json"), [{"id": 4, "site": "plantastichaven.com", "action": "x", "status": "open"}])
     cfg = Config(sites=[Site(domain="plantastichaven.com", name="P"), Site(domain="frenchyfab.com", name="F")], auto_fix=["faq_schema"])
     ctx = SimpleNamespace(day=day, cfg=cfg)
-    control.record("refresh", rec["id"], "approve", by="me@x.com")
+    control.record("refresh", rec["id"], "approve", by="me@x.com", note='{"fact_checked": true}')   # C3: the fact check is required
     control.record("action", "4", "done")
     control.record("site", "frenchyfab.com", "pause")
     control.record("fix", "plantastichaven.com:refresh", "enable", cfg=cfg)

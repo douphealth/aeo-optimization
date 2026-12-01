@@ -23,19 +23,75 @@ time. The op format and its rules are in `aeo/modules/refresh.py` (module docstr
   "seo_current": {"title": "...", "meta_description": "..."},
   "ops": [{"op": "replace_paragraph", "match": "...", "html": "...", "required": true, "allow_drop": []}],
   "sources": [{"url": "...", "supports": "..."}],
-  "approved": {"by": "owner", "on": "2026-11-30", "via": "chat | dashboard | cli", "note": "..."},
+  "evidence_needed": [{"id": "e1", "ask": "Which window does your philodendron sit in, and how many hours of light?",
+                       "kind": "experience | measurement | photo | source", "anchor": "<heading text the answer goes under>"}],
+  "requires": {"fact_check": true, "evidence": ["e1"]},
+  "blocked": "why the last approval could not apply (absent once approved)",
+  "growth_warning": "the page grows 2096 → 3827 words (+83%, over 60%): ...",
+  "numbers_to_check": ["40", "1,000"], "screened": ["edit 4 dropped: adds 'we tested', which only the owner can state"],
+  "approved": {"by": "owner", "on": "2026-11-30", "via": "chat | dashboard | cli", "note": "...",
+               "fact_checked": true, "evidence": {"e1": "owner's own words"}, "waived": ""},
+  "paced": {"date": "...", "reason": "1 refresh already published on this site today (limit 1 a day)"},
   "preview": {"date": "...", "ok": true, "applied": 7, "skipped": [{"op": 3, "reason": "..."}],
               "words_before": 2557, "words_after": 2900, "added_headings": ["..."], "removed_headings": ["..."]},
-  "result": {"date": "...", "status": "live | saved | failed | stale", "detail": "...", "backup": "backups/..."},
+  "result": {"date": "...", "status": "live | saved | unverified | failed | stale", "http_status": 403, "kind": "posts",
+             "detail": "...", "backup": "backups/..."},
   "manual": ["Yoast SEO title → ...", "Yoast meta description → ..."],
-  "history": [{"date": "...", "event": "drafted | approved | previewed | published | failed", "detail": "..."}]
+  "seo_meta": {"date": "...", "title": "...", "description": "...", "previous": {"title": "...", "meta_description": "..."}},
+  "evidence_followup": "r-… (on a published refresh that had no first-hand material)",
+  "history": [{"date": "...", "event": "drafted | approved | approval blocked | previewed | published | failed | seo meta written | evidence asked", "detail": "..."}]
 }]}
 ```
 
 Lifecycle: `drafted` (engine or Claude wrote it) → `approved` (owner: chat, dashboard or CLI) →
-`published` (saved with a backup and confirmed on the live page) → measured by `impact.py`. A refresh
+`published` (saved with a backup, then re-checked on the live page) → measured by `impact.py`. A refresh
 whose anchors no longer match the live post becomes `stale` and is redrafted, never forced.
-With `refresh` in a site's `auto_fix`, engine drafts publish without approval; the default is approval.
+
+**Approval (engine-contracts C3).** Every draft is AI output, and Google asks for a manual fact-check of all of
+it, titles and meta descriptions included (https://developers.google.com/search/docs/fundamentals/using-gen-ai-content).
+An approval applies only when its note (a JSON string, at most 4000 characters) has `"fact_checked": true` and every
+id in `requires.evidence` has text in `evidence`, or a `waived` reason is given:
+
+```json
+{"fact_checked": true, "evidence": {"e1": "owner's own words"}, "waived": "reason, when evidence is skipped"}
+```
+
+Otherwise the refresh keeps its status (`drafted`, `stale` or `failed`: still awaiting approval) and gets
+`blocked: "<reason>"`; the decision's result reads `<id> awaiting: blocked: <reason>`. The same check runs again
+before publishing, so a refresh approved another way (chat, an old record) without it goes back to `drafted`.
+There is no auto-publish: `refresh` in `auto_fix` no longer publishes engine drafts.
+CLI: `python -m aeo decide refresh <id> approve --note '{"fact_checked": true, "evidence": {"e1": "..."}}'`.
+
+**Evidence.** Each engine draft carries 1-4 `evidence_needed` asks, each anchored to an h2-h4 heading that is on
+the page or added by the draft. At publish time each answer goes in verbatim (HTML-escaped, blank lines start a new
+paragraph) as its own paragraph right under its anchor heading. It is a required edit: the same guards and the same
+all-or-nothing rule apply, and a missing anchor marks the refresh `stale`. The live re-check looks for it too.
+
+**Drafting.** The prompt asks for what only the site can say, never invents first-hand claims, tests, numbers or
+prices, answers the page's long, specific questions inside existing sections, and never adds a section or page per
+query variation. Ops that add a first-hand claim or a price the page does not already carry are dropped
+(`screened`); other new numbers are listed in `numbers_to_check` for the fact check.
+
+**Pacing and holds.** At most 1 refresh is published per site per day and 3 per rolling 7 days; the rest stay
+approved with `paced`. At most 2 engine drafts per site per 7 days, and none while
+`aeo.modules.updates.evaluation_hold(day)` is true (a core update rolling out, until a week after it ends): the run
+records the reason as `held`. Owner-approved publishing is not held. A preview that grows the page by more than 60%
+of its words sets `growth_warning`, shown with the refresh and in the approval result.
+
+**Live re-check.** After saving, the page is fetched as Googlebot, then as a browser. A non-200 answer or a bot
+challenge is recorded as `result.status: "unverified"` with `http_status`, never as edits visible (the record is
+`published`: the post was saved, with a backup). The fix log calls it `saved` with `verified: false`.
+
+**SEO fields.** When the WordPress helper is installed (`WordPress.helper_features()` has `seo_meta`) and the approval
+carries the fact check, the approved SEO title and meta description are written with `WordPress.set_seo_meta`
+(`seo_meta` records them and the previous values) and the paste action closes. Otherwise one owner action per
+refresh (`refresh-seo:<id>`) asks to paste them by hand.
+
+**Evidence follow-ups.** The two refreshes published on plantastichaven on 2026-11-30 (`r-3426-20261130`,
+`r-3442-20261130`) were Claude-written expansions with no first-hand material. They are not reverted: each gets an
+evidence-only follow-up refresh (no edits, 3 asks) and the site gets one owner action (`refresh-evidence:<domain>`)
+naming what to add and under which heading. Approving a follow-up with evidence inserts it; the action closes when
+every follow-up is published or rejected.
 
 ## Remote control (Cloudflare Pages Functions, `functions/api/`)
 
@@ -47,7 +103,7 @@ the equivalent command and a link to the Actions page.
 | Endpoint | Body | Effect |
 |---|---|---|
 | `GET /api/session` | | `{"write": bool, "user": "email or null", "reason": "why read-only"}` |
-| `POST /api/decide` | `{"kind", "target", "decision", "note"}` | writes `control/decisions/<id>.json`, then starts the `control` run |
+| `POST /api/decide` | `{"kind", "target", "decision", "note"}` (note at most 4000 characters; a refresh approval's note is the JSON above) | writes `control/decisions/<id>.json`, then starts the `control` run |
 | `POST /api/run` | `{"command", "site"}` | starts a workflow run (allow-listed commands) |
 | `GET /api/runs` | | the last 10 workflow runs: status, conclusion, started, url (signed-in users only) |
 
@@ -79,7 +135,9 @@ in previews and errors are 1-based, like the dashboard's "Edit N".
 ```
 
 One file per decision, so the dashboard and the autopilot never edit the same file. `by` is "owner", never a
-login email, and notes are public: the repository is public. `control/decisions.json` (a list under
+login email, and notes are public: the repository is public (owner evidence in an approval note is text that will be
+published on the site anyway). `aeo decide` refuses a note that starts with `{` but is not a JSON object, or is over
+4000 characters, rather than cutting it. `control/decisions.json` (a list under
 "decisions") is still read for older decisions. Written by the control API, `aeo decide`, or by hand. The engine applies new decisions at the start of
 every run (and in the `control` run the API starts), records each one, with the outcome, in
 `data/control/applied.json` as soon as it is applied, and honours new pauses and fix switches in that same run.

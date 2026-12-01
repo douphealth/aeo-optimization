@@ -3,11 +3,20 @@
 Window Y is the latest day of collected answers; window B is the 7 days before it. Flags per
 question x engine: LOST NAME, LOST CITE, TAKEOVER, WIN, NEW SOURCE. Each LOST/TAKEOVER gets one
 concrete fix from comparing the pages engines cite now with our best page.
+
+AI citations change from one day to the next (Ahrefs reported this from about 37,500 citations:
+https://ahrefs.com/blog/how-stable-are-ai-citations/), so one missing day is not a loss. With the answer history
+(the run passes the last 45 days), a loss is alerted only when the name or citation was present on at least 4 of
+the 7 sampled days before and absent on the last 3 or more consecutive sampled days, once per loss. A sampled
+day is a day the tracker asked that question on that engine (the panel rotates, so not every calendar day).
 """
 from __future__ import annotations
 
 from collections import Counter
 from datetime import timedelta
+
+PRIOR_DAYS, PRESENT_MIN, ABSENT_RUN = 7, 4, 3
+HISTORY_DAYS = 45
 
 from .. import store
 from ..compare import best_owned_page, competitor_domains, fetch_page, page_gaps
@@ -18,8 +27,38 @@ from .answers import competitors_in, load_answers, named
 from .panel import ensure
 
 
-def detect(site: Site, y_rows: list[dict], b_rows: list[dict], reg: dict, competitors: list[str], y_day) -> list[dict]:
-    """The flag rules, pure (no I/O) so they are unit-tested."""
+def sampled_days(rows: list[dict], qid: str, engine: str, key: str) -> list[tuple[str, bool]]:
+    """[(day, present)] for every day this question was sampled on this engine, oldest first."""
+    days: dict[str, bool] = {}
+    for a in rows:
+        if a.get("qid") == qid and a.get("engine") == engine and a.get("created"):
+            d = str(a["created"])[:10]
+            days[d] = days.get(d, False) or bool(a.get(key))
+    return sorted(days.items())
+
+
+def stable_loss(days: list[tuple[str, bool]]) -> dict | None:
+    """A loss that holds: absent on the last ABSENT_RUN+ consecutive sampled days, after being present on at least
+    PRESENT_MIN of the PRIOR_DAYS sampled days before that run. None otherwise."""
+    run = 0
+    for _, present in reversed(days):
+        if present:
+            break
+        run += 1
+    if run < ABSENT_RUN:
+        return None
+    before = days[:len(days) - run][-PRIOR_DAYS:]
+    n = sum(1 for _, p in before if p)
+    if n < PRESENT_MIN:
+        return None
+    return {"since": days[len(days) - run][0], "present": n, "of": len(before), "absent": run}
+
+
+def detect(site: Site, y_rows: list[dict], b_rows: list[dict], reg: dict, competitors: list[str], y_day,
+           history: list[dict] | None = None) -> list[dict]:
+    """The flag rules, pure (no I/O) so they are unit-tested. With `history` (every sampled answer up to and
+    including Y), LOST NAME / LOST CITE / TAKEOVER need a stable loss (see the module docstring) and carry `since`
+    (the first absent day) so the run alerts each loss once; without it, the 7-day window rule applies."""
     flags = []
     questions = {q["id"]: q for q in reg.get("questions", [])}
     pairs = {(a["qid"], a["engine"]) for a in y_rows}
@@ -27,27 +66,41 @@ def detect(site: Site, y_rows: list[dict], b_rows: list[dict], reg: dict, compet
         q = questions.get(qid, {"text": next((a["question"] for a in y_rows if a["qid"] == qid), qid), "monitor": "", "added": "2000-01-01"})
         y = [a for a in y_rows if a["qid"] == qid and a["engine"] == engine]
         b = sorted([a for a in b_rows if a["qid"] == qid and a["engine"] == engine], key=lambda a: a["created"])
-        if not b:
+        if not b and history is None:
             continue
         new_question = q.get("added", "2000-01-01") >= str(y_day - timedelta(days=7))
-        if new_question and len(b) < 3:
-            continue  # insufficient baseline after a panel change
+        if new_question and len(b) < 3 and history is None:
+            continue  # insufficient baseline after a panel change (the history rule needs 4 present days anyway)
         last3 = b[-3:]
         y_named = any(a.get("named") for a in y)
         y_cited = any(a.get("cited") for a in y)
-        b_named_rate = sum(1 for a in b if a.get("named")) / len(b)
+        b_named_rate = sum(1 for a in b if a.get("named")) / max(len(b), 1)
         base = {"engine": engine, "qid": qid, "question": q["text"], "monitor": q.get("monitor", "")}
         y_comp = sorted({c for a in y for c in competitors_in(a, competitors)})
         y_domains = sorted({host_of(c["url"]) for a in y for c in a.get("citations", [])})
-        if (sum(1 for a in last3 if a.get("named")) >= 2 or b_named_rate >= 0.5) and not y_named:
-            n = sum(1 for a in last3 if a.get("named"))
-            flags.append({**base, "type": "LOST NAME", "detail": f"named {n}/{len(last3)} → 0/{len(y)} · now cites {', '.join(y_domains[:2]) or 'nothing'}"})
-        if sum(1 for a in last3 if a.get("cited")) >= 2 and not y_cited:
-            n = sum(1 for a in last3 if a.get("cited"))
-            flags.append({**base, "type": "LOST CITE", "detail": f"cited {n}/{len(last3)} → 0/{len(y)} · now cites {', '.join(y_domains[:2]) or 'nothing'}"})
-        if y_comp and not y_named and any(a.get("named") for a in b):
-            flags.append({**base, "type": "TAKEOVER", "competitor": y_comp[0], "detail": f"{y_comp[0]} named instead · sources: {', '.join(y_domains[:2])}"})
-        if not any(a.get("named") or a.get("cited") for a in b) and (y_named or y_cited):
+        now = f"now cites {', '.join(y_domains[:2]) or 'nothing'}"
+        if history is not None:
+            name_loss = stable_loss(sampled_days(history, qid, engine, "named"))
+            cite_loss = stable_loss(sampled_days(history, qid, engine, "cited"))
+            if name_loss:
+                flags.append({**base, "type": "LOST NAME", "since": name_loss["since"], "detail": f"named on {name_loss['present']}/"
+                              f"{name_loss['of']} sampled days, then absent on the last {name_loss['absent']} · {now}"})
+            if cite_loss:
+                flags.append({**base, "type": "LOST CITE", "since": cite_loss["since"], "detail": f"cited on {cite_loss['present']}/"
+                              f"{cite_loss['of']} sampled days, then absent on the last {cite_loss['absent']} · {now}"})
+            if y_comp and name_loss:
+                flags.append({**base, "type": "TAKEOVER", "since": name_loss["since"], "competitor": y_comp[0],
+                              "detail": f"{y_comp[0]} named instead · sources: {', '.join(y_domains[:2])}"})
+        else:
+            if (sum(1 for a in last3 if a.get("named")) >= 2 or b_named_rate >= 0.5) and not y_named:
+                n = sum(1 for a in last3 if a.get("named"))
+                flags.append({**base, "type": "LOST NAME", "detail": f"named {n}/{len(last3)} → 0/{len(y)} · {now}"})
+            if sum(1 for a in last3 if a.get("cited")) >= 2 and not y_cited:
+                n = sum(1 for a in last3 if a.get("cited"))
+                flags.append({**base, "type": "LOST CITE", "detail": f"cited {n}/{len(last3)} → 0/{len(y)} · {now}"})
+            if y_comp and not y_named and any(a.get("named") for a in b):
+                flags.append({**base, "type": "TAKEOVER", "competitor": y_comp[0], "detail": f"{y_comp[0]} named instead · sources: {', '.join(y_domains[:2])}"})
+        if b and not any(a.get("named") or a.get("cited") for a in b) and (y_named or y_cited):
             urls = [c["url"] for a in y for c in a.get("citations", []) if site.owns(c["url"])]
             flags.append({**base, "type": "WIN", "detail": f"now {'cites ' + urls[0] if urls else 'names us'}"})
     y_hosts = Counter(host_of(c["url"]) for a in y_rows for c in a.get("citations", []))
@@ -56,6 +109,14 @@ def detect(site: Site, y_rows: list[dict], b_rows: list[dict], reg: dict, compet
         if n >= 3 and host not in b_hosts and not site.owns(host) and b_rows:
             flags.append({"type": "NEW SOURCE", "engine": "all", "qid": "", "question": "", "detail": f"{host} cited {n}× today, never in the prior 7 days", "domain": host})
     return flags
+
+
+def already_alerted(flag: dict, alerts: list[dict]) -> bool:
+    """A stable loss is alerted once: an alert of the same type, question and engine dated on or after its first
+    absent day means this loss was reported already."""
+    since = flag.get("since")
+    return bool(since) and any(a.get("type") == flag["type"] and a.get("qid") == flag["qid"] and a.get("engine") == flag["engine"]
+                               and str(a.get("date", "")) >= since for a in alerts)
 
 
 def _fix(ctx: Ctx, site: Site, flag: dict, y_rows: list[dict], b_rows: list[dict], audit_rows: dict) -> str:
@@ -69,8 +130,9 @@ def _fix(ctx: Ctx, site: Site, flag: dict, y_rows: list[dict], b_rows: list[dict
         p = fetch_page(u)
         if p:
             gaps += [g for g in page_gaps(ours, p, flag["question"]) if g not in gaps]
-    if ours is None:
-        return f'publish "{flag["question"]}" — answer-first intro, table, FAQ (cited now: {", ".join(host_of(u) for u in cited_now) or "n/a"})'
+    if ours is None:    # a new page is the owner's call, and only with first-hand material (never one page per question)
+        return (f'decide: a page answering "{flag["question"]}" only if you have first-hand material for it '
+                f'(cited now: {", ".join(host_of(u) for u in cited_now) or "n/a"})')
     if gaps:
         return f"edit {ours['url']}: add {', '.join(gaps[:2])}"
     if cited_now:
@@ -89,13 +151,15 @@ def run(ctx: Ctx, site: Site) -> dict:
             return {"flags": 0, "skipped": "no engines"}
         res = publish(ctx, "lost-citation", site, [f"AEO alert: no tracker answers collected for {day}; nothing to compare"])
         return {"flags": 0, "post": res}
-    b_rows = [a for a in load_answers(site.domain, y_day - timedelta(days=7), y_day - timedelta(days=1)) if not a.get("error")]
-    for rows in (y_rows, b_rows):  # recompute with the current brand rules
+    older = [a for a in load_answers(site.domain, y_day - timedelta(days=HISTORY_DAYS), y_day - timedelta(days=1)) if not a.get("error")]
+    b_rows = [a for a in older if str(a.get("created", ""))[:10] >= str(y_day - timedelta(days=7))]
+    for rows in (y_rows, older):  # recompute with the current brand rules
         for a in rows:
             a["named"] = named(a.get("text", ""), site)
             a["cited"] = any(site.owns(c["url"]) for c in a.get("citations", []))
     competitors = list(dict.fromkeys(site.competitors + competitor_domains(b_rows + y_rows, site)))
-    flags = detect(site, y_rows, b_rows, reg, competitors, y_day)
+    flags = detect(site, y_rows, b_rows, reg, competitors, y_day, history=older + y_rows)
+    flags = [f for f in flags if not already_alerted(f, store.alerts(site.domain))]
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     for f in flags:
         if f["type"] in ("LOST NAME", "LOST CITE", "TAKEOVER"):
@@ -131,7 +195,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         actionable = [f for f in flags if f["type"] in ("LOST NAME", "LOST CITE", "TAKEOVER") and not f["fix"].startswith("no action")]
         lines = [head, "*Do next*"]
         for i, f in enumerate(actionable[:3], 1):
-            owner = "agent" if f["fix"].startswith(("edit", "publish")) else ctx.owner
+            owner = "agent" if f["fix"].startswith("edit") else ctx.owner
             lines.append(f'{i}. {owner}: {f["fix"]} — "{f["question"]}" ({f["engine"]})')
         if not actionable:
             lines.append("Nothing to fix: wins and new sources only.")
@@ -151,8 +215,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     res = publish(ctx, "lost-citation", site, lines)
     # action tracker rows for the fixes (deduplicated)
     for f in flags:
-        if f["type"] in ("LOST NAME", "LOST CITE", "TAKEOVER") and f["fix"].startswith(("edit", "publish")):
-            store.add_action(site.domain, f["fix"], "lost-citation alert", "agent", evidence=f'{f["type"]} {f["engine"]} "{f["question"]}"',
+        if f["type"] in ("LOST NAME", "LOST CITE", "TAKEOVER") and f["fix"].startswith(("edit", "decide")):
+            store.add_action(site.domain, f["fix"], "lost-citation alert", "agent" if f["fix"].startswith("edit") else ctx.owner,
+                             evidence=f'{f["type"]} {f["engine"]} "{f["question"]}": {f["detail"]}',
                              impact=150.0 if f.get("monitor") == "brand" else 80.0, when=day)
 
     # escalation (at most one DM)
