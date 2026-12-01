@@ -48,6 +48,14 @@ def post_ids(html: str) -> list[tuple[str, int]]:
 
 # what the helper may offer; anything else in its answer is ignored
 HELPER_FEATURES = frozenset({"keep_modified", "seo_meta"})
+
+
+def nocache() -> dict:
+    """A one-off query parameter for the helper's ping. Page caches such as LiteSpeed Cache store a guest's
+    "no route" answer for /wp-json/aeo/v1/ping and serve it at server level, before WordPress checks the login;
+    seen on gearuptogrow.com on 2026-12-01 (x-litespeed-cache: hit). A new URL each time always reaches WordPress."""
+    import secrets
+    return {"aeo_nc": secrets.token_hex(6)}
 # the post meta keys each SEO plugin reads its title and description from (registered for REST by the helper)
 SEO_KEYS = {"yoast": ("_yoast_wpseo_title", "_yoast_wpseo_metadesc"),
             "rankmath": ("rank_math_title", "rank_math_description")}
@@ -142,7 +150,7 @@ class WordPress:
         if self._helper is None:
             self._helper = {}
             try:
-                resp = self.session.get(f"{self.root}/aeo/v1/ping", timeout=30)
+                resp = self.session.get(f"{self.root}/aeo/v1/ping", params=nocache(), timeout=30)
                 data = resp.json() if resp.status_code == 200 else None
             except (requests.RequestException, ValueError):
                 data = None

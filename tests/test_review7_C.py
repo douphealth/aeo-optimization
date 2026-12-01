@@ -287,8 +287,8 @@ def test_an_older_helper_is_upgraded_or_named_for_replacement():
     old = {"id": 5, "name": "AEO engine helper", "code": "old code", "active": True, "scope": "global"}
     s = SiteSession(snippets=[old])
     ping = s.get
-    s.get = lambda url, timeout=None: (Resp(200, {"version": 1, "features": ["keep_modified", "seo_meta"], "seo_plugin": "yoast"})
-                                       if url.endswith("/aeo/v1/ping") and old["code"] == "old code" else ping(url, timeout))
+    s.get = lambda url, params=None, timeout=None: (Resp(200, {"version": 1, "features": ["keep_modified", "seo_meta"], "seo_plugin": "yoast"})
+                                       if url.endswith("/aeo/v1/ping") and old["code"] == "old code" else ping(url, timeout=timeout))
     assert ih.install_site("example.com", s, "new code", say=lambda m: None) == "installed" and old["code"] == "new code"
     mu, said = SiteSession(present=True, version=1), []                  # an old mu-plugin copy loads before any snippet
     assert ih.install_site("example.com", mu, "new code", say=said.append) == "manual" and mu.posts == []

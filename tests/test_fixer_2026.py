@@ -459,7 +459,7 @@ class SiteSession:
     def _active(self):
         return self.present or any(s.get("active") for s in self.snippets)
 
-    def get(self, url, timeout=None):
+    def get(self, url, params=None, timeout=None):
         if url.endswith("/aeo/v1/ping"):
             if self._active():
                 if self.ping_after != 200:
@@ -530,10 +530,10 @@ def test_installer_updates_an_old_snippet_switched_off_first():
     s.ping_after = 200
 
     # the old code is active but answers nothing: the ping only works once the new code is in
-    def get(url, timeout=None, _get=s.get):
+    def get(url, params=None, timeout=None, _get=s.get):
         if url.endswith("/aeo/v1/ping") and old["code"] == "old code":
             return Resp(404, {"code": "rest_no_route"})
-        return _get(url, timeout)
+        return _get(url, timeout=timeout)
     s.get = get
     assert ih.install_site("example.com", s, "new code", say=lambda m: None) == "installed"
     assert [p[0] for p in s.posts] == ["code-snippets/v1/snippets/5/deactivate", "code-snippets/v1/snippets/5",
@@ -561,3 +561,22 @@ def test_installer_main_reads_the_logins_file_and_never_prints_a_secret(tmp_path
     assert ih.main(["--site", "frenchyfab.com", "--dry-run"]) == 1                     # no file, no variable: no login
     assert "no login" in capsys.readouterr().out
     assert ih.main(["--site", "not-ours.com"]) == 2
+
+
+def test_every_helper_ping_uses_a_new_url():
+    """LiteSpeed Cache served a stored guest 404 for the bare ping URL to logged-in requests (gearuptogrow.com,
+    2026-12-01); a one-off query parameter always reaches WordPress."""
+    from aeo import wp as wpmod
+    ih = _installer()
+    seen = []
+
+    class S:
+        def get(self, url, params=None, timeout=None):
+            seen.append(params)
+            return Resp(401, {"code": "rest_forbidden"})
+    ih.ping(S(), "example.com")
+    ih.ping(S(), "example.com")
+    w = wpmod.WordPress.__new__(wpmod.WordPress)
+    w.session, w.root, w._helper = S(), "https://example.com/wp-json", None
+    w.helper()
+    assert len(seen) == 3 and all(p and p.get("aeo_nc") for p in seen) and len({p["aeo_nc"] for p in seen}) == 3

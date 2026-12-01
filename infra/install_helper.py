@@ -36,7 +36,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "infra"))
 from aeo.config import load  # noqa: E402
 from aeo.http import BROWSER  # noqa: E402
-from aeo.wp import HELPER_FEATURES, auth_for  # noqa: E402
+from aeo.wp import HELPER_FEATURES, auth_for, nocache  # noqa: E402
 from setup_secrets import read_wp_file, wp_name  # noqa: E402
 
 HELPER_FILE = ROOT / "infra" / "wordpress" / "aeo-engine-helper.php"
@@ -89,7 +89,7 @@ def _why(resp: requests.Response) -> str:
 def ping(s: requests.Session, domain: str) -> tuple[int, dict]:
     """(HTTP status, the helper's answer or {}); status 0 when the site did not answer."""
     try:
-        r = s.get(f"https://{domain}/wp-json/aeo/v1/ping", timeout=30)
+        r = s.get(f"https://{domain}/wp-json/aeo/v1/ping", params=nocache(), timeout=30)   # past page caches
     except requests.RequestException:
         return 0, {}
     data = _json(r) if r.status_code == 200 else None
