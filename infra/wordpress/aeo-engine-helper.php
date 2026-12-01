@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AEO engine helper
  * Description: Lets the AEO engine (douphealth/aeo-optimization) save markup and link fixes without moving a post's modified date, and write the Yoast or Rank Math SEO title and description over the REST API. Nothing else.
- * Version: 1
+ * Version: 2
  *
  * Install: copy this file to wp-content/mu-plugins/ (must-use plugins load by themselves), or run
  * infra/install_helper.py, which adds it as a Code Snippets snippet where that plugin is installed.
@@ -17,7 +17,8 @@
  *   article:modified_time and the sitemap lastmod. Content refreshes never send it.
  * - seo_meta: registers the Yoast and Rank Math title and description fields for posts and pages in the REST API,
  *   so an approved title or description can be saved without pasting it into wp-admin. Only users who may edit
- *   the post can change them. The values are the ones the page already shows in its <head>.
+ *   the post can change them. The values are the ones the page already shows in its <head>. The SEO plugin's own
+ *   sanitizer stays in charge of its fields, so template variables such as %%date%% are kept.
  *
  * It adds no settings, tables, options, cron jobs or front-end output.
  */
@@ -26,7 +27,7 @@ defined('ABSPATH') || exit;   // never run when the file is requested directly
 
 // The guard lets the file and a Code Snippets copy coexist: the second one to load does nothing.
 if (!defined('AEO_ENGINE_HELPER_VERSION')) {
-    define('AEO_ENGINE_HELPER_VERSION', 1);
+    define('AEO_ENGINE_HELPER_VERSION', 2);   // 2: SEO fields keep their template variables (%%date%%, %category%)
 
     add_action('rest_api_init', function () {
         register_rest_route('aeo/v1', '/ping', array(
@@ -80,20 +81,41 @@ if (!defined('AEO_ENGINE_HELPER_VERSION')) {
 
     // seo_meta: the Yoast and Rank Math fields over REST. The leading underscore makes the Yoast keys protected
     // meta, so the auth callback is what allows the write: only a user who may edit that post.
-    add_action('init', function () {
+    // Sanitizing: a sanitize_callback registered for a post type runs instead of the SEO plugin's own sanitizer for
+    // that key, on every save (wp-admin, bulk editor, REST). Core's sanitize_text_field strips %XX octets, which eats
+    // template variables (%%date%% becomes %te%%, %category% becomes tegory%). So a key whose SEO plugin sanitizes it
+    // (Yoast: %%variable%%-safe) keeps that sanitizer; any other key gets sanitize_text_field without the octet step.
+    $aeo_engine_seo_text = function ($value) {
+        if (is_array($value) || is_object($value)) {
+            return '';
+        }
+        $value = wp_check_invalid_utf8((string) $value);
+        if (strpos($value, '<') !== false) {
+            $value = wp_pre_kses_less_than($value);
+            $value = wp_strip_all_tags($value, false);
+            $value = str_replace("<\n", "&lt;\n", $value);
+        }
+        return trim(preg_replace('/[\r\n\t ]+/', ' ', $value));
+    };
+    // late, so the SEO plugin has registered its own sanitizers by then
+    add_action('init', function () use ($aeo_engine_seo_text) {
         $keys = array('_yoast_wpseo_title', '_yoast_wpseo_metadesc', 'rank_math_title', 'rank_math_description');
         foreach (array('post', 'page') as $type) {
             foreach ($keys as $key) {
-                register_post_meta($type, $key, array(
-                    'type'              => 'string',
-                    'single'            => true,
-                    'show_in_rest'      => true,
-                    'sanitize_callback' => 'sanitize_text_field',
-                    'auth_callback'     => function ($allowed, $meta_key, $post_id) {
+                $args = array(
+                    'type'          => 'string',
+                    'single'        => true,
+                    'show_in_rest'  => true,
+                    'auth_callback' => function ($allowed, $meta_key, $post_id) {
                         return current_user_can('edit_post', $post_id);
                     },
-                ));
+                );
+                if (!has_filter("sanitize_post_meta_{$key}")) {
+                    $args['sanitize_callback'] = $aeo_engine_seo_text;
+                }
+                register_post_meta($type, $key, $args);
             }
         }
-    });
+    }, 99);
+    unset($aeo_engine_seo_text);
 }

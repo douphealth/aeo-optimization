@@ -148,7 +148,8 @@ def test_review_markup_rules():
     p = parse("https://example.com/best-trail-shoes/", html(FILLER, head=f'<script type="application/ld+json">{json.dumps(graph)}</script>'))
     a = audit(p, ctx_for())
     invalid = next(i for i in a.issues if i.code == "review_markup_invalid")
-    assert "covers 5 items" in invalid.message and "Organization, not a Person" in invalid.message and "1,200 ratings" in invalid.message
+    assert "covers 5 items" in invalid.message and "1,200 ratings" in invalid.message
+    assert "author" not in invalid.message   # Google takes a Person or an Organization as a review's author
     assert "review_self_serving" in a.codes() and "review-snippet" in ISSUES["review_self_serving"]["fix"]
     product = {"@type": "Product", "name": "Trail Shoe X", "review": {"@type": "Review", "author": {"@type": "Person", "name": "Ana"},
                                                                        "reviewRating": {"@type": "Rating", "ratingValue": 4}}}
@@ -406,12 +407,14 @@ def test_head_memo_and_conditional_headers(monkeypatch):
 
 def test_engine_saved_matching():
     recs = [{"date": "2026-11-30", "fix": "faq_schema", "result": "saved"}]
-    assert publish_index.engine_saved("2026-11-30T20:14:00+00:00", recs)
-    assert publish_index.engine_saved("2026-12-01T01:14:00+02:00", recs)          # time zones: one day either way
+    assert publish_index.engine_saved("2026-11-30", recs)                         # no time in lastmod: the same day
+    assert not publish_index.engine_saved("2026-12-01", recs)
+    assert not publish_index.engine_saved("2026-11-30T20:14:00+00:00", recs)      # a time, and the save has none
     assert not publish_index.engine_saved("2026-11-27T10:00:00+00:00", recs)
     assert not publish_index.engine_saved("", recs)
     timed = [{"date": "2026-11-30", "at": "2026-11-30T19:00:00Z"}]
     assert publish_index.engine_saved("2026-11-30T19:05:00+00:00", timed)
+    assert publish_index.engine_saved("2026-11-30T21:05:00+02:00", timed)         # the same instant in another zone
     assert not publish_index.engine_saved("2026-11-30T21:00:00+00:00", timed)    # edited after the engine's save
 
 
@@ -421,7 +424,8 @@ def test_publish_index_skips_engine_saves_challenges_and_same_day_inspection(tmp
     store.write_json(store.data("publish", "example.com.json"),
                      {"last_run": "2026-11-30T15:00:00+00:00", "known": {"example.com/a": "2026-11-20T10:00:00+00:00",
                                                                           "example.com/b": "2026-11-20T10:00:00+00:00"}})
-    store.write_json(store.data("fixes", "example.com.json"), [{"date": "2026-12-01", "url": a, "fix": "faq_schema", "result": "saved"}])
+    store.write_json(store.data("fixes", "example.com.json"), [{"date": "2026-12-01", "url": a, "fix": "faq_schema", "result": "saved",
+                                                                 "at": "2026-12-01T09:00:40Z"}])
     faq = FILLER + "<h2>Frequently asked questions</h2><h3>Do trail shoes need a break-in?</h3><p>Most need 20-30 km before the upper softens.</p>" \
                    "<h3>Can I run trails in road shoes?</h3><p>On dry, packed trails yes; on mud the outsole has too little grip.</p>"
     page_b = html(faq, head=f'<link rel="canonical" href="{b}">').replace("Best Trail Running Shoes", "Trail Shoe Care")
@@ -448,7 +452,7 @@ def test_publish_index_skips_engine_saves_challenges_and_same_day_inspection(tmp
     changelog = store.get_section("example.com", "Changelog")
     assert "FAQPage" not in changelog and "llms" not in changelog and "restore HTTP 200" not in changelog
     assert f"published {c}; unverifiable from this runner: bot challenge (HTTP 403)" in changelog
-    assert "not inspected (edited < 2 days ago)" in changelog
+    assert "GSC inspection queued for 2026-12-03" in changelog
     act = next(x for x in store.actions() if x["key"] == "crawler vantage example.com")
     assert act["owner"] == "Owner" and act["link"] == c
     assert not any("restore HTTP" in x["action"] for x in store.actions())

@@ -2,13 +2,14 @@
 
 What went live: sitemap URLs that are new, or whose <lastmod> moved, since the previous run (these
 sites publish through WordPress, not a repository). A lastmod that moved because of the engine's own save
-(data/fixes/<domain>.json: FAQ markup, answer boxes, internal links) is not a publication: the fixer re-checked
-those pages itself. Each page is fetched as Googlebot and GPTBot and checked for indexability, metadata, schema
-and sitemap coverage (FAQPage markup and llms.txt are not asked for: Google's FAQ rich results ended on
-2026-05-07 and Search does not use llms.txt). A bot challenge from this runner makes a page unverifiable, never a
-fix. Report-only by default; with submit_to_index on, URLs that pass go to IndexNow (owned hosts only, existing
+(data/fixes/<domain>.json: FAQ markup, answer boxes, internal links, rel attributes; matched by the save's own time)
+is not a publication: the fixer re-checked those pages itself. Each page is fetched as Googlebot and GPTBot and
+checked for indexability, metadata, schema and sitemap coverage (FAQPage markup and llms.txt are not asked for:
+Google's FAQ rich results ended on 2026-05-07 and Search does not use llms.txt). A bot challenge from this runner
+makes a page unverifiable, never a fix. Report-only by default; with submit_to_index on, URLs that pass go to IndexNow (owned hosts only, existing
 key only). Search Console inspection runs only on pages edited 2+ days ago: Google cannot have recrawled a page
-edited hours ago. "Indexed" is counted only when inspection confirms it.
+edited hours ago, so each new or changed page waits in data/publish/<domain>.json ("inspect": url -> due day) and
+is inspected on the first run from that day. "Indexed" is counted only when inspection confirms it.
 """
 from __future__ import annotations
 
@@ -33,6 +34,9 @@ from . import Ctx, publish
 INDEXNOW = "https://api.indexnow.org/indexnow"
 REFUSED = (401, 403, 429, 503)
 INSPECT_AFTER_DAYS = 2      # URL Inspection only for pages edited at least this many days ago
+INSPECT_PER_RUN = 50        # inspect() asks about this many URLs at most per run
+INSPECT_KEEP_DAYS = 7       # a queued inspection still unanswered this long after it fell due is dropped
+SAVE_WINDOW = timedelta(minutes=15)   # an engine save and the lastmod it set: clocks and the save itself
 
 
 def _lastmod_day(lastmod: str) -> date | None:
@@ -42,27 +46,33 @@ def _lastmod_day(lastmod: str) -> date | None:
         return None
 
 
+def _instant(value: str) -> datetime | None:
+    """A date-time with its offset (sitemap lastmods, the fixer's "at"); None for a bare date or a time without one."""
+    if (value or "")[10:11] != "T":
+        return None
+    try:
+        t = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else None
+
+
 def engine_saved(lastmod: str, records: list[dict]) -> bool:
-    """Did this lastmod come from an engine save? The save's day must match lastmod's day (one day either way
-    for time zones), and when the record carries a time ("at"), lastmod must be no later than 15 minutes after it.
-    A real edit made in WordPress the same day as an engine save is skipped too; the next one is caught."""
+    """Did this lastmod come from an engine save? `records` are the saves that could move a date
+    (quality.engine_saves: saves that kept the date are not among them). When lastmod carries a time, only a save
+    stamped with its own time ("at", UTC) within 15 minutes of it counts: a record without one cannot tell its save
+    from a real edit later that day, so the page is checked. A lastmod without a time matches a save made that day."""
     d = _lastmod_day(lastmod)
     if d is None:
         return False
+    moved = _instant(lastmod)
     for r in records:
-        rd = _lastmod_day(str(r.get("date", "")))
-        if rd is None or abs((d - rd).days) > 1:
-            continue
-        at = str(r.get("at") or "")
-        if at and lastmod[10:11] == "T":
-            try:
-                saved = datetime.fromisoformat(at.replace("Z", "+00:00"))
-                moved = datetime.fromisoformat(lastmod.replace("Z", "+00:00"))
-                if moved.tzinfo and saved.tzinfo and moved > saved + timedelta(minutes=15):
-                    continue
-            except ValueError:
-                pass
-        return True
+        if moved is not None:
+            at = _instant(str(r.get("at") or ""))
+            if at is not None and abs(moved - at) <= SAVE_WINDOW:
+                return True
+        elif _lastmod_day(str(r.get("date", ""))) == d:
+            return True
     return False
 
 
@@ -207,15 +217,38 @@ def run(ctx: Ctx, site: Site) -> dict:
             changed.append(u)
         elif e.lastmod and e.lastmod != known.get(k) and (e.lastmod >= since[:10] if not known else True):
             (engine_only if engine_saved(e.lastmod, saves.get(k, [])) else changed).append(u)
-    store.write_json(spath, {"last_run": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                             "known": {norm_url(u): e.lastmod for u, e in sitemap.items()}}, indent=None)
+    changed = changed[:40]
+    # Google cannot have recrawled a page edited hours ago, and a changed page is "changed" on one run only: its
+    # inspection waits in the state until INSPECT_AFTER_DAYS after its lastmod, and runs on the first run from then
+    expired = str(day - timedelta(days=INSPECT_KEEP_DAYS))
+    queue: dict[str, str] = {u: d for u, d in (state.get("inspect") or {}).items() if isinstance(d, str) and d >= expired}
+    for u in changed:
+        queue[u] = str((_lastmod_day(sitemap[u].lastmod) or day) + timedelta(days=INSPECT_AFTER_DAYS))
+
+    def save_state() -> None:
+        store.write_json(spath, {"last_run": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                 "known": {norm_url(u): e.lastmod for u, e in sitemap.items()}, "inspect": queue}, indent=None)
+
+    def inspect_due() -> dict[str, str]:
+        due = [u for u, d in sorted(queue.items(), key=lambda kv: (kv[1], kv[0])) if d <= str(day)][:INSPECT_PER_RUN]
+        answers = inspect(site, due, ctx.log) if due else {}
+        for u, v in answers.items():
+            if v != "quota":       # out of quota: asked again on the next run
+                queue.pop(u, None)
+        save_state()
+        return answers
+
+    save_state()
     if engine_only:
         ctx.log(f"[{site.domain}] publish-index: {len(engine_only)} lastmod change(s) were the engine's own saves; not re-checked")
     if not changed:
-        store.log_run("publish_index", site.domain, "no public URLs changed" + (f" ({len(engine_only)} engine saves skipped)" if engine_only else ""), day)
-        return {"urls": 0, "engine_saves_skipped": len(engine_only)}
-    changed = changed[:40]
-    lastmods = {u: sitemap[u].lastmod for u in changed}
+        gsc = inspect_due()
+        if gsc:
+            store.prepend_section(site.domain, "Changelog", [f"- {day} GSC inspection of {u}: {v}" for u, v in gsc.items()], keep=1500)
+        indexed = sum(1 for v in gsc.values() if v == "indexed")
+        store.log_run("publish_index", site.domain, "no public URLs changed" + (f" ({len(engine_only)} engine saves skipped)" if engine_only else "")
+                      + (f"; GSC inspected {len(gsc)}, {indexed} indexed" if gsc else ""), day)
+        return {"urls": 0, "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "indexed": indexed}
     results = pmap(lambda u: check_url(site, u, True), changed, workers=min(site.concurrency, 3))
     checked = [r for r in results if not r["unverifiable"]]
     unverifiable = [r for r in results if r["unverifiable"]]
@@ -223,21 +256,21 @@ def run(ctx: Ctx, site: Site) -> dict:
     submit = "report-only"
     if ctx.cfg.submit_for(site):
         submit = indexnow_submit(site, passing, ctx.log)
-    cutoff = date.fromordinal(day.toordinal() - INSPECT_AFTER_DAYS)
-    due = [r["url"] for r in checked if (_lastmod_day(lastmods[r["url"]]) or day) <= cutoff]
-    gsc = inspect(site, due, ctx.log)
+    gsc = inspect_due()
     indexed = sum(1 for v in gsc.values() if v == "indexed")
     need_fix = [r for r in checked if r["fixes"]]
 
     def gsc_state(u: str) -> str:
-        return gsc.get(u) or (f"not inspected (edited < {INSPECT_AFTER_DAYS} days ago)" if u not in due else "not inspected")
+        return gsc.get(u) or (f"inspection queued for {queue[u]}" if u in queue else "not inspected")
 
     log_lines = [f"- {day} published {r['url']}; "
                  + (f"unverifiable from this runner: {r['unverifiable']}" if r["unverifiable"] else
                     f"indexing: IndexNow {submit if r['url'] in passing else 'skipped'}, GSC {gsc_state(r['url'])}")
                  + (f"; fixes: {'; '.join(r['fixes'])}" if r["fixes"] else "") for r in results]
+    log_lines += [f"- {day} GSC inspection of {u}: {v}" for u, v in gsc.items() if u not in changed]
     store.prepend_section(site.domain, "Changelog", log_lines, keep=1500)
-    head = (f"*Publish-to-index — {store.fmt_short(day)}* · {len(results)} URLs live · {indexed} indexed · {len(need_fix)} need a fix"
+    head = (f"*Publish-to-index — {store.fmt_short(day)}* · {len(results)} URLs live"
+            + (f" · {indexed} of {len(gsc)} inspected indexed" if gsc else "") + f" · {len(need_fix)} need a fix"
             + (f" · {len(unverifiable)} unverifiable" if unverifiable else ""))
     walled = (f"Owner: let the autopilot runner past bot protection ({len(unverifiable)} pages unverifiable, see the action queue)"
               if unverifiable else "")
@@ -273,4 +306,4 @@ def run(ctx: Ctx, site: Site) -> dict:
         store.add_action(site.domain, f"{kind} on {len(urls)} new/updated page(s), e.g. {urlsplit(urls[0]).path}", "publish-to-index", "Eng",
                          link=urls[0], evidence=f"{day}: {len(urls)} pages", impact=10.0 + 2 * len(urls), when=day, key=f"publish {kind}")
     return {"urls": len(results), "need_fix": len(need_fix), "indexed": indexed, "submit": submit, "unverifiable": len(unverifiable),
-            "engine_saves_skipped": len(engine_only), "inspected": len(due), "post": publish(ctx, "publish-index", site, lines)}
+            "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "post": publish(ctx, "publish-index", site, lines)}

@@ -109,7 +109,7 @@ def test_set_seo_meta_is_false_when_it_cannot_write_or_confirm():
     assert WordPress("example.com", session=Session(helper())).set_seo_meta("posts", 7) is False
     assert WordPress("example.com", session=Session(helper(), post_status=403)).set_seo_meta("posts", 7, title="T") is False
     stripped = Session(helper(), meta_echo={"_yoast_wpseo_title": "T"})          # WordPress kept something else
-    assert WordPress("example.com", session=stripped).set_seo_meta("posts", 7, title="<b>T</b> x") is False
+    assert WordPress("example.com", session=stripped).set_seo_meta("posts", 7, title="T x") is False
 
 
 # ---------------- affiliate_rel: the edit itself ----------------
@@ -423,7 +423,10 @@ def test_the_helper_plugin_does_what_the_contract_says_and_nothing_else():
     assert "post_modified_gmt" in php
     for key in ("_yoast_wpseo_title", "_yoast_wpseo_metadesc", "rank_math_title", "rank_math_description"):
         assert f"'{key}'" in php
-    assert "'sanitize_callback' => 'sanitize_text_field'" in php and "current_user_can('edit_post', $post_id)" in php
+    # the SEO plugin's own sanitizer stays in charge; otherwise one that keeps %%template%% variables (no octet step)
+    uncommented = re.sub(r"//[^\n]*", "", re.sub(r"/\*.*?\*/", "", php, flags=re.S))
+    assert "sanitize_text_field" not in uncommented and "has_filter(\"sanitize_post_meta_{$key}\")" in php
+    assert "current_user_can('edit_post', $post_id)" in php
     code = _php_code_only(php)
     for o, c in ("{}", "()", "[]"):
         assert code.count(o) == code.count(c), f"unbalanced {o}{c}"
@@ -441,12 +444,17 @@ def _installer():
     return mod
 
 
-class SiteSession:
-    """A WordPress site with (or without) Code Snippets: snippets activate, and an active helper answers the ping."""
+HELPER_V = int(re.search(r"define\('AEO_ENGINE_HELPER_VERSION',\s*(\d+)\)",
+                         (ROOT / "infra" / "wordpress" / "aeo-engine-helper.php").read_text(encoding="utf-8")).group(1))
 
-    def __init__(self, snippets_status=200, snippets=None, ping_after=200, present=False):
+
+class SiteSession:
+    """A WordPress site with (or without) Code Snippets: snippets activate, and an active helper answers the ping.
+    Like Code Snippets 4.1, /activate and /deactivate answer 200 with an empty body ({})."""
+
+    def __init__(self, snippets_status=200, snippets=None, ping_after=200, present=False, version=HELPER_V):
         self.snippets_status, self.snippets, self.ping_after, self.present = snippets_status, snippets or [], ping_after, present
-        self.posts, self.auth = [], None
+        self.version, self.posts, self.auth = version, [], None
 
     def _active(self):
         return self.present or any(s.get("active") for s in self.snippets)
@@ -456,7 +464,7 @@ class SiteSession:
             if self._active():
                 if self.ping_after != 200:
                     return Resp(self.ping_after, {"code": "internal_server_error"})
-                return Resp(200, {"version": 1, "features": ["keep_modified", "seo_meta"], "seo_plugin": "yoast"})
+                return Resp(200, {"version": self.version, "features": ["keep_modified", "seo_meta"], "seo_plugin": "yoast"})
             return Resp(404, {"code": "rest_no_route"})
         if url.endswith("/code-snippets/v1/snippets"):
             return Resp(self.snippets_status, self.snippets if self.snippets_status == 200 else {"code": "rest_forbidden"})
@@ -472,8 +480,8 @@ class SiteSession:
         snip = next(s for s in self.snippets if str(s["id"]) == sid)
         if verb:
             snip["active"] = verb == "activate"
-        else:
-            snip.update(json)
+            return Resp(200, {})          # rest_ensure_response() of a Snippet object, which does not serialize
+        snip.update(json)
         return Resp(200, snip)
 
 

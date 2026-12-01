@@ -13,12 +13,14 @@ wp-admin password column is never read). A site missing from the file uses its W
 variable when that is set. No login value is ever printed.
 
 Per site:
-1. GET /wp-json/aeo/v1/ping. When the helper already answers with every feature, nothing is done.
+1. GET /wp-json/aeo/v1/ping. When the helper already answers, at this file's version, with every feature, nothing
+   is done.
 2. When the Code Snippets plugin's REST API (/wp-json/code-snippets/v1/snippets) answers this login (Code Snippets
-   lets Administrators only), the helper is saved as a snippet named "AEO engine helper" that runs everywhere,
-   activated (Code Snippets checks the code before it switches it on), and checked through the ping. If the ping
-   then fails with a server error or no answer, the snippet is switched off again at once.
-3. Otherwise it prints the manual steps: copy the file into wp-content/mu-plugins/.
+   lets Administrators only), the helper is saved as a snippet named "AEO engine helper" that runs everywhere (an
+   older copy of that snippet is updated), activated (Code Snippets checks the code before it switches it on), and
+   checked through the ping. If the ping then fails with a server error or no answer, the snippet is switched off
+   again at once.
+3. Otherwise it prints the manual steps: copy the file into wp-content/mu-plugins/ (replacing an older copy).
 """
 from __future__ import annotations
 
@@ -38,6 +40,8 @@ from aeo.wp import HELPER_FEATURES, auth_for  # noqa: E402
 from setup_secrets import read_wp_file, wp_name  # noqa: E402
 
 HELPER_FILE = ROOT / "infra" / "wordpress" / "aeo-engine-helper.php"
+# the version this file defines; a site answering an older one gets the new code
+HELPER_VERSION = int(re.search(r"define\('AEO_ENGINE_HELPER_VERSION',\s*(\d+)\)", HELPER_FILE.read_text(encoding="utf-8")).group(1))
 SNIPPET_NAME = "AEO engine helper"
 SNIPPET_DESC = ("Lets the AEO engine save markup and link fixes without moving modified dates, and write SEO titles "
                 "and descriptions over REST. Source: infra/wordpress/aeo-engine-helper.php in douphealth/aeo-optimization.")
@@ -93,13 +97,34 @@ def ping(s: requests.Session, domain: str) -> tuple[int, dict]:
 
 
 def complete(data: dict) -> bool:
-    return isinstance(data.get("version"), int) and HELPER_FEATURES <= set(data.get("features") or [])
+    """The helper answers, at this file's version or later, with every feature."""
+    return isinstance(data.get("version"), int) and data["version"] >= HELPER_VERSION and HELPER_FEATURES <= set(data.get("features") or [])
+
+
+def older(data: dict) -> int | None:
+    """The version an older copy of the helper answers with, else None."""
+    v = data.get("version")
+    return v if isinstance(v, int) and v < HELPER_VERSION else None
+
+
+def switch_off(s: requests.Session, api: str, sid) -> bool:
+    """Deactivate the snippet. Code Snippets answers 200 with an empty body ({}): the status is the answer."""
+    try:
+        return s.post(f"{api}/{sid}/deactivate", timeout=60).status_code == 200
+    except requests.RequestException:
+        return False
+
+
+def replace_old(domain: str, version: int, say=print) -> None:
+    say(f"{domain}: another copy of the helper (version {version}, older than this file's {HELPER_VERSION}) loads first, "
+        "most likely wp-content/mu-plugins/aeo-engine-helper.php: replace that file with the new one")
 
 
 def manual(domain: str, say=print) -> None:
     say(f"  Manual install for {domain}:\n"
         f"    1. Copy {HELPER_FILE.relative_to(ROOT).as_posix()} into wp-content/mu-plugins/ on the server (SFTP or the host's\n"
-        f"       file manager; create the mu-plugins folder if it is missing; the file goes directly in it, not in a subfolder).\n"
+        f"       file manager; create the mu-plugins folder if it is missing; the file goes directly in it, not in a subfolder;\n"
+        f"       an older copy there is replaced).\n"
         f"    2. Must-use plugins load by themselves: there is nothing to activate.\n"
         f"    3. Check: python infra/install_helper.py --site {domain} --dry-run reports that the helper answers.")
 
@@ -110,29 +135,37 @@ def install_site(domain: str, s: requests.Session, code: str, dry_run: bool = Fa
     if complete(data):
         say(f"{domain}: the helper answers (version {data['version']}, SEO plugin {data.get('seo_plugin', 'none')}); nothing to do")
         return "present"
+    old = older(data)
+    seen = (f"the helper answers version {old}, older than this file's {HELPER_VERSION}" if old is not None
+            else f"helper not answering (ping HTTP {status})")
     api = f"https://{domain}/wp-json/code-snippets/v1/snippets"
     try:
         r = s.get(api, timeout=30)
     except requests.RequestException as exc:
-        say(f"{domain}: helper not answering (ping HTTP {status}); Code Snippets not reachable ({type(exc).__name__})")
+        say(f"{domain}: {seen}; Code Snippets not reachable ({type(exc).__name__})")
         manual(domain, say)
         return "manual"
     snippets = _json(r) if r.status_code == 200 else None
     if not isinstance(snippets, list):
         why = {401: "this login was rejected", 403: "this login may not manage snippets (Code Snippets lets Administrators only)",
                404: "the Code Snippets plugin (or its REST API) is not installed"}.get(r.status_code, _why(r))
-        say(f"{domain}: helper not answering (ping HTTP {status}); Code Snippets: {why}")
+        say(f"{domain}: {seen}; Code Snippets: {why}")
         manual(domain, say)
         return "manual"
     mine = next((x for x in snippets if isinstance(x, dict) and x.get("name") == SNIPPET_NAME), None)
     same = bool(mine) and (mine.get("code") or "").strip() == code.strip()
+    if old is not None and (mine is None or same):
+        # an older copy answers and it is not (or no longer) this snippet: a snippet would load after it and do nothing
+        replace_old(domain, old, say)
+        manual(domain, say)
+        return "manual"
     if mine and same and mine.get("active"):
         say(f"{domain}: snippet {mine.get('id')} is active with this code, but the ping answers HTTP {status}: open "
             "Snippets in wp-admin for an error, clear any page cache for /wp-json/, or use the manual steps")
         manual(domain, say)
         return "failed"
     if dry_run:
-        say(f"{domain}: helper not answering (ping HTTP {status}); would {'update and activate' if mine else 'create and activate'} "
+        say(f"{domain}: {seen}; would {'update and activate' if mine else 'create and activate'} "
             f'the Code Snippets snippet "{SNIPPET_NAME}", then check the ping')
         return "would install"
     if mine is None:
@@ -153,24 +186,35 @@ def install_site(domain: str, s: requests.Session, code: str, dry_run: bool = Fa
                 say(f"{domain}: Code Snippets did not update snippet {sid} ({_why(r)}); it is switched off")
                 manual(domain, say)
                 return "failed"
-    r = s.post(f"{api}/{sid}/activate", timeout=60)
-    act = _json(r)
-    if r.status_code != 200 or not (isinstance(act, dict) and act.get("active")):
-        say(f"{domain}: Code Snippets did not activate snippet {sid} ({_why(r)}); it stays off")
-        manual(domain, say)
-        return "failed"
+    # Code Snippets answers a successful activation with HTTP 200 and an empty body ({}: its Snippet object does not
+    # serialize) and a failed one with an error status. Whatever the answer, the ping decides, so a snippet that broke
+    # the site is always switched off again, even when the activation request itself got no answer.
+    try:
+        r = s.post(f"{api}/{sid}/activate", timeout=60)
+    except requests.RequestException:
+        r = None
     status, data = ping(s, domain)
     if complete(data):
         say(f"{domain}: installed as Code Snippets snippet {sid}; the helper answers (features {', '.join(sorted(data['features']))}, "
             f"SEO plugin {data.get('seo_plugin', 'none')})")
         return "installed"
     if status == 0 or status >= 500:
-        s.post(f"{api}/{sid}/deactivate", timeout=60)
-        say(f"{domain}: after activation the ping answered {f'HTTP {status}' if status else 'nothing'}; snippet {sid} was switched off again")
+        off = switch_off(s, api, sid)
+        say(f"{domain}: after activation the ping answered {f'HTTP {status}' if status else 'nothing'}; "
+            + (f"snippet {sid} was switched off again" if off else
+               f"snippet {sid} could NOT be switched off: deactivate it in wp-admin > Snippets now"))
         manual(domain, say)
         return "failed"
-    say(f"{domain}: snippet {sid} is active but the ping answers HTTP {status}: clear any page cache for /wp-json/ and run "
-        "this again, or use the manual steps")
+    if r is not None and r.status_code != 200:
+        say(f"{domain}: Code Snippets did not activate snippet {sid} ({_why(r)}); it stays off")
+        manual(domain, say)
+        return "failed"
+    if older(data) is not None:
+        replace_old(domain, older(data), say)
+        manual(domain, say)
+        return "failed"
+    say(f"{domain}: snippet {sid} is {'active' if r is not None else 'probably active (the activation got no answer)'} but the "
+        f"ping answers HTTP {status}: clear any page cache for /wp-json/ and run this again, or use the manual steps")
     manual(domain, say)
     return "failed"
 

@@ -51,6 +51,18 @@ HELPER_FEATURES = frozenset({"keep_modified", "seo_meta"})
 # the post meta keys each SEO plugin reads its title and description from (registered for REST by the helper)
 SEO_KEYS = {"yoast": ("_yoast_wpseo_title", "_yoast_wpseo_metadesc"),
             "rankmath": ("rank_math_title", "rank_math_description")}
+# the SEO plugins' template variables (%%title%% in Yoast, %title% or %customfield(name)% in Rank Math)
+TEMPLATE_VAR = {"yoast": re.compile(r"%%[\w-]+%%"), "rankmath": re.compile(r"%[\w-]+(?:\([^()%]*\))?%")}
+OCTET = re.compile(r"%[0-9a-f]{2}", re.I)
+
+
+def sanitizer_changes(value: str, seo_plugin: str, keeps_vars: bool = True) -> bool:
+    """Would WordPress store something else than `value` in an SEO field? Its text sanitizers strip tags and turn a
+    lone "<" into &lt;, and strip %XX octets: outside the plugin's template variables with helper version 2 or later
+    (`keeps_vars`), everywhere with version 1 (core's sanitize_text_field). A value it changes would overwrite the
+    field with text nobody approved, and could never be confirmed."""
+    rx = TEMPLATE_VAR.get(seo_plugin) if keeps_vars else None
+    return "<" in value or bool(OCTET.search(rx.sub("", value) if rx else value))
 
 
 class WordPress:
@@ -168,12 +180,17 @@ class WordPress:
         """Write the SEO title and/or meta description into the fields of the site's SEO plugin (Yoast or Rank Math)
         through the helper. True only when WordPress answers with the values written (after its own whitespace
         clean-up). False when it is not possible here (no helper, no supported SEO plugin, nothing to write, or the
-        login may not) or when the answer does not show the values. A title or description alone is not a content
-        change, so the modified date is kept when the helper can."""
-        keys = SEO_KEYS.get(self.seo_plugin())
+        login may not), when WordPress's sanitizer would store other text (a "<" or a %XX octet: nothing is sent, so
+        the field keeps its value and the owner pastes the text by hand), or when the answer does not show the values.
+        A title or description alone is not a content change, so the modified date is kept when the helper can."""
+        plugin = self.seo_plugin()
+        keys = SEO_KEYS.get(plugin)
         if "seo_meta" not in self.helper_features() or not keys or (title is None and description is None):
             return False
         meta = {k: v for k, v in zip(keys, (title, description)) if v is not None}
+        keeps_vars = self.helper().get("version", 0) >= 2
+        if any(sanitizer_changes(v, plugin, keeps_vars) for v in meta.values()):
+            return False
         body: dict = {"meta": meta}
         if keep_modified and "keep_modified" in self.helper_features():
             body["aeo_keep_modified"] = True
