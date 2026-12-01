@@ -4,11 +4,11 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 516 articles
+- AEO page score: 82/100 over 516 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 530 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 17
+- Open actions: 21
 - Google index: 1/530 sitemap URLs indexed (0%) · 151 crawled-not-indexed · 0 discovered · 378 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 2 clicks · 35 impressions · position 13.1 · 0 findings (period-over-period (api))
 - 90-day plan: +15 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,12 +17,17 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
+| 151 | Stop bulk date changes: 64 of 501 posts (13%) on gearuptofit.com changed their sitemap date on 2026-11-30, 11 of them engine saves. Change a page's date only wi | quality | Owner | open | 2026-12-01 |  |
 | 72 | 378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 27 | shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 1 | drop "/ GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once) | seo:template | Eng | open | 2026-11-28 |  |
+| 163 | replace the intro on https://gearuptofit.com/running/ with the drafted answer to "Run smarter with training guides, shoe advice, pace tools, and gear reviews in | docs pass | unassigned | open | 2026-12-01 |  |
+| 164 | replace the intro on https://gearuptofit.com/review/best-yoga-mats-for-beginners/ with the drafted answer to "7 Best Yoga Mats for Beginners 2026: Expert Grip G | docs pass | unassigned | open | 2026-12-01 |  |
+| 165 | replace the intro on https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/ with the drafted answer to "Best Budget Smartwatches for Fitn | docs pass | unassigned | open | 2026-12-01 |  |
+| 166 | replace the intro on https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/ with the drafted answer to "How to Lose Weight for Summer: 10 Sustainab | docs pass | unassigned | open | 2026-12-01 |  |
+| 167 | replace the intro on https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/ with the drafted answer to "Fastest Running Shoes 2026: Speed Gui | docs pass | unassigned | open | 2026-12-01 |  |
 | 123 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/fascia-release-methods/ | monetization | owner | open | 2026-11-30 |  |
 | 11 | add a relevant affiliate recommendation, display ads or an email opt-in on /shoe-finder/ | monetization | owner | open | 2026-11-28 |  |
-| 28 | add FAQPage schema on 4 new/updated page(s), e.g. /fitness/how-to-do-hiit-on-rowing-machine/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 142 | add to llms.txt on 3 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | owner | open | 2026-11-28 |  |
 | 53 | set name on homepage schema to "GearUpToFit" | entity audit | Eng | open | 2026-11-28 |  |
@@ -33,8 +38,9 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 | 137 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/the-best-sports-to-play-for-a-good-workout/ | monetization | owner | open | 2026-11-30 |  |
 | 75 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | Eng | open | 2026-11-30 |  |
 | 117 | Bing indexes 99,067 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each patter | bing:bing_bloat | owner | open | 2026-11-30 |  |
-| 140 | 21 posts have FAQPage markup in WordPress that never reaches the live page: find the plugin or theme setting that strips <script> from post content, e.g. https: | fix | owner | open | 2026-11-30 |  |
+| 28 | add FAQPage schema on 4 new/updated page(s), e.g. /fitness/how-to-do-hiit-on-rowing-machine/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-30 |
 | 74 | Search Console reads 828 URLs from the sitemaps but 530 are content pages: drop feeds, tag/category and other non-content sitemaps from the index | index:sitemap_bloat | Eng | done | 2026-11-30 | 2026-11-30 |
+| 140 | 21 posts have FAQPage markup in WordPress that never reaches the live page: find the plugin or theme setting that strips <script> from post content, e.g. https: | fix | owner | done | 2026-11-30 | 2026-11-30 |
 | 29 | shorten the meta description on 1 new/updated page(s), e.g. /review/best-compression-boots/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-28 |
 
 ## Alert log
@@ -183,6 +189,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -192,4 +199,31 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-11-30_
+_Week to 2026-12-01_
+
+## Docs answerability
+
+Latest pass: [answerability-2026-12](../data/sections/gearuptofit.com/answerability-2026-12.md)
+
+### Reviewed
+
+- https://gearuptofit.com/fitness/fascia-release-methods
+- https://gearuptofit.com/fitness/low-impact-workout
+- https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60
+- https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60
+- https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills
+- https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism
+- https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete
+- https://gearuptofit.com/review/adidas-adizero-evo-sl-exo
+- https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking
+- https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain
+- https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches
+- https://gearuptofit.com/review/best-yoga-mats-for-beginners
+- https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners
+- https://gearuptofit.com/review/garmin-forerunner-170-music
+- https://gearuptofit.com/review/li-ning-feidian-6-elite
+- https://gearuptofit.com/running
+- https://gearuptofit.com/running/how-to-choose-the-right-running-shoes
+- https://gearuptofit.com/shoe-finder
+- https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks
+- https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer

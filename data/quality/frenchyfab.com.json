@@ -1,0 +1,168 @@
+{
+ "day": "2026-12-01",
+ "site_signals": {
+  "about": true,
+  "editorial_policy": true,
+  "author_pages": true,
+  "contact": true
+ },
+ "edit_velocity": {
+  "days": [
+   {
+    "date": "2026-11-25",
+    "modified": 9,
+    "share": 0.062,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-27",
+    "modified": 2,
+    "share": 0.014,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-28",
+    "modified": 52,
+    "share": 0.356,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-29",
+    "modified": 2,
+    "share": 0.014,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-30",
+    "modified": 58,
+    "share": 0.397,
+    "engine": 24
+   }
+  ],
+  "max_share": 0.397,
+  "alert": true,
+  "posts": 146
+ },
+ "exposed": [
+  {
+   "url": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",
+   "title": "Best Brushes for French Bulldogs: Shiny Coats",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 14,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
+   "title": "Best Cooling Mats for French Bulldogs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 12,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-grooming-tools-for-french-bulldogs/",
+   "title": "Best Grooming Tools for French Bulldogs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 10,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+   "title": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 10,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-slow-feeder-bowl-for-french-bulldogs/",
+   "title": "Best Slow Feeder Bowl for French Bulldogs: Shallow Designs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 10,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
+   "title": "Best Dog Food for a French Bulldog With a Sensitive Stomach",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
+   "title": "Best Wipes for French Bulldog Skin Folds",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-mental-stimulation-toys/",
+   "title": "Best Mental Stimulation Toys for French Bulldogs: Puzzle",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
+   "title": "Best French Bulldog Supplements: What May Help, What to Skip",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
+   "title": "Best Dog Food for French Bulldogs: How to Compare Diets and Ingredients",
+   "intent": "best",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  }
+ ]
+}

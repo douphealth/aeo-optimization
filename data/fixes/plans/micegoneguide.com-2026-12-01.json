@@ -1,9 +1,9 @@
 {
  "actions": [
   {
-   "title": "internal_links on https://micegoneguide.com/snap-traps-for-mice/",
-   "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/snap-traps-for-mice/",
+   "title": "internal_links on https://micegoneguide.com/mice-allergy-risks/",
+   "target": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/ | any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://micegoneguide.com/mice-allergy-risks/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -15,9 +15,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "title": "internal_links on https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
    "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "link_target": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -29,9 +29,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://micegoneguide.com/natural-mouse-repellents/",
+   "title": "internal_links on https://micegoneguide.com/prevent-mice-in-kitchen/",
    "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/natural-mouse-repellents/",
+   "link_target": "https://micegoneguide.com/prevent-mice-in-kitchen/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -43,9 +43,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://micegoneguide.com/safely-remove-mice/",
+   "title": "internal_links on https://micegoneguide.com/mouse-cleanup-safety/",
    "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/safely-remove-mice/",
+   "link_target": "https://micegoneguide.com/mouse-cleanup-safety/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -57,9 +57,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+   "title": "internal_links on https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
    "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+   "link_target": "https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -71,65 +71,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://micegoneguide.com/diy-mouse-traps/",
+   "title": "internal_links on https://micegoneguide.com/mouse-elimination-plan/",
    "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/diy-mouse-traps/",
-   "action_type": "internal-link",
-   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
-   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
-   "permission_level": "P3",
-   "risk": "low",
-   "backup": "backups/micegoneguide.com/<post id>-2026-12-01-internal_links.html before the save; WordPress keeps a revision",
-   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
-   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
-   "observation_window": "28 days"
-  },
-  {
-   "title": "internal_links on https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
-   "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
-   "action_type": "internal-link",
-   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
-   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
-   "permission_level": "P3",
-   "risk": "low",
-   "backup": "backups/micegoneguide.com/<post id>-2026-12-01-internal_links.html before the save; WordPress keeps a revision",
-   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
-   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
-   "observation_window": "28 days"
-  },
-  {
-   "title": "internal_links on https://micegoneguide.com/humane-mouse-traps/",
-   "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/humane-mouse-traps/",
-   "action_type": "internal-link",
-   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
-   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
-   "permission_level": "P3",
-   "risk": "low",
-   "backup": "backups/micegoneguide.com/<post id>-2026-12-01-internal_links.html before the save; WordPress keeps a revision",
-   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
-   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
-   "observation_window": "28 days"
-  },
-  {
-   "title": "internal_links on https://micegoneguide.com/diseases-from-mice/",
-   "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/diseases-from-mice/",
-   "action_type": "internal-link",
-   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
-   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
-   "permission_level": "P3",
-   "risk": "low",
-   "backup": "backups/micegoneguide.com/<post id>-2026-12-01-internal_links.html before the save; WordPress keeps a revision",
-   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
-   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
-   "observation_window": "28 days"
-  },
-  {
-   "title": "internal_links on https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
-   "target": "any published post on micegoneguide.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
+   "link_target": "https://micegoneguide.com/mouse-elimination-plan/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -142,7 +86,7 @@
   }
  ],
  "validation": {
-  "actions_checked": 10,
+  "actions_checked": 6,
   "errors": [],
   "warnings": [],
   "status": "ready"

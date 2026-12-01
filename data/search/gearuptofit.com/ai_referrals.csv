@@ -1,46 +1,46 @@
-date,source,landing,sessions,new_users,key_events
-2026-10-31,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,3,3,0
-2026-11-08,chatgpt.com,/review/adidas-adizero-evo-sl-exo,2,2,0
-2026-11-12,chatgpt.com,/review/adidas-adizero-evo-sl-exo,2,2,0
-2026-11-12,chatgpt.com,/watch-match,2,2,0
-2026-11-25,chatgpt.com,/,2,1,0
-2026-10-26,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0
-2026-10-27,chatgpt.com,/,1,1,0
-2026-10-27,chatgpt.com,/watch-match/compare/garmin-venu-4-vs-samsung-galaxy-watch-8,1,1,0
-2026-10-29,chatgpt.com,/,1,1,0
-2026-10-29,perplexity.ai,/review/apple-watch-series-12,1,1,0
-2026-10-31,chatgpt.com,/nutrition/ranking-the-best-multivitamins-for-women,1,1,0
-2026-10-31,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0
-2026-11-01,chatgpt.com,(not set),1,0,0
-2026-11-03,claude.ai,/review/best-smartwatches-for-kids,1,1,0
-2026-11-04,chatgpt.com,(not set),1,0,0
-2026-11-04,chatgpt.com,/watch-match,1,1,0
-2026-11-04,claude.ai,(not set),1,0,0
-2026-11-04,claude.ai,/review/best-protein-powders-for-muscle-gain,1,1,0
-2026-11-07,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0
-2026-11-08,perplexity,/review/best-running-shoes-for-heavy-runners,1,1,0
-2026-11-09,chatgpt.com,(not set),1,0,0
-2026-11-09,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0
-2026-11-09,perplexity,/review/best-shoes-for-rowing-machine,1,1,0
-2026-11-10,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0
-2026-11-11,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0
-2026-11-11,claude.ai,(not set),1,0,0
-2026-11-13,chatgpt.com,(not set),1,0,0
-2026-11-13,chatgpt.com,/nutrition/nutrition-plan-for-an-athlete,1,1,0
-2026-11-13,chatgpt.com,/review/best-running-shoes-for-plantar-fasciitis,1,1,0
-2026-11-16,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0
-2026-11-17,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0
-2026-11-18,chatgpt.com,/review/adidas-evo-sl-atr,1,1,0
-2026-11-20,chatgpt.com,/fitness/strength-training-with-dumbbells-at-home-for-women-over-60,1,1,0
-2026-11-21,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0
-2026-11-21,chatgpt.com,/review/nike-pegasus-trail-5,1,1,0
-2026-11-21,chatgpt.com,/watch-match/compare/garmin-forerunner-265-vs-garmin-instinct-3,1,1,0
-2026-11-22,perplexity,/review/polar-pacer-pro-gps-watch,1,1,0
-2026-11-23,chatgpt.com,/watch-match,1,1,0
-2026-11-25,chatgpt.com,/review/garmin-forerunner-165,1,1,0
-2026-11-26,chatgpt.com,/watch-match,1,1,0
-2026-11-27,chatgpt.com,/,1,1,0
-2026-11-28,chatgpt.com,(not set),1,0,0
-2026-11-29,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0
-2026-11-29,chatgpt.com,/weight-loss/best-waist-trainer-for-weight-loss,1,1,0
-2026-11-29,l.meta.ai,/fitness/sample-weekly-meal-plan-for-vegetarian-athletes,1,1,0
+date,source,landing,sessions,new_users,key_events,channel
+2026-10-31,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,3,3,0,AI Assistant
+2026-11-08,chatgpt.com,/review/adidas-adizero-evo-sl-exo,2,2,0,AI Assistant
+2026-11-12,chatgpt.com,/review/adidas-adizero-evo-sl-exo,2,2,0,AI Assistant
+2026-11-12,chatgpt.com,/watch-match,2,2,0,AI Assistant
+2026-11-25,chatgpt.com,/,2,1,0,AI Assistant
+2026-10-27,chatgpt.com,/,1,1,0,AI Assistant
+2026-10-27,chatgpt.com,/watch-match/compare/garmin-venu-4-vs-samsung-galaxy-watch-8,1,1,0,AI Assistant
+2026-10-29,chatgpt.com,/,1,1,0,AI Assistant
+2026-10-29,perplexity.ai,/review/apple-watch-series-12,1,1,0,AI Assistant
+2026-10-31,chatgpt.com,/nutrition/ranking-the-best-multivitamins-for-women,1,1,0,AI Assistant
+2026-10-31,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0,AI Assistant
+2026-11-01,chatgpt.com,(not set),1,0,0,AI Assistant
+2026-11-03,claude.ai,/review/best-smartwatches-for-kids,1,1,0,AI Assistant
+2026-11-04,chatgpt.com,(not set),1,0,0,AI Assistant
+2026-11-04,chatgpt.com,/watch-match,1,1,0,AI Assistant
+2026-11-04,claude.ai,(not set),1,0,0,AI Assistant
+2026-11-04,claude.ai,/review/best-protein-powders-for-muscle-gain,1,1,0,AI Assistant
+2026-11-07,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0,AI Assistant
+2026-11-08,perplexity,/review/best-running-shoes-for-heavy-runners,1,1,0,Unassigned
+2026-11-09,chatgpt.com,(not set),1,0,0,AI Assistant
+2026-11-09,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0,AI Assistant
+2026-11-09,perplexity,/review/best-shoes-for-rowing-machine,1,1,0,Unassigned
+2026-11-10,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0,AI Assistant
+2026-11-11,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0,AI Assistant
+2026-11-11,claude.ai,(not set),1,0,0,AI Assistant
+2026-11-13,chatgpt.com,(not set),1,0,0,AI Assistant
+2026-11-13,chatgpt.com,/nutrition/nutrition-plan-for-an-athlete,1,1,0,AI Assistant
+2026-11-13,chatgpt.com,/review/best-running-shoes-for-plantar-fasciitis,1,1,0,AI Assistant
+2026-11-16,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0,AI Assistant
+2026-11-17,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0,AI Assistant
+2026-11-18,chatgpt.com,/review/adidas-evo-sl-atr,1,1,0,AI Assistant
+2026-11-20,chatgpt.com,/fitness/strength-training-with-dumbbells-at-home-for-women-over-60,1,1,0,AI Assistant
+2026-11-21,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0,AI Assistant
+2026-11-21,chatgpt.com,/review/nike-pegasus-trail-5,1,1,0,AI Assistant
+2026-11-21,chatgpt.com,/watch-match/compare/garmin-forerunner-265-vs-garmin-instinct-3,1,1,0,AI Assistant
+2026-11-22,perplexity,/review/polar-pacer-pro-gps-watch,1,1,0,Unassigned
+2026-11-23,chatgpt.com,/watch-match,1,1,0,AI Assistant
+2026-11-25,chatgpt.com,/review/garmin-forerunner-165,1,1,0,AI Assistant
+2026-11-26,chatgpt.com,/watch-match,1,1,0,AI Assistant
+2026-11-27,chatgpt.com,/,1,1,0,AI Assistant
+2026-11-28,chatgpt.com,(not set),1,0,0,AI Assistant
+2026-11-29,chatgpt.com,/review/adidas-adizero-evo-sl-exo,1,1,0,AI Assistant
+2026-11-29,chatgpt.com,/weight-loss/best-waist-trainer-for-weight-loss,1,1,0,AI Assistant
+2026-11-29,l.meta.ai,/fitness/sample-weekly-meal-plan-for-vegetarian-athletes,1,1,0,Referral
+2026-11-30,perplexity,/review/apple-watch-ultra-4,1,1,0,Unassigned

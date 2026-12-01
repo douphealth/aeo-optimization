@@ -4,11 +4,11 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 154 articles
+- AEO page score: 88/100 over 154 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
-- Open actions: 10
+- Open actions: 15
 - Google index: 32/161 sitemap URLs indexed (20%) · 34 crawled-not-indexed · 70 discovered · 25 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 0 clicks · 96 impressions · position 9.1 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,7 +17,12 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 44 | add FAQPage schema on 21 new/updated page(s), e.g. /noise-fear-in-french-bulldogs/ | publish-to-index | Eng | open | 2026-11-28 |  |
+| 157 | Stop bulk date changes: 58 of 146 posts (40%) on frenchyfab.com changed their sitemap date on 2026-11-30, 24 of them engine saves. Change a page's date only wit | quality | Owner | open | 2026-12-01 |  |
+| 188 | replace the intro on https://frenchyfab.com/french-bulldog-care-guide/ with the drafted answer to "French Bulldog Care Guide: Daily Health, Feeding, Grooming, T | docs pass | unassigned | open | 2026-12-01 |  |
+| 189 | replace the intro on https://frenchyfab.com/blog/ with the drafted answer to "site:frenchyfab.com" | docs pass | unassigned | open | 2026-12-01 |  |
+| 190 | replace the intro on https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/ with the drafted answer to "French Bulldog Health Issues: Sym | docs pass | unassigned | open | 2026-12-01 |  |
+| 191 | replace the intro on https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/ with the drafted answer to "French Bulldog History: Where the Breed Came Fr | docs pass | unassigned | open | 2026-12-01 |  |
+| 192 | replace the intro on https://frenchyfab.com/french-bulldog-vs-pug/ with the drafted answer to "French Bulldog vs Pug: Health, Temperament, Size, and Owner Fit" | docs pass | unassigned | open | 2026-12-01 |  |
 | 148 | shorten the meta description on 3 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 149 | shorten the title on 1 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ | publish-to-index | Eng | open | 2026-12-01 |  |
@@ -27,6 +32,7 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 | 84 | concentrate: Google indexes 32 of 161 URLs (20%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 85 | 95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 108 | add internal links to 4 pages that need them (plan: data/links/frenchyfab.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 44 | add FAQPage schema on 21 new/updated page(s), e.g. /noise-fear-in-french-bulldogs/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-30 |
 | 45 | shorten the meta description on 1 new/updated page(s), e.g. /french-bulldog-winter-care-bible/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-28 |
 
 ## Alert log
@@ -166,6 +172,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -175,4 +182,31 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-11-30_
+_Week to 2026-12-01_
+
+## Docs answerability
+
+Latest pass: [answerability-2026-12](../data/sections/frenchyfab.com/answerability-2026-12.md)
+
+### Reviewed
+
+- https://frenchyfab.com/bite-prevention-in-french-bulldogs
+- https://frenchyfab.com/blog
+- https://frenchyfab.com/can-french-bulldogs-swim-and-should-they-guide
+- https://frenchyfab.com/common-french-bulldog-breathing-issues
+- https://frenchyfab.com/complete-guide-french-bulldog-nutrition
+- https://frenchyfab.com/french-bulldog-behavior-issues-guide
+- https://frenchyfab.com/french-bulldog-care-guide
+- https://frenchyfab.com/french-bulldog-drooling-guide
+- https://frenchyfab.com/french-bulldog-heat-cycle-guide
+- https://frenchyfab.com/french-bulldog-hydration-tips
+- https://frenchyfab.com/french-bulldog-labor-whelping-guide
+- https://frenchyfab.com/french-bulldog-mixes-guide
+- https://frenchyfab.com/french-bulldog-sleeping-habits
+- https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide
+- https://frenchyfab.com/french-bulldog-vs-pug
+- https://frenchyfab.com/french-bulldog-weight-guide
+- https://frenchyfab.com/grooming-your-french-bulldog-complete-guide
+- https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs
+- https://frenchyfab.com/the-origins-of-the-french-bulldog-breed
+- https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs

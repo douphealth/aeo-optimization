@@ -4,11 +4,11 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 39 articles
+- AEO page score: 88/100 over 39 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 7
+- Open actions: 12
 - Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 2 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 1 clicks · 1299 impressions · position 41.6 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,13 +17,19 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
+| 153 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-11-30, 8 of them engine saves. Change a page's date only wi | quality | Owner | open | 2026-12-01 |  |
+| 173 | replace the intro on https://micegoneguide.com/foods-that-attract-mice/ with the drafted answer to "what food do mice like" | docs pass | unassigned | open | 2026-12-01 |  |
+| 174 | replace the intro on https://micegoneguide.com/how-to-remove-mice-droppings-safely/ with the drafted answer to "rodent droppings cleanup" | docs pass | unassigned | open | 2026-12-01 |  |
+| 175 | replace the intro on https://micegoneguide.com/mouse-removal/ with the drafted answer to "extirpation mouse" | docs pass | unassigned | open | 2026-12-01 |  |
+| 176 | replace the intro on https://micegoneguide.com/can-mice-climb-walls/ with the drafted answer to "Can Mice Climb Walls? How High, How Fast, and How to Stop Them" | docs pass | unassigned | open | 2026-12-01 |  |
+| 177 | replace the intro on https://micegoneguide.com/mouse-droppings/ with the drafted answer to "can you attach photos" | docs pass | unassigned | open | 2026-12-01 |  |
 | 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 36 | add FAQPage schema on 9 new/updated page(s), e.g. /mouse-droppings/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | agent | open | 2026-11-28 |  |
 | 105 | add internal links to 1 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 36 | add FAQPage schema on 9 new/updated page(s), e.g. /mouse-droppings/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-30 |
 
 ## Alert log
 
@@ -164,6 +170,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -173,4 +180,31 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-11-30_
+_Week to 2026-12-01_
+
+## Docs answerability
+
+Latest pass: [answerability-2026-12](../data/sections/micegoneguide.com/answerability-2026-12.md)
+
+### Reviewed
+
+- https://micegoneguide.com/best-bait-for-mouse-traps
+- https://micegoneguide.com/can-mice-climb-walls
+- https://micegoneguide.com/diseases-from-mice
+- https://micegoneguide.com/diy-mouse-traps
+- https://micegoneguide.com/foods-that-attract-mice
+- https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through
+- https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation
+- https://micegoneguide.com/how-to-get-rid-of-mice-in-walls
+- https://micegoneguide.com/how-to-remove-mice-droppings-safely
+- https://micegoneguide.com/mice-allergy-risks
+- https://micegoneguide.com/mouse-droppings
+- https://micegoneguide.com/mouse-removal
+- https://micegoneguide.com/peppermint-oil-for-mouse-repellent
+- https://micegoneguide.com/rodent-infestation-cleanup-protocols
+- https://micegoneguide.com/role-of-cats-in-controlling-mice-populations
+- https://micegoneguide.com/signs-of-mice-infestation
+- https://micegoneguide.com/snap-traps-for-mice
+- https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation
+- https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity
+- https://micegoneguide.com/where-to-place-mouse-traps

@@ -1,0 +1,163 @@
+{
+ "day": "2026-12-01",
+ "site_signals": {
+  "about": true,
+  "editorial_policy": true,
+  "author_pages": true,
+  "contact": true
+ },
+ "edit_velocity": {
+  "days": [
+   {
+    "date": "2026-11-22",
+    "modified": 1,
+    "share": 0.002,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-24",
+    "modified": 1,
+    "share": 0.002,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-26",
+    "modified": 1,
+    "share": 0.002,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-27",
+    "modified": 9,
+    "share": 0.02,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-28",
+    "modified": 138,
+    "share": 0.307,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-30",
+    "modified": 255,
+    "share": 0.567,
+    "engine": 10
+   },
+   {
+    "date": "2026-12-01",
+    "modified": 3,
+    "share": 0.007,
+    "engine": 0
+   }
+  ],
+  "max_share": 0.567,
+  "alert": true,
+  "posts": 450
+ },
+ "exposed": [
+  {
+   "url": "https://mysticaldigits.com/astrology-numerology-and-life-path-numbers/",
+   "title": "Life Path Number Guide 2026: Astrology & Numerology",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
+   "title": "Best Books to Learn Chaldean Numerology in 2026",
+   "intent": "best",
+   "missing": [
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 3,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/12-august-zodiac/",
+   "title": "August 12 Zodiac: Traits, Compatibility & More | Mystical Digits",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/astrology-and-yoga-benefits/",
+   "title": "9 Powerful Astrology Yoga Benefits That Transform Your Practice in 2026",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/exploring-the-mysterious-energy-of-666-numerology/",
+   "title": "666 Angel Number Meaning: 2026 Guide to Love, Money & Destiny",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/how-is-number-13-in-numerology/",
+   "title": "Numerology Number 13: Myth vs. Reality",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+   "title": "9 Ways to Master Vedic Numerology at Home in 2026",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-for-career-change/",
+   "title": "9 Numerology Career Change Hacks That Work in 2026",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-life-change-age/",
+   "title": "9 Numerology Life Change Ages That Transform You in 2026",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  }
+ ]
+}

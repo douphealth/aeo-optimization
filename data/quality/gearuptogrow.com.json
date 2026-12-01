@@ -1,0 +1,73 @@
+{
+ "day": "2026-12-01",
+ "site_signals": {
+  "about": true,
+  "editorial_policy": true,
+  "author_pages": true,
+  "contact": true
+ },
+ "edit_velocity": {
+  "days": [
+   {
+    "date": "2026-11-25",
+    "modified": 9,
+    "share": 0.106,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-27",
+    "modified": 3,
+    "share": 0.035,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-28",
+    "modified": 35,
+    "share": 0.412,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-30",
+    "modified": 9,
+    "share": 0.106,
+    "engine": 5
+   }
+  ],
+  "max_share": 0.412,
+  "alert": true,
+  "posts": 85
+ },
+ "exposed": [
+  {
+   "url": "https://gearuptogrow.com/health/focus-supplements/",
+   "title": "Do Focus Supplements Work? Evidence, Risks, Safer Picks",
+   "intent": "alternatives",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 14,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/burnout-vs-stress/",
+   "title": "Burnout vs Stress: How to Tell the Difference & Recover",
+   "intent": "vs",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/",
+   "title": "Pomodoro vs Deep Work: Which Focus Method Should You Use?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  }
+ ]
+}

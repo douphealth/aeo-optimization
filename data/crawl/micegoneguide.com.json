@@ -1,7 +1,7 @@
 {
  "site": "micegoneguide.com",
  "created": "2026-11-28",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "robots_status": 200,
  "robots_text": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /?s=\nDisallow: /search/\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: CCBot\nAllow: /\n\nSitemap: https://micegoneguide.com/sitemap.xml\nSitemap: https://micegoneguide.com/sitemap_index.xml\n\n# LLM discovery: https://micegoneguide.com/llms.txt\n",
  "blocked_ai": [],
@@ -89,5 +89,6 @@
   "micegoneguide.com/where-to-place-mouse-traps"
  ],
  "llms_status": 200,
+ "first_seen": {},
  "llms_dead": []
 }

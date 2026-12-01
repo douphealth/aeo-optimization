@@ -2,38 +2,69 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:frenchyfab.com",
-  "start": "2026-10-31",
-  "end": "2026-11-27",
-  "prior_start": "2026-10-03",
-  "prior_end": "2026-10-30",
+  "start": "2026-11-01",
+  "end": "2026-11-28",
+  "prior_start": "2026-10-04",
+  "prior_end": "2026-10-31",
   "pages_prior": true
  },
  "ga4": {
   "source": "api",
   "property": "407291494",
-  "start": "2026-10-26",
-  "end": "2026-11-29"
+  "start": "2026-10-27",
+  "end": "2026-11-30",
+  "channels": [
+   "AI Assistant",
+   "source regex"
+  ]
  },
  "bing": {
   "source": "api",
   "site_url": "https://frenchyfab.com/",
-  "pulled": "2026-11-30",
+  "pulled": "2026-12-01",
   "weeks": 4,
   "start": "2026-10-30",
   "end": "2026-11-26",
-  "daily_end": "2026-11-28",
+  "daily_end": "2026-11-29",
   "crawl_end": "2026-11-29",
   "crawl_ok": true,
   "site_clicks_in_window": 98,
-  "page_clicks_in_window": 86
+  "page_clicks_in_window": 86,
+  "page_queries_pulled": "2026-12-01",
+  "page_queries_complete": true
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-11-30"
+  "pulled": "2026-12-01"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-11-30",
+  "pulled": "2026-12-01",
   "crawl_end": "2026-11-29"
+ },
+ "page_daily": {
+  "source": "api",
+  "property": "sc-domain:frenchyfab.com",
+  "start": "2026-08-01",
+  "end": "2026-11-28",
+  "pulled": "2026-12-01",
+  "settled_through": "2026-11-26",
+  "days_fetched": 120,
+  "rows": 769
+ },
+ "brand": {
+  "status": "unsupported",
+  "property": "sc-domain:frenchyfab.com",
+  "checked": "2026-12-01",
+  "reason": "no rows: Google returns none for properties it does not classify"
+ },
+ "ga4_affiliate": {
+  "source": "api",
+  "property": "407291494",
+  "start": "2026-11-03",
+  "end": "2026-11-30",
+  "pulled": "2026-12-01",
+  "outbound_clicks": 1,
+  "affiliate_clicks": 0
  }
 }

@@ -4,11 +4,11 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 ## Status at a glance
 
-- AEO page score: 68/100 over 18 articles
+- AEO page score: 76/100 over 18 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 21 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 0
-- Open actions: 10
+- Open actions: 15
 - Google index: 7/21 sitemap URLs indexed (33%) · 4 crawled-not-indexed · 8 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 11 clicks · 1794 impressions · position 23.9 · 2 findings (period-over-period (api))
 - 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,6 +18,11 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 7 | drop "- outdoormisting.com" from the SEO title template (fixes 18 titles over 65 characters at once) | seo:template | Eng | open | 2026-11-28 |  |
+| 198 | replace the intro on https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/ with the drafted answer to "Why 2025 Is the Tipping-Point Year for  | docs pass | unassigned | open | 2026-12-01 |  |
+| 199 | replace the intro on https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/ with the drafted answer to "Outdoor Cooling Benefits in 2025: How I Cut  | docs pass | unassigned | open | 2026-12-01 |  |
+| 200 | replace the intro on https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/ with the drafted answer to "Outdoor Cooling Systems Case Studies: Tr | docs pass | unassigned | open | 2026-12-01 |  |
+| 201 | replace the intro on https://www.outdoormisting.com/outdoor-cooling-solutions/ with the drafted answer to "Ultimate Guide to Outdoor Cooling Solutions in 2025" | docs pass | unassigned | open | 2026-12-01 |  |
+| 202 | replace the intro on https://www.outdoormisting.com/how-evaporative-coolers-work/ with the drafted answer to "evaporative cooling" | docs pass | unassigned | open | 2026-12-01 |  |
 | 23 | add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ | monetization | owner | open | 2026-11-28 |  |
 | 24 | add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ | monetization | owner | open | 2026-11-28 |  |
 | 139 | add internal links to 10 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-12-01 |  |
@@ -87,6 +92,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -96,4 +102,31 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-11-30_
+_Week to 2026-12-01_
+
+## Docs answerability
+
+Latest pass: [answerability-2026-12](../data/sections/outdoormisting.com/answerability-2026-12.md)
+
+### Reviewed
+
+- https://outdoormisting.com/archive
+- https://outdoormisting.com/benefits-outdoor-cooling-solutions
+- https://outdoormisting.com/case-studies-outdoor-cooling-solutions
+- https://outdoormisting.com/choosing-right-outdoor-cooling-solution
+- https://outdoormisting.com/comparing-outdoor-cooling-technologies
+- https://outdoormisting.com/cost-efficiency-outdoor-cooling-solutions
+- https://outdoormisting.com/environmental-impact-outdoor-cooling
+- https://outdoormisting.com/future-trends-outdoor-cooling-solutions
+- https://outdoormisting.com/how-evaporative-coolers-work
+- https://outdoormisting.com/how-outdoor-cooling-solutions-work
+- https://outdoormisting.com/installation-tips-outdoor-cooling-solutions
+- https://outdoormisting.com/outdoor-cooling-solutions
+- https://outdoormisting.com/outdoor-cooling-solutions-hot-climates
+- https://outdoormisting.com/outdoor-cooling-solutions-humid-climates
+- https://outdoormisting.com/popular-outdoor-cooling-brands
+- https://outdoormisting.com/search
+- https://outdoormisting.com/troubleshooting-outdoor-cooling-solutions
+- https://outdoormisting.com/types-outdoor-cooling-solutions
+- https://outdoormisting.com/upgrading-outdoor-cooling-system
+- https://outdoormisting.com/user-reviews-outdoor-cooling-solutions

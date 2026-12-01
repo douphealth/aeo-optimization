@@ -1,13 +1,15 @@
 query,country,clicks,impressions,position
 are house mice dangerous to humans,usa,0,1,8
 are mice dangerous,can,0,1,61
-attic mice removal,gbr,0,13,92.08
+attic mice removal,gbr,0,14,92
 attic mice removal,usa,0,2,65
 attic mouse removal,usa,0,1,14
 best enclosed mouse trap,usa,0,1,48
 best food to attract mice,gbr,0,1,14
 best mouse snap trap,usa,0,1,8
-best mouse traps for home,usa,0,1,10
+best mouse trap for home with pets,usa,0,1,40
+best mouse traps for home,usa,0,2,11.5
+best mouse traps for kitchen,usa,0,1,12
 best no see mouse trap,usa,0,1,47
 best pet safe mouse traps,usa,0,1,47
 best place for mouse traps,usa,0,1,58
@@ -48,6 +50,7 @@ copper mesh vs steel wool for mice,nzl,0,1,10
 copper wool,gbr,0,1,59
 different types of mice traps,usa,0,1,83
 diseases of mice,gbr,0,1,97
+do humane mouse traps work,gbr,0,1,9
 do mice dislike peppermint oil,gbr,0,1,88
 do mice eat dry beans,usa,0,1,5
 do mice eat fruit on counter,usa,0,1,5
@@ -113,6 +116,7 @@ getting rid of mice in the walls,gbr,0,1,82
 getting rid of mice in the walls,usa,0,1,94
 getting rid of mice in walls,gbr,0,1,85
 getting rid of mice in walls,usa,0,1,92
+getting rid of rodents in walls,slv,0,1,87
 how big of a crack can a mouse fit through,usa,0,1,1
 how can i get rid of mice in my walls,usa,0,1,90
 how can i stop mice from getting into my attic?,usa,0,2,8
@@ -125,6 +129,7 @@ how do mice mate,usa,0,1,7
 how do u get rid of mice,bra,0,1,10
 how do we get rid of mice,usa,0,1,10
 how do you get a mouse out of your car,usa,0,1,99
+how do you get rid of mice in the attic,can,0,1,61
 how do you get rid of mice in walls,aus,0,1,94
 how do you get rid of mice in your car,usa,0,3,80
 how do you get rid of mice in your walls,usa,0,1,45
@@ -139,18 +144,20 @@ how long do mouse droppings remain infectious?,usa,0,1,2
 how long does a mouse pregnancy last,usa,0,1,57
 how long does peppermint oil repel mice,usa,0,1,100
 how long is a mouse pregnant for,gbr,0,1,65
+how many bait stations do i need,usa,0,1,11
 how quickly do mice breed,usa,0,2,84.5
 how quickly do mice reproduce,usa,0,1,61
 how small a gap can a mouse get through,gbr,0,1,63
 how small a hole can a mouse fit through,usa,0,3,61.33
 how small a hole can a mouse get through,gbr,0,1,55
+how small a hole can mice get through,gbr,0,1,52
 how small can a mouse fit through,usa,0,1,64
 how small can mice fit through,gbr,0,2,8.5
-how small of a hole can a mouse fit through,can,0,1,49
+how small of a hole can a mouse fit through,can,0,2,51.5
 how small of a hole can a mouse fit through,gbr,0,1,47
 how small of a hole can a mouse fit through,usa,0,3,26.67
 how small of a hole can a mouse get into,usa,0,1,64
-how small of a hole can a mouse get through,gbr,0,1,59
+how small of a hole can a mouse get through,gbr,0,2,58
 how small of a space can a mouse fit through,usa,0,1,69
 how small of an opening can a mouse get through,usa,0,1,1
 how to clean attic after mice,usa,0,4,23.5
@@ -167,18 +174,19 @@ how to clean up mouse poop safely,can,0,1,99
 how to deal with mice in attic,usa,0,1,42
 how to deal with mice in walls,usa,0,5,86
 how to dispose of a live mouse,gbr,0,1,10
+how to euthanize a mouse humanely,usa,0,1,37
 how to get a mouse out of a wall,can,0,1,95
 how to get a mouse out of your car,gbr,0,1,71
 how to get a mouse out of your car,usa,0,1,74
 how to get a mouse out of your wall,usa,0,1,93
-how to get mice out of a long island attic,usa,0,7,57.57
+how to get mice out of a long island attic,usa,0,8,51.38
 how to get mice out of attic,usa,0,3,24.67
 how to get mice out of attic and walls,usa,0,2,62.5
 how to get mice out of car,usa,0,2,73.5
 how to get mice out of car vents,usa,0,1,62
 how to get mice out of the attic,usa,0,1,67
 how to get mice out of the wall,usa,0,1,89
-how to get mice out of the walls,can,0,4,94.25
+how to get mice out of the walls,can,0,5,94.8
 how to get mice out of the walls,usa,0,1,92
 how to get mice out of wall,usa,0,1,92
 how to get mice out of walls,can,0,1,96
@@ -192,31 +200,32 @@ how to get rid of a mouse in my car,gbr,0,1,68
 how to get rid of a mouse in your car,usa,0,1,79
 how to get rid of a mouse in your wall,usa,0,1,95
 how to get rid of mice,deu,0,1,9
-how to get rid of mice,usa,0,1,7
+how to get rid of mice,phl,0,1,7
+how to get rid of mice,usa,0,3,36.67
 how to get rid of mice from attic,gbr,0,1,63
 how to get rid of mice from attic,usa,0,3,52.67
-how to get rid of mice in attic,can,0,3,39.33
+how to get rid of mice in attic,can,0,5,32.2
 how to get rid of mice in attic,gbr,0,1,10
-how to get rid of mice in attic,usa,0,18,30.44
+how to get rid of mice in attic,usa,0,20,28.45
 how to get rid of mice in attic crawl space,usa,0,3,18
 how to get rid of mice in attic under insulation,can,0,1,49
 how to get rid of mice in attic under insulation,usa,0,4,49.5
 how to get rid of mice in attic under insulation diy,gbr,0,1,8
 how to get rid of mice in attic with no access,usa,0,1,36
-how to get rid of mice in car,can,0,1,69
+how to get rid of mice in car,can,0,2,68.5
 how to get rid of mice in car,usa,0,2,75
 how to get rid of mice in car engine,usa,0,1,86
 how to get rid of mice in car interior,usa,0,1,75
 how to get rid of mice in cars,can,0,1,74
 how to get rid of mice in my walls,usa,0,1,88
-how to get rid of mice in the attic,can,0,1,57
+how to get rid of mice in the attic,can,0,3,43.67
 how to get rid of mice in the attic,gbr,0,2,44.5
 how to get rid of mice in the attic,usa,0,3,37.33
 how to get rid of mice in the wall,can,0,1,98
 how to get rid of mice in the walls,aus,0,1,95
 how to get rid of mice in the walls,can,0,1,92
 how to get rid of mice in the walls,irl,0,1,32
-how to get rid of mice in the walls,usa,0,3,45.33
+how to get rid of mice in the walls,usa,0,4,46
 how to get rid of mice in walls,aus,0,2,72
 how to get rid of mice in walls,can,0,1,95
 how to get rid of mice in walls,usa,0,3,91.67
@@ -228,14 +237,15 @@ how to get rid of mice inside the walls,usa,0,1,91
 how to get rid of mice inside walls,aus,0,1,39
 how to get rid of mice inside walls,can,0,1,96
 how to get rid of mouse from car,usa,0,1,61
+how to get rid of mouse in attic,can,0,3,27
 how to get rid of mouse in attic,usa,0,3,46.33
-how to get rid of mouse in car,can,0,1,78
+how to get rid of mouse in car,can,0,2,77.5
 how to get rid of mouse in car,usa,0,1,72
 how to get rid of mouse in the attic,usa,0,1,65
 how to get rid of mouse in the wall,can,0,1,99
 how to get rid of mouse in the wall,usa,0,1,92
 how to get rid of mouse in wall,aus,0,1,98
-how to get rid of mouse in wall,usa,0,1,100
+how to get rid of mouse in wall,usa,0,3,95
 how to get rid of mouse in walls,gbr,0,1,99
 how to get rid of mouse in walls,usa,0,1,94
 how to get rid of rodent in wall,usa,0,2,99
@@ -254,17 +264,19 @@ how to kill mouse in wall,usa,0,1,46
 how to place mouse traps,usa,0,3,74.33
 how to place mouse traps against wall,usa,0,1,51
 how to place mouse traps along wall,bra,0,1,93
-how to prevent rodents in car engine,usa,0,1,94
 how to properly clean mouse droppings,usa,0,1,88
 how to remove mice from attic,usa,0,4,87.5
 how to remove mice from walls,usa,0,1,89
+how to rid attic of mice,can,0,1,68
 how to rid mice in attic,usa,0,2,36.5
 how to safely clean mouse droppings,usa,0,1,86
 how to safely clean up mouse droppings,usa,0,1,82
 how to safely clean up mouse poop,usa,0,1,86
 how to seal mouse entry points,can,0,1,63
+humane mouse trap,irl,0,1,6
 illness from mice droppings,can,0,1,4
 illness from mice feces,gbr,0,2,32
+images mouse droppings,usa,0,1,6
 insulation for rodent control,usa,0,1,94
 is copper wool flammable,usa,0,1,93
 is mice feces toxic,usa,0,1,6
@@ -274,6 +286,7 @@ is mouse feces toxic,usa,0,1,2
 is mouse poop and pee dangerous,gtm,0,1,3
 is mouse urine toxic to humans,usa,0,1,5
 isso?,bra,0,1,2
+kill mouse in wall,usa,0,2,92.5
 life cycle of a mouse,gbr,0,1,50
 life cycle of a mouse,usa,0,2,51.5
 life cycle of mice,aus,0,1,48
@@ -283,7 +296,7 @@ life cycle of mouse,usa,0,1,48
 life stages of a mouse,gbr,0,3,69.67
 life stages of a mouse,usa,0,1,56
 lifecycle of mice,usa,0,3,59.33
-mice attic,usa,0,4,17.25
+mice attic,usa,0,5,15.4
 mice attic cleanup,usa,0,3,19.67
 mice droppings cleanup,usa,0,5,94.8
 mice favorite food,gbr,0,2,34.5
@@ -301,7 +314,7 @@ mice in attic,bgd,0,1,11
 mice in attic,bra,0,3,9.67
 mice in attic,can,0,15,20.2
 mice in attic,dza,0,1,10
-mice in attic,ecu,0,1,1
+mice in attic,ecu,0,2,5
 mice in attic,gbr,0,2,18
 mice in attic,idn,0,2,13.5
 mice in attic,ind,0,1,8
@@ -310,30 +323,35 @@ mice in attic,ita,0,1,87
 mice in attic,kaz,0,1,1
 mice in attic,per,0,1,11
 mice in attic,tza,0,1,7
-mice in attic,usa,0,59,16.42
+mice in attic,usa,0,61,16.13
 mice in attic,vnm,0,1,11
 mice in attic control,usa,0,2,83
 mice in attic insulation,usa,0,2,27.5
 mice in attic pest control,usa,0,2,11
 mice in attic removal,can,0,3,34.67
-mice in attic removal,usa,0,26,31.96
+mice in attic removal,usa,0,27,31.19
 mice in attic what do they eat,gbr,0,1,9
 mice in attic what do they eat,usa,0,1,9
 mice in attic what to do,usa,0,2,29.5
+mice in car vents,arg,0,1,53
+mice in car vents,per,0,1,68
 mice in car vents,usa,0,1,55
 mice in food,gbr,0,1,98
 mice in garage attic,usa,0,1,8
-mice in insulation,usa,0,1,82
+mice in insulation,usa,0,2,46
 mice in my attic,usa,0,1,11
 mice in the attic,gbr,0,2,25
 mice in the attic,usa,0,6,21.17
+mice in the attic insulation,usa,0,1,59
 mice in walls removal,can,0,2,49.5
+mice in walls what to do,can,0,1,40
 mice in your car,usa,0,1,86
 mice life cycle,gbr,0,1,50
 mice life cycle,usa,0,2,47
 mice life stages,usa,0,1,71
+mice nest in car,can,0,1,72
 mice nest in car,usa,0,1,75
-mice nesting in car,usa,0,20,81.05
+mice nesting in car,usa,0,22,80.68
 mice peppermint oil,gbr,0,1,71
 mice poop clean up,usa,0,1,78
 mice poop cleanup,usa,0,1,86
@@ -351,6 +369,7 @@ mouse droppings clean up,usa,0,1,87
 mouse droppings cleanup,usa,0,1,86
 mouse droppings virus,usa,0,1,5
 mouse entry repair,usa,0,2,75
+mouse evidence,usa,0,1,75
 mouse favourite food,deu,0,3,50.67
 mouse favourite food,fra,0,8,29.25
 mouse favourite food,gbr,0,3,27
@@ -363,6 +382,7 @@ mouse in attic,usa,0,7,34.43
 mouse in my car how to get it out,usa,0,1,71
 mouse in the attic,usa,0,1,9
 mouse in the walls how to get rid of,can,0,1,97
+mouse in vehicle,can,0,1,88
 mouse in wall what to do,can,0,1,56
 mouse in walls what to do,bra,0,1,51
 mouse infestation signs,gbr,0,1,91
@@ -403,12 +423,15 @@ rat dropping clean up,usa,0,4,14.5
 remove mice from attic,usa,0,5,39.2
 rodent dropping clean up,usa,0,2,58.5
 rodent dropping feces removal,usa,0,1,20
+rodent droppings,usa,0,1,14
 rodent droppings clean up,usa,0,9,72.56
 rodent droppings cleanup,usa,0,16,36.25
 rodent droppings removal,usa,0,4,88.75
 rodent feces cleanup,usa,0,2,21
 rodent poop chart,can,0,1,94
 sickness from mice symptoms,usa,0,1,7
+signs of mice,gbr,0,1,76
+signs of mice infestation,gbr,0,1,90
 steel wool around copper pipes,usa,0,1,25
 steel wool or copper mesh,bgr,0,1,12
 symptoms of allergic reactions to mice,usa,0,1,91
@@ -494,12 +517,14 @@ what mouse traps work best,usa,0,1,19
 what size gap can a mouse fit through,bra,0,1,20
 what size gap can a mouse fit through,col,0,1,7
 what size hole can a mouse fit through,gbr,0,2,30.5
+what size hole can a mouse get through,gbr,0,1,54
 what to do if there's a mouse in the wall,zaf,0,1,13
 what to do if you swept mouse droppings,usa,0,1,98
 what type of steel wool for mice,usa,0,2,22
 where do mice hide in cars,usa,0,1,88
 where to place a mouse trap,usa,0,2,64.5
 where to place mice traps,usa,0,1,58
+where to place mouse traps,can,0,1,67
 where to place mouse traps,usa,0,4,71
 where to put mice traps,usa,0,1,86
 where to put mouse trap,usa,0,1,63

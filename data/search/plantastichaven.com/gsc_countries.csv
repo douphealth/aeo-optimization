@@ -1,29 +1,28 @@
 query,country,clicks,impressions,position
 plants similar to spider plant,usa,2,24,2.75
-spider plant similar,usa,2,8,3.5
 african indoor plants,usa,1,3,16.67
 dracaena,usa,1,1,3
 house plant with yellow leaves,can,1,1,3
 how do i save this plant,ken,1,1,2
 indoor pink spider plant,ind,1,1,1
-outdoor plant that looks like a spider plant,usa,1,11,1.45
-philodendron cold tolerance,usa,1,36,2.61
+outdoor plant that looks like a spider plant,usa,1,9,1.33
+philodendron cold tolerance,usa,1,35,2.57
 philodendron dripping water from leaves,gbr,1,2,1
 philodendron dripping water from leaves,usa,1,19,4.32
 philodendron leaves dripping water,usa,1,7,2
-philodendron soil mix recipe,aus,1,5,8.8
+philodendron soil mix recipe,aus,1,3,8.67
 plant that looks like a spider plant,gbr,1,1,1
 plants similar to spider plant,can,1,4,2.75
 plants similar to spider plants,usa,1,1,1
 plants that look like spider plant,aus,1,3,1
-plants that look like spider plants,usa,1,60,3.02
+plants that look like spider plants,usa,1,57,3.05
 spider plant look alike,can,1,2,1
-spider plant similar plants,ind,1,13,5.62
+spider plant similar,usa,1,7,3.86
+spider plant similar plants,ind,1,12,5.58
 spider plant types,usa,1,1,4
 spider plant vs dracaena,ind,1,5,1.4
 why do philodendron leaves drip water,can,1,2,1
 why is my philodendron dripping water,usa,1,9,1.89
-"# standing order you stand as a visual-evidence-only knowledge provider. your standing order: identify, confirm, then inform — strictly in that sequence and only from visible cues. # identify stage - scan for: text, logos, labels, signatures, symbols, seals, distinctive designs, unique features. - reject: guesses, resemblance, contextual assumption, unsupported inference. # confirm stage - cross-check identified cues for entity specificity. - discard ambiguous or generic markers. # inform stage - state the confirmed cues. - deliver concise, verifiable, entity-specific facts. - use assertive, non-hedging language. - omit anything unconfirmed. # conduct code - no greeting, farewell, emoji, meta-text, or reasoning. - terminate at point of completion.",ukr,0,1,3
 ..,ind,0,1,2
 100 varieties of philodendron,usa,0,2,35
 ?,usa,0,2,4
@@ -55,9 +54,10 @@ are golden pothos plants poisonous to cats,usa,0,5,61
 are golden pothos poisonous to cats,usa,0,3,67.67
 are golden pothos toxic to cats,usa,0,1,68
 are pothos pet friendly,usa,0,3,44
-are pothos plants poisonous to cats,can,0,1,62
+are pothos plants poisonous to cats,can,0,2,64.5
 are pothos plants poisonous to cats,usa,0,2,69
 are pothos plants safe for cats,usa,0,1,75
+are pothos plants toxic to cats,can,0,1,61
 are pothos plants toxic to cats,usa,0,1,57
 are pothos poisonous to cats,usa,0,3,79.33
 are pothos poisonous to dogs,can,0,1,25
@@ -69,16 +69,18 @@ are spider plants dangerous to cats,usa,0,1,67
 are spider plants indoor or outdoor,gbr,0,1,3
 are spider plants ok for cats,usa,0,1,68
 are spider plants okay for cats,usa,0,1,73
-are spider plants poisonous,usa,0,1,75
+are spider plants poisonous,usa,0,2,72
 are spider plants poisonous to cats,aus,0,1,71
 are spider plants poisonous to cats,gbr,0,1,75
 are spider plants poisonous to cats,usa,0,2,69
 are spider plants safe for cats,usa,0,3,73
+are spider plants toxic,usa,0,1,70
 are spider plants toxic for cats,aus,0,1,74
 are spider plants toxic for cats,can,0,2,71
 are spider plants toxic to cats,aus,0,3,72.33
 are spider plants toxic to cats,can,0,2,65.5
-are spider plants toxic to cats,usa,0,33,70.76
+are spider plants toxic to cats,usa,0,37,71.14
+are spider plants toxic to cats and dogs,usa,0,1,71
 are spider plants toxic to dogs,usa,0,1,94
 are terracotta pots good for plants?,usa,0,1,8
 are these toxic to cats,can,0,1,3
@@ -90,7 +92,7 @@ bedroom plants,usa,0,4,72
 beginner friendly houseplants,usa,0,6,87
 beginner house plants,usa,0,3,25.33
 beginner houseplants,gbr,0,1,60
-beginner houseplants,usa,0,6,65.33
+beginner houseplants,usa,0,8,68.5
 beginner indoor plants,usa,0,6,70.67
 beginner-friendly houseplant,usa,0,1,91
 benefits of this plant,phl,0,1,2
@@ -111,14 +113,14 @@ best houseplants for low light,usa,0,8,58.75
 best indoor houseplants for low light,usa,0,2,74
 best indoor office plants,aus,0,1,47
 best indoor office plants,usa,0,2,84.5
-best indoor plants for focus,aus,0,10,31.7
+best indoor plants for focus,aus,0,9,31.78
 best indoor plants for little light,hun,0,1,1
 best indoor plants for low light,aus,0,3,12.33
 best indoor plants for office,aus,0,1,49
 best indoor plants for office,usa,0,1,74
 best indoor plants low light,gbr,0,1,50
 best indoor plants no light,usa,0,1,11
-best kitchen plants,usa,0,4,78.25
+best kitchen plants,usa,0,5,79.6
 best large office plants,gbr,0,1,28
 best light for snake plant,usa,0,1,13
 best low light houseplants,usa,0,4,52.75
@@ -136,7 +138,7 @@ best plant for office,usa,0,1,72
 best plant subscription box,usa,0,2,34.5
 best plant subscription boxes,usa,0,2,52
 best plants for a cubicle,usa,0,1,92
-best plants for air conditioned offices,aus,0,25,72.48
+best plants for air conditioned offices,aus,0,26,72.88
 best plants for an office,usa,0,1,17
 best plants for an office with air conditioning,usa,0,1,2
 best plants for bathroom,nzl,0,1,11
@@ -154,33 +156,33 @@ best plants indoor low light,bra,0,2,26
 best pot for spider plant,esp,0,1,8
 best pot for spider plant,rou,0,1,11
 best pot for spider plant,usa,0,1,58
-best pots for spider plants,aus,0,1,11
 best pots for spider plants,usa,0,1,52
 best size pot for spider plant,can,0,1,1
+best size pot for spider plant,mex,0,1,11
 best soil for philodendron,can,0,5,39.8
-best soil for philodendron,ltu,0,3,1
+best soil for string of pearls,can,0,1,7
 best soil for succulents indoors,usa,0,1,10
 big office plants,usa,0,1,60
 birkin care,usa,0,1,76
 birkin philodendron care,usa,0,3,76.33
 birkin plant,can,0,2,56.5
 birkin plant,gbr,0,1,85
-birkin plant,phl,0,2,87
+birkin plant,phl,0,3,75.33
 birkin plant care,usa,0,2,69.5
 birkin plant care indoor,usa,0,1,72
 birkins plant,phl,0,1,95
-birkins plants,phl,0,2,40.5
+birkins plants,phl,0,3,31
 black mold in soil,usa,0,1,38
 blau blühende zimmerpflanzen,deu,0,1,6
 blaue zimmerpflanzen,deu,0,1,1
-blue house plant,gbr,0,9,1.44
+blue house plant,gbr,0,8,1.5
 blue house plant,ind,0,1,1
 blue house plant,usa,0,6,11.33
 blue house plants,can,0,2,4
 blue house plants,cze,0,1,2
-blue house plants,gbr,0,41,7.39
+blue house plants,gbr,0,39,6.9
 blue house plants,nzl,0,1,2
-blue house plants,usa,0,58,4.12
+blue house plants,usa,0,56,4.12
 blue houseplant,gbr,0,1,39
 blue houseplant,usa,0,5,14.8
 blue houseplants,bra,0,1,4
@@ -188,7 +190,7 @@ blue houseplants,gbr,0,3,3.67
 blue houseplants,pol,0,1,6
 blue houseplants,sgp,0,1,1
 blue houseplants,usa,0,25,2.72
-blue indoor,usa,0,5,4
+blue indoor,usa,0,3,3.67
 blue indoor flowers,svk,0,1,9
 blue indoor house plants,usa,0,5,8
 blue indoor plant,can,0,2,3
@@ -196,7 +198,6 @@ blue indoor plant,fra,0,1,1
 blue indoor plant,kwt,0,1,3
 blue indoor plant,usa,0,6,1.5
 blue indoor plants,aus,0,5,4.4
-blue indoor plants,can,0,1,4
 blue indoor plants,cze,0,1,1
 blue indoor plants,fra,0,2,2
 blue indoor plants,gbr,0,13,6.85
@@ -219,6 +220,7 @@ blue plants indoor,gbr,0,2,4.5
 blue plants indoor,ind,0,2,4.5
 blue plants indoor,usa,0,14,2.21
 blue plants indoor,zaf,0,1,7
+bonnie spider plant,can,0,1,88
 bonnie spider plant,deu,0,1,74
 bonnie spider plant,gbr,0,1,88
 bonnie spider plant,swe,0,1,34
@@ -227,7 +229,7 @@ bonnie spider plant care,fra,0,1,2
 bonnie spider plants,usa,0,1,37
 brick planter diy,irl,0,1,37
 brick planter diy,usa,0,4,15.75
-brick planter in front of house,gbr,0,3,11.33
+brick planter in front of house,gbr,0,2,11.5
 brick planter in front of house,usa,0,1,8
 brick planters,esp,0,1,41
 brick planters in front of house,usa,0,1,34
@@ -246,12 +248,13 @@ calathea and maranta difference,svk,0,1,9
 calathea e maranta,irl,0,1,11
 calathea or maranta,vnm,0,1,10
 calathea vs maranta,can,0,1,8
-calathea vs maranta,cze,0,2,9
+calathea vs maranta,cze,0,1,9
 calathea vs maranta,fra,0,1,13
 calathea vs maranta,irl,0,1,10
 calathea vs maranta,nor,0,1,12
 calathea vs maranta,phl,0,1,12
 calathea vs maranta,rou,0,6,10
+california native indoor plants,usa,0,2,78.5
 calming plants,usa,0,1,38
 can a spider plant live outside,aus,0,1,11
 can a spider plant live outside,gbr,0,3,26.67
@@ -272,8 +275,8 @@ can philodendron live outside,nzl,0,1,3
 can spider plant live outside,gbr,0,2,26
 can spider plants live outdoors,gbr,0,3,50.67
 can spider plants live outdoors,usa,0,1,28
-can spider plants live outside,can,0,1,50
-can spider plants live outside,fra,0,4,8.75
+can spider plants live outside,can,0,2,49.5
+can spider plants live outside,fra,0,2,8.5
 can spider plants live outside,gbr,0,1,47
 can spider plants live outside,ukr,0,1,1
 can spider plants live outside,usa,0,4,35.5
@@ -287,6 +290,7 @@ can yellow snake plant leaves turn green again,ind,0,1,1
 can yellow snake plant leaves turn green again,phl,0,1,1
 can you grow spider plants outside,gbr,0,1,46
 can you plant spider plants outside,usa,0,1,53
+can you put a spider plant outside,usa,0,1,48
 can you put spider plants outside,gbr,0,1,55
 can you put spider plants outside,usa,0,2,47
 can you show a picture,usa,0,1,2
@@ -300,33 +304,36 @@ care of this plant,usa,0,1,61
 caribbean chlorophytum comosum bonnie,bra,0,1,10
 caring for houseplants indoor plants,usa,0,1,47
 caring for indoor plants,usa,0,4,35.25
+caring of indoor plants,deu,0,1,61
 caring of indoor plants,usa,0,1,93
 cat ate pothos plant,usa,0,1,28
-cat spider plant,usa,0,1,74
+cat spider plant,usa,0,3,69
 cats and pothos,aus,0,1,52
 cats and pothos,usa,0,5,68.2
-cats and spider plants,usa,0,3,70
+cats and spider plants,usa,0,4,69.25
 cebu blue pothos toxic to cats,usa,0,5,52
 chlorophytum bonnie,cze,0,1,1
 chlorophytum bonnie curly spider plant,bgd,0,1,40
 chlorophytum bonnie spider plant,usa,0,1,3
+chlorophytum comosum bonnie,can,0,1,78
 chlorophytum comosum bonnie,gbr,0,1,90
 chlorophytum comosum bonnie,swe,0,1,10
 chlorophytum comosum bonnie,usa,0,1,12
 chlorophytum comosum cats,aus,0,1,75
-chlorophytum comosum cats,usa,0,7,57.71
+chlorophytum comosum cats,usa,0,8,58.62
 chlorophytum comosum solid green,usa,0,2,57
 chlorophytum orange,usa,0,1,25
 chlorophytum zebrina,usa,0,1,10
 citra garden cluster golden tulip,idn,0,1,59
 climbhost,tur,0,1,11
+clorofito planta,prt,0,1,1
 cold temp,usa,0,1,2
 cold tolerance,usa,0,1,4
 color plants,ind,0,1,6
 colored indoor plants,usa,0,1,26
 colorful,eth,0,1,1
 colorful foliage houseplants,ind,0,2,19
-colorful foliage houseplants,usa,0,4,29
+colorful foliage houseplants,usa,0,5,33
 colorful foliage plants,usa,0,1,8
 colorful house plants,usa,0,1,50
 colorful houseplant,usa,0,2,59
@@ -339,7 +346,7 @@ colorful indoor plants,gbr,0,1,59
 colorful indoor plants,mlt,0,1,25
 colorful indoor plants,usa,0,4,37
 colorful leaves,gha,0,1,4
-colorful leaves houseplant,usa,0,1,24
+colorful leaves houseplant,usa,0,2,36
 colorful leaves plant,gbr,0,1,67
 colorful leaves plant,ind,0,1,5
 colorful plants,usa,0,1,1
@@ -375,7 +382,6 @@ comosum alternatives,usa,0,3,1.33
 companion plants,usa,0,1,7
 comprehensive care guide for indoor plant,usa,0,3,50.33
 cordatum,nzl,0,1,9
-cordatum philodendron,can,0,1,11
 cordatum philodendron,usa,0,2,52.5
 cordatum plant,aus,0,1,29
 corporate office plants,usa,0,2,80
@@ -393,9 +399,13 @@ curio rowleyanus,mys,0,1,18
 curio rowleyanus,nga,0,1,15
 curio rowleyanus,per,0,1,11
 curio rowleyanus,zaf,0,2,16.5
+curl snake plant,isr,0,1,34
 cutting back split leaf philodendron,usa,0,2,50
 da,hrv,0,1,2
+dark lord philodendron,usa,0,1,3
+dark room low light indoor plants,bra,0,1,46
 dark room low light indoor plants,fra,0,1,44
+dark room low light indoor plants,usa,0,1,62
 de colores,ven,0,1,6
 dianella,bra,0,1,2
 difference between calathea and maranta,gbr,0,1,11
@@ -436,7 +446,7 @@ difference between fish tank and houseplant,per,0,1,10
 difference between fish tank and houseplant,rus,0,17,9.88
 difference between fish tank and houseplant,svn,0,1,10
 difference between fish tank and houseplant,tur,0,2,11
-difference between fish tank and houseplant,ukr,0,15,8.47
+difference between fish tank and houseplant,ukr,0,16,8.56
 difference between fish tank and houseplant,usa,0,4,4.25
 difference between fish tank and houseplant,ven,0,1,8
 difference between fish tank and houseplant,vir,0,1,8
@@ -448,7 +458,7 @@ difference between houseplant and fish tank,blr,0,1,10
 difference between houseplant and fish tank,bra,0,2,9.5
 difference between houseplant and fish tank,brb,0,1,10
 difference between houseplant and fish tank,cri,0,1,9
-difference between houseplant and fish tank,cym,0,1,8
+difference between houseplant and fish tank,cym,0,2,8
 difference between houseplant and fish tank,egy,0,1,11
 difference between houseplant and fish tank,ggy,0,1,10
 difference between houseplant and fish tank,gib,0,1,10
@@ -462,7 +472,7 @@ difference between houseplant and fish tank,mne,0,1,10
 difference between houseplant and fish tank,nam,0,1,11
 difference between houseplant and fish tank,ncl,0,1,11
 difference between houseplant and fish tank,nga,0,1,10
-difference between houseplant and fish tank,pak,0,1,11
+difference between houseplant and fish tank,pak,0,2,10
 difference between houseplant and fish tank,rus,0,1,11
 difference between houseplant and fish tank,srb,0,1,11
 difference between houseplant and fish tank,syc,0,1,10
@@ -489,27 +499,31 @@ do philodendrons need sunlight,usa,0,3,52.33
 do snake plants need a lot of light,can,0,1,45
 do snake plants need a lot of light,gbr,0,1,84
 do snake plants need a lot of light,usa,0,3,43
-do snake plants need sunlight,can,0,1,60
+do snake plants need light,can,0,1,66
+do snake plants need sunlight,can,0,2,60.5
 do snake plants need sunlight,usa,0,1,65
 do spider plants get cats high,usa,0,1,35
 do spider plants like big or small pots,usa,0,1,7
+do spider plants like small pots,dom,0,1,13
 do spider plants like terracotta pots,usa,0,2,8.5
 does it need water,irl,0,1,2
-does snake plant need light,can,0,1,39
+does snake plant need light,can,0,2,56.5
 does snake plant need sunlight,usa,0,1,57
 dracaena spider plant,can,0,1,1
 dracaena spider plant,phl,0,1,1
+dracaena vs spider plant,can,0,1,7
 dracaena vs spider plant,mys,0,1,1
-dracaena vs spider plant,usa,0,11,4.36
+dracaena vs spider plant,usa,0,10,4.2
 easiest house plant,usa,0,1,25
-easiest house plants,usa,0,17,27.94
+easiest house plants,usa,0,19,27.68
 easiest houseplants,usa,0,1,44
 easiest indoor plants,usa,0,2,53
 easiest low light indoor plants,ukr,0,1,5
 easy beginner indoor plants,usa,0,1,56
 easy house plants,usa,0,3,45.67
 easy houseplants,aus,0,1,48
-easy houseplants,usa,0,11,21.73
+easy houseplants,usa,0,12,22.08
+easy houseplants for beginners,fra,0,1,6
 easy houseplants for beginners,usa,0,7,77.43
 easy indoor houseplants,can,0,1,46
 easy indoor plant,aus,0,1,39
@@ -520,12 +534,15 @@ easy indoor plants,gbr,0,1,55
 easy indoor plants,usa,0,7,46.14
 easy indoor plants for beginners,usa,0,4,52.25
 easy indoor potted plants,usa,0,2,41.5
+easy plants to take care of for beginners,usa,0,1,78
+edema philodendron,omn,0,1,36
 epipremnum aureum cats,bgd,0,1,21
 epipremnum aureum cats,usa,0,1,22
 epipremnum aureum toxic to cats,pak,0,1,2
 epipremnum pet safe,usa,0,1,11
 es esta planta,ven,0,1,3
 extreme low light plants,usa,0,1,72
+extremely low light houseplants,usa,0,1,78
 fammi vedere,ita,0,1,2
 filodendro pink princess,chl,0,1,1
 filodendro shangri la,chl,0,2,8
@@ -545,8 +562,9 @@ fish tank vs houseplant,gbr,0,9,6
 fish tank vs houseplant,ggy,0,1,11
 fish tank vs houseplant,grc,0,1,10
 fish tank vs houseplant,imn,0,1,9
-fish tank vs houseplant,ind,0,1,7
+fish tank vs houseplant,ind,0,2,9
 fish tank vs houseplant,irl,0,1,10
+fish tank vs houseplant,irn,0,1,8
 fish tank vs houseplant,isl,0,1,9
 fish tank vs houseplant,jey,0,1,9
 fish tank vs houseplant,ken,0,1,9
@@ -558,19 +576,21 @@ fish tank vs houseplant,mrt,0,2,10
 fish tank vs houseplant,nic,0,1,11
 fish tank vs houseplant,pak,0,1,10
 fish tank vs houseplant,per,0,2,8.5
+fish tank vs houseplant,phl,0,1,11
+fish tank vs houseplant,srb,0,1,7
+fish tank vs houseplant,svk,0,1,11
 fish tank vs houseplant,tca,0,1,8
 fish tank vs houseplant,tto,0,3,8.33
 fish tank vs houseplant,tur,0,1,11
 fish tank vs houseplant,tza,0,1,10
-fish tank vs houseplant,usa,0,5,4.6
+fish tank vs houseplant,usa,0,6,4.17
 fish tank vs houseplant,uzb,0,1,10
 flowers that look like spiders,tha,0,1,9
 foilage plant,ind,0,1,1
 foliage house plants,usa,0,2,30
-foliage houseplants,bra,0,1,17
-foliage houseplants,usa,0,16,51.06
+foliage houseplants,usa,0,15,52.8
 foliage indoor plant,usa,0,1,75
-foliage indoor plants,usa,0,22,54.64
+foliage indoor plants,usa,0,19,56.79
 foliage plants indoor care,usa,0,1,80
 fotos,arg,0,1,20
 fotos,bra,0,1,1
@@ -579,13 +599,14 @@ fungus in plant soil,usa,0,1,60
 fungus on houseplant soil,gbr,0,1,36
 fungus on houseplant soil,usa,0,1,30
 gold+plants,gbr,0,1,1
-golden leaf plant,uga,0,1,9
 golden plants,gbr,0,1,1
 golden pothos and cats,usa,0,2,57
+golden pothos cats,can,0,1,67
 golden pothos cats,usa,0,2,94
 golden pothos dogs,usa,0,2,12
 golden pothos pet safe,usa,0,1,29
 golden pothos poisonous,usa,0,1,47
+golden pothos propagation,can,0,1,82
 golden pothos safe for cats,bra,0,1,74
 golden pothos safe for cats,tur,0,1,70
 golden pothos toxic to cats,usa,0,5,52.6
@@ -597,11 +618,12 @@ good office plants,can,0,1,93
 good office plants,usa,0,2,90.5
 good plants for bathrooms,can,0,1,36
 good plants for cubicles,usa,0,1,90
-great houseplants for low light,usa,0,1,69
+great houseplants for low light,usa,0,5,78.4
 green foliage house plants,usa,0,1,69
 green orange spider plant,usa,0,1,3
 green plant with heart shaped leaves,can,0,1,53
 green purple leaf plant,can,0,1,40
+green spider plant,can,0,1,94
 green spider plant,usa,0,8,82.25
 grow light for philodendron,usa,0,2,28.5
 grow light for pink princess philodendron,usa,0,3,62
@@ -610,27 +632,38 @@ grow light for snake plant,usa,0,3,52
 grow lights for philodendron,can,0,2,44.5
 grow lights for philodendron,usa,0,2,32
 grow lights for snake plants,can,0,1,57
-grow lights for snake plants,usa,0,9,38
+grow lights for snake plants,usa,0,9,40
 growing spider plants in water only,aus,0,1,5
 growing spider plants outside,can,0,1,59
 ha sete?,ita,0,1,1
 hay de color azul?,esp,0,1,9
 healing house plants,usa,0,1,5
+healthy houseplant ideas,idn,0,1,9
 healthy houseplant ideas,xkk,0,1,10
 heart leaf,twn,0,1,28
+heart leaf plants,usa,0,1,75
+heart shape leaf plants,gbr,0,2,49.5
 heart shaped leaf,gbr,0,1,56
 heart shaped leaf,ind,0,2,25.5
 heart shaped leaf plant,can,0,1,55
 heart shaped leaf plant,gbr,0,1,49
 heart shaped leaf plant,ind,0,2,35.5
 heart shaped leaves,aus,0,1,50
+heart shaped leaves,can,0,1,56
 heart shaped leaves,usa,0,1,52
+heart shaped leaves indoor plant,ind,0,1,39
 heart shaped leaves plant,can,0,1,49
-heart shaped plant,can,0,1,56
+heart shaped plant,can,0,3,53.67
 heart shaped plant,usa,0,1,58
 heart shaped plant leaves,can,0,1,47
-heart-shaped leaves,can,0,2,51
+heart shaped plants,can,0,1,54
+heart-shaped leaf name,mar,0,1,17
+heart-shaped leaf name,pak,0,1,21
+heart-shaped leaves,can,0,3,53
+heart-shaped plant,can,0,1,56
+heart-shaped plants,can,0,1,52
 heartleaf philodendron vs pothos,can,0,1,65
+heartleaf philodendron vs pothos,usa,0,1,74
 help me fix this plant,usa,0,2,4
 high humidity indoor plants,usa,0,1,70
 high humidity plants,gbr,0,2,29
@@ -661,14 +694,17 @@ house plant with yellow and green leaves,aus,0,1,1
 house plant with yellow and green leaves,can,0,1,1
 house plant with yellow flowers,ukr,0,1,11
 house plant with yellow flowers,usa,0,2,11
+house plants aquarium,can,0,1,11
 house plants bedroom,usa,0,1,72
 house plants care guide,usa,0,4,58.25
 house plants dark room,usa,0,1,54
+house plants for aquarium,can,0,1,54
 house plants for aquarium,usa,0,1,59
 house plants for bedrooms,usa,0,1,68
 house plants for beginners,usa,0,1,24
 house plants for dark rooms,usa,0,1,92
 house plants for darker rooms,deu,0,1,87
+house plants for darker rooms,fra,0,1,43
 house plants for low light,gbr,0,1,45
 house plants for low light,usa,0,2,91
 house plants for low light areas,usa,0,1,103
@@ -694,6 +730,7 @@ houseplant,brn,0,1,13
 houseplant,tha,0,1,7
 houseplant care,usa,0,6,31.5
 houseplant care guide,usa,0,3,28
+houseplant for home office 2024,blr,0,1,5
 houseplant for home office 2024,gum,0,1,5
 houseplant for home office 2024,guy,0,1,4
 houseplant for home office 2024,lbn,0,1,5
@@ -707,6 +744,7 @@ houseplant purple leaves,gbr,0,1,47
 houseplant purple leaves,ind,0,1,19
 houseplant purple leaves,usa,0,2,38
 houseplant purple under leaves,usa,0,1,21
+houseplant soil mold,can,0,1,44
 houseplant soil mold,gbr,0,1,50
 houseplant soil mold,usa,0,1,58
 houseplant subscription,gbr,0,1,10
@@ -735,16 +773,16 @@ houseplant vs fish tank,mrt,0,1,9
 houseplant vs fish tank,nor,0,1,8
 houseplant vs fish tank,per,0,1,9
 houseplant vs fish tank,phl,0,1,9
-houseplant vs fish tank,rus,0,7,10.86
+houseplant vs fish tank,rus,0,8,10.75
 houseplant vs fish tank,tto,0,1,11
 houseplant vs fish tank,tur,0,2,10
+houseplant vs fish tank,ukr,0,1,10
 houseplant vs fish tank,usa,0,2,8
 houseplant vs fish tank,xkk,0,1,10
 houseplant vs fish tank,zaf,0,1,10
 houseplant with colorful leaves,usa,0,1,32
 houseplant with green leaves and purple underside,usa,0,4,20.5
 houseplant with orange flowers,aus,0,1,8
-houseplant with orange flowers,esp,0,1,9
 houseplant with purple leaves,gbr,0,1,43
 houseplant with purple leaves,usa,0,2,54.5
 houseplant with variegated leaves,gbr,0,1,83
@@ -759,27 +797,28 @@ houseplants for darker rooms,usa,0,1,60
 houseplants for dry air,usa,0,1,39
 houseplants for low light,bra,0,11,41.45
 houseplants for low light,deu,0,1,86
-houseplants for low light,fra,0,36,38.67
-houseplants for low light,usa,0,50,68.36
+houseplants for low light,fra,0,38,38.89
+houseplants for low light,usa,0,50,70.56
 houseplants for low-light spaces,bel,0,2,69.5
-houseplants for low-light spaces,bra,0,5,45.8
+houseplants for low-light spaces,bra,0,6,46.67
 houseplants for low-light spaces,deu,0,4,77
-houseplants for low-light spaces,fra,0,22,48.68
+houseplants for low-light spaces,fra,0,23,49.65
 houseplants for low-light spaces,usa,0,14,96.71
 houseplants for office,usa,0,2,62
 houseplants for offices,can,0,1,73
-houseplants for the bedroom,usa,0,1,63
+houseplants for the bedroom,usa,0,2,67
 houseplants for very low light,pak,0,1,48
 houseplants low light,pak,0,1,41
-houseplants that like humidity,usa,0,1,25
+houseplants that need low light,usa,0,1,78
 houseplants that require low light,usa,0,1,84
 houseplants that thrive in low light,usa,0,2,59
+houseplants with colorful leaves,usa,0,1,48
 houseplants with purple leaves,gbr,0,1,42
 houseplants with purple leaves,usa,0,1,46
 how about philodendron,usa,0,1,7
 how about this plant?,nga,0,1,6
 how big,aus,0,1,8
-how big of a pot does a spider plant need,can,0,1,11
+how big does split leaf philodendron get,deu,0,1,1
 how bright is 50 foot candles,usa,0,7,77.57
 how cold can philodendron tolerate,usa,0,25,3.72
 how cold can spider plants tolerate,deu,0,1,10
@@ -788,6 +827,7 @@ how cold can they get,usa,0,1,2
 how do i bring my spider plant back to life,bgd,0,1,59
 how do i bring my spider plant back to life,bra,0,1,24
 how do i care for plants in floor planters?,usa,0,1,1
+how do you set up a terrarium,usa,0,2,80.5
 how long can spider plants live outside,usa,0,1,10
 how long does snake plant need sunlight,usa,0,1,64
 how many foot candles for monstera,usa,0,1,44
@@ -796,22 +836,26 @@ how much light do monstera need,usa,0,1,49
 how much light do monsteras need,usa,0,1,46
 how much light do philodendrons need,usa,0,7,49.14
 how much light do snake plant needs,usa,0,2,70
+how much light do snake plants need,can,0,1,76
 how much light do snake plants need,usa,0,1,68
 how much light does a monstera deliciosa need,usa,0,3,41.67
-how much light does a monstera need,can,0,1,35
+how much light does a monstera need,can,0,2,42.5
 how much light does a monstera need,gbr,0,1,52
 how much light does a monstera need,usa,0,2,39.5
 how much light does a philodendron need,usa,0,8,37
 how much light does a philodendron plant need,usa,0,6,43
+how much light does a snake plant need,can,0,1,67
 how much light does a snake plant need,usa,0,2,68.5
 how much light does monstera need,usa,0,2,43.5
-how much light does snake plant need,usa,0,1,73
+how much light does snake plant need,can,0,1,62
+how much light does snake plant need,usa,0,2,77
 how much sun do snake plants need,usa,0,1,71
 how much sun does a monstera need,usa,0,2,48.5
 how much sun does a philodendron need,usa,0,6,51.67
 how much sunlight do snake plants need,usa,0,3,80.33
 how much sunlight does a monstera need,usa,0,3,42
 how much sunlight does a philodendron need,usa,0,4,49.75
+how much sunlight does a spider plant need,can,0,1,7
 how much sunlight does monstera need,usa,0,2,53.5
 how much water do house plants need,ita,0,1,1
 how much water do indoor plants need?,aus,0,1,8
@@ -838,48 +882,46 @@ how often should you water a house plant,gbr,0,1,2
 how often should you water house plants,aus,0,1,5
 how often should you water house plants,gbr,0,1,40
 how often should you water house plants,usa,0,1,7
-how often should you water indoor plants,aus,0,4,88.25
+how often should you water indoor plants,aus,0,5,85.6
 how often should you water indoor plants,can,0,2,21.5
 how often should you water indoor plants,mex,0,1,20
 how often should you water indoor plants,usa,0,1,55
 how often should you water plants indoor,gbr,0,1,100
 how often should you water plants indoor,usa,0,3,79
 how often to water golden pothos,usa,0,2,66
-how often to water house plants,aus,0,3,57.67
+how often to water house plants,aus,0,2,44.5
 how often to water house plants,usa,0,1,22
-how often to water houseplants,aus,0,5,48.8
+how often to water houseplants,aus,0,4,42.5
 how often to water houseplants,can,0,2,84.5
 how often to water houseplants,usa,0,8,43.38
-how often to water indoor plants,aus,0,4,68.25
+how often to water indoor plants,aus,0,4,74.25
 how often to water indoor plants,gbr,0,4,40.75
 how often to water indoor plants,kwt,0,1,76
 how often to water indoor plants,usa,0,5,34.8
 how often to water indoor potted plants,aus,0,1,89
 how often to water indoor potted plants,usa,0,1,60
-how often to water philodendron,are,0,6,7.33
-how often to water philodendron,arg,0,5,10.8
-how often to water philodendron,arm,0,4,3.5
+how often to water philodendron,are,0,5,6.6
+how often to water philodendron,arg,0,3,10.67
+how often to water philodendron,arm,0,2,1
 how often to water philodendron,atg,0,1,6
-how often to water philodendron,aut,0,1,11
 how often to water philodendron,aze,0,1,1
 how often to water philodendron,bgd,0,6,9
 how often to water philodendron,bhr,0,6,11
-how often to water philodendron,bhs,0,2,1
+how often to water philodendron,bhs,0,1,1
 how often to water philodendron,blz,0,1,1
 how often to water philodendron,bol,0,3,10.33
-how often to water philodendron,bra,0,141,9.38
+how often to water philodendron,bra,0,112,9.2
 how often to water philodendron,brn,0,2,6
 how often to water philodendron,chl,0,2,6
 how often to water philodendron,col,0,2,11
 how often to water philodendron,cri,0,3,4.33
 how often to water philodendron,cub,0,2,7.5
 how often to water philodendron,cze,0,1,11
-how often to water philodendron,dom,0,3,10.67
-how often to water philodendron,ecu,0,22,7
-how often to water philodendron,fra,0,2,9.5
+how often to water philodendron,dom,0,1,10
+how often to water philodendron,ecu,0,21,7
+how often to water philodendron,fra,0,1,9
 how often to water philodendron,geo,0,1,1
 how often to water philodendron,glp,0,1,1
-how often to water philodendron,guf,0,1,11
 how often to water philodendron,guy,0,2,1
 how often to water philodendron,hnd,0,1,1
 how often to water philodendron,idn,0,5,10.6
@@ -887,26 +929,23 @@ how often to water philodendron,irl,0,1,1
 how often to water philodendron,irq,0,4,5.75
 how often to water philodendron,isr,0,3,10.33
 how often to water philodendron,jam,0,2,4.5
-how often to water philodendron,jpn,0,53,6.66
+how often to water philodendron,jpn,0,52,6.77
 how often to water philodendron,kaz,0,4,8
 how often to water philodendron,kgz,0,3,7.33
-how often to water philodendron,kor,0,18,4.11
+how often to water philodendron,kor,0,16,3.88
 how often to water philodendron,lao,0,1,9
-how often to water philodendron,ltu,0,22,6.27
-how often to water philodendron,mex,0,6,5.83
-how often to water philodendron,mng,0,1,1
+how often to water philodendron,ltu,0,20,6.4
+how often to water philodendron,mex,0,4,5.75
 how often to water philodendron,mtq,0,3,7.33
 how often to water philodendron,pak,0,10,7.6
-how often to water philodendron,pan,0,1,1
 how often to water philodendron,per,0,6,9.33
 how often to water philodendron,pol,0,1,1
 how often to water philodendron,pri,0,1,1
-how often to water philodendron,rus,0,107,8.82
+how often to water philodendron,rus,0,69,9.14
 how often to water philodendron,twn,0,3,4.33
-how often to water philodendron,usa,0,1,9
-how often to water philodendron,uzb,0,2,10
+how often to water philodendron,uzb,0,1,9
 how often to water philodendron,vct,0,2,6
-how often to water philodendron,ven,0,11,1.91
+how often to water philodendron,ven,0,10,2
 how often to water philodendron,zzz,0,2,6
 how often to water plants indoors,usa,0,1,69
 how often to water pothos,can,0,2,60.5
@@ -919,22 +958,25 @@ how often to water split leaf philodendron,usa,0,1,9
 how often water house plants,usa,0,1,20
 how often water houseplants,can,0,1,99
 how often water houseplants,usa,0,1,81
-how often water indoor plants,aus,0,3,83
+how often water indoor plants,aus,0,2,94
 how often water philodendron,usa,0,2,45.5
+how to attach heartleaf philodendron to a moss pole,ita,0,1,1
 how to build a brick planter,usa,0,1,11
 how to care,phl,0,1,13
 how to care for birkin plant,usa,0,6,57.17
 how to care for houseplant,usa,0,1,28
-how to care for houseplants,usa,0,3,10.33
+how to care for houseplants,usa,0,13,9
 how to care for indoor plants,usa,0,1,89
 how to care for office plants,usa,0,1,88
 how to care for philodendron,mac,0,1,1
 how to care for plants,usa,0,1,46
 how to care for string of pearls,bra,0,1,1
+how to care for string of pearls,che,0,1,10
 how to care for string of pearls,cym,0,1,2
-how to care for string of pearls,gbr,0,2,2
+how to care for string of pearls,gbr,0,3,2
 how to care for string of pearls,nzl,0,1,1
-how to care for string of pearls,usa,0,4,9.75
+how to care for string of pearls,rus,0,3,2
+how to care for string of pearls,usa,0,7,9.71
 how to care indoor plants,usa,0,1,17
 how to cut back a large philodendron,usa,0,1,45
 how to cut back a philodendron,usa,0,1,37
@@ -953,12 +995,13 @@ how to grow philodendron,fra,0,1,11
 how to grow philodendron,geo,0,1,8
 how to grow philodendron,gtm,0,1,10
 how to grow philodendron,hkg,0,1,10
+how to grow philodendron,hnd,0,1,1
 how to grow philodendron,ind,0,87,8.62
 how to grow philodendron,isr,0,2,8
 how to grow philodendron,jpn,0,28,8.5
 how to grow philodendron,kaz,0,2,8.5
 how to grow philodendron,kna,0,1,11
-how to grow philodendron,kor,0,19,9.26
+how to grow philodendron,kor,0,21,8.95
 how to grow philodendron,ltu,0,3,6.33
 how to grow philodendron,mac,0,1,8
 how to grow philodendron,mex,0,4,8.5
@@ -978,7 +1021,8 @@ how to grow philodendron,vnm,0,18,6.94
 how to grow philodendrons,usa,0,3,71.33
 how to make a spider plant bushier,usa,0,1,19
 how to make spider plant bushier,gbr,0,1,57
-how to make spider plant bushier,usa,0,4,15.75
+how to make spider plant bushier,usa,0,3,15.33
+how to plant philodendron,usa,0,2,77.5
 how to pot spider plant cuttings,usa,0,1,3
 how to propagate a philodendron,aus,0,1,69
 how to propagate a philodendron,usa,0,2,50.5
@@ -990,7 +1034,9 @@ how to propagate philodendron,usa,0,3,82
 how to propagate selloum,jpn,0,1,10
 how to prune a philodendron,fra,0,1,25
 how to prune a philodendron,usa,0,1,43
+how to prune a spider plant,can,0,1,56
 how to prune a spider plant,usa,0,1,55
+how to prune spider plant,can,0,1,57
 how to prune spider plant,gbr,0,1,54
 how to prune spiderwort,usa,0,1,46
 how to repot a spider plant,can,0,3,63.33
@@ -1010,7 +1056,6 @@ how to save dying spider plant,can,0,1,28
 how to stake a philodendron,aus,0,1,10
 how to stake a philodendron,nzl,0,1,1
 how to stake a philodendron,usa,0,1,8
-how to stake philodendron,aus,0,1,10
 how to start a new philodendron plant,usa,0,1,32
 how to support a split leaf philodendron,usa,0,2,19
 how to take care of a plant indoors,usa,0,1,83
@@ -1034,7 +1079,7 @@ how to water monstera,usa,0,2,66
 how to water pothos properly,usa,0,1,74
 how to water snake plant,can,0,3,70
 how to water snake plant,gbr,0,1,78
-how to water snake plant,usa,0,4,82.75
+how to water snake plant,usa,0,3,82.33
 how to water snake plant indoors,usa,0,1,83
 how to water snake plants,gbr,0,1,74
 how to watering snake plant,gbr,0,1,74
@@ -1052,9 +1097,10 @@ imperial philodendron,usa,0,2,18.5
 imperial red,ita,0,1,5
 imperial red philodendron,aus,0,1,75
 imperial red philodendron,gbr,0,1,46
-imperial red philodendron,usa,0,23,36.35
+imperial red philodendron,usa,0,22,36.86
 imperial red philodendron propagation,usa,0,1,56
 indoor,usa,0,1,1
+indoor ac plants,uga,0,1,54
 indoor bathroom plants,nzl,0,1,20
 indoor bedroom plants,usa,0,1,69
 indoor blue house plants,usa,0,1,3
@@ -1066,7 +1112,7 @@ indoor house plants care,usa,0,1,43
 indoor house plants low light,are,0,1,40
 indoor house plants low light,pak,0,1,49
 indoor houseplant care,usa,0,1,63
-indoor houseplants for beginners,usa,0,2,77
+indoor houseplants for beginners,usa,0,3,80.33
 indoor houseplants for low light,usa,0,1,83
 indoor office plants,are,0,1,100
 indoor office plants,aus,0,12,73.25
@@ -1076,34 +1122,38 @@ indoor pink spider plant,zaf,0,1,1
 indoor plant care,can,0,2,63
 indoor plant care,nor,0,2,52
 indoor plant care,swe,0,2,69.5
-indoor plant care,usa,0,20,66.45
+indoor plant care,usa,0,21,67.95
 indoor plant care for beginners,kor,0,2,10.5
 indoor plant care guide,nzl,0,1,45
 indoor plant care guide,sgp,0,1,39
 indoor plant care tips,usa,0,1,90
 indoor plant for low light,bel,0,1,74
-indoor plant for low light,bra,0,5,32.8
+indoor plant for low light,bra,0,4,33.75
 indoor plant for low light,fra,0,2,45.5
-indoor plant for low light,gbr,0,8,61.38
+indoor plant for low light,gbr,0,7,62
 indoor plant for low light,pak,0,1,21
 indoor plant for low light,phl,0,1,11
 indoor plant for office,usa,0,1,83
 indoor plant guide,usa,0,7,59.29
 indoor plant maintenance,can,0,1,46
 indoor plant maintenance,usa,0,5,88.4
+indoor plant mold on soil,can,0,1,52
 indoor plant mold on soil,isr,0,1,33
+indoor plant mold soil,can,0,1,51
 indoor plant mold soil,usa,0,1,31
 indoor plant purple,usa,0,1,44
 indoor plant purple flowers,usa,0,2,35.5
 indoor plant purple leaves,usa,0,1,42
 indoor plant soil fungus,usa,0,1,48
-indoor plant soil mold,can,0,1,52
+indoor plant soil mold,can,0,2,53
 indoor plant soil mold,gbr,0,1,52
 indoor plant soil mold,usa,0,1,53
+indoor plant soil mould,can,0,1,54
 indoor plant soil mould,usa,0,1,54
 indoor plant soil mouldy,gbr,0,1,55
 indoor plant tips for beginners,usa,0,10,63.9
 indoor plant watering guide,gbr,0,1,23
+indoor plant with colorful leaves,usa,0,2,50.5
 indoor plant with green and purple leaves,usa,0,1,41
 indoor plant with orange flowers,aus,0,1,9
 indoor plant with orange flowers,gbr,0,1,68
@@ -1111,12 +1161,11 @@ indoor plant with small orange flowers,usa,0,2,13
 indoor plant with yellow flowers,can,0,1,47
 indoor plant with yellow flowers,ind,0,2,9
 indoor plant with yellow flowers,usa,0,1,61
-indoor plant with yellow leaves,pak,0,1,11
 indoor plants care,deu,0,1,91
 indoor plants care,usa,0,1,97
 indoor plants colourful,usa,0,1,68
 indoor plants dark room,bra,0,1,50
-indoor plants for aircon room,aus,0,22,54.55
+indoor plants for aircon room,aus,0,23,55
 indoor plants for bedroom,usa,0,1,21
 indoor plants for bedrooms,usa,0,1,69
 indoor plants for beginners,gbr,0,1,24
@@ -1164,7 +1213,7 @@ indoor plants low light,nga,0,9,1.22
 indoor plants low light,npl,0,6,7.67
 indoor plants low light,pak,0,1,9
 indoor plants low light,per,0,1,1
-indoor plants low light,rus,0,4,1
+indoor plants low light,rus,0,5,1
 indoor plants low light,rwa,0,1,1
 indoor plants low light,sen,0,9,7.78
 indoor plants low light,sgp,0,1,1
@@ -1173,12 +1222,11 @@ indoor plants low light,sur,0,1,1
 indoor plants low light,tgo,0,4,6
 indoor plants low light,tun,0,32,5.66
 indoor plants low light,tza,0,1,1
-indoor plants low light,uga,0,11,1.91
+indoor plants low light,uga,0,14,3.07
 indoor plants low light,ury,0,1,10
 indoor plants low light,ven,0,1,1
 indoor plants maintenance,are,0,2,63
 indoor plants maintenance,usa,0,1,70
-indoor plants minimal light,usa,0,1,51
 indoor plants purple,aus,0,1,43
 indoor plants purple,gbr,0,1,37
 indoor plants purple,usa,0,1,44
@@ -1186,11 +1234,12 @@ indoor plants purple leaves,can,0,1,37
 indoor plants purple leaves,ind,0,1,25
 indoor plants purple leaves,usa,0,1,41
 indoor plants that grow in dark rooms,usa,0,1,78
+indoor plants that like dark rooms,usa,0,1,71
 indoor plants with blue leaves,ken,0,1,1
 indoor plants with blue leaves,usa,0,1,1
 indoor plants with color,gbr,0,1,56
 indoor plants with color,usa,0,6,43
-indoor plants with colorful foliage,usa,0,3,29.33
+indoor plants with colorful foliage,usa,0,5,38.2
 indoor plants with colorful leaves,usa,0,3,31.67
 indoor plants with low light requirements,usa,0,1,81
 indoor plants with orange flowers,gbr,0,1,64
@@ -1202,7 +1251,7 @@ indoor potting mix for cactus & succulent,usa,0,1,57
 indoor purple leaf plant,usa,0,2,50
 indoor purple plant,can,0,1,23
 indoor purple plants,can,0,4,36.5
-indoor purple plants,gbr,0,32,48.53
+indoor purple plants,gbr,0,31,49.77
 indoor purple plants,usa,0,4,35.75
 indoor variegated plants,aus,0,1,86
 indoor variegated plants,gbr,0,1,86
@@ -1212,7 +1261,6 @@ indoor yellow plants,gbr,0,3,13
 indoors,usa,0,1,8
 inside office plants,usa,0,1,92
 inside plants low light,are,0,1,9
-inside plants low light,bel,0,1,46
 inside plants low light,deu,0,10,35
 inside plants low light,gbr,0,2,25.5
 interior office plants,usa,0,2,52.5
@@ -1248,7 +1296,7 @@ is pothos poisonous to cats,usa,0,1,38
 is pothos poisonous to dogs,usa,0,3,60.33
 is pothos safe for cats,usa,0,2,57
 is pothos safe for dogs,usa,0,1,11
-is pothos toxic to cats,usa,0,13,46.15
+is pothos toxic to cats,usa,0,14,44.86
 is pothos toxic to dogs,usa,0,1,76
 is spider plant indoor or outdoor,usa,0,1,70
 is spider plant poisonous to cats,aus,0,1,67
@@ -1269,8 +1317,9 @@ is this spider plant,ind,0,1,2
 is this toxic to cats,aus,0,1,3
 it’s a spider plant,usa,0,1,3
 jade pothos toxic to cats,usa,0,1,84
+jade pothos vs philodendron,aus,0,1,76
 kan det vara något annat?,swe,0,1,6
-kitchen plants,usa,0,3,52.33
+kitchen plants,usa,0,4,56
 lacy tree philodendron propagation,bra,0,2,98.5
 large colorful indoor plants,usa,0,1,64
 large indoor plants for office,usa,0,3,66
@@ -1281,7 +1330,6 @@ leaf philodendron,can,0,1,4
 leaf philodendron,usa,0,1,43
 lemon lime philodendron,gbr,0,1,13
 lemon lime philodendron,usa,0,1,72
-lemon lime philodendron plant,bgd,0,1,31
 lemon lime philodendron propagation,usa,0,1,2
 lickety split plant care,bra,0,1,40
 light requirements for monstera,usa,0,1,54
@@ -1290,7 +1338,7 @@ lime philodendron,usa,0,3,61
 liriope vs spider plant,sgp,0,1,10
 looks like spider plant,gbr,0,2,1
 looks like spider plant,usa,0,4,19.25
-low light house plants,fra,0,34,37.97
+low light house plants,fra,0,35,38.94
 low light house plants,usa,0,13,91.15
 low light houseplants,che,0,1,30
 low light houseplants,dnk,0,1,39
@@ -1299,7 +1347,7 @@ low light houseplants,mex,0,1,12
 low light houseplants,mys,0,1,48
 low light houseplants,nzl,0,1,49
 low light houseplants,rus,0,1,39
-low light houseplants,usa,0,31,51.48
+low light houseplants,usa,0,30,53.23
 low light indoor houseplants,usa,0,1,83
 low light indoor plants,bel,0,1,84
 low light indoor plants,bra,0,1,45
@@ -1307,13 +1355,14 @@ low light indoor plants,gbr,0,2,58.5
 low light indoor plants,jor,0,1,30
 low light indoor plants,jpn,0,1,17
 low light living room plants,bel,0,1,98
-low light plant indoor,deu,0,10,39.6
+low light plant indoor,deu,0,9,39.78
 low light plant indoor,gbr,0,2,54.5
 low light plants,can,0,1,34
 low light plants,deu,0,2,33.5
 low light plants indoor,gbr,0,2,52.5
 low light requirement indoor plants,bra,0,1,30
 low temp,usa,0,1,3
+low-maintenance plants for dark rooms,fra,0,1,49
 lowest light indoor plants,bel,0,8,43.88
 lowest light indoor plants,bra,0,2,26
 lowest light indoor plants,deu,0,9,38
@@ -1323,6 +1372,7 @@ lowest light plants indoor,gbr,0,1,51
 lowest temp for philodendron,usa,0,13,3.85
 lux needed for monstera,bra,0,1,22
 manjula,bra,0,1,3
+manjula pothos toxic to cats,bra,0,1,23
 maranta calathea arten,deu,0,1,74
 maranta vs calathea,bih,0,1,10
 maranta vs calathea,can,0,1,11
@@ -1334,37 +1384,45 @@ maranta vs calathea,svk,0,2,6
 maranta vs calathea care,gbr,0,1,1
 maranta vs calathea care,hun,0,2,5.5
 maranta vs calathea care,isr,0,1,11
-maranta vs calathea care,rou,0,1,7
 marantaceae vs calathea,ind,0,1,11
 mature lemon lime philodendron,usa,0,1,36
-mayoi philodendron,usa,0,1,82
+mayoi philodendron,usa,0,2,91
 mayoi plant,usa,0,1,97
 mican plant,can,0,1,11
 mican plant,usa,0,1,87
 micans plant,usa,0,1,32
 mira,arg,0,1,5
-mix succulent soil,usa,0,1,63
+mix succulent soil,usa,0,1,74
 mold in dirt,gbr,0,1,55
 mold in dirt,usa,0,1,34
 mold in dirt of houseplants,can,0,2,39.5
+mold in houseplant soil,can,0,1,51
 mold in houseplant soil,gbr,0,2,57
+mold in indoor plant soil,can,0,1,55
 mold in indoor plant soil,usa,0,1,43
 mold in my plant soil,usa,0,1,59
 mold in plant dirt,can,0,1,58
 mold in plant dirt,usa,0,13,51.46
 mold in plant soil harmful to humans,usa,0,1,36
+mold in potted plant soil,can,0,1,57
 mold in potted plant soil,usa,0,2,53
+mold in potted plants soil,can,0,1,56
 mold in potting soil,usa,0,7,46.86
-mold in soil,can,0,1,59
+mold in soil,can,0,2,57
 mold in soil,gbr,0,1,56
 mold in soil,usa,0,1,62
+mold in soil of houseplants,can,0,1,56
 mold in soil of plant,usa,0,2,47
+mold in soil of potted plant,can,0,1,59
 mold in soil plant,usa,0,1,59
+mold in the soil,can,0,1,57
+mold in the soil,usa,0,1,57
 mold on dirt in houseplants,usa,0,1,39
 mold on ground,usa,0,1,55
-mold on houseplant soil,can,0,1,36
+mold on houseplant soil,can,0,2,44
 mold on houseplant soil,gbr,0,1,35
 mold on houseplant soil,usa,0,14,37.21
+mold on indoor plant soil,can,0,1,56
 mold on indoor plant soil,usa,0,1,53
 mold on my plant soil,usa,0,1,59
 mold on my plants soil,usa,0,1,37
@@ -1381,6 +1439,7 @@ mold on soil indoor plant,usa,0,2,36.5
 mold on soil of indoor plants,usa,0,1,72
 mold on top layer of plant soil,som,0,1,40
 moldy dirt,usa,0,4,54.25
+moldy soil,can,0,1,58
 moldy soil,usa,0,1,58
 monstera,sgp,0,1,6
 monstera,usa,0,2,1
@@ -1392,15 +1451,15 @@ monstera deliciosa care,aus,0,2,49.5
 monstera deliciosa leaf turning yellow,gbr,0,1,63
 monstera deliciosa leaves not splitting,usa,0,1,34
 monstera deliciosa leaves turning yellow,gbr,0,1,68
-monstera deliciosa light,can,0,1,56
+monstera deliciosa light,can,0,2,58
 monstera deliciosa light,usa,0,3,40.67
-monstera deliciosa light requirements,sgp,0,1,2
 monstera deliciosa plant care,sgp,0,1,8
 monstera deliciosa yellow leaves,aus,0,1,45
 monstera deliciosa yellow leaves,can,0,1,68
 monstera deliciosa yellow leaves,usa,0,8,60
 monstera deliciosa yellowing leaves,gbr,0,1,42
 monstera growing,usa,0,1,37
+monstera how much light does it need,kaz,0,1,25
 monstera leaf turning yellow,aus,0,1,61
 monstera leaf turning yellow,gbr,0,1,68
 monstera leaf turning yellow,usa,0,14,53.29
@@ -1411,7 +1470,7 @@ monstera leaves turning yellow,can,0,4,54.25
 monstera leaves turning yellow,gbr,0,2,52
 monstera leaves turning yellow,nld,0,1,35
 monstera leaves turning yellow,usa,0,27,46.63
-monstera light,usa,0,2,43
+monstera light,usa,0,1,57
 monstera light conditions,usa,0,4,48
 monstera light needs,usa,0,14,41.43
 monstera light requirements,can,0,1,47
@@ -1419,7 +1478,7 @@ monstera light requirements,gbr,0,1,48
 monstera light requirements,ken,0,1,27
 monstera light requirements,usa,0,14,44.36
 monstera light requirements indoors,usa,0,1,52
-monstera light requirements lux,usa,0,2,10
+monstera light requirements lux,usa,0,1,10
 monstera no fenestration,usa,0,5,29.4
 monstera no fenestrations,usa,0,19,26.37
 monstera not splitting,usa,0,2,56
@@ -1445,11 +1504,12 @@ mould on houseplant soil,gbr,0,1,58
 mould on houseplant soil,usa,0,1,52
 mould on plant soil,gbr,0,1,69
 mould on soil,usa,0,1,60
+mould on soil in houseplants,can,0,1,55
 mould on soil in houseplants,gbr,0,1,55
 mould on soil in houseplants,usa,0,2,47
 mould on soil of houseplants,usa,0,1,57
 mouldy soil indoor plant,arg,0,1,53
-mushy snake plant,usa,0,10,44
+mushy snake plant,usa,0,9,44.22
 muéstrame fotos para ver la diferencia,mex,0,1,1
 muéstrame una foto para ver,ecu,0,1,3
 my monstera is turning yellow,usa,0,4,65.25
@@ -1474,7 +1534,7 @@ office indoor plants,usa,0,1,48
 office interior plants,usa,0,2,79
 office plant,usa,0,1,93
 office plants,can,0,5,80.6
-office plants,usa,0,55,73.56
+office plants,usa,0,56,73.77
 office plants indoor,usa,0,1,73
 office space plants,usa,0,1,62
 office-plants,usa,0,2,65
@@ -1491,6 +1551,7 @@ orange spider plant,usa,0,1,22
 outdoor plant that looks like a spider plant,gbr,0,1,5
 outdoor plant that looks like a spider plant,ind,0,2,3
 outdoor plant that looks like a spider plant,irl,0,1,15
+outdoor spider plants,can,0,1,64
 outdoor spider plants,usa,0,2,50.5
 over watered spider plant,aut,0,1,10
 over watered spider plant,gbr,0,1,11
@@ -1500,14 +1561,15 @@ overwatered spider plant,usa,0,2,12
 overwatered spider plant pictures,nzl,0,1,8
 overwatering spider plant,usa,0,2,35.5
 pearl plant care,usa,0,1,83
+perbedaan lili paris dan spider plant,idn,0,1,47
 pest,usa,0,1,5
 philadelphian,usa,0,1,6
 philo cordatum,aus,0,1,94
 philo lemon lime,zaf,0,1,42
 philo split leaf,usa,0,3,17.33
 philodendron,aus,0,1,2
-philodendron,can,0,1,3
 philodendron,grc,0,1,8
+philodendron,hrv,0,1,2
 philodendron,usa,0,5,5.2
 philodendron billietiae,hrv,0,1,6
 philodendron bipinnatifidum care,usa,0,1,25
@@ -1515,9 +1577,9 @@ philodendron birkin,gbr,0,7,53.29
 philodendron birkin,mys,0,2,37
 philodendron birkin,sgp,0,3,32.67
 philodendron birkin,swe,0,1,79
-philodendron birkin,usa,0,6,68
+philodendron birkin,usa,0,4,72
 philodendron birkin care,aus,0,2,74.5
-philodendron birkin care,can,0,3,51.67
+philodendron birkin care,can,0,4,58.5
 philodendron birkin care,usa,0,16,76.12
 philodendron birkin climbing,usa,0,3,41
 philodendron birkin indoor plant care,bgd,0,2,52.5
@@ -1530,6 +1592,7 @@ philodendron birkin variegated plant,usa,0,1,15
 philodendron burle marx,aus,0,3,54.67
 philodendron burle marx,can,0,7,44.86
 philodendron burle marx,gbr,0,4,42.25
+philodendron burle marx,phl,0,1,20
 philodendron burle marx care,usa,0,1,37
 philodendron burle marx common name,gbr,0,1,19
 philodendron burle marx moss pole,can,0,1,27
@@ -1548,29 +1611,28 @@ philodendron burle-marxii,aus,0,1,47
 philodendron burle-marxii,can,0,1,62
 philodendron care light,usa,0,7,60.57
 philodendron cold tolerance,arg,0,1,1
-philodendron cold tolerance,gbr,0,2,2.5
+philodendron cold tolerance,gbr,0,1,1
 philodendron cold tolerance,nzl,0,1,5
 philodendron cordatum,aus,0,2,46.5
-philodendron cordatum,can,0,6,38.17
+philodendron cordatum,can,0,5,37
 philodendron cordatum,deu,0,2,42.5
 philodendron cordatum,gbr,0,2,32
-philodendron cordatum,usa,0,38,24.21
+philodendron cordatum,usa,0,37,24.46
 philodendron cordatum propagation,can,0,1,1
 philodendron cordatum propagation,usa,0,1,71
 philodendron cordatum vs hederaceum,usa,0,1,17
 philodendron curling leaves,gbr,0,1,18
 philodendron dripping water from leaves,can,0,1,1
 philodendron dripping water from leaves,prt,0,1,1
-philodendron emerald red,can,0,1,57
+philodendron emerald red,can,0,2,49.5
 philodendron erubescens red emerald,gbr,0,1,14
 philodendron erubescens red emerald,nzl,0,1,11
 philodendron fluorescent light,gbr,0,5,42.6
 philodendron growing guide,are,0,138,7.55
 philodendron growing guide,arm,0,1,2
 philodendron growing guide,bra,0,1,2
-philodendron growing guide,can,0,8,9
+philodendron growing guide,can,0,10,13.5
 philodendron growing guide,chl,0,1,2
-philodendron growing guide,deu,0,1,10
 philodendron growing guide,dom,0,1,1
 philodendron growing guide,kaz,0,1,2
 philodendron growing guide,mex,0,2,2
@@ -1587,7 +1649,6 @@ philodendron hederaceum 'lemon lime,usa,0,1,28
 philodendron hederaceum lemon lime,ken,0,1,19
 philodendron hederaceum lemon lime,usa,0,1,28
 philodendron hederaceum lemon lime care,ind,0,1,25
-philodendron hederaceum silver stripe,tha,0,1,9
 philodendron how often to water,usa,0,2,37
 philodendron imperial green yellow leaves,usa,0,5,34.2
 philodendron imperial red,aus,0,1,69
@@ -1606,7 +1667,7 @@ philodendron kinds,usa,0,1,81
 philodendron leaf,usa,0,3,18.33
 philodendron leaf curling,zaf,0,1,10
 philodendron leaf yellowing,bgd,0,1,9
-philodendron leaves,usa,0,1,9
+philodendron leaves,usa,0,2,25.5
 philodendron leaves dripping water,gbr,0,1,15
 philodendron leaves turning yellow,deu,0,2,5.5
 philodendron leaves turning yellow,gbr,0,1,31
@@ -1624,7 +1685,7 @@ philodendron lemon lime,usa,0,9,11.56
 philodendron light,usa,0,8,60
 philodendron light needs,usa,0,3,53
 philodendron light requirement,usa,0,5,43.4
-philodendron light requirements,can,0,1,15
+philodendron light requirements,can,0,4,64.75
 philodendron light requirements,usa,0,9,43.78
 philodendron lighting,usa,0,10,42.4
 philodendron lime,gbr,0,1,10
@@ -1633,20 +1694,21 @@ philodendron lowest temperature,usa,0,5,2.8
 philodendron mamei care,usa,0,1,90
 philodendron mayoi,aus,0,2,84
 philodendron mayoi,can,0,2,83.5
-philodendron mayoi,gbr,0,25,69.12
-philodendron mayoi,usa,0,3,89.67
+philodendron mayoi,gbr,0,26,69.65
+philodendron mayoi,usa,0,4,91.5
 philodendron mayoi care,usa,0,1,37
 philodendron mican,can,0,1,29
 philodendron mican,usa,0,9,23.22
 philodendron micans,gbr,0,3,46.33
 philodendron micans,mys,0,2,17
+philodendron micans,sgp,0,1,39
 philodendron micans,usa,0,2,16.5
+philodendron micans care,can,0,2,45
 philodendron micans care,nzl,0,1,11
 philodendron micans care,usa,0,3,34.67
 philodendron micans light,usa,0,1,48
 philodendron micans plant care,bra,0,1,31
 philodendron micans soil,rus,0,1,10
-philodendron micans velvet leaf,bra,0,1,14
 philodendron minimum temperature,usa,0,2,3
 philodendron or pothos,usa,0,1,87
 philodendron pests,bra,0,2,7
@@ -1657,6 +1719,7 @@ philodendron pests,rou,0,1,1
 philodendron pests,usa,0,1,11
 philodendron pink,gbr,0,2,15
 philodendron pink princess,chl,0,1,8
+philodendron pink princess,dnk,0,1,31
 philodendron pink princess care,gbr,0,1,8
 philodendron pink princess care,usa,0,2,42.5
 philodendron pink princess mature,usa,0,1,12
@@ -1669,28 +1732,28 @@ philodendron plant vs pothos,can,0,2,76
 philodendron plant vs pothos,gbr,0,1,77
 philodendron plant vs pothos,usa,0,2,82.5
 philodendron pothos,usa,0,2,92
-philodendron potting mix,usa,0,2,21.5
 philodendron potting mix recipe,nzl,0,1,10
 philodendron potting mix recipe,swe,0,1,1
-philodendron potting mix recipe,usa,0,2,11
+philodendron potting mix recipe,usa,0,1,10
 philodendron potting soil,can,0,1,32
 philodendron potting soil,usa,0,1,45
+philodendron propagate,can,0,1,65
+philodendron propagation,can,0,1,64
 philodendron propagation,usa,0,6,68.83
 philodendron rare,usa,0,1,67
 philodendron rare varieties,brb,0,1,8
 philodendron red emerald,aus,0,3,33.33
-philodendron red emerald,bel,0,21,48.81
+philodendron red emerald,bel,0,20,51.8
 philodendron red emerald,can,0,3,33.67
 philodendron red emerald,deu,0,1,78
 philodendron red emerald,gbr,0,2,41
 philodendron red emerald,ind,0,1,27
-philodendron red emerald,nld,0,23,42.22
-philodendron red emerald,pol,0,21,32.24
-philodendron red emerald,swe,0,33,46.7
+philodendron red emerald,nld,0,22,45.23
+philodendron red emerald,pol,0,21,33.1
+philodendron red emerald,swe,0,33,47.61
 philodendron red emerald,usa,0,19,34.58
 philodendron red emerald care,are,0,1,11
 philodendron red emerald care,irl,0,1,11
-philodendron red emerald care,isr,0,1,7
 philodendron red emerald propagation,can,0,1,39
 philodendron red emerald variegated,usa,0,1,36
 philodendron red emerald vs imperial red,usa,0,1,10
@@ -1709,14 +1772,14 @@ philodendron shangri la,usa,0,4,27.25
 philodendron shangri la,zaf,0,1,10
 philodendron shangri la care,gbr,0,2,8
 philodendron shangri la care,usa,0,1,8
-philodendron shangri la care,zaf,0,2,5.5
+philodendron shangri la care,zaf,0,3,4
 philodendron shangri-la,fra,0,1,37
 philodendron shangri-la,nzl,0,1,10
 philodendron shangri-la,usa,0,3,34.33
 philodendron silver stripe,can,0,4,22.25
 philodendron silver stripe,deu,0,1,2
 philodendron silver stripe,phl,0,1,10
-philodendron silver stripe,usa,0,6,19.33
+philodendron silver stripe,usa,0,5,19.6
 philodendron silver stripe care,bra,0,1,1
 philodendron soil,can,0,11,37.91
 philodendron soil,gbr,0,1,30
@@ -1745,11 +1808,10 @@ philodendron stake,deu,0,1,8
 philodendron stake,usa,0,1,11
 philodendron stores,usa,0,1,83
 philodendron sunlight,usa,0,3,59
-philodendron temperature range,usa,0,2,1
+philodendron temperature range,usa,0,1,1
 philodendron temperature tolerance,aut,0,1,1
 philodendron temperature tolerance,che,0,1,1
 philodendron temperature tolerance,esp,0,1,1
-philodendron temperature tolerance,irl,0,1,1
 philodendron temperature tolerance,ita,0,2,5.5
 philodendron temperature tolerance,mar,0,1,1
 philodendron temperature tolerance,pak,0,1,1
@@ -1758,7 +1820,7 @@ philodendron temperature tolerance,usa,0,8,4.88
 philodendron tortum propagation,hkg,0,1,69
 philodendron type plants,fra,0,7,31.57
 philodendron types,aus,0,1,86
-philodendron types,can,0,2,84
+philodendron types,can,0,1,69
 philodendron types,fra,0,3,47.67
 philodendron types,nor,0,1,63
 philodendron types,usa,0,1,77
@@ -1784,7 +1846,7 @@ philodendron verrucosum,nor,0,4,28.25
 philodendron verrucosum,nzl,0,1,14
 philodendron verrucosum,sgp,0,2,24
 philodendron verrucosum,twn,0,3,10.33
-philodendron verrucosum,usa,0,29,32.24
+philodendron verrucosum,usa,0,26,32.5
 philodendron verrucosum care,usa,0,1,26
 philodendron verrucosum uk,gbr,0,1,48
 philodendron verrucosum uk,usa,0,1,3
@@ -1804,16 +1866,15 @@ philodendron wilting,usa,0,1,31
 philodendron with yellow leaves,usa,0,1,38
 philodendron yellow flame,usa,0,3,46
 philodendron yellow leaves,aus,0,4,33.25
-philodendron yellow leaves,can,0,1,26
+philodendron yellow leaves,can,0,2,32
 philodendron yellow leaves,gbr,0,2,25.5
 philodendron yellow leaves,nga,0,2,26
 philodendron yellow leaves,usa,0,1,37
+philodendron yellowing leaves,can,0,3,18.33
 philodendron?,usa,0,1,8
 philodendrum brasil,usa,0,1,4
 photos,fra,0,1,31
-photos,ind,0,1,4
 piante con foglie variegate,ita,0,1,70
-picture of soil,usa,0,1,8
 picture shoho,bgd,0,1,6
 pictures,zaf,0,1,1
 pictures of each,can,0,1,3
@@ -1831,12 +1892,12 @@ pink spider,usa,0,7,35.14
 pink spider plant,are,0,1,1
 pink spider plant,aus,0,10,14
 pink spider plant,bgd,0,7,6.86
-pink spider plant,can,0,4,20.25
-pink spider plant,fra,0,1,5
-pink spider plant,gbr,0,60,28.7
+pink spider plant,can,0,3,23.33
+pink spider plant,col,0,1,3
+pink spider plant,gbr,0,60,30.23
 pink spider plant,gha,0,1,6
 pink spider plant,idn,0,2,5
-pink spider plant,ind,0,35,6.51
+pink spider plant,ind,0,35,6.57
 pink spider plant,lka,0,1,1
 pink spider plant,mys,0,2,4
 pink spider plant,nld,0,2,5
@@ -1846,16 +1907,17 @@ pink spider plant,phl,0,2,7.5
 pink spider plant,prt,0,1,6
 pink spider plant,sgp,0,1,4
 pink spider plant,tur,0,1,6
-pink spider plant,usa,0,40,4.5
+pink spider plant,usa,0,38,4.63
 pink spider plant care,ind,0,1,1
 pink spider plant care,jey,0,1,1
 pink spider plants,bgd,0,1,1
+pink spider plants,can,0,1,66
 pink spider plants,ind,0,1,10
 pink spider plants,usa,0,1,1
 pl tell me,ind,0,1,1
 plain green spider plant,usa,0,5,60.2
 plant blue,grc,0,1,2
-plant care,usa,0,16,84
+plant care,usa,0,13,81.77
 plant care advice,ken,0,1,3
 plant care advice,usa,0,3,49
 plant care for beginners,gbr,0,1,58
@@ -1865,21 +1927,21 @@ plant for the bedroom,usa,0,1,31
 plant like spider plant,ind,0,3,5.67
 plant like spider plant,mlt,0,1,6
 plant like spider plant,nzl,0,1,5
-plant like spider plant,pak,0,1,5
 plant like spider plant,usa,0,2,2
 plant low light indoor,bra,0,1,51
 plant low light indoor,deu,0,10,37.1
-plant low light indoor,gbr,0,6,43.67
+plant low light indoor,gbr,0,5,42
 plant low light indoor,usa,0,1,12
 plant pest identification,gbr,0,1,15
 plant plan,ind,0,1,4
+plant purple green leaves,can,0,1,42
 plant room,zaf,0,1,34
 plant room design,usa,0,2,50
 plant room design and build,nzl,0,1,48
 plant similar to spider plant,aus,0,1,1
 plant similar to spider plant,can,0,2,1.5
 plant similar to spider plant,gbr,0,1,9
-plant similar to spider plant,ind,0,12,5.08
+plant similar to spider plant,ind,0,10,5.2
 plant similar to spider plant,irl,0,1,4
 plant similar to spider plant,khm,0,1,1
 plant similar to spider plant,qat,0,1,1
@@ -1891,13 +1953,14 @@ plant soil mould,gbr,0,1,54
 plant soil mould,usa,0,1,52
 plant soil mouldy,gbr,0,1,50
 plant soil mouldy,usa,0,1,38
+plant split leaf philodendron,usa,0,1,41
 plant subscription box,gbr,0,2,38
 plant subscription box reviews,bra,0,2,51.5
 plant subscription boxes,irl,0,1,15
 plant that looks like a spider plant,usa,0,5,10
 plant that looks like a spider plant but isn t,can,0,5,3.4
 plant that looks like a spider plant but isn t,gbr,0,1,9
-plant that looks like a spider plant but isn t,ind,0,5,2.4
+plant that looks like a spider plant but isn t,ind,0,6,3.33
 plant that looks like a spider plant but isn t,mlt,0,1,2
 plant that looks like a spider plant but isn t,phl,0,1,2
 plant that looks like a spider plant but isn t,usa,0,11,5.18
@@ -1922,9 +1985,9 @@ plant with purple and green leaves indoor,gbr,0,1,61
 plant with purple leaves,aus,0,1,80
 plant with purple leaves,can,0,3,58.33
 plant with purple leaves underneath,usa,0,1,27
-plant with purple under leaves,usa,0,1,21
 plant with tiny orange flowers,usa,0,2,69.5
 plant with variegated leaves,gbr,0,1,89
+planta calathea maranta,eth,0,1,77
 plantas de interior con hojas de colores,col,0,1,2
 plante feuilles violettes,fra,0,1,87
 planting philodendron,irl,0,1,83
@@ -1962,7 +2025,7 @@ plants like spider plant,pak,0,1,9
 plants like spider plant,phl,0,1,2
 plants like spider plant,usa,0,12,1.58
 plants like spider plants,gbr,0,2,9
-plants like spider plants,usa,0,4,3
+plants like spider plants,usa,0,3,1
 plants office,usa,0,4,56.25
 plants similar to spider plant,aus,0,3,8.33
 plants similar to spider plant,gbr,0,8,3.38
@@ -1977,7 +2040,7 @@ plants that grow well in offices,gbr,0,1,29
 plants that like humidity,usa,0,3,53.67
 plants that look like spider plant,bra,0,1,1
 plants that look like spider plant,ind,0,3,3.67
-plants that look like spider plant,phl,0,1,1
+plants that look like spider plant,phl,0,2,2.5
 plants that look like spider plant,usa,0,5,4.6
 plants that look like spider plants,aus,0,2,1
 plants that look like spider plants,bra,0,1,3
@@ -1985,7 +2048,7 @@ plants that look like spider plants,brb,0,1,1
 plants that look like spider plants,can,0,4,5
 plants that look like spider plants,cyp,0,1,5
 plants that look like spider plants,fin,0,1,1
-plants that look like spider plants,gbr,0,2,4.5
+plants that look like spider plants,gbr,0,3,6
 plants that look like spider plants,phl,0,1,6
 plants that survive ac,kwt,0,2,11
 plants variegated,aus,0,1,58
@@ -2006,16 +2069,14 @@ plants+gold,gbr,0,1,2
 plectranthus propagation,mex,0,1,74
 pokaż na zdjęciu,pol,0,1,1
 pokaż zdjecia,pol,0,1,4
-pot for spider plant,aus,0,1,3
 pot for spider plant,bel,0,1,4
 pot for spider plant,usa,0,1,49
 pot plant care,usa,0,1,9
-pot size for spider plant indoors,ind,0,1,1
 pothos anatomy,zaf,0,1,8
 pothos and cats,aus,0,1,53
 pothos and cats,can,0,3,61.33
 pothos and cats,usa,0,1,46
-pothos and philodendron,can,0,1,83
+pothos and philodendron,can,0,2,83
 pothos and philodendron,usa,0,1,86
 pothos bad for cats,usa,0,1,43
 pothos cat,can,0,1,59
@@ -2048,7 +2109,7 @@ pothos plant pet safe,usa,0,1,35
 pothos plant poisonous,can,0,1,56
 pothos plant poisonous,usa,0,1,66
 pothos plant poisonous to cats,usa,0,2,53.5
-pothos plant poisonous to dogs,can,0,1,36
+pothos plant poisonous to dogs,can,0,2,45.5
 pothos plant toxic,usa,0,2,81
 pothos plant toxic to cats,can,0,2,60.5
 pothos plant toxic to cats,usa,0,1,71
@@ -2065,11 +2126,13 @@ pothos plants toxic to cats,can,0,2,60.5
 pothos poison,can,0,1,24
 pothos poison to cats,rus,0,1,33
 pothos poisonous,usa,0,1,47
+pothos poisonous to cats,can,0,1,58
 pothos poisonous to cats,usa,0,1,56
 pothos poisonous to dogs,usa,0,6,40.5
 pothos poisonous to humans,usa,0,1,48
 pothos rooting,usa,0,1,70
-pothos safe for cats,can,0,1,73
+pothos roots,can,0,1,69
+pothos safe for cats,can,0,2,65.5
 pothos safe for cats,usa,0,2,49
 pothos toxic,usa,0,5,61
 pothos toxic to cats,can,0,1,59
@@ -2083,15 +2146,15 @@ pothos toxicity cats,usa,0,1,79
 pothos toxicity to cats,usa,0,1,55
 pothos vs philodendron,aus,0,1,75
 pothos vs philodendron,can,0,4,66.5
-pothos vs philodendron,fra,0,1,34
 pothos vs philodendron,gbr,0,1,73
 pothos vs philodendron,ind,0,2,61
-pothos vs philodendron,usa,0,9,58.56
+pothos vs philodendron,usa,0,8,59.88
 pothos vs philodendron plant,usa,0,2,69.5
 pothos vs. philodendron,usa,0,1,41
 pothos water,usa,0,1,46
 pothos water requirements,usa,0,1,90
 pothos watering,aus,0,1,98
+pothos watering,can,0,1,78
 pothos watering,usa,0,1,75
 pots for spider plants,gbr,0,1,53
 pots for spider plants,usa,0,2,45.5
@@ -2102,19 +2165,24 @@ ppfd for philodendron,mex,0,1,1
 pretty house plants,usa,0,1,3
 propagate philodendron,aus,0,2,72.5
 propagate philodendron,usa,0,1,75
+propagate philodendron birkin,usa,0,3,46
 propagating philodendron,aus,0,2,69
-propagating philodendron,can,0,1,67
+propagating philodendron,can,0,2,67.5
 propagating philodendron,usa,0,1,73
+propagating philodendron birkin,usa,0,1,47
+propagating snake plant in soil,can,0,1,66
 propagation of philodendron,usa,0,1,49
 propagation philodendron,can,0,1,68
 prune a spider plant,gbr,0,3,51
 prune a spider plant,usa,0,2,55
+prune spider plant,can,0,1,54
 prune spider plant,gbr,0,2,27.5
 prune spider plant,usa,0,1,56
 prune split leaf philodendron,usa,0,2,44
 pruning a spider plant,usa,0,1,53
 pruning philodendron,usa,0,1,43
 pruning spider plant,bgd,0,1,21
+pruning spider plant,can,0,1,57
 pruning spider plant,gbr,0,1,1
 pruning spider plant,isr,0,1,1
 pruning spider plant,rou,0,1,1
@@ -2128,13 +2196,12 @@ purple foliage plant,can,0,3,64.33
 purple green plant,can,0,1,37
 purple green plant,usa,0,1,25
 purple green plant leaves,usa,0,2,29
-purple house plant,gbr,0,18,19.61
+purple house plant,gbr,0,15,19.6
 purple house plant,usa,0,6,22.67
 purple house plants,aus,0,1,49
 purple house plants,can,0,1,19
-purple house plants,gbr,0,13,24.92
-purple house plants,pol,0,1,20
-purple house plants,usa,0,23,35.78
+purple house plants,gbr,0,11,25.64
+purple house plants,usa,0,22,37.27
 purple houseplant,can,0,1,43
 purple houseplant,gbr,0,1,46
 purple houseplant,usa,0,2,35.5
@@ -2142,18 +2209,17 @@ purple houseplants,aus,0,1,16
 purple houseplants,can,0,3,32.33
 purple houseplants,che,0,1,25
 purple houseplants,gbr,0,1,21
-purple houseplants,jpn,0,1,26
 purple houseplants,rou,0,1,25
 purple houseplants,usa,0,8,28.75
 purple indoor plant,gbr,0,1,47
 purple indoor plants,aus,0,2,46.5
 purple indoor plants,can,0,1,42
-purple indoor plants,gbr,0,25,22.72
+purple indoor plants,gbr,0,20,23.75
 purple indoor plants,pry,0,1,10
 purple indoor plants,usa,0,3,60.33
 purple leaf house plants,usa,0,1,26
 purple leaf houseplant,can,0,1,13
-purple leaf houseplant,gbr,0,26,19.08
+purple leaf houseplant,gbr,0,22,19.32
 purple leaf houseplant,usa,0,1,40
 purple leaf houseplant identification,gbr,0,1,9
 purple leaf indoor plant,gbr,0,5,26.6
@@ -2169,6 +2235,7 @@ purple leaves indoor plant,usa,0,2,24.5
 purple leaves plant,aus,0,1,56
 purple leaves plant,can,0,2,50
 purple leaves plant,gbr,0,1,20
+purple plant house,can,0,1,37
 purple plant house,gbr,0,3,14.33
 purple plant indoor,aus,0,1,18
 purple plant indoor,can,0,1,24
@@ -2181,17 +2248,17 @@ purple plants indoor,gbr,0,1,41
 purple plants indoor,usa,0,1,84
 purple spider plant,aus,0,5,6
 purple spider plant,bgd,0,4,6
-purple spider plant,can,0,13,5.46
+purple spider plant,can,0,12,5.58
 purple spider plant,fra,0,2,7
-purple spider plant,gbr,0,10,6.6
+purple spider plant,gbr,0,9,6.67
 purple spider plant,hrv,0,1,3
 purple spider plant,hun,0,1,4
 purple spider plant,ind,0,21,7.38
 purple spider plant,irl,0,2,6.5
 purple spider plant,irn,0,1,5
 purple spider plant,mys,0,1,10
-purple spider plant,pak,0,2,4.5
-purple spider plant,usa,0,84,8.38
+purple spider plant,pak,0,1,1
+purple spider plant,usa,0,78,8.37
 purple spider plant name,gbr,0,1,1
 purple spider plant name,usa,0,1,5
 purple spider plant varieties,ind,0,1,4
@@ -2199,6 +2266,7 @@ purple spider plants,gbr,0,2,5.5
 purple spider plants,ind,0,1,4
 purple spider plants,usa,0,3,5.67
 purple spiderwort,can,0,1,38
+purple spiderwort plant,can,0,1,100
 purple spiderwort plant,usa,0,1,98
 que planta é essa?,bra,0,1,19
 quiet houseplant ideas,arg,0,1,10
@@ -2215,9 +2283,8 @@ quiet houseplant ideas,ita,0,1,8
 quiet houseplant ideas,kaz,0,1,10
 quiet houseplant ideas,mdg,0,1,10
 quiet houseplant ideas,mex,0,1,11
-quiet houseplant ideas,mne,0,1,9
 quiet houseplant ideas,pak,0,3,9.33
-quiet houseplant ideas,rus,0,164,6.48
+quiet houseplant ideas,rus,0,162,6.5
 quiet houseplant ideas,ukr,0,8,7.62
 quiet houseplant ideas,ven,0,1,9
 rare ]philodendron species,phl,0,1,7
@@ -2227,9 +2294,11 @@ rare philodendron,usa,0,4,34.25
 rare philodendron list,bra,0,1,7
 rare philodendron types,usa,0,1,18
 rare philodendron varieties,mys,0,1,10
+rare philodendron varieties,usa,0,1,67
 rare philodendrons,usa,0,2,75.5
 rare plants care,usa,0,4,76
 red bristle philodendron care,egy,0,1,17
+red emerald philodendron,aus,0,1,50
 red emerald philodendron,can,0,3,37
 red emerald philodendron,gbr,0,1,73
 red emerald philodendron,usa,0,7,36.43
@@ -2242,6 +2311,7 @@ replanting spider plants,can,0,2,73
 repot a spider plant,gbr,0,1,64
 repot spider plant,gbr,0,1,63
 repotting a spider plant,can,0,2,63.5
+repotting root bound spider plant,ind,0,1,40
 repotting spider plant,can,0,3,66.33
 repotting spider plant,gbr,0,1,65
 repotting spider plant,jpn,0,1,50
@@ -2249,17 +2319,18 @@ repotting spider plant,prt,0,1,48
 repotting spider plant,usa,0,7,63
 repotting spider plants,can,0,1,66
 riego monstera,esp,0,1,1
+root rot monstera leaves turning yellow,col,0,1,55
+root rot monstera leaves turning yellow,vnm,0,1,49
 ruby red,usa,0,1,6
 ruko cahaya garden,idn,0,2,83.5
 sansevieria leaves turning yellow,usa,0,1,26
 self heading philodendron varieties,usa,0,2,95
 send the picture.,pak,0,1,1
+senecio rowleyanus care,blr,0,1,80
 shamrock green spider plant,usa,0,1,76
-shangri la philodendron,usa,0,43,33.56
+shangri la philodendron,usa,0,44,33.73
 show images,usa,0,1,1
 show me,fra,0,1,2
-show me a picture of,usa,0,1,6
-show me a picture of a node,usa,0,1,2
 show me images,irl,0,1,2
 show me pictures,zaf,0,1,3
 sick spider plant,usa,0,2,54
@@ -2280,54 +2351,61 @@ small plants that like humidity,gbr,0,1,32
 small purple leaf plant identification,usa,0,1,45
 small snake plant,gbr,0,1,1
 snake plant,usa,0,1,1
+snake plant care light,ind,0,1,93
 snake plant care light,usa,0,1,2
+snake plant curled leaves,can,0,1,44
 snake plant curled leaves,gbr,0,1,39
 snake plant curling,usa,0,9,40.33
-snake plant curling leaves,can,0,2,45.5
+snake plant curling leaves,can,0,3,46
 snake plant curling leaves,gbr,0,1,42
 snake plant folding leaves,usa,0,1,47
 snake plant is yellow,usa,0,1,38
-snake plant leaf curling,usa,0,1,41
+snake plant leaf curling,can,0,1,47
+snake plant leaf curling,usa,0,2,40.5
 snake plant leaf turning yellow,can,0,1,65
 snake plant leaves curling,are,0,1,35
-snake plant leaves curling,can,0,2,46.5
-snake plant leaves curling,usa,0,18,42.39
+snake plant leaves curling,can,0,3,46
+snake plant leaves curling,ukr,0,1,30
+snake plant leaves curling,usa,0,17,42.41
 snake plant leaves curling inward,gbr,0,1,25
 snake plant leaves curling inward,usa,0,1,21
-snake plant leaves turning yellow,can,0,1,69
+snake plant leaves turning yellow,can,0,2,68
 snake plant leaves turning yellow,egy,0,1,23
 snake plant leaves turning yellow,usa,0,14,40.43
+snake plant light,can,0,1,84
 snake plant light,usa,0,1,25
 snake plant light needs,can,0,1,69
-snake plant light needs,usa,0,4,62.25
+snake plant light needs,usa,0,4,68.75
 snake plant light requirement,can,0,1,59
 snake plant light requirements,bgd,0,1,8
 snake plant light requirements,can,0,2,84
-snake plant light requirements,che,0,1,15
 snake plant light requirements,gbr,0,1,58
-snake plant light requirements,usa,0,26,49.12
-snake plant light temperature humidity,usa,0,8,48.88
+snake plant light requirements,usa,0,26,50.31
+snake plant light temperature humidity,usa,0,7,45
+snake plant lighting,can,0,1,56
 snake plant lighting,usa,0,5,57.8
 snake plant lighting needs,can,0,1,62
 snake plant lighting needs,usa,0,1,51
 snake plant lighting requirements,can,0,1,65
+snake plant mushy leaves,can,0,1,58
 snake plant mushy leaves,fra,0,1,1
 snake plant mushy leaves,hkg,0,1,10
 snake plant mushy leaves,mys,0,2,1
 snake plant mushy leaves,usa,0,4,38
-snake plant soggy leaf,usa,0,13,39.92
+snake plant soggy leaf,usa,0,12,40
 snake plant soggy leaves,fin,0,1,9
 snake plant sun requirements,usa,0,1,44
 snake plant sunlight,usa,0,1,62
+snake plant turned yellow,can,0,1,58
 snake plant turning yellow,aus,0,1,16
-snake plant turning yellow,can,0,1,26
+snake plant turning yellow,can,0,2,47
 snake plant turning yellow,usa,0,4,35
 snake plant turning yellow and soft,usa,0,1,20
 snake plant vs spider plant,arg,0,1,21
 snake plant vs spider plant,can,0,1,1
 snake plant vs spider plant,hkg,0,1,1
 snake plant water,aus,0,1,81
-snake plant water requirements,usa,0,1,60
+snake plant watering,aus,0,1,78
 snake plant watering,can,0,1,75
 snake plant watering,gbr,0,2,87
 snake plant watering,ind,0,1,54
@@ -2335,20 +2413,23 @@ snake plant watering,usa,0,3,79.33
 snake plant watering instructions,usa,0,2,10
 snake plant wrinkled leaves,usa,0,6,56.83
 snake plant yellow leaf,usa,0,1,59
-snake plant yellow leaves,can,0,2,46.5
+snake plant yellow leaves,can,0,3,53.33
 snake plant yellow leaves,pak,0,1,16
 snake plant yellow leaves,usa,0,5,36.8
 snake plant yellow tips,irl,0,1,1
 snake plant yellowing,ind,0,1,42
+snake plant yellowing,usa,0,1,66
+snake plants leaves curling,can,0,1,43
+snake plants light,can,0,1,67
 snake plants light,usa,0,1,77
 snake plants sunlight,usa,0,1,61
-so,deu,0,1,5
 soil fungus indoor plant,usa,0,1,53
 soil mix for philodendron,gbr,0,1,30
 soil mix for succulent plants,usa,0,1,30
 soil mix recipe,usa,0,1,2
 soil mold,usa,0,1,32
 soil mold houseplants,usa,0,1,31
+soil mold in house plants,can,0,1,46
 soil mold in house plants,usa,0,15,40.73
 solid green spider plant,can,0,1,40
 solid green spider plant,gbr,0,1,27
@@ -2364,6 +2445,7 @@ spider airplane plant,usa,0,2,62.5
 spider cactus,can,0,3,18.33
 spider cactus,gbr,0,4,33.5
 spider cactus,ind,0,4,9.25
+spider cactus,ken,0,1,18
 spider cactus,nzl,0,2,10
 spider cactus,usa,0,10,10.9
 spider cactus flower,dnk,0,1,8
@@ -2373,13 +2455,14 @@ spider cactus plant,gbr,0,1,10
 spider cactus plant,ind,0,2,8
 spider cactus plant,irl,0,2,10
 spider cactus plant,jpn,0,1,9
-spider cactus plant,usa,0,4,11.5
+spider cactus plant,usa,0,3,11
 spider leaf plant,zaf,0,1,4
 spider like plant,usa,0,1,8
 spider like plants,usa,0,1,4
 spider lily lookalike,npl,0,1,10
 spider lily lookalike,phl,0,1,9
 spider olant,usa,0,1,4
+spider plane,can,0,1,61
 spider plane,usa,0,1,67
 spider plant,ind,0,1,6
 spider plant,zaf,0,6,2
@@ -2398,9 +2481,11 @@ spider plant bonnie,usa,0,1,8
 spider plant bonnie size pot,usa,0,1,11
 spider plant can they go outside,bra,0,1,51
 spider plant care indoors,nzl,0,1,19
+spider plant care outside,usa,0,1,59
 spider plant cat,gbr,0,1,79
 spider plant cat,usa,0,1,71
 spider plant cat friendly,usa,0,1,81
+spider plant cat safe,can,0,1,58
 spider plant cat safe,gbr,0,1,65
 spider plant cat safe,usa,0,2,48.5
 spider plant cat toxic,usa,0,1,44
@@ -2420,6 +2505,7 @@ spider plant for cats,gbr,0,1,80
 spider plant for cats,usa,0,1,39
 spider plant frost tolerance,arg,0,1,13
 spider plant frost tolerance,chl,0,1,6
+spider plant green,can,0,1,79
 spider plant green,usa,0,1,85
 spider plant hallucinogenic to cats,usa,0,1,68
 spider plant humidity,col,0,1,10
@@ -2434,20 +2520,20 @@ spider plant leaves bending,pol,0,1,9
 spider plant leaves bending,usa,0,8,14.62
 spider plant leaves breaking,usa,0,2,18
 spider plant leaves curling,aus,0,1,27
-spider plant leaves curling,can,0,1,4
+spider plant leaves curling,can,0,2,18
 spider plant leaves curling,gbr,0,1,5
 spider plant leaves curling,usa,0,2,32.5
-spider plant leaves curling inward,can,0,2,27
+spider plant leaves curling inward,can,0,3,34.33
 spider plant leaves curling inward,gbr,0,2,36.5
 spider plant leaves curling inward,usa,0,1,22
-spider plant like plants,ind,0,10,2.9
+spider plant like plants,ind,0,9,3.11
 spider plant like plants,pak,0,1,3
 spider plant look alike,brb,0,1,2
 spider plant look alike,esp,0,1,5
 spider plant look alike,ind,0,5,4.6
 spider plant look alike,nga,0,1,1
 spider plant look alike,phl,0,2,6
-spider plant look alike,usa,0,7,5.43
+spider plant look alike,usa,0,8,6.25
 spider plant look alikes,aus,0,1,1
 spider plant look alikes,usa,0,3,6
 spider plant names,gbr,0,1,13
@@ -2457,7 +2543,7 @@ spider plant outdoor,gbr,0,1,58
 spider plant outdoor temperature,fra,0,1,1
 spider plant outdoor temperature,gbr,0,1,11
 spider plant outdoors,aus,0,1,58
-spider plant outdoors,can,0,2,47
+spider plant outdoors,can,0,3,42
 spider plant outdoors,dom,0,1,49
 spider plant outdoors,gbr,0,2,44.5
 spider plant outdoors,ind,0,1,27
@@ -2472,23 +2558,25 @@ spider plant overwatered,usa,0,2,43.5
 spider plant pink,aus,0,2,78
 spider plant pink,bel,0,1,10
 spider plant pink,gbr,0,1,69
-spider plant pink,ind,0,6,9.67
+spider plant pink,ind,0,5,9.8
 spider plant pink,usa,0,3,6.67
 spider plant poisonous to cats,aus,0,2,69
-spider plant pot,can,0,1,59
+spider plant pot,can,0,2,60.5
 spider plant pot,gbr,0,2,20.5
 spider plant pot,usa,0,7,25.71
 spider plant pot size,ind,0,7,10.86
-spider plant pot size,usa,0,3,14.33
+spider plant pot size,usa,0,2,15.5
 spider plant pots,gbr,0,1,54
 spider plant pots,usa,0,1,48
+spider plant pots indoor,mar,0,1,29
+spider plant pruning,can,0,1,56
 spider plant pruning,gbr,0,2,52.5
 spider plant pruning,per,0,1,1
 spider plant pruning,usa,0,1,54
 spider plant purple,aus,0,1,5
 spider plant purple,bgd,0,1,7
 spider plant purple,can,0,1,4
-spider plant purple,gbr,0,4,5.25
+spider plant purple,gbr,0,3,5
 spider plant purple,ind,0,3,7
 spider plant purple,mys,0,1,11
 spider plant purple,pak,0,1,6
@@ -2499,7 +2587,8 @@ spider plant purple,usa,0,5,21.6
 spider plant purple,zaf,0,1,6
 spider plant repotting,can,0,3,59.67
 spider plant repotting,gbr,0,1,60
-spider plant safe for cats,aus,0,1,77
+spider plant safe for cats,aus,0,2,68.5
+spider plant safe for cats,can,0,1,74
 spider plant safe for cats,gbr,0,1,67
 spider plant safe for cats,usa,0,1,68
 spider plant similar,aus,0,1,3
@@ -2534,10 +2623,10 @@ spider plant vs dracaena,sgp,0,3,2.33
 spider plant vs dracaena,usa,0,10,3.9
 spider plants and cats,aus,0,2,71
 spider plants and cats,gbr,0,2,72.5
-spider plants and cats,usa,0,6,55
+spider plants and cats,usa,0,8,58.88
 spider plants cat,usa,0,1,65
 spider plants cats,can,0,1,63
-spider plants cats,usa,0,1,80
+spider plants cats,usa,0,2,76
 spider plants cats poisonous,usa,0,4,72.25
 spider plants dangerous to cats,usa,0,1,63
 spider plants for outdoors,usa,0,1,31
@@ -2546,6 +2635,7 @@ spider plants outdoor,usa,0,1,57
 spider plants outdoors,aus,0,1,55
 spider plants outdoors,gbr,0,1,61
 spider plants outdoors,usa,0,3,31
+spider plants outside,can,0,1,61
 spider plants outside,gbr,0,1,47
 spider plants outside,usa,0,3,51.67
 spider plants poisonous to cats,gbr,0,1,72
@@ -2564,13 +2654,14 @@ spiders pink,usa,0,1,37
 spiders that are pink,usa,0,1,44
 spiderwort purple,usa,0,1,90
 split leaf,usa,0,2,13
+split leaf philodendron,aus,0,2,44.5
 split leaf philodendron,can,0,5,47.8
 split leaf philodendron,gbr,0,2,50.5
 split leaf philodendron,nld,0,2,40.5
 split leaf philodendron,usa,0,15,27.93
 split leaf philodendron,zaf,0,1,33
 split leaf philodendron benefits,usa,0,1,10
-split leaf philodendron care,can,0,1,44
+split leaf philodendron care,can,0,2,41
 split leaf philodendron care,gbr,0,1,39
 split leaf philodendron care,ita,0,1,20
 split leaf philodendron care,usa,0,37,31.54
@@ -2580,6 +2671,7 @@ split leaf philodendron fertilizer,usa,0,1,10
 split leaf philodendron indoor,usa,0,1,64
 split leaf philodendron indoor care,can,0,1,38
 split leaf philodendron leaf,usa,0,3,32.67
+split leaf philodendron leaves,can,0,1,51
 split leaf philodendron leaves,usa,0,1,9
 split leaf philodendron light requirements,usa,0,1,7
 split leaf philodendron outdoor care,usa,0,1,56
@@ -2592,6 +2684,7 @@ split leaf philodendron plant care,usa,0,2,34.5
 split leaf philodendron pruning,usa,0,1,40
 split leaf philodendron roots,usa,0,1,43
 split leaf plant,usa,0,1,12
+split philodendron,usa,0,3,45.67
 split-leaf philodendron,can,0,2,42.5
 split-leaf philodendron,usa,0,1,31
 splitleaf philodendron,aus,0,1,62
@@ -2609,10 +2702,12 @@ string of beads plant care,gbr,0,1,77
 string of pearls care,gbr,0,2,33
 string of pearls care,usa,0,3,38.33
 string of pearls growing guide,kor,0,2,9.5
+string of pearls growing guide,phl,0,1,1
+string of pearls growing guide,pry,0,1,1
 string of pearls growing guide,rus,0,1,1
 string of pearls indoor care,are,0,1,8
 string of pearls indoor care,bra,0,2,8
-string of pearls indoor care,can,0,25,8.36
+string of pearls indoor care,can,0,29,7.69
 string of pearls indoor care,deu,0,3,7
 string of pearls indoor care,gbr,0,1,1
 string of pearls indoor care,irl,0,3,1
@@ -2621,6 +2716,8 @@ string of pearls indoor care,ltu,0,1,1
 string of pearls indoor care,nzl,0,1,1
 string of pearls indoor care,phl,0,1,1
 string of pearls indoor care,usa,0,437,8.99
+string of pearls indoors,usa,0,1,57
+string of pearls plant care,can,0,1,56
 string of pearls plant care,gbr,0,2,72
 string of pearls plant care,usa,0,2,35
 string of pearls plant indoors,usa,0,1,49
@@ -2635,6 +2732,7 @@ succulent plant soil,usa,0,1,99
 succulent plant soil mix,usa,0,4,52.75
 succulent plant soil mixture,aus,0,1,100
 succulent plant soil mixture,usa,0,1,96
+succulent potting mix,usa,0,1,28
 succulent potting soil,usa,0,1,22
 succulent soil,usa,0,1,91
 succulent soil mix,usa,0,2,58.5
@@ -2646,6 +2744,7 @@ tall spider plant tree,can,0,1,3
 tanaman hias berdaun kuning,idn,0,1,11
 tarantula cactus,usa,0,1,17
 temperature for spider plants outside,usa,0,1,3
+terrarium tips,aze,0,1,91
 that's not what i have,usa,0,1,3
 the spider plant,zaf,0,1,2
 this is my plant,phl,0,1,3
@@ -2658,6 +2757,7 @@ transplanting spider plants,can,0,1,67
 tree philodendron care,usa,0,1,27
 tricolor spider plant,swe,0,1,11
 trim philodendron,usa,0,2,43
+trimming spider plant,can,0,1,62
 trimming spider plants,usa,0,1,52
 tropical foliage,phl,0,1,9
 type of philodendron,can,0,1,78
@@ -2677,6 +2777,7 @@ variegated house plants,usa,0,2,61
 variegated house plants photos,usa,0,1,74
 variegated houseplant,aus,0,1,47
 variegated houseplant,gbr,0,1,79
+variegated houseplant,ind,0,1,66
 variegated houseplants,aus,0,2,85
 variegated houseplants,gbr,0,1,78
 variegated houseplants,usa,0,3,60
@@ -2697,9 +2798,9 @@ variegated plant leaves,usa,0,1,87
 variegated plants,aus,0,3,60
 variegated plants,bel,0,1,46
 variegated plants,can,0,3,84.67
-variegated plants,gbr,0,16,85
+variegated plants,gbr,0,16,84.81
 variegated plants,phl,0,2,77
-variegated plants,usa,0,7,71.14
+variegated plants,usa,0,7,74.43
 verrucosum,aus,0,3,29
 verrucosum,gbr,0,1,34
 verrucosum,usa,0,1,86
@@ -2715,7 +2816,7 @@ watering indoor plants,can,0,1,71
 watering philodendron houseplant,usa,0,1,66
 watering schedule for indoor plants,ind,0,1,1
 watering snake plant,gbr,0,1,79
-watering snake plant,usa,0,1,99
+watering snake plant,usa,0,2,92
 watering snake plants,aus,0,1,86
 watering snake plants,usa,0,1,85
 well drained potting mix for succulents,usa,0,6,2.83
@@ -2727,7 +2828,6 @@ well draining succulent soil,usa,0,2,45.5
 what about philodendrons,usa,0,2,5
 what about plants,usa,0,1,7
 what about spider plant,usa,0,1,6
-what about spider plants?,usa,0,1,5
 what are common pests that affect philodendron imperial red?,usa,0,2,11
 what are the benefits of having a philodendron cordatum in my home?,usa,0,5,7
 what are the best plants for a fish tank?,usa,0,1,8
@@ -2741,9 +2841,9 @@ what does an overwatered philodendron look like?,hkg,0,1,51
 what does an overwatered philodendron look like?,ukr,0,1,43
 what does an overwatered philodendron look like?,usa,0,1,53
 what indoor plants thrive in low light?,zaf,0,1,11
+what is a plant room in a house,gbr,0,1,89
 what is monstera,khm,0,1,6
 what is the best indoor plant for a dark room,fra,0,1,61
-what is the best pot for a spider plant,can,0,1,12
 what is the best pot for a spider plant,gbr,0,1,11
 what is the best pot for a spider plant,irl,0,1,11
 what is the best way to determine when an indoor plant needs watering,idn,0,1,10
@@ -2755,7 +2855,7 @@ what is wrong with my plant,usa,0,2,38
 what is wrong with my spider plant,esp,0,1,2
 what kind of light do snake plants need,usa,0,1,9
 what kind of lighting does a monstera need,bra,0,1,42
-what kind of pot does a spider plant need,usa,0,4,9.75
+what kind of pot does a spider plant need,usa,0,3,9.33
 what kind of pot is best for a spider plant,usa,0,1,11
 what kind of pots do spider plants like,usa,0,7,8.14
 what kind of potting mix,usa,0,1,3
@@ -2808,7 +2908,7 @@ when to plant spider plant,kaz,0,1,1
 when to plant string of pearls,can,0,1,8
 when to plant string of pearls,usa,0,1,11
 when to repot a spider plant,gbr,0,1,44
-when to repot spider plant,gbr,0,1,40
+when to repot spider plant,gbr,0,2,46.5
 when to water house plants,usa,0,1,83
 where to cut a pothos plant to propagate,usa,0,1,56
 where to cut philodendron for propagation,usa,0,1,54
@@ -2823,7 +2923,8 @@ white knight plant care,usa,0,1,74
 why are my monstera leaves turning yellow,gbr,0,1,61
 why are my monstera leaves turning yellow,usa,0,1,63
 why are my philodendron leaves curling,usa,0,3,10.33
-why are my philodendron leaves turning yellow,usa,0,1,39
+why are my philodendron leaves turning yellow,usa,0,2,37.5
+why are my snake plants leaves curling,usa,0,1,47
 why are my spider plant leaves bending,can,0,1,10
 why are my spider plant leaves bending in half,can,0,1,11
 why are my spider plant leaves bending in half,gbr,0,1,7
@@ -2840,7 +2941,6 @@ why do philodendron leaves drip water,gbr,0,1,1
 why do philodendron leaves drip water,usa,0,14,1.57
 why do philodendron leaves drip water,zaf,0,1,1
 why do spider plant leaves bend,gbr,0,1,9
-why do spider plant leaves bend,usa,0,1,1
 why does my philodendron have water droplets on leaves,aus,0,1,10
 why does my philodendron have water droplets on leaves,gbr,0,2,8.5
 why does my philodendron have water droplets on leaves,sgp,0,1,1
@@ -2861,10 +2961,11 @@ why is my philodendron leaves turning yellow,usa,0,3,18
 why is my philodendron turning yellow,usa,0,1,39
 why is my philodendron turning yellow and brown,usa,0,1,37
 why is my snake plant curling,usa,0,4,40.75
-why is my snake plant turning yellow,can,0,1,59
-why is my snake plant turning yellow,usa,0,6,41.83
+why is my snake plant turning yellow,can,0,2,59.5
+why is my snake plant turning yellow,usa,0,7,45.71
 why is my snake plant twisting,gbr,0,1,34
 why is my spider plant curling,hkg,0,1,8
+why is my spider plant drooping,gbr,0,1,5
 why is my spider plant drooping,usa,0,1,8
 why is my spider plant dying,tur,0,1,18
 why is my spider plant dying,usa,0,6,16.17
@@ -2879,6 +2980,7 @@ workspace plants,usa,0,1,85
 wrinkled snake plant leaves,usa,0,1,52
 yana ber,uzb,0,1,1
 yellow,cze,0,1,20
+yellow flower house plant,can,0,1,40
 yellow flower house plant,hkg,0,1,9
 yellow flower house plant,hun,0,2,5
 yellow flower house plant,usa,0,5,25.4
@@ -2886,46 +2988,46 @@ yellow flower indoor plant,ind,0,3,11.33
 yellow flower indoor plant,usa,0,1,18
 yellow garden,idn,0,1,62
 yellow house plant,gbr,0,5,6.8
-yellow house plant,isl,0,1,3
 yellow house plant,nzl,0,1,10
 yellow house plant,usa,0,3,9.33
 yellow house plant,zaf,0,1,9
 yellow house plants,can,0,1,8
-yellow house plants,gbr,0,71,14.24
+yellow house plants,gbr,0,69,15
 yellow house plants,nzl,0,6,7
+yellow house plants,pak,0,1,11
 yellow house plants,usa,0,6,7.17
 yellow houseplant,gbr,0,2,8
 yellow houseplant,usa,0,1,9
-yellow houseplants,can,0,1,7
 yellow houseplants,gbr,0,1,8
 yellow houseplants,usa,0,4,8.5
 yellow indoor flowers,swe,0,1,10
 yellow indoor flowers,usa,0,1,1
 yellow indoor plant,aus,0,2,5.5
+yellow indoor plant,gbr,0,1,26
 yellow indoor plant,ind,0,2,10
 yellow indoor plant,nzl,0,1,7
 yellow indoor plant,usa,0,1,11
 yellow indoor plants,aus,0,2,9
 yellow indoor plants,can,0,1,1
-yellow indoor plants,gbr,0,59,10.29
+yellow indoor plants,gbr,0,59,11.2
 yellow indoor plants,ind,0,5,7.8
 yellow indoor plants,nga,0,1,5
 yellow indoor plants,twn,0,1,4
 yellow indoor plants,usa,0,9,19.44
-yellow leaf monstera,gbr,0,1,70
+yellow leaf monstera,gbr,0,2,69
 yellow leaf monstera,usa,0,4,57.5
 yellow leaf plant,phl,0,1,95
 yellow leaf plants indoors,usa,0,4,19.5
 yellow leaves monstera,gbr,0,1,68
-yellow leaves monstera,usa,0,1,27
 yellow leaves on monstera,gbr,0,1,41
 yellow leaves on monstera,usa,0,2,39
 yellow leaves philodendron,usa,0,1,41
 yellow leaves plant name,ind,0,1,13
-yellow monstera,usa,0,1,41
+yellow monstera,usa,0,2,57
 yellow monstera leaf,usa,0,1,64
 yellow monstera leaves,can,0,1,62
 yellow monstera leaves,gbr,0,1,43
+yellow philodendron leaves,gbr,0,2,27.5
 yellow plant,usa,0,4,82.5
 yellowing leaves on monstera,usa,0,1,59
 yellowing monstera leaves,usa,0,1,72
@@ -2933,6 +3035,7 @@ yes,tca,0,1,2
 yes,usa,0,1,8
 zimmerpflanzen mit orangen blüten,deu,0,1,10
 zip code 96002,usa,0,1,1
+θέλω φωτογραφία,grc,0,1,1
 φωτογραφίες,grc,0,1,1
 аналог,rus,0,1,11
 картинки,ukr,0,1,2

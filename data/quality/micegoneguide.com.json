@@ -1,0 +1,100 @@
+{
+ "day": "2026-12-01",
+ "site_signals": {
+  "about": true,
+  "editorial_policy": true,
+  "author_pages": true,
+  "contact": true
+ },
+ "edit_velocity": {
+  "days": [
+   {
+    "date": "2026-11-25",
+    "modified": 1,
+    "share": 0.034,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-28",
+    "modified": 17,
+    "share": 0.586,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-30",
+    "modified": 11,
+    "share": 0.379,
+    "engine": 8
+   }
+  ],
+  "max_share": 0.586,
+  "alert": true,
+  "posts": 29
+ },
+ "exposed": [
+  {
+   "url": "https://micegoneguide.com/diy-mouse-traps/",
+   "title": "Homemade Mouse Traps: DIY Designs, Risks & Safer Alternatives",
+   "intent": "alternatives",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 14,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "title": "Best Bait for Mouse Traps: Peanut Butter, Setup & Mistakes",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://micegoneguide.com/best-mouse-traps-for-homes/",
+   "title": "Best Mouse Traps for Homes: Snap, Enclosed & Electronic",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 5,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
+   "title": "Steel Wool vs Copper Mesh for Mice: Rust, Durability & Use",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
+   "title": "Mouse Infestation Health Risks: Disease, Allergies & More",
+   "intent": "list",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
+   "title": "Rats vs Mice: Key Differences in Signs, Size, and Behavior",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  }
+ ]
+}

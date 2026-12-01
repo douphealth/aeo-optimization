@@ -4,11 +4,11 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 ## Status at a glance
 
-- AEO page score: 89/100 over 119 articles
+- AEO page score: 88/100 over 119 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 12
+- Open actions: 18
 - Google index: 1/120 sitemap URLs indexed (1%) · 17 crawled-not-indexed · 0 discovered · 102 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 4 clicks · 36 impressions · position 4.5 · 0 findings (period-over-period (api))
 - 90-day plan: +2 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,7 +17,13 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 40 | add FAQPage schema on 8 new/updated page(s), e.g. /how-to-start/how-to-choose-your-niche/ | publish-to-index | Eng | open | 2026-11-28 |  |
+| 156 | put the URLs back in llms.txt on 6 page(s), e.g. https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/.” | crawler monitor | Eng | open | 2026-12-01 |  |
+| 155 | Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-11-30, 25 of them engine saves. Change a pa | quality | Owner | open | 2026-12-01 |  |
+| 183 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/ with the drafted answer to "YouTub | docs pass | unassigned | open | 2026-12-01 |  |
+| 184 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/ with the drafted answer to "2026 Affiliate Market | docs pass | unassigned | open | 2026-12-01 |  |
+| 185 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/ with the drafted answer to "How to Bu | docs pass | unassigned | open | 2026-12-01 |  |
+| 186 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ with the drafted answer to "Be | docs pass | unassigned | open | 2026-12-01 |  |
+| 187 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/ with the drafted answer to "Pinterest Affili | docs pass | unassigned | open | 2026-12-01 |  |
 | 59 | shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/ | publish-to-index | Eng | open | 2026-11-29 |  |
 | 147 | shorten the meta description on 6 new/updated page(s), e.g. /affiliate-marketing/how-to-make-money-with-ai-2026/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 80 | 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
@@ -29,6 +35,7 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 | 107 | add internal links to 3 pages that need them (plan: data/links/affiliatemarketingforsuccess.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 82 | drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | Eng | open | 2026-11-30 |  |
 | 121 | Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each patter | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 40 | add FAQPage schema on 8 new/updated page(s), e.g. /how-to-start/how-to-choose-your-niche/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-30 |
 | 41 | shorten the meta description on 2 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | done | 2026-11-28 | 2026-11-28 |
 
 ## Alert log
@@ -69,6 +76,13 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 
 ## Crawler change history
 
+- 2026-12-01 · 6 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/.” ·  · dropped from llms.txt
+  - REGRESSION https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · dropped from llms.txt
+  - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · dropped from llms.txt
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomaiturnitin-plagiarism ·  · dropped from llms.txt
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomaiturnitin-plagiarism” ·  · dropped from llms.txt
+  - REGRESSION https://en.wikipedia.org/wiki/https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · dropped from llms.txt
 - 2026-11-28 · 12 regressions · 0 fixes
   - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · llms.txt link returns 404
   - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/” ·  · llms.txt link returns 404
@@ -177,6 +191,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -186,4 +201,31 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-11-30_
+_Week to 2026-12-01_
+
+## Docs answerability
+
+Latest pass: [answerability-2026-12](../data/sections/affiliatemarketingforsuccess.com/answerability-2026-12.md)
+
+### Reviewed
+
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-disclosure-examples
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/first-10-affiliate-blog-posts
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing
+- https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities
+- https://affiliatemarketingforsuccess.com/blog
+- https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact
+- https://affiliatemarketingforsuccess.com/seo/programmatic-seo
+- https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator

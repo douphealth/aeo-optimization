@@ -144,5 +144,100 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
   "anchors_sig": "33b216dfe5"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "2929e31c08"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptogrow.com/mental-wellness/quick-meditation/",
+  "target": "https://gearuptogrow.com/mental-wellness/stress-response/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"stress response\" → https://gearuptogrow.com/mental-wellness/stress-response/; modified date moved (AEO helper not installed); not visible on the live page yet (cache?)",
+  "anchors_sig": "5726eb4cec",
+  "anchor": "stress response",
+  "post_id": 1098,
+  "kept_modified": false,
+  "at": "2026-12-01T13:11:51Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/gratitude-depression/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "b8f17081c3"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "e7d6def461"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/employee-empowerment/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "0b96dbc905"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/time-management/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "39c3870178"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/development-plan/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "90ae670579"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/task-priority/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "bc0a2f4557"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/stop-excuses/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "0aa5eead7d"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "5456c95d2a"
  }
 ]

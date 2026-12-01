@@ -193,6 +193,11 @@
      "date": "2026-11-30",
      "event": "published",
      "detail": "saved; live page 403, 12 of 12 edits not visible yet (cache?)"
+    },
+    {
+     "date": "2026-12-01",
+     "event": "evidence asked",
+     "detail": "follow-up r-plantastichaven-3426-20261201"
     }
    ],
    "manual": [
@@ -229,7 +234,8 @@
     "post_id": 3426,
     "backup": "backups/plantastichaven.com/3426-2026-11-30-refresh.html",
     "detail": "saved; live page 403, 12 of 12 edits not visible yet (cache?)"
-   }
+   },
+   "evidence_followup": "r-plantastichaven-3426-20261201"
   },
   {
    "id": "r-3442-20261130",
@@ -528,6 +534,11 @@
      "date": "2026-11-30",
      "event": "published",
      "detail": "saved; live page 403, 13 of 13 edits not visible yet (cache?)"
+    },
+    {
+     "date": "2026-12-01",
+     "event": "evidence asked",
+     "detail": "follow-up r-plantastichaven-3442-20261201"
     }
    ],
    "manual": [
@@ -559,7 +570,139 @@
     "post_id": 3442,
     "backup": "backups/plantastichaven.com/3442-2026-11-30-refresh.html",
     "detail": "saved; live page 403, 13 of 13 edits not visible yet (cache?)"
-   }
+   },
+   "evidence_followup": "r-plantastichaven-3442-20261201"
+  },
+  {
+   "id": "r-plantastichaven-3426-20261201",
+   "site": "plantastichaven.com",
+   "url": "https://plantastichaven.com/philodendron-light-requirements/",
+   "post_id": 3426,
+   "status": "drafted",
+   "created": "2026-12-01",
+   "source": "evidence follow-up",
+   "based_on_modified": "",
+   "why": "Adds your own first-hand evidence to r-3426-20261130, published 2026-11-30 (Claude-written, no first-hand material). Nothing is removed.",
+   "target_queries": [
+    "philodendron light requirements",
+    "how much light does a philodendron need",
+    "do philodendrons need a lot of light",
+    "how much sun does a philodendron need",
+    "do philodendrons like direct sunlight",
+    "do philodendrons need sunlight",
+    "grow lights for philodendron",
+    "philodendron lighting",
+    "best light for philodendron",
+    "can philodendron grow in low light",
+    "philodendron fluorescent light",
+    "philodendron light requirements indoors",
+    "what is the ideal light for a philodendron tree"
+   ],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [],
+   "sources": [],
+   "evidence_needed": [
+    {
+     "id": "e1",
+     "kind": "experience",
+     "anchor": "How much light does a philodendron need? Light levels in numbers",
+     "ask": "Which of your own philodendrons (variety) grows where: window direction, distance from the glass in feet, and how its new leaves changed over the following weeks."
+    },
+    {
+     "id": "e2",
+     "kind": "measurement",
+     "anchor": "How many hours of light does a philodendron need?",
+     "ask": "A light reading you took at your plant's spot (foot-candles or lux, from a meter or phone app), with the time of day and the window direction."
+    },
+    {
+     "id": "e3",
+     "kind": "photo",
+     "anchor": "Which grow light works best for a philodendron?",
+     "ask": "If you grow one under a lamp: which lamp, how far above the leaves, how many hours a day, and one sentence describing your photo of the setup (upload the photo in WordPress)."
+    }
+   ],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-01",
+     "event": "drafted",
+     "detail": "evidence follow-up"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": [
+     "e1",
+     "e2",
+     "e3"
+    ]
+   },
+   "manual": []
+  },
+  {
+   "id": "r-plantastichaven-3442-20261201",
+   "site": "plantastichaven.com",
+   "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
+   "post_id": 3442,
+   "status": "drafted",
+   "created": "2026-12-01",
+   "source": "evidence follow-up",
+   "based_on_modified": "",
+   "why": "Adds your own first-hand evidence to r-3442-20261130, published 2026-11-30 (Claude-written, no first-hand material). Nothing is removed.",
+   "target_queries": [
+    "indoor plants for aircon room",
+    "best plants for air conditioned offices",
+    "plants that survive ac",
+    "ac tolerant plants",
+    "plants that can survive air conditioning",
+    "best plants for an office with air conditioning",
+    "houseplants for dry air",
+    "indoor plants for dry air"
+   ],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [],
+   "sources": [],
+   "evidence_needed": [
+    {
+     "id": "e1",
+     "kind": "experience",
+     "anchor": "Which houseplants handle dry air and AC best?",
+     "ask": "Which plants you have kept in an air-conditioned room yourself, how far from the vent, for how long, and which of them struggled."
+    },
+    {
+     "id": "e2",
+     "kind": "measurement",
+     "anchor": "What humidity do plants need in an AC room?",
+     "ask": "A hygrometer reading from your own AC room (percent relative humidity, with the month and how long the AC had been running)."
+    },
+    {
+     "id": "e3",
+     "kind": "photo",
+     "anchor": "Best plants for air-conditioned offices",
+     "ask": "One sentence describing your photo of a plant in your AC room or office: where it stands and how it looks (upload the photo in WordPress)."
+    }
+   ],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-01",
+     "event": "drafted",
+     "detail": "evidence follow-up"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": [
+     "e1",
+     "e2",
+     "e3"
+    ]
+   },
+   "manual": []
   }
  ]
 }

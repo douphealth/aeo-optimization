@@ -1,0 +1,85 @@
+{
+ "day": "2026-12-01",
+ "site_signals": {
+  "about": true,
+  "editorial_policy": true,
+  "author_pages": true,
+  "contact": true
+ },
+ "edit_velocity": {
+  "days": [
+   {
+    "date": "2026-11-20",
+    "modified": 5,
+    "share": 0.049,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-22",
+    "modified": 1,
+    "share": 0.01,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-25",
+    "modified": 4,
+    "share": 0.039,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-28",
+    "modified": 8,
+    "share": 0.078,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-30",
+    "modified": 48,
+    "share": 0.471,
+    "engine": 25
+   },
+   {
+    "date": "2026-12-01",
+    "modified": 2,
+    "share": 0.02,
+    "engine": 0
+   }
+  ],
+  "max_share": 0.471,
+  "alert": true,
+  "posts": 102
+ },
+ "exposed": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
+   "title": "QuillBot Review: Is the Paraphraser and Grammar Tool Worth It?",
+   "intent": "review",
+   "missing": [
+    "methodology"
+   ],
+   "affiliate_links": 5,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/",
+   "title": "15 Copywriting Frameworks: A Cheat Sheet for Marketers",
+   "intent": "best",
+   "missing": [
+    "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
+   "title": "Originality.ai Review 2026: AI Detector Accuracy Tested",
+   "intent": "review",
+   "missing": [
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  }
+ ]
+}

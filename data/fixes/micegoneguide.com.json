@@ -176,5 +176,59 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
   "anchors_sig": "5164ac9ae5"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://micegoneguide.com/mice-allergy-risks/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again); /the-hidden-health-risks-of-a-mouse-infestation/: no linkable paragraph with an anchor phrase",
+  "anchors_sig": "fa5425565b"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "8888e74215"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://micegoneguide.com/prevent-mice-in-kitchen/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "0363c285a6"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://micegoneguide.com/mouse-cleanup-safety/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "a842be1d46"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "939780f486"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://micegoneguide.com/mouse-elimination-plan/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "f275ce28d0"
  }
 ]

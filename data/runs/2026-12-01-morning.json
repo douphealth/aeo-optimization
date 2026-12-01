@@ -1,0 +1,671 @@
+{
+ "day": "2026-12-01",
+ "slot": "morning",
+ "steps": {
+  "control": {
+   "applied": []
+  },
+  "pull": {
+   "gearuptofit.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "plantastichaven.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "micegoneguide.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "gearuptogrow.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "affiliatemarketingforsuccess.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "frenchyfab.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "mysticaldigits.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "outdoormisting.com": "gsc-api, bing-api, repo:douphealth/amazon-optimization",
+   "efficientgptprompts.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization"
+  },
+  "doctor": {
+   "problems": 1,
+   "api": {
+    "GSC_SERVICE_ACCOUNT_JSON": true,
+    "BING_API_KEY": true
+   }
+  },
+  "updates": {
+   "phase": "preannounced",
+   "update": "December 2026 core update",
+   "updates": 10,
+   "docs_new": 0,
+   "fetch_errors": [],
+   "impact": {
+    "gearuptofit.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    },
+    "plantastichaven.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    },
+    "micegoneguide.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    },
+    "gearuptogrow.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    },
+    "affiliatemarketingforsuccess.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    },
+    "frenchyfab.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    },
+    "mysticaldigits.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    },
+    "outdoormisting.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    },
+    "efficientgptprompts.com": {
+     "WLxcJyC6jMWMfryxsKMc": "waiting: 4 of 7 post-update days in Search Console data (through 2026-11-28)",
+     "XhUDXP7A67iHCD2kmbVu": "no full before window (2026-08-27..2026-09-23) in Search Console data"
+    }
+   }
+  },
+  "crawl": {
+   "gearuptofit.com": {
+    "checked": 250,
+    "unverifiable": 0,
+    "fetches": 504,
+    "revalidated": 0,
+    "walled": [],
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 250,
+    "llms_share": 96,
+    "blocked_ai": [],
+    "sitemap_urls": 530,
+    "quality": {
+     "exposed": 141,
+     "max_share": 0.537,
+     "alert": true,
+     "signals_missing": []
+    },
+    "seconds": 40.2
+   },
+   "plantastichaven.com": {
+    "checked": 0,
+    "unverifiable": 161,
+    "fetches": 10,
+    "revalidated": 0,
+    "walled": [
+     "Bingbot",
+     "ClaudeBot",
+     "GPTBot",
+     "Googlebot",
+     "OAI-SearchBot",
+     "PerplexityBot"
+    ],
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 0,
+    "llms_share": 89,
+    "blocked_ai": [],
+    "sitemap_urls": 161,
+    "quality": {
+     "exposed": 0,
+     "max_share": 0.582,
+     "alert": true,
+     "signals_missing": [
+      "author_pages"
+     ]
+    },
+    "seconds": 15.7
+   },
+   "micegoneguide.com": {
+    "checked": 47,
+    "unverifiable": 0,
+    "fetches": 98,
+    "revalidated": 0,
+    "walled": [],
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 46,
+    "llms_share": 53,
+    "blocked_ai": [],
+    "sitemap_urls": 46,
+    "quality": {
+     "exposed": 6,
+     "max_share": 0.586,
+     "alert": true,
+     "signals_missing": []
+    },
+    "seconds": 40.1
+   },
+   "gearuptogrow.com": {
+    "checked": 109,
+    "unverifiable": 0,
+    "fetches": 222,
+    "revalidated": 0,
+    "walled": [],
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 109,
+    "llms_share": 100,
+    "blocked_ai": [],
+    "sitemap_urls": 109,
+    "quality": {
+     "exposed": 3,
+     "max_share": 0.412,
+     "alert": true,
+     "signals_missing": []
+    },
+    "seconds": 14.7
+   },
+   "affiliatemarketingforsuccess.com": {
+    "checked": 120,
+    "unverifiable": 0,
+    "fetches": 244,
+    "revalidated": 0,
+    "walled": [],
+    "regressions": 6,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 120,
+    "llms_share": 100,
+    "blocked_ai": [],
+    "sitemap_urls": 120,
+    "quality": {
+     "exposed": 3,
+     "max_share": 0.471,
+     "alert": true,
+     "signals_missing": []
+    },
+    "seconds": 208.9
+   },
+   "frenchyfab.com": {
+    "checked": 161,
+    "unverifiable": 0,
+    "fetches": 326,
+    "revalidated": 0,
+    "walled": [],
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 161,
+    "llms_share": 99,
+    "blocked_ai": [
+     "Google-Extended",
+     "Applebot-Extended"
+    ],
+    "sitemap_urls": 161,
+    "quality": {
+     "exposed": 11,
+     "max_share": 0.397,
+     "alert": true,
+     "signals_missing": []
+    },
+    "seconds": 34.4
+   },
+   "mysticaldigits.com": {
+    "checked": 250,
+    "unverifiable": 0,
+    "fetches": 504,
+    "revalidated": 0,
+    "walled": [],
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 250,
+    "llms_share": 5,
+    "blocked_ai": [],
+    "sitemap_urls": 474,
+    "quality": {
+     "exposed": 9,
+     "max_share": 0.567,
+     "alert": true,
+     "signals_missing": []
+    },
+    "seconds": 115.0
+   },
+   "outdoormisting.com": {
+    "checked": 22,
+    "unverifiable": 0,
+    "fetches": 48,
+    "revalidated": 0,
+    "walled": [],
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 21,
+    "llms_share": 0,
+    "blocked_ai": [],
+    "sitemap_urls": 21,
+    "quality": {
+     "exposed": 0,
+     "max_share": 0.0,
+     "alert": false,
+     "signals_missing": [
+      "about",
+      "editorial_policy",
+      "contact"
+     ]
+    },
+    "seconds": 7.0
+   },
+   "efficientgptprompts.com": {
+    "checked": 250,
+    "unverifiable": 0,
+    "fetches": 504,
+    "revalidated": 0,
+    "walled": [],
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 250,
+    "llms_share": 100,
+    "blocked_ai": [],
+    "sitemap_urls": 492,
+    "quality": {
+     "exposed": 0,
+     "max_share": 0.129,
+     "alert": true,
+     "signals_missing": []
+    },
+    "seconds": 32.4
+   }
+  },
+  "answers": {
+   "collected": 0,
+   "engines": []
+  },
+  "alert": {
+   "gearuptofit.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "flags": 0,
+    "skipped": "no engines",
+    "seconds": 0.0
+   }
+  },
+  "bing-submit": {
+   "gearuptofit.com": {
+    "submitted": 100,
+    "waiting": 330,
+    "seconds": 1.6
+   },
+   "plantastichaven.com": {
+    "submitted": 61,
+    "waiting": 0,
+    "seconds": 2.5
+   },
+   "micegoneguide.com": {
+    "submitted": 0,
+    "reason": "nothing new or changed",
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "submitted": 9,
+    "waiting": 0,
+    "seconds": 1.5
+   },
+   "affiliatemarketingforsuccess.com": {
+    "submitted": 21,
+    "waiting": 0,
+    "seconds": 1.6
+   },
+   "frenchyfab.com": {
+    "submitted": 61,
+    "waiting": 0,
+    "seconds": 1.5
+   },
+   "mysticaldigits.com": {
+    "submitted": 100,
+    "waiting": 276,
+    "seconds": 1.1
+   },
+   "outdoormisting.com": {
+    "submitted": 0,
+    "reason": "nothing new or changed",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "submitted": 100,
+    "waiting": 293,
+    "seconds": 2.3
+   }
+  },
+  "fix": {
+   "gearuptofit.com": {
+    "planned": 10,
+    "applied": 0,
+    "keep_modified": false,
+    "seconds": 43.4
+   },
+   "plantastichaven.com": {
+    "planned": 10,
+    "applied": 0,
+    "keep_modified": false,
+    "seconds": 5.4
+   },
+   "micegoneguide.com": {
+    "planned": 6,
+    "applied": 0,
+    "keep_modified": false,
+    "seconds": 2.7
+   },
+   "gearuptogrow.com": {
+    "planned": 10,
+    "applied": 1,
+    "keep_modified": false,
+    "seconds": 65.7
+   },
+   "affiliatemarketingforsuccess.com": {
+    "planned": 10,
+    "applied": 0,
+    "keep_modified": false,
+    "seconds": 68.7
+   },
+   "frenchyfab.com": {
+    "planned": 10,
+    "applied": 0,
+    "keep_modified": false,
+    "seconds": 2.9
+   },
+   "mysticaldigits.com": {
+    "planned": 9,
+    "applied": 0,
+    "keep_modified": false,
+    "seconds": 16.5
+   },
+   "outdoormisting.com": {
+    "planned": 0,
+    "reason": "not WordPress",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "planned": 10,
+    "applied": 0,
+    "keep_modified": false,
+    "seconds": 11.5
+   }
+  },
+  "standup": {
+   "gearuptofit.com": {
+    "closed": 2,
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "closed": 1,
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "closed": 1,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "closed": 1,
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "closed": 1,
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "closed": 1,
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "closed": 2,
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "closed": 0,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "closed": 1,
+    "seconds": 0.0
+   }
+  },
+  "reddit": {
+   "gearuptofit.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "seconds": 0.0
+   }
+  },
+  "refresh": {
+   "gearuptofit.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "evidence_pending": 2,
+    "seconds": 0.6
+   },
+   "micegoneguide.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   }
+  },
+  "hunt": {
+   "gearuptofit.com": {
+    "targets": 0,
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "targets": 0,
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "targets": 0,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "targets": 0,
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "targets": 0,
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "targets": 0,
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "targets": 0,
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "targets": 0,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "targets": 0,
+    "seconds": 0.0
+   }
+  },
+  "answerability": {
+   "gearuptofit.com": {
+    "pages": 20,
+    "seconds": 5.8
+   },
+   "plantastichaven.com": {
+    "pages": 20,
+    "seconds": 1.2
+   },
+   "micegoneguide.com": {
+    "pages": 20,
+    "seconds": 2.2
+   },
+   "gearuptogrow.com": {
+    "pages": 20,
+    "seconds": 2.2
+   },
+   "affiliatemarketingforsuccess.com": {
+    "pages": 20,
+    "seconds": 3.8
+   },
+   "frenchyfab.com": {
+    "pages": 20,
+    "seconds": 2.0
+   },
+   "mysticaldigits.com": {
+    "pages": 20,
+    "seconds": 1.8
+   },
+   "outdoormisting.com": {
+    "pages": 20,
+    "seconds": 4.4
+   },
+   "efficientgptprompts.com": {
+    "pages": 20,
+    "seconds": 1.9
+   }
+  }
+ },
+ "errors": [],
+ "seconds": 1038,
+ "finished": "2026-12-01T13:14:57+00:00"
+}

@@ -1,0 +1,59 @@
+{
+ "day": "2026-12-01",
+ "site_signals": {
+  "about": true,
+  "editorial_policy": true,
+  "author_pages": true,
+  "contact": true
+ },
+ "edit_velocity": {
+  "days": [
+   {
+    "date": "2026-11-25",
+    "modified": 24,
+    "share": 0.052,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-26",
+    "modified": 13,
+    "share": 0.028,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-27",
+    "modified": 8,
+    "share": 0.017,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-28",
+    "modified": 42,
+    "share": 0.09,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-29",
+    "modified": 10,
+    "share": 0.022,
+    "engine": 0
+   },
+   {
+    "date": "2026-11-30",
+    "modified": 60,
+    "share": 0.129,
+    "engine": 22
+   },
+   {
+    "date": "2026-12-01",
+    "modified": 11,
+    "share": 0.024,
+    "engine": 0
+   }
+  ],
+  "max_share": 0.129,
+  "alert": true,
+  "posts": 465
+ },
+ "exposed": []
+}

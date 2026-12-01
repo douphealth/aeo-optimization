@@ -1,0 +1,527 @@
+{
+ "fetched": "2026-12-01T13:02:13Z",
+ "updates": [
+  {
+   "id": "AXrqxXXdtSjj3672ux7X",
+   "name": "December 2026 core update",
+   "kind": "core",
+   "state": "preannounced",
+   "start": null,
+   "end": null,
+   "announced": "2026-11-24",
+   "url": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X"
+  },
+  {
+   "id": "WLxcJyC6jMWMfryxsKMc",
+   "name": "November 2026 core update",
+   "kind": "core",
+   "state": "complete",
+   "start": "2026-11-10",
+   "end": "2026-11-24",
+   "announced": "2026-11-10",
+   "url": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc"
+  },
+  {
+   "id": "XhUDXP7A67iHCD2kmbVu",
+   "name": "September 2026 spam update",
+   "kind": "spam",
+   "state": "complete",
+   "start": "2026-09-24",
+   "end": "2026-10-08",
+   "announced": "2026-09-24",
+   "url": "https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu"
+  },
+  {
+   "id": "LEubPCm2octf2uMqCFKE",
+   "name": "August 2026 spam update",
+   "kind": "spam",
+   "state": "complete",
+   "start": "2026-08-18",
+   "end": "2026-08-21",
+   "announced": "2026-08-18",
+   "url": "https://status.search.google.com/incidents/LEubPCm2octf2uMqCFKE"
+  },
+  {
+   "id": "YUX1peHev5a4fkxLDiUQ",
+   "name": "June 2026 spam update",
+   "kind": "spam",
+   "state": "complete",
+   "start": "2026-06-24",
+   "end": "2026-06-26",
+   "announced": "2026-06-24",
+   "url": "https://status.search.google.com/incidents/YUX1peHev5a4fkxLDiUQ"
+  },
+  {
+   "id": "wdAXJk6LRRihEjpzEeWE",
+   "name": "May 2026 core update",
+   "kind": "core",
+   "state": "complete",
+   "start": "2026-05-21",
+   "end": "2026-06-02",
+   "announced": "2026-05-21",
+   "url": "https://status.search.google.com/incidents/wdAXJk6LRRihEjpzEeWE"
+  },
+  {
+   "id": "7eTbAa2jWdToLkraZj5y",
+   "name": "March 2026 core update",
+   "kind": "core",
+   "state": "complete",
+   "start": "2026-03-27",
+   "end": "2026-04-08",
+   "announced": "2026-03-27",
+   "url": "https://status.search.google.com/incidents/7eTbAa2jWdToLkraZj5y"
+  },
+  {
+   "id": "VbnSXAH4SmEcxPtx4YSD",
+   "name": "March 2026 spam update",
+   "kind": "spam",
+   "state": "complete",
+   "start": "2026-03-24",
+   "end": "2026-03-25",
+   "announced": "2026-03-24",
+   "url": "https://status.search.google.com/incidents/VbnSXAH4SmEcxPtx4YSD"
+  },
+  {
+   "id": "mYbNTqV1ytDc2fA8hUz4",
+   "name": "February 2026 Discover update",
+   "kind": "discover",
+   "state": "complete",
+   "start": "2026-02-05",
+   "end": "2026-02-27",
+   "announced": "2026-02-05",
+   "url": "https://status.search.google.com/incidents/mYbNTqV1ytDc2fA8hUz4"
+  },
+  {
+   "id": "DsirqJ1gpPRgVQeccPRv",
+   "name": "December 2025 core update",
+   "kind": "core",
+   "state": "complete",
+   "start": "2025-12-11",
+   "end": "2025-12-29",
+   "announced": "2025-12-11",
+   "url": "https://status.search.google.com/incidents/DsirqJ1gpPRgVQeccPRv"
+  }
+ ],
+ "docs": [
+  {
+   "date": "2026-11-27",
+   "title": "Ported still-relevant guidance from 2005 blog posts",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+   "source": "docs",
+   "first_seen": "2026-11-27"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "Expanded guidance on handling 404 errors",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors#pagegone",
+   "source": "docs",
+   "first_seen": "2026-11-27"
+  },
+  {
+   "date": "2026-11-24",
+   "title": "Added a ranking section to the Search Central documentation",
+   "url": "https://developers.google.com/search/docs/ranking",
+   "source": "docs",
+   "first_seen": "2026-11-24"
+  },
+  {
+   "date": "2026-11-24",
+   "title": "Added documentation about generative AI controls and attribution",
+   "url": "https://developers.google.com/search/updates#november-2026",
+   "source": "docs",
+   "first_seen": "2026-11-24"
+  },
+  {
+   "date": "2026-11-24",
+   "title": "Added a page about the Google-Extended product token",
+   "url": "https://developers.google.com/crawling/docs/google-extended",
+   "source": "crawling",
+   "first_seen": "2026-11-24"
+  },
+  {
+   "date": "2026-11-23",
+   "title": "Added an FAQ to the back button hijacking spam policy",
+   "url": "https://developers.google.com/search/docs/essentials/spam-policies#back-button-hijacking-faq",
+   "source": "docs",
+   "first_seen": "2026-11-23"
+  },
+  {
+   "date": "2026-11-23",
+   "title": "Documented additional existing crawlers and user-triggered fetchers",
+   "url": "https://developers.google.com/search/updates#november-2026",
+   "source": "crawling",
+   "first_seen": "2026-11-23"
+  },
+  {
+   "date": "2026-11-18",
+   "title": "Removed the Data Feed validation tool from the book actions documentation",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/book",
+   "source": "docs",
+   "first_seen": "2026-11-18"
+  },
+  {
+   "date": "2026-11-17",
+   "title": "Added guidance on allowing Google-Agent",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent",
+   "source": "crawling",
+   "first_seen": "2026-11-17"
+  },
+  {
+   "date": "2026-11-16",
+   "title": "New filtering and reporting capabilities in the Search Analytics API",
+   "url": "https://developers.google.com/search/blog/2026/11/search-analytics-api-update",
+   "source": "blog",
+   "first_seen": "2026-11-16"
+  },
+  {
+   "date": "2026-11-12",
+   "title": "Added documentation on identifying traffic from Google Search",
+   "url": "https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic",
+   "source": "docs",
+   "first_seen": "2026-11-12"
+  },
+  {
+   "date": "2026-11-11",
+   "title": "Moving to a CDN without overwhelming your origin (or blocking Googlebot)",
+   "url": "https://developers.google.com/search/blog/2026/11/crawling-cdn",
+   "source": "blog",
+   "first_seen": "2026-11-11"
+  },
+  {
+   "date": "2026-11-09",
+   "title": "Added \"things to do\" query support to the aggregator and supplier units",
+   "url": "https://developers.google.com/search/docs/appearance/aggregator-unit",
+   "source": "docs",
+   "first_seen": "2026-11-09"
+  },
+  {
+   "date": "2026-11-04",
+   "title": "Search Central Live in Zurich is back!",
+   "url": "https://developers.google.com/search/blog/2026/11/search-central-live-zurich-2026",
+   "source": "blog",
+   "first_seen": "2026-11-04"
+  },
+  {
+   "date": "2026-10-30",
+   "title": "Supporting a shared AI training control for websites",
+   "url": "https://developers.google.com/search/blog/2026/10/ai-training-control",
+   "source": "blog",
+   "first_seen": "2026-10-30"
+  },
+  {
+   "date": "2026-10-30",
+   "title": "Updated common crawlers page to mention future AI training control support",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers#google-extended",
+   "source": "crawling",
+   "first_seen": "2026-10-30"
+  },
+  {
+   "date": "2026-10-26",
+   "title": "Updated guidance on preventing user-generated spam",
+   "url": "https://developers.google.com/search/docs/monitor-debug/prevent-abuse",
+   "source": "docs",
+   "first_seen": "2026-10-26"
+  },
+  {
+   "date": "2026-10-23",
+   "title": "Updated guidance on crawlable URL structures",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure",
+   "source": "docs",
+   "first_seen": "2026-10-23"
+  },
+  {
+   "date": "2026-10-23",
+   "title": "Updated guidance on robots.txt specifications",
+   "url": "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec",
+   "source": "crawling",
+   "first_seen": "2026-10-23"
+  },
+  {
+   "date": "2026-10-21",
+   "title": "Updated the control what you share with Google Search documentation",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/control-what-you-share",
+   "source": "docs",
+   "first_seen": "2026-10-21"
+  },
+  {
+   "date": "2026-10-16",
+   "title": "Updating the Indexing API quota page",
+   "url": "https://developers.google.com/search/apis/indexing-api/v3/quota-pricing",
+   "source": "docs",
+   "first_seen": "2026-10-16"
+  },
+  {
+   "date": "2026-10-08",
+   "title": "Added documentation on the UGC Fresh Data Program",
+   "url": "https://developers.google.com/search/docs/appearance/ugc-fresh-data-program",
+   "source": "docs",
+   "first_seen": "2026-10-08"
+  },
+  {
+   "date": "2026-10-06",
+   "title": "New learning paths: curated YouTube playlists for Search fundamentals and Technical SEO",
+   "url": "https://developers.google.com/search/blog/2026/10/seo-learning-paths",
+   "source": "blog",
+   "first_seen": "2026-10-06"
+  },
+  {
+   "date": "2026-10-06",
+   "title": "Added Retry-After HTTP header details to the reduce crawl rate documentation",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/reduce-crawl-rate",
+   "source": "crawling",
+   "first_seen": "2026-10-06"
+  },
+  {
+   "date": "2026-10-01",
+   "title": "Updated guidance on using generative AI content",
+   "url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+   "source": "docs",
+   "first_seen": "2026-10-01"
+  },
+  {
+   "date": "2026-09-24",
+   "title": "Added creator property and updated interactionStatistic in VideoObject structured data",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/video",
+   "source": "docs",
+   "first_seen": "2026-09-24"
+  },
+  {
+   "date": "2026-09-24",
+   "title": "Announcing web multimodal Search performance reporting in Search Console",
+   "url": "https://developers.google.com/search/blog/2026/09/web-multimodal-in-sc",
+   "source": "blog",
+   "first_seen": "2026-09-24"
+  },
+  {
+   "date": "2026-09-18",
+   "title": "Added local business query support to the aggregator and supplier units",
+   "url": "https://developers.google.com/search/docs/appearance/aggregator-unit",
+   "source": "docs",
+   "first_seen": "2026-09-18"
+  },
+  {
+   "date": "2026-09-17",
+   "title": "Generalized the Mediapartners-Google crawler documentation",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers#mediapartners-google",
+   "source": "crawling",
+   "first_seen": "2026-09-17"
+  },
+  {
+   "date": "2026-09-16",
+   "title": "Added documentation on adding a Search profile badge to your website",
+   "url": "https://developers.google.com/search/docs/appearance/search-profiles",
+   "source": "docs",
+   "first_seen": "2026-09-16"
+  },
+  {
+   "date": "2026-09-16",
+   "title": "Search Central Live Deep Dive Europe 2026: Meet the community speakers",
+   "url": "https://developers.google.com/search/blog/2026/09/scl-dd-europe-2026-community-speakers",
+   "source": "blog",
+   "first_seen": "2026-09-16"
+  },
+  {
+   "date": "2026-09-14",
+   "title": "Search Central Live India 2026: Bengaluru, We're Coming (For Real This Time)",
+   "url": "https://developers.google.com/search/blog/2026/09/search-central-live-india-2026",
+   "source": "blog",
+   "first_seen": "2026-09-14"
+  },
+  {
+   "date": "2026-09-08",
+   "title": "Added documentation about regional differences in Search experience",
+   "url": "https://developers.google.com/search/docs/appearance/aggregator-features",
+   "source": "docs",
+   "first_seen": "2026-09-08"
+  },
+  {
+   "date": "2026-09-08",
+   "title": "Search Central Live is coming to Bogota and Ciudad de México",
+   "url": "https://developers.google.com/search/blog/2026/09/search-central-live-mexico-and-colombia",
+   "source": "blog",
+   "first_seen": "2026-09-08"
+  },
+  {
+   "date": "2026-08-31",
+   "title": "Updated the European Search Dataset Licensing Program page",
+   "url": "https://developers.google.com/search/help/about-search-data-program",
+   "source": "docs",
+   "first_seen": "2026-08-31"
+  },
+  {
+   "date": "2026-08-28",
+   "title": "Updated the favicon documentation",
+   "url": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+   "source": "docs",
+   "first_seen": "2026-08-28"
+  },
+  {
+   "date": "2026-08-28",
+   "title": "Updated the site reputation policy",
+   "url": "https://developers.google.com/search/docs/essentials/spam-policies#site-reputation",
+   "source": "docs",
+   "first_seen": "2026-08-28"
+  },
+  {
+   "date": "2026-08-28",
+   "title": "Update to the Site Reputation Policy",
+   "url": "https://developers.google.com/search/blog/2026/08/update-site-reputation-policy",
+   "source": "blog",
+   "first_seen": "2026-08-28"
+  },
+  {
+   "date": "2026-08-20",
+   "title": "New custom button for preferred sources",
+   "url": "https://developers.google.com/search/docs/appearance/preferred-sources",
+   "source": "docs",
+   "first_seen": "2026-08-20"
+  },
+  {
+   "date": "2026-07-29",
+   "title": "Added guide on analyzing social and video platform content",
+   "url": "https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content",
+   "source": "docs",
+   "first_seen": "2026-07-29"
+  },
+  {
+   "date": "2026-07-24",
+   "title": "Added a new review snippet guideline",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet#guidelines",
+   "source": "docs",
+   "first_seen": "2026-07-24"
+  },
+  {
+   "date": "2026-07-22",
+   "title": "Polished and clarified the crawl budget guide",
+   "url": "https://developers.google.com/crawling/docs/crawl-budget",
+   "source": "crawling",
+   "first_seen": "2026-07-22"
+  },
+  {
+   "date": "2026-07-16",
+   "title": "Updating the NotebookLM user agent",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers#gemini-notebook",
+   "source": "crawling",
+   "first_seen": "2026-07-16"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Updated the package tracking documentation",
+   "url": "https://developers.google.com/search/docs/appearance/package-tracking",
+   "source": "docs",
+   "first_seen": "2026-07-14"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Corrected the user agent string for Google-InspectionTool user agent",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers#google-inspection-tool",
+   "source": "crawling",
+   "first_seen": "2026-07-14"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Updated the canonicalization troubleshooting guide",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting",
+   "source": "docs",
+   "first_seen": "2026-07-10"
+  },
+  {
+   "date": "2026-07-07",
+   "title": "Added category to merchant listing structured data",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+   "source": "docs",
+   "first_seen": "2026-07-07"
+  },
+  {
+   "date": "2026-07-07",
+   "title": "Clarified how to specify sale price effective dates in Product structured data",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing#sale-duration",
+   "source": "docs",
+   "first_seen": "2026-07-07"
+  },
+  {
+   "date": "2026-07-01",
+   "title": "Updating our AMP documentation",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/amp",
+   "source": "docs",
+   "first_seen": "2026-07-01"
+  },
+  {
+   "date": "2026-06-17",
+   "title": "Site move guidance now includes information on domain variants",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+   "source": "docs",
+   "first_seen": "2026-06-17"
+  },
+  {
+   "date": "2026-06-15",
+   "title": "Clarifying guidance on llms.txt files",
+   "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide#mythbusting",
+   "source": "docs",
+   "first_seen": "2026-06-15"
+  },
+  {
+   "date": "2026-06-15",
+   "title": "Removing documentation for the FAQ rich result feature",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/faqpage",
+   "source": "docs",
+   "first_seen": "2026-06-15"
+  },
+  {
+   "date": "2026-06-12",
+   "title": "New article for small business owners in Tennessee",
+   "url": "https://developers.google.com/search/help/small-business-notifications",
+   "source": "docs",
+   "first_seen": "2026-06-12"
+  },
+  {
+   "date": "2026-06-05",
+   "title": "Guidance on third-party SEO tools, services, and advice",
+   "url": "https://developers.google.com/search/docs/fundamentals/third-party-seo",
+   "source": "docs",
+   "first_seen": "2026-06-05"
+  },
+  {
+   "date": "2026-05-27",
+   "title": "Preferred sources is available in AI Mode and AI Overviews",
+   "url": "https://developers.google.com/search/docs/appearance/preferred-sources",
+   "source": "docs",
+   "first_seen": "2026-05-27"
+  },
+  {
+   "date": "2026-05-20",
+   "title": "Added hasAdultConsideration to product-related structured data types",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+   "source": "docs",
+   "first_seen": "2026-05-20"
+  },
+  {
+   "date": "2026-05-15",
+   "title": "Adding a new guide on optimizing for generative AI features",
+   "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+   "source": "docs",
+   "first_seen": "2026-05-15"
+  },
+  {
+   "date": "2026-05-15",
+   "title": "Clarifying that spam policies apply to generative AI responses in Google Search",
+   "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+   "source": "docs",
+   "first_seen": "2026-05-15"
+  },
+  {
+   "date": "2026-05-08",
+   "title": "Deprecating the FAQ rich result feature",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/faqpage",
+   "source": "docs",
+   "first_seen": "2026-05-08"
+  },
+  {
+   "date": "2026-05-04",
+   "title": "Adding Web Bot Auth documentation",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth",
+   "source": "crawling",
+   "first_seen": "2026-05-04"
+  }
+ ]
+}

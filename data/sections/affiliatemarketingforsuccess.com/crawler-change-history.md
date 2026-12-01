@@ -1,3 +1,10 @@
+- 2026-12-01 · 6 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/.” ·  · dropped from llms.txt
+  - REGRESSION https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · dropped from llms.txt
+  - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · dropped from llms.txt
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomaiturnitin-plagiarism ·  · dropped from llms.txt
+  - REGRESSION https://affiliatemarketingforsuccess.com/httpsaffiliatemarketingforsuccesscomaiturnitin-plagiarism” ·  · dropped from llms.txt
+  - REGRESSION https://en.wikipedia.org/wiki/https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · dropped from llms.txt
 - 2026-11-28 · 12 regressions · 0 fixes
   - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · llms.txt link returns 404
   - REGRESSION https://affiliatemarketingforsuccess.com/category/https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/” ·  · llms.txt link returns 404

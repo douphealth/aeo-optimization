@@ -1,0 +1,16 @@
+{
+ "day": "2026-12-01",
+ "site_signals": {
+  "about": false,
+  "editorial_policy": false,
+  "author_pages": true,
+  "contact": false
+ },
+ "edit_velocity": {
+  "days": [],
+  "max_share": 0.0,
+  "alert": false,
+  "posts": 18
+ },
+ "exposed": []
+}
