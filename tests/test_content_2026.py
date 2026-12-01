@@ -145,8 +145,9 @@ def test_a_draft_that_grows_the_page_over_60_percent_carries_a_warning(home):
 # ---------------- publishing: pacing, the live re-check, SEO fields ----------------
 
 class WP:
-    def __init__(self, posts: dict, features=frozenset()):
+    def __init__(self, posts: dict, features=frozenset(), seo=None):
         self.posts, self.features, self.saved, self.meta = posts, features, [], []
+        self.seo = dict(seo or {"title": "Old", "description": ""})      # what the SEO plugin holds now
 
     def get(self, kind, pid):
         p = self.posts.get(pid)
@@ -162,8 +163,12 @@ class WP:
     def helper_features(self):
         return self.features
 
+    def get_seo_meta(self, kind, pid):
+        return dict(self.seo) if "seo_meta" in self.features else None
+
     def set_seo_meta(self, kind, pid, title=None, description=None):
         self.meta.append((kind, pid, title, description))
+        self.seo.update({k: v for k, v in (("title", title), ("description", description)) if v is not None})
         return True
 
 

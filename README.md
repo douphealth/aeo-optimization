@@ -37,9 +37,12 @@ each rule, with its source, to what the engine does.
 - **The scheduler fixes itself.** GitHub started scheduled runs 6.7 to 14.5 hours late in November. The workflow now
   wakes hourly and runs the morning chain once from 05:00 and publish-to-index once from 15:00 (Athens), whatever
   time the wake-up arrives. A step that fails turns the run red, which makes GitHub email you.
-- **Approve from your phone:** comment on any issue in this repository, e.g. `/approve r-3426-20261130` with a
-  `fact-checked` line and `e1: …` evidence lines, `/done 12` or `/pause plantastichaven.com`. Only your comments
-  count.
+- **Approve from your phone:** comment on any issue in this repository, e.g. `/approve r-plantastichaven-3426-<date>`
+  (the evidence follow-up's id, as the owner action names it) with a `fact-checked` line and `e1: …` evidence
+  lines, `/done 12` or `/pause plantastichaven.com`. Evidence may run over several lines; a blank line starts a new
+  paragraph. Nothing is cut: an approval that is too long, names an unknown or published refresh, or has a line
+  the engine does not understand is refused with the reason, and the reply shows word for word what will go on
+  the page. Only your comments count.
 - **Faster and lighter:** the dashboard's first download fell from 5.0 MB to 0.67 MB (pages and index verdicts load
   when their view opens); the fixer no longer sleeps 3 s per save; on a bot-protected host the crawler stops after
   3 probes per crawler instead of fetching every page; Bing per-page queries are pulled only when Bing has new data; actions that their module no longer
@@ -309,7 +312,7 @@ python -m aeo pitch-seo --site plantastichaven.com   # seo_pages.csv for the pit
 python -m aeo panel --approve 1,3         # or all | skip
 python -m aeo fix [--apply]               # dry run without --apply
 python -m aeo refresh [--apply] [--draft]  # check open refreshes; publish approved ones; draft new ones
-python -m aeo decide refresh r-3426-20261130 approve   # or reject; action 12 done; site frenchyfab.com pause; fix plantastichaven.com:refresh enable
+python -m aeo decide refresh r-plantastichaven-3426-<date> approve --note '{"fact_checked": true, "evidence": {"e1": "..."}}'   # or reject; action 12 done; site frenchyfab.com pause; fix plantastichaven.com:refresh enable
 python -m aeo control                     # apply pending decisions, then publish approved refreshes
 python -m aeo status | done <action id> | site
 ```
