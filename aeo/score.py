@@ -90,7 +90,7 @@ ISSUES: dict[str, dict] = {
     "affiliate_unsponsored": {"category": "trust", "points": 5, "owner": "Eng",
                               "fix": f'add rel="sponsored" to every affiliate link (Google: {QUALIFY_LINKS})'},
     "review_markup_invalid": {"category": "trust", "points": 6, "owner": "Eng",
-                              "fix": f"make each Review cover one specific item with a named Person author, and keep ratings only when the page shows them (Google: {REVIEW_SNIPPET})"},
+                              "fix": f"make each Review cover one specific item, with a Person or Organization author whose name is a real name under 100 characters, and keep ratings only when the page shows them (Google: {REVIEW_SNIPPET})"},
     "review_self_serving": {"category": "trust", "points": 8, "owner": "Eng",
                             "fix": f"remove Review/AggregateRating markup about your own organization; Google does not allow self-serving reviews (Google: {REVIEW_SNIPPET})"},
     "review_undisclosed": {"category": "trust", "points": 6, "owner": "owner",
@@ -218,6 +218,29 @@ def _brand_match(names: list[str], urls: list[str], site: Site) -> bool:
     return any(site.owns(u) for u in urls if u.startswith("http"))
 
 
+# Google's review snippets take a Person or an Organization as the author (subtypes included); the name must be a
+# valid name under 100 characters, not text such as "50% off until Saturday".
+PERSON_TYPES = {"person", "patient"}
+PROMO_NAME = re.compile(r"\d\s*%|\b(discount|coupon|promo code|free shipping|buy now|limited time|until (mon|tues|wednes|thurs|fri|satur|sun)day)\b", re.I)
+
+
+def review_author_problems(author_type: str, author_name: str) -> list[str]:
+    t, name = (author_type or "").strip(), " ".join((author_name or "").split())
+    if not t and not name:
+        return ["a Review has no author"]
+    out = []
+    low = t.lower()
+    if t and low not in PERSON_TYPES and low not in ORG_TYPES and not low.endswith("organization"):
+        out.append(f"a Review's author is a{'n' if t[0].upper() in 'AEIOU' else ''} {t}, not a Person or Organization")
+    if not name:
+        out.append("a Review's author has no name")
+    elif len(name) >= 100:
+        out.append(f"a Review's author name is {len(name)} characters (Google: under 100)")
+    elif PROMO_NAME.search(name):
+        out.append(f'a Review\'s author name reads like an offer ("{name[:40]}"), not a name')
+    return out
+
+
 def review_problems(p: PageFacts, site: Site) -> tuple[list[str], list[str], bool]:
     """(rule problems in the review markup, self-serving items, undisclosed) for Google's review-snippet rules."""
     problems, self_serving = [], []
@@ -226,10 +249,7 @@ def review_problems(p: PageFacts, site: Site) -> tuple[list[str], list[str], boo
             problems.append("a Review names no itemReviewed")
         elif r["item_count"] > 1:
             problems.append(f"a Review covers {r['item_count']} items, not one")
-        if not r["author_type"] and not r["author_name"]:
-            problems.append("a Review has no author")
-        elif r["author_type"] and r["author_type"].lower() != "person":
-            problems.append(f"a Review's author is a{'n' if r['author_type'][0] in 'AEIOU' else ''} {r['author_type']}, not a Person")
+        problems += review_author_problems(r["author_type"], r["author_name"])
         if {t.lower() for t in r["item_types"]} & ORG_TYPES and _brand_match(r["item_names"], r["item_urls"], site):
             self_serving += r["item_names"][:1] or ["the site's organization"]
     text = p.main_text

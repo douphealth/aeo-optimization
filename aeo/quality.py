@@ -1,7 +1,7 @@
 """Site-level quality signals (contract C4): `data/quality/<domain>.json`, written by the crawler each morning.
 
 - site_signals: does the site say who is behind it and how it works (about, editorial or review policy, author
-  pages, contact)? Read from the sitemap and the links on the pages fetched today.
+  pages, contact)? Read from the sitemap, the links on the pages fetched today and the audited bylines.
 - edit_velocity: the share of posts whose sitemap lastmod moved, per day over the last 14 days. Google asks not to
   change a page's date without a substantial change; a day above 10% raises one owner action.
 - exposed: best / vs / review / alternatives / top-N pages with affiliate links that miss first-hand, author or
@@ -21,8 +21,9 @@ from .score import HELPFUL, REVIEW_INTENTS
 WINDOW_DAYS = 14
 ALERT_SHARE = 0.10
 ALERT_RECENT_DAYS = 3        # raise an action for a spike this new; older days stay in the file only
-# results of an engine write that moved the post's modified date (a refresh is a real content change: not listed)
-SAVED = ("live", "saved", "unconfirmed")
+# results of an engine write that went out (the fixer's COUNTED: "unverified" is a save whose live re-check was
+# walled or failed, "unconfirmed" one that may have landed); a refresh is a real content change and is not listed
+SAVED = ("live", "saved", "unverified", "unconfirmed")
 SIGNALS = {
     "about": re.compile(r"^/(about|about-us|about-me|our-story|who-we-are|our-team)/?$", re.I),
     "editorial_policy": re.compile(r"^/((editorial|review|reviews|content|fact-?checking|corrections)[-_](policy|policies|guidelines|standards|process|methodology)|"
@@ -42,12 +43,35 @@ def site_signals(urls) -> dict:
     return {k: any(rx.match(p) for p in paths) for k, rx in SIGNALS.items()}
 
 
+def site_trust(site: Site, sitemap: dict, links: set[str], rows: dict, previous: dict | None = None) -> dict:
+    """site_signals for one site. A byline that links to a bio page on the site is an author page whatever its path
+    (/about-ana-lima/), from any audited page (`rows`, the merged audit, so a day without fresh pages still knows it).
+    Author archives are usually left out of sitemaps and other trust pages may be linked only from the nav or footer:
+    on a run that parsed no page (`links` empty) a signal earlier runs found stays found, and with nothing read at
+    all yesterday's reading stands."""
+    previous = previous or {}
+    own = {u for u in [*sitemap, *links] if site.owns(u)}
+    if not own and previous:
+        signals = dict(previous)
+    else:
+        signals = site_signals(own)
+        if not links and previous:
+            signals = {k: True if v is False and previous.get(k) is True else v for k, v in signals.items()}
+    if any(isinstance(r, dict) and r.get("author_url") and site.owns(r["author_url"]) and urlsplit(r["author_url"]).path.strip("/")
+           for r in rows.values()):
+        signals["author_pages"] = True
+    return signals
+
+
 def engine_saves(domain: str, since: str = "") -> dict[str, list[dict]]:
-    """Engine writes that moved a post's modified date (FAQ markup, answer boxes, internal links), by norm URL,
-    dated `since` or later. Refreshes are left out: they are substantive changes and count as real edits."""
+    """Engine writes that may have moved a post's modified date (FAQ markup, answer boxes, internal links, rel
+    attributes), by norm URL, dated `since` or later. Saves that kept the date (kept_modified true, through the
+    helper) cannot explain a moved lastmod and are left out; so are refreshes: they are substantive changes and count
+    as real edits."""
     out: dict[str, list[dict]] = {}
     for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
-        if r.get("url") and r.get("result") in SAVED and r.get("fix") != "refresh" and str(r.get("date", "")) >= since[:10]:
+        if r.get("url") and r.get("result") in SAVED and r.get("fix") != "refresh" and r.get("kept_modified") is not True \
+                and str(r.get("date", "")) >= since[:10]:
             out.setdefault(norm_url(r["url"]), []).append(r)
     return out
 
@@ -113,12 +137,9 @@ def run(ctx, site: Site, sitemap: dict, links: set[str], sd) -> dict:
     day = ctx.day
     qpath = store.data("quality", f"{site.domain}.json")
     prev = store.read_json(qpath, {}) or {}
-    own = {u for u in [*sitemap, *links] if site.owns(u)}
-    signals = site_signals(own)
-    if not own and prev.get("site_signals"):
-        signals = prev["site_signals"]   # nothing fetched today: yesterday's reading still stands
-    velocity = edit_velocity(site, sitemap, day, prev.get("edit_velocity"))
     rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
+    signals = site_trust(site, sitemap, links, rows, prev.get("site_signals"))
+    velocity = edit_velocity(site, sitemap, day, prev.get("edit_velocity"))
     clicks = {k: v.get("clicks", 0) for k, v in sd.pages.items()} if getattr(sd, "pages", None) else None
     out = {"day": str(day), "site_signals": signals, "edit_velocity": velocity, "exposed": exposed(rows, clicks)}
     store.write_json(qpath, out)

@@ -6,8 +6,9 @@ internal_links and affiliate_rel):
                links.py) from an indexed page on the same topic, on a phrase that already sits in one of
                the source's paragraphs. No new copy; at most 3 engine links per post, 10 per site per run,
                one per source per run, and two per target in total.
-  affiliate_rel  affiliate links (aeo.page's AFFILIATE_HOST, or this site's own /go/-style AFFILIATE_PATH; for
-               Amazon the store only) whose rel has neither sponsored nor nofollow get "sponsored" added, keeping
+  affiliate_rel  affiliate links (aeo.page.is_affiliate: click-tracking endpoints such as the Amazon store, amzn.to,
+               sjv.io or shareasale.com/r.cfm, or this site's own /go/-style paths; never a network's company site)
+               whose rel has neither sponsored nor nofollow get "sponsored" added, keeping
                the rel words already there; never in a plugin's Gutenberg block. Google's link spam policy asks for
                rel="sponsored" or nofollow on affiliate links
                (https://developers.google.com/search/docs/essentials/spam-policies#link-spam).
@@ -41,14 +42,14 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 from .. import store
 from ..config import Site, norm_url
 from ..http import fetch_as, is_challenge, pmap
-from ..page import AFFILIATE_HOST, AFFILIATE_PATH, parse
+from ..page import is_affiliate, parse
 from ..score import key_terms
 from ..wp import NoAccess, WordPress, auth_for
 from . import Ctx
@@ -296,28 +297,19 @@ def anchor_tags(raw: str) -> list[tuple[int, dict]]:
     return out
 
 
-# aeo.page counts every amazon.* host; only the store pays commission. A link to AWS, the Associates program's own
-# help pages or Seller Central is a citation, and the engine never labels a citation as a paid link.
-AMAZON = re.compile(r"(^|\.)amazon\.[a-z.]+$", re.I)
-AMAZON_STORE = re.compile(r"^(smile\.)?amazon\.[a-z.]+$", re.I)
-
-
 def affiliate_href(href: str | None, base: str) -> str | None:
-    """The absolute address (no fragment) when `href` is an affiliate link as the audit counts it (aeo.page): an
-    affiliate network or shortener host, or a /go/-style redirect path on the site itself; for Amazon, the store
-    only (amazon.<tld>, smile.amazon.<tld>), not its other sites."""
+    """The absolute address (no fragment) when `href` is an affiliate link by aeo.page.is_affiliate, the definition
+    the audit counts with: a click-tracking endpoint (the Amazon store, amzn.to, sjv.io, shareasale.com/r.cfm…) or a
+    /go/-style redirect path on the site itself. A network's company site (impact.com, partnerstack.com) and
+    Amazon's other sites (AWS, Associates help, Seller Central) are citations, and the engine never labels a citation
+    as a paid link."""
     h = html.unescape(href or "").strip()
     if not h or h.startswith(("#", "mailto:", "tel:", "javascript:")):
         return None
     url = urljoin(base, h).split("#")[0]
-    parts = urlsplit(url)
-    if parts.scheme not in ("http", "https"):
+    if urlsplit(url).scheme not in ("http", "https"):
         return None
-    host = parts.netloc.lower().removeprefix("www.")
-    own = urlsplit(base).netloc.lower().removeprefix("www.")
-    if AMAZON.search(host) and not AMAZON_STORE.match(host):
-        return None
-    return url if AFFILIATE_HOST.search(host) or (host == own and AFFILIATE_PATH.match(parts.path)) else None
+    return url if is_affiliate(url, urlsplit(base).netloc) else None
 
 
 def _rel_words(attrs: dict) -> set[str]:
@@ -605,8 +597,9 @@ def affiliate_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, k
     left = f"; {boxed} in plugin blocks left as they are" if boxed else ""
     if not n:
         rec["detail"] = ("no affiliate link in the post's content lacks sponsored or nofollow; the audit's count can include "
-                         "links the theme, a widget or a plugin adds, and links to Amazon sites other than the store "
-                         "(AWS, the Associates program pages), which earn nothing and are left as they are" + left)
+                         "links the theme, a widget or a plugin adds, and an audit made before links to a network's own "
+                         "site (impact.com, partnerstack.com) or to Amazon sites other than the store stopped counting; "
+                         "those are citations and are left as they are" + left)
         return rec
     expect = sponsored_counts(new, base)
     rec.update(links=n, hrefs={h: expect[h] for h in changed})
@@ -862,6 +855,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         except Exception as exc:  # one post failing must not stop the rest
             rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "error",
                    "detail": f"{type(exc).__name__}: {str(exc)[:200]}"}
+        if apply and rec.get("post_id") and rec["result"] in COUNTED:
+            # when the save went out (UTC): publish-index tells this save's sitemap lastmod from a later real edit
+            rec["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         log.append(rec)
         ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
         if fix in NON_SUBSTANTIVE and rec["result"] in ("saved", "unconfirmed", "planned") and not rec.get("kept_modified"):

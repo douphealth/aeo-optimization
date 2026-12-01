@@ -13,12 +13,55 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 NOISE_TAGS = ("script", "style", "noscript", "template", "svg", "iframe", "form", "button", "select")
 CHROME_TAGS = ("nav", "header", "footer", "aside")
-CHROME_CLASS = re.compile(r"(^|[\s_-])(toc|ez-toc|table-of-contents|breadcrumb|breadcrumbs|sidebar|widget|share|sharing|social|related|comments?|author-box|newsletter|cookie|menu|nav)([\s_-]|$)", re.I)
+# Related-posts plugins put other posts' thumbnails inside the copy (Related Posts Thumbnails: relpost-*, YARPP,
+# Jetpack: jp-relatedposts, Contextual Related Posts: crp_related, Related Posts for WP: rp4wp): "related" counts
+# anywhere in a class or id, not only as a whole word.
+CHROME_CLASS = re.compile(r"(^|[\s_-])(toc|ez-toc|table-of-contents|breadcrumb|breadcrumbs|sidebar|widget|share|sharing|social|comments?|author-box|newsletter|cookie|menu|nav)([\s_-]|$)|"
+                          r"related|relpost|yarpp|rp4wp", re.I)
 QUESTION_START = re.compile(r"^(how|what|why|when|where|which|who|whom|whose|can|could|do|does|did|is|are|was|were|should|will|would|may|might|has|have|vs\b)", re.I)
 NUMBER = re.compile(r"(?<![\w/])(\d{1,3}(?:[,.]\d{3})+|\d+(?:\.\d+)?)\s?(%|percent|per cent|x\b|times|mg|g\b|kg|lbs?|oz|ml|l\b|cm|mm|in\b|inches|ft|feet|hours?|minutes?|days?|weeks?|months?|years?|calories|kcal|\$|usd|°[cf]?)", re.I)
 MONEY = re.compile(r"[$€£]\s?\d")
-AFFILIATE_HOST = re.compile(r"^(www\.|smile\.)?amazon\.[a-z.]+$|(^|\.)(amzn\.to|amzn\.eu|shareasale\.com|awin1\.com|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|dpbolvw\.net|kqzyfj\.com|linksynergy\.com|hop\.clickbank\.net|prf\.hn|avantlink\.com|flexlinkspro\.com|skimresources\.com|go\.skimresources\.com|sjv\.io|pxf\.io|7eer\.net|ojrq\.net|partnerstack\.com|impact\.com|shopstyle\.it|rstyle\.me|howl\.me|geni\.us|bit\.ly/amzn)$", re.I)
+# Affiliate links are recognised by where they go: a click-tracking endpoint, never a network's own company site.
+# impact.com, partnerstack.com or shareasale.com's home page, blog or case studies are citations (sites that review
+# the networks link them as sources), and the engine never labels a citation as a paid link.
+AMAZON_STORE = r"^(www\.|smile\.)?amazon\.[a-z.]+$"     # the store, with or without tag= (not AWS, Seller Central, Associates help)
+# hosts that only track clicks: every link to them is an affiliate link
+TRACKING_HOSTS = ("amzn.to", "amzn.eu", "awin1.com", "anrdoezrs.net", "jdoqocy.com", "tkqlhce.com", "dpbolvw.net", "kqzyfj.com",
+                  "click.linksynergy.com", "ad.linksynergy.com", "hop.clickbank.net", "prf.hn", "flexlinkspro.com",
+                  "skimresources.com", "sjv.io", "pxf.io", "7eer.net", "ojrq.net", "partnerlinks.io", "shopstyle.it",
+                  "rstyle.me", "howl.me", "geni.us")
+# networks whose click tracker shares the company site's host: only these paths are affiliate links
+TRACKING_PATHS = {"shareasale.com": re.compile(r"^/(r|m-pr|u)\.cfm$", re.I),
+                  "avantlink.com": re.compile(r"^/click\.php$", re.I)}
+
+
+def _host_alternation(names) -> str:
+    return r"(^|\.)(" + "|".join(re.escape(n) for n in names) + r")$"
+
+
+AFFILIATE_TRACKING_HOST = re.compile(AMAZON_STORE + "|" + _host_alternation(TRACKING_HOSTS), re.I)
+# Hosts that can carry an affiliate link: the tracking hosts plus the networks' shared hosts. For callers that only
+# have a host and must err on the side of caution (a content refresh never removes a possible affiliate link);
+# whether one link IS an affiliate link is is_affiliate()'s decision.
+AFFILIATE_HOST = re.compile(AMAZON_STORE + "|" + _host_alternation((*TRACKING_HOSTS, *TRACKING_PATHS)), re.I)
 AFFILIATE_PATH = re.compile(r"^/(go|recommends?|out|refer|visit|link|aff|affiliate)/", re.I)
+
+
+def is_affiliate(url: str, own_host: str = "") -> bool:
+    """Is this absolute link an affiliate link? A tracking host (amzn.to, the Amazon store, sjv.io, geni.us…), a
+    network's tracking path on its shared host (shareasale.com/r.cfm, avantlink.com/click.php), or a /go/-style
+    redirect on the page's own host (`own_host`). The one definition the audit and the affiliate_rel fixer share."""
+    parts = urlsplit(url or "")
+    host = (parts.hostname or "").removeprefix("www.")
+    if not host:
+        return False
+    if AFFILIATE_TRACKING_HOST.search(host):
+        return True
+    path = parts.path or "/"
+    if any((host == name or host.endswith("." + name)) and rx.match(path) for name, rx in TRACKING_PATHS.items()):
+        return True
+    own = (own_host or "").lower().split(":")[0].removeprefix("www.")
+    return bool(own) and host == own and bool(AFFILIATE_PATH.match(path))
 AD_MARKERS = re.compile(r"adsbygoogle|googlesyndication\.com|mediavine|ezoic|adthrive|raptive|scripts\.grow\.me|journeymv|monumetric|sovrn|adsense|pubmatic|amazon-adsystem", re.I)
 DISCLOSURE = re.compile(r"(as an amazon associate|affiliate (link|commission|disclosure)|we (may )?(earn|receive|get) (a )?(small )?(commission|fee)|"
                         r"earn from qualifying purchases|this (post|article|page) (may )?contains? affiliate|paid commission|disclosure:)", re.I)
@@ -349,8 +392,7 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
             continue
         link_host = parts.netloc.lower().removeprefix("www.")
         rel = " ".join(a.get("rel") or []).lower()
-        is_aff = bool(AFFILIATE_HOST.search(link_host)) or (link_host == host and AFFILIATE_PATH.match(parts.path))
-        if is_aff:
+        if is_affiliate(href, host):
             p.affiliate_links += 1
             if link_host and link_host not in p.affiliate_hosts:
                 p.affiliate_hosts.append(link_host)
@@ -539,7 +581,8 @@ def _review_markup(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
             reviews.append({"item_count": count, "item_types": itypes, "item_names": inames,
                             "item_urls": [str(it.get("url", "")) for it in items if isinstance(it, dict) and it.get("url")],
                             "author_type": (_types(a) or [""])[0] if isinstance(a, dict) else "",
-                            "author_name": (str(a.get("name", "")) if isinstance(a, dict) else str(a or ""))[:80]})
+                            # long enough to tell a name over Google's 100-character limit
+                            "author_name": (str(a.get("name", "")) if isinstance(a, dict) else str(a or "")).strip()[:200]})
         if "aggregaterating" in types or (key == "aggregateRating" and not types):
             item = node.get("itemReviewed") or (parent if key == "aggregateRating" else None)
             items = item if isinstance(item, list) else ([item] if item else [])
