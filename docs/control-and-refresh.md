@@ -37,7 +37,8 @@ time. The op format and its rules are in `aeo/modules/refresh.py` (module docstr
   "result": {"date": "...", "status": "live | saved | unverified | failed | stale", "http_status": 403, "kind": "posts",
              "detail": "...", "backup": "backups/..."},
   "manual": ["Yoast SEO title → ...", "Yoast meta description → ..."],
-  "seo_meta": {"date": "...", "title": "...", "description": "...", "previous": {"title": "...", "meta_description": "..."}},
+  "seo_meta": {"date": "...", "title": "...", "description": "...", "previous": {"title": "...", "meta_description": "..."}}
+              | {"date": "...", "by": "owner"},
   "evidence_followup": "r-… (on a published refresh that had no first-hand material)",
   "history": [{"date": "...", "event": "drafted | approved | approval blocked | previewed | published | failed | seo meta written | evidence asked", "detail": "..."}]
 }]}
@@ -61,11 +62,26 @@ Otherwise the refresh keeps its status (`drafted`, `stale` or `failed`: still aw
 before publishing, so a refresh approved another way (chat, an old record) without it goes back to `drafted`.
 There is no auto-publish: `refresh` in `auto_fix` no longer publishes engine drafts.
 CLI: `python -m aeo decide refresh <id> approve --note '{"fact_checked": true, "evidence": {"e1": "..."}}'`.
+Approving a published, approved or rejected refresh changes nothing; a published one with an open evidence
+follow-up names it (`… is published; its evidence goes to the follow-up r-…: approve that one`).
+
+**From an issue comment** (`aeo/comment_control.py`, owner comments only): `/approve <id>`, then a `fact-checked`
+line, `eN: …` lines and/or a `waive: reason` line. An `eN:` text runs on over the following lines until the next
+`eN:`, `waive:`, `fact-checked` or command line; a blank line in it starts a new paragraph. The approval is checked
+before it is recorded (`refresh.approve_check`, the same rules as `decide`) and refused, with the reason in the
+reply, when the refresh is unknown or no longer open, the fact check or evidence is missing, an id is given twice
+or is not one the refresh asks for, a line inside it is not understood, or the note is over 4000 characters
+(non-ASCII text counts once per character). Nothing is cut. A recorded approval's reply shows, in a code block,
+exactly what will be inserted under each anchor heading. Lines outside an approval that are not understood are
+listed as ignored.
 
 **Evidence.** Each engine draft carries 1-4 `evidence_needed` asks, each anchored to an h2-h4 heading that is on
 the page or added by the draft. At publish time each answer goes in verbatim (HTML-escaped, blank lines start a new
 paragraph) as its own paragraph right under its anchor heading. It is a required edit: the same guards and the same
 all-or-nothing rule apply, and a missing anchor marks the refresh `stale`. The live re-check looks for it too.
+Before saving, a refresh counts as already in the post (published before, status not saved) only when every insert
+that can be checked is found: owner evidence by its whole text inside its anchor heading's section, other new text
+by its first 8 words when it has at least 5. A refresh with nothing checkable is never taken as published.
 
 **Drafting.** The prompt asks for what only the site can say, never invents first-hand claims, tests, numbers or
 prices, answers the page's long, specific questions inside existing sections, and never adds a section or page per
@@ -83,15 +99,21 @@ challenge is recorded as `result.status: "unverified"` with `http_status`, never
 `published`: the post was saved, with a backup). The fix log calls it `saved` with `verified: false`.
 
 **SEO fields.** When the WordPress helper is installed (`WordPress.helper_features()` has `seo_meta`) and the approval
-carries the fact check, the approved SEO title and meta description are written with `WordPress.set_seo_meta`
-(`seo_meta` records them and the previous values) and the paste action closes. Otherwise one owner action per
-refresh (`refresh-seo:<id>`) asks to paste them by hand.
+carries the fact check, the engine reads the live fields (`WordPress.get_seo_meta`) and writes the approved SEO title
+and meta description with `WordPress.set_seo_meta` only into a field that is empty or still holds its `seo_current`
+value; `seo_meta` records what was written and, under `previous`, what it replaced, and the paste action closes. A
+field that already holds the approved value is not written again (`seo_meta: {"date", "by": "owner"}`). A field
+that holds anything else was set by hand: nothing is written and the paste action stays, as it does when the
+fields cannot be read. Otherwise one owner action per refresh (`refresh-seo:<id>`) asks to paste them by hand.
+Once the owner closes or dismisses that action (a close by the sweep does not count), the engine never writes
+them: the record gets `seo_meta: {"date", "by": "owner"}` and `manual` empties.
 
 **Evidence follow-ups.** The two refreshes published on plantastichaven on 2026-11-30 (`r-3426-20261130`,
 `r-3442-20261130`) were Claude-written expansions with no first-hand material. They are not reverted: each gets an
 evidence-only follow-up refresh (no edits, 3 asks) and the site gets one owner action (`refresh-evidence:<domain>`)
-naming what to add and under which heading. Approving a follow-up with evidence inserts it; the action closes when
-every follow-up is published or rejected.
+naming what to add and under which heading. Approving a follow-up (`r-plantastichaven-<post id>-<date>`, named in
+the action) with evidence inserts it; the published refreshes themselves cannot be approved again. The action
+closes when every follow-up is published or rejected.
 
 ## Remote control (Cloudflare Pages Functions, `functions/api/`)
 
@@ -113,8 +135,8 @@ done|dismiss (the action id), `panel` approve (`<domain>:1,3` or `<domain>:all`)
 faq_schema, answer_box, internal_links, refresh).
 
 Without the API, the same decision works from anywhere GitHub does (the mobile app included):
-Actions → AEO autopilot → Run workflow, command `decide`, args `refresh r-3426-20261130 approve`.
-Locally: `python -m aeo decide refresh r-3426-20261130 approve`.
+Actions → AEO autopilot → Run workflow, command `decide`, args `refresh r-plantastichaven-3426-<date> approve`
+(a refresh approval also needs its `--note`, above). Locally: `python -m aeo decide refresh r-plantastichaven-3426-<date> approve --note '…'`.
 
 Pages project settings (Settings → Variables and Secrets): `GITHUB_TOKEN` (fine-grained, this repository
 only: Actions read/write, Contents read/write), `GITHUB_REPO` (`douphealth/aeo-optimization`),
@@ -131,7 +153,7 @@ in previews and errors are 1-based, like the dashboard's "Edit N".
 
 ```json
 {"id": "d-…", "at": "2026-11-30T15:00:00.123Z", "by": "owner",
- "kind": "refresh", "target": "r-3426-20261130", "decision": "approve", "note": ""}
+ "kind": "refresh", "target": "r-plantastichaven-3426-20261201", "decision": "approve", "note": "{\"fact_checked\": true, …}"}
 ```
 
 One file per decision, so the dashboard and the autopilot never edit the same file. `by` is "owner", never a

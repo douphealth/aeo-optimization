@@ -78,6 +78,7 @@ PUBLISH_PER_DAY = 1              # refreshes published per site per day
 PUBLISH_PER_WEEK = 3             # ... and per rolling 7 days
 GROWTH_WARN = 0.6                # a draft growing the page by more than this share of words is flagged to the owner
 MAX_EVIDENCE = 4
+WAIVE_MAX = 500                  # characters of a waived reason kept on the approval record
 EVIDENCE_KINDS = ("experience", "measurement", "photo", "source")
 FACT_CHECK_DOC = "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
 # first-hand claims and prices only the owner can make: a draft op that adds one the page does not already carry is dropped
@@ -805,6 +806,12 @@ def approval_problem(rec: dict, approval: dict | None) -> str:
     return ""
 
 
+def evidence_paragraphs(text: str) -> list[str]:
+    """The paragraphs an evidence answer becomes on the page: a blank line starts a new one, and the spaces and
+    line breaks inside one collapse to single spaces. Nothing else changes (the owner's words go in verbatim)."""
+    return [" ".join(p.split()) for p in re.split(r"\n\s*\n", str(text or "")) if p.strip()]
+
+
 def evidence_ops(rec: dict) -> list[dict]:
     """The owner's evidence as edits: verbatim, HTML-escaped, its own paragraph right under its anchor heading.
     Required, so a missing anchor or a failed guard stops the whole refresh (all or nothing)."""
@@ -814,9 +821,8 @@ def evidence_ops(rec: dict) -> list[dict]:
         text = given.get(str(e.get("id"))) if isinstance(e, dict) else None
         if not text:
             continue
-        paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", text) if p.strip()]
         out.append({"op": "insert_after_heading", "match": e.get("anchor", ""), "required": True, "allow_drop": [], "evidence": e["id"],
-                    "html": "".join(f"<p>{H.escape(p, quote=False)}</p>" for p in paras)})
+                    "html": "".join(f"<p>{H.escape(p, quote=False)}</p>" for p in evidence_paragraphs(text))})
     return out
 
 
@@ -882,14 +888,40 @@ def manual_steps(rec: dict) -> list[str]:
     return out
 
 
+def _missing(rid: str) -> str:
+    return f"no single refresh {rid} (missing, or the id exists on several sites: use <domain>:<id>)"
+
+
+def _not_open(domain: str, rid: str, rec: dict) -> str:
+    """Why this refresh cannot be approved any more ('' when it can). A published refresh that has an open evidence
+    follow-up points to it: that is where the owner's evidence goes."""
+    if rec["status"] in ("drafted", "stale", "failed"):
+        return ""
+    follow = rec.get("evidence_followup")
+    hit = find(f"{domain}:{follow}") if follow else None
+    hint = f"; its evidence goes to the follow-up {follow}: approve that one" if hit and hit[2].get("status") in ("drafted", "stale", "failed") else ""
+    return f"{rid} is {rec['status']}{hint}"
+
+
+def approve_check(rid: str, note) -> tuple[dict | None, str]:
+    """The refresh that `decide(rid, "approve", note=note)` would act on, and why it would not approve it ('' when it
+    would). Reads only: for checking an approval before it is recorded (an issue comment)."""
+    hit = find(rid)
+    if not hit:
+        return None, _missing(rid)
+    domain, _, rec = hit
+    return rec, _not_open(domain, rid, rec) or approval_problem({**rec, "requires": requires(rec)}, parse_note(note))
+
+
 def decide(rid: str, decision: str, day: date, by: str = "owner", via: str = "cli", note: str = "") -> str:
     hit = find(rid)
     if not hit:
-        return f"no single refresh {rid} (missing, or the id exists on several sites: use <domain>:<id>)"
+        return _missing(rid)
     domain, items, rec = hit
     if decision == "approve":
-        if rec["status"] not in ("drafted", "stale", "failed"):
-            return f"{rid} is {rec['status']}"
+        settled = _not_open(domain, rid, rec)
+        if settled:
+            return settled
         ap = parse_note(note)
         rec["requires"] = requires(rec)
         problem = approval_problem(rec, ap)
@@ -901,7 +933,7 @@ def decide(rid: str, decision: str, day: date, by: str = "owner", via: str = "cl
         asked = set(rec["requires"]["evidence"])
         rec.update(status="approved", approved={
             "by": by, "on": str(day), "via": via, "note": "" if ap else str(note or "")[:500], "fact_checked": True,
-            "evidence": {k: v for k, v in _given(ap).items() if k in asked}, "waived": str(ap.get("waived") or "")[:500]})
+            "evidence": {k: v for k, v in _given(ap).items() if k in asked}, "waived": str(ap.get("waived") or "")[:WAIVE_MAX]})
         rec.pop("blocked", None)
     elif decision == "reject":
         if rec["status"] == "published":
@@ -970,13 +1002,40 @@ def _snippets(rec: dict, applied: list[int]) -> tuple[list[str], list[str]]:
     return show, []
 
 
+def _evidence_in_place(raw: str, op: dict) -> bool:
+    """True when the owner's evidence of this op already sits, whole, in its anchor heading's section."""
+    want = norm_text(re.sub(r"<[^>]+>", " ", op.get("html", "")))
+    if not want:
+        return False
+    try:
+        u = heading(raw, op.get("match", ""))
+    except RefreshError:
+        return False
+    return want in visible(raw, u.end, section_end(raw, u))[0]
+
+
 def already_in(raw: str, rec: dict) -> bool:
     """True when every insert and replacement of the refresh is already in the post (it was published before but
-    its status was not saved): publishing again would duplicate content."""
-    text = visible(raw)[0]
-    show, _ = _snippets(rec, list(range(len(rec.get("ops") or []))))
-    adds = [o for o in rec.get("ops") or [] if (o or {}).get("html") and o.get("op") not in ("replace_heading",)]
-    return bool(adds) and all(s in text for s in show if len(s.split()) >= 5)
+    its status was not saved): publishing again would duplicate content. Owner evidence counts only when its whole
+    text sits under its anchor heading; other new text by its first 8 words when it has at least 5 (a shorter text
+    could be one the post already had). An insert that cannot be checked proves nothing: with no checkable insert
+    the refresh is not in the post."""
+    text, checks, adds = None, [], 0
+    for o in rec.get("ops") or []:
+        o = o or {}
+        if not o.get("html"):
+            continue
+        if o.get("evidence"):
+            ok = _evidence_in_place(raw, o)
+        else:
+            words = norm_text(re.sub(r"<[^>]+>", " ", o["html"])).split()[:8]
+            if len(words) < 5:
+                continue
+            text = visible(raw)[0] if text is None else text
+            ok = " ".join(words) in text
+        checks.append(ok)
+        adds += o.get("op") != "replace_heading"
+    return adds > 0 and all(checks)
 
 
 def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -> dict:
@@ -1242,8 +1301,10 @@ LEGACY_EVIDENCE = {
 
 
 def _closed_by_owner(domain: str, key: str) -> bool:
-    """The owner closed or dismissed this action: the engine stops raising it."""
-    return any(r.get("site") == domain and r.get("key") == key and r.get("status") == "done" for r in store.actions())
+    """The owner closed or dismissed this action: the engine stops raising it. A close by store.sweep ("not
+    re-detected") is the engine's, not the owner's."""
+    return any(r.get("site") == domain and r.get("key") == key and r.get("status") == "done"
+               and "not re-detected on" not in str(r.get("evidence") or "") for r in store.actions())
 
 
 def _close(domain: str, key: str, day: date, evidence: str) -> None:
@@ -1297,33 +1358,69 @@ def evidence_followups(ctx: Ctx, site: Site) -> int:
     return len(pend)
 
 
+def _live_seo(wp: WordPress, kind: str, post_id: int) -> dict | None:
+    """The SEO title and description the post's SEO plugin holds now ({"title", "description"}, "" when unset),
+    read through the helper; None when they cannot be read."""
+    read = getattr(wp, "get_seo_meta", None)
+    if read is None:
+        return None
+    try:
+        got = read(kind, post_id)
+    except (requests.RequestException, NoAccess, ValueError):
+        return None
+    return got if isinstance(got, dict) else None
+
+
+def _same(a, b) -> bool:
+    return " ".join(str(a or "").split()) == " ".join(str(b or "").split())
+
+
 def seo_meta(ctx: Ctx, site: Site, rec: dict, wp: WordPress | None, apply: bool) -> str:
-    """The approved SEO title and meta description: written through the helper plugin when it is installed and the
-    approval carries the fact check, else left to the owner as one paste action. Returns written|action|none."""
+    """The approved SEO title and meta description: written through the helper plugin when it is installed, the
+    approval carries the fact check and each field still holds what it held before (empty, or its value when the
+    refresh was drafted), else left to the owner as one paste action. A field that already holds the approved value
+    is not written again; one that holds anything else was set by hand and is never overwritten. Once the owner
+    closes the paste action, the engine leaves both fields to them. Returns written|owner|action|none."""
     if rec.get("status") != "published" or not rec.get("manual") or rec.get("seo_meta"):
         return "none"
     key = f"refresh-seo:{rec['id']}"
+    if _closed_by_owner(site.domain, key):      # pasted (perhaps edited) or declined by the owner: never written over
+        rec["seo_meta"] = {"date": str(ctx.day), "by": "owner"}
+        rec["manual"] = []
+        _event(rec, ctx.day, "seo meta left to the owner", "the owner closed the paste action")
+        return "owner"
     try:
         feats = (getattr(wp, "helper_features", None) or (lambda: frozenset()))() if (apply and wp is not None) else frozenset()
     except (requests.RequestException, NoAccess, ValueError):
         feats = frozenset()          # helper unreachable: the owner action stays
     if "seo_meta" in feats and (rec.get("approved") or {}).get("fact_checked") and (rec.get("result") or {}).get("post_id"):
         cur = rec.get("seo_current") or {}
-        title = rec.get("seo_title") if rec.get("seo_title") and rec.get("seo_title") != cur.get("title") else None
-        desc = rec.get("meta_description") if rec.get("meta_description") and rec.get("meta_description") != cur.get("meta_description") else None
-        try:
-            ok = wp.set_seo_meta(rec["result"].get("kind") or "posts", rec["result"]["post_id"], title=title, description=desc)
-        except (requests.RequestException, NoAccess, ValueError):
-            ok = False
-        if ok:
-            rec["seo_meta"] = {"date": str(ctx.day), "title": title, "description": desc, "previous": cur}
-            rec["manual"] = []
-            _event(rec, ctx.day, "seo meta written", "SEO title and meta description saved through the helper")
-            _close(site.domain, key, ctx.day, "written by the engine through the helper")
-            return "written"
-    if not _closed_by_owner(site.domain, key):
-        store.add_action(site.domain, f"Paste the approved SEO fields for {rec['url']} in the SEO plugin: " + "; ".join(rec["manual"]),
-                         "refresh", ctx.owner, link=rec["url"], evidence=f"refresh {rec['id']} published without them", when=ctx.day, key=key)
+        kind, pid = rec["result"].get("kind") or "posts", rec["result"]["post_id"]
+        live = _live_seo(wp, kind, pid)
+        write, previous, by_hand = {}, {}, []
+        for field, cur_key, new in (("title", "title", rec.get("seo_title")), ("description", "meta_description", rec.get("meta_description"))):
+            if live is None or not new or new == cur.get(cur_key) or _same(live.get(field), new):
+                continue
+            if _same(live.get(field), "") or _same(live.get(field), cur.get(cur_key)):
+                write[field], previous[cur_key] = new, str(live.get(field) or "")
+            else:
+                by_hand.append(field)
+        if live is not None and not by_hand:
+            try:
+                ok = (wp.set_seo_meta(kind, pid, title=write.get("title"), description=write.get("description"))
+                      if write else True)            # nothing to write: the fields already hold the approved values
+            except (requests.RequestException, NoAccess, ValueError):
+                ok = False
+            if ok:
+                rec["seo_meta"] = ({"date": str(ctx.day), "title": write.get("title"), "description": write.get("description"),
+                                    "previous": previous} if write else {"date": str(ctx.day), "by": "owner"})
+                rec["manual"] = []
+                _event(rec, ctx.day, "seo meta written" if write else "seo meta already set",
+                       "SEO fields saved through the helper" if write else "the SEO plugin already holds the approved values")
+                _close(site.domain, key, ctx.day, "written by the engine through the helper" if write else "already set in the SEO plugin")
+                return "written" if write else "owner"
+    store.add_action(site.domain, f"Paste the approved SEO fields for {rec['url']} in the SEO plugin: " + "; ".join(rec["manual"]),
+                     "refresh", ctx.owner, link=rec["url"], evidence=f"refresh {rec['id']} published without them", when=ctx.day, key=key)
     return "action"
 
 
@@ -1388,8 +1485,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
             ctx.log(f"[{site.domain}] refresh {rec.get('id')}: {type(exc).__name__}: {str(exc)[:160]}")
         save(site.domain, items)
     for rec in items:             # published (now or before): SEO fields still to write, or to paste by hand
-        if seo_meta(ctx, site, rec, wp, apply) == "written":
+        done = seo_meta(ctx, site, rec, wp, apply)
+        if done == "written":
             _bump(out, "seo_written")
+        if done in ("written", "owner"):
             save(site.domain, items)
     held, why = hold(ctx.day) if draft_new else (False, "")
     if held:
