@@ -1,12 +1,15 @@
 """SEO traffic opportunities from Search Console and Bing (weekly): the fastest ways to more clicks.
 
   striking   queries ranking 4-15 with real impressions: answer them directly in the section that covers them
-  questions  question and long (6+ word) queries a page already gets impressions for: add a specific answer for
-             them to that page, grouped per page (one page answers many related questions)
-  gap        a question no page on the site covers: a new page, only if the owner has first-hand material for it;
-             owner-gated and at most 1 per site per 30 days (Google treats pages made per query variation as scaled
-             content abuse: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
-  video      up to 3 how-to / visual queries with impressions: record a short video and embed it on the page (unvalued)
+  questions  question and long (6+ word) queries a page already gets impressions for (Search Console's page, else
+             the page Bing ranks): add a specific answer for them to that page, grouped per page (one page answers
+             many related questions); valued up to position 3 from 4-15 and up to 10 from further down, else unvalued
+  gap        a question (never just a long query) no page on the site covers and no page ranks top 20 for on either
+             engine: a new page, only if the owner has first-hand material for it; owner-gated and at most 1 per site
+             per 30 days, counted from the day it is raised to the owner (Google treats pages made per query variation
+             as scaled content abuse: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+  video      up to 3 visual queries with 30+ impressions where the page ranks top 20: record a short video and embed
+             it on the page (unvalued)
   decay      pages whose clicks fell 40%+ against a snapshot three or more weeks old: refresh
              (only while search-console-seo has no prior window; its declining pages replace it after)
 
@@ -31,10 +34,13 @@ from .panel import QUESTIONISH
 CTR = {1: 0.28, 2: 0.15, 3: 0.10, 4: 0.07, 5: 0.05, 6: 0.04, 7: 0.03, 8: 0.025, 9: 0.02, 10: 0.018}
 LONG_QUERY = 6                    # words: Google's December 2026 core update targets longer, more complex questions
 NEW_PAGE_EVERY_DAYS = 30
+POST_LINES = 12                   # the channel post's line cap (publish() keeps the first 12)
 MAX_VIDEOS = 3
-VISUAL = re.compile(r"\b(how to|how do (i|you)|step by step|diy|install|set ?up|assemble|repot|propagat\w*|prun\w*|"
-                    r"repair|clean|replace|identify|tutorial|demo|what does .+ look like|looks? like|pictures?|photos?|"
-                    r"before and after)\b", re.I)
+VIDEO_MIN_IMPRESSIONS, VIDEO_MAX_POSITION = 30, 20     # demand a video needs: 28-day impressions, and the page shows
+# a task you show or a thing you look at; a bare "how to" ("how to find destiny number") is not visual
+VISUAL = re.compile(r"\b(step by step|diy|install|set ?up|assemble|repot|propagat\w*|prun\w*|trim|tie|fold|sew|knit|"
+                    r"mount|wire|seal|repair|clean|replace|identify|tutorial|demo|what does .+ look like|looks? like|"
+                    r"pictures?|photos?|before and after)\b", re.I)
 UTILITY_DOC = "https://developers.google.com/search/docs/ranking/principles-for-ranking-results"
 VIDEO_WHY = ("Google ranks every result format, videos included, on its utility for the query (" + UTILITY_DOC + "). "
              "Reported by SISTRIX (UK data, November 2026 core update): YouTube was the one stand-out gainer. Reported by an "
@@ -64,16 +70,62 @@ def _quoted(qs: list[str], n: int = 3) -> str:
     return "; ".join(f'"{q}"' for q in qs[:n]) + more
 
 
+def _num(v) -> float:
+    try:
+        return float(v or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _ranked_page(rows: list[dict]) -> dict | None:
+    """Of the rows naming a page for one query, the page that gets it most (most impressions, then best position)."""
+    rows = [r for r in rows if r.get("page")]
+    return min(rows, key=lambda r: (-_num(r.get("impressions")), _num(r.get("position")) or 999)) if rows else None
+
+
+def question_gain(position: float, impressions: float) -> float:
+    """Clicks/28d est. from answering a question on the page that gets it: up to position 3 from striking distance
+    (4-15, as the striking items), up to position 10 from further down. 0 when it already ranks there."""
+    target = 3 if position <= 15 else 10
+    return impressions * max(0.0, expected_ctr(target) - expected_ctr(position))
+
+
 def questions(sd, audit_rows: dict, used: set, skip_q: set) -> list[dict]:
-    """Question and long queries, mapped to the page that already gets them (Search Console page x query) and grouped
-    per page: one item per page. A question no page covers is a new-page candidate ("gap"), one item per query."""
+    """Question and long queries, mapped to the page that already gets them and grouped per page: one item per page.
+    Search Console rows name their page; a Bing query goes to the page Bing ranks for it (Bing's page x query data),
+    else the page Search Console shows for it, and only then to the best title match.
+
+    A query no page covers is a new-page candidate ("gap"), one item per query, and only when it is a question: a long
+    query without one is never a new page. A query that ranks in the top 20 on either engine is covered by a page
+    already, so it is never a gap."""
+    bing_pages: dict[str, list[dict]] = {}
+    for r in sd.bing_page_queries:
+        bing_pages.setdefault((r.get("query") or "").strip().lower(), []).append(r)
+    gsc_pages: dict[str, list[dict]] = {}
+    for r in sd.queries:
+        gsc_pages.setdefault((r.get("query") or "").strip().lower(), []).append(r)
+    used_q = {q for _, q in used}
+    ranked: dict[str, float] = {}           # best position of every query on either engine
+    for q in sd.queries + sd.bing_queries:
+        pos = _num(q.get("position"))
+        if pos > 0:
+            ranked[q["query"]] = min(ranked.get(q["query"], 99.0), pos)
+
     groups: dict[str, dict] = {}
     homeless: dict[str, dict] = {}
-    for q in sd.queries + [dict(b, page="") for b in sd.bing_queries]:
-        text, imp, pos = q["query"], float(q["impressions"] or 0), float(q["position"] or 0)
+    rows = [dict(q, source="gsc") for q in sd.queries] + [dict(b, page="", source="bing") for b in sd.bing_queries]
+    for q in rows:
+        text, imp, pos = q["query"], _num(q["impressions"]), _num(q["position"])
         words = len(text.split())
         if text in skip_q or words < 3 or not (QUESTIONISH.search(text) or words >= LONG_QUERY) or 0 < pos <= 3:
             continue
+        if q["source"] == "bing":
+            if text in used_q:            # Search Console already has this query handled on a page: count it once
+                continue
+            key = text.strip().lower()
+            hit = _ranked_page(bing_pages.get(key, [])) or _ranked_page(gsc_pages.get(key, []))
+            if hit:
+                q["page"] = hit["page"]
         if q.get("page") and (norm_url(q["page"]), text) in used:
             continue
         row = (audit_rows.get(norm_url(q["page"])) or {"url": q["page"]}) if q.get("page") else None
@@ -88,6 +140,7 @@ def questions(sd, audit_rows: dict, used: set, skip_q: set) -> list[dict]:
         cur = g["queries"].setdefault(text, {"impressions": 0.0, "position": pos or 99})
         cur["impressions"] += imp
         cur["position"] = min(cur["position"], pos or 99)
+    grouped = {t for g in groups.values() for t in g["queries"]}
     out = []
     for g in groups.values():
         qs = sorted(g["queries"].items(), key=lambda kv: -kv[1]["impressions"])
@@ -95,12 +148,15 @@ def questions(sd, audit_rows: dict, used: set, skip_q: set) -> list[dict]:
         if total < 40:
             continue
         names = [k for k, _ in qs][:12]
+        gain = round(sum(question_gain(v["position"], v["impressions"]) for _, v in qs), 1)
         out.append({"type": "questions", "page": g["page"], "query": names[0], "queries": names, "clicks": 0, "impressions": total,
                     "position": round(sum(v["position"] * v["impressions"] for _, v in qs) / max(total, 1), 1),
                     "action": f"add a specific answer for these {len(names)} question{'s' if len(names) != 1 else ''} to "
                               f"{urlsplit(g['page']).path or g['page']}, inside the sections that cover them: {_quoted(names)}",
-                    "impact": round(sum(v["impressions"] * max(0.0, expected_ctr(10) - expected_ctr(v["position"])) for _, v in qs), 1)})
+                    "impact": gain or None})        # a gain the data cannot support is left unvalued, never "+0"
     for h in homeless.values():
+        if h["query"] in grouped or ranked.get(h["query"], 99.0) <= 20 or not QUESTIONISH.search(h["query"]):
+            continue
         if h["impressions"] >= 40:
             out.append({"type": "gap", "page": "", "query": h["query"], "clicks": 0, "impressions": h["impressions"], "position": h["position"],
                         "action": f'decide: a new page for "{h["query"]}" only if you have first-hand material for it (no page on the '
@@ -109,12 +165,22 @@ def questions(sd, audit_rows: dict, used: set, skip_q: set) -> list[dict]:
     return out
 
 
-def videos(sd, audit_rows: dict, skip_q: set) -> list[dict]:
-    """Up to 3 how-to / visual queries with impressions, one per page: a short video embedded on the page. Unvalued:
-    the data cannot say what a video earns."""
+def worth_a_video(q: dict) -> bool:
+    """A video costs the owner hours: only for a query with real demand (VIDEO_MIN_IMPRESSIONS+ impressions in 28
+    days) that the page already shows for (top VIDEO_MAX_POSITION)."""
+    pos = _num(q.get("position"))
+    return _num(q.get("impressions")) >= VIDEO_MIN_IMPRESSIONS and 0 < pos <= VIDEO_MAX_POSITION
+
+
+def videos(sd, audit_rows: dict, skip_q: set, floor: bool = False) -> list[dict]:
+    """Up to 3 visual queries (a task you show, not every "how to") with impressions, one per page: a short video
+    embedded on the page. Unvalued: the data cannot say what a video earns. `floor` keeps only queries worth a video
+    (worth_a_video); run() always sets it, so no owner is asked to record a video for a handful of impressions."""
     best: dict[str, dict] = {}
-    for q in sorted(sd.queries, key=lambda r: -float(r["impressions"] or 0)):
-        if q["query"] in skip_q or not float(q["impressions"] or 0) or not VISUAL.search(q["query"]) or not q.get("page"):
+    for q in sorted(sd.queries, key=lambda r: -_num(r["impressions"])):
+        if q["query"] in skip_q or not _num(q["impressions"]) or not VISUAL.search(q["query"]) or not q.get("page"):
+            continue
+        if floor and not worth_a_video(q):
             continue
         best.setdefault(norm_url(q["page"]), q)
     out = []
@@ -127,9 +193,9 @@ def videos(sd, audit_rows: dict, skip_q: set) -> list[dict]:
 
 
 def find(site: Site, sd, audit_rows: dict, snapshots: dict | None = None, covered: set | None = None,
-         covered_queries: set | None = None) -> list[dict]:
+         covered_queries: set | None = None, video_floor: bool = False) -> list[dict]:
     """covered: (page, query) pairs search-console-seo already reports; covered_queries: queries it reports for
-    every page (split queries), so no striking or gap item contradicts a consolidation."""
+    every page (split queries), so no striking or gap item contradicts a consolidation. video_floor: see videos()."""
     items = []
     seen = set(covered or ())
     skip_q = set(covered_queries or ())
@@ -147,7 +213,7 @@ def find(site: Site, sd, audit_rows: dict, snapshots: dict | None = None, covere
                           "action": f'answer "{q["query"]}" directly in the section that covers it (its first one or two sentences)',
                           "impact": round(gain, 1)})
     items += questions(sd, audit_rows, set(covered or ()) | striking, skip_q)
-    items += videos(sd, audit_rows, skip_q)
+    items += videos(sd, audit_rows, skip_q, floor=video_floor)
     # decay against an older snapshot
     for url, old_clicks in (snapshots or {}).items():
         now = sd.pages.get(url, {}).get("clicks", 0)
@@ -197,9 +263,13 @@ def run(ctx: Ctx, site: Site) -> dict:
     covered = {(norm_url(i.get("page", "")), i.get("query", "")) for i in gsc.get("items", [])}
     split = {i.get("query", "") for i in gsc.get("items", []) if i.get("type") == "cannibalization"}
     snaps = _snapshot(site, sd, day)
-    items = find(site, sd, audit_rows, snaps if gsc.get("mode", "current-only") == "current-only" else {}, covered, split)
+    items = find(site, sd, audit_rows, snaps if gsc.get("mode", "current-only") == "current-only" else {}, covered, split,
+                 video_floor=True)
     prev = store.read_json(store.data("opportunities", f"{site.domain}.json"), {}) or {}
-    items, held, offered = gate_new_pages(items, prev, day)
+    items, held, window_open = gate_new_pages(items, prev, day)
+    raised = [i for i in items if i["type"] not in ("template", "video")][:3]      # these become actions and Do next
+    # the 30-day window starts only when a candidate actually reaches the owner, not when one was merely listed
+    offered = window_open and any(i["type"] == "gap" for i in raised)
     last_new = str(day) if offered else prev.get("last_new_page", "")
     template = title_template(audit_rows)
     if template:
@@ -208,7 +278,7 @@ def run(ctx: Ctx, site: Site) -> dict:
                       "action": template["action"], "impact": 60.0})
     store.write_json(store.data("opportunities", f"{site.domain}.json"), {"updated": str(day), "items": items[:300], "last_new_page": last_new,
                                                                          "new_pages_held": held})
-    for it in [i for i in items if i["type"] not in ("template", "video")][:3]:
+    for it in raised:
         where = urlsplit(it["page"]).path if it["page"] else "a new page"
         owner = ctx.owner if it["type"] == "gap" else "agent"           # a new page is the owner's call
         store.add_action(site.domain, it["action"] if it["type"] in ("gap", "questions") else f"{it['action']} on {where}", f"seo:{it['type']}", owner,
@@ -224,14 +294,16 @@ def run(ctx: Ctx, site: Site) -> dict:
             lines.append(f"{n}. Eng: {it['action']} · sitewide")
         else:
             who = ctx.owner if it["type"] == "gap" else "agent"
-            lines.append(f"{n}. {who}: {it['action']} · {it['page'] or 'new page'} · +{it['impact']:.0f} clicks/28d est., low confidence")
+            value = f"+{it['impact']:.0f} clicks/28d est., low confidence" if it["impact"] else "unvalued"
+            lines.append(f"{n}. {who}: {it['action']} · {it['page'] or 'new page'} · {value}")
     if vids:
         lines.append(f"{len(lines)}. {ctx.owner}: {vids[0]['action']} · unvalued · Google ranks videos on utility like any result: {UTILITY_DOC}")
     lines.append(f"*SEO opportunities — {store.fmt_short(day)}* · {counts['striking']} striking-distance · {counts['questions']} pages with "
                  f"unanswered questions · {counts['gap']} new-page candidate (1 per {NEW_PAGE_EVERY_DAYS} days; {held} held) · "
                  f"{counts['video']} video ideas · {counts['decay']} decaying")
     lines.append("*Why*")
-    for it in [i for i in items if i["type"] != "video"][3:8]:
+    room = POST_LINES - len(lines) - 1          # the Details link is the last line and must fit under the cap
+    for it in [i for i in items if i["type"] != "video"][3:3 + max(0, min(5, room))]:
         lines.append(f"• {it['type']} · \"{it['query']}\" · pos {it['position']:.1f} · {int(it['impressions'])} impr.")
     lines.append(f"Details → {ctx.link(f'data/opportunities/{site.domain}.json')}")
     return {"items": len(items), "counts": counts, "post": publish(ctx, "opportunities", site, lines)}
@@ -239,7 +311,8 @@ def run(ctx: Ctx, site: Site) -> dict:
 
 def gate_new_pages(items: list[dict], prev: dict, day) -> tuple[list[dict], int, bool]:
     """Keep at most one new-page candidate per site per NEW_PAGE_EVERY_DAYS (the one with the most demand); inside
-    the window only the one already offered stays listed, the others are held. Returns (items, held, newly offered)."""
+    the window only the one already offered stays listed, the others are held. Returns (items, held, open): `open` is
+    true when the window is open and a candidate is kept; run() starts a new window only if that candidate is raised."""
     prev = prev or {}
     gaps = [i for i in items if i["type"] == "gap"]
     last = str(prev.get("last_new_page") or "")

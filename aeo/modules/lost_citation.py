@@ -119,12 +119,22 @@ def already_alerted(flag: dict, alerts: list[dict]) -> bool:
                                and str(a.get("date", "")) >= since for a in alerts)
 
 
-def _fix(ctx: Ctx, site: Site, flag: dict, y_rows: list[dict], b_rows: list[dict], audit_rows: dict) -> str:
-    """Compare the top 2 cited pages now with our best page; propose one action."""
+def cited_before(site: Site, flag: dict, history: list[dict]) -> list[str]:
+    """Our pages engines cited for the flag's question before the loss began (its `since`), the flag's engine first,
+    then newest first. A stable loss spans several sampled days, so the last 7 calendar days can hold only absent
+    answers: the whole loaded history is searched, not just that week."""
+    since = flag.get("since") or "9999-12-31"
+    rows = [a for a in history if a.get("qid") == flag["qid"] and str(a.get("created", ""))[:10] < since]
+    rows.sort(key=lambda a: (a.get("engine") == flag["engine"], str(a.get("created", ""))), reverse=True)
+    return list(dict.fromkeys(c["url"] for a in rows for c in a.get("citations", []) if site.owns(c["url"])))
+
+
+def _fix(ctx: Ctx, site: Site, flag: dict, y_rows: list[dict], history: list[dict], audit_rows: dict) -> str:
+    """Compare the top 2 cited pages now with our best page (the one engines cited before the loss); propose one
+    action. `history` is every answer before Y the run loaded (HISTORY_DAYS)."""
     y = [a for a in y_rows if a["qid"] == flag["qid"] and a["engine"] == flag["engine"]]
     cited_now = [c["url"] for a in y for c in a.get("citations", []) if not site.owns(c["url"])][:2]
-    ours_before = [c["url"] for a in b_rows if a["qid"] == flag["qid"] for c in a.get("citations", []) if site.owns(c["url"])]
-    ours = best_owned_page(audit_rows, flag["question"], ours_before)
+    ours = best_owned_page(audit_rows, flag["question"], cited_before(site, flag, history))
     gaps = []
     for u in cited_now:
         p = fetch_page(u)
@@ -163,7 +173,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     for f in flags:
         if f["type"] in ("LOST NAME", "LOST CITE", "TAKEOVER"):
-            f["fix"] = _fix(ctx, site, f, y_rows, b_rows, audit_rows)
+            f["fix"] = _fix(ctx, site, f, y_rows, older, audit_rows)
         elif f["type"] == "NEW SOURCE":
             f["fix"] = f"add {f['domain']} to the weekly citation hunt"
         else:
@@ -235,9 +245,24 @@ def run(ctx: Ctx, site: Site) -> dict:
         e, n = by_engine.most_common(1)[0]
         reason = f"{n} lost flags on {e} today"
     elif rate_y is not None and rate_b and rate_y < rate_b / 2:
+        # on purpose independent of the flags: the first days of a broad loss raise no stable-loss flag yet, and a
+        # loss alerted already is not re-flagged, but the drop in the name rate is still news for the owner
         reason = f"ChatGPT name rate {rate_y:.0%} today vs {rate_b:.0%} last week"
     if reason:
-        top = next((f for f in flags if f["type"] != "NEW SOURCE"), flags[0])
+        top = next((f for f in flags if f["type"] != "NEW SOURCE"), flags[0] if flags else None)
+        do = top.get("fix", "review the alert") if top else rate_drop_action(chat_y, chat_b)
         dm = owner_dm(ctx, "lost-citation", site, [reason, f"Post → reports/{day}/lost-citation.md",
-                                                     f"Do: {top.get('fix', 'review the alert')}", "Reply here if a decision is needed."])
+                                                     f"Do: {do}", "Reply here if a decision is needed."])
     return {"flags": len(flags), "counts": dict(counts), "post": res, "dm": dm}
+
+
+def rate_drop_action(chat_y: list[dict], chat_b: list[dict]) -> str:
+    """The DM's one thing to do when the ChatGPT name rate halved and no flag is new today: the questions ChatGPT
+    named in the prior 7 days and did not name today."""
+    named_before = {a["qid"] for a in chat_b if a.get("named")}
+    dropped = list(dict.fromkeys(a.get("question") or a["qid"] for a in chat_y if a["qid"] in named_before and not a.get("named")))
+    if dropped:
+        more = f" and {len(dropped) - 1} more" if len(dropped) > 1 else ""
+        return f'review ChatGPT\'s answers to "{dropped[0]}"{more}: named in the prior 7 days, not today'
+    named_y = sum(1 for a in chat_y if a.get("named"))
+    return f"review today's {len(chat_y)} ChatGPT answers ({named_y} name us) in the Alert log"
