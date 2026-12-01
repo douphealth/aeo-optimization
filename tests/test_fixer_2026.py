@@ -667,7 +667,7 @@ def test_code_snippets_is_installed_from_wordpress_org_and_activated():
     s, said = PluginSession(), []
     assert ih.ensure_code_snippets("example.com", s, say=said.append) is True
     assert s.posts == [("wp/v2/plugins", {"slug": "code-snippets", "status": "active"})]
-    assert "installed and activated" in said[-1]
+    assert any("installed and activated" in m for m in said) and "no other snippet is active" in said[-1]
 
 
 def test_an_inactive_code_snippets_is_switched_on_and_an_active_one_left_alone():
@@ -750,3 +750,38 @@ def test_isolate_and_reactivate_need_exactly_one_site():
     ih = _installer()
     assert ih.main(["--isolate"]) == 2
     assert ih.main(["--reactivate", "1", "--site", "a.com", "--site", "b.com"]) == 2
+
+
+class DormantSession(PluginSession):
+    """Code Snippets was switched off with snippets still flagged active: activating the plugin starts them."""
+
+    def __init__(self, stuck=False):
+        super().__init__("inactive")
+        self.stuck = stuck
+        self.snips = [{"id": 5, "name": "Old title layer", "active": True}, {"id": 6, "name": "Off", "active": False}]
+
+    def get(self, url, params=None, timeout=None):
+        if url.endswith("/code-snippets/v1/snippets"):
+            return Resp(200, [dict(x) for x in self.snips])
+        return super().get(url, params, timeout)
+
+    def post(self, url, json=None, timeout=None):
+        if url.endswith("/deactivate"):
+            self.posts.append((url.rsplit("/wp-json/", 1)[1], None))
+            if not self.stuck:
+                next(x for x in self.snips if url.endswith(f"/{x['id']}/deactivate"))["active"] = False
+            return Resp(200, {})
+        return super().post(url, json, timeout)
+
+
+def test_activating_code_snippets_switches_off_snippets_stored_as_active(tmp_path, monkeypatch):
+    ih = _installer()
+    monkeypatch.setattr(ih, "record_path", lambda d: tmp_path / f"{d}.json")
+    s, said = DormantSession(), []
+    assert ih.ensure_code_snippets("example.com", s, say=said.append) is True
+    assert ("code-snippets/v1/snippets/5/deactivate", None) in s.posts and s.state == "active"
+    assert "switched off 1 of 1" in said[-1]
+    assert [x["id"] for x in json.loads((tmp_path / "example.com.json").read_text(encoding="utf-8"))["snippets"]] == [5]
+    stuck = DormantSession(stuck=True)
+    assert ih.ensure_code_snippets("example.com", stuck, say=said.append) is False
+    assert stuck.state == "inactive" and "Code Snippets switched off again" in said[-1]

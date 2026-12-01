@@ -291,10 +291,16 @@ def ensure_code_snippets(domain: str, s: requests.Session, say=print) -> bool:
             s.post(f"{api}/{CS_PLUGIN}", json={"status": "inactive"}, timeout=180)
             say(f"{domain}: the REST API stopped answering after Code Snippets was activated; switched it off again")
             return False
+        say(f"{domain}: installed and activated the Code Snippets plugin from WordPress.org")
+        # A Code Snippets that was off may still hold snippets flagged active: switching the plugin on starts them all.
+        # They did not run before, so switch them off at once (listed in data/helper/ for --reactivate).
+        if isolate_helper(domain, s, dt.date.today().isoformat(), say, need_helper=False) != "isolated":
+            s.post(f"{api}/{CS_PLUGIN}", json={"status": "inactive"}, timeout=180)
+            say(f"{domain}: old snippets stored as active could not all be switched off; Code Snippets switched off again")
+            return False
     except requests.RequestException as exc:
         say(f"{domain}: Code Snippets install stopped by a network error ({type(exc).__name__})")
         return False
-    say(f"{domain}: installed and activated the Code Snippets plugin from WordPress.org")
     return True
 
 
@@ -302,7 +308,7 @@ def record_path(domain: str) -> Path:
     return ROOT / "data" / "helper" / f"{domain}-snippets-switched-off.json"
 
 
-def isolate_helper(domain: str, s: requests.Session, day: str, say=print) -> str:
+def isolate_helper(domain: str, s: requests.Session, day: str, say=print, need_helper: bool = True) -> str:
     """Switch off every active snippet except the helper. For a site where Code Snippets was off and switching it on
     for the helper also started the snippets stored there as active: this puts the site back to what it served
     before, helper aside. The switched-off snippets are written to data/helper/ first, for --reactivate."""
@@ -313,6 +319,9 @@ def isolate_helper(domain: str, s: requests.Session, day: str, say=print) -> str
         say(f"{domain}: cannot list the snippets ({_why(r)}); nothing switched off")
         return "failed"
     others = [x for x in snippets if isinstance(x, dict) and x.get("active") and x.get("name") != SNIPPET_NAME]
+    if not others:
+        say(f"{domain}: no other snippet is active")
+        return "isolated" if not need_helper or complete(ping(s, domain)[1]) else "failed"
     path = record_path(domain)
     rec = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"domain": domain, "snippets": []}
     known = {x["id"] for x in rec["snippets"]}
@@ -324,10 +333,11 @@ def isolate_helper(domain: str, s: requests.Session, day: str, say=print) -> str
     after = _json(s.get(api, params=nocache(), timeout=60))
     still = [x.get("id") for x in after if isinstance(x, dict) and x.get("active") and x.get("name") != SNIPPET_NAME] \
         if isinstance(after, list) else failed
-    helper_ok = complete(ping(s, domain)[1])
+    helper_ok = complete(ping(s, domain)[1]) if need_helper else True
     say(f"{domain}: switched off {len(others) - len(still)} of {len(others)} other active snippets"
         + (f"; still active: {', '.join(map(str, still))}" if still else "")
-        + f"; helper {'answers' if helper_ok else 'does NOT answer'}; list in data/helper/{path.name}")
+        + (f"; helper {'answers' if helper_ok else 'does NOT answer'}" if need_helper else "")
+        + f"; list in data/helper/{path.name}")
     return "isolated" if not still and helper_ok else "failed"
 
 
