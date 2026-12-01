@@ -8,6 +8,43 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Google's 2026 rules, update awareness and a self-correcting scheduler: 2026-12-01
+
+The engine now follows Google's rules as published on 2026-12-01; [docs/google-2026.md](docs/google-2026.md) maps
+each rule, with its source, to what the engine does.
+- **It stopped chasing things Google retired.** FAQ rich results stopped showing on 2026-05-07, so FAQ markup is no
+  longer scored, asked for or added by default. Google Search ignores llms.txt, so it is no longer scored either
+  (still generated for other engines).
+- **It knows when Google updates.** Every morning it reads the Search Status Dashboard and the Search Central
+  changelog. While a core update rolls out, and for a week after, it holds refresh drafting and "this page is
+  declining" actions, as Google advises. A week after each update every site gets a before/after report. Today:
+  the November 2026 core update finished on Nov 24; the December 2026 core update is pre-announced with no date.
+- **Content work asks for evidence, not volume.** Refresh drafts carry 1-4 asks for first-hand material (what you
+  used, measured, photographed); your words go in verbatim. Nothing publishes until you tick "fact-checked"
+  (Google requires a human fact check of AI text). At most 1 refresh a day and 3 a week per site. Questions are
+  answered on the page that already ranks for them, never on one new page per query.
+- **New quality signals** follow the rater-guideline attributes Google now cites: first-hand experience, original
+  images, methodology, author pages, outside citations, affiliate disclosure, `rel="sponsored"`, past years in
+  titles, review markup, snippet controls, back-button hijacking. "best / vs / review" pages with affiliate links
+  and no first-hand signals are listed as exposed to the November update's pattern.
+- **New fix:** `affiliate_rel` adds `rel="sponsored"` to Amazon links that lack it.
+- **WordPress helper** ([infra/wordpress/aeo-engine-helper.php](infra/wordpress/aeo-engine-helper.php)): keeps a
+  post's date unchanged for small engine edits and lets the engine write approved Yoast or Rank Math titles and
+  descriptions. Install it with `.venv\Scripts\python.exe infra\install_helper.py --wordpress-file <table>`
+  (try `--dry-run` first).
+- **More data:** daily branded vs non-branded clicks (Search Console API, 2026-11-16), a 120-day date x page
+  history for per-page update analysis, GA4's "AI Assistant" channel, outbound affiliate clicks per page.
+- **The scheduler fixes itself.** GitHub started scheduled runs 6.7 to 14.5 hours late in November. The workflow now
+  wakes hourly and runs the morning chain once from 05:00 and publish-to-index once from 15:00 (Athens), whatever
+  time the wake-up arrives. A step that fails turns the run red, which makes GitHub email you.
+- **Approve from your phone:** comment on any issue in this repository, e.g. `/approve r-3426-20261130` with a
+  `fact-checked` line and `e1: …` evidence lines, `/done 12` or `/pause plantastichaven.com`. Only your comments
+  count.
+- **Faster and lighter:** the dashboard's first download fell from 5.0 MB to 0.67 MB (pages and index verdicts load
+  when their view opens); the fixer no longer sleeps 3 s per save; on a bot-protected host the crawler stops after
+  3 probes per crawler instead of fetching every page; Bing per-page queries are pulled only when Bing has new data; actions that their module no longer
+  finds close themselves.
+
 ## Content refreshes, remote control and the new dashboard: 2026-11-30
 
 **Two PlantasticHaven pages that lost rankings have refreshes ready, approved by the owner.** In Search Console page totals, `/philodendron-light-requirements/` fell from position 9.4 to 20.8 (710 to 173 impressions) and `/houseplants-for-air-conditioning/` from 8.6 to 17.2 (471 to 218).
@@ -151,18 +188,19 @@ What it found:
 
 ## What runs when
 
-`python -m aeo autopilot` works out what is due in `Europe/Athens` time. [`.github/workflows/aeo-autopilot.yml`](.github/workflows/aeo-autopilot.yml) calls it at 06:10 and 17:30.
+`python -m aeo autopilot --slot auto` works out what is due in `Europe/Athens` time from today's run records. [`.github/workflows/aeo-autopilot.yml`](.github/workflows/aeo-autopilot.yml) wakes it every hour: the morning chain runs once from 05:00, publish-to-index once from 15:00, at most two attempts each.
 
 | When | Step | Skill | Output |
 |---|---|---|---|
 | Every run, first | control | — | Applies the owner's decisions from the dashboard or `aeo decide` (approve or reject refreshes, close actions, approve panel changes, publish the weekly report, pause a site, switch a fix) |
 | Daily, morning | search data | — | Search Console, Bing and GA4 data, from the APIs or from `douphealth/amazon-optimization`; URL Inspection with the API secret; 28-day windows archived (one every 3+ days, kept 150 days) for later comparisons |
 | Daily, morning | doctor | — | Source and age of every site's Search Console, URL Inspection, Bing and GA4 data; stale data is named in the standup |
+| Daily, morning | Google updates | — | Search Status Dashboard and Search Central changelog: update phase, holds while a core update rolls out and for 7 days after, a before/after report per site a week after each update |
 | Daily, morning | crawler monitor + page audit | aeo-crawler-visibility-monitor | Fetches the page set as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot and Bingbot, then compares with the baseline. Posts only regressions (all-clear on Mondays) and scores every page |
 | Daily, morning | AI answers | (the tracker) | Asks each site's question panel to every engine, within the daily budget |
 | Daily, morning | lost-citation alert | aeo-lost-citation-alert | Posts LOST NAME, LOST CITE, TAKEOVER, WIN and NEW SOURCE, each with one concrete fix |
 | Daily, morning | Bing submission | — | New, changed and recovered sitemap URLs submitted to Bing within its quota (`BING_API_KEY`, `submit_to_index: true`) |
-| Daily, morning | fixer | — | FAQPage schema and internal links (and, if enabled, answer boxes) saved to WordPress, after the action-plan safety check |
+| Daily, morning | fixer | — | Internal links and `rel="sponsored"` on affiliate links saved to WordPress after the action-plan safety check (FAQ markup and answer boxes are opt-in) |
 | Daily, morning | content refresh | — | Checks every open refresh against the live post; publishes the approved ones with a backup and a live re-check. On Mondays, after the Search Console analysis, Claude drafts refreshes for pages that lost 3+ positions (approval needed) |
 | Daily, morning | standup | aeo-daily-standup | Top 3 actions; closes tracker rows that the latest evidence proves done. On Mondays: the weekly priorities thread |
 | Weekdays | Reddit | reddit-aeo-engagement-tracker | Reddit threads engines cite, plus up to 3 fresh threads with reply drafts. It never posts |
@@ -181,20 +219,21 @@ What it found:
 | Wednesday | panel refresh | aeo-question-panel-refresh | Up to 6 question changes from real search queries, with quota math. Sent as an owner DM; nothing changes until approved |
 | Wednesday | comparison monitor | aeo-comparison-page-monitor | Products and sites engines name next to the site, the comparison pages missing, and 2 outlines |
 | Thursday | entity audit | aeo-entity-consistency-audit | Brand name variants and conflicting descriptions across the site and its profiles |
-| Friday | generate | — | `generated/<domain>/llms.txt`, `llms-full.txt` and FAQPage / Organization JSON-LD |
-| Daily, afternoon | publish-to-index | aeo-publish-to-index-pipeline | New and changed URLs checked for crawlers, schema, sitemap and llms.txt. Optional IndexNow submission |
+| Friday | generate | — | `generated/<domain>/llms.txt` and `llms-full.txt` for non-Google engines, Organization JSON-LD |
+| Daily, afternoon | publish-to-index | aeo-publish-to-index-pipeline | New and changed URLs checked for crawlers, schema and sitemap (the engine's own saves are skipped). Optional IndexNow submission |
 
 The first Tuesday of the month is decided in code. Cron cannot express "Tuesday and day 1-7".
 
 ## How a page is scored
 
-Each page gets one score out of 100 ([`aeo/score.py`](aeo/score.py)) for how likely an answer engine is to read it, trust it and quote it. Every point lost maps to one fix, and each fix has an owner (agent, Eng or owner).
+Each page gets one score out of 100 ([`aeo/score.py`](aeo/score.py)): an engine heuristic built on Google's helpful-content questions, not a Google metric. Every point lost maps to one fix, and each fix has an owner (agent, Eng or owner).
 
-- **Crawl** (gate): HTTP 200, no noindex, self canonical, no empty app shell for AI crawlers, AI tokens allowed in robots.txt, listed in a sitemap. A page that cannot be indexed scores 0.
-- **Answer**: the first 70 words answer the page's question (taken from its top Search Console query, else the H1) without filler. Also checks for question-shaped H2s, a real FAQ, a list or table, and short paragraphs.
-- **Structure**: JSON-LD that parses, Article schema on posts, FAQPage where an FAQ is shown, BreadcrumbList, Organization/WebSite on the homepage, one H1, title and description lengths, og:image.
-- **Authority** (E-E-A-T and GEO): a named author, dates, freshness, citations of outside sources, and specific numbers engines can quote.
-- **Discover**: listed in llms.txt, internal links pointing in, image alt text.
+- **Crawl** (gate): HTTP 200, no noindex, self canonical, no empty app shell for AI crawlers, AI tokens allowed in robots.txt, listed in a sitemap, no snippet controls or Bing grounding block over the main content. A page that cannot be indexed scores 0.
+- **Experience**: first-hand statements, original (not stock) images, a methodology on review and "best" pages, enough substance.
+- **Accuracy**: outside citations, specific numbers, freshness, no past year in the title.
+- **Trust** (who, how, why): a named author with a bio page, dates, an affiliate disclosure and `rel="sponsored"` on affiliate links, valid review markup, no back-button hijacking.
+- **Answer**: the first 70 words answer the page's question without filler; lists or tables; short paragraphs.
+- **Structure and discover**: JSON-LD that parses, Article and BreadcrumbList, Organization on the homepage, one H1, title and description lengths, og:image that is not the logo, internal links in, image alt text.
 
 ## Setup
 

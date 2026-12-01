@@ -28,8 +28,21 @@ crawl health, URL submission; API client in `aeo/bingapi.py`), `doctor.py` (data
 `refresh.py` (content refreshes: exact edits to a post, drafted by Claude or written by hand, published after
 approval) and `aeo/control.py` (owner decisions from the dashboard's control API in `functions/api/`, or
 `aeo decide`). The contract between them and the dashboard is `docs/control-and-refresh.md`.
+`updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
+update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates),
+`aeo/comment_control.py` (owner decisions from GitHub issue comments), the WordPress helper
+`infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`). Data shapes between modules and the
+dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
 ## Rules that carry over from the skills
+- Follow `docs/google-2026.md` (verified 2026-12-01). Never recommend FAQPage markup for Google (rich results ended
+  2026-05-07), llms.txt as a Google signal, one page per query variant, or self-promotional outreach. Content work asks
+  for first-hand evidence, not volume. No refresh publishes without the owner's fact-check confirmation (C3).
+- While a core update rolls out and for 7 days after (`updates.evaluation_hold`), do not judge or act on traffic changes.
+- Small engine edits are non-substantive: they keep the modified date (helper) or are capped per day; never move dates
+  to look fresh.
+- `store.sweep` closes actions only for modules that recompute all findings each run (`cli.STEP_SOURCES`); an
+  event-style module (raises once) must never be added there.
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
   Drafts (Reddit replies, outreach) are for the owner to review and send by hand.
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;

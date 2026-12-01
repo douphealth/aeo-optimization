@@ -18,7 +18,7 @@ Central blog RSS `https://developers.google.com/search/blog/feed.xml` and the cr
  "docs": [{"date": "2026-11-24", "title": "…", "url": "…", "source": "docs|blog|crawling"}]}
 ```
 A pre-announced incident has `begin` set but only "Preannounced" update text: its state is `preannounced`, its
-`start` is null until an update says it released. `docs` keeps the newest 60 items.
+`start` is null until an update says it released. `docs` keeps the newest 60 items; each carries `first_seen` (the standup lists items first seen today).
 
 Python API (all read `data/google/updates.json`; a missing file means quiet):
 - `phase_on(day) -> {"state": "quiet|preannounced|rolling_out|settling", "update", "eval_from", "url"}`
@@ -61,15 +61,18 @@ inserted verbatim (HTML-escaped) under its anchor heading. `python -m aeo decide
 accepts the same note.
 
 ## C4. Quality signals (`aeo/score.py`, `aeo/page.py`, crawler)
-Audit rows keep `issues` as codes listed in `score.ISSUES` (category, fix, owner). The FAQ-markup and llms.txt
+Audit rows keep `issues` as dicts (`code, category, points, message, fix, owner, auto`) whose codes are all keys of
+`score.ISSUES`, plus `affiliate_hosts` (distinct affiliate link hosts). The FAQ-markup and llms.txt
 codes are no longer scored (Google: FAQ rich results ended 2026-05-07; Search ignores llms.txt).
 
 `data/quality/<domain>.json`
 ```json
 {"day": "…",
  "site_signals": {"about": true, "editorial_policy": false, "author_pages": true, "contact": true},
- "edit_velocity": {"days": [{"date": "…", "modified": 12, "share": 0.03}], "max_share": 0.5, "alert": true},
- "exposed": [{"url", "title", "intent": "best|vs|review|alternatives|list", "missing": ["first_hand", "author", …],
+ "edit_velocity": {"days": [{"date": "…", "modified": 12, "share": 0.03, "engine": 2}], "posts": 465,
+                   "max_share": 0.5, "alert": true},
+ "exposed": [{"url", "title", "intent": "best|vs|review|alternatives|list",
+              "missing": ["first_hand", "author", "methodology", "own_photos", "disclosure", "citations"],
               "affiliate_links": 9, "clicks_28d": 14}]}
 ```
 
@@ -92,3 +95,8 @@ codes are no longer scored (Google: FAQ rich results ended 2026-05-07; Search ig
 ## C7. Run summaries (`aeo/cli.py`)
 `data/runs/<day>-<slot>.json`: `{"day", "slot", "steps": {step: {domain: result}}, "errors": [{"step", "site",
 "error"}], "seconds"}`. The process exits 1 when `errors` is not empty (the commit step still runs).
+
+## C8. Dashboard payload (`aeo/site.py`)
+`dist/data.json` is the summary; `dist/pages.json` (page audit) and `dist/index.json` (index verdicts) load only when
+their view opens. Issues are codes plus one `issue_types` table; lazy files carry `defaults` and `same_as_url`, and a
+row leaves out fields equal to a default. All three are served `Cache-Control: no-cache`.
