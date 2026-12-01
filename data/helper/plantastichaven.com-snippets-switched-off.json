@@ -1,0 +1,355 @@
+{
+ "domain": "plantastichaven.com",
+ "snippets": [
+  {
+   "id": 1,
+   "name": "PlantasticHaven Category Pillar Hubs Interceptor 2026",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 2,
+   "name": "HTML Snippet AI Connector",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 3,
+   "name": "Image .webp Converter",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 4,
+   "name": "Ultimate Enterprise-Grade Image SEO Optimizer",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 5,
+   "name": "PH Home Meta Description Fallback",
+   "scope": "global",
+   "priority": 2,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 6,
+   "name": "PlantasticHaven Welcome Concierge v5 Elite",
+   "scope": "global",
+   "priority": 5,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 8,
+   "name": "PH Winner Yoast Meta Overrides",
+   "scope": "global",
+   "priority": 99,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 35,
+   "name": "Plantastic Brevo Rescue Transport",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 38,
+   "name": "Redirect legacy author archive slugs to clean author URL",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 39,
+   "name": "Hermes Enterprise Email Capture UX",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 45,
+   "name": "PlantasticHaven targeted post title display fix",
+   "scope": "front-end",
+   "priority": 1,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 47,
+   "name": "PlantasticHaven 2026 Clean SEO Title Layer",
+   "scope": "global",
+   "priority": 1,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 48,
+   "name": "PlantasticHaven Phase 1 SEO Metadata and Noindex 20260426",
+   "scope": "front-end",
+   "priority": 1,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 50,
+   "name": "PH SEO Meta Overrides 20260428",
+   "scope": "front-end",
+   "priority": 100,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 51,
+   "name": "plantastichaven.com GSC Bing Growth Blocks 2026-04-29",
+   "scope": "global",
+   "priority": 30,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 52,
+   "name": "PlantasticHaven GSC Bing Growth Blocks 2026-04-29",
+   "scope": "global",
+   "priority": 30,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 53,
+   "name": "PlantasticHaven GSC Bing Growth CSS FINAL 2026-04-29",
+   "scope": "front-end",
+   "priority": 1,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 54,
+   "name": "plantastichaven.com SERP Gap Upgrade CSS 2026-04-29",
+   "scope": "front-end",
+   "priority": 1,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 56,
+   "name": "Authority Engine Wave4 Canonical Redirects 20260429",
+   "scope": "front-end",
+   "priority": 1,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 57,
+   "name": "Hermes Authority Engine - AI Search & Indexation Layer",
+   "scope": "global",
+   "priority": 8,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 58,
+   "name": "LIGHTHOUSE 100 - Critical Performance",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 60,
+   "name": "CORS Headers",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 61,
+   "name": "Hermes Affiliate Revenue OS v1 — click attribution",
+   "scope": "global",
+   "priority": 99,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 62,
+   "name": "Hermes PH logo + blog readability hardfix 2026-06-06",
+   "scope": "front-end",
+   "priority": 999,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 66,
+   "name": "PH GSC Sprint Yoast Sync 20260715",
+   "scope": "global",
+   "priority": 20,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 67,
+   "name": "PH GSC Sprint Meta CTR Lock 20260715",
+   "scope": "global",
+   "priority": 1,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 76,
+   "name": "PH Sub Title Force v5",
+   "scope": "global",
+   "priority": 1,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 94,
+   "name": "PH GEO RAG Layer 2026-08-07",
+   "scope": "global",
+   "priority": 12,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 96,
+   "name": "Hide WordPress Front-End Toolbar",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 100,
+   "name": "PlantasticHaven SOTA SEO Control Layer 2026 v2 (FAQ extractor upgrade)",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 104,
+   "name": "PH Yoast REST meta bridge (operational)",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 115,
+   "name": "Hermes PlantasticHaven SEO Hardening + Metadata 20260427 v2 (meta map optimized 2026-08-22)",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 117,
+   "name": "snippet-AUTHBRIDGE.php",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 118,
+   "name": "Hermes legacy page redirects 2026 (offerings -> shop)",
+   "scope": "front-end",
+   "priority": 5,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 119,
+   "name": "PH Product Box styles 2026",
+   "scope": "front-end",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 120,
+   "name": "PH Consolidation Redirects [2026-08-23]",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 121,
+   "name": "",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 122,
+   "name": "PH IndexNow key provisioning 20260823",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 127,
+   "name": "SOTA Amazon Product Box Enhancement v1",
+   "scope": "front-end",
+   "priority": 20,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 129,
+   "name": "PH 301 Consolidation Map (24 rules)",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 131,
+   "name": "Hermes PH Perf Tier1: qwenlm lazy-load + async decode 2026-08-30",
+   "scope": "front-end",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 132,
+   "name": "Hermes Ops: UpdraftPlus backup bridge v2 2026-08-30",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 136,
+   "name": "Hermes Dynamic AI Discovery v2.1 (2026-09-04)",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 138,
+   "name": "PH Link Whisper hub-link counter-fix 2026-09-12",
+   "scope": "front-end",
+   "priority": 25,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 143,
+   "name": "PH Slashless Dupe 301s 20260914",
+   "scope": "global",
+   "priority": 9999,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 150,
+   "name": "PTH Email Sequence Recovery Engine v1 (2026-09-17)",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 151,
+   "name": "PTH Email Text Renderer v1 (2026-09-17)",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 154,
+   "name": "PTH Pro Entitlement Service v2 (2026-09-17)",
+   "scope": "global",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 157,
+   "name": "PTH Pro Identity v1 (2026-09-17)",
+   "scope": "front-end",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  },
+  {
+   "id": 163,
+   "name": "PGCC Amazon disclosure above first link (render-time) 2026-09-19",
+   "scope": "front-end",
+   "priority": 10,
+   "switched_off": "2026-12-01"
+  }
+ ]
+}
