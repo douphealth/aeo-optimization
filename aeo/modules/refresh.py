@@ -31,8 +31,9 @@ An approval applies only with `fact_checked: true` and the owner's own words (or
 anchor heading, through the same guards and the same all-or-nothing rule as every other edit.
 
 Pacing: at most 1 refresh published per site per day and 3 per rolling 7 days (the rest wait, still approved);
-at most 2 engine drafts per site per 7 days, none while a Google core update is being evaluated
-(aeo.modules.updates.evaluation_hold). A draft that grows the page by more than 60% carries `growth_warning`.
+at most 2 engine drafts per site per 7 days, none while a Google core or spam update rolls out and until Search
+Console data reaches a week after it ends (aeo.modules.updates.evaluation_hold). A draft that grows the page by more
+than 60% carries `growth_warning`.
 """
 from __future__ import annotations
 
@@ -1002,31 +1003,71 @@ def _snippets(rec: dict, applied: list[int]) -> tuple[list[str], list[str]]:
     return show, []
 
 
-def _evidence_in_place(raw: str, op: dict) -> bool:
-    """True when the owner's evidence of this op already sits, whole, in its anchor heading's section."""
-    want = norm_text(re.sub(r"<[^>]+>", " ", op.get("html", "")))
-    if not want:
+P_OPEN = re.compile(r"<p\b[^>]*>", re.I)
+P_CLOSE = re.compile(r"</p\s*>", re.I)
+P_DELIM = re.compile(r"<!--\s+/?wp:paragraph\b.*?-->", re.S)
+
+
+def _paragraph_texts(html_: str) -> list[str]:
+    """The normalized text of each <p> of an evidence op's html, in order."""
+    return [norm_text(re.sub(r"<[^>]+>", " ", m)) for m in re.findall(r"<p\b[^>]*>(.*?)</p\s*>", html_, re.S | re.I)]
+
+
+def _leading_paragraphs(raw: str, start: int, end: int, n: int) -> list[str]:
+    """The visible text of up to `n` paragraphs that follow `start` directly: only whitespace and paragraph block
+    delimiters may sit between them. Anything else (text outside a <p>, an image, a list) ends the run."""
+    masked, out, i = mask(raw), [], start
+    while len(out) < n:
+        while i < end and raw[i].isspace():
+            i += 1
+        d = P_DELIM.match(raw, i)
+        if d and d.end() <= end:
+            i = d.end()
+            continue
+        m = P_OPEN.match(masked, i)
+        if not m or raw[i:i + 2] != masked[i:i + 2]:
+            break
+        c = P_CLOSE.search(masked, m.end(), end)
+        if not c:
+            break
+        out.append(visible(raw, m.start(), c.end(), masked)[0].strip())
+        i = c.end()
+    return out
+
+
+def _evidence_in_place(raw: str, anchor: str, ops: list[dict]) -> bool:
+    """True when the owner's evidence ops for one anchor already sit right under that heading, as the refresh put
+    them: each answer's own paragraphs, the last one applied first (every evidence op inserts right after the
+    heading). The same words anywhere else in the section, or inside another paragraph, are not a past publish."""
+    want = [t for o in reversed(ops) for t in _paragraph_texts(o.get("html", ""))]
+    if not want or not all(want):
         return False
     try:
-        u = heading(raw, op.get("match", ""))
+        u = heading(raw, anchor)
     except RefreshError:
         return False
-    return want in visible(raw, u.end, section_end(raw, u))[0]
+    return _leading_paragraphs(raw, u.end, section_end(raw, u), len(want)) == want
 
 
 def already_in(raw: str, rec: dict) -> bool:
     """True when every insert and replacement of the refresh is already in the post (it was published before but
-    its status was not saved): publishing again would duplicate content. Owner evidence counts only when its whole
-    text sits under its anchor heading; other new text by its first 8 words when it has at least 5 (a shorter text
-    could be one the post already had). An insert that cannot be checked proves nothing: with no checkable insert
-    the refresh is not in the post."""
+    its status was not saved): publishing again would duplicate content. Owner evidence counts only as its own
+    paragraphs right under its anchor heading, where the refresh inserts it; other new text by its first 8 words
+    when it has at least 5 (a shorter text could be one the post already had). An insert that cannot be checked
+    proves nothing: with no checkable insert the refresh is not in the post."""
     text, checks, adds = None, [], 0
+    by_anchor: dict[str, list[dict]] = {}
+    for o in rec.get("ops") or []:
+        o = o or {}
+        if o.get("html") and o.get("evidence"):
+            by_anchor.setdefault(norm_text(o.get("match", "")), []).append(o)
+    placed = {a: _evidence_in_place(raw, group[0].get("match", ""), group) for a, group in by_anchor.items()}
     for o in rec.get("ops") or []:
         o = o or {}
         if not o.get("html"):
             continue
         if o.get("evidence"):
-            ok = _evidence_in_place(raw, o)
+            ok = placed[norm_text(o.get("match", ""))]
         else:
             words = norm_text(re.sub(r"<[^>]+>", " ", o["html"])).split()[:8]
             if len(words) < 5:
@@ -1107,8 +1148,9 @@ def drafted_this_week(items: list[dict], day: date) -> int:
 
 
 def hold(day: date, domain: str | None = None) -> tuple[bool, str]:
-    """True while Google is rolling out a core update or it is too early to judge one (C1). Without the updates
-    module there is no hold; when it fails, drafting holds (nothing is lost by drafting a day later)."""
+    """True while a Google core or spam update rolls out, and after it ends until Search Console data (the domain's
+    newest day, else day - 3) reaches end + 7 (C1). Without the updates module there is no hold; when it fails,
+    drafting holds (nothing is lost by drafting a day later)."""
     try:
         from .updates import evaluation_hold
     except ImportError:
@@ -1122,7 +1164,8 @@ def hold(day: date, domain: str | None = None) -> tuple[bool, str]:
 
 def candidates(site: Site, day: date, items: list[dict]) -> list[dict]:
     """Pages whose average position worsened by 3+ with real impressions (page totals, current vs prior). None while
-    a Google core update rolls out or is not yet a week complete: a drop then is not evidence about the page."""
+    a Google core or spam update rolls out, or until the site's Search Console data reaches a week after it ends: a
+    drop then is not evidence about the page."""
     import csv
     f = store.data("search", site.domain)
     if not (f / "gsc_pages_prior.csv").exists() or hold(day, site.domain)[0]:
@@ -1300,11 +1343,17 @@ LEGACY_EVIDENCE = {
 }
 
 
+# the close evidence only the owner writes: control.apply ("done|dismissed by <who> via dashboard", also for issue
+# comments) and `aeo done <id>` ("closed by hand"). Every other close is the engine's: store.sweep ("not re-detected"),
+# the standup's audit check ("audit <day>: <code> resolved on <url>"), and this module's own closes.
+OWNER_CLOSE = re.compile(r"(?:^|· )done: (?:(?:done|dismissed) by [^·]+? via \w+|closed by hand)\s*(?:·|$)")
+
+
 def _closed_by_owner(domain: str, key: str) -> bool:
-    """The owner closed or dismissed this action: the engine stops raising it. A close by store.sweep ("not
-    re-detected") is the engine's, not the owner's."""
+    """The owner closed or dismissed this action: the engine stops raising it. Only the owner's own close counts;
+    an engine close (the sweep, the standup's audit check) is no decision of theirs."""
     return any(r.get("site") == domain and r.get("key") == key and r.get("status") == "done"
-               and "not re-detected on" not in str(r.get("evidence") or "") for r in store.actions())
+               and OWNER_CLOSE.search(str(r.get("evidence") or "")) for r in store.actions())
 
 
 def _close(domain: str, key: str, day: date, evidence: str) -> None:

@@ -80,8 +80,9 @@ the page or added by the draft. At publish time each answer goes in verbatim (HT
 paragraph) as its own paragraph right under its anchor heading. It is a required edit: the same guards and the same
 all-or-nothing rule apply, and a missing anchor marks the refresh `stale`. The live re-check looks for it too.
 Before saving, a refresh counts as already in the post (published before, status not saved) only when every insert
-that can be checked is found: owner evidence by its whole text inside its anchor heading's section, other new text
-by its first 8 words when it has at least 5. A refresh with nothing checkable is never taken as published.
+that can be checked is found: owner evidence as its own paragraphs right under its anchor heading, where the refresh
+inserts it (the same words inside another paragraph of the section do not count), other new text by its first 8
+words when it has at least 5. A refresh with nothing checkable is never taken as published.
 
 **Drafting.** The prompt asks for what only the site can say, never invents first-hand claims, tests, numbers or
 prices, answers the page's long, specific questions inside existing sections, and never adds a section or page per
@@ -90,9 +91,10 @@ query variation. Ops that add a first-hand claim or a price the page does not al
 
 **Pacing and holds.** At most 1 refresh is published per site per day and 3 per rolling 7 days; the rest stay
 approved with `paced`. At most 2 engine drafts per site per 7 days, and none while
-`aeo.modules.updates.evaluation_hold(day)` is true (a core update rolling out, until a week after it ends): the run
-records the reason as `held`. Owner-approved publishing is not held. A preview that grows the page by more than 60%
-of its words sets `growth_warning`, shown with the refresh and in the approval result.
+`aeo.modules.updates.evaluation_hold(day)` is true (a core or spam update rolling out, and after it ends until Search
+Console data reaches end + 7, C1): the run records the reason as `held`. Owner-approved publishing is not held. A
+preview that grows the page by more than 60% of its words sets `growth_warning`, shown with the refresh and in the
+approval result.
 
 **Live re-check.** After saving, the page is fetched as Googlebot, then as a browser. A non-200 answer or a bot
 challenge is recorded as `result.status: "unverified"` with `http_status`, never as edits visible (the record is
@@ -105,8 +107,10 @@ value; `seo_meta` records what was written and, under `previous`, what it replac
 field that already holds the approved value is not written again (`seo_meta: {"date", "by": "owner"}`). A field
 that holds anything else was set by hand: nothing is written and the paste action stays, as it does when the
 fields cannot be read. Otherwise one owner action per refresh (`refresh-seo:<id>`) asks to paste them by hand.
-Once the owner closes or dismisses that action (a close by the sweep does not count), the engine never writes
-them: the record gets `seo_meta: {"date", "by": "owner"}` and `manual` empties.
+Once the owner closes or dismisses that action (from the dashboard, an issue comment or `aeo done <id>`), the engine
+never writes them: the record gets `seo_meta: {"date", "by": "owner"}` and `manual` empties. An engine close is not
+the owner's decision: one by the sweep or by the standup's audit check leaves the record as it is, and the next run
+tries the helper again or asks again.
 
 **Evidence follow-ups.** The two refreshes published on plantastichaven on 2026-11-30 (`r-3426-20261130`,
 `r-3442-20261130`) were Claude-written expansions with no first-hand material. They are not reverted: each gets an
