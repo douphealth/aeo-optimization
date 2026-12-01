@@ -25,7 +25,12 @@ def fetch_page(url: str) -> PageFacts | None:
 
 
 def page_gaps(ours: dict | None, theirs: PageFacts, question: str) -> list[str]:
-    """`ours` is an audit row (aeo/modules/crawler.py) or None when we have no page."""
+    """`ours` is an audit row (aeo/modules/crawler.py) or None when we have no page.
+
+    Content gaps only. Never FAQPage/HowTo markup (Google stopped showing FAQ rich results on 2026-05-07, and AI
+    features need no special schema) and never "recency": a newer date on their page is no reason to change ours, and
+    Google warns against changing dates without substantial changes
+    (https://developers.google.com/search/docs/fundamentals/creating-helpful-content)."""
     gaps = []
     t_direct, _ = answers_first(theirs.intro, question)
     if ours is None:
@@ -39,12 +44,8 @@ def page_gaps(ours: dict | None, theirs: PageFacts, question: str) -> list[str]:
         gaps.append(f"an FAQ ({len(theirs.faq)} Q&A)")
     if theirs.stats >= 2 * max(ours.get("stats", 0), 2):
         gaps.append(f"{theirs.stats} specific numbers vs {ours.get('stats', 0)}")
-    if theirs.modified and ours.get("modified") and theirs.modified > ours["modified"] and theirs.modified[:4] >= "2026":
-        gaps.append(f"recency (updated {theirs.modified} vs {ours['modified']})")
     if theirs.word_count > 1.6 * max(ours.get("words", 0), 300):
         gaps.append(f"depth ({theirs.word_count:,} words vs {ours.get('words', 0):,})")
-    if theirs.has_type("FAQPage", "HowTo") and not set(ours.get("types", [])) & {"FAQPage", "HowTo"}:
-        gaps.append("FAQPage/HowTo schema")
     if re.search(r"[$€£]\s?\d", theirs.main_text) and not re.search(r"[$€£]\s?\d", ours.get("intro", "")):
         gaps.append("prices")
     if theirs.lists >= 3 and ours.get("lists", 0) == 0:
