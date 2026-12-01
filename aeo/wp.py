@@ -108,7 +108,19 @@ class WordPress:
         item = self._check(resp).json()
         return self._as_post(kind, item) if item.get("status") == "publish" else None
 
-    def save(self, kind: str, post_id: int, content: str) -> str:
+    def save(self, kind: str, post_id: int, content: str, keep_modified: bool = False) -> str:
+        """Save post content. keep_modified asks the AEO engine helper (infra/wordpress/aeo-engine-helper.php) to keep
+        the post's modified date: it is honoured only when helper_features() has "keep_modified"."""
         resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content"},
                                              json={"content": content}, timeout=60))
         return resp.json()["content"]["raw"]
+
+    def helper_features(self) -> frozenset[str]:
+        """Features of the AEO engine helper on this site ({"keep_modified", "seo_meta"}), empty when not installed.
+        Contract: docs/engine-contracts.md (C5). Stub until the helper client lands."""
+        return frozenset()
+
+    def set_seo_meta(self, kind: str, post_id: int, title: str | None = None, description: str | None = None) -> bool:
+        """Write the SEO plugin's title and/or meta description (Yoast or Rank Math) through the helper.
+        Returns False when that is not possible on this site. Contract: docs/engine-contracts.md (C5)."""
+        return False

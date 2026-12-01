@@ -1,0 +1,94 @@
+# Engine data contracts (December 2026 upgrade)
+
+The modules and the dashboard agree on these shapes. Change a contract here first, then both sides.
+Dates are `YYYY-MM-DD`; times are ISO 8601 UTC. Every reader treats a missing file as "no data", never as zero.
+
+## C1. Google update awareness (`aeo/modules/updates.py`)
+Source: `https://status.search.google.com/incidents.json` (Ranking product id `rGHU1u87FJnkP6W2GwMi`), plus the
+Search Central changelog RSS `https://developers.google.com/search/updates/search_docs_updates.rss`, the Search
+Central blog RSS `https://developers.google.com/search/blog/feed.xml` and the crawling changelog RSS
+`https://developers.google.com/crawling/docs/changelog/crawling_docs_updates.rss`. Read-only, once a day.
+
+`data/google/updates.json`
+```json
+{"fetched": "2026-12-01T05:00:00Z",
+ "updates": [{"id": "AXrq…", "name": "December 2026 core update", "kind": "core|spam|discover|other",
+              "state": "preannounced|rolling_out|complete", "start": "2026-12-xx|null", "end": "…|null",
+              "announced": "2026-11-24", "url": "https://status.search.google.com/incidents/…"}],
+ "docs": [{"date": "2026-11-24", "title": "…", "url": "…", "source": "docs|blog|crawling"}]}
+```
+A pre-announced incident has `begin` set but only "Preannounced" update text: its state is `preannounced`, its
+`start` is null until an update says it released. `docs` keeps the newest 60 items.
+
+Python API (all read `data/google/updates.json`; a missing file means quiet):
+- `phase_on(day) -> {"state": "quiet|preannounced|rolling_out|settling", "update", "eval_from", "url"}`
+- `evaluation_hold(day) -> (bool, reason)`: true while a **core** update rolls out and until `end + 7` days.
+- `overlaps(start, end) -> [update]`: core and spam windows (rolling out or complete) intersecting the range.
+
+Per-site impact of a completed update, written once `end + 7` days have passed:
+`data/google/impact/<update-id>/<domain>.json`
+```json
+{"site": "…", "update": "November 2026 core update", "pre": {"start","end","clicks","impressions"},
+ "post": {"start","end","clicks","impressions"}, "change_pct": -12.5,
+ "pages": [{"url","pre_clicks","post_clicks","change"}], "note": "…"}
+```
+and `reports/<day>/google-update/<domain>.md`.
+
+## C2. Search data additions (`aeo/searchdata.py`)
+In `data/search/<domain>/`:
+- `gsc_page_daily.csv`: `date,page,clicks,impressions,position`, rolling 120 days (Search Console, type web).
+- `gsc_brand_daily.csv`: `date,branded_clicks,branded_impressions,nonbranded_clicks,nonbranded_impressions`, only
+  where the property supports `brandedClassification` (data from 2026-02-21); absent otherwise.
+- `ga4_affiliate.csv`: `page,link_domain,clicks,sessions` for the last 28 days (GA4 enhanced-measurement outbound
+  `click` events on affiliate hosts); absent when GA4 is not connected.
+- `ga4_sources.csv` / `ai_referrals.csv` also count GA4's default channel group **AI Assistant**.
+
+## C3. Content refresh evidence and approval (`aeo/modules/refresh.py`, dashboard, control API)
+A draft spec may carry
+```json
+"evidence_needed": [{"id": "e1", "ask": "Which window does your philodendron sit in, and how many hours of light?",
+                     "kind": "experience|measurement|photo|source", "anchor": "<heading text the answer goes under>"}]
+```
+and every refresh record carries `"requires": {"fact_check": true, "evidence": ["e1", …]}`.
+
+Approving sends the decision note as a JSON string (max 4000 characters):
+```json
+{"fact_checked": true, "evidence": {"e1": "owner's own words"}, "waived": "reason, when evidence is skipped"}
+```
+The engine applies an approval only when `fact_checked` is true and every required evidence id has text or a
+`waived` reason is given; otherwise the refresh stays `awaiting` with `blocked: "<reason>"`. Owner evidence is
+inserted verbatim (HTML-escaped) under its anchor heading. `python -m aeo decide refresh <id> approve --note '<json>'`
+accepts the same note.
+
+## C4. Quality signals (`aeo/score.py`, `aeo/page.py`, crawler)
+Audit rows keep `issues` as codes listed in `score.ISSUES` (category, fix, owner). The FAQ-markup and llms.txt
+codes are no longer scored (Google: FAQ rich results ended 2026-05-07; Search ignores llms.txt).
+
+`data/quality/<domain>.json`
+```json
+{"day": "…",
+ "site_signals": {"about": true, "editorial_policy": false, "author_pages": true, "contact": true},
+ "edit_velocity": {"days": [{"date": "…", "modified": 12, "share": 0.03}], "max_share": 0.5, "alert": true},
+ "exposed": [{"url", "title", "intent": "best|vs|review|alternatives|list", "missing": ["first_hand", "author", …],
+              "affiliate_links": 9, "clicks_28d": 14}]}
+```
+
+## C5. WordPress helper (`aeo/wp.py`, `infra/wordpress/aeo-engine-helper.php`)
+- `WordPress.helper_features() -> frozenset` of `{"keep_modified", "seo_meta"}` from `GET /wp-json/aeo/v1/ping`
+  (authenticated); empty when the helper is not installed. Cached per instance.
+- `WordPress.save(kind, id, content, keep_modified=False)`: `keep_modified` is honoured only with the helper.
+- `WordPress.set_seo_meta(kind, id, title=None, description=None) -> bool`: writes Yoast or Rank Math fields through
+  the helper; False when not possible.
+- Fix classes: a refresh is a substantive change (the modified date moves). FAQ markup, internal links and
+  affiliate `rel` changes are non-substantive: saved with `keep_modified=True`; without the helper they are capped
+  per site per day (`non_substantive_daily_cap`, default 5).
+
+## C6. Owner actions (`aeo/store.py`)
+- `store.add_action(..., key=None)`: an explicit stable key wins over the text-derived key; every call stamps
+  `last_seen`.
+- `store.sweep(sources_run, day) -> int`: closes open actions whose `source` ran today but did not re-raise them,
+  with evidence "not re-detected on <day>". Sources that did not run are left alone.
+
+## C7. Run summaries (`aeo/cli.py`)
+`data/runs/<day>-<slot>.json`: `{"day", "slot", "steps": {step: {domain: result}}, "errors": [{"step", "site",
+"error"}], "seconds"}`. The process exits 1 when `errors` is not empty (the commit step still runs).
