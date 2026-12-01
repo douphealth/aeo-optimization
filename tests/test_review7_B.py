@@ -320,5 +320,5 @@ def test_failure_banner_reads_open_errors_and_unfinished_runs(tmp_path):
         run(null)]));"""
     many, stuck, clean, none = _node(tmp_path, ["h", "MON", "fmtDay", "runTrouble", "failureBanner"], body, prelude=stubs)
     assert many.startswith("2 open errors from 2 runs") and "(morning run of Nov 29)" in many
-    assert stuck.startswith("1 run with no summary") and "morning run of Dec 1: it started 2 times" in stuck
+    assert stuck.startswith("1 run with no summary") and "morning run of Dec 1 (started 2 times): it started but" in stuck
     assert clean is None and none is None

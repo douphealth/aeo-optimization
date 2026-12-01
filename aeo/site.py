@@ -884,24 +884,55 @@ def _unfinished(files: list[tuple[Path, dict]], attempts: dict[str, dict], since
     return sorted(out, key=lambda r: (r["day"], str(r["at"] or "")), reverse=True)
 
 
-def _last_summary() -> dict | None:
+# the per-site switches of a step: off for a site, the step never runs there again (fix: no fixes; bing-submit: no submit)
+STEP_SWITCH = {"fix": "fixes", "bing-submit": "submit"}
+
+
+def _set_aside_why(e: dict, sites: dict[str, dict] | None, paused: set[str]) -> str:
+    """Why an open per-site error can no longer be cleared by a run, or "": the engine skips a paused site, a site
+    no longer in sites.yaml, and a step switched off for that site, so no later summary decides that (step, site)."""
+    site = e["site"]
+    if not site or "." not in site:   # a step-level error, or a key that is not a domain
+        return ""
+    if site in paused:
+        return "paused"
+    if sites is not None:
+        if site not in sites:
+            return "removed"
+        switch = STEP_SWITCH.get(e["step"])
+        if switch and not sites[site].get(switch):
+            return "off"
+    return ""
+
+
+def _last_summary(sites: dict[str, dict] | None = None, paused: set[str] | frozenset = frozenset()) -> dict | None:
     """The dashboard's failure banner (C7): the newest run summary, the errors still open across the summaries of
     the last RUN_LOOKBACK days (a later clean run of another step never hides them) and the autopilot slots that
-    started but wrote no summary. None without any summary or attempt record."""
+    started but wrote no summary. None without any summary or attempt record.
+
+    `sites` ({domain: {"fixes", "submit"}}, None when sites.yaml could not be read) and `paused` set aside the errors
+    no run will ever clear: on a paused site, a site removed from sites.yaml or a step switched off for that site.
+    They leave `errors` (no red banner for work the engine will not redo) and are listed in `set_aside`."""
     files = _run_files()
     attempts = _attempt_records() if store.data("runs").is_dir() else {}
     days = [d for d in (_day(doc.get("day") or p.stem) for p, doc in files) if d] + [d for d in map(_day, attempts) if d]
     if not files and not attempts:
         return None
     since = str(max(days) - timedelta(days=RUN_LOOKBACK)) if days else ""
-    errors = _open_errors(files, since)
+    errors, aside = [], []
+    for e in _open_errors(files, since):
+        why = _set_aside_why(e, sites, set(paused))
+        if why:
+            aside.append(e | {"why": why})
+        else:
+            errors.append(e)
     out = {"name": None, "day": None, "slot": "", "seconds": None, "finished": None}
     if files:
         p, doc = files[0]
         out = {"name": p.stem, "day": doc.get("day", p.stem[:10]), "slot": doc.get("slot", ""), "seconds": doc.get("seconds"),
                "finished": doc.get("finished")}
     return out | {"error_count": len(errors), "errors": errors[:40], "runs": len({e["run"] for e in errors}),
-                  "unfinished": _unfinished(files, attempts, since)}
+                  "unfinished": _unfinished(files, attempts, since), "set_aside": aside[:40]}
 
 
 # ---------------- Google updates (C1) and quality signals (C4) ----------------
@@ -1233,7 +1264,10 @@ def collect(today: date | None = None) -> dict:
         "refreshes": refreshes, "decisions": _decisions(), "control": control,
         "setup": _setup(connections, sites), "schedule": _schedule(cfg, tz, repo, now),
         "activity": _activity(sites, actions, refreshes, today), "weekly": _weekly_drafts(repo, sites, today),
-        "run_history": _run_history(), "last_summary": _last_summary(),
+        "run_history": _run_history(),
+        "last_summary": _last_summary({s["domain"]: {"fixes": control["fixes"].get(s["domain"], s.get("auto_fix") or []),
+                                                     "submit": bool(s.get("submit"))} for s in sites} if cfg is not None else None,
+                                      set(control["paused"])),
         # docs/engine-contracts.md C1 and C4, and the setup steps still open
         "google": _google(today), "quality": _quality(sites), "unlock": _unlock(connections, sites),
     }

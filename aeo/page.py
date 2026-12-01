@@ -102,8 +102,37 @@ ROBOTS_DIRECTIVES = {"all", "index", "follow", "noindex", "nofollow", "none", "n
                      "noai", "noimageai"}
 HISTORY_PUSH = re.compile(r"history\.(pushState|replaceState)\s*\(")
 POPSTATE = re.compile(r"""addEventListener\s*\(\s*['"]popstate|onpopstate\s*=|\.on\(\s*['"]popstate""")
-ORG_TYPES = {"organization", "localbusiness", "corporation", "store", "onlinestore", "onlinebusiness", "professionalservice",
-             "homeandconstructionbusiness", "restaurant", "medicalbusiness", "legalservice", "financialservice", "educationalorganization", "ngo"}
+# schema.org Organization and all its subtypes (Google's review and self-serving rules cover them all), lowercased
+ORG_TYPES = {t.lower() for t in """
+Organization Airline Consortium Cooperative Corporation EducationalOrganization CollegeOrUniversity ElementarySchool
+HighSchool MiddleSchool Preschool School FundingScheme GovernmentOrganization LibrarySystem MedicalOrganization
+DiagnosticLab Hospital MedicalClinic Pharmacy Physician IndividualPhysician PhysiciansOffice VeterinaryCare Dentist NGO
+NewsMediaOrganization OnlineBusiness OnlineStore PerformingGroup DanceGroup MusicGroup TheaterGroup PoliticalParty Project
+FundingAgency ResearchProject ResearchOrganization SearchRescueOrganization SportsOrganization SportsTeam WorkersUnion
+LocalBusiness AnimalShelter ArchiveOrganization ChildCare DryCleaningOrLaundry EmploymentAgency InternetCafe Library
+ProfessionalService RadioStation RealEstateAgent RecyclingCenter SelfStorage ShoppingCenter TelevisionStation
+TouristInformationCenter TravelAgency
+AutomotiveBusiness AutoBodyShop AutoDealer AutoPartsStore AutoRental AutoRepair AutoWash GasStation MotorcycleDealer
+MotorcycleRepair
+EmergencyService FireStation PoliceStation
+EntertainmentBusiness AdultEntertainment AmusementPark ArtGallery Casino ComedyClub MovieTheater NightClub
+FinancialService AccountingService AutomatedTeller BankOrCreditUnion InsuranceAgency
+FoodEstablishment Bakery BarOrPub Brewery CafeOrCoffeeShop Distillery FastFoodRestaurant IceCreamShop Restaurant Winery
+GovernmentOffice PostOffice
+HealthAndBeautyBusiness BeautySalon DaySpa HairSalon HealthClub NailSalon TattooParlor
+HomeAndConstructionBusiness Electrician GeneralContractor HVACBusiness HousePainter Locksmith MovingCompany Plumber
+RoofingContractor
+LegalService Attorney Notary
+LodgingBusiness BedAndBreakfast Campground Hostel Hotel Motel Resort SkiResort VacationRental
+MedicalBusiness CommunityHealth Dermatology DietNutrition Emergency Geriatric Gynecologic Midwifery Nursing Obstetric
+Oncologic Optician Optometric Otolaryngologic Pediatric Physiotherapy PlasticSurgery Podiatric PrimaryCare Psychiatric
+PublicHealth
+SportsActivityLocation BowlingAlley ExerciseGym GolfCourse PublicSwimmingPool SportsClub StadiumOrArena TennisComplex
+Store BikeStore BookStore ClothingStore ComputerStore ConvenienceStore DepartmentStore ElectronicsStore Florist
+FurnitureStore GardenStore GroceryStore HardwareStore HobbyShop HomeGoodsStore JewelryStore LiquorStore MensClothingStore
+MobilePhoneStore MovieRentalStore MusicStore OfficeEquipmentStore OutletStore PawnShop PetStore ShoeStore
+SportingGoodsStore TireShop ToyStore WholesaleStore
+""".split()}
 
 
 def is_shell(text_chars: int, html: str) -> bool:
@@ -558,6 +587,13 @@ def _review_markup(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
     """Review and AggregateRating markup, summarised for the review-snippet rules: what is reviewed (one item?),
     by whom (a person?), and how many ratings are claimed."""
     reviews, ratings, seen = [], [], set()
+    # nodes by @id, the fullest copy of each: an author may be {"@type": "Person", "@id": …} with its name on the
+    # Person node elsewhere in the @graph (Yoast, Rank Math), as Google resolves it
+    by_id: dict[str, dict] = {}
+    for n in _walk(blocks):
+        i = n.get("@id")
+        if isinstance(i, str) and len(n) > len(by_id.get(i, {})):
+            by_id[i] = n
 
     def visit(node, parent=None, key=""):
         if isinstance(node, list):
@@ -577,6 +613,8 @@ def _review_markup(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
                     count = max(count, int(it.get("numberOfItems") or 0) or len(it.get("itemListElement") or []) or 2)
             a = node.get("author")
             a = a[0] if isinstance(a, list) and a else a
+            if isinstance(a, dict) and isinstance(a.get("@id"), str) and a["@id"] in by_id:
+                a = {**by_id[a["@id"]], **a}
             itypes, inames = _named(items)
             reviews.append({"item_count": count, "item_types": itypes, "item_names": inames,
                             "item_urls": [str(it.get("url", "")) for it in items if isinstance(it, dict) and it.get("url")],

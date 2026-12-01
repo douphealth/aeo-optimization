@@ -1158,9 +1158,10 @@
     const groups = new Map();
     for (const e of errs) {
       const k = e.step + "|" + e.error;
-      if (!groups.has(k)) groups.set(k, { step: e.step, error: e.error, sites: [], runs: new Set() });
+      if (!groups.has(k)) groups.set(k, { step: e.step, error: e.error, sites: [], runs: new Set(), files: new Set() });
       if (e.site) groups.get(k).sites.push(e.site);
       groups.get(k).runs.add(runOf(e.day ? e : ls));
+      if (e.run || ls.name) groups.get(k).files.add(e.run || ls.name);
     }
     const lines = [...groups.values()];
     const where = (g) => (g.sites.length > 1 ? `${g.sites.length} sites` : g.sites.length ? siteName(g.sites[0]) : "all sites");
@@ -1168,14 +1169,21 @@
     if (n) head.push(runs.length > 1 ? `${n} open error${n === 1 ? "" : "s"} from ${runs.length} runs` : `${n} error${n === 1 ? "" : "s"} in the ${runOf(errs[0].day ? errs[0] : ls)}`);
     if (stuck.length) head.push(`${stuck.length} run${stuck.length === 1 ? "" : "s"} with no summary`);
     const todo = [];
-    if (stuck.length) todo.push(`open the run log of the ${stuck.map(runOf).join(" and ")}: it started${stuck[0].attempts > 1 ? ` ${stuck[0].attempts} times` : ""} but wrote no summary (it crashed or timed out), so its steps may not have run`);
+    // each unfinished run with its own attempt count: "the morning run of Dec 1 (started 2 times)"
+    const stuckRuns = stuck.map((r) => runOf(r) + (r.attempts > 1 ? ` (started ${r.attempts} times)` : "")).join(" and the ");
+    const one = stuck.length === 1;
+    if (stuck.length) todo.push(`open the run log of the ${stuckRuns}: ${one ? "it" : "each"} started but wrote no summary (${one ? "it" : "they"} crashed or timed out), so ${one ? "its" : "their"} steps may not have run`);
     if (n) todo.push(`fix the cause of each error below, then run ${steps.length === 1 ? "that step" : "those steps"} again (${steps.join(", ")})`);
+    // the lines past the first 4: name the run files that hold them
+    const hidden = [...new Set(lines.slice(4).flatMap((g) => [...g.files]))].map((f) => `data/runs/${f}.json`);
+    const aside = Array.isArray(ls.set_aside) ? ls.set_aside.length : 0;
     return h("section", { class: "banner bad", "aria-labelledby": "fail-h" },
       h("div", { class: "banner-head" }, icon("alert"), h("h2", { id: "fail-h" }, head.join(" · "))),
       h("p", null, h("strong", null, "Do next: "), todo.join("; ") + ". Until then that work is missing."),
       lines.length ? h("ul", { class: "plain" }, lines.slice(0, 4).map((g) => h("li", { title: g.sites.map(siteName).join(", ") || null },
         h("strong", null, `${STEP[g.step] || g.step} · ${where(g)}: `), g.error, runs.length > 1 ? h("span", { class: "meta" }, ` (${[...g.runs].join(", ")})`) : null))) : null,
-      lines.length > 4 ? h("p", { class: "note flush" }, `${lines.length - 4} more in data/runs/${runs.length === 1 ? runs[0] + ".json" : ""}.`) : null,
+      lines.length > 4 ? h("p", { class: "note flush" }, `${lines.length - 4} more in ${hidden.length ? hidden.join(", ") : "Runs & schedule"}.`) : null,
+      aside ? h("p", { class: "note flush" }, `${aside} older error${aside === 1 ? " is" : "s are"} set aside: on a paused site, a site no longer in sites.yaml or a step switched off there, so no run will redo ${aside === 1 ? "it" : "them"}.`) : null,
       h("div", { class: "row-actions" }, actionsUrl() ? link(actionsUrl(), "Open the runs on GitHub", "btn small") : null,
         h("a", { class: "btn small", href: "#/autopilot" }, "Runs & schedule"), runNowButton("small")));
   }
