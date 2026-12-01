@@ -17,7 +17,7 @@ const KINDS = {
   refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"],
 };
-const FIXES = ["faq_schema", "answer_box", "internal_links", "refresh"];
+const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "refresh"];
 // a refresh approval carries the owner's evidence as JSON (docs/engine-contracts.md C3): refused, never cut,
 // above this length, since a truncated note would no longer parse
 const NOTE_MAX = 4000;

@@ -262,10 +262,6 @@ def compare_fetch(url: str, ua: str, old: dict | None, new: dict, google_now: di
         reg("jsonld_removed", f"JSON-LD blocks {old['jsonld']} → 0")
     elif old.get("jsonld", 0) == 0 and new.get("jsonld", 0) > 0:
         fix("jsonld_added", f"JSON-LD added ({', '.join(new.get('types', [])[:3])})")
-    if old.get("faq") and not new.get("faq"):
-        reg("faq_removed", "FAQPage schema gone")
-    elif new.get("faq") and not old.get("faq"):
-        fix("faq_added", "FAQPage schema added")
     if critical and old.get("org") and not new.get("org"):
         reg("org_removed", "Organization schema gone")
     if old.get("title") and not new.get("title"):
@@ -294,7 +290,7 @@ FIX_TEXT = {
     "robots_meta": "remove the robots noindex/nofollow/noarchive", "bytes_drop": "restore the full HTML",
     "app_shell": "serve the server-rendered page to AI crawlers", "ua_mismatch": "serve AI crawlers the same HTML as Googlebot",
     "canonical": "point the canonical back at the page itself", "jsonld_removed": "restore the JSON-LD blocks",
-    "faq_removed": "restore the FAQPage schema", "org_removed": "restore Organization schema",
+    "org_removed": "restore Organization schema",
     "title_missing": "restore the <title>", "h1_missing": "restore the H1", "robots_txt": "remove the Disallow for AI crawlers in robots.txt",
     "sitemap_drop": "put the URLs back in the sitemap", "llms_drop": "put the URLs back in llms.txt", "llms_404": "fix or remove dead llms.txt links",
 }
@@ -573,7 +569,7 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
             "title": p.title, "h1": p.h1, "meta_description": p.meta_description, "words": p.word_count, "faq": len(p.faq),
             "types": p.jsonld_types, "published": p.published, "modified": p.modified, "author": p.author,
             "stats": p.stats, "tables": p.tables, "lists": p.lists, "authority_links": p.authority_links,
-            "affiliate_links": p.affiliate_links, "affiliate_unsponsored": p.affiliate_unsponsored, "ads": p.ads,
+            "affiliate_links": p.affiliate_links, "affiliate_hosts": sorted(p.affiliate_hosts)[:20], "affiliate_unsponsored": p.affiliate_unsponsored, "ads": p.ads,
             "disclosure": p.disclosure, "email_capture": p.email_capture, "intro": p.intro[:600],
             "faq_pairs": [{"q": x.question, "a": x.answer} for x in p.faq[:8]],
             "status": p.status, "final_url": p.final_url or u, "redirects": p.redirects, "canonical": p.canonical,

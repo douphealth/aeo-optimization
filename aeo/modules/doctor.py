@@ -19,7 +19,8 @@ from ..searchdata import load as load_search
 
 STALE_DAYS = 10            # Search Console data lags 2-3 days; a weekly copy is up to 10 days old
 SECRETS = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
-           "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "AEO_BYPASS_TOKEN")
+           "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "AEO_BYPASS_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_OWNER_CHAT_ID",
+           "SLACK_OWNER_WEBHOOK_URL", "DISCORD_OWNER_WEBHOOK_URL")
 FIX = "run infra/setup_secrets.py --search"
 COVERAGE_MIN = 0.05        # Search Console pages / sitemap URLs below this: the data source, not the site, is suspect
 COVERAGE_MIN_SITEMAP = 20  # too few sitemap URLs to judge a share

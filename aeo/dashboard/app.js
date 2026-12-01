@@ -1578,7 +1578,7 @@
     openPanel(p.title || short(p.url), h("div", { class: "panel-body" },
       h("p", null, link(p.url, short(p.url))),
       h("div", { class: "parts" }, h("div", null, h("div", { class: "n" }, p.score ?? "—"), h("div", { class: "l" }, "score")),
-        ["crawl", "answer", "structure", "authority"].map((k) => h("div", null, h("div", { class: "n" }, parts[k] ?? "—"), h("div", { class: "l" }, k)))),
+        ["crawl", "experience", "trust", "accuracy"].map((k) => h("div", null, h("div", { class: "n" }, parts[k] ?? "—"), h("div", { class: "l" }, k)))),
       h("dl", { class: "kv" },
         kv("Site", siteName(p.site)), kv("Kind", p.kind), kv("Question", p.question), kv("Title", p.title),
         kv("Words", num(p.words)), kv("Search demand", num(p.demand)), kv("Clicks / impressions", num(p.clicks) + " / " + num(p.impressions)),

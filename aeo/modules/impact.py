@@ -134,7 +134,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     new = detect_edits(site, audit_rows, day) if audit_rows else []
     for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []:
-        if f.get("result") in ("live", "saved"):
+        if f.get("result") in ("live", "saved", "unverified"):
             url = f.get("target") or f.get("url")
             new.append({"date": f["date"], "url": url, "type": f"fix:{f['fix']}", "from": "", "to": f.get("detail", "")[:160], "source": "fixer"})
     added = []

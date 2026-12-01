@@ -24,7 +24,7 @@ from .config import Config
 
 KINDS = {"refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
          "site": {"pause", "resume"}, "fix": {"enable", "disable"}}
-FIXES = ("faq_schema", "answer_box", "internal_links", "refresh")
+FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "refresh")
 NOTE_MAX = 4000
 
 

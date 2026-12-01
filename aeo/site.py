@@ -34,6 +34,7 @@ import yaml
 
 from . import store
 from .config import host_of
+from .searchdata import is_ai_row   # GA4's AI Assistant channel plus the source regex
 
 ASSETS = Path(__file__).parent / "dashboard"
 ASSET_FILES = ("index.html", "app.css", "app.js")
@@ -433,7 +434,7 @@ def _search(domain: str, today: date) -> dict:
         if src:
             referrals = 0
             for r in src:
-                if AI_SOURCE.search(r.get("source", "")):
+                if is_ai_row(r):
                     s = int(_num(r.get("sessions")))
                     referrals += s
                     by_source[r.get("source", "")] += s
@@ -462,7 +463,7 @@ def _ai_windows(folder: Path, meta: dict, today: date) -> dict | None:
         src = _csv(folder / "ga4_sources.csv")
         if not src:
             return None
-        total = sum(int(_num(r.get("sessions"))) for r in src if AI_SOURCE.search(r.get("source", "")))
+        total = sum(int(_num(r.get("sessions"))) for r in src if is_ai_row(r))
         return {"sessions": total, "prior": None, "end": ga.get("end"), "basis": "GA4 sources (no daily split)"}
     by_day = _daily(_csv(path), "sessions")
     end = _day(ga.get("end")) or (max(by_day) if by_day else today)
@@ -672,7 +673,7 @@ def _activity(sites: list[dict], actions: list[dict], refreshes: list[dict], tod
         if isinstance(hist, list):
             fix_seen = True
             for r in hist:
-                if isinstance(r, dict) and r.get("result") in ("live", "saved") and (_day(r.get("date")) or date.min) >= since:
+                if isinstance(r, dict) and r.get("result") in ("live", "saved", "unverified") and (_day(r.get("date")) or date.min) >= since:
                     fixes += 1
                     fix_types[str(r.get("fix") or "")] += 1
     if not fix_seen:   # no history file yet: fall back to this week's fix logs
@@ -681,7 +682,7 @@ def _activity(sites: list[dict], actions: list[dict], refreshes: list[dict], tod
             if rows:
                 fix_seen = True
             for r in rows:
-                if r.get("result") in ("live", "saved"):
+                if r.get("result") in ("live", "saved", "unverified"):
                     fixes += 1
                     fix_types[r.get("fix", "")] += 1
     bing, bing_seen = 0, False

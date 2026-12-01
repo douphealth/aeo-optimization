@@ -54,7 +54,7 @@ def due(day, slot: str, cfg) -> list[str]:
     if slot == "afternoon":
         return ["publish-index"]
     wd = day.weekday()  # Monday = 0
-    steps = ["control", "updates", "pull", "doctor", "crawl", "answers", "alert"]
+    steps = ["control", "pull", "doctor", "updates", "crawl", "answers", "alert"]   # updates reads fresh Search Console data
     if any(cfg.submit_for(s) for s in cfg.sites):
         steps.append("bing-submit")
     if any(cfg.fixes_for(s) for s in cfg.sites):
@@ -80,10 +80,11 @@ def due(day, slot: str, cfg) -> list[str]:
     return steps
 
 
-# action sources each step raises (store.add_action's `source`, up to the first ":")
+# Action sources (store.add_action's `source`, up to the first ":") of steps that recompute ALL their findings each
+# run, so an open action they did not raise again is no longer true. Event-style sources (crawler regressions,
+# publish-to-index, the once-per-update Google action, entity) raise once and are never swept.
 STEP_SOURCES = {
-    "updates": ("google",), "crawl": ("crawler monitor",), "entity": ("entity audit",), "gsc": ("gsc",),
-    "indexation": ("index",), "links": ("links",), "monetize": ("monetization",), "publish-index": ("publish-to-index",),
+    "gsc": ("gsc",), "indexation": ("index",), "links": ("links",), "monetize": ("monetization",),
     "opportunities": ("seo",), "bing": ("bing",), "triage": ("triage",),
 }
 
@@ -136,7 +137,7 @@ def run_step(step: str, ctx: Ctx, sites, args) -> dict:
     out = {}
     if step == "pull":
         from .searchdata import pull
-        return pull(ctx.cfg, sites, ctx.day, log=ctx.log)
+        return pull(ctx.cfg, sites, ctx.day, log=ctx.log, full=getattr(args, "full", False))
     if step == "answers":
         return answers.run(ctx, sites)
     if step == "control":
@@ -281,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     aliases = {"alert": "alert", "lost-citation": "alert", "comparison": "compare", "citation-hunt": "hunt", "llms": "generate", "schema": "generate",
                "publish": "publish-index"}
     if cmd == "daily":
-        steps = ["pull", "doctor", "crawl", "answers", "alert", "standup"]
+        steps = ["pull", "doctor", "updates", "crawl", "answers", "alert", "standup"]
     elif cmd == "control":
         steps = ["control", "refresh"]
         args.apply = not args.no_fix
@@ -311,6 +312,7 @@ def main(argv: list[str] | None = None) -> int:
         ctx.log(f"== {step} done in {time.monotonic() - t:.0f}s")
     summary["errors"] = failures(summary["steps"])
     summary["seconds"] = round(time.monotonic() - started)
+    summary["finished"] = store.now().isoformat(timespec="seconds")
     if cmd == "autopilot" and not args.site and hasattr(store, "sweep"):
         # close actions their source no longer raises: only sources whose step ran today without a failure
         failed = {e["step"] for e in summary["errors"]}

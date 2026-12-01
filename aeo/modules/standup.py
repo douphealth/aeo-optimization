@@ -19,8 +19,8 @@ from . import Ctx, doctor, publish, updates
 DOC_LINES = 2
 
 ISSUE_WORDS = {
-    "faq_schema_missing": ("faqpage schema",), "no_direct_answer": ("direct answer", "answer-first", "drafted answer", "replace the intro"),
-    "no_lists_tables": ("comparison table", "table"), "noindex": ("noindex",), "no_faq": ("an faq",),
+    "no_direct_answer": ("direct answer", "answer-first", "drafted answer", "replace the intro"),
+    "no_lists_tables": ("comparison table", "table"), "noindex": ("noindex",),
     "meta_description_missing": ("meta description",), "title_length": ("title",), "no_article_schema": ("article/blogposting schema",),
 }
 
@@ -28,6 +28,8 @@ ISSUE_WORDS = {
 def verify_done(row: dict, audit_rows: dict, alerts: list[dict], since: str) -> str:
     """Evidence that an open action is done, or "" when there is none."""
     text = row["action"].lower()
+    if re.search(r"\bfaq ?page\b|\bfaq (schema|markup)\b", text):   # retired ask, whatever the page says now
+        return "no longer an action: Google stopped showing FAQ rich results on 2026-05-07 (developers.google.com/search/updates)"
     m = re.search(r"https?://\S+", row["action"] + " " + row.get("link", ""))
     page = audit_rows.get(norm_url(m.group(0).rstrip(".,)"))) if m else None
     if page and page.get("checked", "") > row["added"]:

@@ -209,7 +209,8 @@ def sweep(sources_run, day: date | str, sites=None) -> int:
         if r.get("status") == "done":
             continue
         src, site = str(r.get("source", "")), str(r.get("site", ""))
-        ran = (src in every and (allowed is None or site in allowed)) or (src, site) in pairs
+        base = src.split(":", 1)[0]
+        ran = ((src in every or base in every) and (allowed is None or site in allowed)) or (src, site) in pairs or (base, site) in pairs
         if not ran or str(r.get("last_seen") or "") >= day or str(r.get("added") or "") >= day:
             continue
         r["status"], r["done"] = "done", day

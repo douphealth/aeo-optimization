@@ -29,6 +29,9 @@ on:
       args:
         description: "extra arguments, e.g. for decide: refresh r-3426-20261130 approve"
         default: ""
+      note:
+        description: 'decide: note, e.g. {"fact_checked": true, "evidence": {"e1": "..."}}'
+        default: ""
       publish_weekly:
         description: "weekly: publish the approved report to the channel"
         type: boolean
@@ -109,6 +112,7 @@ jobs:
           SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || 'auto' }}
           SITE: ${{ github.event_name == 'workflow_dispatch' && inputs.site || '' }}
           EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.args || '' }}
+          NOTE: ${{ github.event_name == 'workflow_dispatch' && inputs.note || '' }}
           PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_weekly || false }}
           APPLY: ${{ github.event_name != 'workflow_dispatch' || inputs.apply_fixes }}
           FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full_crawl || false }}
@@ -116,6 +120,7 @@ jobs:
         run: |
           args=("$CMD")
           if [ -n "$EXTRA" ]; then read -r -a extra <<< "$EXTRA"; args+=("${extra[@]}"); fi
+          if [ -n "$NOTE" ]; then args+=(--note "$NOTE"); fi
           args+=(--slot "$SLOT")
           [ -n "$SITE" ] && args+=(--site "$SITE")
           [ "$PUBLISH" = "true" ] && args+=(--publish)

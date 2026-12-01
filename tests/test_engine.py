@@ -112,9 +112,10 @@ def test_crawler_regression_rules():
     google = dict(old)
     regs, fixes = compare_fetch("https://x.com/a/", "GPTBot", old, new, google, critical=True)
     codes = {r["code"] for r in regs}
-    assert {"robots_meta", "bytes_drop", "app_shell", "ua_mismatch", "jsonld_removed", "faq_removed", "org_removed"} <= codes
+    assert {"robots_meta", "bytes_drop", "app_shell", "ua_mismatch", "jsonld_removed", "org_removed"} <= codes
+    assert "faq_removed" not in codes   # no Google FAQ rich results since 2026-05-07
     regs, fixes = compare_fetch("https://x.com/a/", "GPTBot", new, old, google, critical=True)
-    assert {"app_shell", "jsonld_added", "faq_added"} <= {f["code"] for f in fixes}
+    assert {"app_shell", "jsonld_added"} <= {f["code"] for f in fixes}
     regs, _ = compare_fetch("https://x.com/a/", "Googlebot", old, {"status": 503, "error": ""}, None, critical=False)
     assert regs[0]["code"] == "status"
     assert compare_fetch("u", "GPTBot", None, new, google, False) == ([], [])
@@ -276,9 +277,12 @@ def test_standup_verifies_done_from_audit():
     from aeo.modules.standup import verify_done
     row = {"action": "add FAQPage schema to https://x.com/a/", "added": "2026-11-20", "link": "", "evidence": ""}
     audit_rows = {"x.com/a": {"url": "https://x.com/a/", "checked": "2026-11-27", "issues": []}}
-    assert "faq_schema_missing resolved" in verify_done(row, audit_rows, [], "2026-11-20")
-    audit_rows["x.com/a"]["issues"] = [{"code": "faq_schema_missing"}]
+    assert "FAQ rich results" in verify_done(row, audit_rows, [], "2026-11-20")   # FAQ asks are retired
+    row = {"action": "add a comparison table to https://x.com/a/", "added": "2026-11-20", "link": "", "evidence": ""}
+    audit_rows["x.com/a"]["issues"] = [{"code": "no_lists_tables"}]
     assert verify_done(row, audit_rows, [], "2026-11-20") == ""
+    audit_rows["x.com/a"]["issues"] = []
+    assert "no_lists_tables resolved" in verify_done(row, audit_rows, [], "2026-11-20")
 
 
 def test_llms_txt_generation():

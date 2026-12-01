@@ -37,3 +37,6 @@ node_modules/
 /*secret*.json
 /gsc*.json
 !/requirements.txt
+
+# implementer worktrees (Claude workflows)
+.claude/worktrees/

@@ -17,7 +17,7 @@ CHROME_CLASS = re.compile(r"(^|[\s_-])(toc|ez-toc|table-of-contents|breadcrumb|b
 QUESTION_START = re.compile(r"^(how|what|why|when|where|which|who|whom|whose|can|could|do|does|did|is|are|was|were|should|will|would|may|might|has|have|vs\b)", re.I)
 NUMBER = re.compile(r"(?<![\w/])(\d{1,3}(?:[,.]\d{3})+|\d+(?:\.\d+)?)\s?(%|percent|per cent|x\b|times|mg|g\b|kg|lbs?|oz|ml|l\b|cm|mm|in\b|inches|ft|feet|hours?|minutes?|days?|weeks?|months?|years?|calories|kcal|\$|usd|°[cf]?)", re.I)
 MONEY = re.compile(r"[$€£]\s?\d")
-AFFILIATE_HOST = re.compile(r"(^|\.)(amazon\.[a-z.]+|amzn\.to|amzn\.eu|shareasale\.com|awin1\.com|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|dpbolvw\.net|kqzyfj\.com|linksynergy\.com|hop\.clickbank\.net|prf\.hn|avantlink\.com|flexlinkspro\.com|skimresources\.com|go\.skimresources\.com|sjv\.io|pxf\.io|7eer\.net|ojrq\.net|partnerstack\.com|impact\.com|shopstyle\.it|rstyle\.me|howl\.me|geni\.us|bit\.ly/amzn)$", re.I)
+AFFILIATE_HOST = re.compile(r"^(www\.|smile\.)?amazon\.[a-z.]+$|(^|\.)(amzn\.to|amzn\.eu|shareasale\.com|awin1\.com|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|dpbolvw\.net|kqzyfj\.com|linksynergy\.com|hop\.clickbank\.net|prf\.hn|avantlink\.com|flexlinkspro\.com|skimresources\.com|go\.skimresources\.com|sjv\.io|pxf\.io|7eer\.net|ojrq\.net|partnerstack\.com|impact\.com|shopstyle\.it|rstyle\.me|howl\.me|geni\.us|bit\.ly/amzn)$", re.I)
 AFFILIATE_PATH = re.compile(r"^/(go|recommends?|out|refer|visit|link|aff|affiliate)/", re.I)
 AD_MARKERS = re.compile(r"adsbygoogle|googlesyndication\.com|mediavine|ezoic|adthrive|raptive|scripts\.grow\.me|journeymv|monumetric|sovrn|adsense|pubmatic|amazon-adsystem", re.I)
 DISCLOSURE = re.compile(r"(as an amazon associate|affiliate (link|commission|disclosure)|we (may )?(earn|receive|get) (a )?(small )?(commission|fee)|"
@@ -119,6 +119,7 @@ class PageFacts:
     stats: int = 0               # numbers with units / percentages in the main content
     quotes: int = 0
     affiliate_links: int = 0
+    affiliate_hosts: list = field(default_factory=list)
     affiliate_unsponsored: int = 0
     ads: bool = False
     disclosure: bool = False
@@ -351,6 +352,8 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
         is_aff = bool(AFFILIATE_HOST.search(link_host)) or (link_host == host and AFFILIATE_PATH.match(parts.path))
         if is_aff:
             p.affiliate_links += 1
+            if link_host and link_host not in p.affiliate_hosts:
+                p.affiliate_hosts.append(link_host)
             if "sponsored" not in rel and "nofollow" not in rel:
                 p.affiliate_unsponsored += 1
             continue
