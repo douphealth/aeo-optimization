@@ -3,12 +3,15 @@
 Reads the Google Search Status Dashboard (status.search.google.com/incidents.json) and the Search Central
 changelog, so the rest of the engine knows when a core or spam update is pre-announced, rolling out or settling.
 Google's guidance (developers.google.com/search/docs/ranking/stay-informed): wait until an update is complete,
-plus at least a week of data, before judging a change.
+plus at least a week of data, before judging a change. evaluation_hold applies it to core and spam updates and
+counts the week in Search Console data days, not calendar days (the data lags about 3 days).
 
 Daily and portfolio-wide, read-only on Google:
-  data/google/updates.json                      updates (kept past the feed's ~12 months) + the newest 60 docs items
-  data/google/impact/<update-id>/<domain>.json  each site's before/after for a completed core or spam update,
-  reports/<day>/google-update/<domain>.md       written once per update per site, from end + 7 days
+  data/google/updates.json                                  updates (kept past the feed's ~12 months) + the newest 60 docs items
+  data/google/impact/<update-id>/<domain>.json              each site's before/after for a completed core or spam update,
+  reports/<day>/google-update/<update-id>/<domain>.md       written once per update per site, from end + 7 days
+Overlapping updates are measured once: before and after windows stop short of other core and spam updates, and an
+update with no clean window of its own is recorded as confounded, with no action.
 A network failure keeps the previous file: the engine never forgets an update because Google was unreachable.
 """
 from __future__ import annotations
@@ -24,9 +27,10 @@ from urllib.parse import urldefrag
 
 from .. import store
 from ..http import fetch
-from ..searchdata import folder
+from ..searchdata import LAG, folder
 
 HOLD_DAYS_AFTER = 7   # Google: at least a week of post-rollout data
+HOLD_KINDS = ("core", "spam")   # the wait rule covers every update on the Status Dashboard, spam updates included
 
 RANKING = "rGHU1u87FJnkP6W2GwMi"   # the dashboard's "Ranking" product
 STATUS = "https://status.search.google.com/"
@@ -60,8 +64,14 @@ MIN_PRE_CLICKS = 20
 # "Preannounced the December 2026 core update ... scheduled to be released in December 2026."
 # "Released the November 2026 core update ... The rollout may take up to 2 weeks to complete."
 # "The rollout was complete as of November 24, 2026."
+# The release of a pre-announced update has no wording history yet, so RELEASED also takes the usual variants
+# ("has begun rolling out", "Releasing ... today", "is rolling out now", "the rollout has started").
 PREANNOUNCED = re.compile(r"\bpre-?announced\b|\bscheduled to (be released|roll out)\b", re.I)
-RELEASED = re.compile(r"^\s*released\b|\b(began|started|is now|are now) rolling out\b|\bhas (now )?(been )?released\b", re.I)
+RELEASED = re.compile(r"^\s*releas(ed|ing)\b|\b(began|begun|started|starting|is now|are now|is|are|now) rolling out\b"
+                      r"|\brolling out (now|today)\b|\bhas (now )?(been )?released\b|\b(rollout|release) (has )?(started|begun|began)\b"
+                      r"|\b(started|began|begun|beginning) (the |its )?(rollout|release)\b"
+                      r"|\b(rollout|release) of\b[^.]{0,80}?\b(has|have) (now )?(started|begun)\b", re.I)
+POSTPONED = re.compile(r"\b(postpone|delay|reschedul)", re.I)
 COMPLETE = re.compile(r"\brollout (was|is|has been) (now )?complete|\bfinished rolling out\b|\bcompleted? (the |its )?rollout\b", re.I)
 
 
@@ -97,18 +107,27 @@ def parse_incident(inc: dict) -> dict | None:
     name = (inc.get("external_desc") or "").strip()
     texts = sorted(inc.get("updates") or [], key=lambda u: u.get("when") or "")
     say = lambda rx: next((u for u in texts if rx.search(u.get("text") or "")), None)
-    pre, released = say(PREANNOUNCED), say(RELEASED)
+    pre = say(PREANNOUNCED)
+    # the release is a text that says so; never the pre-announcement itself or a note that it was postponed
+    released = next((u for u in texts if RELEASED.search(t := u.get("text") or "") and not PREANNOUNCED.search(t)
+                     and not POSTPONED.search(t)), None)
     done = say(COMPLETE) or next((u for u in texts[1:] if u.get("status") == "AVAILABLE"), None)
     begin = _day(inc.get("begin"))
     end = _day(inc.get("end")) or (_day(done.get("when")) if done else None)
+    if pre:
+        # a pre-announced incident's begin is the announcement: its rollout starts with the release text. Without
+        # one, begin counts only once Google has moved it past the announcement; the announcement day never does
+        # (a pre window ending there would hold the rollout)
+        announced_on = _day(pre.get("when"))
+        start = _day(released.get("when")) if released else (begin if begin and announced_on and begin > announced_on else None)
+    else:
+        start = begin
     if end:
         state = "complete"
-    elif released or not pre:
+    elif start or not pre:
         state = "rolling_out"
     else:
         state = "preannounced"
-    # a pre-announced incident's begin is the announcement: its rollout starts with the "Released" text
-    start = (_day(released.get("when")) if released else begin) if pre else begin
     if state == "preannounced":
         start = None
     return {"id": inc.get("id", ""), "name": name, "kind": kind_of(name), "state": state, "start": start, "end": end,
@@ -205,18 +224,21 @@ def _rolling(u: dict, day: date) -> bool:
 
 
 def _settling(u: dict, day: date) -> bool:
+    """Google's calendar week after a core or spam rollout (what the dashboard and standup show people). The
+    engine's own hold, evaluation_hold, lasts until Search Console data covers that week, normally 3 days longer."""
     e = _d(u.get("end"))
-    return u.get("kind") == "core" and e is not None and e < day < e + timedelta(days=HOLD_DAYS_AFTER)
+    return u.get("kind") in HOLD_KINDS and e is not None and e < day < e + timedelta(days=HOLD_DAYS_AFTER)
 
 
 def _eval_from(u: dict) -> str | None:
+    """end + 7: the day that completes a week of post-rollout data."""
     e = _d(u.get("end"))
     return str(e + timedelta(days=HOLD_DAYS_AFTER)) if e else None
 
 
 def _phase(day: date) -> tuple[str, dict | None]:
-    """The update that matters most on `day`: a core or spam rollout, then a core update settling, then any other
-    rollout, then a pre-announcement."""
+    """The update that matters most on `day`: a core or spam rollout, then a core or spam update settling, then any
+    other rollout, then a pre-announcement."""
     ups = _updates()
     rank = {"core": 0, "spam": 1}
     rolling = sorted((u for u in ups if _rolling(u, day)), key=lambda u: rank.get(u.get("kind"), 2))
@@ -243,16 +265,55 @@ def phase_on(day: date) -> dict:
             "url": u.get("url")}
 
 
-def evaluation_hold(day: date) -> tuple[bool, str]:
-    """True (with a reason) while a core update rolls out and until its end + HOLD_DAYS_AFTER days."""
-    for u in _updates():
-        if u.get("kind") != "core":
-            continue
-        if _rolling(u, day):
-            return True, f"{u.get('name')} rolling out until {_eval_from(u) or f'{HOLD_DAYS_AFTER} days after it ends'}"
-        if _settling(u, day):
-            return True, f"{u.get('name')} settling until {_eval_from(u)}"
-    return False, ""
+def data_through(domain: str | None, day: date) -> tuple[date, bool]:
+    """(the newest Search Console data day, whether it was read): the domain's meta gsc.end (the window gsc
+    analyses), else the newest date in its gsc_daily.csv. With no domain or no data: day - LAG, Search Console's
+    usual lag (False)."""
+    if domain:
+        meta = store.read_json(folder(domain) / "meta.json", {}) or {}
+        gsc = meta.get("gsc") if isinstance(meta, dict) else None
+        d = _d(str(gsc.get("end") or "")) if isinstance(gsc, dict) else None
+        if d is None:
+            daily = _read_daily(domain)
+            d = _d(max(daily)) if daily else None
+        if d is not None:
+            return d, True
+    return day - timedelta(days=LAG), False
+
+
+def _hold_reason(u: dict, day: date, through: date, known: bool) -> tuple[int, str]:
+    """(0 rolling out | 1 settling, why) while `u` holds evaluation on `day`; (2, "") when it does not."""
+    if u.get("kind") not in HOLD_KINDS:
+        return 2, ""
+    s, e = _d(u.get("start")), _d(u.get("end"))
+    began = s
+    if began is None and e is not None:   # a complete update whose release text was not recognised: start unknown
+        began = _d(u.get("announced")) or e
+    if began is None or began > day:
+        return 2, ""
+    name = u.get("name")
+    if e is None:
+        return 0, f"{name} rolling out: held until Search Console has {HOLD_DAYS_AFTER} days of data after it ends"
+    ready = e + timedelta(days=HOLD_DAYS_AFTER)
+    if day <= e:
+        return 0, f"{name} rolling out until {e}: held until Search Console data reaches {ready}"
+    if through >= ready:
+        return 2, ""
+    if known:
+        return 1, f"{name} settling: held until Search Console data reaches {ready} (through {through} now)"
+    return 1, f"{name} settling until {ready + timedelta(days=LAG)}, when Search Console data reaches {ready}"
+
+
+def evaluation_hold(day: date, domain: str | None = None, skip: str | None = None) -> tuple[bool, str]:
+    """True (with a reason) while a core or spam update rolls out, and after it ends until Search Console data
+    reaches end + HOLD_DAYS_AFTER (Google: wait until the update is complete plus at least a week of data).
+
+    The data day is the domain's newest Search Console day (data_through); with no domain, or no data, it is
+    day - LAG, so the hold lasts until end + 10. `skip` leaves one update out (its own impact measurement)."""
+    through, known = data_through(domain, day)
+    found = sorted((_hold_reason(u, day, through, known) for u in _updates() if not skip or u.get("id") != skip),
+                   key=lambda r: r[0])
+    return (True, found[0][1]) if found and found[0][1] else (False, "")
 
 
 def overlaps(start: date, end: date) -> list[dict]:
@@ -274,10 +335,11 @@ def status_line(day: date) -> str:
     name = u.get("name")
     if state == "rolling_out":
         text = f"{name} rolling out since {short(u.get('start'))}"
-        if u.get("kind") == "core":
-            text += f": search declines are held until {HOLD_DAYS_AFTER} days after it ends"
+        if u.get("kind") in HOLD_KINDS:
+            text += f": search declines are held until Search Console has {HOLD_DAYS_AFTER} days of data after it ends"
     elif state == "settling":
-        text = f"{name} ended {short(u.get('end'))}, settling until {short(_eval_from(u))}: search declines held until then"
+        text = (f"{name} ended {short(u.get('end'))}, settling until {short(_eval_from(u))}: search declines held until "
+                "Search Console data reaches it")
     else:
         text = f"{name} pre-announced {short(u.get('announced'))}, no start date yet"
     text += f" · {u.get('url')}"
@@ -366,38 +428,105 @@ def _pages(domain: str, pre: dict, post: dict) -> list[dict] | None:
     return [r for _, r in sorted(rows, key=lambda x: -x[0])[:25]]
 
 
+def _span(u: dict) -> tuple[date, date]:
+    """An update's rollout as dates; one still rolling out runs on (date.max)."""
+    return _d(u.get("start")), _d(u.get("end")) or date.max
+
+
+def _carries(a: dict, b: dict) -> bool:
+    """Of two updates whose rollouts overlap, True when `a` is the one whose measurement covers both: the one that
+    ends last, then the one that started first, then the core update, then by id (so exactly one of them does)."""
+    key = lambda u: (_span(u)[1], -_span(u)[0].toordinal(), u.get("kind") == "core", str(u.get("id")))
+    return key(a) > key(b)
+
+
+def _confounded(domain: str, u: dict, other: dict, why: str) -> dict:
+    """The C1 impact record of an update that has no clean window of its own: no change, no pages, no action."""
+    return {"site": domain, "update": u.get("name"), "confounded": other.get("name"), "pre": {}, "post": {},
+            "change_pct": None, "pages": [], "note": f"Not measured on its own: {why}. Counted once, in that update's measurement."}
+
+
+def _others(u: dict) -> list[dict]:
+    """The other core and spam updates that have started (rolling out or complete)."""
+    return [o for o in _updates() if o.get("id") != u.get("id") and o.get("kind") in IMPACT_KINDS and _d(o.get("start"))]
+
+
 def measure_update(domain: str, u: dict) -> tuple[dict | None, str, dict | None]:
     """(C1 impact record, "", window details) for one completed update, or (None, why not yet, None).
 
     Pre window [start-28, start-1], post window [end+1, min(end+28, last data day)], compared as clicks per day.
     The post window needs a full week of data (Google: compare a week after the update with a week before it):
-    with Search Console's 2-4 day lag that is a few days after end + 7."""
+    with Search Console's 2-4 day lag that is a few days after end + 7.
+
+    Other core and spam updates are counted once (docs/engine-contracts.md C1):
+    - rollouts that overlap are measured once, by the update that ends last; the other one is confounded;
+    - the post window stops the day before the next update starts; under 7 days left, this one is confounded;
+    - the pre window stops after an earlier update when 7+ clean days remain, else it moves back to before that
+      update, whose effect the change then includes (it is named in `includes` and the note).
+    A confounded update gets a record with "confounded" (no change, no action), window details None."""
     start, end = _d(u.get("start")), _d(u.get("end"))
     daily = _read_daily(domain)
     if not daily:
         return None, "no Search Console daily data", None
+    others = _others(u)
+    inside = []   # rollouts overlapping this one: measured here, or this one is measured there
+    for o in others:
+        a, b = _span(o)
+        if a <= end and b >= start:
+            if _carries(o, u):
+                return _confounded(domain, u, o, f"its rollout overlaps the {o.get('name')} ({a}..{'' if b == date.max else b}), "
+                                                 "which ends later"), "", None
+            inside.append(o)
+    later = sorted((o for o in others if _span(o)[0] > end), key=lambda o: _span(o)[0])
+    cut = _span(later[0])[0] - timedelta(days=1) if later else None
+    if cut is not None and (cut - end).days < POST_MIN_DAYS:
+        gap = (cut - end).days
+        return _confounded(domain, u, later[0], f"the {later[0].get('name')} started {gap + 1} days after it ended, "
+                                                f"leaving {gap} of {POST_MIN_DAYS} clean days after it"), "", None
     last = _d(max(daily))
-    post_end = min(end + timedelta(days=POST_MAX_DAYS), last)
+    post_end = min(end + timedelta(days=POST_MAX_DAYS), last, cut or date.max)
     have = (post_end - end).days
     if have < POST_MIN_DAYS:
         return None, f"waiting: {max(have, 0)} of {POST_MIN_DAYS} post-update days in Search Console data (through {last})", None
-    pre = _window(daily, start - timedelta(days=PRE_DAYS), start - timedelta(days=1))
+    pe, ps = start - timedelta(days=1), start - timedelta(days=PRE_DAYS)
+    included = list(inside)
+    for _ in range(len(others) + 1):
+        hits = [o for o in others if _span(o)[0] <= pe and _span(o)[1] >= ps]
+        if not hits:
+            break
+        o = max(hits, key=lambda x: _span(x)[1])
+        a, b = _span(o)
+        if b < pe and (pe - b).days >= POST_MIN_DAYS:
+            ps = b + timedelta(days=1)     # a clean week or more after it: the window starts the day after it ended
+        else:
+            pe = a - timedelta(days=1)     # too close: the window ends before it, and the change includes it
+            ps = pe - timedelta(days=PRE_DAYS - 1)
+            included.append(o)
+    pre = _window(daily, ps, pe)
     post = _window(daily, end + timedelta(days=1), post_end)
     if pre is None:
-        return None, f"no full before window ({start - timedelta(days=PRE_DAYS)}..{start - timedelta(days=1)}) in Search Console data", None
+        return None, f"no full before window ({ps}..{pe}) in Search Console data", None
     if post is None:
         return None, f"Search Console data has missing days in {end + timedelta(days=1)}..{post_end}", None
     change = _pct(post["clicks"] / post["days"], pre["clicks"] / pre["days"])
-    week_b = _window(daily, start - timedelta(days=7), start - timedelta(days=1))
+    week_b = _window(daily, pe - timedelta(days=6), pe)
     week_a = _window(daily, end + timedelta(days=1), end + timedelta(days=7))
     pages = _pages(domain, pre, post)
     note = (f"Clicks per day, {pre['days']} days before the rollout vs {post['days']} days after it ended (Search Console web "
             "search, all countries). The change coincides with the update window; it is not proof the update caused it.")
+    names = sorted({o.get("name") for o in included})
+    if names:
+        note += (f" It includes the {', '.join(names)}: those rollouts fall between the two windows, so they are measured "
+                 "here once, not separately.")
+    if cut is not None and post_end == cut:
+        note += f" The after window stops on {cut}, the day before the {later[0].get('name')} started."
     if pages is None:
         note += " No per-page daily data (gsc_page_daily.csv) for these dates."
     rec = {"site": domain, "update": u.get("name"), "pre": {k: pre[k] for k in ("start", "end", "clicks", "impressions")},
            "post": {k: post[k] for k in ("start", "end", "clicks", "impressions")}, "change_pct": change,
            "pages": pages or [], "note": note}
+    if names:
+        rec["includes"] = names
     return rec, "", {"pre": pre, "post": post, "week": (week_b, week_a)}
 
 
@@ -444,7 +573,8 @@ def _report(u: dict, rec: dict, extra: dict, action: str) -> str:
 
 
 def site_impact(ctx, site, day: date) -> dict:
-    """Once per completed core or spam update and site, from end + HOLD_DAYS_AFTER days."""
+    """Once per completed core or spam update and site, from end + HOLD_DAYS_AFTER days, and never while another
+    update holds evaluation for the site (evaluation_hold). A confounded update gets its record and nothing else."""
     out = {}
     for u in _updates():
         end = _d(u.get("end"))
@@ -460,7 +590,17 @@ def site_impact(ctx, site, day: date) -> dict:
         if rec is None:
             out[u["id"]] = why
             continue
-        rel = f"reports/{day}/google-update/{site.domain}.md"
+        if rec.get("confounded"):   # its change is counted in the other update's record: no report, no action
+            store.write_json(p, rec)
+            out[u["id"]] = f"confounded: {rec['confounded']}"
+            continue
+        # another update rolling out or settling now: judge nothing until it is done (the windows are already
+        # clear of it, so waiting changes nothing but when the owner is asked to act)
+        held, why = evaluation_hold(day, site.domain, skip=u["id"])
+        if held:
+            out[u["id"]] = f"held: {why}"
+            continue
+        rel = f"reports/{day}/google-update/{u['id']}/{site.domain}.md"
         action = ""
         pre_rate, post_rate = extra["pre"]["clicks"] / extra["pre"]["days"], extra["post"]["clicks"] / extra["post"]["days"]
         if rec["pre"]["clicks"] >= MIN_PRE_CLICKS and rec["change_pct"] is not None and rec["change_pct"] <= DROP_PCT:
@@ -472,6 +612,7 @@ def site_impact(ctx, site, day: date) -> dict:
             store.add_action(site.domain, action, "updates", ctx.owner, link=ctx.link(rel),
                              evidence=(f"Search Console {rec['pre']['start']}..{rec['pre']['end']} {rec['pre']['clicks']} clicks vs "
                                        f"{rec['post']['start']}..{rec['post']['end']} {rec['post']['clicks']} clicks"
+                                       + (f" · includes the {', '.join(rec['includes'])}" if rec.get("includes") else "")
                                        + (f" · top losses: {top}" if top else "")
                                        + f" · small position drops need no drastic action ({GUIDE['core']}) · unfair? Search Console "
                                        f"Submit feedback with {hashtag(u.get('name', ''))} ({GUIDE['feedback']}) · coincides with "

@@ -205,7 +205,7 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     # a weekly bucket dated D covers D-7..D-1 (checked by the sibling engine against daily totals on all nine sites)
     first, last = (min(window) - timedelta(days=7), max(window) - timedelta(days=1)) if window else (None, None)
 
-    pq, done, cut_short = [], 0, False
+    pq, done, failed, cut_short = [], 0, 0, False
     targets = [p["page"] for p in page_list if p["impressions"]][:MAX_PAGE_QUERY_CALLS]
     reuse = not full and page_queries_current(prev, site_url, str(last) if last else None, folder)
     if reuse:
@@ -218,8 +218,9 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
             log(f"[{site.domain}] Bing throttled per-page queries after {done} pages; the rest next run")
             cut_short = True   # not complete: the next run asks again even without a new bucket
             break
-        except RuntimeError as exc:
+        except RuntimeError as exc:   # 5xx after its tries, a timeout, a 4xx: this page is missing from the file
             log(f"[{site.domain}] {exc}")
+            failed += 1
             continue
         done += 1
         agg = aggregate(rows, "Query", window)
@@ -250,9 +251,11 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
             "daily_end": daily[-1]["date"] if daily else None, "crawl_end": crawl[-1]["date"] if crawl else None,
             "crawl_ok": crawl is not None, "site_clicks_in_window": site_clicks, "page_clicks_in_window": page_clicks,
             "page_queries_pulled": prev.get("page_queries_pulled") if reuse else str(today),
-            "page_queries_complete": True if reuse else not cut_short}
+            # complete only when every page answered: a throttled or failed page means the next run asks again,
+            # without waiting for a newer weekly bucket
+            "page_queries_complete": True if reuse else not cut_short and not failed}
     errors = sum(1 for i in issues or [] if set(i["issues"].split()) & CRAWL_ERRORS)
-    pq_note = "page queries kept" if reuse else f"{len(pq)} page queries"
+    pq_note = "page queries kept" if reuse else f"{len(pq)} page queries" + (f" ({failed} pages failed: asked again next run)" if failed else "")
     log(f"[{site.domain}] Bing: {len(page_list)} pages, {pq_note}, {len(crawl or [])} crawl days, "
         f"{len(issues or [])} crawl-issue URLs ({errors} errors)")
     return meta
