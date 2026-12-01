@@ -62,3 +62,9 @@ def test_helper_is_never_scheduled():
     for day in days:
         for slot in ("morning", "afternoon"):
             assert "helper" not in cli.due(day, slot, cfg)
+
+
+def test_helper_inspect_only_reads(calls):
+    _, seen = calls
+    assert cli.main(["helper", "inspect", "--no-post"]) == 0
+    assert seen == [["--site", "a.com", "--site", "b.com", "--inspect"]]

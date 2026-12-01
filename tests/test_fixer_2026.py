@@ -580,3 +580,42 @@ def test_every_helper_ping_uses_a_new_url():
     w.session, w.root, w._helper = S(), "https://example.com/wp-json", None
     w.helper()
     assert len(seen) == 3 and all(p and p.get("aeo_nc") for p in seen) and len({p["aeo_nc"] for p in seen}) == 3
+
+
+class InspectSession:
+    """A site whose helper snippet is active but whose aeo/v1 route never loads."""
+
+    def __init__(self):
+        self.gets, self.posts = [], []
+
+    def get(self, url, params=None, timeout=None):
+        self.gets.append(url)
+        if url.endswith("/aeo/v1/ping"):
+            return Resp(404, {"code": "rest_no_route"})
+        if url.endswith("/wp-json/"):
+            return Resp(200, {"namespaces": ["wp/v2", "code-snippets/v1", "other/v1"]})
+        if url.endswith("/wp/v2/plugins"):
+            return Resp(200, [{"name": "Code Snippets", "version": "4.1.0"}, {"name": "Some REST Restrictor", "version": "9.9"},
+                              {"name": "Gallery"}])
+        if url.endswith("/code-snippets/v1/snippets"):
+            return Resp(200, [
+                {"id": 5, "name": "Other", "active": True, "scope": "global", "priority": 10,
+                 "code": "add_action('rest_api_init', function () { register_rest_route('other/v1', '/x', []); });"},
+                {"id": 565, "name": "AEO engine helper", "active": True, "scope": "global", "priority": 10,
+                 "code": "register_rest_route('aeo/v1', '/ping', array());"},
+                {"id": 7, "name": "Off", "active": False, "code": "secret"}])
+        return Resp(404, {"code": "rest_no_route"})
+
+    def post(self, *a, **k):
+        raise AssertionError("inspect must never write")
+
+
+def test_inspect_reports_routes_plugins_and_snippets_without_code_or_versions():
+    ih = _installer()
+    said = []
+    assert ih.inspect_site("example.com", InspectSession(), say=said.append) == "inspected"
+    text = "\n".join(said)
+    assert "ping HTTP 404" in text and "aeo/v1 missing" in text
+    assert "Some REST Restrictor" in text and "Gallery" not in text and "4.1.0" not in text and "9.9" not in text
+    assert "565 'AEO engine helper'" in text and "routes: aeo/v1 missing" in text and "routes: other/v1 loads" in text
+    assert "register_rest_route" not in text and "secret" not in text and "'Off'" not in text

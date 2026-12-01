@@ -305,6 +305,8 @@ def main(argv: list[str] | None = None) -> int:
         if not chosen:
             print("no WordPress site selected (paused sites are left out)")
             return 1
+        if "inspect" in args.rest:      # read only: why an active helper snippet does not run
+            return install_helper.main(chosen + ["--inspect"])
         return install_helper.main(chosen + (["--dry-run"] if args.no_fix else []))
     if cmd == "panel" and args.approve:
         for s in sites:

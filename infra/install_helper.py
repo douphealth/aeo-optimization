@@ -45,7 +45,7 @@ HELPER_VERSION = int(re.search(r"define\('AEO_ENGINE_HELPER_VERSION',\s*(\d+)\)"
 SNIPPET_NAME = "AEO engine helper"
 SNIPPET_DESC = ("Lets the AEO engine save markup and link fixes without moving modified dates, and write SEO titles "
                 "and descriptions over REST. Source: infra/wordpress/aeo-engine-helper.php in douphealth/aeo-optimization.")
-DONE = ("present", "installed", "would install")
+DONE = ("present", "installed", "would install", "inspected")
 
 
 def snippet_code(text: str | None = None) -> str:
@@ -127,6 +127,55 @@ def snippet_state(s: requests.Session, api: str, sid) -> str:
         return f"snippet {sid} could not be read back ({_why(r)})"
     keys = ("active", "scope", "priority", "network", "shared_network", "code_error")
     return f"snippet {sid} as Code Snippets reports it: " + ", ".join(f"{k}={data.get(k)!r}" for k in keys if k in data)
+
+
+# Plugins that can stop a snippet's REST route from loading (request filters, REST restrictions, plugin loaders,
+# other code runners). The log of a public repository is public, so the inspection prints names only, never
+# versions, and only these; the rest are counted.
+SUSPECT = re.compile(r"rest|api|secur|firewall|harden|hide|disable|perfmatters|optimi|speed|cache|organizer|freesoul|"
+                     r"load|asset|unload|debloat|snippet|wpcode|header|hermes|mcp|backwpup|clean", re.I)
+ROUTE_NS = re.compile(r"register_rest_route\(\s*['\"]([^'\"]+)['\"]")
+
+
+def _get(s: requests.Session, url: str, **params):
+    try:
+        r = s.get(url, params={**params, **nocache()}, timeout=60)
+    except requests.RequestException as exc:
+        return None, type(exc).__name__
+    data = _json(r) if r.status_code == 200 else None
+    return data, (None if data is not None else _why(r))
+
+
+def inspect_site(domain: str, s: requests.Session, say=print) -> str:
+    """Read only: why an active helper snippet may not run. Prints the ping, the REST namespaces that load for this
+    login, the plugins that can block a route (names only), and each active snippet with the REST namespaces its
+    code registers and whether those load. Never prints code, versions or login values."""
+    base = f"https://{domain}/wp-json"
+    status, data = ping(s, domain)
+    say(f"{domain}: ping HTTP {status}" + (f", helper version {data.get('version')}" if data else ""))
+    index, why = _get(s, f"{base}/")
+    live = set(index.get("namespaces") or []) if isinstance(index, dict) else set()
+    say(f"  REST index for this login: {len(live)} namespaces" + ("" if live else f" ({why})")
+        + f"; aeo/v1 {'loads' if 'aeo/v1' in live else 'missing'}")
+    plugins, why = _get(s, f"{base}/wp/v2/plugins", status="active", context="edit")
+    if isinstance(plugins, list):
+        names = sorted({str(p.get("name") or p.get("plugin") or "?") for p in plugins if isinstance(p, dict)})
+        flagged = [n for n in names if SUSPECT.search(n)]
+        say(f"  {len(names)} active plugins; can affect REST or loading: {', '.join(flagged) or 'none'}")
+    else:
+        say(f"  active plugins not readable ({why})")
+    snippets, why = _get(s, f"{base}/code-snippets/v1/snippets")
+    if not isinstance(snippets, list):
+        say(f"  Code Snippets not readable ({why})")
+        return "inspected"
+    on = [sn for sn in snippets if isinstance(sn, dict) and sn.get("active")]
+    say(f"  {len(on)} active snippets of {len(snippets)}")
+    for sn in sorted(on, key=lambda x: (x.get("priority") or 10, x.get("id") or 0)):
+        spaces = sorted(set(ROUTE_NS.findall(str(sn.get("code") or ""))))
+        loads = ", ".join(f"{n} {'loads' if n in live else 'missing'}" for n in spaces)
+        say(f"  - {sn.get('id')} '{sn.get('name')}' scope={sn.get('scope')} priority={sn.get('priority')}"
+            + (f"; routes: {loads}" if loads else "") + (f"; error {sn.get('code_error')!r}" if sn.get("code_error") else ""))
+    return "inspected"
 
 
 def replace_old(domain: str, version: int, say=print) -> None:
@@ -241,6 +290,8 @@ def main(argv=None) -> int:
                     help="the WordPress logins table (columns e.g. Website, Username, Rest API); any login-password column is never read")
     ap.add_argument("--site", action="append", metavar="DOMAIN", help="only this site (repeat for more)")
     ap.add_argument("--dry-run", action="store_true", help="look only: ask the helper and Code Snippets, change nothing")
+    ap.add_argument("--inspect", action="store_true",
+                    help="read only: why an active helper snippet does not run (REST namespaces, plugins, snippets)")
     args = ap.parse_args(argv)
     cfg = load(ROOT / "sites.yaml")
     every = [s.domain for s in cfg.sites if s.wordpress]
@@ -271,7 +322,8 @@ def main(argv=None) -> int:
             outcomes[d] = "no login"
             continue
         try:
-            outcomes[d] = install_site(d, session_for(auth), code, args.dry_run)
+            outcomes[d] = (inspect_site(d, session_for(auth)) if args.inspect
+                           else install_site(d, session_for(auth), code, args.dry_run))
         except requests.RequestException as exc:
             print(f"{d}: stopped by a network error ({type(exc).__name__}); nothing more was sent")
             outcomes[d] = "failed"
