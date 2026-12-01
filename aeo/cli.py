@@ -1,8 +1,10 @@
 """Command line: python -m aeo <command> [--site domain ...] [--no-post]
 
   autopilot [--slot auto|morning|afternoon] run whatever the cadence says is due now (the scheduler; auto decides
-                                         from today's run records, so a late or missed trigger catches up; with
-                                         nothing due it still applies pending decisions, as `control` does)
+                                         from today's run records, so a late or missed trigger catches up; every
+                                         slot starts with `control`, and with nothing due it still applies pending
+                                         decisions, as `control` does). Any other writing command applies pending
+                                         decisions first.
   updates                                Google Search update status and Search Central changes (read-only)
   daily                                  pull → doctor → crawl → answers → alert → standup
   pull | crawl | answers | alert | standup | publish-index | reddit | weekly [--publish]
@@ -52,9 +54,10 @@ WRITES = {"autopilot", "daily", "control", "refresh", "fix", "bing-submit", "pub
 
 
 def due(day, slot: str, cfg) -> list[str]:
-    """The skillset's cadence, in the configured timezone."""
+    """The skillset's cadence, in the configured timezone. Every slot starts by applying pending owner decisions, so
+    a pause saved since the last run holds before anything is written."""
     if slot == "afternoon":
-        return ["publish-index"]
+        return ["control", "publish-index"]
     wd = day.weekday()  # Monday = 0
     steps = ["control", "pull", "doctor", "updates", "crawl", "answers", "alert"]   # updates reads fresh Search Console data
     if any(cfg.submit_for(s) for s in cfg.sites):
@@ -159,7 +162,7 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
         return answers.run(ctx, sites)
     if step == "control":
         try:
-            res = {"applied": control.apply(ctx, ctx.cfg, log=ctx.log)}
+            res = {"applied": control.apply(ctx, ctx.cfg, log=ctx.log, publishes=getattr(args, "refresh_follows", True))}
         except Exception as exc:   # a broken decision file must not stop the run
             ctx.log(f"control FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
@@ -330,6 +333,14 @@ def main(argv: list[str] | None = None) -> int:
             steps = [s for s in due(day, args.slot, cfg) if not (args.no_fix and s == "fix")]
     else:
         steps = [aliases.get(cmd, cmd)]
+    if "control" not in steps and (cmd in WRITES or any(s in WRITES for s in steps)) and control.pending():
+        # a decision saved since the last run (a /pause by comment exists only as a decision file) holds before
+        # this command writes anything
+        steps = ["control"] + steps
+    if "control" in steps:
+        # a refresh approval is applied only by a run that publishes refreshes afterwards; otherwise it stays
+        # pending for the next control run instead of waiting for tomorrow morning's refresh step
+        args.refresh_follows = "refresh" in steps[steps.index("control") + 1:]
     unknown = [s for s in steps if s not in PER_SITE and s not in ("pull", "doctor", "answers", "weekly", "fix", "control", "refresh", "updates")]
     if unknown:
         ap.error(f"unknown command: {cmd}")

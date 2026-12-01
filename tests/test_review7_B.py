@@ -138,10 +138,10 @@ def test_schedule_models_the_hourly_scheduler(home):
     nxt = sched["next"]
     assert len(nxt) == 28 and [r["slot"] for r in nxt[:4]] == ["morning", "afternoon", "morning", "afternoon"]
     assert {r["local"][11:] for r in nxt} == {"05:17", "15:17"}                   # never every hour
-    assert all(r["steps"] == ["publish-index"] for r in nxt if r["slot"] == "afternoon")
+    assert all(r["steps"] == ["control", "publish-index"] for r in nxt if r["slot"] == "afternoon")
     assert nxt[0]["at"] == "2026-12-01T03:17:00+00:00" and "standup" in nxt[0]["steps"]
     monday = next(w for w in sched["week"] if w["day"] == "Monday")
-    assert "gsc" in monday["morning"] and monday["afternoon"] == ["publish-index"]
+    assert "gsc" in monday["morning"] and monday["afternoon"] == ["control", "publish-index"]
     assert 'const auto = sc.mode === "auto";' in APP.read_text(encoding="utf-8")   # the view says it wakes hourly
 
 

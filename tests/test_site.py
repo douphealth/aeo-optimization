@@ -220,9 +220,9 @@ def test_control_plane_payload(home, tmp_path):
     sched = data["schedule"]
     assert [(s["slot"], s["utc"], s["local"]) for s in sched["slots"]] == [("morning", "04:10", "06:10"), ("afternoon", "15:30", "17:30")]
     assert sched["next"][0]["at"].startswith("2026-11-30T04:10") and sched["next"][1]["slot"] == "afternoon"
-    assert sched["next"][1]["steps"] == ["publish-index"]
+    assert sched["next"][1]["steps"] == ["control", "publish-index"]
     monday = next(w for w in sched["week"] if w["day"] == "Monday")
-    assert "gsc" in monday["morning"] and "weekly" in monday["morning"] and monday["afternoon"] == ["publish-index"]
+    assert "gsc" in monday["morning"] and "weekly" in monday["morning"] and monday["afternoon"] == ["control", "publish-index"]
     assert "gsc" not in next(w for w in sched["week"] if w["day"] == "Tuesday")["morning"]
     assert sched["url"] == "https://github.com/example/aeo/actions/workflows/aeo-autopilot.yml"
 

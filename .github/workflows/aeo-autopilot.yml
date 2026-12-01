@@ -9,9 +9,9 @@ name: AEO autopilot
 #
 # GitHub starts scheduled runs hours late and sometimes drops them (measured: 6.7-14.5 h late in Nov 2026), so the
 # workflow wakes every hour and `--slot auto` decides from today's run records what is due: the morning chain once
-# from 05:00 Athens, publish-to-index once from 15:00. A wake-up with nothing due exits in seconds and commits nothing,
-# unless owner decisions are pending: then it applies them (the `control` command). GitHub keeps one pending run per
-# concurrency group, so a queued wake-up can replace a dispatched control run; the wake-up then does its work.
+# from 05:00 Athens, publish-to-index once from 15:00; each slot first applies pending owner decisions. A wake-up with
+# nothing due exits in seconds and commits nothing, unless owner decisions are pending: then it applies them (the
+# `control` command). A wake-up never queues behind another run of this workflow (the gate job below).
 on:
   schedule:
     - cron: "17 * * * *"
@@ -54,12 +54,51 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: aeo-engine
-  cancel-in-progress: false
-
 jobs:
+  # GitHub keeps one pending run per concurrency group and cancels the older pending one when another joins, so an
+  # hourly wake-up that joined the group could replace a dispatched run waiting there (a `decide` with its evidence
+  # note, a dashboard command). The gate has no concurrency group: a scheduled wake-up asks the API whether another
+  # run of this workflow is in progress or waiting, and when one is, it stops here without joining the group. The
+  # next wake-up catches up (`--slot auto`). Dispatches always go ahead; when the API cannot be read, so does the
+  # wake-up (the behaviour before the gate). Of two wake-ups at once, the older goes ahead.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - name: Yield to a run in progress or waiting
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          go=true
+          if [ "$EVENT" = "schedule" ]; then
+            if runs=$(gh run list --workflow aeo-autopilot.yml --limit 100 --json databaseId,status,event) &&
+               busy=$(printf '%s' "$runs" | jq --argjson me "$RUN_ID" \
+                 '[.[] | select(.status != "completed" and .databaseId != $me and (.databaseId < $me or .event != "schedule"))] | length'); then
+              if [ "$busy" -gt 0 ] 2>/dev/null; then
+                go=false
+                echo "another run of this workflow is in progress or waiting ($busy): this wake-up leaves the work to it"
+              fi
+            else
+              echo "::warning::could not list this workflow's runs; going ahead"
+            fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
   run:
+    needs: gate
+    # a gate that failed outright (no answer) lets the run go ahead, as before the gate
+    if: ${{ !cancelled() && needs.gate.outputs.go != 'false' }}
+    concurrency:
+      group: aeo-engine
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

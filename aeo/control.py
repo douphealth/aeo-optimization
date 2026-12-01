@@ -4,10 +4,12 @@ control/decisions/<id>.json  one decision per file (written by the dashboard's c
                              hand); one file each means two writers never conflict. control/decisions.json (a list
                              under "decisions") is still read for decisions written before this layout.
 control/settings.json        switches: {"paused": ["domain", ...], "fixes": {"domain": ["faq_schema", ...]}}
-data/control/applied.json    which decisions the engine has applied, with the outcome
+data/control/applied.json    which decisions the engine has applied, with the outcome (every id for good, the
+                             newest 1000 with their detail)
 
-Decisions are applied once, at the start of every run (and by `aeo control`). A paused site gets no writes and
-no runs. See docs/control-and-refresh.md.
+Decisions are applied once: by `aeo control`, at the start of every autopilot slot, and before any other writing
+command while decisions are pending (aeo/cli.py). A paused site gets no writes and no runs. See
+docs/control-and-refresh.md.
 
 A refresh approval carries its note as a JSON string of at most 4000 characters (docs/engine-contracts.md C3):
 {"fact_checked": true, "evidence": {"e1": "owner's own words"}, "waived": "reason"}. refresh.decide applies it only
@@ -148,13 +150,21 @@ def _switch(d: dict, cfg: Config | None = None) -> None:
     store.write_json(_settings_path(), s)
 
 
+KEEP_DETAIL = 1000
+
+
 def _mark(row: dict) -> None:
-    store.write_json(_applied_path(), {"applied": (applied() + [row])[-1000:]})
+    """Record an applied decision. Every id is kept for good (decision files are never pruned, and an id that left
+    this list would read as pending and be applied again); only the newest KEEP_DETAIL rows keep their detail."""
+    rows = applied() + [row]
+    old, new = rows[:-KEEP_DETAIL], rows[-KEEP_DETAIL:]
+    store.write_json(_applied_path(), {"applied": [{"id": r["id"]} for r in old if r.get("id")] + new})
 
 
-def apply(ctx, cfg: Config, log=print) -> list[dict]:
+def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
     """Apply every pending decision once, recording each as soon as it is applied (a crash never re-applies one).
-    A weekly approval waits for a run that delivers posts. Returns [{id, kind, target, decision, result}]."""
+    A weekly approval waits for a run that delivers posts; with publishes=False (no refresh step follows in this
+    run), a refresh approval waits for a run that publishes it. Returns [{id, kind, target, decision, result}]."""
     from .modules import panel, refresh, weekly
     out = []
     by_domain = {s.domain: s for s in cfg.sites}
@@ -164,6 +174,9 @@ def apply(ctx, cfg: Config, log=print) -> list[dict]:
             err = validate(kind, target, decision)
             if err:
                 result = f"ignored: {err}"
+            elif kind == "refresh" and decision == "approve" and not publishes:
+                log(f"decision {d['id']}: refresh {target} approve waits for a run that publishes refreshes")
+                continue
             elif kind == "refresh":
                 result = refresh.decide(target, decision, ctx.day, by=d.get("by", "owner"), via="dashboard", note=d.get("note", ""))
             elif kind == "action":

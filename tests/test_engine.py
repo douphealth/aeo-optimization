@@ -213,7 +213,7 @@ def test_autopilot_cadence(tmp_path):
     assert "answerability" in due(first_tue, "morning", cfg) and "hunt" in due(first_tue, "morning", cfg)
     assert "answerability" not in due(third_tue, "morning", cfg)
     assert "reddit" not in due(date(2026, 12, 5), "morning", cfg)  # Saturday
-    assert due(monday, "afternoon", cfg) == ["publish-index"]
+    assert due(monday, "afternoon", cfg) == ["control", "publish-index"]   # every slot applies pending decisions first
     steps = due(monday, "morning", cfg)
     assert steps.index("crawl") < steps.index("alert") < steps.index("standup")
 

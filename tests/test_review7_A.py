@@ -359,7 +359,7 @@ def test_scheduled_wake_ups_commit_only_when_the_cli_said_what_ran():
     cond = next(s for s in wf["jobs"]["run"]["steps"] if s.get("name") == "Commit results")["if"]
     assert "steps.run.outputs.due != 'none'" in cond and "steps.run.outputs.due != ''" in cond
     assert "github.event_name == 'workflow_dispatch'" in cond
-    assert "queue" not in wf["concurrency"]
+    assert "concurrency" not in wf and "queue" not in wf["jobs"]["run"]["concurrency"]   # the group is the run job's (review 8)
 
 
 def test_comment_workflow_saves_decisions_only_and_always_replies():

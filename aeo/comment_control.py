@@ -8,7 +8,7 @@ decision through aeo.control.record, exactly like `python -m aeo decide`:
     fact-checked                      required (Google: fact-check all AI-generated text before publishing)
     e1: my own words for evidence e1  owner evidence (contract C3); it may go on over the next lines, and a blank
                                       line starts a new paragraph, until the next eN:, waive:, fact-checked or
-                                      command line
+                                      command line (a line like `/r/houseplants said so` is text, not a command)
     waive: reason                     instead of evidence
     /reject r-plantastichaven-3426-20261201
     /done 45   /dismiss 45            owner actions by id
@@ -18,7 +18,8 @@ decision through aeo.control.record, exactly like `python -m aeo decide`:
 
 Nothing is cut and nothing is dropped quietly. An approval is checked before it is recorded: an unknown or settled
 refresh, a missing fact check or evidence, an evidence id the refresh does not ask for, a line inside the approval
-that is not understood, or a note over the 4000-character limit is refused with the reason, and the owner comments
+that is not understood (an unknown command such as `/aprove r-…` included: it never ends the approval early), or a
+note over the 4000-character limit is refused with the reason, and the owner comments
 again. A recorded approval's reply shows, word for word, what will go on the page under which heading. Lines
 outside an approval that are not understood are listed in the reply. Returns the reply text for the issue.
 """
@@ -34,6 +35,7 @@ SIMPLE = {"reject": ("refresh", "reject"), "done": ("action", "done"), "dismiss"
           "pause": ("site", "pause"), "resume": ("site", "resume"), "enable": ("fix", "enable"),
           "disable": ("fix", "disable"), "approve-panel": ("panel", "approve"), "approve-weekly": ("weekly", "approve")}
 COMMAND = re.compile(r"^/([a-z-]+)\s+(\S+)\s*$")
+LOOKS_LIKE_COMMAND = re.compile(r"^/[a-z-]+(\s+\S+)?\s*$", re.I)   # `/aprove r-1`, `/Pause x`, `/approve`
 EVIDENCE = re.compile(r"^(e\d+)\s*:\s*(.*)$", re.I)
 WAIVE = re.compile(r"^waive\s*:\s*(.*)$", re.I)
 HELP = ("one command per line: `/approve r-…` (then a `fact-checked` line, `e1: …` evidence lines or a `waive: reason` "
@@ -56,7 +58,9 @@ def read(body: str) -> tuple[list[dict], list[str]]:
     Each command is {"kind", "target", "decision"}; an /approve also carries "fact_checked", "evidence" ({id: text}),
     "waived", "unread" (lines in the block that fit nothing) and "twice" (ids given more than once). The text of an
     `eN:` or `waive:` line runs on over the following lines until the next `eN:`, `waive:`, `fact-checked` or command
-    line; a blank line in it starts a new paragraph."""
+    line; a blank line in it starts a new paragraph. Only a known command ends an approval: a line in it shaped like
+    an unknown command (`/aprove r-1`, `/approve`), or any `/` line outside an `eN:`/`waive:` text, goes to "unread";
+    another line starting with `/` (`/r/houseplants said so`) is text like any other."""
     cmds: list[dict] = []
     stray: list[str] = []
     block, fields, field = None, {}, None
@@ -80,9 +84,12 @@ def read(body: str) -> tuple[list[dict], list[str]]:
                 block, fields, field = None, {}, None
                 cmds.append({"kind": SIMPLE[cmd][0], "target": target, "decision": SIMPLE[cmd][1]})
             continue
-        if line.startswith("/"):            # a command this does not know, or one without its target
-            close()
-            block, fields, field = None, {}, None
+        if line.startswith("/") and block is not None and (LOOKS_LIKE_COMMAND.match(line) or field is None):
+            # inside an approval, a command this does not know (a typo, or one without its target) never ends it
+            # and is never taken for evidence: the approval is refused with the line, so nothing after it is lost
+            block["unread"].append(line)
+            continue
+        if line.startswith("/") and block is None:   # outside an approval: listed as not understood
             stray.append(line)
             continue
         if block is None:
