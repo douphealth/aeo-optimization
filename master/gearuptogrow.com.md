@@ -8,7 +8,7 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 109 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 12
+- Open actions: 14
 - Google index: 38/109 sitemap URLs indexed (35%) · 18 crawled-not-indexed · 38 discovered · 14 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 5 clicks · 1597 impressions · position 34.3 · 4 findings (period-over-period (api))
 - 90-day plan: +9 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -20,6 +20,8 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 | 136 | put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg | crawler monitor | Eng | open | 2026-11-30 |  |
 | 70 | answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title on /productivity/time-blocking-guide/ | seo:striking | agent | open | 2026-11-30 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
+| 145 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-12-01 |  |
+| 146 | use exactly one H on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 76 | concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
@@ -77,6 +79,16 @@ Non-overlapping estimate: **+9 organic clicks a month** across 22 pages after co
 
 ## Changelog
 
+- 2026-12-01 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema
+- 2026-12-01 published https://gearuptogrow.com/mental-wellness/stress-relief/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-01 published https://gearuptogrow.com/mental-wellness/burnout-symptoms/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-01 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://gearuptogrow.com/productivity/productivity-extensions/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://gearuptogrow.com/productivity/productivity-and-success/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://gearuptogrow.com/productivity/motivational-quotes/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://gearuptogrow.com/learning-development/self-expression/; indexing: IndexNow skipped, GSC Discovered - currently not indexed; fixes: use exactly one H1 (found 2)
+- 2026-12-01 published https://gearuptogrow.com/productivity/ditch-todo-lists/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://gearuptogrow.com/focus-habit-reset/; indexing: IndexNow skipped, GSC Crawled - currently not indexed; fixes: add Article/BlogPosting schema
 - 2026-11-28 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
 - 2026-11-28 published https://gearuptogrow.com/mental-wellness/growth-mindset/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: IndexNow report-only, GSC not inspected

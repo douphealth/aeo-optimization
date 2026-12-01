@@ -8,7 +8,7 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 11
+- Open actions: 12
 - Google index: 1/120 sitemap URLs indexed (1%) · 17 crawled-not-indexed · 0 discovered · 102 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 4 clicks · 36 impressions · position 4.5 · 0 findings (period-over-period (api))
 - 90-day plan: +2 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -19,6 +19,7 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 40 | add FAQPage schema on 8 new/updated page(s), e.g. /how-to-start/how-to-choose-your-niche/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 59 | shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/ | publish-to-index | Eng | open | 2026-11-29 |  |
+| 147 | shorten the meta description on 6 new/updated page(s), e.g. /affiliate-marketing/how-to-make-money-with-ai-2026/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 80 | 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-11-28 |  |
@@ -84,6 +85,46 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 
 ## Changelog
 
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: add Article/BlogPosting schema
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/quillbot-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (92 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/seo/programmatic-seo/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (67 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (78 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/commission-calculator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/content-idea-generator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/script-timer-tool/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (77 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/blogging/blog-monetization-strategies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/pictory-ai-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/clickfunnels/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (100 chars); shorten the meta description (209 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the meta description (356 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/writesonic-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (73 chars); shorten the meta description (187 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/copy-ai-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (77 chars); shorten the meta description (195 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: shorten the meta description (168 chars); fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing-strategies/
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (74 chars); shorten the meta description (172 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/neuronwriter-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (69 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (68 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (68 chars)
+- 2026-12-01 published https://affiliatemarketingforsuccess.com/ai/agility-writer-review/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: fix 2 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/advanced-seo-strategies/
 - 2026-11-30 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
 - 2026-11-30 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema

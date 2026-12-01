@@ -8,7 +8,7 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 26
+- Open actions: 27
 - Google index: 152/161 sitemap URLs indexed (94%) · 9 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-11-30)
 - Search Console 2026-10-31..2026-11-27: 171 clicks · 19781 impressions · position 17.4 · 22 findings (period-over-period (api))
 - 90-day plan: +131 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -20,6 +20,7 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 | 58 | Bot protection stops the autopilot's crawler checks on 161 page(s), so they were skipped: add a WAF rule that skips challenges when header X-AEO-Engine equals t | crawler monitor | Owner | open | 2026-11-28 |  |
 | 66 | clicks fell 43% (331→188, 28 days vs the 28 before): add the GSC_SERVICE_ACCOUNT_JSON secret so next Monday's run names the pages and queries that lost them | gsc:site_drop | owner | open | 2026-11-30 |  |
 | 2 | answer "how often to water philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /watering-needs-of-philodendrons/ | seo:striking | agent | open | 2026-11-28 |  |
+| 144 | restore HTTP on 40 new/updated page(s), e.g. /philodendron-propagation-methods-guide/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 132 | Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data. | gsc:declining_page | owner | open | 2026-11-30 |  |
 | 31 | add FAQPage schema on 29 new/updated page(s), e.g. /plants-that-look-like-spider-plants/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 3 | answer "string of pearls indoor care" in its own H2 with a 40-60 word direct answer, and use the query in the title on /string-of-pearls-plant-care/ | seo:striking | agent | open | 2026-11-28 |  |
@@ -93,6 +94,46 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 
 ## Changelog
 
+- 2026-12-01 published https://plantastichaven.com/philodendron-propagation-methods-guide/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/dripping-water-in-philodendron-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/plants-that-look-like-spider-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/yellow-house-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/blue-house-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/pink-spider-plant/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/rare-philodendron-varieties/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/house-plants-with-purple-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/philodendron-plants-pests-and-diseases/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/houseplants-for-office-spaces/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/houseplants-with-colorful-foliage/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/snake-plant-soil-mix/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/houseplants-for-mental-health/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/troubleshooting-philodendron-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/overwatered-spider-plant/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/mold-on-houseplant-soil/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/what-does-philodendron-look-like/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/indoor-plant-care/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/monstera-yellow-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/snake-plant-light-requirements/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/succulent-soil-mix/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/house-plants-with-variegated-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/philodendron-light-requirements/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/houseplants-for-air-conditioning/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/philodendron-birkin/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/snake-plant-mushy-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/spider-plant-vs-dracaena/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/african-house-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/spider-cactus-plant/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/maranta-vs-calathea/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/monstera-light-requirements/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/monstera-not-splitting/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/lemon-lime-philodendron-care/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/why-is-philodendron-turning-yellow/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/philodendron-mayoi/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/monstera-care-guide/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/snake-plant-yellow-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
+- 2026-12-01 published https://plantastichaven.com/pruning-spider-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
 - 2026-11-28 published https://plantastichaven.com/plants-that-look-like-spider-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
 - 2026-11-28 published https://plantastichaven.com/string-of-pearls-plant-care/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (77 chars); add to llms.txt
 - 2026-11-28 published https://plantastichaven.com/dripping-water-in-philodendron-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)

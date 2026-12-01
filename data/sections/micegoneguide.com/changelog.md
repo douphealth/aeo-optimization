@@ -1,3 +1,16 @@
+- 2026-12-01 published https://micegoneguide.com/mouse-droppings/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://micegoneguide.com/signs-of-mice-infestation/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://micegoneguide.com/natural-mouse-repellents/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: add to llms.txt
+- 2026-12-01 published https://micegoneguide.com/diseases-from-mice/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed; fixes: shorten the title (67 chars)
+- 2026-12-01 published https://micegoneguide.com/rats-vs-mice-whats-the-difference/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: add to llms.txt
+- 2026-12-01 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: IndexNow skipped, GSC indexed; fixes: add FAQPage schema (15 Q&A visible)
+- 2026-12-01 published https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/; indexing: IndexNow skipped, GSC Crawled - currently not indexed; fixes: add FAQPage schema (6 Q&A visible); add to llms.txt
+- 2026-12-01 published https://micegoneguide.com/mice-allergy-risks/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-01 published https://micegoneguide.com/humane-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed; fixes: add to llms.txt
+- 2026-12-01 published https://micegoneguide.com/diy-mouse-traps/; indexing: IndexNow skipped, GSC Crawled - currently not indexed; fixes: add FAQPage schema (10 Q&A visible)
+- 2026-12-01 published https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema; add to llms.txt
+- 2026-12-01 published https://micegoneguide.com/mouse-removal/; indexing: IndexNow skipped, GSC indexed; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
 - 2026-11-30 published https://micegoneguide.com/can-mice-climb-walls/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-30 published https://micegoneguide.com/snap-traps-for-mice/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
 - 2026-11-30 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: IndexNow report-only, GSC not inspected

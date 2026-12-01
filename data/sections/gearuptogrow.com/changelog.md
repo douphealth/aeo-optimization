@@ -1,3 +1,13 @@
+- 2026-12-01 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema
+- 2026-12-01 published https://gearuptogrow.com/mental-wellness/stress-relief/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-01 published https://gearuptogrow.com/mental-wellness/burnout-symptoms/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-01 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://gearuptogrow.com/productivity/productivity-extensions/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://gearuptogrow.com/productivity/productivity-and-success/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://gearuptogrow.com/productivity/motivational-quotes/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-01 published https://gearuptogrow.com/learning-development/self-expression/; indexing: IndexNow skipped, GSC Discovered - currently not indexed; fixes: use exactly one H1 (found 2)
+- 2026-12-01 published https://gearuptogrow.com/productivity/ditch-todo-lists/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-01 published https://gearuptogrow.com/focus-habit-reset/; indexing: IndexNow skipped, GSC Crawled - currently not indexed; fixes: add Article/BlogPosting schema
 - 2026-11-28 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
 - 2026-11-28 published https://gearuptogrow.com/mental-wellness/growth-mindset/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: IndexNow report-only, GSC not inspected
