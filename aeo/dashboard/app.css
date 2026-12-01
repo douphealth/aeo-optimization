@@ -416,7 +416,7 @@ td .url { color: var(--muted); font-size: var(--fs-xs); word-break: break-all; }
 .rendered > :last-child { margin-bottom: 0; }
 .rendered p, .rendered ul, .rendered ol, .rendered table { margin: 0 0 var(--s2); }
 .rendered h2, .rendered h3, .rendered h4 { margin: var(--s2) 0; }
-.rendered table { width: auto; background: var(--surface); }
+.rendered table { width: auto; background: var(--surface); display: block; max-width: 100%; overflow-x: auto; }
 .rendered th, .rendered td { border: 1px solid var(--border); padding: 4px 8px; }
 .rendered.removed { text-decoration: line-through; text-decoration-thickness: 1px; }
 .rendered.gone { background: var(--surface-2); color: var(--muted); font-style: italic; }
@@ -556,4 +556,38 @@ ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
   }
   .action-dock .btn { flex: 1; min-height: 44px; }
   .dock-spacer { display: block; height: 80px; }
+}
+
+/* ---------------- Google update bands, failure banner, callouts (December 2026) ---------------- */
+.chart rect.band { fill: var(--warn); opacity: .13; }
+.chart rect.band.spam { fill: var(--info); }
+.swatch.band-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--warn-soft); border: 1px solid var(--warn); vertical-align: -1px; }
+.tip .tip-band { color: var(--warn); white-space: normal; max-width: 240px; }
+.banner { background: var(--bad-soft); color: var(--text); border: 1px solid var(--bad); border-radius: var(--r3); padding: var(--s4); margin-bottom: var(--s4); display: grid; gap: var(--s2); }
+.banner-head { display: flex; gap: var(--s2); align-items: center; color: var(--bad); }
+.banner-head h2 { color: var(--bad); }
+.banner .row-actions { margin-top: var(--s1); }
+.callout { border-radius: var(--r2); padding: var(--s2) var(--s3); border: 1px solid var(--border); background: var(--surface-2); font-size: var(--fs-sm); }
+.callout.warn { background: var(--warn-soft); border-color: var(--warn); }
+.callout.bad { background: var(--bad-soft); border-color: var(--bad); }
+.phase { display: grid; gap: 6px; }
+ul.doc-list, ul.sig-list { list-style: none; padding-left: 0; gap: 6px; }
+.doc-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s2); font-size: var(--fs-sm); }
+.doc-list .d { color: var(--muted); font-variant-numeric: tabular-nums; }
+.unlock { margin: 0; padding-left: 22px; display: grid; gap: var(--s4); }
+.unlock li { display: grid; gap: 6px; min-width: 0; }
+.unlock .u-head { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+.unlock .code { margin-top: 2px; }
+.ev-field { display: grid; gap: 4px; }
+.ev-field label { font-weight: 650; }
+.ev-field .req { color: var(--warn); font-weight: 600; font-size: var(--fs-sm); }
+.ev-field .opt { color: var(--muted); font-weight: 400; font-size: var(--fs-sm); }
+.fc-row { display: grid; gap: 4px; border-top: 1px solid var(--border); padding-top: var(--s3); }
+.check-line { display: flex; gap: var(--s2); align-items: flex-start; cursor: pointer; }
+.check-line input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+ul.sig-list { font-size: var(--fs-sm); }
+.decision-bar.blocked { border-color: var(--bad); background: var(--bad-soft); }
+@media (max-width: 720px) {
+  .banner { padding: var(--s3); }
+  .doc-list li { grid-template-columns: 48px minmax(0, 1fr); }
 }

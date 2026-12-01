@@ -1,4 +1,4 @@
-"""Build the static dashboard: dist/index.html, app.css, app.js and one data.json.
+"""Build the static dashboard: dist/index.html, app.css, app.js, data.json, pages.json and index.json.
 
 The build only reads files the engine already wrote (data/, reports/, master/, control/, sites.yaml
 and the autopilot workflow); it never crawls or calls an API. Every input is optional, so a first run
@@ -9,8 +9,14 @@ requests only (the control API at /api is same-origin), no inline code, no outsi
     python -m aeo site                         # -> dist/
     python -m aeo site --mirror build public   # extra copies for static hosts
 
+data.json is what every view needs. The page audit (pages.json) and the per-URL index verdicts
+(index.json) are most of the bytes and only two views read them, so the app fetches each one when its
+view opens. In all three, issues are codes plus one `issue_types` table, and the lazy files leave out
+fields equal to a per-field default the file names (`defaults`; `same_as_url` fields equal the row's url).
+
 The payload's control keys follow docs/control-and-refresh.md: `refreshes`, `decisions`, `control`,
-`setup` and `schedule`.
+`setup` and `schedule`; `google` and `quality` follow docs/engine-contracts.md (C1, C4), `last_summary`
+carries the newest run summary's errors (C7) and `unlock` the setup steps still open, most valuable first.
 """
 from __future__ import annotations
 
@@ -31,7 +37,9 @@ from .config import host_of
 
 ASSETS = Path(__file__).parent / "dashboard"
 ASSET_FILES = ("index.html", "app.css", "app.js")
+DATA_FILES = ("data.json", "pages.json", "index.json")
 HEAVY = {"links", "intro", "faq_pairs", "meta_description"}
+ISSUE_FIELDS = ("category", "points", "message", "fix", "owner", "auto")
 ALERT_TYPES = ("LOST NAME", "LOST CITE", "TAKEOVER", "WIN", "NEW SOURCE")
 AI_SOURCE = re.compile(r"(chatgpt|openai|perplexity|claude\.ai|anthropic|gemini|bard|copilot|you\.com|phind|mistral|grok|deepseek|meta\.ai)", re.I)
 # Same-origin only: data.json and the control API (/api/session, /api/decide, /api/run, /api/runs).
@@ -41,7 +49,8 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' 
 HEADERS = ("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n"
            f"  Content-Security-Policy: {CSP}\n  X-Frame-Options: DENY\n"
            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
-           "/data.json\n  Cache-Control: no-store\n")
+           # always revalidated (never stale), but an unchanged file costs a 304, not a download
+           + "".join(f"/{name}\n  Cache-Control: no-cache\n" for name in DATA_FILES))
 ROBOTS = "User-agent: *\nDisallow: /\n"
 WORKFLOW = ".github/workflows/aeo-autopilot.yml"
 SETUP_CMD = r".venv\Scripts\python.exe infra\setup_secrets.py"
@@ -57,6 +66,25 @@ SECRET_INFO = (
     ("AEO_BYPASS_TOKEN", "Crawling", "Lets the GitHub runner past Cloudflare bot challenges on your own sites, so crawler checks verify every page", "--only AEO_BYPASS_TOKEN"),
 )
 AI_KEYS = ("OPENAI_API_KEY", "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY")
+# owner-DM channels (aeo/notify.py): any one of them carries failure alerts
+DELIVERY = (("TELEGRAM_BOT_TOKEN", "TELEGRAM_OWNER_CHAT_ID"), ("SLACK_OWNER_WEBHOOK_URL",), ("DISCORD_OWNER_WEBHOOK_URL",))
+PY = r".venv\Scripts\python.exe"
+# the "Unlock next" steps, most valuable first (remote control is added by the app, which can see the session)
+UNLOCKS = (
+    ("anthropic", "Claude API key (ANTHROPIC_API_KEY)",
+     "Drafting: content refreshes, answer-first intros, FAQs, titles and Reddit replies are written for your review",
+     (rf"{PY} infra\setup_secrets.py --only ANTHROPIC_API_KEY",)),
+    ("helper", "WordPress helper plugin",
+     "The engine writes SEO titles and meta descriptions itself (no Yoast paste) and keeps the modified date on "
+     "small fixes, so dates change only with real edits",
+     (rf"{PY} infra\install_helper.py",)),
+    ("delivery", "A delivery channel (Telegram, Slack or Discord)",
+     "Failure alerts and decisions that wait for you reach your phone the same day",
+     (rf"{PY} infra\setup_secrets.py --only TELEGRAM_BOT_TOKEN TELEGRAM_OWNER_CHAT_ID",)),
+    ("bypass", "AEO bypass rule (AEO_BYPASS_TOKEN + Cloudflare rule)",
+     "The crawler gets past Cloudflare bot challenges on your own sites, so fixes and new pages are verified live",
+     (rf"{PY} infra\setup_secrets.py --only AEO_BYPASS_TOKEN", rf"{PY} infra\cloudflare_bypass.py --apply")),
+)
 
 
 # ---------------- small readers (all tolerant of missing or broken files) ----------------
@@ -120,17 +148,111 @@ def _gh(repo: str, rel: str) -> str:
 
 # ---------------- per-source summaries ----------------
 
-def _pages(domain: str) -> list[dict]:
+def _score_issues() -> dict[str, dict]:
+    """score.ISSUES (C4: code -> category, fix, owner), when the scorer has it: the fallback for issue codes
+    an audit row stores without their details."""
+    try:
+        from .score import ISSUES
+    except Exception:
+        return {}
+    out = {}
+    for code, v in (ISSUES.items() if isinstance(ISSUES, dict) else []):
+        if isinstance(v, dict):
+            out[str(code)] = {k: v[k] for k in ISSUE_FIELDS if k in v}
+        elif isinstance(v, (tuple, list)):
+            out[str(code)] = dict(zip(("category", "fix", "owner", "points"), v))
+        else:   # dataclass-like
+            out[str(code)] = {k: getattr(v, k) for k in ISSUE_FIELDS if hasattr(v, k)}
+    return out
+
+
+def _issue(i, known: dict[str, dict]) -> dict | None:
+    """One audit issue as a dict, whether the row stored the full object or only its code."""
+    if isinstance(i, str) and i:
+        return {"code": i, **known.get(i, {})}
+    if isinstance(i, dict) and i.get("code"):
+        return {**known.get(str(i["code"]), {}), **i}
+    return None
+
+
+def _pages(domain: str, known: dict[str, dict] | None = None) -> list[dict]:
     rows = _json(store.data("audit", f"{domain}.json"), {}) or {}
+    known = known or {}
     out = []
     for row in rows.values() if isinstance(rows, dict) else []:
         if not isinstance(row, dict) or not row.get("url"):
             continue
         clean = {k: v for k, v in row.items() if k not in HEAVY}
         clean["site"] = domain
-        clean["issues"] = [i for i in row.get("issues", []) if isinstance(i, dict)]
+        clean["issues"] = [x for x in (_issue(i, known) for i in row.get("issues", []) or []) if x]
         out.append(clean)
     out.sort(key=lambda r: (-_num(r.get("demand")), r.get("url", "")))
+    return out
+
+
+# ---------------- compact payload: issue codes + one table, defaults left out ----------------
+
+def _dump(v) -> str:
+    return json.dumps(v, ensure_ascii=False, sort_keys=True, default=str)
+
+
+def issue_types(rows: list[dict]) -> dict[str, dict]:
+    """{code: the most common category, points, message, fix, owner and auto of that code}."""
+    seen: dict[str, Counter] = defaultdict(Counter)
+    for i in rows:
+        seen[str(i.get("code"))][_dump({k: i.get(k, "") for k in ISSUE_FIELDS})] += 1
+    return {code: json.loads(c.most_common(1)[0][0]) for code, c in sorted(seen.items())}
+
+
+def compact_issue(i: dict, types: dict[str, dict]):
+    """A code when the issue matches its type exactly, else {code, the fields that differ}."""
+    base = types.get(str(i.get("code")), {})
+    diff = {k: i.get(k, "") for k in ISSUE_FIELDS if _dump(i.get(k, "")) != _dump(base.get(k, ""))}
+    return {"code": i["code"], **diff} if diff else i["code"]
+
+
+def _scalar(v) -> bool:
+    return v is None or isinstance(v, (bool, int, float)) or (isinstance(v, str) and len(v) <= 60)
+
+
+def pack_rows(rows: list[dict], same_as_url: tuple[str, ...] = (), skip: tuple[str, ...] = ()) -> dict:
+    """Rows grouped by site, each without the fields equal to that field's default.
+
+    A field's default is its most common scalar value when at least 30% of rows share it. A row that never
+    had a defaulted field gets it as null, so unpacking restores the rows exactly: no value is invented."""
+    counts: dict[str, Counter] = defaultdict(Counter)
+    for r in rows:
+        for k, v in r.items():
+            if k not in ("site", "url", *same_as_url, *skip) and _scalar(v):
+                counts[k][_dump(v)] += 1
+    floor = max(2, math.ceil(len(rows) * 0.3))
+    defaults = {k: c.most_common(1)[0][0] for k, c in counts.items() if c.most_common(1)[0][1] >= floor}
+    sites: dict[str, list] = defaultdict(list)
+    for r in rows:
+        out = {}
+        for k, v in r.items():
+            if k == "site" or (k in same_as_url and v == r.get("url")) or (k in defaults and _dump(v) == defaults[k]):
+                continue
+            out[k] = v
+        for k in (*defaults, *same_as_url):
+            if k not in r:
+                out[k] = None
+        sites[str(r.get("site", ""))].append(out)
+    return {"defaults": {k: json.loads(v) for k, v in sorted(defaults.items())}, "same_as_url": list(same_as_url),
+            "sites": dict(sites)}
+
+
+def unpack_rows(doc: dict) -> list[dict]:
+    """The inverse of pack_rows (the app does the same in JavaScript)."""
+    out = []
+    for site_, rows in (doc.get("sites") or {}).items():
+        for r in rows:
+            row = {**r}
+            for k, v in (doc.get("defaults") or {}).items():
+                row.setdefault(k, v)
+            for k in doc.get("same_as_url") or []:
+                row.setdefault(k, row.get("url"))
+            out.append({**row, "site": site_})
     return out
 
 
@@ -610,16 +732,193 @@ def _index_history(domain: str) -> list[list]:
     return sorted(out)[-26:]
 
 
-def _run_history(limit: int = 20) -> list[dict]:
+def _run_files() -> list[tuple[Path, dict]]:
+    """Run summaries (C7), newest first: by day, then the summary's own `finished` time when it has one, then
+    the file's modification time (a run's own file is newer than the checkout's), then the name."""
     folder = store.data("runs")
     if not folder.is_dir():
         return []
     out = []
-    for p in sorted(folder.glob("*.json"), reverse=True)[:limit]:
-        doc = _json(p, {}) or {}
+    for p in folder.glob("*.json"):
+        doc = _json(p, None)
         if isinstance(doc, dict):
-            out.append({"name": p.stem, "day": doc.get("day", p.stem[:10]), "slot": doc.get("slot", ""),
-                        "steps": list((doc.get("steps") or {}).keys()) if isinstance(doc.get("steps"), dict) else []})
+            try:
+                mtime = p.stat().st_mtime
+            except OSError:
+                mtime = 0.0
+            out.append(((str(doc.get("day") or p.stem[:10]), str(doc.get("finished") or ""), mtime, p.name), p, doc))
+    out.sort(key=lambda x: x[0], reverse=True)
+    return [(p, doc) for _, p, doc in out]
+
+
+def _run_errors(doc: dict) -> list[dict]:
+    rows = doc.get("errors") if isinstance(doc.get("errors"), list) else []
+    return [{"step": str(e.get("step") or ""), "site": str(e.get("site") or ""), "error": str(e.get("error") or "")[:300]}
+            for e in rows if isinstance(e, dict)]
+
+
+def _run_history(limit: int = 20) -> list[dict]:
+    out = []
+    for p, doc in _run_files()[:limit]:
+        out.append({"name": p.stem, "day": doc.get("day", p.stem[:10]), "slot": doc.get("slot", ""),
+                    "steps": list((doc.get("steps") or {}).keys()) if isinstance(doc.get("steps"), dict) else [],
+                    "errors": len(_run_errors(doc)), "seconds": doc.get("seconds")})
+    return out
+
+
+def _last_summary() -> dict | None:
+    """The newest run summary and its errors (C7): the dashboard's failure banner. None without any summary."""
+    files = _run_files()
+    if not files:
+        return None
+    p, doc = files[0]
+    errors = _run_errors(doc)
+    return {"name": p.stem, "day": doc.get("day", p.stem[:10]), "slot": doc.get("slot", ""), "seconds": doc.get("seconds"),
+            "finished": doc.get("finished"), "error_count": len(errors), "errors": errors[:40]}
+
+
+# ---------------- Google updates (C1) and quality signals (C4) ----------------
+
+def _plus(day, n: int) -> str | None:
+    d = _day(day)
+    return str(d + timedelta(days=n)) if d else None
+
+
+def _phase_local(today: date, updates: list[dict]) -> dict:
+    """The C1 phase, computed here when aeo.modules.updates is not available: rolling out, then settling
+    (complete, until end + 7 days), then pre-announced, else quiet."""
+    ranked = [u for u in updates if u.get("kind") in ("core", "spam")]
+    for u in ranked:
+        start, end = _day(u.get("start")), _day(u.get("end"))
+        if u.get("state") != "preannounced" and start and start <= today and (end is None or today <= end):
+            return {"state": "rolling_out", "update": u.get("name"), "eval_from": _plus(end, 7) if end else None, "url": u.get("url")}
+    for u in ranked:
+        end = _day(u.get("end"))
+        if u.get("state") == "complete" and end and end < today <= end + timedelta(days=7):
+            return {"state": "settling", "update": u.get("name"), "eval_from": _plus(end, 7), "url": u.get("url")}
+    for u in updates:
+        if u.get("state") == "preannounced":
+            return {"state": "preannounced", "update": u.get("name"), "eval_from": None, "url": u.get("url")}
+    return {"state": "quiet", "update": None, "eval_from": None, "url": None}
+
+
+def _phase(today: date, updates: list[dict]) -> dict:
+    """aeo.modules.updates.phase_on (the one reading of data/google/updates.json); the local reading only when
+    that module is missing or fails."""
+    try:
+        from .modules import updates as google_updates
+        p = google_updates.phase_on(today)
+        if isinstance(p, dict) and p.get("state"):
+            name = p.get("update")
+            return {"state": str(p["state"]), "update": name.get("name") if isinstance(name, dict) else name,
+                    "eval_from": p.get("eval_from"), "url": p.get("url")}
+    except Exception:
+        pass
+    return _phase_local(today, updates)
+
+
+def _update_impact() -> list[dict]:
+    """data/google/impact/<update-id>/<domain>.json: each site's clicks before and after a completed update."""
+    root = store.data("google", "impact")
+    out = []
+    if not root.is_dir():
+        return out
+    for folder in sorted(p for p in root.iterdir() if p.is_dir()):
+        for p in sorted(folder.glob("*.json")):
+            doc = _json(p, None)
+            if not isinstance(doc, dict):
+                continue
+            pages = [r for r in doc.get("pages") or [] if isinstance(r, dict)]
+            pages.sort(key=lambda r: -abs(_num(r.get("post_clicks")) - _num(r.get("pre_clicks"))))
+            out.append({"update_id": folder.name, "update": doc.get("update") or folder.name, "site": doc.get("site") or p.stem,
+                        "pre": doc.get("pre") if isinstance(doc.get("pre"), dict) else {},
+                        "post": doc.get("post") if isinstance(doc.get("post"), dict) else {},
+                        "change_pct": doc.get("change_pct"), "note": doc.get("note", ""), "pages": pages[:15]})
+    return out
+
+
+def _google(today: date) -> dict:
+    """Update windows, the current phase, the newest Search Central changes and per-site impact.
+    {} when the engine has not fetched anything yet (a missing file is "no data", never "quiet")."""
+    doc = _json(store.data("google", "updates.json"), None)
+    impact = _update_impact()
+    if not isinstance(doc, dict) and not impact:
+        return {}
+    doc = doc if isinstance(doc, dict) else {}
+    updates = [u for u in doc.get("updates") or [] if isinstance(u, dict) and u.get("name")]
+    updates.sort(key=lambda u: str(u.get("start") or u.get("announced") or ""), reverse=True)
+    docs = sorted((d for d in doc.get("docs") or [] if isinstance(d, dict) and d.get("title")),
+                  key=lambda d: str(d.get("date") or ""), reverse=True)
+    return {"fetched": doc.get("fetched"), "phase": _phase(today, updates) if doc else None,
+            "updates": [{k: u.get(k) for k in ("id", "name", "kind", "state", "start", "end", "announced", "url")} for u in updates[:16]],
+            "docs": [{k: d.get(k) for k in ("date", "title", "url", "source")} for d in docs[:5]], "impact": impact}
+
+
+def _quality(sites: list[dict]) -> dict:
+    """data/quality/<domain>.json per site (C4): site-level trust pages, the edit-velocity alert and the pages most
+    exposed (commercial intent without first-hand evidence)."""
+    out = {}
+    for s in sites:
+        q = _json(store.data("quality", f"{s['domain']}.json"), None)
+        if not isinstance(q, dict) or not q:
+            continue
+        sig = q.get("site_signals") if isinstance(q.get("site_signals"), dict) else {}
+        ev = q.get("edit_velocity") if isinstance(q.get("edit_velocity"), dict) else {}
+        days = [d for d in ev.get("days") or [] if isinstance(d, dict) and d.get("date")]
+        days.sort(key=lambda d: str(d["date"]))
+        exposed = [r for r in q.get("exposed") or [] if isinstance(r, dict) and r.get("url")]
+        out[s["domain"]] = {"day": q.get("day"), "site_signals": {str(k): v for k, v in sig.items()},
+                            "edit_velocity": {"days": days[-60:], "max_share": ev.get("max_share"), "alert": ev.get("alert")} if ev else None,
+                            "exposed": exposed[:60], "exposed_total": len(exposed)}
+    return out
+
+
+def _unlock(conn: dict, sites: list[dict]) -> list[dict]:
+    """The setup steps still open, most valuable first, each with what it unlocks and its command. A step is
+    "missing" when the engine's last data check saw it unset and "unknown" when that check did not look."""
+    env = conn.get("secrets_in_this_run") if isinstance(conn.get("secrets_in_this_run"), dict) else {}
+    per_site = conn.get("sites") if isinstance(conn.get("sites"), dict) else {}
+
+    def secret(*names) -> bool | None:
+        if not all(n in env for n in names):
+            return None
+        return all(bool(env[n]) for n in names)
+
+    def helper() -> tuple[bool | None, str]:
+        wp = [s for s in sites if s.get("wordpress")]
+        if not wp and sites and all("wordpress" in s for s in sites):
+            return True, ""            # sites.yaml has no WordPress site: nothing to install
+        seen = {}
+        for s in wp:
+            entry = per_site.get(s["domain"]) if isinstance(per_site.get(s["domain"]), dict) else {}
+            w = entry.get("wordpress") if isinstance(entry.get("wordpress"), dict) else {}
+            h = w.get("helper", entry.get("helper"))
+            if isinstance(h, dict):
+                h = h.get("features", h.get("installed"))
+            if isinstance(h, (list, tuple, set)):
+                seen[s["domain"]] = {"keep_modified", "seo_meta"} <= {str(x) for x in h}
+            elif isinstance(h, bool):
+                seen[s["domain"]] = h
+        if not seen:
+            return None, f"{len(wp)} WordPress site{'s' if len(wp) != 1 else ''}; the last data check did not look for the helper" if wp else ""
+        missing = [d for d, ok in seen.items() if not ok]
+        return (not missing), (f"not installed on {len(missing)} of {len(seen)} WordPress sites checked" if missing else "")
+
+    channels = [secret(*group) for group in DELIVERY]
+    states = {
+        "anthropic": (secret("ANTHROPIC_API_KEY"), ""),
+        "helper": helper(),
+        # one channel set is enough; "missing" only when the check saw every channel unset
+        "delivery": (True if True in channels else False if channels and all(c is False for c in channels) else None, ""),
+        "bypass": (secret("AEO_BYPASS_TOKEN"), ""),
+    }
+    out = []
+    for key, title, unlocks, commands in UNLOCKS:
+        ok, detail = states[key]
+        if ok is True:
+            continue
+        out.append({"key": key, "title": title, "unlocks": unlocks, "commands": list(commands),
+                    "state": "missing" if ok is False else "unknown", "detail": detail})
     return out
 
 
@@ -646,6 +945,7 @@ def collect(today: date | None = None) -> dict:
     if not isinstance(connections, dict):
         connections = {}
     refreshes = _refreshes()
+    known_issues = _score_issues()
     all_pages, all_alerts, opportunities, monetize_items, targets = [], [], [], [], []
     answers, comparison, entity, monetize = {}, {}, {}, {}
     gsc, indexation, plans, impact, bing, triage = {}, {}, {}, {}, {}, {}
@@ -657,7 +957,7 @@ def collect(today: date | None = None) -> dict:
 
     for s in sites:
         d = s["domain"]
-        pages = _pages(d)
+        pages = _pages(d, known_issues)
         all_pages += pages
         crawler = _crawler(d)
         ans = _answers(d, today)
@@ -753,6 +1053,7 @@ def collect(today: date | None = None) -> dict:
                           "owner": i.get("owner", ""), "auto": i.get("auto", ""), "points": i.get("points", 0),
                           "impact": _impact(i.get("points"), p.get("demand"))})
     queue.sort(key=lambda r: -r["impact"])
+    types = issue_types([i for p in all_pages for i in p.get("issues", [])])
 
     scored = [s for s in site_rows if s["score"] is not None]
     tot = Counter()
@@ -788,8 +1089,10 @@ def collect(today: date | None = None) -> dict:
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "today": str(today), "repository": repo, "owner": owner, "timezone": tz,
         "engines": engines, "last_run": _json(store.data("last-run.json"), None),
-        "portfolio": portfolio, "sites": site_rows, "pages": all_pages,
-        "actions": open_actions + recent_done, "queue": queue[:600], "alerts": all_alerts,
+        "portfolio": portfolio, "sites": site_rows, "issue_types": types,
+        # build() moves these two to pages.json and index.json
+        "pages": [{**p, "issues": [compact_issue(i, types) for i in p.get("issues", [])]} for p in all_pages],
+        "actions": open_actions + recent_done, "queue": [_queue_row(q, types) for q in queue[:600]], "alerts": all_alerts,
         "answers": answers, "opportunities": opportunities[:500], "monetize": monetize, "monetize_items": monetize_items[:400],
         "targets": targets[:400], "comparison": comparison, "entity": entity,
         "gsc": gsc, "gsc_items": sorted(gsc_items, key=lambda r: -_num(r.get("est_clicks")))[:400],
@@ -803,8 +1106,30 @@ def collect(today: date | None = None) -> dict:
         "refreshes": refreshes, "decisions": _decisions(), "control": control,
         "setup": _setup(connections, sites), "schedule": _schedule(cfg, tz, repo, now),
         "activity": _activity(sites, actions, refreshes, today), "weekly": _weekly_drafts(repo, sites, today),
-        "run_history": _run_history(),
+        "run_history": _run_history(), "last_summary": _last_summary(),
+        # docs/engine-contracts.md C1 and C4, and the setup steps still open
+        "google": _google(today), "quality": _quality(sites), "unlock": _unlock(connections, sites),
     }
+
+
+def _queue_row(q: dict, types: dict[str, dict]) -> dict:
+    """A page fix for the Actions view: its issue type's fields come from `issue_types` unless this one differs.
+    The page title stays in pages.json (the view shows the path)."""
+    issue = compact_issue(q, types)
+    extra = {k: v for k, v in issue.items() if k != "code"} if isinstance(issue, dict) else {}
+    return {"site": q["site"], "url": q["url"], "code": q["code"], "impact": q["impact"], **extra}
+
+
+def split(payload: dict) -> tuple[dict, dict, dict]:
+    """(data.json, pages.json, index.json) from collect()'s payload. data.json says how many rows each lazy
+    file holds, so a view can tell "nothing audited" from "not loaded yet"."""
+    data = dict(payload)
+    pages, index_pages = data.pop("pages", []) or [], data.pop("index_pages", []) or []
+    data["lazy"] = {"pages": {"file": "pages.json", "rows": len(pages)}, "index": {"file": "index.json", "rows": len(index_pages)}}
+    head = {"generated": payload.get("generated"), "today": payload.get("today")}
+    pages_doc = {**head, "issue_types": payload.get("issue_types", {}), **pack_rows(pages, same_as_url=("final_url", "canonical"))}
+    index_doc = {**head, **pack_rows(index_pages)}
+    return data, pages_doc, index_doc
 
 
 def _index_prior(site_rows: list[dict], indexation: dict, today: date) -> dict | None:
@@ -840,7 +1165,8 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         digest = hashlib.sha1((out / name).read_bytes()).hexdigest()[:10]
         index = re.sub(rf'(["\']){re.escape(name)}(\?v=[0-9a-f]*)?(["\'])', rf"\g<1>{name}?v={digest}\g<3>", index)
     (out / "index.html").write_text(index, encoding="utf-8")
-    (out / "data.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
+    for name, doc in zip(DATA_FILES, split(payload)):
+        (out / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     for m in mirror:
@@ -848,6 +1174,6 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         if target.resolve() == out.resolve():
             continue
         target.mkdir(parents=True, exist_ok=True)
-        for name in (*ASSET_FILES, "data.json", "_headers", "robots.txt"):
+        for name in (*ASSET_FILES, *DATA_FILES, "_headers", "robots.txt"):
             shutil.copyfile(out / name, target / name)
     return out

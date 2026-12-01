@@ -77,6 +77,23 @@ test("a signed-in owner can decide; the decision is committed and a control run 
   assert.equal(Object.keys(stored).length, 2);                                  // one file per decision
 });
 
+test("a refresh approval keeps its evidence note whole, up to 4000 characters", async () => {
+  calls = []; stored = {};
+  const base = JSON.stringify({ fact_checked: true, evidence: { e1: "" } }).length;
+  const note = JSON.stringify({ fact_checked: true, evidence: { e1: "x".repeat(4000 - base) } });   // exactly 4000 characters
+  assert.equal(note.length, 4000);
+  const out = await call("decide", { method: "POST", token: await good(), body: { kind: "refresh", target: "r-a-1-20261201", decision: "approve", note } });
+  assert.equal(out.ok, true);
+  const saved = JSON.parse(Buffer.from(stored[out.decision.id], "base64").toString("utf8"));
+  assert.equal(saved.note, note);                                                // stored whole, never cut
+  const full = JSON.stringify({ fact_checked: true, evidence: { e1: "I measured 4 hours of sun." }, waived: "" });
+  const ok = await call("decide", { method: "POST", token: await good(), body: { kind: "refresh", target: "r-a-2-20261201", decision: "approve", note: full } });
+  assert.deepEqual(JSON.parse(JSON.parse(Buffer.from(stored[ok.decision.id], "base64").toString("utf8")).note), JSON.parse(full));
+  const over = await call("decide", { method: "POST", token: await good(), body: { kind: "refresh", target: "r-a-1-20261201", decision: "approve", note: note + "y" } });
+  assert.match(over.error, /over 4000 characters/);
+  assert.equal(Object.keys(stored).length, 2);                                   // the refused one wrote nothing
+});
+
 test("bad requests are refused", async () => {
   const t = await good();
   assert.match((await call("decide", { method: "POST", token: t, body: { kind: "refresh", target: "x", decision: "publish" } })).error, /unknown decision/);

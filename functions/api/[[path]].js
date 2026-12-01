@@ -2,6 +2,7 @@
 //
 // GET  /api/session   {write, user, reason}
 // POST /api/decide    {kind, target, decision, note}  -> writes control/decisions/<id>.json, starts a "control" run
+//                     (note: up to 4000 characters; a refresh approval sends its evidence JSON there)
 // POST /api/run       {command, site}                  -> starts a workflow run (allow-listed commands)
 // GET  /api/runs      the last 10 runs of the autopilot workflow (signed-in users only)
 //
@@ -17,6 +18,9 @@ const KINDS = {
   site: ["pause", "resume"], fix: ["enable", "disable"],
 };
 const FIXES = ["faq_schema", "answer_box", "internal_links", "refresh"];
+// a refresh approval carries the owner's evidence as JSON (docs/engine-contracts.md C3): refused, never cut,
+// above this length, since a truncated note would no longer parse
+const NOTE_MAX = 4000;
 const COMMANDS = ["autopilot", "daily", "control", "refresh", "crawl", "pull", "gsc", "indexation", "links", "plan",
   "standup", "weekly", "bing", "bing-submit", "triage", "fix", "publish-index", "generate"];
 
@@ -132,10 +136,12 @@ export async function onRequest({ request, env, params }) {
       const kind = String(body.kind || ""), target = String(body.target || "").slice(0, 200), decision = String(body.decision || "");
       if (!KINDS[kind] || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
       if (kind === "fix" && !FIXES.includes(target.split(":")[1] || "")) return json({ error: "fix target is site:fix" }, 400);
+      const note = String(body.note || "");
+      if (note.length > NOTE_MAX) return json({ error: `note is over ${NOTE_MAX} characters` }, 400);
       const at = new Date().toISOString();
       const id = "d-" + [...new Uint8Array(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(`${at}|${kind}|${target}|${decision}|${s.user}`)))]
         .slice(0, 5).map((b) => b.toString(16).padStart(2, "0")).join("");
-      const rec = { id, at, by: "owner", kind, target, decision, note: String(body.note || "").slice(0, 500) };
+      const rec = { id, at, by: "owner", kind, target, decision, note };
       const err = await writeDecision(env, rec);
       if (err) return json({ error: err }, 502);
       const runErr = await dispatch(env, { command: "control" });
