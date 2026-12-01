@@ -25,6 +25,8 @@ Per site:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
+import json
 import re
 import sys
 from pathlib import Path
@@ -45,7 +47,7 @@ HELPER_VERSION = int(re.search(r"define\('AEO_ENGINE_HELPER_VERSION',\s*(\d+)\)"
 SNIPPET_NAME = "AEO engine helper"
 SNIPPET_DESC = ("Lets the AEO engine save markup and link fixes without moving modified dates, and write SEO titles "
                 "and descriptions over REST. Source: infra/wordpress/aeo-engine-helper.php in douphealth/aeo-optimization.")
-DONE = ("present", "installed", "would install", "inspected", "probed")
+DONE = ("present", "installed", "would install", "inspected", "probed", "isolated", "reactivated")
 
 
 def snippet_code(text: str | None = None) -> str:
@@ -296,6 +298,48 @@ def ensure_code_snippets(domain: str, s: requests.Session, say=print) -> bool:
     return True
 
 
+def record_path(domain: str) -> Path:
+    return ROOT / "data" / "helper" / f"{domain}-snippets-switched-off.json"
+
+
+def isolate_helper(domain: str, s: requests.Session, day: str, say=print) -> str:
+    """Switch off every active snippet except the helper. For a site where Code Snippets was off and switching it on
+    for the helper also started the snippets stored there as active: this puts the site back to what it served
+    before, helper aside. The switched-off snippets are written to data/helper/ first, for --reactivate."""
+    api = f"https://{domain}/wp-json/code-snippets/v1/snippets"
+    r = s.get(api, params=nocache(), timeout=60)
+    snippets = _json(r) if r.status_code == 200 else None
+    if not isinstance(snippets, list):
+        say(f"{domain}: cannot list the snippets ({_why(r)}); nothing switched off")
+        return "failed"
+    others = [x for x in snippets if isinstance(x, dict) and x.get("active") and x.get("name") != SNIPPET_NAME]
+    path = record_path(domain)
+    rec = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"domain": domain, "snippets": []}
+    known = {x["id"] for x in rec["snippets"]}
+    rec["snippets"] += [{"id": x.get("id"), "name": x.get("name"), "scope": x.get("scope"), "priority": x.get("priority"),
+                         "switched_off": day} for x in others if x.get("id") not in known]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")   # before any change
+    failed = [x.get("id") for x in others if not switch_off(s, api, x.get("id"))]
+    after = _json(s.get(api, params=nocache(), timeout=60))
+    still = [x.get("id") for x in after if isinstance(x, dict) and x.get("active") and x.get("name") != SNIPPET_NAME] \
+        if isinstance(after, list) else failed
+    helper_ok = complete(ping(s, domain)[1])
+    say(f"{domain}: switched off {len(others) - len(still)} of {len(others)} other active snippets"
+        + (f"; still active: {', '.join(map(str, still))}" if still else "")
+        + f"; helper {'answers' if helper_ok else 'does NOT answer'}; list in data/helper/{path.name}")
+    return "isolated" if not still and helper_ok else "failed"
+
+
+def reactivate(domain: str, s: requests.Session, ids: list[str], say=print) -> str:
+    """Switch the named snippets back on (ids from the data/helper/ record), then check the REST API still answers."""
+    api = f"https://{domain}/wp-json/code-snippets/v1/snippets"
+    done = [i for i in ids if s.post(f"{api}/{i}/activate", timeout=60).status_code == 200]
+    ok = rest_ok(s, domain)
+    say(f"{domain}: switched on {len(done)} of {len(ids)} snippets; REST API {'answers' if ok else 'does NOT answer'}")
+    return "reactivated" if len(done) == len(ids) and ok else "failed"
+
+
 def replace_old(domain: str, version: int, say=print) -> None:
     say(f"{domain}: another copy of the helper (version {version}, older than this file's {HELPER_VERSION}) loads first, "
         "most likely wp-content/mu-plugins/aeo-engine-helper.php: replace that file with the new one")
@@ -414,7 +458,13 @@ def main(argv=None) -> int:
                     help="where the helper does not answer: does Code Snippets run snippets at all (a removed empty probe)")
     ap.add_argument("--with-code-snippets", action="store_true",
                     help="where Code Snippets is missing, install and activate it from WordPress.org first")
+    ap.add_argument("--isolate", action="store_true",
+                    help="one site only: switch off every active snippet except the helper (listed in data/helper/ first)")
+    ap.add_argument("--reactivate", metavar="IDS", help="one site only: switch these snippet ids back on (comma-separated)")
     args = ap.parse_args(argv)
+    if (args.isolate or args.reactivate) and len(args.site or []) != 1:
+        print("--isolate and --reactivate act on exactly one --site")
+        return 2
     cfg = load(ROOT / "sites.yaml")
     every = [s.domain for s in cfg.sites if s.wordpress]
     domains = every
@@ -447,6 +497,12 @@ def main(argv=None) -> int:
             s = session_for(auth)
             if args.with_code_snippets and not (args.inspect or args.dry_run) and not complete(ping(s, d)[1]):
                 ensure_code_snippets(d, s)
+            if args.isolate:
+                outcomes[d] = isolate_helper(d, s, dt.date.today().isoformat())
+                continue
+            if args.reactivate:
+                outcomes[d] = reactivate(d, s, [i.strip() for i in args.reactivate.split(",") if i.strip().isdigit()])
+                continue
             outcomes[d] = (probe_site(d, s) if args.probe else inspect_site(d, s) if args.inspect
                            else install_site(d, s, code, args.dry_run))
         except requests.RequestException as exc:

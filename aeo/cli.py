@@ -309,6 +309,11 @@ def main(argv: list[str] | None = None) -> int:
             return install_helper.main(chosen + ["--inspect"])
         if "probe" in args.rest:        # one removed empty snippet: does Code Snippets run snippets at all
             return install_helper.main(chosen + ["--probe"])
+        if "isolate" in args.rest:      # one site: switch off every other active snippet (listed in data/helper/ first)
+            return install_helper.main(chosen + ["--isolate"])
+        again = next((a.split("=", 1)[1] for a in args.rest if a.startswith("reactivate=")), None)
+        if again:                       # one site: switch the listed snippet ids back on
+            return install_helper.main(chosen + ["--reactivate", again])
         return install_helper.main(chosen + (["--dry-run"] if args.no_fix else [])
                                    + (["--with-code-snippets"] if "with-code-snippets" in args.rest else []))
     if cmd == "panel" and args.approve:

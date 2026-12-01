@@ -3,6 +3,7 @@ for date-moving saves, the single live re-check pass, the new config keys and th
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import sys
 from datetime import date
@@ -727,3 +728,25 @@ def test_probe_tells_whether_code_snippets_runs_anything_and_always_removes_itse
     assert s.deleted == [2] and list(s.snips) == [1]          # the probe is gone, the owner's snippet untouched
     assert ("runs snippets (the empty one-time probe ran)" in said[-1]) is runs
     assert ("runs no snippets here" in said[-1] and "none of the 1 active snippets run") if not runs else True
+
+
+def test_isolate_switches_off_every_other_active_snippet_after_listing_them(tmp_path, monkeypatch):
+    ih = _installer()
+    monkeypatch.setattr(ih, "record_path", lambda d: tmp_path / f"{d}.json")
+    s = SiteSession(snippets=[{"id": 1, "name": "Old title layer", "active": True, "scope": "global", "priority": 1},
+                              {"id": 2, "name": "Already off", "active": False},
+                              {"id": 165, "name": "AEO engine helper", "active": True}])
+    said = []
+    assert ih.isolate_helper("example.com", s, "2026-12-01", say=said.append) == "isolated"
+    assert [p[0] for p in s.posts] == ["code-snippets/v1/snippets/1/deactivate"]
+    rec = json.loads((tmp_path / "example.com.json").read_text(encoding="utf-8"))
+    assert [(x["id"], x["name"], x["switched_off"]) for x in rec["snippets"]] == [(1, "Old title layer", "2026-12-01")]
+    assert s.snippets[2]["active"] is True and "switched off 1 of 1" in said[-1] and "helper answers" in said[-1]
+    monkeypatch.setattr(ih, "rest_ok", lambda sess, d: True)
+    assert ih.reactivate("example.com", s, ["1"], say=said.append) == "reactivated" and s.snippets[0]["active"] is True
+
+
+def test_isolate_and_reactivate_need_exactly_one_site():
+    ih = _installer()
+    assert ih.main(["--isolate"]) == 2
+    assert ih.main(["--reactivate", "1", "--site", "a.com", "--site", "b.com"]) == 2
