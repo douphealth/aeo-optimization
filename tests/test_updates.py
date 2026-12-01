@@ -112,10 +112,14 @@ def test_phase_hold_and_overlaps_from_the_real_feed(home, monkeypatch):
     assert updates.phase_on(date(2026, 11, 1))["state"] == "quiet"            # December not announced yet then
     assert updates.phase_on(date(2026, 10, 1))["update"] == "September 2026 spam update"
 
-    assert updates.evaluation_hold(date(2026, 11, 12)) == (True, "November 2026 core update rolling out until 2026-12-01")
-    assert updates.evaluation_hold(date(2026, 11, 30)) == (True, "November 2026 core update settling until 2026-12-01")
-    assert updates.evaluation_hold(date(2026, 12, 1)) == (False, "")        # end + 7: evaluable
-    assert updates.evaluation_hold(date(2026, 10, 1)) == (False, "")        # spam updates hold nothing
+    assert updates.evaluation_hold(date(2026, 11, 12)) == (
+        True, "November 2026 core update rolling out until 2026-11-24: held until Search Console data reaches 2026-12-01")
+    assert updates.evaluation_hold(date(2026, 11, 30)) == (
+        True, "November 2026 core update settling until 2026-12-04, when Search Console data reaches 2026-12-01")
+    # no site data: Search Console lags 3 days, so a week of post-rollout data is there on end + 10
+    assert updates.evaluation_hold(date(2026, 12, 3))[0] and updates.evaluation_hold(date(2026, 12, 4)) == (False, "")
+    assert updates.evaluation_hold(date(2026, 10, 1)) == (                 # spam updates hold too
+        True, "September 2026 spam update rolling out until 2026-10-08: held until Search Console data reaches 2026-10-15")
 
     names = lambda a, b: [u["name"] for u in updates.overlaps(a, b)]
     assert names(date(2026, 11, 1), date(2026, 11, 12)) == ["November 2026 core update"]
@@ -130,7 +134,8 @@ def test_a_rollout_with_no_end_holds_until_it_is_reported(home, monkeypatch):
     dec["updates"].append({"when": "2026-12-08T16:00:00+00:00", "status": "SERVICE_INFORMATION", "text": "Released the December 2026 core update."})
     _run(monkeypatch, date(2026, 12, 9), _feeds(inc))
     assert updates.phase_on(date(2026, 12, 9))["state"] == "rolling_out"
-    assert updates.evaluation_hold(date(2027, 1, 30)) == (True, "December 2026 core update rolling out until 7 days after it ends")
+    assert updates.evaluation_hold(date(2027, 1, 30)) == (
+        True, "December 2026 core update rolling out: held until Search Console has 7 days of data after it ends")
     assert [u["name"] for u in updates.overlaps(date(2027, 1, 1), date(2027, 1, 28))] == ["December 2026 core update"]
     assert updates.status_line(date(2026, 12, 9)).startswith("Google: December 2026 core update rolling out since Dec 8")
 
@@ -215,7 +220,7 @@ def test_site_impact_once_after_end_plus_7_with_a_week_of_data(home, monkeypatch
     assert rec["post"] == {"start": "2026-11-25", "end": "2026-12-02", "clicks": 24, "impressions": 4000}
     assert rec["change_pct"] == -70.0 and rec["update"] == "November 2026 core update" and "not proof" in rec["note"]
     assert rec["pages"] == [{"url": "https://example.com/a/", "pre_clicks": 224, "post_clicks": 8, "change": -87.5}]
-    report = store.path("reports", "2026-12-04", "google-update", "example.com.md").read_text(encoding="utf-8")
+    report = store.path("reports", "2026-12-04", "google-update", NOV, "example.com.md").read_text(encoding="utf-8")
     assert report.splitlines()[2] == "*Do next*" and "#NovemberCoreUpdate2026" in report
     assert "developers.google.com/search/docs/appearance/core-updates" in report and "submit-feedback" in report
     acts = store.open_actions("example.com")
@@ -261,7 +266,7 @@ def test_gsc_holds_declines_and_rising_queries_during_a_core_update(home, monkey
     acts = store.open_actions("example.com")
     assert [a["source"] for a in acts] == ["gsc:ctr_opportunity"] and out["held"] == 2
     saved = store.read_json(store.data("gsc", "example.com.json"))
-    reason = "held: November 2026 core update settling until 2026-12-01"
+    reason = "held: November 2026 core update settling until 2026-12-04, when Search Console data reaches 2026-12-01"
     assert saved["held"] == reason and [i.get("held") for i in saved["items"]] == [reason, reason, None]
     lines = out["post"]["lines"]
     assert lines[1].startswith("1. rewrite the title of /c/") and any(reason in l for l in lines) and len(lines) <= 12

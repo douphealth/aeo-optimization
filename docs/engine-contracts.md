@@ -18,29 +18,50 @@ Central blog RSS `https://developers.google.com/search/blog/feed.xml` and the cr
  "docs": [{"date": "2026-11-24", "title": "…", "url": "…", "source": "docs|blog|crawling"}]}
 ```
 A pre-announced incident has `begin` set but only "Preannounced" update text: its state is `preannounced`, its
-`start` is null until an update says it released. `docs` keeps the newest 60 items; each carries `first_seen` (the standup lists items first seen today).
+`start` is null until an update says it released ("Released …", "has begun rolling out", "is rolling out now",
+"the rollout has started"; never a postponement). Its `begin` is the announcement, never the start: without a release
+text, `start` is `begin` only once Google has moved `begin` past the announcement, else null (also when complete).
+`docs` keeps the newest 60 items; each carries `first_seen` (the standup lists items first seen today).
 
 Python API (all read `data/google/updates.json`; a missing file means quiet):
-- `phase_on(day) -> {"state": "quiet|preannounced|rolling_out|settling", "update", "eval_from", "url"}`
-- `evaluation_hold(day) -> (bool, reason)`: true while a **core** update rolls out and until `end + 7` days.
+- `phase_on(day) -> {"state": "quiet|preannounced|rolling_out|settling", "update", "eval_from", "url"}`: Google's
+  calendar, for people. `settling` is the week after a **core or spam** rollout; `eval_from` is `end + 7`, the day
+  that completes a week of post-rollout data.
+- `evaluation_hold(day, domain=None, skip=None) -> (bool, reason)`: the engine's gate. True while a **core or spam**
+  update rolls out (from `start`, or with no `end` yet), and after it ends until the newest Search Console data day
+  reaches `end + 7`. That day is the domain's `meta.json` `gsc.end` (the window gsc analyses), else the newest date in
+  its `gsc_daily.csv`; with no domain or no data it is `day - 3` (Search Console's lag), so the hold lasts until
+  `end + 10`. `skip` leaves one update id out (that update's own impact measurement).
+- `data_through(domain, day) -> (date, bool)`: that newest data day, and whether it was read (False: `day - 3`).
 - `overlaps(start, end) -> [update]`: core and spam windows (rolling out or complete) intersecting the range.
 
-Per-site impact of a completed update, written once `end + 7` days have passed:
+Per-site impact of a completed update, measured from `end + 7` once Search Console has 7 days after `end`, and
+never while another update holds evaluation for the site:
 `data/google/impact/<update-id>/<domain>.json`
 ```json
 {"site": "…", "update": "November 2026 core update", "pre": {"start","end","clicks","impressions"},
  "post": {"start","end","clicks","impressions"}, "change_pct": -12.5,
- "pages": [{"url","pre_clicks","post_clicks","change"}], "note": "…"}
+ "pages": [{"url","pre_clicks","post_clicks","change"}], "includes": ["…"], "note": "…"}
 ```
-and `reports/<day>/google-update/<domain>.md`.
+and `reports/<day>/google-update/<update-id>/<domain>.md` (the owner action links there).
+Overlapping core and spam updates are counted once: rollouts that overlap are measured by the one that ends last;
+the post window stops the day before the next update starts; the pre window starts after an earlier update when 7+
+clean days remain, else it ends before that update and the change `includes` it (named in `includes` and the note).
+An update left with no clean 7-day window gets `{"site", "update", "confounded": "<other update>", "pre": {},
+"post": {}, "change_pct": null, "pages": [], "note"}`: no report, no action; the other update's record counts it.
 
 ## C2. Search data additions (`aeo/searchdata.py`)
 In `data/search/<domain>/`:
 - `gsc_page_daily.csv`: `date,page,clicks,impressions,position`, rolling 120 days (Search Console, type web).
+  `meta.json` `page_daily.settled_through` is the newest day fetched at least 5 days after it (LAG 3 + 3 settling
+  days - 1); every later day is asked for again on the next pull, as is a stored day with no rows while
+  `gsc_daily.csv` shows impressions for it.
 - `gsc_brand_daily.csv`: `date,branded_clicks,branded_impressions,nonbranded_clicks,nonbranded_impressions`, only
   where the property supports `brandedClassification` (data from 2026-02-21); absent otherwise.
 - `ga4_affiliate.csv`: `page,link_domain,clicks,sessions` for the last 28 days (GA4 enhanced-measurement outbound
-  `click` events on affiliate hosts); absent when GA4 is not connected.
+  `click` events on affiliate hosts); absent when GA4 is not connected. GA4 records no outbound click for a
+  same-host `/go/`-style link (it does not leave the site), so a page whose affiliate links are all such links has
+  0 clicks here whatever readers do: it is not measurable from this file.
 - `ga4_sources.csv` / `ai_referrals.csv` also count GA4's default channel group **AI Assistant**.
 
 ## C3. Content refresh evidence and approval (`aeo/modules/refresh.py`, dashboard, control API)

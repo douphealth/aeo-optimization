@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote
 
 import requests
 
@@ -193,31 +193,46 @@ PAGE_DAILY_FIELDS = ["date", "page", "clicks", "impressions", "position"]
 def pull_page_daily(sess, prop: str, domain: str, end: date, today: date, log=print) -> int:
     """gsc_page_daily.csv: date x page for the last PAGE_DAILY_DAYS days, fetched incrementally.
 
-    Days already stored are kept; only missing days and the newest REFETCH_DAYS (still settling) are asked for.
-    A day inside the stored range without rows had no impressions, so it is not asked for again. A different
-    property means different numbers: everything is fetched again. Returns the number of days fetched."""
+    Days already stored are kept; missing days and every day not yet settled are asked for. A day is settled once
+    it was fetched at least LAG + REFETCH_DAYS - 1 days after it (meta page_daily.settled_through); with daily runs
+    that is the newest REFETCH_DAYS, and after missed runs every day the gap left unsettled. A stored day without
+    rows had no impressions, so it is not asked for again, unless gsc_daily.csv shows impressions for it (it was
+    fetched before Google's final data). A different property means different numbers: everything is fetched
+    again. Returns the number of days fetched."""
     f = folder(domain)
     path = f / "gsc_page_daily.csv"
     start = end - timedelta(days=PAGE_DAILY_DAYS - 1)
     meta = (store.read_json(f / "meta.json", {}) or {}).get("page_daily") or {}
     covered: set[date] = set()
+    old = []
+    settled_through = None
     if path.exists() and meta.get("property") == prop and meta.get("start") and meta.get("end"):
         a, b = date.fromisoformat(meta["start"]), date.fromisoformat(meta["end"])
         covered = {a + timedelta(days=i) for i in range((b - a).days + 1)}
+        old = _read_csv(path)
+        # files written before settled_through was recorded: the old rule settled all but the newest REFETCH_DAYS
+        settled_through = date.fromisoformat(meta.get("settled_through") or str(b - timedelta(days=REFETCH_DAYS - 1)))
     settling = end - timedelta(days=REFETCH_DAYS - 1)
+    stored = {r.get("date", "") for r in old}
+    # days Search Console reports impressions for, though no page rows are stored for them
+    empty = {r["date"] for r in _read_csv(f / "gsc_daily.csv") if r.get("date") and _num(r.get("impressions")) > 0} - stored
     window = [start + timedelta(days=i) for i in range(PAGE_DAILY_DAYS)]
-    need = [d for d in window if d not in covered or d >= settling]
+    need = [d for d in window if d not in covered or d >= settling or (settled_through is not None and d > settled_through)
+            or str(d) in empty]
     new = []
     for a, b in _ranges(need):
         body = {"startDate": str(a), "endDate": str(b), "type": "web", "dataState": "final", "dimensions": ["date", "page"]}
         new += [{"date": r["keys"][0], "page": r["keys"][1], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
                  "position": round(r["position"], 2)} for r in _gsc_query(sess, prop, body)]
     fetched = {str(d) for d in need}
-    keep = [r for r in (_read_csv(path) if covered else []) if str(start) <= r.get("date", "") <= str(end) and r["date"] not in fetched]
+    keep = [r for r in old if str(start) <= r.get("date", "") <= str(end) and r["date"] not in fetched]
     rows = sorted(keep + new, key=lambda r: (r["date"], r["page"]))
     _write_csv(path, PAGE_DAILY_FIELDS, rows)
+    # every day up to here was fetched (now or before) at least LAG + REFETCH_DAYS - 1 days after it
+    settled = min(settling, today - timedelta(days=LAG + REFETCH_DAYS - 1))
     _meta(domain, "page_daily", {"source": "api", "property": prop, "start": str(start), "end": str(end),
-                                 "pulled": str(today), "days_fetched": len(need), "rows": len(rows)})
+                                 "pulled": str(today), "settled_through": str(settled), "days_fetched": len(need),
+                                 "rows": len(rows)})
     log(f"[{domain}] Search Console date x page: {len(need)} days fetched, {len(rows)} rows over {PAGE_DAILY_DAYS} days")
     return len(need)
 
@@ -484,12 +499,14 @@ def pull_ga4_affiliate(site: Site, sess, prop: str, today: date, log=print) -> i
     """ga4_affiliate.csv: affiliate link clicks per page and link domain, with the page's sessions, last 28 days.
 
     Clicks are GA4 enhanced-measurement outbound `click` events (dimensions linkDomain, linkUrl), kept when the
-    link goes to an affiliate host (aeo.page.AFFILIATE_HOST) or to a /go/-style path on the site itself
-    (AFFILIATE_PATH). `sessions` is per page and repeats on each of a page's rows: never sum it across rows.
+    link goes to an affiliate host (aeo.page.AFFILIATE_HOST). GA4 fires that event only for links that leave the
+    site, so a /go/-style link on the site itself (aeo.page.AFFILIATE_PATH, cloaked by a redirect plugin) is never
+    counted: a page whose affiliate links are all such links has 0 clicks here whether or not readers click them.
+    `sessions` is per page and repeats on each of a page's rows: never sum it across rows.
     Pages with sessions and no affiliate click get one row with an empty link_domain and 0 clicks.
     meta ga4_affiliate.outbound_clicks counts every outbound click, so 0 there means the clicks are not measured
     (Enhanced measurement > Outbound clicks off), not that nobody clicked."""
-    from .page import AFFILIATE_HOST, AFFILIATE_PATH
+    from .page import AFFILIATE_HOST
     start, end = today - timedelta(days=AFFILIATE_DAYS), today - timedelta(days=1)
     rng = [{"startDate": str(start), "endDate": str(end)}]
     clicks = _ga4_report(sess, prop, {
@@ -506,13 +523,13 @@ def pull_ga4_affiliate(site: Site, sess, prop: str, today: date, log=print) -> i
     agg: dict[tuple[str, str], int] = defaultdict(int)
     outbound = 0
     for row in clicks:
-        page, domain, link = (v["value"] for v in row["dimensionValues"])
+        page, domain, _link = (v["value"] for v in row["dimensionValues"])
         n = int(float(row["metricValues"][0]["value"]))
         outbound += n
         host = (domain or "").lower().removeprefix("www.")
         if not page or page == "(not set)" or not host or host == "(not set)":
             continue
-        if AFFILIATE_HOST.search(host) or (site.owns(host) and AFFILIATE_PATH.match(urlsplit(link or "").path or "")):
+        if AFFILIATE_HOST.search(host):
             agg[(page, host)] += n
     rows = [{"page": p, "link_domain": d, "clicks": n, "sessions": per_page.get(p, 0)} for (p, d), n in agg.items()]
     clicked = {p for p, _ in agg}

@@ -227,13 +227,14 @@ def test_ga4_affiliate_keeps_affiliate_hosts_with_page_sessions(tmp_path, monkey
         return Resp({"rows": page, "rowCount": len(sessions)})
     sess = FakeGoogle(handler)
     monkeypatch.setattr(searchdata, "GA4_PAGE", 2)
-    assert searchdata.pull_ga4_affiliate(SITE, sess, "123", DAY, log=lambda *a: None) == 8
+    assert searchdata.pull_ga4_affiliate(SITE, sess, "123", DAY, log=lambda *a: None) == 6
     rows = _rows(searchdata.folder("example.com") / "ga4_affiliate.csv")
     assert list(rows[0]) == searchdata.AFFILIATE_FIELDS
+    # a same-host /go/ link is not an outbound click: GA4 records none for it, so it is never counted (review7 #40)
     assert [(r["page"], r["link_domain"], r["clicks"], r["sessions"]) for r in rows] == [
-        ("/a/", "amazon.com", "6", "100"), ("/b/", "example.com", "2", "40"), ("/c/", "", "0", "80")]
+        ("/a/", "amazon.com", "6", "100"), ("/c/", "", "0", "80"), ("/b/", "", "0", "40")]
     meta = store.read_json(searchdata.folder("example.com") / "meta.json")["ga4_affiliate"]
-    assert meta["outbound_clicks"] == 24 and meta["affiliate_clicks"] == 8 and meta["start"] == "2026-11-03"
+    assert meta["outbound_clicks"] == 24 and meta["affiliate_clicks"] == 6 and meta["start"] == "2026-11-03"
     assert [b.get("offset") for u, b in sess.calls if "linkDomain" not in str(b["dimensions"])] == [0, 2]
 
 
