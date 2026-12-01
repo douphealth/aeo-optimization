@@ -1,19 +1,34 @@
 """The autonomous fixer: applies AEO fixes to WordPress posts, opt-in per site.
 
-Fixes (enable by name under `auto_fix` in sites.yaml, globally or per site):
-  faq_schema   pages that show 2+ question/answer pairs but carry no FAQPage markup get FAQPage
-               JSON-LD built only from their own visible Q&A (no new content).
-  answer_box   pages whose first 70 words do not answer their question get a 40-70 word
-               "Quick answer" paragraph at the top, drafted by Claude from the page's own text.
-               Every number in it must appear in the page (otherwise it is not applied).
+Fixes (enable by name under `auto_fix` in sites.yaml, globally or per site; the default is
+internal_links and affiliate_rel):
   internal_links  one contextual link to a page that needs it (not indexed, page-1 push, orphan; see
                links.py) from an indexed page on the same topic, on a phrase that already sits in one of
                the source's paragraphs. No new copy; at most 3 engine links per post, 10 per site per run,
                one per source per run, and two per target in total.
+  affiliate_rel  affiliate links (aeo.page's AFFILIATE_HOST, or this site's own /go/-style AFFILIATE_PATH; for
+               Amazon the store only) whose rel has neither sponsored nor nofollow get "sponsored" added, keeping
+               the rel words already there; never in a plugin's Gutenberg block. Google's link spam policy asks for
+               rel="sponsored" or nofollow on affiliate links
+               (https://developers.google.com/search/docs/essentials/spam-policies#link-spam).
+  faq_schema   (opt-in) pages that show 2+ question/answer pairs but carry no FAQPage markup get FAQPage
+               JSON-LD built only from their own visible Q&A (no new content). No Google rich result since
+               2026-05-07 (https://developers.google.com/search/updates); markup kept for other engines.
+  answer_box   (opt-in) pages whose first 70 words do not answer their question get a 40-70 word
+               "Quick answer" paragraph at the top, drafted by Claude from the page's own text.
+               Every number in it must appear in the page (otherwise it is not applied).
+
+Modified dates: faq_schema, internal_links and affiliate_rel are not content changes, so they are saved with
+keep_modified on sites that run the AEO helper (infra/wordpress/aeo-engine-helper.php). Without it each such
+save moves the post's date, so at most `non_substantive_daily_cap` of them happen per site per day; the rest
+wait for the next run. answer_box adds text: its date moves.
 
 Safety: dry run unless --apply; only sites whose WP_AUTH_<DOMAIN> secret is set; a copy of the old
-content goes to backups/<domain>/<post id>-<date>.html and WordPress keeps a revision; markers make
-every fix idempotent; the live page is re-fetched after each save and the result is logged.
+content goes to backups/<domain>/<post id>-<date>-<fix>.html and WordPress keeps a revision; markers make
+every fix idempotent; one engine edit per post per run, always made in a copy of the post read just before
+the save. After the batch, one pass re-fetches every saved page as Googlebot (from 60 s after the first save)
+and records each as live (the change is on the page), saved (the page answers, the change is not visible yet)
+or unverified (a bot challenge, another status or no answer; the status is kept).
 """
 from __future__ import annotations
 
@@ -32,8 +47,8 @@ from urllib.parse import urljoin, urlsplit
 
 from .. import store
 from ..config import Site, norm_url
-from ..http import fetch_as
-from ..page import parse
+from ..http import fetch_as, is_challenge, pmap
+from ..page import AFFILIATE_HOST, AFFILIATE_PATH, parse
 from ..score import key_terms
 from ..wp import NoAccess, WordPress, auth_for
 from . import Ctx
@@ -47,6 +62,14 @@ LINK_MARK = "aeo-link"
 MAX_ENGINE_LINKS_PER_POST = 3
 MAX_LINKS_PER_RUN = 10
 RETRY_SKIPPED_AFTER_DAYS = 7
+# fixes that change markup or links, not what the page says: they keep the post's modified date when they can
+NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel")
+# a save that went through, whatever the live re-check found; "unconfirmed": the save may have landed
+APPLIED = ("live", "saved", "unverified")
+COUNTED = APPLIED + ("unconfirmed",)
+POLITE_PAUSE = 1.0        # seconds between two saves on one site, at least (fix_pause in sites.yaml may ask for more)
+RECHECK_AFTER = 60        # seconds after the first save before the live pages are re-fetched (page caches)
+RECHECK_WORKERS = 2
 # never link inside these: comments (Gutenberg block comments too), raw-text and embedded elements
 OPAQUE = re.compile(r"<!--.*?-->|<(script|style|textarea|template|code|pre|svg|noscript|iframe|object|math)\b.*?</\1\s*>", re.S | re.I)
 # a start tag whose quoted attribute values may contain "<p>" or ">" (both are legal there)
@@ -247,6 +270,103 @@ def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "",
     return None
 
 
+# one attribute of a start tag: its name, then an optional double-quoted, single-quoted or bare value
+ATTR = re.compile(r"""([^\s/>=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+)))?""")
+A_START = re.compile(r"<a(?=[\s>])", re.I)
+
+
+def anchor_tags(raw: str) -> list[tuple[int, dict]]:
+    """Every <a> start tag in real markup, never one inside a comment (Gutenberg block attributes too), a script,
+    style or code block, or an attribute value: (start, attributes). Attributes map a lower-case name to
+    (value, start, end, quote) for its first occurrence (as browsers read it), positions in raw; an attribute
+    written without a value has value None and spans its name."""
+    masked = mask(raw)
+    out = []
+    for m in START_TAG.finditer(masked):
+        if not A_START.match(masked, m.start()):
+            continue
+        attrs: dict[str, tuple] = {}
+        for a in ATTR.finditer(raw, m.start() + 2, m.end() - 1):
+            name = a.group(1).lower()
+            if name in attrs:
+                continue
+            g = next((i for i in (2, 3, 4) if a.group(i) is not None), None)
+            attrs[name] = (a.group(g), a.start(g), a.end(g), {2: '"', 3: "'", 4: ""}[g]) if g else (None, a.start(1), a.end(1), "")
+        out.append((m.start(), attrs))
+    return out
+
+
+# aeo.page counts every amazon.* host; only the store pays commission. A link to AWS, the Associates program's own
+# help pages or Seller Central is a citation, and the engine never labels a citation as a paid link.
+AMAZON = re.compile(r"(^|\.)amazon\.[a-z.]+$", re.I)
+AMAZON_STORE = re.compile(r"^(smile\.)?amazon\.[a-z.]+$", re.I)
+
+
+def affiliate_href(href: str | None, base: str) -> str | None:
+    """The absolute address (no fragment) when `href` is an affiliate link as the audit counts it (aeo.page): an
+    affiliate network or shortener host, or a /go/-style redirect path on the site itself; for Amazon, the store
+    only (amazon.<tld>, smile.amazon.<tld>), not its other sites."""
+    h = html.unescape(href or "").strip()
+    if not h or h.startswith(("#", "mailto:", "tel:", "javascript:")):
+        return None
+    url = urljoin(base, h).split("#")[0]
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https"):
+        return None
+    host = parts.netloc.lower().removeprefix("www.")
+    own = urlsplit(base).netloc.lower().removeprefix("www.")
+    if AMAZON.search(host) and not AMAZON_STORE.match(host):
+        return None
+    return url if AFFILIATE_HOST.search(host) or (host == own and AFFILIATE_PATH.match(parts.path)) else None
+
+
+def _rel_words(attrs: dict) -> set[str]:
+    rel = attrs.get("rel")
+    return {w.lower() for w in html.unescape((rel[0] or "") if rel else "").split()}
+
+
+def sponsored_counts(raw: str, base: str) -> Counter:
+    """Affiliate address -> how many of its links carry rel sponsored."""
+    out: Counter = Counter()
+    for _, attrs in anchor_tags(raw):
+        target = affiliate_href((attrs.get("href") or (None,))[0], base)
+        if target and "sponsored" in _rel_words(attrs):
+            out[target] += 1
+    return out
+
+
+def sponsor_links(raw: str, base: str) -> tuple[str, int, list[str], int]:
+    """Add "sponsored" to the rel of each affiliate link whose rel has neither sponsored nor nofollow, keeping the
+    rel words already there (rel="noopener" becomes rel="noopener sponsored") and everything else in the tag as
+    written. Links inside a plugin's Gutenberg block are left alone: the block's saved HTML must keep matching
+    the attributes the block stores for itself, or the editor reports it as broken. Core blocks and classic
+    content read rel from the HTML, so editing it there is safe.
+    Returns (new_raw, links changed, their addresses in order, links left alone in plugin blocks)."""
+    edits, hrefs, boxed = [], [], 0
+    for start, attrs in anchor_tags(raw):
+        target = affiliate_href((attrs.get("href") or (None,))[0], base)
+        if not target or _rel_words(attrs) & {"sponsored", "nofollow"}:
+            continue
+        block = block_at(raw, start)
+        if block and "/" in block and not block.startswith("core/"):
+            boxed += 1
+            continue
+        rel = attrs.get("rel")
+        if rel is None:
+            edits.append((start + 2, start + 2, ' rel="sponsored"'))
+        elif rel[0] is None:              # rel written without a value: the span is its name
+            edits.append((rel[1], rel[2], 'rel="sponsored"'))
+        elif not rel[0].strip():          # rel="" (a bare value is never empty)
+            edits.append((rel[1], rel[2], "sponsored"))
+        else:
+            value = rel[0].rstrip() + " sponsored"
+            edits.append((rel[1], rel[2], value if rel[3] else f'"{value}"'))
+        hrefs.append(target)
+    for s, e, text in reversed(edits):
+        raw = raw[:s] + text + raw[e:]
+    return raw, len(edits), list(dict.fromkeys(hrefs)), boxed
+
+
 def faq_block(url: str, pairs: list[dict], gutenberg: bool) -> str:
     payload = json.dumps(faq_jsonld(url, pairs), ensure_ascii=False).replace("</", "<\\/")
     script = f'<script type="application/ld+json">{payload}</script>'
@@ -261,7 +381,8 @@ def answer_block(text: str, gutenberg: bool) -> str:
 
 def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
     rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
-    done = {(f["url"], f["fix"]) for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or [] if f.get("result") in ("live", "saved")}
+    fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+    done = {(f.get("url"), f.get("fix")) for f in fixes if f.get("result") in COUNTED}
     out = []
     for r in sorted(rows.values(), key=lambda r: -(r.get("demand") or 0)):
         for issue in r.get("issues", []):
@@ -269,9 +390,11 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
             if fix in allowed and (r["url"], fix) not in done and fix in ("faq_schema", "answer_box"):
                 out.append({"url": r["url"], "fix": fix, "row": r})
     out = out[: site.max_fixes_per_run]
+    if "affiliate_rel" in allowed:
+        out += affiliate_jobs(ctx, rows, fixes)[: site.max_fixes_per_run]
     if "internal_links" in allowed:
-        history = [f for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or [] if f.get("fix") == "internal_links"]
-        linked = Counter(f.get("target") for f in history if f.get("result") in ("live", "saved", "unconfirmed"))
+        history = [f for f in fixes if f.get("fix") == "internal_links"]
+        linked = Counter(f.get("target") for f in history if f.get("result") in COUNTED)
         # a target that found no usable source recently waits, so it does not hold a slot every run
         recent = str(ctx.day - timedelta(days=RETRY_SKIPPED_AFTER_DAYS))
         # only the same wording waits: a new plan with other anchors is tried at once
@@ -282,6 +405,27 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
                 if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting]
         out += jobs[:MAX_LINKS_PER_RUN]
+    return out
+
+
+def affiliate_jobs(ctx: Ctx, rows: dict, fixes: list[dict]) -> list[dict]:
+    """affiliate_rel: pages whose live copy has affiliate links without sponsored or nofollow (the crawler audit),
+    busiest first. A page fixed since the audit last looked at it waits for the next audit; one where the post had
+    nothing to change (the links come from the theme or a widget) or that failed waits RETRY_SKIPPED_AFTER_DAYS."""
+    recent = str(ctx.day - timedelta(days=RETRY_SKIPPED_AFTER_DAYS))
+    mine = [f for f in fixes if f.get("fix") == "affiliate_rel"]
+    waiting = {norm_url(f.get("url") or "") for f in mine if f.get("result") in ("skipped", "error") and f.get("date", "") > recent}
+    fixed: dict[str, str] = {}
+    for f in mine:
+        if f.get("result") in COUNTED:
+            k = norm_url(f.get("url") or "")
+            fixed[k] = max(fixed.get(k, ""), f.get("date", ""))
+    out = []
+    for r in sorted(rows.values(), key=lambda r: -(r.get("demand") or 0)):
+        k = norm_url(r["url"])
+        if not r.get("affiliate_unsponsored") or k in waiting or (k in fixed and fixed[k] >= (r.get("checked") or "")):
+            continue
+        out.append({"url": r["url"], "fix": "affiliate_rel", "row": {"affiliate_unsponsored": r["affiliate_unsponsored"]}})
     return out
 
 
@@ -315,12 +459,13 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset()) -> dict[str, dict
 
 
 def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str],
-             corpus: dict[str, dict] | None = None, rank=None) -> dict:
+             corpus: dict[str, dict] | None = None, rank=None, keep: bool = False) -> dict:
     """internal_links: add one contextual link to the target from a post where an anchor already reads naturally.
 
     With `corpus` (every published post, read once per run) any post on the site can carry the link: the
     planner's sources are tried first, then the rest by search demand (`rank`), and only posts whose visible
-    text holds an anchor phrase are looked at closely. Without it, only the planner's sources are tried."""
+    text holds an anchor phrase are looked at closely. Without it, only the planner's sources are tried.
+    `keep`: save with keep_modified (the helper is installed). A save comes back "saved"; run() checks the live page."""
     target = job["target"]
     tk = norm_url(target)
     rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped", "detail": "",
@@ -394,8 +539,9 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
         if not backup.exists():
             store.write_text(backup, post["raw"])
         rec["post_id"] = post["id"]
+        kept = None
         try:
-            wp.save(post["kind"], post["id"], new)
+            kept = _save(wp, post, new, keep)
         except NoAccess:
             raise
         except Exception as exc:
@@ -410,10 +556,7 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
                 return rec
         if corpus is not None and key in corpus:
             corpus[key] = {"post": {**post, "raw": new}, "flat": flat_text(new)}
-        time.sleep(3)
-        live = fetch_as(src, "Googlebot")
-        ok = live.status == 200 and norm_url(target) in {norm_url(u) for u in parse(src, live.text).internal_links}
-        rec.update(result="live" if ok else "saved", detail=f'"{anchor}" → {target}' + ("" if ok else " (not visible yet)"))
+        rec.update(result="saved", detail=f'"{anchor}" → {target}' + _date_note(keep, kept), kept_modified=kept)
         return rec
     if corpus is not None:
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
@@ -424,10 +567,77 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
     return rec
 
 
+def _save(wp: WordPress, post: dict, new: str, keep: bool) -> bool:
+    """Save the post; with `keep` (non-substantive fix, helper installed) ask WordPress to keep its modified date.
+    Returns whether the date stayed: the date WordPress reports for this save is trusted over the helper's ping.
+    Without `keep` this is the plain three-argument save."""
+    if not keep:
+        wp.save(post["kind"], post["id"], new)
+        return False
+    wp.save(post["kind"], post["id"], new, keep_modified=True)
+    after = getattr(wp, "last_modified", None)
+    return not (after and post.get("modified") and after != post["modified"])
+
+
+def _date_note(keep: bool, kept: bool | None) -> str:
+    if kept:
+        return ""
+    if kept is None:
+        return "; modified date not confirmed"
+    return ("; modified date moved although the helper was asked to keep it" if keep
+            else "; modified date moved (AEO helper not installed)")
+
+
 HIDDEN_FAQ = "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
 
 
-def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> dict:
+def affiliate_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: bool = False) -> dict:
+    """affiliate_rel: add "sponsored" to the rel of the post's affiliate links that have neither sponsored nor
+    nofollow. The post is read just before the edit (wp.find reads it now, never a copy from earlier in the run)."""
+    url = job["url"]
+    rec = {"date": str(ctx.day), "url": url, "fix": "affiliate_rel", "result": "skipped", "detail": ""}
+    post = wp.find(url)
+    if not post:
+        rec["detail"] = "no published post/page with this URL"
+        return rec
+    base = post.get("link") or url
+    new, n, changed, boxed = sponsor_links(post["raw"], base)
+    left = f"; {boxed} in plugin blocks left as they are" if boxed else ""
+    if not n:
+        rec["detail"] = ("no affiliate link in the post's content lacks sponsored or nofollow; the audit's count can include "
+                         "links the theme, a widget or a plugin adds, and links to Amazon sites other than the store "
+                         "(AWS, the Associates program pages), which earn nothing and are left as they are" + left)
+        return rec
+    expect = sponsored_counts(new, base)
+    rec.update(links=n, hrefs={h: expect[h] for h in changed})
+    if not apply:
+        rec.update(result="planned", detail=f'would add rel="sponsored" to {n} affiliate links in post {post["id"]}{left}')
+        return rec
+    backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-affiliate_rel.html")
+    if not backup.exists():
+        store.write_text(backup, post["raw"])
+    rec["post_id"] = post["id"]
+    kept = None
+    try:
+        kept = _save(wp, post, new, keep)
+    except NoAccess:
+        raise
+    except Exception as exc:
+        # a save can commit and still fail: look before calling it an error
+        try:
+            after = wp.find(url)
+        except Exception as exc2:
+            rec.update(result="unconfirmed", detail=f"save raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
+            return rec
+        if not after or set(sponsor_links(after["raw"], base)[2]) & set(changed):
+            rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
+            return rec
+    rec.update(result="saved", detail=f'rel="sponsored" added to {n} affiliate links{left}' + _date_note(keep, kept),
+               kept_modified=kept)
+    return rec
+
+
+def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: bool = False) -> dict:
     url, fix, row = job["url"], job["fix"], job["row"]
     rec = {"date": str(ctx.day), "url": url, "fix": fix, "result": "", "detail": ""}
     post = wp.find(url)
@@ -450,6 +660,7 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
             rec.update(result="skipped", detail="fewer than 2 visible Q&A pairs")
             return rec
         new = raw.rstrip() + faq_block(url, pairs, gutenberg)
+        what = f"FAQPage JSON-LD from {len(pairs)} visible Q&A pairs"
     else:
         if ANSWER_MARK in raw or re.search(r"quick answer|short answer|tl;dr|in short:", raw[:3000], re.I):
             rec.update(result="skipped", detail="the post already opens with a short answer")
@@ -470,24 +681,28 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
             return rec
         new = answer_block(intro, gutenberg) + raw.lstrip()
         rec["text"] = intro
+        what = f"quick answer of {words} words added at the top"
     if not apply:
         rec.update(result="planned", detail=f"would save post {post['id']}")
         return rec
     backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-{fix}.html")
     if not backup.exists():
         store.write_text(backup, raw)
-    wp.save(post["kind"], post["id"], new)
+    keep = keep and fix in NON_SUBSTANTIVE        # answer_box adds text: its date moves
+    kept = _save(wp, post, new, keep)
     rec["post_id"] = post["id"]
-    time.sleep(3)
-    live = fetch_as(url, "Googlebot")
-    ok = live.status == 200 and ((fix == "faq_schema" and "FAQPage" in live.text) or (fix == "answer_box" and ANSWER_MARK in live.text))
-    rec.update(result="live" if ok else "saved", detail="confirmed on the live page" if ok else "saved; not visible yet (cache?)")
+    rec.update(result="saved", detail=what + (_date_note(keep, kept) if fix in NON_SUBSTANTIVE else ""), kept_modified=kept)
     return rec
 
 
 VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "validate_action_plan.py"
-PLAN_TYPES = {"faq_schema": "schema-change", "answer_box": "content-edit", "internal_links": "internal-link"}
+PLAN_TYPES = {"faq_schema": "schema-change", "answer_box": "content-edit", "internal_links": "internal-link",
+              "affiliate_rel": "affiliate-link-change"}
 PLAN_TEXT = {
+    "affiliate_rel": ("the live page has affiliate links whose rel has neither sponsored nor nofollow (engine audit); Google's "
+                      "link spam policy asks for rel=\"sponsored\" or nofollow on them "
+                      "(https://developers.google.com/search/docs/essentials/spam-policies#link-spam)",
+                      "re-fetch the live page as Googlebot and find rel=sponsored on every changed link"),
     "faq_schema": ("the page shows 2+ Q&A pairs and has no FAQPage markup (engine audit)",
                    "re-fetch the live page as Googlebot and find FAQPage JSON-LD"),
     "answer_box": ("the page's question has no direct answer in its opening; draft grounded in the page text",
@@ -530,6 +745,51 @@ def validate_plan(actions: list[dict]) -> dict:
     return res
 
 
+def visible(rec: dict, text: str) -> bool:
+    """Is the saved change on this copy of the live page?"""
+    fix = rec["fix"]
+    if fix == "faq_schema":
+        return "FAQPage" in text
+    if fix == "answer_box":
+        return ANSWER_MARK in text
+    if fix == "internal_links":
+        return norm_url(rec["target"]) in {norm_url(u) for u in parse(rec["url"], text).internal_links}
+    if fix == "affiliate_rel":
+        # as many sponsored links to each changed address as the saved post holds (a widget's copy does not count)
+        have = sponsored_counts(text, rec["url"])
+        return bool(rec.get("hrefs")) and all(have[h] >= n for h, n in rec["hrefs"].items())
+    return False
+
+
+def recheck(recs: list[dict], first_save: float) -> None:
+    """One pass over a site's saved pages after the batch: from RECHECK_AFTER seconds after the first save (page
+    caches), re-fetch each as Googlebot, RECHECK_WORKERS at a time, and record live, saved (the page answers 200
+    without the change) or unverified (a bot challenge, another status, no answer), keeping the status."""
+    wait = RECHECK_AFTER - (time.monotonic() - first_save)
+    if wait > 0:
+        time.sleep(wait)
+    pages = pmap(lambda r: fetch_as(r["url"], "Googlebot"), recs, workers=RECHECK_WORKERS)
+    for rec, live in zip(recs, pages):
+        rec["live_status"] = live.status
+        if live.error or not live.status:
+            rec.update(result="unverified", detail=f"{rec['detail']}; live page not fetched ({live.error or 'no answer'})")
+        elif is_challenge(live.status, live.headers, live.text):
+            rec.update(result="unverified", detail=f"{rec['detail']}; live page answered a bot challenge (HTTP {live.status}), not checked")
+        elif live.status != 200:
+            rec.update(result="unverified", detail=f"{rec['detail']}; live page answered HTTP {live.status}, not checked")
+        elif visible(rec, live.text):
+            rec.update(result="live", detail=f"{rec['detail']}; confirmed on the live page")
+        else:
+            rec.update(result="saved", detail=f"{rec['detail']}; not visible on the live page yet (cache?)")
+
+
+def moved_today(site: Site, day) -> int:
+    """Non-substantive saves on this site today that moved a modified date, earlier runs today included."""
+    return sum(1 for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+               if f.get("date") == str(day) and f.get("fix") in NON_SUBSTANTIVE and f.get("result") in COUNTED
+               and not f.get("kept_modified"))
+
+
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     allowed = ctx.cfg.fixes_for(site)
     if not allowed or not site.wordpress:
@@ -546,8 +806,16 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             store.log_run("fix", site.domain, "blocked by the action-plan safety check", ctx.day)
             return {"planned": len(jobs), "applied": 0, "reason": "blocked by the action-plan safety check"}
     wp = WordPress(site.domain)
+    # one ping per run: with the helper, non-substantive saves keep the post's modified date and are not capped
+    keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
+    cap = ctx.cfg.daily_cap_for(site)
+    moved = 0 if keep else moved_today(site, ctx.day)
+    if not keep and any(j["fix"] in NON_SUBSTANTIVE for j in jobs):
+        ctx.log(f"[{site.domain}] no AEO helper: markup and link saves move modified dates; {max(0, cap - moved)} of {cap} left today")
     log = []
     touched: set[str] = set()
+    pending: list[dict] = []
+    first_save = None
     corpus = rank = None
     listing_failed = False
     if any(j["fix"] == "internal_links" for j in jobs):
@@ -568,23 +836,45 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             corpus = rank = None
             listing_failed = True
     for job in jobs:
+        fix = job["fix"]
         try:
-            rec = (link_one(ctx, site, wp, job, apply, touched, corpus, rank) if job["fix"] == "internal_links"
-                   else apply_one(ctx, site, wp, job, apply))
-            if job["fix"] == "internal_links" and listing_failed and rec["result"] == "skipped":
-                rec["result"] = "deferred"   # the post list could not be read: not a verdict on this wording
-            if job["fix"] != "internal_links" and rec.get("result") in ("live", "saved", "planned"):
+            if fix in NON_SUBSTANTIVE and not keep and moved >= cap:
+                # not a verdict on the page: deferred jobs are not recorded, so the next run (or day) tries again
+                rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
+                       "detail": f"{cap} saves that move a modified date already made on {site.domain} today "
+                                 "(non_substantive_daily_cap); the AEO helper (infra/install_helper.py) lets these fixes keep dates"}
+            elif fix != "internal_links" and norm_url(job["url"]) in touched:
+                rec = {"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "deferred",
+                       "detail": "the post was already edited this run"}
+            elif fix == "internal_links":
+                rec = link_one(ctx, site, wp, job, apply, touched, corpus, rank, keep=keep)
+                if listing_failed and rec["result"] == "skipped":
+                    rec["result"] = "deferred"   # the post list could not be read: not a verdict on this wording
+            elif fix == "affiliate_rel":
+                rec = affiliate_one(ctx, site, wp, job, apply, keep=keep)
+            else:
+                rec = apply_one(ctx, site, wp, job, apply, keep=keep)
+            if fix != "internal_links" and rec.get("result") in ("saved", "unconfirmed", "planned"):
                 touched.add(norm_url(job["url"]))   # one edit per post per run
         except NoAccess as exc:
-            log.append({"date": str(ctx.day), "url": job["url"], "fix": job["fix"], "result": "no access", "detail": str(exc)})
+            log.append({"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "no access", "detail": str(exc)})
             break
         except Exception as exc:  # one post failing must not stop the rest
-            rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": job["fix"], "result": "error",
+            rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "error",
                    "detail": f"{type(exc).__name__}: {str(exc)[:200]}"}
         log.append(rec)
         ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
-        if apply and rec["result"] in ("live", "saved"):
-            time.sleep(site.fix_pause)
+        if fix in NON_SUBSTANTIVE and rec["result"] in ("saved", "unconfirmed", "planned") and not rec.get("kept_modified"):
+            moved += 1
+        if apply and rec.get("post_id"):          # a save was sent
+            first_save = first_save or time.monotonic()
+            if rec["result"] == "saved":
+                pending.append(rec)
+            time.sleep(max(POLITE_PAUSE, site.fix_pause))
+    if pending:
+        recheck(pending, first_save)
+        for rec in pending:
+            ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} live check: HTTP {rec.get('live_status')}")
     hidden = [r["url"] for r in log if r.get("detail") == HIDDEN_FAQ]
     if apply and hidden:
         store.add_action(site.domain, (f"{len(hidden)} posts have" if len(hidden) != 1 else "1 post has") + " FAQPage markup in WordPress that never reaches the live page: "
@@ -603,4 +893,4 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             w.writeheader()
         for r in log:
             w.writerow({**r, "site": site.domain})
-    return {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in ("live", "saved")), "log": log}
+    return {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log}
