@@ -239,5 +239,105 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
   "anchors_sig": "5456c95d2a"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/stress-response/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "5726eb4cec"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/chunking-method/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "f8fcf82746"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptogrow.com/growth-plan/",
+  "target": "https://gearuptogrow.com/personal-development/goal-achievement/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"goal achievement\" → https://gearuptogrow.com/personal-development/goal-achievement/; not visible on the live page yet (cache?)",
+  "anchors_sig": "ed51642a25",
+  "anchor": "goal achievement",
+  "post_id": 6603,
+  "kept_modified": true,
+  "at": "2026-12-01T17:41:10Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/stress-relief/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "b156b957f0"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "0ab1783119"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "6826ce533b"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
+  "target": "https://gearuptogrow.com/personal-development/morning-routine/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"morning routine\" → https://gearuptogrow.com/personal-development/morning-routine/; confirmed on the live page",
+  "anchors_sig": "7f6ff8ffe7",
+  "anchor": "morning routine",
+  "post_id": 6281,
+  "kept_modified": true,
+  "at": "2026-12-01T17:41:15Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "f3184b3500"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/success-habits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "f15a54a4b7"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/rapid-skill-learning/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "9182101220"
  }
 ]

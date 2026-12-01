@@ -1,20 +1,6 @@
 {
  "actions": [
   {
-   "title": "internal_links on https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
-   "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
-   "action_type": "internal-link",
-   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
-   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
-   "permission_level": "P3",
-   "risk": "low",
-   "backup": "backups/gearuptogrow.com/<post id>-2026-12-01-internal_links.html before the save; WordPress keeps a revision",
-   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
-   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
-   "observation_window": "28 days"
-  },
-  {
    "title": "internal_links on https://gearuptogrow.com/mental-wellness/stress-response/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
    "link_target": "https://gearuptogrow.com/mental-wellness/stress-response/",
@@ -29,9 +15,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://gearuptogrow.com/mental-wellness/gratitude-depression/",
+   "title": "internal_links on https://gearuptogrow.com/learning-development/chunking-method/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/mental-wellness/gratitude-depression/",
+   "link_target": "https://gearuptogrow.com/learning-development/chunking-method/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -43,9 +29,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://gearuptogrow.com/mental-wellness/growth-mindset/",
+   "title": "internal_links on https://gearuptogrow.com/personal-development/goal-achievement/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
+   "link_target": "https://gearuptogrow.com/personal-development/goal-achievement/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -57,9 +43,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://gearuptogrow.com/learning-development/employee-empowerment/",
+   "title": "internal_links on https://gearuptogrow.com/mental-wellness/stress-relief/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/learning-development/employee-empowerment/",
+   "link_target": "https://gearuptogrow.com/mental-wellness/stress-relief/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -71,9 +57,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://gearuptogrow.com/productivity/time-management/",
+   "title": "internal_links on https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/productivity/time-management/",
+   "link_target": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -85,9 +71,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://gearuptogrow.com/personal-development/development-plan/",
+   "title": "internal_links on https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/personal-development/development-plan/",
+   "link_target": "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -99,9 +85,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://gearuptogrow.com/productivity/task-priority/",
+   "title": "internal_links on https://gearuptogrow.com/personal-development/morning-routine/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/productivity/task-priority/",
+   "link_target": "https://gearuptogrow.com/personal-development/morning-routine/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -113,9 +99,9 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://gearuptogrow.com/personal-development/stop-excuses/",
+   "title": "internal_links on https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/personal-development/stop-excuses/",
+   "link_target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
@@ -127,9 +113,23 @@
    "observation_window": "28 days"
   },
   {
-   "title": "internal_links on https://gearuptogrow.com/mental-wellness/chronic-stress/",
+   "title": "internal_links on https://gearuptogrow.com/personal-development/success-habits/",
    "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
-   "link_target": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
+   "link_target": "https://gearuptogrow.com/personal-development/success-habits/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptogrow.com/<post id>-2026-12-01-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://gearuptogrow.com/learning-development/rapid-skill-learning/",
+   "target": "any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptogrow.com/learning-development/rapid-skill-learning/",
    "action_type": "internal-link",
    "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
    "validation": "re-fetch the live source page as Googlebot and find the link to the target",
