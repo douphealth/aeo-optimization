@@ -330,9 +330,11 @@
       }
       svg.appendChild(sv("path", { d, class: "line " + s.cls, "vector-effect": "non-scaling-stroke" }));
     });
+    svg.bands = bands;   // the windows actually drawn: bandNote names these and nothing else
     if (!opts.interactive) return svg;
     // larger chart: axis labels, a hover / arrow-key read-out
     const box = h("div", { class: "chart-box", tabindex: "0", "aria-label": (opts.label || "") + ". Use the arrow keys to read daily values." });
+    box.bands = bands;
     const guide = h("div", { class: "guide", hidden: true });
     const tip = h("div", { class: "tip", hidden: true });
     box.append(h("span", { class: "y-max", "aria-hidden": "true" }, num(max)), svg, guide, tip,
@@ -372,8 +374,10 @@
       .map((u) => ({ start: String(u.start).slice(0, 10), end: u.end ? String(u.end).slice(0, 10) : DATA.today, cls: u.kind,
         label: `${u.name} (${fmtDay(u.start)}–${u.end ? fmtDay(u.end) : "still rolling out"})` }));
   }
-  function bandNote(bands, first) {
-    const shown = bands.filter((b) => !first || b.end >= first);
+  // drawn: the bands chart() shaded (its element's .bands), never the update list itself: a window that starts
+  // after the last day of search data (Search Console lags 2-3 days) is not on the chart, so it is not named
+  function bandNote(drawn, first) {
+    const shown = (drawn || []).filter((b) => !first || b.end >= first);
     if (!shown.length) return null;
     return h("p", { class: "note" }, h("i", { class: "swatch band-swatch", "aria-hidden": "true" }), " Shaded: ", shown.map((b) => b.label).join("; "),
       ". A change inside a shaded window coincides with a Google update; that alone does not show the update caused it.");
@@ -709,9 +713,15 @@
     const words = isNum(b) && isNum(a) ? `The page grows from ${num(b)} to ${num(a)} words${pctTxt}.` : "";
     return [words, g.message || g.text || ""].filter(Boolean).join(" ");
   }
-  // one shell word: compact JSON with whitespace and quotes escaped ( …), so it survives '…' quoting and
-  // the GitHub form's args field, which splits on spaces
-  const noteWord = (obj) => JSON.stringify(obj).replace(/[\s']/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+  // The approval note exactly as every route sends it (control API, the workflow's note field, the local command):
+  // compact JSON with ' and the curly single quotes as \u escapes, since PowerShell ends a '…' string at any of
+  // them. check() measures this text, so "Ready to approve" means it fits the 4,000-character limit everywhere.
+  const noteText = (obj) => JSON.stringify(obj).replace(/['\u2018-\u201b]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+  const psQuote = (s) => "'" + String(s).replace(/['\u2018-\u201b]/g, "$&$&") + "'";
+  // Windows PowerShell 5.1 drops the double quotes inside a native command's argument (PowerShell 7 keeps them),
+  // so the note goes in an environment variable that Python reads itself: the same text in both, and in pwsh
+  const decideCommand = (id, text) => `$env:AEO_NOTE = ${psQuote(text)}; python -c "import os,sys;from aeo.cli import main;` +
+    `sys.exit(main(['decide',*sys.argv[1:],'--note',os.environ['AEO_NOTE']]))" refresh ${psQuote(id)} approve`;
   function approvePanel(r) {
     const { items, required } = evidenceOf(r);
     const n = (r.ops || []).length;
@@ -741,7 +751,7 @@
     };
     const check = () => {
       const note = read();
-      const text = JSON.stringify(note);
+      const text = noteText(note);
       const missing = [...required].filter((id) => !note.evidence[id]);
       const todo = [];
       if (!note.fact_checked) todo.push("tick “I fact-checked this draft”");
@@ -753,19 +763,22 @@
     };
     for (const el of [...fields.map((f) => f.ta), waiver].filter(Boolean)) el.addEventListener("input", check);
     fc.addEventListener("change", check);
-    const args = (note) => `refresh ${r.id} approve --note ${noteWord(note)}`;
     go.addEventListener("click", async () => {
       const note = check();
       if (!note) return;
+      const text = noteText(note);
       if (!remote.write) {
+        // the note goes in the workflow's own note field: it reaches the engine as one argument, unchanged
+        const args = `refresh ${r.id} approve`;
         fill(out, h("h3", null, "From GitHub (works in the GitHub mobile app)"),
           h("ol", { class: "plain-steps" },
             h("li", null, "Open ", actionsUrl() ? link(actionsUrl(), "Actions → AEO autopilot") : "Actions → AEO autopilot", " and choose ", h("strong", null, "Run workflow"), "."),
             h("li", null, "Command: ", h("code", null, "decide")),
-            h("li", null, "Args: ", copyBtn(args(note), "Copy args"), h("div", { class: "code" }, h("code", null, args(note)))),
+            h("li", null, "Args: ", h("code", null, args), " ", copyBtn(args, "Copy args")),
+            h("li", null, "Note: ", copyBtn(text, "Copy note"), h("div", { class: "code" }, h("code", null, text))),
             h("li", null, "Press ", h("strong", null, "Run workflow"), ".")),
-          h("h3", null, "Or on your computer, in the repository folder"),
-          codeBlock(`python -m aeo decide refresh ${r.id} approve --note '${noteWord(note)}'`),
+          h("h3", null, "Or on your computer, in the repository folder (PowerShell 5.1 or 7)"),
+          codeBlock(decideCommand(r.id, text)),
           h("p", { class: "note" }, "The note is stored in the repository, which is public. Your evidence goes on the page as you typed it."));
         return;
       }
@@ -773,7 +786,7 @@
       cancel.textContent = "Close";
       try {
         const step = prog.add("Recording the approval in the repository…");
-        const j = await api("/api/decide", { method: "POST", body: { kind: "refresh", target: r.id, decision: "approve", note: JSON.stringify(note) } });
+        const j = await api("/api/decide", { method: "POST", body: { kind: "refresh", target: r.id, decision: "approve", note: text } });
         step.ok("Approval recorded" + (j.decision && j.decision.id ? ` (${j.decision.id})` : ""));
         sent.set("refresh|" + r.id, { key: "refresh|" + r.id, kind: "refresh", target: r.id, decision: "approve", at: new Date().toISOString(), by: remote.user, ts: Date.now() });
         saveSent();
@@ -1055,7 +1068,7 @@
     if (sc.google || sc.bing) bits.push([" Over 28 days Google sent ", clicksWord(sc.google), " and Bing ", clicksWord(sc.bing), ", each vs the 28 days before."]);
     const problems = (DATA.setup.problems || []).length;
     if (problems && !one) bits.push(` ${problems} data source${problems === 1 ? " is" : "s are"} stale or missing.`);
-    const errs = ((DATA.last_summary || {}).errors || []).length;
+    const trouble = runTrouble(), errs = trouble.errs.length + trouble.stuck.length;
     const tone = (lr && lr.outcome && lr.outcome !== "success") || errs ? "bad" : dec || problems ? "warn" : "good";
     return h("section", { class: "hero tone-" + tone, "aria-label": "Status" }, h("p", { class: "hero-line" }, bits),
       h("p", { class: "hero-meta" }, `Data as of ${fmtDay(DATA.today)} · ${one ? one.name : DATA.sites.length + " sites"} · built ${rel(DATA.generated)}`));
@@ -1124,32 +1137,45 @@
     return h("section", { class: "card section", "aria-labelledby": "clicks-h" },
       h("div", { class: "card-head" }, h("div", null, h("h2", { id: "clicks-h" }, "Organic clicks per day"),
         h("p", { class: "meta" }, "Google Search Console and Bing Webmaster daily totals, 90 days. Shown side by side, never added.")),
-      legend([["g", "Google"], ["b", "Bing"]])), c, c ? bandNote(bands, first) : null);
+      legend([["g", "Google"], ["b", "Bing"]])), c, c ? bandNote(c.bands, first) : null);
   }
 
   /* ---------------- run failures (C7), Google phase (C1), unlock next ---------------- */
+  // the errors still open across recent runs (C7; site.py keeps each until a later run did that step cleanly)
+  // and the autopilot slots that started but wrote no summary
+  function runTrouble() {
+    const ls = DATA.last_summary || {};
+    return { ls, errs: Array.isArray(ls.errors) ? ls.errors : [], stuck: Array.isArray(ls.unfinished) ? ls.unfinished : [] };
+  }
   function failureBanner() {
-    const ls = DATA.last_summary;
-    const errs = (ls && ls.errors) || [];
-    if (!errs.length) return null;
+    const { ls, errs, stuck } = runTrouble();
+    if (!errs.length && !stuck.length) return null;
     const n = ls.error_count || errs.length;
+    const runOf = (e) => `${e.slot || "the"} run of ${fmtDay(e.day)}`;
+    const runs = [...new Set(errs.map((e) => e.run || ls.name))];
     const steps = [...new Set(errs.map((e) => STEP[e.step] || e.step).filter(Boolean))];
     // one line per step and error text: the same failure on 6 sites is one line, not 6
     const groups = new Map();
     for (const e of errs) {
       const k = e.step + "|" + e.error;
-      if (!groups.has(k)) groups.set(k, { step: e.step, error: e.error, sites: [] });
+      if (!groups.has(k)) groups.set(k, { step: e.step, error: e.error, sites: [], runs: new Set() });
       if (e.site) groups.get(k).sites.push(e.site);
+      groups.get(k).runs.add(runOf(e.day ? e : ls));
     }
     const lines = [...groups.values()];
     const where = (g) => (g.sites.length > 1 ? `${g.sites.length} sites` : g.sites.length ? siteName(g.sites[0]) : "all sites");
+    const head = [];
+    if (n) head.push(runs.length > 1 ? `${n} open error${n === 1 ? "" : "s"} from ${runs.length} runs` : `${n} error${n === 1 ? "" : "s"} in the ${runOf(errs[0].day ? errs[0] : ls)}`);
+    if (stuck.length) head.push(`${stuck.length} run${stuck.length === 1 ? "" : "s"} with no summary`);
+    const todo = [];
+    if (stuck.length) todo.push(`open the run log of the ${stuck.map(runOf).join(" and ")}: it started${stuck[0].attempts > 1 ? ` ${stuck[0].attempts} times` : ""} but wrote no summary (it crashed or timed out), so its steps may not have run`);
+    if (n) todo.push(`fix the cause of each error below, then run ${steps.length === 1 ? "that step" : "those steps"} again (${steps.join(", ")})`);
     return h("section", { class: "banner bad", "aria-labelledby": "fail-h" },
-      h("div", { class: "banner-head" }, icon("alert"),
-        h("h2", { id: "fail-h" }, `${n} error${n === 1 ? "" : "s"} in the ${ls.slot || ""} run of ${fmtDay(ls.day)}`)),
-      h("p", null, h("strong", null, "Do next: "), `open the run log, fix the cause, then run ${steps.length === 1 ? "that step" : "those steps"} again (${steps.join(", ")}). Until then that work is missing.`),
-      h("ul", { class: "plain" }, lines.slice(0, 4).map((g) => h("li", { title: g.sites.map(siteName).join(", ") || null },
-        h("strong", null, `${STEP[g.step] || g.step} · ${where(g)}: `), g.error))),
-      lines.length > 4 ? h("p", { class: "note flush" }, `${lines.length - 4} more in data/runs/${ls.name}.json.`) : null,
+      h("div", { class: "banner-head" }, icon("alert"), h("h2", { id: "fail-h" }, head.join(" · "))),
+      h("p", null, h("strong", null, "Do next: "), todo.join("; ") + ". Until then that work is missing."),
+      lines.length ? h("ul", { class: "plain" }, lines.slice(0, 4).map((g) => h("li", { title: g.sites.map(siteName).join(", ") || null },
+        h("strong", null, `${STEP[g.step] || g.step} · ${where(g)}: `), g.error, runs.length > 1 ? h("span", { class: "meta" }, ` (${[...g.runs].join(", ")})`) : null))) : null,
+      lines.length > 4 ? h("p", { class: "note flush" }, `${lines.length - 4} more in data/runs/${runs.length === 1 ? runs[0] + ".json" : ""}.`) : null,
       h("div", { class: "row-actions" }, actionsUrl() ? link(actionsUrl(), "Open the runs on GitHub", "btn small") : null,
         h("a", { class: "btn small", href: "#/autopilot" }, "Runs & schedule"), runNowButton("small")));
   }
@@ -1573,12 +1599,16 @@
         i.owner ? badge(i.owner, "muted") : null, i.auto ? badge("auto-fix: " + i.auto, "good") : null),
       h("p", null, i.fix || ""), h("p", { class: "msg" }, i.message || ""));
   }
+  // score.CATEGORIES order, then the older scorer's "authority": a row shows the parts it was scored with, so a
+  // page audited before the re-score keeps its answer and structure values instead of three dashes
+  const PART_ORDER = ["crawl", "experience", "accuracy", "trust", "answer", "structure", "discover", "authority"];
+  const partKeys = (parts) => [...PART_ORDER.filter((k) => isNum(parts[k])), ...Object.keys(parts).filter((k) => !PART_ORDER.includes(k) && isNum(parts[k])).sort()];
   function pagePanel(p) {
-    const parts = p.parts || {};
+    const parts = p.parts && typeof p.parts === "object" ? p.parts : {};
     openPanel(p.title || short(p.url), h("div", { class: "panel-body" },
       h("p", null, link(p.url, short(p.url))),
       h("div", { class: "parts" }, h("div", null, h("div", { class: "n" }, p.score ?? "—"), h("div", { class: "l" }, "score")),
-        ["crawl", "experience", "trust", "accuracy"].map((k) => h("div", null, h("div", { class: "n" }, parts[k] ?? "—"), h("div", { class: "l" }, k)))),
+        partKeys(parts).map((k) => h("div", null, h("div", { class: "n" }, num(parts[k])), h("div", { class: "l" }, k)))),
       h("dl", { class: "kv" },
         kv("Site", siteName(p.site)), kv("Kind", p.kind), kv("Question", p.question), kv("Title", p.title),
         kv("Words", num(p.words)), kv("Search demand", num(p.demand)), kv("Clicks / impressions", num(p.clicks) + " / " + num(p.impressions)),
@@ -2107,6 +2137,7 @@
     const base = dailySteps();
     const chips = (steps) => h("div", { class: "steps" }, (steps || []).map((s) => h("span", { class: "step" + (base.has(s) ? "" : " extra") }, STEP[s] || s)));
     const slots = (sc.slots || []).map((s) => s.slot);
+    const auto = sc.mode === "auto";   // cli.resolve_slot: hourly wake-ups, each slot once a day
     const week = sc.week || [];
     const next = upcoming(10);
     const hist = DATA.run_history || [];
@@ -2114,11 +2145,13 @@
     return [
       h("div", { class: "grid-even" },
         h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, "Last run"), runNowButton("primary small")), lastRunBlock(),
-          h("p", { class: "note" }, "Schedule: ", (sc.slots || []).map((s, i) => [i ? " · " : "", `${s.slot} ${s.local} ${city()} (${s.utc} UTC)`]), ". ", actionsUrl() ? link(actionsUrl(), "Workflow on GitHub") : "")),
+          h("p", { class: "note" }, auto ? `Wakes ${/^\d+ \* \* \* \*$/.test(sc.wake || "") ? "every hour" : "on its crons"} (${sc.wake}) and runs only what is due: ` : "Schedule: ",
+            (sc.slots || []).map((s, i) => [i ? " · " : "", `${s.slot} ${auto ? "from " : ""}${s.local} ${city()} (${s.utc} UTC)`]), ". ", actionsUrl() ? link(actionsUrl(), "Workflow on GitHub") : "")),
         h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, `Last 7 days`)), activityTiles(),
           h("p", { class: "note" }, "Counts come from the fix history, Bing's submission log, refresh records and the action tracker."))),
       block({ title: "Workflow runs", sub: "The last 10 runs of the autopilot workflow, live from GitHub through the control API." }, runsBox()),
-      block({ title: "Next runs", sub: `Times in ${city()}. GitHub may start a scheduled run a few minutes late.` },
+      block({ title: "Next runs", sub: auto ? `Times in ${city()}: the first hourly wake-up from each slot's hour. The other wake-ups find nothing due and exit; a late or dropped one moves the run to the next hour.`
+        : `Times in ${city()}. GitHub may start a scheduled run a few minutes late.` },
         next.length ? table([
           { key: "at", label: "When", render: (r) => h("span", { class: "nowrap" }, fmtWhen(r.at)) },
           { key: "slot", label: "Slot", render: (r) => badge(r.slot, r.slot === "morning" ? "accent" : "muted") },
