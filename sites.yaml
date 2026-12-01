@@ -29,14 +29,29 @@ drafting:
   max_drafts_per_run: 40
 
 # Fixes the engine may apply to WordPress on its own, only on sites whose WP_AUTH_<DOMAIN> secret is
-# set. faq_schema: FAQPage JSON-LD from a page's own visible Q&A. internal_links: one contextual link to
-# a page that needs it (not indexed, page-1 push, orphan) from an indexed page on the same subject, on a
-# phrase already in the source's text (max 10 per site per run, 3 per post). answer_box (off): a
-# Claude-drafted, number-checked "Quick answer" paragraph at the top of pages that do not answer their question.
-auto_fix: [faq_schema, internal_links]
+# set. internal_links: one contextual link to a page that needs it (not indexed, page-1 push, orphan)
+# from an indexed page on the same subject, on a phrase already in the source's text (max 10 per site per
+# run, 3 per post). affiliate_rel: adds "sponsored" to the rel of affiliate links that carry neither
+# sponsored nor nofollow, keeping the rel words already there (Google's link spam policy asks for
+# rel="sponsored" or nofollow on affiliate links:
+# https://developers.google.com/search/docs/essentials/spam-policies#link-spam).
+# Opt-in only: faq_schema (FAQPage JSON-LD from a page's own visible Q&A; no Google rich result since
+# 2026-05-07, https://developers.google.com/search/updates; markup kept for other engines) and answer_box
+# (a Claude-drafted, number-checked "Quick answer" paragraph at the top of pages that do not answer their
+# question).
+auto_fix: [internal_links, affiliate_rel]
+
+# Markup, link and rel fixes are not content changes, so they keep a post's modified date on sites that
+# run the AEO helper (infra/install_helper.py). Without the helper each such save moves the date, which SEO
+# plugins publish as dateModified and the sitemap lastmod, so at most this many happen per site per day
+# (0 = none until the helper is installed). Per site: non_substantive_daily_cap.
+non_substantive_daily_cap: 5
 
 # Optional per site: value_per_visit (revenue per organic visit, e.g. RPM / 1000) turns the 90-day plan's
 # click estimates into money. Left unset, the plan reports clicks only; it never guesses a value.
+# comparisons_used: [names] lists the products or services the owner has used first-hand; comparison-page
+# outlines are offered only for these (default [], so none). Google's review guidance asks for evidence of
+# own use: https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews
 
 # Owned-site indexing submissions. On: URLs the crawler saw answer 200, indexable and self-canonical
 # go to Bing's URL Submission API daily within its quota (BING_API_KEY; never-submitted and changed pages

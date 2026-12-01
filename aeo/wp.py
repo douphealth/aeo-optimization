@@ -3,6 +3,11 @@
 Authentication is a WordPress Application Password in WP_AUTH_<DOMAIN>, the same secret names the
 portfolio's other engines use, e.g. WP_AUTH_PLANTASTICHAVEN_COM="user:abcd efgh ijkl mnop qrst uvwx".
 Never put it in sites.yaml or commit it.
+
+Sites that run the AEO engine helper (infra/wordpress/aeo-engine-helper.php, installed by
+infra/install_helper.py) answer GET /wp-json/aeo/v1/ping and offer two more things: a save that keeps the
+post's modified date (for markup and link fixes, which are not content changes), and the Yoast or Rank Math
+SEO title and description over REST.
 """
 from __future__ import annotations
 
@@ -41,15 +46,25 @@ def post_ids(html: str) -> list[tuple[str, int]]:
     return list(dict.fromkeys(out))
 
 
+# what the helper may offer; anything else in its answer is ignored
+HELPER_FEATURES = frozenset({"keep_modified", "seo_meta"})
+# the post meta keys each SEO plugin reads its title and description from (registered for REST by the helper)
+SEO_KEYS = {"yoast": ("_yoast_wpseo_title", "_yoast_wpseo_metadesc"),
+            "rankmath": ("rank_math_title", "rank_math_description")}
+
+
 class WordPress:
     FIELDS = "id,link,modified,content,status"
 
     def __init__(self, domain: str, session: requests.Session | None = None):
-        self.base = f"https://{domain}/wp-json/wp/v2"
+        self.root = f"https://{domain}/wp-json"
+        self.base = f"{self.root}/wp/v2"
         self.session = session or requests.Session()
         self.session.headers.update({"User-Agent": BROWSER})
         if session is None:
             self.session.auth = auth_for(domain)
+        self._helper: dict | None = None
+        self.last_modified: str | None = None    # the modified time WordPress reported for the last save
 
     def _check(self, resp: requests.Response) -> requests.Response:
         if resp.status_code in (401, 403):
@@ -108,7 +123,66 @@ class WordPress:
         item = self._check(resp).json()
         return self._as_post(kind, item) if item.get("status") == "publish" else None
 
-    def save(self, kind: str, post_id: int, content: str) -> str:
-        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content"},
-                                             json={"content": content}, timeout=60))
-        return resp.json()["content"]["raw"]
+    def helper(self) -> dict:
+        """The helper's ping answer as {"version", "features", "seo_plugin"}, or {} when the helper is not installed
+        or this login may not see it (401, 403, 404), or the site did not answer. Asked once per instance: a run
+        decides once whether its saves can keep modified dates."""
+        if self._helper is None:
+            self._helper = {}
+            try:
+                resp = self.session.get(f"{self.root}/aeo/v1/ping", timeout=30)
+                data = resp.json() if resp.status_code == 200 else None
+            except (requests.RequestException, ValueError):
+                data = None
+            if isinstance(data, dict) and isinstance(data.get("version"), int) and isinstance(data.get("features"), list):
+                plugin = data.get("seo_plugin")
+                self._helper = {"version": data["version"],
+                                "features": frozenset(f for f in data["features"] if f in HELPER_FEATURES),
+                                "seo_plugin": plugin if plugin in SEO_KEYS else "none"}
+        return self._helper
+
+    def helper_features(self) -> frozenset:
+        """{"keep_modified", "seo_meta"} or part of it; empty without the helper."""
+        return self.helper().get("features", frozenset())
+
+    def seo_plugin(self) -> str:
+        """"yoast", "rankmath" or "none", as the helper reports it ("none" without the helper)."""
+        return self.helper().get("seo_plugin", "none")
+
+    def save(self, kind: str, post_id: int, content: str, keep_modified: bool = False) -> str:
+        """Save the post's content. keep_modified asks the helper to leave the modified date as it was (a markup or
+        link fix is not a content change, and Google asks for dates to move only with one); it is sent only when the
+        helper offers it, so without the helper the date moves as usual. `last_modified` then holds the date
+        WordPress reports, which lets the caller check that the date really stayed."""
+        body: dict = {"content": content}
+        if keep_modified and "keep_modified" in self.helper_features():
+            body["aeo_keep_modified"] = True
+        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content,modified"},
+                                             json=body, timeout=60))
+        item = resp.json()
+        self.last_modified = item.get("modified")
+        return item["content"]["raw"]
+
+    def set_seo_meta(self, kind: str, post_id: int, title: str | None = None, description: str | None = None,
+                     keep_modified: bool = True) -> bool:
+        """Write the SEO title and/or meta description into the fields of the site's SEO plugin (Yoast or Rank Math)
+        through the helper. True only when WordPress answers with the values written (after its own whitespace
+        clean-up). False when it is not possible here (no helper, no supported SEO plugin, nothing to write, or the
+        login may not) or when the answer does not show the values. A title or description alone is not a content
+        change, so the modified date is kept when the helper can."""
+        keys = SEO_KEYS.get(self.seo_plugin())
+        if "seo_meta" not in self.helper_features() or not keys or (title is None and description is None):
+            return False
+        meta = {k: v for k, v in zip(keys, (title, description)) if v is not None}
+        body: dict = {"meta": meta}
+        if keep_modified and "keep_modified" in self.helper_features():
+            body["aeo_keep_modified"] = True
+        resp = self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,meta,modified"},
+                                 json=body, timeout=60)
+        if resp.status_code in (400, 401, 403, 404):
+            return False
+        resp.raise_for_status()
+        item = resp.json()
+        self.last_modified = item.get("modified")
+        got = item.get("meta") or {}
+        return all(" ".join(str(got.get(k, "")).split()) == " ".join(v.split()) for k, v in meta.items())

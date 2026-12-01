@@ -67,6 +67,8 @@ class Site:
     inspect_per_day: int = 300               # URL Inspection API checks per day (Google's quota: 2,000)
     value_per_visit: float | None = None     # revenue per organic visit (e.g. RPM / 1000); None = value in clicks only
     brand_terms: list[str] = field(default_factory=list)     # extra brand spellings kept out of CTR/page-1 lists
+    non_substantive_daily_cap: int | None = None  # None = the portfolio default
+    comparisons_used: list[str] = field(default_factory=list)  # products or services the owner has used first-hand
 
     def __post_init__(self):
         self.domain = self.domain.lower().strip().removeprefix("www.")
@@ -75,6 +77,9 @@ class Site:
             self.brand_names = [self.name, self.domain]
         if self.domain not in self.owned_domains:
             self.owned_domains = [self.domain, *self.owned_domains]
+        if self.non_substantive_daily_cap is not None:
+            self.non_substantive_daily_cap = _count(self.non_substantive_daily_cap, f"{self.domain}: non_substantive_daily_cap")
+        self.comparisons_used = _names(self.comparisons_used, f"{self.domain}: comparisons_used")
 
     @property
     def home(self) -> str:
@@ -110,6 +115,7 @@ class Config:
     questions_per_site: int = 20
     auto_fix: list[str] = field(default_factory=list)
     submit_to_index: bool = False
+    non_substantive_daily_cap: int = 5
     user_agent: str = "Mozilla/5.0 (compatible; AEO-Engine/1.0; +https://github.com/douphealth/aeo-optimization)"
     raw: dict = field(default_factory=dict)
 
@@ -131,6 +137,11 @@ class Config:
 
     def submit_for(self, site: Site) -> bool:
         return self.submit_to_index if site.submit_to_index is None else bool(site.submit_to_index)
+
+    def daily_cap_for(self, site: Site) -> int:
+        """Non-substantive fixes (markup, links, rel) that may move a post's modified date per site per day, on
+        sites without the AEO helper; with it they keep the date and this cap does not apply."""
+        return self.non_substantive_daily_cap if site.non_substantive_daily_cap is None else site.non_substantive_daily_cap
 
     @property
     def live_engines(self) -> list[Engine]:
@@ -167,8 +178,25 @@ def load(path: str | Path = "sites.yaml") -> Config:
         questions_per_site=int(answers.get("questions_per_site", 20)),
         auto_fix=list(raw.get("auto_fix") or []),
         submit_to_index=bool(raw.get("submit_to_index", False)),
+        non_substantive_daily_cap=_count(raw.get("non_substantive_daily_cap", 5), "non_substantive_daily_cap"),
         raw=raw,
     )
+
+
+def _count(value, what: str) -> int:
+    """A whole number of 0 or more from sites.yaml; anything else stops the load with the key's name."""
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"{what} in sites.yaml must be a whole number of 0 or more, not {value!r}")
+    return value
+
+
+def _names(value, what: str) -> list[str]:
+    """A list of non-empty names from sites.yaml (null counts as empty)."""
+    if value is None:
+        return []
+    if not isinstance(value, list) or not all(isinstance(v, str) and v.strip() for v in value):
+        raise ValueError(f"{what} in sites.yaml must be a list of names")
+    return [v.strip() for v in value]
 
 
 def norm_url(url: str) -> str:
