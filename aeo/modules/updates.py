@@ -10,6 +10,7 @@ Daily and portfolio-wide, read-only on Google:
   data/google/updates.json                                  updates (kept past the feed's ~12 months) + the newest 60 docs items
   data/google/impact/<update-id>/<domain>.json              each site's before/after for a completed core or spam update,
   reports/<day>/google-update/<update-id>/<domain>.md       written once per update per site, from end + 7 days
+  data/google/impact-held.json                              updates another update's hold keeps waiting, per site
 Overlapping updates are measured once: before and after windows stop short of other core and spam updates, and an
 update with no clean window of its own is recorded as confounded, with no action.
 A network failure keeps the previous file: the engine never forgets an update because Google was unreachable.
@@ -70,9 +71,15 @@ PREANNOUNCED = re.compile(r"\bpre-?announced\b|\bscheduled to (be released|roll 
 RELEASED = re.compile(r"^\s*releas(ed|ing)\b|\b(began|begun|started|starting|is now|are now|is|are|now) rolling out\b"
                       r"|\brolling out (now|today)\b|\bhas (now )?(been )?released\b|\b(rollout|release) (has )?(started|begun|began)\b"
                       r"|\b(started|began|begun|beginning) (the |its )?(rollout|release)\b"
-                      r"|\b(rollout|release) of\b[^.]{0,80}?\b(has|have) (now )?(started|begun)\b", re.I)
+                      r"|\b(we|google) (have |has |just |today )?released\b|\b(we're|we are|google is) (now )?releasing\b"
+                      r"|\b(is|are) (now )?live\b"
+                      r"|\b(rollout|release) of\b[^.]{0,80}?\b((has|have) (now )?(started|begun)|began|started)\b", re.I)
 POSTPONED = re.compile(r"\b(postpone|delay|reschedul)", re.I)
 COMPLETE = re.compile(r"\brollout (was|is|has been) (now )?complete|\bfinished rolling out\b|\bcompleted? (the |its )?rollout\b", re.I)
+# a text about a release still to come (a new date, a plan): never the release itself
+NOT_YET = re.compile(r"\b(will|to) (now )?(be (released|rolling out|live)|roll out|begin|start|launch|release)\b"
+                     r"|\bscheduled\b|\bnext (week|month)\b|\bupcoming\b|\bnot yet\b", re.I)
+PRE_TEXT = re.compile(r"^\s*pre-?announc", re.I)
 
 
 # ---------------- parsing ----------------
@@ -106,12 +113,23 @@ def parse_incident(inc: dict) -> dict | None:
         return None
     name = (inc.get("external_desc") or "").strip()
     texts = sorted(inc.get("updates") or [], key=lambda u: u.get("when") or "")
-    say = lambda rx: next((u for u in texts if rx.search(u.get("text") or "")), None)
-    pre = say(PREANNOUNCED)
-    # the release is a text that says so; never the pre-announcement itself or a note that it was postponed
-    released = next((u for u in texts if RELEASED.search(t := u.get("text") or "") and not PREANNOUNCED.search(t)
-                     and not POSTPONED.search(t)), None)
+    text = lambda u: u.get("text") or ""
+    say = lambda rx: next((u for u in texts if rx.search(text(u))), None)
+    # the pre-announcement: a text that announces and does not say it released ("Released …, which we
+    # pre-announced on November 24" is the release)
+    is_pre = lambda t: bool(PREANNOUNCED.search(t)) and (not RELEASED.search(t) or bool(PRE_TEXT.match(t)))
+    pre_at = next((i for i, u in enumerate(texts) if is_pre(text(u))), None)
+    pre = texts[pre_at] if pre_at is not None else None
+    later = texts[pre_at + 1:] if pre is not None else texts
     done = say(COMPLETE) or next((u for u in texts[1:] if u.get("status") == "AVAILABLE"), None)
+    # the release is the first later text that says so. A release verb wins over a mention of the announcement,
+    # the schedule or a delay ("The rollout was delayed and is now rolling out"); a postponement has none
+    released = next((u for u in later if RELEASED.search(text(u)) and not is_pre(text(u))), None)
+    if pre is not None and released is None:
+        # a wording RELEASED does not know: the first later text that is not another announcement, a postponement,
+        # a release still to come or the completion is taken as the release, so the rollout is held from that day
+        released = next((u for u in later if u is not done and u.get("status") != "AVAILABLE"
+                         and not any(rx.search(text(u)) for rx in (PREANNOUNCED, POSTPONED, NOT_YET, COMPLETE))), None)
     begin = _day(inc.get("begin"))
     end = _day(inc.get("end")) or (_day(done.get("when")) if done else None)
     if pre:
@@ -572,19 +590,67 @@ def _report(u: dict, rec: dict, extra: dict, action: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _unmeasured(domain: str, u: dict) -> dict:
+    """The C1 impact record of a completed update whose start Google's texts never gave: no windows, no action.
+    Replaced by a measurement once the update has a start."""
+    return {"site": domain, "update": u.get("name"), "unmeasured": "start unknown", "pre": {}, "post": {},
+            "change_pct": None, "pages": [],
+            "note": (f"Not measured: Google's status texts never said when the rollout started (announced {u.get('announced')}, "
+                     f"complete {u.get('end')}), so there is no before window. Compare Search Console by hand around {u.get('url')}.")}
+
+
+HELD = ("google", "impact-held.json")   # {update id: {domain: the last day another update's hold kept it unmeasured}}
+
+
+def _held_on(uid: str, domain: str) -> date | None:
+    doc = store.read_json(store.data(*HELD), {}) or {}
+    row = doc.get(uid) if isinstance(doc, dict) else None
+    return _d(str(row.get(domain) or "")) if isinstance(row, dict) else None
+
+
+def _mark_held(uid: str, domain: str, day: date | None) -> None:
+    """Record (day) or clear (None) that another update's hold kept `uid` from being measured on `domain`."""
+    p = store.data(*HELD)
+    doc = store.read_json(p, {}) or {}
+    doc = doc if isinstance(doc, dict) else {}
+    row = doc.get(uid) if isinstance(doc.get(uid), dict) else {}
+    if day is None:
+        if domain not in row:
+            return
+        row.pop(domain)
+    else:
+        row[domain] = str(day)
+    if row:
+        doc[uid] = row
+    else:
+        doc.pop(uid, None)
+    store.write_json(p, doc)
+
+
 def site_impact(ctx, site, day: date) -> dict:
     """Once per completed core or spam update and site, from end + HOLD_DAYS_AFTER days, and never while another
-    update holds evaluation for the site (evaluation_hold). A confounded update gets its record and nothing else."""
+    update holds evaluation for the site (evaluation_hold). A confounded update gets its record and nothing else.
+
+    IMPACT_MAX_AGE counts from the update's end, or from the last day another update's hold kept a measurable update
+    waiting (data/google/impact-held.json): a hold never outlasts the age limit and drops the update unmeasured.
+    A completed update with no known start gets a "start unknown" record instead of nothing."""
     out = {}
     for u in _updates():
         end = _d(u.get("end"))
-        if u.get("kind") not in IMPACT_KINDS or u.get("state") != "complete" or not (_d(u.get("start")) and end):
+        if u.get("kind") not in IMPACT_KINDS or u.get("state") != "complete" or not end:
             continue
-        if not end + timedelta(days=HOLD_DAYS_AFTER) <= day <= end + timedelta(days=IMPACT_MAX_AGE):
+        held_on = _held_on(u["id"], site.domain)
+        if not end + timedelta(days=HOLD_DAYS_AFTER) <= day <= max(end, held_on or end) + timedelta(days=IMPACT_MAX_AGE):
             continue
         p = store.data("google", "impact", u["id"], f"{site.domain}.json")
-        if p.exists():
-            out[u["id"]] = "done"
+        old = store.read_json(p, None) if p.exists() else None
+        unmeasured = isinstance(old, dict) and bool(old.get("unmeasured"))
+        if old is not None and not (unmeasured and _d(u.get("start"))):
+            out[u["id"]] = f"not measured: {old['unmeasured']}" if unmeasured else "done"
+            continue
+        if not _d(u.get("start")):
+            store.write_json(p, _unmeasured(site.domain, u))
+            out[u["id"]] = "not measured: start unknown"
             continue
         rec, why, extra = measure_update(site.domain, u)
         if rec is None:
@@ -598,8 +664,10 @@ def site_impact(ctx, site, day: date) -> dict:
         # clear of it, so waiting changes nothing but when the owner is asked to act)
         held, why = evaluation_hold(day, site.domain, skip=u["id"])
         if held:
+            _mark_held(u["id"], site.domain, day)
             out[u["id"]] = f"held: {why}"
             continue
+        _mark_held(u["id"], site.domain, None)
         rel = f"reports/{day}/google-update/{u['id']}/{site.domain}.md"
         action = ""
         pre_rate, post_rate = extra["pre"]["clicks"] / extra["pre"]["days"], extra["post"]["clicks"] / extra["post"]["days"]
