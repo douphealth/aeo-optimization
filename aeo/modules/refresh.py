@@ -20,8 +20,19 @@ affiliate link, a shortcode or a plugin block is ever replaced or removed; every
 the post must still be there afterwards, and every other link unless an op allows dropping it.
 
 Lifecycle (data/refresh/<domain>.json): drafted → approved (owner: chat, dashboard or CLI) → published
-(backup in backups/<domain>/, live re-check) → measured by impact.py as fix:refresh. Engine drafts need
-approval unless `refresh` is in the site's auto_fix. A refresh whose anchors no longer match is "stale".
+(backup in backups/<domain>/, live re-check) → measured by impact.py as fix:refresh. A refresh whose anchors
+no longer match is "stale".
+
+Approval (docs/engine-contracts.md C3): every draft is AI output, and Google asks for a manual fact-check of all
+of it, titles and descriptions included (https://developers.google.com/search/docs/fundamentals/using-gen-ai-content).
+An approval applies only with `fact_checked: true` and the owner's own words (or a waived reason) for every
+`evidence_needed` ask; otherwise the refresh keeps its status with `blocked`. No draft publishes without that,
+`refresh` in auto_fix included. Owner evidence goes in verbatim (HTML-escaped) as its own paragraph under its
+anchor heading, through the same guards and the same all-or-nothing rule as every other edit.
+
+Pacing: at most 1 refresh published per site per day and 3 per rolling 7 days (the rest wait, still approved);
+at most 2 engine drafts per site per 7 days, none while a Google core update is being evaluated
+(aeo.modules.updates.evaluation_hold). A draft that grows the page by more than 60% carries `growth_warning`.
 """
 from __future__ import annotations
 
@@ -39,7 +50,7 @@ import requests
 
 from .. import store
 from ..config import Site, norm_url
-from ..http import BROWSER, fetch_as
+from ..http import BROWSER, fetch, fetch_as, is_challenge
 from ..page import AFFILIATE_HOST, AFFILIATE_PATH, parse
 from ..wp import NoAccess, WordPress, auth_for
 from . import Ctx
@@ -61,8 +72,19 @@ SRC = re.compile(r"""\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
 HEADING = re.compile(r"<h([1-6])\b[^>]*>(.*?)</h\1\s*>", re.S | re.I)
 LDJSON = re.compile(r"<script\b[^>]*type\s*=\s*[\"']application/ld\+json[\"'][^>]*>(.*?)</script\s*>", re.S | re.I)
 STATUSES = ("drafted", "approved", "published", "failed", "stale", "rejected")
-MAX_DRAFTS_PER_SITE = 2
+MAX_DRAFTS_PER_SITE = 2          # engine drafts per site per rolling 7 days
 COOLDOWN_DAYS = 60
+PUBLISH_PER_DAY = 1              # refreshes published per site per day
+PUBLISH_PER_WEEK = 3             # ... and per rolling 7 days
+GROWTH_WARN = 0.6                # a draft growing the page by more than this share of words is flagged to the owner
+MAX_EVIDENCE = 4
+EVIDENCE_KINDS = ("experience", "measurement", "photo", "source")
+FACT_CHECK_DOC = "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+# first-hand claims and prices only the owner can make: a draft op that adds one the page does not already carry is dropped
+FIRST_HAND = re.compile(r"\b(?:we|i)(?:'ve| have)? (?:tested|tried|measured|grew|kept|used|noticed|found|compared|bought)\b"
+                        r"|\bin (?:my|our) (?:experience|tests?|testing|home|garden|office)\b|\bour (?:tests?|testing|team)\b"
+                        r"|\bhands-on\b|\bfirst-hand\b", re.I)
+PRICE = re.compile(r"[$€£]\s?\d[\d,.]*|\b\d[\d,.]*\s?(?:usd|eur|gbp|dollars|euros|pounds)\b", re.I)
 
 
 class RefreshError(Exception):
@@ -739,7 +761,68 @@ def _event(rec: dict, day: date, event: str, detail: str = "") -> None:
     rec.setdefault("history", []).append({"date": str(day), "event": event, "detail": detail[:300]})
 
 
-CONTENT_KEYS = ("ops", "why", "target_queries", "seo_title", "meta_description", "sources", "post_id", "based_on_modified", "seo_current")
+CONTENT_KEYS = ("ops", "why", "target_queries", "seo_title", "meta_description", "sources", "post_id", "based_on_modified", "seo_current",
+                "evidence_needed", "numbers_to_check", "screened")
+
+
+def requires(rec: dict) -> dict:
+    """What an approval of this refresh must carry (C3): a fact check, and every evidence ask answered or waived."""
+    return {"fact_check": True, "evidence": [e["id"] for e in rec.get("evidence_needed") or [] if isinstance(e, dict) and e.get("id")]}
+
+
+def parse_note(note) -> dict:
+    """The structured approval note (C3): {"fact_checked", "evidence": {id: text}, "waived"}. A plain-text note is {}."""
+    if isinstance(note, dict):
+        return note
+    text = str(note or "").strip()
+    if not text.startswith("{"):
+        return {}
+    try:
+        d = json.loads(text)
+    except ValueError:
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def _given(approval: dict) -> dict[str, str]:
+    ev = approval.get("evidence") if isinstance(approval, dict) else None
+    return {str(k): str(v).strip() for k, v in ev.items() if str(v or "").strip()} if isinstance(ev, dict) else {}
+
+
+def approval_problem(rec: dict, approval: dict | None) -> str:
+    """Why this approval cannot apply ('' when it can)."""
+    approval = approval if isinstance(approval, dict) else {}
+    if approval.get("fact_checked") is not True:
+        return ("fact_checked is not true: check every fact, number, title and description by hand, then approve with "
+                f'{{"fact_checked": true}} ({FACT_CHECK_DOC})')
+    given = _given(approval)
+    missing = [i for i in (rec.get("requires") or requires(rec))["evidence"] if i not in given]
+    if missing and not str(approval.get("waived") or "").strip():
+        return f"evidence missing for {', '.join(missing)}: write it in your own words, or give a \"waived\" reason"
+    asked = {e.get("id") for e in rec.get("evidence_needed") or [] if isinstance(e, dict)}
+    if asked and not (rec.get("ops") or []) and not (set(given) & asked):     # an evidence-only follow-up, all of it waived
+        return "nothing to publish: this refresh has no edits and no evidence text (reject it instead)"
+    return ""
+
+
+def evidence_ops(rec: dict) -> list[dict]:
+    """The owner's evidence as edits: verbatim, HTML-escaped, its own paragraph right under its anchor heading.
+    Required, so a missing anchor or a failed guard stops the whole refresh (all or nothing)."""
+    given = _given(rec.get("approved") or {})
+    out = []
+    for e in rec.get("evidence_needed") or []:
+        text = given.get(str(e.get("id"))) if isinstance(e, dict) else None
+        if not text:
+            continue
+        paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", text) if p.strip()]
+        out.append({"op": "insert_after_heading", "match": e.get("anchor", ""), "required": True, "allow_drop": [], "evidence": e["id"],
+                    "html": "".join(f"<p>{H.escape(p, quote=False)}</p>" for p in paras)})
+    return out
+
+
+def with_evidence(rec: dict) -> dict:
+    """The refresh as it is applied: its own edits, then the owner's evidence."""
+    return {**rec, "ops": list(rec.get("ops") or []) + evidence_ops(rec)}
 
 
 def add(domain: str, spec: dict, day: date, source: str, approved: dict | None = None) -> dict:
@@ -748,8 +831,9 @@ def add(domain: str, spec: dict, day: date, source: str, approved: dict | None =
     items = load(domain)
     for r in items:
         if norm_url(r["url"]) == norm_url(spec["url"]) and r.get("status") in ("drafted", "approved", "stale", "failed"):
-            changed = any(k in spec and r.get(k) != spec[k] for k in ("ops", "seo_title", "meta_description"))
+            changed = any(k in spec and r.get(k) != spec[k] for k in ("ops", "seo_title", "meta_description", "evidence_needed"))
             r.update({k: spec[k] for k in CONTENT_KEYS if k in spec})
+            r["requires"] = requires(r)
             r["source"] = source
             if approved:
                 r.update(status="approved", approved=approved)
@@ -757,6 +841,8 @@ def add(domain: str, spec: dict, day: date, source: str, approved: dict | None =
                 r.update(status="drafted", approved=None)
             if changed:
                 r.pop("preview", None)
+                r.pop("blocked", None)
+                r.pop("growth_warning", None)
             r["manual"] = manual_steps(r)
             _event(r, day, "updated", source + ("; approval needed again" if changed and not approved else ""))
             save(domain, items)
@@ -772,7 +858,11 @@ def add(domain: str, spec: dict, day: date, source: str, approved: dict | None =
            "why": spec.get("why", ""), "target_queries": spec.get("target_queries", []),
            "seo_title": spec.get("seo_title", ""), "meta_description": spec.get("meta_description", ""),
            "seo_current": spec.get("seo_current", {}), "ops": spec.get("ops", []), "sources": spec.get("sources", []),
-           "approved": approved, "history": []}
+           "evidence_needed": spec.get("evidence_needed", []), "approved": approved, "history": []}
+    for k in ("numbers_to_check", "screened"):
+        if spec.get(k):
+            rec[k] = spec[k]
+    rec["requires"] = requires(rec)
     rec["manual"] = manual_steps(rec)
     _event(rec, day, "drafted", source)
     if approved:
@@ -800,16 +890,30 @@ def decide(rid: str, decision: str, day: date, by: str = "owner", via: str = "cl
     if decision == "approve":
         if rec["status"] not in ("drafted", "stale", "failed"):
             return f"{rid} is {rec['status']}"
-        rec.update(status="approved", approved={"by": by, "on": str(day), "via": via, "note": note})
+        ap = parse_note(note)
+        rec["requires"] = requires(rec)
+        problem = approval_problem(rec, ap)
+        if problem:            # the refresh keeps its status: the owner approves again with the missing parts
+            rec["blocked"] = problem
+            _event(rec, day, "approval blocked", f"{by} via {via}: {problem}")
+            save(domain, items)
+            return f"{rid} awaiting: blocked: {problem}"
+        asked = set(rec["requires"]["evidence"])
+        rec.update(status="approved", approved={
+            "by": by, "on": str(day), "via": via, "note": "" if ap else str(note or "")[:500], "fact_checked": True,
+            "evidence": {k: v for k, v in _given(ap).items() if k in asked}, "waived": str(ap.get("waived") or "")[:500]})
+        rec.pop("blocked", None)
     elif decision == "reject":
         if rec["status"] == "published":
             return f"{rid} is already published (restore from its backup to undo)"
         rec["status"] = "rejected"
     else:
         return f"unknown decision {decision!r}"
-    _event(rec, day, {"approve": "approved", "reject": "rejected"}[decision], f"{by} via {via}" + (f": {note}" if note else ""))
+    shown = "" if decision == "approve" and parse_note(note) else note    # the evidence lives in `approved`, not twice in history
+    _event(rec, day, {"approve": "approved", "reject": "rejected"}[decision], f"{by} via {via}" + (f": {shown}" if shown else ""))
     save(domain, items)
-    return f"{rid} {rec['status']}"
+    warn = f"; growth warning: {rec['growth_warning']}" if decision == "approve" and rec.get("growth_warning") else ""
+    return f"{rid} {rec['status']}{warn}"
 
 
 # ---------------- run ----------------
@@ -835,10 +939,16 @@ def rendered(url: str, post_id: int | None) -> tuple[str, str]:
 
 def preview(rec: dict, raw: str, allowed: set[str], day: date, source: str) -> dict:
     try:
-        res = apply_refresh(raw, rec, allowed)
+        res = apply_refresh(raw, with_evidence(rec), allowed)
         rec["preview"] = {"date": str(day), "ok": True, "against": source, "applied": len(res.applied), "skipped": res.skipped,
                           "words_before": res.words_before, "words_after": res.words_after,
                           "added_headings": res.added_headings[:20], "removed_headings": res.removed_headings[:20]}
+        growth = res.words_after / max(res.words_before, 1) - 1
+        if growth > GROWTH_WARN:
+            rec["growth_warning"] = (f"the page grows {res.words_before} → {res.words_after} words (+{growth:.0%}, over "
+                                     f"{GROWTH_WARN:.0%}): check that every added section answers a real question")
+        else:
+            rec.pop("growth_warning", None)
         return {"ok": True, "result": res}
     except Stale as exc:
         rec["preview"] = {"date": str(day), "ok": False, "against": source, "stale": True, "error": str(exc)}
@@ -877,8 +987,10 @@ def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -
         post = wp.find(rec["url"])
     if not post:
         return {"status": "failed", "detail": "no published post at this URL"}
-    if already_in(post["raw"], rec):
-        return {"status": "live", "post_id": post["id"], "detail": "already in the post (published before); nothing saved"}
+    spec = with_evidence(rec)
+    if already_in(post["raw"], spec):
+        return {"status": "live", "post_id": post["id"], "kind": post["kind"], "saved": False,
+                "detail": "already in the post (published before); nothing saved"}
     pv = preview(rec, post["raw"], allowed, ctx.day, "raw post")
     if not pv["ok"]:
         return {"status": "stale" if rec["preview"].get("stale") else "failed", "detail": rec["preview"]["error"]}
@@ -886,24 +998,75 @@ def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -
     if not backup.exists():
         store.write_text(backup, post["raw"])
     wp.save(post["kind"], post["id"], pv["result"].raw)
-    rec["result"] = {"date": str(ctx.day), "status": "saved", "post_id": post["id"]}   # recorded before the re-check
+    rec["result"] = {"date": str(ctx.day), "status": "saved", "post_id": post["id"], "kind": post["kind"]}   # recorded before the re-check
     time.sleep(3)
-    live = fetch_as(rec["url"], "Googlebot")
-    text = visible(live.text)[0] if live.status == 200 else ""
-    show, _ = _snippets(rec, pv["result"].applied)
+    live, via = recheck(rec["url"])
+    base = {"post_id": post["id"], "kind": post["kind"], "backup": str(backup.relative_to(store.path())).replace("\\", "/")}
+    if live.status != 200 or is_challenge(live.status, live.headers, live.text):
+        # a 403 or a bot challenge shows nothing about the edits: saved, but unverified, never "visible"
+        what = "a bot challenge" if is_challenge(live.status, live.headers, live.text) else ("no response" if not live.status else "an error page")
+        return {**base, "status": "unverified", "http_status": live.status,
+                "detail": f"saved to WordPress; the live re-check got HTTP {live.status} ({what}), so no edit is verified on the live page"}
+    text = visible(live.text)[0]
+    show, _ = _snippets(spec, pv["result"].applied)
     gone = [norm_text(h) for h in pv["result"].removed_headings if h]
     missing = [s for s in show if s not in text]
-    ok = live.status == 200 and not missing and not any(h in text for h in gone)
-    return {"status": "live" if ok else "saved", "post_id": post["id"], "backup": str(backup.relative_to(store.path())).replace("\\", "/"),
-            "detail": "every edit confirmed on the live page" if ok
-            else f"saved; live page {live.status}, {len(missing)} of {len(show)} edits not visible yet (cache?)"}
+    ok = not missing and not any(h in text for h in gone)
+    seen = "" if via == "Googlebot" else " (read as a browser: Googlebot's user agent was refused)"
+    return {**base, "status": "live" if ok else "saved", "http_status": 200,
+            "detail": (f"every edit confirmed on the live page{seen}" if ok
+                       else f"saved; live page 200{seen}, {len(missing)} of {len(show)} edits not visible yet (cache?)")}
+
+
+def recheck(url: str):
+    """The live page as Googlebot's user agent gets it, else as a browser (bot protection often challenges a spoofed
+    crawler user agent from a datacenter, and the edits can still be read)."""
+    live = fetch_as(url, "Googlebot")
+    if live.status == 200 and not is_challenge(live.status, live.headers, live.text):
+        return live, "Googlebot"
+    alt = fetch(url)
+    if alt.status == 200 and not is_challenge(alt.status, alt.headers, alt.text):
+        return alt, "browser"
+    return live, "Googlebot"
+
+
+def pace(items: list[dict], day: date) -> str:
+    """Why an approved refresh must wait today ('' when it may publish): 1 per site per day, 3 per rolling 7 days."""
+    dates = [str((r.get("result") or {}).get("date", "")) for r in items
+             if r.get("status") == "published" and (r.get("result") or {}).get("saved") is not False]
+    today = sum(1 for d in dates if d == str(day))
+    week = sum(1 for d in dates if str(day - timedelta(days=6)) <= d <= str(day))
+    if today >= PUBLISH_PER_DAY:
+        return f"{today} refresh already published on this site today (limit {PUBLISH_PER_DAY} a day)"
+    if week >= PUBLISH_PER_WEEK:
+        return f"{week} refreshes published on this site in the last 7 days (limit {PUBLISH_PER_WEEK})"
+    return ""
+
+
+def drafted_this_week(items: list[dict], day: date) -> int:
+    return sum(1 for r in items if r.get("source") == "engine draft" and str(r.get("created", "")) >= str(day - timedelta(days=6)))
+
+
+def hold(day: date) -> tuple[bool, str]:
+    """True while Google is rolling out a core update or it is too early to judge one (C1). Without the updates
+    module there is no hold; when it fails, drafting holds (nothing is lost by drafting a day later)."""
+    try:
+        from .updates import evaluation_hold
+    except ImportError:
+        return False, ""
+    try:
+        held, reason = evaluation_hold(day)
+    except Exception as exc:   # an unreadable update feed must not let drafting run blind into a rollout
+        return True, f"update check failed ({type(exc).__name__}): drafting waits"
+    return bool(held), str(reason or "")
 
 
 def candidates(site: Site, day: date, items: list[dict]) -> list[dict]:
-    """Pages whose average position worsened by 3+ with real impressions (page totals, current vs prior)."""
+    """Pages whose average position worsened by 3+ with real impressions (page totals, current vs prior). None while
+    a Google core update rolls out or is not yet a week complete: a drop then is not evidence about the page."""
     import csv
     f = store.data("search", site.domain)
-    if not (f / "gsc_pages_prior.csv").exists():
+    if not (f / "gsc_pages_prior.csv").exists() or hold(day)[0]:
         return []
     def rd(name: str) -> dict[str, dict]:
         out: dict[str, dict] = {}
@@ -938,40 +1101,110 @@ SPEC_SCHEMA = {
             "op": {"type": "string", "enum": list(OPS)}, "match": {"type": "string"}, "html": {"type": "string"},
             "required": {"type": "boolean"}, "allow_drop": {"type": "array", "items": {"type": "string"}}},
             "required": ["op", "match", "html", "required", "allow_drop"], "additionalProperties": False}},
+        "evidence_needed": {"type": "array", "items": {"type": "object", "properties": {
+            "id": {"type": "string"}, "ask": {"type": "string"}, "kind": {"type": "string", "enum": list(EVIDENCE_KINDS)},
+            "anchor": {"type": "string"}}, "required": ["id", "ask", "kind", "anchor"], "additionalProperties": False}},
     },
-    "required": ["why", "target_queries", "seo_title", "meta_description", "ops"], "additionalProperties": False,
+    "required": ["why", "target_queries", "seo_title", "meta_description", "ops", "evidence_needed"], "additionalProperties": False,
 }
 
+DRAFT_SYSTEM = (
+    "You refresh an existing article on a small content website. You make exact, minimal-risk edits described as ops "
+    "(see the schema).\n"
+    "What to write:\n"
+    "- Lead with what only this site can say: its own observations, tests, measurements, photos and decisions. You do "
+    "not have that material. Never write first-hand claims ('we tested', 'in my experience', 'I found'), test results, "
+    "numbers, prices or dates that are not already in the page text. Where the page needs the owner's own material, "
+    "return 1-4 evidence_needed asks instead: each a specific question the owner can answer in a few sentences (which "
+    "plant, where, how long, what happened, a reading, a photo and what it shows), kind experience|measurement|photo|"
+    "source, and an anchor that is the exact full text of an h2-h4 heading on the page or added by your ops: the "
+    "owner's answer is inserted as a paragraph right under that heading.\n"
+    "- Answer the page's long, specific questions (the longer queries below, with several conditions) inside the "
+    "existing section that covers each topic, in the first sentence or two of that section. Google's December 2026 core "
+    "update targets longer and more complex questions.\n"
+    "- One section answers a group of related queries. Never add a section per query variation and never suggest new "
+    "pages: Google treats pages made for query variations as scaled content abuse.\n"
+    "- Keep general facts to what is well established, give ranges, no filler. Remove duplicated or boilerplate sections. "
+    "Keep the page within about 40% more words than now.\n"
+    "Edit rules: `match` is copied exactly from the page text below (6-14 words of one paragraph, or a heading's full "
+    "text) and occurs once; html uses only p, h2, h3, h4, ul, ol, li, strong, em, a, table, thead, tbody, tr, th, td, br, "
+    "no attributes except href; links only to the site URLs listed; never touch paragraphs with images, product boxes "
+    "or affiliate links. Return 3-8 ops.")
 
-def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str) -> dict | None:
-    """Claude drafts a refresh from the page's own text and its Search Console queries. Needs approval."""
-    import csv
-    f = store.data("search", site.domain)
-    q = lambda n: sorted(([r for r in csv.DictReader((f / n).open(encoding="utf-8")) if norm_url(r["page"].split("#")[0]) == norm_url(cand["url"])]
-                          if (f / n).exists() else []), key=lambda r: -float(r["impressions"] or 0))[:25]
+
+def page_text(content: str) -> str:
+    """Rendered post HTML as plain text, headings marked with ##."""
     t = re.sub(r"<(h[2-4])[^>]*>", "\n\n## ", content)
     t = re.sub(r"</(p|li|h[2-4]|tr|div|section|blockquote)>|<br\s*/?>", "\n\n", t, flags=re.I)
     t = re.sub(r"</t[dh]>", " | ", t, flags=re.I)
     t = H.unescape(re.sub(r"<[^>]+>", "", t))
-    text = re.sub(r"\n\s*\n+", "\n\n", re.sub(r"[ \t]+", " ", t)).strip()[:18000]
+    return re.sub(r"\n\s*\n+", "\n\n", re.sub(r"[ \t]+", " ", t)).strip()
+
+
+def _headings(html_: str) -> list[str]:
+    return [visible(html_, m.start(), m.end())[0].strip() for m in HEADING.finditer(mask(html_)) if m.group(1) in "234"]
+
+
+def screen(ops: list[dict], text: str) -> tuple[list[dict], list[str], list[str]]:
+    """Drop draft ops that add a first-hand claim or a price the page does not already carry (only the owner can
+    make those); list the other numbers the owner must fact-check. Returns (kept ops, dropped reasons, numbers)."""
+    have = norm_text(text).lower()
+    kept, dropped, numbers = [], [], []
+    for i, o in enumerate(ops, 1):
+        new = norm_text(re.sub(r"<[^>]+>", " ", (o or {}).get("html", "")))
+        bad = [m.group(0) for rx in (FIRST_HAND, PRICE) for m in rx.finditer(new) if norm_text(m.group(0)).lower() not in have]
+        if bad:
+            dropped.append(f"edit {i} dropped: adds {', '.join(repr(b) for b in bad[:3])}, which only the owner can state")
+            continue
+        kept.append(o)
+        numbers += [n for n in re.findall(r"\d+(?:[.,]\d+)?", new) if n not in have and n not in numbers]
+    return kept, dropped, numbers[:20]
+
+
+def evidence_asks(asks: list[dict], headings: list[str], fallback_query: str) -> list[dict]:
+    """1-4 evidence asks, each anchored to a heading that exists (on the page or added by the draft), renumbered e1..eN."""
+    have = {norm_text(h): h for h in headings if h}
+    out = []
+    for a in asks or []:
+        anchor = have.get(norm_text((a or {}).get("anchor", "")))
+        ask = " ".join(str((a or {}).get("ask", "")).split())
+        if anchor and ask and len(out) < MAX_EVIDENCE:
+            out.append({"id": f"e{len(out) + 1}", "ask": ask[:300], "anchor": anchor,
+                        "kind": a.get("kind") if a.get("kind") in EVIDENCE_KINDS else "experience"})
+    if not out and have:
+        out.append({"id": "e1", "kind": "experience", "anchor": next(iter(have.values())),
+                    "ask": f'What have you seen yourself that answers "{fallback_query}"? A few sentences in your own words.'})
+    return out
+
+
+def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str) -> dict | None:
+    """Claude drafts a refresh from the page's own text and its Search Console queries. Needs the owner's fact check
+    and evidence before it can publish."""
+    import csv
+    f = store.data("search", site.domain)
+    q = lambda n: sorted(([r for r in csv.DictReader((f / n).open(encoding="utf-8")) if norm_url(r["page"].split("#")[0]) == norm_url(cand["url"])]
+                          if (f / n).exists() else []), key=lambda r: -float(r["impressions"] or 0))[:25]
+    text = page_text(content)[:18000]
     links = "\n".join(sorted(live_urls(site.domain)))[:6000]
+    now, before = q("gsc_queries.csv"), q("gsc_queries_prior.csv")
+    long_q = sorted({r["query"] for r in now + before if len(r["query"].split()) >= 6}, key=lambda s: -len(s))[:12]
     spec = ctx.drafter.json(
-        "You refresh existing articles on a content website so they win back rankings. You make exact, minimal-risk edits "
-        "described as ops (see the schema). Rules: `match` is copied exactly from the page text below (6-14 words of one "
-        "paragraph, or a heading's full text) and occurs once; html uses only p, h2, h3, h4, ul, ol, li, strong, em, a, table, "
-        "thead, tbody, tr, th, td, br, no attributes except href; links only to the site URLs listed; never touch paragraphs "
-        "with images, product boxes or affiliate links; answer the main query directly in the first 40-60 words; add the "
-        "specifics the queries ask for that the page lacks; state only well-established facts and give ranges; no invented "
-        "experience, no dates, no filler; remove duplicated or boilerplate sections. Return 3-8 ops.",
+        DRAFT_SYSTEM,
         f"Page: {cand['url']}\nGoogle: {cand['impressions_prior']:.0f} impressions at position {cand['position_prior']:.1f} the 28 days "
         f"before, now {cand['impressions']:.0f} at {cand['position']:.1f}.\nQueries now: "
-        + "; ".join(f"{r['query']} (pos {r['position']}, {r['impressions']} impr)" for r in q("gsc_queries.csv"))
-        + "\nQueries before: " + "; ".join(f"{r['query']} (pos {r['position']}, {r['impressions']} impr)" for r in q("gsc_queries_prior.csv"))
+        + "; ".join(f"{r['query']} (pos {r['position']}, {r['impressions']} impr)" for r in now)
+        + "\nQueries before: " + "; ".join(f"{r['query']} (pos {r['position']}, {r['impressions']} impr)" for r in before)
+        + "\nLong, specific questions to answer inside existing sections: " + ("; ".join(long_q) or "none in the data")
         + f"\n\nSite URLs you may link to:\n{links}\n\nPage text (## marks headings):\n{text}",
         SPEC_SCHEMA, max_tokens=16000)
     if not spec:
         return None
-    return {**spec, "url": cand["url"], "post_id": None, "based_on_modified": modified,
+    ops, dropped, numbers = screen(spec.get("ops") or [], text)
+    added = [h for o in ops for h in _headings((o or {}).get("html", ""))]
+    top = (now or before or [{"query": cand["url"]}])[0]["query"]
+    return {**spec, "ops": ops, "url": cand["url"], "post_id": None, "based_on_modified": modified,
+            "evidence_needed": evidence_asks(spec.get("evidence_needed") or [], _headings(content) + added, top),
+            "screened": dropped, "numbers_to_check": numbers,
             "why": f"Position {cand['position_prior']:.1f} → {cand['position']:.1f} on {cand['impressions_prior']:.0f} → "
                    f"{cand['impressions']:.0f} impressions (Search Console page totals). " + spec.get("why", "")}
 
@@ -981,36 +1214,166 @@ def _log_fix(site: Site, row: dict) -> None:
     store.write_json(store.data("fixes", f"{site.domain}.json"), history + [row])
 
 
+# Two refreshes went live on 2026-11-30, before evidence asks existed: Claude-written expansions with no first-hand
+# material, approved in chat without a fact-check record. They are not reverted; the owner is asked for specific
+# first-hand evidence, each under a heading the refresh added, and it goes in as a follow-up refresh.
+LEGACY_EVIDENCE = {
+    "r-3426-20261130": [
+        {"id": "e1", "kind": "experience", "anchor": "How much light does a philodendron need? Light levels in numbers",
+         "ask": "Which of your own philodendrons (variety) grows where: window direction, distance from the glass in feet, "
+                "and how its new leaves changed over the following weeks."},
+        {"id": "e2", "kind": "measurement", "anchor": "How many hours of light does a philodendron need?",
+         "ask": "A light reading you took at your plant's spot (foot-candles or lux, from a meter or phone app), with the "
+                "time of day and the window direction."},
+        {"id": "e3", "kind": "photo", "anchor": "Which grow light works best for a philodendron?",
+         "ask": "If you grow one under a lamp: which lamp, how far above the leaves, how many hours a day, and one sentence "
+                "describing your photo of the setup (upload the photo in WordPress)."}],
+    "r-3442-20261130": [
+        {"id": "e1", "kind": "experience", "anchor": "Which houseplants handle dry air and AC best?",
+         "ask": "Which plants you have kept in an air-conditioned room yourself, how far from the vent, for how long, "
+                "and which of them struggled."},
+        {"id": "e2", "kind": "measurement", "anchor": "What humidity do plants need in an AC room?",
+         "ask": "A hygrometer reading from your own AC room (percent relative humidity, with the month and how long the "
+                "AC had been running)."},
+        {"id": "e3", "kind": "photo", "anchor": "Best plants for air-conditioned offices",
+         "ask": "One sentence describing your photo of a plant in your AC room or office: where it stands and how it looks "
+                "(upload the photo in WordPress)."}],
+}
+
+
+def _closed_by_owner(domain: str, key: str) -> bool:
+    """The owner closed or dismissed this action: the engine stops raising it."""
+    return any(r.get("site") == domain and r.get("key") == key and r.get("status") == "done" for r in store.actions())
+
+
+def _close(domain: str, key: str, day: date, evidence: str) -> None:
+    for r in store.open_actions(domain):
+        if r.get("key") == key:
+            store.close_action(r["id"], day, evidence)
+
+
+def _bump(out: dict, k: str) -> None:
+    out[k] = out.get(k, 0) + 1
+
+
+def evidence_followups(ctx: Ctx, site: Site) -> int:
+    """For each published refresh in LEGACY_EVIDENCE that was approved without a fact check, keep one evidence-only
+    follow-up refresh (its asks, no edits) and one owner action naming what to add and where. Returns the open count."""
+    items = load(site.domain)
+    by_id = {r.get("id"): r for r in items}
+    for rec in items:
+        asks = LEGACY_EVIDENCE.get(rec.get("id"))
+        if not asks or rec.get("status") != "published" or (rec.get("approved") or {}).get("fact_checked") or rec.get("evidence_followup"):
+            continue
+        if any(norm_url(r["url"]) == norm_url(rec["url"]) and r.get("status") in ("drafted", "approved", "stale", "failed") for r in items):
+            continue      # another refresh of this page is open: add() would replace it; ask again once it is settled
+        f = add(site.domain, {"url": rec["url"], "post_id": rec.get("post_id"), "ops": [], "evidence_needed": asks,
+                              "target_queries": rec.get("target_queries", []),
+                              "why": f"Adds your own first-hand evidence to {rec['id']}, published {(rec.get('result') or {}).get('date', '')} "
+                                     "(Claude-written, no first-hand material). Nothing is removed."}, ctx.day, "evidence follow-up")
+        items = load(site.domain)
+        by_id = {r.get("id"): r for r in items}
+        by_id[rec["id"]]["evidence_followup"] = f["id"]
+        _event(by_id[rec["id"]], ctx.day, "evidence asked", f"follow-up {f['id']}")
+        save(site.domain, items)
+    pend = [(r, by_id.get(r.get("evidence_followup"))) for r in items if r.get("id") in LEGACY_EVIDENCE and r.get("status") == "published"
+            and not (r.get("approved") or {}).get("fact_checked")]
+    pend = [(r, f) for r, f in pend if f is None or f.get("status") not in ("published", "rejected")]
+    key = f"refresh-evidence:{site.domain}"
+    if not pend:
+        _close(site.domain, key, ctx.day, "evidence published or declined")
+        return 0
+    if not _closed_by_owner(site.domain, key):
+        parts = []
+        for r, f in pend:
+            asks = (f or {}).get("evidence_needed") or LEGACY_EVIDENCE[r["id"]]
+            parts.append(f"{urlsplit(r['url']).path} ({(f or {}).get('id', 'follow-up not created yet')}): "
+                         + "; ".join(f'{e["id"]} under "{e["anchor"]}": {e["ask"].rstrip(".")}' for e in asks))
+        store.add_action(site.domain, f"Add your own first-hand evidence to the {len(pend)} Claude-written refreshes published "
+                         "without any (no revert needed). " + " | ".join(parts) + " Then: python -m aeo decide refresh <id> approve "
+                         "--note '{\"fact_checked\": true, \"evidence\": {\"e1\": \"your words\"}, \"waived\": \"why any is skipped\"}'",
+                         "refresh", ctx.owner, link=pend[0][0]["url"], evidence=f"{len(pend)} published refreshes with no first-hand material",
+                         when=ctx.day, key=key)
+    return len(pend)
+
+
+def seo_meta(ctx: Ctx, site: Site, rec: dict, wp: WordPress | None, apply: bool) -> str:
+    """The approved SEO title and meta description: written through the helper plugin when it is installed and the
+    approval carries the fact check, else left to the owner as one paste action. Returns written|action|none."""
+    if rec.get("status") != "published" or not rec.get("manual") or rec.get("seo_meta"):
+        return "none"
+    key = f"refresh-seo:{rec['id']}"
+    try:
+        feats = (getattr(wp, "helper_features", None) or (lambda: frozenset()))() if (apply and wp is not None) else frozenset()
+    except (requests.RequestException, NoAccess, ValueError):
+        feats = frozenset()          # helper unreachable: the owner action stays
+    if "seo_meta" in feats and (rec.get("approved") or {}).get("fact_checked") and (rec.get("result") or {}).get("post_id"):
+        cur = rec.get("seo_current") or {}
+        title = rec.get("seo_title") if rec.get("seo_title") and rec.get("seo_title") != cur.get("title") else None
+        desc = rec.get("meta_description") if rec.get("meta_description") and rec.get("meta_description") != cur.get("meta_description") else None
+        try:
+            ok = wp.set_seo_meta(rec["result"].get("kind") or "posts", rec["result"]["post_id"], title=title, description=desc)
+        except (requests.RequestException, NoAccess, ValueError):
+            ok = False
+        if ok:
+            rec["seo_meta"] = {"date": str(ctx.day), "title": title, "description": desc, "previous": cur}
+            rec["manual"] = []
+            _event(rec, ctx.day, "seo meta written", "SEO title and meta description saved through the helper")
+            _close(site.domain, key, ctx.day, "written by the engine through the helper")
+            return "written"
+    if not _closed_by_owner(site.domain, key):
+        store.add_action(site.domain, f"Paste the approved SEO fields for {rec['url']} in the SEO plugin: " + "; ".join(rec["manual"]),
+                         "refresh", ctx.owner, link=rec["url"], evidence=f"refresh {rec['id']} published without them", when=ctx.day, key=key)
+    return "action"
+
+
 def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> dict:
-    """Check every open refresh against the live post, publish the approved ones (or engine drafts when
-    `refresh` is in auto_fix), and on Mondays draft new ones for pages that lost rankings. Every change to a
-    record is saved at once, so a crash later in the run never loses a publish."""
+    """Check every open refresh against the live post, publish the approved ones (paced), and on Mondays draft new
+    ones for pages that lost rankings. Every change to a record is saved at once, so a crash later in the run never
+    loses a publish. No draft publishes without the owner's fact check, `refresh` in auto_fix included."""
     items = load(site.domain)
     allowed = live_urls(site.domain)
-    auto = "refresh" in (ctx.cfg.fixes_for(site) or [])
     wp = WordPress(site.domain) if site.wordpress and auth_for(site.domain) else None
     out = {"previewed": 0, "published": 0, "drafted": 0, "waiting": 0, "errors": 0}
     for rec in items:
         if rec.get("status") not in ("drafted", "approved"):
             continue
-        go = rec["status"] == "approved" or (auto and rec.get("source") == "engine draft")
+        go = rec["status"] == "approved"
         try:
-            if apply and go and wp is not None:
+            problem = approval_problem(rec, rec.get("approved")) if go else ""
+            if problem:              # approved some other way (chat, an old record) without what C3 asks for
+                rec.update(status="drafted", blocked=problem)
+                _event(rec, ctx.day, "approval blocked", problem)
+                _bump(out, "blocked")
+                save(site.domain, items)
+                continue
+            wait = pace(items, ctx.day) if (apply and go and wp is not None) else ""
+            if wait:
+                rec["paced"] = {"date": str(ctx.day), "reason": wait}
+                _bump(out, "paced")
+                ctx.log(f"[{site.domain}] refresh {rec['id']} waits: {wait}")
+            if apply and go and wp is not None and not wait:
                 try:
                     res = publish(ctx, site, rec, wp, allowed)
                 except NoAccess as exc:
                     res = {"status": "failed", "detail": f"WordPress refused: {exc}"}
                 rec["result"] = {"date": str(ctx.day), **res}
-                rec["status"] = {"live": "published", "saved": "published"}.get(res["status"], res["status"])
+                rec["status"] = {"live": "published", "saved": "published", "unverified": "published"}.get(res["status"], res["status"])
+                rec.pop("paced", None)
                 _event(rec, ctx.day, rec["status"], res.get("detail", ""))
                 save(site.domain, items)
                 ctx.log(f"[{site.domain}] refresh {rec['id']}: {res['status']} {res.get('detail', '')}")
-                if res["status"] in ("live", "saved"):
+                if res["status"] in ("live", "saved", "unverified") and res.get("saved") is not False:
                     out["published"] += 1
-                    _log_fix(site, {"date": str(ctx.day), "url": rec["url"], "fix": "refresh", "result": res["status"],
-                                    "detail": f"{rec['id']}: {len(rec.get('ops', []))} edits", "post_id": res.get("post_id")})
+                    if res["status"] == "unverified":
+                        _bump(out, "unverified")
+                    _log_fix(site, {"date": str(ctx.day), "url": rec["url"], "fix": "refresh",
+                                    "result": "saved" if res["status"] == "unverified" else res["status"],   # saved either way: impact measures it
+                                    "verified": res["status"] == "live", "http_status": res.get("http_status"),
+                                    "detail": f"{rec['id']}: {len(with_evidence(rec)['ops'])} edits", "post_id": res.get("post_id")})
                 continue
-            content, _ = rendered(rec["url"], rec.get("post_id"))
+            # an evidence-only follow-up has nothing to check until the owner writes the evidence
+            content, _ = rendered(rec["url"], rec.get("post_id")) if with_evidence(rec)["ops"] else ("", "")
             if content:
                 preview(rec, content, allowed, ctx.day, "public rendered page")
                 out["previewed"] += 1
@@ -1024,9 +1387,18 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
             rec.setdefault("preview", {})["error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
             ctx.log(f"[{site.domain}] refresh {rec.get('id')}: {type(exc).__name__}: {str(exc)[:160]}")
         save(site.domain, items)
-    if draft_new and ctx.drafter.available:   # a property, not a method
+    for rec in items:             # published (now or before): SEO fields still to write, or to paste by hand
+        if seo_meta(ctx, site, rec, wp, apply) == "written":
+            _bump(out, "seo_written")
+            save(site.domain, items)
+    held, why = hold(ctx.day) if draft_new else (False, "")
+    if held:
+        out["held"] = why
+        ctx.log(f"[{site.domain}] refresh drafting held: {why}")
+    budget = MAX_DRAFTS_PER_SITE - drafted_this_week(items, ctx.day)
+    if draft_new and not held and ctx.drafter.available:   # a property, not a method
         from ..wp import post_ids
-        for cand in candidates(site, ctx.day, items)[:MAX_DRAFTS_PER_SITE]:
+        for cand in candidates(site, ctx.day, items)[:max(0, budget)]:
             try:
                 page = requests.get(cand["url"], headers={"User-Agent": BROWSER}, timeout=40)
                 ids = post_ids(page.text)
@@ -1049,6 +1421,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
                 _event(rec, ctx.day, "failed", "draft failed the checks: " + rec["preview"]["error"])
             save(site.domain, items)
             out["drafted"] += 1
+    pending = evidence_followups(ctx, site)
+    if pending:
+        out["evidence_pending"] = pending
     if out["waiting"]:
         store.add_action(site.domain, f"Add the WP_AUTH_{re.sub(r'[^A-Za-z0-9]', '_', site.domain).upper()} secret so approved "
                          "content refreshes can publish (.venv\\Scripts\\python.exe infra\\setup_secrets.py --wordpress)", "refresh", ctx.owner)

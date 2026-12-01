@@ -4,8 +4,10 @@
 2. Up to 3 fresh threads (last 24 hours) worth a helpful reply, through Reddit's official API
    (REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET / REDDIT_USER_AGENT; Reddit requires approved API access).
    Without access, fresh-target research is skipped with one line.
-3. Ready-to-review drafts. Nothing is ever posted, voted or sent to Reddit; the owner posts by hand
-   and records it in data/reddit/<domain>-commented.csv (date,permalink,subreddit).
+3. Drafts for the owner to finish. Every draft carries a required "[your own experience: ...]" paragraph that
+   only the owner can write, and is never presented as ready to post while it is there. Nothing is ever posted,
+   voted or sent to Reddit; the owner posts by hand and records it in data/reddit/<domain>-commented.csv
+   (date,permalink,subreddit).
 """
 from __future__ import annotations
 
@@ -26,6 +28,21 @@ from .answers import load_answers
 
 ASKS_TOOLS = re.compile(r"\b(recommend|suggestions?|best|looking for|anyone (use|tried)|which (one|should)|what (tool|app|product)|alternatives?)\b", re.I)
 SKIP = re.compile(r"\b(megathread|weekly thread|daily thread|nsfw|crypto|meme|i will not promote)\b", re.I)
+EXPERIENCE = "[your own experience:"
+EXPERIENCE_RX = re.compile(r"\[your own experience:[^\]]*\]", re.I)
+
+
+def with_experience(draft: str, topic: str) -> str:
+    """Every draft keeps one paragraph for the owner's own experience; a draft without one gets it appended."""
+    if EXPERIENCE_RX.search(draft or ""):
+        return draft
+    return (draft or "").rstrip() + f"\n\n{EXPERIENCE} what you have seen yourself with {topic}: what, where, how long, what happened. "\
+        "Required before posting]"
+
+
+def needs_owner(draft: str) -> bool:
+    """True while the experience paragraph is still a placeholder: the draft is not ready to post."""
+    return bool(EXPERIENCE_RX.search(draft or ""))
 
 
 def _token() -> str | None:
@@ -124,12 +141,14 @@ def run(ctx: Ctx, site: Site) -> dict:
         for t in targets:
             may_name = bool(ASKS_TOOLS.search(t["title"])) and (branded_so_far + 1) / (drafted_so_far + 1) <= 0.1
             out = ctx.drafter.text(
-                "You draft helpful Reddit replies for a site owner to review and post by hand. Help first, specific and practical, under 100 words, "
-                "no links unless essential, no marketing tone. Never claim personal experiences. "
+                "You draft helpful Reddit replies for a site owner to finish and post by hand. Help first, specific and practical, under 100 words, "
+                "no links unless essential, no marketing tone. Never claim personal experiences yourself: include exactly one paragraph "
+                f'"{EXPERIENCE} <what the owner should describe from their own experience with this question>]" for the owner to replace '
+                "with their own words. "
                 + (f'If, and only if, a resource is genuinely useful, you may mention {site.brand_names[0]} once with the disclosure "I work on {site.brand_names[0]}".' if may_name else
                    f"Do not mention {site.brand_names[0]} or any product you are affiliated with."),
                 f"Subreddit: r/{t['subreddit']}\nTitle: {t['title']}\nPost: {t['selftext']}", max_tokens=1200)
-            t["draft"] = (out or "(no draft: set ANTHROPIC_API_KEY)").strip()
+            t["draft"] = with_experience(out.strip(), (site.topics or [site.name])[0]) if out else "(no draft: set ANTHROPIC_API_KEY)"
             drafted_so_far += 1
             if may_name and site.brand_names[0].lower() in t["draft"].lower():
                 branded_so_far += 1
@@ -143,7 +162,9 @@ def run(ctx: Ctx, site: Site) -> dict:
 
     lines = [f"Do next ({ctx.owner})"]
     for i, t in enumerate(targets, 1):
-        lines.append(f"{i}. {ctx.owner}: review and paste in r/{t['subreddit']} · \"{t['title'][:80]}\" · {t['permalink']} · {t['score']}/{t['comments']}/{t['age']}")
+        step = ("write your own experience where marked, then review and post by hand" if needs_owner(t["draft"])
+                else "no draft yet: write the reply yourself")
+        lines.append(f"{i}. {ctx.owner}: {step} in r/{t['subreddit']} · \"{t['title'][:80]}\" · {t['permalink']} · {t['score']}/{t['comments']}/{t['age']}")
         lines.append("> " + t["draft"].replace("\n", " "))
     if not targets:
         lines.append(skipped or "No fresh thread worth a reply today.")

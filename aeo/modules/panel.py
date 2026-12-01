@@ -19,6 +19,7 @@ from ..score import key_terms
 from ..searchdata import load as load_search
 from . import Ctx, owner_dm
 
+MAX_QUESTION_CHARS = 120
 QUESTIONISH = re.compile(r"^(how|what|why|when|where|which|who|can|do|does|is|are|should|will|best|top|vs|difference|alternatives?)\b|\b(vs|versus|best|review|alternatives?|how to|cost|price|safe|worth)\b", re.I)
 
 
@@ -115,9 +116,34 @@ def baseline_breaks(reg: dict) -> list[str]:
 
 # ---------------- weekly refresh ----------------
 
+def _key(text: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", " ", text.lower()).split())
+
+
+def usable(candidates: list[dict], active: list[dict]) -> list[dict]:
+    """Candidates that can become panel questions: at most MAX_QUESTION_CHARS characters, not a duplicate of another
+    candidate or of an active question (same words, case and punctuation ignored)."""
+    seen = {_key(q.get("text", "")) for q in active}
+    out = []
+    for c in candidates:
+        k = _key(c["query"])
+        if not k or k in seen or len(as_question(c["query"])) > MAX_QUESTION_CHARS:
+            continue
+        seen.add(k)
+        out.append(c)
+    return out
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     reg = ensure(site, ctx.cfg.questions_per_site, day)
+    if not ctx.cfg.live_engines:      # nothing measures the panel: changing it would only move a baseline that does not exist
+        note = "no answer engine key is set, so no question is measured: no panel proposals until one is"
+        reg.setdefault("run_notes", []).insert(0, f"{day}: {note}")
+        reg["run_notes"] = reg["run_notes"][:50]
+        save_registry(site, reg)
+        store.log_run("panel", site.domain, note, day)
+        return {"proposals": 0, "skipped": note}
     active = reg.get("questions", [])
     engines = max(len(ctx.cfg.live_engines), 1)
     # quota: the tracker's daily budget is shared across sites
@@ -143,7 +169,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         buyer_phrases = [l.strip() for l in extra.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
     candidates = [{"query": p, "impressions": 0, "source": "buyer notes"} for p in buyer_phrases] + \
                  [{**c, "source": f"search {int(c['impressions'])} impr."} for c in candidate_queries(site)]
-    candidates = [c for c in candidates if not any(_similar(c["query"], q["text"]) >= 0.5 for q in active)]
+    candidates = usable([c for c in candidates if not any(_similar(c["query"], q["text"]) >= 0.5 for q in active)], active)
 
     # weak questions: generic (no source cited from any brand) or saturated (one domain everywhere)
     weak = []

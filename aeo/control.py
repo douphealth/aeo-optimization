@@ -8,6 +8,10 @@ data/control/applied.json    which decisions the engine has applied, with the ou
 
 Decisions are applied once, at the start of every run (and by `aeo control`). A paused site gets no writes and
 no runs. See docs/control-and-refresh.md.
+
+A refresh approval carries its note as a JSON string of at most 4000 characters (docs/engine-contracts.md C3):
+{"fact_checked": true, "evidence": {"e1": "owner's own words"}, "waived": "reason"}. refresh.decide applies it only
+when the fact check and the evidence are there; otherwise the refresh stays as it is, with `blocked`.
 """
 from __future__ import annotations
 
@@ -21,6 +25,7 @@ from .config import Config
 KINDS = {"refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
          "site": {"pause", "resume"}, "fix": {"enable", "disable"}}
 FIXES = ("faq_schema", "answer_box", "internal_links", "refresh")
+NOTE_MAX = 4000
 
 
 def _dir():
@@ -97,13 +102,27 @@ def validate(kind: str, target: str, decision: str) -> str | None:
     return None
 
 
+def check_note(note: str) -> str | None:
+    """A JSON note must parse to an object and fit whole: a cut-off JSON note would lose the owner's evidence."""
+    text = str(note or "").strip()
+    if not text.startswith("{"):
+        return None
+    if len(text) > NOTE_MAX:
+        return f"note is {len(text)} characters; the limit is {NOTE_MAX}"
+    try:
+        ok = isinstance(json.loads(text), dict)
+    except ValueError as exc:
+        return f"note is not valid JSON: {exc}"
+    return None if ok else "note must be a JSON object"
+
+
 def record(kind: str, target: str, decision: str, by: str = "owner", note: str = "", cfg: Config | None = None) -> dict:
-    err = validate(kind, target, decision)
+    err = validate(kind, target, decision) or check_note(note)
     if err:
         raise ValueError(err)
     at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     rec = {"id": "d-" + hashlib.sha1(f"{at}|{kind}|{target}|{decision}".encode()).hexdigest()[:10], "at": at, "by": by,
-           "kind": kind, "target": str(target), "decision": decision, "note": note[:500]}
+           "kind": kind, "target": str(target), "decision": decision, "note": str(note or "")[:NOTE_MAX]}
     store.write_json(_dir() / f"{rec['id']}.json", rec)
     if kind in ("site", "fix"):
         _switch(rec, cfg)

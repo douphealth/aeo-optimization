@@ -1,9 +1,16 @@
 """Skill: AEO Comparison & Alternatives Page Monitor (weekly, Wednesday).
 
 Which products, brands or sites do AI engines name next to (or instead of) us, and do we have the
-comparison / alternatives / review pages engines cite for them? Ranks the gaps and drafts two
-answer-first outlines. Named entities come from Claude (when a key is set) plus configured
-competitors and the publishers engines cite.
+comparison / alternatives / review pages engines cite for them? Ranks the gaps. Named entities come from
+Claude (when a key is set) plus configured competitors and the publishers engines cite.
+
+Comparisons are evidence-led and rare. Google's review guidance asks for evidence of own use, measurements and
+first-hand reasons (https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews), and
+Rankability reported (2026-11-29) that comparison pages without hands-on evidence lost in the November 2026 core
+update. So by default this module never says "build <X> alternatives": it asks for evidence on the comparison pages
+the site already has. An outline (with an evidence plan: what to test, measure and photograph, and where the other
+product is better) is drafted only for an entity listed in the site's `comparisons_used` (products the owner has used
+themselves), at most one per site per 30 days.
 """
 from __future__ import annotations
 
@@ -19,6 +26,42 @@ from . import Ctx, publish
 from .answers import competitors_in, load_answers, named
 
 COMPARE_SLUG = re.compile(r"(^|[/-])(vs|versus|alternatives?|compare|comparison|review|reviews)([/-]|$)", re.I)
+OUTLINE_EVERY_DAYS = 30
+OUTLINE_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["url", "title", "questions", "intro", "table_columns", "evidence_plan", "sources", "tracker_questions"],
+    "properties": {
+        "url": {"type": "string"}, "title": {"type": "string"}, "questions": {"type": "array", "items": {"type": "string"}},
+        "intro": {"type": "string"}, "table_columns": {"type": "array", "items": {"type": "string"}},
+        "evidence_plan": {"type": "object", "additionalProperties": False,
+                          "required": ["tested", "measured", "photographed", "competitor_better"],
+                          "properties": {k: {"type": "array", "items": {"type": "string"}}
+                                         for k in ("tested", "measured", "photographed", "competitor_better")}},
+        "sources": {"type": "array", "items": {"type": "string"}}, "tracker_questions": {"type": "array", "items": {"type": "string"}}},
+}
+
+
+def used_by_owner(name: str, used: list[str]) -> bool:
+    """True when the entity is one the owner lists as used (case and punctuation ignored, either way contained)."""
+    k = re.sub(r"[^a-z0-9]+", "", name.lower().split(".")[0])
+    return bool(k) and any((u := re.sub(r"[^a-z0-9]+", "", x.lower().split(".")[0])) and (u in k or k in u) for x in used)
+
+
+def outline_allowed(state: dict, day) -> bool:
+    last = str((state or {}).get("last_outline") or "")
+    return not last or last <= str(day - timedelta(days=OUTLINE_EVERY_DAYS))
+
+
+def fallback_outline(site: Site, s: dict) -> dict:
+    slug = re.sub(r"[^a-z0-9]+", "-", s["name"].lower()).strip("-")
+    return {"url": s["page"] or f"https://{site.domain}/{slug}-review/", "title": f"{s['name']}: what we found using it",
+            "questions": s["questions"][:3], "intro": "(2 sentences: what you used it for, for how long, and the one result that decides it)",
+            "table_columns": ["Option", "What you tested", "Your result", "Where it is better"],
+            "evidence_plan": {"tested": [f"the tasks you used {s['name']} for, and for how long"],
+                              "measured": ["one number you recorded yourself (time, cost you paid, result)"],
+                              "photographed": ["your own screenshots or photos of it in use"],
+                              "competitor_better": [f"where the alternative beats {s['name']}, said plainly"]},
+            "sources": s["sources"], "tracker_questions": s["questions"][:3]}
 
 
 def extract_entities(ctx: Ctx, site: Site, answers: list[dict]) -> list[str]:
@@ -78,55 +121,70 @@ def run(ctx: Ctx, site: Site) -> dict:
     comparison_pages = [r for r in audit_rows.values() if COMPARE_SLUG.search(urlsplit(r["url"]).path)]
     never_cited = [r for r in comparison_pages if not cited30.get(norm_url(r["url"]))]
 
-    gaps = [s for s in ranked if s["status"] != "HAS PAGE + CITED"][:2]
+    # outlines only for what the owner has used, at most one per site per 30 days; everything else: evidence on existing pages
+    used = [str(u) for u in (getattr(site, "comparisons_used", None) or []) if str(u).strip()]
+    prev = store.read_json(store.data("comparison", f"{site.domain}.json"), {}) or {}
+    eligible = [s for s in ranked if s["status"] != "HAS PAGE + CITED" and used_by_owner(s["name"], used)]
+    for s in ranked:
+        s["used_by_owner"] = used_by_owner(s["name"], used)
     outlines = []
-    for s in gaps:
+    for s in (eligible[:1] if outline_allowed(prev, day) else []):
         o = ctx.drafter.json(
-            "You outline answer-first comparison pages for a content website. Factual, no marketing adjectives. Use the brand name exactly as given.",
+            "You outline an evidence-led comparison or review page for a small content website whose owner has used the product "
+            "themselves. Every claim on the page will come from the owner's own use: the evidence plan lists exactly what the owner "
+            "must test, measure and photograph, and where the other option is better (say it plainly). Factual, no marketing "
+            "adjectives, no FAQ markup, never rank the site's own brand first. Use the brand name exactly as given.",
             f"Site: {site.name} ({site.domain}), topics: {', '.join(site.topics)}.\nEntity AI engines keep naming: {s['name']} "
             f"(named {s['named']}x this week; our site absent in {s['absent']}).\nQuestions where it appears: {s['questions']}\n"
-            f"Sources engines cite for it: {s['sources']}\nOur existing page: {s['page'] or 'none'}\n\n"
-            "Outline the page that should earn the citation.",
-            {"type": "object", "additionalProperties": False,
-             "required": ["url", "title", "questions", "intro", "table_columns", "faq", "sources", "tracker_questions"],
-             "properties": {"url": {"type": "string"}, "title": {"type": "string"}, "questions": {"type": "array", "items": {"type": "string"}},
-                            "intro": {"type": "string"}, "table_columns": {"type": "array", "items": {"type": "string"}},
-                            "faq": {"type": "array", "items": {"type": "string"}}, "sources": {"type": "array", "items": {"type": "string"}},
-                            "tracker_questions": {"type": "array", "items": {"type": "string"}}}}, max_tokens=4000)
-        if not o:
-            slug = re.sub(r"[^a-z0-9]+", "-", s["name"].lower()).strip("-")
-            o = {"url": f"https://{site.domain}/{slug}-alternatives/", "title": f"{s['name']} alternatives and comparison",
-                 "questions": s["questions"][:3], "intro": "(write a 2-sentence factual answer to the first question)",
-                 "table_columns": ["Option", "Best for", "Price", "Key difference"], "faq": [f"Is {s['name']} worth it?"],
-                 "sources": s["sources"], "tracker_questions": s["questions"][:3]}
+            f"Sources engines cite for it: {s['sources']}\nOur existing page: {s['page'] or 'none'} (improve it rather than add a page)\n\n"
+            "Outline the page and its evidence plan.", OUTLINE_SCHEMA, max_tokens=4000) or fallback_outline(site, s)
         outlines.append((s, o))
+    evidence_pages = [s for s in ranked if s["page"] and s["status"] != "HAS PAGE + CITED" and s not in eligible[:len(outlines)]]
 
-    md = ["## Outlines"]
+    md = ["## Outlines", f"_Only for products listed in `comparisons_used` (used by you: {', '.join(used) or 'none listed'}); "
+          f"at most 1 per {OUTLINE_EVERY_DAYS} days._"]
     for s, o in outlines:
-        md += [f"### {o['title']}", f"- Proposed URL: {o['url']}", f"- Answer first: {'; '.join(o['questions'][:4])}",
-               f"- Intro: {o['intro']}", f"- Table columns: {' | '.join(o['table_columns'])}", f"- FAQ (FAQPage): {'; '.join(o['faq'][:6])}",
+        ep = o.get("evidence_plan") or {}
+        md += [f"### {o['title']}", f"- {'Improve' if s['page'] else 'Proposed'} URL: {o['url']}", f"- Answer first: {'; '.join(o['questions'][:4])}",
+               f"- Intro: {o['intro']}", f"- Table columns: {' | '.join(o['table_columns'])}",
+               f"- Evidence plan: tested: {'; '.join(ep.get('tested', [])[:4]) or '—'} · measured: {'; '.join(ep.get('measured', [])[:4]) or '—'}"
+               f" · photographed: {'; '.join(ep.get('photographed', [])[:4]) or '—'} · where the other option is better: "
+               f"{'; '.join(ep.get('competitor_better', [])[:4]) or '—'}",
                f"- Cite: {', '.join(o['sources'][:5])}", f"- Should start citing it: {'; '.join(o['tracker_questions'][:4])}", ""]
     md += ["## Gap table", "| entity | named (per engine) | we named | page | cited 7d/30d | status |", "|---|---|---|---|---|---|"]
     md += [f"| {s['name']} | {s['named']} ({', '.join(f'{k} {v}' for k, v in s['per_engine'].items())}) | {s['we_named']} | {s['page'] or '—'} | "
-           f"{s['cited7']}/{s['cited30']} | {s['status']}{' · stale' if s['stale'] else ''} |" for s in ranked]
+           f"{s['cited7']}/{s['cited30']} | {s['status']}{' · stale' if s['stale'] else ''}{' · used by you' if s['used_by_owner'] else ''} |"
+           for s in ranked]
     hist = [f"- {day}: {len(stats)} entities named · {sum(1 for s in ranked if s['status'] == 'NO PAGE')} with no page · "
             f"{len(never_cited)}/{len(comparison_pages)} comparison pages uncited in 30 days"]
     old_hist = [l for l in store.get_section(site.domain, "Comparison gaps").split("## History")[-1].splitlines() if l.startswith("- ")] \
         if "## History" in store.get_section(site.domain, "Comparison gaps") else []
     store.set_section(site.domain, "Comparison gaps", "\n".join(md + ["", "## History"] + hist + old_hist[:100]))
-    store.write_json(store.data("comparison", f"{site.domain}.json"), {"updated": str(day), "competitors": ranked,
-                                                                        "outlines": [o for _, o in outlines]})
+    store.write_json(store.data("comparison", f"{site.domain}.json"), {
+        "updated": str(day), "competitors": ranked, "outlines": [o for _, o in outlines] or prev.get("outlines", []),
+        "last_outline": str(day) if outlines else prev.get("last_outline", ""), "comparisons_used": used})
 
     lines = ["Do next"]
-    for i, (s, o) in enumerate(outlines, 1):
-        verb = "build" if s["status"] == "NO PAGE" else "fix"
-        target = f'"{o["title"]}"' if verb == "build" else s["page"]
-        lines.append(f"{i}. agent/{ctx.owner}: {verb} {target} — {s['name']} named {s['named']}× this week, we were absent in {s['absent']} — outline → {ctx.master_link(site, 'Comparison gaps')}")
-        store.add_action(site.domain, f"{verb} {target} (comparison: {s['name']})", "comparison monitor", "unassigned",
-                         link=s["page"], evidence=f"named {s['named']}x, absent {s['absent']}", impact=10 + 5 * s["weight"], when=day)
-    if never_cited and len(lines) < 4:
-        r = never_cited[0]
-        lines.append(f"{len(lines)}. Eng/agent: fix {r['url']} — never cited in 30 days; add an answer-first intro, comparison table and FAQ")
+    for s, o in outlines:
+        target = s["page"] or f'"{o["title"]}"'
+        lines.append(f"{len(lines)}. {ctx.owner}: {'improve' if s['page'] else 'write'} {target} from your own use of {s['name']} — "
+                     f"named {s['named']}× this week, we were absent in {s['absent']} — evidence plan → {ctx.master_link(site, 'Comparison gaps')}")
+        store.add_action(site.domain, f"{'improve' if s['page'] else 'write'} {target} from your own use of {s['name']} (evidence plan in "
+                         "Comparison gaps)", "comparison monitor", ctx.owner, link=s["page"],
+                         evidence=f"named {s['named']}x, absent {s['absent']}; listed in comparisons_used", impact=10 + 5 * s["weight"], when=day)
+    ask = "add what you tested, measured or photographed yourself, and where the other option is better"
+    for s in evidence_pages[:max(0, 3 - len(outlines))]:
+        lines.append(f"{len(lines)}. {ctx.owner}: on {s['page']}, {ask} — {s['name']} named {s['named']}×, page cited {s['cited30']}× in 30 days")
+    if evidence_pages:
+        s = evidence_pages[0]
+        store.add_action(site.domain, f"on {s['page']}, {ask} (comparison: {s['name']})", "comparison monitor", ctx.owner, link=s["page"],
+                         evidence=f"named {s['named']}x, absent {s['absent']}, page cited {s['cited30']}x in 30 days", impact=5 + 2 * s["weight"], when=day)
+    if len(lines) < 3 and never_cited:
+        r = next((r for r in never_cited if r["url"] not in {s["page"] for s in evidence_pages}), None)
+        if r:
+            lines.append(f"{len(lines)}. {ctx.owner}: on {r['url']}, {ask} — never cited in 30 days")
+    if len(lines) == 1:
+        lines.append("1. nothing to do: no uncited comparison page, and no product in comparisons_used")
     lines.append(f"Comparison pages — {store.fmt_short(day)} · {len(stats)} named · {sum(1 for s in ranked if s['status'] == 'NO PAGE')} with no page · {len(never_cited)} pages never cited")
     lines.append("Why")
     for s in ranked[:5]:

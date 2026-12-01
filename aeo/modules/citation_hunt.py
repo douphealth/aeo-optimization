@@ -6,6 +6,12 @@ third party: it never contacts, submits or posts anything.
 
 Priority score = min(cites, 6) x 2 + engines x 1.5 + topic fit x 3 + feasibility (High 6, Medium 3, Low 1)
 P1 = High feasibility and score >= 17; P2 = score >= 14; P3 = the rest.
+
+No self-post routes (LinkedIn, Substack, Quora, Medium, dev.to, Pinterest posts by the owner): Google says seeking
+inauthentic mentions across the web is not as helpful as it may seem
+(https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). Every pitch offers original data or
+first-hand material, and a paid placement is an ad whose link must carry rel="sponsored"
+(https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links).
 """
 from __future__ import annotations
 
@@ -25,9 +31,20 @@ from .answers import load_answers, named
 FEAS_POINTS = {"High": 6, "Medium": 3, "Low": 1}
 LISTICLE = re.compile(r"\b(best|top\s?\d+|\d+\s+best|reviews?|alternatives?|vs\.?|versus|compared|comparison|roundup|picks|ranked|ultimate list|tools for)\b", re.I)
 NOT_POSSIBLE_HOST = re.compile(r"(\.gov|\.edu|\.ac\.[a-z]{2}|\.mil|wikipedia\.org|wikimedia\.org|amazon\.|ebay\.|walmart\.|etsy\.|apple\.com|google\.com|bing\.com|microsoft\.com|vertexaisearch)$", re.I)
-CHANNELS = {"reddit.com": ("Reddit thread", "High"), "medium.com": ("Own post", "High"), "dev.to": ("Own post", "High"),
-            "linkedin.com": ("Own post", "High"), "substack.com": ("Own post", "High"), "quora.com": ("Q&A thread", "High"),
-            "youtube.com": ("YouTube creator", "Medium"), "pinterest.com": ("Pin", "Medium")}
+CHANNELS = {"reddit.com": ("Reddit thread", "High"), "youtube.com": ("YouTube creator", "Medium")}
+# platforms where the only route is the owner posting about their own site: ruled out
+SELF_POST = ("medium.com", "dev.to", "linkedin.com", "substack.com", "quora.com", "pinterest.com")
+PAID = re.compile(r"sponsored (post|content|listing)|paid (placement|listing|review)|advertise with us|featured listing|media kit|"
+                  r"pricing for (listing|placement)|submit .{0,20}\$\d", re.I)
+SPONSORED_DOC = "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+OFFER = ("offer original data or first-hand material only: your own test notes, measurements or photos on {topic}; "
+         "no pitch without it")
+
+
+def offer(site: Site, paid: bool) -> str:
+    """What every pitch must carry; a paid placement is an ad and needs rel=sponsored on its link."""
+    text = OFFER.format(topic=(site.topics[0] if site.topics else site.name))
+    return text + (f'. Paid placement: an ad, so the link must carry rel="sponsored" ({SPONSORED_DOC})' if paid else "")
 
 
 def topic_fit(text: str, site: Site) -> int:
@@ -69,6 +86,8 @@ def classify(url: str, title: str, site: Site, competitors: list[str], fetched_o
     path = urlsplit(url).path.lower()
     if site.owns(host):
         return "owned", "Not possible"
+    if any(host == ch or host.endswith("." + ch) for ch in SELF_POST):
+        return "Self-post platform", "Not possible"
     for ch, (kind, feas) in CHANNELS.items():
         if host == ch or host.endswith("." + ch):
             if ch == "reddit.com" and "/comments/" not in path:
@@ -180,6 +199,7 @@ def run(ctx: Ctx, site: Site) -> dict:
             m = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
             title = re.sub(r"\s+", " ", m.group(1)).strip()[:140] if m else title
         has_write = bool(re.search(r"write for us|guest post|contribute", html, re.I)) if ok else False
+        paid = bool(PAID.search(html)) if ok else False
         kind, feas = classify(g["url"], title or g["url"], site, competitors, ok, has_write)
         fit = topic_fit(title + " " + (html[:5000] if ok else ""), site)
         s = score(g["cites"], len(g["engines"]), fit, feas) if feas in FEAS_POINTS else 0
@@ -187,7 +207,7 @@ def run(ctx: Ctx, site: Site) -> dict:
                 "type": kind, "feasibility": feas, "fit": fit, "score": s, "priority": priority(feas, s) if feas in FEAS_POINTS else "",
                 "contact": contact_route(f.final_url or g["url"], html) if ok and feas in FEAS_POINTS else ("Not verified" if not ok else ""),
                 "brand_present": named(re.sub(r"<[^>]+>", " ", html), site) if ok else False, "fresh": g.get("fresh", False),
-                "status": "Not started", "added": str(day), "verified": ok}
+                "paid": paid, "offer": offer(site, paid), "status": "Not started", "added": str(day), "verified": ok}
 
     reviewed = pmap(review, candidates, workers=4)
     targets = [r for r in reviewed if r["feasibility"] in FEAS_POINTS]
@@ -197,7 +217,7 @@ def run(ctx: Ctx, site: Site) -> dict:
             new_low.add(r["domain"])
         elif r["feasibility"] == "Not possible":
             ruled_out += 1
-            if r["type"] in ("Institution/platform", "Competitor page", "Vendor repo"):
+            if r["type"] in ("Institution/platform", "Competitor page", "Vendor repo", "Self-post platform"):
                 new_excluded.add(r["domain"])
     targets.sort(key=lambda r: ({"P1": 0, "P2": 1, "P3": 2}[r["priority"]], -r["score"]))
 
@@ -226,9 +246,11 @@ def run(ctx: Ctx, site: Site) -> dict:
     for t in picks[:40]:
         if clean_url(t["url"]) in queued_urls:
             continue
-        nxt = "owner to review why the listing was removed" if t in dropped else f"{ctx.owner} review; agent can draft the pitch"
+        nxt = ("owner to review why the listing was removed" if t in dropped
+               else f"{ctx.owner} review; agent can draft the pitch once you name the original data or first-hand material it offers")
         added_q.append({"n": next_n, "url": t["url"], "title": t["title"], "type": t["type"], "cites": t["cites"],
-                        "contact": t.get("contact", ""), "status": f"Not started. Next: {nxt}", "added": str(day)})
+                        "contact": t.get("contact", ""), "offer": t.get("offer") or offer(site, bool(t.get("paid"))),
+                        "status": f"Not started. Next: {nxt}", "added": str(day)})
         next_n += 1
     queue += added_q
     state.update({"covered_through": str(end), "rows": rows, "queue": queue,
@@ -240,7 +262,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     store.write_json(tpath, state)
     block = [f"### {store.fmt_short(day)}, {day.year}: {len(targets)} new targets ({start}–{end})"]
     block += [f"- **{t['priority']} · {t['feasibility']} · {t['type']}** · [{t['domain']}: {t['title'][:70]}]({t['url']}) · "
-              f"{'fresh' if t['fresh'] else str(t['cites']) + ' cites'} ({', '.join(t['engines'])}) · Contact: {t['contact']} · Status: Not started" for t in targets[:60]]
+              f"{'fresh' if t['fresh'] else str(t['cites']) + ' cites'} ({', '.join(t['engines'])}) · Contact: {t['contact']}"
+              f"{' · paid placement: rel=sponsored' if t.get('paid') else ''} · Status: Not started" for t in targets[:60]]
+    block.append(f"Every pitch: {offer(site, False)}. Paid placements are ads: rel=\"sponsored\" ({SPONSORED_DOC})")
     if not targets:
         block.append("No new targets this week")
     block += [f"Low odds this week: {', '.join(sorted(set(low))) or 'none'}", f"New low-odds domains: {', '.join(sorted(new_low)) or 'none'}",
@@ -252,7 +276,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines = ["Do next"]
     if added_q:
         top = targets[0] if targets else added_q[0]
-        lines.append(f"1. {ctx.owner}: review outreach rows {added_q[0]['n']}–{added_q[-1]['n']} · {top['domain']} ({top['cites']} cites) · {ctx.link(f'data/targets/{site.domain}.json')}")
+        lines.append(f"1. {ctx.owner}: review outreach rows {added_q[0]['n']}–{added_q[-1]['n']} · {top['domain']} ({top['cites']} cites) · "
+                     f"each pitch offers your own data or first-hand material; paid = rel=\"sponsored\" · {ctx.link(f'data/targets/{site.domain}.json')}")
     else:
         lines.append("1. nothing new to review")
     if dropped:

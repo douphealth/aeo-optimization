@@ -1,10 +1,14 @@
 """Generators: llms.txt / llms-full.txt and JSON-LD drafts, built from the latest page audit.
 
 Output goes to generated/<domain>/ (committed), where infra/llms-worker.js can serve it live:
-  llms.txt         the site's map for answer engines, best pages first
+  llms.txt         the site's map for answer engines other than Google, best pages first
   llms-full.txt    the same plus each page's opening answer
-  schema/*.json    FAQPage JSON-LD for pages with visible Q&A and no FAQPage markup;
-                   organization.json (Organization + WebSite) from sites.yaml `entity:`
+  schema/organization.json  Organization + WebSite from sites.yaml `entity:`
+
+llms.txt is for non-Google engines: Google Search ignores it, and it neither helps nor harms there
+(https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). It states only what sites.yaml
+says about the site, never claims about it. No FAQPage drafts: Google stopped showing FAQ rich results on
+2026-05-07 (https://developers.google.com/search/updates).
 """
 from __future__ import annotations
 
@@ -30,8 +34,8 @@ def llms_txt(site: Site, rows: list[dict], full: bool = False, limit: int = 400)
     pages.sort(key=lambda r: (-(r.get("demand") or 0), r["url"]))
     top, rest = pages[:15], pages[15:limit]
     out = [f"# {site.brand_names[0]}", "", f"> {_clean(summary)}", ""]
-    if site.topics:
-        out += [f"{site.brand_names[0]} publishes practical, regularly updated guides on {', '.join(site.topics)}.", ""]
+    if site.topics:            # what sites.yaml says, not a claim about the content's quality or freshness
+        out += [f"Topics: {', '.join(site.topics)}.", ""]
 
     def item(r):
         desc = _clean(r.get("meta_description") or r.get("question") or "")
@@ -84,21 +88,15 @@ def run(ctx: Ctx, site: Site) -> dict:
     out = store.path("generated", site.domain)
     store.write_text(out / "llms.txt", llms_txt(site, rows))
     store.write_text(out / "llms-full.txt", llms_txt(site, rows, full=True, limit=150))
-    # paste-ready FAQPage drafts for the pages with the most demand (the fixer builds the rest itself)
+    # earlier runs wrote FAQPage drafts here; FAQ rich results ended 2026-05-07, so only the organization file stays
     schema_dir = out / "schema"
     if schema_dir.exists():
         for old in schema_dir.glob("*.json"):
             old.unlink()
-    n_schema = 0
-    for r in sorted(rows, key=lambda r: -(r.get("demand") or 0)):
-        pairs = r.get("faq_pairs") or []
-        if n_schema < 40 and len(pairs) >= 2 and "FAQPage" not in (r.get("types") or []):
-            slug = re.sub(r"[^a-z0-9]+", "-", urlsplit(r["url"]).path.lower()).strip("-") or "home"
-            store.write_text(out / "schema" / f"{slug}.json", json.dumps(faq_jsonld(r["url"], pairs), indent=1, ensure_ascii=False) + "\n")
-            n_schema += 1
     store.write_text(out / "schema" / "organization.json", json.dumps(org_jsonld(site), indent=1, ensure_ascii=False) + "\n")
     live = next((l for l in read_llms(site) if l.status == 200 and l.url.endswith("llms.txt")), None)
     listed = {norm_url(r["url"]) for r in rows if r.get("kind") in ("article", "page") and r.get("status") == 200}
     missing = len(listed - live.urls) if live else len(listed)
-    store.log_run("generate", site.domain, f"llms.txt with {len(listed)} pages ({missing} missing from the live file); {n_schema} FAQ schema drafts", ctx.day)
-    return {"pages": len(listed), "missing_live": missing, "faq_schema": n_schema}
+    store.log_run("generate", site.domain, f"llms.txt (for answer engines other than Google; Google Search ignores it) with {len(listed)} "
+                  f"pages ({missing} missing from the live file)", ctx.day)
+    return {"pages": len(listed), "missing_live": missing, "llms_txt_for": "non-Google engines (Google Search ignores llms.txt)"}
