@@ -3,15 +3,15 @@
  "slot": "fix",
  "steps": {
   "fix": {
-   "gearuptogrow.com": {
+   "plantastichaven.com": {
     "planned": 10,
-    "applied": 2,
+    "applied": 4,
     "keep_modified": true,
-    "seconds": 68.4
+    "seconds": 68.0
    }
   }
  },
  "errors": [],
  "seconds": 68,
- "finished": "2026-12-01T17:42:12+00:00"
+ "finished": "2026-12-01T18:02:02+00:00"
 }

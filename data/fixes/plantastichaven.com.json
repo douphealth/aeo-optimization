@@ -538,5 +538,115 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
   "anchors_sig": "a2cd56c40a"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://plantastichaven.com/african-house-plants/",
+  "target": "https://plantastichaven.com/string-of-pearls-plant-care/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"string of pearls\" → https://plantastichaven.com/string-of-pearls-plant-care/; live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "5b73abd224",
+  "anchor": "string of pearls",
+  "post_id": 3315,
+  "kept_modified": true,
+  "at": "2026-12-01T18:01:01Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://plantastichaven.com/lemon-lime-philodendron-care/",
+  "target": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"philodendron temperature tolerance\" → https://plantastichaven.com/how-cold-can-philodendron-tolerate/; live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "c4cde325eb",
+  "anchor": "philodendron temperature tolerance",
+  "post_id": 3335,
+  "kept_modified": true,
+  "at": "2026-12-01T18:01:05Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://plantastichaven.com/houseplants-for-mental-health/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "5c1390e3f8"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://plantastichaven.com/yellow-house-plants/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "131fbb7121"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "4173ce3354"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://plantastichaven.com/prince-of-orange-philodendron/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again); /philodendron-pink-princess-care/: no anchor phrase in its text; /white-princess-philodendron-care/: no anchor phrase in its text",
+  "anchors_sig": "3398c0e02e"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
+  "target": "https://plantastichaven.com/silver-sword-philodendron/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"Silver Sword\" → https://plantastichaven.com/silver-sword-philodendron/; live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "b7676020c8",
+  "anchor": "Silver Sword",
+  "post_id": 3344,
+  "kept_modified": true,
+  "at": "2026-12-01T18:01:09Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://plantastichaven.com/philodendron-splendid/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "0ca57b306d"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "",
+  "target": "https://plantastichaven.com/plant-house-nursery/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "d7fe796988"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://plantastichaven.com/philodendron-splendid/",
+  "target": "https://plantastichaven.com/philodendron-melanochrysum/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"Philodendron melanochrysum\" → https://plantastichaven.com/philodendron-melanochrysum/; live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "13f951f0b1",
+  "anchor": "Philodendron melanochrysum",
+  "post_id": 3403,
+  "kept_modified": true,
+  "at": "2026-12-01T18:01:13Z",
+  "live_status": 403
  }
 ]
