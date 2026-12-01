@@ -18,6 +18,7 @@ the same columns the sibling repository publishes, so both sources read the same
 from __future__ import annotations
 
 import csv
+import json
 import os
 import re
 import time
@@ -33,8 +34,8 @@ API = "https://ssl.bing.com/webmaster/api.svc/json/"
 WEEKS = 4
 QUERIES_PER_PAGE = 10
 MAX_PAGE_QUERY_CALLS = 40
-PAUSE = 1.0                  # Bing throttles bursts ("ThrottleHost"/"ThrottleUser")
-THROTTLE_WAITS = (30, 60, 120, 240)
+PAUSE = 0.3                  # a short gap between calls; the throttle retry below is what protects the key
+THROTTLE_WAITS = (30, 60, 120, 240)   # waits before retrying a call Bing refused as too frequent ("ThrottleHost"/"ThrottleUser")
 
 CRAWL_ISSUES = {
     1: "redirect_301", 2: "redirect_302", 4: "4xx", 8: "5xx", 16: "blocked_by_robots", 32: "malware",
@@ -168,8 +169,30 @@ def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
         w.writerows(rows)
 
 
-def pull_site(client: Client, site, site_url: str, folder: Path, today: date, weeks: int = WEEKS, log=print) -> dict:
-    """Every Bing file for one site. Returns the meta for the "bing" key (window, totals)."""
+def _stored_meta(folder: Path) -> dict:
+    try:
+        return (json.loads((folder / "meta.json").read_text(encoding="utf-8")) or {}).get("bing") or {}
+    except (FileNotFoundError, ValueError, AttributeError):
+        return {}
+
+
+def page_queries_current(prev: dict, site_url: str, end: str | None, folder: Path) -> bool:
+    """The stored per-page queries already cover Bing's newest weekly bucket: an API pull of the same site,
+    for the same window end, that finished every page, with its file still on disk."""
+    path = folder / "bing_page_queries.csv"
+    return bool(end and prev.get("source") == "api" and prev.get("site_url") == site_url and prev.get("end") == end
+                and prev.get("page_queries_complete") and path.exists() and path.stat().st_size > 0)
+
+
+def pull_site(client: Client, site, site_url: str, folder: Path, today: date, weeks: int = WEEKS, log=print,
+              full: bool = False) -> dict:
+    """Every Bing file for one site. Returns the meta for the "bing" key (window, totals).
+
+    Bing's page and query stats come in weekly buckets, so most days nothing new arrives: GetPageStats and
+    GetQueryStats are the probe, and the up to MAX_PAGE_QUERY_CALLS GetPageQueryStats calls run only when they show
+    a bucket newer than the stored window end (or `full`). Daily totals, crawl stats and crawl issues are read
+    every day."""
+    prev = _stored_meta(folder)
     daily = sorted(({"date": bing_date(r["Date"]).isoformat(), "clicks": r["Clicks"], "impressions": r["Impressions"]}
                     for r in client.get("GetRankAndTrafficStats", siteUrl=site_url) or []), key=lambda r: r["date"])
     page_rows = client.get("GetPageStats", siteUrl=site_url) or []
@@ -179,13 +202,21 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     pages = aggregate(page_rows, "Query", window)
     queries = aggregate(query_rows, "Query", window)
     page_list = sorted(({"page": k, **v} for k, v in pages.items()), key=lambda r: (-r["clicks"], -r["impressions"]))
+    # a weekly bucket dated D covers D-7..D-1 (checked by the sibling engine against daily totals on all nine sites)
+    first, last = (min(window) - timedelta(days=7), max(window) - timedelta(days=1)) if window else (None, None)
 
-    pq, done = [], 0
-    for url in [p["page"] for p in page_list if p["impressions"]][:MAX_PAGE_QUERY_CALLS]:
+    pq, done, cut_short = [], 0, False
+    targets = [p["page"] for p in page_list if p["impressions"]][:MAX_PAGE_QUERY_CALLS]
+    reuse = not full and page_queries_current(prev, site_url, str(last) if last else None, folder)
+    if reuse:
+        targets = []
+        log(f"[{site.domain}] Bing: no weekly bucket after {last}; per-page queries kept from {prev.get('page_queries_pulled') or 'the last pull'}")
+    for url in targets:
         try:
             rows = client.get("GetPageQueryStats", patient=False, siteUrl=site_url, page=url) or []
         except Throttled:
             log(f"[{site.domain}] Bing throttled per-page queries after {done} pages; the rest next run")
+            cut_short = True   # not complete: the next run asks again even without a new bucket
             break
         except RuntimeError as exc:
             log(f"[{site.domain}] {exc}")
@@ -206,21 +237,23 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     _write(folder / "bing_pages.csv", ["page", "clicks", "impressions", "position"], page_list)
     _write(folder / "bing_queries.csv", ["query", "clicks", "impressions", "position"],
            sorted(({"query": k, **v} for k, v in queries.items()), key=lambda r: (-r["clicks"], -r["impressions"])))
-    _write(folder / "bing_page_queries.csv", ["page", "query", "clicks", "impressions", "position"], pq)
+    if not reuse:
+        _write(folder / "bing_page_queries.csv", ["page", "query", "clicks", "impressions", "position"], pq)
     if crawl is not None:
         _write(folder / "bing_crawl.csv", CRAWL_FIELDS, crawl)
         _write(folder / "bing_crawl_issues.csv", ["url", "http_code", "issues", "in_links"], issues)
 
-    # a weekly bucket dated D covers D-7..D-1 (checked by the sibling engine against daily totals on all nine sites)
-    first, last = (min(window) - timedelta(days=7), max(window) - timedelta(days=1)) if window else (None, None)
     site_clicks = sum(d["clicks"] for d in daily if first and str(first) <= d["date"] <= str(last))
     page_clicks = sum(p["clicks"] for p in page_list)
     meta = {"source": "api", "site_url": site_url, "pulled": str(today), "weeks": len(window),
             "start": str(first) if first else None, "end": str(last) if last else None,
             "daily_end": daily[-1]["date"] if daily else None, "crawl_end": crawl[-1]["date"] if crawl else None,
-            "crawl_ok": crawl is not None, "site_clicks_in_window": site_clicks, "page_clicks_in_window": page_clicks}
+            "crawl_ok": crawl is not None, "site_clicks_in_window": site_clicks, "page_clicks_in_window": page_clicks,
+            "page_queries_pulled": prev.get("page_queries_pulled") if reuse else str(today),
+            "page_queries_complete": True if reuse else not cut_short}
     errors = sum(1 for i in issues or [] if set(i["issues"].split()) & CRAWL_ERRORS)
-    log(f"[{site.domain}] Bing: {len(page_list)} pages, {len(pq)} page queries, {len(crawl or [])} crawl days, "
+    pq_note = "page queries kept" if reuse else f"{len(pq)} page queries"
+    log(f"[{site.domain}] Bing: {len(page_list)} pages, {pq_note}, {len(crawl or [])} crawl days, "
         f"{len(issues or [])} crawl-issue URLs ({errors} errors)")
     return meta
 
