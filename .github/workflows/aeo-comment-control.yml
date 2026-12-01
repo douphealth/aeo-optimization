@@ -1,0 +1,58 @@
+name: AEO comment control
+
+# Approve, reject and pause from your phone: comment on any issue in this repository with one command per line,
+# e.g. "/approve r-3426-20261130" followed by "fact-checked" and "e1: ..." lines, "/done 45" or "/pause domain".
+# Only comments by the repository OWNER are read. The comment text reaches Python through an environment variable,
+# never through the shell. The decisions are committed, then the autopilot workflow is started with
+# command=control, which applies them (and publishes an approved refresh) with the engine's usual guards.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+# Not the autopilot's group: a pending comment must never displace a pending autopilot run (a concurrency group
+# keeps one pending run). Each decision is its own file, so pushes from both rebase cleanly.
+concurrency:
+  group: aeo-comment-control
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    if: ${{ github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Record decisions
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          REPLY_FILE: ${{ runner.temp }}/reply.md
+        run: python -m aeo comment
+      - name: Commit, start the control run, reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPLY_FILE: ${{ runner.temp }}/reply.md
+        run: |
+          git config user.name "aeo-autopilot"
+          git config user.email "actions@users.noreply.github.com"
+          git add control
+          if ! git diff --cached --quiet; then
+            git commit -q -m "AEO decisions from issue #$ISSUE"
+            for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done
+            gh workflow run aeo-autopilot.yml -f command=control -f post=true
+            printf '\n\nApplying now: %s/%s/actions/workflows/aeo-autopilot.yml\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$REPLY_FILE"
+          fi
+          gh issue comment "$ISSUE" --body-file "$REPLY_FILE"

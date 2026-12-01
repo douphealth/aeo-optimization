@@ -6,19 +6,22 @@ name: AEO autopilot
 # weekly report/opportunities/monetization on Monday, citation hunt on Tuesday (answerability pass
 # on the first Tuesday), panel refresh + comparison on Wednesday, entity audit on Thursday,
 # llms.txt/schema generation on Friday, and publish-to-index every afternoon.
+#
+# GitHub starts scheduled runs hours late and sometimes drops them (measured: 6.7-14.5 h late in Nov 2026), so the
+# workflow wakes every hour and `--slot auto` decides from today's run records what is due: the morning chain once
+# from 05:00 Athens, publish-to-index once from 15:00. A wake-up with nothing due exits in seconds and commits nothing.
 on:
   schedule:
-    - cron: "10 4 * * *"    # morning slot: 06:10 Athens (winter), 07:10 (summer)
-    - cron: "30 15 * * *"   # afternoon slot: publish-to-index, 17:30 Athens (winter)
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       command:
         description: "autopilot, control, decide, refresh, daily, crawl, pull, gsc, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit"
         default: autopilot
       slot:
-        description: "autopilot slot"
+        description: "autopilot slot (auto = whatever today's run records say is due)"
         type: choice
-        options: [morning, afternoon]
+        options: [auto, morning, afternoon]
         default: morning
       site:
         description: "limit to one domain (empty = every site)"
@@ -55,6 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
+      PYTHONUNBUFFERED: "1"   # log lines appear as they happen, with real timestamps
       # AI answer engines (each is skipped while its key is missing)
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
@@ -102,7 +106,7 @@ jobs:
         id: run
         env:
           CMD: ${{ github.event_name == 'workflow_dispatch' && inputs.command || 'autopilot' }}
-          SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || (github.event.schedule == '30 15 * * *' && 'afternoon' || 'morning') }}
+          SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || 'auto' }}
           SITE: ${{ github.event_name == 'workflow_dispatch' && inputs.site || '' }}
           EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.args || '' }}
           PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_weekly || false }}
@@ -122,7 +126,7 @@ jobs:
           python -m aeo "${args[@]}"
 
       - name: Commit results
-        if: ${{ always() }}
+        if: ${{ always() && steps.run.outputs.due != 'none' }}
         run: |
           cat > data/last-run.json <<JSON
           {"run_number": ${{ github.run_number }}, "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",

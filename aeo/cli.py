@@ -1,6 +1,8 @@
 """Command line: python -m aeo <command> [--site domain ...] [--no-post]
 
-  autopilot [--slot morning|afternoon]   run whatever the cadence says is due now (the scheduler)
+  autopilot [--slot auto|morning|afternoon] run whatever the cadence says is due now (the scheduler; auto decides
+                                         from today's run records, so a late or missed trigger catches up)
+  updates                                Google Search update status and Search Central changes (read-only)
   daily                                  pull → doctor → crawl → answers → alert → standup
   pull | crawl | answers | alert | standup | publish-index | reddit | weekly [--publish]
   hunt | panel [--approve 1,3|all|skip] | compare | entity | answerability
@@ -14,11 +16,13 @@
   pitch-seo --site domain [--site-out file]     seo_pages.csv for the pitch builder from a site's Search Console data
   site [--site-out dist] [--mirror build ...]   build the dashboard
   status | done <id> | init
+  comment                                       record decisions from a GitHub issue comment (COMMENT_BODY env)
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import traceback
@@ -31,7 +35,7 @@ from .llm import Drafter, has_credentials
 from .modules import Ctx
 from .modules import (answerability, answers, bing, citation_hunt, comparison, crawler, doctor, entity, fixer, generate, gsc, impact,
                       indexation, links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit, refresh,
-                      standup, triage, weekly)
+                      standup, triage, updates, weekly)
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -50,7 +54,7 @@ def due(day, slot: str, cfg) -> list[str]:
     if slot == "afternoon":
         return ["publish-index"]
     wd = day.weekday()  # Monday = 0
-    steps = ["control", "pull", "doctor", "crawl", "answers", "alert"]
+    steps = ["control", "updates", "pull", "doctor", "crawl", "answers", "alert"]
     if any(cfg.submit_for(s) for s in cfg.sites):
         steps.append("bing-submit")
     if any(cfg.fixes_for(s) for s in cfg.sites):
@@ -76,6 +80,58 @@ def due(day, slot: str, cfg) -> list[str]:
     return steps
 
 
+# action sources each step raises (store.add_action's `source`, up to the first ":")
+STEP_SOURCES = {
+    "updates": ("google",), "crawl": ("crawler monitor",), "entity": ("entity audit",), "gsc": ("gsc",),
+    "indexation": ("index",), "links": ("links",), "monetize": ("monetization",), "publish-index": ("publish-to-index",),
+    "opportunities": ("seo",), "bing": ("bing",), "triage": ("triage",),
+}
+
+
+def resolve_slot(day, hour: int) -> str | None:
+    """Which autopilot slot is due now, from today's run records. GitHub starts scheduled runs hours late or drops
+    them, so the workflow triggers hourly and this decides: the morning chain once from 05:00 local, then
+    publish-to-index once from 15:00. At most two attempts per slot (a timed-out run leaves no record)."""
+    def done(slot):
+        return store.data("runs", f"{day}-{slot}.json").exists()
+
+    def tries(slot):
+        return (store.read_json(store.data("runs", f"{day}-{slot}.attempts.json"), {}) or {}).get("n", 0)
+
+    if hour >= 5 and not done("morning") and tries("morning") < 2:
+        return "morning"
+    if hour >= 15 and not done("afternoon") and tries("afternoon") < 2 and (done("morning") or tries("morning") >= 2):
+        return "afternoon"
+    return None
+
+
+def _attempt(day, slot: str) -> None:
+    p = store.data("runs", f"{day}-{slot}.attempts.json")
+    n = (store.read_json(p, {}) or {}).get("n", 0) + 1
+    store.write_json(p, {"n": n, "at": store.now().isoformat(timespec="seconds")})
+
+
+def _gh_output(name: str, value: str) -> None:
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"{name}={value}\n")
+
+
+def failures(steps: dict) -> list[dict]:
+    """Steps or sites that raised (run_step marks them failed); expected conditions are not failures."""
+    out = []
+    for step, res in steps.items():
+        if not isinstance(res, dict):
+            continue
+        if res.get("failed"):
+            out.append({"step": step, "site": "", "error": str(res.get("error", ""))[:300]})
+        for site, r in res.items():
+            if isinstance(r, dict) and r.get("failed"):
+                out.append({"step": step, "site": site, "error": str(r.get("error", ""))[:300]})
+    return out
+
+
 def run_step(step: str, ctx: Ctx, sites, args) -> dict:
     out = {}
     if step == "pull":
@@ -89,20 +145,27 @@ def run_step(step: str, ctx: Ctx, sites, args) -> dict:
         except Exception as exc:   # a broken decision file must not stop the run
             ctx.log(f"control FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
-            res = {"error": f"{type(exc).__name__}: {exc}"}
+            res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
         # the decisions may have paused a site or switched a fix: this same run honours them
         paused = control.apply_settings(ctx.cfg)
         if paused:
             sites[:] = [s for s in sites if s.domain not in paused]
             res["paused"] = sorted(paused)
         return res
+    if step == "updates":  # Google's update status: read-only, never a reason to stop the run
+        try:
+            return updates.run(ctx, sites)
+        except Exception as exc:
+            ctx.log(f"updates FAILED: {type(exc).__name__}: {exc}")
+            traceback.print_exc(file=sys.stderr)
+            return {"error": f"{type(exc).__name__}: {exc}", "failed": True}
     if step == "doctor":   # a report on the data, never a reason to stop the run
         try:
             return doctor.run(ctx.cfg, sites, ctx.day, log=ctx.log)
         except Exception as exc:
             ctx.log(f"doctor FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
-            return {"error": f"{type(exc).__name__}: {exc}"}
+            return {"error": f"{type(exc).__name__}: {exc}", "failed": True}
     for site in sites:
         started = time.monotonic()
         try:
@@ -119,7 +182,7 @@ def run_step(step: str, ctx: Ctx, sites, args) -> dict:
         except Exception as exc:  # one site failing must never stop the portfolio
             ctx.log(f"[{site.domain}] {step} FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
-            res = {"error": f"{type(exc).__name__}: {exc}"}
+            res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
         res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log")} | {"seconds": round(time.monotonic() - started, 1)}
         out[site.domain] = res
     if step == "plan":
@@ -137,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", default="sites.yaml")
     ap.add_argument("--site", action="append", help="limit to one or more domains")
     ap.add_argument("--no-post", action="store_true", help="write reports but deliver nothing")
-    ap.add_argument("--slot", default="morning", choices=["morning", "afternoon"])
+    ap.add_argument("--slot", default="morning", choices=["auto", "morning", "afternoon"])
     ap.add_argument("--publish", action="store_true", help="weekly: publish the approved report")
     ap.add_argument("--apply", action="store_true", help="fix: save changes to WordPress")
     ap.add_argument("--approve", help="panel: approve proposals (1,3 | all | skip)")
@@ -203,6 +266,13 @@ def main(argv: list[str] | None = None) -> int:
         for row in control.apply(ctx, cfg):
             print(f"  {row['result']}")
         return 0
+    if cmd == "comment":   # decisions from a GitHub issue comment (aeo-comment-control.yml; owner comments only)
+        from . import comment_control
+        reply = comment_control.run(os.environ.get("COMMENT_BODY", ""), by=os.environ.get("COMMENT_AUTHOR") or cfg.owner, cfg=cfg)
+        if os.environ.get("REPLY_FILE"):
+            Path(os.environ["REPLY_FILE"]).write_text(reply, encoding="utf-8")
+        print(reply)
+        return 0
     if cmd == "panel" and args.approve:
         for s in sites:
             print(f"[{s.domain}] " + "; ".join(panel.approve(s, args.approve, day)))
@@ -217,22 +287,41 @@ def main(argv: list[str] | None = None) -> int:
         args.apply = not args.no_fix
     elif cmd == "autopilot":
         args.autopilot = True
+        if args.slot == "auto":
+            slot = resolve_slot(day, store.now(cfg.timezone).hour)
+            if not slot:
+                print(f"autopilot: nothing due ({day}, {store.now(cfg.timezone):%H:%M} {cfg.timezone})")
+                _gh_output("due", "none")
+                return 0
+            args.slot = slot
+        _gh_output("due", args.slot)
+        _attempt(day, args.slot)
         steps = [s for s in due(day, args.slot, cfg) if not (args.no_fix and s == "fix")]
     else:
         steps = [aliases.get(cmd, cmd)]
-    unknown = [s for s in steps if s not in PER_SITE and s not in ("pull", "doctor", "answers", "weekly", "fix", "control", "refresh")]
+    unknown = [s for s in steps if s not in PER_SITE and s not in ("pull", "doctor", "answers", "weekly", "fix", "control", "refresh", "updates")]
     if unknown:
         ap.error(f"unknown command: {cmd}")
     summary = {"day": str(day), "slot": args.slot if cmd == "autopilot" else cmd, "steps": {}}
+    started = time.monotonic()
     for step in steps:
         ctx.log(f"== {step} ==")
         t = time.monotonic()
         summary["steps"][step] = run_step(step, ctx, sites, args)
         ctx.log(f"== {step} done in {time.monotonic() - t:.0f}s")
+    summary["errors"] = failures(summary["steps"])
+    summary["seconds"] = round(time.monotonic() - started)
+    if cmd == "autopilot" and not args.site and hasattr(store, "sweep"):
+        # close actions their source no longer raises: only sources whose step ran today without a failure
+        failed = {e["step"] for e in summary["errors"]}
+        ran = {src for st in steps if st not in failed for src in STEP_SOURCES.get(st, ())}
+        summary["swept"] = store.sweep(ran, day)
     masterdoc.render_all(cfg, cfg.sites, day)
     store.write_json(store.data("runs", f"{day}-{summary['slot']}.json"), summary)
     print(json.dumps(summary, indent=1, default=str)[:6000])
-    return 0
+    for e in summary["errors"]:   # a GitHub annotation per failure; the run turns red and GitHub emails the owner
+        print(f"::error title=aeo {e['step']}::{e['site'] or 'portfolio'}: {e['error']}"[:900])
+    return 1 if summary["errors"] else 0
 
 
 if __name__ == "__main__":
