@@ -619,3 +619,68 @@ def test_inspect_reports_routes_plugins_and_snippets_without_code_or_versions():
     assert "Some REST Restrictor" in text and "Gallery" not in text and "4.1.0" not in text and "9.9" not in text
     assert "565 'AEO engine helper'" in text and "routes: aeo/v1 missing" in text and "routes: other/v1 loads" in text
     assert "register_rest_route" not in text and "secret" not in text and "'Off'" not in text
+
+
+class FrontSession:
+    """Two front-end snippets print an HTML id; only one of them shows on the public pages."""
+
+    def get(self, url, params=None, timeout=None):
+        if url.endswith("/wp/v2/posts"):
+            return Resp(200, [{"link": "https://example.com/post/"}])
+        if url in ("https://example.com/", "https://example.com/post/"):
+            return Resp(200, text='<html><style id="shown-snippet-css">x</style></html>')
+        return Resp(404, {"code": "rest_no_route"})
+
+
+def test_front_end_check_counts_snippets_that_show_and_never_prints_their_ids():
+    ih = _installer()
+    snips = [{"id": 1, "scope": "front-end", "code": "echo '<style id=\"shown-snippet-css\">';"},
+             {"id": 2, "scope": "global", "code": "echo '<div id=\"never-on-the-page\">';"},
+             {"id": 3, "scope": "admin", "code": "echo '<p id=\"admin-only-thing\">';"}]
+    line = ih.front_end_markers(FrontSession(), "example.com", snips)
+    assert line.endswith("1 of 2 snippets that print an HTML id show on the home page or newest post")
+    assert "shown-snippet-css" not in line and "never-on-the-page" not in line
+
+
+class PluginSession:
+    """WordPress's plugins endpoint: Code Snippets missing (or inactive); the REST API breaks after activation if asked."""
+
+    def __init__(self, state="missing", breaks=False):
+        self.state, self.breaks, self.posts = state, breaks, []
+
+    def get(self, url, params=None, timeout=None):
+        if url.endswith("/plugins/code-snippets/code-snippets"):
+            return Resp(404, {"code": "rest_plugin_not_found"}) if self.state == "missing" else Resp(200, {"status": self.state})
+        if self.breaks and self.state == "active":
+            return Resp(500, {"code": "fatal"})
+        return Resp(200, [])
+
+    def post(self, url, json=None, timeout=None):
+        self.posts.append((url.rsplit("/wp-json/", 1)[1], json))
+        self.state = json.get("status", self.state)
+        return Resp(201, {"status": self.state})
+
+
+def test_code_snippets_is_installed_from_wordpress_org_and_activated():
+    ih = _installer()
+    s, said = PluginSession(), []
+    assert ih.ensure_code_snippets("example.com", s, say=said.append) is True
+    assert s.posts == [("wp/v2/plugins", {"slug": "code-snippets", "status": "active"})]
+    assert "installed and activated" in said[-1]
+
+
+def test_an_inactive_code_snippets_is_switched_on_and_an_active_one_left_alone():
+    ih = _installer()
+    s = PluginSession("inactive")
+    assert ih.ensure_code_snippets("example.com", s, say=lambda m: None) is True
+    assert s.posts == [("wp/v2/plugins/code-snippets/code-snippets", {"status": "active"})]
+    on = PluginSession("active")
+    assert ih.ensure_code_snippets("example.com", on, say=lambda m: None) is True and on.posts == []
+
+
+def test_code_snippets_is_switched_off_again_when_the_rest_api_breaks():
+    ih = _installer()
+    s, said = PluginSession(breaks=True), []
+    assert ih.ensure_code_snippets("example.com", s, say=said.append) is False
+    assert s.posts[-1] == ("wp/v2/plugins/code-snippets/code-snippets", {"status": "inactive"})
+    assert "switched it off again" in said[-1]

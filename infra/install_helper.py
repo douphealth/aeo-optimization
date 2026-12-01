@@ -146,6 +146,34 @@ def _get(s: requests.Session, url: str, **params):
     return data, (None if data is not None else _why(r))
 
 
+HTML_ID = re.compile(r"""\bid=\\?["']([A-Za-z][\w-]{7,})""")
+
+
+def front_end_markers(s: requests.Session, domain: str, snippets: list) -> str:
+    """Do snippets run on the front end at all? Counts the active global/front-end snippets whose HTML id attributes
+    (e.g. <style id="...">) appear on the home page or the newest post. Prints counts only, never the ids."""
+    want = {sn.get("id"): set(HTML_ID.findall(str(sn.get("code") or ""))) for sn in snippets
+            if sn.get("scope") in ("global", "front-end")}
+    want = {k: v for k, v in want.items() if v}
+    if not want:
+        return "front-end check: no active snippet prints an HTML id"
+    urls = [f"https://{domain}/"]
+    newest, _ = _get(s, f"https://{domain}/wp-json/wp/v2/posts", per_page=1, _fields="link")
+    if isinstance(newest, list) and newest and isinstance(newest[0], dict) and newest[0].get("link"):
+        urls.append(newest[0]["link"])
+    html = ""
+    for u in urls:
+        try:   # an application password does not log the session in on the front end, so this is the public page
+            r = s.get(u, params=nocache(), timeout=60)
+            html += r.text if r.status_code == 200 else ""
+        except requests.RequestException:
+            pass
+    if not html:
+        return "front-end check: pages not readable from here"
+    shown = sum(1 for ids in want.values() if any(i in html for i in ids))
+    return f"front-end check: {shown} of {len(want)} snippets that print an HTML id show on the home page or newest post"
+
+
 def inspect_site(domain: str, s: requests.Session, say=print) -> str:
     """Read only: why an active helper snippet may not run. Prints the ping, the REST namespaces that load for this
     login, the plugins that can block a route (names only), and each active snippet with the REST namespaces its
@@ -170,12 +198,57 @@ def inspect_site(domain: str, s: requests.Session, say=print) -> str:
         return "inspected"
     on = [sn for sn in snippets if isinstance(sn, dict) and sn.get("active")]
     say(f"  {len(on)} active snippets of {len(snippets)}")
+    say("  " + front_end_markers(s, domain, on))
     for sn in sorted(on, key=lambda x: (x.get("priority") or 10, x.get("id") or 0)):
         spaces = sorted(set(ROUTE_NS.findall(str(sn.get("code") or ""))))
         loads = ", ".join(f"{n} {'loads' if n in live else 'missing'}" for n in spaces)
         say(f"  - {sn.get('id')} '{sn.get('name')}' scope={sn.get('scope')} priority={sn.get('priority')}"
             + (f"; routes: {loads}" if loads else "") + (f"; error {sn.get('code_error')!r}" if sn.get("code_error") else ""))
     return "inspected"
+
+
+CS_PLUGIN = "code-snippets/code-snippets"   # the REST id of the Code Snippets plugin (folder/file without .php)
+
+
+def rest_ok(s: requests.Session, domain: str) -> bool:
+    """The REST API still answers: the index and the newest post (front-end pages may sit behind a bot check)."""
+    try:
+        return all(s.get(f"https://{domain}/wp-json/{p}", params=nocache(), timeout=60).status_code == 200
+                   for p in ("", "wp/v2/posts?per_page=1"))
+    except requests.RequestException:
+        return False
+
+
+def ensure_code_snippets(domain: str, s: requests.Session, say=print) -> bool:
+    """Install (from WordPress.org) and activate the Code Snippets plugin on a site that lacks it, then check the
+    REST API still answers; when it does not, switch the plugin off again. Only with --with-code-snippets."""
+    api = f"https://{domain}/wp-json/wp/v2/plugins"
+    try:
+        r = s.get(f"{api}/{CS_PLUGIN}", params=nocache(), timeout=60)
+        if r.status_code == 200 and (_json(r) or {}).get("status") == "active":
+            return True
+        if not rest_ok(s, domain):
+            say(f"{domain}: the REST API does not answer cleanly now; Code Snippets not installed")
+            return False
+        if r.status_code == 200:
+            r = s.post(f"{api}/{CS_PLUGIN}", json={"status": "active"}, timeout=180)
+        elif r.status_code == 404:
+            r = s.post(api, json={"slug": "code-snippets", "status": "active"}, timeout=300)
+        else:
+            say(f"{domain}: cannot read the plugin list ({_why(r)}); Code Snippets not installed")
+            return False
+        if r.status_code not in (200, 201) or (_json(r) or {}).get("status") != "active":
+            say(f"{domain}: Code Snippets could not be installed or activated ({_why(r)})")
+            return False
+        if not rest_ok(s, domain):
+            s.post(f"{api}/{CS_PLUGIN}", json={"status": "inactive"}, timeout=180)
+            say(f"{domain}: the REST API stopped answering after Code Snippets was activated; switched it off again")
+            return False
+    except requests.RequestException as exc:
+        say(f"{domain}: Code Snippets install stopped by a network error ({type(exc).__name__})")
+        return False
+    say(f"{domain}: installed and activated the Code Snippets plugin from WordPress.org")
+    return True
 
 
 def replace_old(domain: str, version: int, say=print) -> None:
@@ -292,6 +365,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="look only: ask the helper and Code Snippets, change nothing")
     ap.add_argument("--inspect", action="store_true",
                     help="read only: why an active helper snippet does not run (REST namespaces, plugins, snippets)")
+    ap.add_argument("--with-code-snippets", action="store_true",
+                    help="where Code Snippets is missing, install and activate it from WordPress.org first")
     args = ap.parse_args(argv)
     cfg = load(ROOT / "sites.yaml")
     every = [s.domain for s in cfg.sites if s.wordpress]
@@ -322,8 +397,10 @@ def main(argv=None) -> int:
             outcomes[d] = "no login"
             continue
         try:
-            outcomes[d] = (inspect_site(d, session_for(auth)) if args.inspect
-                           else install_site(d, session_for(auth), code, args.dry_run))
+            s = session_for(auth)
+            if args.with_code_snippets and not (args.inspect or args.dry_run) and not complete(ping(s, d)[1]):
+                ensure_code_snippets(d, s)
+            outcomes[d] = inspect_site(d, s) if args.inspect else install_site(d, s, code, args.dry_run)
         except requests.RequestException as exc:
             print(f"{d}: stopped by a network error ({type(exc).__name__}); nothing more was sent")
             outcomes[d] = "failed"

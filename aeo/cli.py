@@ -307,7 +307,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         if "inspect" in args.rest:      # read only: why an active helper snippet does not run
             return install_helper.main(chosen + ["--inspect"])
-        return install_helper.main(chosen + (["--dry-run"] if args.no_fix else []))
+        return install_helper.main(chosen + (["--dry-run"] if args.no_fix else [])
+                                   + (["--with-code-snippets"] if "with-code-snippets" in args.rest else []))
     if cmd == "panel" and args.approve:
         for s in sites:
             print(f"[{s.domain}] " + "; ".join(panel.approve(s, args.approve, day)))
