@@ -482,7 +482,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         ctx.log(f"[{site.domain}] search-console-seo: {out['error']}")
         return {"error": out["error"], **({"failed": True} if out.get("failed") else {})}
     res, items = out["result"], out["items"]
-    hold, why = updates.evaluation_hold(day)
+    hold, why = updates.evaluation_hold(day, site.domain)
     if hold:
         for it in items:
             if it["type"] in HELD_TYPES:

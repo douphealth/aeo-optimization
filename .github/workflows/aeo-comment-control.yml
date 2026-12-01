@@ -1,7 +1,7 @@
 name: AEO comment control
 
 # Approve, reject and pause from your phone: comment on any issue in this repository with one command per line,
-# e.g. "/approve r-3426-20261130" followed by "fact-checked" and "e1: ..." lines, "/done 45" or "/pause domain".
+# e.g. "/approve r-plantastichaven-3426-20261201" followed by "fact-checked" and "e1: ..." lines, "/done 45" or "/pause domain".
 # Only comments by the repository OWNER are read. The comment text reaches Python through an environment variable,
 # never through the shell. The decision files are committed, then the autopilot workflow is started with
 # command=control, which applies them (and publishes an approved refresh) with the engine's usual guards.

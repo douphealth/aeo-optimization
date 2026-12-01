@@ -175,6 +175,20 @@ class WordPress:
         self.last_modified = item.get("modified")
         return item["content"]["raw"]
 
+    def get_seo_meta(self, kind: str, post_id: int) -> dict | None:
+        """The SEO plugin's title and description as they are now ({"title", "description"}, "" when unset), read
+        through the helper; None when they cannot be read (no helper, no supported SEO plugin, no access)."""
+        keys = SEO_KEYS.get(self.seo_plugin())
+        if "seo_meta" not in self.helper_features() or not keys:
+            return None
+        resp = self.session.get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,meta"}, timeout=40)
+        if resp.status_code in (401, 403, 404):
+            return None
+        meta = (self._check(resp).json() or {}).get("meta")
+        if not isinstance(meta, dict) or not all(k in meta for k in keys):
+            return None   # the fields are not exposed: never guess that they are empty
+        return {"title": str(meta.get(keys[0]) or ""), "description": str(meta.get(keys[1]) or "")}
+
     def set_seo_meta(self, kind: str, post_id: int, title: str | None = None, description: str | None = None,
                      keep_modified: bool = True) -> bool:
         """Write the SEO title and/or meta description into the fields of the site's SEO plugin (Yoast or Rank Math)

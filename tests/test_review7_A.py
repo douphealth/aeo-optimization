@@ -146,7 +146,7 @@ def _gsc(monkeypatch, items, mode="period-over-period (archive)", summary=None):
 def test_held_and_unpromoted_gsc_findings_keep_their_actions_through_the_sweep(home, monkeypatch):
     from aeo.modules import updates
     gsc = _gsc(monkeypatch, ITEMS)
-    monkeypatch.setattr(updates, "evaluation_hold", lambda day: (False, ""))
+    monkeypatch.setattr(updates, "evaluation_hold", lambda day, *a: (False, ""))
     current = {}
     cli.run_step("gsc", _ctx(MON), [SITE_A], None, current)
     store.sweep(current, MON)
@@ -159,7 +159,7 @@ def test_held_and_unpromoted_gsc_findings_keep_their_actions_through_the_sweep(h
     later[2]["action"] = "push s from position 8.83 onto page 1"
     later[3]["priority"] = "medium"
     gsc = _gsc(monkeypatch, later)
-    monkeypatch.setattr(updates, "evaluation_hold", lambda day: (True, "December 2026 core update rolling out"))
+    monkeypatch.setattr(updates, "evaluation_hold", lambda day, *a: (True, "December 2026 core update rolling out"))
     current = {}
     out = cli.run_step("gsc", _ctx(MON2), [SITE_A], None, current)
     assert out["a.com"]["held"] == 2 and "current_keys" not in out["a.com"]
@@ -170,7 +170,7 @@ def test_held_and_unpromoted_gsc_findings_keep_their_actions_through_the_sweep(h
     # the declining page recovers once the hold is over: only that action closes
     gone = [i for i in later if i["type"] != "declining_page"]
     _gsc(monkeypatch, gone)
-    monkeypatch.setattr(updates, "evaluation_hold", lambda day: (False, ""))
+    monkeypatch.setattr(updates, "evaluation_hold", lambda day, *a: (False, ""))
     current = {}
     cli.run_step("gsc", _ctx(date(2026, 12, 14)), [SITE_A], None, current)
     assert store.sweep(current, date(2026, 12, 14)) == 1
@@ -179,7 +179,7 @@ def test_held_and_unpromoted_gsc_findings_keep_their_actions_through_the_sweep(h
 
 def test_current_only_gsc_runs_do_not_judge_declines_or_rising_queries(home, monkeypatch):
     from aeo.modules import updates
-    monkeypatch.setattr(updates, "evaluation_hold", lambda day: (False, ""))
+    monkeypatch.setattr(updates, "evaluation_hold", lambda day, *a: (False, ""))
     dec, _ = store.add_action("a.com", "review /a/", "gsc:declining_page", when=MON)
     drop, _ = store.add_action("a.com", "clicks fell 40%", "gsc:site_drop", key="gsc-site-drop", when=MON)
     _gsc(monkeypatch, [ITEMS[3]], mode="current-only", summary={"clicks": 90, "clicks_prior": 100})
@@ -194,7 +194,7 @@ def test_current_only_gsc_runs_do_not_judge_declines_or_rising_queries(home, mon
 
 def test_text_keyed_gsc_actions_take_the_stable_key_and_duplicates_close_as_such(home, monkeypatch):
     from aeo.modules import updates
-    monkeypatch.setattr(updates, "evaluation_hold", lambda day: (False, ""))
+    monkeypatch.setattr(updates, "evaluation_hold", lambda day, *a: (False, ""))
     held_text = "Position held but impressions fell on /x/; likely lower demand. Monitor; no on-page fix indicated by the data."
     legacy = [("gsc:page1_opportunity", 'Push "q1" from position 8.86 onto page 1: expand /a/ and add internal links.'),
               ("gsc:page1_opportunity", 'Push "q1" from position 8.83 onto page 1: expand /a/ and add internal links.'),

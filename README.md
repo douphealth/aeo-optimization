@@ -16,7 +16,7 @@ each rule, with its source, to what the engine does.
   longer scored, asked for or added by default. Google Search ignores llms.txt, so it is no longer scored either
   (still generated for other engines).
 - **It knows when Google updates.** Every morning it reads the Search Status Dashboard and the Search Central
-  changelog. While a core update rolls out, and for a week after, it holds refresh drafting and "this page is
+  changelog. While a core or spam update rolls out, and until Search Console has a full week of data after it, it holds refresh drafting and "this page is
   declining" actions, as Google advises. A week after each update every site gets a before/after report. Today:
   the November 2026 core update finished on Nov 24; the December 2026 core update is pre-announced with no date.
 - **Content work asks for evidence, not volume.** Refresh drafts carry 1-4 asks for first-hand material (what you
@@ -191,14 +191,14 @@ What it found:
 
 ## What runs when
 
-`python -m aeo autopilot --slot auto` works out what is due in `Europe/Athens` time from today's run records. [`.github/workflows/aeo-autopilot.yml`](.github/workflows/aeo-autopilot.yml) wakes it every hour: the morning chain runs once from 05:00, publish-to-index once from 15:00, at most two attempts each.
+`python -m aeo autopilot --slot auto` works out what is due in `Europe/Athens` time from today's run records. [`.github/workflows/aeo-autopilot.yml`](.github/workflows/aeo-autopilot.yml) wakes it every hour: the morning chain runs once from 05:00, publish-to-index once from 15:00, at most two attempts each. A wake-up with nothing due still applies pending owner decisions. Only portfolio-wide runs count for a slot; a `--site` run is saved as `data/runs/<day>-<slot>-site-<domain>.json`.
 
 | When | Step | Skill | Output |
 |---|---|---|---|
 | Every run, first | control | — | Applies the owner's decisions from the dashboard or `aeo decide` (approve or reject refreshes, close actions, approve panel changes, publish the weekly report, pause a site, switch a fix) |
 | Daily, morning | search data | — | Search Console, Bing and GA4 data, from the APIs or from `douphealth/amazon-optimization`; URL Inspection with the API secret; 28-day windows archived (one every 3+ days, kept 150 days) for later comparisons |
 | Daily, morning | doctor | — | Source and age of every site's Search Console, URL Inspection, Bing and GA4 data; stale data is named in the standup |
-| Daily, morning | Google updates | — | Search Status Dashboard and Search Central changelog: update phase, holds while a core update rolls out and for 7 days after, a before/after report per site a week after each update |
+| Daily, morning | Google updates | — | Search Status Dashboard and Search Central changelog: update phase, holds while a core or spam update rolls out and until Search Console has a full week of data after it, a before/after report per site a week after each update |
 | Daily, morning | crawler monitor + page audit | aeo-crawler-visibility-monitor | Fetches the page set as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot and Bingbot, then compares with the baseline. Posts only regressions (all-clear on Mondays) and scores every page |
 | Daily, morning | AI answers | (the tracker) | Asks each site's question panel to every engine, within the daily budget |
 | Daily, morning | lost-citation alert | aeo-lost-citation-alert | Posts LOST NAME, LOST CITE, TAKEOVER, WIN and NEW SOURCE, each with one concrete fix |

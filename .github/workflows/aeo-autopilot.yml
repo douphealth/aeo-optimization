@@ -29,7 +29,7 @@ on:
         description: "limit to one domain (empty = every site)"
         default: ""
       args:
-        description: "extra arguments, e.g. for decide: refresh r-3426-20261130 approve"
+        description: "extra arguments, e.g. for decide: refresh r-plantastichaven-3426-20261201 approve"
         default: ""
       note:
         description: 'decide: note, e.g. {"fact_checked": true, "evidence": {"e1": "..."}}'

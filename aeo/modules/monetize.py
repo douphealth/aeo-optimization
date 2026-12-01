@@ -61,7 +61,8 @@ def affiliate_clicks(site: Site, rows: list[dict], audit_rows: dict, meta: dict)
                  "affiliate_links": a.get("affiliate_links"), "link_domains": dict(p["link_domains"])}
         if p["clicks"]:
             top.append(entry)
-        elif tracked and p["sessions"] >= ZERO_CLICK_SESSIONS and (a.get("affiliate_links") or 0) > 0:
+        elif (tracked and p["sessions"] >= ZERO_CLICK_SESSIONS and (a.get("affiliate_links") or 0) > 0
+              and not own_links_only(a, site)):   # GA4 outbound clicks cannot see same-site /go/ links
             zero.append(entry)
     top.sort(key=lambda e: (-e["clicks"], -e["sessions"]))
     zero.sort(key=lambda e: -e["sessions"])
@@ -121,6 +122,12 @@ def find(site: Site, audit_rows: dict, ai_cited: Counter) -> tuple[list[dict], d
                "no_disclosure": sum(1 for r in pages if r.get("affiliate_links") and not r.get("disclosure"))}
     return items, summary
 
+
+def own_links_only(audit_row: dict, site) -> bool:
+    """True when every affiliate link on the page goes through the site's own host (/go/ cloaking): GA4's outbound
+    click events never fire for those, so 0 clicks there means "not measurable", not "nobody clicks"."""
+    hosts = [h for h in (audit_row.get("affiliate_hosts") or []) if h]
+    return bool(hosts) and all(site.owns(h) for h in hosts)
 
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day

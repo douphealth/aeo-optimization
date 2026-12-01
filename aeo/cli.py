@@ -279,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if cmd == "decide":
         if len(args.rest) != 3:
-            ap.error("decide <kind> <target> <decision>, e.g. decide refresh r-3426-20261130 approve")
+            ap.error("decide <kind> <target> <decision>, e.g. decide refresh r-plantastichaven-3426-20261201 approve")
         try:
             d = control.record(*args.rest, by=args.by or cfg.owner, note=args.note, cfg=cfg)
         except ValueError as exc:

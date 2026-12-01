@@ -107,15 +107,25 @@ codes are no longer scored (Google: FAQ rich results ended 2026-05-07; Search ig
   affiliate `rel` changes are non-substantive: saved with `keep_modified=True`; without the helper they are capped
   per site per day (`non_substantive_daily_cap`, default 5).
 
+- Fixer and refresh save records carry `at` (UTC time of the save). publish-index treats a timed sitemap lastmod
+  as the engine's own save only within 15 minutes of a record's `at`; saves with `kept_modified: true` never
+  count, since they cannot have moved lastmod.
+- `WordPress.get_seo_meta(kind, id) -> {"title", "description"} | None`: the SEO plugin's fields as they are
+  now; None when they cannot be read. The refresh writes approved SEO fields only while they still hold what
+  they held when the draft was made.
+
 ## C6. Owner actions (`aeo/store.py`)
-- `store.add_action(..., key=None)`: an explicit stable key wins over the text-derived key; every call stamps
-  `last_seen`.
-- `store.sweep(sources_run, day) -> int`: closes open actions whose `source` ran today but did not re-raise them,
-  with evidence "not re-detected on <day>". Sources that did not run are left alone.
+- `store.add_action(..., key=None)`: an explicit stable key wins over the text-derived key (a row still keyed by its text is adopted); every call stamps `last_seen`.
+- `store.action_keys(action, key=None) -> [key, text key]`: the keys add_action knows an action by.
+- Closing is opt-in. A module that recomputes ALL its findings on a site returns `"current_keys": {"<source or source prefix>": [action_keys of every current finding, held, capped and not promoted ones included]}`. A source it could not evaluate is left out; an empty list means evaluated, nothing found. `cli.run_step` collects these as {(source, site): keys} and keeps them out of the run summary.
+- `store.sweep(current, day) -> int`: for each reported (source, site), closes open actions of that site whose `source` equals it, or whose part before ":" equals it, and whose key is not listed. Evidence: "not re-detected on <day>". An action added or seen on `day` is kept. Pairs that were not reported (paused, failed, skipped or no-data sites, steps that did not run) are never touched.
+- Opted in: gsc (per type `gsc:<type>`, stable keys `gsc <type> <query|page>`; `gsc:declining_page`/`gsc:rising_query` are not reported in current-only mode; `gsc:site_drop`), bing (`bing:<finding>` only for findings its data could judge), monetize (`monetization`, every item plus the Amazon key), links (`links`). Not swept: indexation (its own reliable-read close), opportunities, triage and event-style sources.
 
 ## C7. Run summaries (`aeo/cli.py`)
 `data/runs/<day>-<slot>.json`: `{"day", "slot", "steps": {step: {domain: result}}, "errors": [{"step", "site",
 "error"}], "seconds"}`. The process exits 1 when `errors` is not empty (the commit step still runs).
+
+Only portfolio-wide autopilot runs write `data/runs/<day>-<slot>.json` and count attempts, in `data/runs/attempts/<day>-<slot>.json` (never read as runs). An autopilot run limited by --site writes `data/runs/<day>-<slot>-site-<domains>.json` with `sites`. A wake-up with nothing due but pending decisions runs control + refresh and writes `<day>-control.json` (GitHub output due=control).
 
 ## C8. Dashboard payload (`aeo/site.py`)
 `dist/data.json` is the summary; `dist/pages.json` (page audit) and `dist/index.json` (index verdicts) load only when

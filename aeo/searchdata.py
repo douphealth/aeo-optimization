@@ -31,6 +31,7 @@ from urllib.parse import quote
 import requests
 
 from . import store
+from .page import is_affiliate
 from .config import Config, Site, norm_url
 
 AI_SOURCES = re.compile(r"(chatgpt\.com|chat\.openai\.com|openai|perplexity|claude\.ai|anthropic|gemini\.google|bard\.google|copilot\.microsoft|bing\.com/chat|you\.com|phind|mistral|grok|deepseek|meta\.ai)", re.I)
@@ -529,7 +530,11 @@ def pull_ga4_affiliate(site: Site, sess, prop: str, today: date, log=print) -> i
         host = (domain or "").lower().removeprefix("www.")
         if not page or page == "(not set)" or not host or host == "(not set)":
             continue
-        if AFFILIATE_HOST.search(host):
+        if site.owns(host):   # GA4 outbound clicks never cover same-site links (/go/ cloaking is not measurable)
+            continue
+        link = (_link or "").strip()
+        # the shared definition: tracking hosts and tracking paths only, never a network's homepage or blog
+        if is_affiliate(link if link.startswith("http") else f"https://{host}/", site.domain):
             agg[(page, host)] += n
     rows = [{"page": p, "link_domain": d, "clicks": n, "sessions": per_page.get(p, 0)} for (p, d), n in agg.items()]
     clicked = {p for p, _ in agg}

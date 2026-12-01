@@ -38,11 +38,13 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Follow `docs/google-2026.md` (verified 2026-12-01). Never recommend FAQPage markup for Google (rich results ended
   2026-05-07), llms.txt as a Google signal, one page per query variant, or self-promotional outreach. Content work asks
   for first-hand evidence, not volume. No refresh publishes without the owner's fact-check confirmation (C3).
-- While a core update rolls out and for 7 days after (`updates.evaluation_hold`), do not judge or act on traffic changes.
+- While a core or spam update rolls out, and until the site's Search Console data covers its end + 7 days
+  (`updates.evaluation_hold(day, domain)`), do not judge or act on traffic changes.
 - Small engine edits are non-substantive: they keep the modified date (helper) or are capped per day; never move dates
   to look fresh.
-- `store.sweep` closes actions only for modules that recompute all findings each run (`cli.STEP_SOURCES`); an
-  event-style module (raises once) must never be added there.
+- `store.sweep` closes an action only when its module reported, for that site and that run, the keys of every
+  current finding (`current_keys`, C6) and the action's key is not among them. Opt in only a module that recomputes
+  all its findings (today gsc, bing, monetize, links), never an event-style one.
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
   Drafts (Reddit replies, outreach) are for the owner to review and send by hand.
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;

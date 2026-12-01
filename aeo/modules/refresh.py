@@ -1106,7 +1106,7 @@ def drafted_this_week(items: list[dict], day: date) -> int:
     return sum(1 for r in items if r.get("source") == "engine draft" and str(r.get("created", "")) >= str(day - timedelta(days=6)))
 
 
-def hold(day: date) -> tuple[bool, str]:
+def hold(day: date, domain: str | None = None) -> tuple[bool, str]:
     """True while Google is rolling out a core update or it is too early to judge one (C1). Without the updates
     module there is no hold; when it fails, drafting holds (nothing is lost by drafting a day later)."""
     try:
@@ -1114,7 +1114,7 @@ def hold(day: date) -> tuple[bool, str]:
     except ImportError:
         return False, ""
     try:
-        held, reason = evaluation_hold(day)
+        held, reason = evaluation_hold(day, domain) if domain else evaluation_hold(day)
     except Exception as exc:   # an unreadable update feed must not let drafting run blind into a rollout
         return True, f"update check failed ({type(exc).__name__}): drafting waits"
     return bool(held), str(reason or "")
@@ -1125,7 +1125,7 @@ def candidates(site: Site, day: date, items: list[dict]) -> list[dict]:
     a Google core update rolls out or is not yet a week complete: a drop then is not evidence about the page."""
     import csv
     f = store.data("search", site.domain)
-    if not (f / "gsc_pages_prior.csv").exists() or hold(day)[0]:
+    if not (f / "gsc_pages_prior.csv").exists() or hold(day, site.domain)[0]:
         return []
     def rd(name: str) -> dict[str, dict]:
         out: dict[str, dict] = {}

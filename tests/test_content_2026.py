@@ -271,7 +271,7 @@ def _search_files(home):
 
 def _updates(monkeypatch, held, reason=""):
     mod = types.ModuleType("aeo.modules.updates")
-    mod.evaluation_hold = lambda day: (held, reason)
+    mod.evaluation_hold = lambda day, *a: (held, reason)
     monkeypatch.setitem(sys.modules, "aeo.modules.updates", mod)
 
 

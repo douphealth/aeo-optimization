@@ -2209,7 +2209,7 @@
               " and optionally ", h("code", null, "ALLOWED_EMAILS"), ".")),
           docUrl() ? h("p", { class: "note" }, link(docUrl(), "Full instructions: docs/control-and-refresh.md")) : null,
           h("p", { class: "note" }, "Without it, every decision still works from GitHub (mobile app included): ", actionsUrl() ? link(actionsUrl(), "Actions → AEO autopilot → Run workflow") : "Actions → AEO autopilot → Run workflow",
-            ", command ", h("code", null, "decide"), ", args such as ", h("code", null, "refresh r-3426-20261130 approve"), "."))),
+            ", command ", h("code", null, "decide"), ", args such as ", h("code", null, "refresh r-plantastichaven-3426-20261201 approve"), "."))),
       block({ id: "secrets", title: "Engine secrets", sub: su.checked ? `As seen by the engine's last data check on ${fmtDay(su.checked)} (data/connections.json). Values are never shown, only whether they are set.` : "The engine has not recorded a data check yet (python -m aeo doctor)." },
         (su.items || []).length ? table([
           { key: "secret", label: "Secret", render: (r) => h("code", null, r.secret) },
