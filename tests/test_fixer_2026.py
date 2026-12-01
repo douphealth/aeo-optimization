@@ -684,3 +684,46 @@ def test_code_snippets_is_switched_off_again_when_the_rest_api_breaks():
     assert ih.ensure_code_snippets("example.com", s, say=said.append) is False
     assert s.posts[-1] == ("wp/v2/plugins/code-snippets/code-snippets", {"status": "inactive"})
     assert "switched it off again" in said[-1]
+
+
+class ProbeSession:
+    """Code Snippets' REST API; `runs` decides whether a request runs (and so switches off) a single-use snippet."""
+
+    def __init__(self, runs):
+        self.runs, self.snips, self.deleted = runs, {1: {"id": 1, "name": "Other", "active": True}}, []
+
+    def get(self, url, params=None, timeout=None):
+        if url.endswith("/aeo/v1/ping"):
+            return Resp(404, {"code": "rest_no_route"})
+        if url.endswith("/code-snippets/v1/snippets"):
+            return Resp(200, list(self.snips.values()))
+        if "/code-snippets/v1/snippets/" in url:
+            return Resp(200, self.snips[int(url.rsplit("/", 1)[1])])
+        if url.endswith("/wp-json/") and self.runs:
+            for sn in self.snips.values():
+                if sn.get("scope") == "single-use" and sn["active"]:
+                    sn["active"] = False
+        return Resp(200, {})
+
+    def post(self, url, json=None, timeout=None):
+        if url.endswith("/activate"):
+            self.snips[int(url.split("/")[-2])]["active"] = True
+            return Resp(200, {})
+        sid = max(self.snips) + 1
+        self.snips[sid] = {"id": sid, **json}
+        return Resp(201, self.snips[sid])
+
+    def delete(self, url, timeout=None):
+        self.deleted.append(int(url.rsplit("/", 1)[1]))
+        self.snips.pop(self.deleted[-1], None)
+        return Resp(200, {})
+
+
+@pytest.mark.parametrize("runs", [True, False])
+def test_probe_tells_whether_code_snippets_runs_anything_and_always_removes_itself(runs):
+    ih = _installer()
+    s, said = ProbeSession(runs), []
+    assert ih.probe_site("example.com", s, say=said.append) == "probed"
+    assert s.deleted == [2] and list(s.snips) == [1]          # the probe is gone, the owner's snippet untouched
+    assert ("runs snippets (the empty one-time probe ran)" in said[-1]) is runs
+    assert ("runs no snippets here" in said[-1] and "none of the 1 active snippets run") if not runs else True

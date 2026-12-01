@@ -45,7 +45,7 @@ HELPER_VERSION = int(re.search(r"define\('AEO_ENGINE_HELPER_VERSION',\s*(\d+)\)"
 SNIPPET_NAME = "AEO engine helper"
 SNIPPET_DESC = ("Lets the AEO engine save markup and link fixes without moving modified dates, and write SEO titles "
                 "and descriptions over REST. Source: infra/wordpress/aeo-engine-helper.php in douphealth/aeo-optimization.")
-DONE = ("present", "installed", "would install", "inspected")
+DONE = ("present", "installed", "would install", "inspected", "probed")
 
 
 def snippet_code(text: str | None = None) -> str:
@@ -207,6 +207,51 @@ def inspect_site(domain: str, s: requests.Session, say=print) -> str:
     return "inspected"
 
 
+PROBE_NAME = "AEO engine probe (removed automatically)"
+PROBE_CODE = "/* AEO engine probe: does nothing; Code Snippets switches a single-use snippet off once it has run it */"
+
+
+def probe_site(domain: str, s: requests.Session, say=print) -> str:
+    """Does Code Snippets run snippets on this site at all? Adds an empty single-use snippet, makes one request, and
+    reads whether Code Snippets switched it off (it does that just before running a single-use snippet). The probe
+    is always deleted again. Only for a site whose active helper does not answer."""
+    status, data = ping(s, domain)
+    if complete(data):
+        say(f"{domain}: the helper answers; no probe needed")
+        return "probed"
+    api = f"https://{domain}/wp-json/code-snippets/v1/snippets"
+    listed, why = _get(s, api)
+    if not isinstance(listed, list):
+        say(f"{domain}: Code Snippets not readable ({why}); no probe")
+        return "failed"
+    for old in listed:   # a probe left behind by an interrupted run
+        if isinstance(old, dict) and old.get("name") == PROBE_NAME:
+            s.delete(f"{api}/{old.get('id')}", timeout=60)
+    active = sum(1 for sn in listed if isinstance(sn, dict) and sn.get("active") and sn.get("name") != PROBE_NAME)
+    r = s.post(api, json={"name": PROBE_NAME, "code": PROBE_CODE, "scope": "single-use", "active": False}, timeout=60)
+    sid = (_json(r) or {}).get("id") if r.status_code in (200, 201) else None
+    if not sid:
+        say(f"{domain}: could not add the probe ({_why(r)})")
+        return "failed"
+    try:
+        s.post(f"{api}/{sid}/activate", timeout=60)
+        s.get(f"https://{domain}/wp-json/", params=nocache(), timeout=60)   # any request runs the active snippets
+        state, why = _get(s, f"{api}/{sid}")
+    finally:
+        gone = s.delete(f"{api}/{sid}", timeout=60).status_code in (200, 204)
+    tail = "" if gone else f"; delete snippet '{PROBE_NAME}' by hand"
+    if not isinstance(state, dict):
+        say(f"{domain}: probe state not readable ({why}){tail}")
+        return "failed"
+    if state.get("active"):
+        say(f"{domain}: Code Snippets runs no snippets here: an empty one-time probe was never run. Its safe mode "
+            f"(CODE_SNIPPETS_SAFE_MODE in wp-config.php) or a code_snippets/execute_snippets filter is on, so none of "
+            f"the {active} active snippets run, the helper included{tail}")
+    else:
+        say(f"{domain}: Code Snippets runs snippets (the empty one-time probe ran); something stops the helper itself{tail}")
+    return "probed"
+
+
 CS_PLUGIN = "code-snippets/code-snippets"   # the REST id of the Code Snippets plugin (folder/file without .php)
 
 
@@ -365,6 +410,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="look only: ask the helper and Code Snippets, change nothing")
     ap.add_argument("--inspect", action="store_true",
                     help="read only: why an active helper snippet does not run (REST namespaces, plugins, snippets)")
+    ap.add_argument("--probe", action="store_true",
+                    help="where the helper does not answer: does Code Snippets run snippets at all (a removed empty probe)")
     ap.add_argument("--with-code-snippets", action="store_true",
                     help="where Code Snippets is missing, install and activate it from WordPress.org first")
     args = ap.parse_args(argv)
@@ -400,7 +447,8 @@ def main(argv=None) -> int:
             s = session_for(auth)
             if args.with_code_snippets and not (args.inspect or args.dry_run) and not complete(ping(s, d)[1]):
                 ensure_code_snippets(d, s)
-            outcomes[d] = inspect_site(d, s) if args.inspect else install_site(d, s, code, args.dry_run)
+            outcomes[d] = (probe_site(d, s) if args.probe else inspect_site(d, s) if args.inspect
+                           else install_site(d, s, code, args.dry_run))
         except requests.RequestException as exc:
             print(f"{d}: stopped by a network error ({type(exc).__name__}); nothing more was sent")
             outcomes[d] = "failed"
