@@ -27,6 +27,8 @@ ISSUE_WORDS = {
 
 def verify_done(row: dict, audit_rows: dict, alerts: list[dict], since: str) -> str:
     """Evidence that an open action is done, or "" when there is none."""
+    if str(row.get("key", "")).startswith(("refresh-seo", "refresh-evidence")):
+        return ""   # an audit cannot show that the approved text, or the owner's evidence, is on the page
     text = row["action"].lower()
     if re.search(r"\bfaq ?page\b|\bfaq (schema|markup)\b", text):   # retired ask, whatever the page says now
         return "no longer an action: Google stopped showing FAQ rich results on 2026-05-07 (developers.google.com/search/updates)"

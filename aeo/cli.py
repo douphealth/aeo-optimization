@@ -87,8 +87,8 @@ def due(day, slot: str, cfg) -> list[str]:
 
 # Closing actions a module no longer finds is opt-in (C6): a module that recomputes ALL its findings on a site returns
 # "current_keys": {"<source or source prefix>": [store.action_keys of every current finding, held, capped and not
-# promoted ones included]}, and main() sweeps exactly those (source, site) pairs. gsc, bing, monetize and links opt
-# in. indexation closes its own asks after a reliable read; opportunities, triage and every event-style source
+# promoted ones included]}, and main() sweeps exactly those (source, site) pairs. gsc, bing, monetize, links,
+# opportunities and triage opt in. indexation closes its own asks after a reliable read; event-style sources
 # (crawler regressions, publish-to-index, the once-per-update Google action, entity) are never swept.
 
 

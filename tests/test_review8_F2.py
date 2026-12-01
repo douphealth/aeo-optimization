@@ -237,8 +237,8 @@ def test_a_standup_close_of_the_paste_action_is_not_the_owners_decision(home, mo
     store.write_json(store.data("audit", f"{DOMAIN}.json"),
                      {"plantastichaven.com/b": {"url": url, "checked": str(DAY + timedelta(days=1)), "issues": []}})
     closed = standup.maintain_tracker(SITE, DAY + timedelta(days=2))
-    assert [c["key"] for c in closed] == [f"refresh-seo:{rec['id']}"] and "resolved on" in closed[0]["evidence"]
-    R.run(ctx(day=DAY + timedelta(days=2)), SITE, apply=True)          # still no helper: the ask comes back
+    assert closed == []   # an audit cannot prove the approved SEO text is live: the standup leaves the ask open
+    R.run(ctx(day=DAY + timedelta(days=2)), SITE, apply=True)          # still no helper: the ask stays
     r = R.find(rec["id"])[2]
     assert "seo_meta" not in r and r["manual"] and [a["key"] for a in store.open_actions(DOMAIN)] == [f"refresh-seo:{rec['id']}"]
     wp.features = frozenset({"seo_meta"})

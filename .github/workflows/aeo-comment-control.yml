@@ -17,8 +17,9 @@ permissions:
 # Not the autopilot's group: a pending comment must never displace a pending autopilot run (a concurrency group
 # keeps one pending run). Only control/decisions/ is committed here, one new file per decision, so pushes from both
 # rebase cleanly; control/settings.json (pause, fix switches) is written by the control run that applies the decision.
-# The control run started below does join the autopilot's group, where the next hourly wake-up can replace it while
-# it waits; that wake-up applies pending decisions itself, so a decision saved here is never lost.
+# The control run started below joins the autopilot's group. An hourly wake-up yields to it (its gate job sees the
+# run waiting) instead of replacing it, and any later wake-up applies pending decisions itself, so a decision saved
+# here is never lost.
 concurrency:
   group: aeo-comment-control
   cancel-in-progress: false
