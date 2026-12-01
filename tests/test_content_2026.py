@@ -255,7 +255,7 @@ def test_seo_fields_are_written_through_the_helper_else_one_paste_action(home, m
     R.run(ctx(day=DAY + timedelta(days=1)), SITE, apply=True)
     acts = store.open_actions("plantastichaven.com")
     assert [a["key"] for a in acts] == [f"refresh-seo:{rec2['id']}"] and "SEO title → New title" in acts[0]["action"]
-    store.close_action(acts[0]["id"], DAY, "pasted")                         # the owner closes it: never raised again
+    store.close_action(acts[0]["id"], DAY, "closed by hand")                 # the owner closes it (aeo done): never raised again
     R.run(ctx(day=DAY + timedelta(days=2)), SITE, apply=True)
     assert not store.open_actions("plantastichaven.com")
 

@@ -71,12 +71,14 @@ def gap(kind: str, title: str, page: str, est_clicks_28d: float, evidence: str, 
     return g
 
 
-def gather(site: Site) -> list[dict]:
+def gather(site: Site, owner: str = "owner") -> list[dict]:
+    """Every valued finding of the site as a plan gap. `owner` is the site owner (ctx.owner): the work only they can
+    decide, such as a new page, is theirs here as in the module that raised it."""
     d, v = site.domain, site.value_per_visit
     out = []
     g = store.read_json(store.data("gsc", f"{d}.json"), {}) or {}
     for it in g.get("items", []):
-        if it.get("held"):   # held for a core update (gsc.py): judged once the update has settled, not valued now
+        if it.get("held"):   # held for a core or spam update (gsc.py): judged once the update has settled, not valued now
             continue
         out.append(gap(it["type"], it["action"], it.get("page", ""), it["est_clicks"], it.get("evidence", ""), "agent", v))
     idx = store.read_json(store.data("indexation", f"{d}.json"), {}) or {}
@@ -105,7 +107,8 @@ def gather(site: Site) -> list[dict]:
     opp = store.read_json(store.data("opportunities", f"{d}.json"), {}) or {}
     for it in opp.get("items", []):
         if it.get("type") in ("striking", "gap", "decay"):
-            out.append(gap(it["type"], it["action"], it.get("page", ""), it.get("impact", 0), f"{int(it.get('impressions', 0))} impr.", "agent", v))
+            who = owner if it["type"] == "gap" else "agent"          # a new page is owner-gated (opportunities.py)
+            out.append(gap(it["type"], it["action"], it.get("page", ""), it.get("impact", 0), f"{int(it.get('impressions', 0))} impr.", who, v))
         elif it.get("type") == "template":   # real fix, but no click estimate the data supports
             out.append(gap("template", it["action"], "", 0.0, "sitewide title template; not valued in clicks", "Eng", v))
     out.sort(key=lambda x: -x["score"])
@@ -180,7 +183,7 @@ def markdown(site: Site, res: dict) -> str:
 
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
-    gaps = gather(site)
+    gaps = gather(site, ctx.owner)
     res = {"updated": str(day), "headline": headline(gaps), "phases": build_plan(gaps), "other": other_streams(site),
            "profiles": {k: {"confidence": c, "effort_weeks": e, "area": a} for k, (c, e, a) in PROFILES.items()}, "gaps": gaps[:200]}
     if site.value_per_visit:

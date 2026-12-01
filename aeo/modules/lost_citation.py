@@ -17,6 +17,8 @@ from datetime import timedelta
 
 PRIOR_DAYS, PRESENT_MIN, ABSENT_RUN = 7, 4, 3
 HISTORY_DAYS = 45
+LOSS = ("LOST NAME", "LOST CITE", "TAKEOVER")
+POST_LINES = 12                   # the channel post's line cap (publish() keeps the first 12)
 
 from .. import store
 from ..compare import best_owned_page, competitor_domains, fetch_page, page_gaps
@@ -199,18 +201,35 @@ def run(ctx: Ctx, site: Site) -> dict:
     head = f"*AEO alert — {store.fmt_day(day)}* · {lost} lost · {counts['TAKEOVER']} takeovers · {counts['WIN']} wins · {referrals}" + \
            "".join(f" (no {g} data)" for g in gaps)
     details = ctx.master_link(site, "Alert log")
-    if not flags:
-        lines = [head, "Do next: nothing today.", f"{len(y_rows)} answers · named {sum(a['named'] for a in y_rows)} · cited {sum(a['cited'] for a in y_rows)}"]
+    actionable = [f for f in flags if f["type"] in LOSS and not f["fix"].startswith("no action")]
+    # the ChatGPT name rate halved: news for the owner even when no flag is new today (the first days of a broad loss
+    # raise no stable-loss flag yet, and a loss alerted already is not re-flagged). Unless a ChatGPT loss flag already
+    # carries the fix, the post and the DM name the drop and the answers behind it.
+    chat_y = [a for a in y_rows if a["engine"] == "chatgpt"]
+    chat_b = [a for a in b_rows if a["engine"] == "chatgpt"]
+    rate_y = sum(a["named"] for a in chat_y) / len(chat_y) if chat_y else None
+    rate_b = sum(a["named"] for a in chat_b) / len(chat_b) if chat_b else None
+    rate_drop = rate_y is not None and bool(rate_b) and rate_y < rate_b / 2
+    chat_loss = [f for f in actionable if f["engine"] == "chatgpt"]
+    drop_why = f"ChatGPT name rate {rate_y:.0%} today vs {rate_b:.0%} last week" if rate_drop else ""
+    drop_do = (rate_drop_action(chat_y, chat_b, ctx.link(f"data/answers/{site.domain}/{day}.jsonl"))
+               if rate_drop and not chat_loss else "")
+    tally = f"{len(y_rows)} answers · named {sum(a['named'] for a in y_rows)} · cited {sum(a['cited'] for a in y_rows)}"
+    if not flags and not drop_do:
+        lines = [head, "Do next: nothing today.", tally]
+    elif not flags:
+        lines = [head, "*Do next*", f"1. {ctx.owner}: {drop_do}", "*Why*", f"• {drop_why}", tally]
     else:
-        actionable = [f for f in flags if f["type"] in ("LOST NAME", "LOST CITE", "TAKEOVER") and not f["fix"].startswith("no action")]
         lines = [head, "*Do next*"]
         for i, f in enumerate(actionable[:3], 1):
             owner = "agent" if f["fix"].startswith("edit") else ctx.owner
             lines.append(f'{i}. {owner}: {f["fix"]} — "{f["question"]}" ({f["engine"]})')
-        if not actionable:
+        if drop_do:
+            lines.append(f"{len(actionable[:3]) + 1}. {ctx.owner}: {drop_do}")
+        elif not actionable:
             lines.append("Nothing to fix: wins and new sources only.")
         lines.append("*Why*")
-        why = []
+        why = [f"• {drop_why}"] if drop_do else []
         for f in flags:
             if f["type"] in ("LOST NAME", "LOST CITE"):
                 why.append(f'• {f["engine"]} · "{f["question"]}" · {f["detail"]}')
@@ -221,7 +240,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         new_sources = [f for f in flags if f["type"] == "NEW SOURCE"]
         if new_sources:
             why.append("• new sources: " + ", ".join(f"{f['domain']} ({f['detail'].split()[2]})" for f in new_sources[:4]) + " → weekly hunt")
-        lines += why[:5] + [f"Details → {details}"]
+        lines += why[:min(5, POST_LINES - 1 - len(lines))] + [f"Details → {details}"]   # Details stays under the cap
     res = publish(ctx, "lost-citation", site, lines)
     # action tracker rows for the fixes (deduplicated)
     for f in flags:
@@ -234,35 +253,35 @@ def run(ctx: Ctx, site: Site) -> dict:
     dm = None
     by_engine = Counter(f["engine"] for f in flags if f["type"] in ("LOST NAME", "LOST CITE"))
     brand_lost = [f for f in flags if f.get("monitor") == "brand" and f["type"] in ("LOST NAME", "LOST CITE")]
-    chat_y = [a for a in y_rows if a["engine"] == "chatgpt"]
-    chat_b = [a for a in b_rows if a["engine"] == "chatgpt"]
-    rate_y = sum(a["named"] for a in chat_y) / len(chat_y) if chat_y else None
-    rate_b = sum(a["named"] for a in chat_b) / len(chat_b) if chat_b else None
-    reason = None
+    # the DM's Do comes from the flag behind its reason, never from a WIN or a NEW SOURCE
+    reason, top = None, None
     if brand_lost:
-        reason = f'brand question lost: "{brand_lost[0]["question"]}" ({brand_lost[0]["engine"]})'
+        reason, top = f'brand question lost: "{brand_lost[0]["question"]}" ({brand_lost[0]["engine"]})', brand_lost[0]
     elif by_engine and by_engine.most_common(1)[0][1] >= 3:
         e, n = by_engine.most_common(1)[0]
         reason = f"{n} lost flags on {e} today"
-    elif rate_y is not None and rate_b and rate_y < rate_b / 2:
-        # on purpose independent of the flags: the first days of a broad loss raise no stable-loss flag yet, and a
-        # loss alerted already is not re-flagged, but the drop in the name rate is still news for the owner
-        reason = f"ChatGPT name rate {rate_y:.0%} today vs {rate_b:.0%} last week"
+        top = next(f for f in flags if f["type"] in ("LOST NAME", "LOST CITE") and f["engine"] == e)
+    elif rate_drop:
+        reason, top = drop_why, (chat_loss[0] if chat_loss else None)
     if reason:
-        top = next((f for f in flags if f["type"] != "NEW SOURCE"), flags[0] if flags else None)
-        do = top.get("fix", "review the alert") if top else rate_drop_action(chat_y, chat_b)
+        do = top.get("fix", "review the alert") if top else drop_do
         dm = owner_dm(ctx, "lost-citation", site, [reason, f"Post → reports/{day}/lost-citation.md",
                                                      f"Do: {do}", "Reply here if a decision is needed."])
     return {"flags": len(flags), "counts": dict(counts), "post": res, "dm": dm}
 
 
-def rate_drop_action(chat_y: list[dict], chat_b: list[dict]) -> str:
-    """The DM's one thing to do when the ChatGPT name rate halved and no flag is new today: the questions ChatGPT
-    named in the prior 7 days and did not name today."""
+def rate_drop_action(chat_y: list[dict], chat_b: list[dict], where: str = "") -> str:
+    """The one thing to do when the ChatGPT name rate halved and no ChatGPT loss flag carries a fix: the questions
+    ChatGPT named in the prior 7 days and did not name today; when none of them was asked today (the panel rotates),
+    today's questions and the file holding today's answers (`where`)."""
     named_before = {a["qid"] for a in chat_b if a.get("named")}
     dropped = list(dict.fromkeys(a.get("question") or a["qid"] for a in chat_y if a["qid"] in named_before and not a.get("named")))
     if dropped:
         more = f" and {len(dropped) - 1} more" if len(dropped) > 1 else ""
         return f'review ChatGPT\'s answers to "{dropped[0]}"{more}: named in the prior 7 days, not today'
     named_y = sum(1 for a in chat_y if a.get("named"))
-    return f"review today's {len(chat_y)} ChatGPT answers ({named_y} name us) in the Alert log"
+    asked = list(dict.fromkeys(a.get("question") or a["qid"] for a in chat_y))
+    more = f" and {len(asked) - 1} more" if len(asked) > 1 else ""
+    n = len(chat_y)
+    return (f"review today's {n} ChatGPT answer{'s' if n != 1 else ''} ({named_y} name us), to \"{asked[0]}\"{more}"
+            + (f": {where}" if where else ""))

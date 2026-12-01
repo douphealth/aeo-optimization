@@ -62,7 +62,9 @@ def test_name_rate_drop_without_a_flag_sends_the_dm_instead_of_crashing(home):
     rows += [_answer(DAY, q, "chatgpt") for q in ("q1", "q2", "q3")]
     _write_answers(rows)
     out = lost_citation.run(ctx(), SITE)
-    assert out["flags"] == 0 and out["post"]["lines"][1] == "Do next: nothing today."
+    # review 8 item 16: the post names the drop the DM escalates, never "nothing today"
+    assert out["flags"] == 0 and out["post"]["lines"][1:3] == [
+        "*Do next*", '1. owner: review ChatGPT\'s answers to "question q1" and 2 more: named in the prior 7 days, not today']
     dm = out["dm"]["lines"]
     assert dm[0] == "ChatGPT name rate 0% today vs 100% last week"
     assert dm[2] == 'Do: review ChatGPT\'s answers to "question q1" and 2 more: named in the prior 7 days, not today'
@@ -88,7 +90,9 @@ def test_rate_drop_action_without_a_dropped_question():
     from aeo.modules.lost_citation import rate_drop_action
     y = [{"qid": "q4", "question": "question q4", "named": False}]
     b = [{"qid": "q1", "question": "question q1", "named": True}]
-    assert rate_drop_action(y, b) == "review today's 1 ChatGPT answers (0 name us) in the Alert log"
+    # review 8 item 16: the Alert log holds no answers; the fallback names today's questions and, given, their file
+    assert rate_drop_action(y, b) == 'review today\'s 1 ChatGPT answer (0 name us), to "question q4"'
+    assert rate_drop_action(y, b, "data/answers/x.com/2026-12-01.jsonl").endswith(': data/answers/x.com/2026-12-01.jsonl')
 
 
 def test_the_fix_inspects_the_page_cited_before_the_loss_not_a_title_match(home, monkeypatch):

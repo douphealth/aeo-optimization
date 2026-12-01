@@ -15,6 +15,12 @@
 
 CTR rewrites, page-1 pushes, cannibalization and declining pages come from search-console-seo (gsc.py),
 which runs first; queries it already covers are skipped here so no fix is counted twice.
+
+Every action carries a stable key (item_key: its type and page, query or title suffix), so a finding whose numbers
+move stays one row. Each run reports the keys of every finding it evaluated (`current_keys`, C6, per `seo:<type>`):
+held new-page candidates and videos past the cap of 3 included, so the autopilot closes only asks whose finding is
+gone. A type the run could not evaluate is left out: striking and video without Search Console queries, decay
+without a snapshot 3+ weeks old or once search-console-seo has a prior window, the template without an audit.
 """
 from __future__ import annotations
 
@@ -172,10 +178,11 @@ def worth_a_video(q: dict) -> bool:
     return _num(q.get("impressions")) >= VIDEO_MIN_IMPRESSIONS and 0 < pos <= VIDEO_MAX_POSITION
 
 
-def videos(sd, audit_rows: dict, skip_q: set, floor: bool = False) -> list[dict]:
+def videos(sd, audit_rows: dict, skip_q: set, floor: bool = False, limit: int | None = MAX_VIDEOS) -> list[dict]:
     """Up to 3 visual queries (a task you show, not every "how to") with impressions, one per page: a short video
     embedded on the page. Unvalued: the data cannot say what a video earns. `floor` keeps only queries worth a video
-    (worth_a_video); run() always sets it, so no owner is asked to record a video for a handful of impressions."""
+    (worth_a_video); run() always sets it, so no owner is asked to record a video for a handful of impressions.
+    `limit` None lists every candidate (run() reports them all as current findings)."""
     best: dict[str, dict] = {}
     for q in sorted(sd.queries, key=lambda r: -_num(r["impressions"])):
         if q["query"] in skip_q or not _num(q["impressions"]) or not VISUAL.search(q["query"]) or not q.get("page"):
@@ -184,7 +191,7 @@ def videos(sd, audit_rows: dict, skip_q: set, floor: bool = False) -> list[dict]
             continue
         best.setdefault(norm_url(q["page"]), q)
     out = []
-    for q in list(best.values())[:MAX_VIDEOS]:
+    for q in list(best.values())[:limit]:
         page = (audit_rows.get(norm_url(q["page"])) or {}).get("url") or q["page"]
         out.append({"type": "video", "page": page, "query": q["query"], "clicks": q["clicks"], "impressions": q["impressions"],
                     "position": q["position"], "action": f'record a short video answering "{q["query"]}" and embed it on '
@@ -240,7 +247,7 @@ def title_template(audit_rows: dict) -> dict | None:
     if n < 0.6 * len(long_titles):
         return None
     return {"action": f'drop "{suffix.strip()}" from the SEO title template (fixes {n} titles over 65 characters at once)',
-            "evidence": f"{n} of {len(long_titles)} long titles end with \"{suffix.strip()}\""}
+            "evidence": f"{n} of {len(long_titles)} long titles end with \"{suffix.strip()}\"", "suffix": suffix.strip()}
 
 
 def _snapshot(site: Site, sd, day) -> dict:
@@ -250,6 +257,77 @@ def _snapshot(site: Site, sd, day) -> dict:
         store.write_json(folder / f"{day}.json", {k: v["clicks"] for k, v in sd.pages.items()}, indent=None)
     old = sorted(p for p in folder.glob("*.json") if p.stem <= str(day - timedelta(days=21))) if folder.exists() else []
     return store.read_json(old[-1], {}) if old else {}
+
+
+def action_text(it: dict) -> str:
+    """The text an item's action carries: what run() passes to add_action, so current_keys lists the same keys."""
+    if it["type"] in ("striking", "decay"):
+        return f"{it['action']} on {urlsplit(it['page']).path if it['page'] else 'a new page'}"
+    return it["action"]
+
+
+def item_key(it: dict) -> str:
+    """A finding's stable action key (C6): its type and what it is about, never its numbers, so "fixes 435 titles"
+    and "fixes 432 titles" stay one action: the title suffix (template), the page (questions, decay), the query (gap,
+    video), the page and the query (striking)."""
+    page = norm_url(it.get("page") or "")
+    ident = {"template": it.get("suffix", ""), "questions": page, "decay": page,
+             "striking": f"{page} {it.get('query', '')}"}.get(it["type"], it.get("query", ""))
+    return f"seo {it['type']} {store._key(str(ident or ''))}"
+
+
+def _names(it: dict, row: dict) -> bool:
+    """Whether an action raised before item_key names this finding: its quoted title suffix or query (and, for a
+    striking item, its page), or its page (questions, decay)."""
+    text, link = str(row.get("action", "")), norm_url(str(row.get("link") or ""))
+    if it["type"] == "template":
+        return bool(it.get("suffix")) and f'"{it["suffix"]}"' in text
+    if it["type"] in ("questions", "decay"):
+        return bool(it.get("page")) and link == norm_url(it["page"])
+    quoted = bool(it.get("query")) and f'"{it["query"]}"' in text
+    return quoted and (it["type"] != "striking" or link == norm_url(it.get("page") or ""))
+
+
+def adopt_legacy(domain: str, findings: list[dict], day) -> int:
+    """Open seo actions raised before item_key carry their text as key, numbers included ("fixes 435 titles", "these
+    4 questions"), so a finding whose numbers moved would look new and its action gone. Each current finding gives
+    its stable key to the open legacy action that names it (_names): the one worded as today, else the newest. Other
+    open copies of the same finding are closed as "same finding as #N". Returns how many rows changed."""
+    rows = store.actions()
+    mine = [r for r in rows if r.get("site") == domain and r.get("status") != "done" and str(r.get("source", "")).startswith("seo:")]
+    keyed = {(r["source"], r.get("key")): r for r in mine}
+    legacy = [r for r in mine if not str(r.get("key") or "").startswith("seo ")]
+    changed = 0
+    for it in findings:
+        src, k = f"seo:{it['type']}", item_key(it)
+        cands = [r for r in legacy if r["source"] == src and _names(it, r)]
+        if not cands:
+            continue
+        keep = keyed.get((src, k))
+        if keep is None:
+            worded = store._key(action_text(it))
+            keep = ([r for r in cands if r.get("key") == worded] or sorted(cands, key=lambda r: r["id"]))[-1]
+            keep["key"] = k
+            keyed[(src, k)] = keep
+        for r in cands:
+            legacy.remove(r)
+            if r is not keep:
+                r["status"], r["done"] = "done", str(day)
+                r["evidence"] = (r.get("evidence", "") + f" · done: same finding as #{keep['id']}").strip(" ·")
+        changed += len(cands)
+    if changed:
+        store.save_actions(rows)
+    return changed
+
+
+def current_keys(findings: list[dict], evaluated: set[str]) -> dict:
+    """The keys of every finding of each evaluated type, by action source (C6): held new-page candidates and capped
+    videos included. A type left out of `evaluated` is not judged, so its open actions stay."""
+    out = {f"seo:{t}": [] for t in sorted(evaluated)}
+    for it in findings:
+        if f"seo:{it['type']}" in out:
+            out[f"seo:{it['type']}"].extend(store.action_keys(action_text(it), item_key(it)))
+    return out
 
 
 def run(ctx: Ctx, site: Site) -> dict:
@@ -263,8 +341,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     covered = {(norm_url(i.get("page", "")), i.get("query", "")) for i in gsc.get("items", [])}
     split = {i.get("query", "") for i in gsc.get("items", []) if i.get("type") == "cannibalization"}
     snaps = _snapshot(site, sd, day)
-    items = find(site, sd, audit_rows, snaps if gsc.get("mode", "current-only") == "current-only" else {}, covered, split,
-                 video_floor=True)
+    current_only = gsc.get("mode", "current-only") == "current-only"
+    items = find(site, sd, audit_rows, snaps if current_only else {}, covered, split, video_floor=True)
+    found = list(items) + videos(sd, audit_rows, split, floor=True, limit=None)   # every finding, before gate and cap
     prev = store.read_json(store.data("opportunities", f"{site.domain}.json"), {}) or {}
     items, held, window_open = gate_new_pages(items, prev, day)
     raised = [i for i in items if i["type"] not in ("template", "video")][:3]      # these become actions and Do next
@@ -272,21 +351,29 @@ def run(ctx: Ctx, site: Site) -> dict:
     offered = window_open and any(i["type"] == "gap" for i in raised)
     last_new = str(day) if offered else prev.get("last_new_page", "")
     template = title_template(audit_rows)
+    tmpl = None
     if template:
-        store.add_action(site.domain, template["action"], "seo:template", "Eng", evidence=template["evidence"], impact=60.0, when=day)
-        items.append({"type": "template", "page": "", "query": "", "clicks": 0, "impressions": 0, "position": 0,
-                      "action": template["action"], "impact": 60.0})
+        tmpl = {"type": "template", "page": "", "query": "", "suffix": template["suffix"], "clicks": 0, "impressions": 0,
+                "position": 0, "action": template["action"], "impact": 60.0}
+        found.append(tmpl)
+    adopt_legacy(site.domain, found, day)
+    if tmpl:
+        store.add_action(site.domain, template["action"], "seo:template", "Eng", evidence=template["evidence"], impact=60.0, when=day,
+                         key=item_key(tmpl))
+        items.append(tmpl)
     store.write_json(store.data("opportunities", f"{site.domain}.json"), {"updated": str(day), "items": items[:300], "last_new_page": last_new,
                                                                          "new_pages_held": held})
     for it in raised:
-        where = urlsplit(it["page"]).path if it["page"] else "a new page"
         owner = ctx.owner if it["type"] == "gap" else "agent"           # a new page is the owner's call
-        store.add_action(site.domain, it["action"] if it["type"] in ("gap", "questions") else f"{it['action']} on {where}", f"seo:{it['type']}", owner,
-                         link=it["page"], evidence=f"{int(it['impressions'])} impressions, position {it['position']:.1f}", impact=it["impact"] or 0.0, when=day)
+        store.add_action(site.domain, action_text(it), f"seo:{it['type']}", owner, link=it["page"],
+                         evidence=f"{int(it['impressions'])} impressions, position {it['position']:.1f}", impact=it["impact"] or 0.0,
+                         when=day, key=item_key(it))
     vids = [i for i in items if i["type"] == "video"]
     if vids:
         store.add_action(site.domain, vids[0]["action"], "seo:video", ctx.owner, link=vids[0]["page"],
-                         evidence=f"{int(vids[0]['impressions'])} impressions; unvalued; {UTILITY_DOC}", when=day)
+                         evidence=f"{int(vids[0]['impressions'])} impressions; unvalued; {UTILITY_DOC}", when=day, key=item_key(vids[0]))
+    evaluated = {"questions", "gap"} | ({"striking", "video"} if sd.queries else set()) \
+        | ({"decay"} if current_only and snaps else set()) | ({"template"} if audit_rows else set())
     counts = {t: sum(1 for i in items if i["type"] == t) for t in ("striking", "questions", "gap", "video", "decay")}
     lines = ["*Do next*"]
     for n, it in enumerate([i for i in items if i["type"] != "video"][:3], 1):
@@ -306,7 +393,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     for it in [i for i in items if i["type"] != "video"][3:3 + max(0, min(5, room))]:
         lines.append(f"• {it['type']} · \"{it['query']}\" · pos {it['position']:.1f} · {int(it['impressions'])} impr.")
     lines.append(f"Details → {ctx.link(f'data/opportunities/{site.domain}.json')}")
-    return {"items": len(items), "counts": counts, "post": publish(ctx, "opportunities", site, lines)}
+    return {"items": len(items), "counts": counts, "current_keys": current_keys(found, evaluated),
+            "post": publish(ctx, "opportunities", site, lines)}
 
 
 def gate_new_pages(items: list[dict], prev: dict, day) -> tuple[list[dict], int, bool]:

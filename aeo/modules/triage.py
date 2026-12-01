@@ -19,6 +19,8 @@ Evidence rules on top of the script:
     relabelled `index-unknown`.
   - Owner reviews are queued only for URLs with search history (clicks or impressions) whose status
     comes from a current source; confirmed 5xx URLs without history become one site-level action.
+  - Each run reports every URL still in a review class (`current_keys`, C6), so the autopilot closes a review
+    only once its URL is fixed or gone; the 5xx ask stays while unverified Bing 5xx codes could still make it true.
 """
 from __future__ import annotations
 
@@ -233,13 +235,38 @@ def queue(res: dict) -> list[dict]:
             and r["status_source"] in CURRENT and r["clicks"] + r["impressions"] > 0]
 
 
+def review_text(url: str, cls: str, review: str) -> str:
+    """The owner action for one URL (the text add_action gets; its stable key is triage-<exact address>)."""
+    return f"review {urlsplit(url).path or '/'} ({cls}): {review.replace('-', ' ')}"
+
+
+def server_error_text(n: int) -> str:
+    return f"{n} URLs answer crawlers with a server error (5xx): make removed pages return 404/410 and fix the rest"
+
+
+def current_keys(rows: list[dict], n5: int) -> dict:
+    """Every finding this run classified (C6), as {"triage": keys}: each URL still in a review class, whatever its
+    risk, traffic, status source or indexation queue (a URL is resolved only once it leaves those classes or the
+    inventory), and the site-level 5xx ask while 3+ URLs answer 5xx, counting Bing's 5xx codes that could not be
+    re-checked live (unknown is not fixed)."""
+    keys = []
+    for r in rows:
+        if r["triage_classification"] in REVIEW:
+            keys += store.action_keys(review_text(r["url"], r["triage_classification"], r["recommended_review"]),
+                                      f"triage-{exact_key(r['url'])}")
+    unverified = sum(1 for r in rows if r["triage_classification"] == "server-error" and r["status_source"] not in CURRENT)
+    if n5 >= 3 or (unverified and n5 + unverified >= 3):
+        keys += store.action_keys(server_error_text(n5), "triage-5xx")
+    return {"triage": keys}
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     sd = load_search(site.domain)
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     idx = store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}
     technical = {norm_url(p["url"]) for p in idx.get("pages", []) if p.get("bucket") == "technical"}
-    res = analyze(site, sd, audit_rows, technical, day)
+    res = analyze(site, sd, audit_rows, technical, day, checker=live_check)
     if not res:
         store.log_run("triage", site.domain, "no URLs to triage yet (crawl and search data first)", day)
         return {"urls": 0}
@@ -255,7 +282,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     own = {r["url"] for r in todo[:5]}
     site_5xx = [u for u in res["confirmed_5xx"] if u not in own]
     for r in todo[:5]:
-        store.add_action(site.domain, f"review {urlsplit(r['url']).path or '/'} ({r['class']}): {r['review'].replace('-', ' ')}",
+        store.add_action(site.domain, review_text(r["url"], r["class"], r["review"]),
                          f"triage:{r['class']}", "owner", link=r["url"],
                          evidence=f"{r['reason']} · {int(r['clicks'])} clicks, {int(r['impressions'])} impr. (Google + Bing) · "
                                   f"status from {r['status_source']}",
@@ -263,7 +290,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     n5 = res["confirmed_5xx_count"] - (len(res["confirmed_5xx"]) - len(site_5xx))
     if n5 >= 3:
         eg = ", ".join(urlsplit(u).path for u in site_5xx[:3])
-        store.add_action(site.domain, f"{n5} URLs answer crawlers with a server error (5xx): make removed pages return 404/410 and fix the rest",
+        store.add_action(site.domain, server_error_text(n5),
                          "triage:server-error", "owner", evidence=f"confirmed by the crawl, Google or a live fetch · e.g. {eg}",
                          when=day, key="triage-5xx")
     c = res["counts"]
@@ -286,4 +313,5 @@ def run(ctx: Ctx, site: Site) -> dict:
                  f"{res['live_checked']} re-checked live")
     lines.append("Provisional (portfolio-growth-command-center): never an automatic redirect, delete or noindex decision")
     lines.append(f"Details → {ctx.link(f'data/triage/{site.domain}.csv')}")
-    return {"urls": res["urls"], "queued": min(len(todo), 5), "confirmed_5xx": n5, "post": publish(ctx, "triage", site, lines)}
+    return {"urls": res["urls"], "queued": min(len(todo), 5), "confirmed_5xx": n5, "current_keys": current_keys(rows, n5),
+            "post": publish(ctx, "triage", site, lines)}
