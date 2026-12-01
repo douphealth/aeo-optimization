@@ -6,7 +6,10 @@ Sources, first that works wins:
  2. `search_data_repo` in sites.yaml: a repository that already publishes these CSVs
     (data/gsc|bing|ga4/<domain>/...), e.g. douphealth/amazon-optimization. Read-only, no secret.
 
-Everything lands in data/search/<domain>/ as CSV plus meta.json saying where it came from.
+Everything lands in data/search/<domain>/ as CSV plus meta.json saying where it came from. The API also
+writes (docs/engine-contracts.md, C2): gsc_page_daily.csv (date x page, 120 days, fetched incrementally),
+gsc_brand_daily.csv (Google's branded/non-branded split, eligible properties only) and ga4_affiliate.csv
+(affiliate link clicks per page, 28 days). AI referrals count GA4's AI Assistant channel as well as known sources.
 """
 from __future__ import annotations
 
@@ -15,10 +18,15 @@ import io
 import json
 import os
 import re
+import threading
+import time
+import zlib
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import requests
 
@@ -27,9 +35,23 @@ from .config import Config, Site, norm_url
 
 AI_SOURCES = re.compile(r"(chatgpt\.com|chat\.openai\.com|openai|perplexity|claude\.ai|anthropic|gemini\.google|bard\.google|copilot\.microsoft|bing\.com/chat|you\.com|phind|mistral|grok|deepseek|meta\.ai)", re.I)
 GA4_AI_REGEX = r"chatgpt\.com|chat\.openai\.com|perplexity|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|you\.com|phind\.com|mistral\.ai|grok\.com|deepseek|meta\.ai"
+# GA4's default channel for ChatGPT, Gemini, Copilot, Grok and similar referrers; it leaves Google's AI Overviews and
+# AI Mode in Organic Search (https://support.google.com/analytics/answer/9756891). Counted next to the source regex.
+GA4_AI_CHANNEL = "AI Assistant"
 SC = "https://www.googleapis.com/auth/webmasters.readonly"
 GA = "https://www.googleapis.com/auth/analytics.readonly"
 LAG = 3
+PAGE_DAILY_DAYS = 120        # date x page rows kept (gsc_page_daily.csv)
+REFETCH_DAYS = 3             # the newest days are re-fetched until Google's numbers for them settle
+BRAND_FROM = date(2026, 2, 21)   # first day of Google's branded/non-branded classification
+BRAND_DAYS = 480             # Search Console keeps 16 months
+BRAND_RETRY_DAYS = 7         # a property Google does not classify is asked again after a week, not daily
+GA4_PAGE = 100000
+
+
+def is_ai_row(row: dict) -> bool:
+    """A GA4 row from an AI assistant: GA4's own AI Assistant channel, or a known AI source."""
+    return (row.get("channel") or "").strip() == GA4_AI_CHANNEL or bool(AI_SOURCES.search(row.get("source") or ""))
 
 
 def folder(domain: str) -> Path:
@@ -145,7 +167,109 @@ def pull_gsc(site: Site, sess, today: date, days: int = 28, log=print) -> bool:
     _meta(site.domain, "gsc", {"source": "api", "property": prop, "start": str(start), "end": str(end),
                                "prior_start": str(prior_start), "prior_end": str(prior_end), "pages_prior": True})
     log(f"[{site.domain}] Search Console: {len(pages)} pages, {len(pq)} page-queries from {prop} (+ prior window, devices, countries)")
+    # the long-range files are extras: one failing never undoes the set above
+    for name, pull_extra in (("date x page", pull_page_daily), ("branded split", pull_brand_daily)):
+        try:
+            pull_extra(sess, prop, site.domain, end, today, log=log)
+        except Exception as exc:
+            log(f"[{site.domain}] Search Console {name} skipped: {type(exc).__name__}: {exc}")
     return True
+
+
+def _ranges(days: list[date]) -> list[tuple[date, date]]:
+    """Consecutive days as (first, last) ranges: one API query per gap instead of one per day."""
+    out: list[tuple[date, date]] = []
+    for d in sorted(days):
+        if out and d == out[-1][1] + timedelta(days=1):
+            out[-1] = (out[-1][0], d)
+        else:
+            out.append((d, d))
+    return out
+
+
+PAGE_DAILY_FIELDS = ["date", "page", "clicks", "impressions", "position"]
+
+
+def pull_page_daily(sess, prop: str, domain: str, end: date, today: date, log=print) -> int:
+    """gsc_page_daily.csv: date x page for the last PAGE_DAILY_DAYS days, fetched incrementally.
+
+    Days already stored are kept; only missing days and the newest REFETCH_DAYS (still settling) are asked for.
+    A day inside the stored range without rows had no impressions, so it is not asked for again. A different
+    property means different numbers: everything is fetched again. Returns the number of days fetched."""
+    f = folder(domain)
+    path = f / "gsc_page_daily.csv"
+    start = end - timedelta(days=PAGE_DAILY_DAYS - 1)
+    meta = (store.read_json(f / "meta.json", {}) or {}).get("page_daily") or {}
+    covered: set[date] = set()
+    if path.exists() and meta.get("property") == prop and meta.get("start") and meta.get("end"):
+        a, b = date.fromisoformat(meta["start"]), date.fromisoformat(meta["end"])
+        covered = {a + timedelta(days=i) for i in range((b - a).days + 1)}
+    settling = end - timedelta(days=REFETCH_DAYS - 1)
+    window = [start + timedelta(days=i) for i in range(PAGE_DAILY_DAYS)]
+    need = [d for d in window if d not in covered or d >= settling]
+    new = []
+    for a, b in _ranges(need):
+        body = {"startDate": str(a), "endDate": str(b), "type": "web", "dataState": "final", "dimensions": ["date", "page"]}
+        new += [{"date": r["keys"][0], "page": r["keys"][1], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
+                 "position": round(r["position"], 2)} for r in _gsc_query(sess, prop, body)]
+    fetched = {str(d) for d in need}
+    keep = [r for r in (_read_csv(path) if covered else []) if str(start) <= r.get("date", "") <= str(end) and r["date"] not in fetched]
+    rows = sorted(keep + new, key=lambda r: (r["date"], r["page"]))
+    _write_csv(path, PAGE_DAILY_FIELDS, rows)
+    _meta(domain, "page_daily", {"source": "api", "property": prop, "start": str(start), "end": str(end),
+                                 "pulled": str(today), "days_fetched": len(need), "rows": len(rows)})
+    log(f"[{domain}] Search Console date x page: {len(need)} days fetched, {len(rows)} rows over {PAGE_DAILY_DAYS} days")
+    return len(need)
+
+
+BRAND_FIELDS = ["date", "branded_clicks", "branded_impressions", "nonbranded_clicks", "nonbranded_impressions"]
+
+
+def pull_brand_daily(sess, prop: str, domain: str, end: date, today: date, log=print) -> str:
+    """gsc_brand_daily.csv from the Search Analytics API's brandedClassification (added 2026-11-16, data from
+    2026-02-21, only for eligible properties: https://developers.google.com/search/blog/2026/11/search-analytics-api-update).
+
+    Google answers an ineligible property with no rows, and may reject the field outright (HTTP 400); both are
+    remembered as "unsupported" and asked again after BRAND_RETRY_DAYS. Returns "supported", "unsupported" or "waiting"."""
+    f = folder(domain)
+    path = f / "gsc_brand_daily.csv"
+    meta = (store.read_json(f / "meta.json", {}) or {}).get("brand") or {}
+    checked = meta.get("checked")
+    if meta.get("status") == "unsupported" and meta.get("property") == prop and checked \
+            and today < date.fromisoformat(checked) + timedelta(days=BRAND_RETRY_DAYS):
+        return "waiting"
+    start = max(BRAND_FROM, end - timedelta(days=BRAND_DAYS - 1))
+    if start > end:
+        return "waiting"
+    body = {"startDate": str(start), "endDate": str(end), "type": "web", "dataState": "final",
+            "dimensions": ["date", "brandedClassification"]}
+    reason = ""
+    try:
+        got = _gsc_query(sess, prop, body)
+    except requests.HTTPError as exc:
+        if exc.response is None or exc.response.status_code != 400:
+            raise   # an outage or a permission problem says nothing about eligibility
+        got, reason = [], f"rejected by the API (HTTP 400): {exc.response.text[:160]}"
+    days: dict[str, dict] = {}
+    for r in got:
+        d, kind = r["keys"][0], (r["keys"][1] or "").upper()
+        prefix = {"BRANDED": "branded", "NON_BRANDED": "nonbranded"}.get(kind)
+        if prefix:
+            row = days.setdefault(d, {k: 0 for k in BRAND_FIELDS[1:]} | {"date": d})
+            row[f"{prefix}_clicks"] += int(r["clicks"])
+            row[f"{prefix}_impressions"] += int(r["impressions"])
+    if not days:
+        # "absent otherwise": an old file would read as current data
+        path.unlink(missing_ok=True)
+        _meta(domain, "brand", {"status": "unsupported", "property": prop, "checked": str(today),
+                                "reason": reason or "no rows: Google returns none for properties it does not classify"})
+        log(f"[{domain}] Search Console branded split: not available for {prop}; asking again in {BRAND_RETRY_DAYS} days")
+        return "unsupported"
+    _write_csv(path, BRAND_FIELDS, [days[d] for d in sorted(days)])
+    _meta(domain, "brand", {"status": "supported", "source": "api", "property": prop, "start": str(start), "end": str(end),
+                            "pulled": str(today), "checked": str(today)})
+    log(f"[{domain}] Search Console branded split: {len(days)} days")
+    return "supported"
 
 
 # ---------------- URL Inspection (index status per URL) ----------------
@@ -154,31 +278,67 @@ INDEX_FIELDS = ["url", "inspected", "verdict", "coverage", "indexing_state", "ro
                 "google_canonical", "user_canonical", "last_crawl", "crawled_as"]
 
 
-def inspect_urls(sess, prop: str, urls: list[str], today: date, log=print) -> list[dict]:
-    """Search Console URL Inspection API (read-only; quota 2,000 URLs a day per property)."""
-    out = []
-    for url in urls:
+INSPECT_EVERY = 6            # days before a URL is due again ...
+INSPECT_SPREAD = 7           # ... plus 0-6 more by URL, so URLs inspected on one day do not all fall due on one day
+INSPECT_WORKERS = 4          # Google allows 600 inspections a minute and 2,000 a day per property
+                             # (https://developers.google.com/webmaster-tools/limits)
+INSPECT_BUDGET_S = 20 * 60   # per pull, shared by the sites; URLs left over stay due for the next run
+
+
+def inspect_due_days(url: str) -> int:
+    """Days between two inspections of this URL: 6-12, fixed per URL (crc32, not Python's per-process hash)."""
+    return INSPECT_EVERY + zlib.crc32(norm_url(url).encode("utf-8")) % INSPECT_SPREAD
+
+
+def _inspection_row(url: str, today: date, data: dict) -> dict:
+    s = (data.get("inspectionResult") or {}).get("indexStatusResult") or {}
+    return {"url": url, "inspected": str(today), "verdict": s.get("verdict", ""), "coverage": s.get("coverageState", ""),
+            "indexing_state": s.get("indexingState", ""), "robots_txt": s.get("robotsTxtState", ""),
+            "page_fetch": s.get("pageFetchState", ""), "google_canonical": s.get("googleCanonical", ""),
+            "user_canonical": s.get("userCanonical", ""), "last_crawl": (s.get("lastCrawlTime") or "")[:10],
+            "crawled_as": s.get("crawledAs", "")}
+
+
+def inspect_urls(sess, prop: str, urls: list[str], today: date, log=print, workers: int = INSPECT_WORKERS,
+                 deadline: float | None = None) -> list[dict]:
+    """Search Console URL Inspection API (read-only), `workers` at a time. Stops asking at the daily quota (429)
+    or at `deadline` (time.monotonic()); the URLs not asked keep their old row and stay due."""
+    stop = threading.Event()
+
+    def one(url: str):
+        if stop.is_set() or (deadline is not None and time.monotonic() > deadline):
+            return "skipped"
         try:
             r = sess.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
                           json={"inspectionUrl": url, "siteUrl": prop}, timeout=60)
             if r.status_code == 429:
-                log(f"URL Inspection quota reached after {len(out)} URLs")
-                break
+                stop.set()
+                return "quota"
             r.raise_for_status()
-        except requests.RequestException as exc:
+            return _inspection_row(url, today, r.json())
+        except (requests.RequestException, ValueError) as exc:
             log(f"URL Inspection {url}: {exc}")
-            continue
-        s = (r.json().get("inspectionResult") or {}).get("indexStatusResult") or {}
-        out.append({"url": url, "inspected": str(today), "verdict": s.get("verdict", ""), "coverage": s.get("coverageState", ""),
-                    "indexing_state": s.get("indexingState", ""), "robots_txt": s.get("robotsTxtState", ""),
-                    "page_fetch": s.get("pageFetchState", ""), "google_canonical": s.get("googleCanonical", ""),
-                    "user_canonical": s.get("userCanonical", ""), "last_crawl": (s.get("lastCrawlTime") or "")[:10],
-                    "crawled_as": s.get("crawledAs", "")})
+            return "failed"
+
+    if not urls:
+        return []
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        results = list(pool.map(one, urls))
+    out = [r for r in results if isinstance(r, dict)]
+    left = sum(1 for r in results if r in ("skipped", "quota"))
+    if "quota" in results:
+        log(f"URL Inspection quota reached after {len(out)} URLs; {left} carried over")
+    elif left:
+        log(f"URL Inspection time budget used after {len(out)} URLs; {left} carried over to the next run")
     return out
 
 
-def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print) -> int:
-    """Re-inspect the URLs whose index status matters most: never inspected, not indexed, then the oldest checks."""
+def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, deadline: float | None = None) -> int:
+    """Re-inspect the URLs whose index status matters most: never inspected, not indexed, then the oldest checks.
+
+    A URL is due `inspect_due_days(url)` days after its last inspection, by this engine or by the portfolio
+    repository (pull merges that copy into gsc_index.csv before this runs, newest row winning), so a URL the
+    sibling engine inspected recently is not asked again."""
     prop = gsc_property(sess, site)
     if not prop:
         return 0
@@ -196,9 +356,12 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print) ->
             return (0, "")
         indexed = r.get("verdict") == "PASS"
         return (2 if indexed else 1, r.get("inspected", ""))
-    cutoff = str(today - timedelta(days=6))
-    todo = [u for u in sorted(wanted, key=rank) if (known.get(norm_url(u)) or {}).get("inspected", "") < cutoff][:limit]
-    rows = inspect_urls(sess, prop, todo, today, log=log)
+
+    def due(u: str) -> bool:
+        return (known.get(norm_url(u)) or {}).get("inspected", "") < str(today - timedelta(days=inspect_due_days(u)))
+    todo = [u for u in sorted(wanted, key=rank) if due(u)][:limit]
+    # the budget is passed only when there is one, so simple stand-ins for inspect_urls keep working
+    rows = inspect_urls(sess, prop, todo, today, log=log, **({"deadline": deadline} if deadline is not None else {}))
     for r in rows:
         known[norm_url(r["url"])] = r
     _write_csv(f / "gsc_index.csv", INDEX_FIELDS, sorted(known.values(), key=lambda r: r["url"]))
@@ -254,6 +417,24 @@ def windows_archived(domain: str) -> list[tuple[date, date, Path]]:
 
 # ---------------- GA4 AI referrals ----------------
 
+def _ga4_report(sess, prop: str, body: dict) -> list[dict]:
+    """GA4 Data API runReport, every page of it (offset/limit until rowCount)."""
+    url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
+    rows, offset = [], 0
+    while True:
+        r = sess.post(url, json={**body, "limit": GA4_PAGE, "offset": offset}, timeout=120)
+        r.raise_for_status()
+        data = r.json() or {}
+        batch = data.get("rows") or []
+        rows += batch
+        offset += len(batch)
+        if not batch or offset >= int(data.get("rowCount") or 0):
+            return rows
+
+
+AI_REFERRAL_FIELDS = ["date", "source", "landing", "sessions", "new_users", "key_events", "channel"]
+
+
 def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
     if not site.ga4_properties:
         return False
@@ -261,40 +442,102 @@ def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
     for prop in site.ga4_properties:
         body = {
             "dateRanges": [{"startDate": str(start), "endDate": str(end)}],
-            "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "landingPage"}],
+            "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "landingPage"}, {"name": "sessionDefaultChannelGroup"}],
             "metrics": [{"name": "sessions"}, {"name": "newUsers"}, {"name": "keyEvents"}],
-            "dimensionFilter": {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": GA4_AI_REGEX, "caseSensitive": False}}},
-            "limit": 100000,
+            # a known AI source, or a session GA4 itself files under the AI Assistant channel
+            "dimensionFilter": {"orGroup": {"expressions": [
+                {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": GA4_AI_REGEX, "caseSensitive": False}}},
+                {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": GA4_AI_CHANNEL}}},
+            ]}},
         }
         try:
-            r = sess.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport", json=body, timeout=120)
-            r.raise_for_status()
+            got = _ga4_report(sess, str(prop), body)
         except Exception as exc:
             log(f"[{site.domain}] GA4 {prop}: {exc}")
             continue
         rows = []
-        for row in r.json().get("rows", []) or []:
-            d, src, landing = (v["value"] for v in row["dimensionValues"])
+        for row in got:
+            d, src, landing, channel = (v["value"] for v in row["dimensionValues"])
             sessions, new_users, key_events = (float(v["value"]) for v in row["metricValues"])
             rows.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "source": src, "landing": landing,
-                         "sessions": int(sessions), "new_users": int(new_users), "key_events": int(key_events)})
-        _write_csv(folder(site.domain) / "ai_referrals.csv", ["date", "source", "landing", "sessions", "new_users", "key_events"], rows)
-        _meta(site.domain, "ga4", {"source": "api", "property": str(prop), "start": str(start), "end": str(end)})
-        log(f"[{site.domain}] GA4: {sum(x['sessions'] for x in rows)} AI-referral sessions in 35 days ({prop})")
+                         "sessions": int(sessions), "new_users": int(new_users), "key_events": int(key_events), "channel": channel})
+        _write_csv(folder(site.domain) / "ai_referrals.csv", AI_REFERRAL_FIELDS, rows)
+        _meta(site.domain, "ga4", {"source": "api", "property": str(prop), "start": str(start), "end": str(end),
+                                   "channels": [GA4_AI_CHANNEL, "source regex"]})
+        assistant = sum(x["sessions"] for x in rows if x["channel"] == GA4_AI_CHANNEL)
+        log(f"[{site.domain}] GA4: {sum(x['sessions'] for x in rows)} AI-referral sessions in 35 days "
+            f"({assistant} in GA4's AI Assistant channel; {prop})")
+        try:
+            pull_ga4_affiliate(site, sess, str(prop), today, log=log)
+        except Exception as exc:   # the AI-referral file above stands on its own
+            log(f"[{site.domain}] GA4 affiliate clicks skipped: {type(exc).__name__}: {exc}")
         return True
     return False
 
 
+AFFILIATE_FIELDS = ["page", "link_domain", "clicks", "sessions"]
+AFFILIATE_DAYS = 28
+ZERO_CLICK_MIN_SESSIONS = 10   # pages without an affiliate click are listed from this many sessions (keeps the file small)
+
+
+def pull_ga4_affiliate(site: Site, sess, prop: str, today: date, log=print) -> int:
+    """ga4_affiliate.csv: affiliate link clicks per page and link domain, with the page's sessions, last 28 days.
+
+    Clicks are GA4 enhanced-measurement outbound `click` events (dimensions linkDomain, linkUrl), kept when the
+    link goes to an affiliate host (aeo.page.AFFILIATE_HOST) or to a /go/-style path on the site itself
+    (AFFILIATE_PATH). `sessions` is per page and repeats on each of a page's rows: never sum it across rows.
+    Pages with sessions and no affiliate click get one row with an empty link_domain and 0 clicks.
+    meta ga4_affiliate.outbound_clicks counts every outbound click, so 0 there means the clicks are not measured
+    (Enhanced measurement > Outbound clicks off), not that nobody clicked."""
+    from .page import AFFILIATE_HOST, AFFILIATE_PATH
+    start, end = today - timedelta(days=AFFILIATE_DAYS), today - timedelta(days=1)
+    rng = [{"startDate": str(start), "endDate": str(end)}]
+    clicks = _ga4_report(sess, prop, {
+        "dateRanges": rng, "dimensions": [{"name": "pagePath"}, {"name": "linkDomain"}, {"name": "linkUrl"}],
+        "metrics": [{"name": "eventCount"}],
+        "dimensionFilter": {"filter": {"fieldName": "eventName", "stringFilter": {"matchType": "EXACT", "value": "click"}}},
+    })
+    sessions = _ga4_report(sess, prop, {"dateRanges": rng, "dimensions": [{"name": "pagePath"}], "metrics": [{"name": "sessions"}]})
+    per_page = {}
+    for row in sessions:
+        page = row["dimensionValues"][0]["value"]
+        if page and page != "(not set)":
+            per_page[page] = per_page.get(page, 0) + int(float(row["metricValues"][0]["value"]))
+    agg: dict[tuple[str, str], int] = defaultdict(int)
+    outbound = 0
+    for row in clicks:
+        page, domain, link = (v["value"] for v in row["dimensionValues"])
+        n = int(float(row["metricValues"][0]["value"]))
+        outbound += n
+        host = (domain or "").lower().removeprefix("www.")
+        if not page or page == "(not set)" or not host or host == "(not set)":
+            continue
+        if AFFILIATE_HOST.search(host) or (site.owns(host) and AFFILIATE_PATH.match(urlsplit(link or "").path or "")):
+            agg[(page, host)] += n
+    rows = [{"page": p, "link_domain": d, "clicks": n, "sessions": per_page.get(p, 0)} for (p, d), n in agg.items()]
+    clicked = {p for p, _ in agg}
+    rows += [{"page": p, "link_domain": "", "clicks": 0, "sessions": s} for p, s in per_page.items()
+             if p not in clicked and s >= ZERO_CLICK_MIN_SESSIONS]
+    rows.sort(key=lambda r: (-r["clicks"], -r["sessions"], r["page"], r["link_domain"]))
+    _write_csv(folder(site.domain) / "ga4_affiliate.csv", AFFILIATE_FIELDS, rows)
+    total = sum(agg.values())
+    _meta(site.domain, "ga4_affiliate", {"source": "api", "property": prop, "start": str(start), "end": str(end),
+                                         "pulled": str(today), "outbound_clicks": outbound, "affiliate_clicks": total})
+    log(f"[{site.domain}] GA4: {total} affiliate clicks on {len(clicked)} pages in {AFFILIATE_DAYS} days ({outbound} outbound clicks)")
+    return total
+
+
 # ---------------- Bing Webmaster ----------------
 
-def pull_bing(site: Site, client, user_sites: list[str], today: date, log=print) -> bool:
-    """Every Bing file for one site through the API (aeo/bingapi.py). False when the site is not verified."""
+def pull_bing(site: Site, client, user_sites: list[str], today: date, log=print, full: bool = False) -> bool:
+    """Every Bing file for one site through the API (aeo/bingapi.py). False when the site is not verified.
+    `full` re-pulls the per-page queries even when Bing has no newer weekly bucket."""
     from . import bingapi
     site_url = bingapi.resolve_site(site, user_sites)
     if not site_url:
         log(f"[{site.domain}] Bing: not a verified site in this Bing Webmaster account")
         return False
-    meta = bingapi.pull_site(client, site, site_url, folder(site.domain), today, log=log)
+    meta = bingapi.pull_site(client, site, site_url, folder(site.domain), today, log=log, full=full)
     _meta(site.domain, "bing", meta)
     if meta.get("crawl_ok"):
         _meta(site.domain, "bingcrawl", {"source": "api", "pulled": str(today), "crawl_end": meta.get("crawl_end")})
@@ -387,9 +630,14 @@ def _meta(domain: str, kind: str, value: dict) -> None:
     store.write_json(p, meta)
 
 
-def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, str]:
-    """Refresh search data for `sites`. Returns {domain: what was used}."""
+def pull(cfg: Config, sites: list[Site], today: date, log=print, full: bool = False,
+         inspect_budget_s: float = INSPECT_BUDGET_S) -> dict[str, str]:
+    """Refresh search data for `sites`. Returns {domain: what was used}.
+
+    URL Inspection shares `inspect_budget_s` of inspecting time across the sites: each site gets an equal part
+    of what is left when its turn comes, so time a small site does not use goes to the next ones."""
     status = {}
+    inspect_left = float(inspect_budget_s)
     sess_sc = sess_ga = None
     if google_info():
         try:
@@ -406,14 +654,14 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, st
         except Exception as exc:
             log(f"Bing auth failed: {exc}")
             bing_client = None
-    for site in sites:
+    for n, site in enumerate(sites):
         used = []
         try:
             if sess_sc and pull_gsc(site, sess_sc, today, log=log):
                 used.append("gsc-api")
             if sess_ga and pull_ga4(site, sess_ga, today, log=log):
                 used.append("ga4-api")
-            if bing_client and pull_bing(site, bing_client, bing_sites, today, log=log):
+            if bing_client and pull_bing(site, bing_client, bing_sites, today, log=log, full=full):
                 used.append("bing-api")
         except Exception as exc:  # one site failing must not stop the rest
             log(f"[{site.domain}] API pull failed: {exc}")
@@ -422,11 +670,14 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print) -> dict[str, st
             if pull_sibling(site, cfg.search_data_repo, log=log, skip=api):
                 used.append(f"repo:{cfg.search_data_repo}")
         if sess_sc:
+            began = time.monotonic()
+            deadline = began + max(0.0, inspect_left) / (len(sites) - n)
             try:
-                if refresh_index(site, sess_sc, today, limit=site.inspect_per_day, log=log):
+                if refresh_index(site, sess_sc, today, limit=site.inspect_per_day, log=log, deadline=deadline):
                     used.append("url-inspection")
             except Exception as exc:
                 log(f"[{site.domain}] URL Inspection failed: {exc}")
+            inspect_left -= time.monotonic() - began
         archive_window(site.domain)
         status[site.domain] = ", ".join(used) or "none"
     return status
@@ -454,8 +705,9 @@ class SearchData:
     bing_issues: list[dict] = field(default_factory=list)      # URLs Bing had trouble crawling
     daily: list[dict] = field(default_factory=list)
     query_daily: list[dict] = field(default_factory=list)
-    ai_referrals: list[dict] = field(default_factory=list)     # daily rows when GA4 API pulled
-    ga4_sources: list[dict] = field(default_factory=list)      # window totals per source (fallback)
+    ai_referrals: list[dict] = field(default_factory=list)     # daily rows when GA4 API pulled (all AI: filtered at the pull)
+    ga4_sources: list[dict] = field(default_factory=list)      # window totals per source (fallback; filter with is_ai_row)
+    ga4_affiliate: list[dict] = field(default_factory=list)    # page, link_domain, clicks, sessions (28 days)
     index: dict[str, dict] = field(default_factory=dict)       # norm url -> URL Inspection row
     sitemaps: list[dict] = field(default_factory=list)         # Search Console sitemap report
     meta: dict = field(default_factory=dict)
@@ -484,7 +736,19 @@ class SearchData:
         if self.ai_referrals:
             return sum(int(_num(r["sessions"])) for r in self.ai_referrals
                        if (start is None or r["date"] >= str(start)) and (end is None or r["date"] <= str(end)))
-        return sum(int(_num(r.get("sessions"))) for r in self.ga4_sources if AI_SOURCES.search(r.get("source", "")))
+        return sum(int(_num(r.get("sessions"))) for r in self.ga4_sources if is_ai_row(r))
+
+
+def page_daily(domain: str) -> list[dict]:
+    """gsc_page_daily.csv rows (date, page, clicks, impressions, position), oldest first. Read on demand: it is
+    the biggest search file, so load() leaves it out."""
+    return [{**r, "clicks": _num(r["clicks"]), "impressions": _num(r["impressions"]), "position": _num(r["position"])}
+            for r in _read_csv(folder(domain) / "gsc_page_daily.csv")]
+
+
+def brand_daily(domain: str) -> list[dict]:
+    """gsc_brand_daily.csv rows, oldest first; empty when the property is not classified by Google."""
+    return [{k: (v if k == "date" else _num(v)) for k, v in r.items()} for r in _read_csv(folder(domain) / "gsc_brand_daily.csv")]
 
 
 def load(domain: str) -> SearchData:
@@ -505,6 +769,7 @@ def load(domain: str) -> SearchData:
     sd.query_daily = _read_csv(f / "gsc_query_daily.csv")
     sd.ai_referrals = _read_csv(f / "ai_referrals.csv")
     sd.ga4_sources = _read_csv(f / "ga4_sources.csv")
+    sd.ga4_affiliate = _read_csv(f / "ga4_affiliate.csv")
     sd.index = {norm_url(r["url"]): r for r in _read_csv(f / "gsc_index.csv") if r.get("url")}
     sd.sitemaps = _read_csv(f / "gsc_sitemaps.csv")
     return sd

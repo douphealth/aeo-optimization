@@ -2,20 +2,91 @@
 
 Generic across affiliate networks and display ads. Amazon-specific link work (tracking IDs,
 product boxes) belongs to the portfolio's Amazon engine; this module finds the pages, not the products.
+
+With GA4 connected (data/search/<domain>/ga4_affiliate.csv, outbound `click` events on affiliate hosts) it also
+measures affiliate clicks per page: the top pages by clicks (for the link planner and refreshes) and pages with
+>= ZERO_CLICK_SESSIONS sessions, affiliate links and no affiliate click in 28 days.
 """
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import timedelta
 from urllib.parse import urlsplit
 
 from .. import store
 from ..config import Site, norm_url
+from ..discover import parse_robots
+from ..searchdata import load as load_search
 from . import Ctx, publish
 from .answers import load_answers
 
 COMMERCIAL = re.compile(r"\b(best|top \d+|review|reviews|alternatives?|buy|deals?|cheap|price|cost|worth it|recommend(ed)?)\b", re.I)
+ZERO_CLICK_SESSIONS = 50     # sessions in 28 days before "no affiliate click" means something
+TOP_PAGES = 25
+AMAZON_HOST = re.compile(r"(^|\.)(amazon\.[a-z.]+|amzn\.to|amzn\.eu)$", re.I)
+AMAZONBOT_DOC = "https://developer.amazon.com/amazonbot"
+MIN_TRACKED_SESSIONS = 500   # GA4 sessions in 28 days before "0 outbound clicks" points at tracking, not readers
+
+
+def affiliate_clicks(site: Site, rows: list[dict], audit_rows: dict, meta: dict) -> dict:
+    """Affiliate clicks per page from ga4_affiliate.csv, joined to the page audit.
+
+    ctr is affiliate clicks / sessions on the page (a session can click more than once, so it can exceed 1).
+    A page's sessions repeat on each of its rows, so they are taken once per page, never summed across rows."""
+    if not rows:
+        return {}
+    pages: dict[str, dict] = {}
+    for r in rows:
+        path = r.get("page") or ""
+        if not path.startswith("/"):
+            continue
+        k = norm_url(site.abs(path))
+        p = pages.setdefault(k, {"path": path, "clicks": 0, "sessions": 0, "link_domains": defaultdict(int)})
+        n = int(float(r.get("clicks") or 0))
+        p["clicks"] += n
+        p["sessions"] = max(p["sessions"], int(float(r.get("sessions") or 0)))
+        if r.get("link_domain") and n:
+            p["link_domains"][r["link_domain"]] += n
+    outbound = int(float(meta.get("outbound_clicks") or 0))
+    sessions = sum(p["sessions"] for p in pages.values())
+    tracked = outbound > 0
+    top, zero = [], []
+    for k, p in pages.items():
+        a = audit_rows.get(k) or {}
+        url = a.get("url") or site.abs(p["path"])
+        entry = {"url": url, "clicks": p["clicks"], "sessions": p["sessions"],
+                 "ctr": round(p["clicks"] / p["sessions"], 3) if p["sessions"] else None,
+                 "affiliate_links": a.get("affiliate_links"), "link_domains": dict(p["link_domains"])}
+        if p["clicks"]:
+            top.append(entry)
+        elif tracked and p["sessions"] >= ZERO_CLICK_SESSIONS and (a.get("affiliate_links") or 0) > 0:
+            zero.append(entry)
+    top.sort(key=lambda e: (-e["clicks"], -e["sessions"]))
+    zero.sort(key=lambda e: -e["sessions"])
+    amazon = sum(n for p in pages.values() for d, n in p["link_domains"].items() if AMAZON_HOST.search(d))
+    return {"source": "GA4 outbound click events on affiliate hosts", "start": meta.get("start"), "end": meta.get("end"),
+            "tracked": tracked, "outbound_clicks": outbound, "clicks": sum(p["clicks"] for p in pages.values()),
+            "sessions": sessions, "amazon_clicks": amazon, "ctr_note": "affiliate clicks / sessions on the page",
+            "top": top[:TOP_PAGES], "zero_click": zero[:100]}
+
+
+def amazonbot_access(crawl_state: dict) -> str:
+    """'allowed', 'blocked' or 'unknown' for Amazonbot at /, from the robots.txt the crawler stored."""
+    status = int(crawl_state.get("robots_status") or 0)
+    if 400 <= status < 500:
+        return "allowed"            # no robots.txt: everything is allowed
+    if status != 200 or crawl_state.get("robots_text") is None:
+        return "unknown"
+    return "allowed" if parse_robots(crawl_state.get("robots_text") or "").allowed("Amazonbot", "/") else "blocked"
+
+
+def amazon_evidence(aff: dict, audit_rows: dict) -> str:
+    """Why we think the site links to Amazon: GA4 clicks on Amazon links, or audit rows that list Amazon hosts."""
+    if aff.get("amazon_clicks"):
+        return f"{aff['amazon_clicks']} clicks on Amazon links in GA4 ({aff.get('start')} to {aff.get('end')})"
+    hosts = sum(1 for r in audit_rows.values() if any(AMAZON_HOST.search(h or "") for h in r.get("affiliate_hosts") or []))
+    return f"{hosts} audited pages link to Amazon" if hosts else ""
 
 
 def find(site: Site, audit_rows: dict, ai_cited: Counter) -> tuple[list[dict], dict]:
@@ -62,12 +133,60 @@ def run(ctx: Ctx, site: Site) -> dict:
             if site.owns(c["url"]):
                 cited[norm_url(c["url"])] += 1
     items, summary = find(site, audit_rows, cited)
-    store.write_json(store.data("monetize", f"{site.domain}.json"), {"updated": str(day), "summary": summary, "items": items[:300]})
+    sd = load_search(site.domain)
+    aff = affiliate_clicks(site, sd.ga4_affiliate, audit_rows, sd.meta.get("ga4_affiliate") or {})
+    items += clicks_items(site, aff)
+    items.sort(key=lambda i: -i["impact"])
+    path = store.data("monetize", f"{site.domain}.json")
+    out = store.read_json(path, {}) or {}     # other modules may add keys here: keep them
+    out.update({"updated": str(day), "summary": summary, "items": items[:300]})
+    if aff:
+        out["affiliate_clicks"] = aff
+    else:   # this module's own key: without GA4 data it would go stale, not stay true
+        out.pop("affiliate_clicks", None)
+    bot = amazonbot_access(store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {})
+    evidence = amazon_evidence(aff, audit_rows)
+    out["amazonbot"] = {"robots": bot, "amazon_links": evidence or "none found", "source": AMAZONBOT_DOC, "checked": str(day)}
+    store.write_json(path, out)
     for it in items[:2]:
         store.add_action(site.domain, f"{it['action']} on {urlsplit(it['url']).path}", "monetization", ctx.owner, link=it["url"],
                          evidence=it["issue"], impact=5 + it["impact"], when=day)
+    if evidence:
+        store.add_action(site.domain, amazon_action(bot), "monetization", ctx.owner, link=AMAZONBOT_DOC,
+                         evidence=f"{evidence}; robots.txt: Amazonbot {bot}", impact=1.0, when=day,
+                         key="monetize-amazon-content-partners")
     lines = ["*Do next*"] + [f"{n}. {ctx.owner}: {it['action']} · {it['url']} · {it['issue']}" for n, it in enumerate(items[:3], 1)]
     lines.append(f"*Monetization — {store.fmt_short(day)}* · {summary['monetized']}/{summary['pages']} pages earn · "
                  f"{summary['affiliate_pages']} with affiliate links · {summary['no_disclosure']} missing a disclosure")
+    if aff and aff["tracked"]:
+        best = aff["top"][0] if aff["top"] else None
+        lines.append(f"Affiliate clicks (GA4, {aff['start']} to {aff['end']}): {aff['clicks']} on {len(aff['top'])} pages"
+                     + (f" · top {urlsplit(best['url']).path} ({best['clicks']})" if best else "")
+                     + f" · {len(aff['zero_click'])} pages with {ZERO_CLICK_SESSIONS}+ sessions and 0")
     lines.append(f"Details → {ctx.link(f'data/monetize/{site.domain}.json')}")
-    return {"items": len(items), "summary": summary, "post": publish(ctx, "monetize", site, lines)}
+    return {"items": len(items), "summary": summary, "affiliate_clicks": aff.get("clicks") if aff else None,
+            "post": publish(ctx, "monetize", site, lines)}
+
+
+def clicks_items(site: Site, aff: dict) -> list[dict]:
+    """Monetization items from measured affiliate clicks: pages readers reach but whose links nobody clicks,
+    and a site where GA4 records no outbound clicks at all."""
+    if not aff:
+        return []
+    if not aff["tracked"]:
+        if aff["sessions"] < MIN_TRACKED_SESSIONS:
+            return []
+        return [{"url": site.home, "issue": f"GA4 recorded 0 outbound link clicks in 28 days on pages with a combined {aff['sessions']} sessions",
+                 "action": "check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured",
+                 "impact": 3.0}]
+    return [{"url": e["url"], "issue": f"{e['sessions']} sessions, {e['affiliate_links']} affiliate links, 0 affiliate clicks in 28 days",
+             "action": "check the affiliate links still work and put the top pick next to the answer",
+             "impact": round(2 + e["sessions"] / ZERO_CLICK_SESSIONS, 1)} for e in aff["zero_click"]]
+
+
+def amazon_action(bot: str) -> str:
+    """One informational ask; Amazon's own words are 'may be eligible', so the text never says more."""
+    state = {"allowed": "this site's robots.txt allows Amazonbot", "blocked": "this site's robots.txt blocks Amazonbot"}.get(
+        bot, "the last crawl could not read this site's robots.txt")
+    return (f"check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that "
+            f"allow Amazonbot in robots.txt may be eligible (Amazon reports +1% commission on eligible sales); {state}")

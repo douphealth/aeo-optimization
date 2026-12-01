@@ -3,6 +3,8 @@
 Reports per site and source (Search Console, URL Inspection, Bing, GA4) the source (API, the portfolio
 repository's copy, none), the last day the data covers, and its age. Stale or missing sources become
 one line in the standup and a table on the dashboard, so no report silently runs on old numbers.
+A Search Console source that is fresh but sees under 5% of the sitemap's URLs is reported too (problem kind
+"gsc_coverage"): that points at the property or its access before it points at the site.
 Secrets are only ever checked for presence, never read out.
 """
 from __future__ import annotations
@@ -19,6 +21,9 @@ STALE_DAYS = 10            # Search Console data lags 2-3 days; a weekly copy is
 SECRETS = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
            "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "AEO_BYPASS_TOKEN")
 FIX = "run infra/setup_secrets.py --search"
+COVERAGE_MIN = 0.05        # Search Console pages / sitemap URLs below this: the data source, not the site, is suspect
+COVERAGE_MIN_SITEMAP = 20  # too few sitemap URLs to judge a share
+PROPERTY_DOC = "https://support.google.com/webmasters/answer/34592"
 
 
 def _d(v) -> date | None:
@@ -47,6 +52,8 @@ def site_status(domain: str, today: date, wordpress: bool) -> dict:
     inspected = [r.get("inspected", "") for r in sd.index.values() if r.get("inspected")]
     crawl = store.read_json(store.data("crawl", f"{domain}.json"), {}) or {}
     sitemap = len(crawl.get("sitemap_urls") or [])
+    if out["gsc"]["status"] != "missing" and sitemap >= COVERAGE_MIN_SITEMAP and len(sd.pages) < COVERAGE_MIN * sitemap:
+        out["gsc"].update({"coverage_low": True, "sitemap_urls": sitemap, "property": (m.get("gsc") or {}).get("property", "")})
     out["url_inspection"] = _entry(_source(m.get("index") or m.get("gsc")), _d(max(inspected)) if inspected else None, today,
                                    {"urls": len(sd.index), "sitemap_urls": sitemap})
     bing_end = _d((m.get("bing") or {}).get("end"))
@@ -78,6 +85,18 @@ def problem_text(label: str, stale: list[dict], secret: str, secret_set: bool) -
     return f"{label}: " + ", ".join(parts) + f"; {hint}"
 
 
+def coverage_text(low: list[tuple[str, dict]]) -> str:
+    """Search Console sees almost none of the sitemap. The data says something is wrong, not which of the usual
+    causes it is, so the text lists both checks and then the index-drop reading, without picking one."""
+    seen = ", ".join(f"{d} {v['pages']} of {v['sitemap_urls']} sitemap URLs ({v['pages'] / v['sitemap_urls']:.1%}"
+                     + (f", property {v['property']}" if v.get("property") else "") + ")" for d, v in low)
+    return (f"Search Console: check the property type and the service account's access; it sees under {COVERAGE_MIN:.0%} "
+            f"of the sitemap: {seen}. A URL-prefix property counts only URLs under its exact protocol and host, a Domain "
+            f"property (sc-domain:) counts every protocol and subdomain ({PROPERTY_DOC}). The service account needs access "
+            f"to the property that holds the traffic (Search Console > Settings > Users and permissions). If both are "
+            f"right, treat it as an index drop and read URL Inspection")
+
+
 def run(cfg: Config, sites, today: date, log=print) -> dict:
     env = {k: bool(os.environ.get(k, "").strip()) for k in SECRETS}
     old = store.read_json(store.data("connections.json"), {}) or {}
@@ -97,6 +116,9 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
         if stale:
             problems.append({"kind": kind, "sites": [d for d, _ in stale],
                              "text": problem_text(label, [v for _, v in stale], secret, env[secret])})
+    low = [(d, v["gsc"]) for d, v in report["sites"].items() if isinstance(v.get("gsc"), dict) and v["gsc"].get("coverage_low")]
+    if low:
+        problems.append({"kind": "gsc_coverage", "sites": [d for d, _ in low], "text": coverage_text(low)})
     store.write_json(store.data("connections.json"), report)
     for p in problems:
         log("doctor: " + p["text"])
@@ -112,8 +134,11 @@ def freshness_line(domain: str) -> str:
     if not v:
         return ""
     bad = [(k, v[k]) for k in ("gsc", "url_inspection", "bing", "ga4") if isinstance(v.get(k), dict) and v[k].get("status") != "ok"]
+    gsc = v.get("gsc") if isinstance(v.get("gsc"), dict) else {}
+    coverage = (f"Search Console sees {gsc.get('pages', 0)} of {gsc.get('sitemap_urls')} sitemap URLs "
+                f"→ check the property type and the service account's access") if gsc.get("coverage_low") else ""
     if not bad:
-        return ""
+        return f"⚠ Data: {coverage}" if coverage else ""
     env = rep.get("secrets_in_this_run") or {}
     need = {"gsc": "GSC_SERVICE_ACCOUNT_JSON", "url_inspection": "GSC_SERVICE_ACCOUNT_JSON", "bing": "BING_API_KEY", "ga4": "GSC_SERVICE_ACCOUNT_JSON"}
     hint = FIX if any(not env.get(need[k]) for k, _ in bad) else "keys are set: check the pull step's log"
@@ -122,4 +147,4 @@ def freshness_line(domain: str) -> str:
         label = {"gsc": "Search Console", "url_inspection": "URL Inspection", "bing": "Bing", "ga4": "GA4"}[k]
         end = _d(e["end"])
         parts.append(f"{label} missing" if not end else f"{label} to {store.fmt_short(end)} ({e['age_days']}d old)")
-    return "⚠ Data: " + ", ".join(parts) + f" → {hint}"
+    return "⚠ Data: " + ", ".join(parts) + f" → {hint}" + (f"; {coverage}" if coverage else "")
