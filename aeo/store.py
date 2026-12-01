@@ -187,15 +187,55 @@ def add_action(site: str, action: str, source: str, owner: str = "unassigned", l
     return row, True
 
 
-def sweep(sources_run, day: date | str, sites=None) -> int:
-    """Close open actions whose source ran on `day` but did not raise them again (C6). Returns how many closed.
+def action_keys(action: str, key: str | None = None) -> list[str]:
+    """The keys add_action knows this action by (C6): the explicit key, and the text-derived key that a row raised
+    before its source passed one still carries (add_action adopts that row). A module lists these for every
+    current finding in its `current_keys`."""
+    return list(dict.fromkeys(k for k in (key, _key(action)) if k))
 
-    `sources_run` holds source names (every site) or (source, site) pairs, for a run limited to some sites;
-    `sites` narrows plain names the same way. Sources that did not run are left alone, and so is an action
-    added or seen on `day`. The evidence says "not re-detected on <day>"."""
+
+def _close(r: dict, day: str) -> None:
+    r["status"], r["done"] = "done", day
+    r["evidence"] = (r.get("evidence", "") + f" · done: not re-detected on {day}").strip(" ·")
+
+
+def sweep(current, day: date | str, sites=None) -> int:
+    """Close open actions a module re-evaluated on `day` and no longer finds (C6). Returns how many closed.
+
+    `current` maps (source, site) to the keys of EVERY finding that source still has on that site: held, capped and
+    not promoted ones included (action_keys). A source is an action's full source ("gsc:declining_page") or the
+    part before ":" ("gsc"). Only the pairs given are touched, so a source that did not run, failed, was skipped,
+    had no data or is paused on a site reports nothing for it and keeps its actions. An action added or seen on
+    `day` is kept. The evidence says "not re-detected on <day>".
+
+    Legacy form, no longer called by the engine: an iterable of source names or (source, site) pairs closes every
+    action of those sources not stamped on `day`, whatever the module still finds."""
     day = str(day)
+    if isinstance(current, dict):
+        wanted: dict[tuple[str, str], set] = {}
+        for pair, keys in current.items():
+            if isinstance(pair, (tuple, list)) and len(pair) == 2 and pair[0] and pair[1]:
+                wanted.setdefault((str(pair[0]), str(pair[1])), set()).update(str(k) for k in keys or () if k)
+        if not wanted:
+            return 0
+        rows = actions()
+        closed = 0
+        for r in rows:
+            if r.get("status") == "done":
+                continue
+            src, site = str(r.get("source", "")), str(r.get("site", ""))
+            hits = [wanted[p] for p in ((src, site), (src.split(":", 1)[0], site)) if p in wanted]
+            if not hits or str(r.get("last_seen") or "") >= day or str(r.get("added") or "") >= day:
+                continue
+            if (r.get("key") or _key(str(r.get("action", "")))) in set().union(*hits):
+                continue
+            _close(r, day)
+            closed += 1
+        if closed:
+            save_actions(rows)
+        return closed
     every, pairs = set(), set()
-    for s in sources_run or ():
+    for s in current or ():
         if isinstance(s, (tuple, list)) and len(s) == 2:
             pairs.add((str(s[0]), str(s[1])))
         elif s:
@@ -213,8 +253,7 @@ def sweep(sources_run, day: date | str, sites=None) -> int:
         ran = ((src in every or base in every) and (allowed is None or site in allowed)) or (src, site) in pairs or (base, site) in pairs
         if not ran or str(r.get("last_seen") or "") >= day or str(r.get("added") or "") >= day:
             continue
-        r["status"], r["done"] = "done", day
-        r["evidence"] = (r.get("evidence", "") + f" · done: not re-detected on {day}").strip(" ·")
+        _close(r, day)
         closed += 1
     if closed:
         save_actions(rows)

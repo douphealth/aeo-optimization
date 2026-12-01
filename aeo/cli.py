@@ -1,7 +1,8 @@
 """Command line: python -m aeo <command> [--site domain ...] [--no-post]
 
   autopilot [--slot auto|morning|afternoon] run whatever the cadence says is due now (the scheduler; auto decides
-                                         from today's run records, so a late or missed trigger catches up)
+                                         from today's run records, so a late or missed trigger catches up; with
+                                         nothing due it still applies pending decisions, as `control` does)
   updates                                Google Search update status and Search Central changes (read-only)
   daily                                  pull → doctor → crawl → answers → alert → standup
   pull | crawl | answers | alert | standup | publish-index | reddit | weekly [--publish]
@@ -23,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -80,24 +82,28 @@ def due(day, slot: str, cfg) -> list[str]:
     return steps
 
 
-# Action sources (store.add_action's `source`, up to the first ":") of steps that recompute ALL their findings each
-# run, so an open action they did not raise again is no longer true. Event-style sources (crawler regressions,
-# publish-to-index, the once-per-update Google action, entity) raise once and are never swept.
-STEP_SOURCES = {
-    "gsc": ("gsc",), "indexation": ("index",), "links": ("links",), "monetize": ("monetization",),
-    "opportunities": ("seo",), "bing": ("bing",), "triage": ("triage",),
-}
+# Closing actions a module no longer finds is opt-in (C6): a module that recomputes ALL its findings on a site returns
+# "current_keys": {"<source or source prefix>": [store.action_keys of every current finding, held, capped and not
+# promoted ones included]}, and main() sweeps exactly those (source, site) pairs. gsc, bing, monetize and links opt
+# in. indexation closes its own asks after a reliable read; opportunities, triage and every event-style source
+# (crawler regressions, publish-to-index, the once-per-update Google action, entity) are never swept.
+
+
+def _attempts_path(day, slot: str):
+    """Attempt counters live apart from the run summaries (data/runs/*.json, C7), so nothing reads one as a run."""
+    return store.data("runs", "attempts", f"{day}-{slot}.json")
 
 
 def resolve_slot(day, hour: int) -> str | None:
     """Which autopilot slot is due now, from today's run records. GitHub starts scheduled runs hours late or drops
     them, so the workflow triggers hourly and this decides: the morning chain once from 05:00 local, then
-    publish-to-index once from 15:00. At most two attempts per slot (a timed-out run leaves no record)."""
+    publish-to-index once from 15:00. At most two attempts per slot (a timed-out run leaves no record). Only
+    portfolio-wide autopilot runs write these records: a run for some sites never stands in for the slot."""
     def done(slot):
         return store.data("runs", f"{day}-{slot}.json").exists()
 
     def tries(slot):
-        return (store.read_json(store.data("runs", f"{day}-{slot}.attempts.json"), {}) or {}).get("n", 0)
+        return (store.read_json(_attempts_path(day, slot), {}) or {}).get("n", 0)
 
     if hour >= 5 and not done("morning") and tries("morning") < 2:
         return "morning"
@@ -107,9 +113,18 @@ def resolve_slot(day, hour: int) -> str | None:
 
 
 def _attempt(day, slot: str) -> None:
-    p = store.data("runs", f"{day}-{slot}.attempts.json")
+    p = _attempts_path(day, slot)
     n = (store.read_json(p, {}) or {}).get("n", 0) + 1
     store.write_json(p, {"n": n, "at": store.now().isoformat(timespec="seconds")})
+
+
+def _summary_name(day, slot: str, cmd: str, sites_arg) -> str:
+    """data/runs/<day>-<slot>.json for portfolio-wide runs; an autopilot run limited by --site gets its own name, so
+    resolve_slot never takes it for the whole portfolio's slot."""
+    if cmd == "autopilot" and sites_arg:
+        tag = "_".join(sorted(re.sub(r"[^a-z0-9.-]+", "-", s.lower()) for s in sites_arg))[:120]
+        return f"{day}-{slot}-site-{tag}.json"
+    return f"{day}-{slot}.json"
 
 
 def _gh_output(name: str, value: str) -> None:
@@ -133,7 +148,9 @@ def failures(steps: dict) -> list[dict]:
     return out
 
 
-def run_step(step: str, ctx: Ctx, sites, args) -> dict:
+def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> dict:
+    """Run one step for `sites`. A site result's `current_keys` (C6) goes into `current` as {(source, site): keys},
+    never into the run summary."""
     out = {}
     if step == "pull":
         from .searchdata import pull
@@ -184,7 +201,11 @@ def run_step(step: str, ctx: Ctx, sites, args) -> dict:
             ctx.log(f"[{site.domain}] {step} FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
             res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
-        res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log")} | {"seconds": round(time.monotonic() - started, 1)}
+        keys = (res or {}).get("current_keys") if isinstance(res, dict) else None
+        if current is not None and isinstance(keys, dict) and not res.get("failed"):
+            for src, ks in keys.items():
+                current[(src, site.domain)] = set(ks or ())
+        res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
         out[site.domain] = res
     if step == "plan":
         out["portfolio"] = {k: v for k, v in plan.portfolio(ctx.cfg, ctx.day).items() if k != "top"}
@@ -287,39 +308,49 @@ def main(argv: list[str] | None = None) -> int:
         steps = ["control", "refresh"]
         args.apply = not args.no_fix
     elif cmd == "autopilot":
-        args.autopilot = True
-        if args.slot == "auto":
-            slot = resolve_slot(day, store.now(cfg.timezone).hour)
-            if not slot:
-                print(f"autopilot: nothing due ({day}, {store.now(cfg.timezone):%H:%M} {cfg.timezone})")
-                _gh_output("due", "none")
-                return 0
-            args.slot = slot
-        _gh_output("due", args.slot)
-        _attempt(day, args.slot)
-        steps = [s for s in due(day, args.slot, cfg) if not (args.no_fix and s == "fix")]
+        slot = args.slot if args.slot != "auto" else resolve_slot(day, store.now(cfg.timezone).hour)
+        waiting = [] if slot else control.pending()
+        if not slot and not waiting:
+            print(f"autopilot: nothing due ({day}, {store.now(cfg.timezone):%H:%M} {cfg.timezone})")
+            _gh_output("due", "none")
+            return 0
+        if not slot:
+            # Decisions wait (a comment's or the dashboard's control run can be replaced in the queue by this very
+            # wake-up): apply them now, exactly as `aeo control` does.
+            print(f"autopilot: nothing due ({day}, {store.now(cfg.timezone):%H:%M} {cfg.timezone}); "
+                  f"{len(waiting)} pending decision(s): running control")
+            _gh_output("due", "control")
+            cmd, steps = "control", ["control", "refresh"]
+            args.apply = not args.no_fix
+        else:
+            args.autopilot, args.slot = True, slot
+            _gh_output("due", args.slot)
+            if not args.site:      # only a portfolio-wide run counts as the slot's attempt (resolve_slot)
+                _attempt(day, args.slot)
+            steps = [s for s in due(day, args.slot, cfg) if not (args.no_fix and s == "fix")]
     else:
         steps = [aliases.get(cmd, cmd)]
     unknown = [s for s in steps if s not in PER_SITE and s not in ("pull", "doctor", "answers", "weekly", "fix", "control", "refresh", "updates")]
     if unknown:
         ap.error(f"unknown command: {cmd}")
     summary = {"day": str(day), "slot": args.slot if cmd == "autopilot" else cmd, "steps": {}}
+    if cmd == "autopilot" and args.site:
+        summary["sites"] = sorted(args.site)
     started = time.monotonic()
+    current: dict = {}
     for step in steps:
         ctx.log(f"== {step} ==")
         t = time.monotonic()
-        summary["steps"][step] = run_step(step, ctx, sites, args)
+        summary["steps"][step] = run_step(step, ctx, sites, args, current)
         ctx.log(f"== {step} done in {time.monotonic() - t:.0f}s")
     summary["errors"] = failures(summary["steps"])
     summary["seconds"] = round(time.monotonic() - started)
     summary["finished"] = store.now().isoformat(timespec="seconds")
-    if cmd == "autopilot" and not args.site and hasattr(store, "sweep"):
-        # close actions their source no longer raises: only sources whose step ran today without a failure
-        failed = {e["step"] for e in summary["errors"]}
-        ran = {src for st in steps if st not in failed for src in STEP_SOURCES.get(st, ())}
-        summary["swept"] = store.sweep(ran, day)
+    if current:
+        # close what a module re-evaluated and no longer finds: only the (source, site) pairs it reported (C6)
+        summary["swept"] = store.sweep(current, day)
     masterdoc.render_all(cfg, cfg.sites, day)
-    store.write_json(store.data("runs", f"{day}-{summary['slot']}.json"), summary)
+    store.write_json(store.data("runs", _summary_name(day, summary["slot"], cmd, args.site)), summary)
     print(json.dumps(summary, indent=1, default=str)[:6000])
     for e in summary["errors"]:   # a GitHub annotation per failure; the run turns red and GitHub emails the owner
         print(f"::error title=aeo {e['step']}::{e['site'] or 'portfolio'}: {e['error']}"[:900])

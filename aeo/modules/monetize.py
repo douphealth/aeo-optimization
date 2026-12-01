@@ -26,6 +26,7 @@ ZERO_CLICK_SESSIONS = 50     # sessions in 28 days before "no affiliate click" m
 TOP_PAGES = 25
 AMAZON_HOST = re.compile(r"(^|\.)(amazon\.[a-z.]+|amzn\.to|amzn\.eu)$", re.I)
 AMAZONBOT_DOC = "https://developer.amazon.com/amazonbot"
+AMAZON_KEY = "monetize-amazon-content-partners"
 MIN_TRACKED_SESSIONS = 500   # GA4 sessions in 28 days before "0 outbound clicks" points at tracking, not readers
 
 
@@ -148,13 +149,17 @@ def run(ctx: Ctx, site: Site) -> dict:
     evidence = amazon_evidence(aff, audit_rows)
     out["amazonbot"] = {"robots": bot, "amazon_links": evidence or "none found", "source": AMAZONBOT_DOC, "checked": str(day)}
     store.write_json(path, out)
+    text = lambda it: f"{it['action']} on {urlsplit(it['url']).path}"
     for it in items[:2]:
-        store.add_action(site.domain, f"{it['action']} on {urlsplit(it['url']).path}", "monetization", ctx.owner, link=it["url"],
+        store.add_action(site.domain, text(it), "monetization", ctx.owner, link=it["url"],
                          evidence=it["issue"], impact=5 + it["impact"], when=day)
+    # every finding still true keeps its action, the top 2 and the rest alike (C6)
+    current = [k for it in items for k in store.action_keys(text(it))]
     if evidence:
-        store.add_action(site.domain, amazon_action(bot), "monetization", ctx.owner, link=AMAZONBOT_DOC,
-                         evidence=f"{evidence}; robots.txt: Amazonbot {bot}", impact=1.0, when=day,
-                         key="monetize-amazon-content-partners")
+        current += store.action_keys(amazon_action(bot), AMAZON_KEY)
+        if not amazon_closed(site.domain):   # a one-off ask: once dismissed or done, never raised again
+            store.add_action(site.domain, amazon_action(bot), "monetization", ctx.owner, link=AMAZONBOT_DOC,
+                             evidence=f"{evidence}; robots.txt: Amazonbot {bot}", impact=1.0, when=day, key=AMAZON_KEY)
     lines = ["*Do next*"] + [f"{n}. {ctx.owner}: {it['action']} · {it['url']} · {it['issue']}" for n, it in enumerate(items[:3], 1)]
     lines.append(f"*Monetization — {store.fmt_short(day)}* · {summary['monetized']}/{summary['pages']} pages earn · "
                  f"{summary['affiliate_pages']} with affiliate links · {summary['no_disclosure']} missing a disclosure")
@@ -165,7 +170,7 @@ def run(ctx: Ctx, site: Site) -> dict:
                      + f" · {len(aff['zero_click'])} pages with {ZERO_CLICK_SESSIONS}+ sessions and 0")
     lines.append(f"Details → {ctx.link(f'data/monetize/{site.domain}.json')}")
     return {"items": len(items), "summary": summary, "affiliate_clicks": aff.get("clicks") if aff else None,
-            "post": publish(ctx, "monetize", site, lines)}
+            "current_keys": {"monetization": current}, "post": publish(ctx, "monetize", site, lines)}
 
 
 def clicks_items(site: Site, aff: dict) -> list[dict]:
@@ -184,9 +189,16 @@ def clicks_items(site: Site, aff: dict) -> list[dict]:
              "impact": round(2 + e["sessions"] / ZERO_CLICK_SESSIONS, 1)} for e in aff["zero_click"]]
 
 
+def amazon_closed(domain: str) -> bool:
+    """True once the owner closed the Amazon ask (done or dismissed) or a run closed it: it is never raised again."""
+    return any(r.get("site") == domain and r.get("key") == AMAZON_KEY and r.get("status") == "done" for r in store.actions())
+
+
 def amazon_action(bot: str) -> str:
-    """One informational ask; Amazon's own words are 'may be eligible', so the text never says more."""
+    """One informational ask; Amazon's own words are 'may be eligible', so the text never says more. The same page
+    says Amazonbot may be used to train Amazon AI models, so the ask states that trade-off too."""
     state = {"allowed": "this site's robots.txt allows Amazonbot", "blocked": "this site's robots.txt blocks Amazonbot"}.get(
         bot, "the last crawl could not read this site's robots.txt")
     return (f"check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that "
-            f"allow Amazonbot in robots.txt may be eligible (Amazon reports +1% commission on eligible sales); {state}")
+            f"allow Amazonbot in robots.txt may be eligible (Amazon reports +1% commission on eligible sales) and that Amazonbot "
+            f"may be used to train Amazon AI models; {state}")

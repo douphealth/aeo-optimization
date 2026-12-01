@@ -22,6 +22,8 @@ partial window. Every projection carries "est."; the skill's markdown report is 
 reports/<date>/search-console/<domain>.md.
 While a Google core update rolls out and for 7 days after it ends (updates.evaluation_hold), declining pages and
 rising queries are listed as held and create no actions; CTR, page-1 and split-query findings carry on.
+Each run reports every finding it evaluated (`current_keys`, C6), held and unpromoted ones included, so the
+autopilot closes only actions whose finding is gone; an analyzer crash reports nothing and closes nothing.
 """
 from __future__ import annotations
 
@@ -356,8 +358,8 @@ def analyze(site: Site, day: date, log=print) -> dict:
                     _write(t / fname, ["query", dim, "clicks", "impressions", "position"], rows)
                     args += [flag, str(t / fname)]
         code, out, err = run_analyzer(args + ["--json"])
-        if code != 0:
-            return {"error": err or f"analyzer exit {code}"}
+        if code != 0:   # a crash, not missing data: the run reports it (and closes nothing)
+            return {"error": err or f"analyzer exit {code}", "failed": True}
         res = json.loads(out)
         markdown = ""
         if not current_only:
@@ -407,13 +409,78 @@ def _pct(now, prior) -> str:
     return f" ({(now - prior) / prior:+.0%})"
 
 
+TYPES = ("declining_page", "rising_query", "ctr_opportunity", "cannibalization", "page1_opportunity")
+
+
+def item_key(it: dict) -> str:
+    """A finding's stable action key (C6): its type and the page (declining pages) or the query (the rest), so the
+    same finding stays one action when its numbers move (a position of 8.86 one week and 8.83 the next)."""
+    ident = it.get("page") if it["type"] == "declining_page" else it.get("query")
+    return f"gsc {it['type']} {store._key(str(ident or ''))}"
+
+
+def adopt_legacy(domain: str, items: list[dict], day) -> int:
+    """Open gsc actions raised before item_key carry their text as key, numbers included, so a finding whose position
+    moved would look new and its action gone. Each current finding gives its stable key to the open legacy action
+    that names it (its quoted query, or its page for a declining page): the one worded as today, else the newest.
+    Other open copies of the same finding are closed as "same finding as #N". Returns how many rows changed."""
+    rows = store.actions()
+    mine = [r for r in rows if r.get("site") == domain and r.get("status") != "done" and str(r.get("source", "")).startswith("gsc:")]
+    by_key = {(r["source"], r.get("key")): r for r in mine}
+    legacy = [r for r in mine if not str(r.get("key") or "").startswith("gsc ") and r.get("key") != "gsc-site-drop"]
+    changed = 0
+    for it in items:
+        src, k = f"gsc:{it['type']}", item_key(it)
+        ident = _path(it.get("page") or "") if it["type"] == "declining_page" else it.get("query")
+        if not ident:
+            continue
+        pat = (re.compile(r"(?<!\S)" + re.escape(ident) + r"(?=[\s;,]|$)") if it["type"] == "declining_page"
+               else re.compile(re.escape(f'"{ident}"'), re.I))
+        cands = [r for r in legacy if r["source"] == src and pat.search(str(r.get("action", "")))]
+        if not cands:
+            continue
+        keep = by_key.get((src, k))
+        if keep is None:
+            keep = ([r for r in cands if r.get("key") == store._key(it["action"])] or sorted(cands, key=lambda r: r["id"]))[-1]
+            keep["key"] = k
+            by_key[(src, k)] = keep
+        for r in cands:
+            legacy.remove(r)
+            if r is not keep:
+                r["status"], r["done"] = "done", str(day)
+                r["evidence"] = (r.get("evidence", "") + f" · done: same finding as #{keep['id']}").strip(" ·")
+        changed += len(cands)
+    if changed:
+        store.save_actions(rows)
+    return changed
+
+
+def site_drop_text(s: dict) -> str | None:
+    """The current-only 'clicks fell' ask, or None when the drop is under 25% (or there is no prior total)."""
+    cp, cn = s.get("clicks_prior"), s.get("clicks")
+    if not (cp and cn is not None and cp >= 100 and (cp - cn) / cp >= 0.25):
+        return None
+    return (f"clicks fell {(cp - cn) / cp:.0%} ({cp}→{cn}, 28 days vs the 28 before): add the GSC_SERVICE_ACCOUNT_JSON "
+            "secret so next Monday's run names the pages and queries that lost them")
+
+
+def current_keys(items: list[dict], current_only: bool, drop: str | None) -> dict:
+    """Every finding this run evaluated, held and unpromoted ones included, by action source (C6). In current-only
+    mode declining pages and rising queries were not evaluated, so their open actions are not judged."""
+    out = {f"gsc:{t}": [] for t in TYPES if not (current_only and t in HELD_TYPES)}
+    for it in items:
+        out.setdefault(f"gsc:{it['type']}", []).extend(store.action_keys(it["action"], item_key(it)))
+    out["gsc:site_drop"] = store.action_keys(drop, "gsc-site-drop") if drop and current_only else []
+    return out
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     out = analyze(site, day, log=ctx.log)
     if out.get("error"):
         store.log_run("gsc", site.domain, out["error"], day)
         ctx.log(f"[{site.domain}] search-console-seo: {out['error']}")
-        return {"error": out["error"]}
+        return {"error": out["error"], **({"failed": True} if out.get("failed") else {})}
     res, items = out["result"], out["items"]
     hold, why = updates.evaluation_hold(day)
     if hold:
@@ -447,16 +514,18 @@ def run(ctx: Ctx, site: Site) -> dict:
     if out["markdown"]:
         store.write_text(store.path("reports", str(day), "search-console", f"{site.domain}.md"), out["markdown"])
     # critical and high findings become actions; low-volume sites (no priorities) get their top 3 by est. value;
-    # held findings create none
+    # held findings create none (and, being still found, keep the actions they already have: current_keys)
+    adopt_legacy(site.domain, items, day)
     picked = [i for i in active if i.get("priority") in ("critical", "high")] or (active[:3] if out["low_volume"] else [])
     for it in picked[:8]:
         store.add_action(site.domain, it["action"], f"gsc:{it['type']}", "agent" if it["type"] != "declining_page" else ctx.owner,
                          link=it["page"], evidence=f"{it['evidence']} · {it['basis']} {it['est_clicks']:.0f} clicks/28d",
-                         impact=it["est_clicks"], when=day)
+                         impact=it["est_clicks"], when=day, key=item_key(it))
     cp, cn = s.get("clicks_prior"), s.get("clicks")
-    if out["mode"] == "current-only" and cp and cn is not None and cp >= 100 and (cp - cn) / cp >= 0.25:
-        store.add_action(site.domain, f"clicks fell {(cp - cn) / cp:.0%} ({cp}→{cn}, 28 days vs the 28 before): add the GSC_SERVICE_ACCOUNT_JSON "
-                         "secret so next Monday's run names the pages and queries that lost them", "gsc:site_drop", ctx.owner,
+    current_only = out["mode"] == "current-only"
+    drop = site_drop_text(s)
+    if current_only and drop:
+        store.add_action(site.domain, drop, "gsc:site_drop", ctx.owner,
                          evidence=f"Search Console daily totals {out['window'][0]}..{out['window'][1]}", impact=float(cp - cn), when=day, key="gsc-site-drop")
     counts = {t: sum(1 for i in items if i["type"] == t) for t in ("declining_page", "ctr_opportunity", "rising_query", "cannibalization", "page1_opportunity")}
     lines = ["*Do next*"]
@@ -479,4 +548,4 @@ def run(ctx: Ctx, site: Site) -> dict:
                      f"(Google: wait for completion plus a week, https://developers.google.com/search/docs/ranking/stay-informed)")
     lines.append(f"Details → {ctx.link(f'data/gsc/{site.domain}.json')}")
     return {"mode": out["mode"], "items": len(items), "counts": counts, "drafted": drafted, "low_volume": out["low_volume"],
-            "held": n_held, "post": publish(ctx, "gsc", site, lines)}
+            "held": n_held, "current_keys": current_keys(items, current_only, drop), "post": publish(ctx, "gsc", site, lines)}

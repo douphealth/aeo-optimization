@@ -3,7 +3,7 @@ name: AEO comment control
 # Approve, reject and pause from your phone: comment on any issue in this repository with one command per line,
 # e.g. "/approve r-3426-20261130" followed by "fact-checked" and "e1: ..." lines, "/done 45" or "/pause domain".
 # Only comments by the repository OWNER are read. The comment text reaches Python through an environment variable,
-# never through the shell. The decisions are committed, then the autopilot workflow is started with
+# never through the shell. The decision files are committed, then the autopilot workflow is started with
 # command=control, which applies them (and publishes an approved refresh) with the engine's usual guards.
 on:
   issue_comment:
@@ -15,7 +15,10 @@ permissions:
   actions: write
 
 # Not the autopilot's group: a pending comment must never displace a pending autopilot run (a concurrency group
-# keeps one pending run). Each decision is its own file, so pushes from both rebase cleanly.
+# keeps one pending run). Only control/decisions/ is committed here, one new file per decision, so pushes from both
+# rebase cleanly; control/settings.json (pause, fix switches) is written by the control run that applies the decision.
+# The control run started below does join the autopilot's group, where the next hourly wake-up can replace it while
+# it waits; that wake-up applies pending decisions itself, so a decision saved here is never lost.
 concurrency:
   group: aeo-comment-control
   cancel-in-progress: false
@@ -40,7 +43,7 @@ jobs:
           COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
           REPLY_FILE: ${{ runner.temp }}/reply.md
         run: python -m aeo comment
-      - name: Commit, start the control run, reply
+      - name: Commit and start the control run
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
@@ -48,11 +51,39 @@ jobs:
         run: |
           git config user.name "aeo-autopilot"
           git config user.email "actions@users.noreply.github.com"
-          git add control
-          if ! git diff --cached --quiet; then
-            git commit -q -m "AEO decisions from issue #$ISSUE"
-            for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done
-            gh workflow run aeo-autopilot.yml -f command=control -f post=true
-            printf '\n\nApplying now: %s/%s/actions/workflows/aeo-autopilot.yml\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$REPLY_FILE"
+          # decision files only (none when nothing was recorded); the switch a /pause or /enable wrote to
+          # control/settings.json is dropped here and made by the control run, from the decision
+          if [ -d control/decisions ]; then git add control/decisions; fi
+          if git ls-files --error-unmatch control/settings.json >/dev/null 2>&1; then git checkout -q -- control/settings.json
+          else rm -f control/settings.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "AEO decisions from issue #$ISSUE"
+          pushed=no
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash -q && git push -q; then pushed=yes; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != yes ]; then
+            printf '\n\nNot saved: the decisions could not be pushed to the repository (conflicting commits). Comment again.\n' >> "$REPLY_FILE"
+            echo "::error::could not push the decisions from issue #$ISSUE; nothing was saved"
+            exit 1
+          fi
+          if gh workflow run aeo-autopilot.yml -f command=control -f post=true; then
+            printf '\n\nSaved. Applying now: %s/%s/actions/workflows/aeo-autopilot.yml (when the engine is busy, a later hourly wake-up applies them).\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$REPLY_FILE"
+          else
+            printf '\n\nSaved. A later hourly autopilot wake-up applies them.\n' >> "$REPLY_FILE"
+          fi
+      - name: Reply
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPLY_FILE: ${{ runner.temp }}/reply.md
+        run: |
+          if [ ! -s "$REPLY_FILE" ]; then
+            printf 'Not saved: the engine could not read this comment. See %s/%s/actions/runs/%s\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$REPLY_FILE"
           fi
           gh issue comment "$ISSUE" --body-file "$REPLY_FILE"

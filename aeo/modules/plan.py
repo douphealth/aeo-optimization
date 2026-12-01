@@ -76,6 +76,8 @@ def gather(site: Site) -> list[dict]:
     out = []
     g = store.read_json(store.data("gsc", f"{d}.json"), {}) or {}
     for it in g.get("items", []):
+        if it.get("held"):   # held for a core update (gsc.py): judged once the update has settled, not valued now
+            continue
         out.append(gap(it["type"], it["action"], it.get("page", ""), it["est_clicks"], it.get("evidence", ""), "agent", v))
     idx = store.read_json(store.data("indexation", f"{d}.json"), {}) or {}
     kinds = {"technical": "index_technical", "concentrate": "index_concentrate", "discovery": "index_discovery",

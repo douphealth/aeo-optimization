@@ -235,8 +235,8 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
     for p in (index_state or {}).get("pages", []):
         if p.get("bucket") in ("stale", "discovered", "unknown", "crawled") and (p.get("words") or 0) >= 400:
             add(norm_url(p["url"]), f"not indexed ({p['bucket']})", p.get("est_clicks", 1.0))
-    for it in (gsc_state or {}).get("items", []):
-        if it.get("type") in ("page1_opportunity", "rising_query") and it.get("page"):
+    for it in (gsc_state or {}).get("items", []):   # a finding held for a core update is not a reason to link (gsc.py)
+        if it.get("type") in ("page1_opportunity", "rising_query") and it.get("page") and not it.get("held"):
             add(norm_url(it["page"]), f"{it['type'].replace('_', ' ')}: \"{it['query']}\"", it.get("est_clicks", 1.0))
     for it in (opp_state or {}).get("items", []):
         if it.get("type") == "striking" and it.get("page"):
@@ -315,12 +315,15 @@ def run(ctx: Ctx, site: Site) -> dict:
     sug = res["suggestions"]
     store.write_json(store.data("links", f"{site.domain}.json"), {"updated": str(day), **res})
     auto = "internal_links" in ctx.cfg.fixes_for(site)
+    current = []
     if sug:
         total = sum(s["est_clicks"] for s in sug)
-        store.add_action(site.domain, f"add internal links to {len(sug)} pages that need them (plan: data/links/{site.domain}.json)"
-                         + (" · the fixer adds them where the anchor already appears" if auto else ""),
-                         "links", "agent", evidence=f"{sum(1 for s in sug if s['reason'].startswith('not indexed'))} not indexed · {res['orphans']} orphans",
+        text = (f"add internal links to {len(sug)} pages that need them (plan: data/links/{site.domain}.json)"
+                + (" · the fixer adds them where the anchor already appears" if auto else ""))
+        store.add_action(site.domain, text, "links", "agent",
+                         evidence=f"{sum(1 for s in sug if s['reason'].startswith('not indexed'))} not indexed · {res['orphans']} orphans",
                          impact=total, when=day, key="links-plan")
+        current = store.action_keys(text, "links-plan")
     lines = ["*Do next*"]
     for n, s in enumerate(sug[:3], 1):
         frm = urlsplit(s["sources"][0]["url"]).path if s["sources"] else "any post that mentions it"
@@ -330,4 +333,6 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines.append(f"*Internal links — {store.fmt_short(day)}* · {len(sug)} pages to link · {res['orphans']} orphans"
                  + (" · auto-fix on" if auto else ""))
     lines.append(f"Plan → {ctx.link(f'data/links/{site.domain}.json')}")
-    return {"suggestions": len(sug), "orphans": res["orphans"], "post": publish(ctx, "links", site, lines)}
+    # the whole plan was recomputed: an open plan action with nothing left to link is done (C6)
+    return {"suggestions": len(sug), "orphans": res["orphans"], "current_keys": {"links": current},
+            "post": publish(ctx, "links", site, lines)}

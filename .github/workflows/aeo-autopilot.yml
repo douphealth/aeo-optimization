@@ -9,7 +9,9 @@ name: AEO autopilot
 #
 # GitHub starts scheduled runs hours late and sometimes drops them (measured: 6.7-14.5 h late in Nov 2026), so the
 # workflow wakes every hour and `--slot auto` decides from today's run records what is due: the morning chain once
-# from 05:00 Athens, publish-to-index once from 15:00. A wake-up with nothing due exits in seconds and commits nothing.
+# from 05:00 Athens, publish-to-index once from 15:00. A wake-up with nothing due exits in seconds and commits nothing,
+# unless owner decisions are pending: then it applies them (the `control` command). GitHub keeps one pending run per
+# concurrency group, so a queued wake-up can replace a dispatched control run; the wake-up then does its work.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -130,8 +132,10 @@ jobs:
           [ "$POST" != "true" ] && args+=(--no-post)
           python -m aeo "${args[@]}"
 
+      # A scheduled wake-up commits only when the CLI said what it ran: a crash before that (bad sites.yaml, failed
+      # install) must not push last-run.json every hour. Dispatched commands never set `due` and always commit.
       - name: Commit results
-        if: ${{ always() && steps.run.outputs.due != 'none' }}
+        if: ${{ always() && steps.run.outputs.due != 'none' && (github.event_name == 'workflow_dispatch' || steps.run.outputs.due != '') }}
         run: |
           cat > data/last-run.json <<JSON
           {"run_number": ${{ github.run_number }}, "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",

@@ -38,18 +38,19 @@ def test_morning_due_from_five_and_only_once(home):
 
 def test_afternoon_waits_for_the_morning_but_not_forever(home):
     assert cli.resolve_slot(DAY, 16) == "morning"
-    _mark(home, f"{DAY}-morning.attempts.json", {"n": 1})
+    _mark(home, f"attempts/{DAY}-morning.json", {"n": 1})
     assert cli.resolve_slot(DAY, 16) == "morning"        # one more try after a timed-out run
-    _mark(home, f"{DAY}-morning.attempts.json", {"n": 2})
+    _mark(home, f"attempts/{DAY}-morning.json", {"n": 2})
     assert cli.resolve_slot(DAY, 16) == "afternoon"      # two failed mornings: move on
-    _mark(home, f"{DAY}-afternoon.attempts.json", {"n": 2})
+    _mark(home, f"attempts/{DAY}-afternoon.json", {"n": 2})
     assert cli.resolve_slot(DAY, 18) is None
 
 
-def test_attempts_are_counted(home):
+def test_attempts_are_counted_outside_the_run_summaries(home):
     cli._attempt(DAY, "morning")
     cli._attempt(DAY, "morning")
-    assert json.loads((home / "data" / "runs" / f"{DAY}-morning.attempts.json").read_text())["n"] == 2
+    assert json.loads((home / "data" / "runs" / "attempts" / f"{DAY}-morning.json").read_text())["n"] == 2
+    assert not list((home / "data" / "runs").glob("*.json"))     # site._run_files reads data/runs/*.json as runs
 
 
 def test_failures_only_counts_raised_steps():

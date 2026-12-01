@@ -109,6 +109,9 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
     src = sd.meta.get("bingcrawl") or sd.meta.get("bing") or {}
     res: dict = {"updated": str(day), "sitemap_urls": len(sitemap), "source": src.get("source", ""), "pulled": src.get("pulled", "")}
     findings: list[dict] = []
+    # the finding keys this run could judge from the data it has (C6): a finding it could not judge keeps its action
+    complete = bool(sitemap) and crawl_state.get("sitemap_complete", True) is not False
+    evaluated: list[str] = []
 
     if crawl:
         last = crawl[-1]
@@ -124,6 +127,8 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
         res["code_5xx_28d_ago"] = _i(then.get("code_5xx")) if then else None
         res["crawled_per_day"] = round(res["crawled_7d"] / 7)
         n = len(sitemap)
+        evaluated += (["bing_bloat"] if n else []) + (["bing_index_drop"] if res["in_index_28d_ago"] is not None else []) \
+            + (["bing_5xx"] if res["code_5xx_7d_ago"] is not None else [])
         if n and res["in_index"] >= BLOAT_RATIO * n and res["in_index"] - n >= BLOAT_MIN_EXTRA:
             redirects = Counter(_pattern(r["url"], host) for r in issues if {"redirect_301", "redirect_302"} & _codes(r))
             sample = ", ".join(f"{p} ({c})" for p, c in redirects.most_common(3))
@@ -160,6 +165,8 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
     res["sitemap_errors"] = [{"url": r["url"], "http_code": r.get("http_code", ""), "issues": r.get("issues", "")} for r in still[:50]]
     res["sitemap_recovered"] = [r["url"] for r in recovered[:50]]
     res["sitemap_redirects"] = [r["url"] for r in sm_redirects[:50]]
+    if complete and exact and (crawl or issues):   # Bing's crawl report, read against the whole sitemap
+        evaluated += ["bing_sitemap_errors", "bing_sitemap_redirects"]
     if still:
         findings.append({"key": "bing_sitemap_errors", "owner": "owner",
                          "action": f"{len(still)} sitemap URLs fail for Bing and for the engine's crawl: fix them or drop them from the sitemap",
@@ -170,7 +177,8 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
                          "evidence": "; ".join(urlsplit(r["url"]).path or "/" for r in sm_redirects[:3])})
 
     # pages that earn Bing clicks but are not in the sitemap: Google may never discover them
-    complete = bool(sitemap) and crawl_state.get("sitemap_complete", True) is not False
+    if complete and sd.bing_pages:
+        evaluated.append("bing_outside_sitemap")
     outside = sorted((p for k, p in sd.bing_pages.items() if complete and k not in sitemap and p["clicks"] >= 1
                       and (urlsplit(p["url"]).hostname or "").lower().removeprefix("www.") == host.removeprefix("www.")),
                      key=lambda p: -p["clicks"])
@@ -194,6 +202,7 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
     res["submitted_7d"] = sum(1 for r in submitted.values() if r.get("submitted", "") >= week)
     res["submitted_total"] = len(submitted)
     res["findings"] = findings
+    res["evaluated"] = sorted(set(evaluated) | {f["key"] for f in findings})
     return res
 
 
@@ -299,6 +308,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     store.write_json(store.data("bing", f"{site.domain}.json"), res)
     for f in res["findings"]:
         store.add_action(site.domain, f["action"], f"bing:{f['key']}", f["owner"], evidence=f["evidence"], when=day, key=f"bing-{f['key']}")
+    found = {f["key"]: f for f in res["findings"]}
+    current = {f"bing:{k}": store.action_keys(found[k]["action"], f"bing-{k}") if k in found else [] for k in res["evaluated"]}
     lines = ["*Do next*"] + [f"{n}. {f['owner']}: {f['action']}" for n, f in enumerate(res["findings"][:3], 1)]
     if len(lines) == 1:
         lines.append("1. nothing blocks Bing this week")
@@ -321,4 +332,5 @@ def run(ctx: Ctx, site: Site) -> dict:
     if res.get("submitted_total"):
         lines.append(f"Submitted to Bing: {res['submitted_7d']} this week, {res['submitted_total']} in total")
     lines.append(f"Source: {res['source'] or 'unknown'} (pulled {res['pulled'] or '?'}) · Details → {ctx.link(f'data/bing/{site.domain}.json')}")
-    return {"in_index": res.get("in_index"), "findings": len(res["findings"]), "post": publish(ctx, "bing", site, lines)}
+    return {"in_index": res.get("in_index"), "findings": len(res["findings"]), "current_keys": current,
+            "post": publish(ctx, "bing", site, lines)}
