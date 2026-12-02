@@ -1,2 +1,6 @@
+- 2026-12-02 · 3 regressions · 0 fixes
+  - REGRESSION https://amazon.com/dp/B077K8JVW4 ·  · dropped from llms.txt
+  - REGRESSION https://m.media-amazon.com/images/I/41UR6cSuB6L._SL160_.jpg ·  · dropped from llms.txt
+  - REGRESSION https://m.media-amazon.com/images/I/41zoRfWTDlL._SL160_.jpg ·  · dropped from llms.txt
 - 2026-11-30 · 1 regressions · 0 fixes
   - REGRESSION https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg ·  · dropped from llms.txt

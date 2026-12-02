@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-01T13:02:13Z",
+ "fetched": "2026-12-02T11:49:44Z",
  "updates": [
   {
    "id": "AXrqxXXdtSjj3672ux7X",
@@ -103,6 +103,20 @@
   }
  ],
  "docs": [
+  {
+   "date": "2026-12-01",
+   "title": "How to be heard within the AI search conversation",
+   "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+   "source": "blog",
+   "first_seen": "2026-12-02"
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Deeper insights into your Search generative AI and property group performance in Search Console",
+   "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+   "source": "blog",
+   "first_seen": "2026-12-02"
+  },
   {
    "date": "2026-11-27",
    "title": "Ported still-relevant guidance from 2005 blog posts",
@@ -508,20 +522,6 @@
    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
    "source": "docs",
    "first_seen": "2026-05-15"
-  },
-  {
-   "date": "2026-05-08",
-   "title": "Deprecating the FAQ rich result feature",
-   "url": "https://developers.google.com/search/docs/appearance/structured-data/faqpage",
-   "source": "docs",
-   "first_seen": "2026-05-08"
-  },
-  {
-   "date": "2026-05-04",
-   "title": "Adding Web Bot Auth documentation",
-   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth",
-   "source": "crawling",
-   "first_seen": "2026-05-04"
   }
  ]
 }

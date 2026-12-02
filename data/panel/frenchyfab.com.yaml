@@ -151,4 +151,5 @@ proposals:
     source: search 3 impr.
     why: buyer language not covered by the panel
     cost: 1
-run_notes: []
+run_notes:
+- '2026-12-02: no answer engine key is set, so no question is measured: no panel proposals until one is'

@@ -183,3 +183,54 @@
 {"date": "2026-12-01", "module": "refresh", "site": "mysticaldigits.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
 {"date": "2026-12-01", "module": "refresh", "site": "outdoormisting.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
 {"date": "2026-12-01", "module": "refresh", "site": "efficientgptprompts.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "updates", "site": "portfolio", "summary": "preannounced: December 2026 core update"}
+{"date": "2026-12-02", "module": "crawler", "site": "gearuptofit.com", "summary": "no regressions on 250 pages"}
+{"date": "2026-12-02", "module": "crawler", "site": "plantastichaven.com", "summary": "no regressions on 0 pages; 161 unverifiable from this runner"}
+{"date": "2026-12-02", "module": "crawler", "site": "micegoneguide.com", "summary": "no regressions on 47 pages"}
+{"date": "2026-12-02", "module": "crawler", "site": "affiliatemarketingforsuccess.com", "summary": "no regressions on 120 pages"}
+{"date": "2026-12-02", "module": "crawler", "site": "frenchyfab.com", "summary": "no regressions on 161 pages"}
+{"date": "2026-12-02", "module": "crawler", "site": "mysticaldigits.com", "summary": "no regressions on 250 pages"}
+{"date": "2026-12-02", "module": "crawler", "site": "outdoormisting.com", "summary": "no regressions on 22 pages"}
+{"date": "2026-12-02", "module": "crawler", "site": "efficientgptprompts.com", "summary": "no regressions on 250 pages"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "gearuptofit.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "plantastichaven.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "micegoneguide.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "gearuptogrow.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "affiliatemarketingforsuccess.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "frenchyfab.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "mysticaldigits.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "outdoormisting.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "lost_citation", "site": "efficientgptprompts.com", "summary": "no answer engines configured"}
+{"date": "2026-12-02", "module": "bing-submit", "site": "gearuptofit.com", "summary": "100 URLs submitted to Bing (236 waiting)"}
+{"date": "2026-12-02", "module": "bing-submit", "site": "gearuptogrow.com", "summary": "4 URLs submitted to Bing (0 waiting)"}
+{"date": "2026-12-02", "module": "bing-submit", "site": "affiliatemarketingforsuccess.com", "summary": "10 URLs submitted to Bing (0 waiting)"}
+{"date": "2026-12-02", "module": "bing-submit", "site": "frenchyfab.com", "summary": "11 URLs submitted to Bing (0 waiting)"}
+{"date": "2026-12-02", "module": "bing-submit", "site": "mysticaldigits.com", "summary": "100 URLs submitted to Bing (176 waiting)"}
+{"date": "2026-12-02", "module": "bing-submit", "site": "efficientgptprompts.com", "summary": "100 URLs submitted to Bing (193 waiting)"}
+{"date": "2026-12-02", "module": "refresh", "site": "gearuptofit.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "refresh", "site": "plantastichaven.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0, \"evidence_pending\": 2}"}
+{"date": "2026-12-02", "module": "refresh", "site": "micegoneguide.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "refresh", "site": "gearuptogrow.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "refresh", "site": "affiliatemarketingforsuccess.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "refresh", "site": "frenchyfab.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "refresh", "site": "mysticaldigits.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "refresh", "site": "outdoormisting.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "refresh", "site": "efficientgptprompts.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-02", "module": "panel", "site": "gearuptofit.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "panel", "site": "plantastichaven.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "panel", "site": "micegoneguide.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "panel", "site": "gearuptogrow.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "panel", "site": "affiliatemarketingforsuccess.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "panel", "site": "frenchyfab.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "panel", "site": "mysticaldigits.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "panel", "site": "outdoormisting.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "panel", "site": "efficientgptprompts.com", "summary": "no answer engine key is set, so no question is measured: no panel proposals until one is"}
+{"date": "2026-12-02", "module": "comparison", "site": "gearuptofit.com", "summary": "no answers in the last 7 days"}
+{"date": "2026-12-02", "module": "comparison", "site": "plantastichaven.com", "summary": "no answers in the last 7 days"}
+{"date": "2026-12-02", "module": "comparison", "site": "micegoneguide.com", "summary": "no answers in the last 7 days"}
+{"date": "2026-12-02", "module": "comparison", "site": "gearuptogrow.com", "summary": "no answers in the last 7 days"}
+{"date": "2026-12-02", "module": "comparison", "site": "affiliatemarketingforsuccess.com", "summary": "no answers in the last 7 days"}
+{"date": "2026-12-02", "module": "comparison", "site": "frenchyfab.com", "summary": "no answers in the last 7 days"}
+{"date": "2026-12-02", "module": "comparison", "site": "mysticaldigits.com", "summary": "no answers in the last 7 days"}
+{"date": "2026-12-02", "module": "comparison", "site": "outdoormisting.com", "summary": "no answers in the last 7 days"}
+{"date": "2026-12-02", "module": "comparison", "site": "efficientgptprompts.com", "summary": "no answers in the last 7 days"}

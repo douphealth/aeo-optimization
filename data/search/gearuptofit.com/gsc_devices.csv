@@ -1,4 +1,5 @@
 query,device,clicks,impressions,position
+empower,MOBILE,0,1,5
 gear running store,DESKTOP,0,2,74
-site:gearuptofit.com,DESKTOP,0,15,1
+site:gearuptofit.com,DESKTOP,0,12,1
 site:gearuptofit.com,MOBILE,0,3,1

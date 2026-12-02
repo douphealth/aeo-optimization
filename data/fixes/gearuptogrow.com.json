@@ -339,5 +339,55 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
   "anchors_sig": "9182101220"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/goal-achievement/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "ed51642a25"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://gearuptogrow.com/personal-development/boost-motivation/",
+  "target": "https://gearuptogrow.com/personal-development/morning-routine/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"morning routine\" → https://gearuptogrow.com/personal-development/morning-routine/; not visible on the live page yet (cache?)",
+  "anchors_sig": "7f6ff8ffe7",
+  "anchor": "morning routine",
+  "post_id": 1041,
+  "kept_modified": true,
+  "at": "2026-12-02T11:56:09Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/goal-setting/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "6aa366b246"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "cf7fff8f16"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/learn-faster/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "72b17b7557"
  }
 ]

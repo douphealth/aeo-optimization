@@ -1,7 +1,7 @@
 {
  "site": "mysticaldigits.com",
  "created": "2026-11-28",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "robots_status": 200,
  "robots_text": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nContent-Signal: search=yes, ai-train=no, ai-input=yes\n\n# AI/search crawler access\nUser-agent: GPTBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\n\nSitemap: https://mysticaldigits.com/sitemap_index.xml\n",
  "blocked_ai": [],

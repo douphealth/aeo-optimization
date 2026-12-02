@@ -1,0 +1,108 @@
+{
+ "actions": [
+  {
+   "title": "internal_links on https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+   "target": "any published post on plantastichaven.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/plantastichaven.com/<post id>-2026-12-02-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://plantastichaven.com/silver-sword-philodendron/",
+   "target": "any published post on plantastichaven.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://plantastichaven.com/silver-sword-philodendron/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/plantastichaven.com/<post id>-2026-12-02-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://plantastichaven.com/philodendron-melanochrysum/",
+   "target": "any published post on plantastichaven.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://plantastichaven.com/philodendron-melanochrysum/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/plantastichaven.com/<post id>-2026-12-02-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://plantastichaven.com/why-is-my-philodendron-turning-brown/",
+   "target": "https://plantastichaven.com/brown-spots-on-houseplant-leaves/ | any published post on plantastichaven.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://plantastichaven.com/why-is-my-philodendron-turning-brown/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/plantastichaven.com/<post id>-2026-12-02-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://plantastichaven.com/white-princess-philodendron-care/",
+   "target": "https://plantastichaven.com/philodendron-pink-princess-care/ | https://plantastichaven.com/philodendron-white-knight-care/ | https://plantastichaven.com/prince-of-orange-philodendron/ | any published post on plantastichaven.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://plantastichaven.com/white-princess-philodendron-care/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/plantastichaven.com/<post id>-2026-12-02-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://plantastichaven.com/philodendron-red-emerald-care/",
+   "target": "any published post on plantastichaven.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://plantastichaven.com/philodendron-red-emerald-care/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/plantastichaven.com/<post id>-2026-12-02-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://plantastichaven.com/philodendron-cordatum-care/",
+   "target": "any published post on plantastichaven.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://plantastichaven.com/philodendron-cordatum-care/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/plantastichaven.com/<post id>-2026-12-02-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  }
+ ],
+ "validation": {
+  "actions_checked": 7,
+  "errors": [],
+  "warnings": [],
+  "status": "ready"
+ }
+}

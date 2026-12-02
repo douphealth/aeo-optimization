@@ -455,5 +455,95 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/crossfit-vs-weightlifting/: no anchor phrase in its text",
   "anchors_sig": "921d4249be"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "8e61bf46db"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/nutrition/ranking-the-best-lecithin-supplements/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "8aa07e81b4"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/nutrition/best-almond-butter/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "3bf9c39a0c"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/fitness/benefits-of-fasted-training/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "6f2e842a90"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness-and-health-calculators/body-fat-calculator/: no anchor phrase in its text; /nutrition/best-foods-for-increasing-metabolism/: no anchor phrase in its text",
+  "anchors_sig": "e1e7dde730"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness/sample-weekly-meal-plan-for-vegetarian-athletes/: no anchor phrase in its text; /weight-loss/a-guide-to-calorie-cycling-for-weight-loss/: no anchor phrase in its text; /weight-loss/24-hour-fast/: no anchor phrase in its text",
+  "anchors_sig": "1522a5e186"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "db437ff08a"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/nutrition/what-is-the-role-of-glycogen/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /nutrition/glycogen-metabolism/: no anchor phrase in its text",
+  "anchors_sig": "b99a118e04"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /running/risks-of-running-as-a-beginner/: no anchor phrase in its text; /running/benefits-of-aqua-jogging-for-runners/: no anchor phrase in its text; /fitness/swimming-workouts-for-runners/: no anchor phrase in its text; /running/exploring-cross-training-how-running-and-cycling-complement-each-other/: no anchor phrase in its text",
+  "anchors_sig": "99fe6c7ae3"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://gearuptofit.com/running/heart-rate-training-for-runners/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness-and-health-calculators/fat-burning-heart-rate-calculator/: no anchor phrase in its text; /running/zone-2-running-calculator/: no anchor phrase in its text; /running/heart-rate-zone-calculator/: no anchor phrase in its text",
+  "anchors_sig": "41c19ce6d4"
  }
 ]

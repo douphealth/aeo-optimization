@@ -512,5 +512,100 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
   "anchors_sig": "e5df54d5f2"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/world-war-ii-untold-stories/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "17d552db65"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/disability-representation-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "f9f7744413"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/the-rhythm-of-the-rain/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "e95df3afed"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/current-events-journaling-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "a3ff3d9938"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "c58a573f4e"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/survival-scenario-challenges/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /survival-horror-scenario-prompts/: no anchor phrase in its text; /post-apocalyptic-ya-survival-prompts/: no anchor phrase in its text",
+  "anchors_sig": "113c08aca4"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/childhood-memories-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "beb07dc6cc"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "a3db7553be"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://efficientgptprompts.com/biographical-story-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "c985228b6d"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://efficientgptprompts.com/post-apocalyptic-ya-survival-prompts/",
+  "target": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"young adult fiction\" → https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/; modified date moved (AEO helper not installed); confirmed on the live page",
+  "anchors_sig": "06ca7b32d7",
+  "anchor": "young adult fiction",
+  "post_id": 1765,
+  "kept_modified": false,
+  "at": "2026-12-02T12:01:09Z",
+  "live_status": 200
  }
 ]

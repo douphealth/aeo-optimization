@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-02 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 109 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 19
+- Open actions: 16
 - Google index: 38/109 sitemap URLs indexed (35%) · 18 crawled-not-indexed · 38 discovered · 14 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 5 clicks · 1597 impressions · position 34.3 · 4 findings (period-over-period (api))
 - 90-day plan: +9 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,14 +18,11 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 136 | put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg | crawler monitor | Eng | open | 2026-11-30 |  |
+| 208 | put the URLs back in llms.txt on 3 page(s), e.g. https://amazon.com/dp/B077K8JVW4 | crawler monitor | Eng | open | 2026-12-02 |  |
 | 154 | Stop bulk date changes: 9 of 85 posts (11%) on gearuptogrow.com changed their sitemap date on 2026-11-30, 5 of them engine saves. Change a page's date only with | quality | Owner | open | 2026-12-01 |  |
 | 178 | replace the intro on https://gearuptogrow.com/personal-development/self-improvement/ with the drafted answer to "Self-Improvement That Feels Useful, Not Overwhe | docs pass | unassigned | open | 2026-12-01 |  |
 | 179 | replace the intro on https://gearuptogrow.com/learning/ with the drafted answer to "Learning Hub: The Complete Practical System" | docs pass | unassigned | open | 2026-12-01 |  |
-| 180 | replace the intro on https://gearuptogrow.com/productivity/best-habit-tracker-apps/ with the drafted answer to "best habit tracker app" | docs pass | unassigned | open | 2026-12-01 |  |
-| 181 | replace the intro on https://gearuptogrow.com/productivity/free-time-blocking-template/ with the drafted answer to "Free Time Blocking Template: Daily, Weekly,  | docs pass | unassigned | open | 2026-12-01 |  |
-| 182 | replace the intro on https://gearuptogrow.com/productivity/context-switching/ with the drafted answer to "context switching" | docs pass | unassigned | open | 2026-12-01 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
-| 145 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 146 | use exactly one H on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | owner | open | 2026-11-28 |  |
@@ -36,6 +33,10 @@ _Generated 2026-12-01 from data/ by the AEO engine. Do not edit by hand: change 
 | 128 | Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
 | 114 | 1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
 | 120 | Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 145 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | done | 2026-12-01 | 2026-12-01 |
+| 180 | replace the intro on https://gearuptogrow.com/productivity/best-habit-tracker-apps/ with the drafted answer to "best habit tracker app" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
+| 181 | replace the intro on https://gearuptogrow.com/productivity/free-time-blocking-template/ with the drafted answer to "Free Time Blocking Template: Daily, Weekly,  | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
+| 182 | replace the intro on https://gearuptogrow.com/productivity/context-switching/ with the drafted answer to "context switching" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 70 | answer "time blocking" in its own H2 with a 40-60 word direct answer, and use the query in the title on /productivity/time-blocking-guide/ | seo:striking | agent | done | 2026-11-30 | 2026-11-30 |
 | 78 | decide on 1 noindexed URLs listed in the sitemap: take them out of the sitemap, or remove noindex from the ones that should rank | index:noindex_in_sitemap | owner | done | 2026-11-30 | 2026-11-30 |
 | 79 | remove the noindex if this page should rank, otherwise drop it from the sitemap: /personal-development/ | index:technical | owner | done | 2026-11-30 | 2026-11-30 |
@@ -80,6 +81,10 @@ Non-overlapping estimate: **+9 organic clicks a month** across 22 pages after co
 
 ## Crawler change history
 
+- 2026-12-02 · 3 regressions · 0 fixes
+  - REGRESSION https://amazon.com/dp/B077K8JVW4 ·  · dropped from llms.txt
+  - REGRESSION https://m.media-amazon.com/images/I/41UR6cSuB6L._SL160_.jpg ·  · dropped from llms.txt
+  - REGRESSION https://m.media-amazon.com/images/I/41zoRfWTDlL._SL160_.jpg ·  · dropped from llms.txt
 - 2026-11-30 · 1 regressions · 0 fixes
   - REGRESSION https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg ·  · dropped from llms.txt
 
@@ -159,6 +164,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -169,7 +175,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-01_
+_Week to 2026-12-02_
 
 ## Docs answerability
 

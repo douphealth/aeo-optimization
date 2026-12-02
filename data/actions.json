@@ -810,7 +810,7 @@
   "evidence": "161 pages answer crawler User-Agents from this runner with a bot challenge",
   "impact": 150.0,
   "key": "crawler vantage plantastichaven.com",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 59,
@@ -1994,11 +1994,11 @@
   "action": "shorten the meta description on 2 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
-  "evidence": "2026-12-01: 2 pages",
+  "evidence": "2026-12-01: 2 pages · done: audit 2026-12-02: meta_description_missing resolved on https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
   "impact": 14.0,
   "key": "publish shorten the meta description"
  },
@@ -2022,11 +2022,11 @@
   "action": "add Article/BlogPosting schema on 2 new/updated page(s), e.g. /blog/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://gearuptogrow.com/blog/",
-  "evidence": "2026-12-01: 2 pages",
+  "evidence": "2026-12-01: 2 pages · done: audit 2026-12-02: no_article_schema resolved on https://gearuptogrow.com/blog/",
   "impact": 14.0,
   "key": "publish add Article/BlogPosting schema"
  },
@@ -2050,11 +2050,11 @@
   "action": "shorten the meta description on 6 new/updated page(s), e.g. /affiliate-marketing/how-to-make-money-with-ai-2026/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
-  "evidence": "2026-12-01: 6 pages",
+  "evidence": "2026-12-01: 6 pages · done: audit 2026-12-02: meta_description_missing resolved on https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
   "impact": 22.0,
   "key": "publish shorten the meta description"
  },
@@ -2064,11 +2064,11 @@
   "action": "shorten the meta description on 3 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
-  "evidence": "2026-12-01: 3 pages",
+  "evidence": "2026-12-01: 3 pages · done: audit 2026-12-02: meta_description_missing resolved on https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
   "impact": 16.0,
   "key": "publish shorten the meta description"
  },
@@ -2092,11 +2092,11 @@
   "action": "shorten the meta description on 1 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
-  "evidence": "2026-12-01: 1 pages",
+  "evidence": "2026-12-01: 1 pages · done: audit 2026-12-02: meta_description_missing resolved on https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
   "impact": 12.0,
   "key": "publish shorten the meta description"
  },
@@ -2113,7 +2113,7 @@
   "evidence": "2026-11-24: 5 posts (1%); 2026-11-25: 2 posts (0%); 2026-11-28: 269 posts (54%); 2026-11-30: 64 posts (13%); 2026-12-01: 1 posts (0%)",
   "impact": 100.0,
   "key": "edit velocity gearuptofit.com 2026-11-30",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 152,
@@ -2128,7 +2128,7 @@
   "evidence": "2026-11-25: 1 posts (1%); 2026-11-26: 1 posts (1%); 2026-11-27: 2 posts (2%); 2026-11-28: 78 posts (58%); 2026-11-30: 48 posts (36%)",
   "impact": 100.0,
   "key": "edit velocity plantastichaven.com 2026-11-30",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 153,
@@ -2143,7 +2143,7 @@
   "evidence": "2026-11-25: 1 posts (3%); 2026-11-28: 17 posts (59%); 2026-11-30: 11 posts (38%)",
   "impact": 100.0,
   "key": "edit velocity micegoneguide.com 2026-11-30",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 154,
@@ -2158,7 +2158,7 @@
   "evidence": "2026-11-25: 9 posts (11%); 2026-11-27: 3 posts (4%); 2026-11-28: 35 posts (41%); 2026-11-30: 9 posts (11%)",
   "impact": 100.0,
   "key": "edit velocity gearuptogrow.com 2026-11-30",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 155,
@@ -2173,7 +2173,7 @@
   "evidence": "2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 2026-11-30: 48 posts (47%); 2026-12-01: 2 posts (2%)",
   "impact": 100.0,
   "key": "edit velocity affiliatemarketingforsuccess.com 2026-11-30",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 156,
@@ -2203,7 +2203,7 @@
   "evidence": "2026-11-25: 9 posts (6%); 2026-11-27: 2 posts (1%); 2026-11-28: 52 posts (36%); 2026-11-29: 2 posts (1%); 2026-11-30: 58 posts (40%)",
   "impact": 100.0,
   "key": "edit velocity frenchyfab.com 2026-11-30",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 158,
@@ -2218,7 +2218,7 @@
   "evidence": "2026-11-26: 1 posts (0%); 2026-11-27: 9 posts (2%); 2026-11-28: 138 posts (31%); 2026-11-30: 255 posts (57%); 2026-12-01: 3 posts (1%)",
   "impact": 100.0,
   "key": "edit velocity mysticaldigits.com 2026-11-30",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 159,
@@ -2233,7 +2233,7 @@
   "evidence": "2026-11-27: 8 posts (2%); 2026-11-28: 42 posts (9%); 2026-11-29: 10 posts (2%); 2026-11-30: 60 posts (13%); 2026-12-01: 11 posts (2%)",
   "impact": 100.0,
   "key": "edit velocity efficientgptprompts.com 2026-11-30",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 160,
@@ -2248,7 +2248,7 @@
   "evidence": "refresh r-3426-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3426-20261130",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 161,
@@ -2263,7 +2263,7 @@
   "evidence": "refresh r-3442-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3442-20261130",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 162,
@@ -2278,7 +2278,7 @@
   "evidence": "2 published refreshes with no first-hand material",
   "impact": 0.0,
   "key": "refresh-evidence:plantastichaven.com",
-  "last_seen": "2026-12-01"
+  "last_seen": "2026-12-02"
  },
  {
   "id": 163,
@@ -2451,11 +2451,11 @@
   "action": "replace the intro on https://micegoneguide.com/how-to-remove-mice-droppings-safely/ with the drafted answer to \"rodent droppings cleanup\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
   "impact": 35,
   "key": "replace the intro on https micegoneguide com how to remove mice droppings safely with the drafted answer to rodent droppings cleanup",
   "last_seen": "2026-12-01"
@@ -2466,11 +2466,11 @@
   "action": "replace the intro on https://micegoneguide.com/mouse-removal/ with the drafted answer to \"extirpation mouse\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://micegoneguide.com/mouse-removal/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://micegoneguide.com/mouse-removal/",
   "impact": 35,
   "key": "replace the intro on https micegoneguide com mouse removal with the drafted answer to extirpation mouse",
   "last_seen": "2026-12-01"
@@ -2481,11 +2481,11 @@
   "action": "replace the intro on https://micegoneguide.com/can-mice-climb-walls/ with the drafted answer to \"Can Mice Climb Walls? How High, How Fast, and How to Stop Them\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://micegoneguide.com/can-mice-climb-walls/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://micegoneguide.com/can-mice-climb-walls/",
   "impact": 35,
   "key": "replace the intro on https micegoneguide com can mice climb walls with the drafted answer to can mice climb walls how high how fast and how to stop them",
   "last_seen": "2026-12-01"
@@ -2496,11 +2496,11 @@
   "action": "replace the intro on https://micegoneguide.com/mouse-droppings/ with the drafted answer to \"can you attach photos\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://micegoneguide.com/mouse-droppings/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://micegoneguide.com/mouse-droppings/",
   "impact": 35,
   "key": "replace the intro on https micegoneguide com mouse droppings with the drafted answer to can you attach photos",
   "last_seen": "2026-12-01"
@@ -2541,11 +2541,11 @@
   "action": "replace the intro on https://gearuptogrow.com/productivity/best-habit-tracker-apps/ with the drafted answer to \"best habit tracker app\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
   "impact": 35,
   "key": "replace the intro on https gearuptogrow com productivity best habit tracker apps with the drafted answer to best habit tracker app",
   "last_seen": "2026-12-01"
@@ -2556,11 +2556,11 @@
   "action": "replace the intro on https://gearuptogrow.com/productivity/free-time-blocking-template/ with the drafted answer to \"Free Time Blocking Template: Daily, Weekly, and Deep Work Versions\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://gearuptogrow.com/productivity/free-time-blocking-template/",
   "impact": 35,
   "key": "replace the intro on https gearuptogrow com productivity free time blocking template with the drafted answer to free time blocking template daily weekly and dee",
   "last_seen": "2026-12-01"
@@ -2571,11 +2571,11 @@
   "action": "replace the intro on https://gearuptogrow.com/productivity/context-switching/ with the drafted answer to \"context switching\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://gearuptogrow.com/productivity/context-switching/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://gearuptogrow.com/productivity/context-switching/",
   "impact": 35,
   "key": "replace the intro on https gearuptogrow com productivity context switching with the drafted answer to context switching",
   "last_seen": "2026-12-01"
@@ -2601,11 +2601,11 @@
   "action": "replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/ with the drafted answer to \"2026 Affiliate Marketing Success Guide: The 5 Pillars to Win\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
   "impact": 35,
   "key": "replace the intro on https affiliatemarketingforsuccess com affiliate marketing affiliate marketing success with the drafted answer to 2026 affiliate marketing ",
   "last_seen": "2026-12-01"
@@ -2616,11 +2616,11 @@
   "action": "replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/ with the drafted answer to \"How to Build an Affiliate Marketing Website: A 10-Step Guide\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
   "impact": 35,
   "key": "replace the intro on https affiliatemarketingforsuccess com affiliate marketing building an affiliate marketing website with the drafted answer to how to build ",
   "last_seen": "2026-12-01"
@@ -2631,11 +2631,11 @@
   "action": "replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ with the drafted answer to \"Best Email Marketing Tools for Affiliate Marketers (2026): Compared by Business Model\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
   "impact": 35,
   "key": "replace the intro on https affiliatemarketingforsuccess com affiliate marketing best email marketing tools affiliate marketers with the drafted answer to best e",
   "last_seen": "2026-12-01"
@@ -2646,11 +2646,11 @@
   "action": "replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/ with the drafted answer to \"Pinterest Affiliate Marketing: A Step-by-Step Guide for Beginners (2026)\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
   "impact": 35,
   "key": "replace the intro on https affiliatemarketingforsuccess com affiliate marketing affiliate marketing on pinterest with the drafted answer to pinterest affiliate ",
   "last_seen": "2026-12-01"
@@ -2706,11 +2706,11 @@
   "action": "replace the intro on https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/ with the drafted answer to \"French Bulldog History: Where the Breed Came From and What It Was Bred For\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
   "impact": 35,
   "key": "replace the intro on https frenchyfab com the origins of the french bulldog breed with the drafted answer to french bulldog history where the breed came from an",
   "last_seen": "2026-12-01"
@@ -2721,11 +2721,11 @@
   "action": "replace the intro on https://frenchyfab.com/french-bulldog-vs-pug/ with the drafted answer to \"French Bulldog vs Pug: Health, Temperament, Size, and Owner Fit\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://frenchyfab.com/french-bulldog-vs-pug/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://frenchyfab.com/french-bulldog-vs-pug/",
   "impact": 35,
   "key": "replace the intro on https frenchyfab com french bulldog vs pug with the drafted answer to french bulldog vs pug health temperament size and owner fit",
   "last_seen": "2026-12-01"
@@ -2781,11 +2781,11 @@
   "action": "replace the intro on https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/ with the drafted answer to \"8 digits money\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
   "impact": 35,
   "key": "replace the intro on https mysticaldigits com the numerology of your money how to attract abundance with the drafted answer to 8 digits money",
   "last_seen": "2026-12-01"
@@ -2796,11 +2796,11 @@
   "action": "replace the intro on https://mysticaldigits.com/the-wisdom-of-chinese-numerology/ with the drafted answer to \"Chinese Numerology 2026: Lucky Numbers\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
   "impact": 35,
   "key": "replace the intro on https mysticaldigits com the wisdom of chinese numerology with the drafted answer to chinese numerology 2026 lucky numbers",
   "last_seen": "2026-12-01"
@@ -2856,11 +2856,11 @@
   "action": "replace the intro on https://www.outdoormisting.com/outdoor-cooling-solutions/ with the drafted answer to \"Ultimate Guide to Outdoor Cooling Solutions in 2025\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://www.outdoormisting.com/outdoor-cooling-solutions/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://www.outdoormisting.com/outdoor-cooling-solutions/",
   "impact": 35,
   "key": "replace the intro on https www outdoormisting com outdoor cooling solutions with the drafted answer to ultimate guide to outdoor cooling solutions in 2025",
   "last_seen": "2026-12-01"
@@ -2871,11 +2871,11 @@
   "action": "replace the intro on https://www.outdoormisting.com/how-evaporative-coolers-work/ with the drafted answer to \"evaporative cooling\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://www.outdoormisting.com/how-evaporative-coolers-work/",
   "impact": 35,
   "key": "replace the intro on https www outdoormisting com how evaporative coolers work with the drafted answer to evaporative cooling",
   "last_seen": "2026-12-01"
@@ -2916,11 +2916,11 @@
   "action": "replace the intro on https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/ with the drafted answer to \"Mental Health Writing Prompts: 30 Awareness Story Ideas (2026)\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
   "impact": 35,
   "key": "replace the intro on https efficientgptprompts com mental health awareness in the modern world with the drafted answer to mental health writing prompts 30 aware",
   "last_seen": "2026-12-01"
@@ -2946,13 +2946,28 @@
   "action": "replace the intro on https://efficientgptprompts.com/historical-events-report-prompts/ with the drafted answer to \"how to write a paper on historical event\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-01",
   "link": "https://efficientgptprompts.com/historical-events-report-prompts/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-02: no_direct_answer resolved on https://efficientgptprompts.com/historical-events-report-prompts/",
   "impact": 35,
   "key": "replace the intro on https efficientgptprompts com historical events report prompts with the drafted answer to how to write a paper on historical event",
   "last_seen": "2026-12-01"
+ },
+ {
+  "id": 208,
+  "site": "gearuptogrow.com",
+  "action": "put the URLs back in llms.txt on 3 page(s), e.g. https://amazon.com/dp/B077K8JVW4",
+  "source": "crawler monitor",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-12-02",
+  "done": "",
+  "link": "https://amazon.com/dp/B077K8JVW4",
+  "evidence": "dropped from llms.txt",
+  "impact": 300.0,
+  "key": "crawler llms_drop 2026-12-02",
+  "last_seen": "2026-12-02"
  }
 ]

@@ -312,5 +312,91 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /calculate-destiny-number-by-name/: no anchor phrase in its text; /numerology-business-name-calculator-boost-your-success/: no anchor phrase in its text",
   "anchors_sig": "0841d6b734"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "790906e191"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://mysticaldigits.com/exploring-your-life-path-through-natal-astrology/",
+  "target": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Understanding natal astrology\" → https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/; not visible on the live page yet (cache?)",
+  "anchors_sig": "e738676d3f",
+  "anchor": "Understanding natal astrology",
+  "post_id": 5761,
+  "kept_modified": true,
+  "at": "2026-12-02T11:59:55Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "51310ac1c1"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://mysticaldigits.com/astrology-and-self-discovery/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /numerology-number-meanings-1-9/: no anchor phrase in its text",
+  "anchors_sig": "0536ef2499"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /soul-urge-personal-profiles/: no linkable paragraph with an anchor phrase; /numerology-soul-purpose/: no anchor phrase in its text",
+  "anchors_sig": "726b640d48"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again); /numerology-for-personal-development/: no linkable paragraph with an anchor phrase; /astrology-and-personal-development/: no anchor phrase in its text",
+  "anchors_sig": "95a796a4d7"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "b2848873ac"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://mysticaldigits.com/zodiac-12-september-sign/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "488dcead11"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://mysticaldigits.com/numerology-spiritual-community/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "5007c03af1"
  }
 ]

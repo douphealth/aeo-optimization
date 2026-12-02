@@ -424,5 +424,105 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
   "anchors_sig": "371626ddd1"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://affiliatemarketingforsuccess.com/ai/how-chatgpt-works/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"programs for beginners\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/; confirmed on the live page",
+  "anchors_sig": "8cbcca362b",
+  "anchor": "programs for beginners",
+  "post_id": 207939470,
+  "kept_modified": true,
+  "at": "2026-12-02T11:58:27Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); /affiliate-marketing/affiliate-marketing-tools/: no anchor phrase in its text; /ai/claude-ai-for-affiliate-marketers/: no anchor phrase in its text",
+  "anchors_sig": "c3a3a20984"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "e7eda5205d"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "d0da6198b9"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/first-10-affiliate-blog-posts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "871d95f158"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "ef61a51633"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/",
+  "target": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?)",
+  "anchors_sig": "cca80e57d5",
+  "anchor": "Build an email list",
+  "post_id": 207940015,
+  "kept_modified": true,
+  "at": "2026-12-02T11:58:36Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "9796eec90e"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "767c3b6a2a"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "9864a2ce6c"
  }
 ]

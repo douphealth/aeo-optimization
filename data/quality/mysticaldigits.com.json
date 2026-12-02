@@ -1,5 +1,5 @@
 {
- "day": "2026-12-01",
+ "day": "2026-12-02",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -46,6 +46,12 @@
    },
    {
     "date": "2026-12-01",
+    "modified": 6,
+    "share": 0.013,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-02",
     "modified": 3,
     "share": 0.007,
     "engine": 0
@@ -154,6 +160,16 @@
    "intent": "list",
    "missing": [
     "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-self-improvement/",
+   "title": "Numerology Hacks: Boost Your Personal Transformation",
+   "intent": "list",
+   "missing": [
     "methodology"
    ],
    "affiliate_links": 2,

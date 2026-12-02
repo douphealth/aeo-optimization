@@ -648,5 +648,68 @@
   "kept_modified": true,
   "at": "2026-12-01T18:01:13Z",
   "live_status": 403
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "c4cde325eb"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://plantastichaven.com/silver-sword-philodendron/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "b7676020c8"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://plantastichaven.com/philodendron-melanochrysum/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "13f951f0b1"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://plantastichaven.com/why-is-my-philodendron-turning-brown/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again); /brown-spots-on-houseplant-leaves/: no anchor phrase in its text",
+  "anchors_sig": "1b6b8b11fe"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://plantastichaven.com/white-princess-philodendron-care/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again); /philodendron-pink-princess-care/: no anchor phrase in its text; /philodendron-white-knight-care/: no anchor phrase in its text; /prince-of-orange-philodendron/: no anchor phrase in its text",
+  "anchors_sig": "1fbbe56a1a"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://plantastichaven.com/philodendron-red-emerald-care/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "ebc9691fc6"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "",
+  "target": "https://plantastichaven.com/philodendron-cordatum-care/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (154 posts searched, 0 read again)",
+  "anchors_sig": "2e2c3cb2a6"
  }
 ]
