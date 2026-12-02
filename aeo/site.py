@@ -1131,7 +1131,10 @@ def collect(today: date | None = None) -> dict:
                 opportunities.append({**it, "site": d})
         mon = _json(store.data("monetize", f"{d}.json"), {}) or {}
         if isinstance(mon, dict) and mon:
-            monetize[d] = {"updated": mon.get("updated", ""), "summary": mon.get("summary", {})}
+            from .modules.monetize import channel_summary
+            aff = mon.get("affiliate_clicks") or {}
+            monetize[d] = {"updated": mon.get("updated", ""), "summary": channel_summary(pages) if pages else mon.get("summary", {}),
+                           "tracking": {k: aff[k] for k in ("start", "end", "tracked", "redirect_unmeasured_count") if k in aff}}
             monetize_items += [{**it, "site": d} for it in mon.get("items", []) if isinstance(it, dict)]
         tg = _json(store.data("targets", f"{d}.json"), {}) or {}
         if isinstance(tg, dict):
