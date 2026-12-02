@@ -35,6 +35,7 @@ INDEXNOW = "https://api.indexnow.org/indexnow"
 REFUSED = (401, 403, 429, 503)
 INSPECT_AFTER_DAYS = 2      # URL Inspection only for pages edited at least this many days ago
 INSPECT_PER_RUN = 50        # inspect() asks about this many URLs at most per run
+MAX_CHANGED_PER_RUN = 40    # bounded crawl; unprocessed changes remain in the durable FIFO
 INSPECT_KEEP_DAYS = 7       # a queued inspection still unanswered this long after it fell due is dropped
 SAVE_WINDOW = timedelta(minutes=15)   # an engine save and the lastmod it set: clocks and the save itself
 
@@ -217,17 +218,26 @@ def run(ctx: Ctx, site: Site) -> dict:
             changed.append(u)
         elif e.lastmod and e.lastmod != known.get(k) and (e.lastmod >= since[:10] if not known else True):
             (engine_only if engine_saved(e.lastmod, saves.get(k, [])) else changed).append(u)
-    changed = changed[:40]
+    # Snapshot all discovered changes, but never confuse discovery with completed checks.
+    # Persist a bounded-work FIFO before network I/O; a crash or a large sitemap update
+    # must not silently acknowledge URLs that were not checked. Removed/foreign URLs
+    # are not retried. Older backlog is drained first, without duplicate checks.
+    newly_changed = changed
+    pending = list(dict.fromkeys(
+        [u for u in (state.get("pending") or []) if isinstance(u, str) and u in sitemap and site.owns(u)]
+        + newly_changed))
+    changed = pending[:MAX_CHANGED_PER_RUN]
     # Google cannot have recrawled a page edited hours ago, and a changed page is "changed" on one run only: its
     # inspection waits in the state until INSPECT_AFTER_DAYS after its lastmod, and runs on the first run from then
     expired = str(day - timedelta(days=INSPECT_KEEP_DAYS))
     queue: dict[str, str] = {u: d for u, d in (state.get("inspect") or {}).items() if isinstance(d, str) and d >= expired}
-    for u in changed:
+    for u in newly_changed:
         queue[u] = str((_lastmod_day(sitemap[u].lastmod) or day) + timedelta(days=INSPECT_AFTER_DAYS))
 
     def save_state() -> None:
         store.write_json(spath, {"last_run": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                 "known": {norm_url(u): e.lastmod for u, e in sitemap.items()}, "inspect": queue}, indent=None)
+                                 "known": {norm_url(u): e.lastmod for u, e in sitemap.items() if site.owns(u)},
+                                 "pending": pending, "inspect": queue}, indent=None)
 
     def inspect_due() -> dict[str, str]:
         due = [u for u, d in sorted(queue.items(), key=lambda kv: (kv[1], kv[0])) if d <= str(day)][:INSPECT_PER_RUN]
@@ -250,6 +260,10 @@ def run(ctx: Ctx, site: Site) -> dict:
                       + (f"; GSC inspected {len(gsc)}, {indexed} indexed" if gsc else ""), day)
         return {"urls": 0, "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "indexed": indexed}
     results = pmap(lambda u: check_url(site, u, True), changed, workers=min(site.concurrency, 3))
+    completed = {r["url"] for r in results}
+    pending = [u for u in pending if u not in completed]
+    if pending:
+        ctx.log(f"[{site.domain}] publish-index: {len(pending)} changed URL(s) still queued for checking")
     checked = [r for r in results if not r["unverifiable"]]
     unverifiable = [r for r in results if r["unverifiable"]]
     passing = [r["url"] for r in checked if not r["fixes"] or all(f.startswith(("shorten", "set an og", "write the brand")) for f in r["fixes"])]
@@ -269,9 +283,10 @@ def run(ctx: Ctx, site: Site) -> dict:
                  + (f"; fixes: {'; '.join(r['fixes'])}" if r["fixes"] else "") for r in results]
     log_lines += [f"- {day} GSC inspection of {u}: {v}" for u, v in gsc.items() if u not in changed]
     store.prepend_section(site.domain, "Changelog", log_lines, keep=1500)
-    head = (f"*Publish-to-index — {store.fmt_short(day)}* · {len(results)} URLs live"
+    head = (f"*Publish-to-index — {store.fmt_short(day)}* · {len(results)} URLs checked"
             + (f" · {indexed} of {len(gsc)} inspected indexed" if gsc else "") + f" · {len(need_fix)} need a fix"
-            + (f" · {len(unverifiable)} unverifiable" if unverifiable else ""))
+            + (f" · {len(unverifiable)} unverifiable" if unverifiable else "")
+            + (f" · {len(pending)} checks queued" if pending else ""))
     walled = (f"Owner: let the autopilot runner past bot protection ({len(unverifiable)} pages unverifiable, see the action queue)"
               if unverifiable else "")
     if not need_fix:
@@ -306,4 +321,5 @@ def run(ctx: Ctx, site: Site) -> dict:
         store.add_action(site.domain, f"{kind} on {len(urls)} new/updated page(s), e.g. {urlsplit(urls[0]).path}", "publish-to-index", "Eng",
                          link=urls[0], evidence=f"{day}: {len(urls)} pages", impact=10.0 + 2 * len(urls), when=day, key=f"publish {kind}")
     return {"urls": len(results), "need_fix": len(need_fix), "indexed": indexed, "submit": submit, "unverifiable": len(unverifiable),
-            "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "post": publish(ctx, "publish-index", site, lines)}
+            "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "pending_checks": len(pending),
+            "post": publish(ctx, "publish-index", site, lines)}

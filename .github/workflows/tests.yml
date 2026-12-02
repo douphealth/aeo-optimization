@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    paths: ["aeo/**", "functions/**", "tests/**", "requirements.txt", "sites.yaml", ".github/workflows/tests.yml"]
+    paths: ["aeo/**", "functions/**", "tests/**", "package.json", "requirements.txt", "sites.yaml", ".github/workflows/tests.yml"]
   pull_request:
 
 permissions:
@@ -19,5 +19,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q
+      - name: Build dashboard
+        run: python -m aeo site --site-out dist
       - name: Control API (Cloudflare Pages Functions)
         run: node --test tests/functions_api.test.mjs
