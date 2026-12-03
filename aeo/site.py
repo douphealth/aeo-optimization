@@ -129,7 +129,7 @@ def _config():
         from .config import load
         cfg = load(store.path("sites.yaml"))
         sites = [{"domain": s.domain, "name": s.name, "topics": list(s.topics), "auto_fix": cfg.fixes_for(s),
-                  "wordpress": bool(s.wordpress), "submit": cfg.submit_for(s)} for s in cfg.sites]
+                  "wordpress": bool(s.wordpress), "submit": cfg.submit_for(s), "value_per_visit": s.value_per_visit} for s in cfg.sites]
         engines = [{"name": e.name, "provider": e.provider, "model": e.model, "live": e.available} for e in cfg.engines]
         return sites, cfg.repository, cfg.owner, cfg.timezone, engines, cfg
     except Exception:
@@ -1259,6 +1259,8 @@ def collect(today: date | None = None) -> dict:
         "gsc": gsc, "gsc_items": sorted(gsc_items, key=lambda r: -_num(r.get("est_clicks")))[:400],
         "indexation": indexation, "index_pages": index_pages[:6000], "plans": plans,
         "plan_top": [r for r in ((_json(store.data("plan", "portfolio.json"), {}) or {}).get("top") or []) if isinstance(r, dict)][:30]
+        if isinstance(_json(store.data("plan", "portfolio.json"), {}), dict) else [],
+        "plan_revenue_top": [r for r in ((_json(store.data("plan", "portfolio.json"), {}) or {}).get("revenue_top") or []) if isinstance(r, dict)][:30]
         if isinstance(_json(store.data("plan", "portfolio.json"), {}), dict) else [],
         "impact": impact, "impact_rows": impact_rows, "bing": bing, "triage": triage,
         "connections": connections,

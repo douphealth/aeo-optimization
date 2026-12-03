@@ -66,8 +66,10 @@ def gap(kind: str, title: str, page: str, est_clicks_28d: float, evidence: str, 
     g = {"type": kind, "area": area, "title": title, "page": page, "evidence": evidence, "owner": owner,
          "raw_monthly_clicks": round(raw, 1), "confidence": conf, "adjusted_monthly_clicks": round(adj, 1),
          "effort_weeks": effort, "score": round(adj * 12 / effort, 2)}
-    if value_per_visit:
+    if value_per_visit is not None:
         g["adjusted_monthly_value"] = round(adj * value_per_visit, 2)
+        g["value_per_visit"] = value_per_visit
+        g["revenue_score"] = round(adj * value_per_visit * 12 / effort, 2)
     return g
 
 
@@ -186,7 +188,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     gaps = gather(site, ctx.owner)
     res = {"updated": str(day), "headline": headline(gaps), "phases": build_plan(gaps), "other": other_streams(site),
            "profiles": {k: {"confidence": c, "effort_weeks": e, "area": a} for k, (c, e, a) in PROFILES.items()}, "gaps": gaps[:200]}
-    if site.value_per_visit:
+    if site.value_per_visit is not None:
         res["headline_value"] = round(res["headline"]["adjusted_monthly_clicks"] * site.value_per_visit, 2)
     store.write_json(store.data("plan", f"{site.domain}.json"), res)
     store.set_section(site.domain, "90-day plan", markdown(site, res))
@@ -210,6 +212,12 @@ def portfolio(cfg, day) -> dict:
         total += (p.get("headline") or {}).get("adjusted_monthly_clicks", 0)
         rows += [{**g, "site": s.domain} for g in p.get("gaps", [])[:40]]
     rows.sort(key=lambda g: -g["score"])
-    out = {"updated": str(day), "adjusted_monthly_clicks": round(total, 1), "top": rows[:30]}
+    # Money and clicks are not interchangeable. Unknown is not zero revenue.
+    values = {s.domain: s.value_per_visit for s in cfg.sites if s.value_per_visit is not None}
+    money = [g for g in rows if g["site"] in values and g.get("value_per_visit") == values[g["site"]]
+             and g.get("revenue_score") is not None]
+    money.sort(key=lambda g: (-g["revenue_score"], -g["score"], g["site"], g.get("page", "")))
+    out = {"updated": str(day), "adjusted_monthly_clicks": round(total, 1), "top": rows[:30],
+           "revenue_top": money[:30], "value_sites": sorted(values)}
     store.write_json(store.data("plan", "portfolio.json"), out)
     return out
