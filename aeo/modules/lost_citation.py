@@ -9,6 +9,9 @@ https://ahrefs.com/blog/how-stable-are-ai-citations/), so one missing day is not
 (the run passes the last 45 days), a loss is alerted only when the name or citation was present on at least 4 of
 the 7 sampled days before and absent on the last 3 or more consecutive sampled days, once per loss. A sampled
 day is a day the tracker asked that question on that engine (the panel rotates, so not every calendar day).
+
+Only fresh observations are compared: an answer the tracker reused from an earlier call (cached=true, see
+answers.fresh) is neither a citation nor a loss on the day it was filed.
 """
 from __future__ import annotations
 
@@ -25,7 +28,7 @@ from ..compare import best_owned_page, competitor_domains, fetch_page, page_gaps
 from ..config import Site, host_of, norm_url
 from ..searchdata import load as load_search
 from . import Ctx, owner_dm, publish
-from .answers import competitors_in, load_answers, named
+from .answers import competitors_in, engine_note, fresh, load_answers, named
 from .panel import ensure
 
 
@@ -62,6 +65,8 @@ def detect(site: Site, y_rows: list[dict], b_rows: list[dict], reg: dict, compet
     including Y), LOST NAME / LOST CITE / TAKEOVER need a stable loss (see the module docstring) and carry `since`
     (the first absent day) so the run alerts each loss once; without it, the 7-day window rule applies."""
     flags = []
+    y_rows, b_rows = fresh(y_rows), fresh(b_rows)          # fresh vs fresh only: a reused answer observes nothing
+    history = fresh(history) if history is not None else None
     questions = {q["id"]: q for q in reg.get("questions", [])}
     pairs = {(a["qid"], a["engine"]) for a in y_rows}
     for qid, engine in sorted(pairs):
@@ -156,14 +161,18 @@ def run(ctx: Ctx, site: Site) -> dict:
     day, cfg = ctx.day, ctx.cfg
     reg = ensure(site, cfg.questions_per_site, day)
     y_day = day
-    y_rows = [a for a in load_answers(site.domain, day, day) if not a.get("error")]
+    y_all = [a for a in load_answers(site.domain, day, day) if not a.get("error")]
+    y_rows = fresh(y_all)
     if not y_rows:
         if not cfg.live_engines:
             store.log_run("lost_citation", site.domain, "no answer engines configured", day)
             return {"flags": 0, "skipped": "no engines"}
-        res = publish(ctx, "lost-citation", site, [f"AEO alert: no tracker answers collected for {day}; nothing to compare"])
-        return {"flags": 0, "post": res}
-    older = [a for a in load_answers(site.domain, y_day - timedelta(days=HISTORY_DAYS), y_day - timedelta(days=1)) if not a.get("error")]
+        note = f" ({len(y_all)} reused answers are not compared)" if y_all else ""
+        res = publish(ctx, "lost-citation", site, [f"AEO alert: no fresh tracker answers collected for {day}{note}; nothing to compare"])
+        return {"flags": 0, "post": res, "cached_excluded": len(y_all)}
+    older_all = [a for a in load_answers(site.domain, y_day - timedelta(days=HISTORY_DAYS), y_day - timedelta(days=1)) if not a.get("error")]
+    older = fresh(older_all)
+    cached_excluded = len(y_all) - len(y_rows) + len(older_all) - len(older)
     b_rows = [a for a in older if str(a.get("created", ""))[:10] >= str(y_day - timedelta(days=7))]
     for rows in (y_rows, older):  # recompute with the current brand rules
         for a in rows:
@@ -198,8 +207,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     lost = counts["LOST NAME"] + counts["LOST CITE"]
     engines_y = {a["engine"] for a in y_rows}
     gaps = [e.name for e in cfg.live_engines if e.name not in engines_y]
+    notes = {g: engine_note(g) for g in gaps}       # e.g. "breaker open: invalid key"
     head = f"*AEO alert — {store.fmt_day(day)}* · {lost} lost · {counts['TAKEOVER']} takeovers · {counts['WIN']} wins · {referrals}" + \
-           "".join(f" (no {g} data)" for g in gaps)
+           "".join(f" (no {g} data: {notes[g]})" if notes[g] else f" (no {g} data)" for g in gaps)
     details = ctx.master_link(site, "Alert log")
     actionable = [f for f in flags if f["type"] in LOSS and not f["fix"].startswith("no action")]
     # the ChatGPT name rate halved: news for the owner even when no flag is new today (the first days of a broad loss
@@ -267,7 +277,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         do = top.get("fix", "review the alert") if top else drop_do
         dm = owner_dm(ctx, "lost-citation", site, [reason, f"Post → reports/{day}/lost-citation.md",
                                                      f"Do: {do}", "Reply here if a decision is needed."])
-    return {"flags": len(flags), "counts": dict(counts), "post": res, "dm": dm}
+    return {"flags": len(flags), "counts": dict(counts), "post": res, "dm": dm, "cached_excluded": cached_excluded}
 
 
 def rate_drop_action(chat_y: list[dict], chat_b: list[dict], where: str = "") -> str:
