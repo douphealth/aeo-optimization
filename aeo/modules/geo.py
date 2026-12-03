@@ -17,9 +17,10 @@ Measured evidence and engine heuristics are kept apart and labelled in every sec
   best / vs / review pages. Not detected is not proof of absence.
 - answer_extraction (extractability heuristic, not a ranking factor): does the lead answer the page's top query in
   its first 70 words, and do the visible FAQ answers answer first.
-- actions: ranked, one per page and kind, each with its evidence, the measured demand at stake (est., not a
-  forecast) with confidence, effort and owner. An open tracker action covering the same change is referenced
-  (status "tracked"), never duplicated. This module adds nothing to data/actions.json.
+- actions: ranked, one per page and kind, built from the full section lists (the file's lists are cut after), each
+  with its evidence, the measured demand at stake (est., not a forecast) with confidence, effort and owner. An open
+  tracker action on the same page worded for the same change is referenced (status "tracked"), never duplicated;
+  when it covers only part of an action, the action asks for the rest. This module adds nothing to data/actions.json.
 
 Not used as ranking factors: word counts are never read; schema and FAQ markup are never asked for (Google ended FAQ
 rich results on 2026-05-07 and its AI features need no special schema); llms.txt is not a Google signal;
@@ -41,6 +42,7 @@ from ..score import FLUFF, REVIEW_INTENTS, answers_first, key_terms
 from . import Ctx, publish
 from .answerability import partly
 from .answers import brand_pattern, load_answers
+from .crawler import blocked as crawler_blocked
 
 VERSION = 1
 LABEL = ("GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' "
@@ -92,6 +94,14 @@ CUES = {
 }
 SELF_REF = re.compile(r"^(this (article|post|guide|page|section) (covers|explains|discusses|is about|will)|in this (article|post|guide)|"
                       r"read (on|the full|our|more)|see (below|above|our)|click|check out|learn more|great question|it depends\.?$)", re.I)
+# Words (lower case, whole words) that show an open tracker action on the same page asks for the same change.
+TRACKED = {
+    "ai_access": ("gptbot", "ai crawler", "ai crawlers", "restore http 200"),
+    "lead": ("intro", "opening sentence", "opening sentences"),
+    "faq": ("faq answer", "faq answers"),
+    "first_hand": ("first-hand", "tested", "photographed", "own use", "own photos"),
+    "byline": ("byline", "author page", "author bio"),
+}
 HEURISTIC_EVIDENCE = ("heuristic: signals the crawler detected in the page HTML (first-person testing statements, own "
                       "and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not "
                       "detected is not proof of absence, and none of these is a Google ranking factor.")
@@ -266,17 +276,29 @@ def _answers(domain: str, day: date) -> tuple[list[dict], dict]:
     return fresh, stats
 
 
-def _existing(open_rows: list[dict], page: str = "", sources: tuple = (), words: tuple = (), text: str = "") -> int | None:
-    """An open tracker action already covering this change: same page, and the same source family or wording."""
+def _existing(open_rows: list[dict], page: str = "", words: tuple = (), text: str = "") -> int | None:
+    """An open tracker action already covering this change: on the same page (when the change has one) and worded as
+    the same change (`text` in it, or one of `words` as a word). The source family alone is no match: a crawler
+    action about a page's JSON-LD does not cover GPTBot's access to it."""
     for r in open_rows:
         act = str(r.get("action", "")).lower()
-        if text and text.lower() not in act:
-            continue
         if page and norm_url(str(r.get("link") or "")) != page:
             continue
-        if text or any(str(r.get("source", "")).startswith(s) for s in sources) or any(w in act for w in words):
+        if (text and text.lower() in act) or any(re.search(rf"\b{re.escape(w)}\b", act) for w in words):
             return r.get("id")
     return None
+
+
+def _untracked(open_rows: list[dict], page: str, asks: list[str]) -> tuple[list[str], list]:
+    """(the asks no open action on the page is worded for, the ids of the open actions that cover the others)."""
+    left, ids = [], []
+    for a in asks:
+        found = _existing(open_rows, page, words=TRACKED[a])
+        if found is None:
+            left.append(a)
+        else:
+            ids.append(found)
+    return left, ids
 
 
 # ---------------- sections ----------------
@@ -307,7 +329,10 @@ def ai_pages(site: Site, sd) -> tuple[dict[str, dict], int]:
 
 
 def citation_evidence(site: Site, sd, metrics: dict, pages: dict, unattributed: int, fresh: list[dict], ans_stats: dict) -> dict:
+    """Measured only when ai_referrals.csv (the GA4 pull's per-landing-page file) exists, as the dashboard reads it
+    (site._ai_windows): meta.json's ga4 entry can be a sibling copy that brought only ga4_sources.csv."""
     ga4 = sd.meta.get("ga4") if isinstance(sd.meta.get("ga4"), dict) else {}
+    api = ga4.get("source") == "api"     # the pull's own window; a sibling copy's dates describe its source totals
     rows = [r for r in sd.ai_referrals if searchdata.is_ai_row(r)]
     ranked = sorted(pages.items(), key=lambda kv: (-kv[1]["sessions"], kv[0]))
     out_pages = []
@@ -316,22 +341,28 @@ def citation_evidence(site: Site, sd, metrics: dict, pages: dict, unattributed: 
         out_pages.append({**{x: p[x] for x in ("url", "sessions", "key_events", "assistant_channel", "first", "last")},
                           "sources": dict(p["sources"].most_common(4)),
                           "google_index": ix.get("coverage") or None})
-    total = sum(p["sessions"] for p in pages.values()) + unattributed
-    if rows:
-        status = "measured"
-    elif ga4:
-        status = "measured"          # GA4 connected and read: no AI-assistant sessions in the period
-    else:
-        site_total = sum(int(_num(r.get("sessions"))) for r in sd.ga4_sources if searchdata.is_ai_row(r))
-        status = "site_total_only" if site_total else "missing"
-        total = site_total if site_total else None
     dates = sorted(str(r.get("date")) for r in rows if r.get("date"))
-    res = {"status": status, "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
-           "period": {"start": ga4.get("start") or (dates[0] if dates else None), "end": ga4.get("end") or (dates[-1] if dates else None)},
+    if searchdata.folder(site.domain).joinpath("ai_referrals.csv").exists():
+        status, source = "measured", "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)"
+        total = sum(p["sessions"] for p in pages.values()) + unattributed     # 0: GA4 read, no AI-assistant session
+        if api and ga4.get("start") and ga4.get("end"):
+            period, basis = {"start": ga4["start"], "end": ga4["end"]}, "the GA4 pull's window"
+        else:
+            period = {"start": dates[0] if dates else None, "end": dates[-1] if dates else None}
+            basis = "first and last day with an AI-assistant session (the pull's window is not recorded)"
+    elif sd.ga4_sources:
+        status, source = "site_total_only", "GA4 source totals: the AI Assistant channel or a known AI source (ga4_sources.csv)"
+        total = sum(int(_num(r.get("sessions"))) for r in sd.ga4_sources if searchdata.is_ai_row(r))
+        period = {"start": None, "end": None} if api else {"start": ga4.get("start"), "end": ga4.get("end")}
+        basis = "the GA4 copy's window" if period["start"] else "unknown"
+    else:
+        status, source, total, period, basis = "missing", "GA4 (ai_referrals.csv or ga4_sources.csv)", None, {"start": None, "end": None}, "unknown"
+    res = {"status": status, "source": source, "period": period, "period_basis": basis,
            "sessions": total, "pages_with_sessions": len(pages), "unattributed_sessions": unattributed,
            "pages": out_pages, "pages_more": max(0, len(pages) - LIST_CAP)}
     if status == "missing":
-        res["reason"] = "no GA4 property connected for this site (sites.yaml ga4_properties): AI-assistant visits are not measured"
+        res["reason"] = ("no GA4 file for this site (ai_referrals.csv from sites.yaml ga4_properties, or a sibling's "
+                         "ga4_sources.csv): AI-assistant visits are not measured")
     elif status == "site_total_only":
         res["reason"] = "only GA4 source totals are available: landing pages are unknown"
     inspected = [sd.index[k] for k in pages if k in sd.index]
@@ -373,7 +404,7 @@ def query_fanout(site: Site, metrics: dict, queries: dict, audit_rows: dict, ope
         hay_terms = set(terms(hay))
         core = set(terms(" ".join(str(x) for x in ((row or {}).get("title"), (row or {}).get("h1")) if x) or k.replace("-", " ")))
         intents: dict[str, dict] = {}
-        subs = []
+        subs, unknown = [], []
         for e in sorted(queries[k].values(), key=lambda e: (-e["impressions"], e["q"])):
             it = intent_of(e["q"], core)
             g = intents.setdefault(it, {"queries": 0, "impressions": 0})
@@ -381,26 +412,31 @@ def query_fanout(site: Site, metrics: dict, queries: dict, audit_rows: dict, ope
             g["impressions"] += round(e["impressions"])
             if it in ("core", "near_me"):     # the head term is the page itself; a page cannot be near anyone
                 continue
-            seen = seen_in(e["q"], it, core, hay_terms, hay) if hay else None
-            if seen:
+            if not hay:                        # no stored text: neither seen nor not seen
+                unknown.append(round(e["impressions"]))
                 continue
-            sub = {"q": e["q"], "intent": it, "impressions": round(e["impressions"]), "position": e["position"], "seen": seen}
+            if seen_in(e["q"], it, core, hay_terms, hay):
+                continue
+            sub = {"q": e["q"], "intent": it, "impressions": round(e["impressions"]), "position": e["position"], "seen": False}
             existing = _existing(open_rows, k, text=e["q"])
             subs.append(sub | ({"existing_action": existing} if existing else {}))
-        seen_n = sum(g["queries"] for it, g in intents.items() if it not in ("core", "near_me")) - len(subs)
+        seen_n = sum(g["queries"] for it, g in intents.items() if it not in ("core", "near_me")) - len(subs) - len(unknown)
         m = metrics[k]
+        # not_seen is the full list here: build_actions reads it before the file is cut to SUB_CAP (cut_for_file)
         pages.append({"url": (row or {}).get("url") or m["url"], "impressions": round(m["impressions"]), "clicks": round(m["clicks"]),
                       "queries": len(queries[k]), "intents": dict(sorted(intents.items(), key=lambda kv: -kv[1]["impressions"])),
                       "coverage": "unknown" if basis == "unknown" else ("headings+lead+faq" if basis.startswith("headings") else "lead+faq"),
                       "coverage_confidence": None if basis == "unknown" else ("medium" if basis.startswith("headings") else "low"),
-                      "seen": seen_n, "not_seen": subs[:SUB_CAP], "not_seen_total": len(subs),
-                      "not_seen_impressions": sum(s["impressions"] for s in subs)})
+                      "seen": seen_n, "not_seen": subs, "not_seen_total": len(subs),
+                      "not_seen_impressions": sum(s["impressions"] for s in subs),
+                      "unknown_total": len(unknown), "unknown_impressions": sum(unknown)})
     return {"status": "measured" if pages else "missing",
             "method": ("heuristic grouping of measured Search Console and Bing queries by modifier; a sub-question is 'seen' "
                        "when its added terms and kind (time, price, reason...) appear in the stored page text"),
             "note": ("the page body is not stored: 'seen: false' means not in the title, H1, lead or FAQ, so check the page "
-                     "before writing; 'seen: null' means the page has no stored text (coverage unknown). Answer a "
-                     "sub-question on the page that already gets it, never on a new page per query."),
+                     "before writing; 'unknown_total' counts the sub-questions of a page with no stored text (coverage "
+                     "unknown), kept out of not_seen. Answer a sub-question on the page that already gets it, never on a "
+                     "new page per query."),
             "impressions_basis": "Google (Search Console window) + Bing (its 4-week window) impressions per query",
             "pages": pages, **({} if pages else {"reason": "no page has two or more non-brand queries in Search Console or Bing"})}
 
@@ -492,22 +528,28 @@ def evidence_signals(row: dict) -> tuple[dict, list[str], list[str]]:
 
 
 def original_evidence(rows: list[tuple[str, dict]], ai: dict, metrics: dict, exposed: set[str]) -> dict:
-    listed, checked, unknown_n = [], 0, 0
+    """Articles with no first-hand signal or no byline. `known` / `listed_known` count only the articles whose
+    first-hand fields the crawler recorded (older audit rows lack them): the headline ratio uses those."""
+    listed, checked, unknown_n, fh_unknown, listed_known = [], 0, 0, 0, 0
     for k, row in rows:
         if row.get("kind") != "article":
             continue
         checked += 1
         sig, missing, unknown = evidence_signals(row)
         unknown_n += bool(unknown)
+        known = not {"first_hand", "own_images"} & set(unknown)
+        fh_unknown += not known
         no_first_hand = "first_hand" in missing and "own_images" in missing
         if not (no_first_hand or "author" in missing):
             continue
+        listed_known += known
         m = metrics.get(k, {})
         listed.append({"url": row.get("url"), "intent": row.get("intent"), "ai_sessions": ai.get(k, 0),
                        "clicks": round(m.get("clicks", 0)), "impressions": round(m.get("impressions", 0)),
                        "missing": missing, "unknown": unknown, "no_first_hand": no_first_hand, "in_quality_exposed": k in exposed})
+    # pages is the full list here: build_actions reads it before the file is cut to LIST_CAP (cut_for_file)
     return {"label": HEURISTIC_EVIDENCE, "checked": checked, "listed": len(listed), "unknown_rows": unknown_n,
-            "pages": listed[:LIST_CAP], "pages_more": max(0, len(listed) - LIST_CAP)}
+            "known": checked - fh_unknown, "listed_known": listed_known, "first_hand_unknown": fh_unknown, "pages": listed}
 
 
 def page_question(k: str, row: dict, queries: dict) -> tuple[str, str]:
@@ -523,7 +565,7 @@ def page_question(k: str, row: dict, queries: dict) -> tuple[str, str]:
     return str(row.get("question") or h1 or row.get("title") or ""), "title"
 
 
-def answer_extraction(rows: list[tuple[str, dict]], queries: dict, drafts: dict, open_rows: list[dict]) -> dict:
+def answer_extraction(rows: list[tuple[str, dict]], queries: dict, drafts: dict) -> dict:
     out, counts = [], Counter()
     for k, row in rows:
         if row.get("kind") not in ("article", "page"):
@@ -539,21 +581,23 @@ def answer_extraction(rows: list[tuple[str, dict]], queries: dict, drafts: dict,
         counts["faq_weak_pages"] += bool(weak)
         if lead == "yes" and not weak:
             continue
-        existing = _existing(open_rows, k, sources=("docs pass",), words=("direct answer", "intro"))
         out.append({"url": row.get("url"), "question": question, "question_source": source, "lead": lead,
                     "why": answers_first(intro, question)[1] if question else "no question",
                     "faq_pairs": len(faq), "faq_weak": weak[:3], "faq_weak_total": len(weak),
-                    "draft": bool((drafts.get(k) or {}).get("intro")) if isinstance(drafts, dict) else False}
-                   | ({"existing_action": existing} if existing else {}))
+                    "draft": bool((drafts.get(k) or {}).get("intro")) if isinstance(drafts, dict) else False})
+    # pages is the full list here: build_actions reads it before the file is cut to LIST_CAP (cut_for_file)
     return {"label": HEURISTIC_EXTRACT, "checked": sum(counts[x] for x in ("yes", "partly", "no", "unknown")),
             "lead": {x: counts[x] for x in ("yes", "partly", "no", "unknown")},
             # leads judged against a measured question (top search query or a question-shaped H1), not a title
             "lead_measured": {x: counts[f"measured_{x}"] for x in ("yes", "partly", "no")}, "faq_weak_pages": counts["faq_weak_pages"],
-            "pages": out[:LIST_CAP], "pages_more": max(0, len(out) - LIST_CAP)}
+            "pages": out}
 
 
 def ai_access(site: Site, norms: list[str], audit_rows: dict) -> dict:
-    """Can the AI crawler read the important pages (crawler rows: GPTBot next to Googlebot)?"""
+    """Can the AI crawler read the important pages (crawler rows: GPTBot next to Googlebot)? A problem is a real block
+    (crawler.blocked: 401/403/429/503 or a challenge) that Googlebot does not share, or an empty shell while Googlebot
+    gets 200 with the full page. A timeout, a 404/5xx or a refusal Googlebot gets too is not a GPTBot access problem:
+    those are counted as unconfirmed."""
     rows = _read("crawl", f"{site.domain}-rows.json")
     base = _read("crawl", f"{site.domain}.json")
     if not isinstance(rows, dict) or not rows:
@@ -563,16 +607,24 @@ def ai_access(site: Site, norms: list[str], audit_rows: dict) -> dict:
         if isinstance(r, dict) and "|" in key:
             u, bot = key.rsplit("|", 1)
             by[norm_url(u)][bot] = r
-    problems, checked = [], 0
+    problems, checked, ok = [], 0, 0
     for k in norms:
-        gpt, goo = by.get(k, {}).get("GPTBot"), by.get(k, {}).get("Googlebot")
+        gpt, goo = by.get(k, {}).get("GPTBot"), by.get(k, {}).get("Googlebot") or {}
         if not gpt:
             continue
         checked += 1
-        if gpt.get("status") != 200 or (gpt.get("shell") and not (goo or {}).get("shell")):
+        refused = crawler_blocked(gpt) and not crawler_blocked(goo)
+        shell = gpt.get("status") == 200 and bool(gpt.get("shell")) and goo.get("status") == 200 and not goo.get("shell")
+        if refused or shell:
             problems.append({"url": (audit_rows.get(k) or {}).get("url") or f"https://{k}/", "bot": "GPTBot", "status": gpt.get("status"),
-                             "shell": bool(gpt.get("shell")), "googlebot_status": (goo or {}).get("status")})
-    return {"status": "measured", "checked": checked, "ok": checked - len(problems), "problems": problems[:LIST_CAP],
+                             "challenge": bool(gpt.get("challenge")), "shell": shell, "googlebot_status": goo.get("status")})
+        elif gpt.get("status") == 200 and (not gpt.get("shell") or (goo.get("status") == 200 and goo.get("shell"))):
+            ok += 1             # served as Googlebot is (a shell for both is no AI-access problem)
+    # problems is the full list here: build_actions reads it before the file is cut to LIST_CAP (cut_for_file)
+    return {"status": "measured", "checked": checked, "ok": ok, "unconfirmed": checked - ok - len(problems), "problems": problems,
+            "note": ("problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the "
+                     "full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no "
+                     "Googlebot page to compare"),
             "robots_blocked_ai": list((base or {}).get("blocked_ai") or []) if isinstance(base, dict) else [],
             "crawled": (base or {}).get("updated") if isinstance(base, dict) else None}
 
@@ -606,36 +658,45 @@ def build_actions(ctx: Ctx, site: Site, sections: dict, ai: dict, metrics: dict,
             return "ai_sessions", s, ev
         return ("impressions", imp, ev) if imp else (None, 0, ev)
 
+    def tracked_note(ids):
+        return f"; the rest is already in the tracker (#{', #'.join(str(i) for i in ids)})" if ids else ""
+
+    # every list here is the full one: the file's copies are cut only after this (cut_for_file)
     for p in sections["ai_access"].get("problems", []):
         k = norm_url(p["url"])
         metric, value, ev = demand(k)
-        add("ai_access", p["url"], f"let GPTBot read {_path(p['url'])} (it got {p['status']}{', an empty shell' if p['shell'] else ''}; Googlebot got {p['googlebot_status']})",
-            "Eng", "S", f"crawler rows: GPTBot {p['status']}; {ev}", metric, value, "medium",
-            _existing(open_rows, k, sources=("crawler",)))
+        got = f"{p['status']}{', a bot challenge' if p['challenge'] else ''}{', an empty shell' if p['shell'] else ''}"
+        add("ai_access", p["url"], f"let GPTBot read {_path(p['url'])} (it got {got}; Googlebot got {p['googlebot_status']})",
+            "Eng", "S", f"crawler rows: GPTBot {got}; {ev}", metric, value, "medium",
+            _existing(open_rows, k, words=TRACKED["ai_access"]))
     for p in sections["answer_extraction"]["pages"]:
         k = norm_url(p["url"])
         metric, value, ev = demand(k)
+        asks = (["lead"] if p["lead"] in ("no", "partly") and p["question_source"] != "title" else []) + \
+               (["faq"] if p["faq_weak_total"] else [])                            # a title is no measured question
+        if not asks:
+            continue
+        left, ids = _untracked(open_rows, k, asks)
         parts = []
-        if p["lead"] in ("no", "partly") and p["question_source"] != "title":   # a title is no measured question
+        if "lead" in (left or asks):
             parts.append(f'answer "{p["question"][:80]}" in the opening sentences of {_path(p["url"])}'
                          + (" (an answer-first draft is waiting: review it)" if p["draft"] else ""))
-        if p["faq_weak_total"]:
+        if "faq" in (left or asks):
             parts.append(f"make {p['faq_weak_total']} visible FAQ answer{'s' if p['faq_weak_total'] > 1 else ''} start with the answer"
                          + ("" if parts else f" on {_path(p['url'])}"))
-        if not parts:
-            continue
         add("answer_extraction", p["url"], "; ".join(parts), "agent", "S",
-            f"lead: {p['lead']} ({p['why']}); " + (f"{p['faq_weak_total']} of {p['faq_pairs']} FAQ answers do not answer first; " if p["faq_pairs"] else "") + ev,
-            metric, value, "low", p.get("existing_action"))
+            f"lead: {p['lead']} ({p['why']}); " + (f"{p['faq_weak_total']} of {p['faq_pairs']} FAQ answers do not answer first; " if p["faq_pairs"] else "")
+            + ev + (tracked_note(ids) if left else ""), metric, value, "low", None if left else ids[0])
+    asks_text = {"first_hand": "add what you tested, measured or photographed yourself",
+                 "byline": "show who wrote it (a byline linked to an author page)"}
     for p in sections["original_evidence"]["pages"]:
         k = norm_url(p["url"])
         metric, value, ev = demand(k)
-        asks = (["add what you tested, measured or photographed yourself"] if p["no_first_hand"] else []) + \
-               (["show who wrote it (a byline linked to an author page)"] if "author" in p["missing"] else [])
-        add("original_evidence", p["url"], f"on {_path(p['url'])}, {' and '.join(asks)}", ctx.owner, "M",
-            f"heuristic, not detected by the crawler: {', '.join(x.replace('_', ' ') for x in p['missing'])}; {ev}",
-            metric, value, "low",
-            _existing(open_rows, k, sources=("quality", "refresh", "comparison"), words=("first-hand", "tested", "photograph")))
+        asks = (["first_hand"] if p["no_first_hand"] else []) + (["byline"] if "author" in p["missing"] else [])
+        left, ids = _untracked(open_rows, k, asks)
+        add("original_evidence", p["url"], f"on {_path(p['url'])}, {' and '.join(asks_text[a] for a in left or asks)}", ctx.owner, "M",
+            f"heuristic, not detected by the crawler: {', '.join(x.replace('_', ' ') for x in p['missing'])}; {ev}"
+            + (tracked_note(ids) if left else ""), metric, value, "low", None if left else ids[0])
     for p in sections["query_fanout"]["pages"]:
         subs = [s for s in p["not_seen"] if s["seen"] is False and not s.get("existing_action") and s["impressions"] >= FANOUT_MIN_IMPRESSIONS
                 and s["position"] is not None and s["position"] <= FANOUT_MAX_POSITION]
@@ -663,6 +724,17 @@ def build_actions(ctx: Ctx, site: Site, sections: dict, ai: dict, metrics: dict,
     for i, a in enumerate(ranked, 1):
         a["rank"] = i
     return ranked
+
+
+def cut_for_file(sections: dict) -> None:
+    """Cut the lists build_actions read in full to what the file ships (the dashboard reads it); the rest is counted."""
+    for name, key in (("original_evidence", "pages"), ("answer_extraction", "pages"), ("ai_access", "problems")):
+        sec = sections[name]
+        if isinstance(sec.get(key), list):
+            items = sec[key]
+            sec[key], sec[f"{key}_more"] = items[:LIST_CAP], max(0, len(items) - LIST_CAP)
+    for p in sections["query_fanout"]["pages"]:
+        p["not_seen"] = p["not_seen"][:SUB_CAP]        # not_seen_total keeps the full count
 
 
 # ---------------- run ----------------
@@ -713,10 +785,11 @@ def run(ctx: Ctx, site: Site) -> dict:
         "competitor_gaps": competitor_gaps(site, queries, metrics, len(fresh), day),
         "entity_consistency": entity_consistency(site, day),
         "original_evidence": original_evidence(important, ai, metrics, exposed),
-        "answer_extraction": answer_extraction(important, queries, drafts, open_rows),
+        "answer_extraction": answer_extraction(important, queries, drafts),
         "ai_access": ai_access(site, norms, audit_rows),
     }
     actions = build_actions(ctx, site, sections, ai, metrics, open_rows)
+    cut_for_file(sections)
 
     gm, bm, gam = (sd.meta.get(x) if isinstance(sd.meta.get(x), dict) else {} for x in ("gsc", "bing", "ga4"))
     checked = sorted(str(r.get("checked")) for _, r in important if r.get("checked"))
@@ -726,7 +799,9 @@ def run(ctx: Ctx, site: Site) -> dict:
                     queries=len(sd.queries), pages=len(sd.pages)),
         "bing": _src("ok" if sd.bing_page_queries or sd.bing_pages else "missing", start=bm.get("start"), end=bm.get("end"),
                      age_days=_age(bm.get("end"), day), page_queries=len(sd.bing_page_queries)),
-        "ga4": _src("ok" if gam or sd.ai_referrals else "missing", start=gam.get("start"), end=gam.get("end"), age_days=_age(gam.get("end"), day)),
+        "ga4": _src("ok" if ce["status"] != "missing" else "missing", file="ai_referrals.csv" if ce["status"] == "measured" else
+                    "ga4_sources.csv" if ce["status"] == "site_total_only" else None,
+                    start=gam.get("start"), end=gam.get("end"), age_days=_age(gam.get("end"), day)),
         "audit": _src("ok" if audit_rows else "missing", pages=len(audit_rows), important=len(important),
                       checked_oldest=checked[0] if checked else None, checked_newest=checked[-1] if checked else None,
                       age_days=_age(checked[0], day) if checked else None,
@@ -761,14 +836,20 @@ def run(ctx: Ctx, site: Site) -> dict:
 def _post(ctx: Ctx, site: Site, doc: dict) -> list[str]:
     ce, ax, oe, fan = doc["citation_evidence"], doc["answer_extraction"], doc["original_evidence"], doc["query_fanout"]
     new = [a for a in doc["actions"] if a["status"] == "new"]
+    period = f" ({ce['period']['start']}–{ce['period']['end']})" if ce["period"]["start"] and ce["period"]["end"] else " (period unknown)"
     if ce["status"] == "measured":
-        ai = f"{ce['sessions']} AI-assistant sessions on {ce['pages_with_sessions']} pages ({ce['period']['start']}–{ce['period']['end']})"
+        ai = f"{ce['sessions']} AI-assistant sessions on {ce['pages_with_sessions']} pages{period}"
+    elif ce["status"] == "site_total_only":
+        ai = f"{ce['sessions']} AI-assistant sessions site-wide, landing pages unknown{period}"
     else:
         ai = f"AI-assistant visits {ce['status'].replace('_', ' ')}"
     lm = ax["lead_measured"]
+    not_seen, unknown = (sum(p.get(x, 0) for p in fan["pages"]) for x in ("not_seen_total", "unknown_total"))
     head = (f"GEO — {store.fmt_short(ctx.day)} · {ai} · {lm['no'] + lm['partly']} of {sum(lm.values())} leads miss their search question · "
-            f"{oe['listed']} of {oe['checked']} articles show no first-hand signal or byline · "
-            f"{sum(p['not_seen_total'] for p in fan['pages'])} sub-questions not seen")
+            f"{oe['listed_known']} of {oe['known']} articles show no first-hand signal or byline"
+            + (f" ({oe['first_hand_unknown']} more not yet audited for first-hand signals)" if oe["first_hand_unknown"] else "")
+            + f" · {not_seen} sub-question{'s' if not_seen != 1 else ''} not seen"
+            + (f" ({unknown} unknown: no stored page text)" if unknown else ""))
     lines = ["Do next"] if new else ["Do next: nothing new; open GEO items are already in the tracker."]
     for i, a in enumerate(new[:3], 1):
         lines.append(f"{i}. {a['owner']}: {a['action'][:200]} — {a['evidence'][:120]}")

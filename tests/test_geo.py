@@ -102,7 +102,7 @@ def full(home):
     write_csv(s / "gsc_index.csv", ["url", "inspected", "verdict", "coverage"],
               [{"url": f"{U}/best-trail-shoes/", "inspected": "2026-11-27", "verdict": "NEUTRAL", "coverage": "Crawled - currently not indexed"}])
     (s / "meta.json").write_text(json.dumps({"gsc": {"start": "2026-11-03", "end": "2026-11-30"},
-                                             "ga4": {"start": "2026-10-29", "end": "2026-12-02"}}), encoding="utf-8")
+                                             "ga4": {"source": "api", "start": "2026-10-29", "end": "2026-12-02"}}), encoding="utf-8")
     put(home, "audit/example.com.json", AUDIT)
     put(home, "crawl/example.com-rows.json", {
         f"{U}/best-trail-shoes/|GPTBot": {"status": 200, "shell": False}, f"{U}/best-trail-shoes/|Googlebot": {"status": 200, "shell": False},
@@ -242,8 +242,17 @@ def test_competitor_gaps_read_the_comparison_monitor_and_citation_hunt(full):
     assert [r["domain"] for r in cg["citation_targets"]["top"]] == ["list.com", "z.com"]
 
 
+def give_demand(home, path, impressions):
+    """Add a Search Console page row, so the page is among the important (top search) pages."""
+    p = home / "data" / "search" / "example.com" / "gsc_pages.csv"
+    with p.open("a", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerow([f"{U}{path}", 1, impressions, 9])
+
+
 def test_entity_evidence_and_extraction_sections(full):
+    give_demand(full, "/guides/", 300)        # /guides/ has demand: only is_listing keeps it out of both lists
     _, doc = run_full(full)
+    assert f"{U}/guides/" in [p["url"] for p in doc["citation_evidence"]["top_search_pages_without"]["pages"]]
     ent = doc["entity_consistency"]
     assert ent["status"] == "measured" and ent["conflicts"] == 1 and ent["by_owner"] == {"Eng": 1} and ent["variant_uses"] == 4
     oe = doc["original_evidence"]
@@ -264,6 +273,16 @@ def test_entity_evidence_and_extraction_sections(full):
     assert f"{U}/how-to-clean-shoes/" not in pages               # answers first, FAQ answers first
     # the title-only finder is counted in "lead" but not in "lead_measured"
     assert sum(ax["lead"].values()) == 3 and sum(ax["lead_measured"].values()) == 2 and ax["lead_measured"]["yes"] == 1
+    assert f"{U}/guides/" not in pages
+
+
+def test_the_listing_page_is_kept_out_by_is_listing_alone(full, monkeypatch):
+    give_demand(full, "/guides/", 300)
+    monkeypatch.setattr(geo, "is_listing", lambda url, hubs: False)
+    _, doc = run_full(full)
+    # without the listing rule the same /guides/ row would be asked for a byline and a lead
+    assert f"{U}/guides/" in [p["url"] for p in doc["original_evidence"]["pages"]]
+    assert f"{U}/guides/" in [p["url"] for p in doc["answer_extraction"]["pages"]]
 
 
 def test_actions_are_ranked_deduplicated_and_never_mix_units(full):
@@ -333,7 +352,7 @@ def test_a_site_with_no_data_reports_missing_and_invents_nothing(home):
 def test_ga4_connected_with_no_ai_sessions_is_measured_zero(home):
     s = home / "data" / "search" / "example.com"
     write_csv(s / "ai_referrals.csv", ["date", "source", "landing", "sessions", "new_users", "key_events", "channel"], [])
-    (s / "meta.json").write_text(json.dumps({"ga4": {"start": "2026-10-29", "end": "2026-12-02"}}), encoding="utf-8")
+    (s / "meta.json").write_text(json.dumps({"ga4": {"source": "api", "start": "2026-10-29", "end": "2026-12-02"}}), encoding="utf-8")
     _, doc = run_full(home)
     ce = doc["citation_evidence"]
     assert ce["status"] == "measured" and ce["sessions"] == 0 and ce["pages"] == [] and "reason" not in ce
@@ -346,3 +365,163 @@ def test_ga4_source_totals_without_landing_pages(home):
     _, doc = run_full(home)
     ce = doc["citation_evidence"]
     assert ce["status"] == "site_total_only" and ce["sessions"] == 7 and ce["pages"] == [] and "landing pages are unknown" in ce["reason"]
+
+
+# ---------------- review regressions ----------------
+
+AI_FIELDS = ["date", "source", "landing", "sessions", "new_users", "key_events", "channel"]
+SOURCE_FIELDS = ["source", "medium", "channel", "sessions", "engaged_sessions"]
+SIBLING_GA4 = {"source": "github:owner/sibling", "start": "2026-10-01", "end": "2026-11-28"}
+
+
+def ai_row(day, landing, sessions, source="chatgpt.com"):
+    return {"date": day, "source": source, "landing": landing, "sessions": sessions, "new_users": sessions, "key_events": 0,
+            "channel": "AI Assistant"}
+
+
+def test_a_sibling_ga4_copy_without_ai_referrals_reports_its_source_totals_not_a_measured_zero(home):
+    s = home / "data" / "search" / "example.com"
+    write_csv(s / "ga4_sources.csv", SOURCE_FIELDS,
+              [{"source": "chatgpt.com", "medium": "referral", "channel": "AI Assistant", "sessions": 7, "engaged_sessions": 3},
+               {"source": "google", "medium": "organic", "channel": "Organic Search", "sessions": 90, "engaged_sessions": 50}])
+    (s / "meta.json").write_text(json.dumps({"ga4": SIBLING_GA4}), encoding="utf-8")
+    res, doc = run_full(home)
+    ce = doc["citation_evidence"]
+    assert ce["status"] == "site_total_only" and ce["sessions"] == 7 and ce["pages"] == []
+    assert ce["period"] == {"start": "2026-10-01", "end": "2026-11-28"} and "ga4_sources.csv" in ce["source"]
+    assert "landing pages are unknown" in ce["reason"] and doc["sources"]["ga4"]["status"] == "ok"
+    assert any("7 AI-assistant sessions" in l for l in res["post"]["lines"])
+
+
+def test_ai_referrals_under_a_sibling_ga4_meta_take_the_period_from_their_own_rows(home):
+    s = home / "data" / "search" / "example.com"
+    write_csv(s / "ai_referrals.csv", AI_FIELDS, [ai_row("2026-11-05", "/a/", 2), ai_row("2026-11-20", "/b/", 1)])
+    (s / "meta.json").write_text(json.dumps({"ga4": SIBLING_GA4}), encoding="utf-8")
+    _, doc = run_full(home)
+    ce = doc["citation_evidence"]
+    # the sibling's dates describe its source totals, not this file
+    assert ce["status"] == "measured" and ce["sessions"] == 3 and ce["period"] == {"start": "2026-11-05", "end": "2026-11-20"}
+    assert "first and last day" in ce["period_basis"]
+
+
+def test_ga4_meta_without_either_ga4_file_is_missing(home):
+    s = home / "data" / "search" / "example.com"
+    s.mkdir(parents=True)
+    (s / "meta.json").write_text(json.dumps({"ga4": SIBLING_GA4}), encoding="utf-8")
+    _, doc = run_full(home)
+    assert doc["citation_evidence"]["status"] == "missing" and doc["citation_evidence"]["sessions"] is None
+    assert doc["sources"]["ga4"]["status"] == "missing"
+
+
+def test_actions_come_from_the_full_lists_and_only_the_file_is_cut(full, monkeypatch):
+    monkeypatch.setattr(geo, "LIST_CAP", 1)
+    monkeypatch.setattr(geo, "SUB_CAP", 1)
+    # an AI-visited article ranks first in every list: no measured question, no byline, GPTBot refused
+    put(full, "audit/example.com.json", {**AUDIT, "example.com/trail-notes": {
+        "url": f"{U}/trail-notes/", "kind": "article", "status": 200, "title": "Trail notes", "h1": "Trail notes",
+        "intro": "Notes from the trail.", "first_hand": 2, "images_own": 1, "images_camera": 1, "author": "",
+        "tables": 1, "stats": 4, "published": "2026-10-01"}})
+    s = full / "data" / "search" / "example.com"
+    with (s / "ai_referrals.csv").open("a", newline="", encoding="utf-8") as f:
+        csv.DictWriter(f, fieldnames=AI_FIELDS).writerow(ai_row("2026-11-28", "/trail-notes/", 9))
+    with (s / "gsc_queries.csv").open("a", newline="", encoding="utf-8") as f:
+        # a bigger sub-question the page does not rank for (position 35) sorts ahead of the two it does
+        csv.writer(f).writerow([f"{U}/best-trail-shoes/", "how waterproof are trail running shoes", 0, 100, 35.0])
+    rows = json.loads((full / "data" / "crawl" / "example.com-rows.json").read_text(encoding="utf-8"))
+    put(full, "crawl/example.com-rows.json", {**rows, f"{U}/trail-notes/|GPTBot": {"status": 403, "shell": False},
+                                              f"{U}/trail-notes/|Googlebot": {"status": 200, "shell": False}})
+    res, doc = run_full(full)
+    got = {(a["kind"], a["page"]): a for a in doc["actions"]}
+    best, clean = f"{U}/best-trail-shoes/", f"{U}/how-to-clean-shoes/"
+    assert {("answer_extraction", best), ("original_evidence", best), ("ai_access", clean), ("query_fanout", best)} <= set(got)
+    assert got[("query_fanout", best)]["value"] == 90           # flat feet 60 + vs 30; the position-35 question is not one
+    assert doc["actions_total"] == len(doc["actions"]) == res["actions"] == 7
+    # the file still ships the cut lists, with counts of the rest
+    oe, ax, acc = doc["original_evidence"], doc["answer_extraction"], doc["ai_access"]
+    assert len(oe["pages"]) == 1 and oe["pages_more"] == 1 and len(ax["pages"]) == 1 and ax["pages_more"] == 2
+    assert len(acc["problems"]) == 1 and acc["problems_more"] == 1
+    fan = {p["url"]: p for p in doc["query_fanout"]["pages"]}[best]
+    assert len(fan["not_seen"]) == 1 and fan["not_seen_total"] == 3
+
+
+def test_sub_questions_on_a_page_with_no_stored_text_are_unknown_not_unseen(full):
+    put(full, "audit/example.com.json", {k: v for k, v in AUDIT.items() if k != "example.com/best-trail-shoes"})
+    res, doc = run_full(full)
+    best = {p["url"]: p for p in doc["query_fanout"]["pages"]}[f"{U}/best-trail-shoes/"]
+    assert best["coverage"] == "unknown" and best["not_seen"] == [] and best["not_seen_total"] == 0
+    # "best trail running shoes" (400), "... for flat feet" (60), "... vs hiking boots" (30): nothing to compare them with
+    assert best["not_seen_impressions"] == 0 and best["unknown_total"] == 3 and best["unknown_impressions"] == 490
+    head = next(l for l in res["post"]["lines"] if l.startswith("GEO — "))
+    assert "1 sub-question not seen (3 unknown: no stored page text)" in head      # the tracked washing-machine one
+
+
+def test_evidence_headline_counts_only_articles_whose_first_hand_signals_are_known(full):
+    older = {k: v for k, v in AUDIT["example.com/how-to-clean-shoes"].items() if k not in ("first_hand", "images_own", "images_camera")}
+    put(full, "audit/example.com.json", {**AUDIT, "example.com/how-to-clean-shoes": older})
+    res, doc = run_full(full)
+    oe = doc["original_evidence"]
+    assert oe["checked"] == 2 and oe["known"] == 1 and oe["listed_known"] == 1 and oe["first_hand_unknown"] == 1
+    head = next(l for l in res["post"]["lines"] if l.startswith("GEO — "))
+    assert "1 of 1 articles show no first-hand signal or byline (1 more not yet audited for first-hand signals)" in head
+
+
+def test_ai_access_flags_only_real_blocks_and_shells_googlebot_does_not_get(home):
+    cases = {   # GPTBot row, Googlebot row
+        "refused": ({"status": 403}, {"status": 200, "shell": False}),
+        "challenged": ({"status": 200, "challenge": True}, {"status": 200, "shell": False}),
+        "shell": ({"status": 200, "shell": True}, {"status": 200, "shell": False}),
+        "timeout": ({"status": 0, "error": "timeout"}, {"status": 200, "shell": False}),     # a timeout is not a block
+        "gone": ({"status": 404}, {"status": 404}),                                           # Googlebot gets it too
+        "down": ({"status": 503}, {"status": 503}),                                           # a refusal Googlebot shares
+        "shell-both": ({"status": 200, "shell": True}, {"status": 200, "shell": True}),
+        "shell-no-control": ({"status": 200, "shell": True}, {"status": 0, "error": "timeout"}),
+    }
+    write_csv(home / "data" / "search" / "example.com" / "gsc_pages.csv", ["page", "clicks", "impressions", "position"],
+              [{"page": f"{U}/{n}/", "clicks": 1, "impressions": 100, "position": 5} for n in cases])
+    put(home, "crawl/example.com-rows.json", {f"{U}/{n}/|{bot}": row for n, (g, b) in cases.items()
+                                              for bot, row in (("GPTBot", g), ("Googlebot", b))})
+    _, doc = run_full(home)
+    acc = doc["ai_access"]
+    assert {p["url"] for p in acc["problems"]} == {f"{U}/refused/", f"{U}/challenged/", f"{U}/shell/"}
+    assert acc["checked"] == 8 and acc["ok"] == 1 and acc["unconfirmed"] == 4      # ok: the shell Googlebot gets too
+    texts = {a["page"]: a["action"] for a in doc["actions"] if a["kind"] == "ai_access"}
+    assert set(texts) == {f"{U}/refused/", f"{U}/challenged/", f"{U}/shell/"} and "bot challenge" in texts[f"{U}/challenged/"]
+
+
+def test_an_open_action_is_tracking_only_on_the_same_page_with_the_same_change(full):
+    best, clean = f"{U}/best-trail-shoes/", f"{U}/how-to-clean-shoes/"
+
+    def act(i, text, source, link):
+        return {"id": i, "site": "example.com", "action": text, "source": source, "owner": "agent", "status": "open",
+                "added": "2026-11-28", "done": "", "link": link, "evidence": "", "impact": 10, "key": f"k{i}"}
+
+    base = [ENTITY_ACTION, STRIKING,
+            act(10, f"Paste the approved SEO fields for {best} in the SEO plugin: title", "refresh", best),
+            act(11, f"restore the JSON-LD blocks on 1 page(s), e.g. {clean}", "crawler monitor", clean),
+            act(12, f'replace the intro on {best} with the drafted answer to "best trail running shoes"', "docs pass", best)]
+    put(full, "actions.json", base)
+    _, doc = run_full(full)
+    got = {(a["kind"], a["page"]): a for a in doc["actions"]}
+    # same page and family, a different change: still new
+    assert got[("original_evidence", best)]["status"] == "new" and got[("ai_access", clean)]["status"] == "new"
+    # the docs pass covers the lead, not the FAQ answers: only the FAQ part is asked
+    ax = got[("answer_extraction", best)]
+    assert ax["status"] == "new" and ax["action"] == "make 1 visible FAQ answer start with the answer on /best-trail-shoes/"
+    assert "#12" in ax["evidence"]
+
+    put(full, "actions.json", base + [
+        act(13, f"on {best}, add what you tested, measured or photographed yourself, and where the other option is better "
+                "(comparison: TrailCo)", "comparison monitor", best),
+        act(14, f"serve the server-rendered page to AI crawlers on 1 page(s), e.g. {clean}", "crawler monitor", clean)])
+    _, doc = run_full(full)
+    got = {(a["kind"], a["page"]): a for a in doc["actions"]}
+    oe = got[("original_evidence", best)]
+    assert oe["status"] == "new" and oe["action"] == "on /best-trail-shoes/, show who wrote it (a byline linked to an author page)"
+    assert got[("ai_access", clean)]["status"] == "tracked" and got[("ai_access", clean)]["existing_action"] == 14
+
+    put(full, "actions.json", base + [
+        act(13, f"on {best}, add what you tested, measured or photographed yourself (comparison: TrailCo)", "comparison monitor", best),
+        act(15, f"add an author byline to {best}", "manual", best)])
+    _, doc = run_full(full)
+    oe = {(a["kind"], a["page"]): a for a in doc["actions"]}[("original_evidence", best)]
+    assert oe["status"] == "tracked" and oe["existing_action"] == 13
