@@ -260,6 +260,9 @@ def main(argv: list[str] | None = None) -> int:
         notify.disable()
     ctx = Ctx(cfg=cfg, day=day, drafter=Drafter(cfg.drafting_model, cfg.drafting_effort, cfg.max_drafts_per_run), deliver=not args.no_post)
     cmd = args.command
+    if cmd in WRITES or cmd in ("coord", "pull"):
+        # one Coord per run: submits, inspections and edits check the sibling engines' claims and record their own
+        coord.current(today=day, log=ctx.log, repo=getattr(cfg, "repository", "") or coord.THIS_REPO)
 
     if cmd == "pitch-seo":
         if args.site_out != "dist" and len(sites) != 1:

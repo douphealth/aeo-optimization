@@ -604,6 +604,12 @@ def current(**kw) -> Coord:
         return _RUN
 
 
+def active() -> Coord | None:
+    """This run's Coord when the cli started one, else None: modules consult the siblings only inside a real run,
+    so a module called on its own (tests, scripts) neither reads the network nor writes claims."""
+    return _RUN
+
+
 def reset(**kw) -> Coord:
     """A new Coord for this process: tests, or a run that must re-read the siblings."""
     global _RUN

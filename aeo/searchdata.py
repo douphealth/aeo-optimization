@@ -32,7 +32,7 @@ from urllib.parse import quote
 
 import requests
 
-from . import store
+from . import coord, store
 from .page import is_affiliate
 from .config import Config, Site, norm_url
 
@@ -377,11 +377,21 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
 
     def due(u: str) -> bool:
         return (known.get(norm_url(u)) or {}).get("inspected", "") < str(today - timedelta(days=inspect_due_days(u)))
+    co = coord.active()
+    if co is not None:
+        room = co.inspect_room(site.domain, today)
+        if room.left < limit:
+            log(f"[{site.domain}] URL Inspection: {room.left} calls left today after the sibling engines' {sum(room.used.values())}")
+        limit = min(limit, room.left)
+        due_own = due
+        due = lambda u: due_own(u) and co.should_inspect(site.domain, u, days=inspect_due_days(u), today=today, include_self=False).go  # noqa: E731
     todo = [u for u in sorted(wanted, key=rank) if due(u)][:limit]
     # the budget is passed only when there is one, so simple stand-ins for inspect_urls keep working
     rows = inspect_urls(sess, prop, todo, today, log=log, **({"deadline": deadline} if deadline is not None else {}))
     for r in rows:
         known[norm_url(r["url"])] = r
+    if co is not None and rows:
+        co.record(site.domain, "inspect", [{"url": r["url"], "detail": r.get("verdict", "")} for r in rows], today)
     _write_csv(f / "gsc_index.csv", INDEX_FIELDS, sorted(known.values(), key=lambda r: r["url"]))
     if rows:
         _meta(site.domain, "index", {"source": "api", "property": prop, "inspected": str(today), "count": len(known)})

@@ -23,7 +23,7 @@ from collections import Counter
 from datetime import date, timedelta
 from urllib.parse import urlsplit
 
-from .. import bingapi, store
+from .. import bingapi, coord, store
 from ..config import Site, exact_key
 from ..searchdata import load as load_search
 from . import Ctx, publish
@@ -271,6 +271,15 @@ def submit_run(ctx: Ctx, site: Site, client=None) -> dict:
     crawl_state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
     submitted = _read_submitted(site.domain)
     todo = candidates(site, audit_rows, crawl_state, load_search(site.domain), submitted, ctx.day)
+    co = coord.active()
+    if co is not None and todo:
+        # a sibling engine that sent the URL to Bing or IndexNow since it last changed already reached Bing
+        mod = {exact_key(r["url"]): str(r.get("modified") or "")[:10] for r in audit_rows.values() if r.get("url")}
+        held = [u for u in todo if not co.should_submit(site.domain, u, "bing", changed=mod.get(exact_key(u)) or None,
+                                                         today=ctx.day, include_self=False).go]
+        if held:
+            ctx.log(f"[{site.domain}] Bing: {len(held)} URL(s) already sent by a sibling engine since they changed; not resent")
+            todo = [u for u in todo if u not in set(held)]
     if not todo:
         return {"submitted": 0, "reason": "nothing new or changed"}
     today_sent = sum(1 for r in submitted.values() if r.get("submitted") == str(ctx.day))
@@ -279,6 +288,8 @@ def submit_run(ctx: Ctx, site: Site, client=None) -> dict:
     if not batch:
         return {"submitted": 0, "reason": "today's quota is used up", "waiting": len(todo)}
     sent = bingapi.submit(client, site_url, batch)
+    if co is not None and sent:
+        co.record(site.domain, "bing", batch[:sent], ctx.day)
     by_key = {exact_key(r["url"]): r for r in audit_rows.values() if r.get("url")}
     for url in batch[:sent]:
         k = exact_key(url)

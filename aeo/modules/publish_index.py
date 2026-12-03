@@ -25,7 +25,7 @@ import requests
 
 from datetime import date
 
-from .. import store
+from .. import coord, store
 from ..config import Site, norm_url
 from ..discover import read_robots, read_sitemaps
 from ..http import BYPASS_HEADER, fetch, fetch_as, is_challenge, pmap
@@ -333,7 +333,17 @@ def run(ctx: Ctx, site: Site) -> dict:
     passing = [r["url"] for r in checked if not r["fixes"] or all(f.startswith(("shorten", "set an og", "write the brand")) for f in r["fixes"])]
     submit = "report-only"
     if ctx.cfg.submit_for(site):
-        submit = indexnow_submit(site, passing, ctx.log)
+        co = coord.active()
+        to_send = passing
+        if co is not None:
+            when = {u: str(sitemap[u].lastmod or "")[:10] for u in passing if u in sitemap}
+            to_send = [u for u in passing if co.should_submit(site.domain, u, "indexnow", changed=when.get(u) or None,
+                                                               today=day, include_self=False).go]
+            if len(to_send) < len(passing):
+                ctx.log(f"[{site.domain}] IndexNow: {len(passing) - len(to_send)} URL(s) already sent by a sibling engine since they changed")
+        submit = indexnow_submit(site, to_send, ctx.log) if to_send else "sent by a sibling engine"
+        if co is not None and to_send and all(c in ("200", "202") for c in str(submit).split(",")):
+            co.record(site.domain, "indexnow", to_send, day)
     gsc = inspect_due()
     indexed = sum(1 for v in gsc.values() if v == "indexed")
     need_fix = [r for r in checked if r["fixes"]]

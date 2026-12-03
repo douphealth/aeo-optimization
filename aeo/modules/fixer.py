@@ -46,7 +46,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-from .. import store
+from .. import coord, store
 from ..config import Site, norm_url
 from ..http import fetch_as, is_challenge, pmap
 from ..page import is_affiliate, parse
@@ -450,6 +450,15 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset()) -> dict[str, dict
     return out
 
 
+def _sibling_hold(site: Site, url: str, day) -> str:
+    """Why a sibling engine's recent save of this post makes this fix wait, or "" (no run coordination: never)."""
+    co = coord.active()
+    if co is None or not url:
+        return ""
+    d = co.post_recently_edited(site.domain, url, today=day)
+    return "" if d.go else f"{d.reason}; tried again on a later run"
+
+
 def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str],
              corpus: dict[str, dict] | None = None, rank=None, keep: bool = False) -> dict:
     """internal_links: add one contextual link to the target from a post where an anchor already reads naturally.
@@ -500,6 +509,10 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
         if key in touched:
             busy = True
             why.append(f"{urlsplit(src).path}: already edited this run")
+            continue
+        if held := _sibling_hold(site, src, ctx.day):
+            busy = True           # a wait, not a verdict on the wording: the job is deferred and tried again
+            why.append(f"{urlsplit(src).path}: {held}")
             continue
         if post is None or corpus is not None:
             fresh = wp.get(post["kind"], post["id"]) if post is not None else wp.find(src)
@@ -836,6 +849,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
                        "detail": f"{cap} saves that move a modified date already made on {site.domain} today "
                                  "(non_substantive_daily_cap); the AEO helper (infra/install_helper.py) lets these fixes keep dates"}
+            elif fix != "internal_links" and (held := _sibling_hold(site, job["url"], ctx.day)):
+                rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
+                       "detail": held}
             elif fix != "internal_links" and norm_url(job["url"]) in touched:
                 rec = {"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "deferred",
                        "detail": "the post was already edited this run"}
