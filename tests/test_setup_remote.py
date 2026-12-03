@@ -122,3 +122,15 @@ def test_wake_worker_failure_is_reported_and_never_stops_the_setup(monkeypatch):
                                                                        "json": lambda s: {"errors": [{"message": "Authentication error"}]}})())
     line = m.deploy_wake(m.CF("t"), "A1", "gh", "douphealth/aeo-optimization")
     assert "not set up" in line and "Workers Scripts > Edit" in line and "gh" not in line.split(":")[0]
+
+
+def test_a_network_error_on_the_cron_call_is_reported_not_raised(monkeypatch):
+    m = _load()
+    monkeypatch.setattr(m.requests.Session, "request",
+                        lambda self, method, url, **kw: type("R", (), {"status_code": 200, "content": b"{}", "json": lambda s: {}})())
+
+    def boom(self, method, path, body=None):
+        raise m.requests.ConnectionError("down")
+
+    monkeypatch.setattr(m.CF, "call", boom)
+    assert "cron was not set" in m.deploy_wake(m.CF("t"), "A1", "gh", "douphealth/aeo-optimization")

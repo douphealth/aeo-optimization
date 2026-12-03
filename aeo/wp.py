@@ -106,7 +106,12 @@ class WordPress:
         matches: list[dict] = []
         if slug:
             for kind in ("posts", "pages"):
-                resp = self._check(self.session.get(f"{self.base}/{kind}", params={"slug": slug, "context": "edit", "_fields": self.FIELDS}, timeout=40))
+                try:
+                    resp = self._check(self.session.get(f"{self.base}/{kind}", params={"slug": slug, "context": "edit", "_fields": self.FIELDS}, timeout=40))
+                except Exception:
+                    if matches:        # the pages lookup only looks for a second copy: a post already found stands
+                        break
+                    raise
                 for item in resp.json():
                     if norm_url(item["link"]) == norm_url(url) and item.get("status") == "publish":
                         matches.append(self._as_post(kind, item))

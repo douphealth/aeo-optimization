@@ -1103,7 +1103,7 @@
     const ok = lr.outcome === "success";
     return h("div", { class: "run-status" }, h("span", { class: "big-dot " + (ok ? "good" : lr.outcome === "cancelled" ? "warn" : "bad"), "aria-hidden": "true" }),
       h("div", null, h("div", null, h("strong", null, ok ? "Succeeded" : cap(lr.outcome || "unknown")), ` ${rel(lr.finished)}`),
-        h("div", { class: "meta" }, `Run #${lr.run_number || "?"} · ${lr.event === "schedule" ? "scheduled" : lr.event === "workflow_dispatch" ? "started by hand" : lr.event || ""} · ${fmtWhen(lr.finished)} ${city()}`, " · ", link(lr.url, "open run"))));
+        h("div", { class: "meta" }, `Run #${lr.run_number || "?"} · ${lr.event === "schedule" ? "scheduled" : lr.event === "wake" ? "hourly wake-up" : lr.event === "workflow_dispatch" ? "started by hand" : lr.event || ""} · ${fmtWhen(lr.finished)} ${city()}`, " · ", link(lr.url, "open run"))));
   }
   function tile(label, v, missing) {
     return h("div", { class: "tile" }, h("div", { class: "n" + (v === null || v === undefined ? " off" : "") }, v === null || v === undefined ? (missing || "not recorded") : num(v)), h("div", { class: "l" }, label));

@@ -28,3 +28,9 @@ def test_worker_sends_the_inputs_the_workflow_declares():
     for name in ("command", "slot", "wake"):
         assert f"{name}:" in js and name in inputs
     assert "auto" in inputs["slot"]["options"]
+
+
+def test_wake_ups_commit_only_when_something_was_due_and_are_labelled():
+    commit = next(s for s in yaml.safe_load(WF)["jobs"]["run"]["steps"] if s.get("name") == "Commit results")
+    assert "(github.event_name == 'workflow_dispatch' && !inputs.wake)" in commit["if"]
+    assert "inputs.wake && 'wake'" in commit["run"]

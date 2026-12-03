@@ -134,7 +134,10 @@ def deploy_wake(cf: CF, acct: str, gh_token: str, repo: str) -> str:
     if r.status_code != 200:
         hint = " (give the Cloudflare token Account > Workers Scripts > Edit)" if r.status_code in (401, 403) else ""
         return f"hourly wake-up not set up: {errors(data)}{hint}; GitHub's own schedule still runs"
-    code, data = cf.call("PUT", f"/accounts/{acct}/workers/scripts/{WAKE_SCRIPT}/schedules", [{"cron": WAKE_CRON}])
+    try:
+        code, data = cf.call("PUT", f"/accounts/{acct}/workers/scripts/{WAKE_SCRIPT}/schedules", [{"cron": WAKE_CRON}])
+    except requests.RequestException as e:
+        return f"wake-up Worker uploaded but its cron was not set ({type(e).__name__}); run this again"
     if code != 200:
         return f"wake-up Worker uploaded but its cron was refused: {errors(data)}"
     return f"hourly wake-up on: Worker {WAKE_SCRIPT} starts the autopilot at :47 every hour (the gate skips it when a run is busy)"

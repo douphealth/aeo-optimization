@@ -182,18 +182,18 @@ jobs:
           python -m aeo "${args[@]}"
 
       # A scheduled wake-up commits only when the CLI said what it ran: a crash before that (bad sites.yaml, failed
-      # install) must not push last-run.json every hour. Dispatched commands never set `due` and always commit.
+      # install) must not push last-run.json every hour. Owner-dispatched commands never set `due` and always commit; Worker wake-ups follow the scheduled rule.
       - name: Commit results
-        if: ${{ always() && steps.run.outputs.due != 'none' && (github.event_name == 'workflow_dispatch' || steps.run.outputs.due != '') }}
+        if: ${{ always() && steps.run.outputs.due != 'none' && ((github.event_name == 'workflow_dispatch' && !inputs.wake) || steps.run.outputs.due != '') }}
         run: |
           cat > data/last-run.json <<JSON
           {"run_number": ${{ github.run_number }}, "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
-           "event": "${{ github.event_name }}", "finished": "$(date -u +%Y-%m-%dT%H:%M:%SZ)", "outcome": "${{ steps.run.outcome }}"}
+           "event": "${{ github.event_name == 'workflow_dispatch' && inputs.wake && 'wake' || github.event_name }}", "finished": "$(date -u +%Y-%m-%dT%H:%M:%SZ)", "outcome": "${{ steps.run.outcome }}"}
           JSON
           git config user.name "aeo-autopilot"
           git config user.email "actions@users.noreply.github.com"
           for d in data reports master generated backups control; do if [ -e "$d" ]; then git add "$d"; fi; done
-          git diff --cached --quiet || git commit -q -m "AEO autopilot $(date -u +%F) (${{ github.event_name }})"
+          git diff --cached --quiet || git commit -q -m "AEO autopilot $(date -u +%F) (${{ github.event_name == 'workflow_dispatch' && inputs.wake && 'wake' || github.event_name }})"
           pushed=no
           for i in 1 2 3 4; do
             if git pull --rebase --autostash -q && git push -q; then pushed=yes; break; fi
