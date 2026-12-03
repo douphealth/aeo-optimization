@@ -75,14 +75,19 @@ def make(home, files=None, fail=(), **kw):
 
 # ---------------- readers ----------------
 
-def test_indexnow_first_read_is_an_upper_bound_then_new_submissions_are_dated(home):
+def test_indexnow_claims_carry_the_earliest_and_latest_possible_day_never_one_batch_day(home):
     text = indexnow("2026-12-02", {f"https://{D}/a/": "f1", f"https://{D}/b/": "f2", "https://other.com/x/": "f9"})
     claims, seen = coord.parse_indexnow_state(text, coord.AMAZON, D, {})
-    assert {(c.url, c.day, c.exact) for c in claims} == {(f"https://{D}/a/", "2026-12-02", False), (f"https://{D}/b/", "2026-12-02", False)}
+    assert {(c.url, c.since, c.day, c.exact) for c in claims} == {(f"https://{D}/a/", "2026-11-26", "2026-12-02", False),
+                                                                  (f"https://{D}/b/", "2026-11-26", "2026-12-02", False)}
     text2 = indexnow("2026-12-07", {f"https://{D}/a/": "f1", f"https://{D}/b/": "f2-new", f"https://{D}/c/": "f3"})
     claims2, _ = coord.parse_indexnow_state(text2, coord.AMAZON, D, seen)
-    by = {c.url.rstrip("/").rsplit("/", 1)[-1]: (c.day, c.exact) for c in claims2}
-    assert by == {"a": ("2026-12-02", False), "b": ("2026-12-07", True), "c": ("2026-12-07", True)}
+    by = {c.url.rstrip("/").rsplit("/", 1)[-1]: (c.since, c.day, c.exact) for c in claims2}
+    assert by == {"a": ("2026-11-26", "2026-12-02", False), "b": ("2026-12-02", "2026-12-07", False),
+                  "c": ("2026-12-02", "2026-12-07", False)}
+    # a file older than the first full batch cannot be bounded by it
+    claims3, seen3 = coord.parse_indexnow_state(indexnow("2026-11-20", {f"https://{D}/a/": "f1"}), coord.AMAZON, D, {})
+    assert [c.since for c in claims3] == [""] and "#full_batch" not in seen3
 
 
 def test_readers_keep_only_this_site_and_dated_rows():
@@ -98,6 +103,55 @@ def test_readers_keep_only_this_site_and_dated_rows():
 
 
 # ---------------- decisions ----------------
+
+def test_undated_indexnow_claim_holds_only_when_the_page_changed_before_the_first_full_batch(home, monkeypatch):
+    """Review finding 1: last_submission (12-02) is the newest batch, not when this URL was sent. A page that changed
+    on 11-28 may have been skipped by the 12-02 batch (same fingerprint), so it is not held; only a change before
+    amazon's first full batch (2026-11-26, when every URL was sent) proves the URL was sent after it."""
+    c, _ = make(home, amazon(inx=indexnow("2026-12-02", {f"https://{D}/a/": "f1"})))
+    assert c.should_submit(D, f"https://{D}/a/", "bing", changed="2026-11-28").go
+    assert c.should_submit(D, f"https://{D}/a/", "indexnow", changed="2026-12-01").go
+    assert c.should_submit(D, f"https://{D}/a/", "bing", changed="2026-11-26").go          # the batch day itself: order unknown
+    held = c.should_submit(D, f"https://{D}/a/", "bing", changed="2026-11-25")
+    assert not held.go and held.reason == ("amazon-optimization sent it to IndexNow (which reaches Bing) between 2026-11-26 and "
+                                           "2026-12-02 (est.: its file dates batches, not URLs)")
+    assert c.should_submit(D, f"https://{D}/a/", "bing", changed="2026-11-25", today=date(2027, 1, 5)).go   # 11-26 is past the window
+    c.sync(D, TODAY)
+    seen = store.read_json(coord.seen_path(D))
+    assert seen[f"{coord.AMAZON} #full_batch"] == "2026-11-26" and seen[f"{coord.AMAZON} #last_submission"] == "2026-12-02"
+    # with no first full batch known for the repo, an undated claim holds nothing
+    monkeypatch.setattr(coord, "FULL_BATCH", {})
+    store.write_text(coord.seen_path(D), "{}")
+    c2, _ = make(home, amazon(inx=indexnow("2026-12-02", {f"https://{D}/a/": "f1"})))
+    assert c2.should_submit(D, f"https://{D}/a/", "bing", changed="2020-01-01").go
+
+
+def test_a_url_sent_between_two_reads_is_dated_by_both_batches_not_the_newest(home):
+    """Several batches may run between two reads: a URL new since the previous read (last_submission 12-02) was sent
+    on 12-02 at the earliest, whatever the newest batch day (12-07) says."""
+    c, _ = make(home, amazon(inx=indexnow("2026-12-02", {f"https://{D}/a/": "f1"})))
+    c.sync(D, TODAY)
+    c2, _ = make(home, amazon(inx=indexnow("2026-12-07", {f"https://{D}/a/": "f1", f"https://{D}/b/": "f2"})))
+    later = date(2026, 12, 8)
+    assert c2.should_submit(D, f"https://{D}/b/", "bing", changed="2026-12-03", today=later).go     # maybe sent on 12-02, before it
+    held = c2.should_submit(D, f"https://{D}/b/", "bing", changed="2026-12-01", today=later)
+    assert not held.go and "between 2026-12-02 and 2026-12-07" in held.reason and held.day == "2026-12-07"
+    assert c2.should_submit(D, f"https://{D}/a/", "bing", changed="2026-11-28", today=later).go     # unchanged: still 11-26..12-02
+    c2.sync(D, later)
+    seen = store.read_json(coord.seen_path(D))
+    assert seen[f"{coord.AMAZON} https://{D}/b/"] == ["f2", "2026-12-02", "2026-12-07"]
+    assert seen[f"{coord.AMAZON} https://{D}/a/"] == ["f1", "2026-11-26", "2026-12-02"]
+    assert seen[f"{coord.AMAZON} #full_batch"] == "2026-11-26" and seen[f"{coord.AMAZON} #last_submission"] == "2026-12-07"
+
+
+def test_an_older_seen_memory_is_bounded_by_the_first_full_batch(home):
+    """A seen file written before the fix ([fingerprint, day, exact]) is read with the first full batch as the
+    earliest day, never with its old day."""
+    store.write_rows(coord.seen_path(D), {f"{coord.AMAZON} https://{D}/a/": ["f1", "2026-12-02", True]})
+    c, _ = make(home, amazon(inx=indexnow("2026-12-05", {f"https://{D}/a/": "f1"})))
+    assert c.should_submit(D, f"https://{D}/a/", "bing", changed="2026-11-30").go
+    assert not c.should_submit(D, f"https://{D}/a/", "bing", changed="2026-11-20").go
+
 
 def test_bing_send_held_by_a_sibling_indexnow_batch_after_the_last_change(home):
     c, _ = make(home, amazon(inx=indexnow("2026-12-02", {f"https://{D}/a/": "f1"})))
@@ -180,6 +234,26 @@ def test_fetcher_that_raises_or_returns_5xx_or_huge_files(home, monkeypatch):
     c2, _ = make(home, amazon(idx="x" * 10))
     monkeypatch.setattr(coord, "MAX_BYTES", 5)
     assert c2.status(D)[coord.AMAZON]["note"] == "file too large"
+
+
+@pytest.mark.parametrize("status", [503, 429])
+def test_sibling_answering_5xx_or_429_is_unknown_and_not_asked_again(home, status):
+    """Review finding 3: an HTTP 503 or 429 opens the circuit for that repository for the rest of the run."""
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        return (status, "") if coord.AMAZON in url else (404, "")
+    c = coord.Coord(fetch=fetch, today=TODAY, log=lambda m: None)
+    st = c.status(D)[coord.AMAZON]
+    assert st["state"] == "unknown" and st["note"] == f"HTTP {status}" and st["claims"] == 0
+    d = c.should_submit(D, f"https://{D}/a/", "bing", changed="2026-11-01")
+    assert d.go and coord.AMAZON in d.unknown
+    assert sum(coord.AMAZON in u for u in calls) == 1                     # its other files were not asked for either
+    c.siblings("other.com")
+    assert sum(coord.AMAZON in u for u in calls) == 1                     # nor on the next site
+    assert c.status("other.com")[coord.AMAZON] == {**st, "claims": 0}
+    assert any(coord.INDEX_ENGINE in u for u in calls if "other.com" in u)  # other siblings still read
 
 
 def test_http_get_turns_network_errors_into_status_zero(monkeypatch):
@@ -267,11 +341,13 @@ def test_sync_remembers_fingerprints_so_the_next_run_dates_new_submissions(home)
     c, _ = make(home, amazon(inx=indexnow("2026-12-02", {f"https://{D}/a/": "f1"})))
     c.sync(D, TODAY)
     seen = store.read_json(coord.seen_path(D))
-    assert seen == {f"{coord.AMAZON} https://{D}/a/": ["f1", "2026-12-02", False]}
+    assert seen == {f"{coord.AMAZON} #full_batch": "2026-11-26", f"{coord.AMAZON} #last_submission": "2026-12-02",
+                    f"{coord.AMAZON} https://{D}/a/": ["f1", "2026-11-26", "2026-12-02"]}
     c2, _ = make(home, amazon(inx=indexnow("2026-12-07", {f"https://{D}/a/": "f1", f"https://{D}/b/": "f2"})))
-    new = c2.should_submit(D, f"https://{D}/b/", "bing", today=date(2026, 12, 8))
-    assert not new.go and new.day == "2026-12-07" and "on 2026-12-07" in new.reason   # exact: no change date needed
-    assert c2.should_submit(D, f"https://{D}/a/", "bing", today=date(2026, 12, 8)).go  # still only an upper bound
+    new = c2.should_submit(D, f"https://{D}/b/", "bing", changed="2026-12-01", today=date(2026, 12, 8))
+    assert not new.go and new.day == "2026-12-07" and "between 2026-12-02 and 2026-12-07" in new.reason
+    assert c2.should_submit(D, f"https://{D}/b/", "bing", today=date(2026, 12, 8)).go  # undated: no change day, no proof
+    assert c2.should_submit(D, f"https://{D}/a/", "bing", changed="2026-12-01", today=date(2026, 12, 8)).go
     c3, _ = make(home, fail={coord.AMAZON})                                              # an unreadable sibling keeps the old memory
     c3.sync(D, TODAY)
     assert store.read_json(coord.seen_path(D)) == seen
@@ -303,6 +379,35 @@ def test_report_counts_overlaps_per_sibling(home):
     o = c.report(D)["overlaps"]
     assert (o["submitted_by_both"], o["inspected_by_both_7d"], o["posts_edited_by_both"], o["posts_edited_by_both_3d"]) == (1, 1, 2, 1)
     assert o["by_repo"][coord.AMAZON]["submitted_by_both"] == 1
+
+
+def test_report_counts_overlaps_from_every_dated_record_not_the_newest_claim(home):
+    """Review finding 2: this engine saved /p/ on 11-10 and 12-02 and inspected /a/ on 11-20 and 12-03. The claims file
+    keeps only the newest of each, but amazon's save on 11-11 and inspection on 11-21 overlap the older ones."""
+    store.write_json(store.data("fixes", f"{D}.json"), [
+        {"date": "2026-11-10", "url": f"https://{D}/p/", "post_id": 1, "fix": "internal_links", "result": "live"},
+        {"date": "2026-12-02", "url": f"https://{D}/p/", "post_id": 1, "fix": "faq_schema", "result": "live"}])
+    files = amazon(idx=index_csv([(f"https://{D}/a/", "2026-11-21", "PASS")]),
+                   edits=edits_csv([("2026-11-11", D, f"https://{D}/p/", "1", "box_added")]))
+    c, _ = make(home, files)
+    c.record(D, "inspect", [f"https://{D}/a/"], day="2026-11-20")
+    c.record(D, "inspect", [f"https://{D}/a/"], day=TODAY)
+    assert [x.day for x in c.own(D) if x.kind == "inspect"] == ["2026-12-03"]          # the claims file: newest only
+    o = c.report(D)["overlaps"]
+    assert (o["posts_edited_by_both"], o["posts_edited_by_both_3d"], o["inspected_by_both_7d"]) == (1, 1, 1)
+    # a later run still has every save (data/fixes); its own inspections before that run are only the newest per URL
+    o2 = make(home, files)[0].report(D)["overlaps"]
+    assert (o2["posts_edited_by_both_3d"], o2["inspected_by_both_7d"]) == (1, 0)
+
+
+def test_report_totals_count_a_url_shared_with_two_siblings_once(home):
+    _write_bing([{"url": f"https://{D}/a/", "submitted": "2026-12-01", "modified": ""}])
+    doc = {"schema": coord.SCHEMA, "domain": D, "covers": ["indexnow"],
+           "claims": [{"kind": "indexnow", "url": f"https://{D}/a/", "day": "2026-12-01"}]}
+    c, _ = make(home, {(coord.AMAZON, f"data/coord/{D}.json"): json.dumps(doc), (coord.INDEX_ENGINE, f"data/coord/{D}.json"): json.dumps(doc)})
+    o = c.report(D)["overlaps"]
+    assert o["by_repo"][coord.AMAZON]["submitted_by_both"] == o["by_repo"][coord.INDEX_ENGINE]["submitted_by_both"] == 1
+    assert o["submitted_by_both"] == 1
 
 
 def test_run_step_writes_claims_and_report_and_logs(home, monkeypatch):

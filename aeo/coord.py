@@ -65,6 +65,10 @@ SOURCES = {
 # docs/coordination.md). backlink-command-center's two count only while its autopilot.json says they ran.
 ACTS = {AMAZON: {"indexnow", "inspect", "edit"}, INDEX_ENGINE: {"bing", "indexnow", "inspect", "edit"},
         BACKLINKS: {"bing", "inspect"}}
+# The day each sibling sent every URL of every site to IndexNow (amazon-optimization: commit 12fb58e6, "Submit all
+# nine sites via IndexNow", 2026-11-26; docs/coordination.md). No URL in its IndexNow file was last sent before it,
+# so it is the earliest possible day of every send that file records but does not date.
+FULL_BATCH = {AMAZON: "2026-11-26"}
 NOTES = {
     INDEX_ENGINE: "state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read",
     BACKLINKS: "per-URL Bing and URL Inspection records sealed in public/data/vault.json",
@@ -75,7 +79,8 @@ DONE = {"bing": "sent it to Bing's URL Submission API", "indexnow": "sent it to 
 
 @dataclass(frozen=True)
 class Claim:
-    """One action an engine took: `day` is when; with exact False it is only the latest possible day."""
+    """One action an engine took: `day` is when; with exact False it is only the latest possible day, and `since`
+    the earliest ('' when unknown)."""
     repo: str
     kind: str
     url: str
@@ -83,6 +88,7 @@ class Claim:
     exact: bool = True
     post_id: str = ""
     detail: str = ""
+    since: str = ""
 
 
 @dataclass(frozen=True)
@@ -141,26 +147,39 @@ def http_get(url: str) -> tuple[int, str]:
 def parse_indexnow_state(text: str, repo: str, domain: str, seen: dict) -> tuple[list[Claim], dict]:
     """amazon-optimization's data/indexnow/<domain>.json: {"last_submission": day, "submitted": {url: fingerprint}}.
 
-    The file dates only its newest batch. A URL whose fingerprint `seen` (this engine's previous read) already holds
-    keeps that read's date; a URL new or changed since a previous read was sent since then, so it is dated by
-    last_submission; on the first read every URL carries last_submission as the latest possible day (exact False).
-    Returns the claims and what to remember for the next read ({exact_key: [fingerprint, day, exact]})."""
+    The file dates only its newest batch, and that day proves nothing about a given URL: the fingerprint misses small,
+    link and schema edits, a control resubmit rewrites last_submission for the whole site, and several batches can run
+    between two reads. So no claim is dated (exact False): `day` is the latest possible day of the URL's last send and
+    `since` the earliest, '' when unknown.
+    - A URL whose fingerprint `seen` (the previous read) already held keeps that read's days.
+    - A URL new or changed since the previous read was sent after that read's file: since = its last_submission.
+    - On the first read, since = the repo's first full batch for the site (FULL_BATCH), the day every URL in the file
+      was sent or later. It is remembered per repo and site in `seen` ('#full_batch').
+    Returns the claims and what to remember: {exact_key: [fingerprint, since, day], '#full_batch': day,
+    '#last_submission': day}."""
     doc = json.loads(text)
     last, sub = _day(doc.get("last_submission")), doc.get("submitted")
     if not last or not isinstance(sub, dict):
         return [], dict(seen)
-    claims, now = [], {}
+    full = _day(seen.get("#full_batch")) or _day(FULL_BATCH.get(repo))
+    full = full if full and full <= last else ""
+    prev = _day(seen.get("#last_submission"))
+    claims, now = [], {"#last_submission": last, **({"#full_batch": full} if full else {})}
     for url, fp in sub.items():
         if not isinstance(url, str) or not _owns(domain, url):
             continue
         k = exact_key(url)
         old = seen.get(k)
-        if isinstance(old, list) and len(old) == 3 and old[0] == fp and _day(old[1]):
-            day, exact = old[1], bool(old[2])
+        same = isinstance(old, list) and len(old) == 3 and old[0] == fp
+        if same and _day(old[2]):
+            since, day = _day(old[1]), _day(old[2])          # remembered [fingerprint, since, day]
+        elif same and _day(old[1]):
+            since, day = full, _day(old[1])                  # an older memory [fingerprint, day, exact]: its day is no proof
         else:
-            day, exact = last, bool(seen)
-        now[k] = [fp, day, exact]
-        claims.append(Claim(repo, "indexnow", url, day, exact))
+            since, day = prev or full, last                  # new or changed since the previous read, or the first read
+        since = since if since and since <= day else ""
+        now[k] = [fp, since, day]
+        claims.append(Claim(repo, "indexnow", url, day, False, since=since))
     return claims, now
 
 
@@ -294,8 +313,9 @@ class Coord:
         self._siblings: dict[str, list[Claim]] = {}
         self._status: dict[str, dict] = {}
         self._usage: dict[str, dict] = {}         # domain -> repo -> usage a sibling's coord file published
-        self._seen: dict[str, dict] = {}          # domain -> repo -> {exact_key: [fingerprint, day, exact]}
+        self._seen: dict[str, dict] = {}          # domain -> repo -> {exact_key: [fingerprint, since, day], '#full_batch': day, ...}
         self._own: dict[str, dict] = {}
+        self._dated: dict[str, set] = {}          # domain -> every dated action of this engine read or recorded this run
         self._lock = threading.RLock()
 
     # ---- reading the siblings ----
@@ -393,14 +413,23 @@ class Coord:
                 old = store.read_json(own_path(domain), {}) or {}
                 if not isinstance(old, dict) or old.get("schema") != SCHEMA:
                     old = {}
-                rows = [c for c in old.get("claims") or [] if isinstance(c, dict)]
+                rows = [c for c in old.get("claims") or [] if isinstance(c, dict)] + _derived(domain)
+                self._keep_dated(domain, rows)
                 self._own[domain] = {
                     "schema": SCHEMA, "repo": self.repo, "domain": domain, "updated": str(old.get("updated") or ""),
                     "keep_days": KEEP_DAYS, "acts": list(KINDS),
                     "covers": sorted((set(old.get("covers") or []) & set(KINDS)) | DERIVED_COVERS),
                     "usage": old.get("usage") if isinstance(old.get("usage"), dict) else {},
-                    "claims": _merge(rows + _derived(domain), self.today)}
+                    "claims": _merge(rows, self.today)}
             return self._own[domain]
+
+    def _keep_dated(self, domain: str, rows: list[dict]) -> None:
+        """Keep every dated action, before the claims file merges them to the newest per address (report needs all)."""
+        keep = self._dated.setdefault(domain, set())
+        for c in rows:
+            day = _day(c.get("day"))
+            if c.get("kind") in KINDS and day and (c.get("url") or c.get("post_id")):
+                keep.add(Claim(self.repo, c["kind"], str(c.get("url") or ""), day, True, str(c.get("post_id") or "")))
 
     def own(self, domain: str) -> list[Claim]:
         return [Claim(self.repo, c["kind"], c.get("url", ""), c["day"], True, c.get("post_id", ""), c.get("detail", ""))
@@ -440,6 +469,7 @@ class Coord:
             return 0
         with self._lock:
             doc = self._own_doc(domain)
+            self._keep_dated(_dom(domain), rows)
             doc["claims"] += rows
             used = doc["usage"].setdefault(kind, {})
             used[day] = int(used.get(day, 0)) + len(rows)
@@ -470,18 +500,21 @@ class Coord:
         pool = self.siblings(domain) + (self.own(domain) if include_self else [])
         hold = None
         for c in pool:
-            if c.kind not in kinds or c.day < since or not match(c):
+            if c.kind not in kinds or not match(c):
                 continue
-            if changed and (c.day < changed if c.exact else c.day <= changed):
-                continue      # done before the page last changed
-            if not c.exact and not changed:
-                continue      # only the latest possible day is known: without the page's change date it proves nothing
+            if c.exact:
+                if c.day < since or (changed and c.day < changed):
+                    continue  # outside the window, or done before the page last changed
+            elif not (changed and c.since and c.since >= since and changed < c.since):
+                continue      # undated: it holds only when its earliest possible day is inside the window and after
+                              # the page's last change; its latest possible day (c.day) proves nothing for this URL
             if hold is None or c.day > hold.day:
                 hold = c
         unknown = tuple(self.unknown(domain, kinds))
         if hold:
             who = "this engine" if hold.repo == self.repo else _short(hold.repo)
-            when = f"on {hold.day}" if hold.exact else f"by {hold.day} (est.: its file dates the batch, not the URL)"
+            span = f"on {hold.day}" if hold.since == hold.day else f"between {hold.since} and {hold.day}"
+            when = f"on {hold.day}" if hold.exact else f"{span} (est.: its file dates batches, not URLs)"
             return Decision(False, f"{who} {DONE[hold.kind]} {when}" + (f" ({hold.detail})" if hold.detail else ""),
                             hold.repo, hold.day, unknown)
         tail = f"; not readable this run: {', '.join(_short(r) for r in unknown)}" if unknown else ""
@@ -543,49 +576,58 @@ class Coord:
     # ---- overlap report ----
 
     def report(self, domain: str, today: date | None = None, days: int = KEEP_DAYS) -> dict:
-        """What this engine and each sibling both did on the site in the last `days` days, for the dashboard."""
+        """What this engine and each sibling both did on the site in the last `days` days, for the dashboard. This
+        engine's side is every dated action its records hold (not only the newest per address, as in its claims
+        file); a URL or post shared with two siblings counts once in the totals."""
         domain, today = _dom(domain), today or self.today
         since = str(today - timedelta(days=days))
-        mine = [c for c in self.own(domain) if c.day >= since]
+        self._own_doc(domain)
+        mine = [c for c in self._dated.get(domain, ()) if c.day >= since]
         by_repo = defaultdict(list)
         for c in self.siblings(domain):
             if c.day >= since:
                 by_repo[c.repo].append(c)
-        sub = {exact_key(c.url) for c in mine if c.kind in BING_FAMILY and c.url}
-        ins = {exact_key(c.url): c.day for c in mine if c.kind == "inspect" and c.url}
-        edits = defaultdict(list)
-        for c in mine:
-            if c.kind == "edit":
-                edits[norm_url(c.url) if c.url else f"post:{c.post_id}"].append(c.day)
-        out = {"window_days": days, "submitted_by_both": 0, "inspected_by_both_7d": 0, "posts_edited_by_both": 0,
-               "posts_edited_by_both_3d": 0, "by_repo": {}}
-        for repo, cs in by_repo.items():
-            s = {exact_key(c.url) for c in cs if c.kind in BING_FAMILY and c.url} & sub
-            i = {exact_key(c.url) for c in cs if c.kind == "inspect" and c.url and exact_key(c.url) in ins
-                 and abs((date.fromisoformat(ins[exact_key(c.url)]) - date.fromisoformat(c.day)).days) < 7}
-            theirs = defaultdict(list)
+
+        def days_by(cs, kinds, key) -> dict:
+            """{address: every day it was acted on}"""
+            got = defaultdict(set)
             for c in cs:
-                if c.kind == "edit":
-                    theirs[norm_url(c.url) if c.url else f"post:{c.post_id}"].append(c.day)
-            both = set(theirs) & set(edits)
-            close = {k for k in both if any(abs((date.fromisoformat(a) - date.fromisoformat(b)).days) <= 3
-                                            for a in edits[k] for b in theirs[k])}
-            row = {"submitted_by_both": len(s), "inspected_by_both_7d": len(i), "posts_edited_by_both": len(both),
-                   "posts_edited_by_both_3d": len(close)}
-            out["by_repo"][repo] = row
-            for k, v in row.items():
-                out[k] += v
+                if c.kind in kinds and (c.url or c.post_id):
+                    got[key(c)].add(c.day)
+            return got
+
+        def near(a: dict, b: dict, k: str, within: int) -> bool:
+            return any(abs((date.fromisoformat(x) - date.fromisoformat(y)).days) <= within for x in a[k] for y in b[k])
+        url_key = lambda c: exact_key(c.url) if c.url else ""          # noqa: E731
+        post_key = lambda c: norm_url(c.url) if c.url else f"post:{c.post_id}"   # noqa: E731
+        sub, ins, edits = days_by(mine, BING_FAMILY, url_key), days_by(mine, ("inspect",), url_key), days_by(mine, ("edit",), post_key)
+        names = ("submitted_by_both", "inspected_by_both_7d", "posts_edited_by_both", "posts_edited_by_both_3d")
+        union = {k: set() for k in names}
+        out = {"window_days": days, **{k: 0 for k in names}, "by_repo": {}}
+        for repo, cs in by_repo.items():
+            t_sub, t_ins, t_edit = days_by(cs, BING_FAMILY, url_key), days_by(cs, ("inspect",), url_key), days_by(cs, ("edit",), post_key)
+            both = set(t_edit) & set(edits)
+            found = {"submitted_by_both": (set(t_sub) & set(sub)) - {""},
+                     "inspected_by_both_7d": {k for k in set(t_ins) & set(ins) - {""} if near(ins, t_ins, k, 6)},
+                     "posts_edited_by_both": both,
+                     "posts_edited_by_both_3d": {k for k in both if near(edits, t_edit, k, 3)}}
+            out["by_repo"][repo] = {k: len(v) for k, v in found.items()}
+            for k, v in found.items():
+                union[k] |= v
+        out.update({k: len(v) for k, v in union.items()})
         return {"domain": domain, "day": str(today), "siblings": self.status(domain), "overlaps": out,
                 "inspect_today": asdict(self.inspect_room(domain, today)),
                 "unknown": {k: self.unknown(domain, {k}) for k in KINDS}}
 
 
 def _read_seen(domain: str) -> dict:
+    """data/coord/seen/<domain>.json: {"<repo> <exact URL>": [fingerprint, since, day], "<repo> #full_batch": day, ...}."""
+    doc = store.read_json(seen_path(domain), {})
     out: dict[str, dict] = {}
-    for key, v in (store.read_json(seen_path(domain), {}) or {}).items():
-        repo, _, url = key.partition(" ")
-        if url and isinstance(v, list):
-            out.setdefault(repo, {})[url] = v
+    for key, v in (doc if isinstance(doc, dict) else {}).items():
+        repo, _, k = key.partition(" ")
+        if k and (isinstance(v, list) or (k.startswith("#") and isinstance(v, str))):
+            out.setdefault(repo, {})[k] = v
     return out
 
 

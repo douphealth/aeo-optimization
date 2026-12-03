@@ -1444,6 +1444,35 @@ def _intel_geo(doc) -> dict | None:
             "first_hand_missing": pick("first_hand_missing", "pages_lacking_first_hand", "no_first_hand")}
 
 
+COORD_KINDS = ("bing", "indexnow", "inspect", "edit")
+COORD_OVERLAPS = ("submitted_by_both", "inspected_by_both_7d", "posts_edited_by_both", "posts_edited_by_both_3d", "window_days")
+
+
+def _intel_coord(doc) -> dict:
+    """One site's data/coord/report/<domain>.json (aeo/coord.py report), compact for data.json: per-sibling `by_repo`
+    counts are left out. Missing when the file is absent or unreadable; a count the report lacks stays None."""
+    if not isinstance(doc, dict) or not isinstance(doc.get("siblings"), dict):
+        return {"status": "missing"}
+    kinds = lambda v: [k for k in COORD_KINDS if isinstance(v, list) and k in v]   # noqa: E731
+    repos = lambda v: [_txt(r, 80) for r in v if _txt(r, 80)][:8] if isinstance(v, list) else []   # noqa: E731
+    sib = {}
+    for repo, s in doc["siblings"].items():
+        if _txt(repo, 80) and isinstance(s, dict) and len(sib) < 8:
+            sib[_txt(repo, 80)] = {"state": s.get("state") if s.get("state") in ("ok", "none", "unknown") else "unknown",
+                                   "claims": _count(s.get("claims")), "covers": kinds(s.get("covers")),
+                                   "acts": kinds(s.get("acts")), "note": _txt(s.get("note"), 200)}
+    o = doc.get("overlaps") if isinstance(doc.get("overlaps"), dict) else {}
+    it = doc.get("inspect_today") if isinstance(doc.get("inspect_today"), dict) else {}
+    used = it.get("used") if isinstance(it.get("used"), dict) else {}
+    un = doc.get("unknown") if isinstance(doc.get("unknown"), dict) else {}
+    return {"status": "ok", "day": str(_day(doc.get("day"))) if _day(doc.get("day")) else None, "siblings": sib,
+            "overlaps": {k: _count(o.get(k)) for k in COORD_OVERLAPS},
+            "inspect_today": {"left": _count(it.get("left")),
+                              "used": {_txt(r, 80): _count(n) for r, n in list(used.items())[:8] if _txt(r, 80) and _count(n) is not None},
+                              "unknown": repos(it.get("unknown"))},
+            "unknown": {k: repos(un.get(k)) for k in COORD_KINDS}}
+
+
 def _intel(sites: list[dict], today: date, connections: dict | None = None, plan: dict | None = None,
            revenue_top: list[dict] | None = None) -> dict:
     """The Growth intelligence payload. collect() passes the connections and the plan portfolio it already read."""
@@ -1453,7 +1482,7 @@ def _intel(sites: list[dict], today: date, connections: dict | None = None, plan
         plan = _json(store.data("plan", "portfolio.json"), None)
         plan = plan if isinstance(plan, dict) else None
         revenue_top = [r for r in ((plan or {}).get("revenue_top") or []) if isinstance(r, dict)][:30]
-    revenue, channels, freshness, tracking, geo = {}, {}, {}, {}, {}
+    revenue, channels, freshness, tracking, geo, coord = {}, {}, {}, {}, {}, {}
     for s in sites:
         d = s["domain"]
         rev = _revenue_row(_json(store.data("revenue", f"{d}.json"), None))
@@ -1464,9 +1493,10 @@ def _intel(sites: list[dict], today: date, connections: dict | None = None, plan
         tracking[d] = _intel_gaps(d, channels[d], rev)
         g = _intel_geo(_json(store.data("geo", f"{d}.json"), None))
         geo[d] = g if g is not None else {"status": "missing"}
+        coord[d] = _intel_coord(_json(store.data("coord", "report", f"{d}.json"), None))
     return {"priorities": _intel_priorities(plan, revenue_top or [], sites),
             "revenue": {"sites": revenue, "rollup": _revenue_rollup(revenue)},
-            "channels": channels, "freshness": freshness, "tracking_gaps": tracking, "geo": geo,
+            "channels": channels, "freshness": freshness, "tracking_gaps": tracking, "geo": geo, "coord": coord,
             "cadence_days": dict(INTEL_CADENCE)}
 
 

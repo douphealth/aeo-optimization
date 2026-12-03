@@ -21,7 +21,7 @@
     decisions: { sort: "applied", dir: -1, page: 0 },
     google: { sort: "start", dir: -1, page: 0 },
     quality: {},   // one table state per site: {sort, dir, page}
-    intel: { sort: "revenue_score", dir: -1, page: 0, rsort: "site", rdir: 1, rpage: 0, csort: "site", cdir: 1, cpage: 0, fsort: "site", fdir: 1, fpage: 0 },
+    intel: { sort: "revenue_score", dir: -1, page: 0, rsort: "site", rdir: 1, rpage: 0, csort: "site", cdir: 1, cpage: 0, fsort: "site", fdir: 1, fpage: 0, osort: "site", odir: 1, opage: 0 },
   };
   // Google's own pages, cited wherever the dashboard states one of its rules
   const G = {
@@ -2274,6 +2274,7 @@
     plan: { cmd: "python -m aeo plan", needs: "value_per_visit in sites.yaml (owner_set) or measured revenue" },
     revenue: { cmd: "python -m aeo revenue", needs: "GA4 revenue through GSC_SERVICE_ACCOUNT_JSON, or value_per_visit in sites.yaml" },
     geo: { cmd: "python -m aeo geo" },
+    coord: { cmd: "python -m aeo coord" },
     gsc: { cmd: "python -m aeo pull", needs: "GSC_SERVICE_ACCOUNT_JSON" },
     ga4: { cmd: "python -m aeo pull", needs: "ga4_properties in sites.yaml and GSC_SERVICE_ACCOUNT_JSON" },
     bing: { cmd: "python -m aeo pull", needs: "BING_API_KEY" },
@@ -2518,17 +2519,78 @@
       none.length ? h("p", { class: "note" }, `No GEO data yet for ${none.map(siteName).join(", ")}. `, fillHint("geo")) : null];
   }
 
+  /* Sibling engines (intel.coord, from data/coord/report/<site>.json written by aeo/coord.py): what the other
+     engines on a site did that this one also does. Counts missing from a report stay "—", never 0. */
+  const COORD_KIND = { bing: "Bing URL Submission", indexnow: "IndexNow", inspect: "URL Inspection", edit: "WordPress saves" };
+  const COORD_STATE = { ok: ["read", "good"], none: ["no per-URL record", "muted"], unknown: ["not readable", "warn"] };
+  const shortRepo = (r) => String(r || "").split("/").pop();
+  const kindList = (ks) => (ks || []).map((k) => COORD_KIND[k] || k).join(", ");
+  function coordSiblings(r) {
+    const sib = Object.entries(r.siblings || {});
+    if (!sib.length) return h("span", { class: "muted-text" }, "none listed");
+    return sib.map(([repo, s]) => {
+      const [word, tone] = COORD_STATE[s.state] || COORD_STATE.unknown;
+      return h("div", null, h("strong", null, shortRepo(repo)), " ", h("span", { class: "badge b-" + tone, title: s.note || word }, word),
+        h("div", { class: "cell-sub" }, [isNum(s.claims) ? plural(s.claims, "claim") : "claims not reported",
+          (s.covers || []).length ? "publishes " + kindList(s.covers) : null, (s.acts || []).length ? "does " + kindList(s.acts) : null].filter(Boolean).join(" · ")),
+        s.note ? h("div", { class: "cell-sub" }, s.note) : null);
+    });
+  }
+  function coordRoom(t) {
+    if (!t || !isNum(t.left)) return h("span", { class: "muted-text" }, "not reported");
+    const used = Object.entries(t.used || {}).map(([r, n]) => `${r === repo() ? "this engine" : shortRepo(r)} ${num(n)}`);
+    return [h("div", null, `${num(t.left)} est.`), used.length ? h("div", { class: "cell-sub" }, "used today: " + used.join(" · ")) : null,
+      (t.unknown || []).length ? h("div", { class: "cell-sub" }, "not counted: " + t.unknown.map(shortRepo).join(", ")) : null];
+  }
+  function coordUnknown(u) {
+    const kinds = Object.keys(COORD_KIND).filter((k) => ((u || {})[k] || []).length);
+    return kinds.length ? kinds.map((k) => h("div", { class: "cell-sub" }, `${COORD_KIND[k]}: ${u[k].map(shortRepo).join(", ")}`))
+      : h("span", { class: "muted-text" }, "every record read");
+  }
+  function intelCoord() {
+    const I = intel();
+    const sub = "What the other engines on these sites did that this engine also does, from their public records (the coord step). " +
+      "Counts are URLs or posts both acted on in the report's window, each counted once; an engine whose record could not be read is named, " +
+      "never counted as 0. URL Inspection calls left today on the property's 2,000 are est. (Google counts the day in Pacific time).";
+    if (!I) return block({ id: "intel-coord", title: "Sibling engines", sub }, noIntel());
+    const Cm = I.coord || {};
+    const sites = intelSites();
+    const has = (d) => Cm[d] && Cm[d].status === "ok";
+    const rows = sites.filter(has).map((d) => ({ ...Cm[d], site: d }));
+    const none = sites.filter((d) => !has(d));
+    if (!rows.length) {
+      return block({ id: "intel-coord", title: "Sibling engines", sub },
+        missingBox(`No sibling-engine report yet for ${sites.length === 1 ? siteName(sites[0]) : "any site"} (data/coord/report/<site>.json).`, "coord"));
+    }
+    const ov = (k) => (r) => (r.overlaps || {})[k];
+    const count = (key, label) => ({ key, label, num: true, sort: ov(key), render: (r) => num(ov(key)(r)) });
+    return block({ id: "intel-coord", title: "Sibling engines", sub },
+      table([
+        { key: "site", label: "Site", render: (r) => [siteName(r.site), h("div", { class: "cell-sub" },
+          `report of ${fmtDay(r.day)}` + (isNum(ov("window_days")(r)) ? ` · last ${ov("window_days")(r)} days` : ""))] },
+        count("submitted_by_both", "Sent to Bing by both"),
+        count("inspected_by_both_7d", "Inspected by both within 7 days"),
+        count("posts_edited_by_both", "Posts saved by both"),
+        count("posts_edited_by_both_3d", "Posts saved by both within 3 days"),
+        { key: "inspect_today", label: "URL Inspection left today", num: true, sort: (r) => (r.inspect_today || {}).left, render: (r) => coordRoom(r.inspect_today) },
+        { key: "siblings", label: "Engines", nosort: true, render: coordSiblings },
+        { key: "unknown", label: "Not readable, not accounted for", nosort: true, render: (r) => coordUnknown(r.unknown) },
+      ], rows, state.intel, ["osort", "odir", "opage"], null, { id: "t-intel-coord", stack: true, caption: "Sibling engines by site" }),
+      none.length ? h("p", { class: "note" }, `No sibling-engine report yet for ${none.map(siteName).join(", ")}. `, fillHint("coord")) : null);
+  }
+
   function intelView() {
     if (!DATA.sites.length) return [empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
     if (!intel()) return [noIntel()];
     return [
-      h("p", { class: "lead" }, "Revenue, channels, data freshness, tracking gaps and GEO actions in one place. Money stays in its own currency; clicks, sessions, " +
+      h("p", { class: "lead" }, "Revenue, channels, data freshness, tracking gaps, sibling engines and GEO actions in one place. Money stays in its own currency; clicks, sessions, " +
         "AI visibility and money are never added together. Missing data is shown as missing, with the command or secret that fills it."),
       intelPriorities(),
       intelRevenue(),
       intelChannels(),
       intelGaps(),
       intelFreshness(),
+      intelCoord(),
       block({ id: "intel-geo", title: "Site intelligence", sub: "GEO actions and the pages AI assistants already send visits to (data/geo). Estimates say est. and carry their confidence; first-hand evidence over volume." },
         intelGeo(state.site || "")),
     ];

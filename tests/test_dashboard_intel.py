@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from aeo import site, store
+from aeo import coord, site, store
 
 TODAY = date(2026, 12, 3)
 SITES_YAML = """
@@ -71,6 +71,20 @@ def _fixtures(home: Path) -> None:
         "actions": [{"title": f"Add first-hand test photos to page {i}", "evidence": "0 first-hand signals", "est_impact": 4, "impact_unit": "AI sessions/mo",
                      "confidence": 0.5, "effort_weeks": 1, "owner": "sam"} for i in range(15)],
         "counts": {"fan_out_gaps": [], "entity_conflicts": 3}})
+    _write(d / "coord" / "report" / "usd.com.json", COORD_REPORT)
+    _write(d / "coord" / "report" / "eur.org.json", "{not json")                                            # broken = missing
+
+
+AMZ, IDX, BCC = "douphealth/amazon-optimization", "douphealth/index-engine", "douphealth/backlink-command-center"
+COORD_REPORT = {   # the shape aeo/coord.py report() writes to data/coord/report/<domain>.json
+    "domain": "usd.com", "day": "2026-12-03",
+    "siblings": {AMZ: {"state": "ok", "claims": 2405, "covers": ["edit", "indexnow", "inspect"], "acts": ["edit", "indexnow", "inspect"], "note": ""},
+                 IDX: {"state": "none", "claims": 0, "covers": [], "acts": ["bing", "edit", "indexnow", "inspect"], "note": "state in a SQLite file " + "x" * 300},
+                 BCC: {"state": "unknown", "claims": 0, "covers": [], "acts": ["bing", "inspect"], "note": "HTTP 503"}},
+    "overlaps": {"window_days": 30, "submitted_by_both": 546, "inspected_by_both_7d": 0, "posts_edited_by_both": 125, "posts_edited_by_both_3d": 122,
+                 "by_repo": {AMZ: {"submitted_by_both": 546, "inspected_by_both_7d": 0, "posts_edited_by_both": 125, "posts_edited_by_both_3d": 122}}},
+    "inspect_today": {"left": 1620, "used": {AMZ: 30, "douphealth/aeo-optimization": 300}, "unknown": [IDX, BCC]},
+    "unknown": {"bing": [IDX, BCC], "indexnow": [IDX], "inspect": [IDX, BCC], "edit": [IDX]}}
 
 
 def _intel(home: Path) -> dict:
@@ -92,6 +106,7 @@ def test_no_data_at_all_is_missing_never_zero(home):
         assert set(fresh) == {"gsc", "ga4", "bing", "url_inspection", "publish_index", "crawl"}
         assert all(v["status"] == "missing" and v["stale"] is None and "age_days" not in v for v in fresh.values())
         assert intel["geo"][d] == {"status": "missing"}
+        assert intel["coord"][d] == {"status": "missing"}
         assert [g["source"] for g in intel["tracking_gaps"][d]] == ["ga4"]       # no GA4 data: one actionable gap
     assert intel["revenue"]["sites"]["usd.com"]["owner_value_per_visit"] == 0.02   # sites.yaml, kept apart from measured
 
@@ -173,6 +188,44 @@ def test_geo_is_capped_and_counts_stay_honest(home):
     assert geo["eur.org"] == {"status": "missing"}
 
 
+def test_coord_report_is_compact_and_missing_stays_missing(home):
+    _fixtures(home)
+    c = _intel(home)["coord"]
+    u = c["usd.com"]
+    assert u["status"] == "ok" and u["day"] == "2026-12-03"
+    assert u["overlaps"] == {"submitted_by_both": 546, "inspected_by_both_7d": 0, "posts_edited_by_both": 125,
+                             "posts_edited_by_both_3d": 122, "window_days": 30}                       # by_repo left out
+    assert u["siblings"][AMZ] == {"state": "ok", "claims": 2405, "covers": ["indexnow", "inspect", "edit"],
+                                  "acts": ["indexnow", "inspect", "edit"], "note": ""}
+    assert u["siblings"][BCC]["state"] == "unknown" and u["siblings"][BCC]["note"] == "HTTP 503"
+    assert len(u["siblings"][IDX]["note"]) == 200
+    assert u["inspect_today"] == {"left": 1620, "used": {AMZ: 30, "douphealth/aeo-optimization": 300}, "unknown": [IDX, BCC]}
+    assert u["unknown"] == {"bing": [IDX, BCC], "indexnow": [IDX], "inspect": [IDX, BCC], "edit": [IDX]}
+    assert c["eur.org"] == c["late.net"] == {"status": "missing"}                                   # broken or absent file
+    assert len(json.dumps(c)) < 2_500
+
+
+def test_coord_counts_the_report_lacks_stay_none(home):
+    _write(home / "data" / "coord" / "report" / "usd.com.json",
+           {"siblings": {AMZ: {"state": "odd", "claims": "many"}}, "overlaps": {"submitted_by_both": 3}, "inspect_today": {"used": {AMZ: None}}})
+    u = _intel(home)["coord"]["usd.com"]
+    assert u["siblings"][AMZ] == {"state": "unknown", "claims": None, "covers": [], "acts": [], "note": ""}
+    assert u["overlaps"]["submitted_by_both"] == 3 and u["overlaps"]["posts_edited_by_both"] is None
+    assert u["inspect_today"] == {"left": None, "used": {}, "unknown": []} and u["day"] is None
+    _write(home / "data" / "coord" / "report" / "usd.com.json", {"day": "2026-12-03"})                   # no siblings: not a report
+    assert _intel(home)["coord"]["usd.com"] == {"status": "missing"}
+
+
+def test_coord_reads_what_the_coord_step_writes(home):
+    """The dashboard reads the report aeo/coord.py writes (no network: every sibling file answers 404 here)."""
+    c = coord.Coord(fetch=lambda url: (404, ""), today=TODAY, log=lambda m: None)
+    store.write_json(store.data("coord", "report", "usd.com.json"), c.report("usd.com"))
+    u = _intel(home)["coord"]["usd.com"]
+    assert set(u["siblings"]) == {AMZ, IDX, BCC} and all(s["state"] == "none" for s in u["siblings"].values())
+    assert u["overlaps"]["window_days"] == 30 and u["overlaps"]["submitted_by_both"] == 0
+    assert u["inspect_today"]["left"] == 1950 and IDX in u["unknown"]["inspect"]
+
+
 def test_priorities_reuse_plan_revenue_top(home, monkeypatch):
     rows = [{"site": "usd.com", "title": "a", "value_per_visit": 0.02, "adjusted_monthly_value": 3.0, "revenue_score": 36, "adjusted_monthly_clicks": 150},
             {"site": "eur.org", "title": "b", "value_per_visit": 0.5, "revenue_score": 9},
@@ -192,7 +245,7 @@ def test_data_json_carries_intel(home, tmp_path):
     _fixtures(home)
     out = site.build(tmp_path / "dist", today=TODAY)
     data = json.loads((out / "data.json").read_text(encoding="utf-8"))
-    assert set(data["intel"]) == {"priorities", "revenue", "channels", "freshness", "tracking_gaps", "geo", "cadence_days"}
+    assert set(data["intel"]) == {"priorities", "revenue", "channels", "freshness", "tracking_gaps", "geo", "coord", "cadence_days"}
     assert len(json.dumps(data["intel"])) < 60_000
 
 
@@ -203,24 +256,27 @@ def _keys(intel: dict) -> set[str]:
     def walk(v, maps=()):
         if isinstance(v, list):
             for x in v:
-                walk(x)
+                walk(x, maps)
         elif isinstance(v, dict):
             for k, x in v.items():
-                if k in maps:
+                if k in maps and isinstance(x, dict):
                     for y in x.values():
-                        walk(y)
+                        walk(y, maps)
                     out.add(k)
                 elif k in ("by_channel", "revenue_by_type"):
                     out.add(k)
                 else:
                     out.add(k)
-                    walk(x)
+                    walk(x, maps)
 
     for k, v in intel.items():
         out.add(k)
         if k in ("channels", "freshness", "tracking_gaps", "geo"):
             for per in v.values():
                 walk(per)
+        elif k == "coord":
+            for per in v.values():
+                walk(per, maps=("siblings", "used"))              # keyed by repository
         elif k == "revenue":
             walk(v, maps=("sites",))
         else:
@@ -236,7 +292,8 @@ def test_app_renders_every_intel_key(home):
     missing = sorted(k for k in keys - not_rendered if not re.search(rf"\b{re.escape(k)}\b", js))
     assert not missing, missing
     for k in ("plan_revenue_top", "value_basis", "DATA.intel", "intel: intelView", '["intel", "Growth intelligence"',
-              "intelSummaryCard(one)", "intelSiteSection(domain)"):
+              "intelSummaryCard(one)", "intelSiteSection(domain)", "intelCoord(),", 'coord: { cmd: "python -m aeo coord" }',
+              '"t-intel-coord"', '["osort", "odir", "opage"]'):
         assert k in js, k
     assert "stack: true" in js and "data-label" in js
     css = (site.ASSETS / "app.css").read_text(encoding="utf-8")
