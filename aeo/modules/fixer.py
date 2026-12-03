@@ -87,7 +87,7 @@ CONTAINER = re.compile(r"<(/?)(div|section|article|main|aside|figure|table|block
 # a product or affiliate box (Amazon picks, AAWP, Lasso): its text is the box's, not the article's
 AFFILIATE_BOX = re.compile(r"check price|\brel\s*=\s*[\"'][^\"']*sponsored|[?&]tag=[\w-]+-2\d|amzn\.to|amazon\.[a-z.]+/|"
                            r"data-asins?\b|quick-picks|product-box|\baawp|\blasso", re.I)
-BOX_MARK = re.compile(r"data-asins?|quick-picks|product-box|product-card|aawp|lasso|affiliate-box|amazon-box", re.I)
+BOX_MARK = re.compile(r"data-asins?\b|quick-picks|product-box|product-card|\baawp|\blasso|affiliate-box|amazon-box", re.I)
 # reference lists: a link there would read as part of someone else's title
 REFERENCE_TEXT = re.compile(r"^\s*(\[\d+\]|\(\d+\)|sources?\b|references?\b|citations?\b|further reading\b|bibliography\b|"
                             r"works cited\b|notes?:)", re.I)

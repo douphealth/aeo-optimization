@@ -330,3 +330,17 @@ def test_geo_module_shape_reaches_the_dashboard():
     a = g["actions"][0]
     assert a["url"] == "https://a.example/x/" and a["est_impact"].startswith("est.") and a["impact_unit"] == "impressions"
     assert _intel_geo({"updated": "2026-12-03"})["fan_out_gaps"] is None                   # absent stays missing, not 0
+
+
+def test_one_affiliate_click_gap_per_site_with_the_measured_text(home):
+    """revenue.py's key for the missing click event is no_affiliate_click_events: it is the same finding as the GA4
+    export's, so the site lists it once, with the export's counts and dates."""
+    _fixtures(home)
+    _write(home / "data" / "revenue" / "usd.com.json", {
+        "status": "missing", "tracking_gaps": [
+            {"key": "no_affiliate_click_events", "gap": "Affiliate clicks are not measured", "fix": "Turn on outbound clicks"},
+            {"key": "affiliate_commissions_not_measured", "gap": "Affiliate commissions are not in GA4"}]})
+    usd = _intel(home)["tracking_gaps"]["usd.com"]
+    clicks = [g for g in usd if "click" in g["text"].lower() and "redirect" not in g["text"].lower()]
+    assert len(clicks) == 1 and clicks[0]["source"] != "revenue" and "0 outbound link clicks" in clicks[0]["text"]
+    assert any("commissions" in g["text"] for g in usd)

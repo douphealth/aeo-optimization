@@ -1338,13 +1338,21 @@ def _intel_site(s: dict, today: date, conn: dict) -> tuple[dict, dict]:
 def _intel_gaps(d: str, channels: dict, revenue: dict) -> list[dict]:
     """Tracking gaps for one site: the revenue module's, GA4's own absence, the monetize module's affiliate-click
     hints and the GA4 affiliate export. One finding is listed once (shared keys), whatever reports it."""
-    gaps, seen = [], set()
+    gaps, seen = [], {}
+    # the revenue module's keys for findings this view also measures itself: listed once, the measured text wins
+    alias = {"no_affiliate_click_events": "affiliate_events_missing", "no_ga4": "ga4_missing"}
 
     def gap(source: str, text: str, fix: str = "", key: str = ""):
-        k = key or source + ":" + text.lower()
-        if text and k not in seen and len(gaps) < INTEL_CAP:
-            seen.add(k)
-            gaps.append({"source": source, "text": text, **({"fix": fix} if fix else {})})
+        k = alias.get(key, key) or source + ":" + text.lower()
+        row = {"source": source, "text": text, **({"fix": fix} if fix else {})}
+        if not text:
+            return
+        if k in seen:
+            if source != "revenue" and gaps[seen[k]]["source"] == "revenue":
+                gaps[seen[k]] = row        # GA4's own export carries the counts and the dates
+        elif len(gaps) < INTEL_CAP:
+            seen[k] = len(gaps)
+            gaps.append(row)
 
     for g in revenue.get("tracking_gaps") or []:
         gap("revenue", g["text"], g.get("fix", ""), g.get("key", ""))

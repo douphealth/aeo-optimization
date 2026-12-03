@@ -600,10 +600,11 @@ td.num .fresh { justify-items: end; }
 .intel-gap { margin-top: var(--s3); }
 .intel-tiles, .geo-card .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
 .gap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); min-width: 0; }
-.gap-list > li { display: grid; gap: 4px; min-width: 0; padding-top: var(--s3); border-top: 1px solid var(--border); }
+.gap-list > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; padding-top: var(--s3); border-top: 1px solid var(--border); }
 .gap-list > li:first-child { padding-top: 0; border-top: 0; }
 .gap-list .gap-text { font-weight: 600; overflow-wrap: anywhere; }
-.gap-list .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.gap-list .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.gap-list .meta .badge { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }   /* long estimates wrap on phones */
 .gap-list .url { overflow-wrap: anywhere; }
 .geo-card { display: flex; flex-direction: column; gap: var(--s2); }
 .geo-card .card-head { margin-bottom: 0; }

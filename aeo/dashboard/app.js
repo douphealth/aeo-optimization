@@ -2486,7 +2486,7 @@
 
   function geoAction(a) {
     const conf = isNum(a.confidence) ? (a.confidence <= 1 ? pct(a.confidence) : num(a.confidence)) + " conf." : a.confidence ? `${a.confidence} conf.` : null;
-    const imp = isNum(a.est_impact) ? `est. ${a.est_impact > 0 ? "+" : ""}${num(a.est_impact)}${a.impact_unit ? " " + a.impact_unit : ""}` : a.est_impact ? `est. ${a.est_impact}` : null;
+    const imp = isNum(a.est_impact) ? `est. ${a.est_impact > 0 ? "+" : ""}${num(a.est_impact)}${a.impact_unit ? " " + a.impact_unit : ""}` : a.est_impact ? (/^est\.?\s/i.test(String(a.est_impact)) ? String(a.est_impact) : `est. ${a.est_impact}`) : null;
     return h("li", null, h("div", { class: "gap-text" }, a.url ? link(a.url, a.title) : a.title),
       a.evidence ? h("div", { class: "note flush" }, a.evidence) : null,
       h("div", { class: "meta" }, imp ? badge(imp, "info") : badge("impact not estimated", "muted"), conf ? badge(conf, "muted") : null,
