@@ -119,7 +119,7 @@ codes are no longer scored (Google: FAQ rich results ended 2026-05-07; Search ig
 - `store.action_keys(action, key=None) -> [key, text key]`: the keys add_action knows an action by.
 - Closing is opt-in. A module that recomputes ALL its findings on a site returns `"current_keys": {"<source or source prefix>": [action_keys of every current finding, held, capped and not promoted ones included]}`. A source it could not evaluate is left out; an empty list means evaluated, nothing found. `cli.run_step` collects these as {(source, site): keys} and keeps them out of the run summary.
 - `store.sweep(current, day) -> int`: for each reported (source, site), closes open actions of that site whose `source` equals it, or whose part before ":" equals it, and whose key is not listed. Evidence: "not re-detected on <day>". An action added or seen on `day` is kept. Pairs that were not reported (paused, failed, skipped or no-data sites, steps that did not run) are never touched.
-- Opted in: gsc (per type `gsc:<type>`, stable keys `gsc <type> <query|page>`; `gsc:declining_page`/`gsc:rising_query` are not reported in current-only mode; `gsc:site_drop`), bing (`bing:<finding>` only for findings its data could judge), monetize (`monetization`, every item plus the Amazon key), links (`links`). Also opted in: opportunities (`seo:<type>`, stable keys `seo <type> <suffix|page|query|page query>`, a type the run could not evaluate is left out) and triage (`triage`, every URL still in a review class, plus the 5xx ask). Not swept: indexation (its own reliable-read close) and event-style sources.
+- Opted in: gsc (per type `gsc:<type>`, stable keys `gsc <type> <query|page>`; `gsc:declining_page`/`gsc:rising_query` are not reported in current-only mode; `gsc:site_drop`), bing (`bing:<finding>` only for findings its data could judge), monetize (`monetization`, every item plus the Amazon key), links (`links`). Also opted in: opportunities (`seo:<type>`, stable keys `seo <type> <suffix|page|query|page query>`, a type the run could not evaluate is left out) and triage (`triage`, every URL still in a review class, plus the 5xx ask), and the crawler's robots.txt actions (`crawler monitor:robots`, stable keys `robots search <domain>` and `robots policy <domain>`) only on a run that read robots.txt and the whole sitemap with no failed sub-sitemap; a partial or failed sitemap read still raises the blocks it proves but reports no keys. An AI-training opt-out (`robots policy`) the owner closed, done or dismissed (never the sweep's close), is not raised again until robots.txt blocks another training token or blocks one again after lifting it (`data/crawl/<domain>.json` `robots_policy`: `accepted`, the tokens the closed action named, kept while still blocked; `decided`, the id of that owner close, read once). Not swept: indexation (its own reliable-read close) and event-style sources, the crawler's other actions (`crawler monitor`) included.
 
 ## C7. Run summaries (`aeo/cli.py`)
 `data/runs/<day>-<slot>.json`: `{"day", "slot", "steps": {step: {domain: result}}, "errors": [{"step", "site",
@@ -131,3 +131,20 @@ Only portfolio-wide autopilot runs write `data/runs/<day>-<slot>.json` and count
 `dist/data.json` is the summary; `dist/pages.json` (page audit) and `dist/index.json` (index verdicts) load only when
 their view opens. Issues are codes plus one `issue_types` table; lazy files carry `defaults` and `same_as_url`, and a
 row leaves out fields equal to a default. All three are served `Cache-Control: no-cache`.
+
+## C9. Data check (`aeo/modules/doctor.py`)
+`data/connections.json`, written after the daily pull; a run for some sites keeps the other configured sites' last check.
+```json
+{"checked": "2026-12-03", "secrets_in_this_run": {"GSC_SERVICE_ACCOUNT_JSON": true},
+ "problems": [{"kind": "gsc|url_inspection|bing|ga4|gsc_coverage|index_coverage", "sites": ["…"], "text": "…"}],
+ "sites": {"<domain>": {"gsc|url_inspection|bing|ga4": {"source": "api|copy from …|none", "end": "…|null",
+                                                       "age_days": 3, "status": "ok|stale|missing"},
+                        "wordpress": {"secret": "WP_AUTH_…", "set_in_this_run": true}}},
+ "freshness": {"cadence_days": {"publish_index": 1, "url_inspection": 7, "gsc": 5, "ga4": 3, "bing": 3},
+               "stale": [{"site", "source", "age_days", "max_age_days", "status", "end"}],
+               "<domain>": {"<source>": {"end": "…|null", "age_days": 2, "max_age_days": 1, "status": "ok|stale|missing"}}}}
+```
+Every object under `sites.<domain>` except `wordpress` is one source with a `status` (`stale` past 10 days): the
+dashboard's "Data sources and freshness" table makes one row of each, and a site's `data_status` reads the same map.
+A site whose data could not be read is `{"error": "…"}`. Per-source freshness against its cadence sits only at
+`freshness.<domain>` (the Growth intelligence view reads it there); `freshness.stale` lists the sources that are not ok.

@@ -280,13 +280,13 @@ def test_doctor_flags_each_source_against_its_cadence(tmp_path, monkeypatch):
     out = doctor.run(Config(sites=sites), sites, DAY, log=logs.append)
     rep = store.read_json(store.data("connections.json"))
     assert rep["problems"] == [] and out["problems"] == 0                     # nothing past the 10-day line
-    fresh = rep["sites"]["slow.com"]["freshness"]
+    fresh = rep["freshness"]["slow.com"]
     assert fresh["publish_index"] == {"end": "2026-12-02", "age_days": 2, "max_age_days": 1, "status": "stale"}
     assert fresh["url_inspection"]["status"] == "stale" and fresh["url_inspection"]["age_days"] == 8
     assert fresh["gsc"] == {"end": "2026-11-28", "age_days": 6, "max_age_days": 5, "status": "stale"}
     assert fresh["ga4"]["age_days"] == 4 and fresh["ga4"]["status"] == "stale" and fresh["bing"]["status"] == "ok"
-    assert "ga4" not in rep["sites"]["new.com"]["freshness"]                 # no GA4 on that site: nothing to judge
-    assert rep["sites"]["new.com"]["freshness"]["publish_index"]["status"] == "missing"
+    assert "ga4" not in rep["freshness"]["new.com"]                 # no GA4 on that site: nothing to judge
+    assert rep["freshness"]["new.com"]["publish_index"]["status"] == "missing"
     stale = {(r["site"], r["source"]): r["status"] for r in rep["freshness"]["stale"]}
     assert stale == {("slow.com", "publish_index"): "stale", ("slow.com", "url_inspection"): "stale",
                      ("slow.com", "gsc"): "stale", ("slow.com", "ga4"): "stale", ("new.com", "publish_index"): "missing"}
@@ -324,9 +324,15 @@ HTML = "<html><head><title>Ex page</title></head><body><h1>Ex</h1><p>" + "Real t
 
 
 def _wire_crawler(monkeypatch, tmp_path, robots_box: dict, sitemap: dict) -> None:
+    """`robots_box["robots"]` is today's robots.txt; optional `robots_box["sitemap"]` and `["failures"]` replace the
+    sitemap read and the sub-sitemaps it could not read."""
+    def read_sitemaps(site, robots, failures=None):
+        if failures is not None:
+            failures.extend(robots_box.get("failures") or [])
+        return robots_box.get("sitemap", sitemap)
     monkeypatch.setattr(store, "ROOT", tmp_path)
     monkeypatch.setattr(crawler, "read_robots", lambda site: robots_box["robots"])
-    monkeypatch.setattr(crawler, "read_sitemaps", lambda site, robots, failures=None: sitemap)
+    monkeypatch.setattr(crawler, "read_sitemaps", read_sitemaps)
     monkeypatch.setattr(crawler, "read_llms", lambda site: [])
     monkeypatch.setattr(crawler, "load_search", lambda domain: searchdata.SearchData(domain))
     monkeypatch.setattr(crawler, "fetch_as", lambda url, ua, timeout=20, headers=None, **kw: Fetched(
@@ -369,3 +375,177 @@ def test_robots_blocks_become_owner_actions_that_close_when_lifted(tmp_path, mon
     current = {(crawler.ROBOTS_SOURCE, "example.com"): set(third["current_keys"][crawler.ROBOTS_SOURCE])}
     assert store.sweep(current, DAY + timedelta(days=2)) == 2
     assert [a["key"] for a in store.open_actions("example.com")] == [other["key"]]     # other crawler rows untouched
+
+
+def _open(domain: str = "example.com") -> dict[str, dict]:
+    return {a["key"]: a for a in store.open_actions(domain)}
+
+
+def _sweep(res: dict, day, domain: str = "example.com") -> int:
+    """What cli.run_step and the slot's sweep do with one crawler result."""
+    return store.sweep({(src, domain): set(keys) for src, keys in (res.get("current_keys") or {}).items()}, day)
+
+
+def test_an_incomplete_sitemap_read_never_closes_robots_actions(tmp_path, monkeypatch):
+    sitemap = {u: SitemapEntry(u) for u in ("https://example.com/", _u("private/a"), _u("blog/b"))}
+    box = {"robots": parse_robots("User-agent: Googlebot\nDisallow: /private/\n\nUser-agent: *\nAllow: /\n")}
+    _wire_crawler(monkeypatch, tmp_path, box, sitemap)
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=5)
+    first = crawler.run(_ctx(DAY), site)
+    assert first["robots_blocked"] == {"Googlebot": 1} and "robots search example.com" in _open()
+
+    # the sitemap is unreachable: robots.txt was read, but only "/" could be judged
+    box.update(sitemap={}, failures=["https://example.com/sitemap_index.xml: 503"])
+    day2 = DAY + timedelta(days=1)
+    second = crawler.run(_ctx(day2), site)
+    assert _sweep(second, day2) == 0 and "robots search example.com" in _open()      # was: closed, not re-detected
+    assert "current_keys" not in second and second["robots_blocked"] == {"Googlebot": 1}
+
+    # one sub-sitemap failed: the paths read are not every content path either
+    box.update(sitemap={u: SitemapEntry(u) for u in ("https://example.com/", _u("blog/b"))},
+               failures=["https://example.com/post-sitemap2.xml: timeout"])
+    third = crawler.run(_ctx(day2 + timedelta(days=1)), site)
+    assert _sweep(third, day2 + timedelta(days=1)) == 0 and "robots search example.com" in _open()
+    assert "current_keys" not in third and third["robots_blocked"] == {"Googlebot": 1}
+
+    # a complete read again decides, and closes what is really lifted
+    box.update(sitemap=sitemap, failures=[], robots=parse_robots("User-agent: *\nAllow: /\n"))
+    day4 = day2 + timedelta(days=2)
+    fourth = crawler.run(_ctx(day4), site)
+    assert fourth["current_keys"] == {crawler.ROBOTS_SOURCE: []} and fourth["robots_blocked"] == {}
+    assert _sweep(fourth, day4) == 1 and "robots search example.com" not in _open()
+
+
+def test_an_incomplete_sitemap_still_raises_the_blocks_it_proves(tmp_path, monkeypatch):
+    box = {"robots": parse_robots("User-agent: Googlebot\nDisallow: /private/\n\nUser-agent: *\nAllow: /\n"),
+           "failures": ["https://example.com/page-sitemap.xml: 500"]}
+    _wire_crawler(monkeypatch, tmp_path, box, {u: SitemapEntry(u) for u in ("https://example.com/", _u("private/a"))})
+    res = crawler.run(_ctx(DAY), Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=5))
+    assert "current_keys" not in res and res["robots_blocked"] == {"Googlebot": 1}
+    assert _open()["robots search example.com"]["owner"] == "Owner"        # a real block is raised, only never swept
+
+
+def test_a_dismissed_policy_opt_out_stays_dismissed_until_robots_txt_changes(tmp_path, monkeypatch):
+    sitemap = {u: SitemapEntry(u) for u in ("https://example.com/", _u("blog/a"), _u("blog/b"))}
+    training = "User-agent: Google-Extended\nDisallow: /\n\n"
+    box = {"robots": parse_robots(training + "User-agent: *\nAllow: /\n")}
+    _wire_crawler(monkeypatch, tmp_path, box, sitemap)
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=5)
+    crawler.run(_ctx(DAY), site)
+    policy = _open()["robots policy example.com"]
+    assert "Google-Extended" in policy["action"]
+    assert store.close_action(policy["id"], DAY, "dismissed by owner via dashboard")      # what control.apply writes
+
+    for n in (1, 2):                                          # the same robots.txt: never raised again
+        day = DAY + timedelta(days=n)
+        res = crawler.run(_ctx(day), site)
+        assert "robots policy example.com" not in _open() and res["robots_blocked"] == {"Google-Extended": 3}
+        assert "robots policy example.com" not in res["current_keys"][crawler.ROBOTS_SOURCE] and _sweep(res, day) == 0
+
+    box["robots"] = parse_robots(training + "User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n")
+    day3 = DAY + timedelta(days=3)
+    res = crawler.run(_ctx(day3), site)                       # a new token: asked again, about that token only
+    again = _open()["robots policy example.com"]
+    assert again["id"] != policy["id"] and "opts GPTBot (3 of 3" in again["action"] and "Google-Extended (" not in again["action"]
+    assert "robots policy example.com" in res["current_keys"][crawler.ROBOTS_SOURCE]
+
+    box["robots"] = parse_robots("User-agent: *\nAllow: /\n")                         # the owner lifts both
+    day4 = DAY + timedelta(days=4)
+    res = crawler.run(_ctx(day4), site)
+    assert _sweep(res, day4) == 1 and "robots policy example.com" not in _open()      # the engine's close: lifted
+    box["robots"] = parse_robots(training + "User-agent: *\nAllow: /\n")             # and later blocks it again
+    crawler.run(_ctx(DAY + timedelta(days=5)), site)
+    back = _open()["robots policy example.com"]
+    assert "opts Google-Extended (3 of 3" in back["action"] and "GPTBot" not in back["action"]     # a change: asked again
+
+
+def test_a_new_robots_disallow_raises_one_action_with_consistent_advice(tmp_path, monkeypatch):
+    sitemap = {u: SitemapEntry(u) for u in ("https://example.com/", _u("blog/a"))}
+    box = {"robots": parse_robots("User-agent: *\nAllow: /\n")}
+    _wire_crawler(monkeypatch, tmp_path, box, sitemap)
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=5)
+    crawler.run(_ctx(DAY), site)                              # the baseline: nothing blocked
+    box["robots"] = parse_robots("User-agent: GPTBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\n"
+                                 "User-agent: CCBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n")
+    day = DAY + timedelta(days=1)
+    res = crawler.run(_ctx(day), site)
+    acts = _open()
+    # GPTBot and PerplexityBot have their robots owner actions; no second, contradictory row for them
+    assert set(acts) == {"robots search example.com", "robots policy example.com", f"crawler robots_training {day}"}
+    assert "PerplexityBot" in acts["robots search example.com"]["action"] and "GPTBot" in acts["robots policy example.com"]["action"]
+    extra = acts[f"crawler robots_training {day}"]                         # CCBot has no robots owner action
+    assert extra["owner"] == "Owner" and extra["action"].startswith("confirm the AI-training opt-out")
+    assert "CCBot" in extra["evidence"] and "GPTBot" not in extra["evidence"]
+    lines = res["post"]["lines"]
+    training = next(l for l in lines if "AI training" in l)
+    assert "Owner: confirm" in training and "CCBot, GPTBot" in training and "Eng:" not in training
+    answer = next(l for l in lines if "now disallows PerplexityBot" in l)
+    assert "remove the Disallow" in answer and "GPTBot" not in answer
+    assert not any("remove the Disallow for AI crawlers" in l and "GPTBot" in l for l in lines + res["dm"]["lines"])
+
+
+def test_doctor_keeps_per_site_freshness_out_of_the_source_rows(tmp_path, monkeypatch):
+    """The dashboard's "Data sources and freshness" table makes one row of every object under sites[<domain>] but
+    wordpress: each must be a source with a status. Freshness sits at freshness[<domain>], where the Growth
+    intelligence view reads it."""
+    from aeo import site as dash
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    _doctor_site("wp.com", sitemap=30, pages=30, index=[_row("wp.com", i, "Submitted and indexed") for i in range(30)],
+                 meta_extra={"ga4": {"source": "api", "end": "2026-12-02"}})
+    legacy = {"gsc": {"source": "api", "end": "2026-11-20", "age_days": 13, "status": "stale"},
+              "freshness": {"gsc": {"end": "2026-11-20", "age_days": 13, "max_age_days": 5, "status": "stale"}}}
+    store.write_json(store.data("connections.json"), {"sites": {"kept.com": legacy}})      # written before this change
+    run_for, kept = Site(domain="wp.com", wordpress=True), Site(domain="kept.com")
+    doctor.run(Config(sites=[run_for, kept]), [run_for], DAY, log=lambda *a: None)
+    rep = store.read_json(store.data("connections.json"))
+    for d, entry in rep["sites"].items():
+        rows = {k: v for k, v in entry.items() if k != "wordpress" and isinstance(v, dict)}
+        assert rows and all(v.get("status") in ("ok", "stale", "missing") for v in rows.values()), (d, entry)
+    assert set(rep["sites"]["wp.com"]) == {"gsc", "url_inspection", "bing", "ga4", "wordpress"}
+    assert set(rep["sites"]["kept.com"]) == {"gsc"}                         # the older check, minus its freshness
+    assert rep["freshness"]["wp.com"]["gsc"]["status"] == "ok" and rep["freshness"]["kept.com"] == legacy["freshness"]
+    assert {(r["site"], r["source"]) for r in rep["freshness"]["stale"]} >= {("kept.com", "gsc"), ("wp.com", "publish_index")}
+    assert dash._doctor_freshness(rep, "wp.com")["ga4"]["status"] == "ok"   # the intel view still finds the verdicts
+    assert dash._doctor_freshness(rep, "kept.com")["gsc"]["status"] == "stale"
+
+
+def test_only_the_owners_close_accepts_an_opt_out_older_rows_included(tmp_path, monkeypatch):
+    sitemap = {u: SitemapEntry(u) for u in ("https://example.com/", _u("blog/a"))}
+    box = {"robots": parse_robots("User-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\n"
+                                  "User-agent: *\nAllow: /\n")}
+    _wire_crawler(monkeypatch, tmp_path, box, sitemap)
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=5)
+    old = ("robots.txt on example.com opts GPTBot (2 of 2 sitemap paths) out: these tokens govern AI model training "
+           "(Google-Extended also Gemini grounding), not search inclusion or ranking; keep them if that is your policy, "
+           "else remove the Disallow (the engine never edits robots.txt)")      # raised before this change, no state
+    row, _ = store.add_action("example.com", old, crawler.ROBOTS_SOURCE, "Owner", when=DAY, key="robots policy example.com")
+    store.close_action(row["id"], DAY, "closed by hand")                     # `aeo done <id>`
+    crawler.run(_ctx(DAY + timedelta(days=1)), site)
+    asked = _open()["robots policy example.com"]                             # GPTBot accepted; ClaudeBot was never asked
+    assert "ClaudeBot (2 of 2" in asked["action"] and "GPTBot" not in asked["action"]
+    assert store.read_json(store.data("crawl", "example.com.json"))["robots_policy"] == {"accepted": ["GPTBot"], "decided": row["id"]}
+
+    rows = store.actions()                                                   # an engine close is no decision
+    next(r for r in rows if r["id"] == asked["id"]).update(status="done", evidence="x · done: not re-detected on 2026-12-05")
+    store.save_actions(rows)
+    crawler.run(_ctx(DAY + timedelta(days=2)), site)
+    assert "ClaudeBot (2 of 2" in _open()["robots policy example.com"]["action"]
+
+
+def test_a_dismissed_opt_out_lifted_then_blocked_again_is_asked_again(tmp_path, monkeypatch):
+    sitemap = {u: SitemapEntry(u) for u in ("https://example.com/", _u("blog/a"))}
+    blocked = "User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n"
+    box = {"robots": parse_robots(blocked)}
+    _wire_crawler(monkeypatch, tmp_path, box, sitemap)
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=5)
+    crawler.run(_ctx(DAY), site)
+    first = _open()["robots policy example.com"]
+    store.close_action(first["id"], DAY, "dismissed by owner via dashboard")
+    crawler.run(_ctx(DAY + timedelta(days=1)), site)
+    assert "robots policy example.com" not in _open()
+    box["robots"] = parse_robots("User-agent: *\nAllow: /\n")                         # lifted: the acceptance ends
+    crawler.run(_ctx(DAY + timedelta(days=2)), site)
+    box["robots"] = parse_robots(blocked)                                             # blocked again: a change
+    crawler.run(_ctx(DAY + timedelta(days=3)), site)
+    again = _open()["robots policy example.com"]
+    assert again["id"] != first["id"] and "GPTBot (2 of 2" in again["action"]

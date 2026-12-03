@@ -8,8 +8,10 @@ with URL Inspection (authoritative per URL): when most inspected sitemap URLs ar
 index-coverage loss (problem kind "index_coverage", counts by coverage state and the inspection date); when inspection
 shows indexed URLs Search Analytics does not see, or there is too little inspection data, the property or its access
 is the suspect (kind "gsc_coverage").
-Each site also gets "freshness": every source's age against its expected cadence (CADENCE_DAYS), so a source that
-stopped updating is flagged before the 10-day "stale" status; report["freshness"]["stale"] lists them.
+Each site also gets its freshness: every source's age against its expected cadence (CADENCE_DAYS), so a source that
+stopped updating is flagged before the 10-day "stale" status. It sits at report["freshness"][<domain>], never under
+report["sites"][<domain>] (every object there but "wordpress" is a source row with a status); report["freshness"]["stale"]
+lists the overdue ones.
 Secrets are only ever checked for presence, never read out.
 """
 from __future__ import annotations
@@ -120,7 +122,6 @@ def site_status(domain: str, today: date, wordpress: bool) -> dict:
     if wordpress:
         name = "WP_AUTH_" + re.sub(r"[^A-Za-z0-9]", "_", domain).upper()
         out["wordpress"] = {"secret": name, "set_in_this_run": bool(os.environ.get(name, "").strip())}
-    out["freshness"] = freshness(domain, out, today)
     return out
 
 
@@ -175,14 +176,26 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     env = {k: bool(os.environ.get(k, "").strip()) for k in SECRETS}
     old = store.read_json(store.data("connections.json"), {}) or {}
     known = {s.domain for s in cfg.sites}
-    # a run for some sites keeps the others' last check (only sites still in the config)
-    report = {"checked": str(today), "secrets_in_this_run": env, "problems": [],
-              "sites": {d: v for d, v in (old.get("sites") or {}).items() if d in known}}
+    # a run for some sites keeps the others' last check (only sites still in the config), freshness included; a check
+    # written when freshness still sat inside the site's entry has it moved out
+    old_sites = old.get("sites") if isinstance(old.get("sites"), dict) else {}
+    old_fresh = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
+    report = {"checked": str(today), "secrets_in_this_run": env, "problems": [], "sites": {}}
+    fresh: dict[str, dict] = {}
+    for d, v in old_sites.items():
+        if d not in known or not isinstance(v, dict):
+            continue
+        report["sites"][d] = {k: e for k, e in v.items() if k != "freshness"}
+        f = v.get("freshness") if isinstance(v.get("freshness"), dict) else old_fresh.get(d)
+        if isinstance(f, dict):
+            fresh[d] = f
     for s in sites:
         try:
             report["sites"][s.domain] = site_status(s.domain, today, s.wordpress)
+            fresh[s.domain] = freshness(s.domain, report["sites"][s.domain], today)
         except Exception as exc:   # one site's unreadable file must not hide the others
             report["sites"][s.domain] = {"error": f"{type(exc).__name__}: {exc}"}
+            fresh.pop(s.domain, None)
             log(f"doctor: [{s.domain}] could not read its data: {type(exc).__name__}: {exc}")
     problems = report["problems"]
     for kind, label, secret in KINDS:
@@ -197,10 +210,11 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
         problems.append({"kind": "gsc_coverage", "sites": [d for d, _ in suspect], "text": coverage_text(suspect)})
     if lost:
         problems.append({"kind": "index_coverage", "sites": [d for d, _ in lost], "text": index_loss_text(lost)})
-    overdue = [{"site": d, "source": src, **{k: f[k] for k in ("age_days", "max_age_days", "status", "end")}}
-               for d, v in sorted(report["sites"].items()) if isinstance(v.get("freshness"), dict)
-               for src, f in v["freshness"].items() if isinstance(f, dict) and f.get("status") != "ok"]
-    report["freshness"] = {"cadence_days": CADENCE_DAYS, "stale": overdue}
+    overdue = [{"site": d, "source": src, **{k: f.get(k) for k in ("age_days", "max_age_days", "status", "end")}}
+               for d, v in sorted(fresh.items())
+               for src, f in v.items() if isinstance(f, dict) and f.get("status") != "ok"]
+    # per site next to the summary: {<domain>: {<source>: {end, age_days, max_age_days, status}}}
+    report["freshness"] = {"cadence_days": CADENCE_DAYS, "stale": overdue, **dict(sorted(fresh.items()))}
     store.write_json(store.data("connections.json"), report)
     for p in problems:
         log("doctor: " + p["text"])
