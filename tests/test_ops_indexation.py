@@ -114,3 +114,95 @@ def test_a_site_that_never_hit_the_cap_reconciles_nothing(tmp_path, monkeypatch)
     store.write_json(path, {"last_run": "2026-12-01T13:00:00+00:00", "known": {norm_url(u): MOVED for u in urls}})
     assert publish_index.run(_ctx(DAY), SITE)["urls"] == 0 and seen == []
     assert store.read_json(path)["reconciled"] == {"date": str(DAY), "count": 0, "capped_since": None}
+
+
+# ---------------- scheduler: a late wake-up catches up every slot due today ----------------
+
+YAML = """timezone: Europe/Athens
+owner: owner
+auto_fix: []
+submit_to_index: false
+sites:
+  - {domain: a.com, name: A}
+  - {domain: b.com, name: B}
+"""
+
+
+@pytest.fixture
+def home(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setitem(notify.DISABLED, "value", notify.DISABLED.get("value", False))
+    (tmp_path / "sites.yaml").write_text(YAML, encoding="utf-8")
+    for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "gh-output"))
+    monkeypatch.setenv("AEO_NOW", "2026-12-03T17:03")        # a Thursday: GitHub's first wake-up came at 17:03 Athens
+    return tmp_path
+
+
+def _record_steps(monkeypatch, fail: tuple[str, str] | None = None) -> list[tuple[str, str]]:
+    calls: list[tuple[str, str]] = []
+
+    def run_step(step, ctx, sites, args, current=None):
+        calls.append((args.slot, step))
+        if fail and (args.slot, step) == fail:
+            return {"a.com": {"error": "RuntimeError: boom", "failed": True}}
+        return {}
+    monkeypatch.setattr(cli, "run_step", run_step)
+    return calls
+
+
+def _slot_steps(slot: str) -> list[str]:
+    cfg = SimpleNamespace(sites=[], submit_for=lambda s: False, fixes_for=lambda s: [])
+    return cli.due(date(2026, 12, 3), slot, cfg)
+
+
+def test_a_late_wake_up_runs_the_morning_then_the_afternoon_in_one_job(home, monkeypatch):
+    calls = _record_steps(monkeypatch)
+    assert cli.main(["autopilot", "--slot", "auto", "--no-post", "--no-fix"]) == 0
+    assert calls == [("morning", s) for s in _slot_steps("morning")] + [("afternoon", s) for s in ("control", "publish-index")]
+    runs = store.data("runs")
+    assert list(store.read_json(runs / "2026-12-03-afternoon.json")["steps"]) == ["control", "publish-index"]
+    assert store.read_json(runs / "2026-12-03-morning.json")["slot"] == "morning"
+    assert [store.read_json(runs / "attempts" / f"2026-12-03-{s}.json")["n"] for s in ("morning", "afternoon")] == [1, 1]
+    assert (home / "gh-output").read_text() == "due=morning\n"        # one value: the workflow commits the result
+    calls.clear()
+    monkeypatch.setenv("AEO_NOW", "2026-12-03T18:17")                 # the next wake-up: nothing runs twice
+    assert cli.main(["autopilot", "--slot", "auto", "--no-post"]) == 0 and calls == []
+
+
+def test_a_morning_wake_up_leaves_the_afternoon_for_its_hour(home, monkeypatch):
+    monkeypatch.setenv("AEO_NOW", "2026-12-03T06:17")
+    calls = _record_steps(monkeypatch)
+    assert cli.main(["autopilot", "--slot", "auto", "--no-post", "--no-fix"]) == 0
+    assert {slot for slot, _ in calls} == {"morning"} and not store.data("runs", "2026-12-03-afternoon.json").exists()
+
+
+def test_a_failed_morning_still_catches_up_and_the_job_fails(home, monkeypatch):
+    calls = _record_steps(monkeypatch, fail=("morning", "crawl"))
+    assert cli.main(["autopilot", "--slot", "auto", "--no-post", "--no-fix"]) == 1     # red run, owner emailed
+    assert calls[-2:] == [("afternoon", "control"), ("afternoon", "publish-index")]
+    errors = store.read_json(store.data("runs", "2026-12-03-morning.json"))["errors"]
+    assert errors == [{"step": "crawl", "site": "a.com", "error": "RuntimeError: boom"}]
+    assert store.read_json(store.data("runs", "2026-12-03-afternoon.json"))["errors"] == []
+
+
+def test_explicit_slots_and_site_runs_never_chain(home, monkeypatch):
+    calls = _record_steps(monkeypatch)
+    assert cli.main(["autopilot", "--slot", "morning", "--no-post", "--no-fix"]) == 0          # a dispatch: as asked
+    assert {slot for slot, _ in calls} == {"morning"}
+    calls.clear()
+    store.data("runs", "2026-12-03-morning.json").unlink()
+    assert cli.main(["autopilot", "--slot", "auto", "--site", "a.com", "--no-post", "--no-fix"]) == 0
+    assert calls == [("morning", s) for s in _slot_steps("morning")]                          # once, then it stops
+    assert store.data("runs", "2026-12-03-morning-site-a.com.json").exists()
+
+
+def test_the_catch_up_stops_at_its_time_budget(home, monkeypatch):
+    monkeypatch.setattr(cli, "CATCHUP_BUDGET_S", -1)
+    calls = _record_steps(monkeypatch)
+    assert cli.main(["autopilot", "--slot", "auto", "--no-post", "--no-fix"]) == 0
+    assert {slot for slot, _ in calls} == {"morning"}
+    calls.clear()
+    assert cli.main(["autopilot", "--slot", "auto", "--no-post", "--no-fix"]) == 0              # the next wake-up takes it
+    assert calls == [("afternoon", "control"), ("afternoon", "publish-index")]
