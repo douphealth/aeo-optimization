@@ -88,6 +88,11 @@ CONTAINER = re.compile(r"<(/?)(div|section|article|main|aside|figure|table|block
 AFFILIATE_BOX = re.compile(r"check price|\brel\s*=\s*[\"'][^\"']*sponsored|[?&]tag=[\w-]+-2\d|amzn\.to|amazon\.[a-z.]+/|"
                            r"data-asins?\b|quick-picks|product-box|\baawp|\blasso", re.I)
 BOX_MARK = re.compile(r"data-asins?\b|quick-picks|product-box|product-card|\baawp|\blasso|affiliate-box|amazon-box", re.I)
+# a callout drawn by hand: a class that names one, or inline styling that sets it apart (a coloured background or a
+# border); only for a box inside the article, never a wrapper around most of it
+CALLOUT_CLASS = re.compile(r"\bclass\s*=\s*[\"'][^\"']*(summary|callout|pick|tip|alert|notice|highlight|takeaway|"
+                           r"info-?box|note-?box|cta|verdict)", re.I)
+CALLOUT_STYLE = re.compile(r"\bstyle\s*=\s*[\"'][^\"']*(background(-color|-image)?\s*:|border-left\s*:|border\s*:)", re.I)
 # reference lists: a link there would read as part of someone else's title
 REFERENCE_TEXT = re.compile(r"^\s*(\[\d+\]|\(\d+\)|sources?\b|references?\b|citations?\b|further reading\b|bibliography\b|"
                             r"works cited\b|notes?:)", re.I)
@@ -195,6 +200,11 @@ def _prose(raw: str, masked: str, pm: re.Match) -> bool:
     for tag, at in stack:
         opening = raw[at:masked.index(">", at) + 1]
         if BOX_MARK.search(opening):          # a product box says so in its own markup, whatever its size
+            return False
+    for tag, at in stack:
+        opening = raw[at:masked.index(">", at) + 1]
+        if (CALLOUT_CLASS.search(opening) or CALLOUT_STYLE.search(opening)) and \
+                _element_end(masked, tag, at) - at < 0.5 * len(raw):
             return False
     if stack:
         tag, at = stack[-1]
