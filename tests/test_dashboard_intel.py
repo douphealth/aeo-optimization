@@ -311,3 +311,22 @@ def test_ga4_connected_but_empty_is_one_gap(home):
     assert intel["channels"]["eur.org"]["ga4"] == {"status": "empty", "start": "2026-10-29", "end": "2026-12-02", "sessions": 0}
     assert [g["source"] for g in intel["tracking_gaps"]["eur.org"]] == ["ga4"]
     assert "recorded no sessions" in intel["tracking_gaps"]["eur.org"][0]["text"]
+
+
+def test_geo_module_shape_reaches_the_dashboard():
+    """data/geo/<domain>.json as aeo/modules/geo.py writes it: sections are objects, sources a {name: sessions} map."""
+    from aeo.site import _intel_geo
+    doc = {"updated": "2026-12-03",
+           "citation_evidence": {"status": "measured", "sessions": 14, "pages": [
+               {"url": "https://a.example/x/", "sessions": 11, "sources": {"perplexity.ai": 3, "chatgpt.com": 11}}]},
+           "query_fanout": {"pages": [{"not_seen_total": 2, "unknown_total": 5}, {"not_seen_total": 1}]},
+           "entity_consistency": {"conflicts": 1}, "original_evidence": {"checked": 39, "listed": 12},
+           "actions": [{"action": "answer the question in the first 40-60 words", "page": "https://a.example/x/",
+                        "est": "est. 1,172 impressions at stake", "metric": "impressions", "confidence": "low",
+                        "effort": "S", "owner": "agent", "evidence": "lead: partly"}]}
+    g = _intel_geo(doc)
+    assert g["citation_pages"] == [{"url": "https://a.example/x/", "sessions": 11, "sources": ["chatgpt.com", "perplexity.ai"]}]
+    assert (g["fan_out_gaps"], g["entity_conflicts"], g["first_hand_missing"]) == (3, 1, 12)   # unknown coverage not counted
+    a = g["actions"][0]
+    assert a["url"] == "https://a.example/x/" and a["est_impact"].startswith("est.") and a["impact_unit"] == "impressions"
+    assert _intel_geo({"updated": "2026-12-03"})["fan_out_gaps"] is None                   # absent stays missing, not 0

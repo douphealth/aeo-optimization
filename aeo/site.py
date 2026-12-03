@@ -1411,10 +1411,16 @@ def _intel_geo(doc) -> dict | None:
     if not isinstance(doc, dict) or not doc:
         return None
     pages = []
-    for p in _first(doc, "citation_evidence", "cited_pages", "evidence_pages", "citations") or []:
+    cited = _first(doc, "citation_evidence", "cited_pages", "evidence_pages", "citations") or []
+    if isinstance(cited, dict):          # geo.py writes {status, sessions, pages: [...], ...}
+        cited = cited.get("pages") or []
+    for p in cited if isinstance(cited, list) else []:
         if not isinstance(p, dict) or not isinstance(p.get("url"), str):
             continue
-        srcs = p.get("sources") if isinstance(p.get("sources"), list) else []
+        srcs = p.get("sources")
+        if isinstance(srcs, dict):       # {source: sessions}, most first
+            srcs = [k for k, _ in sorted(srcs.items(), key=lambda kv: -(_fin(kv[1]) or 0))]
+        srcs = srcs if isinstance(srcs, list) else []
         pages.append({"url": p["url"][:300], "sessions": _fin(p.get("sessions")),
                       "sources": [x for x in (_txt(s, 60) if isinstance(s, str) else _txt(_first(s, "source", "name", "engine"), 60)
                                               if isinstance(s, dict) else "" for s in srcs) if x][:5]})
@@ -1424,17 +1430,18 @@ def _intel_geo(doc) -> dict | None:
     for a in _first(doc, "actions", "top_actions") or []:
         if not isinstance(a, dict) or not _txt(_first(a, "title", "action")):
             continue
-        imp = _first(a, "est_impact", "impact", "estimate")
+        imp = _first(a, "est_impact", "impact", "estimate", "est")
         conf = _first(a, "confidence", "conf")
         eff = _first(a, "effort", "effort_weeks")
         if a.get("effort") in (None, "") and _fin(eff) is not None:
             eff = f"{_fin(eff)} week{'' if _fin(eff) == 1 else 's'}"
         acts.append({"title": _txt(_first(a, "title", "action"), 200), "evidence": _txt(a.get("evidence"), 240),
                      "est_impact": _fin(imp) if _fin(imp) is not None else _txt(imp, 80) or None,
-                     "impact_unit": _txt(_first(a, "impact_unit", "unit"), 40) or None,
+                     "impact_unit": _txt(_first(a, "impact_unit", "unit", "metric"), 40) or None,
                      "confidence": _fin(conf) if _fin(conf) is not None else _txt(conf, 20) or None,
                      "effort": _fin(eff) if _fin(eff) is not None else _txt(eff, 40) or None,
-                     "owner": _txt(a.get("owner"), 40) or None, "url": a["url"][:300] if isinstance(a.get("url"), str) else None})
+                     "owner": _txt(a.get("owner"), 40) or None,
+                     "url": (_first(a, "url", "page") or "")[:300] if isinstance(_first(a, "url", "page"), str) else None})
         if len(acts) >= INTEL_CAP:
             break
     counts = doc.get("counts") if isinstance(doc.get("counts"), dict) else {}
@@ -1445,11 +1452,23 @@ def _intel_geo(doc) -> dict | None:
                 if k in src and src[k] is not None:
                     return _count(src[k])
         return None
+
+    def section(name, field):   # geo.py's own sections: {section: {field: n}}
+        s = doc.get(name)
+        return _fin(s.get(field)) if isinstance(s, dict) else None
+    fan = doc.get("query_fanout") if isinstance(doc.get("query_fanout"), dict) else {}
+    fan_pages = [p for p in fan.get("pages") or [] if isinstance(p, dict)]
+    fan_total = sum(_fin(p.get("not_seen_total")) or 0 for p in fan_pages) if fan_pages else None
     return {"updated": str(_day(doc.get("updated"))) if _day(doc.get("updated")) else None,
             "citation_pages": pages, "actions": acts,
-            "fan_out_gaps": pick("fan_out_gaps", "query_fan_out_gaps", "fanout_gaps"),
-            "entity_conflicts": pick("entity_conflicts", "conflicts"),
-            "first_hand_missing": pick("first_hand_missing", "pages_lacking_first_hand", "no_first_hand")}
+            "fan_out_gaps": first_not_none(pick("fan_out_gaps", "query_fan_out_gaps", "fanout_gaps"), fan_total),
+            "entity_conflicts": first_not_none(pick("entity_conflicts", "conflicts"), section("entity_consistency", "conflicts")),
+            "first_hand_missing": first_not_none(pick("first_hand_missing", "pages_lacking_first_hand", "no_first_hand"),
+                                                 section("original_evidence", "listed"))}
+
+
+def first_not_none(*values):
+    return next((v for v in values if v is not None), None)
 
 
 COORD_KINDS = ("bing", "indexnow", "inspect", "edit")

@@ -180,8 +180,11 @@ def test_claude_calls_use_the_same_selective_retries(home, monkeypatch):
             return o
         monkeypatch.setattr(llm, "client", lambda: SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=create))))
         return calls
+    waits = []
+    monkeypatch.setattr(engines, "_sleep", waits.append)       # the backoff is asserted, not slept
     calls = client_with(StatusError(529), StatusError(429), "done")
     assert llm._create(model="m", max_tokens=1, messages=[]) == "done" and len(calls) == 3
+    assert len(waits) == 2 and all(w > 0 for w in waits)
     calls = client_with(StatusError(401), "done")
     with pytest.raises(StatusError):
         llm._create(model="m", max_tokens=1, messages=[])

@@ -49,7 +49,10 @@ BACKOFF_CAP = 30.0       # the longest wait before a retry, Retry-After included
 KINDS = ("ok", "invalid_key", "model_unavailable", "rate_limited", "provider_error", "bad_request")
 TRANSIENT = ("rate_limited", "provider_error")      # worth a retry, if the cause is a status or the network
 OPEN_NOW = ("invalid_key", "model_unavailable")     # open the breaker at once: retrying cannot help
-PROBED = ("openai", "gemini", "anthropic", "perplexity")   # providers with a free authenticated probe
+PROBED = ("openai", "gemini", "anthropic")   # providers with a free authenticated probe
+# Perplexity has none: its documented models list needs no key, and its async listing is a deprecated Sonar route
+# whose 401/404 would say nothing reliable about an Agent API key (a false invalid_key would lock a working key
+# out every day). Its first question of the day is the check; the breaker handles a bad key from there.
 KEY_ONLY = ("perplexity",)                          # probes that check the key, not the model
 KEY_ONLY_KINDS = ("invalid_key", "rate_limited", "provider_error")   # what a key-only probe can tell
 KEY_ENVS = ("OPENAI_API_KEY", "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY")
@@ -357,9 +360,6 @@ def _probe_request(engine: Engine) -> tuple[str, dict] | None:
     if engine.provider == "anthropic":
         return (f"https://api.anthropic.com/v1/models/{model}",
                 {"x-api-key": os.environ.get("ANTHROPIC_API_KEY", "").strip(), "anthropic-version": "2023-06-01"})
-    if engine.provider == "perplexity":     # no model-metadata endpoint: list the account's async requests (no generation)
-        return ("https://api.perplexity.ai/async/chat/completions",
-                {"Authorization": f"Bearer {os.environ.get('PERPLEXITY_API_KEY', '').strip()}"})
     return None
 
 

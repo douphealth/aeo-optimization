@@ -97,7 +97,7 @@ SELF_REF = re.compile(r"^(this (article|post|guide|page|section) (covers|explain
 # Words (lower case, whole words) that show an open tracker action on the same page asks for the same change.
 TRACKED = {
     "ai_access": ("gptbot", "ai crawler", "ai crawlers", "restore http 200"),
-    "lead": ("intro", "opening sentence", "opening sentences"),
+    "lead": ("intro", "opening sentence", "opening sentences", "direct answer"),
     "faq": ("faq answer", "faq answers"),
     "first_hand": ("first-hand", "tested", "photographed", "own use", "own photos"),
     "byline": ("byline", "author page", "author bio"),
@@ -530,7 +530,7 @@ def evidence_signals(row: dict) -> tuple[dict, list[str], list[str]]:
 def original_evidence(rows: list[tuple[str, dict]], ai: dict, metrics: dict, exposed: set[str]) -> dict:
     """Articles with no first-hand signal or no byline. `known` / `listed_known` count only the articles whose
     first-hand fields the crawler recorded (older audit rows lack them): the headline ratio uses those."""
-    listed, checked, unknown_n, fh_unknown, listed_known = [], 0, 0, 0, 0
+    listed, checked, unknown_n, fh_unknown, listed_known, no_byline = [], 0, 0, 0, 0, 0
     for k, row in rows:
         if row.get("kind") != "article":
             continue
@@ -540,6 +540,7 @@ def original_evidence(rows: list[tuple[str, dict]], ai: dict, metrics: dict, exp
         known = not {"first_hand", "own_images"} & set(unknown)
         fh_unknown += not known
         no_first_hand = "first_hand" in missing and "own_images" in missing
+        no_byline += "author" in missing
         if not (no_first_hand or "author" in missing):
             continue
         listed_known += known
@@ -549,7 +550,8 @@ def original_evidence(rows: list[tuple[str, dict]], ai: dict, metrics: dict, exp
                        "missing": missing, "unknown": unknown, "no_first_hand": no_first_hand, "in_quality_exposed": k in exposed})
     # pages is the full list here: build_actions reads it before the file is cut to LIST_CAP (cut_for_file)
     return {"label": HEURISTIC_EVIDENCE, "checked": checked, "listed": len(listed), "unknown_rows": unknown_n,
-            "known": checked - fh_unknown, "listed_known": listed_known, "first_hand_unknown": fh_unknown, "pages": listed}
+            "known": checked - fh_unknown, "listed_known": listed_known, "first_hand_unknown": fh_unknown,
+            "no_byline": no_byline, "pages": listed}
 
 
 def page_question(k: str, row: dict, queries: dict) -> tuple[str, str]:
@@ -846,8 +848,10 @@ def _post(ctx: Ctx, site: Site, doc: dict) -> list[str]:
     lm = ax["lead_measured"]
     not_seen, unknown = (sum(p.get(x, 0) for p in fan["pages"]) for x in ("not_seen_total", "unknown_total"))
     head = (f"GEO — {store.fmt_short(ctx.day)} · {ai} · {lm['no'] + lm['partly']} of {sum(lm.values())} leads miss their search question · "
-            f"{oe['listed_known']} of {oe['known']} articles show no first-hand signal or byline"
-            + (f" ({oe['first_hand_unknown']} more not yet audited for first-hand signals)" if oe["first_hand_unknown"] else "")
+            + (f"{oe['listed_known']} of {oe['known']} articles show no first-hand signal or byline"
+               + (f" ({oe['first_hand_unknown']} more not yet audited for first-hand signals)" if oe["first_hand_unknown"] else "")
+               if oe["known"] else
+               f"{oe.get('no_byline', 0)} of {oe['checked']} articles have no byline (first-hand signals not yet audited)")
             + f" · {not_seen} sub-question{'s' if not_seen != 1 else ''} not seen"
             + (f" ({unknown} unknown: no stored page text)" if unknown else ""))
     lines = ["Do next"] if new else ["Do next: nothing new; open GEO items are already in the tracker."]

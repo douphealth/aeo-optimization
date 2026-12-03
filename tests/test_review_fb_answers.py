@@ -287,43 +287,15 @@ def test_answerability_cited_counts_ignore_reused_copies(home, monkeypatch):
     assert f"| {url} | Misting fans | no | 1 |" in section                   # one fresh citation, not three
 
 
-# ---------------- 4: Perplexity's key is probed for free ----------------
+# ---------------- 4: Perplexity has no reliable free probe ----------------
 
-def test_perplexity_probe_checks_the_key_with_one_free_authenticated_get(home, monkeypatch):
+def test_perplexity_is_not_probed_its_first_question_decides(home, monkeypatch):
+    """A deprecated route's 401/404 says nothing reliable about an Agent API key: no probe request is made, and a
+    bad key is found by the first question, which the breaker then stops for the day."""
     monkeypatch.setenv("PERPLEXITY_API_KEY", "pplx-test-key")
-    calls = _http(monkeypatch, Resp(200, {"requests": []}))
-    res = engines.probe(PPLX)
-    assert res["result"] == "ok" and res["status"] == 200 and res["model_checked"] is False
-    assert len(calls) == 1 and calls[0]["method"] == "GET" and calls[0]["json"] is None
-    assert calls[0]["url"] == "https://api.perplexity.ai/async/chat/completions"
-    assert calls[0]["headers"]["Authorization"] == "Bearer pplx-test-key"
-
-
-@pytest.mark.parametrize("resp,kind", [
-    (Resp(401, {"error": {"message": "Invalid API key pplx-test-key"}}), "invalid_key"),
-    (Resp(403, {"error": {"message": "API key revoked"}}), "invalid_key"),
-    (Resp(429, {"error": {"message": "slow down"}}, {"Retry-After": "120"}), "rate_limited"),
-    (Resp(500, {}), "provider_error"),
-])
-def test_perplexity_probe_classifies_failures(home, monkeypatch, resp, kind):
-    monkeypatch.setenv("PERPLEXITY_API_KEY", "pplx-test-key")
-    _http(monkeypatch, resp, resp, resp)
-    res = engines.probe(PPLX)
-    assert res["result"] == kind and "pplx-test-key" not in res["message"]
-
-
-@pytest.mark.parametrize("status,message", [(400, "model not found"), (404, "model not found"), (405, "method not allowed"),
-                                            (410, "gone"), (403, "Forbidden: request blocked")])
-def test_a_perplexity_probe_answer_that_says_nothing_about_the_key_is_unverified(home, monkeypatch, status, message):
-    """The probe sends no model: a 404 (or 400) says nothing about the configured model, and a 403 that does not name
-    the key (a firewall, an endpoint the plan lacks) says nothing about the key: neither may open the breaker."""
-    monkeypatch.setenv("PERPLEXITY_API_KEY", "pplx-test-key")
-    _http(monkeypatch, Resp(status, {"error": {"message": message}}))
-    res = engines.probe(PPLX)
-    assert res["result"] == "unverified"
-    h = Health(threshold=1)
-    h.record_probe("perplexity", res, DAY, now=T0)
-    assert h.state("perplexity") == "closed"
+    calls = _http(monkeypatch)
+    assert engines.probe(PPLX) is None and calls == []
+    assert "perplexity" not in engines.PROBED
 
 
 def test_a_key_only_probe_does_not_close_a_missing_model_breaker():
@@ -334,17 +306,3 @@ def test_a_key_only_probe_does_not_close_a_missing_model_breaker():
     h.failure("chatgpt", "invalid_key", "HTTP 401", 401, now=T0)
     h.record_probe("chatgpt", {"result": "ok", "status": 200, "model_checked": False, "at": "y"}, DAY, now=T0)
     assert h.state("chatgpt") == "closed"                                      # the key is what the probe checks
-
-
-def test_a_bad_perplexity_key_costs_no_budgeted_question(home, monkeypatch):
-    monkeypatch.setenv("PERPLEXITY_API_KEY", "pplx-bad")
-    _http(monkeypatch, Resp(401, {"error": {"message": "invalid api key"}}))
-    asked = []
-    monkeypatch.setattr(answers, "ask", lambda e, *a, **k: asked.append(e.name))
-    _registry(A, ["q one?", "q two?"])
-    logs = []
-    out = answers.run(_ctx(_cfg(engines_=(PPLX,)), logs=logs), [A])
-    assert asked == [] and out["budget"]["this_run"] == 0
-    assert any("perplexity probe failed: invalid_key (401)" in m for m in logs)
-    h = store.read_json(store.data("answers", "health.json"))["engines"]["perplexity"]
-    assert h["state"] == "open" and h["probe"]["method"] == "async.list"
