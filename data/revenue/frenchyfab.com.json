@@ -1,0 +1,70 @@
+{
+ "updated": "2026-12-03",
+ "domain": "frenchyfab.com",
+ "status": "not_tracked",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-03..2026-11-30",
+ "ga4_status": "not_tracked",
+ "attribution": "GA4 session default channel group, property reporting attribution model",
+ "attribution_note": "revenue is credited to the default channel group of the session it happened in",
+ "period": {
+  "start": "2026-11-03",
+  "end": "2026-11-30",
+  "aligned_with": "gsc",
+  "days": 28
+ },
+ "currency": "EUR",
+ "organic": {
+  "channel": "Organic Search",
+  "sessions": 30,
+  "revenue": null,
+  "ad_impressions": 0
+ },
+ "all_channels": {
+  "sessions": 202,
+  "revenue": null,
+  "ad_impressions": 0
+ },
+ "revenue_per_organic_visit": null,
+ "value_per_visit": null,
+ "excludes": [
+  "ad revenue",
+  "affiliate commissions"
+ ],
+ "lower_bound": true,
+ "tracking_gaps": [
+  {
+   "key": "no_revenue_tracking",
+   "gap": "GA4 records no revenue: revenue per visit is missing, not zero",
+   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
+   "fix": "Link AdSense or Ad Manager in GA4 (Admin > Product links), or send purchase / ad_impression events with value and currency",
+   "owner": "owner"
+  },
+  {
+   "key": "no_ad_revenue_link",
+   "gap": "Ads are on the site but no ad revenue reaches GA4",
+   "evidence": "3 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-03..2026-11-30",
+   "fix": "Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value",
+   "owner": "owner"
+  },
+  {
+   "key": "currency_mismatch",
+   "gap": "This property reports EUR; other sites report USD",
+   "evidence": "7 sites differ: affiliatemarketingforsuccess.com, efficientgptprompts.com, gearuptofit.com, gearuptogrow.com",
+   "fix": "Totals are kept per currency; set one reporting currency across the GA4 properties to compare sites",
+   "owner": "owner"
+  },
+  {
+   "key": "affiliate_commissions_not_measured",
+   "gap": "Affiliate commissions are not in GA4 and no earnings source is connected",
+   "evidence": "92 pages carry affiliate links",
+   "fix": "Export network earnings (e.g. Associates reports) for the same period; until then revenue per visit excludes commissions",
+   "owner": "owner"
+  }
+ ],
+ "source": {
+  "kind": "ga4",
+  "property": "407291494",
+  "pulled": "2026-12-03",
+  "time_zone": "Etc/GMT"
+ }
+}

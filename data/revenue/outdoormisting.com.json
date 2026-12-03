@@ -1,0 +1,35 @@
+{
+ "updated": "2026-12-03",
+ "domain": "outdoormisting.com",
+ "status": "no_ga4",
+ "reason": "no GA4 property in sites.yaml",
+ "ga4_status": "no_ga4",
+ "attribution": "GA4 session default channel group, property reporting attribution model",
+ "attribution_note": "revenue is credited to the default channel group of the session it happened in",
+ "period": null,
+ "currency": null,
+ "organic": null,
+ "all_channels": null,
+ "revenue_per_organic_visit": null,
+ "value_per_visit": null,
+ "excludes": [
+  "affiliate commissions"
+ ],
+ "lower_bound": true,
+ "tracking_gaps": [
+  {
+   "key": "no_ga4",
+   "gap": "No GA4 property, so no revenue or organic sessions can be measured",
+   "evidence": "no GA4 property in sites.yaml",
+   "fix": "Add the site's GA4 property id to ga4_properties in sites.yaml and give the service account Viewer access",
+   "owner": "owner"
+  },
+  {
+   "key": "affiliate_commissions_not_measured",
+   "gap": "Affiliate commissions are not in GA4 and no earnings source is connected",
+   "evidence": "1 pages carry affiliate links",
+   "fix": "Export network earnings (e.g. Associates reports) for the same period; until then revenue per visit excludes commissions",
+   "owner": "owner"
+  }
+ ]
+}

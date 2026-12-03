@@ -1,0 +1,53 @@
+{
+ "updated": "2026-12-03",
+ "domain": "efficientgptprompts.com",
+ "status": "missing",
+ "reason": "GA4 recorded no sessions in 2026-11-03..2026-11-30",
+ "ga4_status": "missing",
+ "attribution": "GA4 session default channel group, property reporting attribution model",
+ "attribution_note": "revenue is credited to the default channel group of the session it happened in",
+ "period": {
+  "start": "2026-11-03",
+  "end": "2026-11-30",
+  "aligned_with": "gsc",
+  "days": 28
+ },
+ "currency": "USD",
+ "organic": null,
+ "all_channels": null,
+ "revenue_per_organic_visit": null,
+ "value_per_visit": null,
+ "excludes": [
+  "affiliate commissions"
+ ],
+ "lower_bound": true,
+ "tracking_gaps": [
+  {
+   "key": "ga4_no_sessions",
+   "gap": "GA4 recorded no sessions, so organic sessions and revenue per visit are missing",
+   "evidence": "property 546666742: 0 channel rows, 0 sessions, 2026-11-03..2026-11-30",
+   "fix": "Check that the site's pages carry the GA4 tag of property 546666742 (GA4 Admin > Data streams) and that ga4_properties in sites.yaml names that property, then run `python -m aeo pull`",
+   "owner": "owner"
+  },
+  {
+   "key": "currency_mismatch",
+   "gap": "This property reports USD; other sites report EUR",
+   "evidence": "1 sites differ: frenchyfab.com",
+   "fix": "Totals are kept per currency; set one reporting currency across the GA4 properties to compare sites",
+   "owner": "owner"
+  },
+  {
+   "key": "affiliate_commissions_not_measured",
+   "gap": "Affiliate commissions are not in GA4 and no earnings source is connected",
+   "evidence": "45 pages carry affiliate links",
+   "fix": "Export network earnings (e.g. Associates reports) for the same period; until then revenue per visit excludes commissions",
+   "owner": "owner"
+  }
+ ],
+ "source": {
+  "kind": "ga4",
+  "property": "546666742",
+  "pulled": "2026-12-03",
+  "time_zone": "Europe/Athens"
+ }
+}
