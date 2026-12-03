@@ -119,7 +119,7 @@ codes are no longer scored (Google: FAQ rich results ended 2026-05-07; Search ig
 - `store.action_keys(action, key=None) -> [key, text key]`: the keys add_action knows an action by.
 - Closing is opt-in. A module that recomputes ALL its findings on a site returns `"current_keys": {"<source or source prefix>": [action_keys of every current finding, held, capped and not promoted ones included]}`. A source it could not evaluate is left out; an empty list means evaluated, nothing found. `cli.run_step` collects these as {(source, site): keys} and keeps them out of the run summary.
 - `store.sweep(current, day) -> int`: for each reported (source, site), closes open actions of that site whose `source` equals it, or whose part before ":" equals it, and whose key is not listed. Evidence: "not re-detected on <day>". An action added or seen on `day` is kept. Pairs that were not reported (paused, failed, skipped or no-data sites, steps that did not run) are never touched.
-- Opted in: gsc (per type `gsc:<type>`, stable keys `gsc <type> <query|page>`; `gsc:declining_page`/`gsc:rising_query` are not reported in current-only mode; `gsc:site_drop`), bing (`bing:<finding>` only for findings its data could judge), monetize (`monetization`, every item plus the Amazon key), links (`links`). Also opted in: opportunities (`seo:<type>`, stable keys `seo <type> <suffix|page|query|page query>`, a type the run could not evaluate is left out) and triage (`triage`, every URL still in a review class, plus the 5xx ask). Not swept: indexation (its own reliable-read close) and event-style sources.
+- Opted in: gsc (per type `gsc:<type>`, stable keys `gsc <type> <query|page>`; `gsc:declining_page`/`gsc:rising_query` are not reported in current-only mode; `gsc:site_drop`), bing (`bing:<finding>` only for findings its data could judge), monetize (`monetization`, every item plus the Amazon key), links (`links`). Also opted in: opportunities (`seo:<type>`, stable keys `seo <type> <suffix|page|query|page query>`, a type the run could not evaluate is left out) and triage (`triage`, every URL still in a review class, plus the 5xx ask), and the crawler's robots.txt actions (`crawler monitor:robots`, stable keys `robots search <domain>` and `robots policy <domain>`) only on a run that read robots.txt and the whole sitemap with no failed sub-sitemap; a partial or failed sitemap read still raises the blocks it proves but reports no keys. An AI-training opt-out (`robots policy`) the owner closed, done or dismissed (never the sweep's close), is not raised again until robots.txt blocks another training token or blocks one again after lifting it (`data/crawl/<domain>.json` `robots_policy`: `accepted`, the tokens the closed action named, kept while still blocked; `decided`, the id of that owner close, read once). Not swept: indexation (its own reliable-read close) and event-style sources, the crawler's other actions (`crawler monitor`) included.
 
 ## C7. Run summaries (`aeo/cli.py`)
 `data/runs/<day>-<slot>.json`: `{"day", "slot", "steps": {step: {domain: result}}, "errors": [{"step", "site",
@@ -131,3 +131,91 @@ Only portfolio-wide autopilot runs write `data/runs/<day>-<slot>.json` and count
 `dist/data.json` is the summary; `dist/pages.json` (page audit) and `dist/index.json` (index verdicts) load only when
 their view opens. Issues are codes plus one `issue_types` table; lazy files carry `defaults` and `same_as_url`, and a
 row leaves out fields equal to a default. All three are served `Cache-Control: no-cache`.
+
+## C9. Revenue per organic visit (`aeo/searchdata.py` pull, `aeo/modules/revenue.py`)
+`python -m aeo revenue` runs in the morning cadence after `alert`; it only reads files the pull wrote (no API calls).
+Revenue is what GA4 sees (purchases, subscriptions, linked ad revenue); affiliate commissions never reach GA4.
+
+`data/search/<domain>/ga4_revenue.json` (written by `pull_ga4_revenue`, exactly the Search Console window in
+`meta.json` `gsc`, else the same 28-day rule marked `computed`; a file covering a newer window is never replaced)
+```json
+{"property": "123456789", "start": "2026-11-03", "end": "2026-11-30", "aligned_with": "gsc|computed",
+ "pulled": "2026-12-03", "currency": "USD|null", "time_zone": "Europe/Athens|null",
+ "attribution": "GA4 session default channel group, property reporting attribution model",
+ "metrics": ["sessions", "totalRevenue", "purchaseRevenue", "totalAdRevenue", "publisherAdImpressions"],
+ "ad_impressions_available": true,
+ "channels": [{"channel": "Organic Search", "sessions": 1000, "total_revenue": 25.5, "purchase_revenue": 5.5,
+               "ad_revenue": 20.0, "ad_impressions": 4000}],
+ "events": [{"kind": "outbound_click|other_click|affiliate_event|purchase|ad_impression", "event": "click",
+             "channel": "Organic Search", "count": 40}],
+ "events_error": "only when the events report failed"}
+```
+`currency` is the response's `metadata.currencyCode` (null when GA4 sent none). `ad_impressions` is null when the
+property refused `publisherAdImpressions` (a 400 drops that metric only). `events` null means not pulled (the
+events report failed); `[]` means pulled, none recorded. `channels: []` means GA4 recorded no sessions in the window.
+`meta.json` gains `ga4_revenue: {"source": "api", "property", "start", "end", "pulled", "currency", "aligned_with"}`.
+
+`data/revenue/<domain>.json`
+```json
+{"updated": "2026-12-03", "domain": "example.com",
+ "status": "measured|not_tracked|owner_set|no_ga4|missing", "ga4_status": "measured|not_tracked|no_ga4|missing",
+ "reason": "GA4 Organic Search revenue / Organic Search sessions, 2026-11-03..2026-11-30",
+ "attribution": "GA4 session default channel group, property reporting attribution model", "attribution_note": "…",
+ "period": {"start", "end", "aligned_with", "days"} | null, "currency": "USD|null",
+ "source": {"kind": "ga4", "property", "pulled", "time_zone"},
+ "organic": {"channel": "Organic Search", "sessions": 1000, "ad_impressions": 4000,
+             "revenue": {"total", "purchase", "ad", "subscription_net_of_refunds"} | null} | null,
+ "all_channels": {"sessions", "revenue": {…} | null, "ad_impressions"} | null,
+ "revenue_per_organic_visit": 0.025 | null,
+ "value_per_visit": {"value", "source": "measured|owner_set", "label", "currency", "period", "lower_bound"} | null,
+ "excludes": ["ad revenue", "affiliate commissions"], "lower_bound": true | false | null,
+ "tracking_gaps": [{"key", "gap", "evidence", "fix", "owner"}]}
+```
+- `ga4_status` is what GA4 says; `status` is the value the plan uses: `owner_set` (sites.yaml `value_per_visit`, an
+  owner input, labelled not measured, `currency: null`) wins over it, else `status` equals `ga4_status`.
+- `missing`: GA4 configured but no usable report: not pulled yet; a window that differs from the Search Console
+  window (refused, never paired); **GA4 recorded no sessions in the window** (no channel rows, or only 0-session
+  rows: reason `GA4 recorded no sessions in <start>..<end>`, gap `ga4_no_sessions` naming the property and the tag;
+  `organic` and `all_channels` stay null and no revenue, ad or click gap is read from the empty report); or no
+  Organic Search sessions. `not_tracked`: sessions recorded but no revenue of any kind in any channel; `revenue`
+  is null there, never 0. A measured 0.0 exists only when the property records revenue in another channel.
+- `source` is present only when a report for the window was read. `period` and `currency` are null otherwise.
+- `lower_bound` is true when `excludes` is not empty, null when the monetization audit has not run.
+- Gap keys: `no_ga4`, `window_mismatch`, `ga4_no_sessions`, `no_revenue_tracking`, `currency_unknown`,
+  `no_ad_revenue_link`, `no_affiliate_click_events`, `currency_mismatch`, `affiliate_commissions_not_measured`.
+- `revenue.value_per_visit(site)` (for `plan.py`): the owner's value, else the measured `value_per_visit` only
+  while its period still equals the Search Console window in `meta.json`; else None.
+
+`data/revenue/portfolio.json` (written after the per-site step)
+```json
+{"updated": "2026-12-03", "attribution": "…",
+ "groups": [{"currency": "USD", "start": "2026-11-03", "end": "2026-11-30", "sites": ["a.example"],
+             "organic_sessions": 2000, "organic_revenue": {"total", "purchase", "ad"},
+             "revenue_per_organic_visit": 0.015, "lower_bound_sites": []}],
+ "currencies": ["EUR", "USD"], "currency_mismatch": true,
+ "currency_unknown": [{"site", "start", "end", "organic_sessions", "organic_revenue": {"total", "purchase", "ad"},
+                       "revenue_per_organic_visit", "lower_bound"}],
+ "status": {"measured": ["…"], "not_tracked": [], "owner_set": [], "no_ga4": [], "missing": []},
+ "owner_set": [{"site", "value_per_visit", "label": "owner input, not measured"}], "note": "…"}
+```
+Only `ga4_status: measured` records with organic revenue are grouped, one group per (currency, start, end); groups
+are never added together and there is no portfolio total. A measured record without a currency code is listed on its
+own in `currency_unknown` (its own figures, never summed: two such properties may report different currencies) and is
+not in `currencies` or `currency_mismatch`. Owner inputs are listed in `owner_set`, never summed with measurements.
+
+## C10. Data check (`aeo/modules/doctor.py`)
+`data/connections.json`, written after the daily pull; a run for some sites keeps the other configured sites' last check.
+```json
+{"checked": "2026-12-03", "secrets_in_this_run": {"GSC_SERVICE_ACCOUNT_JSON": true},
+ "problems": [{"kind": "gsc|url_inspection|bing|ga4|gsc_coverage|index_coverage", "sites": ["…"], "text": "…"}],
+ "sites": {"<domain>": {"gsc|url_inspection|bing|ga4": {"source": "api|copy from …|none", "end": "…|null",
+                                                       "age_days": 3, "status": "ok|stale|missing"},
+                        "wordpress": {"secret": "WP_AUTH_…", "set_in_this_run": true}}},
+ "freshness": {"cadence_days": {"publish_index": 1, "url_inspection": 7, "gsc": 5, "ga4": 3, "bing": 3},
+               "stale": [{"site", "source", "age_days", "max_age_days", "status", "end"}],
+               "<domain>": {"<source>": {"end": "…|null", "age_days": 2, "max_age_days": 1, "status": "ok|stale|missing"}}}}
+```
+Every object under `sites.<domain>` except `wordpress` is one source with a `status` (`stale` past 10 days): the
+dashboard's "Data sources and freshness" table makes one row of each, and a site's `data_status` reads the same map.
+A site whose data could not be read is `{"error": "…"}`. Per-source freshness against its cadence sits only at
+`freshness.<domain>` (the Growth intelligence view reads it there); `freshness.stale` lists the sources that are not ok.

@@ -27,23 +27,29 @@ _client_lock = threading.Lock()
 
 
 def client():
+    """The SDK's own retries are off: they would wait as long as any Retry-After says. Retries go through
+    engines.with_retries instead (429/5xx/timeouts/connection errors only, at most 2, waits capped)."""
     global _client
     with _client_lock:
         if _client is None:
             import anthropic
-            _client = anthropic.Anthropic(max_retries=3, timeout=180)
+            _client = anthropic.Anthropic(max_retries=0, timeout=180)
     return _client
 
 
 def _create(**params):
-    """beta.messages.create with refusal fallbacks; retried once without them if rejected."""
+    """beta.messages.create with refusal fallbacks; retried once without them if rejected. Transient failures
+    are retried with the engine's selective retry policy."""
     import anthropic
+
+    from .engines import with_retries
+    c = client()
     try:
-        return client().beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **params)
+        return with_retries(lambda: c.beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **params))
     except anthropic.BadRequestError as exc:
         if "fallback" not in str(exc).lower():
             raise
-        return client().beta.messages.create(**params)
+        return with_retries(lambda: c.beta.messages.create(**params))
 
 
 def _text_of(resp) -> str:

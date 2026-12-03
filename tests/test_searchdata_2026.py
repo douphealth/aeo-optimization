@@ -557,3 +557,27 @@ def test_doctor_leaves_coverage_to_the_missing_check_when_there_is_no_data(tmp_p
     doctor.run(Config(sites=[site]), [site], DAY, log=lambda *a: None)
     kinds = {p["kind"] for p in store.read_json(store.data("connections.json"))["problems"]}
     assert "gsc" in kinds and "gsc_coverage" not in kinds
+
+
+def test_channel_summary_reconciles_unique_pages():
+    from aeo.modules.monetize import channel_summary
+    rows = [
+        {"status": 200, "kind": "article", "affiliate_links": 1, "ads": True, "email_capture": True},
+        {"status": 200, "kind": "page", "email_capture": True},
+        {"status": 200, "kind": "home"},
+        {"status": 404, "kind": "page", "email_capture": True},
+    ]
+    s = channel_summary(rows)
+    assert s["pages"] == 3 and s["monetized"] == 2 and s["no_channel_pages"] == 1
+    assert s["affiliate_pages"] == 1 and s["ad_pages"] == 1 and s["email_capture_pages"] == 2
+    assert s["email_only_pages"] == 1 and s["multi_channel_pages"] == 1
+
+
+def test_mixed_redirect_links_are_attribution_gaps_not_zero_clicks():
+    from aeo.modules.monetize import affiliate_clicks, clicks_items
+    url = "https://example.com/mixed/"
+    audit = {norm_url(url): {"url": url, "affiliate_links": 2, "affiliate_hosts": ["example.com", "amazon.com"]}}
+    aff = affiliate_clicks(SITE, [{"page": "/mixed/", "clicks": 0, "sessions": 120}], audit, {"outbound_clicks": 5})
+    assert aff["zero_click"] == [] and aff["redirect_unmeasured_count"] == 1
+    assert aff["redirect_unmeasured"][0]["url"] == url
+    assert any("affiliate_click event" in x["action"] for x in clicks_items(SITE, aff))

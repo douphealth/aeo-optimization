@@ -151,14 +151,13 @@ def run(ctx: Ctx, site: Site) -> dict:
     per_day_now = min(len(active) * engines, share)
     month_end = (day.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
     days_left = (month_end - day).days + 1
-    used = sum(len(store.read_jsonl(store.data("answers", site.domain, f"{day.replace(day=1) + timedelta(days=i)}.jsonl")))
-               for i in range((day - day.replace(day=1)).days + 1))
+    from .answers import load_answers      # here: answers imports this module
+    # engine calls this month (an error was a call too); a copy reused from another call cost none
+    used = len(load_answers(site.domain, day.replace(day=1), day, fresh_only=True))
     quota = int(share * month_end.day)
 
-    # evidence: last 7 days of answers
-    recent = []
-    for back in range(7):
-        recent += store.read_jsonl(store.data("answers", site.domain, f"{day - timedelta(days=back)}.jsonl"))
+    # evidence: last 7 days of fresh answers (two copies of one answer are not two observations)
+    recent = load_answers(site.domain, day - timedelta(days=6), day, fresh_only=True)
     by_q: dict[str, list[dict]] = {}
     for a in recent:
         by_q.setdefault(a["qid"], []).append(a)

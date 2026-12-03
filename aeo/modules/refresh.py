@@ -49,7 +49,7 @@ from urllib.parse import urlsplit
 
 import requests
 
-from .. import store
+from .. import coord, store
 from ..config import Site, norm_url
 from ..http import BROWSER, fetch, fetch_as, is_challenge
 from ..page import AFFILIATE_HOST, AFFILIATE_PATH, parse
@@ -1494,6 +1494,11 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
                 save(site.domain, items)
                 continue
             wait = pace(items, ctx.day) if (apply and go and wp is not None) else ""
+            if apply and go and wp is not None and not wait and (co := coord.active()) is not None:
+                d = co.post_recently_edited(site.domain, rec.get("post_id") or rec["url"], today=ctx.day)
+                if d.go and rec.get("post_id"):
+                    d = co.post_recently_edited(site.domain, rec["url"], today=ctx.day)
+                wait = "" if d.go else d.reason
             if wait:
                 rec["paced"] = {"date": str(ctx.day), "reason": wait}
                 _bump(out, "paced")

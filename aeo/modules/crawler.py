@@ -3,6 +3,11 @@
 Fetches the page set as GPTBot and Googlebot (the full crawler set on critical and most-cited
 pages), compares with the saved baseline and posts only regressions, with a Monday all-clear.
 The same fetches feed the AEO page audit (aeo/score.py), so each page is downloaded once a day.
+When max_pages cannot hold the sitemap, the rest rotates least recently checked first (never checked before all), so
+every sitemap URL is checked within 7 runs however far apart the runs are; the result reports the coverage. robots.txt
+rules that keep search or AI crawlers off sitemap URLs become owner actions (read-only: never edited from here). They
+close (C6 sweep) only after a run that read robots.txt and the whole sitemap; an AI-training opt-out the owner closed is
+not raised again until robots.txt blocks another training token, or blocks one again after lifting it.
 """
 from __future__ import annotations
 
@@ -14,19 +19,26 @@ from collections import Counter
 from dataclasses import asdict
 from urllib.parse import urlsplit
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 from .. import quality, store
 from ..config import Site, norm_url
 from ..discover import read_llms, read_robots, read_sitemaps
-from ..http import AI_CRAWLERS, BYPASS_HEADER, CRAWLERS, Fetched, fetch, fetch_as, is_challenge, pmap
+from ..http import AI_CRAWLERS, BYPASS_HEADER, CRAWLERS, RETRIEVAL_TOKENS, Fetched, fetch, fetch_as, is_challenge, pmap
 from ..page import is_shell, parse
 from ..score import SCORE_VERSION, PageContext, audit
 from ..searchdata import load as load_search
 from . import Ctx, owner_dm, publish
+from .answers import load_answers
 
 RECENT_DAYS = 14        # a URL first seen in the sitemap this recently is crawled every day
 PROBES = 3              # fetches per crawler before deciding the host challenges that crawler from this runner
+# robots.txt tokens checked against every sitemap URL. The first five fetch pages to rank or answer: a Disallow takes
+# the pages out of that engine. The other four govern AI model training (Google-Extended also Gemini grounding), not
+# search inclusion or ranking: keeping them out is the owner's policy choice.
+SEARCH_BOTS = ("Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot")
+POLICY_BOTS = ("GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended")
+ROBOTS_SOURCE = "crawler monitor:robots"   # its own source: the robots actions are recomputed on every complete run (C6)
 
 COMPARISON = re.compile(r"(^|[/-])(vs|versus|alternatives?|compare|comparison|best)([/-]|$)", re.I)
 _TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
@@ -105,17 +117,16 @@ def _hash(s: str) -> int:
 
 
 def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: Counter, day,
-                   first_seen: dict[str, str] | None = None) -> tuple[list[str], set[str]]:
+                   first_seen: dict[str, str] | None = None,
+                   last_checked: dict[str, str] | None = None) -> tuple[list[str], set[str]]:
     """The URLs to check today, and the ones that get the full crawler set.
 
     "Recent" means first seen in the sitemap within RECENT_DAYS, not a recent lastmod: the fixer's own saves move
     lastmod, which put 98-99% of two sites in the always-crawl set and defeated the weekly rotation. The always set
-    is capped at max_pages; what it cannot hold rotates with the rest, so every URL is still checked weekly."""
-    def in_sections(u: str) -> bool:
-        path = urlsplit(u).path or "/"
-        return not site.page_sections or path == "/" or any(path.startswith(p) for p in site.page_sections)
-
-    urls = [u for u in sitemap if site.owns(u) and in_sections(u)]
+    is capped at max_pages; what it cannot hold rotates with the rest, so every URL is still checked weekly.
+    With `last_checked` ({norm url: day}) the rest is taken least recently checked first, never checked before all,
+    instead of by weekday: every URL within 7 runs even when runs skip days, at the same number of URLs per run."""
+    urls = [u for u in sitemap if in_scope(site, u)]
     critical = {site.abs(p) for p in site.critical_pages} | {site.home}
     comparisons = {u for u in urls if COMPARISON.search(urlsplit(u).path)}
     since = str(day - timedelta(days=RECENT_DAYS))
@@ -132,8 +143,102 @@ def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: C
     rest = sorted((u for u in urls if u not in set(always)), key=_hash)
     chunk = math.ceil(len(rest) / 7)
     allowance = max(site.max_pages - len(always), chunk)  # never lose weekly coverage
+    if last_checked is not None:
+        rest.sort(key=lambda u: last_checked.get(norm_url(u), ""))   # stable: the hash order breaks ties
+        return always + rest[:allowance], full_set
     start = (day.toordinal() % 7) * chunk
     return always + rest[start:start + allowance], full_set
+
+
+def in_scope(site: Site, u: str) -> bool:
+    """A sitemap URL the crawler covers: on the site, and in its page_sections when it has any."""
+    path = urlsplit(u).path or "/"
+    return site.owns(u) and (not site.page_sections or path == "/" or any(path.startswith(p) for p in site.page_sections))
+
+
+def checked_dates(base: dict | None, audit_rows: dict) -> dict[str, str]:
+    """{norm url: last day the crawler checked it}. Until the baseline holds a URL's day, its page audit day stands
+    in (a 304 keeps an older one, which only moves the URL forward in the rotation)."""
+    out = {k: str(v["checked"])[:10] for k, v in (audit_rows or {}).items() if isinstance(v, dict) and v.get("checked")}
+    out.update({k: str(v)[:10] for k, v in ((base or {}).get("last_checked") or {}).items() if v})
+    return out
+
+
+def sitemap_coverage(site: Site, sitemap: dict, last_checked: dict[str, str], day) -> dict:
+    """How much of the sitemap the crawler has checked: ever, in the last 7 days, never, and the oldest check."""
+    scope = {norm_url(u) for u in sitemap if in_scope(site, u)}
+    days = [last_checked[k] for k in scope if k in last_checked]
+    week = str(day - timedelta(days=7))
+    oldest = min(days) if days else None
+    return {"sitemap_urls": len(scope), "checked": len(days), "never_checked": len(scope) - len(days),
+            "checked_share": round(len(days) / len(scope), 3) if scope else None,
+            "checked_7d": sum(1 for d in days if d > week),
+            "oldest_check": oldest, "oldest_days": (day - date.fromisoformat(oldest)).days if oldest else None}
+
+
+def _robots_path(u: str) -> str:
+    """The part of a URL robots.txt rules match: path and query."""
+    parts = urlsplit(u)
+    return (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+
+
+def robots_blocks(robots, paths: list[str]) -> dict[str, dict]:
+    """{token: {"urls": n, "example": path}} for every SEARCH_BOTS and POLICY_BOTS token robots.txt keeps off any of
+    `paths` (Google's longest-match rules; a token without its own group follows `*`)."""
+    out = {}
+    for token in (*SEARCH_BOTS, *POLICY_BOTS):
+        hit = [p for p in paths if not robots.allowed(token, p)]
+        if hit:
+            out[token] = {"urls": len(hit), "example": hit[0]}
+    return out
+
+
+def policy_accepted(domain: str, key: str, state: dict, blocked: set[str], complete: bool) -> dict:
+    """{"accepted": AI-training tokens whose opt-out the owner accepted, "decided": the id of the owner's close they
+    came from}. The tokens the last policy action named (its text is what the owner saw) join once, when the owner
+    closed it, done or dismissed (the sweep's close means robots.txt lifted them: no decision). A complete run forgets
+    accepted tokens robots.txt no longer blocks, so blocking one again asks again."""
+    from .refresh import OWNER_CLOSE        # lazy: refresh pulls in the WordPress client
+    accepted, decided = set(state.get("accepted") or []), state.get("decided")
+    rows = [r for r in store.actions() if r.get("site") == domain and r.get("key") == key]
+    if rows and all(r.get("status") == "done" for r in rows):
+        last = max(rows, key=lambda r: r.get("id") or 0)
+        if last.get("id") != decided and OWNER_CLOSE.search(str(last.get("evidence") or "")):
+            text = str(last.get("action") or "")
+            accepted |= {t for t in POLICY_BOTS if re.search(rf"(?<![\w-]){re.escape(t)} \(\d+ of \d+ sitemap paths\)", text)}
+            decided = last.get("id")
+    return {"accepted": sorted(accepted & blocked if complete else accepted), "decided": decided}
+
+
+def robots_actions(site: Site, blocks: dict[str, dict], total: int, day, policy: dict | None = None,
+                   complete: bool = True) -> tuple[list[str], dict]:
+    """One owner action per kind of robots.txt block (search and answer crawlers; AI training tokens). Returns the
+    action keys of every current block, for the sweep that closes the ones robots.txt no longer has, and the policy
+    state to keep (policy_accepted): AI-training tokens the owner accepted are left out, so a dismissed opt-out is not
+    raised again every day."""
+    keys = []
+    policy = dict(policy or {})
+    for kind, tokens, impact in (("search", SEARCH_BOTS, 300.0), ("policy", POLICY_BOTS, 20.0)):
+        hit = {t: b for t, b in blocks.items() if t in tokens}
+        key = f"robots {kind} {site.domain}"
+        if kind == "policy":
+            policy = policy_accepted(site.domain, key, policy, set(hit), complete)
+            hit = {t: b for t, b in hit.items() if t not in policy["accepted"]}
+        if not hit:
+            continue
+        which = ", ".join(f"{t} ({b['urls']} of {total} sitemap paths)" for t, b in hit.items())
+        if kind == "search":
+            text = (f"robots.txt on {site.domain} disallows {which}: remove those Disallow rules for content paths, or "
+                    f"these engines cannot fetch, rank or cite the pages (the engine never edits robots.txt)")
+        else:
+            text = (f"robots.txt on {site.domain} opts {which} out: these tokens govern AI model training (Google-Extended "
+                    f"also Gemini grounding), not search inclusion or ranking; keep them if that is your policy, else "
+                    f"remove the Disallow (the engine never edits robots.txt)")
+        example = next(iter(hit.values()))["example"]
+        store.add_action(site.domain, text, ROBOTS_SOURCE, "Owner", link=f"https://{site.domain}/robots.txt",
+                         evidence=f"{day}: e.g. {example}", impact=impact, when=day, key=key)
+        keys += store.action_keys(text, key)
+    return keys, policy
 
 
 def update_first_seen(base: dict | None, sitemap_norms: set[str], day) -> dict[str, str]:
@@ -211,12 +316,11 @@ def job_facts(job: tuple[str, str], f: Fetched, rows: dict, walled: set[str]) ->
 
 
 def _cited_counts(domain: str, day) -> Counter:
+    """Citations per page in the last 30 days of fresh answers (a reused copy is not a citation)."""
     c = Counter()
-    for back in range(0, 30):
-        d = day.fromordinal(day.toordinal() - back)
-        for a in store.read_jsonl(store.data("answers", domain, f"{d}.jsonl")):
-            for cit in a.get("citations", []):
-                c[norm_url(cit["url"])] += 1
+    for a in load_answers(domain, day - timedelta(days=29), day, fresh_only=True):
+        for cit in a.get("citations", []):
+            c[norm_url(cit["url"])] += 1
     return c
 
 
@@ -292,8 +396,19 @@ FIX_TEXT = {
     "canonical": "point the canonical back at the page itself", "jsonld_removed": "restore the JSON-LD blocks",
     "org_removed": "restore Organization schema",
     "title_missing": "restore the <title>", "h1_missing": "restore the H1", "robots_txt": "remove the Disallow for AI crawlers in robots.txt",
+    "robots_training": "confirm the AI-training opt-out in robots.txt is your policy, else remove the Disallow",
     "sitemap_drop": "put the URLs back in the sitemap", "llms_drop": "put the URLs back in llms.txt", "llms_404": "fix or remove dead llms.txt links",
 }
+FIX_OWNER = {"robots_training": "Owner"}     # whose call the fix is; every other regression is Eng's
+ROBOTS_CODES = ("robots_txt", "robots_training")
+
+
+def robots_regression(code: str, domain: str, tokens: list[str]) -> dict:
+    """A robots.txt regression: AI tokens newly disallowed at "/", answer crawlers ("robots_txt") or AI-training
+    tokens ("robots_training")."""
+    text = (f"robots.txt now disallows {', '.join(tokens)}" if code == "robots_txt"
+            else f"robots.txt now opts {', '.join(tokens)} out of AI training")
+    return {"code": code, "url": f"https://{domain}/robots.txt", "ua": "", "tokens": list(tokens), "text": text}
 
 
 def run(ctx: Ctx, site: Site) -> dict:
@@ -317,11 +432,17 @@ def run(ctx: Ctx, site: Site) -> dict:
         base["rows"] = store.read_json(rpath, {}) or {}
     old_rows = (base or {}).get("rows", {})
     first_seen = update_first_seen(base, {norm_url(u) for u in sitemap}, day)
-    urls, full_set = build_page_set(site, sitemap, demand, cited, day, first_seen)
+    audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
+    last_checked = checked_dates(base, audit_rows)
+    urls, full_set = build_page_set(site, sitemap, demand, cited, day, first_seen, last_checked)
     log(f"[{site.domain}] {len(sitemap)} sitemap URLs, checking {len(urls)} today ({len(full_set)} with every crawler)")
+    last_checked.update({norm_url(u): str(day) for u in urls})
+    if sitemap:
+        live_norms = {norm_url(u) for u in sitemap}
+        last_checked = {k: v for k, v in last_checked.items() if k in live_norms}
+    coverage = sitemap_coverage(site, sitemap, last_checked, day)
 
     jobs = [(u, ua) for u in urls for ua in (CRAWLERS if u in full_set else ("Googlebot", "GPTBot"))]
-    audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     conditional = conditional_jobs(jobs, old_rows, full_set, audit_rows, day)
     fetched, walled = fetch_jobs(jobs, old_rows, conditional, site.concurrency)
     all_facts = {f"{u}|{ua}": job_facts((u, ua), f, old_rows, walled) for (u, ua), f in fetched.items()}
@@ -348,7 +469,27 @@ def run(ctx: Ctx, site: Site) -> dict:
         "sitemap_urls": sorted(norm_url(u) for u in sitemap), "sitemap_complete": not sitemap_failures,
         "sitemap_failures": sitemap_failures[:20], "llms_urls": sorted(llms_urls),
         "llms_status": llms_main.status if llms_main else 0, "first_seen": first_seen,
+        "last_checked": dict(sorted(last_checked.items())),
     }
+    # robots.txt against every content path (sitemap URLs, the home page): only when today's robots.txt was read. Only
+    # a complete sitemap read gives every path, so only then do the robots actions report current_keys (C6: what they
+    # no longer find closes). A failed or partial read still raises the blocks it proves and keeps the last complete
+    # read's counts.
+    robots_keys = None
+    robots_tracked: set[str] = set()   # tokens a robots owner action covers today: raised, kept open or accepted
+    prev_blocked = (base or {}).get("robots_blocked") or {}
+    now_state["robots_policy"] = (base or {}).get("robots_policy") or {}
+    if robots_known:
+        complete = bool(sitemap) and not sitemap_failures
+        paths = sorted({_robots_path(u) for u in sitemap if site.owns(u)} | {"/"})
+        found = robots_blocks(robots, paths)
+        robots_tracked = set(found)
+        now_state["robots_blocked"] = found if complete else {**found, **prev_blocked}
+        keys, now_state["robots_policy"] = robots_actions(site, found, len(paths), day, now_state["robots_policy"], complete)
+        if complete:
+            robots_keys = keys
+    else:
+        now_state["robots_blocked"] = prev_blocked
     regs, fixes = [], []
     if base:
         for (u, ua) in jobs:
@@ -359,8 +500,10 @@ def run(ctx: Ctx, site: Site) -> dict:
             fixes += fx
         newly_blocked = sorted(set(now_state["blocked_ai"] or []) - set(base.get("blocked_ai") or [])) if robots_known else []
         unblocked = sorted(set(base.get("blocked_ai") or []) - set(now_state["blocked_ai"] or [])) if robots_known else []
-        if newly_blocked:
-            regs.append({"code": "robots_txt", "url": f"https://{site.domain}/robots.txt", "ua": "", "text": f"robots.txt now disallows {', '.join(newly_blocked)}"})
+        # answer crawlers lose citations (remove the Disallow); AI-training tokens are the owner's policy (confirm it)
+        answer = [t for t in newly_blocked if t in RETRIEVAL_TOKENS]
+        training = [t for t in newly_blocked if t not in RETRIEVAL_TOKENS]
+        regs += [robots_regression(c, site.domain, ts) for c, ts in (("robots_txt", answer), ("robots_training", training)) if ts]
         if unblocked:
             fixes.append({"code": "robots_txt", "url": f"https://{site.domain}/robots.txt", "ua": "", "text": f"robots.txt allows {', '.join(unblocked)} again"})
         if sitemap:  # an unreachable sitemap is not evidence that URLs were dropped
@@ -422,7 +565,13 @@ def run(ctx: Ctx, site: Site) -> dict:
               "revalidated": revalidated, "walled": sorted(walled),
               "regressions": len(regs), "fixes": len(fixes), "first_run": first_run,
               "audited": len(audits), "llms_share": round(llms_share), "blocked_ai": now_state["blocked_ai"], "sitemap_urls": len(sitemap),
-              "quality": quality_result}
+              "quality": quality_result, "sitemap_coverage": coverage,
+              "robots_blocked": {t: b["urls"] for t, b in (now_state["robots_blocked"] or {}).items()}}
+    if robots_keys is not None:   # robots.txt read today: every current robots action, so the sweep closes lifted ones
+        result["current_keys"] = {ROBOTS_SOURCE: robots_keys}
+    if coverage["never_checked"] or (coverage["oldest_days"] or 0) > 7:
+        log(f"[{site.domain}] sitemap coverage: {coverage['checked']} of {coverage['sitemap_urls']} URLs checked, "
+            f"{coverage['never_checked']} never, oldest check {coverage['oldest_check']}")
 
     # ---------- post / DM / silence ----------
     details = ctx.master_link(site, "Crawler change history")
@@ -443,31 +592,39 @@ def run(ctx: Ctx, site: Site) -> dict:
             target = ex["url"] if len(rows_) == 1 else f"{len({r['url'] for r in rows_})} pages, e.g. {', '.join(list(dict.fromkeys(r['url'] for r in rows_))[:2])}"
             ua = ex.get("ua") or "Googlebot"
             repro = f'curl -A "{CRAWLERS.get(ua, CRAWLERS["Googlebot"])}" {ex["url"]}' if ex["url"].startswith("http") else ""
-            lines.append(f"{i}. Eng: {FIX_TEXT.get(code, 'fix')} on {target} — {ex['text']} — repro: {repro}")
+            lines.append(f"{i}. {FIX_OWNER.get(code, 'Eng')}: {FIX_TEXT.get(code, 'fix')} on {target} — {ex['text']} — repro: {repro}")
         why = _group(regs)[3:7] + ([f"fixed: {f}" for f in _group(fixes)[:1]] if fixes else [])
         lines += ["*Why*"] + [f"• {w}" for w in why[:5]] + [f"Details → {details}"]
         result["post"] = publish(ctx, "crawler", site, lines)
         for code, rows_ in grouped.items():
             urls_ = list(dict.fromkeys(r["url"] for r in rows_))
-            store.add_action(site.domain, f"{FIX_TEXT.get(code, 'fix')} on {len(urls_)} page(s), e.g. {urls_[0]}", "crawler monitor", "Eng",
-                             link=urls_[0], evidence=rows_[0]["text"], impact=300.0, when=day, key=f"crawler {code} {day}")
-        blocking = [r for r in regs if r["code"] in ("robots_meta", "app_shell", "robots_txt", "status") and
-                    (r["code"] == "robots_txt" or norm_url(r["url"]) in {norm_url(site.abs(p)) for p in site.critical_pages} | {norm_url(site.home)}
+            evidence = rows_[0]["text"]
+            if code in ROBOTS_CODES:
+                # a token a robots owner action covers (raised, open or accepted) gets no second row with other advice
+                left = [t for r in rows_ for t in r.get("tokens", []) if t not in robots_tracked]
+                if not left:
+                    continue
+                evidence = robots_regression(code, site.domain, left)["text"]
+            store.add_action(site.domain, f"{FIX_TEXT.get(code, 'fix')} on {len(urls_)} page(s), e.g. {urls_[0]}", "crawler monitor",
+                             FIX_OWNER.get(code, "Eng"), link=urls_[0], evidence=evidence, impact=300.0, when=day, key=f"crawler {code} {day}")
+        blocking = [r for r in regs if r["code"] in ("robots_meta", "app_shell", *ROBOTS_CODES, "status") and
+                    (r["code"] in ROBOTS_CODES or norm_url(r["url"]) in {norm_url(site.abs(p)) for p in site.critical_pages} | {norm_url(site.home)}
                      or r.get("ua") in AI_CRAWLERS)]
-        crit = [r for r in blocking if r["code"] == "robots_txt" or norm_url(r["url"]) in {norm_url(site.abs(p)) for p in site.critical_pages} | {norm_url(site.home)}]
+        crit = [r for r in blocking if r["code"] in ROBOTS_CODES or norm_url(r["url"]) in {norm_url(site.abs(p)) for p in site.critical_pages} | {norm_url(site.home)}]
         if crit or len({r["url"] for r in blocking if r["code"] in ("robots_meta", "app_shell")}) >= 3:
             r = (crit or blocking)[0]
             result["dm"] = owner_dm(ctx, "crawler", site, [
                 f"{r['text']} on {len({x['url'] for x in blocking})} pages ({site.domain})",
                 f"Post → reports/{day}/crawler.md",
-                f"Eng: {FIX_TEXT.get(r['code'], 'fix')} — {r['url']}",
+                f"{FIX_OWNER.get(r['code'], 'Eng')}: {FIX_TEXT.get(r['code'], 'fix')} — {r['url']}",
                 f'curl -A "{CRAWLERS.get(r.get("ua") or "GPTBot", CRAWLERS["GPTBot"])}" {r["url"]}'])
     elif weekday == 0:
         last = _days_since_last_regression(site.domain, day)
         lines = [f"*AEO crawler check — {store.fmt_day(day)}* · {len(urls) - len(unverifiable)} pages × {len(CRAWLERS)} crawlers checked · 0 regressions",
                  "Do next: nothing." if not unverifiable else
                  f"Do next: Owner: let the autopilot runner past bot protection ({len(unverifiable)} pages unverifiable, see the action queue).",
-                 f"sitemap coverage {in_sitemap_share:.0f}% · llms.txt coverage {llms_share:.0f}% · {last}"]
+                 f"sitemap coverage {in_sitemap_share:.0f}% · {coverage['checked_7d']} of {coverage['sitemap_urls']} sitemap URLs "
+                 f"checked in 7 days · llms.txt coverage {llms_share:.0f}% · {last}"]
         result["post"] = publish(ctx, "crawler", site, lines)
     else:
         store.log_run("crawler", site.domain, f"no regressions on {len(urls) - len(unverifiable)} pages"

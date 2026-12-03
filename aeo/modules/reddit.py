@@ -89,7 +89,7 @@ def rank(post: dict, site: Site, cited_subs: Counter) -> int:
 
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
-    answers = [a for a in load_answers(site.domain, day - timedelta(days=7), day) if not a.get("error")]
+    answers = [a for a in load_answers(site.domain, day - timedelta(days=7), day, fresh_only=True) if not a.get("error")]
     cites: dict[str, dict] = {}
     for a in answers:
         for c in a.get("citations", []):

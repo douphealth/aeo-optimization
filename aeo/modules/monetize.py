@@ -52,25 +52,30 @@ def affiliate_clicks(site: Site, rows: list[dict], audit_rows: dict, meta: dict)
     outbound = int(float(meta.get("outbound_clicks") or 0))
     sessions = sum(p["sessions"] for p in pages.values())
     tracked = outbound > 0
-    top, zero = [], []
+    top, zero, redirect_gaps = [], [], []
     for k, p in pages.items():
         a = audit_rows.get(k) or {}
         url = a.get("url") or site.abs(p["path"])
         entry = {"url": url, "clicks": p["clicks"], "sessions": p["sessions"],
                  "ctr": round(p["clicks"] / p["sessions"], 3) if p["sessions"] else None,
                  "affiliate_links": a.get("affiliate_links"), "link_domains": dict(p["link_domains"])}
+        has_redirect = any(site.owns(h) for h in (a.get("affiliate_hosts") or []) if h)
+        if has_redirect and p["sessions"] >= ZERO_CLICK_SESSIONS:
+            redirect_gaps.append(entry)
         if p["clicks"]:
             top.append(entry)
         elif (tracked and p["sessions"] >= ZERO_CLICK_SESSIONS and (a.get("affiliate_links") or 0) > 0
-              and not own_links_only(a, site)):   # GA4 outbound clicks cannot see same-site /go/ links
+              and not has_redirect):   # mixed direct/redirect links also lack complete attribution
             zero.append(entry)
     top.sort(key=lambda e: (-e["clicks"], -e["sessions"]))
     zero.sort(key=lambda e: -e["sessions"])
+    redirect_gaps.sort(key=lambda e: -e["sessions"])
     amazon = sum(n for p in pages.values() for d, n in p["link_domains"].items() if AMAZON_HOST.search(d))
     return {"source": "GA4 outbound click events on affiliate hosts", "start": meta.get("start"), "end": meta.get("end"),
             "tracked": tracked, "outbound_clicks": outbound, "clicks": sum(p["clicks"] for p in pages.values()),
             "sessions": sessions, "amazon_clicks": amazon, "ctr_note": "affiliate clicks / sessions on the page",
-            "top": top[:TOP_PAGES], "zero_click": zero[:100]}
+            "top": top[:TOP_PAGES], "zero_click": zero[:100],
+            "redirect_unmeasured_count": len(redirect_gaps), "redirect_unmeasured": redirect_gaps[:100]}
 
 
 def amazonbot_access(crawl_state: dict) -> str:
@@ -91,10 +96,22 @@ def amazon_evidence(aff: dict, audit_rows: dict) -> str:
     return f"{hosts} audited pages link to Amazon" if hosts else ""
 
 
+def channel_summary(rows) -> dict:
+    """Count observed channel signals, not income. Individual channels may overlap."""
+    pages = [r for r in rows if r.get("status") == 200 and r.get("kind") in ("article", "page", "home")]
+    channels = [(bool(r.get("affiliate_links")), bool(r.get("ads")), bool(r.get("email_capture"))) for r in pages]
+    return {"pages": len(pages), "monetized": sum(any(c) for c in channels),
+            "affiliate_pages": sum(c[0] for c in channels), "ad_pages": sum(c[1] for c in channels),
+            "email_capture_pages": sum(c[2] for c in channels),
+            "email_only_pages": sum(c == (False, False, True) for c in channels),
+            "multi_channel_pages": sum(sum(c) > 1 for c in channels),
+            "no_channel_pages": sum(not any(c) for c in channels),
+            "no_disclosure": sum(1 for r in pages if r.get("affiliate_links") and not r.get("disclosure"))}
+
+
 def find(site: Site, audit_rows: dict, ai_cited: Counter) -> tuple[list[dict], dict]:
     items = []
     pages = [r for r in audit_rows.values() if r.get("status") == 200 and r.get("kind") in ("article", "page", "home")]
-    monetized = [r for r in pages if r.get("affiliate_links") or r.get("ads") or r.get("email_capture")]
     for r in pages:
         demand = r.get("demand", 0) or 0
         k = norm_url(r["url"])
@@ -116,11 +133,7 @@ def find(site: Site, audit_rows: dict, ai_cited: Counter) -> tuple[list[dict], d
             items.append({"url": r["url"], "issue": f"cited by AI engines {ai_cited[k]}× and earns nothing",
                           "action": "add a clear next step for AI-referred readers (product pick, tool, opt-in)", "impact": round(2 + ai_cited[k], 1)})
     items.sort(key=lambda i: -i["impact"])
-    summary = {"pages": len(pages), "monetized": len(monetized),
-               "affiliate_pages": sum(1 for r in pages if r.get("affiliate_links")),
-               "ad_pages": sum(1 for r in pages if r.get("ads")),
-               "no_disclosure": sum(1 for r in pages if r.get("affiliate_links") and not r.get("disclosure"))}
-    return items, summary
+    return items, channel_summary(pages)
 
 
 def own_links_only(audit_row: dict, site) -> bool:
@@ -136,7 +149,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         store.log_run("monetize", site.domain, "no page audit yet (run the crawler first)", day)
         return {"items": 0}
     cited = Counter()
-    for a in load_answers(site.domain, day - timedelta(days=28), day):
+    for a in load_answers(site.domain, day - timedelta(days=28), day, fresh_only=True):   # reused copies are not citations
         for c in a.get("citations", []):
             if site.owns(c["url"]):
                 cited[norm_url(c["url"])] += 1
@@ -168,7 +181,7 @@ def run(ctx: Ctx, site: Site) -> dict:
             store.add_action(site.domain, amazon_action(bot), "monetization", ctx.owner, link=AMAZONBOT_DOC,
                              evidence=f"{evidence}; robots.txt: Amazonbot {bot}", impact=1.0, when=day, key=AMAZON_KEY)
     lines = ["*Do next*"] + [f"{n}. {ctx.owner}: {it['action']} · {it['url']} · {it['issue']}" for n, it in enumerate(items[:3], 1)]
-    lines.append(f"*Monetization — {store.fmt_short(day)}* · {summary['monetized']}/{summary['pages']} pages earn · "
+    lines.append(f"*Monetization — {store.fmt_short(day)}* · {summary['monetized']}/{summary['pages']} pages have channel signals · "
                  f"{summary['affiliate_pages']} with affiliate links · {summary['no_disclosure']} missing a disclosure")
     if aff and aff["tracked"]:
         best = aff["top"][0] if aff["top"] else None
@@ -191,7 +204,11 @@ def clicks_items(site: Site, aff: dict) -> list[dict]:
         return [{"url": site.home, "issue": f"GA4 recorded 0 outbound link clicks in 28 days on pages with a combined {aff['sessions']} sessions",
                  "action": "check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured",
                  "impact": 3.0}]
-    return [{"url": e["url"], "issue": f"{e['sessions']} sessions, {e['affiliate_links']} affiliate links, 0 affiliate clicks in 28 days",
+    gaps = aff.get("redirect_unmeasured_count", 0)
+    tracking = [{"url": site.home, "issue": f"{gaps} high-session page(s) use same-site affiliate redirects with incomplete outbound-click attribution",
+                 "action": "instrument an explicit affiliate_click event on same-site redirects and validate it in GA4 before judging conversion",
+                 "impact": 3.0}] if gaps else []
+    return tracking + [{"url": e["url"], "issue": f"{e['sessions']} sessions, {e['affiliate_links']} affiliate links, 0 affiliate clicks in 28 days",
              "action": "check the affiliate links still work and put the top pick next to the answer",
              "impact": round(2 + e["sessions"] / ZERO_CLICK_SESSIONS, 1)} for e in aff["zero_click"]]
 

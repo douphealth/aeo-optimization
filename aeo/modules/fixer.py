@@ -46,7 +46,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-from .. import store
+from .. import coord, store
 from ..config import Site, norm_url
 from ..http import fetch_as, is_challenge, pmap
 from ..page import is_affiliate, parse
@@ -87,7 +87,12 @@ CONTAINER = re.compile(r"<(/?)(div|section|article|main|aside|figure|table|block
 # a product or affiliate box (Amazon picks, AAWP, Lasso): its text is the box's, not the article's
 AFFILIATE_BOX = re.compile(r"check price|\brel\s*=\s*[\"'][^\"']*sponsored|[?&]tag=[\w-]+-2\d|amzn\.to|amazon\.[a-z.]+/|"
                            r"data-asins?\b|quick-picks|product-box|\baawp|\blasso", re.I)
-BOX_MARK = re.compile(r"data-asins?|quick-picks|product-box|product-card|aawp|lasso|affiliate-box|amazon-box", re.I)
+BOX_MARK = re.compile(r"data-asins?\b|quick-picks|product-box|product-card|\baawp|\blasso|affiliate-box|amazon-box", re.I)
+# a callout drawn by hand: a class that names one, or inline styling that sets it apart (a coloured background or a
+# border); only for a box inside the article, never a wrapper around most of it
+CALLOUT_CLASS = re.compile(r"\bclass\s*=\s*[\"'][^\"']*(summary|callout|pick|tip|alert|notice|highlight|takeaway|"
+                           r"info-?box|note-?box|cta|verdict)", re.I)
+CALLOUT_STYLE = re.compile(r"\bstyle\s*=\s*[\"'][^\"']*(background(-color|-image)?\s*:|border-left\s*:|border\s*:)", re.I)
 # reference lists: a link there would read as part of someone else's title
 REFERENCE_TEXT = re.compile(r"^\s*(\[\d+\]|\(\d+\)|sources?\b|references?\b|citations?\b|further reading\b|bibliography\b|"
                             r"works cited\b|notes?:)", re.I)
@@ -195,6 +200,11 @@ def _prose(raw: str, masked: str, pm: re.Match) -> bool:
     for tag, at in stack:
         opening = raw[at:masked.index(">", at) + 1]
         if BOX_MARK.search(opening):          # a product box says so in its own markup, whatever its size
+            return False
+    for tag, at in stack:
+        opening = raw[at:masked.index(">", at) + 1]
+        if (CALLOUT_CLASS.search(opening) or CALLOUT_STYLE.search(opening)) and \
+                _element_end(masked, tag, at) - at < 0.5 * len(raw):
             return False
     if stack:
         tag, at = stack[-1]
@@ -450,6 +460,15 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset()) -> dict[str, dict
     return out
 
 
+def _sibling_hold(site: Site, url: str, day) -> str:
+    """Why a sibling engine's recent save of this post makes this fix wait, or "" (no run coordination: never)."""
+    co = coord.active()
+    if co is None or not url:
+        return ""
+    d = co.post_recently_edited(site.domain, url, today=day)
+    return "" if d.go else f"{d.reason}; tried again on a later run"
+
+
 def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str],
              corpus: dict[str, dict] | None = None, rank=None, keep: bool = False) -> dict:
     """internal_links: add one contextual link to the target from a post where an anchor already reads naturally.
@@ -500,6 +519,10 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
         if key in touched:
             busy = True
             why.append(f"{urlsplit(src).path}: already edited this run")
+            continue
+        if held := _sibling_hold(site, src, ctx.day):
+            busy = True           # a wait, not a verdict on the wording: the job is deferred and tried again
+            why.append(f"{urlsplit(src).path}: {held}")
             continue
         if post is None or corpus is not None:
             fresh = wp.get(post["kind"], post["id"]) if post is not None else wp.find(src)
@@ -836,6 +859,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
                        "detail": f"{cap} saves that move a modified date already made on {site.domain} today "
                                  "(non_substantive_daily_cap); the AEO helper (infra/install_helper.py) lets these fixes keep dates"}
+            elif fix != "internal_links" and (held := _sibling_hold(site, job["url"], ctx.day)):
+                rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
+                       "detail": held}
             elif fix != "internal_links" and norm_url(job["url"]) in touched:
                 rec = {"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "deferred",
                        "detail": "the post was already edited this run"}
@@ -950,7 +976,7 @@ def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) 
         time.sleep(3)
         live = fetch_as(source, "Googlebot")
         if live.status == 200 and not is_challenge(live.status, live.headers, live.text):
-            still = norm_url(target) in {norm_url(u) for u in parse(source, live.text).internal_links} and LINK_MARK in live.text
+            still = remove_engine_link(live.text, target, source)[1] > 0     # only the engine's own link counts
             rec["detail"] += "; the live page still shows a link to the target (cache?)" if still else "; gone from the live page"
         else:
             rec["detail"] += f"; live page not checked (HTTP {live.status or live.error})"

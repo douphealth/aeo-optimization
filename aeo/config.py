@@ -5,6 +5,7 @@ Claude model that drafts fixes, budgets and what the engine may change on its ow
 """
 from __future__ import annotations
 
+import math
 import os
 import re
 from dataclasses import dataclass, field
@@ -79,6 +80,10 @@ class Site:
             self.owned_domains = [self.domain, *self.owned_domains]
         if self.non_substantive_daily_cap is not None:
             self.non_substantive_daily_cap = _count(self.non_substantive_daily_cap, f"{self.domain}: non_substantive_daily_cap")
+        if self.value_per_visit is not None:
+            if (isinstance(self.value_per_visit, bool) or not isinstance(self.value_per_visit, (int, float))
+                    or not math.isfinite(self.value_per_visit) or self.value_per_visit < 0):
+                raise ValueError(f"{self.domain}: value_per_visit must be a finite nonnegative revenue per organic visit")
         self.comparisons_used = _names(self.comparisons_used, f"{self.domain}: comparisons_used")
 
     @property

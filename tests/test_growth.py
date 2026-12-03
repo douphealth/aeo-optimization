@@ -483,3 +483,21 @@ def test_split_queries_are_not_also_striking_items():
         {"page": "https://x.com/a/", "query": "how to grow philodendron", "clicks": 1, "impressions": 400, "position": 7.0},
         {"page": "https://x.com/b/", "query": "how to grow philodendron", "clicks": 0, "impressions": 120, "position": 11.0}])
     assert not find(SITE, sd, {}, {}, covered=set(), covered_queries={"how to grow philodendron"})
+
+
+def test_revenue_priority_is_separate_from_click_priority():
+    from aeo.modules.plan import gap
+    unknown = gap("ctr_opportunity", "a", "https://example.com/a/", 28, "", "agent", None)
+    zero = gap("ctr_opportunity", "a", "https://example.com/a/", 28, "", "agent", 0)
+    valued = gap("ctr_opportunity", "a", "https://example.com/a/", 28, "", "agent", 0.2)
+    assert unknown["score"] == zero["score"] == valued["score"] == 180
+    assert "revenue_score" not in unknown and zero["revenue_score"] == 0
+    assert valued["adjusted_monthly_value"] == 3.0 and valued["revenue_score"] == 36.0
+
+
+def test_invalid_visit_values_are_rejected():
+    import pytest
+    from aeo.config import Site
+    for value in (True, -1, float("nan"), float("inf"), "0.02"):
+        with pytest.raises(ValueError, match="value_per_visit"):
+            Site(domain="example.com", value_per_visit=value)

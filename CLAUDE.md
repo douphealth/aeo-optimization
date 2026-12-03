@@ -20,6 +20,8 @@ GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
 | search-console-seo | `aeo/modules/gsc.py` (runs `aeo/vendor/search_console_seo/gsc_analyze.py`) | `python -m aeo gsc` |
 | new-business-pitch-builder | `aeo/modules/pitch.py` (runs `aeo/vendor/pitch_builder/build_pitch.py`); its method drives `plan.py` | `python -m aeo pitch …`, `python -m aeo plan` |
 | portfolio-growth-command-center | `aeo/modules/triage.py` (runs `aeo/vendor/portfolio_growth/classify_url_inventory.py`); `fixer.py` gates writes with its `validate_action_plan.py` | `python -m aeo triage` |
+| none: revenue per organic visit, measured in GA4 (morning cadence, after `alert`; no API calls) | `aeo/modules/revenue.py` (reads `data/search/<domain>/ga4_revenue.json`, writes `data/revenue/<domain>.json` and `portfolio.json`; `plan.py` reads its value per visit; shapes in `docs/engine-contracts.md` C9) | `python -m aeo revenue` |
+| none: GEO/AEO evidence per site (morning cadence, after `revenue`; no API calls) | `aeo/modules/geo.py` (reads only files other modules wrote; writes `data/geo/<domain>.json`) | `python -m aeo geo` |
 
 Beyond the skills: `answers.py` (the AI-answer tracker), `opportunities.py` (SEO), `monetize.py`,
 `generate.py` (llms.txt + JSON-LD), `fixer.py` (WordPress fixes, opt-in), `indexation.py` (Google index
@@ -44,7 +46,8 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   to look fresh.
 - `store.sweep` closes an action only when its module reported, for that site and that run, the keys of every
   current finding (`current_keys`, C6) and the action's key is not among them. Opt in only a module that recomputes
-  all its findings (today gsc, bing, monetize, links), never an event-style one.
+  all its findings (today gsc, bing, monetize, links, opportunities, triage, and the crawler's robots.txt actions
+  `crawler monitor:robots`, only on runs that read robots.txt and the whole sitemap), never an event-style one.
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
   Drafts (Reddit replies, outreach) are for the owner to review and send by hand.
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;

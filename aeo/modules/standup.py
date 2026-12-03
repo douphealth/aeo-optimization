@@ -73,8 +73,15 @@ def _yesterday_lines(site: Site, start: date, end: date, closed: list[dict], own
     fixlog = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
     applied = [f for f in fixlog if in_window(f.get("date", "")) and f.get("result") == "live"]
     out = []
-    if changelog or applied:
-        out.append(f"• shipped: {len(changelog)} pages published/updated · {len(applied)} AEO fixes live" + (f" · e.g. {applied[0]['url']}" if applied else ""))
+    # Changelog also contains URL Inspection, refresh and other events. Only count
+    # distinct URLs in the publish-to-index records, not arbitrary changelog lines.
+    publications = {m.group(1) for line in changelog
+                    if (m := re.match(r"- \d{4}-\d{2}-\d{2} published (https?://\S+?);", line))}
+    inspections = sum(1 for line in changelog if re.match(r"- \d{4}-\d{2}-\d{2} GSC inspection of ", line))
+    if publications or applied:
+        out.append(f"• shipped: {len(publications)} distinct publication/update checks · {len(applied)} AEO fixes live" + (f" · e.g. {applied[0]['url']}" if applied else ""))
+    if inspections:
+        out.append(f"• inspected: {inspections} separate Google URL Inspection result(s)")
     if regs or fixes:
         out.append(f"• site/technical: {regs} crawler regressions caught · {fixes} fixed")
     if alerts:

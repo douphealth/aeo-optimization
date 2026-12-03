@@ -21,6 +21,7 @@
     decisions: { sort: "applied", dir: -1, page: 0 },
     google: { sort: "start", dir: -1, page: 0 },
     quality: {},   // one table state per site: {sort, dir, page}
+    intel: { sort: "revenue_score", dir: -1, page: 0, rsort: "site", rdir: 1, rpage: 0, csort: "site", cdir: 1, cpage: 0, fsort: "site", fdir: 1, fpage: 0, osort: "site", odir: 1, opage: 0 },
   };
   // Google's own pages, cited wherever the dashboard states one of its rules
   const G = {
@@ -115,6 +116,7 @@
     mail: "M3 6h18v12H3zM3 7l9 6 9-6",
     shield: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5",
     unlock: "M6 11h12v10H6zM9 11V7a3 3 0 0 1 5.8-1",
+    pulse: "M3 12h4l3-7 4 14 3-7h4",
   };
   function icon(name, cls) {
     return sv("svg", { viewBox: "0 0 24 24", class: "icon" + (cls ? " " + cls : ""), "aria-hidden": "true", focusable: "false" }, sv("path", { d: ICONS[name] || "" }));
@@ -478,8 +480,12 @@
         c.nosort ? c.label : h("button", { type: "button", onclick: () => { if (st[sk] === c.key) st[dk] *= -1; else { st[sk] = c.key; st[dk] = c.num ? -1 : 1; } st[pk] = 0; render(); } }, c.label));
     }));
     const body = view.map((r) => h("tr", onRow ? { class: "click", tabindex: "0", onclick: (e) => { if (!e.target.closest("a,button")) onRow(r); }, onkeydown: (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); onRow(r); } } } : null,
-      cols.map((c) => h("td", { class: (c.num ? "num " : "") + (c.cls || "") }, c.render ? c.render(r) : (c.num ? num(r[c.key]) : (r[c.key] ?? ""))))));
-    return h("div", { class: "table-wrap", id: opts.id || null },
+      cols.map((c) => {
+        const v = c.render ? c.render(r) : (c.num ? num(r[c.key]) : (r[c.key] ?? ""));
+        return h("td", { class: (c.num ? "num " : "") + (c.cls || ""), "data-label": opts.stack ? String(c.label) : null }, opts.stack ? h("div", { class: "td-v" }, v) : v);
+      })));
+    // opts.stack: on narrow screens each row becomes a labelled block (app.css .table-wrap.stack), no sideways scroll
+    return h("div", { class: "table-wrap" + (opts.stack ? " stack" : ""), id: opts.id || null },
       h("table", null, opts.caption ? h("caption", { class: "sr" }, opts.caption) : null, h("thead", null, head), h("tbody", null, body)), pager);
   }
 
@@ -931,9 +937,10 @@
         detail: `No ${wp.length === 1 ? wp[0].secret : "WP_AUTH_<DOMAIN>"} secret in the last run, so fixes and approved refreshes cannot be saved there.`,
         acts: [h("a", { class: "btn small", href: "#/settings/secrets" }, "How to connect")] });
     }
+    const problemTitle = { index_coverage: "Google index coverage loss", gsc_coverage: "Search Console coverage" };
     for (const p of su.problems || []) {
       if (only && !(p.sites || []).includes(only)) continue;
-      items.push({ group: "setup", tone: "warn", icon: "alert", title: "Search data is stale or missing", detail: p.text,
+      items.push({ group: "setup", tone: "warn", icon: "alert", title: problemTitle[p.kind] || "Search data is stale or missing", detail: p.text,
         acts: [h("a", { class: "btn small", href: "#/settings/data" }, "Data sources")] });
     }
     return items;
@@ -1292,6 +1299,7 @@
         h("div", { class: "stack" }, googleCard(), autopilotCard())),
       kpiGrid(one),
       clicksCard(one),
+      intelSummaryCard(one),
       one ? null : unlockCard(3),
       block({ title: one ? "This site" : "Sites", sub: "Health names the biggest flag: index share, AI bots blocked, a 25%+ click drop (on 20+ prior clicks) or stale data. Lines: Google and Bing clicks per day." },
         h("div", { class: "cards" }, sites.map(siteCard))),
@@ -1595,8 +1603,9 @@
         h("section", { class: "card" }, h("h3", null, "Automatic fixes"),
           h("p", { class: "note" }, wp ? (wp.set ? `${wp.secret} is set.` : `${wp.secret} is not set, so nothing is saved to WordPress yet.`) : "WordPress status unknown."),
           h("div", { class: "controls-grid" }, FIXES.map((f) => fixSwitch(s, f)))))),
+      intelSiteSection(domain),
       h("p", { class: "note" }, "Filtered views for this site: ", h("a", { href: "#/pages" }, "pages"), " · ", h("a", { href: "#/actions" }, "actions"), " · ",
-        h("a", { href: "#/indexation" }, "indexation"), " · ", h("a", { href: "#/refresh" }, "refreshes")),
+        h("a", { href: "#/indexation" }, "indexation"), " · ", h("a", { href: "#/refresh" }, "refreshes"), " · ", h("a", { href: "#/intel" }, "growth intelligence")),
     ];
   }
 
@@ -2197,7 +2206,8 @@
     const conn = DATA.connections || {};
     const status = (v) => (v === true ? badge("set", "good") : v === false ? badge("missing", "bad") : badge("unknown", "muted"));
     const crow = Object.entries(conn.sites || {}).filter(([d]) => !state.site || d === state.site).flatMap(([d, v]) =>
-      Object.entries(v || {}).filter(([k, e]) => k !== "wordpress" && e && typeof e === "object").map(([k, e]) => ({ site: d, kind: k, ...e })));
+      // one row per source: an object without a status (the WordPress secret, an older check's per-site freshness) is not one
+      Object.entries(v || {}).filter(([k, e]) => k !== "wordpress" && e && typeof e === "object" && e.status).map(([k, e]) => ({ site: d, kind: k, ...e })));
     const kindLabel = { gsc: "Search Console", url_inspection: "URL Inspection", bing: "Bing Webmaster", ga4: "GA4" };
     const theme = (() => { try { return localStorage.getItem("aeo-theme") || ""; } catch (e) { return ""; } })();
     const sites = state.site ? DATA.sites.filter((s) => s.domain === state.site) : DATA.sites;
@@ -2259,11 +2269,384 @@
     ];
   }
 
+  /* ---------------- Growth intelligence (data.json `intel`, built by aeo/site.py _intel) ----------------
+     Missing data stays missing (never 0), money is shown in its own currency and never added to clicks,
+     sessions or another currency, and estimates say est. */
+  const INTEL_FILL = {
+    plan: { cmd: "python -m aeo plan", needs: "value_per_visit in sites.yaml (owner_set) or measured revenue" },
+    revenue: { cmd: "python -m aeo revenue", needs: "GA4 revenue through GSC_SERVICE_ACCOUNT_JSON, or value_per_visit in sites.yaml" },
+    geo: { cmd: "python -m aeo geo" },
+    coord: { cmd: "python -m aeo coord" },
+    gsc: { cmd: "python -m aeo pull", needs: "GSC_SERVICE_ACCOUNT_JSON" },
+    ga4: { cmd: "python -m aeo pull", needs: "ga4_properties in sites.yaml and GSC_SERVICE_ACCOUNT_JSON" },
+    bing: { cmd: "python -m aeo pull", needs: "BING_API_KEY" },
+    url_inspection: { cmd: "python -m aeo pull", needs: "GSC_SERVICE_ACCOUNT_JSON" },
+    answers: { cmd: "python -m aeo answers", needs: "OPENAI_API_KEY, PERPLEXITY_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY" },
+    publish_index: { cmd: "python -m aeo publish-index" },
+    crawl: { cmd: "python -m aeo crawl" },
+    site: { cmd: "python -m aeo site" },
+  };
+  const SRC_LABEL = { gsc: "Search Console", ga4: "GA4", bing: "Bing", url_inspection: "URL Inspection", answers: "AI answers", publish_index: "Publish-to-index", crawl: "Crawl" };
+  const FRESH_KEYS = ["gsc", "ga4", "bing", "url_inspection", "publish_index", "crawl"];
+  const CHANNEL_SRC = ["gsc", "ga4", "bing", "url_inspection", "answers"];
+  const GA4_CHANNELS = ["Organic Search", "AI Assistant", "Direct", "Referral", "Organic Social"];
+  const REV_STATUS = { measured: ["Measured", "good"], owner_set: ["Owner-set", "info"], not_tracked: ["Not tracked", "warn"], no_ga4: ["No GA4", "warn"], missing: ["Missing", "muted"], unknown: ["Status unknown", "muted"] };
+  const GAP_SRC = { revenue: "revenue", ga4: "GA4", monetize: "monetization", ga4_affiliate: "GA4 affiliate clicks" };
+  const intel = () => (DATA && DATA.intel) || null;
+  const intelSites = () => (state.site ? DATA.sites.filter((s) => s.domain === state.site) : DATA.sites).map((s) => s.domain);
+  const plural = (n, word) => `${num(n)} ${word}${n === 1 ? "" : "s"}`;
+  function fillHint(key) {
+    const f = INTEL_FILL[key];
+    return f ? ["Fill it with ", h("code", null, f.cmd), f.needs ? ` (needs ${f.needs})` : "", "."] : null;
+  }
+  const fillText = (key) => (INTEL_FILL[key] ? INTEL_FILL[key].cmd + (INTEL_FILL[key].needs ? ` (needs ${INTEL_FILL[key].needs})` : "") : "");
+  function missingBox(msg, key) { return h("div", { class: "empty" }, msg, " ", fillHint(key)); }
+  const noIntel = () => missingBox("This build has no growth intelligence (data.json has no intel key).", "site");
+  function money(v, cur, digits) {
+    if (!isNum(v)) return "—";
+    const d = digits ?? (Math.abs(v) < 1 && v !== 0 ? 4 : 2);
+    if (cur) {
+      try { return new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: d }).format(v); } catch (e) { /* not an ISO code */ }
+      return `${v.toLocaleString("en-US", { maximumFractionDigits: d })} ${cur}`;
+    }
+    return v.toLocaleString("en-US", { maximumFractionDigits: d });
+  }
+  function revBadge(status) { const [t, tone] = REV_STATUS[status] || REV_STATUS.unknown; return badge(t, tone); }
+  function basisBadge(b) {
+    return b === "measured" ? badge("measured", "good") : b === "owner_set" ? badge("owner_set", "info") : badge(b ? String(b) : "basis unknown", "muted");
+  }
+  function srcBadge(st, key) {
+    if (!st || st.status === "missing" || !st.end) return h("span", { class: "badge b-warn", title: `${SRC_LABEL[key] || key} missing. ${fillText(key)}` }, "missing");
+    const stale = st.stale === true || st.status === "stale";
+    const tone = st.status === "error" ? "bad" : stale ? "warn" : "good";
+    const age = isNum(st.age_days) ? `${st.age_days}d` : "";
+    const title = `${SRC_LABEL[key] || key}: data to ${fmtDay(st.end)}${age ? `, ${age} old` : ""}${isNum(st.cadence_days) ? `, expected every ${st.cadence_days}d` : ""}`;
+    return h("span", { class: "badge b-" + tone, title }, st.status === "error" ? "error" : stale ? `stale · ${age}` : age || "ok");
+  }
+  function tileText(label, text, off) {
+    return h("div", { class: "tile" }, h("div", { class: "n" + (off ? " off" : "") }, text), h("div", { class: "l" }, label));
+  }
+  function intelCounts(sites) {
+    const I = intel() || {};
+    const c = { stale: 0, missing: 0, gaps: 0, gapSites: 0, measured: 0, sites: sites.length };
+    for (const d of sites) {
+      const f = (I.freshness || {})[d] || {};
+      for (const k of FRESH_KEYS) {
+        const x = f[k];
+        if (!x || x.status === "missing" || !x.end) c.missing++;
+        else if (x.stale === true || x.status === "stale") c.stale++;
+      }
+      const g = ((I.tracking_gaps || {})[d] || []).length;
+      c.gaps += g;
+      if (g) c.gapSites++;
+      if ((((I.revenue || {}).sites || {})[d] || {}).status === "measured") c.measured++;
+    }
+    return c;
+  }
+
+  function intelPriorities() {
+    const P = (intel() || {}).priorities;
+    const sub = "Plan work ranked by its estimated value per week of effort (revenue score = adj. clicks × value per visit × 12 ÷ weeks). " +
+      "Value and clicks are separate columns and never added. Estimates against a CTR curve after confidence haircuts (est.).";
+    if (!P || P.status !== "ok") {
+      return block({ id: "intel-priorities", title: "Revenue priorities", sub },
+        missingBox("No revenue-weighted priorities yet: data/plan/portfolio.json has no revenue_top.", "plan"));
+    }
+    const rows = bySite(DATA.plan_revenue_top || []);
+    const valued = P.value_sites || [];
+    if (!rows.length) {
+      return block({ id: "intel-priorities", title: "Revenue priorities", sub },
+        missingBox(valued.length ? `No valued work for ${state.site ? siteName(state.site) : "these sites"} in the plan of ${fmtDay(P.updated)}.`
+          : "No site sets value_per_visit in sites.yaml, so no work is valued in money; clicks stay ranked in the 90-day plan.", "plan"));
+    }
+    return block({ id: "intel-priorities", title: "Revenue priorities", sub: sub + ` Plan of ${fmtDay(P.updated)}; valued sites: ${valued.map(siteName).join(", ") || "—"}.` },
+      table([
+        { key: "revenue_score", label: "Revenue score", num: true },
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "title", label: "Work", cls: "title-cell", render: (r) => [h("div", null, r.title), r.page ? link(r.page, pagePath(r.page), "url") : null, r.evidence ? h("div", { class: "url" }, r.evidence) : null] },
+        { key: "adjusted_monthly_value", label: "Est. value/mo", num: true, render: (r) => (isNum(r.adjusted_monthly_value) ? "≈ " + money(r.adjusted_monthly_value, null, 2) + " est." : "—") },
+        { key: "value_basis", label: "Value basis", render: (r) => basisBadge(r.value_basis) },
+        { key: "adjusted_monthly_clicks", label: "Est. clicks/mo (adj.)", num: true },
+        { key: "confidence", label: "Conf.", render: (r) => pct(r.confidence), sort: (r) => r.confidence },
+        { key: "effort_weeks", label: "Weeks", num: true },
+        { key: "owner", label: "Owner" },
+      ], rows, state.intel, null, null, { pageSize: 15, id: "t-intel-pri", stack: true, caption: "Revenue priorities" }),
+      h("p", { class: "note" }, "owner_set: the value per visit you set in sites.yaml (no currency stated there). measured: revenue the engine measured. Basis unknown: the plan row's value does not match either."));
+  }
+
+  function rollupCard(g) {
+    const period = g.start || g.end ? `${fmtDay(g.start)} to ${fmtDay(g.end)}` : "—";
+    return h("div", { class: "card" },
+      h("h3", null, `${g.currency}: ${money(g.revenue_per_organic_visit, g.currency)} per organic visit`),
+      h("div", { class: "lines" },
+        line("Organic revenue", money(g.organic_revenue, g.currency, 2)), line("Organic sessions", num(g.organic_sessions)),
+        line("Sites", (g.sites || []).map(siteName).join(", ") || "—"), line("Period", period + (g.periods_differ ? " (sites differ)" : ""))),
+      (g.left_out || []).length ? h("p", { class: "note" }, `Left out, revenue or sessions missing: ${g.left_out.map(siteName).join(", ")}.`) : null);
+  }
+  function rpvCell(r) {
+    if (isNum(r.revenue_per_organic_visit)) {
+      return [money(r.revenue_per_organic_visit, r.currency), r.currency ? null : h("div", { class: "cell-sub" }, "no currency stated"),
+        r.rpv_computed ? h("div", { class: "cell-sub" }, "revenue ÷ sessions") : null];
+    }
+    const word = { not_tracked: "not tracked", no_ga4: "no GA4", missing: "missing" }[r.status] || "missing";
+    return [h("span", { class: "muted-text" }, word),
+      isNum(r.owner_value_per_visit) ? h("div", { class: "cell-sub" }, `owner-set ${money(r.owner_value_per_visit, null)} per visit (sites.yaml, no currency)`) : null];
+  }
+  function intelRevenue() {
+    const I = intel();
+    const sub = "Per site, from data/revenue/<site>.json. Each currency is rolled up on its own and never added to another; " +
+      "missing revenue is shown as missing, not 0. Revenue is never added to clicks or AI visibility.";
+    if (!I) return block({ id: "intel-revenue", title: "Revenue per organic visit", sub }, noIntel());
+    const R = (I.revenue || {}).sites || {};
+    const rows = intelSites().map((d) => ({ ...(R[d] || { status: "missing" }), site: d }));
+    const missing = rows.filter((r) => r.status === "missing").length;
+    const rollup = state.site ? [] : ((I.revenue || {}).rollup || []);
+    return block({ id: "intel-revenue", title: "Revenue per organic visit", sub },
+      rollup.length ? h("div", { class: "cards intel-gap" }, rollup.map(rollupCard)) : null,
+      rows.length && missing === rows.length
+        ? missingBox(`No revenue data yet for ${rows.length === 1 ? siteName(rows[0].site) : `any of ${rows.length} sites`} (data/revenue/<site>.json).`, "revenue")
+        : missing ? h("p", { class: "note" }, `${plural(missing, "site")} without revenue data. `, fillHint("revenue")) : null,
+      rows.length ? table([
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "status", label: "Status", render: (r) => revBadge(r.status) },
+        { key: "revenue_per_organic_visit", label: "Revenue per organic visit", nosort: true, render: rpvCell },
+        { key: "organic_revenue", label: "Organic revenue", nosort: true, render: (r) => [money(r.organic_revenue, r.currency, 2),
+          r.revenue_by_type ? h("div", { class: "cell-sub" }, Object.entries(r.revenue_by_type).map(([k, v]) => `${k} ${money(v, r.currency, 2)}`).join(" · ")) : null] },
+        { key: "organic_sessions", label: "Organic sessions", num: true },
+        { key: "currency", label: "Currency", render: (r) => r.currency || "—" },
+        { key: "period", label: "Period · attribution", nosort: true, render: (r) => h("span", { class: "cell-sub" },
+          [r.period ? `${fmtDay(r.period.start)} to ${fmtDay(r.period.end)}` : "period —", r.attribution ? r.attribution : null].filter(Boolean).join(" · ")) },
+      ], rows, state.intel, ["rsort", "rdir", "rpage"], null, { id: "t-intel-rev", stack: true, caption: "Revenue per organic visit by site" }) : null);
+  }
+
+  function intelChannels() {
+    const I = intel();
+    const sub = "Which data sources each site has (age to the build day) and GA4 sessions by channel over GA4's window. " +
+      "AI Assistant is GA4's channel; the source list also counts AI referrers GA4 files elsewhere. Sessions, not clicks.";
+    if (!I) return block({ id: "intel-channels", title: "Channel coverage", sub }, noIntel());
+    const C = I.channels || {};
+    const rows = intelSites().map((d) => ({ ...(C[d] || {}), site: d }));
+    const ga = (r) => (r.ga4 && r.ga4.status === "ok" ? r.ga4 : null);
+    const chVal = (r, name) => (ga(r) ? ((ga(r).by_channel || {})[name] || 0) : null);   // GA4 lists every channel it saw
+    const cols = [{ key: "site", label: "Site", render: (r) => siteName(r.site) }]
+      .concat(CHANNEL_SRC.map((k) => ({ key: "src_" + k, label: SRC_LABEL[k], nosort: true, render: (r) => srcBadge((r.sources || {})[k], k) })))
+      .concat(GA4_CHANNELS.map((name, i) => ({ key: "ch_" + name, label: name, num: true, sort: (r) => chVal(r, name),
+        render: (r) => (ga(r) ? num(chVal(r, name)) : i > 0 ? "—" : h("span", { class: "muted-text" }, r.ga4 && r.ga4.status === "empty" ? "no sessions recorded" : "GA4 missing")) })))
+      .concat([{ key: "ga4_window", label: "GA4 window", nosort: true, render: (r) => (ga(r) ? `${fmtDay(ga(r).start)} to ${fmtDay(ga(r).end)}` : "—") }]);
+    const ai = rows.filter((r) => ga(r) && (ga(r).ai_sources || []).length);
+    const noGa = rows.filter((r) => !ga(r) && !(r.ga4 && r.ga4.status === "empty"));
+    const emptyGa = rows.filter((r) => r.ga4 && r.ga4.status === "empty");
+    return block({ id: "intel-channels", title: "Channel coverage", sub },
+      table(cols, rows, state.intel, ["csort", "cdir", "cpage"], null, { id: "t-intel-ch", stack: true, caption: "Data sources and GA4 channel sessions by site" }),
+      noGa.length ? h("p", { class: "note" }, `GA4 missing for ${noGa.map((r) => siteName(r.site)).join(", ")}. `, fillHint("ga4")) : null,
+      emptyGa.length ? h("p", { class: "note" }, `GA4 is connected but recorded no sessions for ${emptyGa.map((r) => siteName(r.site)).join(", ")}: see Tracking gaps.`) : null,
+      ai.length ? h("div", { class: "card intel-gap" }, h("h3", null, "AI-assistant sessions by source"),
+        h("ul", { class: "plain" }, ai.map((r) => h("li", null, h("strong", null, siteName(r.site)), `: ${plural(ga(r).ai_sessions, "session")} · `,
+          ga(r).ai_sources.map((x) => `${x.source} ${num(x.sessions)}`).join(" · "))))) : null);
+  }
+
+  function gapList(items) {
+    return h("ul", { class: "gap-list" }, items.map((g) => h("li", null,
+      h("div", { class: "gap-text" }, g.text), g.fix ? h("div", { class: "note flush" }, h("strong", null, "Fix: "), g.fix) : null,
+      h("div", { class: "meta" }, badge(GAP_SRC[g.source] || g.source || "—", "muted")))));
+  }
+  function intelGaps() {
+    const I = intel();
+    const sub = "Measurement holes that hide revenue or AI traffic, merged from the revenue module, monetization and GA4's affiliate-click export. One finding is listed once.";
+    if (!I) return block({ id: "intel-gaps", title: "Tracking gaps", sub }, noIntel());
+    const T = I.tracking_gaps || {};
+    const sites = intelSites();
+    const withGaps = sites.filter((d) => (T[d] || []).length);
+    const clean = sites.filter((d) => Array.isArray(T[d]) && !T[d].length);
+    return block({ id: "intel-gaps", title: "Tracking gaps", sub },
+      withGaps.length ? h("div", { class: "cards" }, withGaps.map((d) => h("div", { class: "card" }, h("h3", null, siteName(d)), gapList(T[d]))))
+        : h("p", { class: "note" }, "No tracking gap found in the revenue, monetization and GA4 data this build read."),
+      clean.length && withGaps.length ? h("p", { class: "note" }, `No gap found for ${clean.map(siteName).join(", ")}.`) : null);
+  }
+
+  function freshCell(f, k) {
+    return h("div", { class: "fresh" }, srcBadge(f, k), f && f.end ? h("div", { class: "cell-sub" }, "to " + fmtDay(f.end)) : null);
+  }
+  function intelFreshness() {
+    const I = intel();
+    if (!I) return block({ id: "intel-fresh", title: "Source freshness" }, noIntel());
+    const F = I.freshness || {}, cad = I.cadence_days || {};
+    const rows = intelSites().map((d) => ({ ...(F[d] || {}), site: d }));
+    const c = intelCounts(intelSites());
+    const bad = FRESH_KEYS.filter((k) => rows.some((r) => !r[k] || !r[k].end || r[k].stale === true || r[k].status === "stale"));
+    return block({ id: "intel-fresh", title: "Source freshness",
+      sub: `${plural(c.stale, "stale source")}, ${num(c.missing)} missing. Age counts from each source's last data day to ${fmtDay(DATA.today)}; stale means older than its expected cadence (in the column head).` },
+      table([{ key: "site", label: "Site", render: (r) => siteName(r.site) }].concat(FRESH_KEYS.map((k) => ({
+        key: k, label: `${SRC_LABEL[k]} (${isNum(cad[k]) ? cad[k] + "d" : "?"})`, sort: (r) => (r[k] && isNum(r[k].age_days) ? r[k].age_days : null), render: (r) => freshCell(r[k], k) }))),
+      rows, state.intel, ["fsort", "fdir", "fpage"], null, { id: "t-intel-fresh", stack: true, caption: "Source freshness by site" }),
+      bad.length ? h("div", { class: "card intel-gap" }, h("h3", null, "Refresh what is stale or missing"),
+        h("ul", { class: "plain" }, bad.map((k) => h("li", null, h("strong", null, SRC_LABEL[k] + ": "), h("code", null, INTEL_FILL[k].cmd),
+          INTEL_FILL[k].needs ? ` (needs ${INTEL_FILL[k].needs})` : "")))) : null);
+  }
+
+  function geoAction(a) {
+    const conf = isNum(a.confidence) ? (a.confidence <= 1 ? pct(a.confidence) : num(a.confidence)) + " conf." : a.confidence ? `${a.confidence} conf.` : null;
+    const imp = isNum(a.est_impact) ? `est. ${a.est_impact > 0 ? "+" : ""}${num(a.est_impact)}${a.impact_unit ? " " + a.impact_unit : ""}` : a.est_impact ? (/^est\.?\s/i.test(String(a.est_impact)) ? String(a.est_impact) : `est. ${a.est_impact}`) : null;
+    return h("li", null, h("div", { class: "gap-text" }, a.url ? link(a.url, a.title) : a.title),
+      a.evidence ? h("div", { class: "note flush" }, a.evidence) : null,
+      h("div", { class: "meta" }, imp ? badge(imp, "info") : badge("impact not estimated", "muted"), conf ? badge(conf, "muted") : null,
+        a.effort !== null && a.effort !== undefined ? badge(`effort ${isNum(a.effort) ? num(a.effort) : a.effort}`, "muted") : null, a.owner ? badge(a.owner, "muted") : null));
+  }
+  function geoCard(d, g, limit) {
+    const n = (v) => (isNum(v) ? v : null);
+    const acts = (g.actions || []).slice(0, limit || 10), pages = (g.citation_pages || []).slice(0, limit || 10);
+    return h("article", { class: "card geo-card" },
+      h("div", { class: "card-head" }, h("h3", null, siteName(d)), h("span", { class: "meta" }, g.updated ? "updated " + fmtDay(g.updated) : "date not recorded")),
+      h("div", { class: "tiles" }, tile("Query fan-out gaps", n(g.fan_out_gaps), "not reported"), tile("Entity conflicts", n(g.entity_conflicts), "not reported"),
+        tile("Pages lacking first-hand evidence", n(g.first_hand_missing), "not reported")),
+      h("h4", { class: "mini-h" }, "Top actions"),
+      acts.length ? h("ul", { class: "gap-list" }, acts.map(geoAction)) : h("p", { class: "note" }, "No GEO action listed."),
+      h("h4", { class: "mini-h" }, "Pages AI assistants send visits to"),
+      pages.length ? h("ul", { class: "gap-list" }, pages.map((p) => h("li", null, link(p.url, pagePath(p.url), "url"),
+        h("div", { class: "meta" }, badge(isNum(p.sessions) ? plural(p.sessions, "session") : "sessions not recorded", "muted"),
+          (p.sources || []).map((s) => badge(s, "info")))))) : h("p", { class: "note" }, "No citation evidence listed."));
+  }
+  function intelGeo(only, limit) {
+    const I = intel();
+    if (!I) return noIntel();
+    const Gm = I.geo || {};
+    const sites = only ? [only] : intelSites();
+    const has = (d) => Gm[d] && Gm[d].status !== "missing";
+    const have = sites.filter(has), none = sites.filter((d) => !has(d));
+    if (!have.length) {
+      return missingBox(`No GEO intelligence yet for ${sites.length === 1 ? siteName(sites[0]) : "any site"} (data/geo/<site>.json): ` +
+        "pages AI assistants cite, query fan-out gaps, entity conflicts and pages lacking first-hand evidence.", "geo");
+    }
+    return [h("div", { class: "cards" }, have.map((d) => geoCard(d, Gm[d], limit))),
+      none.length ? h("p", { class: "note" }, `No GEO data yet for ${none.map(siteName).join(", ")}. `, fillHint("geo")) : null];
+  }
+
+  /* Sibling engines (intel.coord, from data/coord/report/<site>.json written by aeo/coord.py): what the other
+     engines on a site did that this one also does. Counts missing from a report stay "—", never 0. */
+  const COORD_KIND = { bing: "Bing URL Submission", indexnow: "IndexNow", inspect: "URL Inspection", edit: "WordPress saves" };
+  const COORD_STATE = { ok: ["read", "good"], none: ["no per-URL record", "muted"], unknown: ["not readable", "warn"] };
+  const shortRepo = (r) => String(r || "").split("/").pop();
+  const kindList = (ks) => (ks || []).map((k) => COORD_KIND[k] || k).join(", ");
+  function coordSiblings(r) {
+    const sib = Object.entries(r.siblings || {});
+    if (!sib.length) return h("span", { class: "muted-text" }, "none listed");
+    return sib.map(([repo, s]) => {
+      const [word, tone] = COORD_STATE[s.state] || COORD_STATE.unknown;
+      return h("div", null, h("strong", null, shortRepo(repo)), " ", h("span", { class: "badge b-" + tone, title: s.note || word }, word),
+        h("div", { class: "cell-sub" }, [isNum(s.claims) ? plural(s.claims, "claim") : "claims not reported",
+          (s.covers || []).length ? "publishes " + kindList(s.covers) : null, (s.acts || []).length ? "does " + kindList(s.acts) : null].filter(Boolean).join(" · ")),
+        s.note ? h("div", { class: "cell-sub" }, s.note) : null);
+    });
+  }
+  function coordRoom(t) {
+    if (!t || !isNum(t.left)) return h("span", { class: "muted-text" }, "not reported");
+    const used = Object.entries(t.used || {}).map(([r, n]) => `${r === repo() ? "this engine" : shortRepo(r)} ${num(n)}`);
+    return [h("div", null, `${num(t.left)} est.`), used.length ? h("div", { class: "cell-sub" }, "used today: " + used.join(" · ")) : null,
+      (t.unknown || []).length ? h("div", { class: "cell-sub" }, "not counted: " + t.unknown.map(shortRepo).join(", ")) : null];
+  }
+  function coordUnknown(u) {
+    const kinds = Object.keys(COORD_KIND).filter((k) => ((u || {})[k] || []).length);
+    return kinds.length ? kinds.map((k) => h("div", { class: "cell-sub" }, `${COORD_KIND[k]}: ${u[k].map(shortRepo).join(", ")}`))
+      : h("span", { class: "muted-text" }, "every record read");
+  }
+  function intelCoord() {
+    const I = intel();
+    const sub = "What the other engines on these sites did that this engine also does, from their public records (the coord step). " +
+      "Counts are URLs or posts both acted on in the report's window, each counted once; an engine whose record could not be read is named, " +
+      "never counted as 0. URL Inspection calls left today on the property's 2,000 are est. (Google counts the day in Pacific time).";
+    if (!I) return block({ id: "intel-coord", title: "Sibling engines", sub }, noIntel());
+    const Cm = I.coord || {};
+    const sites = intelSites();
+    const has = (d) => Cm[d] && Cm[d].status === "ok";
+    const rows = sites.filter(has).map((d) => ({ ...Cm[d], site: d }));
+    const none = sites.filter((d) => !has(d));
+    if (!rows.length) {
+      return block({ id: "intel-coord", title: "Sibling engines", sub },
+        missingBox(`No sibling-engine report yet for ${sites.length === 1 ? siteName(sites[0]) : "any site"} (data/coord/report/<site>.json).`, "coord"));
+    }
+    const ov = (k) => (r) => (r.overlaps || {})[k];
+    const count = (key, label) => ({ key, label, num: true, sort: ov(key), render: (r) => num(ov(key)(r)) });
+    return block({ id: "intel-coord", title: "Sibling engines", sub },
+      table([
+        { key: "site", label: "Site", render: (r) => [siteName(r.site), h("div", { class: "cell-sub" },
+          `report of ${fmtDay(r.day)}` + (isNum(ov("window_days")(r)) ? ` · last ${ov("window_days")(r)} days` : ""))] },
+        count("submitted_by_both", "Sent to Bing by both"),
+        count("inspected_by_both_7d", "Inspected by both within 7 days"),
+        count("posts_edited_by_both", "Posts saved by both"),
+        count("posts_edited_by_both_3d", "Posts saved by both within 3 days"),
+        { key: "inspect_today", label: "URL Inspection left today", num: true, sort: (r) => (r.inspect_today || {}).left, render: (r) => coordRoom(r.inspect_today) },
+        { key: "siblings", label: "Engines", nosort: true, render: coordSiblings },
+        { key: "unknown", label: "Not readable, not accounted for", nosort: true, render: (r) => coordUnknown(r.unknown) },
+      ], rows, state.intel, ["osort", "odir", "opage"], null, { id: "t-intel-coord", stack: true, caption: "Sibling engines by site" }),
+      none.length ? h("p", { class: "note" }, `No sibling-engine report yet for ${none.map(siteName).join(", ")}. `, fillHint("coord")) : null);
+  }
+
+  function intelView() {
+    if (!DATA.sites.length) return [empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
+    if (!intel()) return [noIntel()];
+    return [
+      h("p", { class: "lead" }, "Revenue, channels, data freshness, tracking gaps, sibling engines and GEO actions in one place. Money stays in its own currency; clicks, sessions, " +
+        "AI visibility and money are never added together. Missing data is shown as missing, with the command or secret that fills it."),
+      intelPriorities(),
+      intelRevenue(),
+      intelChannels(),
+      intelGaps(),
+      intelFreshness(),
+      intelCoord(),
+      block({ id: "intel-geo", title: "Site intelligence", sub: "GEO actions and the pages AI assistants already send visits to (data/geo). Estimates say est. and carry their confidence; first-hand evidence over volume." },
+        intelGeo(state.site || "")),
+    ];
+  }
+  function intelSummaryCard(one) {
+    const I = intel();
+    const head = h("div", { class: "card-head" }, h("div", null, h("h2", { id: "gi-h" }, "Growth intelligence"),
+      h("p", { class: "meta" }, "Revenue, channel coverage, source freshness and tracking gaps. Missing data is shown as missing.")),
+      h("a", { href: "#/intel", class: "small-link" }, "Open"));
+    if (!I) return h("section", { class: "card section", "aria-labelledby": "gi-h" }, head, h("p", { class: "note" }, "Not in this build. ", fillHint("site")));
+    const sites = one ? [one.domain] : intelSites();
+    const c = intelCounts(sites);
+    const P = I.priorities || {};
+    const pri = P.status === "ok" ? (DATA.plan_revenue_top || []).filter((r) => sites.includes(r.site)).length : null;
+    return h("section", { class: "card section", "aria-labelledby": "gi-h" }, head,
+      h("div", { class: "tiles intel-tiles" },
+        tile("Stale sources", c.stale), tile("Missing sources", c.missing),
+        tile(`Tracking gaps (${plural(c.gapSites, "site")})`, c.gaps),
+        tileText("Revenue measured", `${num(c.measured)} of ${num(c.sites)}`),
+        tile("Revenue priorities", pri, "missing")));
+  }
+  function intelSiteSection(domain) {
+    const I = intel();
+    if (!I) return null;
+    const rev = ((I.revenue || {}).sites || {})[domain] || { status: "missing" };
+    const ch = (I.channels || {})[domain] || {};
+    const fr = (I.freshness || {})[domain] || {};
+    const gaps = (I.tracking_gaps || {})[domain] || [];
+    const ga = ch.ga4 && ch.ga4.status === "ok" ? ch.ga4 : null;
+    return block({ title: "Growth intelligence", sub: "Revenue, channels, freshness and tracking gaps for this site.", actions: h("a", { href: "#/intel", class: "small-link" }, "All sites") },
+      h("div", { class: "grid-even" },
+        h("section", { class: "card" }, h("h3", null, "Revenue per organic visit"), h("div", { class: "pill-list" }, revBadge(rev.status)),
+          h("div", { class: "lines" }, line("Per organic visit", rpvCell(rev)), line("Organic revenue", money(rev.organic_revenue, rev.currency, 2)),
+            line("Organic sessions", num(rev.organic_sessions)), line("Currency", rev.currency || "—"),
+            line("Period", rev.period ? `${fmtDay(rev.period.start)} to ${fmtDay(rev.period.end)}` : "—"), line("Attribution", rev.attribution || "—")),
+          rev.status === "missing" ? h("p", { class: "note" }, fillHint("revenue")) : null),
+        h("section", { class: "card" }, h("h3", null, "Channels"),
+          h("div", { class: "lines" }, CHANNEL_SRC.map((k) => line(SRC_LABEL[k], srcBadge((ch.sources || {})[k], k)))),
+          h("h4", { class: "mini-h" }, ga ? `GA4 sessions, ${fmtDay(ga.start)} to ${fmtDay(ga.end)}` : "GA4 sessions"),
+          ga ? h("div", { class: "lines" }, GA4_CHANNELS.map((name) => line(name, num((ga.by_channel || {})[name] || 0))),
+            line("AI assistants, any source", num(ga.ai_sessions))) : ch.ga4 && ch.ga4.status === "empty"
+            ? h("p", { class: "note" }, "GA4 is connected but recorded no sessions: see Tracking gaps.") : h("p", { class: "note" }, "GA4 missing. ", fillHint("ga4"))),
+        h("section", { class: "card" }, h("h3", null, "Source freshness"),
+          h("div", { class: "lines" }, FRESH_KEYS.map((k) => line(`${SRC_LABEL[k]} (${isNum((fr[k] || {}).cadence_days) ? fr[k].cadence_days + "d" : "?"})`, freshCell(fr[k], k))))),
+        h("section", { class: "card" }, h("h3", null, "Tracking gaps"), gaps.length ? gapList(gaps) : h("p", { class: "note" }, "No tracking gap found in the data this build read."))),
+      h("div", { class: "gap" }),
+      intelGeo(domain, 3));
+  }
+
   /* ---------------- navigation and routing ---------------- */
   const NAV = [
     { items: [["today", "Today", "home"]] },
     { label: "Decisions", items: [["decisions", "Inbox", "inbox"], ["refresh", "Content refreshes", "edit"]] },
-    { label: "Growth plan", items: [["plan", "90-day plan", "trend"], ["actions", "Actions", "check"]] },
+    { label: "Growth plan", items: [["plan", "90-day plan", "trend"], ["intel", "Growth intelligence", "pulse"], ["actions", "Actions", "check"]] },
     { label: "Search & indexation", items: [["google", "Google updates", "globe"], ["indexation", "Indexation", "layers"], ["opportunities", "Search opportunities", "search"]] },
     { label: "AI answers", items: [["answers", "AI answers", "spark"], ["citations", "Citation targets", "link"], ["brand", "Brand & competitors", "users"], ["crawlers", "Crawlers", "bot"]] },
     { label: "Pages", items: [["pages", "Pages", "file"], ["quality", "Quality signals", "shield"]] },
@@ -2274,11 +2657,11 @@
   const TITLES = { today: "Today", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
     opportunities: "Search opportunities", answers: "AI answers", citations: "Citation targets", brand: "Brand & competitors", crawlers: "Crawlers", pages: "Pages",
     monetization: "Monetization", autopilot: "Runs & schedule", reports: "Reports", settings: "Settings & connections", site: "Site",
-    google: "Google updates", quality: "Quality signals" };
+    google: "Google updates", quality: "Quality signals", intel: "Growth intelligence" };
   const VIEWS = { today: todayView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
     site: () => siteView(state.param), plan: planView, actions: actionsView, indexation: indexationView, opportunities: opportunitiesView,
     answers: answersView, citations: citationsView, brand: brandView, crawlers: crawlersView, pages: pagesView, monetization: monetizationView,
-    autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView };
+    autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView, intel: intelView };
   const ALIAS = { overview: "today" };
   const navLinks = [];
   function buildNav() {

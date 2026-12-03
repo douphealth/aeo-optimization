@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 
 from .. import store
 from ..config import Site, norm_url
-from . import Ctx, publish
+from . import Ctx, publish, revenue
 from .triage import queue as triage_queue
 
 # confidence haircut and effort (weeks) per gap type: the engine's opinion, stated openly
@@ -66,15 +66,19 @@ def gap(kind: str, title: str, page: str, est_clicks_28d: float, evidence: str, 
     g = {"type": kind, "area": area, "title": title, "page": page, "evidence": evidence, "owner": owner,
          "raw_monthly_clicks": round(raw, 1), "confidence": conf, "adjusted_monthly_clicks": round(adj, 1),
          "effort_weeks": effort, "score": round(adj * 12 / effort, 2)}
-    if value_per_visit:
+    if value_per_visit is not None:
         g["adjusted_monthly_value"] = round(adj * value_per_visit, 2)
+        g["value_per_visit"] = value_per_visit
+        g["revenue_score"] = round(adj * value_per_visit * 12 / effort, 2)
     return g
 
 
 def gather(site: Site, owner: str = "owner") -> list[dict]:
     """Every valued finding of the site as a plan gap. `owner` is the site owner (ctx.owner): the work only they can
     decide, such as a new page, is theirs here as in the module that raised it."""
-    d, v = site.domain, site.value_per_visit
+    d = site.domain
+    vv = revenue.value_per_visit(site)   # owner_set (sites.yaml) wins; a measured GA4 value only for the current GSC window
+    v = vv["value"] if vv else None
     out = []
     g = store.read_json(store.data("gsc", f"{d}.json"), {}) or {}
     for it in g.get("items", []):
@@ -111,6 +115,9 @@ def gather(site: Site, owner: str = "owner") -> list[dict]:
             out.append(gap(it["type"], it["action"], it.get("page", ""), it.get("impact", 0), f"{int(it.get('impressions', 0))} impr.", who, v))
         elif it.get("type") == "template":   # real fix, but no click estimate the data supports
             out.append(gap("template", it["action"], "", 0.0, "sitewide title template; not valued in clicks", "Eng", v))
+    if vv:
+        for x in out:
+            x["value_basis"], x["currency"] = vv.get("source"), vv.get("currency")
     out.sort(key=lambda x: -x["score"])
     return out
 
@@ -162,7 +169,9 @@ def other_streams(site: Site) -> dict:
 
 def markdown(site: Site, res: dict) -> str:
     h = res["headline"]
-    money = f" (≈ {res['headline_value']:.0f} a month at {site.value_per_visit} per visit)" if res.get("headline_value") is not None else ""
+    cur = f" {res['currency']}" if res.get("currency") else ""
+    money = (f" (≈ {res['headline_value']:.0f}{cur} a month at {res['value_per_visit']}{cur} per visit, {res.get('value_basis')})"
+             if res.get("headline_value") is not None else "")
     out = [f"Non-overlapping estimate: **+{h['adjusted_monthly_clicks']:.0f} organic clicks a month** across {h['pages']} pages after confidence "
            f"haircuts{money}. Arithmetic against a CTR curve, not a forecast.", ""]
     for ph in res["phases"]:
@@ -186,8 +195,10 @@ def run(ctx: Ctx, site: Site) -> dict:
     gaps = gather(site, ctx.owner)
     res = {"updated": str(day), "headline": headline(gaps), "phases": build_plan(gaps), "other": other_streams(site),
            "profiles": {k: {"confidence": c, "effort_weeks": e, "area": a} for k, (c, e, a) in PROFILES.items()}, "gaps": gaps[:200]}
-    if site.value_per_visit:
-        res["headline_value"] = round(res["headline"]["adjusted_monthly_clicks"] * site.value_per_visit, 2)
+    vv = revenue.value_per_visit(site)
+    if vv:
+        res.update(value_per_visit=vv["value"], value_basis=vv.get("source"), currency=vv.get("currency"),
+                   headline_value=round(res["headline"]["adjusted_monthly_clicks"] * vv["value"], 2))
     store.write_json(store.data("plan", f"{site.domain}.json"), res)
     store.set_section(site.domain, "90-day plan", markdown(site, res))
     lines = ["*Do next*"] + [f"{n}. {x['owner']}: {x['title'][:160]} · +{x['adjusted_monthly_clicks']:.0f} clicks/mo adj. · {x['effort_weeks']}w"
@@ -210,6 +221,17 @@ def portfolio(cfg, day) -> dict:
         total += (p.get("headline") or {}).get("adjusted_monthly_clicks", 0)
         rows += [{**g, "site": s.domain} for g in p.get("gaps", [])[:40]]
     rows.sort(key=lambda g: -g["score"])
-    out = {"updated": str(day), "adjusted_monthly_clicks": round(total, 1), "top": rows[:30]}
+    # Money and clicks are not interchangeable. Unknown is not zero revenue.
+    # each site's value as its own plan recorded it (owner_set or measured); a different currency is never compared
+    values = {}
+    for s in cfg.sites:
+        p = store.read_json(store.data("plan", f"{s.domain}.json"), {}) or {}
+        if p.get("value_per_visit") is not None:
+            values[s.domain] = p["value_per_visit"]
+    money = [g for g in rows if g["site"] in values and g.get("value_per_visit") == values[g["site"]]
+             and g.get("revenue_score") is not None]
+    money.sort(key=lambda g: (g.get("currency") or "", -g["revenue_score"], -g["score"], g["site"], g.get("page", "")))
+    out = {"updated": str(day), "adjusted_monthly_clicks": round(total, 1), "top": rows[:30],
+           "revenue_top": money[:30], "value_sites": sorted(values)}
     store.write_json(store.data("plan", "portfolio.json"), out)
     return out

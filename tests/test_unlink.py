@@ -69,3 +69,12 @@ def test_dry_run_and_missing_login_change_nothing(tmp_path, monkeypatch):
     assert len(store.read_json(store.data("fixes", "ex.com.json"))) == 1
     ctx = _setup(tmp_path, monkeypatch, auth=False)
     assert fixer.unlink(ctx, Site(domain="ex.com"), SRC, TGT, apply=True)["result"] == "skipped"
+
+
+def test_an_owner_link_to_the_same_target_is_not_reported_as_the_engine_link(tmp_path, monkeypatch):
+    ctx = _setup(tmp_path, monkeypatch)
+    live = SimpleNamespace(status=200, headers={}, error="", text='<p>See <a href="https://ex.com/running/half-marathon/">plan</a>'
+                           ' and <a class="aeo-link" href="https://ex.com/other/">x</a></p>')
+    monkeypatch.setattr(fixer, "fetch_as", lambda url, ua: live)
+    rec = fixer.unlink(ctx, Site(domain="ex.com"), SRC, TGT, apply=True)
+    assert rec["result"] == "saved" and "gone from the live page" in rec["detail"]

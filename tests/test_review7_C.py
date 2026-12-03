@@ -312,3 +312,70 @@ def test_set_seo_meta_sends_nothing_the_sanitizer_would_change():
     v1, s1 = wp_for(version=1)                     # version 1 sanitized with core: %%date%% would lose "%da"
     assert v1.set_seo_meta("posts", 7, title="Updated %%date%%") is False and s1.posts == []
     assert sanitizer_changes("Updated %%date%%", "yoast", keeps_vars=False) and not sanitizer_changes("Updated %%date%%", "yoast")
+
+
+# ---------------- durable publish-index queue and honest activity counts ----------------
+
+def test_publish_index_drains_backlog_without_losing_or_repeating_urls(tmp_path, monkeypatch):
+    urls = [f"https://example.com/post-{i:03d}/" for i in range(85)]
+    foreign = "https://other.example.net/foreign/"
+    sitemap = {u: SitemapEntry(u, "2026-12-01T10:00:00+00:00") for u in urls + [foreign]}
+    seen, _ = _publish_env(monkeypatch, tmp_path, sitemap)
+    path = store.data("publish", "example.com.json")
+    store.write_json(path, {"last_run": "2026-11-30T15:00:00+00:00",
+                            "known": {norm_url(u): "2026-11-20T10:00:00+00:00" for u in urls}})
+    first = publish_index.run(_ctx(DAY), SITE)
+    state = store.read_json(path)
+    assert first["urls"] == 40 and first["pending_checks"] == 45
+    assert state["pending"] == urls[40:]
+    assert set(state["inspect"]) == set(urls)
+    assert norm_url(foreign) not in state["known"]
+    assert set(seen) == set(urls[:40])
+    second = publish_index.run(_ctx(DAY + timedelta(days=1)), SITE)
+    assert second["urls"] == 40 and second["pending_checks"] == 5
+    assert store.read_json(path)["pending"] == urls[80:]
+    third = publish_index.run(_ctx(DAY + timedelta(days=2)), SITE)
+    assert third["urls"] == 5 and third["pending_checks"] == 0
+    assert store.read_json(path)["pending"] == []
+    assert set(seen) == set(urls)
+    before = len(seen)
+    assert publish_index.run(_ctx(DAY + timedelta(days=3)), SITE)["urls"] == 0
+    assert len(seen) == before
+
+
+def test_publish_index_interruption_keeps_pending_work(tmp_path, monkeypatch):
+    import pytest
+    url = "https://example.com/pending/"
+    sitemap = {url: SitemapEntry(url, "2026-12-01T10:00:00+00:00")}
+    seen, _ = _publish_env(monkeypatch, tmp_path, sitemap)
+    path = store.data("publish", "example.com.json")
+    store.write_json(path, {"last_run": "2026-11-30T15:00:00+00:00",
+                            "known": {norm_url(url): "2026-11-20T10:00:00+00:00"}})
+
+    def interrupted(*args, **kwargs):
+        raise RuntimeError("interrupted check")
+
+    monkeypatch.setattr(publish_index, "pmap", interrupted)
+    with pytest.raises(RuntimeError, match="interrupted check"):
+        publish_index.run(_ctx(DAY), SITE)
+    assert store.read_json(path)["pending"] == [url]
+    monkeypatch.setattr(publish_index, "pmap", lambda fn, items, workers=1: [fn(i) for i in items])
+    assert publish_index.run(_ctx(DAY + timedelta(days=1)), SITE)["urls"] == 1
+    assert set(seen) == {url}
+    assert store.read_json(path)["pending"] == []
+
+
+def test_standup_does_not_count_inspections_as_published_pages(tmp_path, monkeypatch):
+    from aeo.modules import standup
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    url = "https://example.com/edited/"
+    store.prepend_section("example.com", "Changelog", [
+        f"- {DAY} published {url}; indexing: IndexNow report-only, GSC not inspected",
+        f"- {DAY} published {url}; indexing: IndexNow report-only, GSC not inspected",
+        f"- {DAY} GSC inspection of {url}: indexed",
+        f"- {DAY} GSC inspection of https://example.com/other/: indexed",
+        f"- {DAY} another non-publication event",
+    ])
+    lines = standup._yesterday_lines(SITE, DAY, DAY, [], "owner")
+    assert any("shipped: 1 distinct publication/update checks" in line for line in lines)
+    assert any("inspected: 2 separate Google URL Inspection" in line for line in lines)

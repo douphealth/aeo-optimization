@@ -8,8 +8,10 @@ Sources, first that works wins:
 
 Everything lands in data/search/<domain>/ as CSV plus meta.json saying where it came from. The API also
 writes (docs/engine-contracts.md, C2): gsc_page_daily.csv (date x page, 120 days, fetched incrementally),
-gsc_brand_daily.csv (Google's branded/non-branded split, eligible properties only) and ga4_affiliate.csv
-(affiliate link clicks per page, 28 days). AI referrals count GA4's AI Assistant channel as well as known sources.
+gsc_brand_daily.csv (Google's branded/non-branded split, eligible properties only), ga4_affiliate.csv
+(affiliate link clicks per page, 28 days) and ga4_revenue.json (sessions and revenue per default channel group,
+plus click/purchase/ad events, for exactly the Search Console window; aeo/modules/revenue.py reads it).
+AI referrals count GA4's AI Assistant channel as well as known sources.
 """
 from __future__ import annotations
 
@@ -30,7 +32,7 @@ from urllib.parse import quote
 
 import requests
 
-from . import store
+from . import coord, store
 from .page import is_affiliate
 from .config import Config, Site, norm_url
 
@@ -375,11 +377,21 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
 
     def due(u: str) -> bool:
         return (known.get(norm_url(u)) or {}).get("inspected", "") < str(today - timedelta(days=inspect_due_days(u)))
+    co = coord.active()
+    if co is not None:
+        room = co.inspect_room(site.domain, today)
+        if room.left < limit:
+            log(f"[{site.domain}] URL Inspection: {room.left} calls left today after the sibling engines' {sum(room.used.values())}")
+        limit = min(limit, room.left)
+        due_own = due
+        due = lambda u: due_own(u) and co.should_inspect(site.domain, u, days=inspect_due_days(u), today=today, include_self=False).go  # noqa: E731
     todo = [u for u in sorted(wanted, key=rank) if due(u)][:limit]
     # the budget is passed only when there is one, so simple stand-ins for inspect_urls keep working
     rows = inspect_urls(sess, prop, todo, today, log=log, **({"deadline": deadline} if deadline is not None else {}))
     for r in rows:
         known[norm_url(r["url"])] = r
+    if co is not None and rows:
+        co.record(site.domain, "inspect", [{"url": r["url"], "detail": r.get("verdict", "")} for r in rows], today)
     _write_csv(f / "gsc_index.csv", INDEX_FIELDS, sorted(known.values(), key=lambda r: r["url"]))
     if rows:
         _meta(site.domain, "index", {"source": "api", "property": prop, "inspected": str(today), "count": len(known)})
@@ -435,17 +447,24 @@ def windows_archived(domain: str) -> list[tuple[date, date, Path]]:
 
 def _ga4_report(sess, prop: str, body: dict) -> list[dict]:
     """GA4 Data API runReport, every page of it (offset/limit until rowCount)."""
+    return _ga4_report_meta(sess, prop, body)[0]
+
+
+def _ga4_report_meta(sess, prop: str, body: dict) -> tuple[list[dict], dict]:
+    """_ga4_report plus the response's `metadata` (currencyCode, timeZone) from its first page."""
     url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
-    rows, offset = [], 0
+    rows, offset, meta = [], 0, None
     while True:
         r = sess.post(url, json={**body, "limit": GA4_PAGE, "offset": offset}, timeout=120)
         r.raise_for_status()
         data = r.json() or {}
+        if meta is None:
+            meta = data.get("metadata") or {}
         batch = data.get("rows") or []
         rows += batch
         offset += len(batch)
         if not batch or offset >= int(data.get("rowCount") or 0):
-            return rows
+            return rows, meta
 
 
 AI_REFERRAL_FIELDS = ["date", "source", "landing", "sessions", "new_users", "key_events", "channel"]
@@ -487,8 +506,107 @@ def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
             pull_ga4_affiliate(site, sess, str(prop), today, log=log)
         except Exception as exc:   # the AI-referral file above stands on its own
             log(f"[{site.domain}] GA4 affiliate clicks skipped: {type(exc).__name__}: {exc}")
+        try:
+            pull_ga4_revenue(site, sess, str(prop), today, log=log)
+        except Exception as exc:   # optional: never undoes the files above
+            log(f"[{site.domain}] GA4 revenue skipped: {type(exc).__name__}: {exc}")
         return True
     return False
+
+
+# ---------------- GA4 revenue per channel (the Search Console window) ----------------
+
+GA4_REVENUE_ATTRIBUTION = "GA4 session default channel group, property reporting attribution model"
+REVENUE_METRICS = ["sessions", "totalRevenue", "purchaseRevenue", "totalAdRevenue"]
+AD_IMPRESSIONS = "publisherAdImpressions"     # asked for when the property allows it (a 400 drops it, nothing else)
+REVENUE_EVENTS = ["click", "purchase", "ad_impression"]
+AFFILIATE_EVENT = "affiliate|outbound"         # custom events some sites send for affiliate or outbound links
+WINDOW_MAX_DAYS = 93
+
+
+def revenue_window(domain: str, today: date) -> tuple[date, date, str]:
+    """The window the GA4 revenue report must cover: exactly the Search Console window in meta.json (pull_gsc runs
+    first in the same pull), so revenue per visit pairs with the clicks it is multiplied by. Without one, the window
+    pull_gsc would use (28 days ending LAG days ago), marked "computed"."""
+    g = (store.read_json(folder(domain) / "meta.json", {}) or {}).get("gsc") or {}
+    try:
+        start, end = date.fromisoformat(str(g["start"])), date.fromisoformat(str(g["end"]))
+        if start <= end and (end - start).days < WINDOW_MAX_DAYS:
+            return start, end, "gsc"
+    except (KeyError, TypeError, ValueError):
+        pass
+    end = today - timedelta(days=LAG)
+    return end - timedelta(days=27), end, "computed"
+
+
+def _event_kind(name: str, host: str, site: Site) -> str:
+    if name == "click":
+        return "outbound_click" if host and host != "(not set)" and not site.owns(host) else "other_click"
+    return name if name in ("purchase", "ad_impression") else "affiliate_event"
+
+
+def pull_ga4_revenue(site: Site, sess, prop: str, today: date, log=print) -> dict | None:
+    """ga4_revenue.json: sessions, totalRevenue, purchaseRevenue, totalAdRevenue (and publisherAdImpressions when the
+    property allows it) per session default channel group, in the property's currency (response metadata), plus
+    click / purchase / ad_impression / custom affiliate event counts per channel, for the Search Console window.
+
+    Never replaces a file that covers a newer window. The events report is optional: its failure leaves `events`
+    None (not pulled), never an empty list (pulled, none recorded)."""
+    f = folder(site.domain)
+    start, end, aligned = revenue_window(site.domain, today)
+    old = store.read_json(f / "ga4_revenue.json", {}) or {}
+    if str(old.get("end") or "") > str(end):
+        log(f"[{site.domain}] GA4 revenue: kept the newer file ({old.get('start')}..{old.get('end')}), not {start}..{end}")
+        return None
+    rng = [{"startDate": str(start), "endDate": str(end)}]
+    metrics = REVENUE_METRICS + [AD_IMPRESSIONS]
+    body = lambda ms: {"dateRanges": rng, "dimensions": [{"name": "sessionDefaultChannelGroup"}], "metrics": [{"name": m} for m in ms]}
+    try:
+        got, md = _ga4_report_meta(sess, prop, body(metrics))
+    except requests.HTTPError as exc:
+        if getattr(exc.response, "status_code", None) != 400:
+            raise
+        metrics = list(REVENUE_METRICS)       # the ad-impressions metric is not available here: ask once without it
+        got, md = _ga4_report_meta(sess, prop, body(metrics))
+    channels = []
+    for row in got:
+        vals = dict(zip(metrics, (_num(v.get("value")) for v in row["metricValues"])))
+        channels.append({"channel": row["dimensionValues"][0]["value"], "sessions": int(vals["sessions"]),
+                         "total_revenue": round(vals["totalRevenue"], 2), "purchase_revenue": round(vals["purchaseRevenue"], 2),
+                         "ad_revenue": round(vals["totalAdRevenue"], 2),
+                         "ad_impressions": int(vals[AD_IMPRESSIONS]) if AD_IMPRESSIONS in vals else None})
+    channels.sort(key=lambda c: (-c["sessions"], c["channel"]))
+    events, events_error = None, ""
+    try:
+        ev = _ga4_report(sess, prop, {
+            "dateRanges": rng, "dimensions": [{"name": "eventName"}, {"name": "sessionDefaultChannelGroup"}, {"name": "linkDomain"}],
+            "metrics": [{"name": "eventCount"}],
+            "dimensionFilter": {"orGroup": {"expressions": [
+                {"filter": {"fieldName": "eventName", "inListFilter": {"values": REVENUE_EVENTS}}},
+                {"filter": {"fieldName": "eventName", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": AFFILIATE_EVENT, "caseSensitive": False}}},
+            ]}}})
+        agg: dict[tuple[str, str, str], int] = defaultdict(int)
+        for row in ev:
+            name, channel, host = (v["value"] for v in row["dimensionValues"])
+            host = (host or "").lower().removeprefix("www.")
+            agg[(_event_kind(name, host, site), name, channel)] += int(_num(row["metricValues"][0]["value"]))
+        events = [{"kind": k, "event": n, "channel": c, "count": v} for (k, n, c), v in sorted(agg.items())]
+    except Exception as exc:
+        events_error = f"{type(exc).__name__}: {exc}"[:300]
+        log(f"[{site.domain}] GA4 revenue events skipped: {events_error}")
+    rec = {"property": prop, "start": str(start), "end": str(end), "aligned_with": aligned, "pulled": str(today),
+           "currency": md.get("currencyCode") or None, "time_zone": md.get("timeZone") or None,
+           "attribution": GA4_REVENUE_ATTRIBUTION, "metrics": metrics, "ad_impressions_available": AD_IMPRESSIONS in metrics,
+           "channels": channels, "events": events}
+    if events_error:
+        rec["events_error"] = events_error
+    store.write_json(f / "ga4_revenue.json", rec)
+    _meta(site.domain, "ga4_revenue", {"source": "api", "property": prop, "start": str(start), "end": str(end),
+                                       "pulled": str(today), "currency": rec["currency"], "aligned_with": aligned})
+    total = sum(c["total_revenue"] for c in channels)
+    log(f"[{site.domain}] GA4 revenue: {len(channels)} channels, {sum(c['sessions'] for c in channels)} sessions, "
+        f"{total:.2f} {rec['currency'] or '(no currency)'} total revenue, {start}..{end} ({aligned})")
+    return rec
 
 
 AFFILIATE_FIELDS = ["page", "link_domain", "clicks", "sessions"]
