@@ -3,18 +3,40 @@ the daily budget, and store answers with their citations in data/answers/<domain
 
 Rotation: every question x engine pair that has never been asked goes first, then the pairs asked
 longest ago, so a panel bigger than the budget is still covered every few days.
+
+Provider health and cost control (sites.yaml `answers:`; defaults in DEFAULTS):
+  - Without any engine key the run is a no-op: one log line, no request, no file written.
+  - Once a day per engine a free metadata probe checks the key and the model (engines.probe); results and the
+    circuit breaker live in data/answers/health.json. An engine whose breaker is open is skipped.
+  - daily_budget caps engine calls per day across all sites and engines. The count is persisted in
+    data/answers/usage.json (and recounted from the day's answer files), so a rerun never exceeds it;
+    max_per_run caps one run. When the budget is spent the run stops asking and reports spent/remaining.
+  - max_concurrency calls run at once in all, per_engine_concurrency per engine (1 while half-open).
+  - An identical question (normalized text) to the same engine and model is asked once per day; another site or
+    question asking it the same day gets a copy marked cached=true with the original `fetched` time. Cached rows
+    are never fresh observations: the lost-citation alert ignores them (fresh()).
 """
 from __future__ import annotations
 
+import math
 import re
-from datetime import date, timedelta
+import threading
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
 
 from .. import store
 from ..config import Config, Site, host_of
-from ..engines import ask
-from ..http import pmap
+from ..engines import PROBED, Health, ask, probe
 from . import Ctx
 from .panel import ensure
+
+HEALTH = ("answers", "health.json")
+USAGE = ("answers", "usage.json")
+USAGE_DAYS = 14
+# key: (default, minimum, whole number?)
+DEFAULTS = {"max_per_run": (None, 0, True), "max_concurrency": (6, 1, True), "per_engine_concurrency": (2, 1, True),
+            "breaker_failures": (3, 1, True), "breaker_cooldown_hours": (24, 0, False)}
 
 
 def brand_pattern(site: Site) -> re.Pattern:
@@ -68,8 +90,113 @@ def load_answers(domain: str, start: date, end: date) -> list[dict]:
     return rows
 
 
-def plan(cfg: Config, site: Site, reg: dict, day: date, budget: int) -> list[tuple[dict, object]]:
-    engines = cfg.live_engines
+def fresh(rows: list[dict]) -> list[dict]:
+    """Answers the engine produced for that row: copies reused from an earlier call (cached=true) are left out."""
+    return [a for a in rows if not a.get("cached")]
+
+
+def norm_question(text: str) -> str:
+    """The question as the dedupe key sees it: case, spacing and closing punctuation do not matter."""
+    return re.sub(r"\s+", " ", str(text or "")).strip().lower().rstrip("?!. ").strip(" \"'")
+
+
+# ---------------- settings, budget, health ----------------
+
+def settings(cfg) -> dict:
+    """The tracker's limits from sites.yaml `answers:`; a value that is not a usable number stops the run."""
+    raw = ((getattr(cfg, "raw", None) or {}).get("answers") or {})
+    out = {}
+    for key, (default, minimum, whole) in DEFAULTS.items():
+        v = raw.get(key, default)
+        if v is None and default is None:
+            out[key] = None
+            continue
+        ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= minimum \
+            and (not whole or float(v).is_integer())
+        if not ok:
+            raise ValueError(f"sites.yaml answers.{key} must be a {'whole ' if whole else ''}number >= {minimum}, got {v!r}")
+        out[key] = int(v) if whole else float(v)
+    return out
+
+
+class Budget:
+    """Engine calls left today (daily cap across all sites and engines, minus what earlier runs spent) and in this
+    run (per-run cap). take() is thread-safe; a refused take means the budget is spent."""
+
+    def __init__(self, daily: int, spent: int, per_run: int | None = None):
+        self.daily, self.spent_before, self.per_run = max(int(daily), 0), max(int(spent), 0), per_run
+        self.used = 0
+        self.refused = 0
+        self._lock = threading.Lock()
+
+    @property
+    def remaining(self) -> int:
+        left = max(self.daily - self.spent_before - self.used, 0)
+        if self.per_run is not None:
+            left = min(left, max(self.per_run - self.used, 0))
+        return left
+
+    def take(self) -> bool:
+        with self._lock:
+            if self.remaining <= 0:
+                self.refused += 1
+                return False
+            self.used += 1
+            return True
+
+    def report(self) -> dict:
+        spent = self.spent_before + self.used
+        return {"daily": self.daily, "spent": spent, "remaining": max(self.daily - spent, 0), "this_run": self.used,
+                "per_run_cap": self.per_run, "stopped": self.refused > 0}
+
+
+def spent_today(cfg, day: date) -> int:
+    """Engine calls already made today: the larger of the usage ledger and today's own (non-cached) answer rows."""
+    rows = sum(1 for s in cfg.sites for a in store.read_jsonl(store.data("answers", s.domain, f"{day}.jsonl"))
+               if not a.get("cached"))
+    ledger = store.read_json(store.data(*USAGE), {}) or {}
+    entry = ((ledger.get("days") or {}) if isinstance(ledger, dict) else {}).get(str(day)) or {}
+    try:
+        logged = int(entry.get("calls") or 0)
+    except (TypeError, ValueError):
+        logged = 0
+    return max(rows, logged)
+
+
+def _save_usage(day: date, daily: int, calls: int, by_engine: Counter, reused: int) -> None:
+    ledger = store.read_json(store.data(*USAGE), {}) or {}
+    days = dict(ledger.get("days") or {}) if isinstance(ledger, dict) else {}
+    entry = dict(days.get(str(day)) or {})
+    engines = Counter(entry.get("by_engine") or {})
+    engines.update(by_engine)
+    entry.update(calls=calls, by_engine=dict(sorted(engines.items())), reused=int(entry.get("reused") or 0) + reused)
+    days[str(day)] = entry
+    keep = sorted(days)[-USAGE_DAYS:]
+    store.write_json(store.data(*USAGE), {"daily_budget": daily, "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                          "days": {d: days[d] for d in keep}})
+
+
+def load_health(opts: dict | None = None) -> Health:
+    opts = opts or {k: v[0] for k, v in DEFAULTS.items()}
+    return Health(store.read_json(store.data(*HEALTH), {}) or {}, threshold=opts["breaker_failures"],
+                  cooldown=timedelta(hours=opts["breaker_cooldown_hours"]))
+
+
+def engine_note(name: str, health: Health | None = None) -> str:
+    """Why an engine has no data: "breaker open: invalid key" (from `health`, else data/answers/health.json), or ""
+    while its breaker is closed."""
+    engines = health.engines if health is not None else         ((store.read_json(store.data(*HEALTH), {}) or {}).get("engines") or {})
+    h = engines.get(name) or {}
+    if h.get("state") in ("open", "half_open"):
+        kind = (h.get("last_error") or {}).get("kind") or "failures"
+        return f"breaker {h['state'].replace('_', '-')}: {kind.replace('_', ' ')}"
+    return ""
+
+
+# ---------------- planning ----------------
+
+def plan(cfg: Config, site: Site, reg: dict, day: date, budget: int, engines=None) -> list[tuple[dict, object]]:
+    engines = cfg.live_engines if engines is None else engines
     if not engines or budget <= 0:
         return []
     history = load_answers(site.domain, day - timedelta(days=21), day)
@@ -85,41 +212,206 @@ def plan(cfg: Config, site: Site, reg: dict, day: date, budget: int) -> list[tup
     return pairs[:budget]
 
 
+def _dedupe_key(engine, question: str) -> tuple[str, str, str]:
+    return engine.name, engine.model, norm_question(question)
+
+
+def reusable_today(cfg, day: date) -> dict[tuple[str, str, str], dict]:
+    """Today's answers the engines produced without error, by dedupe key (engine, model, normalized question)."""
+    out = {}
+    for s in cfg.sites:
+        for a in store.read_jsonl(store.data("answers", s.domain, f"{day}.jsonl")):
+            if a.get("error") or a.get("cached") or not a.get("text"):
+                continue
+            key = (a.get("engine", ""), a.get("model", ""), norm_question(a.get("question", "")))
+            out.setdefault(key, a)
+    return out
+
+
+def _interleave(calls: list) -> list:
+    """Round-robin over engines, so per-engine limits do not leave the global workers waiting on one engine."""
+    by_engine: dict[str, list] = defaultdict(list)
+    for c in calls:
+        by_engine[c[2].name].append(c)
+    out, queues = [], list(by_engine.values())
+    while any(queues):
+        for q in queues:
+            if q:
+                out.append(q.pop(0))
+    return out
+
+
+def _execute(calls: list, health: Health, budget: Budget, opts: dict) -> dict:
+    """Ask each (site, question, engine) once, at most max_concurrency at a time and per_engine_concurrency per
+    engine (1 for a half-open engine: its first call is the trial). Returns {id(call): ("asked", Answer) |
+    ("breaker", None) | ("budget", None)}."""
+    sems = {}
+    for _, _, e in calls:
+        if e.name not in sems:
+            sems[e.name] = threading.Semaphore(1 if health.state(e.name) == "half_open" else opts["per_engine_concurrency"])
+
+    def one(call):
+        site, q, e = call
+        with sems[e.name]:
+            if not health.allow(e.name):
+                return "breaker", None
+            if not budget.take():
+                return "budget", None
+            a = ask(e, q["text"], site.domain, q["id"], q["monitor"])
+            if a.error_kind in ("", "empty"):
+                health.success(e.name)       # the provider answered
+            else:
+                health.failure(e.name, a.error_kind, a.error)
+            return "asked", a
+
+    ordered = _interleave(calls)
+    if not ordered:
+        return {}
+    with ThreadPoolExecutor(max_workers=max(1, min(opts["max_concurrency"], len(ordered)))) as pool:
+        results = list(pool.map(one, ordered))
+    return {id(c): r for c, r in zip(ordered, results)}
+
+
+def _row(d: dict, site: Site) -> dict:
+    d["named"] = named(d.get("text", ""), site)
+    d["cited"] = cited(d, site)
+    d["text"] = d.get("text", "")[:3000]          # keep the repository small
+    d["sources"] = (d.get("sources") or [])[:12]
+    return d
+
+
+def _reuse(src: dict, site: Site, q: dict, now: str) -> dict:
+    """A copy of an answer produced earlier today for the same engine, model and question, filed for `site`/`q`.
+    Marked cached with the original fetch time: it is not a new observation."""
+    row = {k: v for k, v in src.items() if k not in ("named", "cited")}
+    row.update(site=site.domain, qid=q["id"], question=q["text"], monitor=q.get("monitor", ""), created=now, ms=0,
+               cached=True, fetched=src.get("fetched") or src.get("created", ""),
+               cache_of={"site": src.get("site", ""), "qid": src.get("qid", "")})
+    return _row(row, site)
+
+
+# ---------------- the run ----------------
+
+MAX_PASSES = 2
+
+
+def _one_pass(ctx: Ctx, sites: list[Site], usable: list, health: Health, budget: Budget, opts: dict,
+              skipped: Counter, by_engine: Counter, summary: dict) -> bool:
+    """Plan, dedupe, ask and store one round. Returns True when an engine's breaker opened during it."""
+    cfg, day = ctx.cfg, ctx.day
+    remaining = budget.remaining
+    jobs: list[tuple[Site, dict, object]] = []
+    share = remaining // max(len(sites), 1)
+    for i, site in enumerate(sites):
+        reg = ensure(site, cfg.questions_per_site, day)
+        cap = share + (remaining - share * len(sites) if i == 0 else 0)
+        jobs += [(site, q, e) for q, e in plan(cfg, site, reg, day, cap, engines=usable)]
+
+    # one call per (engine, model, question) per day: earlier today's answers and this run's first ask are reused
+    stored = reusable_today(cfg, day)
+    calls, owner = [], {}
+    for job in jobs:
+        key = _dedupe_key(job[2], job[1]["text"])
+        if key not in stored and key not in owner:
+            owner[key] = job
+            calls.append(job)
+    results = _execute(calls, health, budget, opts)
+
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    by_site: dict[str, list[dict]] = defaultdict(list)
+    opened = False
+    for job in jobs:
+        site, q, e = job
+        key = _dedupe_key(e, q["text"])
+        if owner.get(key) is job:
+            status, a = results.get(id(job), ("budget", None))
+            if status != "asked":
+                skipped[f"{e.name}:{status}"] += 1
+                opened = opened or status == "breaker"
+                continue
+            by_engine[e.name] += 1
+            by_site[site.domain].append(_row(a.to_dict(), site))
+            continue
+        src, status = stored.get(key), "stored"
+        if src is None:
+            status, a = results.get(id(owner[key]), ("budget", None))
+            src = a.to_dict() if status == "asked" and not a.error else None
+        if src is None:      # the one call for this question failed or was not made: nothing to reuse
+            skipped[f"{e.name}:{'failed' if status == 'asked' else status}"] += 1
+            continue
+        by_site[site.domain].append(_reuse(src, site, q, now))
+
+    for site in sites:
+        rows = by_site.get(site.domain) or []
+        if not rows:
+            continue
+        n_reused = sum(1 for r in rows if r.get("cached"))
+        ctx.log(f"[{site.domain}] {len(rows)} question x engine answers ({n_reused} reused)")
+        store.append_jsonl(store.data("answers", site.domain, f"{day}.jsonl"), rows)
+        new = fresh([r for r in rows if not r["error"]])
+        for err in sorted({f"{r['engine']}: {r['error'][:80]}" for r in rows if r["error"]})[:4]:
+            ctx.log(f"[{site.domain}]   error {err}")
+        s = summary.setdefault(site.domain, {"asked": 0, "ok": 0, "reused": 0, "named": 0, "cited": 0})
+        s["asked"] += len(rows) - n_reused
+        s["ok"] += len(new)
+        s["reused"] += n_reused
+        s["named"] += sum(r["named"] for r in new)
+        s["cited"] += sum(r["cited"] for r in new)
+    return opened
+
+
 def run(ctx: Ctx, sites: list[Site]) -> dict:
     """Collect today's answers for `sites`, sharing the daily budget across them."""
     cfg, day = ctx.cfg, ctx.day
-    if not cfg.live_engines:
+    live = cfg.live_engines
+    if not live:
         ctx.log("answers: no answer-engine API key set (OPENAI_API_KEY, PERPLEXITY_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY); skipped")
         return {"collected": 0, "engines": []}
-    spent_today = sum(1 for s in cfg.sites for a in store.read_jsonl(store.data("answers", s.domain, f"{day}.jsonl")))
-    remaining = max(cfg.daily_answer_budget - spent_today, 0)
-    share = remaining // max(len(sites), 1)
-    total = 0
-    summary = {}
-    for i, site in enumerate(sites):
-        reg = ensure(site, cfg.questions_per_site, day)
-        jobs = plan(cfg, site, reg, day, share + (remaining - share * len(sites) if i == 0 else 0))
-        if not jobs:
-            continue
-        ctx.log(f"[{site.domain}] asking {len(jobs)} question x engine pairs")
-        results = pmap(lambda qe: ask(qe[1], qe[0]["text"], site.domain, qe[0]["id"], qe[0]["monitor"]), jobs, workers=6)
-        rows = []
-        for a in results:
-            d = a.to_dict()
-            d["named"] = named(a.text, site)
-            d["cited"] = cited(d, site)
-            d["text"] = d["text"][:3000]          # keep the repository small
-            d["sources"] = d["sources"][:12]
-            rows.append(d)
-        store.append_jsonl(store.data("answers", site.domain, f"{day}.jsonl"), rows)
-        ok = [r for r in rows if not r["error"]]
-        errs = sorted({f"{r['engine']}: {r['error'][:80]}" for r in rows if r["error"]})
-        for e in errs[:4]:
-            ctx.log(f"[{site.domain}]   error {e}")
-        summary[site.domain] = {"asked": len(rows), "ok": len(ok), "named": sum(r["named"] for r in ok), "cited": sum(r["cited"] for r in ok)}
-        total += len(rows)
+    opts = settings(cfg)
+    health = load_health(opts)
+    for e in live:
+        health.track(e)
+        if e.provider in PROBED and health.probe_due(e.name, day):
+            res = probe(e)
+            if res is not None:
+                health.record_probe(e.name, res, day)
+                if res["result"] == "unverified":
+                    ctx.log(f"answers: {e.name} probe unverified (the key cannot read model metadata); its first question decides")
+                elif res["result"] != "ok":
+                    ctx.log(f"answers: {e.name} probe failed: {res['result']} ({res.get('status')})")
+    usable = [e for e in live if health.allow(e.name)]
+    for e in live:
+        if e not in usable:
+            ctx.log(f"answers: {e.name} skipped: {engine_note(e.name, health)}")
+
+    budget = Budget(cfg.daily_answer_budget, spent_today(cfg, day), opts["max_per_run"])
+    if usable and budget.remaining <= 0:
+        ctx.log(f"answers: daily budget spent ({budget.spent_before}/{budget.daily}); nothing asked")
+    skipped: Counter = Counter()
+    by_engine: Counter = Counter()
+    summary: dict[str, dict] = {}
+    # a second pass only when a breaker opened during the first: the budget planned for that engine goes to the others
+    for _ in range(MAX_PASSES):
+        if not usable or budget.remaining <= 0:
+            break
+        opened = _one_pass(ctx, sites, usable, health, budget, opts, skipped, by_engine, summary)
+        usable = [e for e in usable if health.state(e.name) == "closed"]
+        if not opened:
+            break
+    total = sum(s["asked"] + s["reused"] for s in summary.values())
+    reused = sum(s["reused"] for s in summary.values())
+
+    if health.changed:
+        store.write_json(store.data(*HEALTH), health.to_dict())
+    if budget.used or reused:
+        _save_usage(day, cfg.daily_answer_budget, budget.spent_before + budget.used, by_engine, reused)
+    report = budget.report()
+    if report["stopped"]:
+        ctx.log(f"answers: daily budget spent ({report['spent']}/{report['daily']}); {budget.refused} pairs wait for tomorrow")
     prune(sites, day)
-    return {"collected": total, "engines": [e.name for e in cfg.live_engines], "sites": summary}
+    return {"collected": total, "fresh": total - reused, "reused": reused, "engines": [e.name for e in live],
+            "sites": summary, "budget": report, "health": health.summary([e.name for e in live]),
+            "skipped": dict(sorted(skipped.items()))}
 
 
 KEEP_DAYS = 100
