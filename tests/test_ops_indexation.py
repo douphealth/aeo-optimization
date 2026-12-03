@@ -293,3 +293,79 @@ def test_doctor_flags_each_source_against_its_cadence(tmp_path, monkeypatch):
     assert out["stale_sources"] == 5 and rep["freshness"]["cadence_days"] == doctor.CADENCE_DAYS
     assert "doctor: publish-index state older than 1 day(s) on 2 site(s), oldest 2 days, 1 with none" in logs
     assert doctor.freshness_line("slow.com") == ""                         # the standup line keeps its 10-day rule
+
+
+# ---------------- crawler: least recently checked first, and robots.txt blocks ----------------
+
+def test_rotation_reaches_every_url_within_seven_runs_however_far_apart(monkeypatch):
+    site = Site(domain="x.com", max_pages=10)
+    sitemap = {f"https://x.com/p{i:02d}/": SitemapEntry(f"https://x.com/p{i:02d}/") for i in range(70)}
+    mondays = [date(2026, 11, 30) + timedelta(days=7 * w) for w in range(7)]      # the same weekday every run
+    weekday_mode = set()
+    for d in mondays:
+        weekday_mode |= set(crawler.build_page_set(site, sitemap, {}, __import__("collections").Counter(), d)[0])
+    assert len(weekday_mode & set(sitemap)) == 10                                    # before: one chunk, forever
+    checked: dict[str, str] = {}
+    sizes, covered = [], set()
+    for d in mondays:
+        urls, _ = crawler.build_page_set(site, sitemap, {}, __import__("collections").Counter(), d, None, checked)
+        sizes.append(len(urls))
+        covered |= set(urls)
+        checked.update({norm_url(u): str(d) for u in urls})
+    assert covered >= set(sitemap) and set(sizes) == {11}                            # every URL, same fetches per run
+    cov = crawler.sitemap_coverage(site, sitemap, checked, mondays[-1])
+    assert cov["never_checked"] == 0 and cov["checked_share"] == 1.0 and cov["oldest_days"] == 42
+    new = dict(sitemap) | {"https://x.com/new/": SitemapEntry("https://x.com/new/")}
+    urls, _ = crawler.build_page_set(site, new, {}, __import__("collections").Counter(), mondays[-1] + timedelta(days=1), None, checked)
+    assert "https://x.com/new/" in urls                                              # never checked goes first
+
+
+HTML = "<html><head><title>Ex page</title></head><body><h1>Ex</h1><p>" + "Real tested words. " * 120 + "</p></body></html>"
+
+
+def _wire_crawler(monkeypatch, tmp_path, robots_box: dict, sitemap: dict) -> None:
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setattr(crawler, "read_robots", lambda site: robots_box["robots"])
+    monkeypatch.setattr(crawler, "read_sitemaps", lambda site, robots, failures=None: sitemap)
+    monkeypatch.setattr(crawler, "read_llms", lambda site: [])
+    monkeypatch.setattr(crawler, "load_search", lambda domain: searchdata.SearchData(domain))
+    monkeypatch.setattr(crawler, "fetch_as", lambda url, ua, timeout=20, headers=None, **kw: Fetched(
+        url=url, status=200, final_url=url, text=HTML, headers={"content-type": "text/html"}, bytes=len(HTML)))
+    monkeypatch.setattr(crawler, "fetch", lambda url, **kw: pytest.fail("no browser fetch expected"))
+    monkeypatch.setattr(crawler, "pmap", lambda fn, items, workers=1: [fn(i) for i in items])
+    monkeypatch.setattr(crawler, "publish", lambda ctx, module, site, lines: {"lines": lines})
+    monkeypatch.setattr(crawler, "owner_dm", lambda ctx, module, site, lines: {"lines": lines})
+
+
+def test_robots_blocks_become_owner_actions_that_close_when_lifted(tmp_path, monkeypatch):
+    sitemap = {u: SitemapEntry(u) for u in ("https://example.com/", _u("private/a"), _u("blog/b"), _u("blog/c"))}
+    box = {"robots": parse_robots("User-agent: Googlebot\nDisallow: /private/\n\nUser-agent: Google-Extended\nDisallow: /\n\n"
+                                  "User-agent: *\nAllow: /\n")}
+    _wire_crawler(monkeypatch, tmp_path, box, sitemap)
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=2)
+    first = crawler.run(_ctx(DAY), site)
+    assert first["robots_blocked"] == {"Googlebot": 1, "Google-Extended": 4}
+    acts = {a["key"]: a for a in store.open_actions("example.com")}
+    search, policy = acts["robots search example.com"], acts["robots policy example.com"]
+    assert search["owner"] == policy["owner"] == "Owner" and search["source"] == crawler.ROBOTS_SOURCE
+    assert search["action"].startswith("robots.txt on example.com disallows Googlebot (1 of 4 sitemap paths)")
+    assert "/private/a/" in search["evidence"] and search["impact"] > policy["impact"]
+    assert "not search inclusion or ranking" in policy["action"] and "never edits robots.txt" in policy["action"]
+    assert set(first["current_keys"][crawler.ROBOTS_SOURCE]) >= {"robots search example.com", "robots policy example.com"}
+    assert len(store.read_json(store.data("crawl", "example.com.json"))["last_checked"]) == 2      # home + 1 a run
+    assert {k: first["sitemap_coverage"][k] for k in ("sitemap_urls", "checked", "never_checked")} ==         {"sitemap_urls": 4, "checked": 2, "never_checked": 2}
+
+    box["robots"] = Robots(status=503)                                                 # unreadable: nothing decided
+    second = crawler.run(_ctx(DAY + timedelta(days=1)), site)
+    assert "current_keys" not in second and second["robots_blocked"] == first["robots_blocked"]
+    assert store.sweep({}, DAY + timedelta(days=1)) == 0
+
+    box["robots"] = parse_robots("User-agent: *\nAllow: /\n")                         # the owner lifted both
+    third = crawler.run(_ctx(DAY + timedelta(days=2)), site)
+    assert third["robots_blocked"] == {} and third["current_keys"] == {crawler.ROBOTS_SOURCE: []}
+    assert third["sitemap_coverage"]["never_checked"] == 0                                # the rotation reached them all
+    assert set(store.read_json(store.data("crawl", "example.com.json"))["last_checked"]) == {norm_url(u) for u in sitemap}
+    other, _ = store.add_action("example.com", "fix the canonical", "crawler monitor", "Eng", when=DAY)
+    current = {(crawler.ROBOTS_SOURCE, "example.com"): set(third["current_keys"][crawler.ROBOTS_SOURCE])}
+    assert store.sweep(current, DAY + timedelta(days=2)) == 2
+    assert [a["key"] for a in store.open_actions("example.com")] == [other["key"]]     # other crawler rows untouched

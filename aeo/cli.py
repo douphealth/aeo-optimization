@@ -90,7 +90,8 @@ def due(day, slot: str, cfg) -> list[str]:
 # Closing actions a module no longer finds is opt-in (C6): a module that recomputes ALL its findings on a site returns
 # "current_keys": {"<source or source prefix>": [store.action_keys of every current finding, held, capped and not
 # promoted ones included]}, and main() sweeps exactly those (source, site) pairs. gsc, bing, monetize, links,
-# opportunities and triage opt in. indexation closes its own asks after a reliable read; event-style sources
+# opportunities and triage opt in, and so does the crawler's robots.txt check (source "crawler monitor:robots" only,
+# and only on a run that read robots.txt). indexation closes its own asks after a reliable read; event-style sources
 # (crawler regressions, publish-to-index, the once-per-update Google action, entity) are never swept.
 
 
