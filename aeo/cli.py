@@ -50,7 +50,7 @@ PER_SITE = {
 }
 
 
-WRITES = {"autopilot", "daily", "control", "refresh", "fix", "bing-submit", "publish-index", "weekly", "helper"}
+WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper"}
 
 
 def due(day, slot: str, cfg) -> list[str]:
@@ -316,6 +316,14 @@ def main(argv: list[str] | None = None) -> int:
             return install_helper.main(chosen + ["--reactivate", again])
         return install_helper.main(chosen + (["--dry-run"] if args.no_fix else [])
                                    + (["--with-code-snippets"] if "with-code-snippets" in args.rest else []))
+    if cmd == "unlink":   # owner-dispatched: remove one engine link (python -m aeo unlink <source> <target> --site D)
+        from .modules import fixer
+        if len(sites) != 1 or len(args.rest) != 2:
+            print("usage: python -m aeo unlink <source post URL> <target URL> --site <domain>")
+            return 1
+        rec = fixer.unlink(ctx, sites[0], args.rest[0], args.rest[1], apply=not args.no_fix)
+        print(json.dumps(rec, indent=1))
+        return 0 if rec["result"] in ("saved", "planned", "absent") else 1
     if cmd == "panel" and args.approve:
         for s in sites:
             print(f"[{s.domain}] " + "; ".join(panel.approve(s, args.approve, day)))
