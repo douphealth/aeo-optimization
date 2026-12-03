@@ -103,6 +103,44 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 
 ## Changelog
 
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-gloriosum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-imperial-red-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/winter-houseplant-care-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/spider-plant-repotting/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/houseplants-with-fragrant-flowers/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/how-to-make-spider-plant-bushier/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/purple-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/monstera-watering-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/terracotta-pots-for-indoor-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/pothos-propagation/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/air-purifying-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-soil-mix/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/are-spider-plants-toxic-to-cats/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/diy-macrame-plant-hangers/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/pet-friendly-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/why-is-my-philodendron-turning-brown/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/watering-needs-of-philodendrons/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/how-to-start-a-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/pothos-and-philodendron-differences/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/snake-plant-watering-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/house-plant-appreciation-day/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/houseplant-subscription-boxes/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/spider-plant-leaves-curling/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/houseplants-for-low-light/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/plant-care-checklist/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/diagnose/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/shop/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/best-indoor-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/house-plants-with-orange-flowers/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/how-to-repot-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/plant-propagation-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/yellow-leaves-on-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/houseplant-pest-control/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/plant-light-requirements/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/easy-indoor-plants-for-beginners/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/how-often-to-water-indoor-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/plant-care-starter/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 published https://plantastichaven.com/how-often-to-water-pothos/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 published https://plantastichaven.com/pothos-yellow-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/how-cold-can-philodendron-tolerate/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
@@ -145,45 +183,7 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 - 2026-12-03 recovered https://plantastichaven.com/philodendron-leaves-curling-and-yellow/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-01 published https://plantastichaven.com/philodendron-propagation-methods-guide/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
 - 2026-12-01 published https://plantastichaven.com/dripping-water-in-philodendron-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/plants-that-look-like-spider-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/yellow-house-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/blue-house-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/pink-spider-plant/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/rare-philodendron-varieties/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/house-plants-with-purple-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/philodendron-plants-pests-and-diseases/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/houseplants-for-office-spaces/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/houseplants-with-colorful-foliage/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/snake-plant-soil-mix/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/houseplants-for-mental-health/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/troubleshooting-philodendron-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/overwatered-spider-plant/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/mold-on-houseplant-soil/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/what-does-philodendron-look-like/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/indoor-plant-care/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/monstera-yellow-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/snake-plant-light-requirements/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/succulent-soil-mix/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/house-plants-with-variegated-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/philodendron-light-requirements/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/houseplants-for-air-conditioning/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/philodendron-birkin/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/snake-plant-mushy-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/spider-plant-vs-dracaena/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/african-house-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/spider-cactus-plant/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/maranta-vs-calathea/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/monstera-light-requirements/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/monstera-not-splitting/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/lemon-lime-philodendron-care/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/why-is-philodendron-turning-yellow/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/philodendron-mayoi/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/monstera-care-guide/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/snake-plant-yellow-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/pruning-spider-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-_… 40 older lines in data/sections/plantastichaven.com/_
+_… 78 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

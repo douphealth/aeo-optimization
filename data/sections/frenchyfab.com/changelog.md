@@ -1,3 +1,20 @@
+- 2026-12-03 recovered https://frenchyfab.com/managing-french-bulldog-hyperactivity/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/raw-food-diet-for-french-bulldogs/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/; indexing: IndexNow sent by a sibling engine, GSC not inspected; fixes: shorten the title (79 chars)
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-health-101-guide/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-eye-care-protocol/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/are-french-bulldogs-good-with-kids/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/what-can-french-bulldogs-not-eat/; indexing: IndexNow sent by a sibling engine, GSC not inspected; fixes: shorten the title (75 chars)
+- 2026-12-03 recovered https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-celebrities/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/; indexing: IndexNow sent by a sibling engine, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-product-hub/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-03 recovered https://frenchyfab.com/contact-us/; indexing: IndexNow skipped, GSC not inspected; fixes: add a meta description; use exactly one H1 (found 2); add Article/BlogPosting schema; set an og:image
 - 2026-12-03 published https://frenchyfab.com/crate-training-french-bulldog-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
 - 2026-12-03 published https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-03 published https://frenchyfab.com/french-bulldog-dietary-supplements-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google

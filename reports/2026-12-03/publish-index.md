@@ -110,3 +110,69 @@ Do next: Owner: let the autopilot runner past bot protection (40 pages unverifia
 • https://efficientgptprompts.com/the-corporate-espionage-game/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC inspection queued for 2026-12-04
 • https://efficientgptprompts.com/love-triangle-tensions/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC inspection queued for 2026-12-05
 31 more passed all checks
+
+## gearuptofit.com
+
+*Publish-to-index — Dec 3* · 99 URLs checked · 88 need a fix · 146 checks queued
+*Do next*
+1. agent: shorten the title (71 chars) — https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/
+2. agent: shorten the title (77 chars) — https://gearuptofit.com/health/athletes-with-asthma/
+3. agent: shorten the title (70 chars) — https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/
+*Why*
+• https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/FAQPage/ImageObject · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC inspection queued for 2026-12-04
+• https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://gearuptofit.com/review/asics-gel-nimbus-28/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/FAQPage/ImageObject · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://gearuptofit.com/health/athletes-with-asthma/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/FAQPage/HowTo · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC inspection queued for 2026-12-04
+11 more passed all checks
+
+## plantastichaven.com
+
+*Publish-to-index — Dec 3* · 38 URLs checked · 0 need a fix · 38 unverifiable
+Do next: Owner: let the autopilot runner past bot protection (38 pages unverifiable, see the action queue)
+0 URLs passed every check · IndexNow sent by a sibling engine
+
+## frenchyfab.com
+
+*Publish-to-index — Dec 3* · 17 URLs checked · 4 need a fix
+*Do next*
+1. agent: shorten the title (79 chars) — https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/
+2. agent: shorten the title (75 chars) — https://frenchyfab.com/what-can-french-bulldogs-not-eat/
+3. Eng: add Article/BlogPosting schema — https://frenchyfab.com/french-bulldog-product-hub/
+*Why*
+• https://frenchyfab.com/contact-us/ · Googlebot pass · GPTBot pass · schema BreadcrumbList/FAQPage/Organization/Question · sitemap pass · IndexNow sent by a sibling engine · GSC not inspected
+• https://frenchyfab.com/french-bulldog-product-hub/ · Googlebot pass · GPTBot pass · schema BreadcrumbList/Organization/WebPage/WebSite · sitemap pass · IndexNow sent by a sibling engine · GSC not inspected
+• https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/FAQPage/ImageObject · sitemap pass · IndexNow sent by a sibling engine · GSC not inspected
+• https://frenchyfab.com/what-can-french-bulldogs-not-eat/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/FAQPage/ImageObject · sitemap pass · IndexNow sent by a sibling engine · GSC not inspected
+• https://frenchyfab.com/managing-french-bulldog-hyperactivity/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/FAQPage/ImageObject · sitemap pass · IndexNow sent by a sibling engine · GSC not inspected
+13 more passed all checks
+
+## mysticaldigits.com
+
+*Publish-to-index — Dec 3* · 80 URLs checked · 19 need a fix · 211 checks queued
+*Do next*
+1. agent: shorten the title (74 chars) — https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/
+2. agent: shorten the title (73 chars) — https://mysticaldigits.com/how-effective-is-numerology-2025/
+3. agent: shorten the title (71 chars) — https://mysticaldigits.com/numerology-career-guidance/
+*Why*
+• https://mysticaldigits.com/where-does-numerology-come-from/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/HowTo/ImageObject · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://mysticaldigits.com/how-effective-is-numerology-2025/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://mysticaldigits.com/numerology-career-guidance/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://mysticaldigits.com/how-to-find-numerology-name-for-new-born-baby/ · Googlebot fail · GPTBot fail · schema none · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+61 more passed all checks
+
+## efficientgptprompts.com
+
+*Publish-to-index — Dec 3* · 14 URLs checked · 5 need a fix
+*Do next*
+1. agent: fix og:image (404) — https://efficientgptprompts.com/sci-fi-universe-concepts/
+2. agent: fix og:image (403) — https://efficientgptprompts.com/unconventional-love-stories/
+3. agent: fix og:image (400) — https://efficientgptprompts.com/the-secret-society-conspiracy/
+*Why*
+• https://efficientgptprompts.com/promptgrade/ · Googlebot pass · GPTBot pass · schema BreadcrumbList/FAQPage/Organization/Person · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://efficientgptprompts.com/sci-fi-universe-concepts/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC inspection queued for 2026-12-05
+• https://efficientgptprompts.com/unconventional-love-stories/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/ImageObject/Organization · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC inspection queued for 2026-12-05
+• https://efficientgptprompts.com/the-secret-society-conspiracy/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/FAQPage/ImageObject · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+• https://efficientgptprompts.com/the-art-of-letting-go/ · Googlebot pass · GPTBot pass · schema Article/BreadcrumbList/FAQPage/ImageObject · sitemap pass · IndexNow skipped: no INDEXNOW_KEY · GSC not inspected
+9 more passed all checks

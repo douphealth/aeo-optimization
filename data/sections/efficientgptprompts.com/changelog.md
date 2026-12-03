@@ -1,3 +1,17 @@
+- 2026-12-03 published https://efficientgptprompts.com/sci-fi-universe-concepts/; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: fix og:image (404)
+- 2026-12-03 published https://efficientgptprompts.com/unconventional-love-stories/; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: fix og:image (403)
+- 2026-12-03 recovered https://efficientgptprompts.com/futuristic-technology-and-innovations/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/the-secret-society-conspiracy/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (400)
+- 2026-12-03 recovered https://efficientgptprompts.com/the-art-of-letting-go/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (403)
+- 2026-12-03 recovered https://efficientgptprompts.com/celebrating-everyday-moments/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/echoes-of-the-ancestors/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/the-symphony-of-the-streets/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/the-fabric-of-friendship/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/the-ethics-of-artificial-intelligence/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/the-influence-of-music-on-culture/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/the-regency-era-romance-and-manners/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://efficientgptprompts.com/promptgrade/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the meta description (189 chars); add Article/BlogPosting schema; set an og:image
 - 2026-12-03 published https://efficientgptprompts.com/historical-fiction-prompts-for-ya/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
 - 2026-12-03 published https://efficientgptprompts.com/world-literature-comparative-essay-prompts/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
 - 2026-12-03 published https://efficientgptprompts.com/art-and-inspiration-journal-prompts/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
