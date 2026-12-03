@@ -1,0 +1,256 @@
+"""The dashboard's Growth intelligence payload (data.json `intel`) and the view that renders it.
+
+Built from fixture files in a temporary AEO_HOME: a missing source is reported missing (never 0), currencies
+are never added together, stale flags follow each source's cadence, and lists stay capped."""
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from aeo import site, store
+
+TODAY = date(2026, 12, 3)
+SITES_YAML = """
+repository: example/aeo
+timezone: UTC
+owner: sam
+sites:
+  - domain: usd.com
+    value_per_visit: 0.02
+  - domain: eur.org
+  - domain: late.net
+  - domain: bare.io
+"""
+
+
+@pytest.fixture
+def home(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    (tmp_path / "sites.yaml").write_text(SITES_YAML, encoding="utf-8")
+    return tmp_path
+
+
+def _write(p: Path, obj) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(obj if isinstance(obj, str) else json.dumps(obj), encoding="utf-8")
+
+
+def _fixtures(home: Path) -> None:
+    d = home / "data"
+    _write(d / "revenue" / "usd.com.json", {
+        "status": "measured", "currency": "usd", "period": {"start": "2026-11-05", "end": "2026-12-02"},
+        "attribution": "GA4 last click", "organic_sessions": 1000, "organic_revenue": {"affiliate": 30, "ads": 12.5},
+        "tracking_gaps": ["Ad revenue is a site-wide RPM, not per page", {"text": "GA4 recorded 0 outbound link clicks", "key": "affiliate_events_missing"}],
+        "unknown_key": {"ignored": True}})
+    _write(d / "revenue" / "eur.org.json", {"status": "measured", "currency": "EUR", "organic_sessions": 400, "organic_revenue": 20,
+                                           "revenue_per_organic_visit": 0.05})
+    _write(d / "revenue" / "late.net.json", {"status": "measured", "currency": "USD", "organic_revenue": 9})   # sessions missing
+    _write(d / "revenue" / "bare.io.json", "{not json")                                                      # broken = missing
+    _write(d / "search" / "usd.com" / "ga4_sources.csv",
+           "source,medium,channel,sessions,engaged_sessions\n(direct),(none),Direct,500,20\ngoogle,organic,Organic Search,300,200\n"
+           "chatgpt.com,ai-assistant,AI Assistant,40,20\nperplexity.ai,referral,Referral,6,3\nbing,organic,Organic Search,20,10\n")
+    _write(d / "search" / "usd.com" / "meta.json", {"ga4": {"start": "2026-10-29", "end": "2026-12-02"},
+                                                     "ga4_affiliate": {"start": "2026-11-05", "end": "2026-12-02", "outbound_clicks": 0}})
+    _write(d / "search" / "usd.com" / "ga4_affiliate.csv", "page,link_domain,clicks,sessions\n/a/,,0,300\n/b/,,0,90\n/a/,,0,300\n")
+    _write(d / "monetize" / "usd.com.json", {"affiliate_clicks": {"tracked": False, "sessions": 900, "start": "2026-11-05", "end": "2026-12-02",
+                                                                  "redirect_unmeasured_count": 2}})
+    _write(d / "connections.json", {"sites": {
+        "usd.com": {"gsc": {"status": "ok", "end": "2026-11-30", "age_days": 1}, "ga4": {"status": "ok", "end": "2026-12-02"},
+                    "bing": {"status": "ok", "end": "2026-11-26"}, "url_inspection": {"status": "ok", "end": "2026-11-20"}},
+        "eur.org": {"gsc": {"status": "ok", "end": "2026-11-30"}}}})
+    _write(d / "publish" / "usd.com.json", {"last_run": "2026-12-01T06:00:07+00:00"})
+    _write(d / "crawl" / "usd.com.json", {"updated": "2026-12-03"})
+    _write(d / "answers" / "usd.com" / "2026-12-02.jsonl", "")
+    _write(d / "geo" / "usd.com.json", {
+        "updated": "2026-12-02",
+        "citation_evidence": [{"url": f"https://usd.com/p{i}/", "sessions": i, "sources": ["chatgpt.com", {"source": "perplexity"}]} for i in range(15)],
+        "actions": [{"title": f"Add first-hand test photos to page {i}", "evidence": "0 first-hand signals", "est_impact": 4, "impact_unit": "AI sessions/mo",
+                     "confidence": 0.5, "effort_weeks": 1, "owner": "sam"} for i in range(15)],
+        "counts": {"fan_out_gaps": [], "entity_conflicts": 3}})
+
+
+def _intel(home: Path) -> dict:
+    return site.collect(TODAY)["intel"]
+
+
+def test_no_data_at_all_is_missing_never_zero(home):
+    intel = _intel(home)
+    assert intel["priorities"]["status"] == "missing"
+    assert intel["revenue"]["rollup"] == []
+    for d in ("usd.com", "eur.org", "late.net", "bare.io"):
+        rev = intel["revenue"]["sites"][d]
+        assert rev["status"] == "missing" and "organic_revenue" not in rev and "organic_sessions" not in rev
+        ch = intel["channels"][d]
+        assert ch["ga4"] == {"status": "missing"}
+        assert all(v == {"status": "missing"} for v in ch["sources"].values())
+        assert set(ch["sources"]) == {"gsc", "ga4", "bing", "url_inspection", "answers"}
+        fresh = intel["freshness"][d]
+        assert set(fresh) == {"gsc", "ga4", "bing", "url_inspection", "publish_index", "crawl"}
+        assert all(v["status"] == "missing" and v["stale"] is None and "age_days" not in v for v in fresh.values())
+        assert intel["geo"][d] == {"status": "missing"}
+        assert [g["source"] for g in intel["tracking_gaps"][d]] == ["ga4"]       # no GA4 data: one actionable gap
+    assert intel["revenue"]["sites"]["usd.com"]["owner_value_per_visit"] == 0.02   # sites.yaml, kept apart from measured
+
+
+def test_revenue_by_currency_never_summed_across(home):
+    _fixtures(home)
+    rev = _intel(home)["revenue"]
+    usd = rev["sites"]["usd.com"]
+    assert usd["status"] == "measured" and usd["currency"] == "USD"
+    assert usd["organic_revenue"] == 42.5 and usd["revenue_by_type"] == {"affiliate": 30, "ads": 12.5}
+    assert usd["revenue_per_organic_visit"] == 0.0425 and usd["rpv_computed"] is True
+    assert usd["period"] == {"start": "2026-11-05", "end": "2026-12-02"} and usd["attribution"] == "GA4 last click"
+    assert "unknown_key" not in usd
+    late = rev["sites"]["late.net"]
+    assert late["organic_sessions"] is None and late["revenue_per_organic_visit"] is None     # missing, not 0
+    assert rev["sites"]["bare.io"] == {"status": "missing"}
+    by = {g["currency"]: g for g in rev["rollup"]}
+    assert set(by) == {"EUR", "USD"}
+    assert by["USD"]["sites"] == ["usd.com"] and by["USD"]["left_out"] == ["late.net"]
+    assert by["USD"]["organic_revenue"] == 42.5 and by["USD"]["organic_sessions"] == 1000
+    assert by["EUR"]["organic_revenue"] == 20 and by["EUR"]["revenue_per_organic_visit"] == 0.05
+    assert all(g["organic_revenue"] != 62.5 for g in rev["rollup"])            # 42.5 USD + 20 EUR is never a number
+
+
+def test_channels_freshness_and_stale_flags(home):
+    _fixtures(home)
+    intel = _intel(home)
+    ch = intel["channels"]["usd.com"]
+    assert ch["ga4"]["by_channel"] == {"Direct": 500, "Organic Search": 320, "AI Assistant": 40, "Referral": 6}
+    assert ch["ga4"]["ai_sessions"] == 46                                   # AI Assistant channel + a known AI referrer
+    assert ch["ga4"]["ai_sources"][0] == {"source": "chatgpt.com", "sessions": 40}
+    assert ch["ga4"]["start"] == "2026-10-29" and ch["ga4"]["end"] == "2026-12-02"
+    assert ch["sources"]["answers"] == {"status": "ok", "end": "2026-12-02", "age_days": 1}
+    assert intel["channels"]["eur.org"]["ga4"] == {"status": "missing"}
+    f = intel["freshness"]["usd.com"]
+    assert f["gsc"] == {"status": "ok", "end": "2026-11-30", "age_days": 3, "cadence_days": 5, "stale": False}   # age to the build day
+    assert f["bing"]["age_days"] == 7 and f["bing"]["stale"] is True                       # 7 days > 3
+    assert f["url_inspection"]["stale"] is True and f["ga4"]["stale"] is False
+    assert f["publish_index"]["end"] == "2026-12-01" and f["publish_index"]["stale"] is True
+    assert f["crawl"]["age_days"] == 0 and f["crawl"]["stale"] is False
+    assert intel["freshness"]["eur.org"]["ga4"] == {"status": "missing", "cadence_days": 3, "stale": None}
+    assert intel["cadence_days"] == {"gsc": 5, "ga4": 3, "bing": 3, "url_inspection": 7, "publish_index": 1, "crawl": 1}
+
+
+def test_doctor_freshness_is_preferred(home):
+    _fixtures(home)
+    conn = json.loads((home / "data" / "connections.json").read_text())
+    conn["sites"]["usd.com"]["freshness"] = {"gsc": {"end": "2026-11-30", "cadence_days": 9, "stale": True, "status": "stale"},
+                                             "publish-index": {"end": "2026-12-03", "age_days": 0}}
+    _write(home / "data" / "connections.json", conn)
+    f = _intel(home)["freshness"]["usd.com"]
+    assert f["gsc"]["stale"] is True and f["gsc"]["cadence_days"] == 9 and f["gsc"]["basis"] == "doctor"
+    assert f["publish_index"]["stale"] is False and f["publish_index"]["cadence_days"] == 1
+
+
+def test_tracking_gaps_merged_once(home):
+    _fixtures(home)
+    gaps = _intel(home)["tracking_gaps"]
+    usd = gaps["usd.com"]
+    texts = [g["text"] for g in usd]
+    assert texts[0] == "Ad revenue is a site-wide RPM, not per page"
+    # the revenue module, monetize and the GA4 export all report the missing click event: listed once
+    assert sum("0 outbound link clicks" in t for t in texts) == 1
+    assert any("same-site redirects" in t for t in texts)
+    assert all(g.get("source") in ("revenue", "ga4", "monetize", "ga4_affiliate") for g in usd)
+    assert len(usd) <= site.INTEL_CAP
+    assert [g["source"] for g in gaps["eur.org"]] == ["ga4"]
+
+
+def test_geo_is_capped_and_counts_stay_honest(home):
+    _fixtures(home)
+    geo = _intel(home)["geo"]
+    g = geo["usd.com"]
+    assert len(g["citation_pages"]) == 10 and len(g["actions"]) == 10
+    assert g["citation_pages"][1] == {"url": "https://usd.com/p1/", "sessions": 1, "sources": ["chatgpt.com", "perplexity"]}
+    a = g["actions"][0]
+    assert a["est_impact"] == 4 and a["confidence"] == 0.5 and a["effort"] == "1 week" and a["owner"] == "sam"
+    assert g["fan_out_gaps"] == 0 and g["entity_conflicts"] == 3 and g["first_hand_missing"] is None   # absent stays None
+    assert geo["eur.org"] == {"status": "missing"}
+
+
+def test_priorities_reuse_plan_revenue_top(home, monkeypatch):
+    rows = [{"site": "usd.com", "title": "a", "value_per_visit": 0.02, "adjusted_monthly_value": 3.0, "revenue_score": 36, "adjusted_monthly_clicks": 150},
+            {"site": "eur.org", "title": "b", "value_per_visit": 0.5, "revenue_score": 9},
+            {"site": "usd.com", "title": "c", "value_basis": "measured", "revenue_score": 1}]
+    _write(home / "data" / "plan" / "portfolio.json", {"updated": "2026-11-30", "top": [], "revenue_top": rows, "value_sites": ["usd.com"]})
+    reads = []
+    real = site._json
+    monkeypatch.setattr(site, "_json", lambda p, default=None: (reads.append(Path(p).name), real(p, default))[1])
+    payload = site.collect(TODAY)
+    assert reads.count("portfolio.json") == 1                                # read once for plan_top, revenue_top and intel
+    p = payload["intel"]["priorities"]
+    assert p == {"status": "ok", "key": "plan_revenue_top", "updated": "2026-11-30", "rows": 3, "value_sites": ["usd.com"]}
+    assert [r["value_basis"] for r in payload["plan_revenue_top"]] == ["owner_set", "unknown", "measured"]
+
+
+def test_data_json_carries_intel(home, tmp_path):
+    _fixtures(home)
+    out = site.build(tmp_path / "dist", today=TODAY)
+    data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+    assert set(data["intel"]) == {"priorities", "revenue", "channels", "freshness", "tracking_gaps", "geo", "cadence_days"}
+    assert len(json.dumps(data["intel"])) < 60_000
+
+
+def _keys(intel: dict) -> set[str]:
+    """Every field name in the intel payload, skipping map levels keyed by data (domains, channels, revenue types)."""
+    out: set[str] = set()
+
+    def walk(v, maps=()):
+        if isinstance(v, list):
+            for x in v:
+                walk(x)
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                if k in maps:
+                    for y in x.values():
+                        walk(y)
+                    out.add(k)
+                elif k in ("by_channel", "revenue_by_type"):
+                    out.add(k)
+                else:
+                    out.add(k)
+                    walk(x)
+
+    for k, v in intel.items():
+        out.add(k)
+        if k in ("channels", "freshness", "tracking_gaps", "geo"):
+            for per in v.values():
+                walk(per)
+        elif k == "revenue":
+            walk(v, maps=("sites",))
+        else:
+            walk(v)
+    return out
+
+
+def test_app_renders_every_intel_key(home):
+    _fixtures(home)
+    js = (site.ASSETS / "app.js").read_text(encoding="utf-8")
+    keys = _keys(_intel(home))
+    not_rendered = {"key", "rows", "basis"}      # bookkeeping: the app reads the rows from plan_revenue_top itself
+    missing = sorted(k for k in keys - not_rendered if not re.search(rf"\b{re.escape(k)}\b", js))
+    assert not missing, missing
+    for k in ("plan_revenue_top", "value_basis", "DATA.intel", "intel: intelView", '["intel", "Growth intelligence"',
+              "intelSummaryCard(one)", "intelSiteSection(domain)"):
+        assert k in js, k
+    assert "stack: true" in js and "data-label" in js
+    css = (site.ASSETS / "app.css").read_text(encoding="utf-8")
+    assert ".table-wrap.stack td::before" in css and "attr(data-label)" in css
+
+
+def test_ga4_connected_but_empty_is_one_gap(home):
+    """A header-only GA4 export with GA4 connected is "no sessions recorded" (one gap), not missing data."""
+    d = home / "data"
+    _write(d / "connections.json", {"sites": {"eur.org": {"ga4": {"status": "ok", "end": "2026-12-02"}}}})
+    _write(d / "search" / "eur.org" / "ga4_sources.csv", "source,medium,channel,sessions,engaged_sessions\n")
+    _write(d / "search" / "eur.org" / "meta.json", {"ga4": {"start": "2026-10-29", "end": "2026-12-02"},
+                                                     "ga4_affiliate": {"start": "2026-11-05", "end": "2026-12-02", "outbound_clicks": 0}})
+    intel = _intel(home)
+    assert intel["channels"]["eur.org"]["ga4"] == {"status": "empty", "start": "2026-10-29", "end": "2026-12-02", "sessions": 0}
+    assert [g["source"] for g in intel["tracking_gaps"]["eur.org"]] == ["ga4"]
+    assert "recorded no sessions" in intel["tracking_gaps"]["eur.org"][0]["text"]

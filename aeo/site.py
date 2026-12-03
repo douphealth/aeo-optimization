@@ -17,7 +17,9 @@ fields equal to a per-field default the file names (`defaults`; `same_as_url` fi
 The payload's control keys follow docs/control-and-refresh.md: `refreshes`, `decisions`, `control`,
 `setup` and `schedule`; `google` and `quality` follow docs/engine-contracts.md (C1, C4), `last_summary`
 carries the run errors still open across recent summaries and the autopilot slots that started but wrote no
-summary (C7), and `unlock` the setup steps still open, most valuable first.
+summary (C7), and `unlock` the setup steps still open, most valuable first. `intel` feeds the Growth
+intelligence view (revenue per organic visit by currency, GA4 channels, source freshness, tracking gaps, GEO);
+an absent source is reported missing there, never as zero.
 """
 from __future__ import annotations
 
@@ -1091,6 +1093,382 @@ def _window_total(sites: list[dict], key: str) -> dict | None:
             "sites": len(rows), "end": max((r.get("end") or "") for r in rows) or None}
 
 
+# ---------------- growth intelligence (payload key `intel`) ----------------
+# Every field is optional: an absent source is {"status": "missing"} (or a null number), never a zero.
+# Money stays in its own currency, clicks and sessions stay apart from money, and lists are capped.
+
+INTEL_CAP = 10
+INTEL_CADENCE = {"gsc": 5, "ga4": 3, "bing": 3, "url_inspection": 7, "publish_index": 1, "crawl": 1}
+INTEL_SOURCES = ("gsc", "ga4", "bing", "url_inspection")
+REVENUE_STATUS = ("measured", "not_tracked", "owner_set", "no_ga4", "missing")
+
+
+def _fin(v):
+    """A finite number (int when whole), or None: missing stays missing, never 0."""
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, str):
+        try:
+            v = float(v.strip())
+        except ValueError:
+            return None
+    if not isinstance(v, (int, float)) or not math.isfinite(v):
+        return None
+    return int(v) if float(v).is_integer() else round(float(v), 4)
+
+
+def _txt(v, n: int = 240) -> str:
+    return re.sub(r"\s+", " ", v).strip()[:n] if isinstance(v, str) else ""
+
+
+def _first(doc: dict, *keys):
+    for k in keys:
+        if doc.get(k) not in (None, "", [], {}):
+            return doc[k]
+    return None
+
+
+def _count(v) -> int | None:
+    """A count given as a number or as the list itself."""
+    if isinstance(v, list):
+        return len(v)
+    n = _fin(v)
+    return int(n) if n is not None and n >= 0 else None
+
+
+def _intel_priorities(plan: dict | None, rows: list[dict], sites: list[dict]) -> dict:
+    """Where plan_revenue_top comes from; the rows stay in `plan_revenue_top` (one copy in data.json). A row
+    without a value_basis is owner_set only when its value_per_visit is the one sites.yaml sets for its site."""
+    if not isinstance(plan, dict) or "revenue_top" not in plan:
+        return {"status": "missing", "key": "plan_revenue_top"}
+    vpv = {s["domain"]: s.get("value_per_visit") for s in sites}
+    for r in rows:
+        if not _txt(r.get("value_basis"), 20):
+            r["value_basis"] = ("owner_set" if r.get("value_per_visit") is not None and r.get("value_per_visit") == vpv.get(r.get("site"))
+                                else "unknown")
+    vs = plan.get("value_sites")
+    return {"status": "ok", "key": "plan_revenue_top", "updated": plan.get("updated"), "rows": len(rows),
+            "value_sites": [d for d in vs if isinstance(d, str)] if isinstance(vs, list) else None}
+
+
+def _revenue_row(doc) -> dict:
+    """One site's data/revenue/<domain>.json, mapped defensively (unknown keys ignored)."""
+    if not isinstance(doc, dict) or not doc:
+        return {"status": "missing"}
+    st = doc.get("status")
+    out = {"status": st if st in REVENUE_STATUS else "unknown"}
+    cur = _txt(doc.get("currency"), 8).upper()
+    if cur:
+        out["currency"] = cur
+    per = doc.get("period") if isinstance(doc.get("period"), dict) else doc
+    start, end = _day(per.get("start")), _day(per.get("end"))
+    if start or end:
+        out["period"] = {"start": str(start) if start else None, "end": str(end) if end else None}
+    att = doc.get("attribution")
+    if isinstance(att, dict):
+        att = ", ".join(f"{k} {v}" for k, v in att.items() if _scalar(v) and v not in (None, ""))
+    if _txt(att, 160):
+        out["attribution"] = _txt(att, 160)
+    sessions = _fin(doc.get("organic_sessions"))
+    rev = doc.get("organic_revenue")
+    total = None
+    if isinstance(rev, dict):
+        parts = {k: v for k, v in rev.items() if k != "total"}
+        by = {_txt(k, 40): _fin(v) for k, v in parts.items() if _fin(v) is not None}
+        total = _fin(rev.get("total"))
+        if total is None and by and len(by) == len(parts):      # one currency, every part known: a real total
+            total = _fin(sum(by.values()))
+        if by:
+            out["revenue_by_type"] = dict(list(by.items())[:8])
+    else:
+        total = _fin(rev)
+    rpv = _fin(doc.get("revenue_per_organic_visit"))
+    if rpv is None and total is not None and sessions:
+        rpv, out["rpv_computed"] = _fin(round(total / sessions, 4)), True
+    out.update({"organic_sessions": sessions, "organic_revenue": total, "revenue_per_organic_visit": rpv})
+    gaps = []
+    for g in doc.get("tracking_gaps") or [] if isinstance(doc.get("tracking_gaps"), list) else []:
+        text = _txt(g) if isinstance(g, str) else _txt(_first(g, "text", "gap", "issue")) if isinstance(g, dict) else ""
+        if text:
+            gaps.append({"text": text, **({"fix": _txt(_first(g, "fix", "action"))} if isinstance(g, dict) and _first(g, "fix", "action") else {}),
+                         **({"key": _txt(g.get("key"), 60)} if isinstance(g, dict) and g.get("key") else {})})
+    if gaps:
+        out["tracking_gaps"] = gaps[:INTEL_CAP]
+    if _day(doc.get("updated")):
+        out["updated"] = str(_day(doc.get("updated")))
+    return out
+
+
+def _revenue_rollup(per_site: dict[str, dict]) -> list[dict]:
+    """Measured revenue per currency. Different currencies are never added; a site whose revenue or sessions
+    are missing is listed in `left_out`, not counted as zero."""
+    groups: dict[str, dict] = {}
+    for d, r in per_site.items():
+        if r.get("status") != "measured" or not r.get("currency"):
+            continue
+        g = groups.setdefault(r["currency"], {"currency": r["currency"], "sites": [], "left_out": [], "organic_sessions": 0,
+                                              "organic_revenue": 0, "periods": set()})
+        if r.get("organic_revenue") is None or not r.get("organic_sessions"):
+            g["left_out"].append(d)
+            continue
+        g["sites"].append(d)
+        g["organic_sessions"] += r["organic_sessions"]
+        g["organic_revenue"] += r["organic_revenue"]
+        p = r.get("period") or {}
+        g["periods"].add((p.get("start"), p.get("end")))
+    out = []
+    for c in sorted(groups):
+        g = groups[c]
+        periods = g.pop("periods")
+        starts = [s for s, _ in periods if s]
+        ends = [e for _, e in periods if e]
+        out.append({**g, "organic_revenue": _fin(round(g["organic_revenue"], 2)) if g["sites"] else None,
+                    "organic_sessions": g["organic_sessions"] if g["sites"] else None,
+                    "revenue_per_organic_visit": _fin(round(g["organic_revenue"] / g["organic_sessions"], 4)) if g["organic_sessions"] else None,
+                    "start": min(starts) if starts else None, "end": max(ends) if ends else None, "periods_differ": len(periods) > 1})
+    return out
+
+
+def _fold(c: Counter, n: int, rest: str) -> dict:
+    """The n largest entries, the remainder summed under `rest`: a channel left out is never read as 0."""
+    top = c.most_common()
+    out = dict(top[:n])
+    if len(top) > n:
+        out[rest] = out.get(rest, 0) + sum(v for _, v in top[n:])
+    return out
+
+
+def _src_state(entry, today: date, fallback_end: date | None = None) -> dict:
+    """{status, end, age_days} of one data source; age counted to the build day, not the doctor's check."""
+    e = entry if isinstance(entry, dict) else {}
+    end = _day(e.get("end")) or fallback_end
+    if not end:
+        return {"status": "missing"}
+    st = e.get("status") if e.get("status") in ("ok", "stale", "missing", "error") else "ok"
+    return {"status": st, "end": str(end), "age_days": max(0, (today - end).days)}
+
+
+def _fresh(state: dict, cadence: int) -> dict:
+    age = state.get("age_days")
+    return {**state, "cadence_days": cadence, "stale": (age > cadence) if age is not None else None}
+
+
+def _doctor_freshness(conn: dict, domain: str) -> dict:
+    """The doctor's own freshness verdicts when connections.json carries them (preferred), keyed like ours."""
+    site = (conn.get("sites") or {}).get(domain) if isinstance(conn.get("sites"), dict) else None
+    raw = (site or {}).get("freshness") if isinstance(site, dict) else None
+    if not isinstance(raw, dict):
+        top = conn.get("freshness")
+        raw = top.get(domain) if isinstance(top, dict) else None
+    out = {}
+    for k, v in (raw or {}).items() if isinstance(raw, dict) else []:
+        if isinstance(v, dict):
+            out[str(k).replace("-", "_")] = v
+    return out
+
+
+def _intel_site(s: dict, today: date, conn: dict) -> tuple[dict, dict]:
+    """(channels, freshness) for one site."""
+    d = s["domain"]
+    folder = store.data("search", d)
+    meta = _json(folder / "meta.json", {}) or {}
+    meta = meta if isinstance(meta, dict) else {}
+    mend = lambda k, *f: max([x for x in (_day((meta.get(k) or {}).get(n)) for n in f) if x], default=None) if isinstance(meta.get(k), dict) else None
+    cs = (conn.get("sites") or {}).get(d) if isinstance(conn.get("sites"), dict) else None
+    cs = cs if isinstance(cs, dict) else {}
+    src_path = folder / "ga4_sources.csv"
+    src = _csv(src_path)
+    sources = {"gsc": _src_state(cs.get("gsc"), today, mend("gsc", "end")),
+               "ga4": _src_state(cs.get("ga4"), today, mend("ga4", "end") if src else None),
+               "bing": _src_state(cs.get("bing"), today, mend("bing", "end", "crawl_end")),
+               "url_inspection": _src_state(cs.get("url_inspection"), today)}
+    days = []
+    try:
+        days = [x for x in (_day(p.stem) for p in store.data("answers", d).glob("*.jsonl")) if x and x <= today]
+    except OSError:
+        pass
+    sources["answers"] = {"status": "ok", "end": str(max(days)), "age_days": (today - max(days)).days} if days else {"status": "missing"}
+
+    if src:
+        by_ch, ai = Counter(), Counter()
+        for r in src:
+            n = int(_num(r.get("sessions")))
+            by_ch[_txt(r.get("channel"), 40) or "Unassigned"] += n
+            if is_ai_row(r):
+                ai[_txt(r.get("source"), 60) or "(not set)"] += n
+        ga = meta.get("ga4") if isinstance(meta.get("ga4"), dict) else {}
+        ga4 = {"status": "ok", "start": str(_day(ga.get("start"))) if _day(ga.get("start")) else None, "end": sources["ga4"].get("end"),
+               "sessions": sum(by_ch.values()), "by_channel": _fold(by_ch, 20, "Other channels"), "ai_sessions": sum(ai.values()),
+               "ai_sources": [{"source": k, "sessions": n} for k, n in ai.most_common(8)]}
+    elif src_path.exists() and sources["ga4"]["status"] != "missing":
+        # GA4 is connected and the pull wrote the file, but GA4 returned no rows: no sessions recorded, not missing data
+        ga = meta.get("ga4") if isinstance(meta.get("ga4"), dict) else {}
+        ga4 = {"status": "empty", "start": str(_day(ga.get("start"))) if _day(ga.get("start")) else None, "end": sources["ga4"].get("end"),
+               "sessions": 0}
+    else:
+        ga4 = {"status": "missing"}
+    channels = {"ga4": ga4, "sources": sources}
+
+    fresh = {k: _fresh(sources[k], INTEL_CADENCE[k]) for k in INTEL_SOURCES}
+    pub = _json(store.data("publish", f"{d}.json"), {}) or {}
+    fresh["publish_index"] = _fresh(_src_state({"end": pub.get("last_run")} if isinstance(pub, dict) else {}, today), INTEL_CADENCE["publish_index"])
+    cr = _json(store.data("crawl", f"{d}.json"), {}) or {}
+    fresh["crawl"] = _fresh(_src_state({"end": cr.get("updated")} if isinstance(cr, dict) else {}, today), INTEL_CADENCE["crawl"])
+    for k, v in _doctor_freshness(conn, d).items():      # the doctor's verdict wins; gaps filled from its own end date
+        end = _day(v.get("end"))
+        age = _fin(v.get("age_days"))
+        age = int(age) if age is not None else (max(0, (today - end).days) if end else None)
+        cad = _fin(_first(v, "cadence_days", "expected_days", "cadence"))
+        cad = int(cad) if cad is not None else INTEL_CADENCE.get(k)
+        stale = v.get("stale") if isinstance(v.get("stale"), bool) else ((age > cad) if age is not None and cad is not None else None)
+        st = v.get("status") if v.get("status") in ("ok", "stale", "missing", "error") else ("missing" if not end and age is None else "ok")
+        fresh[k] = {"status": st, "end": str(end) if end else None, "age_days": age, "cadence_days": cad, "stale": stale, "basis": "doctor"}
+    return channels, fresh
+
+
+def _intel_gaps(d: str, channels: dict, revenue: dict) -> list[dict]:
+    """Tracking gaps for one site: the revenue module's, GA4's own absence, the monetize module's affiliate-click
+    hints and the GA4 affiliate export. One finding is listed once (shared keys), whatever reports it."""
+    gaps, seen = [], set()
+
+    def gap(source: str, text: str, fix: str = "", key: str = ""):
+        k = key or source + ":" + text.lower()
+        if text and k not in seen and len(gaps) < INTEL_CAP:
+            seen.add(k)
+            gaps.append({"source": source, "text": text, **({"fix": fix} if fix else {})})
+
+    for g in revenue.get("tracking_gaps") or []:
+        gap("revenue", g["text"], g.get("fix", ""), g.get("key", ""))
+    connected = channels["sources"]["ga4"]["status"] != "missing" or channels["ga4"]["status"] != "missing"
+    if not connected:
+        gap("ga4", "No GA4 data for this site, so organic sessions, AI-assistant sessions, affiliate clicks and revenue per visit are unmeasured",
+            "add the GA4 property to ga4_properties in sites.yaml, give the service account in GSC_SERVICE_ACCOUNT_JSON Viewer access, "
+            "then run python -m aeo pull", "ga4_missing")
+    ga = channels["ga4"]
+    if ga["status"] == "empty":
+        gap("ga4", f"GA4 is connected but recorded no sessions ({ga.get('start') or '?'} to {ga.get('end') or '?'}): the GA4 tag may be missing "
+            "from the site, or ga4_properties names the wrong property",
+            "check the site's stream in GA4 Admin > Data streams receives data, then run python -m aeo pull", "ga4_no_sessions")
+        return gaps     # click and revenue gaps on top of no sessions at all would count one cause twice
+    mon = _json(store.data("monetize", f"{d}.json"), {}) or {}
+    if isinstance(mon, dict):
+        for t in mon.get("tracking") or [] if isinstance(mon.get("tracking"), list) else []:
+            text = _txt(t) if isinstance(t, str) else _txt(_first(t, "issue", "text")) if isinstance(t, dict) else ""
+            gap("monetize", text, _txt(_first(t, "action", "fix")) if isinstance(t, dict) else "", _txt(t.get("key"), 60) if isinstance(t, dict) else "")
+        aff = mon.get("affiliate_clicks") if isinstance(mon.get("affiliate_clicks"), dict) else {}
+        sess = _fin(aff.get("sessions"))
+        if aff.get("tracked") is False and sess:
+            gap("monetize", f"GA4 recorded 0 outbound link clicks ({aff.get('start') or '?'} to {aff.get('end') or '?'}) on pages with {sess:,} sessions",
+                "GA4 Admin > Data streams > Enhanced measurement: switch on Outbound clicks, then check DebugView", "affiliate_events_missing")
+        n = _count(aff.get("redirect_unmeasured_count"))
+        if n:
+            gap("monetize", f"{n} high-session page(s) send affiliate clicks through same-site redirects GA4 does not attribute",
+                "send an explicit affiliate_click event from the redirect and validate it in GA4", "redirect_unmeasured")
+    # ga4_affiliate.csv (aeo/searchdata.py): outbound_clicks 0 in its meta means GA4 does not measure the clicks
+    aff_rows = _csv(store.data("search", d, "ga4_affiliate.csv"))
+    meta = _json(store.data("search", d, "meta.json"), {}) or {}
+    am = meta.get("ga4_affiliate") if isinstance(meta, dict) and isinstance(meta.get("ga4_affiliate"), dict) else None
+    window = f" ({am.get('start') or '?'} to {am.get('end') or '?'})" if am else ""
+    clicks = sum(int(_num(r.get("clicks"))) for r in aff_rows)
+    per_page: dict[str, int] = {}
+    for r in aff_rows:   # a page's sessions repeat on each of its rows: once per page
+        per_page[r.get("page") or ""] = max(per_page.get(r.get("page") or "", 0), int(_num(r.get("sessions"))))
+    pages, sess = len(per_page), sum(per_page.values())
+    on = f" on {pages} page{'s' if pages != 1 else ''} with {sess:,} sessions" if pages else ""
+    outbound = _fin(am.get("outbound_clicks")) if am else None
+    if am and outbound == 0:
+        gap("ga4_affiliate", f"GA4 recorded 0 outbound link clicks{window}{on}: outbound-click measurement is off or not firing",
+            "GA4 Admin > Data streams > Enhanced measurement: switch on Outbound clicks, then check DebugView", "affiliate_events_missing")
+    elif aff_rows and clicks == 0 and outbound:
+        gap("ga4_affiliate", f"GA4 measures {outbound:,} outbound click{'' if outbound == 1 else 's'}{window} but 0 to an affiliate host{on}: same-site redirect links "
+            "(/go/) are invisible to GA4, or these pages carry no affiliate links",
+            "send an explicit affiliate_click event (with link_domain) from the redirect, or link to the network directly",
+            "affiliate_clicks_unattributed")
+    elif aff_rows and clicks == 0:
+        gap("ga4_affiliate", f"GA4's affiliate export shows 0 affiliate clicks{window}{on}: the click event is missing or not firing",
+            "GA4 Admin > Data streams > Enhanced measurement: switch on Outbound clicks (or send an affiliate_click event), then check DebugView",
+            "affiliate_events_missing")
+    elif aff_rows and not any(_txt(r.get("link_domain")) for r in aff_rows):
+        gap("ga4_affiliate", f"GA4 counts {clicks:,} clicks{window} but no link_domain, so no click can be tied to an affiliate network",
+            "send link_domain with the click event (GA4's outbound click event does), then run python -m aeo pull", "affiliate_link_domain_missing")
+    elif not aff_rows and not am and connected:
+        gap("ga4_affiliate", "No GA4 affiliate-click export (ga4_affiliate.csv) yet",
+            "run python -m aeo pull with GSC_SERVICE_ACCOUNT_JSON set", "affiliate_export_missing")
+    return gaps
+
+
+def _intel_geo(doc) -> dict | None:
+    """One site's data/geo/<domain>.json, mapped defensively; None when the file is absent."""
+    if not isinstance(doc, dict) or not doc:
+        return None
+    pages = []
+    for p in _first(doc, "citation_evidence", "cited_pages", "evidence_pages", "citations") or []:
+        if not isinstance(p, dict) or not isinstance(p.get("url"), str):
+            continue
+        srcs = p.get("sources") if isinstance(p.get("sources"), list) else []
+        pages.append({"url": p["url"][:300], "sessions": _fin(p.get("sessions")),
+                      "sources": [x for x in (_txt(s, 60) if isinstance(s, str) else _txt(_first(s, "source", "name", "engine"), 60)
+                                              if isinstance(s, dict) else "" for s in srcs) if x][:5]})
+        if len(pages) >= INTEL_CAP:
+            break
+    acts = []
+    for a in _first(doc, "actions", "top_actions") or []:
+        if not isinstance(a, dict) or not _txt(_first(a, "title", "action")):
+            continue
+        imp = _first(a, "est_impact", "impact", "estimate")
+        conf = _first(a, "confidence", "conf")
+        eff = _first(a, "effort", "effort_weeks")
+        if a.get("effort") in (None, "") and _fin(eff) is not None:
+            eff = f"{_fin(eff)} week{'' if _fin(eff) == 1 else 's'}"
+        acts.append({"title": _txt(_first(a, "title", "action"), 200), "evidence": _txt(a.get("evidence"), 240),
+                     "est_impact": _fin(imp) if _fin(imp) is not None else _txt(imp, 80) or None,
+                     "impact_unit": _txt(_first(a, "impact_unit", "unit"), 40) or None,
+                     "confidence": _fin(conf) if _fin(conf) is not None else _txt(conf, 20) or None,
+                     "effort": _fin(eff) if _fin(eff) is not None else _txt(eff, 40) or None,
+                     "owner": _txt(a.get("owner"), 40) or None, "url": a["url"][:300] if isinstance(a.get("url"), str) else None})
+        if len(acts) >= INTEL_CAP:
+            break
+    counts = doc.get("counts") if isinstance(doc.get("counts"), dict) else {}
+
+    def pick(*keys):   # an empty list is a count of 0; an absent key stays None
+        for src in (counts, doc):
+            for k in keys:
+                if k in src and src[k] is not None:
+                    return _count(src[k])
+        return None
+    return {"updated": str(_day(doc.get("updated"))) if _day(doc.get("updated")) else None,
+            "citation_pages": pages, "actions": acts,
+            "fan_out_gaps": pick("fan_out_gaps", "query_fan_out_gaps", "fanout_gaps"),
+            "entity_conflicts": pick("entity_conflicts", "conflicts"),
+            "first_hand_missing": pick("first_hand_missing", "pages_lacking_first_hand", "no_first_hand")}
+
+
+def _intel(sites: list[dict], today: date, connections: dict | None = None, plan: dict | None = None,
+           revenue_top: list[dict] | None = None) -> dict:
+    """The Growth intelligence payload. collect() passes the connections and the plan portfolio it already read."""
+    conn = connections if isinstance(connections, dict) else (_json(store.data("connections.json"), {}) or {})
+    conn = conn if isinstance(conn, dict) else {}
+    if plan is None and revenue_top is None:
+        plan = _json(store.data("plan", "portfolio.json"), None)
+        plan = plan if isinstance(plan, dict) else None
+        revenue_top = [r for r in ((plan or {}).get("revenue_top") or []) if isinstance(r, dict)][:30]
+    revenue, channels, freshness, tracking, geo = {}, {}, {}, {}, {}
+    for s in sites:
+        d = s["domain"]
+        rev = _revenue_row(_json(store.data("revenue", f"{d}.json"), None))
+        if s.get("value_per_visit") is not None:
+            rev["owner_value_per_visit"] = s["value_per_visit"]   # sites.yaml, no currency stated
+        revenue[d] = rev
+        channels[d], freshness[d] = _intel_site(s, today, conn)
+        tracking[d] = _intel_gaps(d, channels[d], rev)
+        g = _intel_geo(_json(store.data("geo", f"{d}.json"), None))
+        geo[d] = g if g is not None else {"status": "missing"}
+    return {"priorities": _intel_priorities(plan, revenue_top or [], sites),
+            "revenue": {"sites": revenue, "rollup": _revenue_rollup(revenue)},
+            "channels": channels, "freshness": freshness, "tracking_gaps": tracking, "geo": geo,
+            "cadence_days": dict(INTEL_CADENCE)}
+
+
 # ---------------- build ----------------
 
 def collect(today: date | None = None) -> dict:
@@ -1246,6 +1624,9 @@ def collect(today: date | None = None) -> dict:
     monetize_items.sort(key=lambda r: -_num(r.get("impact")))
     targets.sort(key=lambda r: (str(r.get("priority", "P9")), -_num(r.get("score"))))
     runlog = store.read_jsonl(store.data("runlog.jsonl"))[-60:]
+    plan_pf = _json(store.data("plan", "portfolio.json"), None)    # read once: plan_top, plan_revenue_top and intel
+    plan_pf = plan_pf if isinstance(plan_pf, dict) else None
+    revenue_top = [r for r in (plan_pf or {}).get("revenue_top") or [] if isinstance(r, dict)][:30]
     return {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "today": str(today), "repository": repo, "owner": owner, "timezone": tz,
@@ -1258,10 +1639,8 @@ def collect(today: date | None = None) -> dict:
         "targets": targets[:400], "comparison": comparison, "entity": entity,
         "gsc": gsc, "gsc_items": sorted(gsc_items, key=lambda r: -_num(r.get("est_clicks")))[:400],
         "indexation": indexation, "index_pages": index_pages[:6000], "plans": plans,
-        "plan_top": [r for r in ((_json(store.data("plan", "portfolio.json"), {}) or {}).get("top") or []) if isinstance(r, dict)][:30]
-        if isinstance(_json(store.data("plan", "portfolio.json"), {}), dict) else [],
-        "plan_revenue_top": [r for r in ((_json(store.data("plan", "portfolio.json"), {}) or {}).get("revenue_top") or []) if isinstance(r, dict)][:30]
-        if isinstance(_json(store.data("plan", "portfolio.json"), {}), dict) else [],
+        "plan_top": [r for r in (plan_pf or {}).get("top") or [] if isinstance(r, dict)][:30],
+        "plan_revenue_top": revenue_top,
         "impact": impact, "impact_rows": impact_rows, "bing": bing, "triage": triage,
         "connections": connections,
         "reports": _reports(repo), "runlog": list(reversed(runlog)),
@@ -1275,6 +1654,8 @@ def collect(today: date | None = None) -> dict:
                                       set(control["paused"])),
         # docs/engine-contracts.md C1 and C4, and the setup steps still open
         "google": _google(today), "quality": _quality(sites), "unlock": _unlock(connections, sites),
+        # Growth intelligence view: revenue, channels, freshness, tracking gaps, GEO (missing stays missing)
+        "intel": _intel(sites, today, connections, plan_pf, revenue_top),
     }
 
 
