@@ -591,5 +591,100 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); /french-bulldog-puppy-nutrition/: no anchor phrase in its text; /best-hypoallergenic-dog-food-french-bulldogs/: no anchor phrase in its text",
   "anchors_sig": "e606d30718"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-weight-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "ae50b230a3"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-celebrities/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "ed0cedb9b2"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-chewing-solutions/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "ad2ad0b126"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/training-games-and-fun-activities-for-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "30933626e2"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "fa1e5ee89f"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-tantrum-management/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "87f3a08ab6"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "0f004bf7a1"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "8b95397ae5"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-apartment-living/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "80a7825a82"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+  "target": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"pet insurance\" → https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/; confirmed on the live page",
+  "anchors_sig": "70b056c6e7",
+  "anchor": "pet insurance",
+  "post_id": 3555,
+  "kept_modified": true,
+  "at": "2026-12-03T15:24:11Z",
+  "live_status": 200
  }
 ]

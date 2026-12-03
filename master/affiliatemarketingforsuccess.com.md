@@ -1,10 +1,10 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-02 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 119 articles
+- AEO page score: 87/100 over 119 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
@@ -170,7 +170,7 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 
 ## Entity audit
 
-_Checked 2026-11-28. Canonical: {'name': 'Affiliate Marketing for Success', 'url': 'https://affiliatemarketingforsuccess.com/'}. no canonical description in sites.yaml; homepage says "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche se"_
+_Checked 2026-12-03. Canonical: {'name': 'Affiliate Marketing for Success', 'url': 'https://affiliatemarketingforsuccess.com/'}. no canonical description in sites.yaml; homepage says "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche se"_
 
 | surface | field | theirs | canonical | owner | status |
 |---|---|---|---|---|---|
@@ -191,6 +191,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -202,7 +203,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-02_
+_Week to 2026-12-03_
 
 ## Docs answerability
 

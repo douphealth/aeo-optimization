@@ -1,4 +1,4 @@
-_Checked 2026-11-28. Canonical: {'name': 'GearUpToFit', 'url': 'https://gearuptofit.com/'}. no canonical description in sites.yaml; homepage says "Independent running shoe reviews, GPS watch guides and 16+ free fitness calculators. Find the right shoe for your foot, surface and mileage in two min"_
+_Checked 2026-12-03. Canonical: {'name': 'GearUpToFit', 'url': 'https://gearuptofit.com/'}. no canonical description in sites.yaml; homepage says "Independent running shoe reviews, GPS watch guides and 16+ free fitness calculators. Find the right shoe for your foot, surface and mileage in two min"_
 
 | surface | field | theirs | canonical | owner | status |
 |---|---|---|---|---|---|

@@ -1,4 +1,4 @@
-_Checked 2026-11-28. Canonical: {'name': 'EfficientGPTPrompts', 'url': 'https://efficientgptprompts.com/'}. no canonical description in sites.yaml; homepage says "EfficientGPTPrompts publishes free creative writing prompt collections, organised by genre and audience, and structured AI prompt workflows for market"_
+_Checked 2026-12-03. Canonical: {'name': 'EfficientGPTPrompts', 'url': 'https://efficientgptprompts.com/'}. no canonical description in sites.yaml; homepage says "EfficientGPTPrompts publishes free creative writing prompt collections, organised by genre and audience, and structured AI prompt workflows for market"_
 
 | surface | field | theirs | canonical | owner | status |
 |---|---|---|---|---|---|

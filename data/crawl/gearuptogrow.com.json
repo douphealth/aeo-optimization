@@ -1,7 +1,7 @@
 {
  "site": "gearuptogrow.com",
  "created": "2026-11-28",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "robots_status": 200,
  "robots_text": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /wp-content/cache/\nDisallow: /*/feed/\nDisallow: /feed/\nDisallow: /?feed=\nDisallow: /tag/*/feed/\nDisallow: /?p=\nDisallow: /?s=\nDisallow: /*?feed=\nDisallow: /*?preview=\nDisallow: /*.php$\nDisallow: /xmlrpc.php\nDisallow: */trackback\nDisallow: */comments\nDisallow: /cgi-bin/\nDisallow: /comments/feed/\nDisallow: /trackback/\n\n# Retired commerce routes\nDisallow: /product/\nDisallow: /product-category/\nDisallow: /product-group/\nDisallow: /shop/\nDisallow: /brand/\nDisallow: /size/\nDisallow: /style/\nDisallow: /pa_\nDisallow: /terms-and-conditions/\n\nSitemap: https://gearuptogrow.com/sitemap_index.xml",
  "blocked_ai": [],

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-02",
+ "day": "2026-12-03",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -37,6 +37,12 @@
     "modified": 48,
     "share": 0.358,
     "engine": 24
+   },
+   {
+    "date": "2026-12-03",
+    "modified": 2,
+    "share": 0.015,
+    "engine": 0
    }
   ],
   "max_share": 0.582,

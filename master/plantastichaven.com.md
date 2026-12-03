@@ -1,6 +1,6 @@
 # PlantasticHaven — AEO master doc
 
-_Generated 2026-12-02 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -186,7 +186,7 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 
 ## Entity audit
 
-_Checked 2026-11-28. Canonical: {'name': 'PlantasticHaven', 'url': 'https://plantastichaven.com/'}. no canonical description in sites.yaml; homepage says "PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and qual"_
+_Checked 2026-12-03. Canonical: {'name': 'PlantasticHaven', 'url': 'https://plantastichaven.com/'}. no canonical description in sites.yaml; homepage says "PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and qual"_
 
 | surface | field | theirs | canonical | owner | status |
 |---|---|---|---|---|---|
@@ -208,6 +208,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -219,7 +220,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-02_
+_Week to 2026-12-03_
 
 ## Docs answerability
 

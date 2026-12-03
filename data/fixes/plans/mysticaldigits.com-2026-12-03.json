@@ -1,0 +1,24 @@
+{
+ "actions": [
+  {
+   "title": "internal_links on https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
+   "target": "any published post on mysticaldigits.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/mysticaldigits.com/<post id>-2026-12-03-internal_links.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  }
+ ],
+ "validation": {
+  "actions_checked": 1,
+  "errors": [],
+  "warnings": [],
+  "status": "ready"
+ }
+}

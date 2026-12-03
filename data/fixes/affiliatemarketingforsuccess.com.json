@@ -524,5 +524,115 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
   "anchors_sig": "9864a2ce6c"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
+  "target": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?)",
+  "anchors_sig": "cca80e57d5",
+  "anchor": "build an email list",
+  "post_id": 207949567,
+  "kept_modified": true,
+  "at": "2026-12-03T15:22:51Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/struggling-with-wordpress/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Affiliate marketing vs dropshipping\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/; confirmed on the live page",
+  "anchors_sig": "8b906404f6",
+  "anchor": "Affiliate marketing vs dropshipping",
+  "post_id": 245,
+  "kept_modified": true,
+  "at": "2026-12-03T15:23:01Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/blogging/update-old-blog-content/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "9cf87178f4"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "4471946624"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/katteb-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); /review/copy-ai-vs-katteb/: no anchor phrase in its text",
+  "anchors_sig": "980fad3f09"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "c5108461a8"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-use-cases/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"affiliate marketing success\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/; not visible on the live page yet (cache?)",
+  "anchors_sig": "1b13ff3ffa",
+  "anchor": "affiliate marketing success",
+  "post_id": 207939486,
+  "kept_modified": true,
+  "at": "2026-12-03T15:23:11Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "8b33fb8c0a"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "8a8a81dca9"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Affiliate marketing tracking\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; confirmed on the live page",
+  "anchors_sig": "cdc65db3da",
+  "anchor": "Affiliate marketing tracking",
+  "post_id": 26027,
+  "kept_modified": true,
+  "at": "2026-12-03T15:23:19Z",
+  "live_status": 200
  }
 ]
