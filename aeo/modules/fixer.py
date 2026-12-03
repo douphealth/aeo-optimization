@@ -916,3 +916,72 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         for r in log:
             w.writerow({**r, "site": site.domain})
     return {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log}
+
+
+# ---------------- owner-requested removal of one engine link ----------------
+
+ENGINE_A = re.compile(r"<a\b([^>]*)>(.*?)</a\s*>", re.I | re.S)
+
+
+def remove_engine_link(raw: str, target: str, base: str) -> tuple[str, int]:
+    """Unwrap this engine's own links (class aeo-link) to `target`, keeping their text. Other links are never
+    touched, whoever added them."""
+    want, n = norm_url(target), 0
+
+    def unwrap(m: re.Match) -> str:
+        nonlocal n
+        attrs = m.group(1)
+        if not re.search(rf"""\bclass\s*=\s*["']{LINK_MARK}["']""", attrs):
+            return m.group(0)
+        href = HREF.search(attrs)
+        h = html.unescape(next((g for g in href.groups() if g), "")) if href else ""
+        if not h or norm_url(urljoin(base, h)) != want:
+            return m.group(0)
+        n += 1
+        return m.group(2)
+    return ENGINE_A.sub(unwrap, raw), n
+
+
+def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) -> dict:
+    """Owner-dispatched (python -m aeo unlink <source> <target> --site D): remove the engine's link to `target`
+    from the post at `source`. A backup is written first, the fresh copy is edited, the live page is checked after,
+    and the result goes to the fixes log as fix "unlink"."""
+    rec = {"date": str(ctx.day), "url": source, "target": target, "fix": "unlink", "result": "skipped", "detail": ""}
+    if apply and not auth_for(site.domain):
+        rec["detail"] = f"no WordPress login for {site.domain}"
+        return rec
+    wp = WordPress(site.domain)
+    pid = next((r.get("post_id") for r in reversed(store.read_json(store.data("fixes", f"{site.domain}.json"), []) or [])
+                if r.get("fix") == "internal_links" and r.get("post_id") and norm_url(r.get("url", "")) == norm_url(source)
+                and norm_url(r.get("target") or "") == norm_url(target)), None)
+    post = (wp.get("posts", int(pid)) or wp.get("pages", int(pid))) if pid else None
+    post = post or wp.find(source)
+    if not post:
+        rec.update(result="failed", detail="no WordPress post or page at this URL")
+        return rec
+    rec["post_id"] = post["id"]
+    new, n = remove_engine_link(post["raw"], target, source)
+    if not n:
+        rec.update(result="absent", detail="no engine link to the target in the post")
+    elif not apply:
+        rec.update(result="planned", detail=f"would remove {n} engine link(s), keeping the text")
+    else:
+        backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-unlink.html")
+        if not backup.exists():
+            store.write_text(backup, post["raw"])
+        keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
+        kept = _save(wp, post, new, keep)
+        rec.update(result="saved", kept_modified=kept, backup=str(backup.relative_to(store.path())).replace("\\", "/"),
+                   detail=f"removed {n} engine link(s), text kept" + _date_note(keep, kept))
+        time.sleep(3)
+        live = fetch_as(source, "Googlebot")
+        if live.status == 200 and not is_challenge(live.status, live.headers, live.text):
+            still = remove_engine_link(live.text, target, source)[1] > 0     # only the engine's own link counts
+            rec["detail"] += "; the live page still shows a link to the target (cache?)" if still else "; gone from the live page"
+        else:
+            rec["detail"] += f"; live page not checked (HTTP {live.status or live.error})"
+    if rec["result"] != "planned":
+        history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+        store.write_json(store.data("fixes", f"{site.domain}.json"), history + [rec])
+    store.log_run("unlink", site.domain, f"{rec['result']}: {source} -> {target}; {rec['detail']}", ctx.day)
+    return rec

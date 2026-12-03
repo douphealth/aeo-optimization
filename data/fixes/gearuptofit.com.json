@@ -640,5 +640,16 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
   "anchors_sig": "643668b6a8"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://gearuptofit.com/review/best-gps-running-watches-for-marathon-beginners/",
+  "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
+  "fix": "unlink",
+  "result": "saved",
+  "detail": "removed 1 engine link(s), text kept; modified date moved (AEO helper not installed); the live page still shows a link to the target (cache?)",
+  "post_id": 87992,
+  "kept_modified": false,
+  "backup": "backups/gearuptofit.com/87992-2026-12-03-unlink.html"
  }
 ]
