@@ -8,7 +8,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 13
+- Open actions: 15
 - Google index: 1/120 sitemap URLs indexed (1%) · 17 crawled-not-indexed · 0 discovered · 102 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 4 clicks · 36 impressions · position 4.5 · 0 findings (period-over-period (api))
 - 90-day plan: +2 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -22,7 +22,9 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 | 183 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/ with the drafted answer to "YouTub | docs pass | unassigned | open | 2026-12-01 |  |
 | 59 | shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/ | publish-to-index | Eng | open | 2026-11-29 |  |
 | 80 | 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 215 | shorten the meta description on 4 new/updated page(s), e.g. /ai/surfer-seo-alternatives/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 81 | concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
+| 216 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /disclaimer/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 43 | fix  broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | owner | open | 2026-11-28 |  |
@@ -99,6 +101,27 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 
 ## Changelog
 
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the meta description (198 chars)
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/review/scalenut-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/review/marketmuse-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (94 chars); shorten the meta description (188 chars)
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the meta description (356 chars)
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (68 chars)
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (68 chars)
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (78 chars)
+- 2026-12-03 published https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (97 chars)
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/disclaimer/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the meta description (169 chars); set an og:image from the page, not the site logo
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/privacy-policy/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: set an og:image from the page, not the site logo
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/affiliate-tools/; indexing: IndexNow skipped, GSC not inspected; fixes: add a meta description; add Article/BlogPosting schema; fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/about/
+- 2026-12-03 recovered https://affiliatemarketingforsuccess.com/content-strategy-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: add Article/BlogPosting schema
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/review/quillbot-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
@@ -158,15 +181,7 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
 - 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the meta description (168 chars); add FAQPage schema (6 Q&A visible); fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing-strategies/
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the meta description (174 chars); add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-growth-checklist/; indexing: IndexNow report-only, GSC not inspected
+_… 9 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

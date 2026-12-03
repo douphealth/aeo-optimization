@@ -1,0 +1,122 @@
+{
+ "day": "2026-12-03",
+ "slot": "publish-index",
+ "steps": {
+  "publish-index": {
+   "gearuptofit.com": {
+    "urls": 40,
+    "need_fix": 37,
+    "indexed": 0,
+    "submit": "skipped: no INDEXNOW_KEY",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 23,
+    "pending_checks": 245,
+    "recovered": 236,
+    "recovery_pending": 226,
+    "seconds": 166.4
+   },
+   "plantastichaven.com": {
+    "urls": 40,
+    "need_fix": 0,
+    "indexed": 0,
+    "submit": "sent by a sibling engine",
+    "unverifiable": 40,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 38,
+    "recovered": 76,
+    "recovery_pending": 38,
+    "seconds": 2.7
+   },
+   "micegoneguide.com": {
+    "urls": 9,
+    "need_fix": 3,
+    "indexed": 0,
+    "submit": "skipped: no INDEXNOW_KEY",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 7.8
+   },
+   "gearuptogrow.com": {
+    "urls": 9,
+    "need_fix": 4,
+    "indexed": 4,
+    "submit": "skipped: no INDEXNOW_KEY",
+    "unverifiable": 0,
+    "engine_saves_skipped": 1,
+    "inspected": 4,
+    "pending_checks": 0,
+    "recovered": 5,
+    "recovery_pending": 0,
+    "seconds": 32.4
+   },
+   "affiliatemarketingforsuccess.com": {
+    "urls": 21,
+    "need_fix": 11,
+    "indexed": 0,
+    "submit": "skipped: no INDEXNOW_KEY",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 1,
+    "pending_checks": 0,
+    "recovered": 9,
+    "recovery_pending": 0,
+    "seconds": 27.7
+   },
+   "frenchyfab.com": {
+    "urls": 40,
+    "need_fix": 4,
+    "indexed": 4,
+    "submit": "skipped: no INDEXNOW_KEY",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 8,
+    "pending_checks": 17,
+    "recovered": 46,
+    "recovery_pending": 17,
+    "seconds": 66.0
+   },
+   "mysticaldigits.com": {
+    "urls": 40,
+    "need_fix": 20,
+    "indexed": 1,
+    "submit": "skipped: no INDEXNOW_KEY",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 7,
+    "pending_checks": 291,
+    "recovered": 316,
+    "recovery_pending": 291,
+    "seconds": 73.1
+   },
+   "outdoormisting.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "seconds": 3.4
+   },
+   "efficientgptprompts.com": {
+    "urls": 40,
+    "need_fix": 9,
+    "indexed": 3,
+    "submit": "skipped: no INDEXNOW_KEY",
+    "unverifiable": 0,
+    "engine_saves_skipped": 2,
+    "inspected": 11,
+    "pending_checks": 14,
+    "recovered": 22,
+    "recovery_pending": 12,
+    "seconds": 95.0
+   }
+  }
+ },
+ "errors": [],
+ "seconds": 474,
+ "finished": "2026-12-03T18:57:25+00:00"
+}

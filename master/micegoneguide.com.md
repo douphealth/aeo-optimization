@@ -8,7 +8,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 9
+- Open actions: 11
 - Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 2 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 1 clicks · 1299 impressions · position 41.6 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -23,6 +23,8 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 | 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | Eng | open | 2026-11-28 |  |
+| 211 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  | publish-to-index | Eng | open | 2026-12-03 |  |
+| 212 | set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | agent | open | 2026-11-28 |  |
 | 105 | add internal links to 1 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
@@ -66,6 +68,15 @@ Non-overlapping estimate: **+0 organic clicks a month** across 10 pages after co
 
 ## Changelog
 
+- 2026-12-03 published https://micegoneguide.com; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-03 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
+- 2026-12-03 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05; fixes: shorten the title (77 chars)
+- 2026-12-03 published https://micegoneguide.com/rodent-infestation-cleanup-protocols/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
+- 2026-12-03 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
+- 2026-12-03 published https://micegoneguide.com/where-to-place-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
+- 2026-12-03 published https://micegoneguide.com/mouse-traps-baits/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
+- 2026-12-03 published https://micegoneguide.com/mouse-elimination-plan/; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema; set an og:image
 - 2026-12-01 published https://micegoneguide.com/mouse-droppings/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
 - 2026-12-01 published https://micegoneguide.com/signs-of-mice-infestation/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
 - 2026-12-01 published https://micegoneguide.com/natural-mouse-repellents/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: add to llms.txt
@@ -137,16 +148,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 10 pages after co
 - 2026-11-29 published https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-29 published https://micegoneguide.com/how-to-get-rid-of-mice-in-car/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
 - 2026-11-29 published https://micegoneguide.com/diy-mouse-traps/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (10 Q&A visible)
-- 2026-11-29 published https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-29 published https://micegoneguide.com/prevent-mice-in-kitchen/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema; add FAQPage schema (7 Q&A visible); add to llms.txt
-- 2026-11-29 published https://micegoneguide.com/where-to-place-mouse-traps/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://micegoneguide.com/mouse-proofing/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://micegoneguide.com/mouse-traps-baits/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-29 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://micegoneguide.com/mouse-removal/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema; add FAQPage schema (2 Q&A visible)
-- 2026-11-28 published https://micegoneguide.com/can-mice-climb-walls/; indexing: IndexNow report-only, GSC not inspected
-_… 32 older lines in data/sections/micegoneguide.com/_
+_… 41 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

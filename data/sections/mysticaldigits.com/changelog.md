@@ -1,3 +1,43 @@
+- 2026-12-03 published https://mysticaldigits.com/blog-articles/; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image
+- 2026-12-03 published https://mysticaldigits.com/the-mystical-world-of-numerology-dive-into-96/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-03 published https://mysticaldigits.com/delving-deeper-understanding-the-meaning-of-number-nine/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
+- 2026-12-03 published https://mysticaldigits.com/decoding-numerology-symbols/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-03 published https://mysticaldigits.com/moon-sign-compatibility/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-03 published https://mysticaldigits.com/numerology-house-number-51-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (67 chars)
+- 2026-12-03 published https://mysticaldigits.com/the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/; indexing: IndexNow skipped, GSC Crawled - currently not indexed; fixes: use exactly one H1 (found 2)
+- 2026-12-03 published https://mysticaldigits.com/the-numerology-of-dreams-how-can-we-interpret-our-dreams/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://mysticaldigits.com/the-mysterious-power-of-gg33-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://mysticaldigits.com/the-power-of-composite-numbers-in-love/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (98 chars)
+- 2026-12-03 published https://mysticaldigits.com/the-power-of-life-path-number-1-2/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://mysticaldigits.com/essence-of-number-five-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (66 chars)
+- 2026-12-03 published https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (79 chars)
+- 2026-12-03 published https://mysticaldigits.com/dive-into-enigmatic-world-number-2-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (66 chars)
+- 2026-12-03 published https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-03 recovered https://mysticaldigits.com/how-to-read-numerology-chart/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (87 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (89 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/life-path-number-compatibility/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (87 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/numbers-and-mental-wellness/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/numerology-for-kids/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/numerology-spiritual-synchronicities/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (95 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/what-are-angel-numbers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-4444-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-3333-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-2222-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-707-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (75 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-808-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (80 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-1010-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-1212-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/numerology-symbols-refresh/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (78 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-888-meaning-money-career-manifestation/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (78 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-555-meaning-love-career-money/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (68 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/life-path-number-calculator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/pythagorean-numerology-calculator-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (72 chars); use exactly one H1 (found 0)
+- 2026-12-03 recovered https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (69 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/number-synchronicities-significance-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://mysticaldigits.com/how-is-number-8-in-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (67 chars)
+- 2026-12-03 recovered https://mysticaldigits.com/life-path-3-8-compatibility-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (69 chars)
 - 2026-12-01 published https://mysticaldigits.com/blog-articles/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image; add to llms.txt
 - 2026-12-01 published https://mysticaldigits.com/life-transition-numbers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: add to llms.txt
 - 2026-12-01 published https://mysticaldigits.com/mastering-the-basics-of-natal-astrology-a-comprehensive-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed; fixes: add to llms.txt

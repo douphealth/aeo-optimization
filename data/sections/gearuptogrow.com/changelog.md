@@ -1,3 +1,12 @@
+- 2026-12-03 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema
+- 2026-12-03 published https://gearuptogrow.com/learning/active-recall/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-03 published https://gearuptogrow.com/learning/spaced-repetition/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-03 published https://gearuptogrow.com/mental-wellness/burnout-vs-stress/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-03 recovered https://gearuptogrow.com/productivity/task-priority/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://gearuptogrow.com/productivity/end-procrastination/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://gearuptogrow.com/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-12-03 recovered https://gearuptogrow.com/health/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-03 recovered https://gearuptogrow.com/guides/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema; set an og:image
 - 2026-12-01 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema
 - 2026-12-01 published https://gearuptogrow.com/mental-wellness/stress-relief/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://gearuptogrow.com/mental-wellness/burnout-symptoms/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed

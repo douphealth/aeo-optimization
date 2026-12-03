@@ -8,7 +8,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 530 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 19
+- Open actions: 20
 - Google index: 1/530 sitemap URLs indexed (0%) · 151 crawled-not-indexed · 0 discovered · 378 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 2 clicks · 35 impressions · position 13.1 · 0 findings (period-over-period (api))
 - 90-day plan: +15 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -26,6 +26,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 | 166 | replace the intro on https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/ with the drafted answer to "How to Lose Weight for Summer: 10 Sustainab | docs pass | unassigned | open | 2026-12-01 |  |
 | 167 | replace the intro on https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/ with the drafted answer to "Fastest Running Shoes 2026: Speed Gui | docs pass | unassigned | open | 2026-12-01 |  |
 | 123 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/fascia-release-methods/ | monetization | owner | open | 2026-11-30 |  |
+| 210 | shorten the meta description on 6 new/updated page(s), e.g. /health/supplements/ranking-the-best-pills-to-lose-belly-fat/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 11 | add a relevant affiliate recommendation, display ads or an email opt-in on /shoe-finder/ | monetization | owner | open | 2026-11-28 |  |
 | 142 | add to llms.txt on 3 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | owner | open | 2026-11-28 |  |
@@ -84,6 +85,46 @@ Non-overlapping estimate: **+15 organic clicks a month** across 151 pages after 
 
 ## Changelog
 
+- 2026-12-03 published https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (70 chars); shorten the meta description (172 chars)
+- 2026-12-03 published https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (79 chars)
+- 2026-12-03 published https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (73 chars)
+- 2026-12-03 published https://gearuptofit.com/health/supplements/ranking-the-best-supplements-to-reduce-cortisol/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (68 chars)
+- 2026-12-03 published https://gearuptofit.com/review/apple-watch-series-11-for-runners/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (72 chars)
+- 2026-12-03 published https://gearuptofit.com/review/apple-watch-series-12/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (73 chars)
+- 2026-12-03 published https://gearuptofit.com/review/apple-watch-ultra-3-vs-apple-watch-series-11/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (80 chars)
+- 2026-12-03 published https://gearuptofit.com/review/apple-watch-vs-garmin/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (74 chars)
+- 2026-12-03 published https://gearuptofit.com/review/best-electrolyte-powders-for-runners/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (105 chars); shorten the meta description (218 chars)
+- 2026-12-03 published https://gearuptofit.com/review/best-fitness-trackers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (68 chars)
+- 2026-12-03 published https://gearuptofit.com/review/coros-pace-4/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (83 chars)
+- 2026-12-03 published https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: shorten the title (77 chars); fix 1 broken internal link(s), e.g. https://gearuptofit.com/are-you-ready-to-run-benefits-versus-risks/
+- 2026-12-03 published https://gearuptofit.com/review/hoka-speedgoat-7/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (69 chars)
+- 2026-12-03 published https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (84 chars); shorten the meta description (169 chars)
+- 2026-12-03 published https://gearuptofit.com/running/best-running-shoes-outdoor-workouts/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (71 chars)
+- 2026-12-03 published https://gearuptofit.com/running/how-should-trail-running-shoes-fit/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (69 chars)
+- 2026-12-03 published https://gearuptofit.com/running/return-to-running-after-injury/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-03 published https://gearuptofit.com/review/garmin-venu-2-plus-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-03 published https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (82 chars)
+- 2026-12-03 published https://gearuptofit.com/review/garmin-venu-sq-2/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (80 chars)
+- 2026-12-03 published https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (80 chars); shorten the meta description (183 chars)
+- 2026-12-03 published https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (73 chars)
+- 2026-12-03 published https://gearuptofit.com/review/garmin-fenix-8/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (76 chars)
+- 2026-12-03 published https://gearuptofit.com/health/ranking-the-best-cough-drops/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://gearuptofit.com/review/adidas-takumi-sen-11/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (72 chars)
+- 2026-12-03 published https://gearuptofit.com/review/best-compression-boots/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (98 chars); shorten the meta description (201 chars)
+- 2026-12-03 published https://gearuptofit.com/review/best-walking-pads-for-weight-loss/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (76 chars)
+- 2026-12-03 published https://gearuptofit.com/review/garmin-enduro-4-vs-enduro-3/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (86 chars)
+- 2026-12-03 published https://gearuptofit.com/review/garmin-fenix-8-vs-enduro-3/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (78 chars)
+- 2026-12-03 published https://gearuptofit.com/review/nike-vaporfly-4/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (67 chars)
+- 2026-12-03 recovered https://gearuptofit.com/review/suunto-vertical-titanium/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-03 recovered https://gearuptofit.com/nutrition/vegan-diet-for-fitness/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (76 chars); shorten the meta description (204 chars)
+- 2026-12-03 recovered https://gearuptofit.com/review/nike-pegasus-41/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (72 chars)
+- 2026-12-03 recovered https://gearuptofit.com/review/best-shoes-for-rowing/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (80 chars)
+- 2026-12-03 recovered https://gearuptofit.com/review/coros-pace-3-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (73 chars)
+- 2026-12-03 recovered https://gearuptofit.com/fitness/vo2-max-improving-running-performance/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (78 chars)
+- 2026-12-03 recovered https://gearuptofit.com/nutrition/1250-calorie-meal-plan/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-03 recovered https://gearuptofit.com/fitness-and-health-calculators/calculate-your-calorie-burn-today/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (82 chars)
+- 2026-12-03 recovered https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (70 chars)
+- 2026-12-03 recovered https://gearuptofit.com/fitness-and-health-calculators/bmi-vs-bmr/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (73 chars)
 - 2026-12-01 published https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: shorten the title (70 chars); add FAQPage schema (10 Q&A visible)
 - 2026-12-01 published https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (71 chars)
 - 2026-12-01 published https://gearuptofit.com/fitness/beginner-tips-surviving-your-first-time-at-the-gym/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (75 chars)
@@ -124,46 +165,7 @@ Non-overlapping estimate: **+15 organic clicks a month** across 151 pages after 
 - 2026-12-01 published https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (69 chars)
 - 2026-12-01 published https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
 - 2026-12-01 published https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (83 chars)
-- 2026-11-28 published https://gearuptofit.com/review/best-compression-boots/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (98 chars); shorten the meta description (201 chars)
-- 2026-11-28 published https://gearuptofit.com/review/asics-gel-nimbus-27/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-11-28 published https://gearuptofit.com/review/best-treadmills-for-home/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (74 chars)
-- 2026-11-28 published https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (73 chars)
-- 2026-11-28 published https://gearuptofit.com/review/best-running-shoes-for-shin-splints/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (73 chars)
-- 2026-11-28 published https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (73 chars)
-- 2026-11-28 published https://gearuptofit.com/review/best-budget-gps-running-watch-under-200/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (84 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness/best-clothing-for-staying-active-in-hot-weather/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (74 chars)
-- 2026-11-28 published https://gearuptofit.com/running/best-running-sunglasses/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (78 chars)
-- 2026-11-28 published https://gearuptofit.com/review/asics-superblast-3/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (80 chars)
-- 2026-11-28 published https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (81 chars)
-- 2026-11-28 published https://gearuptofit.com/review/puma-deviate-nitro-elite-2-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-11-28 published https://gearuptofit.com/review/upright-go-s-posture-trainer-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (79 chars)
-- 2026-11-28 published https://gearuptofit.com/review/running-shoes/asics-mens-gel-kayano-32/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptofit.com/review/smartwatch/amazfit-gts-2-mini-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (74 chars)
-- 2026-11-28 published https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (83 chars)
-- 2026-11-28 published https://gearuptofit.com/review/adidas-evo-sl/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (83 chars)
-- 2026-11-28 published https://gearuptofit.com/review/adidas-adios-9/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (82 chars)
-- 2026-11-28 published https://gearuptofit.com/review/nike-pegasus-premium/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-11-28 published https://gearuptofit.com/review/adidas-adios-pro-4-vs-nike-alphafly-3/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (93 chars)
-- 2026-11-28 published https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (74 chars)
-- 2026-11-28 published https://gearuptofit.com/review/best-running-shoes-for-plantar-fasciitis/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptofit.com/running/running-outside-weather-conditions/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (75 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-11-28 published https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (79 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness-and-health-calculators/calorie-counter-and-meal-planner/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (88 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness/breathwork-athletic-performance/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness/the-best-full-body-stretching-routine-for-flexibility/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (81 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness/plyometric-training-guide/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (91 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness/how-to-do-hiit-on-rowing-machine/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (69 chars); add FAQPage schema (8 Q&A visible)
-- 2026-11-28 published https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (74 chars); add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://gearuptofit.com/fitness/mobility-flow-routines/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (80 chars)
-- 2026-11-28 published https://gearuptofit.com/fitness-and-health-calculators/ideal-body-weight-ibw-calculator/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://gearuptofit.com/running/essential-outdoor-running-gear/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptofit.com/fitness-and-health-calculators/meal-calorie-calculator/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (76 chars); add FAQPage schema (6 Q&A visible); fix 1 broken internal link(s), e.g. https://gearuptofit.com/calorie-calculation-tool/
+_… 40 older lines in data/sections/gearuptofit.com/_
 
 ## Entity audit
 

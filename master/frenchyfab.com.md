@@ -8,7 +8,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
-- Open actions: 12
+- Open actions: 13
 - Google index: 32/161 sitemap URLs indexed (20%) · 34 crawled-not-indexed · 70 discovered · 25 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 0 clicks · 96 impressions · position 9.1 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -21,6 +21,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 | 188 | replace the intro on https://frenchyfab.com/french-bulldog-care-guide/ with the drafted answer to "French Bulldog Care Guide: Daily Health, Feeding, Grooming, T | docs pass | unassigned | open | 2026-12-01 |  |
 | 189 | replace the intro on https://frenchyfab.com/blog/ with the drafted answer to "site:frenchyfab.com" | docs pass | unassigned | open | 2026-12-01 |  |
 | 190 | replace the intro on https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/ with the drafted answer to "French Bulldog Health Issues: Sym | docs pass | unassigned | open | 2026-12-01 |  |
+| 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-dog-food-for-french-bulldogs-with-sensitive-stomach/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 149 | shorten the title on 1 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | owner | open | 2026-11-28 |  |
@@ -67,6 +68,46 @@ Non-overlapping estimate: **+0 organic clicks a month** across 2 pages after con
 
 ## Changelog
 
+- 2026-12-03 published https://frenchyfab.com/crate-training-french-bulldog-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-03 published https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-03 published https://frenchyfab.com/french-bulldog-dietary-supplements-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-03 published https://frenchyfab.com/french-bulldog-puppy-care/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-03 published https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-03 published https://frenchyfab.com/omega-3-supplements-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
+- 2026-12-03 published https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
+- 2026-12-03 published https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
+- 2026-12-03 published https://frenchyfab.com/bite-prevention-in-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://frenchyfab.com/french-bulldog-behavior-issues-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 published https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (82 chars)
+- 2026-12-03 recovered https://frenchyfab.com/how-to-cut-french-bulldog-nails/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/stopping-french-bulldog-destruction/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/why-french-bulldogs-fart-so-much/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-puppy-nutrition/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-health-and-wellness/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-dental-care/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/fluffy-french-bulldog-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/digging-deterrents-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/creating-safe-environment-french-bulldog/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-family-integration-protocol/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/puppy-proofing-your-home-a-french-bulldog-owners-checklist/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/preventing-joint-issues-in-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/best-grooming-tools-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/best-brushes-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-overheating-playbook/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/frenchie-homemade-dog-food-recipes/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-socialization-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/owning-a-french-bulldog-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-care-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
+- 2026-12-03 recovered https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: set an og:image from the page, not the site logo
+- 2026-12-03 recovered https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: set an og:image from the page, not the site logo
+- 2026-12-03 recovered https://frenchyfab.com/best-dog-foods-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (71 chars)
 - 2026-12-01 published https://frenchyfab.com/calm-whiny-french-bulldog/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://frenchyfab.com/french-bulldog-stress-signs-fixes/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: add FAQPage schema (12 Q&A visible)
@@ -107,47 +148,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 2 pages after con
 - 2026-12-01 published https://frenchyfab.com/cost-of-owning-a-french-bulldog/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
 - 2026-12-01 published https://frenchyfab.com/omega-3-supplements-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-- 2026-11-30 published https://frenchyfab.com/french-bulldog-life-jacket-guide/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://frenchyfab.com/french-bulldog-stress-signs-fixes/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-social-interaction-training/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-mixes-guide/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/noise-fear-in-french-bulldogs/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-training-essentials/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-ear-infection-blueprint/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/agility-training-for-active-french-bulldogs/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-puppy-care/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/how-much-should-french-bulldogs-eat/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/probiotics-french-bulldogs-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-chewing-solutions/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-winter-care-bible/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the meta description (166 chars); add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/training-games-and-fun-activities-for-french-bulldogs/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-training-tips/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/addressing-french-bulldog-stubbornness/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-off-leash-training/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/complete-guide-french-bulldog-nutrition/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-heat-cycle-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); add to llms.txt
-- 2026-11-28 published https://frenchyfab.com/can-french-bulldogs-swim-and-should-they-guide/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/senior-french-bulldog-care-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-healthy-treats-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/best-slow-feeder-bowl-for-french-bulldogs/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (7 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-mental-stimulation-toys/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-stress-signs-fixes/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-life-jacket-guide/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-weight-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-dietary-supplements-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/omega-3-supplements-french-bulldogs/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-digestive-problems/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-feeding-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://frenchyfab.com/french-bulldog-hiking/; indexing: IndexNow report-only, GSC not inspected
-_… 3 older lines in data/sections/frenchyfab.com/_
+_… 43 older lines in data/sections/frenchyfab.com/_
 
 ## Entity audit
 

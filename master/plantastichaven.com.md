@@ -103,6 +103,46 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 
 ## Changelog
 
+- 2026-12-03 published https://plantastichaven.com/how-often-to-water-pothos/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 published https://plantastichaven.com/pothos-yellow-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/how-cold-can-philodendron-tolerate/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/silver-sword-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-undulata-cinderella/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-melanochrysum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-shangri-la/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/prince-of-orange-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-squamiferum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/fuzzy-petiole-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-billietiae-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/hydrangeas-where-to-plant-them/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/painted-lady-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/snake-plant-care-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-pink-princess-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-red-emerald-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/how-to-propagate-a-philodendron-birkin/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/bonnie-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/humidity-and-spider-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-white-knight-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/cane-house-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/houseplant-styling-tips/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-cordatum-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/how-to-propagate-philodendron-selloum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/terrarium-building-for-beginners/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-verrucosum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/pruning-and-shaping-philodendron-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/spider-plant-family/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/transform-your-home-with-philodendrons/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-micans-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/plant-room-in-house/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/crochet-house-plants-patterns/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/solid-green-spider-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/where-to-buy-a-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/is-your-spider-plant-dying/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/spider-plant-leaves-bending/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/orange-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-03 recovered https://plantastichaven.com/philodendron-leaves-curling-and-yellow/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-01 published https://plantastichaven.com/philodendron-propagation-methods-guide/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
 - 2026-12-01 published https://plantastichaven.com/dripping-water-in-philodendron-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
 - 2026-12-01 published https://plantastichaven.com/plants-that-look-like-spider-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
@@ -143,46 +183,7 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 - 2026-12-01 published https://plantastichaven.com/snake-plant-yellow-leaves/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
 - 2026-12-01 published https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
 - 2026-12-01 published https://plantastichaven.com/pruning-spider-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-11-28 published https://plantastichaven.com/plants-that-look-like-spider-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/string-of-pearls-plant-care/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (77 chars); add to llms.txt
-- 2026-11-28 published https://plantastichaven.com/dripping-water-in-philodendron-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/can-spider-plants-live-outside/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://plantastichaven.com/blue-house-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (2 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/troubleshooting-philodendron-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/african-house-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (2 Q&A visible); fix og:image (404)
-- 2026-11-28 published https://plantastichaven.com/maranta-vs-calathea/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (74 chars); add FAQPage schema (4 Q&A visible); add to llms.txt
-- 2026-11-28 published https://plantastichaven.com/spider-cactus-plant/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/best-environment-for-philodendron-care/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (71 chars); add FAQPage schema (6 Q&A visible); fix og:image (404)
-- 2026-11-28 published https://plantastichaven.com/brick-planter-in-front-of-house/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://plantastichaven.com/house-plants-in-fish-tank/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (404)
-- 2026-11-28 published https://plantastichaven.com/house-plants-with-white-flowers/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); fix og:image (404)
-- 2026-11-28 published https://plantastichaven.com/houseplants-with-colorful-foliage/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/japanese-house-plants/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://plantastichaven.com/philodendron-splendid/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/rare-houseplants-2025-guide/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (66 chars)
-- 2026-11-28 published https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/snake-plant-propagation/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/brown-spots-on-houseplant-leaves/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (67 chars)
-- 2026-11-28 published https://plantastichaven.com/pothos-care-guide/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (10 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/snake-plant-mushy-leaves/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (68 chars); add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/monstera-light-requirements/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/pothos-light-requirements/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/indoor-plant-care/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (7 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/kitchen-houseplants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); fix og:image (404)
-- 2026-11-28 published https://plantastichaven.com/houseplants-for-bedrooms/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/houseplants-for-bathrooms/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/houseplants-for-mental-health/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/; indexing: IndexNow skipped, GSC not inspected; fixes: fix og:image (404)
-- 2026-11-28 published https://plantastichaven.com/philodendron-plants-pests-and-diseases/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (5 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/philodendron-silver-stripe-care/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (2 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/white-princess-philodendron-care/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (67 chars); add FAQPage schema (4 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/philodendron-burle-marx/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://plantastichaven.com/how-to-stake-philodendron/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://plantastichaven.com/how-to-repot-a-philodendron/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/pruning-spider-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible)
-- 2026-11-28 published https://plantastichaven.com/transplanting-spider-plants/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); fix og:image (404)
+_… 40 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 
