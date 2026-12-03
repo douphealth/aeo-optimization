@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-02T11:49:44Z",
+ "fetched": "2026-12-03T15:05:08Z",
  "updates": [
   {
    "id": "AXrqxXXdtSjj3672ux7X",
@@ -104,6 +104,41 @@
  ],
  "docs": [
   {
+   "date": "2026-12-02",
+   "title": "Expanded the aggregator and supplier units to include South Africa",
+   "url": "https://developers.google.com/search/docs/appearance/aggregator-unit",
+   "source": "docs",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Corrected error handling details in Google's interpretation of the robots.txt specification",
+   "url": "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec#http-status-codes",
+   "source": "crawling",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Added tips for using new generative AI reporting in Search Console",
+   "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide#measure-visibility-in-generative-ai-features-with-search-console",
+   "source": "docs",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Updated preferred sources and Search profile documentation for favorites",
+   "url": "https://developers.google.com/search/docs/appearance/favorites",
+   "source": "docs",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Added information about the googsrc=ai-uk URL parameter",
+   "url": "https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic#ai-features",
+   "source": "docs",
+   "first_seen": "2026-12-03"
+  },
+  {
    "date": "2026-12-01",
    "title": "How to be heard within the AI search conversation",
    "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
@@ -116,6 +151,13 @@
    "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
    "source": "blog",
    "first_seen": "2026-12-02"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "Added Google-Lens to the list of user-triggered fetchers",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers#google-lens",
+   "source": "crawling",
+   "first_seen": "2026-12-03"
   },
   {
    "date": "2026-11-27",
@@ -141,7 +183,7 @@
   {
    "date": "2026-11-24",
    "title": "Added documentation about generative AI controls and attribution",
-   "url": "https://developers.google.com/search/updates#november-2026",
+   "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-controls",
    "source": "docs",
    "first_seen": "2026-11-24"
   },
@@ -162,7 +204,7 @@
   {
    "date": "2026-11-23",
    "title": "Documented additional existing crawlers and user-triggered fetchers",
-   "url": "https://developers.google.com/search/updates#november-2026",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
    "source": "crawling",
    "first_seen": "2026-11-23"
   },
@@ -480,48 +522,6 @@
    "url": "https://developers.google.com/search/docs/appearance/structured-data/faqpage",
    "source": "docs",
    "first_seen": "2026-06-15"
-  },
-  {
-   "date": "2026-06-12",
-   "title": "New article for small business owners in Tennessee",
-   "url": "https://developers.google.com/search/help/small-business-notifications",
-   "source": "docs",
-   "first_seen": "2026-06-12"
-  },
-  {
-   "date": "2026-06-05",
-   "title": "Guidance on third-party SEO tools, services, and advice",
-   "url": "https://developers.google.com/search/docs/fundamentals/third-party-seo",
-   "source": "docs",
-   "first_seen": "2026-06-05"
-  },
-  {
-   "date": "2026-05-27",
-   "title": "Preferred sources is available in AI Mode and AI Overviews",
-   "url": "https://developers.google.com/search/docs/appearance/preferred-sources",
-   "source": "docs",
-   "first_seen": "2026-05-27"
-  },
-  {
-   "date": "2026-05-20",
-   "title": "Added hasAdultConsideration to product-related structured data types",
-   "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
-   "source": "docs",
-   "first_seen": "2026-05-20"
-  },
-  {
-   "date": "2026-05-15",
-   "title": "Adding a new guide on optimizing for generative AI features",
-   "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
-   "source": "docs",
-   "first_seen": "2026-05-15"
-  },
-  {
-   "date": "2026-05-15",
-   "title": "Clarifying that spam policies apply to generative AI responses in Google Search",
-   "url": "https://developers.google.com/search/docs/essentials/spam-policies",
-   "source": "docs",
-   "first_seen": "2026-05-15"
   }
  ]
 }

@@ -607,5 +607,100 @@
   "kept_modified": false,
   "at": "2026-12-02T12:01:09Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://efficientgptprompts.com/sports-and-teamwork-ya-prompts/",
+  "target": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"young adult fiction\" → https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/; modified date moved (AEO helper not installed); confirmed on the live page",
+  "anchors_sig": "06ca7b32d7",
+  "anchor": "young adult fiction",
+  "post_id": 1769,
+  "kept_modified": false,
+  "at": "2026-12-03T15:25:43Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/mindful-eating-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "7f75584f74"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "053c061008"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/horror-comedy-writing-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "c1a79fcdf2"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "947cf56360"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/mystery-island-exploration-stories/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /isolated-island-mystery/: no linkable paragraph with an anchor phrase",
+  "anchors_sig": "2e46a6b97f"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/victorian-era-horror-writing-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "7261c3557e"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "0a6e6fed99"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "12366b3205"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://efficientgptprompts.com/nature-and-environment-story-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /nature-and-environment-journal-prompts/: no anchor phrase in its text",
+  "anchors_sig": "164507d343"
  }
 ]

@@ -545,5 +545,100 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /fitness-and-health-calculators/fat-burning-heart-rate-calculator/: no anchor phrase in its text; /running/zone-2-running-calculator/: no anchor phrase in its text; /running/heart-rate-zone-calculator/: no anchor phrase in its text",
   "anchors_sig": "41c19ce6d4"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "cd799db09a"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /nutrition/breakfast-recipes-to-lose-belly-fat/: no anchor phrase in its text; /weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/: no anchor phrase in its text; /fitness/walking-to-reduce-belly-fat/: no anchor phrase in its text",
+  "anchors_sig": "6a4db4d51d"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://gearuptofit.com/review/best-gps-running-watches-for-marathon-beginners/",
+  "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the live page yet (cache?)",
+  "anchors_sig": "8118599b70",
+  "anchor": "Half Marathon Training",
+  "post_id": 87992,
+  "kept_modified": false,
+  "at": "2026-12-03T15:20:24Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/health/metabolism-slow-symptoms/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "ceb6a5e5e4"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/running/running-outside-for-beginners/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "44d2caa9e9"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "a725d61d61"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "212b029cae"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "fb0b6cd21e"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "d42dc5adde"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again)",
+  "anchors_sig": "643668b6a8"
  }
 ]

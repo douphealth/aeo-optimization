@@ -1,11 +1,12 @@
 query,country,clicks,impressions,position
 acoustics for humid areas,gbr,0,5,95.4
+advanced air cooling innovation trends,usa,0,1,44
 air cooler for humid weather,aus,0,1,25
 airflow tutorial for outdoor enthusiasts,usa,0,1,8
-backyard cooling,usa,0,18,22.22
+backyard cooling,usa,0,19,22.32
 best cooling system for wenatchee summers,usa,0,2,38.5
 best natural cooler,arg,0,1,5
-best natural cooler,bra,0,2,1
+best natural cooler,bra,0,1,1
 best natural cooler,deu,0,1,10
 best natural cooler,usa,0,1,1
 best natural cooler,ven,0,1,1
@@ -14,18 +15,18 @@ best outdoor patio cooling system,usa,0,1,12
 climate control open spaces,usa,0,3,48.33
 cool-off vs aeromist,usa,0,2,12.5
 cooling by brand,gbr,0,13,27.31
-cooling outdoor,usa,0,7,23.71
+cooling concepts,deu,0,1,80
+cooling outdoor,usa,0,9,24.44
 cooling style,usa,0,1,40
-customized cooling solution,gbr,0,12,47.83
+customized cooling solution,gbr,0,13,49.23
 direct evaporative cooler,gbr,0,1,19
-do misting systems work in high humidity,usa,0,2,65.5
+do misting systems work in high humidity,usa,0,1,57
 eco-friendly cooling solutions,gbr,0,8,78.5
 eco-friendly cooling solutions,usa,0,3,71.33
 eco-friendly cooling technologies,gbr,0,1,68
 efficiency of evaporative cooler,usa,0,2,76
 emerging trends in sustainable cooling,gbr,0,1,33
-evap cooling system,ita,0,1,90
-evap cooling system,nld,0,6,87.67
+evap cooling system,nld,0,4,84.75
 evaporative,aut,0,1,68
 evaporative,pak,0,1,66
 evaporative,phl,0,1,65
@@ -33,21 +34,23 @@ evaporative cooler definition,usa,0,1,96
 evaporative cooler efficiency,usa,0,3,74
 evaporative cooler working principle,tur,0,4,92.5
 evaporative coolers,isr,0,1,48
-evaporative cooling,deu,0,26,88.35
+evaporative cooling,deu,0,24,88.83
 evaporative cooling,fin,0,1,49
 evaporative cooling,nld,0,1,68
+evaporative cooling,nzl,0,1,70
 evaporative cooling,swe,0,1,60
-evaporative cooling,usa,0,29,94.31
+evaporative cooling,usa,0,29,93.86
 evaporative cooling air conditioning system,gbr,0,1,61
 evaporative cooling efficiency,usa,0,2,69.5
 evaporative cooling how does it work,can,0,1,69
 evaporative cooling methods,bra,0,1,91
 evaporative cooling process,usa,0,1,79
-evaporative cooling system,usa,0,11,84.55
+evaporative cooling system,usa,0,10,84.6
 evaporative cooling system design,lbn,0,1,7
 evaporative cooling technology,usa,0,4,78.25
 evaporative systems,usa,0,1,81
 frankz air cooler for humid regions,ind,0,1,75
+future cooling solution,col,0,1,33
 geeo air cooler for humid regions,ind,0,3,62.67
 how do evaporative air coolers work,gbr,0,1,65
 how do evaporative coolers work,gbr,0,7,68
@@ -63,38 +66,39 @@ how does evaporative cooler work,gbr,0,1,65
 how does evaporative cooler work,usa,0,1,84
 how does evaporative cooling work,can,0,1,64
 how does evaporative cooling work,gbr,0,1,72
-how does evaporative cooling work,tur,0,6,83.33
+how does evaporative cooling work,tur,0,5,83.4
 how does evaporative cooling work,usa,0,2,64.5
-how evaporative cooling works,deu,0,4,87.25
-how evaporative cooling works,gbr,0,2,79.5
-how evaporative cooling works,nld,0,6,87
+how evaporative cooling works,deu,0,2,88
+how evaporative cooling works,gbr,0,1,84
+how evaporative cooling works,nld,0,3,86.33
 how to cool down in high humidity,idn,0,1,10
 how to deal with humidity outside,usa,0,7,28
 innovative cooling systems,usa,0,1,58
 iot cooling solutions,usa,0,2,45.5
 most popular cooling solutions for a home right now,esp,0,2,8
 outdoor air conditioner,mlt,0,1,2
-outdoor air conditioner for humid climate,usa,0,4,9.5
-outdoor communication equipment cooling solution,usa,0,3,5.67
+outdoor air conditioner for humid climate,usa,0,4,10.25
+outdoor air cooler for humid climate,can,0,1,14
+outdoor communication equipment cooling solution,usa,0,2,6.5
 outdoor cool,usa,0,1,25
-outdoor cooling,aut,0,7,12.86
+outdoor cooling,aut,0,8,12.5
 outdoor cooling,bhr,0,1,4
 outdoor cooling,che,0,1,6
 outdoor cooling,deu,0,1,8
 outdoor cooling,gbr,0,1,23
 outdoor cooling,grc,0,1,11
-outdoor cooling,irq,0,23,12
+outdoor cooling,irq,0,24,11.83
 outdoor cooling,mdv,0,1,9
 outdoor cooling,nzl,0,1,11
 outdoor cooling,prt,0,1,4
 outdoor cooling,sau,0,10,8.1
 outdoor cooling,sgp,0,1,13
-outdoor cooling,usa,0,56,24
+outdoor cooling,usa,0,56,24.32
 outdoor cooling,uzb,0,1,4
 outdoor cooling,vnm,0,1,1
 outdoor cooling,zaf,0,1,19
 outdoor cooling,zmb,0,1,3
-outdoor cooling fan,usa,0,1,16
+outdoor cooling fan,usa,0,2,14.5
 outdoor cooling ideas,usa,0,1,12
 outdoor cooling options,idn,0,1,41
 outdoor cooling products,col,0,1,1
@@ -110,21 +114,21 @@ outdoor cooling solutions,guy,0,1,4
 outdoor cooling solutions,idn,0,1,4
 outdoor cooling solutions,ind,0,1,10
 outdoor cooling solutions,mex,0,1,4
-outdoor cooling solutions,phl,0,21,10.62
+outdoor cooling solutions,phl,0,19,10.63
 outdoor cooling solutions,tur,0,1,5
-outdoor cooling solutions,usa,0,67,14.06
+outdoor cooling solutions,usa,0,68,13.9
 outdoor cooling system,brb,0,1,5
 outdoor cooling system,can,0,1,10
 outdoor cooling system,cyp,0,1,5
 outdoor cooling system,grc,0,1,10
 outdoor cooling system,hrv,0,1,6
-outdoor cooling system,usa,0,513,21.79
-outdoor cooling system for humid climates,aus,0,1,10
+outdoor cooling system,nga,0,1,4
+outdoor cooling system,usa,0,531,22.42
 outdoor cooling systems,can,0,1,12
 outdoor cooling systems,gbr,0,2,13
 outdoor cooling systems,qat,0,8,24.12
-outdoor cooling systems,usa,0,82,16.66
-outdoor cooling technology,deu,0,13,8.38
+outdoor cooling systems,usa,0,83,16.63
+outdoor cooling technology,deu,0,13,8
 outdoor cooling technology,usa,0,8,8.75
 outdoor vapor cooling system,usa,0,1,16
 outdoorcooling,aus,0,3,27
@@ -135,13 +139,14 @@ portable outdoor cooling system,irn,0,1,4
 reconnect air cooler for humid regions,ind,0,1,86
 rectitude air cooler for humid regions,ind,0,7,47
 sample air cooler for humid regions,ind,0,1,70
-spot cooling solutions,gbr,0,8,73.38
+spot cooling solutions,gbr,0,10,75.1
 spot cooling solutions,usa,0,6,46.17
 summerlif air cooler for humid regions,ind,0,3,52.33
-sustainable cooling solution,sgp,0,2,68
-sustainable cooling solution,usa,0,2,63.5
-sustainable cooling solutions,are,0,1,40
-sustainble cooling for leisure activities,usa,0,33,89.24
+sustainable cooling solution,sgp,0,3,68.33
+sustainable cooling solution,usa,0,4,63.5
+sustainable cooling solutions,are,0,2,44
+sustainable cooling solutions,usa,0,1,65
+sustainble cooling for leisure activities,usa,0,36,88.94
 tommy cool air alternatives,nld,0,1,5
 two-stage evaporative cooling,usa,0,1,11
 vankool alternatives,dnk,0,1,5
@@ -151,9 +156,9 @@ water evaporative cooling systems,gbr,0,2,9.5
 what are good cooling options for large open spaces and outdoor patios,aus,0,1,3
 what are good cooling options for large open spaces and outdoor patios,kaz,0,1,2
 what are good cooling options for large open spaces and outdoor patios,tur,0,1,4
-what are good cooling options for large open spaces and outdoor patios,usa,0,6,3.83
+what are good cooling options for large open spaces and outdoor patios,usa,0,7,4
 "what are the most efficient cooling systems for hot, humid climates?",usa,0,1,13
-what are the most energy-efficient outdoor cooling options?,aus,0,1,10
+what are the most energy-efficient outdoor cooling options?,aus,0,2,5.5
 what is evaporative cooling,usa,0,1,86
 which cooling solutions work well for a backyard adu?,aut,0,2,8
 which cooling solutions work well for a backyard adu?,bel,0,2,9

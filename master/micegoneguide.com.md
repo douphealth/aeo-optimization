@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-02 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-02 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 8
+- Open actions: 9
 - Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 2 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 1 clicks · 1299 impressions · position 41.6 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,6 +18,7 @@ _Generated 2026-12-02 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 153 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-11-30, 8 of them engine saves. Change a page's date only wi | quality | Owner | open | 2026-12-01 |  |
+| 209 | Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03. Change a page's date only with a substantial update ( | quality | Owner | open | 2026-12-03 |  |
 | 173 | replace the intro on https://micegoneguide.com/foods-that-attract-mice/ with the drafted answer to "what food do mice like" | docs pass | unassigned | open | 2026-12-01 |  |
 | 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | Eng | open | 2026-11-28 |  |
@@ -149,7 +150,7 @@ _… 32 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 
-_Checked 2026-11-28. Canonical: {'name': 'Mice Gone Guide', 'url': 'https://micegoneguide.com/'}. no canonical description in sites.yaml; homepage says "Evidence-led guides to confirm mouse signs, trap active routes safely, clean droppings wet, and seal entry gaps. Practical steps, no clearance promise"_
+_Checked 2026-12-03. Canonical: {'name': 'Mice Gone Guide', 'url': 'https://micegoneguide.com/'}. no canonical description in sites.yaml; homepage says "Evidence-led guides to confirm mouse signs, trap active routes safely, clean droppings wet, and seal entry gaps. Practical steps, no clearance promise"_
 
 | surface | field | theirs | canonical | owner | status |
 |---|---|---|---|---|---|
@@ -170,6 +171,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-11-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -181,7 +183,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-02_
+_Week to 2026-12-03_
 
 ## Docs answerability
 

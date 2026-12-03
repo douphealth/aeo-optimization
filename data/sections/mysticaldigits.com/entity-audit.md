@@ -1,4 +1,4 @@
-_Checked 2026-11-28. Canonical: {'name': 'Mystical Digits', 'url': 'https://mysticaldigits.com/'}. no canonical description in sites.yaml; homepage says "Free numerology calculators, Life Path and angel number guides, and compatibility readings. Transparent methods, private in-browser tools, honest limi"_
+_Checked 2026-12-03. Canonical: {'name': 'Mystical Digits', 'url': 'https://mysticaldigits.com/'}. no canonical description in sites.yaml; homepage says "Free numerology calculators, Life Path and angel number guides, and compatibility readings. Transparent methods, private in-browser tools, honest limi"_
 
 | surface | field | theirs | canonical | owner | status |
 |---|---|---|---|---|---|

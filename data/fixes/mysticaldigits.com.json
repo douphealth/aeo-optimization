@@ -398,5 +398,14 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
   "anchors_sig": "5007c03af1"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "",
+  "target": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
+  "anchors_sig": "e738676d3f"
  }
 ]

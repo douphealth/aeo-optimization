@@ -1,5 +1,5 @@
 {
- "day": "2026-12-02",
+ "day": "2026-12-03",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -52,8 +52,8 @@
    },
    {
     "date": "2026-12-02",
-    "modified": 3,
-    "share": 0.007,
+    "modified": 8,
+    "share": 0.018,
     "engine": 0
    }
   ],
@@ -100,6 +100,17 @@
   {
    "url": "https://mysticaldigits.com/astrology-and-yoga-benefits/",
    "title": "9 Powerful Astrology Yoga Benefits That Transform Your Practice in 2026",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/",
+   "title": "7 Powerful Ways to Celebrate Your Birthday Using Numerology Insights in 2026",
    "intent": "list",
    "missing": [
     "first_hand",

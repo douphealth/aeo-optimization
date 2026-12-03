@@ -739,7 +739,8 @@
   "link": "https://gearuptofit.com/",
   "evidence": "",
   "impact": 15.0,
-  "key": "set name on homepage schema to gearuptofit"
+  "key": "set name on homepage schema to gearuptofit",
+  "last_seen": "2026-12-03"
  },
  {
   "id": 54,
@@ -753,7 +754,8 @@
   "link": "https://plantastichaven.com/",
   "evidence": "",
   "impact": 15.0,
-  "key": "set name on homepage schema to plantastichaven"
+  "key": "set name on homepage schema to plantastichaven",
+  "last_seen": "2026-12-03"
  },
  {
   "id": 55,
@@ -767,7 +769,8 @@
   "link": "https://mysticaldigits.com/",
   "evidence": "",
   "impact": 15.0,
-  "key": "set name on homepage schema to mystical digits"
+  "key": "set name on homepage schema to mystical digits",
+  "last_seen": "2026-12-03"
  },
  {
   "id": 56,
@@ -781,7 +784,8 @@
   "link": "https://efficientgptprompts.com/",
   "evidence": "",
   "impact": 15.0,
-  "key": "set name on homepage schema to efficientgptprompts"
+  "key": "set name on homepage schema to efficientgptprompts",
+  "last_seen": "2026-12-03"
  },
  {
   "id": 57,
@@ -795,7 +799,8 @@
   "link": "https://efficientgptprompts.com/",
   "evidence": "",
   "impact": 15.0,
-  "key": "set publisher on homepage schema to organization efficientgptprompts decide which entity publishes the site"
+  "key": "set publisher on homepage schema to organization efficientgptprompts decide which entity publishes the site",
+  "last_seen": "2026-12-03"
  },
  {
   "id": 58,
@@ -810,7 +815,7 @@
   "evidence": "161 pages answer crawler User-Agents from this runner with a bot challenge",
   "impact": 150.0,
   "key": "crawler vantage plantastichaven.com",
-  "last_seen": "2026-12-02"
+  "last_seen": "2026-12-03"
  },
  {
   "id": 59,
@@ -2248,7 +2253,7 @@
   "evidence": "refresh r-3426-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3426-20261130",
-  "last_seen": "2026-12-02"
+  "last_seen": "2026-12-03"
  },
  {
   "id": 161,
@@ -2263,7 +2268,7 @@
   "evidence": "refresh r-3442-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3442-20261130",
-  "last_seen": "2026-12-02"
+  "last_seen": "2026-12-03"
  },
  {
   "id": 162,
@@ -2278,7 +2283,7 @@
   "evidence": "2 published refreshes with no first-hand material",
   "impact": 0.0,
   "key": "refresh-evidence:plantastichaven.com",
-  "last_seen": "2026-12-02"
+  "last_seen": "2026-12-03"
  },
  {
   "id": 163,
@@ -2286,11 +2291,11 @@
   "action": "replace the intro on https://gearuptofit.com/running/ with the drafted answer to \"Run smarter with training guides, shoe advice, pace tools, and gear reviews in one place.\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-02",
   "link": "https://gearuptofit.com/running/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-03: no_direct_answer resolved on https://gearuptofit.com/running/",
   "impact": 45,
   "key": "replace the intro on https gearuptofit com running with the drafted answer to run smarter with training guides shoe advice pace tools and gear reviews in one pl",
   "last_seen": "2026-12-01"
@@ -2969,5 +2974,20 @@
   "impact": 300.0,
   "key": "crawler llms_drop 2026-12-02",
   "last_seen": "2026-12-02"
+ },
+ {
+  "id": 209,
+  "site": "micegoneguide.com",
+  "action": "Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+  "source": "quality",
+  "owner": "Owner",
+  "status": "open",
+  "added": "2026-12-03",
+  "done": "",
+  "link": "https://micegoneguide.com/",
+  "evidence": "2026-11-25: 1 posts (3%); 2026-11-28: 17 posts (59%); 2026-11-30: 11 posts (38%); 2026-12-03: 4 posts (14%)",
+  "impact": 100.0,
+  "key": "edit velocity micegoneguide.com 2026-12-03",
+  "last_seen": "2026-12-03"
  }
 ]
