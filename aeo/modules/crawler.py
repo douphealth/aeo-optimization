@@ -27,6 +27,7 @@ from ..page import is_shell, parse
 from ..score import SCORE_VERSION, PageContext, audit
 from ..searchdata import load as load_search
 from . import Ctx, owner_dm, publish
+from .answers import load_answers
 
 RECENT_DAYS = 14        # a URL first seen in the sitemap this recently is crawled every day
 PROBES = 3              # fetches per crawler before deciding the host challenges that crawler from this runner
@@ -289,12 +290,11 @@ def job_facts(job: tuple[str, str], f: Fetched, rows: dict, walled: set[str]) ->
 
 
 def _cited_counts(domain: str, day) -> Counter:
+    """Citations per page in the last 30 days of fresh answers (a reused copy is not a citation)."""
     c = Counter()
-    for back in range(0, 30):
-        d = day.fromordinal(day.toordinal() - back)
-        for a in store.read_jsonl(store.data("answers", domain, f"{d}.jsonl")):
-            for cit in a.get("citations", []):
-                c[norm_url(cit["url"])] += 1
+    for a in load_answers(domain, day - timedelta(days=29), day, fresh_only=True):
+        for cit in a.get("citations", []):
+            c[norm_url(cit["url"])] += 1
     return c
 
 

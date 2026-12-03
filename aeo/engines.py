@@ -12,9 +12,13 @@ API shapes verified against the providers' documentation on 2026-11-28.
 Provider health (used by aeo/modules/answers.py):
   probe()   one free, authenticated metadata request per engine and day: is the key accepted and the configured
             model served? (OpenAI GET /v1/models/{model}, Gemini GET /v1beta/models/{model}, Anthropic
-            GET /v1/models/{model}.) Perplexity has no such endpoint used here: its first question of the day is the probe.
+            GET /v1/models/{model}.) Perplexity has no model-metadata endpoint: its probe is the free, authenticated
+            GET /async/chat/completions (the account's async requests), which checks the key only; the first
+            question checks the model. There only a 401 (or a 403 that names the key), a 429 or a 5xx count; any
+            other answer says nothing about the key or the model and is "unverified", never a failure.
   Health    per-engine circuit breaker: open after `threshold` consecutive failures (invalid_key and
             model_unavailable at once), skipped while open, half-open after the cooldown, closed on a success.
+            A failed probe, or a bad key or missing model, restarts the cooldown of a breaker that is already open.
   Retries   only 408/429/5xx, timeouts and connection errors, at most MAX_RETRIES times with exponential
             backoff and jitter; a Retry-After is honoured up to BACKOFF_CAP (longer: no retry). 400/401/403/404 never.
 """
@@ -45,7 +49,9 @@ BACKOFF_CAP = 30.0       # the longest wait before a retry, Retry-After included
 KINDS = ("ok", "invalid_key", "model_unavailable", "rate_limited", "provider_error", "bad_request")
 TRANSIENT = ("rate_limited", "provider_error")      # worth a retry, if the cause is a status or the network
 OPEN_NOW = ("invalid_key", "model_unavailable")     # open the breaker at once: retrying cannot help
-PROBED = ("openai", "gemini", "anthropic")          # providers with a free model-metadata endpoint
+PROBED = ("openai", "gemini", "anthropic", "perplexity")   # providers with a free authenticated probe
+KEY_ONLY = ("perplexity",)                          # probes that check the key, not the model
+KEY_ONLY_KINDS = ("invalid_key", "rate_limited", "provider_error")   # what a key-only probe can tell
 KEY_ENVS = ("OPENAI_API_KEY", "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY")
 
 
@@ -63,6 +69,9 @@ _MODEL_GONE = re.compile(r"model_not_found|(?:unknown|invalid|unsupported) model
                          r"does not exist|is not supported|not available|unavailable|no longer|decommissioned)", re.I)
 # a 403 from a metadata endpoint for a key that may still generate (OpenAI restricted keys without the models scope)
 _SCOPE = re.compile(r"missing scope|insufficient permissions|api\.model\.read", re.I)
+# a 403 that is about the key itself; on a key-only probe any other 403 (a firewall, an endpoint the plan lacks) is
+# no evidence against a key that may still generate
+_KEY_REFUSED = re.compile(r"api[ _-]?key|unauthori[sz]ed|authenticat|invalid[ _-]?(?:key|token)|revoked|expired", re.I)
 
 
 def classify(status: int | None, body: str = "") -> str:
@@ -348,25 +357,33 @@ def _probe_request(engine: Engine) -> tuple[str, dict] | None:
     if engine.provider == "anthropic":
         return (f"https://api.anthropic.com/v1/models/{model}",
                 {"x-api-key": os.environ.get("ANTHROPIC_API_KEY", "").strip(), "anthropic-version": "2023-06-01"})
+    if engine.provider == "perplexity":     # no model-metadata endpoint: list the account's async requests (no generation)
+        return ("https://api.perplexity.ai/async/chat/completions",
+                {"Authorization": f"Bearer {os.environ.get('PERPLEXITY_API_KEY', '').strip()}"})
     return None
 
 
 def probe(engine: Engine) -> dict | None:
-    """One free, authenticated request to the provider's model-metadata endpoint. Returns
-    {result, status, message, at, ms, method}, result one of KINDS or "unverified" (a 403 for a missing
-    model-read scope: the key may still generate, so the first real call decides); None when the provider has
-    no probe (or the key is missing: no request is made without one)."""
+    """One free, authenticated request: the provider's model-metadata endpoint, or for a provider without one
+    (KEY_ONLY) a read-only listing that checks the key alone. Returns {result, status, message, at, ms, method,
+    model_checked}, result one of KINDS or "unverified" (a 403 for a missing model-read scope: the key may still
+    generate; or, on a key-only probe, an answer that says nothing about the key: the first real call decides);
+    None when the provider has no probe (or the key is missing: no request is made without one)."""
     req = _probe_request(engine) if engine.available else None
     if req is None:
         return None
     url, headers = req
+    key_only = engine.provider in KEY_ONLY
     started = time.monotonic()
-    out = {"result": "ok", "status": 200, "message": "", "method": "models.get"}
+    out = {"result": "ok", "status": 200, "message": "", "method": "async.list" if key_only else "models.get",
+           "model_checked": not key_only}
     try:
         _request("GET", url, headers, timeout=PROBE_TIMEOUT)
     except Exception as exc:   # classified, never raised: a probe must not stop the run
         status, message = _status_of(exc), redact(str(exc))[:200]
         kind = "unverified" if status == 403 and _SCOPE.search(str(exc)) else error_kind(exc)
+        if key_only and (kind not in KEY_ONLY_KINDS or status == 403 and not _KEY_REFUSED.search(str(exc))):
+            kind = "unverified"         # e.g. a 404 for the listing endpoint: no model was asked about
         out.update(result=kind, status=status, message=message)
     out["at"] = _iso(_utcnow())
     out["ms"] = int((time.monotonic() - started) * 1000)
@@ -448,15 +465,20 @@ class Health:
             self.changed = True
 
     def failure(self, name: str, kind: str, message: str = "", status: int | None = None,
-                now: datetime | None = None) -> None:
+                now: datetime | None = None, probe: bool = False) -> None:
+        """Count a failure; open the breaker at `threshold`, at once for a bad key or a missing model, or when a
+        half-open trial fails. On a breaker that is already open, a bad key, a missing model or a failed probe (the
+        day's check) restarts the cooldown, so no trial call follows on the old clock; a straggler call that fails
+        otherwise does not."""
         now = now or _utcnow()
         kind = kind if kind in KINDS and kind != "ok" else "provider_error"
         with self._lock:
             h = self._entry(name)
             h["consecutive_failures"] = int(h.get("consecutive_failures") or 0) + 1
             h["last_error"] = {"kind": kind, "status": status, "message": redact(message)[:200], "at": _iso(now)}
-            if kind in OPEN_NOW or h.get("state") == "half_open" or h["consecutive_failures"] >= self.threshold:
-                if h.get("state") != "open":
+            was_open = h.get("state") == "open"
+            if was_open or kind in OPEN_NOW or h.get("state") == "half_open" or h["consecutive_failures"] >= self.threshold:
+                if not was_open or kind in OPEN_NOW or probe:
                     h["opened_at"] = _iso(now)
                 h["state"] = "open"
             self.changed = True
@@ -465,9 +487,18 @@ class Health:
         with self._lock:
             return ((self.engines.get(name) or {}).get("probe") or {}).get("day") != str(day)
 
+    def probe_failed(self, name: str, day) -> bool:
+        """Today's probe found a bad key or a missing model: no call can succeed until the owner fixes it, so the
+        engine gets no half-open trial today, whatever the cooldown (a passing probe on a later day, or a model
+        change in sites.yaml, clears it)."""
+        with self._lock:
+            p = (self.engines.get(name) or {}).get("probe") or {}
+            return p.get("day") == str(day) and p.get("result") in OPEN_NOW
+
     def record_probe(self, name: str, result: dict, day, now: datetime | None = None) -> None:
         """A passing probe closes a breaker opened by a bad key or a missing model (the owner fixed it); it does
-        not close one opened by outages or rate limits, which the cooldown governs."""
+        not close one opened by outages or rate limits, which the cooldown governs. A key-only probe
+        (model_checked false) closes only a bad-key breaker."""
         now = now or _utcnow()
         with self._lock:
             h = self._entry(name)
@@ -475,11 +506,12 @@ class Health:
             self.changed = True
             if result.get("result") == "ok":
                 h["last_ok"] = result.get("at") or _iso(now)
-                if h.get("state") != "closed" and (h.get("last_error") or {}).get("kind") in OPEN_NOW:
+                fixed = ("invalid_key", "model_unavailable") if result.get("model_checked", True) else ("invalid_key",)
+                if h.get("state") != "closed" and (h.get("last_error") or {}).get("kind") in fixed:
                     h.update(state="closed", consecutive_failures=0, opened_at=None)
             elif result.get("result") != "unverified":      # unverified: neither a pass nor a failure
                 self.failure(name, result.get("result", "provider_error"), result.get("message", ""),
-                             result.get("status"), now)
+                             result.get("status"), now, probe=True)
 
     def summary(self, names=None) -> dict:
         """{engine: {state, consecutive_failures, last_error_kind, last_ok, probe}} for run summaries."""

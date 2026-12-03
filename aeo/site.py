@@ -37,6 +37,7 @@ import yaml
 
 from . import store
 from .config import host_of
+from .modules.answers import is_reused
 from .searchdata import is_ai_row   # GA4's AI Assistant channel plus the source regex
 
 ASSETS = Path(__file__).parent / "dashboard"
@@ -313,13 +314,17 @@ def _answers(domain: str, today: date) -> dict:
     for a in rows:
         eng = a.get("engine", "?")
         ok = not a.get("error")
+        copy = is_reused(a)          # a copy of another call's answer: shown apart, never a fresh answer or citation
         for win in ("d28",) + (("d7",) if a["_day"] >= since7 else ()):
             c = engines[eng][win]
+            c["reused"] += 1 if copy else 0
+            if copy:
+                continue
             c["answers"] += 1 if ok else 0
             c["errors"] += 0 if ok else 1
             c["named"] += 1 if ok and a.get("named") else 0
             c["cited"] += 1 if ok and a.get("cited") else 0
-        if ok:
+        if ok and not copy:
             hosts = {host_of(c.get("url", "")) for c in a.get("citations", []) or [] if c.get("url")}
             for h in hosts:
                 domains28[h] += 1
@@ -335,7 +340,8 @@ def _answers(domain: str, today: date) -> dict:
         eng_out[eng] = {}
         for win, c in wins.items():
             eng_out[eng][win] = {"answers": c["answers"], "errors": c["errors"], "named": c["named"], "cited": c["cited"],
-                                 "named_rate": _rate(c["named"], c["answers"]), "cited_rate": _rate(c["cited"], c["answers"])}
+                                 "named_rate": _rate(c["named"], c["answers"]), "cited_rate": _rate(c["cited"], c["answers"]),
+                                 "reused": c["reused"]}
     matrix = []
     for qid, q in questions.items():
         cells = {}
@@ -348,6 +354,8 @@ def _answers(domain: str, today: date) -> dict:
                 "snippet": re.sub(r"\s+", " ", a.get("text", "") or "")[:300],
                 "citations": [c.get("url", "") for c in (a.get("citations") or [])[:6] if c.get("url")],
             }
+            if is_reused(a):         # the latest answer is a copy: say so, with when the engine produced it
+                cells[eng].update(cached=True, fetched=a.get("fetched", ""))
         matrix.append({**q, "cells": cells})
     matrix.sort(key=lambda q: ({"brand": 0, "category": 1}.get(q["monitor"], 2), q["question"]))
     return {"engines": eng_out, "matrix": matrix,
