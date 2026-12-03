@@ -66,7 +66,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     if not pages:
         store.log_run("answerability", site.domain, "no audited pages yet", day)
         return {"pages": 0}
-    answers = [a for a in load_answers(site.domain, day - timedelta(days=90), day) if not a.get("error")]
+    # fresh answers only: a copy reused from another call is not a citation
+    answers = [a for a in load_answers(site.domain, day - timedelta(days=90), day, fresh_only=True) if not a.get("error")]
     cited = Counter(norm_url(c["url"]) for a in answers for c in a.get("citations", []) if site.owns(c["url"]))
     cited_q: dict[str, set] = {}
     for a in answers:

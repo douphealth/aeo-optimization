@@ -81,10 +81,12 @@ def extract_entities(ctx: Ctx, site: Site, answers: list[dict]) -> list[str]:
 
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
-    answers = [a for a in load_answers(site.domain, day - timedelta(days=7), day) if not a.get("error") and a.get("monitor") in ("category", "buyer", "")]
-    answers30 = [a for a in load_answers(site.domain, day - timedelta(days=30), day) if not a.get("error")]
+    # fresh answers only: a copy reused from another call would count one answer twice
+    answers = [a for a in load_answers(site.domain, day - timedelta(days=7), day, fresh_only=True)
+               if not a.get("error") and a.get("monitor") in ("category", "buyer", "")]
+    answers30 = [a for a in load_answers(site.domain, day - timedelta(days=30), day, fresh_only=True) if not a.get("error")]
     if not answers:
-        store.log_run("comparison", site.domain, "no answers in the last 7 days", day)
+        store.log_run("comparison", site.domain, "no fresh answers in the last 7 days", day)
         return {"competitors": 0}
     for a in answers:
         a["named"] = named(a.get("text", ""), site)

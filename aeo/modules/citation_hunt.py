@@ -148,10 +148,10 @@ def run(ctx: Ctx, site: Site) -> dict:
     end = day - timedelta(days=1)
     if (end - start).days > 91:
         start = end - timedelta(days=91)
-    answers = [a for a in load_answers(site.domain, start, end) if not a.get("error")]
+    answers = [a for a in load_answers(site.domain, start, end, fresh_only=True) if not a.get("error")]
     if not answers:
         lines = ["Do next: connect an answer engine key or wait for collected answers.",
-                 f"Citation hunt — {store.fmt_short(day)} · tracker returned no answers for {start}–{end}; lists unchanged"]
+                 f"Citation hunt — {store.fmt_short(day)} · tracker returned no fresh answers for {start}–{end}; lists unchanged"]
         return {"targets": 0, "post": publish(ctx, "citation-hunt", site, lines)}
 
     grouped: dict[str, dict] = {}

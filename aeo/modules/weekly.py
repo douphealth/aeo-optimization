@@ -15,7 +15,7 @@ from .. import store
 from ..config import Site
 from ..searchdata import load as load_search
 from . import Ctx, owner_dm, publish
-from .answers import load_answers, named
+from .answers import fresh, load_answers, named
 from .panel import ensure
 
 
@@ -63,8 +63,11 @@ def build(ctx: Ctx, site: Site) -> tuple[list[str], dict]:
     start, end = store.last_full_week(day)
     pstart, pend = start - timedelta(days=7), start - timedelta(days=1)
     reg = ensure(site, ctx.cfg.questions_per_site, day)
-    last = [a for a in load_answers(site.domain, start, end) if not a.get("error")]
-    prior = [a for a in load_answers(site.domain, pstart, pend) if not a.get("error")]
+    # fresh answers only: a copy reused from another call is not an observation (its count is shown apart)
+    last_all = [a for a in load_answers(site.domain, start, end) if not a.get("error")]
+    last = fresh(last_all)
+    reused = len(last_all) - len(last)
+    prior = [a for a in load_answers(site.domain, pstart, pend, fresh_only=True) if not a.get("error")]
     for a in last + prior:
         a["named"] = named(a.get("text", ""), site)
         a["cited"] = any(site.owns(c["url"]) for c in a.get("citations", []))
@@ -104,8 +107,10 @@ def build(ctx: Ctx, site: Site) -> tuple[list[str], dict]:
     added = sum(1 for r in week_rows if str(start) <= r["added"] <= str(end))
     done = sum(1 for r in week_rows if r.get("done") and str(start) <= r["done"] <= str(end))
     stale = sum(1 for r in week_rows if r["status"] != "done" and r["added"] <= str(day - timedelta(days=14)))
+    copies = f"{reused} reused {'copy' if reused == 1 else 'copies'} not counted"
     if not hist and not total:
-        notes.append("- AEO: no AI answers collected yet (add an answer-engine key); baseline not recorded")
+        notes.append(f"- AEO: no fresh AI answers this week ({copies}); baseline not recorded" if reused else
+                     "- AEO: no AI answers collected yet (add an answer-engine key); baseline not recorded")
     lines = ["Next 3 actions"]
     for i, r in enumerate(open_rows, 1):
         age = (day - date.fromisoformat(r["added"])).days
@@ -116,12 +121,14 @@ def build(ctx: Ctx, site: Site) -> tuple[list[str], dict]:
     lines.append(f"{site.brand_names[0]} AEO & SEO: {store.fmt_short(start)}–{store.fmt_short(end)} vs {store.fmt_short(pstart)}–{store.fmt_short(pend)}")
     lines.append("Notes")
     lines += notes[:2]
-    lines.append("AI answers (same questions & engines both weeks)")
+    lines.append("AI answers (same questions & engines both weeks" + (f"; {copies})" if reused else ")"))
     lines.append(f"{'Engine':<14}{'Answers':>8}{'Name':>7}{'Cite':>7}  WoW")
-    lines += [f"{r['engine']:<14}{r['answers']:>8}{r['named']:>7}{r['cited']:>7}  {r['wow']}" for r in table] or ["(no answers collected: set an answer-engine key)"]
+    lines += [f"{r['engine']:<14}{r['answers']:>8}{r['named']:>7}{r['cited']:>7}  {r['wow']}" for r in table] or \
+        [f"(no fresh answers: {copies})" if reused else "(no answers collected: set an answer-engine key)"]
     if hist:
         rate = f"{hist['named']}/{hist['answers']}" if hist.get("answers") else "n/a"
-        lines.append(f"Progress: {rate} on {hist['date']} → {total_named}/{total} = {total_named / total:.0%} now" if total else f"Progress: {rate} on {hist['date']} → no answers this week")
+        lines.append(f"Progress: {rate} on {hist['date']} → {total_named}/{total} = {total_named / total:.0%} now" if total else
+                     f"Progress: {rate} on {hist['date']} → no {'fresh ' if reused else ''}answers this week")
     lines.append(f"Buyer questions: named {sum(a['named'] for a in buyer)}/{len(buyer)}" + (f" ({sum(a['named'] for a in buyer) / len(buyer):.0%})" if buyer else "") + f", cited {sum(a['cited'] for a in buyer)}")
     lines.append(f"Daily alerts: {c['LOST NAME'] + c['LOST CITE']} lost, {c['TAKEOVER']} takeovers" + (f" (top: {comps.most_common(1)[0][0]})" if comps else "") + f", {c['WIN']} wins, {c['NEW SOURCE']} new sources")
     lines.append("AI referrals (GA4)")
@@ -146,7 +153,8 @@ def build(ctx: Ctx, site: Site) -> tuple[list[str], dict]:
     lines.append(f"- alerts: {c['LOST NAME'] + c['LOST CITE']} lost, {c['TAKEOVER']} takeovers" + (f", most by {comps.most_common(1)[0][0]}" if comps else "") + f", {c['WIN']} wins")
     if s_last:
         lines.append(f"- Google: {int(s_last['clicks'])} clicks ({_pct(s_last['clicks'], s_prior.get('clicks') or 0)}), {int(s_last['impressions'])} impressions")
-    data = {"start": str(start), "end": str(end), "engines": table, "alerts": dict(c), "search": s_last, "search_prior": s_prior, "ga": ga}
+    data = {"start": str(start), "end": str(end), "engines": table, "reused": reused, "alerts": dict(c), "search": s_last,
+            "search_prior": s_prior, "ga": ga}
     return lines, data
 
 

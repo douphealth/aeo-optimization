@@ -237,10 +237,10 @@ def test_a_key_without_the_model_read_scope_is_unverified_not_broken(home, monke
     assert engines.probe(CHATGPT)["result"] == "invalid_key"
 
 
-def test_no_probe_without_a_key_or_a_metadata_endpoint(home, monkeypatch):
+def test_no_probe_without_a_key(home, monkeypatch):
     assert engines.probe(CHATGPT) is None                  # no key: no request (requests would fail the test)
-    monkeypatch.setenv("PERPLEXITY_API_KEY", "pplx-test")
     assert engines.probe(Engine("perplexity", "perplexity", "fast")) is None
+    assert engines._probe_request(Engine("other", "unknown-provider", "m")) is None    # nothing to probe
 
 
 # ---------------- the circuit breaker ----------------
@@ -380,7 +380,8 @@ def test_budget_is_shared_and_persisted_so_a_rerun_never_exceeds_it(home, monkey
 def test_per_run_cap_and_budget_class_stop_cleanly():
     b = answers.Budget(daily=5, spent=3, per_run=None)
     assert [b.take() for _ in range(3)] == [True, True, False]
-    assert b.report() == {"daily": 5, "spent": 5, "remaining": 0, "this_run": 2, "per_run_cap": None, "stopped": True}
+    assert b.report() == {"daily": 5, "spent": 5, "remaining": 0, "this_run": 2, "per_run_cap": None, "stopped": True,
+                          "waiting": 0}
     b = answers.Budget(daily=100, spent=0, per_run=2)
     assert [b.take() for _ in range(3)] == [True, True, False] and b.report()["remaining"] == 98
 

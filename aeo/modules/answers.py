@@ -6,15 +6,18 @@ longest ago, so a panel bigger than the budget is still covered every few days.
 
 Provider health and cost control (sites.yaml `answers:`; defaults in DEFAULTS):
   - Without any engine key the run is a no-op: one log line, no request, no file written.
-  - Once a day per engine a free metadata probe checks the key and the model (engines.probe); results and the
-    circuit breaker live in data/answers/health.json. An engine whose breaker is open is skipped.
+  - Once a day per engine a free probe checks the key and the model (engines.probe; Perplexity's checks the key
+    only); results and the circuit breaker live in data/answers/health.json. An engine whose breaker is open is
+    skipped, and one whose probe today found a bad key or a missing model gets no half-open trial that day.
   - daily_budget caps engine calls per day across all sites and engines. The count is persisted in
     data/answers/usage.json (and recounted from the day's answer files), so a rerun never exceeds it;
-    max_per_run caps one run. When the budget is spent the run stops asking and reports spent/remaining.
+    max_per_run caps one run. The budget is shared round-robin across sites; when it runs out the run reports
+    stopped=true and the pairs left unasked (budget.waiting).
   - max_concurrency calls run at once in all, per_engine_concurrency per engine (1 while half-open).
   - An identical question (normalized text) to the same engine and model is asked once per day; another site or
-    question asking it the same day gets a copy marked cached=true with the original `fetched` time. Cached rows
-    are never fresh observations: the lost-citation alert ignores them (fresh()).
+    question asking it the same day gets a copy marked cached=true with the original `fetched` time. A copy costs
+    no call. Cached rows are never fresh observations: every reader counts answers, names, citations and spent
+    calls from fresh() (or load_answers(..., fresh_only=True)) and may show copies only apart.
 """
 from __future__ import annotations
 
@@ -81,18 +84,26 @@ def competitors_in(answer: dict, competitors: list[str]) -> list[str]:
     return out
 
 
-def load_answers(domain: str, start: date, end: date) -> list[dict]:
+def load_answers(domain: str, start: date, end: date, fresh_only: bool = False) -> list[dict]:
+    """The stored answer rows for `domain` from `start` to `end` (inclusive). fresh_only: without the copies reused
+    from an earlier call (see fresh()); anything that counts answers, citations or calls wants that."""
     rows = []
     d = start
     while d <= end:
         rows += store.read_jsonl(store.data("answers", domain, f"{d}.jsonl"))
         d += timedelta(days=1)
-    return rows
+    return fresh(rows) if fresh_only else rows
+
+
+def is_reused(row: dict) -> bool:
+    """A copy of an answer an earlier call produced the same day (cached=true): it observes nothing new and cost
+    no engine call."""
+    return bool(row.get("cached"))
 
 
 def fresh(rows: list[dict]) -> list[dict]:
     """Answers the engine produced for that row: copies reused from an earlier call (cached=true) are left out."""
-    return [a for a in rows if not a.get("cached")]
+    return [a for a in rows if not is_reused(a)]
 
 
 def norm_question(text: str) -> str:
@@ -144,16 +155,30 @@ class Budget:
             self.used += 1
             return True
 
-    def report(self) -> dict:
+    @property
+    def daily_left(self) -> int:
+        return max(self.daily - self.spent_before - self.used, 0)
+
+    def report(self, waiting: int = 0) -> dict:
+        """`waiting`: question x engine pairs the planner left unasked because the budget ran out. stopped: the run
+        ended with pairs unasked (or a take was refused)."""
         spent = self.spent_before + self.used
         return {"daily": self.daily, "spent": spent, "remaining": max(self.daily - spent, 0), "this_run": self.used,
-                "per_run_cap": self.per_run, "stopped": self.refused > 0}
+                "per_run_cap": self.per_run, "stopped": self.refused > 0 or waiting > 0, "waiting": int(waiting)}
+
+    def stop_note(self, waiting: int) -> str:
+        """The log line for a run that left `waiting` pairs unasked: which cap stopped it and when they get asked."""
+        if self.daily_left <= 0:
+            return f"daily budget spent ({self.spent_before + self.used}/{self.daily}); {waiting} pairs wait for tomorrow"
+        if self.per_run is not None and self.used >= self.per_run:
+            return f"per-run cap reached ({self.per_run}); {waiting} pairs wait for the next run"
+        return f"{waiting} pairs wait for the next run"
 
 
 def spent_today(cfg, day: date) -> int:
     """Engine calls already made today: the larger of the usage ledger and today's own (non-cached) answer rows."""
     rows = sum(1 for s in cfg.sites for a in store.read_jsonl(store.data("answers", s.domain, f"{day}.jsonl"))
-               if not a.get("cached"))
+               if not is_reused(a))
     ledger = store.read_json(store.data(*USAGE), {}) or {}
     entry = ((ledger.get("days") or {}) if isinstance(ledger, dict) else {}).get(str(day)) or {}
     try:
@@ -221,11 +246,34 @@ def reusable_today(cfg, day: date) -> dict[tuple[str, str, str], dict]:
     out = {}
     for s in cfg.sites:
         for a in store.read_jsonl(store.data("answers", s.domain, f"{day}.jsonl")):
-            if a.get("error") or a.get("cached") or not a.get("text"):
+            if a.get("error") or is_reused(a) or not a.get("text"):
                 continue
             key = (a.get("engine", ""), a.get("model", ""), norm_question(a.get("question", "")))
             out.setdefault(key, a)
     return out
+
+
+def _allocate(queues: list[list[tuple]], budget: int, stored) -> tuple[list[tuple], int]:
+    """Share `budget` engine calls round-robin across the sites' planned (site, question, engine) pairs, each list in
+    its own priority order, so budget a small panel cannot use goes to the others. A pair whose engine, model and
+    question was answered earlier today (`stored`) or already has a call in this pass is a free copy and takes no
+    slot. Returns (the jobs, the pairs left unasked because the budget ran out)."""
+    keys = [[_dedupe_key(e, q["text"]) for _, q, e in pairs] for pairs in queues]
+    owners, pos, left = set(stored), [0] * len(queues), max(int(budget), 0)
+    while left > 0:
+        took = False
+        for i, ks in enumerate(keys):
+            while pos[i] < len(ks) and ks[pos[i]] in owners:
+                pos[i] += 1                                  # a free copy: does not use this site's turn
+            if left > 0 and pos[i] < len(ks):
+                owners.add(ks[pos[i]])
+                pos[i] += 1
+                left -= 1
+                took = True
+        if not took:
+            break
+    jobs = [job for pairs, ks in zip(queues, keys) for job, k in zip(pairs, ks) if k in owners]
+    return jobs, sum(1 for ks in keys for k in ks if k not in owners)
 
 
 def _interleave(calls: list) -> list:
@@ -296,19 +344,19 @@ MAX_PASSES = 2
 
 
 def _one_pass(ctx: Ctx, sites: list[Site], usable: list, health: Health, budget: Budget, opts: dict,
-              skipped: Counter, by_engine: Counter, summary: dict) -> bool:
-    """Plan, dedupe, ask and store one round. Returns True when an engine's breaker opened during it."""
+              skipped: Counter, by_engine: Counter, summary: dict) -> tuple[bool, int]:
+    """Plan, dedupe, ask and store one round. Returns (an engine's breaker opened during it, pairs left unasked
+    because the budget ran out)."""
     cfg, day = ctx.cfg, ctx.day
-    remaining = budget.remaining
-    jobs: list[tuple[Site, dict, object]] = []
-    share = remaining // max(len(sites), 1)
-    for i, site in enumerate(sites):
+    queues = []
+    for site in sites:
         reg = ensure(site, cfg.questions_per_site, day)
-        cap = share + (remaining - share * len(sites) if i == 0 else 0)
-        jobs += [(site, q, e) for q, e in plan(cfg, site, reg, day, cap, engines=usable)]
+        every = len(reg.get("questions") or []) * len(usable)
+        queues.append([(site, q, e) for q, e in plan(cfg, site, reg, day, every, engines=usable)])
 
     # one call per (engine, model, question) per day: earlier today's answers and this run's first ask are reused
     stored = reusable_today(cfg, day)
+    jobs, waiting = _allocate(queues, budget.remaining, stored)
     calls, owner = [], {}
     for job in jobs:
         key = _dedupe_key(job[2], job[1]["text"])
@@ -345,7 +393,7 @@ def _one_pass(ctx: Ctx, sites: list[Site], usable: list, health: Health, budget:
         rows = by_site.get(site.domain) or []
         if not rows:
             continue
-        n_reused = sum(1 for r in rows if r.get("cached"))
+        n_reused = sum(1 for r in rows if is_reused(r))
         ctx.log(f"[{site.domain}] {len(rows)} question x engine answers ({n_reused} reused)")
         store.append_jsonl(store.data("answers", site.domain, f"{day}.jsonl"), rows)
         new = fresh([r for r in rows if not r["error"]])
@@ -357,7 +405,7 @@ def _one_pass(ctx: Ctx, sites: list[Site], usable: list, health: Health, budget:
         s["reused"] += n_reused
         s["named"] += sum(r["named"] for r in new)
         s["cited"] += sum(r["cited"] for r in new)
-    return opened
+    return opened, waiting
 
 
 def run(ctx: Ctx, sites: list[Site]) -> dict:
@@ -376,10 +424,12 @@ def run(ctx: Ctx, sites: list[Site]) -> dict:
             if res is not None:
                 health.record_probe(e.name, res, day)
                 if res["result"] == "unverified":
-                    ctx.log(f"answers: {e.name} probe unverified (the key cannot read model metadata); its first question decides")
+                    ctx.log(f"answers: {e.name} probe unverified (HTTP {res.get('status')}: it cannot tell whether the key works); "
+                            "its first question decides")
                 elif res["result"] != "ok":
                     ctx.log(f"answers: {e.name} probe failed: {res['result']} ({res.get('status')})")
-    usable = [e for e in live if health.allow(e.name)]
+    # a bad key or missing model found by today's probe: no trial call can succeed, whatever the cooldown
+    usable = [e for e in live if not health.probe_failed(e.name, day) and health.allow(e.name)]
     for e in live:
         if e not in usable:
             ctx.log(f"answers: {e.name} skipped: {engine_note(e.name, health)}")
@@ -390,13 +440,15 @@ def run(ctx: Ctx, sites: list[Site]) -> dict:
     skipped: Counter = Counter()
     by_engine: Counter = Counter()
     summary: dict[str, dict] = {}
-    # a second pass only when a breaker opened during the first: the budget planned for that engine goes to the others
+    waiting = 0
+    # a second pass only when a breaker opened during the first: the budget planned for that engine goes to the others.
+    # A pass with no budget left still files free copies and counts the pairs that wait.
     for _ in range(MAX_PASSES):
-        if not usable or budget.remaining <= 0:
+        if not usable:
             break
-        opened = _one_pass(ctx, sites, usable, health, budget, opts, skipped, by_engine, summary)
+        opened, waiting = _one_pass(ctx, sites, usable, health, budget, opts, skipped, by_engine, summary)
         usable = [e for e in usable if health.state(e.name) == "closed"]
-        if not opened:
+        if not opened or budget.remaining <= 0:
             break
     total = sum(s["asked"] + s["reused"] for s in summary.values())
     reused = sum(s["reused"] for s in summary.values())
@@ -405,9 +457,9 @@ def run(ctx: Ctx, sites: list[Site]) -> dict:
         store.write_json(store.data(*HEALTH), health.to_dict())
     if budget.used or reused:
         _save_usage(day, cfg.daily_answer_budget, budget.spent_before + budget.used, by_engine, reused)
-    report = budget.report()
+    report = budget.report(waiting + budget.refused)
     if report["stopped"]:
-        ctx.log(f"answers: daily budget spent ({report['spent']}/{report['daily']}); {budget.refused} pairs wait for tomorrow")
+        ctx.log(f"answers: {budget.stop_note(report['waiting'])}")
     prune(sites, day)
     return {"collected": total, "fresh": total - reused, "reused": reused, "engines": [e.name for e in live],
             "sites": summary, "budget": report, "health": health.summary([e.name for e in live]),

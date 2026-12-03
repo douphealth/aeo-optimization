@@ -8,6 +8,7 @@ from datetime import timedelta
 
 from . import store
 from .config import Config, Site
+from .modules.answers import is_reused
 
 SECTION_ORDER = ["90-day plan", "Crawler change history", "Changelog", "Entity audit", "Comparison gaps", "Citation targets",
                  "Weekly results", "Reddit log", "Cited Reddit threads (weekly)"]
@@ -17,14 +18,19 @@ SECTION_LIMIT = {"Crawler change history": 60, "Changelog": 80, "Citation target
 def _status(site: Site, day) -> list[str]:
     audit = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     arts = [r for r in audit.values() if r.get("kind") == "article"]
-    answers = []
+    answers, reused = [], 0
     for back in range(7):
-        answers += [a for a in store.read_jsonl(store.data("answers", site.domain, f"{day - timedelta(days=back)}.jsonl")) if not a.get("error")]
+        for a in store.read_jsonl(store.data("answers", site.domain, f"{day - timedelta(days=back)}.jsonl")):
+            if is_reused(a):        # a copy of another call's answer: not a fresh answer or citation
+                reused += 1
+            elif not a.get("error"):
+                answers.append(a)
     alerts = [a for a in store.alerts(site.domain) if a["date"] >= str(day - timedelta(days=7))]
     c = Counter(a["type"] for a in alerts)
     base = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
     lines = [f"- AEO page score: {sum(r['score'] for r in arts) / len(arts):.0f}/100 over {len(arts)} articles" if arts else "- AEO page score: not audited yet",
-             f"- AI answers (7 days): {len(answers)} · named {sum(1 for a in answers if a.get('named'))} · cited {sum(1 for a in answers if a.get('cited'))}",
+             f"- AI answers (7 days): {len(answers)} · named {sum(1 for a in answers if a.get('named'))} · cited {sum(1 for a in answers if a.get('cited'))}"
+             + (f" · {reused} reused {'copy' if reused == 1 else 'copies'} not counted" if reused else ""),
              f"- Alerts (7 days): {c['LOST NAME'] + c['LOST CITE']} lost · {c['TAKEOVER']} takeovers · {c['WIN']} wins · {c['NEW SOURCE']} new sources",
              f"- Crawlers: {len(base.get('sitemap_urls', []))} sitemap URLs · AI tokens blocked in robots.txt: {', '.join(base.get('blocked_ai', [])) or 'none'} · "
              f"llms.txt {base.get('llms_status', 'n/a')}",
