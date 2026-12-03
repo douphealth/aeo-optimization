@@ -46,7 +46,8 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   to look fresh.
 - `store.sweep` closes an action only when its module reported, for that site and that run, the keys of every
   current finding (`current_keys`, C6) and the action's key is not among them. Opt in only a module that recomputes
-  all its findings (today gsc, bing, monetize, links), never an event-style one.
+  all its findings (today gsc, bing, monetize, links, opportunities, triage, and the crawler's robots.txt actions
+  `crawler monitor:robots`, only on runs that read robots.txt and the whole sitemap), never an event-style one.
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
   Drafts (Reddit replies, outreach) are for the owner to review and send by hand.
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;

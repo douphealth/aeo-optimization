@@ -937,9 +937,10 @@
         detail: `No ${wp.length === 1 ? wp[0].secret : "WP_AUTH_<DOMAIN>"} secret in the last run, so fixes and approved refreshes cannot be saved there.`,
         acts: [h("a", { class: "btn small", href: "#/settings/secrets" }, "How to connect")] });
     }
+    const problemTitle = { index_coverage: "Google index coverage loss", gsc_coverage: "Search Console coverage" };
     for (const p of su.problems || []) {
       if (only && !(p.sites || []).includes(only)) continue;
-      items.push({ group: "setup", tone: "warn", icon: "alert", title: "Search data is stale or missing", detail: p.text,
+      items.push({ group: "setup", tone: "warn", icon: "alert", title: problemTitle[p.kind] || "Search data is stale or missing", detail: p.text,
         acts: [h("a", { class: "btn small", href: "#/settings/data" }, "Data sources")] });
     }
     return items;
@@ -2205,7 +2206,8 @@
     const conn = DATA.connections || {};
     const status = (v) => (v === true ? badge("set", "good") : v === false ? badge("missing", "bad") : badge("unknown", "muted"));
     const crow = Object.entries(conn.sites || {}).filter(([d]) => !state.site || d === state.site).flatMap(([d, v]) =>
-      Object.entries(v || {}).filter(([k, e]) => k !== "wordpress" && e && typeof e === "object").map(([k, e]) => ({ site: d, kind: k, ...e })));
+      // one row per source: an object without a status (the WordPress secret, an older check's per-site freshness) is not one
+      Object.entries(v || {}).filter(([k, e]) => k !== "wordpress" && e && typeof e === "object" && e.status).map(([k, e]) => ({ site: d, kind: k, ...e })));
     const kindLabel = { gsc: "Search Console", url_inspection: "URL Inspection", bing: "Bing Webmaster", ga4: "GA4" };
     const theme = (() => { try { return localStorage.getItem("aeo-theme") || ""; } catch (e) { return ""; } })();
     const sites = state.site ? DATA.sites.filter((s) => s.domain === state.site) : DATA.sites;
