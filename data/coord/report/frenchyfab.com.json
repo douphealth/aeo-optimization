@@ -1,0 +1,76 @@
+{
+ "domain": "frenchyfab.com",
+ "day": "2026-12-03",
+ "siblings": {
+  "douphealth/amazon-optimization": {
+   "state": "ok",
+   "claims": 458,
+   "covers": [
+    "edit",
+    "indexnow",
+    "inspect"
+   ],
+   "acts": [
+    "edit",
+    "indexnow",
+    "inspect"
+   ],
+   "note": ""
+  },
+  "douphealth/index-engine": {
+   "state": "none",
+   "claims": 0,
+   "covers": [],
+   "acts": [
+    "bing",
+    "edit",
+    "indexnow",
+    "inspect"
+   ],
+   "note": "state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read"
+  },
+  "douphealth/backlink-command-center": {
+   "state": "none",
+   "claims": 0,
+   "covers": [],
+   "acts": [],
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console not connected (GSC_SERVICE_ACCOUNT_JSON)); 15 internal-link suggestions for the owner (autopilot.json of 2026-12-03)"
+  }
+ },
+ "overlaps": {
+  "window_days": 30,
+  "submitted_by_both": 161,
+  "inspected_by_both_7d": 0,
+  "posts_edited_by_both": 25,
+  "posts_edited_by_both_3d": 25,
+  "by_repo": {
+   "douphealth/amazon-optimization": {
+    "submitted_by_both": 161,
+    "inspected_by_both_7d": 0,
+    "posts_edited_by_both": 25,
+    "posts_edited_by_both_3d": 25
+   }
+  }
+ },
+ "inspect_today": {
+  "left": 1950,
+  "used": {},
+  "unknown": [
+   "douphealth/index-engine"
+  ]
+ },
+ "unknown": {
+  "bing": [
+   "douphealth/index-engine"
+  ],
+  "indexnow": [
+   "douphealth/index-engine"
+  ],
+  "inspect": [
+   "douphealth/index-engine"
+  ],
+  "edit": [
+   "douphealth/index-engine"
+  ]
+ }
+}
