@@ -1,7 +1,8 @@
 """Command line: python -m aeo <command> [--site domain ...] [--no-post]
 
   autopilot [--slot auto|morning|afternoon] run whatever the cadence says is due now (the scheduler; auto decides
-                                         from today's run records, so a late or missed trigger catches up; every
+                                         from today's run records, so a late or missed trigger catches up: it runs
+                                         every slot due today that has not run, morning then afternoon; every
                                          slot starts with `control`, and with nothing due it still applies pending
                                          decisions, as `control` does). Any other writing command applies pending
                                          decisions first.
@@ -51,6 +52,7 @@ PER_SITE = {
 
 
 WRITES = {"autopilot", "daily", "control", "refresh", "fix", "bing-submit", "publish-index", "weekly", "helper"}
+CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
 def due(day, slot: str, cfg) -> list[str]:
@@ -88,7 +90,8 @@ def due(day, slot: str, cfg) -> list[str]:
 # Closing actions a module no longer finds is opt-in (C6): a module that recomputes ALL its findings on a site returns
 # "current_keys": {"<source or source prefix>": [store.action_keys of every current finding, held, capped and not
 # promoted ones included]}, and main() sweeps exactly those (source, site) pairs. gsc, bing, monetize, links,
-# opportunities and triage opt in. indexation closes its own asks after a reliable read; event-style sources
+# opportunities and triage opt in, and so does the crawler's robots.txt check (source "crawler monitor:robots" only,
+# and only on a run that read robots.txt). indexation closes its own asks after a reliable read; event-style sources
 # (crawler regressions, publish-to-index, the once-per-update Google action, entity) are never swept.
 
 
@@ -329,7 +332,8 @@ def main(argv: list[str] | None = None) -> int:
         steps = ["control", "refresh"]
         args.apply = not args.no_fix
     elif cmd == "autopilot":
-        slot = args.slot if args.slot != "auto" else resolve_slot(day, store.now(cfg.timezone).hour)
+        auto = args.slot == "auto"
+        slot = args.slot if not auto else resolve_slot(day, store.now(cfg.timezone).hour)
         waiting = [] if slot else control.pending()
         if not slot and not waiting:
             print(f"autopilot: nothing due ({day}, {store.now(cfg.timezone):%H:%M} {cfg.timezone})")
@@ -344,13 +348,42 @@ def main(argv: list[str] | None = None) -> int:
             cmd, steps = "control", ["control", "refresh"]
             args.apply = not args.no_fix
         else:
-            args.autopilot, args.slot = True, slot
-            _gh_output("due", args.slot)
-            if not args.site:      # only a portfolio-wide run counts as the slot's attempt (resolve_slot)
-                _attempt(day, args.slot)
-            steps = [s for s in due(day, args.slot, cfg) if not (args.no_fix and s == "fix")]
+            _gh_output("due", slot)
+            return _autopilot(slot, auto, ctx, sites, args, cfg, day, ap)
     else:
         steps = [aliases.get(cmd, cmd)]
+    return _execute(cmd, steps, ctx, sites, args, cfg, day, ap)
+
+
+def _autopilot(slot: str, auto: bool, ctx: Ctx, sites, args, cfg, day, ap) -> int:
+    """Run `slot`. With --slot auto, then run every further slot due today that has not run yet, in order, in this
+    same job: GitHub fires few of the hourly wake-ups, and a late one used to run the morning chain only, so the
+    afternoon slot was skipped for whole days. Each slot keeps its own attempt counter and run record, so
+    resolve_slot never runs a slot twice in a day; a slot is started only within CATCHUP_BUDGET_S of the first
+    (the workflow's job timeout is 120 minutes), otherwise the next wake-up takes it. Exit 1 if any slot failed."""
+    started, code, ran = time.monotonic(), 0, []
+    while slot and slot not in ran:
+        ran.append(slot)
+        args.autopilot, args.slot = True, slot
+        if not args.site:      # only a portfolio-wide run counts as the slot's attempt (resolve_slot)
+            _attempt(day, slot)
+        steps = [s for s in due(day, slot, cfg) if not (args.no_fix and s == "fix")]
+        code = max(code, _execute("autopilot", steps, ctx, sites, args, cfg, day, ap))
+        if not auto:
+            break
+        slot = resolve_slot(day, store.now(cfg.timezone).hour)
+        if slot and slot not in ran:
+            used = time.monotonic() - started
+            if used > CATCHUP_BUDGET_S:
+                ctx.log(f"autopilot: {slot} is due too; left to the next wake-up ({used:.0f}s of {CATCHUP_BUDGET_S}s used)")
+                break
+            ctx.log(f"autopilot: {slot} is due too: catching it up in this run")
+    return code
+
+
+def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap) -> int:
+    """Run `steps` as one command: pending decisions first where it writes, then each step, the sweep, the master
+    docs and the run record (data/runs/<day>-<slot or command>.json). Exit 1 if a step or site failed."""
     if "control" not in steps and (cmd in WRITES or any(s in WRITES for s in steps)) and control.pending():
         # a decision saved since the last run (a /pause by comment exists only as a decision file) holds before
         # this command writes anything

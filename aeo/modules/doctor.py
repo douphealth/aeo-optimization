@@ -3,19 +3,26 @@
 Reports per site and source (Search Console, URL Inspection, Bing, GA4) the source (API, the portfolio
 repository's copy, none), the last day the data covers, and its age. Stale or missing sources become
 one line in the standup and a table on the dashboard, so no report silently runs on old numbers.
-A Search Console source that is fresh but sees under 5% of the sitemap's URLs is reported too (problem kind
-"gsc_coverage"): that points at the property or its access before it points at the site.
+A Search Console source that is fresh but sees under 5% of the sitemap's URLs is reported too, after a cross-check
+with URL Inspection (authoritative per URL): when most inspected sitemap URLs are not indexed, it is a confirmed
+index-coverage loss (problem kind "index_coverage", counts by coverage state and the inspection date); when inspection
+shows indexed URLs Search Analytics does not see, or there is too little inspection data, the property or its access
+is the suspect (kind "gsc_coverage").
+Each site also gets "freshness": every source's age against its expected cadence (CADENCE_DAYS), so a source that
+stopped updating is flagged before the 10-day "stale" status; report["freshness"]["stale"] lists them.
 Secrets are only ever checked for presence, never read out.
 """
 from __future__ import annotations
 
 import os
 import re
+from collections import Counter
 from datetime import date
 
 from .. import store
 from ..config import Config
 from ..searchdata import load as load_search
+from .indexation import bucket
 
 STALE_DAYS = 10            # Search Console data lags 2-3 days; a weekly copy is up to 10 days old
 SECRETS = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
@@ -25,6 +32,12 @@ FIX = "run infra/setup_secrets.py --search"
 COVERAGE_MIN = 0.05        # Search Console pages / sitemap URLs below this: the data source, not the site, is suspect
 COVERAGE_MIN_SITEMAP = 20  # too few sitemap URLs to judge a share
 PROPERTY_DOC = "https://support.google.com/webmasters/answer/34592"
+INSPECTION_MIN = 20        # inspected sitemap URLs needed before URL Inspection decides what low coverage means
+# the most days old each source may be before it is overdue: publish-index runs daily, URL Inspection re-asks every
+# 6-12 days per URL (newest answer within a week), Search Console lags 2-3 days, GA4 and Bing pull daily
+CADENCE_DAYS = {"publish_index": 1, "url_inspection": 7, "gsc": 5, "ga4": 3, "bing": 3}
+CADENCE_LABEL = {"publish_index": "publish-index state", "url_inspection": "URL Inspection", "gsc": "Search Console",
+                 "ga4": "GA4", "bing": "Bing Webmaster"}
 
 
 def _d(v) -> date | None:
@@ -45,6 +58,44 @@ def _entry(source: str, end: date | None, today: date, extra: dict | None = None
     return {"source": source, "end": str(end) if end else None, "age_days": age, "status": status, **(extra or {})}
 
 
+def inspection_evidence(sd, sitemap_norms: set[str]) -> dict:
+    """What URL Inspection says about this site's sitemap URLs: how many were inspected and indexed, the counts by
+    Google's coverage state, the inspection dates, and indexed URLs Search Analytics has no row for."""
+    rows = [(k, r) for k, r in sd.index.items() if k in sitemap_norms and r.get("inspected")]
+    if not rows:
+        return {"inspected": 0}
+    indexed = [k for k, r in rows if bucket(r) == "indexed"]
+    dates = sorted(str(r["inspected"])[:10] for _, r in rows)
+    states = Counter(r.get("coverage") or r.get("verdict") or "no verdict" for _, r in rows)
+    return {"inspected": len(rows), "indexed": len(indexed), "not_indexed": len(rows) - len(indexed),
+            "indexed_unseen": sum(1 for k in indexed if k not in sd.pages),
+            "states": dict(sorted(states.items(), key=lambda kv: (-kv[1], kv[0]))), "date": dates[-1], "oldest": dates[0]}
+
+
+def coverage_cause(ev: dict) -> str:
+    """"index_loss" when most inspected sitemap URLs are not indexed (Google itself says so); otherwise "property":
+    inspection finds them indexed but Search Analytics does not see them, or there is too little inspection data."""
+    n = ev.get("inspected", 0)
+    return "index_loss" if n >= INSPECTION_MIN and ev.get("not_indexed", 0) * 2 > n else "property"
+
+
+def freshness(domain: str, entries: dict, today: date) -> dict:
+    """Each source's age in days against CADENCE_DAYS: ok, stale (older than its cadence) or missing. GA4 only where
+    the site has it; publish-index from its state file's last run."""
+    out = {}
+    for src, max_age in CADENCE_DAYS.items():
+        if src == "publish_index":
+            end = _d((store.read_json(store.data("publish", f"{domain}.json"), {}) or {}).get("last_run"))
+        elif isinstance(entries.get(src), dict):
+            end = _d(entries[src].get("end"))
+        else:
+            continue
+        age = (today - end).days if end else None
+        out[src] = {"end": str(end) if end else None, "age_days": age, "max_age_days": max_age,
+                    "status": "missing" if end is None else ("stale" if age > max_age else "ok")}
+    return out
+
+
 def site_status(domain: str, today: date, wordpress: bool) -> dict:
     sd = load_search(domain)
     m = sd.meta
@@ -54,7 +105,9 @@ def site_status(domain: str, today: date, wordpress: bool) -> dict:
     crawl = store.read_json(store.data("crawl", f"{domain}.json"), {}) or {}
     sitemap = len(crawl.get("sitemap_urls") or [])
     if out["gsc"]["status"] != "missing" and sitemap >= COVERAGE_MIN_SITEMAP and len(sd.pages) < COVERAGE_MIN * sitemap:
-        out["gsc"].update({"coverage_low": True, "sitemap_urls": sitemap, "property": (m.get("gsc") or {}).get("property", "")})
+        ev = inspection_evidence(sd, set(crawl.get("sitemap_urls") or []))
+        out["gsc"].update({"coverage_low": True, "sitemap_urls": sitemap, "property": (m.get("gsc") or {}).get("property", ""),
+                           "coverage_cause": coverage_cause(ev), "inspection": ev})
     out["url_inspection"] = _entry(_source(m.get("index") or m.get("gsc")), _d(max(inspected)) if inspected else None, today,
                                    {"urls": len(sd.index), "sitemap_urls": sitemap})
     bing_end = _d((m.get("bing") or {}).get("end"))
@@ -67,6 +120,7 @@ def site_status(domain: str, today: date, wordpress: bool) -> dict:
     if wordpress:
         name = "WP_AUTH_" + re.sub(r"[^A-Za-z0-9]", "_", domain).upper()
         out["wordpress"] = {"secret": name, "set_in_this_run": bool(os.environ.get(name, "").strip())}
+    out["freshness"] = freshness(domain, out, today)
     return out
 
 
@@ -95,7 +149,26 @@ def coverage_text(low: list[tuple[str, dict]]) -> str:
             f"of the sitemap: {seen}. A URL-prefix property counts only URLs under its exact protocol and host, a Domain "
             f"property (sc-domain:) counts every protocol and subdomain ({PROPERTY_DOC}). The service account needs access "
             f"to the property that holds the traffic (Search Console > Settings > Users and permissions). If both are "
-            f"right, treat it as an index drop and read URL Inspection")
+            f"right, treat it as an index drop and read URL Inspection" + "".join(
+                f". URL Inspection finds {v['inspection']['indexed_unseen']} indexed sitemap URLs on {d} that Search "
+                f"Analytics does not see (inspected {v['inspection']['date']})"
+                for d, v in low if (v.get("inspection") or {}).get("inspected", 0) >= INSPECTION_MIN
+                and v["inspection"].get("indexed_unseen")))
+
+
+def index_loss_text(lost: list[tuple[str, dict]]) -> str:
+    """URL Inspection says Google has not indexed most of the sitemap: the low Search Analytics coverage is real."""
+    parts = []
+    for d, v in lost:
+        ev = v["inspection"]
+        when = ev["date"] if ev["oldest"] == ev["date"] else f"{ev['oldest']} to {ev['date']}"
+        states = ", ".join(f"{s} {n}" for s, n in ev["states"].items())
+        parts.append(f"{d} {ev['indexed']} of {ev['inspected']} inspected sitemap URLs indexed ({states}; inspected {when}), "
+                     f"Search Analytics sees {v['pages']} page(s)")
+    return ("Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: "
+            + "; ".join(parts) + ". Do next: agent: link the unindexed URLs from indexed pages (internal-link plan); "
+            "Eng: keep the sitemap to indexable, canonical, 200 URLs; Owner: after that, resubmit the sitemap and request "
+            "a recrawl of the most valuable URLs in Search Console by hand (per-URL list: indexation report)")
 
 
 def run(cfg: Config, sites, today: date, log=print) -> dict:
@@ -118,14 +191,30 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
             problems.append({"kind": kind, "sites": [d for d, _ in stale],
                              "text": problem_text(label, [v for _, v in stale], secret, env[secret])})
     low = [(d, v["gsc"]) for d, v in report["sites"].items() if isinstance(v.get("gsc"), dict) and v["gsc"].get("coverage_low")]
-    if low:
-        problems.append({"kind": "gsc_coverage", "sites": [d for d, _ in low], "text": coverage_text(low)})
+    lost = [(d, g) for d, g in low if g.get("coverage_cause") == "index_loss"]
+    suspect = [(d, g) for d, g in low if g.get("coverage_cause") != "index_loss"]
+    if suspect:
+        problems.append({"kind": "gsc_coverage", "sites": [d for d, _ in suspect], "text": coverage_text(suspect)})
+    if lost:
+        problems.append({"kind": "index_coverage", "sites": [d for d, _ in lost], "text": index_loss_text(lost)})
+    overdue = [{"site": d, "source": src, **{k: f[k] for k in ("age_days", "max_age_days", "status", "end")}}
+               for d, v in sorted(report["sites"].items()) if isinstance(v.get("freshness"), dict)
+               for src, f in v["freshness"].items() if isinstance(f, dict) and f.get("status") != "ok"]
+    report["freshness"] = {"cadence_days": CADENCE_DAYS, "stale": overdue}
     store.write_json(store.data("connections.json"), report)
     for p in problems:
         log("doctor: " + p["text"])
-    if not problems:
+    for src in CADENCE_DAYS:
+        rows = [r for r in overdue if r["source"] == src]
+        if rows:
+            aged = [r for r in rows if r["age_days"] is not None]
+            log(f"doctor: {CADENCE_LABEL[src]} older than {CADENCE_DAYS[src]} day(s) on {len(rows)} site(s)"
+                + (f", oldest {max(r['age_days'] for r in aged)} days" if aged else "")
+                + (f", {len(rows) - len(aged)} with none" if len(aged) < len(rows) else ""))
+    if not problems and not overdue:
         log(f"doctor: search data fresh on all {len(sites)} sites")
-    return {"problems": len(problems), "api": {k: v for k, v in env.items() if k in ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY")}}
+    return {"problems": len(problems), "stale_sources": len(overdue),
+            "api": {k: v for k, v in env.items() if k in ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY")}}
 
 
 def freshness_line(domain: str) -> str:
@@ -138,6 +227,11 @@ def freshness_line(domain: str) -> str:
     gsc = v.get("gsc") if isinstance(v.get("gsc"), dict) else {}
     coverage = (f"Search Console sees {gsc.get('pages', 0)} of {gsc.get('sitemap_urls')} sitemap URLs "
                 f"→ check the property type and the service account's access") if gsc.get("coverage_low") else ""
+    ev = gsc.get("inspection") if isinstance(gsc.get("inspection"), dict) else {}
+    if coverage and gsc.get("coverage_cause") == "index_loss" and _d(ev.get("date")):
+        coverage = (f"Google indexes {ev.get('indexed', 0)} of {ev.get('inspected', 0)} inspected sitemap URLs "
+                    f"(URL Inspection {store.fmt_short(_d(ev['date']))}) → index loss, not the property: "
+                    f"internal links, sitemap hygiene, recrawl")
     if not bad:
         return f"⚠ Data: {coverage}" if coverage else ""
     env = rep.get("secrets_in_this_run") or {}

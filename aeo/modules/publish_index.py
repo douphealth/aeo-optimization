@@ -10,6 +10,9 @@ makes a page unverifiable, never a fix. Report-only by default; with submit_to_i
 key only). Search Console inspection runs only on pages edited 2+ days ago: Google cannot have recrawled a page
 edited hours ago, so each new or changed page waits in data/publish/<domain>.json ("inspect": url -> due day) and
 is inspected on the first run from that day. "Indexed" is counted only when inspection confirms it.
+Changes wait in a durable queue ("pending", MAX_CHANGED_PER_RUN checks a run). Once per site, the run reconciles
+what the old 40-URL cap dropped unchecked (lost_to_cap; state "reconciled": date and count) into that queue behind
+fresh changes; those checks are logged as "recovered", not "published".
 """
 from __future__ import annotations
 
@@ -38,6 +41,10 @@ INSPECT_PER_RUN = 50        # inspect() asks about this many URLs at most per ru
 MAX_CHANGED_PER_RUN = 40    # bounded crawl; unprocessed changes remain in the durable FIFO
 INSPECT_KEEP_DAYS = 7       # a queued inspection still unanswered this long after it fell due is dropped
 SAVE_WINDOW = timedelta(minutes=15)   # an engine save and the lastmod it set: clocks and the save itself
+OLD_CAP = 40                # before the durable queue, every change past the 40th of a run was dropped unchecked
+RECOVER_MARGIN_DAYS = 2     # a change that cap dropped has a lastmod no older than the first capped run minus this
+RECOVER_MIN_PER_RUN = 10    # recovered URLs checked per run even when fresh changes would fill the cap
+_CHECKED = re.compile(r"- (\d{4}-\d{2}-\d{2}) (?:published|recovered) (\S+?);")   # publish-index's Changelog line per check
 
 
 def _lastmod_day(lastmod: str) -> date | None:
@@ -197,6 +204,42 @@ def inspect(site: Site, urls: list[str], log=print) -> dict[str, str]:
     return out
 
 
+def checked_history(domain: str) -> tuple[set[str], dict[str, int]]:
+    """The URLs publish-index has checked (norm_url), from its own Changelog lines ("published" for a change,
+    "recovered" for a URL the reconciliation queued: the standup counts only the first as shipped), and checks per day."""
+    urls: set[str] = set()
+    per_day: dict[str, int] = {}
+    for line in store.get_section(domain, "Changelog").splitlines():
+        m = _CHECKED.match(line)
+        if m:
+            urls.add(norm_url(m.group(2)))
+            per_day[m.group(1)] = per_day.get(m.group(1), 0) + 1
+    return urls, per_day
+
+
+def lost_to_cap(site: Site, sitemap: dict, known: dict[str, str], queued: set[str]) -> tuple[list[str], str | None]:
+    """The one-time reconciliation: sitemap URLs the old `changed[:40]` dropped. It saved every change into `known`
+    but checked only the first 40, so a dropped URL is in `known`, still in the sitemap and owned, has no "published"
+    Changelog line, and its saved lastmod is no older than the first day with 40 checks (minus a margin). Sites that
+    never had a 40-check day lost nothing. Returns (URLs in sitemap order, that first capped day)."""
+    checked, per_day = checked_history(site.domain)
+    capped = sorted(d for d, n in per_day.items() if n >= OLD_CAP)
+    if not capped or not known:
+        return [], None
+    since = str(date.fromisoformat(capped[0]) - timedelta(days=RECOVER_MARGIN_DAYS))
+    queued_norm = {norm_url(u) for u in queued}
+    out, seen = [], set()
+    for u in sitemap:
+        k = norm_url(u)
+        if k in seen or k in checked or k in queued_norm or k not in known or not site.owns(u):
+            continue
+        lastmod = str(known.get(k) or "")[:10]
+        if not lastmod or lastmod >= since:      # no lastmod: nothing rules the drop out
+            out.append(u)
+            seen.add(k)
+    return out, capped[0]
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     spath = store.data("publish", f"{site.domain}.json")
@@ -223,10 +266,28 @@ def run(ctx: Ctx, site: Site) -> dict:
     # must not silently acknowledge URLs that were not checked. Removed/foreign URLs
     # are not retried. Older backlog is drained first, without duplicate checks.
     newly_changed = changed
-    pending = list(dict.fromkeys(
-        [u for u in (state.get("pending") or []) if isinstance(u, str) and u in sitemap and site.owns(u)]
-        + newly_changed))
-    changed = pending[:MAX_CHANGED_PER_RUN]
+
+    def live(u) -> bool:
+        return isinstance(u, str) and u in sitemap and site.owns(u)
+
+    # Once per site: URLs the old 40-URL cap dropped join the queue behind it (state["reconciled"] says it ran).
+    # They wait in "recovering" (also in "pending"): fresh changes go first, and at least RECOVER_MIN_PER_RUN of them
+    # are checked each run, so neither starves. Nothing is re-checked, nothing is queued for inspection.
+    reconciled = state.get("reconciled")
+    recovered: list[str] = []
+    if not isinstance(reconciled, dict):
+        recovered, capped_since = lost_to_cap(site, sitemap, known, set(newly_changed) | set(state.get("pending") or []))
+        reconciled = {"date": str(day), "count": len(recovered), "capped_since": capped_since}
+        if recovered:
+            store.log_run("publish_index", site.domain, f"reconciled: {len(recovered)} sitemap URL(s) the old {OLD_CAP}-URL "
+                          f"cap skipped since {capped_since} queued for checking", day)
+    fresh_now = set(newly_changed)
+    recovering = [u for u in dict.fromkeys([*(state.get("recovering") or []), *recovered]) if live(u) and u not in fresh_now]
+    held = set(recovering)
+    fresh = list(dict.fromkeys([u for u in (state.get("pending") or []) if live(u) and u not in held] + newly_changed))
+    pending = fresh + recovering
+    n_recover = min(len(recovering), max(RECOVER_MIN_PER_RUN, MAX_CHANGED_PER_RUN - len(fresh)))
+    changed = fresh[:MAX_CHANGED_PER_RUN - n_recover] + recovering[:n_recover]
     # Google cannot have recrawled a page edited hours ago, and a changed page is "changed" on one run only: its
     # inspection waits in the state until INSPECT_AFTER_DAYS after its lastmod, and runs on the first run from then
     expired = str(day - timedelta(days=INSPECT_KEEP_DAYS))
@@ -237,7 +298,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     def save_state() -> None:
         store.write_json(spath, {"last_run": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                  "known": {norm_url(u): e.lastmod for u, e in sitemap.items() if site.owns(u)},
-                                 "pending": pending, "inspect": queue}, indent=None)
+                                 "pending": pending, "inspect": queue, "recovering": recovering, "reconciled": reconciled},
+                         indent=None)
 
     def inspect_due() -> dict[str, str]:
         due = [u for u, d in sorted(queue.items(), key=lambda kv: (kv[1], kv[0])) if d <= str(day)][:INSPECT_PER_RUN]
@@ -258,10 +320,12 @@ def run(ctx: Ctx, site: Site) -> dict:
         indexed = sum(1 for v in gsc.values() if v == "indexed")
         store.log_run("publish_index", site.domain, "no public URLs changed" + (f" ({len(engine_only)} engine saves skipped)" if engine_only else "")
                       + (f"; GSC inspected {len(gsc)}, {indexed} indexed" if gsc else ""), day)
+        # nothing queued means nothing recovered or recovering either: the result keeps its old shape
         return {"urls": 0, "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "indexed": indexed}
     results = pmap(lambda u: check_url(site, u, True), changed, workers=min(site.concurrency, 3))
     completed = {r["url"] for r in results}
     pending = [u for u in pending if u not in completed]
+    recovering = [u for u in recovering if u not in completed]
     if pending:
         ctx.log(f"[{site.domain}] publish-index: {len(pending)} changed URL(s) still queued for checking")
     checked = [r for r in results if not r["unverifiable"]]
@@ -277,7 +341,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     def gsc_state(u: str) -> str:
         return gsc.get(u) or (f"inspection queued for {queue[u]}" if u in queue else "not inspected")
 
-    log_lines = [f"- {day} published {r['url']}; "
+    log_lines = [f"- {day} {'recovered' if r['url'] in held else 'published'} {r['url']}; "
                  + (f"unverifiable from this runner: {r['unverifiable']}" if r["unverifiable"] else
                     f"indexing: IndexNow {submit if r['url'] in passing else 'skipped'}, GSC {gsc_state(r['url'])}")
                  + (f"; fixes: {'; '.join(r['fixes'])}" if r["fixes"] else "") for r in results]
@@ -286,7 +350,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     head = (f"*Publish-to-index — {store.fmt_short(day)}* · {len(results)} URLs checked"
             + (f" · {indexed} of {len(gsc)} inspected indexed" if gsc else "") + f" · {len(need_fix)} need a fix"
             + (f" · {len(unverifiable)} unverifiable" if unverifiable else "")
-            + (f" · {len(pending)} checks queued" if pending else ""))
+            + (f" · {len(pending)} checks queued" if pending else "")
+            + (f" · {len(recovered)} URLs the old {OLD_CAP}-URL cap skipped recovered" if recovered else ""))
     walled = (f"Owner: let the autopilot runner past bot protection ({len(unverifiable)} pages unverifiable, see the action queue)"
               if unverifiable else "")
     if not need_fix:
@@ -322,4 +387,5 @@ def run(ctx: Ctx, site: Site) -> dict:
                          link=urls[0], evidence=f"{day}: {len(urls)} pages", impact=10.0 + 2 * len(urls), when=day, key=f"publish {kind}")
     return {"urls": len(results), "need_fix": len(need_fix), "indexed": indexed, "submit": submit, "unverifiable": len(unverifiable),
             "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "pending_checks": len(pending),
+            "recovered": len(recovered), "recovery_pending": len(recovering),
             "post": publish(ctx, "publish-index", site, lines)}
