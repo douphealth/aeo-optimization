@@ -1,0 +1,17 @@
+{
+ "day": "2026-12-03",
+ "slot": "doctor",
+ "steps": {
+  "doctor": {
+   "problems": 1,
+   "stale_sources": 9,
+   "api": {
+    "GSC_SERVICE_ACCOUNT_JSON": true,
+    "BING_API_KEY": true
+   }
+  }
+ },
+ "errors": [],
+ "seconds": 0,
+ "finished": "2026-12-03T18:46:10+00:00"
+}
