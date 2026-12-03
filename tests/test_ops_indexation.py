@@ -83,25 +83,26 @@ def test_reconciliation_queues_only_what_the_old_cap_dropped_once(tmp_path, monk
     assert store.read_json(path)["reconciled"]["date"] == str(DAY)     # it never repeats
 
 
-def test_recovered_urls_and_fresh_changes_share_the_cap_without_starving(tmp_path, monkeypatch):
-    held = [_u(f"r{i:02d}") for i in range(50)]
+def test_recovered_urls_have_their_own_allowance_beside_fresh_changes(tmp_path, monkeypatch):
+    held = [_u(f"r{i:03d}") for i in range(100)]
     fresh = [_u(f"f{i:02d}") for i in range(45)]
     edited = held[7]                                          # a recovered URL edited again counts as fresh
     sitemap = {u: SitemapEntry(u, OLD) for u in held} | {u: SitemapEntry(u, "2026-12-04T09:00:00+00:00") for u in fresh + [edited]}
     seen, _ = _publish_env(monkeypatch, tmp_path, sitemap)
     path = store.data("publish", "example.com.json")
     store.write_json(path, {"last_run": "2026-12-03T13:00:00+00:00", "pending": list(held), "recovering": list(held),
-                            "reconciled": {"date": "2026-12-03", "count": 50, "capped_since": "2026-12-01"},
+                            "reconciled": {"date": "2026-12-03", "count": 100, "capped_since": "2026-12-01"},
                             "known": {norm_url(u): OLD for u in held + fresh}})
     rest = [u for u in held if u != edited]
+    news = [edited] + fresh
     first = publish_index.run(_ctx(DAY), SITE)
-    assert first["urls"] == 40 and first["recovered"] == 0
-    assert seen[:30] == ([edited] + fresh)[:30] and seen[30:] == rest[:10]     # fresh first, 10 recovered still go
+    assert publish_index.MAX_CHANGED_PER_RUN == 40 and publish_index.RECOVER_PER_RUN == 80
+    assert first["urls"] == 120 and first["recovered"] == 0 and first["recovery_pending"] == 19
+    assert seen[:40] == news[:40] and seen[40:120] == rest[:80]     # 40 fresh, and 80 recovered beside them
     assert f"- {DAY} published {edited};" in store.get_section("example.com", "Changelog")
     second = publish_index.run(_ctx(DAY + timedelta(days=1)), SITE)
-    assert second["urls"] == 40 and seen[40:56] == ([edited] + fresh)[30:] and seen[56:80] == rest[10:34]
-    third = publish_index.run(_ctx(DAY + timedelta(days=2)), SITE)
-    assert third["urls"] == 15 and third["recovery_pending"] == 0 and third["pending_checks"] == 0
+    assert second["urls"] == 25 and seen[120:126] == news[40:] and seen[126:] == rest[80:]
+    assert second["recovery_pending"] == 0 and second["pending_checks"] == 0
     assert sorted(seen) == sorted(held + fresh) and len(seen) == len(set(seen))      # each exactly once
 
 

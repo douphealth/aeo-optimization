@@ -12,6 +12,10 @@ name: AEO autopilot
 # from 05:00 Athens, publish-to-index once from 15:00; each slot first applies pending owner decisions. A wake-up with
 # nothing due exits in seconds and commits nothing, unless owner decisions are pending: then it applies them (the
 # `control` command). A wake-up never queues behind another run of this workflow (the gate job below).
+# GitHub's own schedule fired about once a day (measured Nov 28-Dec 3 2026), so a Cloudflare Worker cron
+# (infra/wake-worker.js, set up by infra/setup_remote.py) also dispatches an hourly wake-up (`wake: true`), which the
+# gate treats exactly like a scheduled one.
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.wake && 'AEO autopilot wake-up' || 'AEO autopilot' }}
 on:
   schedule:
     - cron: "17 * * * *"
@@ -50,6 +54,10 @@ on:
         description: "deliver posts to Slack/Discord/Telegram"
         type: boolean
         default: true
+      wake:
+        description: "hourly wake-up from the Cloudflare cron (behaves like a scheduled run; leave off by hand)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -59,7 +67,7 @@ jobs:
   # hourly wake-up that joined the group could replace a dispatched run waiting there (a `decide` with its evidence
   # note, a dashboard command). The gate has no concurrency group: a scheduled wake-up asks the API whether another
   # run of this workflow is in progress or waiting, and when one is, it stops here without joining the group. The
-  # next wake-up catches up (`--slot auto`). Dispatches always go ahead; when the API cannot be read, so does the
+  # next wake-up catches up (`--slot auto`). Owner dispatches always go ahead (a Worker wake-up does not); when the API cannot be read, so does the
   # wake-up (the behaviour before the gate). Of two wake-ups at once, the older goes ahead.
   gate:
     runs-on: ubuntu-latest
@@ -75,13 +83,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
+          WAKE: ${{ github.event_name == 'workflow_dispatch' && inputs.wake && 'true' || 'false' }}
           RUN_ID: ${{ github.run_id }}
         run: |
           go=true
-          if [ "$EVENT" = "schedule" ]; then
-            if runs=$(gh run list --workflow aeo-autopilot.yml --limit 100 --json databaseId,status,event) &&
+          if [ "$EVENT" = "schedule" ] || [ "$WAKE" = "true" ]; then
+            # wake-ups are scheduled runs and Worker dispatches titled "AEO autopilot wake-up"; of two, the older goes
+            if runs=$(gh run list --workflow aeo-autopilot.yml --limit 100 --json databaseId,status,event,displayTitle) &&
                busy=$(printf '%s' "$runs" | jq --argjson me "$RUN_ID" \
-                 '[.[] | select(.status != "completed" and .databaseId != $me and (.databaseId < $me or .event != "schedule"))] | length'); then
+                 '[.[] | select(.status != "completed" and .databaseId != $me and (.databaseId < $me or (.event != "schedule" and .displayTitle != "AEO autopilot wake-up")))] | length'); then
               if [ "$busy" -gt 0 ] 2>/dev/null; then
                 go=false
                 echo "another run of this workflow is in progress or waiting ($busy): this wake-up leaves the work to it"

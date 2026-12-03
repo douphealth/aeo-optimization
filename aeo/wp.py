@@ -99,14 +99,19 @@ class WordPress:
     def find(self, url: str, html: str | None = None) -> dict | None:
         """The published post or page at `url`. Tries the URL's last path segment as the slug first; sites
         with custom permalinks (the slug differs from the address) are found through the post id the live
-        page carries (body class postid-N / page-id-N, or the ?p=N shortlink)."""
+        page carries (body class postid-N / page-id-N, or the ?p=N shortlink). When two published items share
+        the address, the one the live page serves wins; if the page names neither, none is returned, so the
+        engine never edits a copy visitors cannot see."""
         slug = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
+        matches: list[dict] = []
         if slug:
             for kind in ("posts", "pages"):
                 resp = self._check(self.session.get(f"{self.base}/{kind}", params={"slug": slug, "context": "edit", "_fields": self.FIELDS}, timeout=40))
                 for item in resp.json():
                     if norm_url(item["link"]) == norm_url(url) and item.get("status") == "publish":
-                        return self._as_post(kind, item)
+                        matches.append(self._as_post(kind, item))
+        if len(matches) == 1:
+            return matches[0]
         if html is None:
             try:
                 r = requests.get(url, headers={"User-Agent": BROWSER}, timeout=40)
@@ -114,6 +119,9 @@ class WordPress:
             except requests.RequestException:
                 html = ""
         ids = post_ids(html)
+        if matches:
+            served = {(k, i) for k, i in ids}
+            return next((m for m in matches if (m["kind"], m["id"]) in served), None)
         for kind, post_id in ids:
             got = self.get(kind, post_id)
             if got and norm_url(got["link"]) == norm_url(url):

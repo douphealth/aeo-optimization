@@ -55,8 +55,18 @@ def test_remote_setup_creates_login_and_saves_pages_settings(monkeypatch, capsys
             return 200, {"result": [{"id": "D1"}]}
         if path.endswith("/deployments/D1/retry"):
             return 200, {"result": {}}
+        if path == "/accounts/A1/workers/scripts/aeo-autopilot-wake/schedules" and method == "PUT":
+            return 200, {"result": {"schedules": body}}
         return 404, {"errors": [{"message": "unexpected " + path}]}
 
+    uploads = []
+
+    def upload(self, method, url, **kw):
+        uploads.append((method, url, kw))
+        return Resp(200, {"result": {}}, headers={})
+
+    Resp.content = b"{}"
+    monkeypatch.setattr(m.requests.Session, "request", upload)
     monkeypatch.setattr(m.CF, "call", call)
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "cf-secret-token")
     monkeypatch.setenv("GITHUB_DASHBOARD_TOKEN", "gh-secret-token")
@@ -81,6 +91,18 @@ def test_remote_setup_creates_login_and_saves_pages_settings(monkeypatch, capsys
     assert patch["DASHBOARD_HOST"]["value"] == "aeo-optimization.pages.dev"
     created = next(b for meth, p, b in calls if meth == "POST" and p == "/accounts/A1/access/apps")
     assert created["self_hosted_domains"] == ["aeo-optimization.pages.dev", "*.aeo-optimization.pages.dev"]
+    # the hourly wake-up Worker: uploaded once as a module with the token as a secret binding, then its cron
+    import json
+    (meth, url, kw), = uploads
+    assert meth == "PUT" and url.endswith("/accounts/A1/workers/scripts/aeo-autopilot-wake")
+    assert kw["headers"] == {"Content-Type": None}
+    meta = json.loads(kw["files"]["metadata"][1])
+    assert meta["main_module"] == "worker.js"
+    assert {"type": "secret_text", "name": "GITHUB_TOKEN", "text": "gh-secret-token"} in meta["bindings"]
+    assert {"type": "plain_text", "name": "GITHUB_REPO", "text": "douphealth/aeo-optimization"} in meta["bindings"]
+    assert b"export default" in kw["files"]["worker.js"][1]
+    sched = next(b for meth, p, b in calls if p.endswith("/aeo-autopilot-wake/schedules"))
+    assert sched == [{"cron": "47 * * * *"}] and "hourly wake-up on" in out
     # a second run finds the login and the policy and changes neither
     calls.clear()
     assert m.main(["--emails", "owner@example.com", "--check"]) == 0
@@ -91,3 +113,12 @@ def test_remote_setup_refuses_a_read_only_github_token(monkeypatch, capsys):
     m = _load()
     monkeypatch.setattr(m.requests, "get", lambda url, **kw: Resp(200, {"permissions": {"push": False}}))
     assert "Contents: Read and write" in m.check_github("t", "o/r")
+
+
+def test_wake_worker_failure_is_reported_and_never_stops_the_setup(monkeypatch):
+    m = _load()
+    monkeypatch.setattr(m.requests.Session, "request",
+                        lambda self, method, url, **kw: type("R", (), {"status_code": 403, "content": b"{}",
+                                                                       "json": lambda s: {"errors": [{"message": "Authentication error"}]}})())
+    line = m.deploy_wake(m.CF("t"), "A1", "gh", "douphealth/aeo-optimization")
+    assert "not set up" in line and "Workers Scripts > Edit" in line and "gh" not in line.split(":")[0]

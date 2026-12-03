@@ -5,10 +5,13 @@ What it does, on your Cloudflare account and nothing else:
      *.<project>.pages.dev): only the emails you name can open it; they sign in with a one-time code
   2. stores on the Pages project: GITHUB_TOKEN (encrypted), GITHUB_REPO, CF_ACCESS_TEAM_DOMAIN,
      CF_ACCESS_AUD, ALLOWED_EMAILS and DASHBOARD_HOST, which the control API (functions/api/) needs to write
-  3. redeploys the dashboard so the settings take effect, then checks the login is enforced
+  3. deploys the Worker infra/wake-worker.js with an hourly cron that starts the autopilot (GitHub's own schedule
+     fires about once a day); it keeps the same GitHub token as an encrypted secret and has no public address
+  4. redeploys the dashboard so the settings take effect, then checks the login is enforced
 
 You need:
-  - a Cloudflare API token with Account > Cloudflare Pages > Edit, Account > Access: Apps and Policies > Edit
+  - a Cloudflare API token with Account > Cloudflare Pages > Edit, Account > Workers Scripts > Edit,
+    Account > Access: Apps and Policies > Edit
     and Account > Access: Organizations, Identity Providers, and Groups > Read (Zero Trust must be on:
     one.dash.cloudflare.com, the free plan is enough)
   - a GitHub fine-grained token for this repository only, with Actions: Read and write and
@@ -32,7 +35,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "infra"))
-from cloudflare_bypass import CF, errors  # noqa: E402
+from cloudflare_bypass import API, CF, errors  # noqa: E402
 
 REPO = "douphealth/aeo-optimization"
 APP_NAME = "AEO dashboard"
@@ -106,6 +109,35 @@ def check_github(token: str, repo: str) -> str | None:
     if w.status_code != 200:
         return f"the token cannot see {repo}'s workflows: give it Actions: Read and write"
     return None
+
+
+WAKE_SCRIPT = "aeo-autopilot-wake"
+WAKE_CRON = "47 * * * *"        # half an hour off GitHub's own "17 * * * *", so the two seldom meet
+
+
+def deploy_wake(cf: CF, acct: str, gh_token: str, repo: str) -> str:
+    """Upload infra/wake-worker.js as a Worker with an hourly cron that dispatches the autopilot (wake=true). Needs
+    Account > Workers Scripts > Edit on the Cloudflare token. Returns one line for the owner; never raises."""
+    import json
+    metadata = {"main_module": "worker.js", "compatibility_date": "2026-11-01",
+                "bindings": [{"type": "secret_text", "name": "GITHUB_TOKEN", "text": gh_token},
+                             {"type": "plain_text", "name": "GITHUB_REPO", "text": repo}]}
+    script = (ROOT / "infra" / "wake-worker.js").read_bytes()
+    try:
+        r = cf.s.request("PUT", f"{API}/accounts/{acct}/workers/scripts/{WAKE_SCRIPT}", timeout=60,
+                         headers={"Content-Type": None},     # requests sets the multipart boundary itself
+                         files={"metadata": (None, json.dumps(metadata), "application/json"),
+                                "worker.js": ("worker.js", script, "application/javascript+module")})
+        data = r.json() if r.content else {}
+    except (requests.RequestException, ValueError) as e:
+        return f"hourly wake-up not set up ({type(e).__name__}); GitHub's own schedule still runs"
+    if r.status_code != 200:
+        hint = " (give the Cloudflare token Account > Workers Scripts > Edit)" if r.status_code in (401, 403) else ""
+        return f"hourly wake-up not set up: {errors(data)}{hint}; GitHub's own schedule still runs"
+    code, data = cf.call("PUT", f"/accounts/{acct}/workers/scripts/{WAKE_SCRIPT}/schedules", [{"cron": WAKE_CRON}])
+    if code != 200:
+        return f"wake-up Worker uploaded but its cron was refused: {errors(data)}"
+    return f"hourly wake-up on: Worker {WAKE_SCRIPT} starts the autopilot at :47 every hour (the gate skips it when a run is busy)"
 
 
 def main(argv=None) -> int:
@@ -197,6 +229,7 @@ def main(argv=None) -> int:
         print(f"  could not save the Pages settings: {errors(data)}")
         return 1
     print(f"  Pages settings saved: {', '.join(env)}")
+    print("  " + deploy_wake(cf, a, gh_token, args.repo))
     code, data = cf.call("GET", f"/accounts/{a}/pages/projects/{args.project}/deployments?env=production&per_page=1")
     latest = first(data)[0]["id"] if code == 200 and first(data) else None
     if latest:
