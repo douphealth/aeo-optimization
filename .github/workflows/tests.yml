@@ -22,4 +22,4 @@ jobs:
       - name: Build dashboard
         run: python -m aeo site --site-out dist
       - name: Control API (Cloudflare Pages Functions)
-        run: node --test tests/functions_api.test.mjs
+        run: node --test tests/functions_api.test.mjs tests/wake_worker.test.mjs

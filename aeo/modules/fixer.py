@@ -450,13 +450,26 @@ NOT_A_LINK_SOURCE = re.compile(r"/(about(-[a-z0-9-]*)?|editorial[a-z0-9-]*|[a-z0
 def site_posts(wp: WordPress, exclude: set[str] = frozenset()) -> dict[str, dict]:
     """norm url -> {post, flat} for every published post and page a link may go into: not the homepage, utility
     pages (contact, privacy), pages about the site itself (about, editorial policy, methodology, disclaimers)
-    or `exclude` (pages Google rejected: noindex, 404, redirect)."""
-    out = {}
+    or `exclude` (pages Google rejected: noindex, 404, redirect). Two published items at one address are resolved
+    through `wp.find` (the copy the live page serves); when it cannot tell, the address is left out."""
+    out, dupes = {}, set()
     for post in wp.all_posts():
         path = urlsplit(post["link"]).path
         if (path.strip("/") and not is_utility(post["link"]) and not NOT_A_LINK_SOURCE.search(path)
                 and norm_url(post["link"]) not in exclude):
-            out[norm_url(post["link"])] = {"post": post, "flat": flat_text(post["raw"])}
+            key = norm_url(post["link"])
+            if key in out:
+                dupes.add(key)
+            out[key] = {"post": post, "flat": flat_text(post["raw"])}
+    for key in dupes:
+        try:
+            served = wp.find(out[key]["post"]["link"])
+        except Exception:      # NoAccess, network: an address the engine cannot resolve is never edited
+            served = None
+        if served:
+            out[key] = {"post": served, "flat": flat_text(served["raw"])}
+        else:
+            del out[key]
     return out
 
 

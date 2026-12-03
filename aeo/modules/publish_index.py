@@ -43,7 +43,8 @@ INSPECT_KEEP_DAYS = 7       # a queued inspection still unanswered this long aft
 SAVE_WINDOW = timedelta(minutes=15)   # an engine save and the lastmod it set: clocks and the save itself
 OLD_CAP = 40                # before the durable queue, every change past the 40th of a run was dropped unchecked
 RECOVER_MARGIN_DAYS = 2     # a change that cap dropped has a lastmod no older than the first capped run minus this
-RECOVER_MIN_PER_RUN = 10    # recovered URLs checked per run even when fresh changes would fill the cap
+RECOVER_PER_RUN = 80        # recovered URLs checked per run on top of fresh changes (about 4 s each: a backlog of
+                            # hundreds clears in a few runs even when GitHub starts one run a day)
 _CHECKED = re.compile(r"- (\d{4}-\d{2}-\d{2}) (?:published|recovered) (\S+?);")   # publish-index's Changelog line per check
 
 
@@ -271,8 +272,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         return isinstance(u, str) and u in sitemap and site.owns(u)
 
     # Once per site: URLs the old 40-URL cap dropped join the queue behind it (state["reconciled"] says it ran).
-    # They wait in "recovering" (also in "pending"): fresh changes go first, and at least RECOVER_MIN_PER_RUN of them
-    # are checked each run, so neither starves. Nothing is re-checked, nothing is queued for inspection.
+    # They wait in "recovering" (also in "pending") with their own allowance of RECOVER_PER_RUN a run beside the
+    # MAX_CHANGED_PER_RUN fresh changes, so neither starves the other. Nothing is re-checked, nothing is queued for inspection.
     reconciled = state.get("reconciled")
     recovered: list[str] = []
     if not isinstance(reconciled, dict):
@@ -286,8 +287,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     held = set(recovering)
     fresh = list(dict.fromkeys([u for u in (state.get("pending") or []) if live(u) and u not in held] + newly_changed))
     pending = fresh + recovering
-    n_recover = min(len(recovering), max(RECOVER_MIN_PER_RUN, MAX_CHANGED_PER_RUN - len(fresh)))
-    changed = fresh[:MAX_CHANGED_PER_RUN - n_recover] + recovering[:n_recover]
+    changed = fresh[:MAX_CHANGED_PER_RUN] + recovering[:RECOVER_PER_RUN]
     # Google cannot have recrawled a page edited hours ago, and a changed page is "changed" on one run only: its
     # inspection waits in the state until INSPECT_AFTER_DAYS after its lastmod, and runs on the first run from then
     expired = str(day - timedelta(days=INSPECT_KEEP_DAYS))

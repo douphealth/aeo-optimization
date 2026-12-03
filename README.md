@@ -36,7 +36,9 @@ each rule, with its source, to what the engine does.
   history for per-page update analysis, GA4's "AI Assistant" channel, outbound affiliate clicks per page.
 - **The scheduler fixes itself.** GitHub started scheduled runs 6.7 to 14.5 hours late in November. The workflow now
   wakes hourly and runs the morning chain once from 05:00 and publish-to-index once from 15:00 (Athens), whatever
-  time the wake-up arrives. A step that fails turns the run red, which makes GitHub email you.
+  time the wake-up arrives. A step that fails turns the run red, which makes GitHub email you. GitHub's own hourly
+  schedule fired only about once a day (Nov 28 to Dec 3), so `infra/setup_remote.py` also deploys a Cloudflare Worker
+  cron (`infra/wake-worker.js`) that wakes the workflow at :47 every hour; the gate skips it while a run is busy.
 - **Approve from your phone:** comment on any issue in this repository, e.g. `/approve r-plantastichaven-3426-<date>`
   (the evidence follow-up's id, as the owner action names it) with a `fact-checked` line and `e1: …` evidence
   lines, `/done 12` or `/pause plantastichaven.com`. Evidence may run over several lines; a blank line starts a new
@@ -66,7 +68,7 @@ each rule, with its source, to what the engine does.
 **Remote control.**
 - **What the dashboard can do:** approve or reject refreshes, close actions, approve question-panel changes and the weekly report, pause a site, switch a fix on or off per site, and start a run.
 - **How it writes:** through a small API ([`functions/api/`](functions/api/)) that only works behind a Cloudflare Access login and only writes a decision file to `control/decisions/` or starts a GitHub Actions run. The committed decision says "owner", never your login email.
-- **Setup:** one command, `infra/setup_remote.py`, after you create a Cloudflare API token and a GitHub fine-grained token (the script lists the permissions).
+- **Setup:** one command, `infra/setup_remote.py`, after you create a Cloudflare API token and a GitHub fine-grained token (the script lists the permissions). It turns on the buttons and the hourly Cloudflare wake-up together.
 - **Without that setup:** every button shows the same decision as a GitHub "Run workflow" (works from the GitHub mobile app) and as a local `python -m aeo decide …` command.
 
 **The dashboard was rebuilt.**
