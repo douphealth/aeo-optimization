@@ -20,6 +20,7 @@ GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
 | search-console-seo | `aeo/modules/gsc.py` (runs `aeo/vendor/search_console_seo/gsc_analyze.py`) | `python -m aeo gsc` |
 | new-business-pitch-builder | `aeo/modules/pitch.py` (runs `aeo/vendor/pitch_builder/build_pitch.py`); its method drives `plan.py` | `python -m aeo pitch …`, `python -m aeo plan` |
 | portfolio-growth-command-center | `aeo/modules/triage.py` (runs `aeo/vendor/portfolio_growth/classify_url_inventory.py`); `fixer.py` gates writes with its `validate_action_plan.py` | `python -m aeo triage` |
+| none: revenue per organic visit, measured in GA4 (morning cadence, after `alert`; no API calls) | `aeo/modules/revenue.py` (reads `data/search/<domain>/ga4_revenue.json`, writes `data/revenue/<domain>.json` and `portfolio.json`; `plan.py` reads its value per visit; shapes in `docs/engine-contracts.md` C9) | `python -m aeo revenue` |
 
 Beyond the skills: `answers.py` (the AI-answer tracker), `opportunities.py` (SEO), `monetize.py`,
 `generate.py` (llms.txt + JSON-LD), `fixer.py` (WordPress fixes, opt-in), `indexation.py` (Google index

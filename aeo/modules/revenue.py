@@ -8,8 +8,9 @@ channel group for exactly the Search Console window) and writes data/revenue/<do
            not_tracked  GA4 has no revenue or ad-revenue signal at all: reported as missing, never as 0
            owner_set    sites.yaml value_per_visit: an owner input, not a measurement; it wins for the plan
            no_ga4       no GA4 property configured
-           missing      GA4 configured but no usable report (not pulled yet, no organic sessions, or a window that
-                        does not match the Search Console window: refused rather than paired)
+           missing      GA4 configured but no usable report (not pulled yet, no sessions at all in the window: the tag
+                        or the property id is wrong, no organic sessions, or a window that does not match the Search
+                        Console window: refused rather than paired)
 
 Revenue is only what GA4 sees: purchases, subscriptions and linked ad revenue. Affiliate commissions never reach GA4
 and no affiliate earnings source is connected, so on sites with affiliate links the figure is a lower bound and says
@@ -93,6 +94,7 @@ def assess(site: Site, rec: dict | None, gsc_window: tuple[str, str] | None, mon
     aff_pages = (monetize or {}).get("affiliate_pages")
     ad_pages = (monetize or {}).get("ad_pages")
     period = f"{rec['start']}..{rec['end']}" if rec else ""
+    no_sessions = False
 
     # 1. what GA4 itself says, independent of any owner input
     if not site.ga4_properties:
@@ -117,35 +119,45 @@ def assess(site: Site, rec: dict | None, gsc_window: tuple[str, str] | None, mon
                          "days": (date.fromisoformat(rec["end"]) - date.fromisoformat(rec["start"])).days + 1}
         out["currency"] = rec.get("currency")
         out["source"] = {"kind": "ga4", "property": rec.get("property"), "pulled": rec.get("pulled"), "time_zone": rec.get("time_zone")}
-        out["all_channels"] = {"sessions": sum(int(c.get("sessions") or 0) for c in channels),
-                               "revenue": _revenue(tot) if tracked else None, "ad_impressions": impressions}
-        out["organic"] = {"channel": ORGANIC, "sessions": org_sessions,
-                          "revenue": _revenue(org or {}) if tracked else None,
-                          "ad_impressions": (org or {}).get("ad_impressions")}
-        if not tracked:
-            ga4, why = "not_tracked", f"GA4 recorded no revenue of any kind in any channel, {period}"
-            evid = f"0 revenue, purchases and ad revenue in every channel; {impressions if impressions is not None else 'unknown'} ad impressions"
-            gaps.append(_gap("no_revenue_tracking", "GA4 records no revenue: revenue per visit is missing, not zero", evid,
-                             "Link AdSense or Ad Manager in GA4 (Admin > Product links), or send purchase / ad_impression events with value and currency", owner))
-        elif org_sessions <= 0:
-            ga4, why = "missing", f"no {ORGANIC} sessions in GA4, {period}"
+        all_sessions = sum(int(c.get("sessions") or 0) for c in channels)
+        if all_sessions <= 0:
+            # no channel rows (or only 0-session rows): the tag or the property id is wrong, not the revenue tracking.
+            # Every zero in this report is missing data, so no revenue, ad or click gap is read from it (one cause, once)
+            no_sessions = True
+            ga4, why = "missing", f"GA4 recorded no sessions in {period}"
+            gaps.append(_gap("ga4_no_sessions", "GA4 recorded no sessions, so organic sessions and revenue per visit are missing",
+                             f"property {rec.get('property')}: {len(channels)} channel rows, 0 sessions, {period}",
+                             f"Check that the site's pages carry the GA4 tag of property {rec.get('property')} (GA4 Admin > Data streams) "
+                             "and that ga4_properties in sites.yaml names that property, then run `python -m aeo pull`", owner))
         else:
-            ga4, why = "measured", f"GA4 {ORGANIC} revenue / {ORGANIC} sessions, {period}"
-            out["revenue_per_organic_visit"] = round(out["organic"]["revenue"]["total"] / org_sessions, 6)
-            if not out["currency"]:
-                gaps.append(_gap("currency_unknown", "GA4 returned revenue without a currency code", f"property {rec.get('property')}",
-                                 "Set the reporting currency in GA4 (Admin > Property details)", owner))
-        if ad_pages and not tot["ad_revenue"]:
-            evid = (f"{ad_pages} pages carry ad code; GA4 ad revenue 0 and "
-                    f"{impressions if impressions is not None else 'no'} ad impressions, {period}")
-            gaps.append(_gap("no_ad_revenue_link", "Ads are on the site but no ad revenue reaches GA4", evid,
-                             "Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value", owner))
-            out["excludes"].append("ad revenue")
-        ev = _event_counts(rec)
-        if aff_pages and ev is not None and not (ev["outbound_click"] or ev["affiliate_event"]):
-            gaps.append(_gap("no_affiliate_click_events", "Affiliate clicks are not measured",
-                             f"{aff_pages} pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, {period}",
-                             "Turn on Enhanced measurement > Outbound clicks in GA4, or send an affiliate_click event from the links", owner))
+            out["all_channels"] = {"sessions": all_sessions, "revenue": _revenue(tot) if tracked else None, "ad_impressions": impressions}
+            out["organic"] = {"channel": ORGANIC, "sessions": org_sessions,
+                              "revenue": _revenue(org or {}) if tracked else None,
+                              "ad_impressions": (org or {}).get("ad_impressions")}
+            if not tracked:
+                ga4, why = "not_tracked", f"GA4 recorded no revenue of any kind in any channel, {period}"
+                evid = f"0 revenue, purchases and ad revenue in every channel; {impressions if impressions is not None else 'unknown'} ad impressions"
+                gaps.append(_gap("no_revenue_tracking", "GA4 records no revenue: revenue per visit is missing, not zero", evid,
+                                 "Link AdSense or Ad Manager in GA4 (Admin > Product links), or send purchase / ad_impression events with value and currency", owner))
+            elif org_sessions <= 0:
+                ga4, why = "missing", f"no {ORGANIC} sessions in GA4, {period}"
+            else:
+                ga4, why = "measured", f"GA4 {ORGANIC} revenue / {ORGANIC} sessions, {period}"
+                out["revenue_per_organic_visit"] = round(out["organic"]["revenue"]["total"] / org_sessions, 6)
+                if not out["currency"]:
+                    gaps.append(_gap("currency_unknown", "GA4 returned revenue without a currency code", f"property {rec.get('property')}",
+                                     "Set the reporting currency in GA4 (Admin > Property details)", owner))
+            if ad_pages and not tot["ad_revenue"]:
+                evid = (f"{ad_pages} pages carry ad code; GA4 ad revenue 0 and "
+                        f"{impressions if impressions is not None else 'no'} ad impressions, {period}")
+                gaps.append(_gap("no_ad_revenue_link", "Ads are on the site but no ad revenue reaches GA4", evid,
+                                 "Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value", owner))
+                out["excludes"].append("ad revenue")
+            ev = _event_counts(rec)
+            if aff_pages and ev is not None and not (ev["outbound_click"] or ev["affiliate_event"]):
+                gaps.append(_gap("no_affiliate_click_events", "Affiliate clicks are not measured",
+                                 f"{aff_pages} pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, {period}",
+                                 "Turn on Enhanced measurement > Outbound clicks in GA4, or send an affiliate_click event from the links", owner))
         if out["currency"] and others:
             differ = sorted(d for d, c in others.items() if c != out["currency"])
             if differ:
@@ -154,7 +166,7 @@ def assess(site: Site, rec: dict | None, gsc_window: tuple[str, str] | None, mon
                                  f"{len(differ)} sites differ: {', '.join(differ[:4])}",
                                  "Totals are kept per currency; set one reporting currency across the GA4 properties to compare sites", owner))
     # affiliate clicks from the older affiliate report when the revenue report has no events
-    if site.ga4_properties and aff_pages and not any(g["key"] == "no_affiliate_click_events" for g in gaps) \
+    if site.ga4_properties and aff_pages and not no_sessions and not any(g["key"] == "no_affiliate_click_events" for g in gaps) \
             and (not rec or rec.get("events") is None):
         m = affiliate_meta or {}
         if m.get("outbound_clicks") == 0:
@@ -257,10 +269,11 @@ def run(ctx: Ctx, site: Site) -> dict:
 
 def portfolio(cfg, day) -> dict:
     """data/revenue/portfolio.json: measured organic revenue grouped by currency and period, never added across them.
-    Owner inputs are listed apart and never summed with measurements."""
+    A measurement without a currency code is listed on its own in `currency_unknown` and never summed: two such
+    properties may well report different currencies. Owner inputs are listed apart and never summed with measurements."""
     groups: dict[tuple[str, str, str], dict] = {}
     status: dict[str, list[str]] = {s: [] for s in STATUSES}
-    owner_set = []
+    owner_set, currency_unknown = [], []
     for s in cfg.sites:
         r = store.read_json(store.data("revenue", f"{s.domain}.json"), {}) or {}
         if r.get("status") in status:
@@ -270,7 +283,16 @@ def portfolio(cfg, day) -> dict:
         if r.get("ga4_status") != "measured" or not (r.get("organic") or {}).get("revenue"):
             continue
         p = r.get("period") or {}
-        k = (r.get("currency") or "unknown", p.get("start", ""), p.get("end", ""))
+        cur = r.get("currency").strip() if isinstance(r.get("currency"), str) else ""
+        if not cur:
+            rev = r["organic"]["revenue"]
+            currency_unknown.append({"site": s.domain, "start": p.get("start"), "end": p.get("end"),
+                                     "organic_sessions": r["organic"].get("sessions"),
+                                     "organic_revenue": {t: rev.get(t) for t in ("total", "purchase", "ad")},
+                                     "revenue_per_organic_visit": r.get("revenue_per_organic_visit"),
+                                     "lower_bound": r.get("lower_bound")})
+            continue
+        k = (cur, p.get("start", ""), p.get("end", ""))
         g = groups.setdefault(k, {"currency": k[0], "start": k[1], "end": k[2], "sites": [], "organic_sessions": 0,
                                   "organic_revenue": {"total": 0.0, "purchase": 0.0, "ad": 0.0}, "lower_bound_sites": []})
         g["sites"].append(s.domain)
@@ -285,7 +307,8 @@ def portfolio(cfg, day) -> dict:
         out_groups.append(g)
     currencies = sorted({g["currency"] for g in out_groups})
     out = {"updated": str(day), "attribution": ATTRIBUTION, "groups": out_groups, "currencies": currencies,
-           "currency_mismatch": len(currencies) > 1, "status": status, "owner_set": owner_set,
-           "note": "Measured GA4 revenue only, grouped by currency and period; different currencies or periods are never added together."}
+           "currency_mismatch": len(currencies) > 1, "currency_unknown": currency_unknown, "status": status, "owner_set": owner_set,
+           "note": "Measured GA4 revenue only, grouped by currency and period; different currencies or periods are never added together. "
+                   "Sites whose GA4 property reports no currency are listed one by one in currency_unknown, never summed."}
     store.write_json(store.data("revenue", "portfolio.json"), out)
     return out

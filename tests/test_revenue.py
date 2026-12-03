@@ -331,3 +331,53 @@ def test_portfolio_keeps_periods_apart_and_owner_inputs_out_of_sums(tmp_path, mo
     assert out["owner_set"] == [{"site": "c.example", "value_per_visit": 0.5, "label": "owner input, not measured"}]
     assert out["status"]["measured"] == ["a.example", "b.example"] and out["status"]["owner_set"] == ["c.example"]
     assert out["currency_mismatch"] is False
+
+
+def test_portfolio_never_sums_records_without_a_currency(tmp_path, monkeypatch):
+    # two measured properties without metadata.currencyCode (really one EUR, one USD) must not be added together
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    a, b, c = _site("a.example"), _site("b.example"), _site("c.example")
+    rec = lambda cur, sessions, total, lower=False: {
+        "status": "measured", "ga4_status": "measured", "currency": cur, "lower_bound": lower,
+        "period": {"start": "2026-11-03", "end": "2026-11-30"}, "revenue_per_organic_visit": round(total / sessions, 6),
+        "organic": {"sessions": sessions, "revenue": {"total": total, "purchase": 0.0, "ad": total}}}
+    store.write_json(store.data("revenue", "a.example.json"), rec(None, 1000, 20.0))
+    store.write_json(store.data("revenue", "b.example.json"), rec("", 500, 10.0, lower=True))
+    store.write_json(store.data("revenue", "c.example.json"), rec("USD", 200, 4.0))
+    out = revenue.portfolio(Config(sites=[a, b, c]), DAY)
+    assert [(g["currency"], g["sites"]) for g in out["groups"]] == [("USD", ["c.example"])]
+    assert out["currencies"] == ["USD"] and out["currency_mismatch"] is False
+    unknown = {u["site"]: u for u in out["currency_unknown"]}
+    assert set(unknown) == {"a.example", "b.example"}                      # listed one by one, never as one group
+    assert unknown["a.example"]["organic_sessions"] == 1000 and unknown["a.example"]["organic_revenue"]["total"] == 20.0
+    assert unknown["a.example"]["revenue_per_organic_visit"] == 0.02 and unknown["b.example"]["lower_bound"] is True
+    assert (unknown["b.example"]["start"], unknown["b.example"]["end"]) == ("2026-11-03", "2026-11-30")
+    assert all(g["organic_sessions"] == 200 for g in out["groups"])        # nothing unknown leaks into a sum
+    assert store.read_json(store.data("revenue", "portfolio.json")) == out
+
+
+def test_an_empty_ga4_revenue_report_is_missing_not_untracked(tmp_path, monkeypatch):
+    # GA4 returned no channel rows: 0 sessions in the window says the tag or property is wrong, not that revenue is untracked
+    rec = _rec([], events=[])
+    _setup(tmp_path, monkeypatch, rec=rec, monetize={"affiliate_pages": 30, "ad_pages": 40})
+    site = _site()
+    res = revenue.run(_ctx(site), site)
+    saved = store.read_json(store.data("revenue", "example.com.json"))
+    assert res["status"] == "missing" and saved["ga4_status"] == "missing"
+    assert saved["reason"] == "GA4 recorded no sessions in 2026-11-03..2026-11-30"
+    assert saved["revenue_per_organic_visit"] is None and saved["value_per_visit"] is None
+    assert saved["organic"] is None and saved["all_channels"] is None       # no sessions is missing, never a measured 0
+    keys = [g["key"] for g in saved["tracking_gaps"]]
+    assert "no_revenue_tracking" not in keys and "no_ad_revenue_link" not in keys and "no_affiliate_click_events" not in keys
+    gap = next(g for g in saved["tracking_gaps"] if g["key"] == "ga4_no_sessions")
+    assert "property 123" in gap["evidence"] and "2026-11-03..2026-11-30" in gap["evidence"]
+    assert "tag" in gap["fix"] and "ga4_properties" in gap["fix"]
+    assert revenue.value_per_visit(site) is None
+
+
+def test_channel_rows_with_zero_sessions_are_also_missing(tmp_path, monkeypatch):
+    rec = _rec([_channel("Organic Search", 0), _channel("Direct", 0)], events=None)
+    res = revenue.assess(_site(), rec, ("2026-11-03", "2026-11-30"), {"affiliate_pages": 5, "ad_pages": 0},
+                         affiliate_meta={"start": "2026-11-03", "end": "2026-11-30", "outbound_clicks": 0})
+    assert res["status"] == "missing" and res["reason"].startswith("GA4 recorded no sessions in ")
+    assert [g["key"] for g in res["tracking_gaps"]] == ["ga4_no_sessions", "affiliate_commissions_not_measured"]
