@@ -1,0 +1,650 @@
+"""Coordination with the portfolio's sibling engines, so two engines do not spend the same API quota on the same URL or
+save the same post days apart (docs/coordination.md).
+
+What each sibling publishes about its own actions, read-only from its public repository (raw.githubusercontent.com, the
+source searchdata.pull_sibling already reads):
+
+  douphealth/amazon-optimization      data/indexnow/<domain>.json  URLs it sent to IndexNow (fingerprints, one batch date)
+                                      data/gsc/<domain>/index.csv  URL Inspection, one dated row per URL
+                                      data/edits.csv               every WordPress save, dated, with the post id
+  douphealth/index-engine             nothing public: its state is a SQLite file on the owner's PC and a login-protected
+                                      dashboard. It submits, inspects and edits, so its share is "unknown".
+  douphealth/backlink-command-center  public/data/autopilot.json says whether its Bing URL submission and URL Inspection
+                                      stages ran; its per-URL record is sealed in its vault, so while they run it is
+                                      "unknown".
+
+Every sibling is also asked for data/coord/<domain>.json in this module's schema (SCHEMA), so one that starts
+publishing it is read without a code change. This engine writes that file for its own actions (sync, record).
+
+Reading never blocks a run: a sibling that does not answer, answers with an error or is not reached within the run's
+time budget is "unknown" for the rest of the run, and a decision then goes ahead and names it. Nothing here is a
+ranking signal or a quota fact the data cannot support: decisions only say who already did the same thing, and when.
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import threading
+import time
+from collections import Counter, defaultdict
+from dataclasses import asdict, dataclass, field
+from datetime import date, timedelta
+from urllib.parse import urlsplit
+
+import requests
+
+from . import store
+from .config import exact_key, norm_url
+
+SCHEMA = "portfolio-coord/1"
+THIS_REPO = "douphealth/aeo-optimization"
+RAW = "https://raw.githubusercontent.com/{repo}/main/{path}"
+KEEP_DAYS = 30                 # claims and usage kept in data/coord/<domain>.json
+TIMEOUT = (5, 20)              # connect, read seconds per sibling file
+BUDGET_S = 60.0                # network seconds per run for every sibling file; past it, unread files are unknown
+MAX_BYTES = 8_000_000          # a sibling file larger than this is not parsed (unknown)
+INSPECT_QUOTA = 2000           # URL Inspection calls per property per day, shared by every engine on the property
+INSPECT_MARGIN = 50            # (https://developers.google.com/webmaster-tools/limits)
+KINDS = ("bing", "indexnow", "inspect", "edit")
+BING_FAMILY = ("bing", "indexnow")   # an IndexNow submission reaches Bing: either one covers the other
+OWN_EDIT_RESULTS = ("saved", "live", "unverified", "unconfirmed")   # fixer results that (may have) changed a post
+DERIVED_COVERS = {"bing", "edit"}    # kinds this engine's own records always hold (see _derived)
+
+AMAZON = "douphealth/amazon-optimization"
+INDEX_ENGINE = "douphealth/index-engine"
+BACKLINKS = "douphealth/backlink-command-center"
+# remote path -> reader. Paths with {d} are per site; data/edits.csv and autopilot.json are read once per run.
+SOURCES = {
+    AMAZON: (("data/indexnow/{d}.json", "indexnow"), ("data/gsc/{d}/index.csv", "inspections"),
+             ("data/edits.csv", "edits"), ("data/coord/{d}.json", "coord")),
+    INDEX_ENGINE: (("data/coord/{d}.json", "coord"),),
+    BACKLINKS: (("public/data/autopilot.json", "autopilot"), ("data/coord/{d}.json", "coord")),
+}
+# What each sibling does that this engine also does (read from their code on 2026-12-03; evidence in
+# docs/coordination.md). backlink-command-center's two count only while its autopilot.json says they ran.
+ACTS = {AMAZON: {"indexnow", "inspect", "edit"}, INDEX_ENGINE: {"bing", "indexnow", "inspect", "edit"},
+        BACKLINKS: {"bing", "inspect"}}
+NOTES = {
+    INDEX_ENGINE: "state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read",
+    BACKLINKS: "per-URL Bing and URL Inspection records sealed in public/data/vault.json",
+}
+DONE = {"bing": "sent it to Bing's URL Submission API", "indexnow": "sent it to IndexNow (which reaches Bing)",
+        "inspect": "inspected it", "edit": "saved this post"}
+
+
+@dataclass(frozen=True)
+class Claim:
+    """One action an engine took: `day` is when; with exact False it is only the latest possible day."""
+    repo: str
+    kind: str
+    url: str
+    day: str
+    exact: bool = True
+    post_id: str = ""
+    detail: str = ""
+
+
+@dataclass(frozen=True)
+class Decision:
+    """go False: an engine (`repo`) already did this on `day`, and `reason` says what. `unknown` names the engines
+    that do this too but whose record could not be read: the decision did not account for them."""
+    go: bool
+    reason: str
+    repo: str = ""
+    day: str = ""
+    unknown: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Room:
+    """URL Inspection calls left today on a site's property after the calls the readable engines made today."""
+    left: int
+    used: dict = field(default_factory=dict)
+    unknown: tuple[str, ...] = ()
+
+
+def _dom(domain: str) -> str:
+    return domain.lower().strip().removeprefix("www.")
+
+
+def _owns(domain: str, url: str) -> bool:
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    return host == domain or host.endswith("." + domain)
+
+
+def _day(value) -> str:
+    """The ISO day at the start of `value`, or '' when it is not one."""
+    v = str(value or "")[:10]
+    try:
+        date.fromisoformat(v)
+        return v
+    except ValueError:
+        return ""
+
+
+def _short(repo: str) -> str:
+    return repo.rsplit("/", 1)[-1]
+
+
+def http_get(url: str) -> tuple[int, str]:
+    """GET one public file: (HTTP status, text); status 0 when nothing answered."""
+    try:
+        r = requests.get(url, timeout=TIMEOUT, headers={"User-Agent": "aeo-engine coord (read-only)"})
+        return r.status_code, (r.text if r.status_code == 200 else "")
+    except requests.RequestException:
+        return 0, ""
+
+
+# ---------------- readers: one per file a sibling publishes (pure, offline-testable) ----------------
+
+def parse_indexnow_state(text: str, repo: str, domain: str, seen: dict) -> tuple[list[Claim], dict]:
+    """amazon-optimization's data/indexnow/<domain>.json: {"last_submission": day, "submitted": {url: fingerprint}}.
+
+    The file dates only its newest batch. A URL whose fingerprint `seen` (this engine's previous read) already holds
+    keeps that read's date; a URL new or changed since a previous read was sent since then, so it is dated by
+    last_submission; on the first read every URL carries last_submission as the latest possible day (exact False).
+    Returns the claims and what to remember for the next read ({exact_key: [fingerprint, day, exact]})."""
+    doc = json.loads(text)
+    last, sub = _day(doc.get("last_submission")), doc.get("submitted")
+    if not last or not isinstance(sub, dict):
+        return [], dict(seen)
+    claims, now = [], {}
+    for url, fp in sub.items():
+        if not isinstance(url, str) or not _owns(domain, url):
+            continue
+        k = exact_key(url)
+        old = seen.get(k)
+        if isinstance(old, list) and len(old) == 3 and old[0] == fp and _day(old[1]):
+            day, exact = old[1], bool(old[2])
+        else:
+            day, exact = last, bool(seen)
+        now[k] = [fp, day, exact]
+        claims.append(Claim(repo, "indexnow", url, day, exact))
+    return claims, now
+
+
+def parse_inspections(text: str, repo: str, domain: str) -> list[Claim]:
+    """URL Inspection rows (url, inspected, verdict, ...: searchdata.INDEX_FIELDS, the same columns in amazon-optimization)."""
+    out = []
+    for r in csv.DictReader(io.StringIO(text)):
+        url, day = (r.get("url") or "").strip(), _day(r.get("inspected"))
+        if url and day and _owns(domain, url):
+            out.append(Claim(repo, "inspect", url, day, detail=(r.get("verdict") or "").strip()))
+    return out
+
+
+def parse_edits(text: str, repo: str, domain: str) -> list[Claim]:
+    """amazon-optimization's data/edits.csv: date, site, url, post_id, change, ... one row per WordPress save."""
+    out = []
+    for r in csv.DictReader(io.StringIO(text)):
+        site = _dom(r.get("site") or "")
+        url, day, pid = (r.get("url") or "").strip(), _day(r.get("date")), str(r.get("post_id") or "").strip()
+        if site == domain and day and (url or pid) and (not url or _owns(domain, url)):
+            out.append(Claim(repo, "edit", url, day, post_id=pid, detail=(r.get("change") or "").strip()))
+    return out
+
+
+def parse_coord(text: str, repo: str, domain: str) -> tuple[list[Claim], set[str], dict]:
+    """A data/coord/<domain>.json in this module's schema: (claims, kinds it covers, usage {kind: {day: n}})."""
+    doc = json.loads(text)
+    if not isinstance(doc, dict) or doc.get("schema") != SCHEMA or _dom(str(doc.get("domain") or "")) != domain:
+        return [], set(), {}
+    out = []
+    for c in doc.get("claims") or []:
+        if not isinstance(c, dict):
+            continue
+        kind, url, day, pid = c.get("kind"), str(c.get("url") or ""), _day(c.get("day")), str(c.get("post_id") or "")
+        if kind in KINDS and day and (url or pid) and (not url or _owns(domain, url)):
+            out.append(Claim(repo, kind, url, day, bool(c.get("exact", True)), pid, str(c.get("detail") or "")))
+    usage = doc.get("usage") if isinstance(doc.get("usage"), dict) else {}
+    return out, set(doc.get("covers") or []) & set(KINDS), usage
+
+
+def parse_autopilot(text: str, domain: str) -> tuple[set[str], str]:
+    """backlink-command-center's public/data/autopilot.json: which of its quota-spending stages ran (bing_submit: Bing
+    URL submission, index_monitor: URL Inspection) and how many internal-link suggestions it lists for the site (for
+    the owner: it has no WordPress login). A stage that ran, even one that failed, may have spent quota."""
+    doc = json.loads(text)
+    stages = doc.get("stages") if isinstance(doc.get("stages"), dict) else {}
+    active, notes = set(), []
+    for stage, kind, label in (("bing_submit", "bing", "Bing URL submission"), ("index_monitor", "inspect", "URL Inspection")):
+        st = stages.get(stage) if isinstance(stages.get(stage), dict) else {}
+        if st.get("ok") is not None and not st.get("skipped"):
+            active.add(kind)
+            notes.append(f"{label} ran")
+        else:
+            notes.append(f"{label} off" + (f" ({st['skipped']})" if st.get("skipped") else ""))
+    links = sum(1 for x in doc.get("internal_links") or [] if isinstance(x, dict) and _dom(str(x.get("site") or "")) == domain)
+    if links:
+        notes.append(f"{links} internal-link suggestions for the owner")
+    return active, "; ".join(notes) + f" (autopilot.json of {_day(doc.get('generated_at')) or '?'})"
+
+
+# ---------------- this engine's own claims ----------------
+
+def own_path(domain: str):
+    return store.data("coord", f"{_dom(domain)}.json")
+
+
+def seen_path(domain: str):
+    return store.data("coord", "seen", f"{_dom(domain)}.json")
+
+
+def _derived(domain: str) -> list[dict]:
+    """Dated actions this engine's own records already hold: Bing submissions (aeo/modules/bing.py, latest per URL),
+    WordPress saves by the fixer (data/fixes) and published refreshes (data/refresh)."""
+    out = []
+    p = store.data("bing", "submitted", f"{domain}.csv")
+    if p.exists():
+        with p.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("url") and _day(r.get("submitted")):
+                    out.append({"kind": "bing", "url": r["url"], "day": _day(r["submitted"]), "detail": "Bing URL Submission API"})
+    for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
+        if isinstance(r, dict) and r.get("result") in OWN_EDIT_RESULTS and (r.get("url") or r.get("post_id")) and _day(r.get("date")):
+            out.append({"kind": "edit", "url": r.get("url") or "", "day": _day(r["date"]), "post_id": str(r.get("post_id") or ""),
+                        "detail": str(r.get("fix") or "")})
+    for r in (store.read_json(store.data("refresh", f"{domain}.json"), {}) or {}).get("items") or []:
+        res = r.get("result") if isinstance(r, dict) and isinstance(r.get("result"), dict) else {}
+        if r.get("status") == "published" and res.get("saved") is not False and _day(res.get("date")) and (r.get("url") or r.get("post_id")):
+            out.append({"kind": "edit", "url": r.get("url") or "", "day": _day(res["date"]), "post_id": str(r.get("post_id") or ""),
+                        "detail": "refresh"})
+    return out
+
+
+def _ckey(c: dict) -> tuple[str, str]:
+    return c["kind"], (exact_key(c["url"]) if c.get("url") else f"post:{c.get('post_id', '')}")
+
+
+def _merge(rows: list[dict], today: date) -> list[dict]:
+    """Newest claim per (kind, exact URL or post), none older than KEEP_DAYS, in a stable order."""
+    since = str(today - timedelta(days=KEEP_DAYS))
+    best: dict[tuple, dict] = {}
+    for c in rows:
+        if c.get("kind") in KINDS and _day(c.get("day")) and c["day"] >= since and (c.get("url") or c.get("post_id")):
+            k = _ckey(c)
+            if k not in best or c["day"] >= best[k]["day"]:
+                best[k] = {f: c[f] for f in ("kind", "url", "day", "post_id", "detail") if c.get(f)}
+    return sorted(best.values(), key=lambda c: (c["kind"], c.get("url", ""), c.get("post_id", "")))
+
+
+def _dump(doc: dict) -> str:
+    """Valid JSON with one header field and one claim per line: small git diffs for siblings and reviewers."""
+    head = ",\n".join(f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'), sort_keys=True)}"
+                      for k, v in doc.items() if k != "claims")
+    rows = ",\n".join("  " + json.dumps(c, ensure_ascii=False, separators=(",", ":")) for c in doc["claims"])
+    return "{\n" + head + ',\n "claims": [\n' + rows + ("\n" if rows else "") + " ]\n}\n"
+
+
+class Coord:
+    """Sibling claims for this run (read once per site and cached), this engine's own claims, and the decisions."""
+
+    def __init__(self, fetch=None, today: date | None = None, log=print, budget_s: float = BUDGET_S,
+                 repo: str = THIS_REPO, sources: dict | None = None):
+        self.fetch = fetch or http_get
+        self.today = today or date.today()
+        self.log = log
+        self.repo = repo
+        self.budget_s = budget_s
+        self.sources = SOURCES if sources is None else sources
+        self._spent = 0.0
+        self._files: dict[str, str] = {}
+        self._down: dict[str, str] = {}          # repo -> why it is unknown for the rest of the run
+        self._siblings: dict[str, list[Claim]] = {}
+        self._status: dict[str, dict] = {}
+        self._usage: dict[str, dict] = {}         # domain -> repo -> usage a sibling's coord file published
+        self._seen: dict[str, dict] = {}          # domain -> repo -> {exact_key: [fingerprint, day, exact]}
+        self._own: dict[str, dict] = {}
+        self._lock = threading.RLock()
+
+    # ---- reading the siblings ----
+
+    def _get(self, repo: str, path: str) -> str | None:
+        """The file's text, '' when the sibling does not publish it (404), None when it could not be read."""
+        url = RAW.format(repo=repo, path=path)
+        if url in self._files:
+            return self._files[url]
+        if repo in self._down:
+            return None
+        if self._spent >= self.budget_s:
+            self._down[repo] = f"the {self.budget_s:.0f} s budget for sibling reads was used"
+            return None
+        began = time.monotonic()
+        try:
+            status, text = self.fetch(url)
+        except Exception as exc:   # an injected fetcher failing must not stop a run either
+            status, text = 0, f"{type(exc).__name__}"
+        self._spent += time.monotonic() - began
+        if status == 200 and len(text) <= MAX_BYTES:
+            self._files[url] = text
+        elif status == 404:
+            self._files[url] = ""
+        else:
+            self._down[repo] = "file too large" if status == 200 else (f"HTTP {status}" if status else "no answer")
+            self.log(f"coord: {repo} unknown for this run ({self._down[repo]} on {path})")
+            return None
+        return self._files[url]
+
+    def siblings(self, domain: str) -> list[Claim]:
+        domain = _dom(domain)
+        with self._lock:
+            if domain not in self._siblings:
+                self._siblings[domain] = self._read(domain)
+            return self._siblings[domain]
+
+    def _read(self, domain: str) -> list[Claim]:
+        seen_old = _read_seen(domain)
+        claims, status = [], {}
+        self._seen[domain], self._usage[domain] = {}, {}
+        for repo, sources in self.sources.items():
+            covers, acts, got, failed = set(), set(ACTS.get(repo, ())), [], ""
+            note = NOTES.get(repo, "")
+            for tmpl, how in sources:
+                text = self._get(repo, tmpl.format(d=domain))
+                if text is None:
+                    failed = self._down.get(repo, "unreadable")
+                    continue
+                if not text:
+                    continue
+                try:
+                    if how == "indexnow":
+                        cl, self._seen[domain][repo] = parse_indexnow_state(text, repo, domain, seen_old.get(repo) or {})
+                        covers.add("indexnow")
+                    elif how == "inspections":
+                        cl = parse_inspections(text, repo, domain)
+                        covers.add("inspect")
+                    elif how == "edits":
+                        cl = parse_edits(text, repo, domain)
+                        covers.add("edit")
+                    elif how == "coord":
+                        cl, cov, usage = parse_coord(text, repo, domain)
+                        covers |= cov
+                        self._usage[domain][repo] = usage
+                    else:
+                        acts, note = parse_autopilot(text, domain)
+                        cl = []
+                except (ValueError, TypeError, AttributeError, KeyError, csv.Error) as exc:
+                    failed = f"{tmpl.format(d=domain)} unreadable ({type(exc).__name__})"
+                    self.log(f"coord: {repo} {failed}")
+                    continue
+                got += cl
+            claims += got
+            status[repo] = {"state": "unknown" if failed else ("ok" if covers else "none"), "claims": len(got),
+                            "covers": sorted(covers), "acts": sorted(acts), "note": failed or note}
+        self._status[domain] = status
+        return claims
+
+    def status(self, domain: str) -> dict:
+        self.siblings(domain)
+        return self._status[_dom(domain)]
+
+    def unknown(self, domain: str, kinds) -> list[str]:
+        """Siblings that do one of `kinds` on this site but whose record of it could not be read."""
+        kinds = set(kinds)
+        return [repo for repo, st in self.status(domain).items() if (set(st["acts"]) & kinds) - set(st["covers"])]
+
+    # ---- this engine's own claims ----
+
+    def _own_doc(self, domain: str) -> dict:
+        domain = _dom(domain)
+        with self._lock:
+            if domain not in self._own:
+                old = store.read_json(own_path(domain), {}) or {}
+                if not isinstance(old, dict) or old.get("schema") != SCHEMA:
+                    old = {}
+                rows = [c for c in old.get("claims") or [] if isinstance(c, dict)]
+                self._own[domain] = {
+                    "schema": SCHEMA, "repo": self.repo, "domain": domain, "updated": str(old.get("updated") or ""),
+                    "keep_days": KEEP_DAYS, "acts": list(KINDS),
+                    "covers": sorted((set(old.get("covers") or []) & set(KINDS)) | DERIVED_COVERS),
+                    "usage": old.get("usage") if isinstance(old.get("usage"), dict) else {},
+                    "claims": _merge(rows + _derived(domain), self.today)}
+            return self._own[domain]
+
+    def own(self, domain: str) -> list[Claim]:
+        return [Claim(self.repo, c["kind"], c.get("url", ""), c["day"], True, c.get("post_id", ""), c.get("detail", ""))
+                for c in self._own_doc(domain)["claims"]]
+
+    def _write_own(self, domain: str, doc: dict, today: date) -> None:
+        since = str(today - timedelta(days=KEEP_DAYS))
+        doc["claims"] = _merge(doc["claims"], today)
+        counted = Counter((c["kind"], c["day"]) for c in doc["claims"])
+        usage = {}
+        for kind in KINDS:
+            days = {d: int(n) for d, n in (doc["usage"].get(kind) or {}).items() if _day(d) and d >= since and isinstance(n, int)}
+            for (k, d), n in counted.items():
+                if k == kind:
+                    days[d] = max(days.get(d, 0), n)
+            if days:
+                usage[kind] = dict(sorted(days.items()))
+        doc["usage"], doc["updated"] = usage, str(today)
+        store.write_text(own_path(domain), _dump(doc))
+
+    def record(self, domain: str, kind: str, items, day: date | str | None = None) -> int:
+        """Add actions this engine just took to data/coord/<domain>.json (no network). `items`: URLs, or dicts with
+        url, post_id and detail. Usage counts every call, so a URL done twice in a day counts twice."""
+        if kind not in KINDS:
+            raise ValueError(f"kind must be one of {KINDS}")
+        day = _day(day or self.today)
+        if not day:
+            raise ValueError("day must be a date or YYYY-MM-DD")
+        rows = []
+        for it in items:
+            it = {"url": it} if isinstance(it, str) else dict(it)
+            url, pid = str(it.get("url") or "").strip(), str(it.get("post_id") or "").strip()
+            if url or pid:
+                rows.append({k: v for k, v in (("kind", kind), ("url", url), ("day", day), ("post_id", pid),
+                                                ("detail", str(it.get("detail") or ""))) if v})
+        if not rows:
+            return 0
+        with self._lock:
+            doc = self._own_doc(domain)
+            doc["claims"] += rows
+            used = doc["usage"].setdefault(kind, {})
+            used[day] = int(used.get(day, 0)) + len(rows)
+            doc["covers"] = sorted(set(doc["covers"]) | {kind})
+            self._write_own(_dom(domain), doc, date.fromisoformat(day))
+        return len(rows)
+
+    def sync(self, domain: str, today: date | None = None) -> dict:
+        """Rewrite data/coord/<domain>.json from this engine's records, and remember the siblings' IndexNow
+        fingerprints (data/coord/seen/<domain>.json) so the next read can date their new submissions."""
+        domain, today = _dom(domain), today or self.today
+        with self._lock:
+            self._own.pop(domain, None)
+            doc = self._own_doc(domain)
+            self._write_own(domain, doc, today)
+            self.siblings(domain)
+            fresh = self._seen.get(domain) or {}
+            if fresh:
+                merged = {**_read_seen(domain), **fresh}
+                store.write_rows(seen_path(domain), {f"{repo} {k}": v for repo in sorted(merged) for k, v in sorted(merged[repo].items())})
+        return doc
+
+    # ---- decisions ----
+
+    def _decide(self, domain: str, kinds: tuple, match, days: int, today, changed, include_self: bool) -> Decision:
+        today = today or self.today
+        since, changed = str(today - timedelta(days=days)), _day(changed)
+        pool = self.siblings(domain) + (self.own(domain) if include_self else [])
+        hold = None
+        for c in pool:
+            if c.kind not in kinds or c.day < since or not match(c):
+                continue
+            if changed and (c.day < changed if c.exact else c.day <= changed):
+                continue      # done before the page last changed
+            if not c.exact and not changed:
+                continue      # only the latest possible day is known: without the page's change date it proves nothing
+            if hold is None or c.day > hold.day:
+                hold = c
+        unknown = tuple(self.unknown(domain, kinds))
+        if hold:
+            who = "this engine" if hold.repo == self.repo else _short(hold.repo)
+            when = f"on {hold.day}" if hold.exact else f"by {hold.day} (est.: its file dates the batch, not the URL)"
+            return Decision(False, f"{who} {DONE[hold.kind]} {when}" + (f" ({hold.detail})" if hold.detail else ""),
+                            hold.repo, hold.day, unknown)
+        tail = f"; not readable this run: {', '.join(_short(r) for r in unknown)}" if unknown else ""
+        what = {"edit": "saved this post", "inspect": "inspected it", "indexnow": "sent it to IndexNow"}.get(
+            kinds[0], "sent it to Bing or IndexNow")
+        return Decision(True, f"no engine {what} in the last {days} days" + (f" since it changed on {changed}" if changed else "") + tail,
+                        unknown=unknown)
+
+    def should_submit(self, domain: str, url: str, kind: str = "bing", days: int = 30, changed=None,
+                      today: date | None = None, include_self: bool = True) -> Decision:
+        """May this engine send `url` to Bing's URL Submission API (kind "bing") or to IndexNow? Not when an engine
+        sent it within `days` and after `changed` (the page's last modified day; pass it, or a resend after a change
+        is held too): to IndexNow, for kind "indexnow"; to either, for kind "bing", since IndexNow reaches Bing (the
+        reverse does not hold: IndexNow also reaches Yandex, Seznam, Naver and Yep). Sends that ask Bing to recrawl a
+        URL it failed to fetch should not ask this."""
+        if kind not in BING_FAMILY:
+            raise ValueError(f"kind must be one of {BING_FAMILY}")
+        k = exact_key(url)
+        kinds = BING_FAMILY if kind == "bing" else ("indexnow",)
+        return self._decide(_dom(domain), kinds, lambda c: c.url and exact_key(c.url) == k, days, today, changed, include_self)
+
+    def should_inspect(self, domain: str, url: str, days: int = 7, changed=None, today: date | None = None,
+                       include_self: bool = True) -> Decision:
+        """May this engine spend a URL Inspection call on `url`? Not when an engine inspected it within `days` (and
+        after `changed`, when given)."""
+        k = exact_key(url)
+        return self._decide(_dom(domain), ("inspect",), lambda c: c.url and exact_key(c.url) == k, days, today, changed, include_self)
+
+    def post_recently_edited(self, domain: str, url_or_post_id, days: int = 3, today: date | None = None,
+                             include_self: bool = False) -> Decision:
+        """Did another engine save this post (URL, or WordPress post id) within `days`? go False: it did, wait; the
+        reason names the engine, the day and the change. This engine's own saves count only with include_self."""
+        ref = str(url_or_post_id).strip()
+        if ref.isdigit():
+            match = lambda c: c.post_id == ref   # noqa: E731
+        else:
+            k = norm_url(ref)
+            match = lambda c: bool(c.url) and norm_url(c.url) == k   # noqa: E731
+        return self._decide(_dom(domain), ("edit",), match, days, today, None, include_self)
+
+    def inspect_room(self, domain: str, today: date | None = None, limit: int = INSPECT_QUOTA,
+                     margin: int = INSPECT_MARGIN) -> Room:
+        """URL Inspection calls left today on this site's property: Google's 2,000 a day per property is shared by
+        every engine using it. Subtracts what the readable siblings and this engine spent today; engines in
+        `unknown` inspect too but publish nothing readable, so their share is not subtracted. Google counts the day
+        in Pacific time; the engines date their rows in their own time zone, so this is est."""
+        domain, day = _dom(domain), str(today or self.today)
+        used = Counter(c.repo for c in self.siblings(domain) if c.kind == "inspect" and c.day == day)
+        for repo, usage in (self._usage.get(domain) or {}).items():
+            n = (usage.get("inspect") or {}).get(day) if isinstance(usage.get("inspect"), dict) else None
+            if isinstance(n, int):
+                used[repo] = max(used[repo], n)
+        mine = max(int((self._own_doc(domain)["usage"].get("inspect") or {}).get(day, 0)),
+                   sum(1 for c in self.own(domain) if c.kind == "inspect" and c.day == day))
+        if mine:
+            used[self.repo] = mine
+        return Room(max(0, limit - margin - sum(used.values())), dict(used), tuple(self.unknown(domain, {"inspect"})))
+
+    # ---- overlap report ----
+
+    def report(self, domain: str, today: date | None = None, days: int = KEEP_DAYS) -> dict:
+        """What this engine and each sibling both did on the site in the last `days` days, for the dashboard."""
+        domain, today = _dom(domain), today or self.today
+        since = str(today - timedelta(days=days))
+        mine = [c for c in self.own(domain) if c.day >= since]
+        by_repo = defaultdict(list)
+        for c in self.siblings(domain):
+            if c.day >= since:
+                by_repo[c.repo].append(c)
+        sub = {exact_key(c.url) for c in mine if c.kind in BING_FAMILY and c.url}
+        ins = {exact_key(c.url): c.day for c in mine if c.kind == "inspect" and c.url}
+        edits = defaultdict(list)
+        for c in mine:
+            if c.kind == "edit":
+                edits[norm_url(c.url) if c.url else f"post:{c.post_id}"].append(c.day)
+        out = {"window_days": days, "submitted_by_both": 0, "inspected_by_both_7d": 0, "posts_edited_by_both": 0,
+               "posts_edited_by_both_3d": 0, "by_repo": {}}
+        for repo, cs in by_repo.items():
+            s = {exact_key(c.url) for c in cs if c.kind in BING_FAMILY and c.url} & sub
+            i = {exact_key(c.url) for c in cs if c.kind == "inspect" and c.url and exact_key(c.url) in ins
+                 and abs((date.fromisoformat(ins[exact_key(c.url)]) - date.fromisoformat(c.day)).days) < 7}
+            theirs = defaultdict(list)
+            for c in cs:
+                if c.kind == "edit":
+                    theirs[norm_url(c.url) if c.url else f"post:{c.post_id}"].append(c.day)
+            both = set(theirs) & set(edits)
+            close = {k for k in both if any(abs((date.fromisoformat(a) - date.fromisoformat(b)).days) <= 3
+                                            for a in edits[k] for b in theirs[k])}
+            row = {"submitted_by_both": len(s), "inspected_by_both_7d": len(i), "posts_edited_by_both": len(both),
+                   "posts_edited_by_both_3d": len(close)}
+            out["by_repo"][repo] = row
+            for k, v in row.items():
+                out[k] += v
+        return {"domain": domain, "day": str(today), "siblings": self.status(domain), "overlaps": out,
+                "inspect_today": asdict(self.inspect_room(domain, today)),
+                "unknown": {k: self.unknown(domain, {k}) for k in KINDS}}
+
+
+def _read_seen(domain: str) -> dict:
+    out: dict[str, dict] = {}
+    for key, v in (store.read_json(seen_path(domain), {}) or {}).items():
+        repo, _, url = key.partition(" ")
+        if url and isinstance(v, list):
+            out.setdefault(repo, {})[url] = v
+    return out
+
+
+# ---------------- one instance per run, and the helpers the modules call ----------------
+
+_RUN: Coord | None = None
+_RUN_LOCK = threading.Lock()
+
+
+def current(**kw) -> Coord:
+    """This run's Coord (created on first use; keyword arguments apply only then)."""
+    global _RUN
+    with _RUN_LOCK:
+        if _RUN is None:
+            _RUN = Coord(**kw)
+        return _RUN
+
+
+def reset(**kw) -> Coord:
+    """A new Coord for this process: tests, or a run that must re-read the siblings."""
+    global _RUN
+    with _RUN_LOCK:
+        _RUN = Coord(**kw)
+        return _RUN
+
+
+def should_submit(domain: str, url: str, kind: str = "bing", days: int = 30, changed=None, today=None,
+                  include_self: bool = True) -> Decision:
+    return current().should_submit(domain, url, kind, days, changed, today, include_self)
+
+
+def should_inspect(domain: str, url: str, days: int = 7, changed=None, today=None, include_self: bool = True) -> Decision:
+    return current().should_inspect(domain, url, days, changed, today, include_self)
+
+
+def post_recently_edited(domain: str, url_or_post_id, days: int = 3, today=None, include_self: bool = False) -> Decision:
+    return current().post_recently_edited(domain, url_or_post_id, days, today, include_self)
+
+
+def inspect_room(domain: str, today=None) -> Room:
+    return current().inspect_room(domain, today)
+
+
+def record(domain: str, kind: str, items, day=None) -> int:
+    return current().record(domain, kind, items, day)
+
+
+def run(ctx, site) -> dict:
+    """The daily step (cli PER_SITE "coord"): rewrite this engine's claims file for the siblings, and write
+    data/coord/report/<domain>.json (sibling status, overlaps, URL Inspection room) for the dashboard."""
+    c = current(today=ctx.day, log=ctx.log, repo=getattr(ctx.cfg, "repository", "") or THIS_REPO)
+    doc = c.sync(site.domain, ctx.day)
+    rep = c.report(site.domain, ctx.day)
+    store.write_json(store.data("coord", "report", f"{site.domain}.json"), rep)
+    o = rep["overlaps"]
+    unknown = sorted({_short(r) for rs in rep["unknown"].values() for r in rs})
+    store.log_run("coord", site.domain, f"{len(doc['claims'])} own claims; last {o['window_days']} days, with siblings: "
+                  f"{o['submitted_by_both']} URLs sent to Bing by both, {o['inspected_by_both_7d']} inspected within 7 days "
+                  f"of each other, {o['posts_edited_by_both_3d']} posts saved within 3 days of each other"
+                  + (f"; unknown: {', '.join(unknown)}" if unknown else ""), ctx.day)
+    return {"claims": len(doc["claims"]), "overlaps": {k: v for k, v in o.items() if k != "by_repo"},
+            "inspect_left_today": rep["inspect_today"]["left"], "unknown": unknown}
