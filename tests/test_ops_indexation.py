@@ -206,3 +206,90 @@ def test_the_catch_up_stops_at_its_time_budget(home, monkeypatch):
     calls.clear()
     assert cli.main(["autopilot", "--slot", "auto", "--no-post", "--no-fix"]) == 0              # the next wake-up takes it
     assert calls == [("afternoon", "control"), ("afternoon", "publish-index")]
+
+
+# ---------------- doctor: URL Inspection decides what low Search Console coverage means ----------------
+
+def _doctor_site(domain: str, *, sitemap: int, pages: int, index: list[dict], gsc_end="2026-11-30",
+                 meta_extra: dict | None = None) -> None:
+    store.write_json(store.data("search", domain, "meta.json"),
+                     {"gsc": {"source": "api", "end": gsc_end, "property": f"https://{domain}/"},
+                      "bing": {"source": "api", "end": "2026-12-02"}, **(meta_extra or {})})
+    searchdata._write_csv(store.data("search", domain, "gsc_pages.csv"), ["page", "clicks", "impressions", "position"],
+                          [{"page": f"https://{domain}/p{i}/", "clicks": 1, "impressions": 5, "position": 3} for i in range(pages)])
+    searchdata._write_csv(store.data("search", domain, "gsc_index.csv"), searchdata.INDEX_FIELDS, index)
+    store.write_json(store.data("crawl", f"{domain}.json"), {"sitemap_urls": [f"{domain}/p{i}" for i in range(sitemap)]})
+
+
+def _row(domain: str, i: int, coverage: str, day="2026-11-27") -> dict:
+    return {"url": f"https://{domain}/p{i}/", "inspected": day, "verdict": "PASS" if "indexed" in coverage and "not" not in coverage
+            else "NEUTRAL", "coverage": coverage}
+
+
+def test_doctor_reports_a_confirmed_index_loss_instead_of_a_property_problem(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setenv("GSC_SERVICE_ACCOUNT_JSON", "{}")
+    states = ["Submitted and indexed"] + ["URL is unknown to Google"] * 378 + ["Crawled - currently not indexed"] * 151
+    _doctor_site("lost.com", sitemap=530, pages=1, index=[_row("lost.com", i, s) for i, s in enumerate(states)])
+    site = Site(domain="lost.com")
+    doctor.run(Config(sites=[site]), [site], DAY, log=lambda *a: None)
+    rep = store.read_json(store.data("connections.json"))
+    kinds = {p["kind"]: p for p in rep["problems"]}
+    assert "gsc_coverage" not in kinds and kinds["index_coverage"]["sites"] == ["lost.com"]
+    text = kinds["index_coverage"]["text"]
+    assert text.startswith("Google index coverage loss, confirmed by URL Inspection, not a Search Console property")
+    assert ("lost.com 1 of 530 inspected sitemap URLs indexed (URL is unknown to Google 378, Crawled - currently not "
+            "indexed 151, Submitted and indexed 1; inspected 2026-11-27), Search Analytics sees 1 page(s)") in text
+    assert "internal-link plan" in text and "sitemap" in text and "recrawl" in text
+    gsc = rep["sites"]["lost.com"]["gsc"]
+    assert gsc["coverage_low"] and gsc["coverage_cause"] == "index_loss" and gsc["status"] == "ok"
+    assert gsc["inspection"]["states"] == {"URL is unknown to Google": 378, "Crawled - currently not indexed": 151,
+                                           "Submitted and indexed": 1}
+    line = doctor.freshness_line("lost.com")
+    assert line.startswith("⚠ Data: Google indexes 1 of 530 inspected sitemap URLs (URL Inspection Nov 27) → index loss")
+    assert "not the property: internal links, sitemap hygiene, recrawl" in line and "check the property type" not in line
+
+
+def test_doctor_keeps_the_property_message_when_inspection_finds_indexed_urls(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    states = ["Submitted and indexed"] * 60 + ["Crawled - currently not indexed"] * 40
+    _doctor_site("hidden.com", sitemap=100, pages=2, index=[_row("hidden.com", i, s) for i, s in enumerate(states)])
+    _doctor_site("few.com", sitemap=100, pages=1, index=[_row("few.com", i, "URL is unknown to Google") for i in range(5)])
+    sites = [Site(domain="hidden.com"), Site(domain="few.com")]
+    doctor.run(Config(sites=sites), sites, DAY, log=lambda *a: None)
+    probs = {p["kind"]: p for p in store.read_json(store.data("connections.json"))["problems"]}
+    assert "index_coverage" not in probs and probs["gsc_coverage"]["sites"] == ["hidden.com", "few.com"]
+    text = probs["gsc_coverage"]["text"]
+    assert text.startswith("Search Console: check the property type and the service account's access")
+    assert "URL Inspection finds 58 indexed sitemap URLs on hidden.com that Search Analytics does not see" in text
+    assert "on few.com" not in text                         # 5 inspected URLs are too few to decide either way
+
+
+def test_doctor_flags_each_source_against_its_cadence(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setenv("GSC_SERVICE_ACCOUNT_JSON", "{}")
+    monkeypatch.setenv("BING_API_KEY", "x")
+    rows = [_row("slow.com", i, "Submitted and indexed", day="2026-11-26") for i in range(30)]
+    _doctor_site("slow.com", sitemap=30, pages=30, index=rows, gsc_end="2026-11-28",
+                 meta_extra={"ga4": {"source": "api", "end": "2026-11-30"}})
+    store.write_json(store.data("publish", "slow.com.json"), {"last_run": "2026-12-02T13:00:00+00:00", "known": {}})
+    _doctor_site("new.com", sitemap=30, pages=30, index=[_row("new.com", i, "Submitted and indexed", day="2026-12-01")
+                                                         for i in range(30)])
+    sites = [Site(domain="slow.com"), Site(domain="new.com")]
+    logs: list[str] = []
+    out = doctor.run(Config(sites=sites), sites, DAY, log=logs.append)
+    rep = store.read_json(store.data("connections.json"))
+    assert rep["problems"] == [] and out["problems"] == 0                     # nothing past the 10-day line
+    fresh = rep["sites"]["slow.com"]["freshness"]
+    assert fresh["publish_index"] == {"end": "2026-12-02", "age_days": 2, "max_age_days": 1, "status": "stale"}
+    assert fresh["url_inspection"]["status"] == "stale" and fresh["url_inspection"]["age_days"] == 8
+    assert fresh["gsc"] == {"end": "2026-11-28", "age_days": 6, "max_age_days": 5, "status": "stale"}
+    assert fresh["ga4"]["age_days"] == 4 and fresh["ga4"]["status"] == "stale" and fresh["bing"]["status"] == "ok"
+    assert "ga4" not in rep["sites"]["new.com"]["freshness"]                 # no GA4 on that site: nothing to judge
+    assert rep["sites"]["new.com"]["freshness"]["publish_index"]["status"] == "missing"
+    stale = {(r["site"], r["source"]): r["status"] for r in rep["freshness"]["stale"]}
+    assert stale == {("slow.com", "publish_index"): "stale", ("slow.com", "url_inspection"): "stale",
+                     ("slow.com", "gsc"): "stale", ("slow.com", "ga4"): "stale", ("new.com", "publish_index"): "missing"}
+    assert out["stale_sources"] == 5 and rep["freshness"]["cadence_days"] == doctor.CADENCE_DAYS
+    assert "doctor: publish-index state older than 1 day(s) on 2 site(s), oldest 2 days, 1 with none" in logs
+    assert doctor.freshness_line("slow.com") == ""                         # the standup line keeps its 10-day rule
