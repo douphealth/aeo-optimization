@@ -1,0 +1,956 @@
+{
+ "updated": "2026-12-03",
+ "version": 1,
+ "site": "micegoneguide.com",
+ "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
+ "sources": {
+  "gsc": {
+   "status": "ok",
+   "start": "2026-11-03",
+   "end": "2026-11-30",
+   "age_days": 3,
+   "queries": 447,
+   "pages": 34,
+   "stale": false
+  },
+  "bing": {
+   "status": "ok",
+   "start": "2026-10-30",
+   "end": "2026-11-26",
+   "age_days": 7,
+   "page_queries": 251,
+   "stale": false
+  },
+  "ga4": {
+   "status": "ok",
+   "file": "ai_referrals.csv",
+   "start": "2026-10-29",
+   "end": "2026-12-02",
+   "age_days": 1,
+   "stale": false
+  },
+  "audit": {
+   "status": "ok",
+   "pages": 46,
+   "important": 24,
+   "checked_oldest": "2026-12-03",
+   "checked_newest": "2026-12-03",
+   "age_days": 0,
+   "v2_rows": 46,
+   "full_text": false,
+   "stale": false
+  },
+  "entity": {
+   "status": "ok",
+   "updated": "2026-12-03",
+   "age_days": 0,
+   "stale": false
+  },
+  "answerability": {
+   "status": "ok",
+   "updated": "2026-12-01",
+   "age_days": 2,
+   "drafts": 0,
+   "stale": false
+  },
+  "comparison": {
+   "status": "missing"
+  },
+  "answers": {
+   "status": "missing",
+   "rows": 0,
+   "fresh": 0,
+   "cached_excluded": 0,
+   "errors": 0
+  },
+  "quality": {
+   "status": "ok",
+   "updated": "2026-12-03"
+  }
+ },
+ "citation_evidence": {
+  "status": "measured",
+  "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
+  "period": {
+   "start": "2026-10-29",
+   "end": "2026-12-02"
+  },
+  "period_basis": "the GA4 pull's window",
+  "sessions": 2,
+  "pages_with_sessions": 2,
+  "unattributed_sessions": 0,
+  "pages": [
+   {
+    "url": "https://micegoneguide.com/mouse-proofing",
+    "sessions": 1,
+    "key_events": 0,
+    "assistant_channel": 0,
+    "first": "2026-11-13",
+    "last": "2026-11-13",
+    "sources": {
+     "perplexity": 1
+    },
+    "google_index": "Submitted and indexed"
+   },
+   {
+    "url": "https://micegoneguide.com/snap-traps-for-mice",
+    "sessions": 1,
+    "key_events": 0,
+    "assistant_channel": 0,
+    "first": "2026-11-23",
+    "last": "2026-11-23",
+    "sources": {
+     "perplexity": 1
+    },
+    "google_index": "URL is unknown to Google"
+   }
+  ],
+  "pages_more": 0,
+  "google_index": {
+   "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
+   "inspected": 2,
+   "not_indexed": 1,
+   "not_inspected": 0
+  },
+  "top_search_pages_without": {
+   "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
+   "count": 46,
+   "pages": [
+    {
+     "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+     "clicks": 54,
+     "impressions": 2816
+    },
+    {
+     "url": "https://micegoneguide.com/mouse-droppings/",
+     "clicks": 53,
+     "impressions": 2260
+    },
+    {
+     "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+     "clicks": 24,
+     "impressions": 1743
+    },
+    {
+     "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
+     "clicks": 22,
+     "impressions": 1015
+    },
+    {
+     "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+     "clicks": 27,
+     "impressions": 810
+    },
+    {
+     "url": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+     "clicks": 11,
+     "impressions": 943
+    },
+    {
+     "url": "https://micegoneguide.com/foods-that-attract-mice/",
+     "clicks": 8,
+     "impressions": 789
+    },
+    {
+     "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+     "clicks": 7,
+     "impressions": 771
+    }
+   ]
+  },
+  "tracker": {
+   "status": "missing",
+   "days": 30,
+   "rows": 0,
+   "fresh": 0,
+   "cached_excluded": 0,
+   "errors": 0,
+   "cited_answers": 0,
+   "cited_pages": [],
+   "reason": "no fresh tracked AI answers in 30 days (the tracker needs an answer-engine API key); cached answers are never counted as citations"
+  }
+ },
+ "query_fanout": {
+  "status": "measured",
+  "method": "heuristic grouping of measured Search Console and Bing queries by modifier; a sub-question is 'seen' when its added terms and kind (time, price, reason...) appear in the stored page text",
+  "note": "the page body is not stored: 'seen: false' means not in the title, H1, lead or FAQ, so check the page before writing; 'unknown_total' counts the sub-questions of a page with no stored text (coverage unknown), kept out of not_seen. Answer a sub-question on the page that already gets it, never on a new page per query.",
+  "impressions_basis": "Google (Search Console window) + Bing (its 4-week window) impressions per query",
+  "pages": [
+   {
+    "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+    "impressions": 2816,
+    "clicks": 54,
+    "queries": 49,
+    "intents": {
+     "core": {
+      "queries": 27,
+      "impressions": 111
+     },
+     "how": {
+      "queries": 17,
+      "impressions": 95
+     },
+     "best": {
+      "queries": 2,
+      "impressions": 11
+     },
+     "yes_no": {
+      "queries": 2,
+      "impressions": 2
+     },
+     "what": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 12,
+    "not_seen": [
+     {
+      "q": "how to clean mouse droppings cochrane",
+      "intent": "how",
+      "impressions": 2,
+      "position": 42.5,
+      "seen": false
+     },
+     {
+      "q": "how to clean mouse droppings on clothing",
+      "intent": "how",
+      "impressions": 2,
+      "position": 6.0,
+      "seen": false
+     },
+     {
+      "q": "can lysol be used to remove mouse droppings",
+      "intent": "yes_no",
+      "impressions": 1,
+      "position": 14.0,
+      "seen": false
+     },
+     {
+      "q": "can you show pictures",
+      "intent": "yes_no",
+      "impressions": 1,
+      "position": 4.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 10,
+    "not_seen_impressions": 12,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://micegoneguide.com/mouse-droppings/",
+    "impressions": 2260,
+    "clicks": 53,
+    "queries": 17,
+    "intents": {
+     "core": {
+      "queries": 7,
+      "impressions": 298
+     },
+     "what": {
+      "queries": 8,
+      "impressions": 197
+     },
+     "yes_no": {
+      "queries": 1,
+      "impressions": 1
+     },
+     "tool": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 4,
+    "not_seen": [
+     {
+      "q": "what does mouse poop look like",
+      "intent": "what",
+      "impressions": 102,
+      "position": 1.3,
+      "seen": false
+     },
+     {
+      "q": "what do mouse turds look like",
+      "intent": "what",
+      "impressions": 3,
+      "position": 1.0,
+      "seen": false
+     },
+     {
+      "q": "what does a mouse poop look like",
+      "intent": "what",
+      "impressions": 2,
+      "position": 1.0,
+      "seen": false
+     },
+     {
+      "q": "can you attach photos",
+      "intent": "yes_no",
+      "impressions": 1,
+      "position": 1.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 6,
+    "not_seen_impressions": 110,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+    "impressions": 1743,
+    "clicks": 24,
+    "queries": 37,
+    "intents": {
+     "core": {
+      "queries": 22,
+      "impressions": 113
+     },
+     "how": {
+      "queries": 13,
+      "impressions": 44
+     },
+     "what": {
+      "queries": 2,
+      "impressions": 3
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 3,
+    "not_seen": [
+     {
+      "q": "how long are mice pregnant",
+      "intent": "how",
+      "impressions": 16,
+      "position": 2.5,
+      "seen": false
+     },
+     {
+      "q": "how often do mice have babies",
+      "intent": "how",
+      "impressions": 13,
+      "position": 2.1,
+      "seen": false
+     },
+     {
+      "q": "how fast do baby mice grow",
+      "intent": "how",
+      "impressions": 2,
+      "position": 48.5,
+      "seen": false
+     },
+     {
+      "q": "how fast do mice breed",
+      "intent": "how",
+      "impressions": 2,
+      "position": 73.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 12,
+    "not_seen_impressions": 44,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
+    "impressions": 1015,
+    "clicks": 22,
+    "queries": 18,
+    "intents": {
+     "troubleshoot": {
+      "queries": 7,
+      "impressions": 15
+     },
+     "core": {
+      "queries": 7,
+      "impressions": 11
+     },
+     "yes_no": {
+      "queries": 4,
+      "impressions": 7
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 0,
+    "not_seen": [
+     {
+      "q": "mouse allergy symptoms",
+      "intent": "troubleshoot",
+      "impressions": 5,
+      "position": 89.0,
+      "seen": false
+     },
+     {
+      "q": "can mice cause airborn illness",
+      "intent": "troubleshoot",
+      "impressions": 3,
+      "position": 5.0,
+      "seen": false
+     },
+     {
+      "q": "can a mice infestation in your attic cause health issues?",
+      "intent": "troubleshoot",
+      "impressions": 2,
+      "position": 1.0,
+      "seen": false
+     },
+     {
+      "q": "can a mouse infestation deplete you of iron",
+      "intent": "yes_no",
+      "impressions": 2,
+      "position": 1.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 11,
+    "not_seen_impressions": 22,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+    "impressions": 943,
+    "clicks": 11,
+    "queries": 10,
+    "intents": {
+     "how": {
+      "queries": 5,
+      "impressions": 6
+     },
+     "core": {
+      "queries": 2,
+      "impressions": 3
+     },
+     "yes_no": {
+      "queries": 2,
+      "impressions": 2
+     },
+     "what": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 0,
+    "not_seen": [
+     {
+      "q": "how do i clean contents of storage unit that had rats",
+      "intent": "how",
+      "impressions": 2,
+      "position": 4.0,
+      "seen": false
+     },
+     {
+      "q": "+rodent infestation cleaning guide",
+      "intent": "how",
+      "impressions": 1,
+      "position": 1.0,
+      "seen": false
+     },
+     {
+      "q": "can you sweep 5 years old mice droppings after disinfecting",
+      "intent": "yes_no",
+      "impressions": 1,
+      "position": 5.0,
+      "seen": false
+     },
+     {
+      "q": "does sanitiser remove rat urine in house roof will it make it difficult to be in house",
+      "intent": "yes_no",
+      "impressions": 1,
+      "position": 1.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 8,
+    "not_seen_impressions": 9,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+    "impressions": 810,
+    "clicks": 27,
+    "queries": 24,
+    "intents": {
+     "how": {
+      "queries": 15,
+      "impressions": 87
+     },
+     "what": {
+      "queries": 4,
+      "impressions": 26
+     },
+     "core": {
+      "queries": 3,
+      "impressions": 4
+     },
+     "yes_no": {
+      "queries": 1,
+      "impressions": 1
+     },
+     "cost": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 17,
+    "not_seen": [
+     {
+      "q": "how big of a gap can a mouse fit through",
+      "intent": "how",
+      "impressions": 2,
+      "position": 1.5,
+      "seen": false
+     },
+     {
+      "q": "how big of a space can a mouse fit through",
+      "intent": "how",
+      "impressions": 2,
+      "position": 47.0,
+      "seen": false
+     },
+     {
+      "q": "how big of a crack can a mouse fit through",
+      "intent": "how",
+      "impressions": 1,
+      "position": 1.0,
+      "seen": false
+     },
+     {
+      "q": "how much space does a mouse need to get into your house",
+      "intent": "cost",
+      "impressions": 1,
+      "position": 1.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 4,
+    "not_seen_impressions": 6,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://micegoneguide.com/foods-that-attract-mice/",
+    "impressions": 789,
+    "clicks": 8,
+    "queries": 65,
+    "intents": {
+     "what": {
+      "queries": 38,
+      "impressions": 194
+     },
+     "core": {
+      "queries": 10,
+      "impressions": 35
+     },
+     "yes_no": {
+      "queries": 15,
+      "impressions": 22
+     },
+     "best": {
+      "queries": 2,
+      "impressions": 15
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 33,
+    "not_seen": [
+     {
+      "q": "what do mice eat in the wild",
+      "intent": "what",
+      "impressions": 4,
+      "position": 2.0,
+      "seen": false
+     },
+     {
+      "q": "can mice smell food",
+      "intent": "yes_no",
+      "impressions": 2,
+      "position": 47.0,
+      "seen": false
+     },
+     {
+      "q": "do mice like fruit",
+      "intent": "yes_no",
+      "impressions": 2,
+      "position": 10.0,
+      "seen": false
+     },
+     {
+      "q": "will mice eat flour",
+      "intent": "yes_no",
+      "impressions": 2,
+      "position": 43.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 22,
+    "not_seen_impressions": 28,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+    "impressions": 771,
+    "clicks": 7,
+    "queries": 10,
+    "intents": {
+     "best": {
+      "queries": 6,
+      "impressions": 85
+     },
+     "core": {
+      "queries": 1,
+      "impressions": 10
+     },
+     "examples": {
+      "queries": 1,
+      "impressions": 2
+     },
+     "cost": {
+      "queries": 1,
+      "impressions": 1
+     },
+     "what": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 4,
+    "not_seen": [
+     {
+      "q": "what is the best bait for a mousetrap",
+      "intent": "best",
+      "impressions": 16,
+      "position": 5.4,
+      "seen": false
+     },
+     {
+      "q": "mouse trap bait ideas",
+      "intent": "examples",
+      "impressions": 2,
+      "position": 4.0,
+      "seen": false
+     },
+     {
+      "q": "best bait for spring mouse trap",
+      "intent": "best",
+      "impressions": 1,
+      "position": 4.0,
+      "seen": false
+     },
+     {
+      "q": "how much peanut butter bait on mouse trap",
+      "intent": "cost",
+      "impressions": 1,
+      "position": 3.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 5,
+    "not_seen_impressions": 21,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   }
+  ],
+  "panel_questions": [
+   {
+    "id": "q5",
+    "q": "Can mice climb walls",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/can-mice-climb-walls/",
+    "lead": "yes"
+   },
+   {
+    "id": "q6",
+    "q": "What does mouse poop look like",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/mouse-droppings/",
+    "lead": "yes"
+   },
+   {
+    "id": "q7",
+    "q": "How many babies do mice have",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/signs-of-mice-infestation/",
+    "lead": "partly"
+   },
+   {
+    "id": "q8",
+    "q": "How often do mice reproduce",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+    "lead": "partly"
+   },
+   {
+    "id": "q9",
+    "q": "What food do mice like",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/foods-that-attract-mice/",
+    "lead": "partly"
+   },
+   {
+    "id": "q10",
+    "q": "Does peppermint oil repel mice",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/peppermint-oil-for-mouse-repellent/",
+    "lead": "yes"
+   },
+   {
+    "id": "q11",
+    "q": "What attracts mice",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/foods-that-attract-mice/",
+    "lead": "partly"
+   },
+   {
+    "id": "q12",
+    "q": "How to get rid of mice in attic",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/",
+    "lead": "yes"
+   },
+   {
+    "id": "q13",
+    "q": "How to clean mouse droppings",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+    "lead": "yes"
+   },
+   {
+    "id": "q14",
+    "q": "How small of a hole can a mouse fit through",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+    "lead": "yes"
+   },
+   {
+    "id": "q15",
+    "q": "What do mice droppings look like",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/mouse-droppings/",
+    "lead": "yes"
+   },
+   {
+    "id": "q16",
+    "q": "What can mice not eat?",
+    "monitor": "buyer",
+    "page": "https://micegoneguide.com/can-mice-climb-walls/",
+    "lead": "yes"
+   }
+  ]
+ },
+ "competitor_gaps": {
+  "status": "missing",
+  "reason": "no comparison-monitor or citation-hunt output for this site; both are built from tracked AI answers and none were collected in 30 days",
+  "comparison_queries": {
+   "source": "Search Console + Bing queries with a vs/alternatives modifier: demand, not AI evidence",
+   "count": 3,
+   "top": [
+    {
+     "q": "copper mesh vs steel wool for mice",
+     "page": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
+     "impressions": 3,
+     "position": 3.0
+    },
+    {
+     "q": "copper mesh vs steel wool",
+     "page": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
+     "impressions": 1,
+     "position": 5.0
+    },
+    {
+     "q": "steel wool vs copper mesh mice",
+     "page": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
+     "impressions": 1,
+     "position": 3.0
+    }
+   ]
+  }
+ },
+ "entity_consistency": {
+  "status": "measured",
+  "updated": "2026-12-03",
+  "age_days": 0,
+  "surfaces": 3,
+  "conflicts": 0,
+  "by_owner": {},
+  "items": [],
+  "items_more": 0,
+  "variants": {},
+  "variant_uses": 0,
+  "canonical_description": false,
+  "unchecked": 0,
+  "note": "no canonical description in sites.yaml; homepage says \"Evidence-led guides to confirm mouse signs, trap active routes safely, clean droppings wet, and seal entry gaps. Practical steps, no clearance pr"
+ },
+ "original_evidence": {
+  "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
+  "checked": 24,
+  "listed": 0,
+  "unknown_rows": 0,
+  "known": 24,
+  "listed_known": 0,
+  "first_hand_unknown": 0,
+  "no_byline": 0,
+  "pages": [],
+  "pages_more": 0
+ },
+ "answer_extraction": {
+  "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
+  "checked": 24,
+  "lead": {
+   "yes": 20,
+   "partly": 3,
+   "no": 1,
+   "unknown": 0
+  },
+  "lead_measured": {
+   "yes": 11,
+   "partly": 3,
+   "no": 0
+  },
+  "faq_weak_pages": 0,
+  "pages": [
+   {
+    "url": "https://micegoneguide.com/foods-that-attract-mice/",
+    "question": "what attracts mice",
+    "question_source": "query",
+    "lead": "partly",
+    "why": "first 70 words state no answer",
+    "faq_pairs": 6,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://micegoneguide.com/where-to-place-mouse-traps/",
+    "question": "Where to Place Mouse Traps: Best Locations",
+    "question_source": "h1",
+    "lead": "partly",
+    "why": "first 70 words state no answer",
+    "faq_pairs": 4,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://micegoneguide.com/signs-of-mice-infestation/",
+    "question": "i think i have a mouse in my house",
+    "question_source": "title",
+    "lead": "no",
+    "why": "first 70 words cover 0/4 terms of \"i think i have a mouse in my house\"",
+    "faq_pairs": 3,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
+    "question": "mice nesting in car",
+    "question_source": "query",
+    "lead": "partly",
+    "why": "first 70 words state no answer",
+    "faq_pairs": 3,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   }
+  ],
+  "pages_more": 0
+ },
+ "ai_access": {
+  "status": "measured",
+  "checked": 24,
+  "ok": 24,
+  "unconfirmed": 0,
+  "problems": [],
+  "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
+  "robots_blocked_ai": [],
+  "crawled": "2026-12-03",
+  "problems_more": 0
+ },
+ "actions": [
+  {
+   "key": "geo:answer_extraction:micegoneguide.com/where-to-place-mouse-traps",
+   "kind": "answer_extraction",
+   "action": "answer \"Where to Place Mouse Traps: Best Locations\" in the opening sentences of /where-to-place-mouse-traps/",
+   "page": "https://micegoneguide.com/where-to-place-mouse-traps/",
+   "owner": "agent",
+   "effort": "S",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 4 FAQ answers do not answer first; 455 impressions, 5 clicks",
+   "metric": "impressions",
+   "value": 455,
+   "est": "est. 455 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 1
+  },
+  {
+   "key": "geo:query_fanout:micegoneguide.com/mouse-droppings",
+   "kind": "query_fanout",
+   "action": "add a specific answer to \"what does mouse poop look like\" on /mouse-droppings/; check the full page first (only its title, H1, lead and FAQ were compared); the owner fact-checks before it publishes",
+   "page": "https://micegoneguide.com/mouse-droppings/",
+   "owner": "agent",
+   "effort": "M",
+   "evidence": "what does mouse poop look like (102): impressions, not seen in the stored text",
+   "metric": "impressions",
+   "value": 102,
+   "est": "est. 102 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 2
+  },
+  {
+   "key": "geo:answer_extraction:micegoneguide.com/how-to-get-rid-of-mice-in-car",
+   "kind": "answer_extraction",
+   "action": "answer \"mice nesting in car\" in the opening sentences of /how-to-get-rid-of-mice-in-car/",
+   "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
+   "owner": "agent",
+   "effort": "S",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 3 FAQ answers do not answer first; 81 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 81,
+   "est": "est. 81 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 3
+  },
+  {
+   "key": "geo:answer_extraction:micegoneguide.com/foods-that-attract-mice",
+   "kind": "answer_extraction",
+   "action": "answer \"what attracts mice\" in the opening sentences of /foods-that-attract-mice/",
+   "page": "https://micegoneguide.com/foods-that-attract-mice/",
+   "owner": "agent",
+   "effort": "S",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 6 FAQ answers do not answer first; 789 impressions, 8 clicks",
+   "metric": "impressions",
+   "value": 789,
+   "est": "est. 789 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "tracked",
+   "existing_action": 173,
+   "rank": 4
+  }
+ ],
+ "actions_total": 4,
+ "actions_new": 3
+}
