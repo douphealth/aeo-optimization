@@ -617,7 +617,7 @@ def build_actions(ctx: Ctx, site: Site, sections: dict, ai: dict, metrics: dict,
         metric, value, ev = demand(k)
         parts = []
         if p["lead"] in ("no", "partly") and p["question_source"] != "title":   # a title is no measured question
-            parts.append(f'answer "{p["question"][:80]}" in the first 40-60 words of {_path(p["url"])}'
+            parts.append(f'answer "{p["question"][:80]}" in the opening sentences of {_path(p["url"])}'
                          + (" (an answer-first draft is waiting: review it)" if p["draft"] else ""))
         if p["faq_weak_total"]:
             parts.append(f"make {p['faq_weak_total']} visible FAQ answer{'s' if p['faq_weak_total'] > 1 else ''} start with the answer"

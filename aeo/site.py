@@ -1169,8 +1169,9 @@ def _revenue_row(doc) -> dict:
         att = ", ".join(f"{k} {v}" for k, v in att.items() if _scalar(v) and v not in (None, ""))
     if _txt(att, 160):
         out["attribution"] = _txt(att, 160)
-    sessions = _fin(doc.get("organic_sessions"))
-    rev = doc.get("organic_revenue")
+    org = doc.get("organic") if isinstance(doc.get("organic"), dict) else {}   # aeo/modules/revenue.py writes organic.{sessions,revenue}
+    sessions = _fin(doc.get("organic_sessions") if doc.get("organic_sessions") is not None else org.get("sessions"))
+    rev = doc.get("organic_revenue") if doc.get("organic_revenue") is not None else org.get("revenue")
     total = None
     if isinstance(rev, dict):
         parts = {k: v for k, v in rev.items() if k != "total"}

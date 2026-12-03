@@ -34,13 +34,13 @@ import traceback
 from datetime import timedelta
 from pathlib import Path
 
-from . import control, http, masterdoc, notify, store
+from . import control, coord, http, masterdoc, notify, store
 from .config import load
 from .llm import Drafter, has_credentials
 from .modules import Ctx
-from .modules import (answerability, answers, bing, citation_hunt, comparison, crawler, doctor, entity, fixer, generate, gsc, impact,
-                      indexation, links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit, refresh,
-                      standup, triage, updates, weekly)
+from .modules import (answerability, answers, bing, citation_hunt, comparison, crawler, doctor, entity, fixer, generate, geo, gsc,
+                      impact, indexation, links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit,
+                      refresh, revenue, standup, triage, updates, weekly)
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -48,6 +48,7 @@ PER_SITE = {
     "answerability": answerability.run, "opportunities": opportunities.run, "monetize": monetize.run, "generate": generate.run,
     "gsc": gsc.run, "indexation": indexation.run, "links": links.run, "plan": plan.run, "impact": impact.run,
     "bing": bing.run, "bing-submit": bing.submit_run, "triage": triage.run,
+    "coord": coord.run, "revenue": revenue.run, "geo": geo.run,
 }
 
 
@@ -61,7 +62,9 @@ def due(day, slot: str, cfg) -> list[str]:
     if slot == "afternoon":
         return ["control", "publish-index"]
     wd = day.weekday()  # Monday = 0
-    steps = ["control", "pull", "doctor", "updates", "crawl", "answers", "alert"]   # updates reads fresh Search Console data
+    # updates reads fresh Search Console data; coord reads the sibling engines' claims before anything submits or edits;
+    # revenue and geo only read files the pull and the crawl just wrote (no API calls)
+    steps = ["control", "pull", "coord", "doctor", "updates", "crawl", "answers", "alert", "revenue", "geo"]
     if any(cfg.submit_for(s) for s in cfg.sites):
         steps.append("bing-submit")
     if any(cfg.fixes_for(s) for s in cfg.sites):
@@ -215,6 +218,8 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
         out[site.domain] = res
     if step == "plan":
         out["portfolio"] = {k: v for k, v in plan.portfolio(ctx.cfg, ctx.day).items() if k != "top"}
+    if step == "revenue":
+        out["portfolio"] = revenue.portfolio(ctx.cfg, ctx.day)
     return out
 
 
