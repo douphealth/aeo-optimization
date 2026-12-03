@@ -149,7 +149,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         store.log_run("monetize", site.domain, "no page audit yet (run the crawler first)", day)
         return {"items": 0}
     cited = Counter()
-    for a in load_answers(site.domain, day - timedelta(days=28), day):
+    for a in load_answers(site.domain, day - timedelta(days=28), day, fresh_only=True):   # reused copies are not citations
         for c in a.get("citations", []):
             if site.owns(c["url"]):
                 cited[norm_url(c["url"])] += 1
