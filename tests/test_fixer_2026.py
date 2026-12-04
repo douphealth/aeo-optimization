@@ -249,8 +249,8 @@ def test_with_the_helper_fixes_keep_dates_are_not_capped_and_are_checked_once_af
     assert all(r["kept_modified"] is True and r["live_status"] == 200 for r in out["log"])
     assert store.path("backups", "example.com", f"3-{DAY}-affiliate_rel.html").read_text(encoding="utf-8") == \
         f'<p>Pick <a href="{AMZ}&amp;n=3">this</a>.</p>'
-    # no fixed 3 s per save: the politeness pause (fix_pause 2.0) per save, then one wait until 60 s after the first save
-    assert clock.slept == [2.0, 2.0, 2.0, 54.0]
+    # the politeness pause (fix_pause 2.0) per save; the re-check bypasses page caches, so no wait for them after
+    assert clock.slept == [2.0, 2.0, 2.0]
     history = store.read_json(store.data("fixes", "example.com.json"))
     assert [h["result"] for h in history] == ["live", "live", "live"] and history[0]["hrefs"] == {f"{AMZ}&n=3": 1}
 
@@ -309,11 +309,12 @@ def test_recheck_waits_for_the_first_save_and_uses_two_workers(monkeypatch):
     monkeypatch.setattr(fixer, "pmap", pmap)
     monkeypatch.setattr(fixer, "fetch_as", lambda url, ua: Fetched(url=url, status=200, text="FAQPage"))
     recs = [{"fix": "faq_schema", "url": "https://example.com/a/", "detail": "d"}]
-    fixer.recheck(recs, first_save=clock.now - 15)
-    assert clock.slept == [45] and seen["workers"] == 2 and recs[0]["result"] == "live"
+    fixer.recheck(recs, first_save=clock.now - 1)
+    assert clock.slept == [4] and seen["workers"] == 2 and recs[0]["result"] == "live"     # at most 5 s after the first save
+    assert "confirmed on a cache-bypassing fetch" in recs[0]["detail"]
     clock.slept.clear()
     fixer.recheck(recs, first_save=clock.now - 90)
-    assert clock.slept == []                                     # already past 60 s: no wait
+    assert clock.slept == []                                     # already past 5 s: no wait
 
 
 def test_one_edit_per_post_per_run_across_affiliate_and_link_fixes(tmp_path, monkeypatch):
@@ -368,7 +369,8 @@ def test_faq_schema_keeps_the_date_but_answer_box_never_asks():
             self.called = (kind, post_id, content)
     plain = Plain()
     assert fixer._save(plain, {"kind": "posts", "id": 2}, "c", keep=False) is False and plain.called == ("posts", 2, "c")
-    assert fixer.NON_SUBSTANTIVE == ("faq_schema", "internal_links", "affiliate_rel") and "answer_box" not in fixer.NON_SUBSTANTIVE
+    assert fixer.NON_SUBSTANTIVE == ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect")
+    assert "answer_box" not in fixer.NON_SUBSTANTIVE
 
 
 def test_affiliate_rel_passes_the_action_plan_validator():
