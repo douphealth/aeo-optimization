@@ -204,9 +204,11 @@ own in `currency_unknown` (its own figures, never summed: two such properties ma
 not in `currencies` or `currency_mismatch`. Owner inputs are listed in `owner_set`, never summed with measurements.
 
 ## C10. Data check (`aeo/modules/doctor.py`)
-`data/connections.json`, written after the daily pull; a run for some sites keeps the other configured sites' last check.
+`data/connections.json`, written after the daily pull; a run for some sites keeps the other configured sites' last check. `inbox`: the run could write the owner inbox issue (GitHub Actions with its token;
+`docs/control-and-refresh.md`), which counts as the delivery step in the dashboard's "Unlock next".
 ```json
 {"checked": "2026-12-03", "secrets_in_this_run": {"GSC_SERVICE_ACCOUNT_JSON": true},
+ "inbox": true,
  "problems": [{"kind": "gsc|url_inspection|bing|ga4|gsc_coverage|index_coverage", "sites": ["…"], "text": "…"}],
  "sites": {"<domain>": {"gsc|url_inspection|bing|ga4": {"source": "api|copy from …|none", "end": "…|null",
                                                        "age_days": 3, "status": "ok|stale|missing"},

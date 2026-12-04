@@ -1093,8 +1093,10 @@ def _unlock(conn: dict, sites: list[dict]) -> list[dict]:
     states = {
         "anthropic": (secret("ANTHROPIC_API_KEY"), ""),
         "helper": helper(),
-        # one channel set is enough; "missing" only when the check saw every channel unset
-        "delivery": (True if True in channels else False if channels and all(c is False for c in channels) else None, ""),
+        # one channel set is enough, and so is the "AEO inbox" issue the run writes with GitHub's own token (doctor's
+        # `inbox`); "missing" only when the check saw every channel unset and no inbox
+        "delivery": (True if True in channels or conn.get("inbox") is True
+                     else False if channels and all(c is False for c in channels) else None, ""),
         "bypass": (secret("AEO_BYPASS_TOKEN"), ""),
     }
     out = []

@@ -49,5 +49,5 @@ def publish(ctx: Ctx, module: str, site: Site, lines: list[str], limit: int = 12
 def owner_dm(ctx: Ctx, module: str, site: Site, lines: list[str], limit: int = 4) -> dict:
     lines = store.cap(lines, limit)
     path = store.write_post(ctx.day, f"{module}-dm", site.domain, lines)
-    receipts = notify.dm_owner([f"[{site.name}]"] + lines) if ctx.deliver else []
+    receipts = notify.dm_owner([f"[{site.name}]"] + lines, source=f"reports/{ctx.day}/{module}-dm.md") if ctx.deliver else []
     return {"path": str(path), "receipts": receipts, "lines": lines}

@@ -1,7 +1,9 @@
-"""Owner decisions from a GitHub issue comment (works from the GitHub mobile app, no extra setup).
+"""Owner decisions from a GitHub issue comment or a new issue's body (works from the GitHub mobile app, no extra setup).
 
-The workflow .github/workflows/aeo-comment-control.yml runs this only for comments by the repository OWNER, with the
-comment body passed through an environment variable (never interpolated into a shell). Each command line becomes a
+The workflow .github/workflows/aeo-comment-control.yml runs this only for comments and new issues by the repository
+OWNER (the CLI checks the author_association again with `authorized`), with the text passed through an environment
+variable (never interpolated into a shell). The dashboard opens such an issue, prefilled with the command, when its
+control API is not available; an issue body is read exactly like a comment. Each command line becomes a
 decision through aeo.control.record, exactly like `python -m aeo decide`:
 
     /approve r-plantastichaven-3426-20261201   approve a content refresh; the lines below it form the approval note:
@@ -40,6 +42,14 @@ EVIDENCE = re.compile(r"^(e\d+)\s*:\s*(.*)$", re.I)
 WAIVE = re.compile(r"^waive\s*:\s*(.*)$", re.I)
 HELP = ("one command per line: `/approve r-…` (then a `fact-checked` line, `e1: …` evidence lines or a `waive: reason` "
         "line), `/reject r-…`, `/done 12`, `/dismiss 12`, `/pause domain`, `/resume domain`")
+# Who may decide: GitHub's author_association of the comment or issue. Only the repository owner, exactly as the
+# workflow's own condition; anything else (a collaborator, a member, a missing value) records nothing.
+ALLOWED = frozenset({"OWNER"})
+REFUSED = "Not recorded: only the repository owner's comments and issues are read."
+
+
+def authorized(association: str | None) -> bool:
+    return association in ALLOWED
 
 
 def _fact_checked(line: str) -> bool:

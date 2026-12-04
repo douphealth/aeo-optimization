@@ -373,9 +373,13 @@ def main(argv: list[str] | None = None) -> int:
         for row in control.apply(ctx, cfg):
             print(f"  {row['result']}")
         return 0
-    if cmd == "comment":   # decisions from a GitHub issue comment (aeo-comment-control.yml; owner comments only)
+    if cmd == "comment":   # decisions from a GitHub issue comment or new issue (aeo-comment-control.yml; owner only)
         from . import comment_control
-        reply = comment_control.run(os.environ.get("COMMENT_BODY", ""), by=os.environ.get("COMMENT_AUTHOR") or cfg.owner, cfg=cfg)
+        assoc = os.environ.get("COMMENT_ASSOCIATION", "")
+        if comment_control.authorized(assoc):
+            reply = comment_control.run(os.environ.get("COMMENT_BODY", ""), by=os.environ.get("COMMENT_AUTHOR") or cfg.owner, cfg=cfg)
+        else:   # the workflow already skips everyone else; this is the second check, and it records nothing
+            reply = comment_control.REFUSED
         if os.environ.get("REPLY_FILE"):
             Path(os.environ["REPLY_FILE"]).write_text(reply, encoding="utf-8")
         print(reply)
@@ -499,6 +503,10 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap) ->
         # close what a module re-evaluated and no longer finds: only the (source, site) pairs it reported (C6)
         summary["swept"] = store.sweep(current, day)
     masterdoc.render_all(cfg, cfg.sites, day)
+    # owner DMs held this slot (no DM channel set, in Actions): one comment on the "AEO inbox" issue
+    inbox = notify.flush_inbox(summary["slot"], day)
+    if inbox:
+        summary["inbox"] = inbox
     store.write_json(store.data("runs", _summary_name(day, summary["slot"], cmd, args.site)), summary)
     print(json.dumps(summary, indent=1, default=str)[:6000])
     for e in summary["errors"]:   # a GitHub annotation per failure; the run turns red and GitHub emails the owner

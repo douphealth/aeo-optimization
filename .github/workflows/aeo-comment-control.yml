@@ -2,12 +2,17 @@ name: AEO comment control
 
 # Approve, reject and pause from your phone: comment on any issue in this repository with one command per line,
 # e.g. "/approve r-plantastichaven-3426-20261201" followed by "fact-checked" and "e1: ..." lines, "/done 45" or "/pause domain".
-# Only comments by the repository OWNER are read. The comment text reaches Python through an environment variable,
-# never through the shell. The decision files are committed, then the autopilot workflow is started with
-# command=control, which applies them (and publishes an approved refresh) with the engine's usual guards.
+# A new issue whose body holds the same commands works too: the dashboard's buttons open one, prefilled, when its
+# control API is not available. That issue gets one reply saying what was recorded and is then closed.
+# Only comments and issues by the repository OWNER are read (GitHub's author_association, checked here and again
+# in Python). The text reaches Python through an environment variable, never through the shell. The decision files
+# are committed, then the autopilot workflow is started with command=control, which applies them (and publishes an
+# approved refresh) with the engine's usual guards.
 on:
   issue_comment:
     types: [created]
+  issues:
+    types: [opened]
 
 permissions:
   contents: write
@@ -20,13 +25,18 @@ permissions:
 # The control run started below joins the autopilot's group. An hourly wake-up yields to it (its gate job sees the
 # run waiting) instead of replacing it, and any later wake-up applies pending decisions itself, so a decision saved
 # here is never lost.
+# One group per comment or issue: a shared group keeps only one pending run and cancels the one before it, so a
+# third decision made from the dashboard within a minute would be dropped unanswered. Runs for different comments may
+# overlap; each pushes only its own new decision file, with the rebase-and-retry below.
 concurrency:
-  group: aeo-comment-control
+  group: aeo-comment-control-${{ github.event.issue.number }}-${{ github.event.comment.id || 'issue' }}
   cancel-in-progress: false
 
 jobs:
   decide:
-    if: ${{ github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/') }}
+    if: >-
+      ${{ (github.event_name == 'issue_comment' && github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/'))
+      || (github.event_name == 'issues' && github.event.issue.author_association == 'OWNER' && startsWith(github.event.issue.body, '/')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -40,8 +50,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Record decisions
         env:
-          COMMENT_BODY: ${{ github.event.comment.body }}
-          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          COMMENT_BODY: ${{ github.event_name == 'issues' && github.event.issue.body || github.event.comment.body }}
+          COMMENT_AUTHOR: ${{ github.event_name == 'issues' && github.event.issue.user.login || github.event.comment.user.login }}
+          COMMENT_ASSOCIATION: ${{ github.event_name == 'issues' && github.event.issue.author_association || github.event.comment.author_association }}
           REPLY_FILE: ${{ runner.temp }}/reply.md
         run: python -m aeo comment
       - name: Commit and start the control run
@@ -88,3 +99,10 @@ jobs:
               "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$REPLY_FILE"
           fi
           gh issue comment "$ISSUE" --body-file "$REPLY_FILE"
+      # a decision issue (opened from the dashboard) has done its job once answered; a comment's issue stays as it is
+      - name: Close the decision issue
+        if: ${{ always() && github.event_name == 'issues' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: gh issue close "$ISSUE" --reason completed

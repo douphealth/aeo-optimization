@@ -21,7 +21,7 @@ import re
 from collections import Counter
 from datetime import date
 
-from .. import store
+from .. import notify, store
 from ..config import Config
 from ..searchdata import load as load_search
 from .indexation import bucket
@@ -221,7 +221,9 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     # written when freshness still sat inside the site's entry has it moved out
     old_sites = old.get("sites") if isinstance(old.get("sites"), dict) else {}
     old_fresh = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
-    report = {"checked": str(today), "secrets_in_this_run": env, "problems": [], "sites": {}}
+    # inbox: owner DMs can reach the "AEO inbox" issue in this run (GitHub Actions with its token), which counts as a
+    # delivery channel for "Unlock next" when no Telegram/Slack/Discord owner channel is set
+    report = {"checked": str(today), "secrets_in_this_run": env, "inbox": notify.inbox_available(), "problems": [], "sites": {}}
     fresh: dict[str, dict] = {}
     for d, v in old_sites.items():
         if d not in known or not isinstance(v, dict):

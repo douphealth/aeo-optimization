@@ -67,9 +67,9 @@ each rule, with its source, to what the engine does.
 
 **Remote control.**
 - **What the dashboard can do:** approve or reject refreshes, close actions, approve question-panel changes and the weekly report, pause a site, switch a fix on or off per site, and start a run.
-- **How it writes:** through a small API ([`functions/api/`](functions/api/)) that only works behind a Cloudflare Access login and only writes a decision file to `control/decisions/` or starts a GitHub Actions run. The committed decision says "owner", never your login email.
-- **Setup:** one command, `infra/setup_remote.py`, after you create a Cloudflare API token and a GitHub fine-grained token (the script lists the permissions). It turns on the buttons and the hourly Cloudflare wake-up together.
-- **Without that setup:** every button shows the same decision as a GitHub "Run workflow" (works from the GitHub mobile app) and as a local `python -m aeo decide …` command.
+- **How it writes (default, nothing to set up):** through GitHub. A decision button opens a new issue with the command already filled in (`/done 12`, `/reject r-…`, `/approve r-…` with your fact check and evidence); submitting it records the decision for the repository owner only (`.github/workflows/aeo-comment-control.yml`), which replies once with what was recorded and closes the issue. Run now opens the autopilot workflow, where GitHub shows Run workflow. Works from the GitHub mobile app.
+- **Owner inbox:** with no Telegram, Slack or Discord owner channel set, what would have been a DM goes as one comment per run slot to the repository's `AEO inbox` issue (label `aeo-inbox`), written with the workflow's own token. It repeats only what the engine already commits to `reports/<date>/*-dm.md`, with e-mail addresses, secret values, login lines and @-mentions taken out.
+- **Optional direct buttons:** a small API ([`functions/api/`](functions/api/)) behind a Cloudflare Access login (`infra/setup_remote.py`) writes the same decision file to `control/decisions/` or starts a run straight from the page. The committed decision says "owner", never your login email.
 
 **The dashboard was rebuilt.**
 - **Today:** Google and Bing clicks against the prior 28 days, index share, AI referrals, open actions and the 90-day plan's est. value; one inbox of decisions; what the autopilot did this week and runs next.
@@ -350,14 +350,14 @@ Add `--no-post` to write reports without delivering them.
 `python -m aeo site` builds a static dashboard into `dist/`; Cloudflare Pages builds it on every push (`npm run build`, output `dist`) at https://aeo-optimization.pages.dev.
 - **Views:** Today, Decisions (inbox and content refreshes), Growth plan (90-day plan, actions), Search & indexation, AI answers (answers, citation targets, brand and competitors, crawlers), Pages, Monetization, Autopilot (runs and schedule, reports) and Settings, plus one page per site. Deep links (`#/refresh/<id>`, `#/site/<domain>`) work.
 - **Technical:** plain HTML, CSS and JS with a strict Content-Security-Policy and no outside requests; light and dark, phone width, keyboard accessible.
-- **Buttons:** they act through the control API when remote control is on (see `docs/control-and-refresh.md` and `infra/setup_remote.py`). Until then, each shows the equivalent GitHub "Run workflow" and CLI command.
+- **Buttons:** without a control API session (the default) they act through GitHub: a decision opens a prefilled issue that the owner submits, Run now opens the autopilot workflow (see `docs/control-and-refresh.md`). With the optional control API behind Cloudflare Access (`infra/setup_remote.py`) they act directly.
 - **Privacy:** `infra/setup_remote.py` also puts the dashboard behind a Cloudflare Access login. The data in this repository is public while the repository is public.
 
 ## Safety
 
 The rules from the skills, enforced in code:
 
-- Read-only on every third party. The engine never posts, comments, votes, emails, submits forms or signs up anywhere. Reddit replies and outreach are drafts for the owner.
+- Read-only on every third party. The engine never posts, comments, votes, emails, submits forms or signs up anywhere. Reddit replies and outreach are drafts for the owner. Its only comments are in this repository: one reply on the owner's decision issue or comment, and the owner inbox comment.
 - It never changes the question panel without the owner's approval.
 - The weekly report is published only after explicit approval. Silence is never approval.
 - DMs go only to the owner destination, and no message @-mentions anyone.
@@ -366,7 +366,7 @@ The rules from the skills, enforced in code:
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
 - Content refreshes publish only after the owner approves them (unless `refresh` is in a site's `auto_fix`). Each one is a list of exact edits found by visible text. Required edits all apply or nothing is saved. Every image, affiliate link and product box survives, and so does every other link unless an edit names it. New text may link only to the site's own live pages. The post may not shrink by more than 10%. A refresh whose anchors no longer match the live post is marked stale, never forced.
-- The dashboard's buttons write only through Cloudflare Access (a verified login) and only write a decision file to `control/decisions/` or start a run; the engine applies decisions with the same rules as the CLI.
+- The dashboard's buttons write only through Cloudflare Access (a verified login) or through an issue that only the repository owner's account can make count (GitHub's author_association, checked twice), and only write a decision file to `control/decisions/` or start a run; the engine applies decisions with the same rules as the CLI.
 - Answer boxes use only facts from the page itself. Every number must already appear in the page, or the box is not saved.
 - Internal links go only on a phrase that already sits in a paragraph of the source page: never in headings, existing links, the answer box, callouts, quotes, tables, product or affiliate boxes, reference lists, or pages about the site (about, editorial policy, methodology, disclaimers). The edit is made in a fresh copy of the post, and a post gets at most one engine edit per run, each with its own backup. At most 3 engine links per post, 10 per site per run, two per target.
 - Estimates are labelled: est. on every projection, confidence and effort stated per gap type, overlapping findings counted once, clicks, AI visibility and money never added together.

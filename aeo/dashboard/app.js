@@ -281,6 +281,51 @@
   const actionsUrl = () => (DATA.schedule && DATA.schedule.url) || (repo() ? `https://github.com/${repo()}/actions/workflows/aeo-autopilot.yml` : "");
   const docUrl = (anchor) => (repo() ? `https://github.com/${repo()}/blob/main/docs/control-and-refresh.md#${anchor || "remote-control-cloudflare-pages-functions-functionsapi"}` : "");
 
+  /* ---------------- the GitHub route (no control API session) ----------------
+     Without a signed-in control API session, a decision button opens a new GitHub issue in a new tab with the command
+     the comment parser reads (aeo/comment_control.py) already in its body; .github/workflows/aeo-comment-control.yml
+     records it for the repository owner only, replies once and closes the issue. "Run now" opens the autopilot
+     workflow's page, where GitHub shows "Run workflow". Nothing is sent from this page itself. */
+  const ghRepo = () => (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo()) ? repo() : "");
+  const viaGitHub = () => !remote.write && !!ghRepo();
+  const workflowUrl = () => (ghRepo() ? `https://github.com/${ghRepo()}/actions/workflows/aeo-autopilot.yml` : "");
+  const inboxUrl = () => (ghRepo() ? `https://github.com/${ghRepo()}/issues?q=is%3Aissue%20is%3Aopen%20label%3Aaeo-inbox` : "");
+  // kind|decision → the comment command (aeo/comment_control.py SIMPLE); a refresh approval is built by approveBody
+  const ISSUE_CMD = { "refresh|reject": "reject", "action|done": "done", "action|dismiss": "dismiss", "site|pause": "pause", "site|resume": "resume",
+    "fix|enable": "enable", "fix|disable": "disable", "panel|approve": "approve-panel", "weekly|approve": "approve-weekly" };
+  const ISSUE_URL_MAX = 7500;   // GitHub refuses much longer new-issue addresses; a longer approval takes the workflow route
+  function issueUrl(title, body) {
+    if (!ghRepo() || !body) return null;
+    const t = String(title || "AEO decision").replace(/@/g, "").replace(/\s+/g, " ").trim().slice(0, 120);   // never an @-mention
+    const u = `https://github.com/${ghRepo()}/issues/new?title=${encodeURIComponent(t)}&body=${encodeURIComponent(body)}`;
+    return u.length <= ISSUE_URL_MAX ? u : null;
+  }
+  function decisionBody(d) {
+    const c = ISSUE_CMD[d.kind + "|" + d.decision], t = String(d.target || "");
+    return c && /^[^\s@]+$/.test(t) ? `/${c} ${t}` : null;
+  }
+  // a line of owner text the parser would take for something else: a command, an `eN:`/`waive:` line or a fact check
+  const parserLine = (l) => /^\/[a-z-]+(\s+\S+)?\s*$/i.test(l) || /^e\d+\s*:/i.test(l) || /^waive\s*:/i.test(l) ||
+    ["factchecked", "ifactcheckedthis"].includes(l.toLowerCase().replace(/[^a-z]/g, ""));
+  // the refresh approval as an issue body, or null when its text cannot travel that way unchanged
+  function approveBody(id, note) {
+    if (!/^[^\s@]+$/.test(id) || !note.fact_checked) return null;
+    const out = [`/approve ${id}`, "fact-checked"];
+    const field = (key, text) => {
+      const lines = String(text).split(/\r?\n/).map((l) => l.trim());
+      // a line the parser would misread, or an @-mention the new issue would send: the workflow route instead
+      if (lines.some((l) => l && parserLine(l)) || /(^|[^\w`])@[A-Za-z0-9]/.test(String(text))) return false;
+      out.push(`${key}: ${lines.join("\n")}`.replace(/\n{3,}/g, "\n\n"));
+      return true;
+    };
+    for (const [k, v] of Object.entries(note.evidence || {})) if (!/^e\d+$/.test(k) || !field(k, v)) return null;
+    if (note.waived && !field("waive", note.waived)) return null;
+    return out.join("\n");
+  }
+  function openTab(url) {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   /* ---------------- charts ---------------- */
   function series(daily) {
     if (!daily || !daily.start || !Array.isArray(daily.clicks)) return [];
@@ -563,13 +608,20 @@
   function paintRemote() {
     const chip = document.getElementById("remote-chip");
     chip.classList.toggle("on", remote.write);
-    chip.querySelector(".chip-text").textContent = !remote.checked ? "Checking…" : remote.write ? "Remote control on" : "Read-only";
-    chip.setAttribute("title", remote.write ? `Signed in as ${remote.user || "owner"}: buttons act directly` : `Buttons show the command: ${remote.reason}`);
-    chip.setAttribute("aria-label", remote.write ? `Remote control on, signed in as ${remote.user || "owner"}` : `Read-only: ${remote.reason}. Open settings`);
+    const gh = remote.checked && viaGitHub();
+    chip.querySelector(".chip-text").textContent = !remote.checked ? "Checking…" : remote.write ? "Remote control on" : gh ? "Acts through GitHub" : "Read-only";
+    chip.setAttribute("title", remote.write ? `Signed in as ${remote.user || "owner"}: buttons act directly`
+      : gh ? "Decision buttons open a GitHub issue with the command filled in; Run now opens the autopilot workflow on GitHub" : `Buttons show the command: ${remote.reason}`);
+    chip.setAttribute("aria-label", remote.write ? `Remote control on, signed in as ${remote.user || "owner"}`
+      : gh ? "Acts through GitHub. Open settings" : `Read-only: ${remote.reason}. Open settings`);
+    const rb = document.getElementById("run-btn");
+    rb.setAttribute("aria-haspopup", gh ? "false" : "true");
+    rb.setAttribute("title", gh ? "Opens the autopilot workflow on GitHub (new tab): choose Run workflow" : "Start a run");
   }
   function remoteLine() {
     if (!remote.checked) return "Checking whether this page can act for you…";
     if (remote.write) return `Signed in as ${remote.user || "owner"}.`;
+    if (viaGitHub()) return "This page acts through GitHub: the button opens a new issue with the command filled in. Submit it, and the engine records the decision (for the repository owner only), replies there and closes the issue.";
     if (remote.available) return `This page is read-only for you (${remote.reason}), so here is the same step to run yourself.`;
     return `Remote control is off here (${remote.reason}), so here is the same step to run yourself.`;
   }
@@ -620,6 +672,12 @@
   // d: {kind, target, decision, title, what, cta, danger}
   function decide(d) {
     const args = `${d.kind} ${d.target} ${d.decision}`;
+    const viaIssue = viaGitHub() ? issueUrl("AEO: " + (d.title || describe(d)), decisionBody(d)) : null;
+    if (viaIssue) {
+      openTab(viaIssue);
+      announce("Opened a GitHub issue with the command: submit it to record the decision");
+      return;
+    }
     if (!remote.write) return commandPanel({ title: d.title, what: d.what, command: "decide", args, local: `python -m aeo decide ${args}` });
     confirmPanel({
       title: d.title, what: d.what, cta: d.cta || cap(d.decision), danger: d.danger,
@@ -635,8 +693,13 @@
       },
     });
   }
+  function runOnGitHub() {
+    openTab(workflowUrl());
+    announce("Opened the autopilot workflow on GitHub: choose Run workflow");
+  }
   function runNow(r) {
     const site = state.site;
+    if (viaGitHub()) return runOnGitHub();
     const what = `${r.desc}, for ${site ? siteName(site) : "every site"}. It runs as a GitHub Actions run of the autopilot workflow.`;
     if (!remote.write) return commandPanel({ title: `Run: ${r.label}`, what, command: r.command, site, local: `python -m aeo ${r.local || r.command}` + (site ? ` --site ${site}` : "") });
     confirmPanel({
@@ -774,6 +837,13 @@
       const note = check();
       if (!note) return;
       const text = noteText(note);
+      const viaIssue = viaGitHub() ? issueUrl(`AEO: approve the refresh of ${pagePath(r.url)}`, approveBody(r.id, note)) : null;
+      if (viaIssue) {
+        openTab(viaIssue);
+        fill(out, h("p", { class: "note" }, "A GitHub issue with this approval opened in a new tab. Submit it: the engine records the approval, replies with what will go on the page word for word, and closes the issue. ",
+          link(viaIssue, "Open it again")));
+        return;
+      }
       if (!remote.write) {
         // the note goes in the workflow's own note field: it reaches the engine as one argument, unchanged
         const args = `refresh ${r.id} approve`;
@@ -1301,7 +1371,7 @@
       tile("Actions closed", a.actions_closed));
   }
   function runNowButton(cls) {
-    return h("button", { type: "button", class: "btn " + (cls || ""), onclick: (e) => openRunMenu(e.currentTarget) }, icon("play"), "Run now");
+    return h("button", { type: "button", class: "btn " + (cls || ""), onclick: (e) => (viaGitHub() ? runOnGitHub() : openRunMenu(e.currentTarget)) }, icon("play"), "Run now");
   }
   function autopilotCard() {
     const next = upcoming(3);
@@ -1407,7 +1477,8 @@
   // the setup steps still open, most valuable first; remote control comes from this page's own session check
   function unlockItems() {
     const items = (DATA.unlock || []).slice();
-    if (remote.checked && !remote.write) {
+    // acting through GitHub needs no setup, so the control API is not a step to do then
+    if (remote.checked && !remote.write && !viaGitHub()) {
       items.push({ key: "remote", title: "Remote control (Cloudflare Access)", state: remote.available ? "missing" : "unknown", detail: remote.reason,
         unlocks: "Approve refreshes, close actions and start runs from this page on any device, behind your own login",
         commands: [".venv\\Scripts\\python.exe infra\\setup_remote.py --emails you@example.com"] });
@@ -1474,7 +1545,7 @@
       h("div", { class: "grid-2" },
         h("section", { class: "card", "aria-labelledby": "inbox-h" },
           h("div", { class: "card-head" }, h("div", null, h("h2", { id: "inbox-h" }, "Inbox"),
-            h("p", { class: "meta" }, "Decisions waiting for you, then your top actions. ", remote.write ? "Buttons act directly." : "Buttons show the command or the GitHub route.")),
+            h("p", { class: "meta" }, "Decisions waiting for you, then your top actions. ", remote.write ? "Buttons act directly." : viaGitHub() ? "Buttons open GitHub with the decision filled in." : "Buttons show the command or the GitHub route.")),
             h("a", { href: "#/decisions", class: "small-link" }, `All (${total})`)),
           inboxList(shown, "Nothing waits for you."),
           engine || watching || held ? h("p", { class: "note" }, engine ? `The engine will do ${plural(engine, "action")} on its own` : "",
@@ -2520,7 +2591,15 @@
       block({ id: "unlock", title: "Unlock next", sub: "The setup steps still open, most valuable first, each with what it switches on and the command (PowerShell, in the repository folder)." },
         unl.length ? card(unlockList(unl)) : empty("Every step the engine can check is done.")),
       block({ id: "remote", title: "Remote control", sub: "Approve, reject, pause and run from this page, on any device." },
-        card(h("div", { class: "run-status" }, h("span", { class: "big-dot " + (remote.write ? "good" : "warn"), "aria-hidden": "true" }),
+        viaGitHub() ? card(h("div", { class: "run-status" }, h("span", { class: "big-dot good", "aria-hidden": "true" }),
+          h("div", null, h("strong", null, "Acts through GitHub"),
+            h("div", { class: "meta" }, "A decision button opens a new GitHub issue with the command filled in. Submit it: the engine records the decision " +
+              "(only for the repository owner), replies with what it recorded and closes the issue. Run now opens the autopilot workflow, where GitHub shows Run workflow."))),
+          h("ul", { class: "plain" },
+            h("li", null, link(workflowUrl(), "Autopilot workflow (Run workflow)")),
+            h("li", null, link(inboxUrl(), "Owner inbox: the AEO inbox issue"), " · messages for you when no Telegram, Slack or Discord channel is set"),
+            h("li", null, "Commands can also go in a comment on any issue, one per line, for example ", h("code", null, "/done 12"), ".")))
+        : card(h("div", { class: "run-status" }, h("span", { class: "big-dot " + (remote.write ? "good" : "warn"), "aria-hidden": "true" }),
           h("div", null, h("strong", null, remote.write ? `On: signed in as ${remote.user || "owner"}` : remote.available ? "Read-only" : "Off on this address"),
             h("div", { class: "meta" }, remote.write ? "Buttons record each decision in control/decisions/ and start GitHub Actions runs." : `Reason: ${remote.reason}. Buttons show the command and the GitHub route instead.`))),
           h("h3", { class: "mini-h" }, "How to turn it on"),
@@ -3077,7 +3156,7 @@
     runBtn.setAttribute("aria-expanded", "false");
     if (refocus && runReturn) runReturn.focus();
   }
-  runBtn.addEventListener("click", () => (runMenu.hidden ? openRunMenu(runBtn) : closeRunMenu(true)));
+  runBtn.addEventListener("click", () => (viaGitHub() ? runOnGitHub() : runMenu.hidden ? openRunMenu(runBtn) : closeRunMenu(true)));
   runMenu.addEventListener("keydown", (e) => {
     const items = [...runMenu.querySelectorAll("button")];
     const i = items.indexOf(document.activeElement);
@@ -3153,6 +3232,7 @@
     paintUpdated();
     setInterval(paintUpdated, 5 * 60e3);   // the run's age keeps growing while the page stays open
     document.getElementById("brand-sub").textContent = `${DATA.sites.length} sites · ${repo() || "local build"}`;
+    paintRemote();   // the header label depends on the repository too, and the session check may have answered first
     fill(document.getElementById("sidebar-foot"), h("div", null, `Built ${fmtWhen(DATA.generated)}`), repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     route();
   }).catch((err) => {

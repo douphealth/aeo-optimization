@@ -119,12 +119,48 @@ naming what to add and under which heading. Approving a follow-up (`r-plantastic
 the action) with evidence inserts it; the published refreshes themselves cannot be approved again. The action
 closes when every follow-up is published or rejected.
 
+## Acting through GitHub (the default: no Cloudflare Access, no extra secret)
+
+The control API below is optional. Without a signed-in session (`/api/session` answers `write: false`, for example
+"Cloudflare Access is not configured", or there is no API at the address), the dashboard's header says
+**Acts through GitHub** and:
+
+- **A decision button** opens `https://github.com/<repository>/issues/new?title=…&body=…` in a new tab, the body
+  being the exact command the comment parser reads (`aeo/comment_control.py`): `/done 12`, `/dismiss 12`,
+  `/reject r-…`, `/pause <domain>`, `/resume <domain>`, `/enable <domain>:<fix>`, `/disable <domain>:<fix>`,
+  `/approve-panel <domain>:1,3`, `/approve-weekly <domain>`, and for a refresh approval `/approve r-…` followed by
+  `fact-checked`, `e1: …` lines and an optional `waive: …` line. The repository comes from `repository` in
+  `sites.yaml` (`data.json` `repository`). An approval whose text the parser would read differently (a line in it
+  shaped like a command, an `eN:`/`waive:` line or a fact check), or whose address would be too long for GitHub,
+  shows the Run workflow route below instead.
+- **Submitting the issue** starts `.github/workflows/aeo-comment-control.yml` (`issues: opened`). Only an issue
+  whose author is the repository OWNER is read (GitHub's `author_association`, checked by the workflow and again by
+  `aeo comment`); the decision files are committed exactly as for a comment, the control run is started, the
+  issue gets one reply saying what was recorded (or why not), and it is closed.
+- **Run now** opens `https://github.com/<repository>/actions/workflows/aeo-autopilot.yml`, where GitHub shows
+  Run workflow.
+
+A comment with the same commands on any issue works as before.
+
+### Owner inbox (no delivery secret)
+
+When no owner DM channel is set (`aeo/notify.py` `configured()["owner"]` is false), a run in GitHub Actions holds
+each owner DM and, at the end of the run slot, adds them as **one** comment to the open issue titled `AEO inbox`
+with the label `aeo-inbox` (created when missing), using the workflow's own `GITHUB_TOKEN` (the autopilot's run
+job has `issues: write`). A slot with nothing for the owner adds nothing; outside Actions nothing happens. The
+repository is public, so the comment repeats only what the engine already commits to `reports/<date>/<module>-dm.md`,
+scrubbed again: no e-mail address, no URL query string, no value of a secret from the run's environment, no
+@-mention, and a line about logins, passwords, tokens or keys is replaced by a pointer to the report file. The run
+record (`data/runs/<day>-<slot>.json`) carries `inbox: {"issue", "status"}`. The doctor records `inbox: true` in
+`data/connections.json` when the run could write the inbox, and the dashboard's "Unlock next" then counts the
+delivery step as done.
+
 ## Remote control (Cloudflare Pages Functions, `functions/api/`)
 
-The dashboard is static. Its buttons call same-origin endpoints that commit a decision file to the
-repository and start a GitHub Actions run. They write nothing unless the request came through
-Cloudflare Access (verified JWT) and the Pages project has its secrets; otherwise the dashboard shows
-the equivalent command and a link to the Actions page.
+Optional. The dashboard is static. With a signed-in session its buttons call same-origin endpoints that commit a
+decision file to the repository and start a GitHub Actions run. They write nothing unless the request came through
+Cloudflare Access (verified JWT) and the Pages project has its secrets; otherwise the dashboard acts through GitHub
+(above).
 
 | Endpoint | Body | Effect |
 |---|---|---|
@@ -138,8 +174,8 @@ done|dismiss (the action id), `panel` approve (`<domain>:1,3` or `<domain>:all`)
 (`<domain>`), `site` pause|resume (`<domain>`), `fix` enable|disable (`<domain>:<fix>`, fix one of
 faq_schema, answer_box, internal_links, refresh).
 
-Without the API, the same decision works from anywhere GitHub does (the mobile app included):
-Actions → AEO autopilot → Run workflow, command `decide`, args `refresh r-plantastichaven-3426-<date> approve`
+Without the API, the same decision works from anywhere GitHub does (the mobile app included): a new issue or a
+comment with the command (above), or Actions → AEO autopilot → Run workflow, command `decide`, args `refresh r-plantastichaven-3426-<date> approve`
 (a refresh approval also needs its `--note`, above). Locally: `python -m aeo decide refresh r-plantastichaven-3426-<date> approve --note '…'`.
 
 Pages project settings (Settings → Variables and Secrets): `GITHUB_TOKEN` (fine-grained, this repository
@@ -164,7 +200,7 @@ One file per decision, so the dashboard and the autopilot never edit the same fi
 login email, and notes are public: the repository is public (owner evidence in an approval note is text that will be
 published on the site anyway). `aeo decide` refuses a note that starts with `{` but is not a JSON object, or is over
 4000 characters, rather than cutting it. `control/decisions.json` (a list under
-"decisions") is still read for older decisions. Written by the control API, `aeo decide`, or by hand. The engine applies new decisions at the start of
+"decisions") is still read for older decisions. Written by the control API, an owner's issue or comment, `aeo decide`, or by hand. The engine applies new decisions at the start of
 every run (and in the `control` run the API starts), records each one, with the outcome, in
 `data/control/applied.json` as soon as it is applied, and honours new pauses and fix switches in that same run.
 A weekly-report approval waits for a run that delivers posts. Applying a `site` or `fix` decision updates `control/settings.json`
