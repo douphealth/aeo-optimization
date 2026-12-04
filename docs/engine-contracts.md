@@ -302,7 +302,8 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
 - Crawl baseline `data/crawl/<domain>.json` gains `vantage`: `{"day", "unverifiable_live" (pages the runner could not
   see), "google_verified", "unverifiable" (left), "covered" (google_verified >= 0.9 of unverifiable_live), "host_walled"}`
   and `google_fetch`: `{<norm url>: {"last_crawl", "verdict", "coverage"}}` from URL Inspection rows with page_fetch
-  SUCCESSFUL, indexing_state INDEXING_ALLOWED and a last_crawl. These pages are reported as "verified by Google's fetch
+  SUCCESSFUL, indexing_state INDEXING_ALLOWED and a last_crawl, only for pages whose own Googlebot fetch the runner
+  could not see (a challenge on AI crawlers alone stays unverifiable: Google's fetch says nothing about it). These pages are reported as "verified by Google's fetch
   on <last_crawl>", never as a live check: they stay out of the rows and raise or close no regression. Crawler results
   gain `google_verified`; `unverifiable` counts only the pages left. Where `covered`, the `crawler vantage <domain>`
   owner action closes (publish-index raises none). The dashboard Unlock step `bypass` counts as done when the token is
@@ -310,11 +311,13 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   and without any `vantage` record the token alone decides.
 - `duplicate_draft` (auto_fix kind, opt-in; `control.FIXES` and the API's FIXES carry the switch): one job per site per
   run from `data/fixes/<domain>-duplicates.json` (entries gain `kinds`: `{post id: "posts"|"pages"}`), never for the
-  homepage or an address whose served copy is unknown. Fix record: `{"fix": "duplicate_draft", "url", "served_id",
+  homepage or an address whose served copy is unknown. Duplicates are grouped by `exact_key` (a `?lang=` copy at its own
+  address is none), and a copy whose own link is another exact address is never changed. Fix record: `{"fix": "duplicate_draft", "url", "served_id",
   "draft_id", "post_id", "before": {"status", "slug"}, "after": {"status": "draft"}, "backup":
   "backups/<domain>/<id>-<day>-duplicate_draft.json", "live_status", "result": live | reverted | skipped | deferred |
   error | unconfirmed}`. A live re-check that does not show 200 serving the kept post (asked twice when it cannot be
   judged) restores the status and slug at once (`reverted`, retried after 7 days); a restore that fails is `error` with
-  an owner action `duplicate-restore-<domain>-<id>`, so no draft stands unconfirmed. The status change counts against `non_substantive_daily_cap` even
+  an owner action `duplicate-restore-<domain>-<id>`. A status change that raised and cannot be re-read gets the same
+  live re-check (restored when it fails); passing, it is `unconfirmed` and the next run reads the status again. The status change counts against `non_substantive_daily_cap` even
   with the helper. A drafted copy leaves the duplicates file; the `duplicate-permalinks-<domain>` action closes when
   none is left (executor `auto` while every listed address has a known served copy).

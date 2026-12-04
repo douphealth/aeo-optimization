@@ -435,3 +435,88 @@ def test_wordpress_status_calls_refuse_trash():
     wp = WordPress.__new__(WordPress)
     with pytest.raises(ValueError):
         wp.set_status("posts", 5, "trash")
+
+
+def _body(pid: int) -> str:
+    return f'<html><body class="single postid-{pid}"><p>x</p></body></html>'
+
+
+def test_a_copy_with_its_own_exact_address_is_never_drafted_nor_recorded(tmp_path, monkeypatch):
+    fr = "https://example.com/same/?lang=fr"         # norm_url merges it with /same/; exact_key keeps it apart
+    en, tr = fx._post(7, "same", "<p>en</p>"), {**fx._post(5, "same", "<p>fr</p>"), "link": fr}
+    wp = DraftWP([en, tr])
+    seen = fx._setup(tmp_path, monkeypatch, wp, lambda u: Fetched(url=u, status=200, final_url=u, text=_body(5 if "lang=fr" in u else 7)))
+    store.write_json(store.data("fixes", "example.com-duplicates.json"), {"checked": str(fx.DAY), "duplicates": [
+        {"url": DUP, "post_ids": [7, 5], "kinds": {"7": "posts", "5": "posts"}, "served_id": 7}]})
+    [rec] = fixer.run(fx._ctx(auto_fix=("duplicate_draft",)), fx.SITE, apply=True)["log"]
+    assert rec["result"] == "skipped" and "its own address" in rec["detail"]
+    assert wp.status[5] == "publish" and wp.calls == []
+    dupes: list = []
+    fixer.site_posts(wp, duplicates=dupes)           # the listing never records a translation as a duplicate
+    assert dupes == []
+
+
+def test_an_unreadable_status_change_is_live_checked_and_asked_again(tmp_path, monkeypatch):
+    class Flaky(DraftWP):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            self.reads = 0
+
+        def set_status(self, kind, pid, status, slug=None):
+            super().set_status(kind, pid, status, slug)
+            if status == "draft":
+                raise ConnectionError("reset after commit")
+            return status
+
+        def post_state(self, kind, pid):
+            self.reads += 1
+            if self.reads == 2:
+                raise ConnectionError("down")
+            return super().post_state(kind, pid)
+    wp = Flaky([fx._post(7, "same", "<p>k</p>"), fx._post(5, "same", "<p>c</p>")])
+    seen = fx._setup(tmp_path, monkeypatch, wp, lambda u: _served(7))
+    store.write_json(store.data("fixes", "example.com-duplicates.json"), {"checked": str(fx.DAY), "duplicates": [
+        {"url": DUP, "post_ids": [7, 5], "kinds": {"7": "posts", "5": "posts"}, "served_id": 7}]})
+    ctx = fx._ctx(auto_fix=("duplicate_draft",))
+    [rec] = fixer.run(ctx, fx.SITE, apply=True)["log"]
+    assert rec["result"] == "unconfirmed" and len(seen) == 2 and "next run reads" in rec["detail"]   # live re-check ran
+    fixes = store.read_json(store.data("fixes", "example.com.json"))
+    assert [j["draft_id"] for j in fixer.duplicate_jobs(ctx, fx.SITE, fixes)] == [5]                 # asked again
+    ctx2 = fx._ctx(auto_fix=("duplicate_draft",))
+    ctx2.day = fx.DAY + timedelta(days=1)
+    [rec2] = fixer.run(ctx2, fx.SITE, apply=True)["log"]
+    assert rec2.get("resolved") and "already draft" in rec2["detail"]
+    assert store.read_json(store.data("fixes", "example.com-duplicates.json"))["duplicates"] == []
+
+    # unreadable and the address fails afterwards: restored at once, as for any draft
+    state = {"n": 0}
+
+    def flip(u):
+        state["n"] += 1
+        return _served(7) if state["n"] == 1 else _served(7, 404)
+    wp = Flaky([fx._post(7, "same", "<p>k</p>"), fx._post(5, "same", "<p>c</p>")])
+    fx._setup(tmp_path / "b", monkeypatch, wp, flip)
+    store.write_json(store.data("fixes", "example.com-duplicates.json"), {"checked": str(fx.DAY), "duplicates": [
+        {"url": DUP, "post_ids": [7, 5], "served_id": 7}]})
+    [rec] = fixer.run(fx._ctx(auto_fix=("duplicate_draft",)), fx.SITE, apply=True)["log"]
+    assert rec["result"] == "reverted" and wp.status[5] == "publish"
+
+
+def test_ai_only_challenges_are_not_covered_by_googles_fetch(tmp_path, monkeypatch):
+    pages = eng._pages(10)
+    sd = searchdata.SearchData("example.com")
+    sd.index = {norm_url(u): _row(u) for u in pages}
+    eng._wire(monkeypatch, tmp_path, pages, sd=sd)
+    real = crawler.fetch_as
+
+    def fetch_as(url, ua, timeout=20, headers=None, follow=True, **kw):
+        if ua in crawler.AI_CRAWLERS:       # Googlebot and a browser get through: the challenge is about AI crawlers
+            return Fetched(url=url, status=403, final_url=url, text=CHALLENGE, headers={"content-type": "text/html"}, bytes=10)
+        return real(url, ua, timeout=timeout, headers=headers, follow=follow, **kw)
+    monkeypatch.setattr(crawler, "fetch_as", fetch_as)
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=100)
+    store.add_action("example.com", "Add a WAF rule", "crawler monitor", "Owner", key="crawler vantage example.com")
+    res = crawler.run(eng._ctx(eng.DAY, []), site)
+    base = store.read_json(store.data("crawl", "example.com.json"))
+    assert res["google_verified"] == 0 and base["vantage"]["covered"] is False and base["google_fetch"] == {}
+    assert [a for a in store.open_actions("example.com") if a["key"] == "crawler vantage example.com"]

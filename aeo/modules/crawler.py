@@ -11,8 +11,8 @@ every sitemap URL is checked within 7 runs however far apart the runs are; the r
 rules that keep search or AI crawlers off sitemap URLs become owner actions (read-only: never edited from here). They
 close (C6 sweep) only after a run that read robots.txt and the whole sitemap; an AI-training opt-out the owner closed is
 not raised again until robots.txt blocks another training token, or blocks one again after lifting it.
-Pages the runner cannot see (a bot challenge, or the runner itself refused) are classified from Google's own fetch
-instead: a URL Inspection row with page fetch SUCCESSFUL and indexing allowed makes the page "verified by Google's fetch
+Pages the runner cannot see as Googlebot (a bot challenge, or the runner itself refused) are classified from Google's
+own fetch instead (pages where only AI crawlers are challenged stay unverifiable): a URL Inspection row with page fetch SUCCESSFUL and indexing allowed makes the page "verified by Google's fetch
 on <last_crawl>" (baseline `google_fetch`, `vantage`). That is never a live check: those pages raise and close no
 regression. When it covers FALLBACK_COVERS of them, no owner bypass step is asked (the vantage action closes).
 """
@@ -866,8 +866,12 @@ def run(ctx: Ctx, site: Site) -> dict:
         jobs = [j for j in jobs if j[0] not in unverifiable]
         facts = {k: v for k, v in facts.items() if k.split("|")[0] not in unverifiable}
     # Pages this runner cannot see are classified from Google's own fetch instead (URL Inspection rows). Never a live
-    # check: they stay out of `jobs` and `facts`, so they neither raise nor close a regression.
-    by_google = google_fetch(sd, unverifiable)
+    # check: they stay out of `jobs` and `facts`, so they neither raise nor close a regression. Only pages whose own
+    # Googlebot fetch the runner could not see qualify: when Googlebot gets through and only AI crawlers are
+    # challenged, Google's fetch says nothing about the challenge (it may be the site's own AI-bot rule), so those
+    # pages stay unverifiable and the site is not covered.
+    google_blind = {u for u in unverifiable if blocked(all_facts.get(f"{u}|Googlebot") or {})}
+    by_google = google_fetch(sd, google_blind)
     still = sorted(u for u in unverifiable if u not in by_google)
     covered = bool(unverifiable) and len(by_google) >= FALLBACK_COVERS * len(unverifiable)
     if by_google:

@@ -65,10 +65,12 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   Switching Code Snippets on starts every snippet stored there as active: the installer switches those off at once
   and lists them in `data/helper/` (`aeo helper reactivate=ID,…` restores them). Never re-enable them unasked.
 
-- Google's fetch (URL Inspection) may classify pages the runner cannot see, always labelled "verified by Google's
-  fetch on <last_crawl>", never as live: it never raises or closes a crawler regression.
+- Google's fetch (URL Inspection) may classify pages the runner cannot see as Googlebot, always labelled "verified by
+  Google's fetch on <last_crawl>", never as live: it never raises or closes a crawler regression, and never stands in
+  for a challenge on AI crawlers alone.
 - `duplicate_draft` only ever sets an unserved duplicate copy to draft (never trash or delete), after a cache-bypassing
-  fetch shows the kept post served, with a JSON backup, a live re-check and an immediate restore if the check fails.
+  fetch shows the kept post served, with a JSON backup, a live re-check and an immediate restore if the check fails;
+  copies at another exact address (`?lang=`) are never duplicates.
 - A missing `INDEXNOW_KEY` is "not used", never a problem or an ask: Bing URL Submission covers Bing.
 - Bing crawl-issue codes are Bing's last crawl, not the current state: re-check before reporting a URL as broken.
   Bing's crawl stats code_* columns (and in_index) are running counts of URLs, not events per day: compare, never sum.

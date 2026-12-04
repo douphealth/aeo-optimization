@@ -628,8 +628,9 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list 
     pages (contact, privacy), pages about the site itself (about, editorial policy, methodology, disclaimers)
     or `exclude` (pages Google rejected: noindex, 404, redirect). Two published items at one address are resolved
     through `wp.find` (the copy the live page serves); when it cannot tell, the address is left out. With
-    `duplicates` (a list), every address with two or more published items is added to it as
-    {"url", "post_ids", "served_id"} (served_id None when the live page names none of them)."""
+    `duplicates` (a list), every exact address (exact_key: query kept, so ?lang= translations are apart) with two or
+    more published items is added to it as {"url", "post_ids", "served_id"} (served_id None when the live page names
+    none of them)."""
     out, seen = {}, {}
     for post in wp.all_posts():
         key = norm_url(post["link"])
@@ -647,9 +648,22 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list 
         except Exception:      # NoAccess, network: an address the engine cannot resolve is never edited
             served, unknown = None, True
         if duplicates is not None:
-            duplicates.append({"url": posts[0]["link"], "post_ids": [p["id"] for p in posts],
-                               "kinds": {str(p["id"]): p.get("kind") for p in posts if p.get("kind")},
-                               "served_id": served["id"] if served else None, **({"unknown": True} if unknown else {})})
+            exact: dict[str, list] = {}
+            for p in posts:
+                exact.setdefault(exact_key(p["link"]), []).append(p)
+            for same in exact.values():
+                if len(same) < 2:    # its own exact address (a ?lang= translation): no duplicate
+                    continue
+                s, unk = served, unknown
+                if len(same) < len(posts):
+                    try:
+                        s, unk = wp.find(same[0]["link"]), False
+                    except Exception:
+                        s, unk = None, True
+                    s = s if s and s["id"] in {p["id"] for p in same} else None
+                duplicates.append({"url": same[0]["link"], "post_ids": [p["id"] for p in same],
+                                   "kinds": {str(p["id"]): p.get("kind") for p in same if p.get("kind")},
+                                   "served_id": s["id"] if s else None, **({"unknown": True} if unk else {})})
         if key not in out:
             continue
         if served:
@@ -705,7 +719,9 @@ def duplicate_jobs(ctx: Ctx, site: Site, fixes: list[dict]) -> list[dict]:
     doc = store.read_json(store.data("fixes", f"{site.domain}-duplicates.json"), {}) or {}
     dupes = doc.get("duplicates") if isinstance(doc, dict) else None
     recent = str(ctx.day - timedelta(days=RETRY_SKIPPED_AFTER_DAYS))
-    done = {f.get("post_id") for f in fixes if isinstance(f, dict) and f.get("fix") == "duplicate_draft" and f.get("result") in COUNTED}
+    # an "unconfirmed" status change is asked again: the next run reads the copy's status (a draft resolves it)
+    done = {f.get("post_id") for f in fixes if isinstance(f, dict) and f.get("fix") == "duplicate_draft"
+            and f.get("result") in COUNTED and f.get("result") != "unconfirmed"}
     waiting = {f.get("draft_id") for f in fixes if isinstance(f, dict) and f.get("fix") == "duplicate_draft"
                and f.get("result") in ("skipped", "error", "reverted") and str(f.get("date", "")) > recent}
     out = []
@@ -736,7 +752,9 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
     modified), the status change, and a second cache-bypassing fetch (asked once more after a pause when it cannot be
     judged): 200 naming the kept post makes it live; anything else (404/410, another post, a challenge, no answer)
     restores the copy's status and slug at once ("reverted"), so no draft stands unconfirmed. A restore that fails is an
-    error with an owner action."""
+    error with an owner action. A status change that raised and cannot be re-read is treated as a draft for the live
+    re-check (restored when the address fails it); when the address is fine it is "unconfirmed" and asked again next
+    run. A copy whose own link is another exact address than `url` (only the path is shared) is never changed."""
     url, keep_id, pid = job["url"], int(job["served_id"]), int(job["draft_id"])
     rec = {"date": str(ctx.day), "url": url, "fix": "duplicate_draft", "result": "skipped", "detail": "",
            "served_id": keep_id, "draft_id": pid}
@@ -767,12 +785,18 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
     if norm_url(str(state.get("link") or "")) != norm_url(url):
         rec["detail"] = f"post {pid} is no longer at this address ({state.get('link')}): not changed"
         return rec
+    if exact_key(str(state["link"])) != exact_key(url):
+        # same path, another exact address (?lang=fr, a www/http variant): the copy can be served there (a
+        # translation), so it is no duplicate of this page
+        rec["detail"] = f"post {pid} has its own address {state['link']}: not a duplicate of {url}, not changed"
+        return rec
     if not apply:
         rec.update(result="planned", detail=f"would set post {pid} to draft; the live page serves post {keep_id}")
         return rec
     before = {k: state.get(k) for k in ("id", "status", "slug", "link", "modified")}
     rec.update(post_id=pid, before={"status": before["status"], "slug": before["slug"]},
                backup=_backup_json(site, {"id": pid, "kind": state["kind"]}, ctx.day, "duplicate_draft", before))
+    unsure = ""
     try:
         got = wp.set_status(state["kind"], pid, "draft")
     except NoAccess:
@@ -782,8 +806,8 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
         try:
             again = wp.post_state(state["kind"], pid)
         except Exception as exc2:
-            rec.update(result="unconfirmed", detail=f"status change raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
-            return rec
+            # the copy may be a draft now: the live re-check (and, if needed, the restore) runs as for a draft
+            again, unsure = {"status": "draft"}, f"status change raised {type(exc).__name__}; re-read raised {type(exc2).__name__}"
         got = (again or {}).get("status") or ""
         if got != "draft":
             rec.update(result="error", detail=f"status change failed: {type(exc).__name__}: {str(exc)[:160]}")
@@ -791,8 +815,9 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
     if got != "draft":
         rec.update(result="error", detail=f"WordPress answered status {got or 'none'}, not draft; nothing else changed")
         return rec
-    rec["after"] = {"status": "draft"}
-    what = f"post {pid} (the unserved copy) set to draft; backup {rec['backup']}"
+    rec["after"] = {"status": "unknown" if unsure else "draft"}
+    what = (f"post {pid} (the unserved copy) may be a draft now ({unsure}); backup {rec['backup']}" if unsure else
+            f"post {pid} (the unserved copy) set to draft; backup {rec['backup']}")
     for wait in (2, 10):      # a second look only when the first cannot be judged (no answer, a challenge)
         time.sleep(wait)
         after = fetch_as(busted(url), "Googlebot")
@@ -801,6 +826,10 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
     now = _served(after.text) if not _live_ok(after) else set()
     rec["live_status"] = after.status
     if not _live_ok(after) and keep_id in now:
+        if unsure:   # the address is fine either way; the next run reads the copy's status again (duplicate_jobs)
+            rec.update(result="unconfirmed", detail=f"{what}; the live page still answers 200 serving post {keep_id}, on a "
+                                                    "cache-bypassing fetch; the next run reads the copy's status again")
+            return rec
         rec.update(result="live", detail=f"{what}; the live page still answers 200 serving post {keep_id}, on a cache-bypassing fetch")
         return rec
     seen = (_live_ok(after) or f"the live page answered HTTP 200 naming post(s) {', '.join(map(str, sorted(now))) or 'none'}")
