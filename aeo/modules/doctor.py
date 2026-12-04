@@ -299,9 +299,11 @@ def freshness_line(domain: str) -> str:
                 f"→ check the property type and the service account's access") if gsc.get("coverage_low") else ""
     ev = gsc.get("inspection") if isinstance(gsc.get("inspection"), dict) else {}
     if coverage and gsc.get("coverage_cause") == "index_loss" and _d(ev.get("date")):
+        sup = ((store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}).get("suppression") or {})
+        todo = ("site-level suppression: check Search Console → Security & Manual actions, Removals and Crawl stats"
+                if sup.get("suppressed") else "internal links, sitemap hygiene, recrawl")
         coverage = (f"Google indexes {ev.get('indexed', 0)} of {ev.get('inspected', 0)} inspected sitemap URLs "
-                    f"(URL Inspection {store.fmt_short(_d(ev['date']))}) → index loss, not the property: "
-                    f"internal links, sitemap hygiene, recrawl")
+                    f"(URL Inspection {store.fmt_short(_d(ev['date']))}) → index loss, not the property: {todo}")
     if not bad:
         return f"⚠ Data: {coverage}" if coverage else ""
     env = rep.get("secrets_in_this_run") or {}
