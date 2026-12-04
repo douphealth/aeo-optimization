@@ -11,6 +11,9 @@ Daily and portfolio-wide, read-only on Google:
   data/google/impact/<update-id>/<domain>.json              each site's before/after for a completed core or spam update,
   reports/<day>/google-update/<update-id>/<domain>.md       written once per update per site, from end + 7 days
   data/google/impact-held.json                              updates another update's hold keeps waiting, per site
+  data/google/loss/<domain>.json                            weeks where impressions fell by half or more (16-month
+                                                            history, searchdata.pull_history_16m), each marked with the
+                                                            update windows that touched it (date_loss)
 Overlapping updates are measured once: before and after windows stop short of other core and spam updates, and an
 update with no clean window of its own is recorded as confounded, with no action.
 A network failure keeps the previous file: the engine never forgets an update because Google was unreachable.
@@ -692,6 +695,88 @@ def site_impact(ctx, site, day: date) -> dict:
     return out
 
 
+# ---------------- dating a site's loss against the update windows ----------------
+
+LOSS_BEFORE_WEEKS = 4
+LOSS_AFTER_WEEKS = 4
+LOSS_MIN_AFTER_WEEKS = 2
+LOSS_MIN_WEEKLY_IMPR = 70      # 10 impressions a day before the drop, at least
+LOSS_DROP_PCT = -50.0
+LOSS_KEEP = 3
+
+
+def _weekly(domain: str) -> tuple[list[dict], str]:
+    """Full Monday-to-Sunday weeks of site totals, from the 16-month history when it exists, else gsc_daily.csv.
+    Days inside the covered range without a row had no impressions and count as 0."""
+    from ..searchdata import daily_16m
+    rows, meta = daily_16m(domain)
+    source = "gsc_daily_16m.csv"
+    a, b = _d(meta.get("start")), _d(meta.get("end"))
+    days = {r["date"]: (r["clicks"], r["impressions"]) for r in rows}
+    if not days:
+        source = "gsc_daily.csv (90 days)"
+        days = {d: (v[0], v[1]) for d, v in _read_daily(domain).items()}
+        a = b = None
+    if not days:
+        return [], ""
+    a = a or _d(min(days))
+    b = b or _d(max(days))
+    first = a + timedelta(days=(7 - a.weekday()) % 7)       # the first Monday inside the range
+    out = []
+    w = first
+    while w + timedelta(days=6) <= b:
+        c = i = 0.0
+        for n in range(7):
+            v = days.get(str(w + timedelta(days=n)), (0.0, 0.0))
+            c, i = c + v[0], i + v[1]
+        out.append({"week_start": str(w), "clicks": int(round(c)), "impressions": int(round(i))})
+        w += timedelta(days=7)
+    return out, source
+
+
+def date_loss(domain: str, day: date) -> dict | None:
+    """The weeks where Search Console impressions stepped down by half or more (mean of the LOSS_AFTER_WEEKS weeks
+    from it against the LOSS_BEFORE_WEEKS before it), each marked with the Google updates whose rollout touched that
+    week or the one before. A coincidence in time, not proof of cause. None without daily data."""
+    weeks, source = _weekly(domain)
+    if not weeks:
+        return None
+    cands = []
+    for i in range(LOSS_BEFORE_WEEKS, len(weeks) - LOSS_MIN_AFTER_WEEKS + 1):
+        pre = weeks[i - LOSS_BEFORE_WEEKS:i]
+        post = weeks[i:i + LOSS_AFTER_WEEKS]
+        before = sum(w["impressions"] for w in pre) / len(pre)
+        after = sum(w["impressions"] for w in post) / len(post)
+        if before < LOSS_MIN_WEEKLY_IMPR:
+            continue
+        change = _pct(after, before)
+        if change is not None and change <= LOSS_DROP_PCT:
+            cands.append((change, i, before, after, pre, post))
+    drops: list[dict] = []
+    for change, i, before, after, pre, post in sorted(cands, key=lambda c: (c[0], c[1])):
+        if any(abs(i - d["_i"]) < LOSS_BEFORE_WEEKS for d in drops):
+            continue                    # the same step seen from a neighbouring week
+        ws = _d(weeks[i]["week_start"])
+        lo, hi = ws - timedelta(days=7), ws + timedelta(days=6)
+        near = [u for u in _updates() if _d(u.get("start")) and _d(u["start"]) <= hi and (_d(u.get("end")) or day) >= lo]
+        drops.append({"_i": i, "week_start": str(ws), "week_end": str(ws + timedelta(days=6)), "change_pct": change,
+                      "impressions_per_week_before": round(before), "impressions_per_week_after": round(after),
+                      "clicks_before": sum(w["clicks"] for w in pre), "clicks_after": sum(w["clicks"] for w in post),
+                      "weeks_after": len(post), "updates": [u.get("name") for u in near],
+                      "update_ids": [u.get("id") for u in near]})
+        if len(drops) >= LOSS_KEEP:
+            break
+    held, why = evaluation_hold(day, domain)
+    for d in drops:
+        d.pop("_i")
+        # a drop inside the newest weeks may be an update still settling: dated, not judged
+        d["held"] = why if held and _d(d["week_start"]) >= day - timedelta(days=7 * (LOSS_AFTER_WEEKS + 1)) else ""
+    return {"updated": str(day), "source": source, "start": weeks[0]["week_start"], "end": weeks[-1]["week_start"],
+            "weeks": weeks, "drops": drops,
+            "note": ("Weeks where impressions per week fell by half or more (4 weeks after vs 4 before), with the Google "
+                     "updates rolling out that week or the week before. Coincidence in time, not proof of cause.")}
+
+
 # ---------------- run ----------------
 
 def _now() -> str:
@@ -733,8 +818,19 @@ def run(ctx, sites=None) -> dict:
             ctx.log(f"[{site.domain}] updates impact FAILED: {res['error']}")
         if res:
             impact[site.domain] = res
+    loss = {}
+    for site in sites:
+        try:
+            doc = date_loss(site.domain, day)
+        except Exception as exc:   # one site's data must never stop the others
+            ctx.log(f"[{site.domain}] updates loss dating FAILED: {type(exc).__name__}: {exc}")
+            continue
+        if doc is not None:
+            store.write_json(store.data("google", "loss", f"{site.domain}.json"), doc)
+            loss[site.domain] = [f"{d['week_start']} {d['change_pct']:+.0f}%" + (f" ({', '.join(d['updates'])})" if d["updates"] else "")
+                                 for d in doc["drops"]]
     phase = phase_on(day)
     store.log_run("updates", "portfolio", f"{phase['state']}" + (f": {phase['update']}" if phase["update"] else "")
                   + (f" · {len(errors)} fetch errors" if errors else ""), day)
     return {"phase": phase["state"], "update": phase["update"], "updates": len(ups), "docs_new": len(new_docs(day)),
-            "fetch_errors": errors, "impact": impact}
+            "fetch_errors": errors, "impact": impact, "loss": loss}

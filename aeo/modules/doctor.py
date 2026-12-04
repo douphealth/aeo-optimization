@@ -184,16 +184,31 @@ def coverage_text(low: list[tuple[str, dict]]) -> str:
 
 
 def index_loss_text(lost: list[tuple[str, dict]]) -> str:
-    """URL Inspection says Google has not indexed most of the sitemap: the low Search Analytics coverage is real."""
-    parts = []
+    """URL Inspection says Google has not indexed most of the sitemap: the low Search Analytics coverage is real.
+    Where the indexation check found a site-level suppression (Google has almost stopped crawling the site), the Do
+    next is the owner's Search Console checks instead of links and recrawls."""
+    parts, suppressed = [], []
     for d, v in lost:
         ev = v["inspection"]
         when = ev["date"] if ev["oldest"] == ev["date"] else f"{ev['oldest']} to {ev['date']}"
         states = ", ".join(f"{s} {n}" for s, n in ev["states"].items())
+        sup = (store.read_json(store.data("indexation", f"{d}.json"), {}) or {}).get("suppression") or {}
+        crawl = ""
+        if sup.get("suppressed"):
+            suppressed.append(d)
+            crawl = f"; Google crawled {sup['crawled_30d']} of {sup['total']} within 30 days ({sup['crawl_recency']:.1%})"
         parts.append(f"{d} {ev['indexed']} of {ev['inspected']} inspected sitemap URLs indexed ({states}; inspected {when}), "
-                     f"Search Analytics sees {v['pages']} page(s)")
-    return ("Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: "
-            + "; ".join(parts) + ". Do next: agent: link the unindexed URLs from indexed pages (internal-link plan); "
+                     f"Search Analytics sees {v['pages']} page(s){crawl}")
+    head = "Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: " + "; ".join(parts)
+    if suppressed:
+        rest = [d for d, _ in lost if d not in suppressed]
+        return (head + f". Do next: Owner ({', '.join(suppressed)}: site-level suppression, Google has almost stopped crawling): "
+                "Search Console > Security & Manual actions (manual actions and security issues), Indexing > Removals, "
+                "Settings > Crawl stats; if there is a manual action, fix the stated issue and file a reconsideration "
+                "request. Links and recrawl requests will not move a suppressed site"
+                + (f". {', '.join(rest)}: agent: link the unindexed URLs from indexed pages (internal-link plan); Eng: keep "
+                   "the sitemap to indexable, canonical, 200 URLs" if rest else ""))
+    return (head + ". Do next: agent: link the unindexed URLs from indexed pages (internal-link plan); "
             "Eng: keep the sitemap to indexable, canonical, 200 URLs; Owner: after that, resubmit the sitemap and request "
             "a recrawl of the most valuable URLs in Search Console by hand (per-URL list: indexation report)")
 
