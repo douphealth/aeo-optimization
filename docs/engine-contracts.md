@@ -219,3 +219,66 @@ Every object under `sites.<domain>` except `wordpress` is one source with a `sta
 dashboard's "Data sources and freshness" table makes one row of each, and a site's `data_status` reads the same map.
 A site whose data could not be read is `{"error": "…"}`. Per-source freshness against its cadence sits only at
 `freshness.<domain>` (the Growth intelligence view reads it there); `freshness.stale` lists the sources that are not ok.
+
+## C11. Engine v4 (December 2026): priorities, AI visibility without keys, internal links, own clock
+
+### C11.A Action priority fields (written by the PRIO stream's aeo/priority.py onto every OPEN action in data/actions.json)
+- "priority": "P1" | "P2" | "P3" | "P4". P1 is the highest. app.js already sorts on `a.priority` first.
+- "value": number | null. An estimate, always "est." and in `unit`; null = unvalued.
+- "unit": "clicks/28d" | "ai_sessions/28d" | "pages" | null. Never added across units.
+- "basis": short text naming the evidence, e.g. "GSC 28d: 1,676 impr at pos 6.4" or "constant (no data)".
+- "confidence": "high" | "medium" | "low".
+- "executor": "auto" (an auto_fix kind the fixer will do), "owner" (needs the owner), or "info" (monitor only, never in Do next).
+Existing fields are unchanged; `impact` stays for backward compatibility.
+
+### C11.B AI visibility without keys (written by the GEO stream into data/geo/<domain>.json under "ai_visibility")
+```
+"ai_visibility": {
+  "status": "measured" | "too_few" | "missing",       # too_few = under 10 AI sessions in the period
+  "period": {"start": "YYYY-MM-DD", "end": "YYYY-MM-DD"},          # last 28 days of GA4 data
+  "prior":  {"start": ..., "end": ...} | null,                     # the 28 days before, when the history covers them
+  "sessions": int | null, "prior_sessions": int | null,
+  "by_source": [{"source": "chatgpt.com", "sessions": int, "prior": int | null}],              # max 10
+  "pages": [{"url": str, "sessions": int, "sources": [str],
+             "google_index": "indexed" | "not_indexed" | "unknown", "google_verdict": str | null,
+             "bing_ai_citations": int | null, "answer_first": bool | null, "crawlers_ok": bool | null}],  # max 20
+  "eligible": {"checked": int, "eligible": int},       # important pages that are indexed, crawlable by AI search bots and answer-first
+  "bing_ai": {"status": "measured" | "missing", "period": {"start", "end"} | null, "citations": int | null,
+              "pages": [{"url": str, "citations": int}], "queries": [{"query": str, "citations": int}]},   # max 10 each
+  "losses": [{"url": str, "prior": int, "recent": int, "note": str}],
+  "updated": "YYYY-MM-DD"
+}
+```
+Missing data is null or "missing", never 0. Sessions are never added to clicks or money.
+
+### C11.C Internal redirect findings (written by the ENG stream's crawler as data/crawl/<domain>-redirects.json; read by the FIX stream)
+```
+{"checked": "YYYY-MM-DD",
+ "links": [{"source": url, "href": exact href as written, "status": 301|302|404|..., "location": url | null,
+            "final_status": int | null, "final_canonical_self": bool | null}]}
+```
+Capped at 50 unique hrefs checked per site per run.
+
+### C11.D Autopilot health (doctor, GEO stream)
+data/connections.json "freshness" gains the source "autopilot": {"status", "end" (last finished slot date),
+"age_days", "cadence_days": 1, "stale": bool, "last_morning": "YYYY-MM-DD" | null, "last_afternoon": "YYYY-MM-DD" | null}.
+
+### C11.E Other v4 files
+- `data/fixes/<domain>-duplicates.json`: `{"checked", "duplicates": [{"url", "post_ids", "served_id"}]}`. Two published
+  posts at one address; one owner action per site asks to trash the unserved copy (never deleted by the engine).
+- New fix records in `data/fixes/<domain>.json`: `meta_trim` (before, after, backup), `internal_redirect` (links, hrefs,
+  redirects), `seo_meta` / `seo_meta_revert` (before, after, backup, by); older records may gain `rechecked`.
+- `data/search/<domain>/ai_referrals_history.csv` (date, property, source, landing, channel, sessions, new_users,
+  key_events): append-only; each pull re-fetches the last 3 covered days and replaces only those rows. Two GA4 properties
+  of one site are never added unless `ga4_streams: separate`.
+- `data/search/<domain>/gsc_daily_16m.csv`, `gsc_page_weekly_16m.csv` (16-month backfill, monthly), `index_stale.json`
+  (sitemap leavers, labelled stale after one re-inspection), `data/google/loss/<domain>.json` (drop weeks vs updates).
+- `data/indexation/<domain>.json` gains `suppression` (`suppressed`, `crawl_recency`, `linked_unknown`), `inventory` and
+  `crawl_signal`; history rows are daily. `site_suppression` replaces per-page discovery work on a suppressed site.
+- `data/actions-archive/<yyyy-mm>.jsonl`: done actions older than 30 days (`priority.archive`; `priority.history` reads
+  them back).
+- `data/bing/ai-performance/<domain>/*.csv`: Bing Webmaster AI Performance exports dropped in by the owner (no API).
+- Own clock: `.github/workflows/aeo-tick.yml` waits in the `aeo-tick` environment (50-minute wait timer), runs
+  `python -m aeo.wake` (standard library only) and dispatches the autopilot when a slot is due; `aeo.wake.slot_due` is the
+  single rule `cli.resolve_slot` also uses. A morning catches up yesterday's missed publish-to-index (before the doctor)
+  and the weekday-bound steps of the past six days that no run record lists (`cli.catch_up`).

@@ -12,17 +12,56 @@ import re
 from collections import Counter
 from datetime import date, timedelta
 
-from .. import store
+from .. import priority, store
 from ..config import Site, norm_url
 from . import Ctx, doctor, publish, updates
 
 DOC_LINES = 2
 
-ISSUE_WORDS = {
-    "no_direct_answer": ("direct answer", "answer-first", "drafted answer", "replace the intro"),
-    "no_lists_tables": ("comparison table", "table"), "noindex": ("noindex",),
-    "meta_description_missing": ("meta description",), "title_length": ("title",), "no_article_schema": ("article/blogposting schema",),
-}
+# The audit code an action's wording asks to clear: exact phrases, so "rewrite the title and meta description" (a CTR
+# rewrite) maps to nothing and "shorten the meta description" is the length issue, never the missing one.
+ISSUE_PATTERNS = (
+    ("no_direct_answer", re.compile(r"direct answer|answer-first|drafted answer|replace the intro")),
+    ("no_lists_tables", re.compile(r"comparison table|\badd an? (?:list|table)\b")),
+    ("noindex", re.compile(r"\bremove (?:the )?(?:robots )?noindex\b")),
+    ("meta_description_missing", re.compile(r"\badd an? meta description\b")),
+    ("meta_description_length", re.compile(r"\b(?:shorten|lengthen) the meta description\b")),
+    ("title_length", re.compile(r"\b(?:shorten|lengthen) the title\b")),
+    ("no_article_schema", re.compile(r"article/blogposting schema")),
+)
+GROUPED = re.compile(r"\bon (\d+) (?:new/updated )?page\(s\)")
+# the sources that raise an action from an audit code the page had: only there does the code's absence mean "resolved".
+# A Search Console ask that merely mentions a "direct answer" (seo:striking) never had the code, so its absence proves nothing.
+AUDIT_SOURCES = ("docs pass", "publish-to-index", "crawler monitor")
+
+
+def evaluated(code: str, page: dict) -> bool:
+    """Whether the audit tested `code` on this page (aeo/score.py): answers, lists and article schema only on articles
+    (lists from 600 words, article schema only where JSON-LD exists), a title's length only when it has one. An issue
+    the audit never looked for is not "resolved"."""
+    article = page.get("kind") == "article"
+    codes = {i.get("code") for i in page.get("issues", [])}
+    if code == "no_direct_answer":
+        return article
+    if code == "no_lists_tables":
+        return article and (page.get("words") or 0) >= 600
+    if code == "no_article_schema":
+        return article and "no_jsonld" not in codes and bool(page.get("types"))
+    if code == "title_length":
+        return "title_missing" not in codes
+    return code in ("noindex", "meta_description_missing", "meta_description_length")
+
+
+def _urls(row: dict) -> list[str]:
+    """Every page an action covers. A grouped row ("on 32 page(s), e.g. ...") counts only with its full list
+    (`urls`); with one page its example is the list; without a list it covers nothing that can be checked."""
+    if row.get("urls"):
+        return [str(u) for u in row["urls"]]
+    g = GROUPED.search(row["action"])
+    if g and int(g.group(1)) != 1:
+        return []
+    m = re.search(r"https?://\S+", row["action"] + " " + row.get("link", ""))
+    return [m.group(0).rstrip(".,)")] if m else []
 
 
 def verify_done(row: dict, audit_rows: dict, alerts: list[dict], since: str) -> str:
@@ -32,15 +71,16 @@ def verify_done(row: dict, audit_rows: dict, alerts: list[dict], since: str) -> 
     text = row["action"].lower()
     if re.search(r"\bfaq ?page\b|\bfaq (schema|markup)\b", text):   # retired ask, whatever the page says now
         return "no longer an action: Google stopped showing FAQ rich results on 2026-05-07 (developers.google.com/search/updates)"
-    m = re.search(r"https?://\S+", row["action"] + " " + row.get("link", ""))
-    page = audit_rows.get(norm_url(m.group(0).rstrip(".,)"))) if m else None
-    if page and page.get("checked", "") > row["added"]:
-        codes = {i["code"] for i in page.get("issues", [])}
-        for code, words in ISSUE_WORDS.items():
-            if any(w in text for w in words) and code not in codes:
-                return f"audit {page['checked']}: {code} resolved on {page['url']}"
-        if "table" in text and page.get("tables"):
-            return f"audit {page['checked']}: table present"
+    wanted = [code for code, rx in ISSUE_PATTERNS if rx.search(text)] if row.get("source") in AUDIT_SOURCES else []
+    urls = _urls(row)
+    pages = [audit_rows.get(norm_url(u)) for u in urls]
+    if urls and all(p and p.get("checked", "") > row["added"] for p in pages):
+        if wanted and all(evaluated(c, p) and c not in {i["code"] for i in p.get("issues", [])} for p in pages for c in wanted):
+            last = max(p["checked"] for p in pages)
+            where = pages[0]["url"] if len(pages) == 1 else f"all {len(pages)} pages"
+            return f"audit {last}: {', '.join(wanted)} resolved on {where}"
+        if "table" in text and all(p.get("tables") for p in pages):
+            return f"audit {max(p['checked'] for p in pages)}: table present"
     q = re.search(r'"([^"]{8,})"', row.get("evidence", "") + " " + row["action"])
     if q:
         for al in alerts:
@@ -88,7 +128,7 @@ def _yesterday_lines(site: Site, start: date, end: date, closed: list[dict], own
         out.append(f"• tracking: {c['LOST NAME'] + c['LOST CITE']} lost, {c['TAKEOVER']} takeovers" + (f" ({comps.most_common(1)[0][0]})" if comps else "") + f", {c['WIN']} wins")
     if closed:
         out.append(f"• done: {len(closed)} tracker rows closed with evidence (#{', #'.join(str(r['id']) for r in closed[:4])})")
-    waiting = [r for r in store.open_actions(site.domain) if r["owner"] == owner]
+    waiting = priority.do_next([r for r in store.open_actions(site.domain) if r["owner"] == owner], 1)
     if waiting:
         out.append(f"• waiting on {owner}: {waiting[0]['action'][:90]}")
     return out
@@ -96,13 +136,14 @@ def _yesterday_lines(site: Site, start: date, end: date, closed: list[dict], own
 
 def _action_line(i: int, r: dict) -> str:
     link = r.get("link") or ""
-    return f"{i}. {r['owner']}: {r['action'][:180]}" + (f" · {link}" if link and link not in r["action"] else "")
+    return (f"{i}. {r['owner']}: {r['action'][:180]}" + (f" · {link}" if link and link not in r["action"] else "")
+            + (f" · {priority.label(r)}" if r.get("priority") else ""))
 
 
 def _choose(site: Site, limit: int) -> list[dict]:
-    rows = store.open_actions(site.domain)
-    rows.sort(key=lambda r: (-(r.get("impact") or 0), r["added"]))
-    return rows[:limit]
+    """The open actions to do first: by priority, then value (priority.sort_key); never a monitor-only row or one held
+    for a Google update."""
+    return priority.do_next(store.open_actions(site.domain), limit)
 
 
 def google_lines(day: date) -> tuple[list[str], list[str]]:
@@ -119,6 +160,8 @@ def _fit(room: int, shipped: list[str], docs: list[str]) -> tuple[list[str], lis
 
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
+    prio = priority.apply(ctx.cfg, day, [site])     # values, priorities, executors and holds for today
+    priority.archive(day)
     closed = maintain_tracker(site, day)
     details = ctx.master_link(site)
     if day.weekday() == 0:
@@ -157,12 +200,12 @@ def run(ctx: Ctx, site: Site) -> dict:
             lines += [f"• {n} of the top {min(50, len(weak))} pages: {code.replace('_', ' ')}" for code, n in gaps.most_common(min(3, room - 1))]
         lines += tail
         reply = publish(ctx, "standup", site, lines, limit=20)
-        return {"closed": len(closed), "post": [title, reply]}
+        return {"closed": len(closed), "priority": prio, "post": [title, reply]}
     y = day - timedelta(days=1)
     actions = _choose(site, 3)
     shipped = _yesterday_lines(site, y, y, closed, ctx.owner)
     open_rows = store.open_actions(site.domain)
-    mine = sum(1 for r in open_rows if r["owner"] == ctx.owner)
+    mine = sum(1 for r in open_rows if r["owner"] == ctx.owner and priority.doable(r))
     n_shipped = next((int(m.group(1)) for l in shipped for m in [re.search(r"shipped: (\d+)", l)] if m), 0)
     lines = [f"*AEO daily — {store.fmt_day(day)}* · {n_shipped} shipped yesterday · {len(open_rows)} open actions ({mine} on {ctx.owner})", "*Do today*"]
     lines += [_action_line(i, r) for i, r in enumerate(actions, 1)] or ["Nothing open."]
@@ -173,4 +216,4 @@ def run(ctx: Ctx, site: Site) -> dict:
     room = 12 - len(lines) - 2 - (1 if stale else 0)
     shipped, docs = _fit(room, shipped or ["• nothing shipped or flagged yesterday"], docs)
     lines += ["*Yesterday*"] + shipped + docs + ([stale] if stale else []) + [f"Details → {details}"]
-    return {"closed": len(closed), "post": publish(ctx, "standup", site, lines)}
+    return {"closed": len(closed), "priority": prio, "post": publish(ctx, "standup", site, lines)}

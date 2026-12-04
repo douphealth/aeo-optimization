@@ -117,3 +117,27 @@ test("only the configured dashboard host is served", async () => {
   assert.match(out.error, /use https:\/\/aeo-optimization\.pages\.dev/);
   assert.equal((await call("session", { token: await good() }, { ...ENV, DASHBOARD_HOST: "aeo.pages.dev" })).write, true);
 });
+
+test("an SEO meta decision carries the owner's text within the limits, and a long page URL is refused, never cut", async () => {
+  const t = await good();
+  const url = "https://plantastichaven.com/snake-plant-care/";
+  const before = Object.keys(stored).length;
+  const note = JSON.stringify({ title: "Snake plant care: water every 2 weeks", description: "How often to water a snake plant." });
+  const out = await call("decide", { method: "POST", token: t, body: { kind: "seo_meta", target: url, decision: "set", note } });
+  assert.equal(out.ok, true);
+  const saved = JSON.parse(Buffer.from(stored[out.decision.id], "base64").toString("utf8"));
+  assert.equal(saved.target, url);
+  assert.deepEqual(JSON.parse(saved.note), JSON.parse(note));
+  const rev = await call("decide", { method: "POST", token: t, body: { kind: "seo_meta", target: url, decision: "revert", note: "ignored" } });
+  assert.equal(JSON.parse(Buffer.from(stored[rev.decision.id], "base64").toString("utf8")).note, "");
+  const refuse = async (body) => (await call("decide", { method: "POST", token: t, body: { kind: "seo_meta", target: url, decision: "set", ...body } })).error;
+  assert.match(await refuse({ note: JSON.stringify({ title: "x".repeat(61) }) }), /title is 61 characters; the limit is 60/);
+  assert.match(await refuse({ note: JSON.stringify({ description: "y".repeat(156) }) }), /limit is 155/);
+  assert.match(await refuse({ note: JSON.stringify({ title: "a <b>" }) }), /contains '<'/);
+  assert.match(await refuse({ note: JSON.stringify({ toString: "x" }) }), /title and\/or description/);
+  assert.match(await refuse({ note: "{}" }), /title and\/or description/);
+  assert.match(await refuse({ note: "not json" }), /not JSON/);
+  assert.match(await refuse({ target: "snake-plant-care" }), /full URL/);
+  assert.match(await refuse({ target: url + "x".repeat(300) }), /full URL/);
+  assert.equal(Object.keys(stored).length, before + 2);                            // the refused ones wrote nothing
+});

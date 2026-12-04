@@ -15,14 +15,19 @@ Layout (relative to the repository, or $AEO_HOME):
 """
 from __future__ import annotations
 
+import functools
 import json
 import os
 import re
+import threading
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(os.environ.get("AEO_HOME", "."))
+# Sites of one step may run in parallel threads (cli.run_step): every read-modify-write of a shared file (actions.json,
+# append-only logs, posts, sections) holds this lock. Re-entrant, so a caller can hold it around several store calls.
+LOCK = threading.RLock()
 
 
 def path(*parts: str) -> Path:
@@ -62,9 +67,9 @@ def append_jsonl(p: Path, rows) -> None:
     if not rows:
         return
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False, default=str) + "\n")
+    text = "".join(json.dumps(r, ensure_ascii=False, default=str) + "\n" for r in rows)
+    with LOCK, p.open("a", encoding="utf-8") as f:
+        f.write(text)
 
 
 def read_jsonl(p: Path) -> list[dict]:
@@ -132,9 +137,10 @@ def write_post(day: date, module: str, site: str, lines: list[str]) -> Path:
     """Append one site's post to reports/<date>/<module>.md."""
     p = path("reports", str(day), f"{module}.md")
     p.parent.mkdir(parents=True, exist_ok=True)
-    header = f"\n## {site}\n\n" if p.exists() else f"# {module} — {day}\n\n## {site}\n\n"
-    with p.open("a", encoding="utf-8") as f:
-        f.write(header + "\n".join(lines) + "\n")
+    with LOCK:
+        header = f"\n## {site}\n\n" if p.exists() else f"# {module} — {day}\n\n## {site}\n\n"
+        with p.open("a", encoding="utf-8") as f:
+            f.write(header + "\n".join(lines) + "\n")
     return p
 
 
@@ -143,18 +149,56 @@ def write_post(day: date, module: str, site: str, lines: list[str]) -> Path:
 ACTIONS = "actions.json"
 
 
+def _locked(fn):
+    """Run `fn` holding LOCK: a read-modify-write of a shared file never interleaves with another thread's."""
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with LOCK:
+            return fn(*args, **kwargs)
+    return wrapper
+
+
+@_locked
 def actions() -> list[dict]:
-    return read_json(data(ACTIONS), []) or []
+    """Every action row. A tracker that exists but does not parse raises: returning [] would let the next write
+    replace every row with the few that write adds."""
+    p = data(ACTIONS)
+    try:
+        text = p.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return []
+    try:
+        rows = json.loads(text)
+    except ValueError as exc:
+        raise ValueError(f"{p} exists but does not parse ({exc}); fix or restore it before the engine writes actions") from exc
+    if rows is not None and not isinstance(rows, list):
+        raise ValueError(f"{p} holds a {type(rows).__name__}, not a list of actions")
+    return rows or []
 
 
+@_locked
 def save_actions(rows: list[dict]) -> None:
     write_json(data(ACTIONS), rows)
+
+
+@_locked
+def update_action(action_id: int, **fields) -> dict | None:
+    """Set fields on one open action (a recurring finding's fresh evidence). Returns the row, or None."""
+    rows = actions()
+    for r in rows:
+        if r.get("id") == action_id and r.get("status") != "done":
+            if any(r.get(k) != v for k, v in fields.items()):
+                r.update(fields)
+                save_actions(rows)
+            return r
+    return None
 
 
 def _key(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()[:160]
 
 
+@_locked
 def add_action(site: str, action: str, source: str, owner: str = "unassigned", link: str = "",
                evidence: str = "", impact: float = 0.0, when: date | None = None, key: str | None = None) -> tuple[dict, bool]:
     """Add an open action unless the same one is already open. Returns (row, created).
@@ -199,6 +243,7 @@ def _close(r: dict, day: str) -> None:
     r["evidence"] = (r.get("evidence", "") + f" · done: not re-detected on {day}").strip(" ·")
 
 
+@_locked
 def sweep(current, day: date | str, sites=None) -> int:
     """Close open actions a module re-evaluated on `day` and no longer finds (C6). Returns how many closed.
 
@@ -260,6 +305,7 @@ def sweep(current, day: date | str, sites=None) -> int:
     return closed
 
 
+@_locked
 def close_action(action_id: int, when: date | None = None, evidence: str = "") -> bool:
     rows = actions()
     for r in rows:
@@ -272,6 +318,7 @@ def close_action(action_id: int, when: date | None = None, evidence: str = "") -
     return False
 
 
+@_locked
 def open_actions(site: str | None = None) -> list[dict]:
     return [r for r in actions() if r["status"] != "done" and (site is None or r["site"] == site)]
 
@@ -297,6 +344,7 @@ def get_section(domain: str, name: str) -> str:
     return p.read_text(encoding="utf-8") if p.exists() else ""
 
 
+@_locked
 def prepend_section(domain: str, name: str, lines: list[str], keep: int = 400) -> None:
     """Newest-first log section: put `lines` on top, keep the newest `keep` lines."""
     old = [l for l in get_section(domain, name).splitlines() if l.strip()]

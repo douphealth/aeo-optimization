@@ -12,7 +12,12 @@ Anchors: the target's own search queries (most impressions first), its H1 and ti
 from them that still name only this page on the site ("Pink Princess" for "Philodendron Pink Princess Care", never
 "light requirements" when three pages are about light requirements). The fixer (auto_fix: internal_links) only
 links a phrase that already sits in a paragraph of a source, so it never writes new copy; giving it several real
-phrasings and up to SOURCES_PER_TARGET sources is what lets it find one.
+phrasings and up to SOURCES_PER_TARGET sources is what lets it find one. A query is an anchor only if every word in
+it that sets a topic apart is in the target's title, H1 or slug ("how often to water rhododendrons" never links a
+philodendron page).
+On a site the indexation check found suppressed (Google has almost stopped crawling it), links between unindexed
+pages do nothing: a source must already have value (indexed in Google, or Google or Bing clicks or impressions), and a
+target without such a source is dropped. Links from indexable pages to posts sampled as noindexed are flagged.
 """
 from __future__ import annotations
 
@@ -24,7 +29,7 @@ from urllib.parse import urlsplit
 from .. import store
 from ..config import Site, norm_url
 from ..score import key_terms
-from ..searchdata import load as load_search
+from ..searchdata import load as load_search, stale_index_keys
 from . import Ctx, publish
 from .indexation import bucket, is_utility
 
@@ -96,6 +101,21 @@ def _usable(words: list[str], sub: bool) -> bool:
     return sum(w.lower() not in WEAK for w in words) >= 2
 
 
+def _same_word(t: str, words: set[str]) -> bool:
+    """`t` is one of `words` in another form: equal, one a 4+ letter prefix of the other ("sept", "september";
+    "journal", "journaling"), or sharing a 6-letter stem ("tolerance", "tolerate"). "rhododendron" is not
+    "philodendron"."""
+    for w in words:
+        if w == t:
+            return True
+        short, long_ = sorted((w, t), key=len)
+        if len(short) >= 4 and long_.startswith(short):
+            return True
+        if len(short) >= 6 and short[:6] == long_[:6]:
+            return True
+    return False
+
+
 def anchors_for(row: dict, queries, brand_terms: list[str], distinctive=None, unique=None,
                 context: dict[str, list[str]] | None = None) -> list[str]:
     """Anchor phrases for a target, most specific first: its search queries, H1 and title as they read, then
@@ -118,6 +138,12 @@ def anchors_for(row: dict, queries, brand_terms: list[str], distinctive=None, un
     qs = [_phrase(q) for q in queries if q and not re.match(r"^(site|inurl|intitle):", q.strip(), re.I)]
     # a broad query the page also shows for ("spider plant" for a lookalikes page) must not become its anchor
     qs = [q for q in qs if unique is None or (unique(q) and _usable(q.split(), sub=False))]
+    if distinctive is not None:
+        # nor one about something else Google matched it to: every word of the query that sets a topic apart must be
+        # in the page's own title, H1 or slug ("how often to water rhododendrons" is not a philodendron page)
+        slug = re.sub(r"[-_/]+", " ", urlsplit(row.get("url") or "").path)
+        own = set(key_terms(" ".join([row.get("title", ""), row.get("h1", ""), slug])))
+        qs = [q for q in qs if all(_same_word(t, own) for t in key_terms(q) if t not in WEAK and distinctive(t))]
     heads = []
     for field in ("h1", "title"):
         full = _phrase(row.get(field, ""))
@@ -193,14 +219,34 @@ def anchors_for(row: dict, queries, brand_terms: list[str], distinctive=None, un
     return out[:MAX_ANCHORS]
 
 
-def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, opp_state: dict) -> dict:
+def noindex_links(inventory: dict | None) -> list[dict]:
+    """Links from indexable posts to live posts the sample found noindexed (indexation's WordPress inventory): link
+    equity and readers sent to pages Google is told to drop. The owner decides per group in the triage report."""
+    if not inventory or inventory.get("status") != "measured":
+        return []
+    by_url = {norm_url(o["url"]): o for o in inventory.get("outside_urls") or []}
+    out = []
+    for s in inventory.get("sample") or []:
+        o = by_url.get(norm_url(s["url"])) or {}
+        if s.get("noindex") and o.get("inlinks"):
+            out.append({"target": s["url"], "inlinks": o["inlinks"], "linked_from": o.get("linked_from", [])})
+    return sorted(out, key=lambda x: -x["inlinks"])
+
+
+def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, opp_state: dict,
+         inventory: dict | None = None, stale_keys: set[str] | frozenset = frozenset()) -> dict:
+    """`stale_keys`: inspection rows for URLs out of the sitemap (searchdata.stale_index_keys), left out. On a site
+    the indexation check found suppressed, a link counts only from a source that already has value (indexed in
+    Google, or Google or Bing clicks or impressions): links between unindexed pages do nothing there."""
     pages = {k: r for k, r in audit_rows.items() if r.get("status") == 200 and not is_utility(r.get("url", ""))}
     if not pages:
         return {}
-    indexed = {k for k, r in sd.index.items() if bucket(r) == "indexed"}
+    index = {k: r for k, r in sd.index.items() if k not in stale_keys}
+    indexed = {k for k, r in index.items() if bucket(r) == "indexed"}
     # noindex, 404, redirect: never a link target, unless today's crawl shows Google's verdict is outdated
     stale = {norm_url(p["url"]) for p in (index_state or {}).get("pages", []) if p.get("bucket") == "stale"}
-    rejected = {k for k, r in sd.index.items() if bucket(r) == "technical" and k not in stale}
+    rejected = {k for k, r in index.items() if bucket(r) == "technical" and k not in stale}
+    suppressed = bool(((index_state or {}).get("suppression") or {}).get("suppressed"))
     names = sorted({n.lower() for n in [*site.brand_names, *site.brand_terms, site.domain] if n and n.strip()}, key=len, reverse=True)
     brand_re = re.compile("|".join(r"(?<![\w])" + re.escape(n) + r"(?![\w])" for n in names), re.I) if names else None
 
@@ -214,6 +260,10 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         g, b = sd.pages.get(k) or {}, sd.bing_pages.get(k) or {}
         return (3 * (num(g.get("clicks")) + num(b.get("clicks"))) + (num(g.get("impressions")) + num(b.get("impressions"))) / 50
                 + (2 if k in indexed else 0))
+
+    def has_value(k: str) -> bool:
+        g, b = sd.pages.get(k) or {}, sd.bing_pages.get(k) or {}
+        return k in indexed or num(g.get("clicks")) + num(g.get("impressions")) + num(b.get("clicks")) + num(b.get("impressions")) > 0
 
     def terms(r: dict, q: str = "") -> set[str]:
         text = " ".join([r.get("title", ""), r.get("h1", ""), r.get("question", ""), q])
@@ -252,6 +302,7 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
     ranked = sorted(targets.items(), key=lambda kv: -kv[1]["value"])[:MAX_TARGETS]
     used = Counter()
     out = []
+    stopped = 0
     for k, t in ranked:
         row = pages[k]
         bq = [r for r in sd.bing_page_queries if norm_url(r.get("page", "")) == k]
@@ -275,6 +326,8 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
             # crawls it, Bing may index it (on some sites Bing sends most of the clicks) and readers follow it.
             if sk in rejected:
                 continue
+            if suppressed and not has_value(sk):   # Google ignores it and no reader or Bing searcher arrives there
+                continue
             shared = tt & page_terms[sk]
             hit = shared & subject
             if not hit or sum(idf(x) for x in hit) < 0.5 * s_weight:   # the source must share the subject, not one stray word
@@ -286,6 +339,9 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
                           "strength": round(strength(sk), 1), "score": round(rel * (1 + strength(sk)), 3)})
         cands.sort(key=lambda c: -c["score"])
         cands = cands[:SOURCES_PER_TARGET]
+        if suppressed and not cands:   # no source with value: nothing a link would do here
+            stopped += 1
+            continue
         needs: dict[str, list[str]] = {}
         anchors = anchors_for(row, queries, site.brand_names + site.brand_terms, distinctive,
                               unique=lambda ph, k=k: owners(ph) <= {k} and set(key_terms(ph)) <= terms(row, " ".join(queries)),
@@ -294,10 +350,16 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
             continue
         for c in cands:
             used[norm_url(c["url"])] += 1
-        out.append({"target": row["url"], "title": row.get("title", ""), "reason": t["reason"], "est_clicks": round(t["value"], 1),
+        reason = t["reason"]
+        if suppressed and reason.startswith("not indexed"):
+            reason += " · for Bing and readers: Google suppresses the site, so this does not get it indexed"
+        out.append({"target": row["url"], "title": row.get("title", ""), "reason": reason,
+                    "est_clicks": round(t["value"], 1) if not suppressed else 0.0,
                     "anchors": anchors, "context": {a: w for a, w in needs.items() if a in anchors}, "sources": cands})
     orphans = sum(1 for r in pages.values() if r.get("inlinks") == 0 and r.get("kind") == "article")
-    return {"suggestions": out, "targets": len(targets), "orphans": orphans}
+    res = {"suggestions": out, "targets": len(targets), "orphans": orphans, "suppressed": suppressed,
+           "stopped": stopped, "noindex_links": noindex_links(inventory)}
+    return res
 
 
 def run(ctx: Ctx, site: Site) -> dict:
@@ -309,7 +371,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     sd = load_search(site.domain)
     res = plan(site, audit_rows, sd, store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {},
                store.read_json(store.data("gsc", f"{site.domain}.json"), {}) or {},
-               store.read_json(store.data("opportunities", f"{site.domain}.json"), {}) or {})
+               store.read_json(store.data("opportunities", f"{site.domain}.json"), {}) or {},
+               inventory=store.read_json(store.data("indexation", "inventory", f"{site.domain}.json"), None),
+               stale_keys=stale_index_keys(site.domain))
     if not res:
         return {"suggestions": 0}
     sug = res["suggestions"]
@@ -332,6 +396,13 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines.append("1. no internal links needed this week")
     lines.append(f"*Internal links — {store.fmt_short(day)}* · {len(sug)} pages to link · {res['orphans']} orphans"
                  + (" · auto-fix on" if auto else ""))
+    if res.get("suppressed"):
+        lines.append(f"Google suppresses this site: links only from pages with Google or Bing value; {res['stopped']} targets "
+                     "stopped (every candidate source was unindexed with no traffic)")
+    nl = res.get("noindex_links") or []
+    if nl:
+        lines.append(f"{sum(x['inlinks'] for x in nl)} links from indexable pages point at {len(nl)} sampled noindexed posts, e.g. "
+                     + ", ".join(f"{urlsplit(x['target']).path} ({x['inlinks']})" for x in nl[:2]) + " · owner decides in triage")
     lines.append(f"Plan → {ctx.link(f'data/links/{site.domain}.json')}")
     # the whole plan was recomputed: an open plan action with nothing left to link is done (C6)
     return {"suggestions": len(sug), "orphans": res["orphans"], "current_keys": {"links": current},

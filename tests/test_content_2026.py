@@ -378,7 +378,7 @@ def test_comparisons_never_say_build_alternatives_without_owner_use(home):
     from aeo.modules import comparison
     _answers(home, DAY)
     site = Site(domain="plantastichaven.com", name="PlantasticHaven", competitors=["Acme Pots", "Leafy Box"])
-    out = comparison.run(ctx(), site)
+    out = comparison.run(ctx(engines=("chatgpt",)), site)
     lines = "\n".join(out["post"]["lines"])
     assert "build" not in lines and "alternatives" not in lines.lower()
     assert "on https://plantastichaven.com/acme-pots-review/, add what you tested, measured or photographed yourself" in lines
@@ -392,7 +392,7 @@ def test_an_outline_only_for_a_product_the_owner_used_and_once_a_month(home):
     _answers(home, DAY)
     site = Site(domain="plantastichaven.com", name="PlantasticHaven", competitors=["Acme Pots", "Leafy Box"])
     site.comparisons_used = ["acme pots"]
-    out = comparison.run(ctx(), site)
+    out = comparison.run(ctx(engines=("chatgpt",)), site)
     saved = store.read_json(store.data("comparison", "plantastichaven.com.json"))
     assert len(saved["outlines"]) == 1 and saved["last_outline"] == str(DAY)
     plan = saved["outlines"][0]["evidence_plan"]
@@ -544,8 +544,9 @@ def test_a_stable_loss_is_alerted_once():
 def test_no_panel_proposals_without_an_answer_engine_key(home):
     from aeo.modules import panel
     out = panel.run(ctx(), SITE)
-    assert out["proposals"] == 0 and out["skipped"].startswith("no answer engine key is set")
-    assert panel.load_registry(SITE)["run_notes"][0].endswith("no panel proposals until one is")
+    assert out["proposals"] == 0 and out["skipped"].startswith("no answer engines configured")
+    assert panel.load_registry(SITE)["run_notes"][0].endswith("the panel is left as it is")
+    assert "key" not in out["skipped"]
 
 
 def test_panel_drops_long_and_duplicate_proposals():

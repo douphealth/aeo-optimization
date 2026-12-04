@@ -63,6 +63,65 @@ def surface_facts(url: str, label: str) -> dict:
             "founding_year": str(org.get("foundingDate", ""))[:4], "same_as": org.get("sameAs", []), "links": p.external_links}
 
 
+CANON_MISSING = "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)"
+SAME_AS_CAP = 8
+
+
+def same_as(home: dict) -> list[str]:
+    """The site's own Organization JSON-LD sameAs (the profiles it claims), absolute http(s) URLs only."""
+    v = home.get("same_as") if home.get("checked") else None
+    urls = [v] if isinstance(v, str) else v if isinstance(v, list) else []
+    return list(dict.fromkeys(u.strip() for u in urls if isinstance(u, str) and u.strip().startswith("http")))
+
+
+def no_canon(ctx: Ctx, site: Site, facts: list[dict]) -> dict:
+    """No `entity:` block in sites.yaml: there are no canonical facts to compare with, so no field is called a conflict.
+    The surfaces are the site's own pages and the profiles its Organization JSON-LD lists in sameAs (what it tells
+    engines about itself), recorded as observed; one owner action asks for the canonical facts. Open per-field
+    entity-audit actions, which compared against defaults (the domain as the name), are closed with that reason."""
+    day = ctx.day
+    home = facts[0] if facts else {}
+    profiles_urls = list(dict.fromkeys([*site.public_profiles, *same_as(home)]))[:SAME_AS_CAP]
+    profiles = pmap(lambda u: surface_facts(u, f"profile {host_of(u)}"), profiles_urls, workers=3)
+    observed = [{"surface": f["surface"], "url": f["url"], "checked": bool(f.get("checked")),
+                 **({k: f.get(k) for k in ("name", "description", "founder", "founding_year", "logo")} if f.get("checked") else
+                    {"status": f.get("status")})} for f in facts + profiles]
+    links_back = [f["url"] for f in profiles if f.get("checked") and any(site.owns(l) for l in f.get("links", []))]
+    store.write_json(store.data("entity", f"{site.domain}.json"), {
+        "updated": str(day), "surfaces": len(facts) + len(profiles), "conflicts": [], "variants": {},
+        "unchecked": [f["url"] for f in facts + profiles if not f.get("checked")], "canonical": {},
+        "canonical_missing": True, "same_as": profiles_urls, "observed": observed, "profiles_linking_back": links_back,
+        "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"})
+    rows = store.actions()
+    closed = 0
+    for r in rows:
+        if (r.get("site") == site.domain and r.get("source") == "entity audit" and r.get("status") != "done"
+                and str(r.get("action", "")).startswith("set ")):
+            r["status"], r["done"] = "done", str(day)
+            r["evidence"] = (str(r.get("evidence") or "") + f" · closed {day}: compared with defaults, not canonical facts "
+                             "(no entity block in sites.yaml)").strip(" ·")
+            closed += 1
+    if closed:
+        store.save_actions(rows)
+    _, created = store.add_action(site.domain, CANON_MISSING, "entity audit", ctx.owner, link=site.home,
+                                  evidence=f"homepage Organization sameAs lists {len(profiles_urls)} profile(s)"
+                                           + (f"; {len(links_back)} link back to the site" if profiles else ""),
+                                  impact=15.0, when=day, key=f"entity canonical missing {site.domain}")
+    store.set_section(site.domain, "Entity audit", "\n".join(
+        [f"_Checked {day}. No entity block in sites.yaml: nothing compared._", "",
+         f"Surfaces: {', '.join(f['url'] for f in facts + profiles) or 'none'}",
+         f"Organization sameAs: {', '.join(profiles_urls) or 'none'}"]))
+    lines = ["Do next", f"1. {ctx.owner}: {CANON_MISSING}",
+             f"AEO entity audit — {store.fmt_short(day)} · {len(facts) + len(profiles)} surfaces read, nothing compared "
+             f"(no canonical facts) · {len(profiles_urls)} sameAs profiles" + (f" · {closed} default-based actions closed" if closed else ""),
+             f"Details → {ctx.master_link(site, 'Entity audit')}"]
+    if not (created or closed):       # the same ask as last week: logged, not posted again
+        store.log_run("entity", site.domain, f"{CANON_MISSING}: still open", day)
+        return {"conflicts": 0, "canonical_missing": True, "closed": 0, "action_new": False}
+    return {"conflicts": 0, "canonical_missing": True, "closed": closed, "action_new": created,
+            "post": publish(ctx, "entity", site, lines)}
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     canon = {k: str(v) for k, v in (site.entity or {}).items() if k in FIELDS and v}
@@ -77,6 +136,8 @@ def run(ctx: Ctx, site: Site) -> dict:
                 surfaces.append((u, urlsplit(u).path.strip("/") or "page"))
     surfaces = list(dict.fromkeys(surfaces))[:6]
     facts = pmap(lambda s: surface_facts(*s), surfaces, workers=4)
+    if not site.entity:
+        return no_canon(ctx, site, facts)
     profiles = pmap(lambda u: surface_facts(u, f"profile {host_of(u)}"), site.public_profiles, workers=3)
     llms = fetch(site.abs("llms.txt"), tries=2)
     llms_summary = next((l[2:].strip() for l in llms.text.splitlines() if l.startswith("> ")), "") if llms.status == 200 else ""

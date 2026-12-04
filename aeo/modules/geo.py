@@ -35,14 +35,16 @@ from urllib.parse import urlsplit
 
 import yaml
 
-from .. import searchdata, store
+from .. import aivis, bing_ai, searchdata, store
 from ..compare import best_owned_page
 from ..config import Site, norm_url
+from ..page import DISCLOSURE
 from ..score import FLUFF, REVIEW_INTENTS, answers_first, key_terms
 from . import Ctx, publish
 from .answerability import partly
 from .answers import brand_pattern, load_answers
 from .crawler import blocked as crawler_blocked
+from .updates import evaluation_hold
 
 VERSION = 1
 LABEL = ("GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' "
@@ -57,7 +59,7 @@ FANOUT_MIN_IMPRESSIONS = 20  # a not-seen sub-question this big (Google + Bing) 
 FANOUT_MAX_POSITION = 20     # ... where the page already ranks in the top 20 for it (it already gets that query)
 QUESTION_MIN_IMPRESSIONS = 20  # a page's top query is the question its lead should answer from this many impressions
 QUESTION_MAX_WORDS = 8         # longer queries are one person's phrasing, not the page's question
-KIND_ORDER = {"ai_access": 0, "answer_extraction": 1, "original_evidence": 2, "query_fanout": 3, "entity": 4}
+KIND_ORDER = {"ai_index": 0, "ai_access": 1, "answer_extraction": 2, "original_evidence": 3, "query_fanout": 4, "entity": 5}
 AI_TIER_MIN = 3              # AI-assistant sessions that rank a page's action by AI evidence (fewer: by search demand)
 STALE_DAYS = {"gsc": 7, "ga4": 7, "bing": 14, "audit": 14, "entity": 10, "answerability": 40, "comparison": 10}
 CACHE_FLAGS = ("cached", "from_cache", "cache_hit", "cache")
@@ -102,6 +104,14 @@ TRACKED = {
     "first_hand": ("first-hand", "tested", "photographed", "own use", "own photos"),
     "byline": ("byline", "author page", "author bio"),
 }
+# A lead that is not the page's answer: an internal or editorial note left in the copy, or a product box or disclosure
+# before any answer (the visitor and an answer engine read that first). Heuristic, on the first 70 words.
+INTERNAL_NOTE = re.compile(r"this (page|post|article|guide) now serves|should (now )?point here|\bcanonical\b|internal note|"
+                           r"editor'?s note|\bTODO\b|complete rewrite|count-accurate", re.I)
+BOX_LEAD = re.compile(r"^\W*(quick picks?|helpful picks|top picks|our (top )?picks|featured in\b|transparency:|(affiliate )?disclosure:|"
+                      r"affiliate disclosure|as an amazon associate|this (post|article|page) (may )?contains? affiliate)", re.I)
+VIS_PAGES = 20               # ai_visibility pages listed
+VIS_SOURCES = 10
 HEURISTIC_EVIDENCE = ("heuristic: signals the crawler detected in the page HTML (first-person testing statements, own "
                       "and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not "
                       "detected is not proof of absence, and none of these is a Google ranking factor.")
@@ -389,8 +399,8 @@ def citation_evidence(site: Site, sd, metrics: dict, pages: dict, unattributed: 
                "cited_pages": [{"url": e["url"], "cites": e["cites"], "questions": sorted(q for q in e["questions"] if q)[:3]}
                                for e in sorted(cites.values(), key=lambda e: -e["cites"])[:LIST_CAP]]}
     if not fresh:
-        tracker["reason"] = ("no fresh tracked AI answers in 30 days (the tracker needs an answer-engine API key); cached answers "
-                             "are never counted as citations")
+        tracker["reason"] = ("no fresh tracked AI answers in 30 days: AI citations are not measured here (GA4 AI-assistant "
+                             "sessions and Bing's AI Performance export are); cached answers are never counted as citations")
     res["tracker"] = tracker
     return res
 
@@ -567,6 +577,35 @@ def page_question(k: str, row: dict, queries: dict) -> tuple[str, str]:
     return str(row.get("question") or h1 or row.get("title") or ""), "title"
 
 
+def lead_issue(row: dict) -> tuple[str, str] | None:
+    """(code, detail) when the stored lead is not the page's answer: "internal_note" (an editorial or internal note in
+    its first 70 words) or "box_first" (it opens with a product box or an affiliate disclosure, or the audit found a
+    product box above the first paragraph). Heuristic."""
+    head = " ".join(str(row.get("intro") or "").split()[:70])
+    m = INTERNAL_NOTE.search(head)
+    if m:      # the sentence holding the note, so the owner can find it
+        start = max(head.rfind(". ", 0, m.start()) + 2, 0) if head.rfind(". ", 0, m.start()) >= 0 else 0
+        stop = head.find(". ", m.end())
+        return "internal_note", head[start:stop + 1 if stop >= 0 else len(head)][:140]
+    codes = {i.get("code") for i in row.get("issues") or [] if isinstance(i, dict)}
+    if head and (BOX_LEAD.match(head) or DISCLOSURE.search(" ".join(head.split()[:15]))):
+        return "box_first", " ".join(head.split()[:6])
+    if "answer_below_product_box" in codes:
+        return "box_first", "a product box above the first paragraph"
+    return None
+
+
+def lead_answers_first(k: str, row: dict, queries: dict) -> bool | None:
+    """Does the stored lead answer the page's question first (the extractability heuristic)? None: no stored lead."""
+    intro = str(row.get("intro") or "")
+    if not intro.strip():
+        return None
+    if lead_issue(row):
+        return False
+    question, _ = page_question(k, row, queries)
+    return partly(intro, question) == "yes" if question else None
+
+
 def answer_extraction(rows: list[tuple[str, dict]], queries: dict, drafts: dict) -> dict:
     out, counts = [], Counter()
     for k, row in rows:
@@ -575,16 +614,20 @@ def answer_extraction(rows: list[tuple[str, dict]], queries: dict, drafts: dict)
         question, source = page_question(k, row, queries)
         intro = str(row.get("intro") or "")
         lead = partly(intro, question) if question else "unknown"
+        issue = lead_issue(row)
         counts[lead] += 1
         if source != "title":
             counts[f"measured_{lead}"] += 1
+        if issue:
+            counts[f"issue_{issue[0]}"] += 1
         faq = [p for p in row.get("faq_pairs") or [] if isinstance(p, dict) and p.get("q")]
         weak = [str(p["q"]) for p in faq if not direct_answer(str(p.get("a") or ""))]
         counts["faq_weak_pages"] += bool(weak)
-        if lead == "yes" and not weak:
+        if lead == "yes" and not weak and not issue:
             continue
         out.append({"url": row.get("url"), "question": question, "question_source": source, "lead": lead,
                     "why": answers_first(intro, question)[1] if question else "no question",
+                    "lead_issue": issue[0] if issue else None, "lead_issue_detail": issue[1] if issue else None,
                     "faq_pairs": len(faq), "faq_weak": weak[:3], "faq_weak_total": len(weak),
                     "draft": bool((drafts.get(k) or {}).get("intro")) if isinstance(drafts, dict) else False})
     # pages is the full list here: build_actions reads it before the file is cut to LIST_CAP (cut_for_file)
@@ -592,6 +635,8 @@ def answer_extraction(rows: list[tuple[str, dict]], queries: dict, drafts: dict)
             "lead": {x: counts[x] for x in ("yes", "partly", "no", "unknown")},
             # leads judged against a measured question (top search query or a question-shaped H1), not a title
             "lead_measured": {x: counts[f"measured_{x}"] for x in ("yes", "partly", "no")}, "faq_weak_pages": counts["faq_weak_pages"],
+            # heuristic: an internal/editorial note in the first 70 words, or a product box or disclosure before the answer
+            "lead_issues": {"internal_note": counts["issue_internal_note"], "box_first": counts["issue_box_first"]},
             "pages": out}
 
 
@@ -631,6 +676,96 @@ def ai_access(site: Site, norms: list[str], audit_rows: dict) -> dict:
             "crawled": (base or {}).get("updated") if isinstance(base, dict) else None}
 
 
+def bing_grounding(bing: dict, queries: dict, metrics: dict) -> dict:
+    """Bing's grounding queries (the AI Performance export) joined to the query fan-out: the page whose Search Console
+    or Bing queries already hold each one."""
+    if bing.get("status") != "measured" or not bing.get("queries"):
+        return {"status": "missing", "queries": [],
+                "reason": bing.get("reason") or "the Bing AI Performance export has no grounding-query file"}
+    where: dict[str, str] = {}
+    for k, qs in queries.items():
+        for q, e in qs.items():
+            if q not in where or e["impressions"] > queries[where[q]][q]["impressions"]:
+                where[q] = k
+    out = []
+    for g in bing["queries"][:VIS_SOURCES]:
+        k = where.get(g["query"])
+        out.append({"query": g["query"], "citations": g["citations"],
+                    "page": (metrics.get(k) or {}).get("url") or (f"https://{k}/" if k else None)})
+    return {"status": "measured", "period": bing.get("period"), "queries": out,
+            "matched": sum(1 for g in out if g["page"]), "total": len(bing["queries"])}
+
+
+def ai_visibility(site: Site, day: date, important: list[tuple[str, dict]], queries: dict, facts: "aivis.PageFacts",
+                  bing: dict, hold: tuple[bool, str]) -> dict:
+    """data/geo/<domain>.json `ai_visibility` (docs/engine-contracts.md B): GA4 AI-assistant sessions for the last
+    PERIOD_DAYS of GA4 data and the period before it when the history holds it, the landing pages joined to Google's
+    URL Inspection verdict, AI crawler access and the answer-first heuristic, how many important pages are eligible
+    (indexed, readable by AI search fetchers, answer-first), Bing's AI citations (owner's export) and the lost AI
+    landing pages (none listed while an update holds evaluation)."""
+    rows, cov = searchdata.ai_stream(site.domain)
+    rows = aivis.ai_rows(rows)
+    end = aivis._d(cov.get("end"))
+    start = aivis._d(cov.get("start"))
+    bing_cites = bing_ai.page_citations(bing) if bing.get("status") == "measured" and bing.get("pages") else None
+    elig = 0
+    for k, row in important:
+        if (facts.google(k)[0] == "indexed" and facts.crawlers(k, str(row.get("url") or f"https://{k}/"))[0] is True
+                and lead_answers_first(k, row, queries) is True):
+            elig += 1
+    vis = {"status": "missing", "period": None, "prior": None, "sessions": None, "prior_sessions": None, "by_source": [],
+           "pages": [], "eligible": {"checked": len(important), "eligible": elig},
+           "bing_ai": {"status": bing.get("status", "missing"), "period": bing.get("period"), "citations": bing.get("citations"),
+                       "pages": [{"url": p["url"], "citations": p["citations"]} for p in (bing.get("pages") or [])[:VIS_SOURCES]],
+                       "queries": [{"query": q["query"], "citations": q["citations"]} for q in (bing.get("queries") or [])[:VIS_SOURCES]]},
+           "losses": [], "losses_status": "missing", "losses_reason": "no GA4 AI-referral rows for this site",
+           "updated": str(day)}
+    if cov.get("source") is None or not end or not start:
+        return vis
+    span = aivis.window(cov)
+    if span is None:   # GA4 history shorter than the 28-day period: a "28 days" count would be a shorter one, so missing
+        have = (end - start).days + 1
+        vis["reason"] = f"GA4 history covers {have} of the {aivis.PERIOD_DAYS} days the period needs"
+        vis["losses_reason"] = vis["reason"]
+        return vis
+    prior = aivis.window(cov, back=aivis.PERIOD_DAYS)
+    sessions = aivis.sessions_in(rows, span)
+    vis.update(status="measured" if sessions >= aivis.TOO_FEW else "too_few",
+               period={"start": str(span[0]), "end": str(span[1])},
+               prior={"start": str(prior[0]), "end": str(prior[1])} if prior else None,
+               sessions=sessions, prior_sessions=aivis.sessions_in(rows, prior))
+    by_src, by_src_prior = Counter(), Counter()
+    for r in rows:
+        d = str(r.get("date"))
+        if str(span[0]) <= d <= str(span[1]):
+            by_src[str(r.get("source") or "")] += aivis._n(r.get("sessions"))
+        elif prior and str(prior[0]) <= d <= str(prior[1]):
+            by_src_prior[str(r.get("source") or "")] += aivis._n(r.get("sessions"))
+    vis["by_source"] = [{"source": s, "sessions": n, "prior": by_src_prior.get(s, 0) if prior else None}
+                        for s, n in sorted(by_src.items(), key=lambda kv: (-kv[1], kv[0]))[:VIS_SOURCES] if n]
+    land = aivis.per_landing(site, rows, span)
+    pages = []
+    for k, p in sorted(land.items(), key=lambda kv: (-kv[1]["sessions"], kv[0]))[:VIS_PAGES]:
+        state, verdict, _ = facts.google(k)
+        row = facts.audit.get(k)
+        pages.append({"url": p["url"], "sessions": p["sessions"], "sources": [s for s, _ in p["sources"].most_common(4)],
+                      "google_index": state, "google_verdict": verdict,
+                      "bing_ai_citations": bing_cites.get(k, 0) if bing_cites is not None else None,
+                      "answer_first": lead_answers_first(k, row, queries) if isinstance(row, dict) else None,
+                      "crawlers_ok": facts.crawlers(k, p["url"])[0]})
+    vis["pages"] = pages
+    held, why = hold
+    lost = aivis.landing_losses(site, rows, cov)
+    # beside the contract's list, whether it could be judged: [] alone would read as "nothing lost"
+    vis["losses_status"] = "held" if held else lost["status"]
+    vis["losses_reason"] = why if held else lost.get("reason")
+    if lost["status"] == "evaluated" and not held:
+        vis["losses"] = [{"url": x["url"], "prior": x["prior"], "recent": x["recent"],
+                          "note": f"{x['prior']} AI sessions {lost['prior']['start']}..{lost['prior']['end']}, none since "
+                                  f"{lost['recent']['start']}; {facts.note(x['key'], x['url'])}"} for x in lost["losses"]]
+    return vis
+
+
 # ---------------- actions ----------------
 
 def build_actions(ctx: Ctx, site: Site, sections: dict, ai: dict, metrics: dict, open_rows: list[dict]) -> list[dict]:
@@ -664,6 +799,17 @@ def build_actions(ctx: Ctx, site: Site, sections: dict, ai: dict, metrics: dict,
         return f"; the rest is already in the tracker (#{', #'.join(str(i) for i in ids)})" if ids else ""
 
     # every list here is the full one: the file's copies are cut only after this (cut_for_file)
+    vis = sections.get("ai_visibility") or {}
+    span = vis.get("period") or {}
+    for p in vis.get("pages", []):
+        if p["google_index"] != "not_indexed":      # never inspected: unknown, not a finding
+            continue
+        k = norm_url(p["url"])
+        add("ai_index", p["url"], f'find why Google does not index {_path(p["url"])} ("{p["google_verdict"]}"): link it from '
+            "indexed pages, fix what URL Inspection names, then request indexing in Search Console", ctx.owner, "S",
+            f'GA4 {span.get("start")}..{span.get("end")}: {p["sessions"]} AI-assistant session{"s" if p["sessions"] != 1 else ""} '
+            f'({", ".join(p["sources"])}); URL Inspection: {p["google_verdict"]}', "ai_sessions", p["sessions"], "medium",
+            _existing(open_rows, k, words=("indexed", "indexing", "index")))
     for p in sections["ai_access"].get("problems", []):
         k = norm_url(p["url"])
         metric, value, ev = demand(k)
@@ -674,6 +820,15 @@ def build_actions(ctx: Ctx, site: Site, sections: dict, ai: dict, metrics: dict,
     for p in sections["answer_extraction"]["pages"]:
         k = norm_url(p["url"])
         metric, value, ev = demand(k)
+        if p.get("lead_issue"):     # the lead is a note or a box, whatever it says: one owner edit, before any rewrite
+            fix = (f'remove the note "{p["lead_issue_detail"]}" from the opening of {_path(p["url"])}' if p["lead_issue"] == "internal_note"
+                   else f'start {_path(p["url"])} with its answer'
+                        + (f' to "{p["question"][:80]}"' if p["question_source"] != "title" else "")
+                        + "; keep the disclosure clear and the product box after the first paragraph")
+            add("answer_extraction", p["url"], fix, ctx.owner, "S",
+                f'heuristic: the first 70 words {"hold an internal note" if p["lead_issue"] == "internal_note" else "open with a product box or disclosure"} '
+                f'("{p["lead_issue_detail"]}"); {ev}', metric, value, "low", _existing(open_rows, k, text=fix[:40]))
+            continue
         asks = (["lead"] if p["lead"] in ("no", "partly") and p["question_source"] != "title" else []) + \
                (["faq"] if p["faq_weak_total"] else [])                            # a title is no measured question
         if not asks:
@@ -790,6 +945,10 @@ def run(ctx: Ctx, site: Site) -> dict:
         "answer_extraction": answer_extraction(important, queries, drafts),
         "ai_access": ai_access(site, norms, audit_rows),
     }
+    facts = aivis.PageFacts(site, sd, audit_rows)
+    bing = bing_ai.load(site.domain)
+    fan["bing_grounding"] = bing_grounding(bing, queries, metrics)
+    sections["ai_visibility"] = ai_visibility(site, day, important, queries, facts, bing, evaluation_hold(day, site.domain))
     actions = build_actions(ctx, site, sections, ai, metrics, open_rows)
     cut_for_file(sections)
 
@@ -818,6 +977,10 @@ def run(ctx: Ctx, site: Site) -> dict:
                            age_days=_age((cmp_ or {}).get("updated"), day) if isinstance(cmp_, dict) else None),
         "answers": _src("ok" if fresh else "missing", **ans_stats),
         "quality": _src("ok" if isinstance(quality, dict) and quality else "missing", updated=(quality or {}).get("day") if isinstance(quality, dict) else None),
+        "bing_ai": _src("ok" if bing["status"] == "measured" else "missing", folder=f"data/bing/ai-performance/{site.domain}/",
+                        files=bing["files"] or None, unknown_columns=bing["unknown_columns"] or None,
+                        end=(bing.get("period") or {}).get("end"), age_days=_age((bing.get("period") or {}).get("end"), day),
+                        reason=bing.get("reason") if bing["status"] != "measured" else None),
     }
     for name, s in sources.items():
         lim = STALE_DAYS.get(name)
@@ -828,7 +991,10 @@ def run(ctx: Ctx, site: Site) -> dict:
     store.write_json(store.data("geo", f"{site.domain}.json"), doc)
 
     lines = _post(ctx, site, doc)
+    vis = sections["ai_visibility"]
     return {"ai_sessions": ce.get("sessions"), "ai_pages": ce.get("pages_with_sessions"), "fanout_pages": len(fan["pages"]),
+            "ai_visibility": {"status": vis["status"], "sessions": vis["sessions"], "prior_sessions": vis["prior_sessions"],
+                              "eligible": vis["eligible"], "losses": len(vis["losses"]), "losses_status": vis["losses_status"]},
             "lead_not_direct": sections["answer_extraction"]["lead_measured"]["no"] + sections["answer_extraction"]["lead_measured"]["partly"],
             "evidence_pages": sections["original_evidence"]["listed"],
             "entity_conflicts": sections["entity_consistency"].get("conflicts"), "actions": len(actions),
@@ -862,6 +1028,14 @@ def _post(ctx: Ctx, site: Site, doc: dict) -> list[str]:
         p = ce["pages"][0]
         lines.append(f"• Measured: {_path(p['url'])} got {p['sessions']} AI-assistant session{'s' if p['sessions'] != 1 else ''} "
                      f"({', '.join(f'{k} {v}' for k, v in p['sources'].items())})")
+    vis = doc.get("ai_visibility") or {}
+    if vis:
+        el = vis["eligible"]
+        prior = f" (prior 28 days {vis['prior_sessions']})" if vis.get("prior_sessions") is not None else ""
+        got = (f"{vis['sessions']} AI-assistant sessions in 28 days{prior}" + (" — too few to compare" if vis["status"] == "too_few" else "")
+               if vis["status"] != "missing" else "AI-assistant sessions not measured" + (f" ({vis['reason']})" if vis.get("reason") else ""))
+        lines.append(f"• AI visibility: {got} · {el['eligible']} of {el['checked']} important pages indexed, readable by AI "
+                     "search fetchers and answer-first")
     lines.append("• Extractability and first-hand signals are engine heuristics, not Google ranking factors")
     lines.append(f"Details → {ctx.link(f'data/geo/{site.domain}.json')}")
     return lines

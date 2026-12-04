@@ -1,0 +1,427 @@
+"""What every open action is worth, who does it, and in what order (contract A, docs/engine-contracts.md).
+
+apply(cfg, day) runs at the start of every standup (and before the plan and the weekly report pick their actions).
+It writes onto each OPEN row of data/actions.json:
+
+  priority    P1..P4 from value and confidence; ties fall back to the date added (sort_key)
+  value       an estimate (always "est.") in `unit`, or None when no data supports one
+  unit        clicks/28d | ai_sessions/28d | pages | None; values in different units are never added or compared
+  basis       the evidence the value rests on
+  confidence  high (observed clicks on the pages a blocker hits) | medium | low
+  executor    auto (an auto_fix kind the fixer does on this site) | owner | info (monitor only: never in Do next)
+
+How a row is valued, by what it is:
+  - search findings (gsc, seo opportunities, indexation, internal links): the 90-day plan's gap with the same action
+    key (plan.gather stores `action_key`), at the plan's confidence (which impact.py's observed lifts can move);
+    without a plan gap, the finding's own est. clicks
+  - blockers (crawler status / noindex / canonical / robots regressions, publish-to-index "restore HTTP", quality,
+    URL triage): the Search Console clicks of the 28 days on the URLs involved: clicks at risk, not a gain
+  - AI-only work (llms.txt, entity, AI-crawler access, answer-first intros, citations): AI-assistant sessions from
+    data/geo/<domain>.json ai_visibility (contract B) when it is measured, else unvalued
+  - monetization, refresh asks, Bing counts and title templates: unvalued (no unit the data supports)
+
+It also keeps the tracker honest every day: declines and refreshes are held while a Google core or spam update
+settles (updates.evaluation_hold), monitor-only declines and a stale ask for the Search Console secret are closed,
+duplicate edit-velocity rows are merged, and the owner labels "Eng", "agent" and "unassigned" become the configured
+owner unless the fixer really does the work.
+
+archive(day) moves done actions older than 30 days to data/actions-archive/<yyyy-mm>.jsonl; history() reads them back.
+"""
+from __future__ import annotations
+
+import re
+from datetime import date, timedelta
+from urllib.parse import urlsplit
+
+from . import store
+from .config import Config, Site, norm_url
+
+CLICKS, AI, PAGES = "clicks/28d", "ai_sessions/28d", "pages"
+UNIT_RANK = {CLICKS: 0, AI: 1, PAGES: 2, None: 3}
+CONF_WEIGHT = {"high": 1.0, "medium": 0.6, "low": 0.35}
+# P1 from / P2 from, on value x confidence weight
+THRESHOLDS = {CLICKS: (30.0, 10.0), AI: (20.0, 5.0)}
+PAGES_P3 = 10                        # a "pages" count is P3 from this many pages, else P4
+OWNER_LABELS = {"eng", "agent", "unassigned", "owner"}
+HELD_SOURCES = ("gsc:declining_page", "gsc:site_drop")      # plus every "refresh" row
+ARCHIVE_AFTER_DAYS = 30
+ARCHIVE_DIR = "actions-archive"
+
+# crawler regression codes (crawler.py FIX_TEXT): what blocks Google search, what only AI crawlers or llms.txt
+SEARCH_BLOCKERS = {"status": "high", "robots_meta": "high", "canonical": "high", "bytes_drop": "medium",
+                   "redirect_chain": "medium", "title_missing": "medium", "h1_missing": "low", "sitemap_drop": "medium",
+                   "jsonld_removed": "low", "org_removed": "low"}
+AI_CODES = {"app_shell", "ua_mismatch", "robots_txt", "robots_training", "llms_drop", "llms_404"}
+PUBLISH_BLOCKER = re.compile(r"restore HTTP|noindex|canonical|robots", re.I)
+PUBLISH_AI = re.compile(r"llms\.txt|GPTBot|AI crawler", re.I)
+PUBLISH_SEO_META = re.compile(r"\b(?:shorten|lengthen) the (?:title|meta description)\b|\badd a meta description\b", re.I)
+AI_SOURCES = ("entity audit", "lost-citation alert", "comparison monitor", "citation hunt", "reddit", "docs pass", "geo")
+CLICK_SOURCES = ("gsc:", "seo:", "index:", "links", "triage:")
+# indexation findings the module marks "unvalued" (est_clicks 0.0 is a placeholder, never a value); site-level
+# suppression is a blocker whose pages are not listed, so it lands at P2
+INDEX_UNVALUED = ("index:site_suppression", "index:noindex_live", "index:crawl_resumed", "index:crawl_dropped")
+MONITOR = re.compile(r"\bmonitor\b[^.]*\bno on-page fix\b", re.I)
+GROUPED = re.compile(r"\bon (\d+) (?:new/updated )?page\(s\)")
+# fixer result values that mean the fixer reached the site (fixer.COUNTED)
+FIXER_REACHED = ("live", "saved", "unverified", "unconfirmed")
+
+
+# ---------------- order ----------------
+
+def weight(r: dict) -> float:
+    """value x confidence weight; -1 for an unvalued row, so it sorts after every valued one of its priority."""
+    v = r.get("value")
+    return -1.0 if v is None else float(v) * CONF_WEIGHT.get(r.get("confidence") or "low", 0.35)
+
+
+def sort_key(r: dict) -> tuple:
+    """Priority, then unit (clicks before AI sessions before page counts), then weighted value, then the date added.
+    A row apply() has not reached yet sorts after every prioritised one, by its legacy impact."""
+    p = str(r.get("priority") or "")
+    if not re.fullmatch(r"P[1-4]", p):
+        return (9, 9, -float(r.get("impact") or 0), str(r.get("added", "")), r.get("id", 0))
+    return (int(p[1]), UNIT_RANK.get(r.get("unit"), 3), -weight(r), str(r.get("added", "")), r.get("id", 0))
+
+
+def doable(r: dict) -> bool:
+    """Whether a row may appear in a "Do next" list: open, not monitor-only, not held for a Google update."""
+    return r.get("status") != "done" and r.get("executor") != "info" and not r.get("held")
+
+
+def do_next(rows: list[dict], limit: int) -> list[dict]:
+    return sorted([r for r in rows if doable(r)], key=sort_key)[:limit]
+
+
+def label(r: dict) -> str:
+    """ "P1 · est. +28 clicks/28d, medium conf." or "P3 · unvalued" for a post line."""
+    p = r.get("priority") or ""
+    if r.get("value") is None:
+        return f"{p} · unvalued".strip(" ·")
+    v = r["value"]
+    num = f"{v:,.0f}" if abs(v) >= 10 else f"{v:,.1f}".rstrip("0").rstrip(".")
+    sign = "" if r.get("unit") == PAGES else "+"
+    return f"{p} · est. {sign}{num} {r.get('unit')}, {r.get('confidence')} conf.".strip(" ·")
+
+
+# ---------------- site context ----------------
+
+class SiteData:
+    """What apply() reads once per site."""
+
+    def __init__(self, cfg: Config, site: Site, day: date, gaps: list[dict] | None = None):
+        from .modules import updates
+        from .searchdata import load as load_search
+        self.site, self.day = site, day
+        sd = load_search(site.domain)
+        self.meta = sd.meta or {}
+        self.clicks = {k: float(v.get("clicks") or 0) for k, v in sd.pages.items()} if sd.pages else None
+        if gaps is None:
+            gaps = (store.read_json(store.data("plan", f"{site.domain}.json"), {}) or {}).get("gaps") or []
+        self.gaps: dict[str, list[dict]] = {}       # by action key, and by the action's text key (rows raised before
+        self.text_gaps: dict[str, list[dict]] = {}  # their module passed a stable key carry that one)
+        for g in gaps:
+            if isinstance(g, dict) and g.get("action_key"):
+                self.gaps.setdefault(str(g["action_key"]), []).append(g)
+                self.text_gaps.setdefault(str(g.get("text_key") or store._key(str(g.get("title", "")))), []).append(g)
+        geo = store.read_json(store.data("geo", f"{site.domain}.json"), {}) or {}
+        self.ai = geo.get("ai_visibility") if isinstance(geo.get("ai_visibility"), dict) else None
+        q = store.read_json(store.data("quality", f"{site.domain}.json"), {}) or {}
+        self.bulk = ((q.get("edit_velocity") or {}).get("bulk")) or None
+        self.hold, self.why = updates.evaluation_hold(day, site.domain)
+        self.auto = set(cfg.fixes_for(site))
+        self.fixer_ready = fixer_ready(site.domain, day)
+
+
+def fixer_ready(domain: str, day: date) -> bool:
+    """The fixer can write to this site: its WP_AUTH secret is in this run, or the fixer reached it in the last 30 days."""
+    from .wp import auth_for
+    if auth_for(domain):
+        return True
+    since = str(day - timedelta(days=30))
+    return any(r.get("result") in FIXER_REACHED and str(r.get("date", "")) >= since
+               for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or [] if isinstance(r, dict))
+
+
+def row_urls(r: dict, site: Site) -> tuple[list[str], int]:
+    """(the URLs a row names, how many pages it says it covers): its `urls` list when it has one, else its link and
+    the addresses or "e.g." paths in its text."""
+    if r.get("urls"):
+        urls = [str(u) for u in r["urls"]]
+        return urls, len(urls)
+    found = [r.get("link") or ""] + re.findall(r"https?://[^\s,;)]+", r.get("action", ""))
+    found += [site.abs(p) for p in re.findall(r"e\.g\. (/[^\s,;)]*)", r.get("action", ""))]
+    urls = list(dict.fromkeys(u.rstrip(".,)") for u in found if u.startswith("http") and site.owns(u)))
+    g = GROUPED.search(r.get("action", ""))
+    return urls, max(int(g.group(1)) if g else 1, len(urls))
+
+
+# ---------------- value ----------------
+
+def _v(value, unit, basis, confidence) -> dict:
+    return {"value": None if value is None else round(float(value), 1), "unit": None if value is None else unit,
+            "basis": basis, "confidence": confidence}
+
+
+def conf_label(c: float | None) -> str:
+    """The plan's numeric confidence haircut as a label."""
+    return "medium" if (c or 0) >= 0.5 else "low"
+
+
+def at_risk(r: dict, sx: SiteData, confidence: str, what: str) -> dict:
+    """Search Console clicks of the last 28 days on the URLs a blocker hits: clicks at risk, observed."""
+    urls, n = row_urls(r, sx.site)
+    if sx.clicks is None:
+        return {**_v(None, None, f"{what}: no Search Console page data", "low"), "blocker": True}
+    if not urls:
+        return {**_v(None, None, f"{what}: the URLs are not listed", "low"), "blocker": True}
+    clicks = sum(sx.clicks.get(norm_url(u), 0.0) for u in urls)
+    part = "" if len(urls) >= n else f" (floor: {len(urls)} of {n} URLs listed)"
+    return {**_v(clicks, CLICKS, f"{what}: GSC 28d clicks at risk on {len(urls)} URL(s){part}",
+                 confidence if len(urls) >= n else ("medium" if confidence == "high" else "low")), "blocker": True}
+
+
+def ai_value(r: dict, sx: SiteData, sitewide: bool = False) -> dict:
+    """AI-assistant sessions (GA4, last 28 days) on the pages a row names, or on the site for site-wide work."""
+    ai = sx.ai
+    if not ai or ai.get("status") == "missing":
+        return _v(None, None, "AI visibility: not measured", "low")
+    if ai.get("status") != "measured":
+        return _v(None, None, "AI visibility: too few sessions to judge", "low")
+    if sitewide:
+        if ai.get("sessions") is None:
+            return _v(None, None, "AI visibility: no session count", "low")
+        return _v(ai["sessions"], AI, f"GA4 28d: {ai['sessions']} AI-assistant sessions on the whole site (site-wide fix)", "low")
+    pages = {norm_url(p.get("url", "")): p.get("sessions") for p in ai.get("pages") or [] if isinstance(p, dict)}
+    urls, _ = row_urls(r, sx.site)
+    hits = [pages[norm_url(u)] for u in urls if norm_url(u) in pages and pages[norm_url(u)] is not None]
+    if not hits:
+        return _v(None, None, "not among the top AI-assistant landing pages (GA4 28d)", "low")
+    return _v(sum(hits), AI, f"GA4 28d: {sum(hits)} AI-assistant sessions on {len(hits)} page(s)", "medium")
+
+
+def plan_value(r: dict, sx: SiteData) -> dict | None:
+    """The plan gap(s) with this row's action key: est. clicks per 28 days at the plan's confidence."""
+    key = str(r.get("key") or "")
+    gaps = sx.gaps.get(key) or sx.text_gaps.get(key) or sx.text_gaps.get(store._key(str(r.get("action", ""))))
+    if not gaps:
+        return None
+    est = sum(g.get("est_clicks_28d", g.get("raw_monthly_clicks", 0) / (30 / 28)) for g in gaps)
+    conf = max((g.get("confidence") or 0) for g in gaps)
+    ev = gaps[0].get("evidence", "")
+    basis = (f"plan: {len(gaps)} gaps, " if len(gaps) > 1 else "plan: ") + f"est. {est:.0f} clicks/28d at {conf:.0%} conf." \
+        + (f" ({ev[:80]})" if ev else "") + (f"; {gaps[0]['confidence_basis']}" if gaps[0].get("confidence_basis") else "")
+    return _v(est, CLICKS, basis, conf_label(conf))
+
+
+def crawler_code(r: dict) -> str:
+    k = str(r.get("key") or "")
+    if str(r.get("source", "")).endswith(":robots"):
+        return "robots_txt"
+    m = re.match(r"crawler (\S+)", k)
+    return m.group(1) if m else ""
+
+
+def value_of(r: dict, sx: SiteData) -> dict:
+    src, text = str(r.get("source", "")), str(r.get("action", ""))
+    if src == "gsc:declining_page" and MONITOR.search(text):
+        return _v(0, CLICKS, "monitor only: lower demand at a held position; no on-page fix indicated", "medium")
+    if src.startswith("crawler monitor"):
+        code = crawler_code(r)
+        if code == "vantage":
+            return _v(None, None, "bot protection hides the pages from the engine's checks; not a search blocker", "low")
+        if code in AI_CODES:
+            return ai_value(r, sx, sitewide=code.startswith("robots"))
+        return at_risk(r, sx, SEARCH_BLOCKERS.get(code, "medium"), f"crawler {code or 'regression'}")
+    if src == "publish-to-index":
+        if str(r.get("key", "")).startswith("crawler vantage"):
+            return _v(None, None, "bot protection hides the pages from the engine's checks; not a search blocker", "low")
+        if PUBLISH_BLOCKER.search(text):
+            return at_risk(r, sx, "high", "publish check")
+        if PUBLISH_AI.search(text):
+            return ai_value(r, sx)
+        _, n = row_urls(r, sx.site)
+        return _v(n, PAGES, f"{n} page(s) fail a publish check; not valued in clicks", "low")
+    if src == "quality":
+        b = sx.bulk
+        if b and b.get("clicks_28d") is not None:
+            return {"blocker": True, **_v(b["clicks_28d"], CLICKS, f"GSC 28d clicks on {b.get('visible', b.get('owner_modified'))} of the "
+                      f"{b.get('owner_modified')} posts redated by hand on {b.get('date')} (risk, not a measured loss)", "low")}
+        return _v(None, None, "quality: the redated posts' clicks are not recorded yet", "low")
+    if src.startswith(AI_SOURCES):
+        return ai_value(r, sx, sitewide=src in ("entity audit",))
+    if src == "seo:template":
+        return _v(None, None, "sitewide title template; no click estimate the data supports", "low")
+    if src == "gsc:site_drop":
+        return _v(r.get("impact") or 0, CLICKS, f"observed: clicks fell {r.get('impact') or 0:.0f} in 28 days", "medium")
+    if src in INDEX_UNVALUED:
+        f = _v(None, None, f"{src[6:]}: indexation finding with no click estimate the data supports", "low")
+        return {**f, "blocker": True} if src == "index:site_suppression" else f
+    if src == "triage:noindex":     # a count of noindex URLs by group: no URL list to price, and not a regression
+        return _v(None, None, "noindex review: no click estimate the data supports", "low")
+    if src.startswith("triage:"):
+        return at_risk(r, sx, "medium", "URL triage")
+    if src.startswith(CLICK_SOURCES):
+        pv = plan_value(r, sx)
+        if pv:
+            return pv
+        if src == "seo:video":
+            return _v(None, None, "video idea; unvalued", "low")
+        if src == "index:technical":
+            return at_risk(r, sx, "high", "index technical")
+        est = float(r.get("impact") or 0)
+        return _v(est, CLICKS, f"finding est. {est:.0f} clicks/28d (no plan gap)", "low")
+    if src.startswith("bing:"):
+        return _v(None, None, "Bing reports URL counts, not clicks", "low")
+    if src.startswith("monetization"):
+        return _v(None, None, "monetization: not valued in clicks", "low")
+    if src == "refresh":
+        return _v(None, None, "refresh follow-up; unvalued", "low")
+    return _v(None, None, "constant (no data)", "low")
+
+
+def priority_of(f: dict, executor: str, blocker: bool = False) -> str:
+    """P1-P4 from the value weighted by confidence. A blocker (clicks at risk) never drops below P3, and is P2 when
+    the pages it hits are not known; an unvalued row is P3; a zero value or a short page count is P4."""
+    if executor == "info":
+        return "P4"
+    v, unit = f["value"], f["unit"]
+    if v is None:
+        return "P2" if blocker else "P3"
+    if unit == PAGES:
+        return "P3" if v >= PAGES_P3 else "P4"
+    if v <= 0:
+        return "P3" if blocker else "P4"
+    w = v * CONF_WEIGHT[f["confidence"]]
+    p1, p2 = THRESHOLDS.get(unit, THRESHOLDS[CLICKS])
+    return "P1" if w >= p1 else "P2" if w >= p2 else "P3"
+
+
+# ---------------- executor ----------------
+
+def fix_kind(r: dict) -> str | None:
+    """The auto_fix kind that does this row's work, if one does."""
+    src, text = str(r.get("source", "")), str(r.get("action", ""))
+    if src == "links":
+        return "internal_links"
+    if src == "docs pass":
+        return "answer_box"
+    if src == "publish-to-index" and PUBLISH_SEO_META.search(text):
+        return "seo_meta"
+    return None
+
+
+def executor_of(r: dict, sx: SiteData) -> str:
+    if r.get("source") == "gsc:declining_page" and MONITOR.search(str(r.get("action", ""))):
+        return "info"
+    kind = fix_kind(r)
+    return "auto" if kind and kind in sx.auto and sx.fixer_ready else "owner"
+
+
+# ---------------- apply ----------------
+
+def _close_stale(cfg: Config, site: Site, sx: SiteData, day: date) -> int:
+    """Closes that no module makes on its own schedule: monitor-only declines (gsc), the ask for a Search Console
+    secret once Search Console runs from the API, and duplicate edit-velocity rows (quality)."""
+    from . import quality
+    from .modules import gsc
+    n = gsc.close_monitor_only(site.domain, day)
+    n += 1 if quality.merge_velocity_rows(site.domain, day) else 0
+    api = api_window(site.domain, sx.meta)
+    if api:
+        for r in store.open_actions(site.domain):
+            if r.get("source") == "gsc:site_drop" and "GSC_SERVICE_ACCOUNT_JSON" in str(r.get("action", "")):
+                n += store.close_action(r["id"], day, f"Search Console runs from the API (GSC_SERVICE_ACCOUNT_JSON is set: {api}); "
+                                                       "the weekly period-over-period run names the pages and queries")
+    return n
+
+
+def api_window(domain: str, meta: dict) -> str:
+    """Evidence that this engine reads Search Console from the API, or "": the gsc module's last report ran in api mode
+    (data/gsc/<domain>.json), or the search data's own gsc pull came from the API."""
+    rep = store.read_json(store.data("gsc", f"{domain}.json"), {}) or {}
+    if "(api)" in str(rep.get("mode", "")) and rep.get("window"):
+        return f"gsc report {rep.get('updated')}, {rep.get('mode')}, {rep['window'][0]}..{rep['window'][-1]}"
+    g = meta.get("gsc") or {}
+    return f"Search Console {g.get('start')}..{g.get('end')} from the API" if g.get("source") == "api" else ""
+
+
+def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[str, list[dict]] | None = None) -> dict:
+    """Write the contract-A fields onto every open action of `sites` (all by default). `gaps` (domain -> plan gaps)
+    overrides the stored plan, for plan.run. Returns counts by priority and executor, and how many rows closed."""
+    sites = list(sites) if sites is not None else list(cfg.sites)
+    ctx = {s.domain: SiteData(cfg, s, day, (gaps or {}).get(s.domain)) for s in sites}
+    closed = sum(_close_stale(cfg, s, ctx[s.domain], day) for s in sites)
+    rows = store.actions()
+    counts = {"priority": {}, "executor": {}, "held": 0, "closed": closed}
+    for r in rows:
+        sx = ctx.get(r.get("site"))
+        if r.get("status") == "done" or sx is None:
+            continue
+        f = value_of(r, sx)
+        blocker = f.pop("blocker", False)
+        ex = executor_of(r, sx)
+        r.update(f, executor=ex, priority=priority_of(f, ex, blocker))
+        who = str(r.get("owner", "")).lower()
+        if ex != "auto" and who in OWNER_LABELS:
+            r["owner"] = cfg.owner
+        elif ex == "auto" and who in OWNER_LABELS | {cfg.owner.lower()}:
+            r["owner"] = "agent"      # the fixer does it
+        src = str(r.get("source", ""))
+        if sx.hold and (src in HELD_SOURCES or src == "refresh"):
+            r["held"] = f"held: {sx.why}"
+            counts["held"] += 1
+        else:
+            r.pop("held", None)
+        counts["priority"][r["priority"]] = counts["priority"].get(r["priority"], 0) + 1
+        counts["executor"][ex] = counts["executor"].get(ex, 0) + 1
+    store.save_actions(rows)
+    return counts
+
+
+# ---------------- archive ----------------
+
+def _keep_forever(r: dict) -> bool:
+    """Done rows other modules read as decisions (they look for any done row with the key): the owner's own closes
+    (refresh.OWNER_CLOSE), the Amazon ask (monetize) and robots.txt policy rows (crawler)."""
+    ev = str(r.get("evidence") or "")
+    return bool(re.search(r"(?:^|· )done: (?:(?:done|dismissed) by [^·]+? via \w+|closed by hand)\s*(?:·|$)", ev)) \
+        or r.get("key") == "monetize-amazon-content-partners" or str(r.get("source", "")).endswith(":robots")
+
+
+def archive(day: date, keep_days: int = ARCHIVE_AFTER_DAYS) -> int:
+    """Move done actions closed more than `keep_days` days ago to data/actions-archive/<yyyy-mm>.jsonl (by the month
+    they closed). The row with the highest id always stays, so add_action never hands out an archived id again.
+    Returns how many rows moved."""
+    rows = store.actions()
+    if not rows:
+        return 0
+    cutoff = str(day - timedelta(days=keep_days))
+    top = max(r.get("id", 0) for r in rows)
+    old = [r for r in rows if r.get("status") == "done" and str(r.get("done") or "")[:10] and str(r.get("done"))[:10] < cutoff
+           and r.get("id") != top and not _keep_forever(r)]
+    if not old:
+        return 0
+    by_month: dict[str, list[dict]] = {}
+    for r in old:
+        by_month.setdefault(str(r["done"])[:7], []).append(r)
+    for month, part in sorted(by_month.items()):   # written before the tracker drops them: a crash keeps both copies
+        have = {x.get("id") for x in store.read_jsonl(store.data(ARCHIVE_DIR, f"{month}.jsonl"))}
+        store.append_jsonl(store.data(ARCHIVE_DIR, f"{month}.jsonl"), [r for r in part if r.get("id") not in have])
+    gone = {id(r) for r in old}
+    store.save_actions([r for r in rows if id(r) not in gone])
+    return len(old)
+
+
+def archived(domain: str | None = None) -> list[dict]:
+    folder = store.data(ARCHIVE_DIR)
+    out = []
+    for p in sorted(folder.glob("*.jsonl")) if folder.exists() else []:
+        out += [r for r in store.read_jsonl(p) if domain is None or r.get("site") == domain]
+    return out
+
+
+def history(domain: str | None = None) -> list[dict]:
+    """Every action ever raised: the archive, then the tracker (open and done). An id in both counts once (the tracker's)."""
+    live = [r for r in store.actions() if domain is None or r.get("site") == domain]
+    ids = {r.get("id") for r in live}
+    return [r for r in archived(domain) if r.get("id") not in ids] + live

@@ -19,6 +19,9 @@ Evidence rules on top of the script:
     relabelled `index-unknown`.
   - Owner reviews are queued only for URLs with search history (clicks or impressions) whose status
     comes from a current source; confirmed 5xx URLs without history become one site-level action.
+  - URL Inspection rows for URLs out of the sitemap and re-inspected once (searchdata.stale_index_keys) are left out.
+  - Live WordPress posts outside the sitemap (indexation's inventory) become three owner-review groups, report only:
+    lift noindex on the best, 301-merge near-duplicates, 410 the scaled or legacy rest (noindex_groups).
   - Each run reports every URL still in a review class (`current_keys`, C6), so the autopilot closes a review
     only once its URL is fixed or gone; the 5xx ask stays while unverified Bing 5xx codes could still make it true.
 """
@@ -38,7 +41,7 @@ from urllib.parse import urlsplit
 from .. import store
 from ..config import Site, exact_key, norm_url
 from ..http import fetch_as, is_challenge, pmap
-from ..searchdata import _read_csv, folder as search_folder, load as load_search
+from ..searchdata import _read_csv, folder as search_folder, load as load_search, stale_index_keys
 from . import Ctx, publish
 
 SCRIPT = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "classify_url_inventory.py"
@@ -72,7 +75,9 @@ def _n(v) -> float:
         return 0.0
 
 
-def inventory(site: Site, sd, audit_rows: dict) -> dict[str, dict]:
+def inventory(site: Site, sd, audit_rows: dict, stale_keys: set[str] | frozenset = frozenset()) -> dict[str, dict]:
+    """`stale_keys`: URL Inspection rows for URLs out of the sitemap and inspected once since (stale_index_keys):
+    their verdict describes a page the site no longer lists, so it is left out."""
     rows: dict[str, dict] = {}
     host = site.domain.lower().removeprefix("www.")
 
@@ -95,7 +100,9 @@ def inventory(site: Site, sd, audit_rows: dict) -> dict[str, dict]:
             x["http_status"], x["status_source"] = int(code), "bing-last-crawl"
         if "blocked_by_robots" in (r.get("issues") or ""):
             x["robots_blocked"] = "yes"
-    for r in sd.index.values():
+    for k, r in sd.index.items():
+        if k in stale_keys:
+            continue
         x = row(r.get("url") or "")
         if x is None:
             continue
@@ -206,9 +213,79 @@ def classify(rows: list[dict]) -> list[dict]:
     return out
 
 
+NOINDEX_MIN_OUTSIDE = 10
+LIFT_MIN_INLINKS = 3
+MERGE_SIMILARITY = 0.6
+
+
+SLUG_STOP = set("a an and the of for to in on with at by from how what why is are vs your my best".split())
+
+
+def _slug_terms(url: str) -> set[str]:
+    """The slug's words; numbers and years left out ("apple-watch-series-10" and "-12" are one topic), short model
+    words kept ("vitamin-k2" is not "vitamin-e")."""
+    segs = [s for s in urlsplit(url).path.split("/") if s]
+    words = re.findall(r"[a-z0-9]+", segs[-1].lower()) if segs else []
+    return {w.rstrip("s") if len(w) > 4 else w for w in words if not w.isdigit() and w not in SLUG_STOP}
+
+
+def noindex_groups(sd, audit_rows: dict, inv: dict | None, sitemap: set[str]) -> dict | None:
+    """Owner-review groups for live posts outside the sitemap (indexation's WordPress inventory). Report only: the
+    skill forbids treating any of this as an automatic 410, redirect or noindex decision.
+      lift_noindex  search history (Google or Bing) or LIFT_MIN_INLINKS+ links from indexable pages: the best ones
+      merge_301     the slug says the same as a sitemap page (key-term overlap >= MERGE_SIMILARITY, differing only in
+                    words many slugs share): near-duplicates
+      gone_410      no search history, no links, no twin: scaled or legacy posts"""
+    if not inv or inv.get("status") != "measured" or inv.get("outside", 0) < NOINDEX_MIN_OUTSIDE:
+        return None
+    noidx = {norm_url(s["url"]): s.get("noindex") for s in inv.get("sample") or []}
+    keep = [(k, a.get("url") or k, _slug_terms(a.get("url") or "")) for k, a in audit_rows.items() if k in sitemap and a.get("status") == 200]
+    # a word few slugs share names the topic ("k2" in best-vitamin-k2-supplements): twins may differ only in common words
+    df = Counter(t for _, _, ts in keep for t in ts) + Counter(t for o in inv.get("outside_urls") or [] for t in _slug_terms(o["url"]))
+    rare = lambda t: df.get(t, 0) <= 3   # noqa: E731
+
+    def twin(mine: set[str], theirs: set[str]) -> float:
+        if not mine or not theirs or any(rare(t) for t in mine ^ theirs):
+            return 0.0
+        return len(mine & theirs) / len(mine | theirs)
+    lift, merge, gone = [], [], []
+    for o in inv.get("outside_urls") or []:
+        k = norm_url(o["url"])
+        g, b = sd.pages.get(k) or {}, sd.bing_pages.get(k) or {}
+        value = _n(g.get("clicks")) + _n(b.get("clicks")) + (_n(g.get("impressions")) + _n(b.get("impressions"))) / 40
+        row = {"url": o["url"], "inlinks": o.get("inlinks", 0), "search_value": round(value, 1), "noindex": noidx.get(k)}
+        if value > 0 or row["inlinks"] >= LIFT_MIN_INLINKS:
+            lift.append(row)
+            continue
+        mine = _slug_terms(o["url"])
+        best = max(((twin(mine, t), u) for _, u, t in keep), default=(0.0, ""))
+        if best[0] >= MERGE_SIMILARITY:
+            merge.append(row | {"into": best[1], "similarity": round(best[0], 2)})
+        else:
+            gone.append(row)
+    lift.sort(key=lambda r: (-r["search_value"], -r["inlinks"], r["url"]))
+    merge.sort(key=lambda r: (-r["similarity"], r["url"]))
+    return {"checked": inv.get("checked"), "posts": inv.get("posts"), "outside": inv.get("outside"),
+            "groups": {"lift_noindex": {"count": len(lift), "urls": lift[:25]},
+                       "merge_301": {"count": len(merge), "urls": merge[:25]},
+                       "gone_410": {"count": len(gone), "urls": gone[:25]}}}
+
+
+NOINDEX_TEXT = {
+    "lift_noindex": "lift noindex (and list in the sitemap) on the {n} live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them",
+    "merge_301": "301-merge {n} live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair",
+    "gone_410": "decide on {n} live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed",
+}
+
+
+def noindex_text(group: str, n: int) -> str:
+    return NOINDEX_TEXT[group].format(n=n)
+
+
 def analyze(site: Site, sd, audit_rows: dict, technical: set[str], day: date,
-            checker: Callable[[list[str]], dict[str, int]] | None = live_check) -> dict | None:
-    rows = inventory(site, sd, audit_rows)
+            checker: Callable[[list[str]], dict[str, int]] | None = live_check,
+            stale_keys: set[str] | frozenset = frozenset()) -> dict | None:
+    rows = inventory(site, sd, audit_rows, stale_keys)
     if not rows:
         return None
     out = classify(finish(rows, checker))
@@ -244,7 +321,7 @@ def server_error_text(n: int) -> str:
     return f"{n} URLs answer crawlers with a server error (5xx): make removed pages return 404/410 and fix the rest"
 
 
-def current_keys(rows: list[dict], n5: int) -> dict:
+def current_keys(rows: list[dict], n5: int, noindex: dict | None = None) -> dict:
     """Every finding this run classified (C6), as {"triage": keys}: each URL still in a review class, whatever its
     risk, traffic, status source or indexation queue (a URL is resolved only once it leaves those classes or the
     inventory), and the site-level 5xx ask while 3+ URLs answer 5xx, counting Bing's 5xx codes that could not be
@@ -257,6 +334,9 @@ def current_keys(rows: list[dict], n5: int) -> dict:
     unverified = sum(1 for r in rows if r["triage_classification"] == "server-error" and r["status_source"] not in CURRENT)
     if n5 >= 3 or (unverified and n5 + unverified >= 3):
         keys += store.action_keys(server_error_text(n5), "triage-5xx")
+    for g, v in ((noindex or {}).get("groups") or {}).items():
+        if v["count"]:
+            keys += store.action_keys(noindex_text(g, v["count"]), f"triage-noindex-{g}")
     return {"triage": keys}
 
 
@@ -266,11 +346,15 @@ def run(ctx: Ctx, site: Site) -> dict:
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     idx = store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}
     technical = {norm_url(p["url"]) for p in idx.get("pages", []) if p.get("bucket") == "technical"}
-    res = analyze(site, sd, audit_rows, technical, day, checker=live_check)
+    res = analyze(site, sd, audit_rows, technical, day, checker=live_check, stale_keys=stale_index_keys(site.domain))
     if not res:
         store.log_run("triage", site.domain, "no URLs to triage yet (crawl and search data first)", day)
         return {"urls": 0}
     rows = res.pop("rows")
+    crawl_state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
+    noindex = noindex_groups(sd, audit_rows, store.read_json(store.data("indexation", "inventory", f"{site.domain}.json"), None),
+                             set(crawl_state.get("sitemap_urls") or []))
+    res["noindex_review"] = noindex
     p = store.data("triage", f"{site.domain}.csv")
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("w", newline="", encoding="utf-8") as f:
@@ -293,6 +377,13 @@ def run(ctx: Ctx, site: Site) -> dict:
         store.add_action(site.domain, server_error_text(n5),
                          "triage:server-error", "owner", evidence=f"confirmed by the crawl, Google or a live fetch · e.g. {eg}",
                          when=day, key="triage-5xx")
+    for g, v in ((noindex or {}).get("groups") or {}).items():
+        if v["count"]:
+            eg = ", ".join(urlsplit(u["url"]).path + (f" → {urlsplit(u['into']).path}" if u.get("into") else "") for u in v["urls"][:3])
+            store.add_action(site.domain, noindex_text(g, v["count"]), "triage:noindex", "owner",
+                             evidence=f"WordPress REST post list {noindex['checked']}: {noindex['outside']} of {noindex['posts']} posts "
+                                      f"outside the sitemap · e.g. {eg} · report only: never an automatic 410, redirect or noindex",
+                             when=day, key=f"triage-noindex-{g}")
     c = res["counts"]
     lines = ["*Do next*"]
     for i, r in enumerate(todo[:3], 1):
@@ -311,7 +402,11 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines.append(f"*URL triage — {store.fmt_short(day)}* · {res['urls']} URLs · {c.get('healthy-indexed', 0)} healthy-indexed · "
                  f"{c.get('indexable-not-indexed', 0)} indexable-not-indexed · {c.get('index-unknown', 0)} not inspected · "
                  f"{res['live_checked']} re-checked live")
+    if noindex:
+        gr = noindex["groups"]
+        lines.append(f"Live posts outside the sitemap: {noindex['outside']} of {noindex['posts']} · lift noindex "
+                     f"{gr['lift_noindex']['count']} · 301-merge {gr['merge_301']['count']} · 410 or keep noindexed {gr['gone_410']['count']}")
     lines.append("Provisional (portfolio-growth-command-center): never an automatic redirect, delete or noindex decision")
     lines.append(f"Details → {ctx.link(f'data/triage/{site.domain}.csv')}")
-    return {"urls": res["urls"], "queued": min(len(todo), 5), "confirmed_5xx": n5, "current_keys": current_keys(rows, n5),
+    return {"urls": res["urls"], "queued": min(len(todo), 5), "confirmed_5xx": n5, "current_keys": current_keys(rows, n5, noindex),
             "post": publish(ctx, "triage", site, lines)}

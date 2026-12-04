@@ -98,6 +98,29 @@ def freshness(domain: str, entries: dict, today: date) -> dict:
     return out
 
 
+RUN_SLOT = re.compile(r"(\d{4}-\d{2}-\d{2})-(morning|afternoon)")
+
+
+def autopilot(today: date) -> dict:
+    """The autopilot's own freshness (contract D): the last day a portfolio-wide morning and afternoon run finished
+    (data/runs/<day>-<slot>.json is written at the end of a run, C7; a run limited by --site does not count). Stale when
+    the last morning run is more than 1 day old: the daily morning is the engine's heartbeat."""
+    last = {"morning": None, "afternoon": None}
+    folder = store.data("runs")
+    for p in folder.glob("*.json") if folder.exists() else []:
+        m = RUN_SLOT.fullmatch(p.stem)
+        d = _d(m.group(1)) if m else None
+        if d and d <= today and (last[m.group(2)] is None or d > last[m.group(2)]):
+            last[m.group(2)] = d
+    end = max([d for d in last.values() if d], default=None)
+    # no run on record at all (a fresh install, or the engine run by hand): missing, not stale
+    stale = end is not None and (last["morning"] is None or (today - last["morning"]).days > 1)
+    return {"status": "missing" if end is None else ("stale" if stale else "ok"), "end": str(end) if end else None,
+            "age_days": (today - end).days if end else None, "cadence_days": 1, "stale": stale,
+            "last_morning": str(last["morning"]) if last["morning"] else None,
+            "last_afternoon": str(last["afternoon"]) if last["afternoon"] else None}
+
+
 def site_status(domain: str, today: date, wordpress: bool) -> dict:
     sd = load_search(domain)
     m = sd.meta
@@ -117,8 +140,11 @@ def site_status(domain: str, today: date, wordpress: bool) -> dict:
     out["bing"] = _entry(_source(m.get("bing")), max([d for d in (bing_end, crawl_end) if d], default=None), today,
                          {"window_end": str(bing_end) if bing_end else None, "crawl_end": str(crawl_end) if crawl_end else None,
                           "pages": len(sd.bing_pages), "crawl_issue_urls": len(sd.bing_issues)})
-    if m.get("ga4") or sd.ga4_sources or sd.ai_referrals:
-        out["ga4"] = _entry(_source(m.get("ga4")), _d((m.get("ga4") or {}).get("end")), today)
+    props = m.get("ga4_properties") if isinstance(m.get("ga4_properties"), dict) else {}
+    if m.get("ga4") or sd.ga4_sources or sd.ai_referrals or props:
+        out["ga4"] = _entry(_source(m.get("ga4")), _d((m.get("ga4") or {}).get("end")), today,
+                            {"properties": {p: {k: v.get(k) for k in ("status", "http", "role", "checked")}
+                                            for p, v in props.items() if isinstance(v, dict)}} if props else None)
     if wordpress:
         name = "WP_AUTH_" + re.sub(r"[^A-Za-z0-9]", "_", domain).upper()
         out["wordpress"] = {"secret": name, "set_in_this_run": bool(os.environ.get(name, "").strip())}
@@ -158,16 +184,31 @@ def coverage_text(low: list[tuple[str, dict]]) -> str:
 
 
 def index_loss_text(lost: list[tuple[str, dict]]) -> str:
-    """URL Inspection says Google has not indexed most of the sitemap: the low Search Analytics coverage is real."""
-    parts = []
+    """URL Inspection says Google has not indexed most of the sitemap: the low Search Analytics coverage is real.
+    Where the indexation check found a site-level suppression (Google has almost stopped crawling the site), the Do
+    next is the owner's Search Console checks instead of links and recrawls."""
+    parts, suppressed = [], []
     for d, v in lost:
         ev = v["inspection"]
         when = ev["date"] if ev["oldest"] == ev["date"] else f"{ev['oldest']} to {ev['date']}"
         states = ", ".join(f"{s} {n}" for s, n in ev["states"].items())
+        sup = (store.read_json(store.data("indexation", f"{d}.json"), {}) or {}).get("suppression") or {}
+        crawl = ""
+        if sup.get("suppressed"):
+            suppressed.append(d)
+            crawl = f"; Google crawled {sup['crawled_30d']} of {sup['total']} within 30 days ({sup['crawl_recency']:.1%})"
         parts.append(f"{d} {ev['indexed']} of {ev['inspected']} inspected sitemap URLs indexed ({states}; inspected {when}), "
-                     f"Search Analytics sees {v['pages']} page(s)")
-    return ("Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: "
-            + "; ".join(parts) + ". Do next: agent: link the unindexed URLs from indexed pages (internal-link plan); "
+                     f"Search Analytics sees {v['pages']} page(s){crawl}")
+    head = "Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: " + "; ".join(parts)
+    if suppressed:
+        rest = [d for d, _ in lost if d not in suppressed]
+        return (head + f". Do next: Owner ({', '.join(suppressed)}: site-level suppression, Google has almost stopped crawling): "
+                "Search Console > Security & Manual actions (manual actions and security issues), Indexing > Removals, "
+                "Settings > Crawl stats; if there is a manual action, fix the stated issue and file a reconsideration "
+                "request. Links and recrawl requests will not move a suppressed site"
+                + (f". {', '.join(rest)}: agent: link the unindexed URLs from indexed pages (internal-link plan); Eng: keep "
+                   "the sitemap to indexable, canonical, 200 URLs" if rest else ""))
+    return (head + ". Do next: agent: link the unindexed URLs from indexed pages (internal-link plan); "
             "Eng: keep the sitemap to indexable, canonical, 200 URLs; Owner: after that, resubmit the sitemap and request "
             "a recrawl of the most valuable URLs in Search Console by hand (per-URL list: indexation report)")
 
@@ -203,6 +244,14 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
         if stale:
             problems.append({"kind": kind, "sites": [d for d, _ in stale],
                              "text": problem_text(label, [v for _, v in stale], secret, env[secret])})
+    for d, v in sorted(report["sites"].items()):
+        ga = v.get("ga4") if isinstance(v.get("ga4"), dict) else {}
+        for prop, e in sorted((ga.get("properties") or {}).items()):
+            if isinstance(e, dict) and e.get("status") == "no_access":
+                problems.append({"kind": "ga4_access", "owner": cfg.owner, "sites": [d], "property": prop,
+                                 "text": f"GA4 {prop}: {e.get('http') or 403}, no access ({d}, checked {e.get('checked')}). Do next: "
+                                         f"{cfg.owner}: give the service account Viewer access to property {prop} (GA4 Admin > "
+                                         "Property access management), or remove it from ga4_properties in sites.yaml"})
     low = [(d, v["gsc"]) for d, v in report["sites"].items() if isinstance(v.get("gsc"), dict) and v["gsc"].get("coverage_low")]
     lost = [(d, g) for d, g in low if g.get("coverage_cause") == "index_loss"]
     suspect = [(d, g) for d, g in low if g.get("coverage_cause") != "index_loss"]
@@ -213,8 +262,15 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     overdue = [{"site": d, "source": src, **{k: f.get(k) for k in ("age_days", "max_age_days", "status", "end")}}
                for d, v in sorted(fresh.items())
                for src, f in v.items() if isinstance(f, dict) and f.get("status") != "ok"]
-    # per site next to the summary: {<domain>: {<source>: {end, age_days, max_age_days, status}}}
-    report["freshness"] = {"cadence_days": CADENCE_DAYS, "stale": overdue, **dict(sorted(fresh.items()))}
+    auto = autopilot(today)
+    if auto["stale"]:
+        problems.append({"kind": "autopilot", "sites": [], "text": (
+            f"Autopilot: last morning run {auto['last_morning']} ({(today - _d(auto['last_morning'])).days} days ago)"
+            if auto["last_morning"] else "Autopilot: no finished morning run on record (data/runs)")
+            + "; check the scheduled workflow runs (aeo-tick, aeo-autopilot) on GitHub Actions"})
+    # per site next to the summary: {<domain>: {<source>: {end, age_days, max_age_days, status}}}; the portfolio-wide
+    # "autopilot" source next to them (docs/engine-contracts.md D)
+    report["freshness"] = {"cadence_days": CADENCE_DAYS, "stale": overdue, "autopilot": auto, **dict(sorted(fresh.items()))}
     store.write_json(store.data("connections.json"), report)
     for p in problems:
         log("doctor: " + p["text"])
@@ -243,9 +299,11 @@ def freshness_line(domain: str) -> str:
                 f"→ check the property type and the service account's access") if gsc.get("coverage_low") else ""
     ev = gsc.get("inspection") if isinstance(gsc.get("inspection"), dict) else {}
     if coverage and gsc.get("coverage_cause") == "index_loss" and _d(ev.get("date")):
+        sup = ((store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}).get("suppression") or {})
+        todo = ("site-level suppression: check Search Console → Security & Manual actions, Removals and Crawl stats"
+                if sup.get("suppressed") else "internal links, sitemap hygiene, recrawl")
         coverage = (f"Google indexes {ev.get('indexed', 0)} of {ev.get('inspected', 0)} inspected sitemap URLs "
-                    f"(URL Inspection {store.fmt_short(_d(ev['date']))}) → index loss, not the property: "
-                    f"internal links, sitemap hygiene, recrawl")
+                    f"(URL Inspection {store.fmt_short(_d(ev['date']))}) → index loss, not the property: {todo}")
     if not bad:
         return f"⚠ Data: {coverage}" if coverage else ""
     env = rep.get("secrets_in_this_run") or {}

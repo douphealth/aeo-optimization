@@ -14,19 +14,28 @@ docs/control-and-refresh.md.
 A refresh approval carries its note as a JSON string of at most 4000 characters (docs/engine-contracts.md C3):
 {"fact_checked": true, "evidence": {"e1": "owner's own words"}, "waived": "reason"}. refresh.decide applies it only
 when the fact check and the evidence are there; otherwise the refresh stays as it is, with `blocked`.
+
+An SEO meta decision (kind "seo_meta", target the page's URL) carries the owner's own text in its note:
+decision "set" with {"title": "…", "description": "…"} (either or both; at most 60 and 155 characters), decision
+"revert" with no note. aeo/modules/seo_meta.py writes it; a "set" waits while a Google update holds evaluation
+(updates.evaluation_hold) and every seo_meta decision waits while its site is paused. On the command line:
+`aeo decide seo_meta <url> title=… description=…` and `aeo decide seo_meta_revert <url>` (parse_cli).
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 
 from . import store
 from .config import Config
 
 KINDS = {"refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
-         "site": {"pause", "resume"}, "fix": {"enable", "disable"}}
-FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "refresh")
+         "site": {"pause", "resume"}, "fix": {"enable", "disable"}, "seo_meta": {"set", "revert"}}
+FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "refresh")
+URL = re.compile(r"^https?://[^\s/]+\.[^\s/]+(/\S*)?$", re.I)
 NOTE_MAX = 4000
 
 
@@ -101,7 +110,30 @@ def validate(kind: str, target: str, decision: str) -> str | None:
         return "target is empty"
     if kind == "fix" and (":" not in target or target.split(":", 1)[1] not in FIXES):
         return f"fix target is site:fix, fix one of {', '.join(FIXES)}"
+    if kind == "seo_meta" and not URL.match(str(target)):
+        return "seo_meta target is the page's full URL"
     return None
+
+
+def parse_cli(rest: list[str], note: str = "") -> tuple[str, str, str, str]:
+    """(kind, target, decision, note) from `aeo decide` arguments: <kind> <target> <decision>, or
+    seo_meta <url> title=… description=… (the words after title= up to description= are the title, quoted or not),
+    or seo_meta_revert <url>."""
+    from .modules import seo_meta
+    if rest and rest[0] == "seo_meta_revert":
+        if len(rest) != 2:
+            raise ValueError("decide seo_meta_revert <url>")
+        return "seo_meta", rest[1], "revert", ""
+    if rest and rest[0] == "seo_meta" and len(rest) >= 3 and rest[2] not in ("set", "revert"):
+        parts = re.split(r"(?:^|\s+)(title|description)=", " ".join(rest[2:]))
+        if parts[0].strip():
+            raise ValueError(f"unexpected {parts[0].strip()!r}: decide seo_meta <url> title=… description=…")
+        fields = dict(zip(parts[1::2], parts[2::2]))
+        return "seo_meta", rest[1], "set", seo_meta.note_for(fields.get("title"), fields.get("description"))
+    if len(rest) != 3:
+        raise ValueError("decide <kind> <target> <decision>, e.g. decide refresh r-plantastichaven-3426-20261201 approve, "
+                         "or decide seo_meta <url> title=… description=…")
+    return rest[0], rest[1], rest[2], note
 
 
 def check_note(note: str) -> str | None:
@@ -122,6 +154,9 @@ def record(kind: str, target: str, decision: str, by: str = "owner", note: str =
     err = validate(kind, target, decision) or check_note(note)
     if err:
         raise ValueError(err)
+    if kind == "seo_meta":
+        from .modules import seo_meta
+        note = seo_meta.note_for(*seo_meta.parse_note(note)) if decision == "set" else ""
     at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     rec = {"id": "d-" + hashlib.sha1(f"{at}|{kind}|{target}|{decision}".encode()).hexdigest()[:10], "at": at, "by": by,
            "kind": kind, "target": str(target), "decision": decision, "note": str(note or "")[:NOTE_MAX]}
@@ -186,6 +221,25 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
                 domain, _, picks = target.partition(":")
                 site = by_domain.get(domain)
                 result = "; ".join(panel.approve(site, picks or "all", ctx.day)) if site else f"unknown site {domain}"
+            elif kind == "seo_meta":
+                site = site_for_url(cfg, target)
+                if site is None:
+                    result = f"no WordPress site in sites.yaml serves {target}"
+                elif site.domain in settings()["paused"]:
+                    log(f"decision {d['id']}: seo_meta {target} {decision} waits: {site.domain} is paused")
+                    continue
+                else:
+                    from .modules import seo_meta, updates
+                    hold, why = updates.evaluation_hold(ctx.day, site.domain) if decision == "set" else (False, "")
+                    if hold:
+                        log(f"decision {d['id']}: seo_meta {target} set waits: {why}")
+                        continue
+                    if decision == "set":
+                        title, desc = seo_meta.parse_note(d.get("note", ""))
+                        rec = seo_meta.set_meta(ctx, site, target, title, desc, by=d.get("by", "owner"))
+                    else:
+                        rec = seo_meta.revert(ctx, site, target, by=d.get("by", "owner"))
+                    result = f"{rec['result']}: {rec['detail']}"
             elif kind == "weekly":
                 site = by_domain.get(target)
                 if site is None:
@@ -209,6 +263,12 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
         _mark(row)
         out.append(row)
     return out
+
+
+def site_for_url(cfg: Config, url: str):
+    """The WordPress site in sites.yaml that serves `url` (www or not), or None."""
+    host = (urlsplit(str(url)).hostname or "").lower().removeprefix("www.")
+    return next((s for s in cfg.sites if s.domain.lower().removeprefix("www.") == host and getattr(s, "wordpress", True)), None)
 
 
 def summary() -> str:

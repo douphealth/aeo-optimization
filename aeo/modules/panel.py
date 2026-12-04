@@ -138,7 +138,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     reg = ensure(site, ctx.cfg.questions_per_site, day)
     if not ctx.cfg.live_engines:      # nothing measures the panel: changing it would only move a baseline that does not exist
-        note = "no answer engine key is set, so no question is measured: no panel proposals until one is"
+        note = "no answer engines configured: no question is measured, so the panel is left as it is"
         reg.setdefault("run_notes", []).insert(0, f"{day}: {note}")
         reg["run_notes"] = reg["run_notes"][:50]
         save_registry(site, reg)

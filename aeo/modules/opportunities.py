@@ -354,11 +354,11 @@ def run(ctx: Ctx, site: Site) -> dict:
     tmpl = None
     if template:
         tmpl = {"type": "template", "page": "", "query": "", "suffix": template["suffix"], "clicks": 0, "impressions": 0,
-                "position": 0, "action": template["action"], "impact": 60.0}
+                "position": 0, "action": template["action"], "impact": None}   # sitewide: no click estimate the data supports
         found.append(tmpl)
     adopt_legacy(site.domain, found, day)
     if tmpl:
-        store.add_action(site.domain, template["action"], "seo:template", "Eng", evidence=template["evidence"], impact=60.0, when=day,
+        store.add_action(site.domain, template["action"], "seo:template", "Eng", evidence=f"{template['evidence']}; unvalued", when=day,
                          key=item_key(tmpl))
         items.append(tmpl)
     store.write_json(store.data("opportunities", f"{site.domain}.json"), {"updated": str(day), "items": items[:300], "last_new_page": last_new,
@@ -378,7 +378,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines = ["*Do next*"]
     for n, it in enumerate([i for i in items if i["type"] != "video"][:3], 1):
         if it["type"] == "template":
-            lines.append(f"{n}. Eng: {it['action']} · sitewide")
+            lines.append(f"{n}. Eng: {it['action']} · sitewide · unvalued")
         else:
             who = ctx.owner if it["type"] == "gap" else "agent"
             value = f"+{it['impact']:.0f} clicks/28d est., low confidence" if it["impact"] else "unvalued"

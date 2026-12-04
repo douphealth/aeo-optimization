@@ -18,18 +18,27 @@ internal_links and affiliate_rel):
   answer_box   (opt-in) pages whose first 70 words do not answer their question get a 40-70 word
                "Quick answer" paragraph at the top, drafted by Claude from the page's own text.
                Every number in it must appear in the page (otherwise it is not applied).
+  meta_trim    (opt-in) a hand-set meta description over 160 characters (the SEO plugin's field holds exactly the
+               text the page serves, so it is not template output) is cut at its last sentence or clause end at
+               155 characters or less, keeping at least 70. No word is added. Saved through the helper.
+  internal_redirect  (opt-in) a link in a post's running text to an address of the site that answers 301/308 with
+               a final 200, self-canonical page (data/crawl/<domain>-redirects.json, re-checked live) points
+               straight at the final address. The anchor text stays; a 404 is reported, never changed.
 
-Modified dates: faq_schema, internal_links and affiliate_rel are not content changes, so they are saved with
-keep_modified on sites that run the AEO helper (infra/wordpress/aeo-engine-helper.php). Without it each such
-save moves the post's date, so at most `non_substantive_daily_cap` of them happen per site per day; the rest
-wait for the next run. answer_box adds text: its date moves.
+Modified dates: faq_schema, internal_links, affiliate_rel, meta_trim and internal_redirect are not content changes,
+so they are saved with keep_modified on sites that run the AEO helper (infra/wordpress/aeo-engine-helper.php).
+Without it each such save moves the post's date, so at most `non_substantive_daily_cap` of them happen per site
+per day; the rest wait for the next run (and the post listing is skipped when no save is possible). answer_box
+adds text: its date moves.
 
 Safety: dry run unless --apply; only sites whose WP_AUTH_<DOMAIN> secret is set; a copy of the old
-content goes to backups/<domain>/<post id>-<date>-<fix>.html and WordPress keeps a revision; markers make
-every fix idempotent; one engine edit per post per run, always made in a copy of the post read just before
-the save. After the batch, one pass re-fetches every saved page as Googlebot (from 60 s after the first save)
-and records each as live (the change is on the page), saved (the page answers, the change is not visible yet)
-or unverified (a bot challenge, another status or no answer; the status is kept).
+content goes to backups/<domain>/<post id>-<date>-<fix>.html (.json for SEO fields) and WordPress keeps a
+revision; backups older than 90 days are pruned unless a recent record names them; markers make every fix
+idempotent; one engine edit per post per run, always made in a copy of the post read just before the save. After
+the batch, one pass re-fetches every saved page as Googlebot with a one-off query parameter, so page caches and
+CDNs answer from WordPress (no waiting for them), and records each as live (the change is on the page), saved
+(the page answers, the change is not visible) or unverified (a bot challenge, another status or no answer; the
+status is kept). Earlier saves left saved or unverified are checked again the same way, at most 30 per site per run.
 """
 from __future__ import annotations
 
@@ -44,14 +53,14 @@ import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 
 from .. import coord, store
-from ..config import Site, norm_url
+from ..config import Site, exact_key, norm_url
 from ..http import fetch_as, is_challenge, pmap
 from ..page import is_affiliate, parse
 from ..score import key_terms
-from ..wp import NoAccess, WordPress, auth_for
+from ..wp import NoAccess, WordPress, auth_for, nocache
 from . import Ctx
 from .answerability import draft_for, numbers_grounded
 from .generate import faq_jsonld
@@ -64,13 +73,21 @@ MAX_ENGINE_LINKS_PER_POST = 3
 MAX_LINKS_PER_RUN = 10
 RETRY_SKIPPED_AFTER_DAYS = 7
 # fixes that change markup or links, not what the page says: they keep the post's modified date when they can
-NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel")
+NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect")
 # a save that went through, whatever the live re-check found; "unconfirmed": the save may have landed
 APPLIED = ("live", "saved", "unverified")
 COUNTED = APPLIED + ("unconfirmed",)
 POLITE_PAUSE = 1.0        # seconds between two saves on one site, at least (fix_pause in sites.yaml may ask for more)
-RECHECK_AFTER = 60        # seconds after the first save before the live pages are re-fetched (page caches)
+# seconds after the first save before the live pages are re-fetched; the fetch bypasses page caches (busted()), so
+# this only gives WordPress a moment. 60 s was not enough for a CDN copy (s-maxage=21600 seen on 2026-12-02)
+RECHECK_AFTER = 5
 RECHECK_WORKERS = 2
+RECHECK_STORED = 30       # earlier saves left saved/unverified, checked again per site per run (GETs)
+BACKUP_KEEP_DAYS = 90     # WordPress keeps revisions; older backups go unless a recent record names them
+# meta_trim: a description over DESC_MAX is cut at a sentence or clause end at DESC_CUT or less, keeping DESC_FLOOR
+DESC_MAX, DESC_CUT, DESC_FLOOR = 160, 155, 70
+REDIRECT_KEPT = (301, 308)   # permanent redirects only: a 302/307 may change back
+TEMPLATE_VAR = re.compile(r"%%[\w-]+%%|%[\w-]+(?:\([^()%]*\))?%")   # Yoast's %%title%%, Rank Math's %title%
 # never link inside these: comments (Gutenberg block comments too), raw-text and embedded elements
 OPAQUE = re.compile(r"<!--.*?-->|<(script|style|textarea|template|code|pre|svg|noscript|iframe|object|math)\b.*?</\1\s*>", re.S | re.I)
 # a start tag whose quoted attribute values may contain "<p>" or ">" (both are legal there)
@@ -407,7 +424,157 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
                 if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting]
         out += jobs[:MAX_LINKS_PER_RUN]
+    if "meta_trim" in allowed:
+        out += meta_jobs(ctx, rows, fixes)[: site.max_fixes_per_run]
+    if "internal_redirect" in allowed:
+        eligible, _, checked = redirect_findings(site)
+        out += redirect_jobs(ctx, fixes, eligible, checked)[: site.max_fixes_per_run]
     return out
+
+
+def _waiting_and_done(ctx: Ctx, fixes: list[dict], kinds: tuple[str, ...]) -> tuple[set[str], dict[str, str]]:
+    """Pages (norm url) whose fix of these kinds was skipped or failed in the last RETRY_SKIPPED_AFTER_DAYS, and
+    pages with a counted save of them -> the newest such date."""
+    recent = str(ctx.day - timedelta(days=RETRY_SKIPPED_AFTER_DAYS))
+    waiting, done = set(), {}
+    for f in fixes:
+        if not isinstance(f, dict) or f.get("fix") not in kinds:
+            continue
+        k = norm_url(f.get("url") or "")
+        if f.get("result") in ("skipped", "error") and f.get("date", "") > recent:
+            waiting.add(k)
+        elif f.get("result") in COUNTED:
+            done[k] = max(done.get(k, ""), f.get("date", ""))
+    return waiting, done
+
+
+def _plain(text) -> str:
+    """Visible text of an SEO field or a tag's text, entities decoded and whitespace collapsed, for comparison."""
+    return " ".join(html.unescape(str(text or "")).split())
+
+
+def meta_jobs(ctx: Ctx, rows: dict, fixes: list[dict]) -> list[dict]:
+    """meta_trim: pages whose served meta description (the crawler audit) is over DESC_MAX characters, busiest first.
+    A page trimmed before, or one the owner set by hand (seo_meta), is never trimmed again; a skip waits a week."""
+    waiting, done = _waiting_and_done(ctx, fixes, ("meta_trim",))
+    owner = {norm_url(f.get("url") or "") for f in fixes if isinstance(f, dict) and f.get("fix") in ("seo_meta", "seo_meta_revert")}
+    out = []
+    for r in sorted(rows.values(), key=lambda r: -(r.get("demand") or 0)):
+        k = norm_url(r.get("url") or "")
+        if len(_plain(r.get("meta_description"))) > DESC_MAX and k not in waiting and k not in done and k not in owner:
+            out.append({"url": r["url"], "fix": "meta_trim", "row": {}})
+    return out
+
+
+# a sentence ends at . ! or ? (closing quotes or brackets may follow) before a space or the end, not after an
+# abbreviation or an initial; a clause ends at ; : a spaced dash, or a comma that opens a new clause (", and what
+# light…"). A comma between list items is no clause end: a cut there leaves a broken list ("what light, watering.")
+SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]*(?=\s+[\"“‘(]?[A-Z]|\s*$)")
+ABBREVIATION = re.compile(r"(?:\b(?:e\.g|i\.e|etc|vs|approx|incl|dr|mr|mrs|ms|no|nos|st|mt|vol|fig|oz|ft|lbs?|in|inc|ltd|co|"
+                          r"jr|sr|est|min|max|ca|cf|al)|\b[A-Za-z]\.[A-Za-z]|(?:^|\s)[A-Z])$", re.I)
+CLAUSE_END = re.compile(r"(?:[;:]|(?<!\d)\s[-–—](?!\s*\d)|,(?=\s+(and|or|nor|but|so|yet|while|which|who|whose|where|when|with|without|"
+                        r"including|plus|from|because|although|though|then|whether)\b))(?=\s)", re.I)
+# after another comma in the same sentence these start a list item, not a clause: "a, b, and c", "who…, how…, when…"
+LIST_JOIN = ("and", "or", "nor", "when", "where", "who", "whose", "whether")
+
+
+def trim_description(text: str) -> str | None:
+    """The description cut at its last sentence or clause end (CLAUSE_END) at DESC_CUT characters or less, keeping at
+    least DESC_FLOOR; a clause cut drops its comma, semicolon, colon or dash and ends with a full stop. No word is
+    added. None when the text is not over DESC_MAX characters or has no such end (left to the owner)."""
+    t = _plain(text)
+    if len(t) <= DESC_MAX:
+        return None
+    best = None
+    for m in SENTENCE_END.finditer(t):
+        if DESC_FLOOR <= m.end() <= DESC_CUT and not ABBREVIATION.search(t[:m.start()]):
+            best = t[:m.end()]
+    for m in CLAUSE_END.finditer(t):
+        if (m.group(1) or "").lower() in LIST_JOIN:
+            since = max(t.rfind(c, 0, m.start()) for c in ".!?;:")
+            if "," in t[since + 1:m.start()]:
+                continue
+        cut = t[:m.start()].rstrip()
+        cut = cut if cut[-1:] in (".", "!", "?") else cut + "."
+        if DESC_FLOOR <= len(cut) <= DESC_CUT and (best is None or len(cut) > len(best)):
+            best = cut
+    return best if best and _balanced(best) else None
+
+
+def _balanced(text: str) -> bool:
+    """No bracket or quote left open (a cut inside "(models from 2024 - 2026: …" must not ship)."""
+    return (text.count("(") == text.count(")") and text.count("[") == text.count("]")
+            and text.count('"') % 2 == 0 and text.count("“") == text.count("”"))
+
+
+def redirect_findings(site: Site) -> tuple[dict, list, str]:
+    """data/crawl/<domain>-redirects.json (contract C; written by the crawler, absent until it runs) as
+    (eligible, broken, checked). eligible: exact key of a linked address that answers 301/308 within the site, with
+    a final 200, self-canonical page -> {"href" (absolute), "location", "sources"}; broken: links to a 404."""
+    data = store.read_json(store.data("crawl", f"{site.domain}-redirects.json"), None)
+    if not isinstance(data, dict):
+        return {}, [], ""
+    own = site.domain.lower().removeprefix("www.")
+    host = lambda u: (urlsplit(u).hostname or "").lower().removeprefix("www.")
+    eligible: dict[str, dict] = {}
+    broken = []
+    for link in data.get("links") or []:
+        if not isinstance(link, dict) or not link.get("source") or not link.get("href"):
+            continue
+        src = str(link["source"])
+        href = urljoin(src, html.unescape(str(link["href"])).strip()).split("#")[0]
+        status, final = link.get("status"), link.get("final_status")
+        if status in (404, 410) or final in (404, 410):
+            broken.append({"source": src, "href": href, "status": status if status in (404, 410) else final})
+            continue
+        loc = urljoin(href, str(link.get("location") or ""))
+        if (status in REDIRECT_KEPT and link.get("location") and host(href) == own and host(loc) == own
+                and final == 200 and link.get("final_canonical_self") is True):
+            e = eligible.setdefault(exact_key(href), {"href": href, "location": loc, "sources": []})
+            if src not in e["sources"]:
+                e["sources"].append(src)
+    return eligible, broken, str(data.get("checked") or "")
+
+
+def more_redirect_jobs(ctx: Ctx, site: Site, jobs: list[dict], corpus: dict, eligible: dict) -> list[dict]:
+    """internal_redirect jobs for posts the crawler did not name: any published post whose running text links to an
+    address the crawler found redirecting, up to max_fixes_per_run redirect jobs in all."""
+    room = site.max_fixes_per_run - sum(1 for j in jobs if j["fix"] == "internal_redirect")
+    if not eligible or room <= 0 or not any(j["fix"] == "internal_redirect" for j in jobs):
+        return []
+    fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+    waiting, done = _waiting_and_done(ctx, fixes, ("internal_redirect",))
+    have = {norm_url(j["url"]) for j in jobs if j["fix"] == "internal_redirect"}
+    paths = {k: urlsplit(e["href"]).path for k, e in eligible.items()}
+    out = []
+    for key, entry in corpus.items():
+        if key in have or key in waiting or key in done:
+            continue
+        raw, link = entry["post"]["raw"], entry["post"]["link"]
+        hits = [k for k, p in paths.items() if p and p.strip("/") and p.rstrip("/") in raw]
+        if hits:
+            _, n, _ = rewrite_redirects(raw, link, {k: eligible[k]["href"] for k in hits})
+            if n:
+                out.append({"url": link, "fix": "internal_redirect", "row": {}, "redirects": hits})
+        if len(out) >= room:
+            break
+    return out
+
+
+def redirect_jobs(ctx: Ctx, fixes: list[dict], eligible: dict, checked: str) -> list[dict]:
+    """internal_redirect: one job per source post, the one with most redirecting links first. A post fixed since
+    the crawler last looked waits for its next look; a skip waits a week."""
+    waiting, done = _waiting_and_done(ctx, fixes, ("internal_redirect",))
+    by_source: dict[str, dict] = {}
+    for k, e in eligible.items():
+        for src in e["sources"]:
+            sk = norm_url(src)
+            if sk in waiting or (sk in done and done[sk] >= checked):
+                continue
+            job = by_source.setdefault(sk, {"url": src, "fix": "internal_redirect", "row": {}, "redirects": []})
+            if k not in job["redirects"]:
+                job["redirects"].append(k)
+    return sorted(by_source.values(), key=lambda j: -len(j["redirects"]))
 
 
 def affiliate_jobs(ctx: Ctx, rows: dict, fixes: list[dict]) -> list[dict]:
@@ -447,30 +614,69 @@ NOT_A_LINK_SOURCE = re.compile(r"/(about(-[a-z0-9-]*)?|editorial[a-z0-9-]*|[a-z0
                                r"write-for-us|work-with-us|newsletter|subscribe|how-we-[a-z0-9-]+)(/|$)", re.I)
 
 
-def site_posts(wp: WordPress, exclude: set[str] = frozenset()) -> dict[str, dict]:
+def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list | None = None) -> dict[str, dict]:
     """norm url -> {post, flat} for every published post and page a link may go into: not the homepage, utility
     pages (contact, privacy), pages about the site itself (about, editorial policy, methodology, disclaimers)
     or `exclude` (pages Google rejected: noindex, 404, redirect). Two published items at one address are resolved
-    through `wp.find` (the copy the live page serves); when it cannot tell, the address is left out."""
-    out, dupes = {}, set()
+    through `wp.find` (the copy the live page serves); when it cannot tell, the address is left out. With
+    `duplicates` (a list), every address with two or more published items is added to it as
+    {"url", "post_ids", "served_id"} (served_id None when the live page names none of them)."""
+    out, seen = {}, {}
     for post in wp.all_posts():
+        key = norm_url(post["link"])
+        seen.setdefault(key, []).append(post)
         path = urlsplit(post["link"]).path
         if (path.strip("/") and not is_utility(post["link"]) and not NOT_A_LINK_SOURCE.search(path)
-                and norm_url(post["link"]) not in exclude):
-            key = norm_url(post["link"])
-            if key in out:
-                dupes.add(key)
+                and key not in exclude):
             out[key] = {"post": post, "flat": flat_text(post["raw"])}
-    for key in dupes:
+    for key, posts in seen.items():
+        if len(posts) < 2 or (key not in out and duplicates is None):
+            continue
+        unknown = False
         try:
-            served = wp.find(out[key]["post"]["link"])
+            served = wp.find(posts[0]["link"])
         except Exception:      # NoAccess, network: an address the engine cannot resolve is never edited
-            served = None
+            served, unknown = None, True
+        if duplicates is not None:
+            duplicates.append({"url": posts[0]["link"], "post_ids": [p["id"] for p in posts],
+                               "served_id": served["id"] if served else None, **({"unknown": True} if unknown else {})})
+        if key not in out:
+            continue
         if served:
             out[key] = {"post": served, "flat": flat_text(served["raw"])}
         else:
             del out[key]
     return out
+
+
+def duplicates_found(ctx: Ctx, site: Site, dupes: list[dict]) -> None:
+    """Record duplicate permalinks in data/fixes/<domain>-duplicates.json and ask the owner, in one action per site,
+    to move each unserved copy to the trash. The engine never deletes or trashes anything itself."""
+    store.write_json(store.data("fixes", f"{site.domain}-duplicates.json"), {"checked": str(ctx.day), "duplicates": dupes})
+    key = f"duplicate-permalinks-{site.domain}"
+    if not dupes:
+        for r in store.open_actions(site.domain):
+            if r.get("key") == key:
+                store.close_action(r["id"], ctx.day, f"no duplicate permalinks in the post listing on {ctx.day}")
+        return
+    parts = []
+    known = [d for d in dupes if not d.get("unknown")]
+    if not known:      # every lookup failed this run: say nothing rather than guess which copy to trash
+        return
+    dupes = known
+    for d in dupes[:5]:
+        others = [str(i) for i in d["post_ids"] if i != d["served_id"]]
+        parts.append(f"move the unserved copy to trash (post {', '.join(others)}) at {d['url']}; the live page serves post {d['served_id']}"
+                     if d["served_id"] else
+                     f"{d['url']} has posts {', '.join(others)} and the live page names none of them: keep one, move the other to trash")
+    more = f" (+{len(dupes) - 5} more in data/fixes/{site.domain}-duplicates.json)" if len(dupes) > 5 else ""
+    text = (f"{len(dupes)} address{'es have' if len(dupes) != 1 else ' has'} two published posts in WordPress: "
+            + "; ".join(parts) + more)
+    evidence = f"post listing on {ctx.day}: {len(dupes)} duplicate permalinks"
+    row, created = store.add_action(site.domain, text, "fix", ctx.owner, link=dupes[0]["url"], evidence=evidence,
+                                    when=ctx.day, key=key)
+    if not created and row.get("action") != text:   # the list changed: the ask always names today's copies
+        store.update_action(row["id"], action=text, evidence=evidence)
 
 
 def _sibling_hold(site: Site, url: str, day) -> str:
@@ -666,6 +872,240 @@ def affiliate_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, k
     return rec
 
 
+def busted(url: str) -> str:
+    """The address with a one-off query parameter (wp.nocache), so a page cache or CDN answers from WordPress."""
+    base = url.split("#")[0]
+    return base + ("&" if urlsplit(base).query else "?") + urlencode(nocache())
+
+
+def _live_ok(live) -> str:
+    """Why this fetch of a live page cannot be judged, or "" when it can (HTTP 200, no bot challenge)."""
+    if live.error or not live.status:
+        return f"live page not fetched ({live.error or 'no answer'})"
+    if is_challenge(live.status, live.headers, live.text):
+        return f"live page answered a bot challenge (HTTP {live.status}), not checked"
+    if live.status != 200:
+        return f"live page answered HTTP {live.status}, not checked"
+    return ""
+
+
+def _kept(keep: bool, before: str | None, wp) -> bool | None:
+    """Did the modified date stay? The date WordPress reports for the save is trusted over the helper's ping."""
+    if not keep:
+        return False
+    after = getattr(wp, "last_modified", None)
+    return not (after and before and after != before)
+
+
+def _backup_json(site: Site, post: dict, day, fix: str, payload: dict) -> str:
+    backup = store.path("backups", site.domain, f"{post['id']}-{day}-{fix}.json")
+    if not backup.exists():
+        store.write_json(backup, {"post_id": post["id"], "kind": post.get("kind"), **payload})
+    return str(backup.relative_to(store.path())).replace("\\", "/")
+
+
+def meta_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: bool = False) -> dict:
+    """meta_trim: shorten a hand-set meta description over DESC_MAX characters (trim_description), only when the SEO
+    plugin's field holds exactly the text the page serves (so it is not the plugin's template or excerpt), through
+    the helper with keep_modified. The post and the field are read just before the save."""
+    url = job["url"]
+    rec = {"date": str(ctx.day), "url": url, "fix": "meta_trim", "result": "skipped", "detail": ""}
+    post = wp.find(url)
+    if not post:
+        rec["detail"] = "no published post/page with this URL"
+        return rec
+    read = getattr(wp, "get_seo_meta", None)
+    cur = read(post["kind"], post["id"]) if read else None
+    if cur is None:
+        rec["detail"] = "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+        return rec
+    desc = str(cur.get("description") or "")
+    if not desc.strip():
+        rec["detail"] = "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+        return rec
+    if html.unescape(desc) != desc or "<" in desc or TEMPLATE_VAR.search(desc) or re.search(r"%[0-9a-f]{2}", desc, re.I):
+        rec["detail"] = "the description holds markup, HTML entities or template variables; left to the owner"
+        return rec
+    if len(_plain(desc)) <= DESC_MAX:
+        rec["detail"] = f"the description is already {len(_plain(desc))} characters"
+        return rec
+    live = fetch_as(busted(url), "Googlebot")
+    if why := _live_ok(live):
+        rec.update(result="deferred", detail=why)          # not a verdict on the page: tried again next run
+        return rec
+    if _plain(parse(url, live.text).meta_description) != _plain(desc):
+        rec["detail"] = "the page serves another description than the SEO field holds (template output or another plugin); not changed"
+        return rec
+    new = trim_description(desc)
+    if not new:
+        rec["detail"] = f"no sentence or clause end between {DESC_FLOOR} and {DESC_CUT} characters; left to the owner"
+        return rec
+    rec.update(before={"description": desc}, after={"description": new})
+    what = f"meta description cut from {len(_plain(desc))} to {len(new)} characters at a sentence or clause end"
+    if not apply:
+        rec.update(result="planned", detail=f"would cut the meta description of post {post['id']} from {len(_plain(desc))} to {len(new)} characters")
+        return rec
+    rec["backup"] = _backup_json(site, post, ctx.day, "meta_trim", {"seo_meta": cur})
+    rec["post_id"] = post["id"]
+    try:
+        ok = wp.set_seo_meta(post["kind"], post["id"], description=new, keep_modified=True)
+    except NoAccess:
+        raise
+    except Exception as exc:
+        # a save can commit and still fail: look before calling it an error
+        try:
+            again = read(post["kind"], post["id"])
+        except Exception as exc2:
+            rec.update(result="unconfirmed", detail=f"save raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
+            return rec
+        ok = bool(again) and _plain(again.get("description")) == new
+        if not ok:
+            rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
+            return rec
+    if not ok:
+        rec.update(result="error", detail="WordPress did not store the shortened description (refused, or its answer did not show it)")
+        return rec
+    kept = _kept(keep, post.get("modified"), wp)
+    rec.update(result="saved", detail=what + _date_note(keep, kept), kept_modified=kept)
+    return rec
+
+
+def verify_redirect(href: str, site: Site) -> tuple[str | None, str]:
+    """(final address, "") when `href` still redirects, within the site, to a page that answers 200 and names itself
+    as canonical; (None, why) otherwise. A fresh GET as Googlebot, so a stale crawl is never trusted."""
+    own = site.domain.lower().removeprefix("www.")
+    first = fetch_as(href, "Googlebot", follow=False)
+    if first.error or not first.status:
+        return None, f"the address was not fetched ({first.error or 'no answer'})"
+    if first.status not in REDIRECT_KEPT:
+        return None, f"the address answers HTTP {first.status}, not a permanent redirect"
+    f = fetch_as(href, "Googlebot")
+    if why := _live_ok(f):
+        return None, why.replace("live page", "the address")
+    final = (f.final_url or "").split("#")[0]
+    if not f.redirects or not final or exact_key(final) == exact_key(href):
+        return None, "no longer redirects"
+    if (urlsplit(final).hostname or "").lower().removeprefix("www.") != own or urlsplit(final).scheme != "https":
+        return None, f"redirects off the site's https address ({final})"
+    if urlsplit(final).query:
+        return None, f"the final address has a query string ({final})"
+    if not urlsplit(final).path.strip("/"):
+        return None, "redirects to the homepage (a removed page: left for the owner, never hard-coded)"
+    canon = parse(final, f.text).canonical
+    if not canon or exact_key(canon) != exact_key(final):
+        return None, f"the final page's canonical is not itself ({canon or 'none'})"
+    return final, ""
+
+
+def rewrite_redirects(raw: str, base: str, mapping: dict[str, str]) -> tuple[str, int, dict[str, int]]:
+    """Point links in running text whose address (exact_key, resolved against `base`) is a key of `mapping` at its
+    value, keeping the fragment, the anchor text and every other attribute. Only links inside a <p> of classic
+    content or a core paragraph block that is prose (_prose: never a callout, quote, table, product box or reference
+    list). Returns (new_raw, links changed, final address -> how many links to it the new content holds)."""
+    masked = mask(raw)
+    spans = [(pm.start(), pm.end()) for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p\s*>", masked, re.S | re.I)
+             if block_at(raw, pm.start()) in (None, "paragraph") and _prose(raw, masked, pm)]
+    edits = []
+    for start, attrs in anchor_tags(raw):
+        href = attrs.get("href")
+        if not href or href[0] is None or not any(s <= start < e for s, e in spans):
+            continue
+        h = html.unescape(href[0]).strip()
+        if not h or h.startswith(("#", "mailto:", "tel:", "javascript:")):
+            continue
+        absu, _, frag = urljoin(base, h).partition("#")
+        final = mapping.get(exact_key(absu))
+        if not final:
+            continue
+        value = html.escape(final + (f"#{frag}" if frag else ""), quote=True)
+        edits.append((href[1], href[2], value if href[3] else f'"{value}"'))
+    for s, e, text in reversed(edits):
+        raw = raw[:s] + text + raw[e:]
+    counts: dict[str, int] = {}
+    if edits:
+        finals = {exact_key(u): u for u in mapping.values()}
+        for _, attrs in anchor_tags(raw):
+            h = html.unescape((attrs.get("href") or (None,))[0] or "").strip()
+            k = exact_key(urljoin(base, h).split("#")[0]) if h else ""
+            if k in finals:
+                counts[finals[k]] = counts.get(finals[k], 0) + 1
+    return raw, len(edits), counts
+
+
+def redirect_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: bool,
+                 eligible: dict, finals: dict) -> dict:
+    """internal_redirect: point the post's links to redirecting addresses of the site straight at the final address.
+    Each address is checked live once per run (`finals` caches verify_redirect); the post is read just before the
+    edit (wp.find, never a copy from earlier in the run)."""
+    url = job["url"]
+    rec = {"date": str(ctx.day), "url": url, "fix": "internal_redirect", "result": "skipped", "detail": ""}
+    mapping, why, transient = {}, [], False
+    for k in job["redirects"]:
+        if k not in eligible:
+            continue
+        if k not in finals:
+            finals[k] = verify_redirect(eligible[k]["href"], site)
+        final, reason = finals[k]
+        if final and k + "@post" not in finals:
+            try:   # the final address must be a published post or page (never an archive or a soft 404)
+                finals[k + "@post"] = bool(wp.find(final))
+            except NoAccess:
+                raise
+            except Exception:
+                finals[k + "@post"] = None
+        if final and finals.get(k + "@post"):
+            mapping[k] = final
+        elif final:
+            why.append(f"{eligible[k]['href']}: the final address is not a published post or page"
+                       if finals.get(k + "@post") is False else f"{eligible[k]['href']}: the final address could not be looked up")
+            if finals.get(k + "@post") is None:
+                transient = True
+        else:
+            why.append(f"{eligible[k]['href']}: {reason}")
+            if reason.startswith(("the address was not fetched", "the address answered a bot challenge")):
+                transient = True
+    if not mapping:
+        rec["detail"] = "; ".join(why) or "no redirecting address to change"
+        if transient and len(why) and all(("not fetched" in w or "bot challenge" in w or "could not be looked up" in w) for w in why):
+            rec["result"] = "deferred"     # a passing network error never parks the post for a week
+        return rec
+    post = wp.find(url)
+    if not post:
+        rec["detail"] = "no published post/page with this URL"
+        return rec
+    base = post.get("link") or url
+    new, n, counts = rewrite_redirects(post["raw"], base, mapping)
+    if not n:
+        rec["detail"] = ("no link to a redirecting address in the post's running text (callouts, quotes, tables, product "
+                         "boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)")
+        return rec
+    rec.update(links=n, hrefs=counts, redirects={eligible[k]["href"]: v for k, v in mapping.items()})
+    if not apply:
+        rec.update(result="planned", detail=f"would point {n} links in post {post['id']} at the final address of their redirect")
+        return rec
+    backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-internal_redirect.html")
+    if not backup.exists():
+        store.write_text(backup, post["raw"])
+    rec["post_id"] = post["id"]
+    kept = None
+    try:
+        kept = _save(wp, post, new, keep)
+    except NoAccess:
+        raise
+    except Exception as exc:
+        try:
+            after = wp.find(url)
+        except Exception as exc2:
+            rec.update(result="unconfirmed", detail=f"save raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
+            return rec
+        if not after or rewrite_redirects(after["raw"], base, mapping)[1]:
+            rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
+            return rec
+    rec.update(result="saved", detail=f"{n} internal links now point at the final address instead of a 301/308 redirect"
+               + _date_note(keep, kept), kept_modified=kept)
+    return rec
+
+
 def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: bool = False) -> dict:
     url, fix, row = job["url"], job["fix"], job["row"]
     rec = {"date": str(ctx.day), "url": url, "fix": fix, "result": "", "detail": ""}
@@ -726,8 +1166,14 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep:
 
 VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "validate_action_plan.py"
 PLAN_TYPES = {"faq_schema": "schema-change", "answer_box": "content-edit", "internal_links": "internal-link",
-              "affiliate_rel": "affiliate-link-change"}
+              "affiliate_rel": "affiliate-link-change", "meta_trim": "metadata-change", "internal_redirect": "internal-link"}
 PLAN_TEXT = {
+    "meta_trim": (f"the page serves a hand-set meta description over {DESC_MAX} characters (engine audit; the SEO plugin's field "
+                  "holds exactly that text); it is cut at a sentence or clause end, no word added",
+                  "re-fetch the live page as Googlebot, past page caches, and find the shortened meta description"),
+    "internal_redirect": ("the post links to an address of the site that answers 301/308 with a final 200, self-canonical page "
+                          "(crawler redirect check, verified live before the edit)",
+                          "re-fetch the live page as Googlebot, past page caches, and find the links pointing at the final address"),
     "affiliate_rel": ("the live page has affiliate links whose rel has neither sponsored nor nofollow (engine audit); Google's "
                       "link spam policy asks for rel=\"sponsored\" or nofollow on them "
                       "(https://developers.google.com/search/docs/essentials/spam-policies#link-spam)",
@@ -787,29 +1233,109 @@ def visible(rec: dict, text: str) -> bool:
         # as many sponsored links to each changed address as the saved post holds (a widget's copy does not count)
         have = sponsored_counts(text, rec["url"])
         return bool(rec.get("hrefs")) and all(have[h] >= n for h, n in rec["hrefs"].items())
+    if fix == "internal_redirect":
+        # as many links to each final address as the saved post holds (a menu's or widget's copy may add more)
+        have: Counter = Counter()
+        for _, attrs in anchor_tags(text):
+            h = html.unescape((attrs.get("href") or (None,))[0] or "").strip()
+            if h:
+                have[exact_key(urljoin(rec["url"], h).split("#")[0])] += 1
+        return bool(rec.get("hrefs")) and all(have[exact_key(u)] >= n for u, n in rec["hrefs"].items())
+    if fix in ("meta_trim", "seo_meta", "seo_meta_revert"):
+        # each field written with text of its own (not empty, no template variable) shows as written
+        page, after, checks = parse(rec["url"], text), rec.get("after") or {}, []
+        for field, shown in (("title", page.title), ("description", page.meta_description)):
+            value = after.get(field)
+            if value and not TEMPLATE_VAR.search(value):
+                checks.append(_plain(shown) == _plain(value))
+        return bool(checks) and all(checks)
     return False
 
 
+RECHECKABLE = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "seo_meta")
+
+
+def judge(rec: dict, live) -> None:
+    """Record what one cache-bypassing fetch of the live page shows: live (the change is there), saved (the page
+    answers 200 without it) or unverified (a bot challenge, another status, no answer), keeping the status."""
+    rec["live_status"] = live.status
+    if why := _live_ok(live):
+        rec.update(result="unverified", detail=f"{rec['detail']}; {why}")
+    elif visible(rec, live.text):
+        rec.update(result="live", detail=f"{rec['detail']}; confirmed on a cache-bypassing fetch")
+    else:
+        rec.update(result="saved", detail=f"{rec['detail']}; not visible on the live page yet, on a cache-bypassing fetch")
+
+
 def recheck(recs: list[dict], first_save: float) -> None:
-    """One pass over a site's saved pages after the batch: from RECHECK_AFTER seconds after the first save (page
-    caches), re-fetch each as Googlebot, RECHECK_WORKERS at a time, and record live, saved (the page answers 200
-    without the change) or unverified (a bot challenge, another status, no answer), keeping the status."""
+    """One pass over a site's saved pages after the batch: from RECHECK_AFTER seconds after the first save, re-fetch
+    each as Googlebot past page caches (busted), RECHECK_WORKERS at a time, and judge each."""
     wait = RECHECK_AFTER - (time.monotonic() - first_save)
     if wait > 0:
         time.sleep(wait)
-    pages = pmap(lambda r: fetch_as(r["url"], "Googlebot"), recs, workers=RECHECK_WORKERS)
+    pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), recs, workers=RECHECK_WORKERS)
     for rec, live in zip(recs, pages):
-        rec["live_status"] = live.status
-        if live.error or not live.status:
-            rec.update(result="unverified", detail=f"{rec['detail']}; live page not fetched ({live.error or 'no answer'})")
-        elif is_challenge(live.status, live.headers, live.text):
-            rec.update(result="unverified", detail=f"{rec['detail']}; live page answered a bot challenge (HTTP {live.status}), not checked")
-        elif live.status != 200:
-            rec.update(result="unverified", detail=f"{rec['detail']}; live page answered HTTP {live.status}, not checked")
-        elif visible(rec, live.text):
-            rec.update(result="live", detail=f"{rec['detail']}; confirmed on the live page")
+        judge(rec, live)
+
+
+def recheck_stored(site: Site, day, limit: int = RECHECK_STORED) -> dict:
+    """Saves from earlier days left saved or unverified (the old re-check read a CDN copy) get one more look past
+    page caches: at most `limit` GETs per site per run, newest first. A record seen once is marked `rechecked` and
+    never fetched again; one that shows the change becomes live. Returns {"rechecked", "live"}."""
+    p = store.data("fixes", f"{site.domain}.json")
+    history = store.read_json(p, None)
+    if not isinstance(history, list):
+        return {"rechecked": 0, "live": 0}
+    todo = [r for r in reversed(history) if isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("url")
+            and r.get("result") in ("saved", "unverified") and not r.get("rechecked") and str(r.get("date", "")) < str(day)][:limit]
+    if not todo:
+        return {"rechecked": 0, "live": 0}
+    pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), todo, workers=RECHECK_WORKERS)
+    up = 0
+    for rec, live in zip(todo, pages):
+        rec["rechecked"] = str(day)
+        if not _live_ok(live) and visible(rec, live.text):
+            rec.update(result="live", live_status=live.status, detail=f"{rec.get('detail', '')}; confirmed on a cache-bypassing fetch on {day}")
+            up += 1
         else:
-            rec.update(result="saved", detail=f"{rec['detail']}; not visible on the live page yet (cache?)")
+            rec["detail"] = f"{rec.get('detail', '')}; not confirmed on a cache-bypassing fetch on {day} ({_live_ok(live) or 'change not on the page'})"
+    store.write_json(p, history)
+    return {"rechecked": len(todo), "live": up}
+
+
+BACKUP_DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})(?:-[A-Za-z_]+)?\.(?:html|json)$")
+
+
+def prune_backups(domain: str, day, keep_days: int = BACKUP_KEEP_DAYS) -> int:
+    """Delete this site's backups older than `keep_days` (WordPress keeps revisions of every save). A backup that a
+    record from the last `keep_days` still names (an unlink, a revert, a refresh: any "backups/…" path in
+    data/fixes or data/refresh) is kept, and nothing is pruned while either file cannot be read. Returns how many."""
+    folder = store.path("backups", domain)
+    if not folder.is_dir():
+        return 0
+    cutoff = str(day - timedelta(days=keep_days))
+    rows = []
+    for p, pick in ((store.data("fixes", f"{domain}.json"), lambda d: d if isinstance(d, list) else None),
+                    (store.data("refresh", f"{domain}.json"), lambda d: (d.get("items") or []) if isinstance(d, dict) else None)):
+        if p.exists():
+            got = pick(store.read_json(p, None))
+            if got is None:
+                return 0             # unreadable: a reference could be missed
+            rows += got
+    named = set()
+    for r in rows:
+        text = json.dumps(r, ensure_ascii=False).replace("\\\\", "/")
+        dates = re.findall(r"\b(20\d\d-\d\d-\d\d)\b", text)
+        if dates and max(dates) >= cutoff:
+            named.update(m.rstrip("/") for m in re.findall(r"backups/[^\"\s]+", text))
+    gone = 0
+    for f in sorted(folder.iterdir()):
+        m = BACKUP_DAY.search(f.name)
+        if not f.is_file() or not m or m.group(1) >= cutoff or f"backups/{domain}/{f.name}" in named:
+            continue
+        f.unlink()
+        gone += 1
+    return gone
 
 
 def moved_today(site: Site, day) -> int:
@@ -847,7 +1373,16 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     first_save = None
     corpus = rank = None
     listing_failed = False
-    if any(j["fix"] == "internal_links" for j in jobs):
+    eligible, broken, _ = redirect_findings(site) if "internal_redirect" in allowed else ({}, [], "")
+    finals: dict = {}
+    if broken:
+        ctx.log(f"[{site.domain}] {len(broken)} links in posts point at a 404 (reported, never changed): "
+                + "; ".join(f"{b['href']} in {b['source']}" for b in broken[:3]))
+    # every job waits on the daily cap: listing every post (46-78 s on the larger sites) would buy nothing
+    no_save = not keep and moved >= cap and bool(jobs) and all(j["fix"] in NON_SUBSTANTIVE for j in jobs)
+    if no_save:
+        ctx.log(f"[{site.domain}] daily cap of {cap} date-moving saves reached: post listing skipped, every job waits")
+    elif any(j["fix"] in ("internal_links", "internal_redirect") for j in jobs):
         try:
             from ..searchdata import load as load_search
             from .indexation import bucket
@@ -855,9 +1390,18 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             stale = {norm_url(p["url"]) for p in (store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}).get("pages", [])
                      if p.get("bucket") == "stale"}
             rejected = {k for k, r in sd.index.items() if bucket(r) == "technical" and k not in stale}
-            corpus = site_posts(wp, exclude=rejected)
+            dupes: list = []
+            corpus = site_posts(wp, exclude=rejected, duplicates=dupes)
             rank = lambda k: sd.page_value(corpus[k]["post"]["link"])
             ctx.log(f"[{site.domain}] internal_links: searching {len(corpus)} published posts and pages")
+            if apply:
+                duplicates_found(ctx, site, dupes)
+            if dupes:
+                ctx.log(f"[{site.domain}] {len(dupes)} addresses have two published posts: " + "; ".join(d["url"] for d in dupes[:3]))
+            extra = more_redirect_jobs(ctx, site, jobs, corpus, eligible)
+            if extra and apply and validate_plan(action_plan(ctx, site, extra)).get("status") == "blocked":
+                extra = []
+            jobs += extra
         except NoAccess:
             raise
         except Exception as exc:      # fall back to the planner's sources, read one by one
@@ -884,6 +1428,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                     rec["result"] = "deferred"   # the post list could not be read: not a verdict on this wording
             elif fix == "affiliate_rel":
                 rec = affiliate_one(ctx, site, wp, job, apply, keep=keep)
+            elif fix == "meta_trim":
+                rec = meta_one(ctx, site, wp, job, apply, keep=keep)
+            elif fix == "internal_redirect":
+                rec = redirect_one(ctx, site, wp, job, apply, keep, eligible, finals)
             else:
                 rec = apply_one(ctx, site, wp, job, apply, keep=keep)
             if fix != "internal_links" and rec.get("result") in ("saved", "unconfirmed", "planned"):
@@ -916,9 +1464,16 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                          "find the plugin or theme setting that strips <script> from post content, e.g. "
                          f"{hidden[0]}", "fix", ctx.owner, link=hidden[0],
                          evidence=f"{len(hidden)} posts on {ctx.day}", key=f"hidden-faqpage-{site.domain}")
+    stored = pruned = None
     if apply:
+        stored = recheck_stored(site, ctx.day)
+        if stored["rechecked"]:
+            ctx.log(f"[{site.domain}] earlier saves checked again past page caches: {stored['rechecked']}, {stored['live']} now live")
         history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
         store.write_json(store.data("fixes", f"{site.domain}.json"), history + [r for r in log if r["result"] not in ("planned", "deferred")])
+        pruned = prune_backups(site.domain, ctx.day)
+        if pruned:
+            ctx.log(f"[{site.domain}] {pruned} backups older than {BACKUP_KEEP_DAYS} days removed (WordPress keeps revisions)")
     path = store.path("reports", str(ctx.day), "fix-log.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
     new_file = not path.exists()
@@ -928,7 +1483,16 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             w.writeheader()
         for r in log:
             w.writerow({**r, "site": site.domain})
-    return {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log}
+    out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log}
+    if no_save:
+        out["listing"] = "skipped: daily cap reached"
+    if broken:
+        out["broken_links"] = len(broken)
+    if stored and stored["rechecked"]:
+        out["rechecked"] = stored
+    if pruned:
+        out["backups_pruned"] = pruned
+    return out
 
 
 # ---------------- owner-requested removal of one engine link ----------------
@@ -986,11 +1550,11 @@ def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) 
         kept = _save(wp, post, new, keep)
         rec.update(result="saved", kept_modified=kept, backup=str(backup.relative_to(store.path())).replace("\\", "/"),
                    detail=f"removed {n} engine link(s), text kept" + _date_note(keep, kept))
-        time.sleep(3)
-        live = fetch_as(source, "Googlebot")
+        time.sleep(2)
+        live = fetch_as(busted(source), "Googlebot")
         if live.status == 200 and not is_challenge(live.status, live.headers, live.text):
             still = remove_engine_link(live.text, target, source)[1] > 0     # only the engine's own link counts
-            rec["detail"] += "; the live page still shows a link to the target (cache?)" if still else "; gone from the live page"
+            rec["detail"] += "; the live page still shows a link to the target, on a cache-bypassing fetch" if still else "; gone from the live page"
         else:
             rec["detail"] += f"; live page not checked (HTTP {live.status or live.error})"
     if rec["result"] != "planned":

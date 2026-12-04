@@ -356,7 +356,13 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
 
     A URL is due `inspect_due_days(url)` days after its last inspection, by this engine or by the portfolio
     repository (pull merges that copy into gsc_index.csv before this runs, newest row winning), so a URL the
-    sibling engine inspected recently is not asked again."""
+    sibling engine inspected recently is not asked again.
+
+    While the site is suppressed (indexation.canary_urls), its canaries go first on every run, due or not: the
+    unknown URLs the homepage links to and ~20 fixed URLs, so Google resuming crawl shows within days. URLs that left
+    the sitemap are inspected once more, after everything else, then labelled stale (index_stale.json). Every refresh
+    that inspected something appends a row to the indexation history. The 16-month Search Console backfill is not
+    here: pull() runs it after this, outside the time budget URL Inspection gets (backfill_history)."""
     prop = gsc_property(sess, site)
     if not prop:
         return 0
@@ -365,8 +371,18 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     # exact URLs: the crawler's audit rows, then earlier inspections (sitemap keys are normalized, not exact)
     exact = {norm_url(r["url"]): r["url"] for r in known.values()}
     exact.update({k: r["url"] for k, r in (store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}).items() if r.get("url")})
-    live = set((store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}).get("sitemap_urls", [])) or set(exact)
+    crawl = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
+    sitemap = set(crawl.get("sitemap_urls", []))
+    live = sitemap or set(exact)
     wanted = [exact[k] for k in live if k in exact]
+    leavers, stale_doc = index_leavers(site.domain, known, sitemap, today,
+                                       complete=bool(sitemap) and crawl.get("sitemap_complete", True) is not False)
+    try:
+        from .modules.indexation import canary_urls
+        canary = canary_urls(site.domain, today)
+    except Exception as exc:
+        canary = []
+        log(f"[{site.domain}] URL Inspection canaries skipped: {type(exc).__name__}: {exc}")
 
     def rank(u: str) -> tuple:
         r = known.get(norm_url(u))
@@ -385,7 +401,13 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
         limit = min(limit, room.left)
         due_own = due
         due = lambda u: due_own(u) and co.should_inspect(site.domain, u, days=inspect_due_days(u), today=today, include_self=False).go  # noqa: E731
-    todo = [u for u in sorted(wanted, key=rank) if due(u)][:limit]
+    # canaries: every run, unless this engine or a sibling already asked about them today
+    first = [u for u in dict.fromkeys(canary) if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today)
+             and (co is None or co.should_inspect(site.domain, u, days=1, today=today, include_self=False).go)]
+    taken = {norm_url(u) for u in first}
+    todo = first + [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
+    taken |= {norm_url(u) for u in todo}
+    todo = (todo + [u for u in leavers if norm_url(u) not in taken])[:limit]
     # the budget is passed only when there is one, so simple stand-ins for inspect_urls keep working
     rows = inspect_urls(sess, prop, todo, today, log=log, **({"deadline": deadline} if deadline is not None else {}))
     for r in rows:
@@ -393,9 +415,16 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     if co is not None and rows:
         co.record(site.domain, "inspect", [{"url": r["url"], "detail": r.get("verdict", "")} for r in rows], today)
     _write_csv(f / "gsc_index.csv", INDEX_FIELDS, sorted(known.values(), key=lambda r: r["url"]))
+    mark_stale(site.domain, stale_doc, known, today)
     if rows:
         _meta(site.domain, "index", {"source": "api", "property": prop, "inspected": str(today), "count": len(known)})
-        log(f"[{site.domain}] URL Inspection: {len(rows)} URLs re-checked ({len(known)} known)")
+        log(f"[{site.domain}] URL Inspection: {len(rows)} URLs re-checked ({len(known)} known"
+            + (f"; {len([u for u in first if norm_url(u) in {norm_url(r['url']) for r in rows}])} canaries" if first else "") + ")")
+        try:
+            from .modules.indexation import record_history
+            record_history(site.domain, today, log=log)
+        except Exception as exc:
+            log(f"[{site.domain}] indexation history row skipped: {type(exc).__name__}: {exc}")
     return len(rows)
 
 
@@ -467,51 +496,155 @@ def _ga4_report_meta(sess, prop: str, body: dict) -> tuple[list[dict], dict]:
             return rows, meta
 
 
-AI_REFERRAL_FIELDS = ["date", "source", "landing", "sessions", "new_users", "key_events", "channel"]
+AI_REFERRAL_FIELDS = ["date", "source", "landing", "sessions", "new_users", "key_events", "channel", "property"]
+# ai_referrals_history.csv: every AI-referral row ever pulled, per property, so a period can be compared with the one
+# before it. Each pull re-fetches a property's last REFETCH_DAYS covered days (GA4 still adds late hits to them) and
+# replaces exactly those rows; a property's first pull goes AI_BOOTSTRAP_DAYS back.
+AI_HISTORY = "ai_referrals_history.csv"
+AI_HISTORY_FIELDS = ["date", "property", "source", "landing", "channel", "sessions", "new_users", "key_events"]
+AI_WINDOW_DAYS = 35          # ai_referrals.csv keeps the window its readers have always had
+AI_BOOTSTRAP_DAYS = 63       # 28 days, the 28 before them, and a week to spare
+AI_HISTORY_KEEP_DAYS = 400
+
+
+def _ga4_ai_body(start: date, end: date) -> dict:
+    return {
+        "dateRanges": [{"startDate": str(start), "endDate": str(end)}],
+        "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "landingPage"}, {"name": "sessionDefaultChannelGroup"}],
+        "metrics": [{"name": "sessions"}, {"name": "newUsers"}, {"name": "keyEvents"}],
+        # a known AI source, or a session GA4 itself files under the AI Assistant channel
+        "dimensionFilter": {"orGroup": {"expressions": [
+            {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": GA4_AI_REGEX, "caseSensitive": False}}},
+            {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": GA4_AI_CHANNEL}}},
+        ]}},
+    }
+
+
+def _http_status(exc: Exception) -> int | None:
+    code = getattr(getattr(exc, "response", None), "status_code", None)
+    return code if isinstance(code, int) else None
+
+
+def _day(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10]) if v else None
+    except ValueError:
+        return None
 
 
 def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
+    """AI referrals from every configured GA4 property into ai_referrals_history.csv (rows tagged by property), each
+    property's status in meta.json `ga4_properties` (a 403 is "no_access", for the doctor), and ai_referrals.csv: the
+    last AI_WINDOW_DAYS of the stream readers use. Two properties of one site are never added together unless
+    sites.yaml says they measure separate streams (`ga4_streams: separate`); by default the first readable property is
+    the stream and the others are reported. True when at least one property was read."""
     if not site.ga4_properties:
         return False
-    start, end = today - timedelta(days=35), today - timedelta(days=1)
-    for prop in site.ga4_properties:
-        body = {
-            "dateRanges": [{"startDate": str(start), "endDate": str(end)}],
-            "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "landingPage"}, {"name": "sessionDefaultChannelGroup"}],
-            "metrics": [{"name": "sessions"}, {"name": "newUsers"}, {"name": "keyEvents"}],
-            # a known AI source, or a session GA4 itself files under the AI Assistant channel
-            "dimensionFilter": {"orGroup": {"expressions": [
-                {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": GA4_AI_REGEX, "caseSensitive": False}}},
-                {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": GA4_AI_CHANNEL}}},
-            ]}},
-        }
+    f = folder(site.domain)
+    meta = store.read_json(f / "meta.json", {}) or {}
+    old = meta.get("ga4_properties") if isinstance(meta.get("ga4_properties"), dict) else {}
+    history = _read_csv(f / AI_HISTORY)
+    end = today - timedelta(days=1)
+    props = list(dict.fromkeys(str(p) for p in site.ga4_properties))
+    status: dict[str, dict] = {}
+    read: list[str] = []
+    for prop in props:
+        before = old.get(prop) if isinstance(old.get(prop), dict) else {}
+        cov = before.get("history") if isinstance(before.get("history"), dict) else {}
+        c_start, c_end = _day(cov.get("start")), _day(cov.get("end"))
+        start = min(c_end - timedelta(days=REFETCH_DAYS - 1), end) if c_start and c_end else end - timedelta(days=AI_BOOTSTRAP_DAYS - 1)
         try:
-            got = _ga4_report(sess, str(prop), body)
+            got = _ga4_report(sess, prop, _ga4_ai_body(start, end))
         except Exception as exc:
-            log(f"[{site.domain}] GA4 {prop}: {exc}")
+            code = _http_status(exc)
+            state = "no_access" if code in (401, 403) else "error"
+            status[prop] = {**{k: v for k, v in before.items() if k == "history"}, "status": state, "http": code,
+                            "error": f"{type(exc).__name__}: {str(exc)[:160]}", "checked": str(today)}
+            log(f"[{site.domain}] GA4 {prop}: " + ("403, no access for the service account" if code == 403 else f"{exc}"))
             continue
         rows = []
         for row in got:
             d, src, landing, channel = (v["value"] for v in row["dimensionValues"])
             sessions, new_users, key_events = (float(v["value"]) for v in row["metricValues"])
-            rows.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "source": src, "landing": landing,
-                         "sessions": int(sessions), "new_users": int(new_users), "key_events": int(key_events), "channel": channel})
-        _write_csv(folder(site.domain) / "ai_referrals.csv", AI_REFERRAL_FIELDS, rows)
-        _meta(site.domain, "ga4", {"source": "api", "property": str(prop), "start": str(start), "end": str(end),
-                                   "channels": [GA4_AI_CHANNEL, "source regex"]})
-        assistant = sum(x["sessions"] for x in rows if x["channel"] == GA4_AI_CHANNEL)
-        log(f"[{site.domain}] GA4: {sum(x['sessions'] for x in rows)} AI-referral sessions in 35 days "
-            f"({assistant} in GA4's AI Assistant channel; {prop})")
+            rows.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "property": prop, "source": src, "landing": landing, "channel": channel,
+                         "sessions": int(sessions), "new_users": int(new_users), "key_events": int(key_events)})
+        history = [r for r in history if not (r.get("property") == prop and str(r.get("date")) >= str(start))] + rows
+        status[prop] = {"status": "ok", "http": 200, "checked": str(today),
+                        "history": {"start": str(min(c_start, start) if c_start else start), "end": str(end)},
+                        "fetched": {"start": str(start), "end": str(end)}, "sessions_fetched": sum(r["sessions"] for r in rows)}
+        read.append(prop)
+        log(f"[{site.domain}] GA4 {prop}: {sum(r['sessions'] for r in rows)} AI-referral sessions {start}..{end}")
+    keep_from = str(end - timedelta(days=AI_HISTORY_KEEP_DAYS))
+    history = sorted((r for r in history if str(r.get("date")) >= keep_from),
+                     key=lambda r: (r["date"], r.get("property", ""), r.get("source", ""), r.get("landing", "")))
+    for s in status.values():
+        h = s.get("history")
+        if h and h["start"] < keep_from:
+            h["start"] = keep_from
+    covered = [p for p in props if (status.get(p) or {}).get("history")]
+    stream = covered if site.ga4_streams == "separate" else covered[:1]
+    for p in props:
+        status[p]["role"] = "stream" if p in stream else ("reported" if p in covered else "unreadable")
+    _meta(site.domain, "ga4_properties", status)
+    if not read:
+        return False
+    _write_csv(f / AI_HISTORY, AI_HISTORY_FIELDS, history)
+    _meta(site.domain, "ga4_stream", {"mode": site.ga4_streams, "properties": stream, "updated": str(today)})
+    covs = [status[p]["history"] for p in stream]
+    s_start = max(_day(c["start"]) for c in covs)
+    s_end = min(_day(c["end"]) for c in covs)
+    w_start = max(s_start, s_end - timedelta(days=AI_WINDOW_DAYS - 1))
+    window = [r for r in history if r.get("property") in stream and str(w_start) <= str(r["date"]) <= str(s_end)]
+    _write_csv(f / "ai_referrals.csv", AI_REFERRAL_FIELDS, window)
+    _meta(site.domain, "ga4", {"source": "api", "property": stream[0], "properties": stream, "streams": site.ga4_streams,
+                               "start": str(w_start), "end": str(s_end), "channels": [GA4_AI_CHANNEL, "source regex"],
+                               "history": AI_HISTORY})
+    assistant = sum(int(_num(x["sessions"])) for x in window if x["channel"] == GA4_AI_CHANNEL)
+    others = [p for p in covered if p not in stream]
+    log(f"[{site.domain}] GA4: {sum(int(_num(x['sessions'])) for x in window)} AI-referral sessions {w_start}..{s_end} "
+        f"({assistant} in GA4's AI Assistant channel; {'+'.join(stream)})"
+        + (f"; also readable, reported only: {', '.join(others)}" if others else ""))
+    primary = stream[0]
+    if primary in read:
         try:
-            pull_ga4_affiliate(site, sess, str(prop), today, log=log)
+            pull_ga4_affiliate(site, sess, primary, today, log=log)
         except Exception as exc:   # the AI-referral file above stands on its own
             log(f"[{site.domain}] GA4 affiliate clicks skipped: {type(exc).__name__}: {exc}")
         try:
-            pull_ga4_revenue(site, sess, str(prop), today, log=log)
+            pull_ga4_revenue(site, sess, primary, today, log=log)
         except Exception as exc:   # optional: never undoes the files above
             log(f"[{site.domain}] GA4 revenue skipped: {type(exc).__name__}: {exc}")
-        return True
-    return False
+    return True
+
+
+def ai_stream(domain: str) -> tuple[list[dict], dict]:
+    """(AI-referral rows, coverage) of the stream readers compare: the history's rows of the stream properties, covered
+    from the latest first day to the earliest last day among them; else ai_referrals.csv alone (a sibling copy or a
+    pull from before the history existed), covered by the pull's own window, or by its first and last row's dates.
+    Coverage `basis` says which. No file: ([], {"source": None, ...})."""
+    f = folder(domain)
+    meta = store.read_json(f / "meta.json", {}) or {}
+    stream = meta.get("ga4_stream") if isinstance(meta.get("ga4_stream"), dict) else {}
+    pmeta = meta.get("ga4_properties") if isinstance(meta.get("ga4_properties"), dict) else {}
+    props = [str(p) for p in stream.get("properties") or []]
+    covs = [(pmeta.get(p) or {}).get("history") for p in props]
+    if props and all(isinstance(c, dict) and c.get("start") and c.get("end") for c in covs) and (f / AI_HISTORY).exists():
+        rows = [r for r in _read_csv(f / AI_HISTORY) if r.get("property") in props]
+        return rows, {"source": AI_HISTORY, "properties": props, "start": max(c["start"] for c in covs),
+                      "end": min(c["end"] for c in covs), "basis": "the GA4 pulls' covered days"}
+    path = f / "ai_referrals.csv"
+    if not path.exists():
+        return [], {"source": None, "properties": [], "start": None, "end": None, "basis": None}
+    rows = _read_csv(path)
+    ga4 = meta.get("ga4") if isinstance(meta.get("ga4"), dict) else {}
+    if ga4.get("source") == "api" and ga4.get("start") and ga4.get("end"):   # a sibling's dates describe its source totals
+        start, end, basis = str(ga4["start"]), str(ga4["end"]), "the GA4 pull's window"
+    else:
+        dates = sorted(str(r.get("date")) for r in rows if r.get("date"))
+        start, end = (dates[0], dates[-1]) if dates else (None, None)
+        basis = "first and last day with an AI-referral row (the pull's window is not recorded)"
+    props = sorted({str(r["property"]) for r in rows if r.get("property")}) or ([str(ga4["property"])] if ga4.get("property") else [])
+    return rows, {"source": "ai_referrals.csv", "properties": props, "start": start, "end": end, "basis": basis}
 
 
 # ---------------- GA4 revenue per channel (the Search Console window) ----------------
@@ -818,6 +951,7 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print, full: bool = Fa
             except Exception as exc:
                 log(f"[{site.domain}] URL Inspection failed: {exc}")
             inspect_left -= time.monotonic() - began
+            backfill_history(site, sess_sc, today, log=log)   # after inspection, outside its timed window
         archive_window(site.domain)
         status[site.domain] = ", ".join(used) or "none"
     return status
@@ -917,3 +1051,127 @@ def load(domain: str) -> SearchData:
 
 def csv_rows(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text)))
+
+
+# ---------------- index stewardship (engine v4): stale rows, 16-month history ----------------
+
+STALE_INDEX_FILE = "index_stale.json"   # {"updated", "urls": {norm url: {"url", "left", "stale_since"}}}
+
+
+def index_leavers(domain: str, known: dict, sitemap: set, today: date, complete: bool) -> tuple[list[str], dict]:
+    """URLs with an inspection row that are no longer in the sitemap: (those still owed their one re-inspection,
+    the stale-label document). Only a complete sitemap read moves anything: a partial read would make every
+    unread URL look gone. A URL back in the sitemap loses its label."""
+    doc = store.read_json(folder(domain) / STALE_INDEX_FILE, {}) or {}
+    urls = doc.get("urls") if isinstance(doc.get("urls"), dict) else {}
+    doc = {"updated": doc.get("updated", ""), "urls": urls}
+    if not complete:
+        return [], doc
+    for k in [k for k in urls if k in sitemap or k not in known]:
+        urls.pop(k)
+    for k, r in known.items():
+        if k not in sitemap and r.get("url"):
+            urls.setdefault(k, {"url": r["url"], "left": str(today), "stale_since": ""})
+    todo = [e["url"] for k, e in sorted(urls.items()) if not e.get("stale_since")
+            and (known.get(k) or {}).get("inspected", "") < e["left"]]
+    return todo, doc
+
+
+def mark_stale(domain: str, doc: dict, known: dict, today: date) -> int:
+    """Label every leaver inspected since it left the sitemap as stale (from today). Returns how many are stale."""
+    urls = doc.get("urls") or {}
+    if not urls and not (folder(domain) / STALE_INDEX_FILE).exists():
+        return 0
+    for k, e in urls.items():
+        if not e.get("stale_since") and (known.get(k) or {}).get("inspected", "") >= e["left"]:
+            e["stale_since"] = str(today)
+    store.write_json(folder(domain) / STALE_INDEX_FILE, {"updated": str(today), "urls": urls})
+    return sum(1 for e in urls.values() if e.get("stale_since"))
+
+
+def stale_index_keys(domain: str) -> set[str]:
+    """Normalized URLs whose inspection row is stale: out of the sitemap and inspected once since. Triage, the
+    link plan and the doctor leave these rows out."""
+    doc = store.read_json(folder(domain) / STALE_INDEX_FILE, {}) or {}
+    urls = doc.get("urls") if isinstance(doc.get("urls"), dict) else {}
+    return {k for k, e in urls.items() if isinstance(e, dict) and e.get("stale_since")}
+
+
+HISTORY_16M_DAYS = 486          # Search Console keeps 16 months
+HISTORY_16M_EVERY = 30          # re-read monthly (the newest days also arrive daily in gsc_daily.csv)
+HISTORY_16M_MAX_ROWS = 200_000  # date x page rows read for the weekly page totals; past this they are skipped
+DAILY_16M_FIELDS = ["date", "clicks", "impressions", "position"]
+PAGE_WEEKLY_16M_FIELDS = ["page", "week_start", "clicks", "impressions", "position"]
+
+
+def _week_start(d: str) -> str:
+    x = date.fromisoformat(d)
+    return str(x - timedelta(days=x.weekday()))
+
+
+def backfill_history(site: Site, sess, today: date, log=print) -> str:
+    """The monthly 16-month Search Console backfill for one site, run by pull() after URL Inspection and its history row,
+    so its requests never eat the inspection deadline. An extra: a failure is logged, never raised."""
+    try:
+        prop = gsc_property(sess, site)
+        return pull_history_16m(sess, prop, site.domain, today, log=log) if prop else ""
+    except Exception as exc:
+        log(f"[{site.domain}] Search Console 16-month history skipped: {type(exc).__name__}: {exc}")
+        return ""
+
+
+def pull_history_16m(sess, prop: str, domain: str, today: date, log=print, force: bool = False) -> str:
+    """gsc_daily_16m.csv (site totals per day, the gsc_daily.csv layout) and gsc_page_weekly_16m.csv (page totals
+    per Monday-starting week) for the 16 months Search Console keeps. Read-only; once, then every
+    HISTORY_16M_EVERY days or when the property changes. The weekly page file is written only when the date x page
+    rows stay under HISTORY_16M_MAX_ROWS. Returns "fresh" (nothing asked), "daily" or "daily+pages"."""
+    f = folder(domain)
+    meta = (store.read_json(f / "meta.json", {}) or {}).get("history_16m") or {}
+    if not force and meta.get("property") == prop and (f / "gsc_daily_16m.csv").exists() and \
+            str(meta.get("pulled") or "") > str(today - timedelta(days=HISTORY_16M_EVERY)):
+        return "fresh"
+    end = today - timedelta(days=LAG)
+    start = end - timedelta(days=HISTORY_16M_DAYS - 1)
+    daily = [{"date": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
+              "position": round(r["position"], 2)}
+             for r in _gsc_query(sess, prop, {"startDate": str(start), "endDate": str(end), "type": "web", "dataState": "final",
+                                              "dimensions": ["date"]})]
+    _write_csv(f / "gsc_daily_16m.csv", DAILY_16M_FIELDS, sorted(daily, key=lambda r: r["date"]))
+    # weekly page totals from date x page rows, paged by hand so a large site stops at the cap instead of reading on
+    url = f"https://www.googleapis.com/webmasters/v3/sites/{quote(prop, safe='')}/searchAnalytics/query"
+    body = {"startDate": str(start), "endDate": str(end), "type": "web", "dataState": "final", "dimensions": ["date", "page"]}
+    weeks: dict[tuple[str, str], list[float]] = {}
+    got, complete = 0, True
+    while True:
+        r = sess.post(url, json={**body, "rowLimit": 25000, "startRow": got}, timeout=120)
+        r.raise_for_status()
+        batch = r.json().get("rows", [])
+        for x in batch:
+            w = weeks.setdefault((x["keys"][1], _week_start(x["keys"][0])), [0.0, 0.0, 0.0])
+            w[0] += x["clicks"]
+            w[1] += x["impressions"]
+            w[2] += x["position"] * x["impressions"]
+        got += len(batch)
+        if len(batch) < 25000:
+            break
+        if got >= HISTORY_16M_MAX_ROWS:
+            complete = False
+            break
+    if complete:
+        _write_csv(f / "gsc_page_weekly_16m.csv", PAGE_WEEKLY_16M_FIELDS,
+                   [{"page": p, "week_start": w, "clicks": int(c), "impressions": int(i), "position": round(pos / i, 2) if i else 0}
+                    for (p, w), (c, i, pos) in sorted(weeks.items(), key=lambda kv: (kv[0][1], kv[0][0]))])
+    _meta(domain, "history_16m", {"source": "api", "property": prop, "start": str(start), "end": str(end), "pulled": str(today),
+                                  "days": len(daily), "page_weeks": complete})
+    log(f"[{domain}] Search Console 16-month history: {len(daily)} days" + (f", {len(weeks)} page-weeks" if complete else
+                                                                            f"; page totals skipped ({got}+ rows)"))
+    return "daily+pages" if complete else "daily"
+
+
+def daily_16m(domain: str) -> tuple[list[dict], dict]:
+    """(gsc_daily_16m.csv rows oldest first, its meta). Days inside [start, end] with no row had no impressions."""
+    f = folder(domain)
+    meta = (store.read_json(f / "meta.json", {}) or {}).get("history_16m") or {}
+    rows = [{"date": r["date"], "clicks": _num(r.get("clicks")), "impressions": _num(r.get("impressions"))}
+            for r in _read_csv(f / "gsc_daily_16m.csv") if r.get("date")]
+    return sorted(rows, key=lambda r: r["date"]), meta

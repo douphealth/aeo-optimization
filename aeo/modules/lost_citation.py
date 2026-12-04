@@ -17,18 +17,21 @@ from __future__ import annotations
 
 from collections import Counter
 from datetime import timedelta
+from urllib.parse import urlsplit
 
 PRIOR_DAYS, PRESENT_MIN, ABSENT_RUN = 7, 4, 3
 HISTORY_DAYS = 45
 LOSS = ("LOST NAME", "LOST CITE", "TAKEOVER")
 POST_LINES = 12                   # the channel post's line cap (publish() keeps the first 12)
 
-from .. import store
+from .. import aivis, searchdata, store
 from ..compare import best_owned_page, competitor_domains, fetch_page, page_gaps
 from ..config import Site, host_of, norm_url
 from ..searchdata import load as load_search
 from . import Ctx, owner_dm, publish
+from .updates import evaluation_hold
 from .answers import competitors_in, engine_note, fresh, load_answers, named
+from .answerability import retire_wrong
 from .panel import ensure
 
 
@@ -157,19 +160,98 @@ def _fix(ctx: Ctx, site: Site, flag: dict, y_rows: list[dict], history: list[dic
     return "no action: noise"
 
 
+def landing_fix(facts: aivis.PageFacts, loss: dict) -> tuple[str, str]:
+    """(owner kind, the one thing to check) for a lost AI landing page, from what the engine knows about it: Google's
+    URL Inspection verdict, AI crawler access, the post's last edit. Owner kind: "owner" or "Eng"."""
+    k, url = loss["key"], loss["url"]
+    path = urlsplit(url).path or "/"
+    state, cov, when = facts.google(k)
+    ok, why = facts.crawlers(k, url)
+    edit = facts.last_edit(k)
+    if ok is False:
+        return "Eng", f"let AI search fetchers read {path} again ({why})"
+    if state == "not_indexed":
+        return "owner", f'find why Google does not index {path} ("{cov}", inspected {when}), fix it, then request indexing'
+    if edit and edit >= loss["last_session"]:      # the visits stopped once it changed
+        return "owner", f"compare {path} with its version before the {edit} edit: AI-assistant visits stopped after it"
+    return "owner", f"check {path} still answers the question AI assistants sent readers for (indexed, readable, last edit {edit or 'unknown'})"
+
+
+def ai_referrals(ctx: Ctx, site: Site, day) -> dict:
+    """GA4 AI-assistant referrals, whatever answer engines are configured: the last 28 days against the 28 before them,
+    and lost AI landing pages (aivis.landing_losses: at least 4 sessions in the 28 days before the last 14, none in
+    those 14), each joined to Google's index verdict, AI crawler access and the last edit, raised once as an action.
+    Small numbers stay small: no change is judged under aivis.TOO_FEW sessions, and nothing is judged while a Google
+    update holds evaluation. Returns {"line", "raised": [{"url", "owner", "fix", "why"}], "losses", "held"}."""
+    rows, cov = searchdata.ai_stream(site.domain)
+    if cov.get("source") is None:
+        sd = load_search(site.domain)
+        line = f"AI referrals {sd.ai_sessions()} (GA4 source totals, no landing pages)" if sd.ga4_sources else "AI referrals n/a"
+        return {"line": line, "raised": [], "losses": None, "held": False}
+    rows = aivis.ai_rows(rows)
+    span = aivis.window(cov)
+    prior = aivis.window(cov, back=aivis.PERIOD_DAYS)
+    s, p = aivis.sessions_in(rows, span), aivis.sessions_in(rows, prior)
+    if not cov.get("start"):          # a copied file with no rows and no window of its own: nothing is measured
+        line = "AI referrals n/a (GA4 AI-referral file has no rows and no recorded window)"
+    elif span is None:
+        s = sum(aivis._n(r.get("sessions")) for r in rows if str(r.get("date")) >= str(cov["start"]))
+        line = f"AI referrals {s} ({cov['start']}..{cov['end']}, under 28 days of GA4 data)"
+    else:
+        line = f"AI referrals {s} in 28 days" + (f" vs {p} the 28 before" if p is not None else "")
+        if s < aivis.TOO_FEW and (p is None or p < aivis.TOO_FEW):
+            line += f" (under {aivis.TOO_FEW}: too few to compare)"
+    held, why = evaluation_hold(day, site.domain)
+    if held:
+        return {"line": line + " · AI landing pages not judged: " + why, "raised": [], "losses": None, "held": True}
+    lost = aivis.landing_losses(site, rows, cov)
+    if lost["status"] != "evaluated":
+        return {"line": line, "raised": [], "losses": None, "held": False, "reason": lost.get("reason")}
+    facts = aivis.PageFacts(site)
+    known = {str(r.get("key")) for r in store.actions() if r.get("site") == site.domain}
+    raised = []
+    for x in lost["losses"]:
+        key = f"ai landing loss {x['key']} {x['last_session']}"      # one loss = one alert, even after it is closed
+        if key in known:
+            continue
+        owner, fix = landing_fix(facts, x)
+        why_ = (f"GA4: {x['prior']} AI-assistant sessions ({', '.join(x['sources'])}) {lost['prior']['start']}..{lost['prior']['end']}, "
+                f"none {lost['recent']['start']}..{lost['recent']['end']}; {facts.note(x['key'], x['url'])}")
+        store.add_action(site.domain, fix, "lost-citation alert", ctx.owner if owner == "owner" else "Eng", link=x["url"],
+                         evidence=why_, impact=float(x["prior"]), when=day, key=key)
+        raised.append({"url": x["url"], "owner": ctx.owner if owner == "owner" else "Eng", "fix": fix, "why": why_})
+    return {"line": line, "raised": raised, "losses": len(lost["losses"]), "held": False}
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day, cfg = ctx.day, ctx.cfg
     reg = ensure(site, cfg.questions_per_site, day)
+    retire_wrong(ctx, site)       # once per site: the docs-pass actions raised under the old rules that are wrong
     y_day = day
     y_all = [a for a in load_answers(site.domain, day, day) if not a.get("error")]
     y_rows = fresh(y_all)
     if not y_rows:
+        ga = ai_referrals(ctx, site, day)
+        res = None
+        if ga["raised"]:      # a lost AI landing page is news with or without answer engines
+            lines = ["Do next"] + [f"{i}. {r['owner']}: {r['fix']}" for i, r in enumerate(ga["raised"][:3], 1)]
+            lines += [f"AEO alert — {store.fmt_day(day)} · {ga['line']}", "Why"]
+            lines += [f"• {r['url']}: {r['why'][:220]}" for r in ga["raised"][:3]]
+            lines.append(f"Details → {ctx.master_link(site, 'Alert log')}")
+            res = publish(ctx, "lost-citation", site, lines[:POST_LINES])
+        elif cfg.live_engines:
+            note = f" ({len(y_all)} reused answers are not compared)" if y_all else ""
+            res = publish(ctx, "lost-citation", site, [f"AEO alert: no fresh tracker answers collected for {day}{note}; nothing to compare",
+                                                       ga["line"]])
+        store.log_run("lost_citation", site.domain, ("" if cfg.live_engines else "no answer engines configured; ") + ga["line"]
+                      + (f"; {len(ga['raised'])} lost AI landing page(s) raised" if ga["raised"] else ""), day)
+        out = {"flags": 0, "ai_referrals": ga["line"], "ai_losses": ga["losses"], "ai_raised": len(ga["raised"]),
+               "cached_excluded": len(y_all)}
         if not cfg.live_engines:
-            store.log_run("lost_citation", site.domain, "no answer engines configured", day)
-            return {"flags": 0, "skipped": "no engines"}
-        note = f" ({len(y_all)} reused answers are not compared)" if y_all else ""
-        res = publish(ctx, "lost-citation", site, [f"AEO alert: no fresh tracker answers collected for {day}{note}; nothing to compare"])
-        return {"flags": 0, "post": res, "cached_excluded": len(y_all)}
+            out["skipped"] = "no engines"
+        if res is not None:
+            out["post"] = res
+        return out
     older_all = [a for a in load_answers(site.domain, y_day - timedelta(days=HISTORY_DAYS), y_day - timedelta(days=1)) if not a.get("error")]
     older = fresh(older_all)
     cached_excluded = len(y_all) - len(y_rows) + len(older_all) - len(older)
@@ -191,17 +273,10 @@ def run(ctx: Ctx, site: Site) -> dict:
             f["fix"] = "keep: no action"
     store.add_alerts(site.domain, [{"date": str(day), **f, "status": "open"} for f in flags])
 
-    # AI referrals (GA4): Y vs the same weekday a week earlier
-    sd = load_search(site.domain)
-    if sd.ai_referrals:
-        y_s = sd.ai_sessions(day - timedelta(days=1), day - timedelta(days=1))
-        w_s = sd.ai_sessions(day - timedelta(days=8), day - timedelta(days=8))
-        change = f"{(y_s - w_s) / w_s * 100:+.0f}%" if w_s else "new"
-        referrals = f"AI referrals {y_s} ({change})"
-    elif sd.ga4_sources:
-        referrals = f"AI referrals {sd.ai_sessions()} (28 days)"
-    else:
-        referrals = "AI referrals n/a"
+    # AI referrals (GA4): 28 days against the 28 before, and lost AI landing pages (one day against another is noise
+    # at a few sessions a day)
+    ga = ai_referrals(ctx, site, day)
+    referrals = ga["line"]
 
     counts = Counter(f["type"] for f in flags)
     lost = counts["LOST NAME"] + counts["LOST CITE"]
@@ -225,8 +300,13 @@ def run(ctx: Ctx, site: Site) -> dict:
     drop_do = (rate_drop_action(chat_y, chat_b, ctx.link(f"data/answers/{site.domain}/{day}.jsonl"))
                if rate_drop and not chat_loss else "")
     tally = f"{len(y_rows)} answers · named {sum(a['named'] for a in y_rows)} · cited {sum(a['cited'] for a in y_rows)}"
-    if not flags and not drop_do:
+    # a lost AI landing page is the Do next of a day with no answer flag (its action is raised either way)
+    lost_ai = [f"{r['owner']}: {r['fix']}" for r in ga["raised"][:2]]
+    if not flags and not drop_do and not lost_ai:
         lines = [head, "Do next: nothing today.", tally]
+    elif not flags and not drop_do:
+        lines = [head, "*Do next*", *[f"{i}. {x}" for i, x in enumerate(lost_ai, 1)], "*Why*",
+                 *[f"• {r['url']}: {r['why'][:200]}" for r in ga["raised"][:2]], tally]
     elif not flags:
         lines = [head, "*Do next*", f"1. {ctx.owner}: {drop_do}", "*Why*", f"• {drop_why}", tally]
     else:

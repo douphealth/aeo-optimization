@@ -33,7 +33,11 @@ approval) and `aeo/control.py` (owner decisions from the dashboard's control API
 `updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
 update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates),
 `aeo/comment_control.py` (owner decisions from GitHub issue comments), the WordPress helper
-`infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`). Data shapes between modules and the
+`infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`). Engine v4: `aeo/priority.py` (P1–P4,
+value/unit/basis/confidence and executor on every open action; archive of old done actions), `aeo/aivis.py` and
+`aeo/bing_ai.py` (AI visibility without LLM keys: GA4 AI referrals, index and crawler eligibility, Bing AI Performance
+CSV drop-ins), `aeo/modules/seo_meta.py` (owner-typed titles and descriptions), `aeo/wake.py` with
+`.github/workflows/aeo-tick.yml` (the engine's own hourly clock). Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
 ## Rules that carry over from the skills
@@ -54,7 +58,8 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
 - The only writes to live sites are the fixes named in `auto_fix`, on sites whose
-  `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus the helper install (`aeo helper`,
+  `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus owner `seo_meta` decisions (text the owner
+  typed; the engine never composes titles or descriptions), plus the helper install (`aeo helper`,
   dispatched by the owner, never scheduled; one site first, switched off again if the site stops answering).
   Switching Code Snippets on starts every snippet stored there as active: the installer switches those off at once
   and lists them in `data/helper/` (`aeo helper reactivate=ID,…` restores them). Never re-enable them unasked.

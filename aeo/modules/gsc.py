@@ -41,7 +41,7 @@ from urllib.parse import urldefrag, urlsplit
 from .. import store
 from ..config import Site, norm_url
 from ..searchdata import folder, load as load_search, windows_archived
-from . import Ctx, publish, updates
+from . import Ctx, fixer, publish, updates
 
 VENDOR = Path(__file__).resolve().parents[1] / "vendor" / "search_console_seo"
 ANALYZER = VENDOR / "gsc_analyze.py"
@@ -51,6 +51,10 @@ FIELDS = ["query", "page", "clicks", "impressions", "position"]
 # Search Console data reaches end + 7 (developers.google.com/search/docs/ranking/stay-informed). CTR, page-1 and
 # split-query findings are not.
 HELD_TYPES = ("declining_page", "rising_query")
+# Declines the analyzer reads as lower demand at a held position: its own advice is "Monitor; no on-page fix
+# indicated by the data" (settings.json finding_actions). Listed and kept in current_keys, never an action or a value.
+MONITOR_CAUSES = ("impressions_drop",)
+MONITOR_TEXT = "no on-page fix indicated"
 
 
 # ---------------- inputs ----------------
@@ -281,7 +285,7 @@ def items_from(res: dict, rows: list[dict], cfg: dict, current_only: bool) -> li
             text = fa.get(f"declining_page:{code}", fa["declining_page:unexplained"]).format(page=_path(d["page"]), query=d.get("top_query") or "its top query")
             out.append({"type": "declining_page", "page": d["page"], "query": d.get("top_query", ""), "priority": d.get("priority"),
                         "est_clicks": float(d["click_loss"]), "basis": "observed loss", "evidence": f"clicks {d['clicks_prior']}→{d['clicks_now']} · {d.get('likely_cause', '')}",
-                        "action": text})
+                        "action": text, "cause": code, **({"monitor": True} if code in MONITOR_CAUSES else {})})
         for q in (res.get("rising_queries") or []):
             if q["query"] in split:
                 continue
@@ -457,6 +461,29 @@ def adopt_legacy(domain: str, items: list[dict], day) -> int:
     return changed
 
 
+def monitor_only(it: dict) -> bool:
+    """A declining page whose only advice is to monitor (lower demand at a held position): never an action or a value.
+    Items written before `cause` was stored are recognised by the analyzer's own wording."""
+    return it.get("type") == "declining_page" and (it.get("cause") in MONITOR_CAUSES or MONITOR_TEXT in str(it.get("action", "")).lower())
+
+
+def close_monitor_only(domain: str, day) -> int:
+    """Close the open gsc:declining_page actions that only ask to monitor (raised before gsc stopped promoting them).
+    Returns how many closed; nothing is left to close on later runs."""
+    rows = store.actions()
+    n = 0
+    for r in rows:
+        if r.get("site") == domain and r.get("status") != "done" and r.get("source") == "gsc:declining_page" \
+                and MONITOR_TEXT in str(r.get("action", "")).lower():
+            r["status"], r["done"] = "done", str(day)
+            r["evidence"] = (r.get("evidence", "") + " · done: monitor only: impressions fell at a held position "
+                             "(lower demand); the data indicates no on-page fix").strip(" ·")
+            n += 1
+    if n:
+        store.save_actions(rows)
+    return n
+
+
 def site_drop_text(s: dict) -> str | None:
     """The current-only 'clicks fell' ask, or None when the drop is under 25% (or there is no prior total)."""
     cp, cn = s.get("clicks_prior"), s.get("clicks")
@@ -476,6 +503,21 @@ def current_keys(items: list[dict], current_only: bool, drop: str | None) -> dic
     return out
 
 
+def recent_seo_meta(domain: str, day, days: int = 28) -> set[str]:
+    """Pages (norm_url) whose SEO title or description an owner seo_meta decision wrote within `days` of `day`."""
+    out: set[str] = set()
+    for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
+        if not isinstance(r, dict) or r.get("fix") != "seo_meta" or r.get("reverted") or r.get("result") not in fixer.APPLIED:
+            continue
+        try:
+            when = date.fromisoformat(str(r.get("date", ""))[:10])
+        except ValueError:
+            continue
+        if 0 <= (day - when).days < days and r.get("url"):
+            out.add(norm_url(r["url"]))
+    return out
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     out = analyze(site, day, log=ctx.log)
@@ -489,7 +531,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         for it in items:
             if it["type"] in HELD_TYPES:
                 it["held"] = f"held: {why}"
-    active = [i for i in items if not i.get("held")]
+    active = [i for i in items if not i.get("held") and not monitor_only(i)]
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     # Claude drafts paste-ready titles and descriptions for the top CTR fixes
     drafted = 0
@@ -518,6 +560,11 @@ def run(ctx: Ctx, site: Site) -> dict:
     # critical and high findings become actions; low-volume sites (no priorities) get their top 3 by est. value;
     # held findings create none (and, being still found, keep the actions they already have: current_keys)
     adopt_legacy(site.domain, items, day)
+    close_monitor_only(site.domain, day)     # "monitor; no on-page fix" is not work: listed in the data, never an action
+    # a page whose title/description the owner set (seo_meta) in the last 28 days is being measured, not re-asked:
+    # its CTR finding still shows in the data but reopens no action until a full window covers the new snippet
+    recent_meta = recent_seo_meta(site.domain, day)
+    active = [i for i in active if not (i["type"] == "ctr_opportunity" and norm_url(i["page"]) in recent_meta)]
     picked = [i for i in active if i.get("priority") in ("critical", "high")] or (active[:3] if out["low_volume"] else [])
     for it in picked[:8]:
         store.add_action(site.domain, it["action"], f"gsc:{it['type']}", "agent" if it["type"] != "declining_page" else ctx.owner,
@@ -544,7 +591,10 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines.append("Current window only: declining pages and rising queries need a prior window (GSC API secret, or the next window in 4 weeks).")
     lines.append(f"{counts['ctr_opportunity']} CTR · {counts['page1_opportunity']} page-1 · {counts['cannibalization']} split queries"
                  + ("" if out["mode"] == "current-only" else f" · {counts['declining_page']} declining · {counts['rising_query']} rising"))
-    n_held = len(items) - len(active)
+    n_monitor = sum(1 for i in items if monitor_only(i) and not i.get("held"))
+    if n_monitor:
+        lines.append(f"{n_monitor} declining page(s) only lost demand at a held position: monitored, no action")
+    n_held = sum(1 for i in items if i.get("held"))
     if n_held:
         lines.append(f"{counts['declining_page']} declining · {counts['rising_query']} rising: held: {why}, no actions until then "
                      f"(Google: wait for completion plus a week, https://developers.google.com/search/docs/ranking/stay-informed)")

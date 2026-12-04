@@ -3,7 +3,8 @@
 - site_signals: does the site say who is behind it and how it works (about, editorial or review policy, author
   pages, contact)? Read from the sitemap, the links on the pages fetched today and the audited bylines.
 - edit_velocity: the share of posts whose sitemap lastmod moved, per day over the last 14 days. Google asks not to
-  change a page's date without a substantial change; a day above 10% raises one owner action.
+  change a page's date without a substantial change; a day when over 10% moved without an engine save (data/fixes,
+  counted apart) raises one owner action per site (key "edit velocity <domain>"), closed after 14 days with no such day.
 - exposed: best / vs / review / alternatives / top-N pages with affiliate links that miss first-hand, author or
   methodology signals, most Search Console clicks first.
 """
@@ -107,7 +108,45 @@ def edit_velocity(site: Site, sitemap: dict, day: date, previous: dict | None = 
         if n:
             days.append({"date": d, "modified": n, "share": round(n / len(posts), 3), "engine": e})
     max_share = max((d["share"] for d in days), default=0.0)
-    return {"days": days, "max_share": max_share, "alert": max_share > ALERT_SHARE, "posts": len(posts)}
+    # the engine's own saves are counted apart and never raise the owner's alert
+    alert = any(owner_share(d, len(posts)) > ALERT_SHARE for d in days)
+    return {"days": days, "max_share": max_share, "alert": alert, "posts": len(posts)}
+
+
+def owner_share(d: dict, posts: int | None) -> float:
+    """The share of posts whose date moved on a day without an engine save that day."""
+    return (d.get("modified", 0) - d.get("engine", 0)) / posts if posts else 0.0
+
+
+def velocity_key(domain: str) -> str:
+    return f"edit velocity {domain}"
+
+
+def merge_velocity_rows(domain: str, day) -> int:
+    """One edit-velocity action per site: rows raised before the key dropped the date (one per spike day) become one,
+    the newest, re-keyed; the others close as the same finding. Returns how many rows changed."""
+    with store.LOCK:   # the crawl runs sites in parallel: no other thread may save actions.json in between
+        rows = store.actions()
+        key = velocity_key(domain)
+        mine = [r for r in rows if r.get("site") == domain and r.get("status") != "done" and r.get("source") == "quality"
+                and str(r.get("key", "")).startswith(key)]
+        if not mine or (len(mine) == 1 and mine[0].get("key") == key):
+            return 0
+        keep = max(mine, key=lambda r: r["id"])
+        keep["key"] = key
+        for r in mine:
+            if r is not keep:
+                r["status"], r["done"] = "done", str(day)
+                r["evidence"] = (r.get("evidence", "") + f" · done: same finding as #{keep['id']}").strip(" ·")
+        store.save_actions(rows)
+        return len(mine)
+
+
+def _owner_moved(site: Site, sitemap: dict, d: str) -> list[str]:
+    """Posts whose sitemap date is day `d` with no engine save on that day."""
+    saves = engine_saves(site.domain, d)
+    return [e.url for e in post_entries(site, sitemap)
+            if _day(e.lastmod) == d and not any(r.get("date") == d for r in saves.get(norm_url(e.url), []))]
 
 
 def exposed(rows: dict, clicks: dict | None) -> list[dict]:
@@ -144,17 +183,43 @@ def run(ctx, site: Site, sitemap: dict, links: set[str], sd) -> dict:
     out = {"day": str(day), "site_signals": signals, "edit_velocity": velocity, "exposed": exposed(rows, clicks)}
     store.write_json(qpath, out)
 
+    merge_velocity_rows(site.domain, day)
+    key, posts = velocity_key(site.domain), velocity.get("posts")
     recent = str(day - timedelta(days=ALERT_RECENT_DAYS - 1))
-    spikes = [d for d in velocity.get("days", []) if d["share"] > ALERT_SHARE and d["date"] >= recent]
+    bulk_days = [d for d in velocity.get("days", []) if owner_share(d, posts) > ALERT_SHARE]
+    fresh = bool(post_entries(site, sitemap))   # today's sitemap was read: the 14-day window is current
+    if bulk_days and fresh:   # the newest bulk day in the window, with the clicks its redated posts had (priority.py)
+        d = max(bulk_days, key=lambda x: x["date"])
+        urls = _owner_moved(site, sitemap, d["date"])
+        at_risk = (sum(int((sd.pages.get(norm_url(u)) or {}).get("clicks", 0)) for u in urls)
+                   if urls and getattr(sd, "pages", None) else None)
+        velocity["bulk"] = {"date": d["date"], "owner_modified": d["modified"] - d.get("engine", 0), "engine": d.get("engine", 0),
+                            "posts": posts, "visible": len(urls), "clicks_28d": at_risk, "urls": urls[:50]}
+        store.write_json(qpath, out)
+    spikes = [d for d in bulk_days if d["date"] >= recent]
     if spikes:
         d = max(spikes, key=lambda x: x["date"])
-        engine = f", {d['engine']} of them engine saves" if d.get("engine") else ""
-        store.add_action(site.domain,
-                         f"Stop bulk date changes: {d['modified']} of {velocity['posts']} posts ({d['share']:.0%}) on {site.domain} "
-                         f"changed their sitemap date on {d['date']}{engine}. Change a page's date only with a substantial update "
-                         f"(Google: {HELPFUL})", "quality", "Owner", link=f"https://{site.domain}/",
-                         evidence="; ".join(f"{x['date']}: {x['modified']} posts ({x['share']:.0%})" for x in velocity["days"][-5:]),
-                         impact=100.0, when=day, key=f"edit velocity {site.domain} {d['date']}")
+        owner = d["modified"] - d.get("engine", 0)
+        engine = f" ({d['engine']} engine saves that day are not counted)" if d.get("engine") else ""
+        text = (f"Stop bulk date changes: {owner} of {posts} posts ({owner / posts:.0%}) on {site.domain} changed their "
+                f"sitemap date on {d['date']} without an engine save{engine}. Change a page's date only with a substantial "
+                f"update (Google: {HELPFUL})")
+        evidence = "; ".join(f"{x['date']}: {x['modified'] - x.get('engine', 0)} posts by hand"
+                             + (f" + {x['engine']} engine saves" if x.get("engine") else "") for x in velocity["days"][-5:])
+        row, created = store.add_action(site.domain, text, "quality", "Owner", link=f"https://{site.domain}/",
+                                        evidence=evidence, impact=100.0, when=day, key=key)
+        if not created and (row.get("action") != text or row.get("evidence") != evidence):
+            with store.LOCK:
+                rows = store.actions()
+                for r in rows:
+                    if r["id"] == row["id"]:
+                        r["action"], r["evidence"] = text, evidence
+                store.save_actions(rows)
+    elif fresh and posts and not any(owner_share(x, posts) > ALERT_SHARE for x in velocity.get("days", [])):
+        for r in store.open_actions(site.domain):   # 14 days without a bulk day: the ask is met
+            if r.get("source") == "quality" and str(r.get("key", "")).startswith(key):
+                store.close_action(r["id"], day, f"no bulk date change in the {WINDOW_DAYS} days to {day}: no day on which "
+                                                 f"over {ALERT_SHARE:.0%} of posts changed their date by hand (engine saves not counted)")
     missing = [k for k, v in signals.items() if v is False]
     ctx.log(f"[{site.domain}] quality: {len(out['exposed'])} exposed pages · max edit share {velocity.get('max_share') or 0:.0%}"
             + (f" · no {', '.join(missing)} page" if missing else ""))

@@ -14,7 +14,8 @@
   bing | bing-submit | triage | doctor           Bing index and crawl health, Bing URL submission, URL triage, data freshness
   opportunities | monetize | generate | fix [--apply]
   refresh [--apply] [--draft]                   content refreshes: check, publish the approved ones, draft new ones
-  decide <kind> <target> <decision> [--note ..] record an owner decision (refresh r-… approve, action 12 done, site x pause)
+  decide <kind> <target> <decision> [--note ..] record an owner decision (refresh r-… approve, action 12 done, site x pause;
+                                         seo_meta <url> title=… description=…; seo_meta_revert <url>)
   control                                       apply pending decisions, then publish approved refreshes
   pitch <build_pitch.py flags>                  new-business-pitch-builder for a prospect (see .claude/skills/)
   pitch-seo --site domain [--site-out file]     seo_pages.csv for the pitch builder from a site's Search Console data
@@ -31,10 +32,11 @@ import re
 import sys
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 
-from . import control, coord, http, masterdoc, notify, store
+from . import control, coord, http, masterdoc, notify, store, wake
 from .config import load
 from .llm import Drafter, has_credentials
 from .modules import Ctx
@@ -56,37 +58,97 @@ WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-sub
 CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
+MONDAY_STEPS = ["gsc", "opportunities", "indexation", "bing", "triage", "links", "monetize", "plan", "impact", "weekly"]
+CATCHUP_DAYS = 6   # a missed weekday's steps are caught up within the next six days (one week's backlog at most)
+
+
+def _weekday_steps(d) -> list[str]:
+    """The steps bound to `d`'s weekday (Monday's are placed before refresh, the others after it)."""
+    wd = d.weekday()
+    if wd == 0:
+        return list(MONDAY_STEPS)
+    if wd == 1:
+        return ["hunt"] + (["answerability"] if d.day <= 7 else [])  # first Tuesday of the month
+    return {2: ["panel", "compare"], 3: ["entity"], 4: ["generate"]}.get(wd, [])
+
+
+def _ran(d, names: tuple[str, ...] | None = None) -> set[str]:
+    """Steps that a portfolio-wide run record of day `d` lists (the morning chain, a slot or a single command; only
+    `{d}-<name>.json` for the given names). A run limited to some sites (`--site`) never counts for the portfolio."""
+    out: set[str] = set()
+    folder = store.data("runs")
+    if not folder.exists():
+        return out
+    paths = [folder / f"{d}-{n}.json" for n in names] if names else folder.glob(f"{d}-*.json")
+    for p in paths:
+        if "-site-" in p.name or not p.exists():
+            continue
+        rec = store.read_json(p, {}) or {}
+        if rec.get("sites"):
+            continue
+        steps = rec.get("steps")
+        if isinstance(steps, dict):
+            out.update(steps)
+    return out
+
+
+def catch_up(day) -> tuple[list[str], bool]:
+    """(weekday-bound steps whose day passed without them, whether yesterday's publish-to-index slot never ran).
+
+    GitHub starts few scheduled runs, so a whole morning can be missed: Monday's search analysis or Friday's schema
+    generation would then wait a week. Only days after the engine's first morning record count (a new install or a
+    test home catches nothing up), and a step counts as done when any run record from its day on lists it."""
+    folder = store.data("runs")
+    if not folder.exists():
+        return [], False
+    mornings = sorted(p.name[:10] for p in folder.glob("*-morning.json"))
+    if not mornings:
+        return [], False
+    first = mornings[0]
+    missed: list[str] = []
+    for back in range(CATCHUP_DAYS, 0, -1):
+        d = day - timedelta(days=back)
+        if str(d) <= first:
+            continue
+        wanted = _weekday_steps(d)
+        if not wanted:
+            continue
+        seen: set[str] = set()
+        for k in range(back, 0, -1):
+            seen |= _ran(day - timedelta(days=k))
+        missed += [s for s in wanted if s not in seen and s not in missed]
+    y = day - timedelta(days=1)
+    afternoon_missed = str(y) > first and "publish-index" not in _ran(y, ("afternoon", "publish-index"))
+    return missed, afternoon_missed
+
+
 def due(day, slot: str, cfg) -> list[str]:
     """The skillset's cadence, in the configured timezone. Every slot starts by applying pending owner decisions, so
-    a pause saved since the last run holds before anything is written."""
+    a pause saved since the last run holds before anything is written. A morning also catches up what missed runs
+    skipped (catch_up): yesterday's publish-to-index and the weekday-bound steps of the past six days."""
     if slot == "afternoon":
         return ["control", "publish-index"]
-    wd = day.weekday()  # Monday = 0
+    missed, afternoon_missed = catch_up(day)
+    weekly = _weekday_steps(day)
+    weekly += [s for s in missed if s not in weekly]
     # updates reads fresh Search Console data; coord reads the sibling engines' claims before anything submits or edits;
     # revenue and geo only read files the pull and the crawl just wrote (no API calls)
-    steps = ["control", "pull", "coord", "doctor", "updates", "crawl", "answers", "alert", "revenue", "geo"]
+    steps = ["control", "pull", "coord"]
+    if afternoon_missed:
+        steps.append("publish-index")   # before the doctor, so its freshness check sees the caught-up run
+    steps += ["doctor", "updates", "crawl", "answers", "alert", "revenue", "geo"]
     if any(cfg.submit_for(s) for s in cfg.sites):
         steps.append("bing-submit")
     if any(cfg.fixes_for(s) for s in cfg.sites):
         steps.append("fix")
     steps.append("standup")
-    if wd < 5:
+    if day.weekday() < 5:
         steps.append("reddit")
-    if wd == 0:
-        # search-console-seo first: opportunities skips what it covers, links targets its page-1 finds,
-        # the plan values everything, and the weekly report picks its three actions from the result
-        steps += ["gsc", "opportunities", "indexation", "bing", "triage", "links", "monetize", "plan", "impact", "weekly"]
+    # search-console-seo first: opportunities skips what it covers, links targets its page-1 finds,
+    # the plan values everything, and the weekly report picks its three actions from the result
+    steps += [s for s in MONDAY_STEPS if s in weekly]
     steps.append("refresh")   # publishes approved refreshes daily; on Mondays (after gsc) it also drafts new ones
-    if wd == 1:
-        steps.append("hunt")
-        if day.day <= 7:  # first Tuesday of the month (cron cannot express this reliably)
-            steps.append("answerability")
-    if wd == 2:
-        steps += ["panel", "compare"]
-    if wd == 3:
-        steps.append("entity")
-    if wd == 4:
-        steps.append("generate")
+    steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "generate") if s in weekly]
     return steps
 
 
@@ -114,11 +176,7 @@ def resolve_slot(day, hour: int) -> str | None:
     def tries(slot):
         return (store.read_json(_attempts_path(day, slot), {}) or {}).get("n", 0)
 
-    if hour >= 5 and not done("morning") and tries("morning") < 2:
-        return "morning"
-    if hour >= 15 and not done("afternoon") and tries("afternoon") < 2 and (done("morning") or tries("morning") >= 2):
-        return "afternoon"
-    return None
+    return wake.slot_due(hour, done, tries)
 
 
 def _attempt(day, slot: str) -> None:
@@ -157,6 +215,10 @@ def failures(steps: dict) -> list[dict]:
     return out
 
 
+PARALLEL_STEPS = {"crawl", "publish-index"}   # sites run in parallel threads (store.LOCK guards the shared files)
+SITE_WORKERS = 3
+
+
 def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> dict:
     """Run one step for `sites`. A site result's `current_keys` (C6) goes into `current` as {(source, site): keys},
     never into the run summary."""
@@ -193,7 +255,7 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             ctx.log(f"doctor FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
             return {"error": f"{type(exc).__name__}: {exc}", "failed": True}
-    for site in sites:
+    def one(site) -> tuple[dict, dict | None]:
         started = time.monotonic()
         try:
             if step == "weekly":
@@ -211,10 +273,20 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             traceback.print_exc(file=sys.stderr)
             res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
         keys = (res or {}).get("current_keys") if isinstance(res, dict) else None
-        if current is not None and isinstance(keys, dict) and not res.get("failed"):
+        keys = keys if isinstance(keys, dict) and not res.get("failed") else None
+        res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
+        return res, keys
+
+    if step in PARALLEL_STEPS and len(sites) > 1:
+        # network-bound steps: a few sites at once (each keeps its own per-host concurrency); results in config order
+        with ThreadPoolExecutor(max_workers=SITE_WORKERS) as pool:
+            done = list(pool.map(one, sites))
+    else:
+        done = [one(site) for site in sites]
+    for site, (res, keys) in zip(sites, done):
+        if current is not None and keys:
             for src, ks in keys.items():
                 current[(src, site.domain)] = set(ks or ())
-        res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
         out[site.domain] = res
     if step == "plan":
         out["portfolio"] = {k: v for k, v in plan.portfolio(ctx.cfg, ctx.day).items() if k != "top"}
@@ -292,10 +364,9 @@ def main(argv: list[str] | None = None) -> int:
         masterdoc.render_all(cfg, sites, day)
         return 0
     if cmd == "decide":
-        if len(args.rest) != 3:
-            ap.error("decide <kind> <target> <decision>, e.g. decide refresh r-plantastichaven-3426-20261201 approve")
-        try:
-            d = control.record(*args.rest, by=args.by or cfg.owner, note=args.note, cfg=cfg)
+        try:   # <kind> <target> <decision>, or seo_meta <url> title=… description=…, or seo_meta_revert <url>
+            kind, target, decision, note = control.parse_cli(args.rest, args.note)
+            d = control.record(kind, target, decision, by=args.by or cfg.owner, note=note, cfg=cfg)
         except ValueError as exc:
             ap.error(str(exc))
         print(f"recorded {d['id']}: {d['kind']} {d['target']} {d['decision']}")
@@ -412,7 +483,7 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap) ->
     if unknown:
         ap.error(f"unknown command: {cmd}")
     summary = {"day": str(day), "slot": args.slot if cmd == "autopilot" else cmd, "steps": {}}
-    if cmd == "autopilot" and args.site:
+    if args.site:   # a site-limited run never stands in for the portfolio (resolve_slot, catch_up)
         summary["sites"] = sorted(args.site)
     started = time.monotonic()
     current: dict = {}

@@ -636,3 +636,17 @@ td.num .fresh { justify-items: end; }
   .table-wrap.stack td { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .table-wrap.stack tbody tr { padding: var(--s2); }
 }
+
+/* ---------------- priorities (contract A), run freshness, AI visibility (contract B) ---------------- */
+.badge.prio { font-weight: 750; letter-spacing: .02em; }
+.badge.wrap, .inbox .meta .badge, .kpi .trend-row .badge, .run-status .badge { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+.inbox .detail.basis { -webkit-line-clamp: 1; font-size: var(--fs-xs); }
+details.watching { margin-top: var(--s3); border-top: 1px solid var(--border); padding-top: var(--s3); }
+details.watching > summary { cursor: pointer; color: var(--muted); font-size: var(--fs-sm); font-weight: 650; }
+details.watching[open] > summary { margin-bottom: var(--s3); }
+.run-warn { font-size: var(--fs-sm); font-weight: 650; margin-top: 2px; overflow-wrap: anywhere; }
+.run-warn.t-warn { color: var(--warn); }
+.run-warn.t-bad { color: var(--bad); }
+.run-status + .note, .run-status .meta { overflow-wrap: anywhere; }
+#updated .badge { vertical-align: 1px; }
+.ai-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); margin-bottom: var(--s4); }

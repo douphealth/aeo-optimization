@@ -170,6 +170,17 @@ every run (and in the `control` run the API starts), records each one, with the 
 A weekly-report approval waits for a run that delivers posts. Applying a `site` or `fix` decision updates `control/settings.json`
 (`{"paused": [...], "fixes": {"<domain>": [...]}}`), which overrides `sites.yaml` on every run.
 
+### Owner-typed SEO title and description (`seo_meta`, `aeo/modules/seo_meta.py`)
+
+`{"kind": "seo_meta", "target": "<page url>", "decision": "set", "note": "{\"title\": \"…\", \"description\": \"…\"}"}`
+or `"decision": "revert"` (no note). CLI: `aeo decide seo_meta <url> title=… description=…` and
+`aeo decide seo_meta_revert <url>`. The engine never composes the text. It refuses a title over 60 characters, a description
+over 155 or any `<`, stores the previous values, writes through the helper without saving post content (the modified date
+stays), checks `<title>` and the meta description on a cache-bypassing fetch, appends a `fix: "seo_meta"` record
+(before/after) to `data/fixes/<domain>.json` for impact tracking, and closes the open `gsc:ctr_opportunity` action for
+that URL. A `set` stays pending while a Google update hold applies, and any seo_meta decision while its site is paused.
+For 28 days after a write, gsc does not reopen a CTR action for that page.
+
 ## Dashboard data (`data.json`, built by `aeo/site.py`)
 
 Adds to the existing payload: `refreshes` (all records, newest first), `decisions` (pending and the

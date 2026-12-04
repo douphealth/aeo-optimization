@@ -262,15 +262,26 @@ def _quiet_ctx(cfg=None):
                log=lambda *a: None, deliver=False)
 
 
-def test_citation_hunt_with_only_reused_copies_has_no_fresh_answers(home):
+def test_citation_hunt_with_only_reused_copies_has_no_fresh_answers(home, monkeypatch):
+    _keys(monkeypatch)
     _write(DAY - timedelta(days=1), [_row(DAY - timedelta(days=1), cached=True)])
     out = citation_hunt.run(_quiet_ctx(), A)
     assert out["targets"] == 0 and "no fresh answers" in out["post"]["lines"][1]
 
 
-def test_comparison_with_only_reused_copies_finds_no_competitors(home):
+def test_comparison_with_only_reused_copies_finds_no_competitors(home, monkeypatch):
+    _keys(monkeypatch)
     _write(DAY, [_row(DAY, cached=True)])
     assert comparison.run(_quiet_ctx(), A) == {"competitors": 0}
+
+
+def test_hunt_and_comparison_without_engines_log_the_run_and_post_nothing(home):
+    _write(DAY, [_row(DAY)])                       # answers left from before: still nothing measures them
+    assert citation_hunt.run(_quiet_ctx(), A) == {"targets": 0, "skipped": "no engines"}
+    assert comparison.run(_quiet_ctx(), A) == {"competitors": 0, "skipped": "no engines"}
+    assert not (home.path / "reports").exists()
+    log = store.read_jsonl(store.data("runlog.jsonl"))
+    assert [r["module"] for r in log][-2:] == ["citation_hunt", "comparison"]
 
 
 def test_answerability_cited_counts_ignore_reused_copies(home, monkeypatch):
@@ -284,7 +295,8 @@ def test_answerability_cited_counts_ignore_reused_copies(home, monkeypatch):
     state = store.read_json(store.data("answerability", f"{A.domain}.json"))
     assert state["reviewed"] == ["a-site.com/fans"]
     section = store.get_section(A.domain, f"Answerability {DAY:%Y-%m}")
-    assert f"| {url} | Misting fans | no | 1 |" in section                   # one fresh citation, not three
+    # one fresh citation, not three; the question is the panel question the page is the best match for, not its title
+    assert f"| {url} | best misting fan? | no | 1 |" in section
 
 
 # ---------------- 4: Perplexity has no reliable free probe ----------------
