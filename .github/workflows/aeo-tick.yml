@@ -1,0 +1,64 @@
+name: AEO tick
+
+# GitHub's scheduler started this repository's hourly autopilot cron about once a day (measured Nov 28-Dec 4 2026:
+# 2 runs out of ~68 hourly ticks), so the engine keeps its own clock. Each tick waits in the `aeo-tick` environment
+# (a 50-minute wait timer, set in the repository's environment settings: the wait holds no runner and costs nothing),
+# then asks `python -m aeo.wake` whether a slot is due (standard library only, no install), starts the autopilot when
+# one is, and dispatches the next tick. A workflow_dispatch made with GITHUB_TOKEN starts a new run (GitHub's documented
+# exception), so no secret is needed. The concurrency group keeps exactly one tick alive: a newer one cancels the one
+# waiting. The cron below only re-arms the chain if a dispatch ever failed; the autopilot re-arms it after every run.
+# If the environment loses its wait timer, a tick that comes less than 40 minutes after the previous one does not
+# dispatch another (the chain stops instead of spinning); the cron restarts it.
+run-name: AEO tick
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: aeo-tick
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: aeo-tick
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main
+          sparse-checkout: |
+            aeo/wake.py
+            aeo/__init__.py
+            sites.yaml
+            data/runs
+          sparse-checkout-cone-mode: false
+      - name: Decide
+        id: wake
+        run: python3 -m aeo.wake
+      - name: Start the autopilot
+        if: ${{ steps.wake.outputs.due != 'none' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run aeo-autopilot.yml --ref main -f command=autopilot -f slot=auto -f wake=true
+      - name: Arm the next tick
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          # guard against a spinning chain (the environment's wait timer removed): the previous tick must be 40+ min old
+          prev=$(gh run list --workflow aeo-tick.yml --limit 5 --json databaseId,createdAt \
+                 --jq "[.[] | select(.databaseId != $RUN_ID)][0].createdAt // empty")
+          if [ -n "$prev" ] && [ $(( $(date -u +%s) - $(date -u -d "$prev" +%s) )) -lt 2400 ]; then
+            echo "::warning::previous tick started less than 40 minutes ago: not re-arming (the cron restarts the chain)"
+            exit 0
+          fi
+          gh workflow run aeo-tick.yml --ref main

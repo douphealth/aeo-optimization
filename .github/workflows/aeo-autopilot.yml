@@ -201,3 +201,19 @@ jobs:
             sleep $((i * 5))
           done
           if [ "$pushed" != yes ]; then echo "::error::could not push this run's results (conflicting commits); nothing was saved"; exit 1; fi
+
+  # Keeps the engine's own clock (aeo-tick.yml) alive: every run, a yielded wake-up included, re-arms the next tick.
+  # A tick already waiting is replaced (the tick's concurrency group), so this never creates a second chain.
+  rearm:
+    needs: [gate, run]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Arm the next tick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run aeo-tick.yml --ref main || echo "::warning::could not arm the next tick; its cron re-arms it"

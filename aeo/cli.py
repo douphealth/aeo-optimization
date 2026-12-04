@@ -34,7 +34,7 @@ import traceback
 from datetime import timedelta
 from pathlib import Path
 
-from . import control, coord, http, masterdoc, notify, store
+from . import control, coord, http, masterdoc, notify, store, wake
 from .config import load
 from .llm import Drafter, has_credentials
 from .modules import Ctx
@@ -56,37 +56,90 @@ WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-sub
 CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
+MONDAY_STEPS = ["gsc", "opportunities", "indexation", "bing", "triage", "links", "monetize", "plan", "impact", "weekly"]
+CATCHUP_DAYS = 6   # a missed weekday's steps are caught up within the next six days (one week's backlog at most)
+
+
+def _weekday_steps(d) -> list[str]:
+    """The steps bound to `d`'s weekday (Monday's are placed before refresh, the others after it)."""
+    wd = d.weekday()
+    if wd == 0:
+        return list(MONDAY_STEPS)
+    if wd == 1:
+        return ["hunt"] + (["answerability"] if d.day <= 7 else [])  # first Tuesday of the month
+    return {2: ["panel", "compare"], 3: ["entity"], 4: ["generate"]}.get(wd, [])
+
+
+def _ran(d) -> set[str]:
+    """Steps that any run record of day `d` lists (the morning chain, a slot or a single command)."""
+    out: set[str] = set()
+    folder = store.data("runs")
+    if not folder.exists():
+        return out
+    for p in folder.glob(f"{d}-*.json"):
+        steps = (store.read_json(p, {}) or {}).get("steps")
+        if isinstance(steps, dict):
+            out.update(steps)
+    return out
+
+
+def catch_up(day) -> tuple[list[str], bool]:
+    """(weekday-bound steps whose day passed without them, whether yesterday's publish-to-index slot never ran).
+
+    GitHub starts few scheduled runs, so a whole morning can be missed: Monday's search analysis or Friday's schema
+    generation would then wait a week. Only days after the engine's first morning record count (a new install or a
+    test home catches nothing up), and a step counts as done when any run record from its day on lists it."""
+    folder = store.data("runs")
+    if not folder.exists():
+        return [], False
+    mornings = sorted(p.name[:10] for p in folder.glob("*-morning.json"))
+    if not mornings:
+        return [], False
+    first = mornings[0]
+    missed: list[str] = []
+    for back in range(CATCHUP_DAYS, 0, -1):
+        d = day - timedelta(days=back)
+        if str(d) <= first:
+            continue
+        wanted = _weekday_steps(d)
+        if not wanted:
+            continue
+        seen: set[str] = set()
+        for k in range(back, 0, -1):
+            seen |= _ran(day - timedelta(days=k))
+        missed += [s for s in wanted if s not in seen and s not in missed]
+    y = day - timedelta(days=1)
+    afternoon_missed = str(y) > first and not store.data("runs", f"{y}-afternoon.json").exists()         and "publish-index" not in _ran(y)
+    return missed, afternoon_missed
+
+
 def due(day, slot: str, cfg) -> list[str]:
     """The skillset's cadence, in the configured timezone. Every slot starts by applying pending owner decisions, so
-    a pause saved since the last run holds before anything is written."""
+    a pause saved since the last run holds before anything is written. A morning also catches up what missed runs
+    skipped (catch_up): yesterday's publish-to-index and the weekday-bound steps of the past six days."""
     if slot == "afternoon":
         return ["control", "publish-index"]
-    wd = day.weekday()  # Monday = 0
+    missed, afternoon_missed = catch_up(day)
+    weekly = _weekday_steps(day)
+    weekly += [s for s in missed if s not in weekly]
     # updates reads fresh Search Console data; coord reads the sibling engines' claims before anything submits or edits;
     # revenue and geo only read files the pull and the crawl just wrote (no API calls)
-    steps = ["control", "pull", "coord", "doctor", "updates", "crawl", "answers", "alert", "revenue", "geo"]
+    steps = ["control", "pull", "coord"]
+    if afternoon_missed:
+        steps.append("publish-index")   # before the doctor, so its freshness check sees the caught-up run
+    steps += ["doctor", "updates", "crawl", "answers", "alert", "revenue", "geo"]
     if any(cfg.submit_for(s) for s in cfg.sites):
         steps.append("bing-submit")
     if any(cfg.fixes_for(s) for s in cfg.sites):
         steps.append("fix")
     steps.append("standup")
-    if wd < 5:
+    if day.weekday() < 5:
         steps.append("reddit")
-    if wd == 0:
-        # search-console-seo first: opportunities skips what it covers, links targets its page-1 finds,
-        # the plan values everything, and the weekly report picks its three actions from the result
-        steps += ["gsc", "opportunities", "indexation", "bing", "triage", "links", "monetize", "plan", "impact", "weekly"]
+    # search-console-seo first: opportunities skips what it covers, links targets its page-1 finds,
+    # the plan values everything, and the weekly report picks its three actions from the result
+    steps += [s for s in MONDAY_STEPS if s in weekly]
     steps.append("refresh")   # publishes approved refreshes daily; on Mondays (after gsc) it also drafts new ones
-    if wd == 1:
-        steps.append("hunt")
-        if day.day <= 7:  # first Tuesday of the month (cron cannot express this reliably)
-            steps.append("answerability")
-    if wd == 2:
-        steps += ["panel", "compare"]
-    if wd == 3:
-        steps.append("entity")
-    if wd == 4:
-        steps.append("generate")
+    steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "generate") if s in weekly]
     return steps
 
 
@@ -114,11 +167,7 @@ def resolve_slot(day, hour: int) -> str | None:
     def tries(slot):
         return (store.read_json(_attempts_path(day, slot), {}) or {}).get("n", 0)
 
-    if hour >= 5 and not done("morning") and tries("morning") < 2:
-        return "morning"
-    if hour >= 15 and not done("afternoon") and tries("afternoon") < 2 and (done("morning") or tries("morning") >= 2):
-        return "afternoon"
-    return None
+    return wake.slot_due(hour, done, tries)
 
 
 def _attempt(day, slot: str) -> None:
