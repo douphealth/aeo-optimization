@@ -100,6 +100,8 @@ ISSUES: dict[str, dict] = {
     # ---- answer: does it answer its question early ----
     "no_direct_answer": {"category": "answer", "points": 6, "owner": "agent", "auto": "answer_box",
                          "fix": "open with a 40-60 word direct answer to the question before any background"},
+    "answer_below_product_box": {"category": "answer", "points": 3, "owner": "owner",
+                                 "fix": "start the page with its answer: put the product box after the first paragraph, and keep the affiliate disclosure clear and close to the picks"},
     "no_lists_tables": {"category": "answer", "points": 2, "owner": "agent", "fix": "add a summary list or comparison table"},
     "long_paragraphs": {"category": "answer", "points": 2, "owner": "agent", "fix": "split paragraphs to 2-4 sentences, one idea each"},
     # ---- structure ----
@@ -350,6 +352,8 @@ def audit(p: PageFacts, ctx: PageContext) -> PageAudit:
         ok, why = answers_first(p.intro, question)
         if not ok:
             add(issue("no_direct_answer", why, fix=f'open with a 40-60 word direct answer to "{question}" before any background'))
+        if p.box_before_answer:
+            add(issue("answer_below_product_box", "a product or affiliate box comes before the first paragraph of copy"))
         if p.word_count >= 600 and p.lists == 0 and p.tables == 0:
             add(issue("no_lists_tables", "no list or table an engine can quote"))
         if p.avg_paragraph_words > 90:

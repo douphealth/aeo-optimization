@@ -148,9 +148,12 @@ def run(ctx: Ctx, site: Site) -> dict:
     end = day - timedelta(days=1)
     if (end - start).days > 91:
         start = end - timedelta(days=91)
+    if not ctx.cfg.live_engines:      # nothing measures citations: log the run, post nothing
+        store.log_run("citation_hunt", site.domain, "no answer engines configured; lists unchanged", day)
+        return {"targets": 0, "skipped": "no engines"}
     answers = [a for a in load_answers(site.domain, start, end, fresh_only=True) if not a.get("error")]
     if not answers:
-        lines = ["Do next: connect an answer engine key or wait for collected answers.",
+        lines = ["Do next: nothing; the tracker collected no fresh answers to read.",
                  f"Citation hunt — {store.fmt_short(day)} · tracker returned no fresh answers for {start}–{end}; lists unchanged"]
         return {"targets": 0, "post": publish(ctx, "citation-hunt", site, lines)}
 

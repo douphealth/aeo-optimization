@@ -173,7 +173,8 @@ class PageFacts:
     jsonld: list[dict] = field(default_factory=list)
     text_chars: int = 0          # visible text anywhere in <body>
     word_count: int = 0          # words in the main content
-    intro: str = ""              # first ~150 words of the main content after the H1
+    intro: str = ""              # first ~150 words of the main content after the H1, product boxes and disclosures left out
+    box_before_answer: bool = False  # a product or affiliate box comes before the first paragraph of copy
     paragraphs: int = 0
     avg_paragraph_words: float = 0.0
     lists: int = 0
@@ -383,7 +384,9 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
     main_text = _text(main)
     p.main_text = main_text[:20000]
     p.word_count = len(main_text.split())
-    p.intro = _intro(main, p.h1)
+    skipped: list[str] = []
+    p.intro = _intro(main, p.h1, skipped=skipped)
+    p.box_before_answer = "box" in skipped
     paras = [len(_text(x).split()) for x in main.find_all("p") if len(_text(x).split()) >= 5]
     p.paragraphs = len(paras)
     p.avg_paragraph_words = round(sum(paras) / len(paras), 1) if paras else 0.0
@@ -668,22 +671,71 @@ def _social(url: str) -> bool:
     return bool(SOCIAL.search(url))
 
 
-def _intro(main: Tag, h1: str, words: int = 150) -> str:
-    """First `words` words of body copy, starting after the H1 when the H1 sits in the main content."""
+BOX_CONTAINERS = ("div", "section", "aside", "figure", "table", "ul", "ol", "details")
+DISCLOSURE_HOLDERS = ("p", "div", "small", "em", "span", "aside", "section", "strong")
+
+
+def _attrs_text(tag: Tag) -> str:
+    return " ".join(f'{k}="{" ".join(v) if isinstance(v, list) else v}"' for k, v in (tag.attrs or {}).items())
+
+
+def _box_kind(tag: Tag, main_chars: int, cache: dict) -> str | None:
+    """"box" for a product or affiliate box (the fixer's BOX_MARK in its own markup, or a container under half the
+    copy holding AFFILIATE_BOX links), "disclosure" for a short affiliate disclosure, else None. Cached per element."""
+    from .modules.fixer import AFFILIATE_BOX, BOX_MARK      # imported, not copied: one definition of a product box
+    if id(tag) in cache:
+        return cache[id(tag)]
+    kind = None
+    if BOX_MARK.search(f"<{tag.name} {_attrs_text(tag)}>"):
+        kind = "box"
+    elif tag.name in BOX_CONTAINERS:
+        text = _text(tag)
+        if len(text) < 0.5 * main_chars and AFFILIATE_BOX.search(str(tag)):
+            kind = "box"
+        elif tag.name in DISCLOSURE_HOLDERS and len(text.split()) <= 60 and DISCLOSURE.search(text):
+            kind = "disclosure"
+    elif tag.name in DISCLOSURE_HOLDERS:
+        text = _text(tag)
+        if len(text.split()) <= 60 and DISCLOSURE.search(text):
+            kind = "disclosure"
+    cache[id(tag)] = kind
+    return kind
+
+
+def _intro(main: Tag, h1: str, words: int = 150, skipped: list | None = None) -> str:
+    """First `words` words of body copy, starting after the H1 when the H1 sits in the main content. Product and
+    affiliate boxes (quick picks, data-asin, AAWP, Lasso: the fixer's BOX_MARK / AFFILIATE_BOX) and short affiliate
+    disclosures ("As an Amazon Associate ...") are left out: they are not the page's answer. `skipped` receives, in
+    order, the kinds ("box", "disclosure") skipped before the first word of copy."""
     out: list[str] = []
-    started = not h1
+    started = not h1 or main.find("h1") is None      # an H1 outside the main content: the copy starts at its top
+    main_chars = max(len(_text(main)), 1)
+    cache: dict = {}
     for el in main.descendants:
         if isinstance(el, Tag) and el.name == "h1":
             started = True
             continue
-        if not started or not isinstance(el, NavigableString):
+        # visible text only: comments, script and style strings are NavigableString subclasses
+        if not started or type(el) is not NavigableString:
             continue
         parent = el.parent
-        if parent is None or parent.name in ("h1",) or any(getattr(a, "name", "") == "h1" for a in el.parents):
+        if parent is None or parent.name in ("h1", "script", "style", "noscript", "template") or any(getattr(a, "name", "") == "h1" for a in el.parents):
             continue
         txt = str(el).strip()
-        if txt:
-            out += txt.split()
+        if not txt:
+            continue
+        kind = None
+        node = parent
+        while node is not None and node is not main:
+            kind = _box_kind(node, main_chars, cache)
+            if kind:
+                break
+            node = node.parent
+        if kind:
+            if skipped is not None and not out and (not skipped or skipped[-1] != kind):
+                skipped.append(kind)
+            continue
+        out += txt.split()
         if len(out) >= words:
             break
     if not out:  # the H1 was outside the main content

@@ -290,9 +290,13 @@ def test_actions_are_ranked_deduplicated_and_never_mix_units(full):
     res, doc = run_full(full)
     acts = doc["actions"]
     assert [(a["rank"], a["kind"], a["status"]) for a in acts] == [
-        (1, "answer_extraction", "new"), (2, "original_evidence", "new"), (3, "ai_access", "new"), (4, "query_fanout", "new"),
-        (5, "entity", "tracked")]
+        (1, "ai_index", "new"), (2, "answer_extraction", "new"), (3, "original_evidence", "new"), (4, "ai_access", "new"),
+        (5, "query_fanout", "new"), (6, "entity", "tracked")]
     by = {a["kind"]: a for a in acts}
+    # an AI-visited page Google has not indexed: ranked in AI-assistant sessions, for the owner
+    ix = by["ai_index"]
+    assert ix["page"] == f"{U}/best-trail-shoes/" and ix["metric"] == "ai_sessions" and ix["value"] == 5 and ix["owner"] == "owner"
+    assert "Crawled - currently not indexed" in ix["action"] and "request indexing" in ix["action"]
     assert by["answer_extraction"]["metric"] == "ai_sessions" and by["answer_extraction"]["value"] == 5
     assert by["original_evidence"]["owner"] == "owner" and by["original_evidence"]["effort"] == "M"
     assert by["ai_access"]["owner"] == "Eng" and by["ai_access"]["metric"] == "impressions" and by["ai_access"]["value"] == 400
@@ -311,14 +315,14 @@ def test_actions_are_ranked_deduplicated_and_never_mix_units(full):
     assert "faqpage" not in text and "llms.txt" not in text and "schema" not in text.replace("homepage schema", "")
     # the tracker is left alone: geo references open actions, it never adds or closes one
     assert (full / "data" / "actions.json").read_bytes() == before
-    assert res["actions"] == 5 and res["actions_new"] == 4 and res["ai_sessions"] == 8
+    assert res["actions"] == 6 and res["actions_new"] == 5 and res["ai_sessions"] == 8
 
 
 def test_post_leads_with_do_next_within_the_cap_and_file_stays_small(full):
     res, doc = run_full(full)
     lines = res["post"]["lines"]
     assert lines[0] == "Do next" and len(lines) <= 12 and not any("@" in l for l in lines)
-    assert lines[1].startswith("1. agent: ") and any(l.startswith("GEO — Dec 3") for l in lines)
+    assert lines[1].startswith("1. owner: find why Google does not index") and any(l.startswith("GEO — Dec 3") for l in lines)
     assert any("not Google ranking factors" in l for l in lines)
     assert doc["sources"]["gsc"]["age_days"] == 3 and doc["sources"]["gsc"]["stale"] is False
     assert doc["sources"]["audit"]["full_text"] is False and doc["sources"]["answers"]["cached_excluded"] == 1
@@ -435,7 +439,7 @@ def test_actions_come_from_the_full_lists_and_only_the_file_is_cut(full, monkeyp
     best, clean = f"{U}/best-trail-shoes/", f"{U}/how-to-clean-shoes/"
     assert {("answer_extraction", best), ("original_evidence", best), ("ai_access", clean), ("query_fanout", best)} <= set(got)
     assert got[("query_fanout", best)]["value"] == 90           # flat feet 60 + vs 30; the position-35 question is not one
-    assert doc["actions_total"] == len(doc["actions"]) == res["actions"] == 7
+    assert doc["actions_total"] == len(doc["actions"]) == res["actions"] == 8
     # the file still ships the cut lists, with counts of the rest
     oe, ax, acc = doc["original_evidence"], doc["answer_extraction"], doc["ai_access"]
     assert len(oe["pages"]) == 1 and oe["pages_more"] == 1 and len(ax["pages"]) == 1 and ax["pages_more"] == 2
