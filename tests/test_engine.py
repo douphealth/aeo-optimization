@@ -276,7 +276,7 @@ def test_actions_dedupe_and_master_doc(tmp_path, monkeypatch):
 def test_standup_verifies_done_from_audit():
     from aeo.modules.standup import verify_done
     row = {"action": "add FAQPage schema to https://x.com/a/", "added": "2026-11-20", "link": "", "evidence": ""}
-    audit_rows = {"x.com/a": {"url": "https://x.com/a/", "checked": "2026-11-27", "issues": []}}
+    audit_rows = {"x.com/a": {"url": "https://x.com/a/", "checked": "2026-11-27", "kind": "article", "words": 900, "issues": []}}
     assert "FAQ rich results" in verify_done(row, audit_rows, [], "2026-11-20")   # FAQ asks are retired
     row = {"action": "add a comparison table to https://x.com/a/", "added": "2026-11-20", "link": "", "evidence": ""}
     audit_rows["x.com/a"]["issues"] = [{"code": "no_lists_tables"}]

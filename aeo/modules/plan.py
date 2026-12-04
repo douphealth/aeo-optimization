@@ -18,9 +18,12 @@ import re
 from collections import defaultdict
 from urllib.parse import urlsplit
 
-from .. import store
-from ..config import Site, norm_url
-from . import Ctx, publish, revenue
+from datetime import date
+from statistics import median
+
+from .. import priority, store
+from ..config import Site, exact_key, norm_url
+from . import Ctx, gsc as gsc_mod, opportunities as opp_mod, publish, revenue, updates
 from .triage import queue as triage_queue
 
 # confidence haircut and effort (weeks) per gap type: the engine's opinion, stated openly
@@ -57,15 +60,40 @@ PHASES = (("Days 1-30: stop the leaks", "Fixes that need no new content and pay 
           ("Days 31-60: convert what already ranks", "Refreshes, consolidation and pages Google knows but skips."),
           ("Days 61-90: compound", "Slower work started now so it lands in months 4 to 6."))
 MONTH = 30 / 28
+# impact.py's change types whose observed, unconfounded lifts speak for a gap type (impact by_type "lifts")
+OBSERVED = {
+    "ctr_opportunity": ("fix:seo_meta", "edit:title", "edit:meta", "action:gsc:ctr_opportunity"),
+    "template": ("fix:seo_meta", "edit:title"),
+    "links": ("fix:internal_links", "action:links"),
+    "declining_page": ("fix:refresh", "action:gsc:declining_page"),
+    "decay": ("fix:refresh", "action:seo:decay"),
+    "striking": ("action:seo:striking", "fix:answer_box"),
+    "page1_opportunity": ("action:gsc:page1_opportunity",),
+    "rising_query": ("action:gsc:rising_query",),
+    "cannibalization": ("action:gsc:cannibalization",),
+}
+MIN_OBSERVED = 5        # measured changes before the observed lift moves a confidence
 
 
-def gap(kind: str, title: str, page: str, est_clicks_28d: float, evidence: str, owner: str, value_per_visit: float | None) -> dict:
+def gap(kind: str, title: str, page: str, est_clicks_28d: float, evidence: str, owner: str, value_per_visit: float | None,
+        action_key: str = "", confidence: tuple[float, str] | None = None, text_key: str = "") -> dict:
+    """One valued gap. `action_key` is the key of the tracker action the finding raised (priority.apply joins on it;
+    `text_key`, the key of its action text when that differs from the title, finds a row raised before the stable
+    key); `confidence` (value, basis) replaces the profile's haircut when observed results moved it."""
     conf, effort, area = PROFILES[kind]
+    if confidence:
+        conf = confidence[0]
     raw = max(est_clicks_28d, 0.0) * MONTH
     adj = raw * conf
     g = {"type": kind, "area": area, "title": title, "page": page, "evidence": evidence, "owner": owner,
-         "raw_monthly_clicks": round(raw, 1), "confidence": conf, "adjusted_monthly_clicks": round(adj, 1),
-         "effort_weeks": effort, "score": round(adj * 12 / effort, 2)}
+         "raw_monthly_clicks": round(raw, 1), "est_clicks_28d": round(max(est_clicks_28d, 0.0), 1), "confidence": conf,
+         "adjusted_monthly_clicks": round(adj, 1), "effort_weeks": effort, "score": round(adj * 12 / effort, 2)}
+    if action_key:
+        g["action_key"] = action_key
+    if text_key:
+        g["text_key"] = text_key
+    if confidence:
+        g["confidence_basis"] = confidence[1]
     if value_per_visit is not None:
         g["adjusted_monthly_value"] = round(adj * value_per_visit, 2)
         g["value_per_visit"] = value_per_visit
@@ -73,48 +101,77 @@ def gap(kind: str, title: str, page: str, est_clicks_28d: float, evidence: str, 
     return g
 
 
-def gather(site: Site, owner: str = "owner") -> list[dict]:
+def observed_confidence(domain: str) -> dict[str, tuple[float, str]]:
+    """Gap type -> (confidence, basis) blended toward the median observed lift of the site's measured, unconfounded
+    changes of the matching kinds (data/impact/<domain>.json), once there are MIN_OBSERVED of them. The weight of the
+    observation grows with n: n / (n + 10). The profile's haircut stands until then."""
+    by_type = (store.read_json(store.data("impact", f"{domain}.json"), {}) or {}).get("by_type") or {}
+    out = {}
+    for kind, types in OBSERVED.items():
+        lifts = [x for t in types for x in (by_type.get(t) or {}).get("lifts") or [] if isinstance(x, (int, float))]
+        if len(lifts) < MIN_OBSERVED:
+            continue
+        prior, n, m = PROFILES[kind][0], len(lifts), median(lifts)
+        w = n / (n + 10)
+        conf = round(min(max(prior * (1 - w) + min(max(m, 0.0), 1.0) * w, 0.05), 0.9), 2)
+        out[kind] = (conf, f"confidence {prior:.0%} → {conf:.0%}: median observed lift {m:+.0%} over {n} measured changes")
+    return out
+
+
+def gather(site: Site, owner: str = "owner", day: date | None = None) -> list[dict]:
     """Every valued finding of the site as a plan gap. `owner` is the site owner (ctx.owner): the work only they can
-    decide, such as a new page, is theirs here as in the module that raised it."""
+    decide, such as a new page, is theirs here as in the module that raised it. Each gap carries the key of the
+    action its finding raised (`action_key`). Monitor-only declines are not work and are left out; declines and rising
+    queries are left out while a Google update hold is on for the site (updates.evaluation_hold on `day`)."""
     d = site.domain
     vv = revenue.value_per_visit(site)   # owner_set (sites.yaml) wins; a measured GA4 value only for the current GSC window
     v = vv["value"] if vv else None
+    seen = observed_confidence(d)
     out = []
+    held_now = updates.evaluation_hold(day, d)[0] if day else False
     g = store.read_json(store.data("gsc", f"{d}.json"), {}) or {}
     for it in g.get("items", []):
-        if it.get("held"):   # held for a core or spam update (gsc.py): judged once the update has settled, not valued now
-            continue
-        out.append(gap(it["type"], it["action"], it.get("page", ""), it["est_clicks"], it.get("evidence", ""), "agent", v))
+        if it.get("held") or (held_now and it.get("type") in gsc_mod.HELD_TYPES):
+            continue   # held for a core or spam update: judged once the update has settled, not valued now
+        if gsc_mod.monitor_only(it):
+            continue   # "monitor; no on-page fix indicated": worth 0, not a plan item
+        out.append(gap(it["type"], it["action"], it.get("page", ""), it["est_clicks"], it.get("evidence", ""), "agent", v,
+                       gsc_mod.item_key(it), seen.get(it["type"])))
     idx = store.read_json(store.data("indexation", f"{d}.json"), {}) or {}
     kinds = {"technical": "index_technical", "concentrate": "index_concentrate", "discovery": "index_discovery",
              "sitemap_errors": "sitemap", "sitemap_bloat": "sitemap", "utility_in_sitemap": "index_utility", "noindex_in_sitemap": "sitemap",
              "stale_verdicts": "index_discovery"}
     for f in idx.get("findings", []):
         out.append(gap(kinds.get(f["key"], "index_discovery"), f["action"], "", f["est_clicks"],
-                       f"{idx.get('indexed')}/{idx.get('total')} indexed · value {idx.get('value_basis', '')}", f["owner"], v))
+                       f"{idx.get('indexed')}/{idx.get('total')} indexed · value {idx.get('value_basis', '')}", f["owner"], v,
+                       f"index-{f['key']}"))
     for p in idx.get("pages", []):
+        text = f"{p['action']}: {urlsplit(p['url']).path}"
         if p["bucket"] == "technical" and "noindex" not in p.get("coverage", "").lower():
-            out.append(gap("index_technical", f"{p['action']}: {urlsplit(p['url']).path}", p["url"], p["est_clicks"], p["reason"], p["owner"], v))
+            out.append(gap("index_technical", text, p["url"], p["est_clicks"], p["reason"], p["owner"], v, store._key(text)))
         elif p["bucket"] == "crawled" and p["est_clicks"] > 0:
-            out.append(gap("index_quality", f"{p['action']}: {urlsplit(p['url']).path}", p["url"], p["est_clicks"], p["reason"], p["owner"], v))
+            out.append(gap("index_quality", text, p["url"], p["est_clicks"], p["reason"], p["owner"], v, store._key(text)))
     bg = store.read_json(store.data("bing", f"{d}.json"), {}) or {}
     for f in bg.get("findings", []):   # Bing reports counts, not clicks: listed, never valued
-        out.append(gap("bing_index", f["action"], "", 0.0, f"{f['evidence']}; not valued in clicks", f["owner"], v))
+        out.append(gap("bing_index", f["action"], "", 0.0, f"{f['evidence']}; not valued in clicks", f["owner"], v, f"bing-{f['key']}"))
     tr = store.read_json(store.data("triage", f"{d}.json"), {}) or {}
     for r in (triage_queue(tr) if tr.get("review") else [])[:10]:   # protects clicks it already has: listed, not valued
         out.append(gap("url_triage", f"review {urlsplit(r['url']).path or '/'} ({r['class']}): {r['review'].replace('-', ' ')}", r["url"],
-                       0.0, f"{r['reason']} · {int(r.get('clicks', 0))} clicks at risk (Google + Bing); not valued as a gain", "owner", v))
+                       0.0, f"{r['reason']} · {int(r.get('clicks', 0))} clicks at risk (Google + Bing); not valued as a gain", "owner", v,
+                       f"triage-{exact_key(r['url'])}"))
     links = store.read_json(store.data("links", f"{d}.json"), {}) or {}
     for s in links.get("suggestions", []):
         src = s["sources"][0]["url"] if s.get("sources") else ""
-        out.append(gap("links", f"link {urlsplit(s['target']).path} from {urlsplit(src).path}", s["target"], s["est_clicks"], s["reason"], "agent", v))
+        out.append(gap("links", f"link {urlsplit(s['target']).path} from {urlsplit(src).path}", s["target"], s["est_clicks"], s["reason"],
+                       "agent", v, "links-plan", seen.get("links")))
     opp = store.read_json(store.data("opportunities", f"{d}.json"), {}) or {}
     for it in opp.get("items", []):
         if it.get("type") in ("striking", "gap", "decay"):
             who = owner if it["type"] == "gap" else "agent"          # a new page is owner-gated (opportunities.py)
-            out.append(gap(it["type"], it["action"], it.get("page", ""), it.get("impact", 0), f"{int(it.get('impressions', 0))} impr.", who, v))
+            out.append(gap(it["type"], it["action"], it.get("page", ""), it.get("impact") or 0, f"{int(it.get('impressions', 0))} impr.", who, v,
+                           opp_mod.item_key(it), seen.get(it["type"]), store._key(opp_mod.action_text(it))))
         elif it.get("type") == "template":   # real fix, but no click estimate the data supports
-            out.append(gap("template", it["action"], "", 0.0, "sitewide title template; not valued in clicks", "Eng", v))
+            out.append(gap("template", it["action"], "", 0.0, "sitewide title template; not valued in clicks", owner, v, opp_mod.item_key(it)))
     if vv:
         for x in out:
             x["value_basis"], x["currency"] = vv.get("source"), vv.get("currency")
@@ -154,16 +211,18 @@ AI_WORK = re.compile(r"\b(?:llms\.txt|faqpage|schema|json-ld|gptbot|claudebot|pe
 
 
 def other_streams(site: Site) -> dict:
-    """Work the plan cannot value in clicks, ranked by its own impact score and never converted: AI visibility,
-    monetization, and search hygiene (titles, noindex, sitemaps) that has no click estimate."""
-    acts = store.open_actions(site.domain)
+    """Work the plan cannot value in clicks, ranked by priority then value (priority.sort_key) and never converted: AI
+    visibility, monetization, and search hygiene (titles, noindex, sitemaps) that has no click estimate. Monitor-only
+    and update-held rows are left out."""
+    acts = [a for a in store.open_actions(site.domain) if priority.doable(a)]
     money = [a for a in acts if a["source"].startswith("monetization")]
     rest = [a for a in acts if not a["source"].startswith(("monetization", "seo:", "gsc:", "index:", "links"))]
     # classify a publish-to-index row by its fix, not by the example URL after "e.g."
     kind = lambda a: re.split(r",? e\.g\. ", a["action"], maxsplit=1)[0]
     ai = [a for a in rest if a["source"] != "publish-to-index" or AI_WORK.search(kind(a))]
     hygiene = [a for a in rest if a not in ai]
-    pick = lambda rows: [{"id": a["id"], "action": a["action"], "owner": a["owner"]} for a in sorted(rows, key=lambda a: -a.get("impact", 0))[:3]]
+    pick = lambda rows: [{"id": a["id"], "action": a["action"], "owner": a["owner"], "priority": a.get("priority"), "value": a.get("value"),
+                          "unit": a.get("unit")} for a in sorted(rows, key=priority.sort_key)[:3]]
     return {"ai_visibility": pick(ai), "monetization": pick(money), "search_hygiene": pick(hygiene)}
 
 
@@ -185,14 +244,15 @@ def markdown(site: Site, res: dict) -> str:
                        ("Search hygiene", res["other"].get("search_hygiene", []))):
         if rows:
             out.append(f"**{name}** (not valued in clicks)")
-            out += [f"- #{r['id']} {r['owner']}: {r['action'][:140]}" for r in rows]
+            out += [f"- #{r['id']} {r['owner']}: {r['action'][:140]}" + (f" · {priority.label(r)}" if r.get("priority") else "") for r in rows]
             out.append("")
     return "\n".join(out).rstrip()
 
 
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
-    gaps = gather(site, ctx.owner)
+    gaps = gather(site, ctx.owner, day)
+    priority.apply(ctx.cfg, day, [site], {site.domain: gaps})   # the tracker's values follow this plan before other_streams reads them
     res = {"updated": str(day), "headline": headline(gaps), "phases": build_plan(gaps), "other": other_streams(site),
            "profiles": {k: {"confidence": c, "effort_weeks": e, "area": a} for k, (c, e, a) in PROFILES.items()}, "gaps": gaps[:200]}
     vv = revenue.value_per_visit(site)
