@@ -41,7 +41,7 @@ from urllib.parse import urldefrag, urlsplit
 from .. import store
 from ..config import Site, norm_url
 from ..searchdata import folder, load as load_search, windows_archived
-from . import Ctx, publish, updates
+from . import Ctx, fixer, publish, updates
 
 VENDOR = Path(__file__).resolve().parents[1] / "vendor" / "search_console_seo"
 ANALYZER = VENDOR / "gsc_analyze.py"
@@ -503,6 +503,21 @@ def current_keys(items: list[dict], current_only: bool, drop: str | None) -> dic
     return out
 
 
+def recent_seo_meta(domain: str, day, days: int = 28) -> set[str]:
+    """Pages (norm_url) whose SEO title or description an owner seo_meta decision wrote within `days` of `day`."""
+    out: set[str] = set()
+    for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
+        if not isinstance(r, dict) or r.get("fix") != "seo_meta" or r.get("reverted") or r.get("result") not in fixer.APPLIED:
+            continue
+        try:
+            when = date.fromisoformat(str(r.get("date", ""))[:10])
+        except ValueError:
+            continue
+        if 0 <= (day - when).days < days and r.get("url"):
+            out.add(norm_url(r["url"]))
+    return out
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     out = analyze(site, day, log=ctx.log)
@@ -546,6 +561,10 @@ def run(ctx: Ctx, site: Site) -> dict:
     # held findings create none (and, being still found, keep the actions they already have: current_keys)
     adopt_legacy(site.domain, items, day)
     close_monitor_only(site.domain, day)     # "monitor; no on-page fix" is not work: listed in the data, never an action
+    # a page whose title/description the owner set (seo_meta) in the last 28 days is being measured, not re-asked:
+    # its CTR finding still shows in the data but reopens no action until a full window covers the new snippet
+    recent_meta = recent_seo_meta(site.domain, day)
+    active = [i for i in active if not (i["type"] == "ctr_opportunity" and norm_url(i["page"]) in recent_meta)]
     picked = [i for i in active if i.get("priority") in ("critical", "high")] or (active[:3] if out["low_volume"] else [])
     for it in picked[:8]:
         store.add_action(site.domain, it["action"], f"gsc:{it['type']}", "agent" if it["type"] != "declining_page" else ctx.owner,
