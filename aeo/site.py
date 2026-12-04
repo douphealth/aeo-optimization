@@ -659,6 +659,21 @@ def _auto_runs(crons: list[str], zone, now: datetime, steps) -> dict:
     return {"mode": "auto", "wake": wake, "slots": slots, "next": nxt}
 
 
+TICK_WORKFLOW = ".github/workflows/aeo-tick.yml"
+
+
+def _tick(repo: str) -> dict | None:
+    """The engine's own clock (aeo-tick.yml re-arms itself about hourly; its cron only restarts a broken chain).
+    The tick writes no record the build can read, so its last run is not known here: the app links GitHub."""
+    try:
+        text = store.path(TICK_WORKFLOW).read_text(encoding="utf-8")
+    except (FileNotFoundError, UnicodeDecodeError):
+        return None
+    crons = re.findall(r"^\s*-\s*cron:\s*[\"']([^\"']+)[\"']", text, re.M)
+    return {"workflow": TICK_WORKFLOW, "url": f"https://github.com/{repo}/actions/workflows/{Path(TICK_WORKFLOW).name}" if repo else "",
+            "rearm": crons[0] if crons else None}
+
+
 def _schedule(cfg, tz: str, repo: str, now: datetime) -> dict:
     """The autopilot's slots, what runs in each by weekday, and the next two weeks of runs. `mode` is "cron" when
     each cron is a slot, "auto" when the crons only wake the self-deciding scheduler (`--slot auto`)."""
@@ -667,7 +682,9 @@ def _schedule(cfg, tz: str, repo: str, now: datetime) -> dict:
     except (FileNotFoundError, UnicodeDecodeError):
         text = ""
     out = {"workflow": WORKFLOW, "url": f"https://github.com/{repo}/actions/workflows/{Path(WORKFLOW).name}" if repo else "",
-           "timezone": tz, "mode": "cron", "wake": "", "slots": [], "week": [], "next": []}
+           "timezone": tz, "mode": "cron", "wake": "", "slots": [], "week": [], "next": [],
+           # the local hours from which each slot is due (wake.SLOT_HOURS): the app ages the last run against them
+           "due": [{"slot": s, "hour": h} for s, h in AUTO_SLOTS], "tick": _tick(repo)}
     if not text:
         return out
     named = dict(re.findall(r"github\.event\.schedule\s*==\s*'([^']+)'\s*&&\s*'(\w+)'", text))
@@ -1479,6 +1496,62 @@ def first_not_none(*values):
     return next((v for v in values if v is not None), None)
 
 
+AI_VIS_STATUS = ("measured", "too_few", "missing")
+INDEX_STATES = ("indexed", "not_indexed", "unknown")
+
+
+def _period(v) -> dict | None:
+    if not isinstance(v, dict):
+        return None
+    s, e = _day(v.get("start")), _day(v.get("end"))
+    return {"start": str(s) if s else None, "end": str(e) if e else None} if s or e else None
+
+
+def _flag(v) -> bool | None:
+    return v if isinstance(v, bool) else None
+
+
+def _ai_visibility(doc) -> dict:
+    """data/geo/<domain>.json `ai_visibility` (docs contract B: AI-assistant sessions, page eligibility, Bing AI
+    citations, losses), checked and capped for data.json. Absent or unreadable is {"status": "missing"}; a count the
+    file lacks stays None, never 0. Sessions are never added to clicks or money."""
+    v = doc.get("ai_visibility") if isinstance(doc, dict) else None
+    if not isinstance(v, dict) or not v:
+        return {"status": "missing"}
+    rows = lambda x: [r for r in x if isinstance(r, dict)] if isinstance(x, list) else []   # noqa: E731
+    url = lambda r: r["url"][:300] if isinstance(r.get("url"), str) and r["url"] else None   # noqa: E731
+    pages = []
+    for p in rows(v.get("pages")):
+        if url(p) and len(pages) < 20:
+            gi = p.get("google_index")
+            pages.append({"url": url(p), "sessions": _count(p.get("sessions")),
+                          "sources": [_txt(s, 60) for s in (p.get("sources") or []) if isinstance(s, str) and _txt(s, 60)][:5]
+                          if isinstance(p.get("sources"), list) else [],
+                          "google_index": gi if gi in INDEX_STATES else "unknown", "google_verdict": _txt(p.get("google_verdict"), 80) or None,
+                          "bing_ai_citations": _count(p.get("bing_ai_citations")), "answer_first": _flag(p.get("answer_first")),
+                          "crawlers_ok": _flag(p.get("crawlers_ok"))})
+    el = v.get("eligible") if isinstance(v.get("eligible"), dict) else {}
+    b = v.get("bing_ai") if isinstance(v.get("bing_ai"), dict) else {}
+    bing = {"status": "measured" if b.get("status") == "measured" else "missing", "period": _period(b.get("period")),
+            "citations": _count(b.get("citations")),
+            "pages": [{"url": url(r), "citations": _count(r.get("citations"))} for r in rows(b.get("pages")) if url(r)][:10],
+            "queries": [{"query": _txt(r.get("query"), 120), "citations": _count(r.get("citations"))}
+                        for r in rows(b.get("queries")) if _txt(r.get("query"), 120)][:10]}
+    if _txt(b.get("hint"), 200):
+        bing["hint"] = _txt(b.get("hint"), 200)      # optional: how to drop the AI Performance CSV in, when the GEO step says
+    return {"status": v.get("status") if v.get("status") in AI_VIS_STATUS else "missing",
+            "period": _period(v.get("period")), "prior": _period(v.get("prior")),
+            "sessions": _count(v.get("sessions")), "prior_sessions": _count(v.get("prior_sessions")),
+            "by_source": [{"source": _txt(r.get("source"), 60), "sessions": _count(r.get("sessions")), "prior": _count(r.get("prior"))}
+                          for r in rows(v.get("by_source")) if _txt(r.get("source"), 60)][:10],
+            "pages": pages,
+            "eligible": {"checked": _count(el.get("checked")), "eligible": _count(el.get("eligible"))} if el else None,
+            "bing_ai": bing,
+            "losses": [{"url": url(r), "prior": _count(r.get("prior")), "recent": _count(r.get("recent")), "note": _txt(r.get("note"), 200)}
+                       for r in rows(v.get("losses")) if url(r)][:10],
+            "updated": str(_day(v.get("updated"))) if _day(v.get("updated")) else None}
+
+
 COORD_KINDS = ("bing", "indexnow", "inspect", "edit")
 COORD_OVERLAPS = ("submitted_by_both", "inspected_by_both_7d", "posts_edited_by_both", "posts_edited_by_both_3d", "window_days")
 
@@ -1552,7 +1625,7 @@ def collect(today: date | None = None) -> dict:
     answers, comparison, entity, monetize = {}, {}, {}, {}
     gsc, indexation, plans, impact, bing, triage = {}, {}, {}, {}, {}, {}
     gsc_items, index_pages, impact_rows = [], [], []
-    site_rows = []
+    site_rows, ai_visibility = [], {}
     actions = [a for a in (_json(store.data("actions.json"), []) or []) if isinstance(a, dict)]
     open_actions = [a for a in actions if a.get("status") != "done"]
     recent_done = [a for a in actions if a.get("status") == "done" and str(a.get("done", "")) >= str(today - timedelta(days=14))]
@@ -1580,6 +1653,7 @@ def collect(today: date | None = None) -> dict:
             monetize[d] = {"updated": mon.get("updated", ""), "summary": channel_summary(pages) if pages else mon.get("summary", {}),
                            "tracking": {k: aff[k] for k in ("start", "end", "tracked", "redirect_unmeasured_count") if k in aff}}
             monetize_items += [{**it, "site": d} for it in mon.get("items", []) if isinstance(it, dict)]
+        ai_visibility[d] = _ai_visibility(_json(store.data("geo", f"{d}.json"), None))
         tg = _json(store.data("targets", f"{d}.json"), {}) or {}
         if isinstance(tg, dict):
             targets += [{**r, "site": d} for r in tg.get("rows", []) if isinstance(r, dict)]
@@ -1700,7 +1774,7 @@ def collect(today: date | None = None) -> dict:
         "portfolio": portfolio, "sites": site_rows, "issue_types": types,
         # build() moves these two to pages.json and index.json
         "pages": [{**p, "issues": [compact_issue(i, types) for i in p.get("issues", [])]} for p in all_pages],
-        "actions": open_actions + recent_done, "queue": [_queue_row(q, types) for q in queue[:600]], "alerts": all_alerts,
+        "actions": [_action_row(a) for a in open_actions + recent_done], "queue": [_queue_row(q, types) for q in queue[:600]], "alerts": all_alerts,
         "answers": answers, "opportunities": opportunities[:500], "monetize": monetize, "monetize_items": monetize_items[:400],
         "targets": targets[:400], "comparison": comparison, "entity": entity,
         "gsc": gsc, "gsc_items": sorted(gsc_items, key=lambda r: -_num(r.get("est_clicks")))[:400],
@@ -1722,7 +1796,15 @@ def collect(today: date | None = None) -> dict:
         "google": _google(today), "quality": _quality(sites), "unlock": _unlock(connections, sites),
         # Growth intelligence view: revenue, channels, freshness, tracking gaps, GEO (missing stays missing)
         "intel": _intel(sites, today, connections, plan_pf, revenue_top),
+        # AI visibility from GA4, Google and Bing data (contract B): GA4 AI-assistant sessions, eligibility, Bing AI citations
+        "ai_visibility": ai_visibility,
     }
+
+
+def _action_row(a: dict) -> dict:
+    """An action for data.json: the tracker's dedupe `key` and empty strings stay in data/actions.json (the app reads
+    neither); the priority fields (contract A) pass through as they are, a null value staying null."""
+    return {k: v for k, v in a.items() if k != "key" and v != ""}
 
 
 def _queue_row(q: dict, types: dict[str, dict]) -> dict:

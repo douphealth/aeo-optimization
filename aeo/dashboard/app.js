@@ -9,7 +9,7 @@
   const state = {
     site: "", view: "today", param: "",
     pages: { q: "", kind: "", code: "", sort: "demand", dir: -1, page: 0 },
-    actions: { q: "", owner: "", source: "", auto: false, sort: "impact", dir: -1, page: 0, qsort: "impact", qdir: -1, qpage: 0 },
+    actions: { q: "", owner: "", source: "", auto: false, sort: "priority", dir: 1, page: 0, qsort: "impact", qdir: -1, qpage: 0 },
     opps: { sort: "impact", dir: -1, page: 0, msort: "impact", mdir: -1, mpage: 0 },
     targets: { sort: "priority", dir: 1, q: "", page: 0 },
     plan: { sort: "score", dir: -1, page: 0, isort: "date", idir: -1, ipage: 0 },
@@ -21,6 +21,7 @@
     decisions: { sort: "applied", dir: -1, page: 0 },
     google: { sort: "start", dir: -1, page: 0 },
     quality: {},   // one table state per site: {sort, dir, page}
+    ai: { sort: "sessions", dir: -1, page: 0, ssort: "sessions", sdir: -1, spage: 0, osort: "sessions", odir: -1, opage: 0 },
     intel: { sort: "revenue_score", dir: -1, page: 0, rsort: "site", rdir: 1, rpage: 0, csort: "site", cdir: 1, cpage: 0, fsort: "site", fdir: 1, fpage: 0, osort: "site", odir: 1, opage: 0 },
   };
   // Google's own pages, cited wherever the dashboard states one of its rules
@@ -839,16 +840,50 @@
   }
   const ownerNames = () => new Set(["owner", String(DATA.owner || "").toLowerCase()].filter(Boolean));
   const priorityRank = (a) => { const m = String(a.priority || "").match(/^p?(\d)/i); return m ? +m[1] : 9; };
-  // the owner's own open actions, by priority (P1 first when the action has one), then impact, oldest first
-  function ownerActions(only, n) {
-    const names = ownerNames();
-    return DATA.actions.filter((a) => a.status !== "done" && names.has(String(a.owner || "").toLowerCase()) && (!only || a.site === only))
-      .sort((a, b) => priorityRank(a) - priorityRank(b) || (b.impact || 0) - (a.impact || 0) || String(a.added || "").localeCompare(String(b.added || "")))
-      .slice(0, n);
+  // priority fields (docs contract A, aeo/priority.py): priority P1-P4, value (est., in unit; null = unvalued),
+  // basis, confidence and executor (auto = the engine does it, owner = you, info = watched only, never in Do next)
+  const actVal = (a) => (isNum(a.value) ? a.value : -Infinity);
+  function actionOrder(a, b) {
+    return priorityRank(a) - priorityRank(b) || (actVal(b) - actVal(a) || 0) || (b.impact || 0) - (a.impact || 0) ||
+      String(a.added || "").localeCompare(String(b.added || ""));
   }
-  function ownerTotal(only) {
-    const names = ownerNames();
-    return DATA.actions.filter((a) => a.status !== "done" && names.has(String(a.owner || "").toLowerCase()) && (!only || a.site === only)).length;
+  const EXEC = { auto: "Engine will do", owner: "You decide or do", info: "Watching" };
+  // without an executor (an action from before contract A), an action assigned to the owner is the owner's
+  const execOf = (a) => (EXEC[a.executor] ? a.executor : ownerNames().has(String(a.owner || "").toLowerCase()) ? "owner" : "");
+  function openActions(exec, only) {
+    return DATA.actions.filter((a) => a.status !== "done" && (!only || a.site === only) && (!exec || execOf(a) === exec)).sort(actionOrder);
+  }
+  // the owner's own open actions, by priority (P1 first), then estimated value, impact, oldest first; never an info row
+  function ownerActions(only, n) { return openActions("owner", only).slice(0, n); }
+  function ownerTotal(only) { return openActions("owner", only).length; }
+  const PRIO_TONE = { P1: "bad", P2: "warn", P3: "info", P4: "muted" };
+  const UNIT = { "clicks/28d": "clicks/28d", "ai_sessions/28d": "AI-assistant sessions/28d", pages: "pages" };
+  function prioBadge(a) {
+    const p = String(a.priority || "").toUpperCase();
+    return PRIO_TONE[p] ? h("span", { class: "badge prio b-" + PRIO_TONE[p], title: `Priority ${p} (P1 is the highest)` }, p) : null;
+  }
+  // "est. 1,676 clicks/28d": a value is only ever shown in its own unit, never added across units
+  const valueText = (a) => (isNum(a.value) ? `est. ${num(a.value)} ${UNIT[a.unit] || a.unit || ""}`.trim() : a.priority ? "unvalued" : null);
+  function prioMeta(a) {
+    const v = valueText(a);
+    return [prioBadge(a), v ? badge(v, isNum(a.value) ? "info" : "muted") : null, a.confidence ? badge(`${a.confidence} confidence`, "muted") : null];
+  }
+  const EXEC_BADGE = { auto: ["engine will do", "good"], owner: ["your action", "accent"], info: ["watching", "muted"] };
+  function actionItem(a) {
+    const ex = execOf(a), eb = EXEC_BADGE[ex];
+    return { group: ex === "owner" ? "owner" : "action", tone: "muted", icon: ex === "auto" ? "play" : ex === "info" ? "clock" : "check",
+      title: a.action, detail: a.evidence || "", basis: a.basis ? `Basis: ${a.basis}` : "",
+      meta: [...prioMeta(a), eb ? badge(eb[0], eb[1]) : null, badge(siteName(a.site), "muted"),
+        a.priority ? null : badge(`impact ${num(a.impact)}`, "muted"), a.added ? badge(`since ${fmtDay(a.added)}`, "muted") : null,
+        a.link ? link(a.link, "open page", "small-link") : null],
+      acts: [actionButtons(a)] };
+  }
+  // "Watching": monitor-only actions, collapsed, never in a Do next list
+  function watchingBox(only, emptyText) {
+    const rows = openActions("info", only);
+    if (!rows.length) return emptyText ? h("p", { class: "note" }, emptyText) : null;
+    return h("details", { class: "watching" }, h("summary", null, `Watching (${num(rows.length)}): monitor only, nothing to do yet`),
+      inboxList(rows.slice(0, 30).map(actionItem)), rows.length > 30 ? h("p", { class: "note" }, `${num(rows.length - 30)} more in `, h("a", { href: "#/actions" }, "Actions"), ".") : null);
   }
   // only = one site; grouped = several panel sites as one row; owners = how many owner actions to add
   function inbox(only, grouped, owners) {
@@ -870,22 +905,9 @@
       });
     }
     const allPanelSites = DATA.sites.filter((s) => (!only || s.domain === only) && (s.proposals || []).length);
-    // proposals change which questions the tracker asks: moot while no answer engine asks any
-    const held = allPanelSites.length && !enginesLive();
-    const panelSites = held ? [] : allPanelSites;
-    if (held) {
-      const n = allPanelSites.reduce((a, s) => a + s.proposals.reduce((b, p) => b + (p.items || []).length, 0), 0);
-      items.push({ group: "info", tone: "muted", icon: "users",
-        title: `Question-panel proposals on hold: ${n} change${n === 1 ? "" : "s"} on ${allPanelSites.length} site${allPanelSites.length === 1 ? "" : "s"}`,
-        detail: "No AI answer engine is connected, so the tracker asks no questions yet. They come back here once one is.",
-        acts: [h("a", { class: "btn small", href: "#/settings/unlock" }, "Unlock")] });
-    }
-    for (const a of owners ? ownerActions(only, owners) : []) {
-      items.push({ group: "owner", tone: "muted", icon: "check", title: a.action, detail: a.evidence || "",
-        meta: [badge("your action", "accent"), badge(siteName(a.site), "muted"), a.priority ? badge(String(a.priority), "info") : null,
-          badge(`impact ${num(a.impact)}`, "muted"), a.added ? badge(`since ${fmtDay(a.added)}`, "muted") : null, a.link ? link(a.link, "open page", "small-link") : null],
-        acts: [actionButtons(a)] });
-    }
+    // proposals change which questions the answer tracker asks: moot (and not shown) while no answer engine asks any
+    const panelSites = allPanelSites.length && !enginesLive() ? [] : allPanelSites;
+    for (const a of owners ? ownerActions(only, owners) : []) items.push(actionItem(a));
     if (grouped && panelSites.length > 2) {
       const open = panelSites.filter((s) => ![...pm.keys()].some((k) => k.startsWith("panel|" + s.domain + ":")));
       const n = panelSites.reduce((a, s) => a + s.proposals.reduce((b, p) => b + (p.items || []).length, 0), 0);
@@ -951,6 +973,7 @@
     return h("ul", { class: "inbox" }, items.map((it) => h("li", null,
       h("span", { class: "kind t-" + it.tone }, icon(it.icon)),
       h("div", { class: "min0" }, h("div", { class: "title" }, it.title), it.detail ? h("div", { class: "detail" }, it.detail) : null,
+        it.basis ? h("div", { class: "detail basis" }, it.basis) : null,
         it.meta && it.meta.filter(Boolean).length ? h("div", { class: "meta" }, it.meta) : null),
       h("div", { class: "acts" }, it.acts || []))));
   }
@@ -974,7 +997,7 @@
     return { tone: "good", text: ix !== null && ix !== undefined ? `${pct(ix)} indexed` : "No flags", all: [] };
   }
   function topAction(domain) {
-    return DATA.actions.filter((a) => a.site === domain && a.status !== "done").sort((a, b) => (b.impact || 0) - (a.impact || 0))[0] || null;
+    return openActions("", domain).find((a) => execOf(a) !== "info") || null;
   }
   function indexPriorOf(s) {
     const cutoff = daysBefore(DATA.today, 7);
@@ -1023,8 +1046,58 @@
           o.sub ? h("div", { class: "sub" }, o.sub) : null],
       o.chart || null);
   }
+  /* AI visibility from data the engine already has (data.json ai_visibility, docs contract B): GA4 AI-assistant sessions over
+     28 days vs the 28 before, page eligibility and Bing AI citations. Missing stays missing; sessions are never added
+     to clicks or money; under 10 sessions is too_few and is never turned into a % change. */
+  const AI_FEW = 10;
+  function aiVisRows(only) {
+    const A = DATA.ai_visibility || {};
+    return (only ? [only] : DATA.sites.map((s) => s.domain)).map((d) => ({ ...(A[d] && typeof A[d] === "object" ? A[d] : { status: "missing" }), site: d }));
+  }
+  const aiHas = (r) => r.status === "measured" || r.status === "too_few";
+  function aiTotals(rows) {
+    const have = rows.filter((r) => aiHas(r) && isNum(r.sessions));
+    const el = rows.filter((r) => r.eligible && isNum(r.eligible.checked) && isNum(r.eligible.eligible));
+    const bing = rows.filter((r) => r.bing_ai && r.bing_ai.status === "measured" && isNum(r.bing_ai.citations));
+    const sum = (list, f) => list.reduce((n, r) => n + f(r), 0);
+    const sessions = have.length ? sum(have, (r) => r.sessions) : null;
+    // a prior is only summed when every site counted has one (a partial sum would fake a trend)
+    const prior = have.length && have.every((r) => isNum(r.prior_sessions)) ? sum(have, (r) => r.prior_sessions) : null;
+    const ends = have.map((r) => (r.period || {}).end).filter(Boolean).sort(), starts = have.map((r) => (r.period || {}).start).filter(Boolean).sort();
+    return { sessions, prior, sites: have.length, rows: rows.length, start: starts[0] || null, end: ends[ends.length - 1] || null,
+      status: sessions === null ? "missing" : have.length === 1 ? have[0].status : sessions < AI_FEW ? "too_few" : "measured",
+      eligible: el.length ? { checked: sum(el, (r) => r.eligible.checked), eligible: sum(el, (r) => r.eligible.eligible), sites: el.length } : null,
+      bing: bing.length ? { citations: sum(bing, (r) => r.bing_ai.citations), sites: bing.length } : null,
+      losses: rows.reduce((n, r) => n + (r.losses || []).length, 0) };
+  }
+  const fewText = (n) => `too few to judge: ${num(n)} session${n === 1 ? "" : "s"}, under ${AI_FEW}`;
+  function aiSessionsKpi(one, ga4) {
+    const label = "AI-assistant sessions · 28d vs prior";
+    const t = aiTotals(aiVisRows(one ? one.domain : ""));
+    if (t.status === "missing") {
+      // no geo ai_visibility yet: GA4's own AI-referral window, when the search pull has one
+      if (ga4 && isNum(ga4.sessions)) {
+        return kpi({ label, value: num(ga4.sessions), trend: ga4.sessions < AI_FEW ? badge(fewText(ga4.sessions), "muted") : deltaChip(ga4.sessions, ga4.prior, "prior 28 days not in GA4 pull"),
+          sub: `GA4 AI referrals${ga4.end ? " to " + fmtDay(ga4.end) : ""}`, chart: h("p", { class: "note flush" }, h("a", { href: "#/ai" }, "AI visibility")) });
+      }
+      return kpi({ label, off: "Not measured yet", fix: h("a", { href: "#/ai" }, "Measured from GA4 by the geo step") });
+    }
+    const few = t.status === "too_few";
+    return kpi({ label, value: num(t.sessions), unit: "sessions",
+      trend: few ? badge(fewText(t.sessions), "muted") : deltaChip(t.sessions, t.prior, "prior 28 days not covered"),
+      sub: [few ? (isNum(t.prior) ? `prior 28 days: ${num(t.prior)} · not compared · ` : "not compared · ") : isNum(t.prior) ? `vs ${num(t.prior)} before · ` : "",
+        one ? "" : `${t.sites} of ${t.rows} sites · `, t.end ? "to " + fmtDay(t.end) : ""].join(""),
+      chart: h("p", { class: "note flush" }, h("a", { href: "#/ai" }, "By source and page")) });
+  }
+  function aiEligibleKpi(one) {
+    const label = "AI-eligible important pages";
+    const e = aiTotals(aiVisRows(one ? one.domain : "")).eligible;
+    if (!e || !e.checked) return kpi({ label, off: "Not checked yet", fix: "Indexed, open to AI search bots and answer-first: checked by the geo step" });
+    return kpi({ label, value: `${num(e.eligible)} of ${num(e.checked)}`, sub: "Indexed by Google, open to AI search bots and answer-first",
+      chart: h("div", { class: "kpi-bar" }, bar(e.eligible / e.checked)) });
+  }
   function kpiGrid(one) {
-    const sc = scope(one), su = DATA.setup || {};
+    const sc = scope(one);
     const g = sc.google, b = sc.bing, ai = sc.ai, ix = sc.index, a = sc.answers || {};
     const fix = (text) => h("a", { href: "#/settings/secrets" }, text);
     const cards = [];
@@ -1044,16 +1117,12 @@
           : h("span", { class: "delta " + (pts > 0 ? "up" : pts < 0 ? "down" : "flat") }, `${pts > 0 ? "+" : pts < 0 ? "−" : "±"}${Math.abs(pts)} pts since ${fmtDay(pr.date)}`),
         chart: h("div", { class: "kpi-bar" }, bar(ix.rate)) }));
     } else cards.push(kpi({ label: "Sitemap URLs indexed by Google", off: "No URL Inspection data", fix: fix("Needs GSC_SERVICE_ACCOUNT_JSON") }));
-    if (ai && ai.sessions !== null && ai.sessions !== undefined) {
-      cards.push(kpi({ label: "AI-referral sessions · 28d (GA4)", value: num(ai.sessions), trend: deltaChip(ai.sessions, ai.prior, "prior 28 days not in GA4 pull"),
-        sub: `${ai.sites ? `${ai.sites} site${ai.sites === 1 ? "" : "s"} with GA4 · ` : ""}${ai.end ? "to " + fmtDay(ai.end) : (ai.basis || "")}` }));
-    } else cards.push(kpi({ label: "AI-referral sessions · 28d (GA4)", off: "Not connected", fix: fix("Connect GA4 (GSC_SERVICE_ACCOUNT_JSON)") }));
+    cards.push(aiSessionsKpi(one, ai), aiEligibleKpi(one));
+    // answer-engine rates only where an answer tracker actually ran; no key is asked for anywhere else
     if (a.answers > 0) {
       cards.push(kpi({ label: "AI answer visibility · 7d", value: pct(a.named_rate), unit: "named", trend: badge(`${pct(a.cited_rate)} cited`, "info"),
         sub: `${num(a.answers)} answers across the tracked engines` }));
-    } else if (su.ai_connected === false || !(DATA.engines || []).length) {
-      cards.push(kpi({ label: "AI answer visibility · 7d", off: "Not connected", fix: fix("Add an answer-engine key to measure it") }));
-    } else cards.push(kpi({ label: "AI answer visibility · 7d", off: "No answers in 7 days", fix: "The tracker asks the panel every morning." }));
+    }
     cards.push(kpi({ label: "Open actions", value: num(sc.actions), sub: `${num(sc.added7)} added · ${num(sc.closed7)} closed in 7 days`,
       trend: h("a", { href: "#/actions", class: "small-link" }, "See the list") }));
     cards.push(sc.plan !== null && sc.plan !== undefined
@@ -1071,12 +1140,14 @@
     const lr = DATA.last_run, sc = scope(one);
     const bits = [];
     bits.push(dec ? [h("strong", null, `${dec} decision${dec === 1 ? "" : "s"}`), dec === 1 ? " waits for you." : " wait for you."] : "Nothing waits for your decision.");
+    const fr = runFreshness();
     if (lr && lr.finished) bits.push([" The last autopilot run ", h("strong", null, lr.outcome === "success" ? "succeeded" : `ended: ${lr.outcome || "unknown"}`), ` ${rel(lr.finished)}.`]);
+    if (fr.tone !== "good") bits.push([" ", h("strong", null, fr.text)]);
     if (sc.google || sc.bing) bits.push([" Over 28 days Google sent ", clicksWord(sc.google), " and Bing ", clicksWord(sc.bing), ", each vs the 28 days before."]);
     const problems = (DATA.setup.problems || []).length;
     if (problems && !one) bits.push(` ${problems} data source${problems === 1 ? " is" : "s are"} stale or missing.`);
     const trouble = runTrouble(), errs = trouble.errs.length + trouble.stuck.length;
-    const tone = (lr && lr.outcome && lr.outcome !== "success") || errs ? "bad" : dec || problems ? "warn" : "good";
+    const tone = (lr && lr.outcome && lr.outcome !== "success") || errs || fr.tone === "bad" ? "bad" : dec || problems || fr.tone === "warn" ? "warn" : "good";
     return h("section", { class: "hero tone-" + tone, "aria-label": "Status" }, h("p", { class: "hero-line" }, bits),
       h("p", { class: "hero-meta" }, `Data as of ${fmtDay(DATA.today)} · ${one ? one.name : DATA.sites.length + " sites"} · built ${rel(DATA.generated)}`));
   }
@@ -1097,13 +1168,89 @@
     const extra = (r.steps || []).filter((s) => !base.has(s)).map((s) => STEP[s] || s);
     return `Morning chain (${(r.steps || []).length} steps)` + (extra.length ? ` plus ${extra.join(", ")}` : "");
   }
+  /* Run freshness, computed in the browser at view time: a build can be hours old, so "succeeded" alone says nothing
+     about whether the engine still runs. Slots are due from 05:00 and 15:00 in the engine's timezone (schedule.due). */
+  const H = 3600e3;
+  function zoneParts(t, zone) {
+    const p = {};
+    for (const x of new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" })
+      .formatToParts(new Date(t))) p[x.type] = +x.value;
+    return p;
+  }
+  // the UTC instant of a wall-clock hour in `zone` (two passes settle a DST change)
+  function zonedTime(y, m, d, hour, zone) {
+    const wall = Date.UTC(y, m - 1, d, hour);
+    let t = wall;
+    for (let i = 0; i < 2; i++) { const p = zoneParts(t, zone); t = wall - (Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - Math.floor(t / 1000) * 1000); }
+    return t;
+  }
+  function dueSlots(now) {
+    const hours = ((DATA.schedule || {}).due || []).filter((s) => s && isNum(s.hour));
+    const slots = hours.length ? hours : [{ slot: "morning", hour: 5 }, { slot: "afternoon", hour: 15 }];
+    let zone = tz();
+    try { zoneParts(now, zone); } catch (e) { zone = "UTC"; }
+    const p = zoneParts(now, zone), list = [];
+    for (let k = -2; k <= 1; k++) {
+      const d = new Date(Date.UTC(p.year, p.month - 1, p.day + k));
+      for (const s of slots) list.push({ slot: s.slot, at: zonedTime(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), s.hour, zone) });
+    }
+    list.sort((a, b) => a.at - b.at);
+    return { last: list.filter((x) => x.at <= now).pop() || null, next: list.find((x) => x.at > now) || null };
+  }
+  const ageText = (ms) => (ms < 48 * H ? `${Math.max(1, Math.round(ms / H))} h` : `${Math.round(ms / (24 * H))} days`);
+  const hhmm = (t) => { try { return new Intl.DateTimeFormat("en-GB", { timeZone: tz(), hour: "2-digit", minute: "2-digit" }).format(new Date(t)); } catch (e) { return new Date(t).toISOString().slice(11, 16) + " UTC"; } };
+  // tone: good | warn (a due slot passed 3+ h ago with no run finished after it) | bad (no run for 26+ h, or none recorded)
+  function runFreshness(now) {
+    now = now || Date.now();
+    const lr = DATA.last_run, fin = lr && Date.parse(lr.finished);
+    const { last, next } = dueSlots(now);
+    if (!lr || isNaN(fin)) return { tone: "bad", short: "no run recorded", text: "No autopilot run is recorded (data/last-run.json).", last, next };
+    const age = now - fin;
+    if (age > 26 * H) return { tone: "bad", short: `no run for ${ageText(age)}`, text: `No run has finished for ${ageText(age)} (over 26 h): the autopilot is not running.`, last, next, age };
+    if (last && fin < last.at && now - last.at > 3 * H) {
+      return { tone: "warn", short: `missed the ${hhmm(last.at)} slot`, last, next, age,
+        text: `The ${last.slot} slot was due at ${hhmm(last.at)} ${city()}, ${ageText(now - last.at)} ago, and no run has finished since.` };
+    }
+    return { tone: "good", short: "on schedule", text: "", last, next, age };
+  }
+  function nextDueText(fr) {
+    return fr.next ? `next slot ${fr.next.slot} at ${hhmm(fr.next.at)} ${city()} (in ${ageText(fr.next.at - Date.now())})` : "";
+  }
+  // contract D: the engine's own record of its slots (doctor, data/connections.json freshness.autopilot)
+  function autopilotRecord() {
+    const ap = ((DATA.connections || {}).freshness || {}).autopilot;
+    if (!ap || typeof ap !== "object") return null;
+    const stale = ap.stale === true || ap.status === "stale";
+    return h("div", { class: "meta" }, badge(stale ? "engine record: stale" : `engine record: ${ap.status || "ok"}`, stale ? "warn" : "good"), " ",
+      `last morning ${ap.last_morning ? fmtDay(ap.last_morning) : "none recorded"} · last afternoon ${ap.last_afternoon ? fmtDay(ap.last_afternoon) : "none recorded"}`,
+      isNum(ap.age_days) ? ` · ${num(ap.age_days)} day${ap.age_days === 1 ? "" : "s"} old (expected every ${num(ap.cadence_days || 1)})` : "",
+      (DATA.connections || {}).checked ? ` · as of the data check of ${fmtDay(DATA.connections.checked)}` : "");
+  }
+  // the engine's own clock (aeo-tick.yml): it writes no record, so its last tick is not in this build; GitHub has it
+  function tickLine() {
+    const t = (DATA.schedule || {}).tick, lr = DATA.last_run;
+    if (!t) return null;
+    return h("p", { class: "note flush" }, "Own clock: the AEO tick workflow re-arms itself about every hour and starts the autopilot when a slot is due",
+      t.rearm ? ` (its cron ${t.rearm} restarts a broken chain)` : "", ". ",
+      lr && lr.event === "wake" ? "The last run was started by it. " : "",
+      "Its own last tick is not recorded in this build", t.url ? [": ", link(t.url, "see it on GitHub")] : "", ".");
+  }
+  const EVENT = { schedule: "scheduled", wake: "clock wake-up", workflow_dispatch: "started by hand" };
   function lastRunBlock() {
     const lr = DATA.last_run;
-    if (!lr || !lr.finished) return h("p", { class: "note" }, "No run recorded yet (data/last-run.json).");
+    const fr = runFreshness();
+    if (!lr || !lr.finished) return [h("p", { class: "note" }, "No run recorded yet (data/last-run.json)."), autopilotRecord(), tickLine()];
     const ok = lr.outcome === "success";
-    return h("div", { class: "run-status" }, h("span", { class: "big-dot " + (ok ? "good" : lr.outcome === "cancelled" ? "warn" : "bad"), "aria-hidden": "true" }),
-      h("div", null, h("div", null, h("strong", null, ok ? "Succeeded" : cap(lr.outcome || "unknown")), ` ${rel(lr.finished)}`),
-        h("div", { class: "meta" }, `Run #${lr.run_number || "?"} · ${lr.event === "schedule" ? "scheduled" : lr.event === "wake" ? "hourly wake-up" : lr.event === "workflow_dispatch" ? "started by hand" : lr.event || ""} · ${fmtWhen(lr.finished)} ${city()}`, " · ", link(lr.url, "open run"))));
+    const outTone = ok ? "good" : lr.outcome === "cancelled" ? "warn" : "bad";
+    const tone = [outTone, fr.tone].includes("bad") ? "bad" : [outTone, fr.tone].includes("warn") ? "warn" : "good";
+    return [h("div", { class: "run-status" }, h("span", { class: "big-dot " + tone, "aria-hidden": "true" }),
+      h("div", { class: "min0" }, h("div", null, h("strong", null, ok ? "Succeeded" : cap(lr.outcome || "unknown")), ` ${rel(lr.finished)}`,
+        fr.tone !== "good" ? [" ", badge(fr.short, fr.tone)] : null),
+        fr.text ? h("div", { class: "run-warn t-" + fr.tone }, fr.text) : null,
+        h("div", { class: "meta" }, `Run #${lr.run_number || "?"} · ${EVENT[lr.event] || lr.event || ""} · ${fmtWhen(lr.finished)} ${city()}`, " · ", link(lr.url, "open run")),
+        fr.next ? h("div", { class: "meta" }, cap(nextDueText(fr))) : null,
+        autopilotRecord())),
+      tickLine()];
   }
   function tile(label, v, missing) {
     return h("div", { class: "tile" }, h("div", { class: "n" + (v === null || v === undefined ? " off" : "") }, v === null || v === undefined ? (missing || "not recorded") : num(v)), h("div", { class: "l" }, label));
@@ -1283,9 +1430,10 @@
     const items = inbox(state.site, true, 5);
     const pick = (g) => items.filter((i) => i.group === g);
     const decisions = pick("decision");
-    // decisions first, then your top actions, then setup and the panel line; sent decisions last
-    const shown = decisions.filter((i) => !i.sent).concat(pick("owner"), pick("info"), pick("setup"), decisions.filter((i) => i.sent)).slice(0, 10);
+    // decisions first, then your top actions by priority, then setup; sent decisions last. Never a watch-only (info) row.
+    const shown = decisions.filter((i) => !i.sent).concat(pick("owner"), pick("setup"), decisions.filter((i) => i.sent)).slice(0, 10);
     const total = items.length - pick("owner").length + ownerTotal(state.site);
+    const engine = openActions("auto", state.site).length, watching = openActions("info", state.site).length;
     const sites = one ? [one] : DATA.sites;
     return [
       failureBanner(),
@@ -1295,7 +1443,9 @@
           h("div", { class: "card-head" }, h("div", null, h("h2", { id: "inbox-h" }, "Inbox"),
             h("p", { class: "meta" }, "Decisions waiting for you, then your top actions. ", remote.write ? "Buttons act directly." : "Buttons show the command or the GitHub route.")),
             h("a", { href: "#/decisions", class: "small-link" }, `All (${total})`)),
-          inboxList(shown, "Nothing waits for you.")),
+          inboxList(shown, "Nothing waits for you."),
+          engine || watching ? h("p", { class: "note" }, engine ? `The engine will do ${plural(engine, "action")} on its own` : "",
+            engine && watching ? " · " : "", watching ? `${plural(watching, "action")} watched, nothing to do yet` : "", " (", h("a", { href: "#/decisions" }, "Inbox"), ").") : null),
         h("div", { class: "stack" }, googleCard(), autopilotCard())),
       kpiGrid(one),
       clicksCard(one),
@@ -1307,6 +1457,12 @@
   }
 
   /* ---------------- Decisions ---------------- */
+  function engineBlock(only) {
+    const rows = openActions("auto", only);
+    return block({ title: "Engine will do", sub: `${plural(rows.length, "action")} an automatic fix covers: the WordPress fixer does them on its own where it is switched on for the site. Dismiss one to stop it.` },
+      card(inboxList(rows.slice(0, 10).map(actionItem), "Nothing is queued for the engine."),
+        rows.length > 10 ? h("p", { class: "note" }, `${num(rows.length - 10)} more in `, h("a", { href: "#/actions" }, "Actions"), ".") : null));
+  }
   function decisionsView() {
     const items = inbox(state.site, false, 10);
     const decisions = items.filter((i) => i.group === "decision" || i.group === "info"), setup = items.filter((i) => i.group === "setup");
@@ -1317,9 +1473,12 @@
     return [
       block({ title: "Waiting for you", sub: "Refreshes to approve, question-panel proposals and weekly report drafts. Nothing changes on a site until you decide." },
         card(inboxList(decisions, "Nothing waits for your decision."))),
-      block({ title: "Your top actions", sub: `${num(owned.length)} of ${num(ownedAll)} open actions assigned to you, by priority and impact. The rest are in Actions.`,
+      block({ title: "You decide or do", sub: `${num(owned.length)} of ${num(ownedAll)} open actions that need you, by priority (P1 first), then estimated value. Values are est., in their own unit, never added across units.`,
         actions: ownedAll > owned.length ? h("a", { class: "btn small", href: "#/actions" }, "All actions") : null },
-        card(inboxList(owned, "No open action is assigned to you."))),
+        card(inboxList(owned, "No open action needs you."))),
+      engineBlock(state.site),
+      block({ title: "Watching", sub: "Monitor-only findings: nothing to do until they change. Never in Today's list." },
+        card(watchingBox(state.site, "Nothing is being watched."))),
       block({ title: "Sent, waiting for the engine", sub: "Recorded decisions the engine has not applied yet. It applies them at the start of its next run (the control API starts one right away)." },
         pending.length ? table([
           { key: "at", label: "Sent", render: (d) => (d.at ? `${fmtWhen(d.at)} (${rel(d.at)})` : "—") },
@@ -1572,7 +1731,9 @@
     const s = siteRow(domain);
     if (!s) return [empty(`No site ${domain} in this build.`)];
     const hl = health(s), c = s.crawler || {}, ix = (DATA.indexation || {})[domain], bx = (DATA.bing || {})[domain];
-    const acts = DATA.actions.filter((a) => a.site === domain && a.status !== "done").sort((a, b) => (b.impact || 0) - (a.impact || 0)).slice(0, 6);
+    // Do next: yours and the engine's, by priority then estimated value; watch-only rows stay collapsed below
+    const doNext = openActions("", domain).filter((a) => execOf(a) !== "info");
+    const acts = doNext.slice(0, 6);
     const wp = ((DATA.setup || {}).wordpress || []).find((w) => w.site === domain);
     return [
       h("div", { class: "card site-head" },
@@ -1585,9 +1746,9 @@
       h("div", { class: "grid-2" },
         h("section", { class: "card", "aria-labelledby": "s-inbox" }, h("div", { class: "card-head" }, h("h2", { id: "s-inbox" }, "Needs your decision")), inboxList(inbox(domain))),
         h("section", { class: "card", "aria-labelledby": "s-act" }, h("div", { class: "card-head" }, h("h2", { id: "s-act" }, "Do next"), h("a", { class: "small-link", href: "#/actions" }, "All actions")),
-          acts.length ? h("ul", { class: "inbox" }, acts.map((a) => h("li", null, h("span", { class: "kind t-muted" }, icon("check")),
-            h("div", { class: "min0" }, h("div", { class: "title" }, a.action), h("div", { class: "meta" }, badge(a.owner || "—", "muted"), badge(`impact ${num(a.impact)}`, "muted"), a.added ? badge(fmtDay(a.added), "muted") : null)),
-            h("div", { class: "acts" }, actionButtons(a))))) : h("p", { class: "note" }, "No open actions."))),
+          acts.length ? inboxList(acts.map(actionItem)) : h("p", { class: "note" }, "No open actions."),
+          doNext.length > acts.length ? h("p", { class: "note" }, `${num(doNext.length - acts.length)} more in `, h("a", { href: "#/actions" }, "Actions"), ".") : null,
+          watchingBox(domain))),
       block({ title: "Search, index and crawlers" }, h("div", { class: "grid-even" },
         h("section", { class: "card" }, h("h3", null, "Google index"), ix ? [bar(ix.rate), h("div", { class: "lines" },
           line("Indexed", `${num(ix.indexed)} of ${num(ix.total)} (${pct(ix.rate)})`), line("Crawled, not indexed", num((ix.counts || {}).crawled)),
@@ -1643,7 +1804,7 @@
 
   function actionsView() {
     const st = state.actions;
-    const acts = bySite(DATA.actions.filter((a) => a.status !== "done"));
+    const acts = bySite(DATA.actions.filter((a) => a.status !== "done")).sort(actionOrder);   // ties keep priority, then value
     const owners = [...new Set(acts.map((a) => a.owner).concat(DATA.queue.map((q) => q.owner)).filter(Boolean))].sort();
     const sources = [...new Set(acts.map((a) => a.source).filter(Boolean))].sort();
     const q = st.q.toLowerCase();
@@ -1655,10 +1816,14 @@
       sel(st.source, sources, "All sources", (v) => { st.source = v; st.page = 0; }),
       h("label", null, h("input", { type: "checkbox", checked: st.auto, onchange: (e) => { st.auto = e.target.checked; st.qpage = 0; render(); } }), " automatic fixes only"));
     const trackedTable = tracked.length ? table([
+      { key: "priority", label: "Priority", sort: priorityRank, render: (a) => prioBadge(a) || "—" },
+      { key: "value", label: "Est. value", num: true, sort: (a) => (isNum(a.value) ? a.value : null),
+        render: (a) => [valueText(a) || "—", a.confidence ? h("div", { class: "cell-sub" }, `${a.confidence} confidence`) : null] },
       { key: "impact", label: "Impact", num: true },
-      { key: "action", label: "Action", cls: "title-cell", render: (a) => [h("div", null, a.action), a.evidence ? h("div", { class: "url" }, a.evidence) : null] },
+      { key: "action", label: "Action", cls: "title-cell", render: (a) => [h("div", null, a.action), a.evidence ? h("div", { class: "url" }, a.evidence) : null,
+        a.basis ? h("div", { class: "url" }, "Basis: " + a.basis) : null] },
       { key: "site", label: "Site", render: (a) => siteName(a.site) },
-      { key: "owner", label: "Owner", render: (a) => badge(a.owner || "—", "muted") },
+      { key: "owner", label: "Owner", render: (a) => [badge(a.owner || "—", "muted"), EXEC_BADGE[a.executor] ? [" ", badge(EXEC_BADGE[a.executor][0], EXEC_BADGE[a.executor][1])] : null] },
       { key: "source", label: "Source" },
       { key: "added", label: "Added" },
       { key: "id", label: "#", num: true },
@@ -1706,8 +1871,7 @@
   function answersView() {
     const sites = (state.site ? [state.site] : Object.keys(DATA.answers));
     if (!sites.length || !sites.some((d) => DATA.answers[d])) {
-      const live = (DATA.engines || []).filter((e) => e.live).map((e) => e.name);
-      return [empty(live.length || DATA.setup.ai_connected ? "No answers collected in the last 28 days." : "No answer engine is connected. Set OPENAI_API_KEY, PERPLEXITY_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY (Settings), then", "python -m aeo answers")];
+      return [h("div", { class: "empty" }, "No AI answers recorded for this selection. AI visibility is measured without them: ", h("a", { href: "#/ai" }, "AI visibility"), ".")];
     }
     return sites.filter((d) => DATA.answers[d]).map((d) => {
       const a = DATA.answers[d];
@@ -1805,15 +1969,16 @@
   function brandView() {
     const out = [];
     const comps = state.site ? (DATA.comparison[state.site] ? { [state.site]: DATA.comparison[state.site] } : {}) : DATA.comparison;
-    out.push(section("Competitors in AI answers", "Who engines name next to you, and whether you have a page that earns the citation.",
-      Object.keys(comps).length ? Object.entries(comps).map(([d, c]) => h("div", { class: "sub-block" }, h("h3", { class: "mini-h" }, siteName(d)), table([
+    // competitors come from AI answers: with no comparison data the section is not drawn at all
+    if (Object.keys(comps).length) out.push(section("Competitors in AI answers", "Who engines name next to you, and whether you have a page that earns the citation.",
+      Object.entries(comps).map(([d, c]) => h("div", { class: "sub-block" }, h("h3", { class: "mini-h" }, siteName(d)), table([
         { key: "name", label: "Competitor" },
         { key: "named", label: "Named", num: true },
         { key: "absent", label: "We were absent", num: true },
         { key: "status", label: "Status", render: (r) => badge(r.status || "—", /NO PAGE/.test(r.status) ? "bad" : /NOT CITED/.test(r.status) ? "warn" : "good") },
         { key: "page", label: "Our page", render: (r) => r.page ? link(r.page, pagePath(r.page), "url") : "—" },
         { key: "cited30", label: "Cited 30d", num: true },
-      ], (c.competitors || []).slice(0, 15), { sort: "named", dir: -1 }))) : empty("No comparison data yet. It needs AI answers;", "python -m aeo compare")));
+      ], (c.competitors || []).slice(0, 15), { sort: "named", dir: -1 })))));
     const ents = state.site ? (DATA.entity[state.site] ? { [state.site]: DATA.entity[state.site] } : {}) : DATA.entity;
     const conflicts = Object.entries(ents).flatMap(([d, e]) => (e.conflicts || []).map((c) => ({ ...c, site: d })));
     out.push(section("Entity consistency", "How your brand is described across your pages and profiles, against the canonical facts.",
@@ -1828,11 +1993,106 @@
     return out;
   }
 
+  /* ---------------- AI visibility (data.json ai_visibility, contract B; measured from GA4, Google and Bing) ---------------- */
+  const AI_STATUS = { measured: ["measured", "good"], too_few: [`too few (under ${AI_FEW})`, "muted"], missing: ["missing", "warn"] };
+  const INDEX_BADGE = { indexed: ["indexed", "good"], not_indexed: ["not indexed", "bad"], unknown: ["unknown", "muted"] };
+  const BING_AI_HINT = "Not measured: in Bing Webmaster Tools open AI Performance, export the CSV and add it to this site's data; the next geo step (python -m aeo geo) reads it.";
+  const yesNo = (v, yes, no) => (v === true ? badge(yes, "good") : v === false ? badge(no, "bad") : badge("unknown", "muted"));
+  const periodText = (p) => (p && (p.start || p.end) ? `${fmtDay(p.start)} to ${fmtDay(p.end)}` : "—");
+  function aiChange(cur, prior, few) {
+    if (few) return h("span", { class: "muted-text" }, "not compared");
+    return isNum(prior) ? deltaChip(cur, prior) : h("span", { class: "muted-text" }, "no prior");
+  }
+  function aiView() {
+    const rows = aiVisRows(state.site), have = rows.filter(aiHas), t = aiTotals(rows);
+    const few = t.status === "too_few";
+    const geo = (intel() || {}).geo || {};
+    const lead = h("p", { class: "lead" }, "Measured from data the engine already has: GA4 sessions from AI assistants (28 days vs the 28 before), each page's Google index state, " +
+      "AI crawler access and answer-first intro, and Bing's own AI citations. Sessions are never added to clicks or money; under 10 sessions is too few to compare.");
+    const siteTable = table([
+      { key: "site", label: "Site", render: (r) => siteName(r.site) },
+      { key: "status", label: "Status", render: (r) => badge(...(AI_STATUS[r.status] || AI_STATUS.missing)) },
+      { key: "sessions", label: "AI sessions 28d", num: true, sort: (r) => (isNum(r.sessions) ? r.sessions : null) },
+      { key: "prior_sessions", label: "Prior 28d", num: true, sort: (r) => (isNum(r.prior_sessions) ? r.prior_sessions : null) },
+      { key: "change", label: "Change", nosort: true, render: (r) => (aiHas(r) ? aiChange(r.sessions, r.prior_sessions, r.status === "too_few") : "—") },
+      { key: "eligible", label: "AI-eligible pages", sort: (r) => (r.eligible && r.eligible.checked ? r.eligible.eligible / r.eligible.checked : null),
+        render: (r) => (r.eligible && isNum(r.eligible.checked) ? `${num(r.eligible.eligible)} of ${num(r.eligible.checked)}` : "—") },
+      { key: "bing", label: "Bing AI citations", sort: (r) => (r.bing_ai && isNum(r.bing_ai.citations) ? r.bing_ai.citations : null),
+        render: (r) => (r.bing_ai && r.bing_ai.status === "measured" ? num(r.bing_ai.citations) : h("span", { class: "muted-text" }, "missing")) },
+      { key: "period", label: "Period", nosort: true, render: (r) => h("span", { class: "cell-sub" }, periodText(r.period), r.updated ? ` · updated ${fmtDay(r.updated)}` : "") },
+    ], rows, state.ai, ["ssort", "sdir", "spage"], null, { id: "t-ai-sites", stack: true, caption: "AI visibility by site" });
+    if (!have.length && !rows.some((r) => r.eligible || (r.bing_ai && r.bing_ai.status === "measured"))) {
+      return [lead, missingBox(`No AI visibility data yet for ${rows.length === 1 ? siteName(rows[0].site) : "any site"} (data/geo/<site>.json ai_visibility).`, "geo"),
+        aiActions(rows, geo)];
+    }
+    // sessions by source, summed over the selected sites (a prior only when every site with that source has one)
+    const src = new Map();
+    for (const r of have) for (const s of r.by_source || []) {
+      const x = src.get(s.source) || { source: s.source, sessions: 0, prior: 0, priorOk: true };
+      x.sessions += isNum(s.sessions) ? s.sessions : 0;
+      if (isNum(s.prior)) x.prior += s.prior; else x.priorOk = false;
+      src.set(s.source, x);
+    }
+    const sources = [...src.values()].map((x) => ({ ...x, prior: x.priorOk ? x.prior : null }));
+    const pages = have.flatMap((r) => (r.pages || []).map((p) => ({ ...p, site: r.site })));
+    const bingRows = rows.filter((r) => r.bing_ai);
+    const bingMissing = bingRows.filter((r) => r.bing_ai.status !== "measured");
+    const losses = rows.flatMap((r) => (r.losses || []).map((l) => ({ ...l, site: r.site })));
+    return [lead,
+      h("div", { class: "tiles ai-tiles" },
+        tileText("AI-assistant sessions · 28d", t.sessions === null ? "missing" : num(t.sessions), t.sessions === null),
+        tileText(few ? "Change vs prior 28d: too few to compare" : "Change vs prior 28d", few ? "—" : isNum(t.prior) && t.prior > 0 ? signed(change(t.sessions, t.prior)) : "no prior", few || !isNum(t.prior)),
+        tileText("AI-eligible important pages", t.eligible ? `${num(t.eligible.eligible)} of ${num(t.eligible.checked)}` : "not checked", !t.eligible),
+        tileText("Bing AI citations", t.bing ? num(t.bing.citations) : "missing", !t.bing),
+        tileText("Pages losing AI sessions", num(t.losses))),
+      block({ id: "ai-sites", title: "By site", sub: `${t.sites} of ${t.rows} site${t.rows === 1 ? "" : "s"} measured${t.end ? `, to ${fmtDay(t.end)}` : ""}. Too few (under ${AI_FEW}) is shown as a count, never as a % change.` }, siteTable),
+      block({ id: "ai-sources", title: "By source", sub: "GA4 sessions from each AI assistant, 28 days vs the 28 before." },
+        sources.length ? table([
+          { key: "source", label: "Source" },
+          { key: "sessions", label: "Sessions 28d", num: true },
+          { key: "prior", label: "Prior 28d", num: true },
+          { key: "change", label: "Change", nosort: true, render: (x) => aiChange(x.sessions, x.prior, few || x.sessions + (x.prior || 0) < AI_FEW) },
+        ], sources, state.ai, ["osort", "odir", "opage"], null, { id: "t-ai-src", stack: true, caption: "AI-assistant sessions by source" }) : empty("No AI-assistant source recorded in the period.")),
+      block({ id: "ai-pages", title: "By page", sub: "The pages AI assistants send visits to, with what decides whether they can be cited: Google's index state, AI crawler access, an answer-first intro and Bing's AI citations." },
+        pages.length ? table([
+          { key: "url", label: "Page", cls: "title-cell", render: (p) => [link(p.url, pagePath(p.url), "url"), state.site ? null : h("div", { class: "cell-sub" }, siteName(p.site))] },
+          { key: "sessions", label: "Sessions 28d", num: true },
+          { key: "sources", label: "Sources", nosort: true, render: (p) => (p.sources || []).join(", ") || "—" },
+          { key: "google_index", label: "Google index", render: (p) => h("span", { class: "badge b-" + (INDEX_BADGE[p.google_index] || INDEX_BADGE.unknown)[1], title: p.google_verdict || null }, (INDEX_BADGE[p.google_index] || INDEX_BADGE.unknown)[0]) },
+          { key: "crawlers_ok", label: "AI crawlers", render: (p) => yesNo(p.crawlers_ok, "allowed", "blocked"), sort: (p) => (p.crawlers_ok === null || p.crawlers_ok === undefined ? null : +p.crawlers_ok) },
+          { key: "answer_first", label: "Answer-first", render: (p) => yesNo(p.answer_first, "yes", "no"), sort: (p) => (p.answer_first === null || p.answer_first === undefined ? null : +p.answer_first) },
+          { key: "bing_ai_citations", label: "Bing AI cites", num: true, sort: (p) => (isNum(p.bing_ai_citations) ? p.bing_ai_citations : null) },
+        ], pages, state.ai, null, null, { pageSize: 25, id: "t-ai-pages", stack: true, caption: "Pages AI assistants send visits to" }) : empty("No page received AI-assistant sessions in the period.")),
+      block({ id: "ai-bing", title: "Bing AI Performance", sub: "How often Bing's AI answers (Copilot) cite each site, from Bing Webmaster Tools' AI Performance report." },
+        bingRows.filter((r) => r.bing_ai.status === "measured").length ? h("div", { class: "cards" }, bingRows.filter((r) => r.bing_ai.status === "measured").map((r) => {
+          const b = r.bing_ai;
+          return h("div", { class: "card" }, h("h3", null, siteName(r.site)), h("div", { class: "lines" },
+            line("Citations", num(b.citations)), line("Period", periodText(b.period)),
+            (b.pages || [])[0] ? line("Most cited page", link(b.pages[0].url, pagePath(b.pages[0].url), "url")) : null,
+            (b.queries || [])[0] ? line("Top query", `“${b.queries[0].query}” · ${num(b.queries[0].citations)}`) : null));
+        })) : null,
+        bingMissing.length ? h("p", { class: "note" }, h("strong", null, `Missing for ${bingMissing.length === rows.length ? (rows.length === 1 ? siteName(rows[0].site) : "every site") : bingMissing.map((r) => siteName(r.site)).join(", ")}. `),
+          (bingMissing.find((r) => r.bing_ai.hint) || { bing_ai: {} }).bing_ai.hint || BING_AI_HINT) : null),
+      block({ id: "ai-losses", title: "Losses", sub: "Pages whose AI-assistant sessions fell against the prior 28 days." },
+        losses.length ? h("ul", { class: "gap-list" }, losses.map((l) => h("li", null, h("div", { class: "gap-text" }, link(l.url, pagePath(l.url), "url")),
+          h("div", { class: "meta" }, badge(`${num(l.prior)} → ${num(l.recent)} sessions`, "warn"), state.site ? null : badge(siteName(l.site), "muted")),
+          l.note ? h("div", { class: "note flush" }, l.note) : null))) : h("p", { class: "note" }, "No page lost AI-assistant sessions in the period.")),
+      aiActions(rows, geo)];
+  }
+  // the GEO step's actions (data/geo, via intel.geo): est. with their confidence, first-hand evidence over volume
+  function aiActions(rows, geo) {
+    const withActs = rows.filter((r) => ((geo[r.site] || {}).actions || []).length);
+    return block({ id: "ai-actions", title: "GEO actions", sub: "What would make these pages easier for AI assistants to find and cite. Estimates say est. and carry their confidence." },
+      withActs.length ? h("div", { class: "cards" }, withActs.map((r) => h("div", { class: "card" }, h("h3", null, siteName(r.site)),
+        h("ul", { class: "gap-list" }, geo[r.site].actions.slice(0, 5).map(geoAction)))))
+        : missingBox("No GEO action listed for this selection.", "geo"));
+  }
+
   function citationsView() {
     const st = state.targets;
     const q = st.q.toLowerCase();
     const rows = bySite(DATA.targets).filter((r) => !q || (r.url + " " + (r.title || "") + " " + (r.domain || "")).toLowerCase().includes(q));
-    if (!DATA.targets.length) return [empty("No citation targets yet. The weekly hunt fills this from the pages AI engines cite;", "python -m aeo hunt")];
+    if (!DATA.targets.length) return [h("div", { class: "empty" }, "No citation targets recorded. See ", h("a", { href: "#/ai" }, "AI visibility"), ".")];
     return [h("div", { class: "toolbar" }, searchBox(st, "Search targets…", "Search targets"), h("span", { class: "count" }, `${rows.length} targets`)),
       section("Citation targets", "Pages engines cite for your questions, ranked by feasibility and citation impact. Outreach is a human step: nothing is sent.",
         table([
@@ -2163,6 +2423,7 @@
       h("div", { class: "grid-even" },
         h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, "Last run"), runNowButton("primary small")), lastRunBlock(),
           h("p", { class: "note" }, auto ? `Wakes ${/^\d+ \* \* \* \*$/.test(sc.wake || "") ? "every hour" : "on its crons"} (${sc.wake}) and runs only what is due: ` : "Schedule: ",
+            (sc.due || []).length ? `due from ${sc.due.map((d) => `${String(d.hour).padStart(2, "0")}:00 (${d.slot})`).join(" and ")} ${city()}; ` : "",
             (sc.slots || []).map((s, i) => [i ? " · " : "", `${s.slot} ${auto ? "from " : ""}${s.local} ${city()} (${s.utc} UTC)`]), ". ", actionsUrl() ? link(actionsUrl(), "Workflow on GitHub") : "")),
         h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, `Last 7 days`)), activityTiles(),
           h("p", { class: "note" }, "Counts come from the fix history, Bing's submission log, refresh records and the action tracker."))),
@@ -2201,6 +2462,7 @@
   }
 
   /* ---------------- Settings ---------------- */
+  const optionalKey = (r) => r.group === "AI answers" && r.set !== true;
   function settingsView() {
     const su = DATA.setup || {};
     const conn = DATA.connections || {};
@@ -2208,7 +2470,13 @@
     const crow = Object.entries(conn.sites || {}).filter(([d]) => !state.site || d === state.site).flatMap(([d, v]) =>
       // one row per source: an object without a status (the WordPress secret, an older check's per-site freshness) is not one
       Object.entries(v || {}).filter(([k, e]) => k !== "wordpress" && e && typeof e === "object" && e.status).map(([k, e]) => ({ site: d, kind: k, ...e })));
-    const kindLabel = { gsc: "Search Console", url_inspection: "URL Inspection", bing: "Bing Webmaster", ga4: "GA4" };
+    // contract D: the autopilot's own freshness row (doctor), when the data check recorded one
+    const ap = (conn.freshness || {}).autopilot;
+    if (ap && typeof ap === "object") {
+      crow.unshift({ site: "", kind: "autopilot", status: ap.stale === true ? "stale" : ap.status || "?", end: ap.end, age_days: ap.age_days,
+        source: `last morning ${ap.last_morning ? fmtDay(ap.last_morning) : "none"} · last afternoon ${ap.last_afternoon ? fmtDay(ap.last_afternoon) : "none"}` });
+    }
+    const kindLabel = { gsc: "Search Console", url_inspection: "URL Inspection", bing: "Bing Webmaster", ga4: "GA4", autopilot: "Autopilot runs" };
     const theme = (() => { try { return localStorage.getItem("aeo-theme") || ""; } catch (e) { return ""; } })();
     const sites = state.site ? DATA.sites.filter((s) => s.domain === state.site) : DATA.sites;
     const unl = unlockItems();
@@ -2231,9 +2499,11 @@
       block({ id: "secrets", title: "Engine secrets", sub: su.checked ? `As seen by the engine's last data check on ${fmtDay(su.checked)} (data/connections.json). Values are never shown, only whether they are set.` : "The engine has not recorded a data check yet (python -m aeo doctor)." },
         (su.items || []).length ? table([
           { key: "secret", label: "Secret", render: (r) => h("code", null, r.secret) },
-          { key: "set", label: "Status", render: (r) => status(r.set), sort: (r) => (r.set === false ? 0 : r.set === true ? 2 : 1) },
+          // the AI-answer tracker's API keys are optional: AI visibility is measured without them, so an unset one is not a gap
+          { key: "set", label: "Status", render: (r) => (optionalKey(r) ? badge("optional, not used", "muted") : status(r.set)),
+            sort: (r) => (optionalKey(r) ? 1.5 : r.set === false ? 0 : r.set === true ? 2 : 1) },
           { key: "unlocks", label: "Unlocks", cls: "title-cell" },
-          { key: "command", label: "Set it (PowerShell)", nosort: true, render: (r) => (r.set === true ? h("span", { class: "note flush" }, "—") : copyBtn(r.command, `Copy the setup command for ${r.secret}`)) },
+          { key: "command", label: "Set it (PowerShell)", nosort: true, render: (r) => (r.set === true || optionalKey(r) ? h("span", { class: "note flush" }, "—") : copyBtn(r.command, `Copy the setup command for ${r.secret}`)) },
         ], su.items, { sort: "set", dir: 1 }) : empty("No secret status recorded yet.", "python -m aeo doctor"),
         (su.wordpress || []).length ? [h("h3", { class: "mini-h" }, "WordPress logins (one per site)"), table([
           { key: "site", label: "Site", render: (r) => siteName(r.site) },
@@ -2249,7 +2519,7 @@
           h("div", null, h("div", { class: "mini-h flush" }, "Show what is set, ask nothing"), codeBlock((su.command || ".venv\\Scripts\\python.exe infra\\setup_secrets.py") + " --check")))),
       block({ id: "data", title: "Data sources and freshness", sub: `Checked ${fmtDay(conn.checked)}. Stale (over 10 days) or missing sources are named in the standup.` },
         crow.length ? table([
-          { key: "site", label: "Site", render: (r) => siteName(r.site) },
+          { key: "site", label: "Site", render: (r) => (r.site ? siteName(r.site) : "Engine") },
           { key: "kind", label: "Source", render: (r) => kindLabel[r.kind] || r.kind },
           { key: "status", label: "Status", render: (r) => badge(r.status || "?", r.status === "ok" ? "good" : r.status === "stale" ? "warn" : "bad") },
           { key: "source", label: "From" },
@@ -2281,14 +2551,13 @@
     ga4: { cmd: "python -m aeo pull", needs: "ga4_properties in sites.yaml and GSC_SERVICE_ACCOUNT_JSON" },
     bing: { cmd: "python -m aeo pull", needs: "BING_API_KEY" },
     url_inspection: { cmd: "python -m aeo pull", needs: "GSC_SERVICE_ACCOUNT_JSON" },
-    answers: { cmd: "python -m aeo answers", needs: "OPENAI_API_KEY, PERPLEXITY_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY" },
     publish_index: { cmd: "python -m aeo publish-index" },
     crawl: { cmd: "python -m aeo crawl" },
     site: { cmd: "python -m aeo site" },
   };
   const SRC_LABEL = { gsc: "Search Console", ga4: "GA4", bing: "Bing", url_inspection: "URL Inspection", answers: "AI answers", publish_index: "Publish-to-index", crawl: "Crawl" };
   const FRESH_KEYS = ["gsc", "ga4", "bing", "url_inspection", "publish_index", "crawl"];
-  const CHANNEL_SRC = ["gsc", "ga4", "bing", "url_inspection", "answers"];
+  const CHANNEL_SRC = ["gsc", "ga4", "bing", "url_inspection"];
   const GA4_CHANNELS = ["Organic Search", "AI Assistant", "Direct", "Referral", "Organic Social"];
   const REV_STATUS = { measured: ["Measured", "good"], owner_set: ["Owner-set", "info"], not_tracked: ["Not tracked", "warn"], no_ga4: ["No GA4", "warn"], missing: ["Missing", "muted"], unknown: ["Status unknown", "muted"] };
   const GAP_SRC = { revenue: "revenue", ga4: "GA4", monetize: "monetization", ga4_affiliate: "GA4 affiliate clicks" };
@@ -2648,7 +2917,7 @@
     { label: "Decisions", items: [["decisions", "Inbox", "inbox"], ["refresh", "Content refreshes", "edit"]] },
     { label: "Growth plan", items: [["plan", "90-day plan", "trend"], ["intel", "Growth intelligence", "pulse"], ["actions", "Actions", "check"]] },
     { label: "Search & indexation", items: [["google", "Google updates", "globe"], ["indexation", "Indexation", "layers"], ["opportunities", "Search opportunities", "search"]] },
-    { label: "AI answers", items: [["answers", "AI answers", "spark"], ["citations", "Citation targets", "link"], ["brand", "Brand & competitors", "users"], ["crawlers", "Crawlers", "bot"]] },
+    { label: "AI visibility", items: [["ai", "AI visibility", "spark"], ["answers", "AI answers", "doc"], ["citations", "Citation targets", "link"], ["brand", "Brand & competitors", "users"], ["crawlers", "Crawlers", "bot"]] },
     { label: "Pages", items: [["pages", "Pages", "file"], ["quality", "Quality signals", "shield"]] },
     { label: "Monetization", items: [["monetization", "Monetization", "coin"]] },
     { label: "Autopilot", items: [["autopilot", "Runs & schedule", "clock"], ["reports", "Reports", "doc"]] },
@@ -2657,11 +2926,15 @@
   const TITLES = { today: "Today", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
     opportunities: "Search opportunities", answers: "AI answers", citations: "Citation targets", brand: "Brand & competitors", crawlers: "Crawlers", pages: "Pages",
     monetization: "Monetization", autopilot: "Runs & schedule", reports: "Reports", settings: "Settings & connections", site: "Site",
-    google: "Google updates", quality: "Quality signals", intel: "Growth intelligence" };
+    google: "Google updates", quality: "Quality signals", intel: "Growth intelligence", ai: "AI visibility" };
   const VIEWS = { today: todayView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
     site: () => siteView(state.param), plan: planView, actions: actionsView, indexation: indexationView, opportunities: opportunitiesView,
     answers: answersView, citations: citationsView, brand: brandView, crawlers: crawlersView, pages: pagesView, monetization: monetizationView,
-    autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView, intel: intelView };
+    autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView, intel: intelView, ai: aiView };
+  // views fed only by AI answers: absent from the menu (and sent to AI visibility) while no answer data exists
+  const hasAnswers = () => Object.keys(DATA.answers || {}).length > 0;
+  const AVAILABLE = { answers: hasAnswers, citations: () => DATA.targets.length > 0 };
+  const available = (view) => !DATA || !AVAILABLE[view] || AVAILABLE[view]();
   const ALIAS = { overview: "today" };
   const navLinks = [];
   function buildNav() {
@@ -2678,6 +2951,8 @@
   function paintNav() {
     const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length };
     for (const { a, view, count } of navLinks) {
+      a.parentNode.hidden = !available(view);
+      if (view === "brand") a.querySelector("span").textContent = Object.keys(DATA.comparison).length ? "Brand & competitors" : "Brand consistency";
       if ((view === state.view) || (state.view === "site" && view === "today")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       const n = counts[view] || 0;
       count.hidden = !n;
@@ -2691,7 +2966,8 @@
     const active = document.activeElement;
     const restore = keepFocus && active && active.tagName === "INPUT" && main.contains(active) ? { label: active.getAttribute("aria-label"), pos: active.selectionStart } : null;
     const view = VIEWS[state.view] ? state.view : "today";
-    const title = view === "site" ? siteName(state.param) : view === "refresh" && state.param ? "Refresh review" : TITLES[view];
+    const title = view === "site" ? siteName(state.param) : view === "refresh" && state.param ? "Refresh review"
+      : view === "brand" && !Object.keys(DATA.comparison).length ? "Brand consistency" : TITLES[view];
     document.getElementById("view-title").textContent = title;
     document.title = `${title} · AEO Command Center`;
     paintNav();
@@ -2713,7 +2989,7 @@
     if (view === "site" && param && siteRow(param)) setSite(param);
     else if (query.get("site") !== null) setSite(siteRow(query.get("site")) ? query.get("site") : "");
     const section = view === "settings" ? param : "";
-    state.view = VIEWS[view] ? view : "today";
+    state.view = VIEWS[view] ? (available(view) ? view : "ai") : "today";
     state.param = view === "settings" ? "" : param;
     if (!panel.hidden) closePanel();
     render();
@@ -2803,6 +3079,11 @@
   try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTheme); } catch (e) { /* old browsers */ }
 
   /* ---------------- boot ---------------- */
+  function paintUpdated() {
+    const lr = DATA.last_run, fr = runFreshness();
+    fill(document.getElementById("updated"), `Data as of ${fmtDay(DATA.today)}`, lr && lr.finished ? ` · last run ${rel(lr.finished)}` : "",
+      fr.tone !== "good" ? [" ", h("span", { class: "badge b-" + fr.tone, title: fr.text }, fr.short)] : null, ` · times in ${city()}`);
+  }
   const siteSel = document.getElementById("site-filter");
   siteSel.addEventListener("change", () => {
     setSite(siteSel.value);
@@ -2833,8 +3114,8 @@
     saveSent();
     DATA.sites.forEach((s) => { s.answers7 = s.answers7 || {}; s.search = s.search || {}; siteSel.appendChild(h("option", { value: s.domain }, s.name)); });
     try { const saved = localStorage.getItem("aeo-site"); if (saved && siteRow(saved)) setSite(saved); } catch (e) { /* ignore */ }
-    const lr = DATA.last_run;
-    document.getElementById("updated").textContent = `Data as of ${fmtDay(DATA.today)}` + (lr && lr.finished ? ` · last run ${rel(lr.finished)}` : "") + ` · times in ${city()}`;
+    paintUpdated();
+    setInterval(paintUpdated, 5 * 60e3);   // the run's age keeps growing while the page stays open
     document.getElementById("brand-sub").textContent = `${DATA.sites.length} sites · ${repo() || "local build"}`;
     fill(document.getElementById("sidebar-foot"), h("div", null, `Built ${fmtWhen(DATA.generated)}`), repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     route();
