@@ -2,7 +2,9 @@
 //
 // GET  /api/session   {write, user, reason}
 // POST /api/decide    {kind, target, decision, note}  -> writes control/decisions/<id>.json, starts a "control" run
-//                     (note: up to 4000 characters; a refresh approval sends its evidence JSON there)
+//                     (note: up to 4000 characters; a refresh approval sends its evidence JSON there; an SEO meta
+//                     decision is {kind: "seo_meta", target: page URL, decision: "set", note: '{"title", "description"}'}
+//                     with the owner's own text, at most 60 and 155 characters, or decision "revert" with no note)
 // POST /api/run       {command, site}                  -> starts a workflow run (allow-listed commands)
 // GET  /api/runs      the last 10 runs of the autopilot workflow (signed-in users only)
 //
@@ -15,9 +17,12 @@
 const WORKFLOW = "aeo-autopilot.yml";
 const KINDS = {
   refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
-  site: ["pause", "resume"], fix: ["enable", "disable"],
+  site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
 };
-const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "refresh"];
+const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "refresh"];
+// the owner's SEO title and meta description (aeo/modules/seo_meta.py refuses the same)
+const SEO_MAX = { title: 60, description: 155 };
+const URL_MAX = 300;
 // a refresh approval carries the owner's evidence as JSON (docs/engine-contracts.md C3): refused, never cut,
 // above this length, since a truncated note would no longer parse
 const NOTE_MAX = 4000;
@@ -106,6 +111,23 @@ async function dispatch(env, inputs) {
   return r.status === 204 ? "" : `could not start the run (${r.status})`;
 }
 
+// why an SEO meta note is refused, or "" ({"title"?, "description"?}: strings with text, within SEO_MAX, no "<")
+function seoNote(note) {
+  let data;
+  try { data = JSON.parse(note); } catch { return "seo_meta note is not JSON"; }
+  if (!data || typeof data !== "object" || Array.isArray(data)) return "seo_meta note must be an object";
+  const keys = Object.keys(data);
+  if (!keys.length || keys.some((k) => !Object.hasOwn(SEO_MAX, k))) return "seo_meta note holds title and/or description";
+  for (const k of keys) {
+    if (typeof data[k] !== "string") return `${k} must be text`;
+    const text = data[k].split(/\s+/).filter(Boolean).join(" ");
+    if (!text) return `${k} is empty`;
+    if (text.length > SEO_MAX[k]) return `${k} is ${text.length} characters; the limit is ${SEO_MAX[k]}`;
+    if (text.includes("<")) return `${k} contains '<'`;
+  }
+  return "";
+}
+
 function sameOrigin(request) {
   const origin = request.headers.get("origin");
   return !origin || origin === new URL(request.url).origin;
@@ -133,11 +155,23 @@ export async function onRequest({ request, env, params }) {
     if (!s.write) return json({ error: s.reason }, 403);
     const body = await request.json().catch(() => ({}));
     if (route === "decide") {
-      const kind = String(body.kind || ""), target = String(body.target || "").slice(0, 200), decision = String(body.decision || "");
+      const kind = String(body.kind || ""), decision = String(body.decision || "");
+      // a page URL is refused, never cut, when too long: a cut URL would name another page
+      const target = kind === "seo_meta" ? String(body.target || "") : String(body.target || "").slice(0, 200);
       if (!KINDS[kind] || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
       if (kind === "fix" && !FIXES.includes(target.split(":")[1] || "")) return json({ error: "fix target is site:fix" }, 400);
-      const note = String(body.note || "");
+      if (kind === "seo_meta" && (target.length > URL_MAX || !/^https?:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/i.test(target))) {
+        return json({ error: "seo_meta target is the page's full URL" }, 400);
+      }
+      let note = String(body.note || "");
       if (note.length > NOTE_MAX) return json({ error: `note is over ${NOTE_MAX} characters` }, 400);
+      if (kind === "seo_meta") {
+        if (decision === "revert") note = "";
+        else {
+          const err = seoNote(note);
+          if (err) return json({ error: err }, 400);
+        }
+      }
       const at = new Date().toISOString();
       const id = "d-" + [...new Uint8Array(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(`${at}|${kind}|${target}|${decision}|${s.user}`)))]
         .slice(0, 5).map((b) => b.toString(16).padStart(2, "0")).join("");

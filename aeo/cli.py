@@ -14,7 +14,8 @@
   bing | bing-submit | triage | doctor           Bing index and crawl health, Bing URL submission, URL triage, data freshness
   opportunities | monetize | generate | fix [--apply]
   refresh [--apply] [--draft]                   content refreshes: check, publish the approved ones, draft new ones
-  decide <kind> <target> <decision> [--note ..] record an owner decision (refresh r-… approve, action 12 done, site x pause)
+  decide <kind> <target> <decision> [--note ..] record an owner decision (refresh r-… approve, action 12 done, site x pause;
+                                         seo_meta <url> title=… description=…; seo_meta_revert <url>)
   control                                       apply pending decisions, then publish approved refreshes
   pitch <build_pitch.py flags>                  new-business-pitch-builder for a prospect (see .claude/skills/)
   pitch-seo --site domain [--site-out file]     seo_pages.csv for the pitch builder from a site's Search Console data
@@ -341,10 +342,9 @@ def main(argv: list[str] | None = None) -> int:
         masterdoc.render_all(cfg, sites, day)
         return 0
     if cmd == "decide":
-        if len(args.rest) != 3:
-            ap.error("decide <kind> <target> <decision>, e.g. decide refresh r-plantastichaven-3426-20261201 approve")
-        try:
-            d = control.record(*args.rest, by=args.by or cfg.owner, note=args.note, cfg=cfg)
+        try:   # <kind> <target> <decision>, or seo_meta <url> title=… description=…, or seo_meta_revert <url>
+            kind, target, decision, note = control.parse_cli(args.rest, args.note)
+            d = control.record(kind, target, decision, by=args.by or cfg.owner, note=note, cfg=cfg)
         except ValueError as exc:
             ap.error(str(exc))
         print(f"recorded {d['id']}: {d['kind']} {d['target']} {d['decision']}")
