@@ -33,7 +33,7 @@ import re
 from datetime import date, timedelta
 from urllib.parse import urlsplit
 
-from . import store
+from . import scchecks, store
 from .config import Config, Site, norm_url
 
 CLICKS, AI, PAGES = "clicks/28d", "ai_sessions/28d", "pages"
@@ -44,6 +44,8 @@ THRESHOLDS = {CLICKS: (30.0, 10.0), AI: (20.0, 5.0)}
 PAGES_P3 = 10                        # a "pages" count is P3 from this many pages, else P4
 OWNER_LABELS = {"eng", "agent", "unassigned", "owner"}
 HELD_SOURCES = ("gsc:declining_page", "gsc:site_drop")      # plus every "refresh" row
+# indexation asks that become watch items (info) once the owner's Search Console checks are on file (aeo/scchecks.py)
+WATCH_SOURCES = ("index:site_suppression", "index:crawl_dropped", "index:crawl_resumed")
 ARCHIVE_AFTER_DAYS = 30
 ARCHIVE_DIR = "actions-archive"
 
@@ -307,12 +309,16 @@ def fix_kind(r: dict) -> str | None:
         return "answer_box"
     if src == "publish-to-index" and PUBLISH_SEO_META.search(text):
         return "seo_meta"
+    if src == "fix" and str(r.get("key", "")).startswith("duplicate-permalinks-") and "names none of them" not in text:
+        return "duplicate_draft"        # every listed address has a known served copy: the fixer drafts the other one
     return None
 
 
 def executor_of(r: dict, sx: SiteData) -> str:
     if r.get("source") == "gsc:declining_page" and MONITOR.search(str(r.get("action", ""))):
         return "info"
+    if r.get("source") in WATCH_SOURCES and scchecks.manual_clear(str(r.get("site") or sx.site.domain), sx.day):
+        return "info"      # the owner read no manual action recently: a suppressed site's crawl is watched, not checked
     kind = fix_kind(r)
     return "auto" if kind and kind in sx.auto and sx.fixer_ready else "owner"
 

@@ -1,0 +1,45 @@
+{
+ "about": "Owner-verified checks read by hand in the Search Console UI. The engine cannot see these reports through the API; each site entry says what was read and when. Values are copied as shown (percentages and rounded counts as Search Console prints them), never estimated.",
+ "sites": {
+  "gearuptofit.com": {
+   "property": "https://gearuptofit.com/",
+   "checked": "2026-12-04",
+   "source": "Search Console UI, read 2026-12-04",
+   "manual_actions": {"state": "none", "shown": "No issues detected"},
+   "security_issues": {"state": "none", "shown": "No issues detected"},
+   "removals": {"state": "none", "shown": "No requests submitted in the last 6 months"},
+   "page_indexing": {
+    "indexed": 1,
+    "discovered_currently_not_indexed": 429,
+    "crawled_currently_not_indexed": 210,
+    "excluded_by_noindex": 33,
+    "not_found_404": 4,
+    "redirect_error": 2,
+    "page_with_redirect": 1
+   },
+   "crawl_stats": {
+    "window_days": 90,
+    "requests_shown": "9.37k",
+    "by_response": {"404": "47%", "200": "45%"},
+    "by_purpose": {"refresh": "97%", "discovery": "3%"},
+    "host_status": "had problems in the past",
+    "host_problems": ["robots.txt unavailable (under 1%)", "page could not be reached (under 1%)"],
+    "notes": "The 404 examples are mostly /wp-content/plugins/phastpress/phast.php/... image URLs of a removed plugin (PhastPress): a 404 for removed files is normal, informational only, no action."
+   }
+  },
+  "affiliatemarketingforsuccess.com": {
+   "property": "sc-domain:affiliatemarketingforsuccess.com",
+   "checked": "2026-12-04",
+   "source": "Search Console UI, read 2026-12-04",
+   "manual_actions": {"state": "none", "shown": "No issues detected"},
+   "security_issues": {"state": "none", "shown": "No issues detected"},
+   "removals": {"state": "none", "shown": "No requests submitted in the last 6 months"},
+   "crawl_stats": {
+    "requests_shown": "2.84k",
+    "by_response": {"200": "77%", "404": "11%", "301": "9%"},
+    "by_purpose": {"refresh": "93%"},
+    "host_status": "had minor problems in the past"
+   }
+  }
+ }
+}

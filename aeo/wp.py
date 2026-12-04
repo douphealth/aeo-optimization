@@ -156,6 +156,25 @@ class WordPress:
         item = self._check(resp).json()
         return self._as_post(kind, item) if item.get("status") == "publish" else None
 
+    def post_state(self, kind: str, post_id: int) -> dict | None:
+        """{"kind", "id", "status", "slug", "link", "modified"} of one post or page in any status, None when absent."""
+        resp = self.session.get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,status,slug,link,modified"},
+                                timeout=40)
+        if resp.status_code == 404:
+            return None
+        item = self._check(resp).json()
+        return {"kind": kind, **{k: item.get(k) for k in ("id", "status", "slug", "link", "modified")}}
+
+    def set_status(self, kind: str, post_id: int, status: str, slug: str | None = None) -> str:
+        """Set a post's status ("draft" to take an unserved duplicate off the site, or the backed-up status and slug to
+        restore it); never "trash" and never a delete. Returns the status WordPress reports after the save."""
+        if status not in ("draft", "publish"):
+            raise ValueError(f"status {status!r} is not one the engine sets")
+        body = {"status": status, **({"slug": slug} if slug else {})}
+        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,status"},
+                                             json=body, timeout=60))
+        return str(resp.json().get("status") or "")
+
     def helper(self) -> dict:
         """The helper's ping answer as {"version", "features", "seo_plugin"}, or {} when the helper is not installed
         or this login may not see it (401, 403, 404), or the site did not answer. Asked once per instance: a run

@@ -204,9 +204,11 @@ own in `currency_unknown` (its own figures, never summed: two such properties ma
 not in `currencies` or `currency_mismatch`. Owner inputs are listed in `owner_set`, never summed with measurements.
 
 ## C10. Data check (`aeo/modules/doctor.py`)
-`data/connections.json`, written after the daily pull; a run for some sites keeps the other configured sites' last check.
+`data/connections.json`, written after the daily pull; a run for some sites keeps the other configured sites' last check. `inbox`: the run could write the owner inbox issue (GitHub Actions with its token;
+`docs/control-and-refresh.md`), which counts as the delivery step in the dashboard's "Unlock next".
 ```json
 {"checked": "2026-12-03", "secrets_in_this_run": {"GSC_SERVICE_ACCOUNT_JSON": true},
+ "inbox": true,
  "problems": [{"kind": "gsc|url_inspection|bing|ga4|gsc_coverage|index_coverage", "sites": ["…"], "text": "…"}],
  "sites": {"<domain>": {"gsc|url_inspection|bing|ga4": {"source": "api|copy from …|none", "end": "…|null",
                                                        "age_days": 3, "status": "ok|stale|missing"},
@@ -282,3 +284,51 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   `python -m aeo.wake` (standard library only) and dispatches the autopilot when a slot is due; `aeo.wake.slot_due` is the
   single rule `cli.resolve_slot` also uses. A morning catches up yesterday's missed publish-to-index (before the doctor)
   and the weekday-bound steps of the past six days that no run record lists (`cli.catch_up`).
+
+## C12. Engine v5 (December 2026): resolve or classify the remaining to-dos
+
+- `data/google/search-console-checks.json` (committed, owner-verified, `aeo/scchecks.py`): `{"about", "sites": {<domain>:
+  {"property", "checked": "YYYY-MM-DD", "source": "Search Console UI, read <date>", "manual_actions" | "security_issues" |
+  "removals": {"state": "none" | ..., "shown"}, "page_indexing"?: {counts as shown}, "crawl_stats"?: {"window_days"?,
+  "requests_shown", "by_response", "by_purpose", "host_status", "host_problems"?, "notes"?}}}}`. Values are copied from
+  the UI, never estimated. `scchecks.manual_clear(domain, day)` is the check day when manual actions and security issues
+  were both "none" within 90 days. Then the indexation `site_suppression` finding (and `crawl_dropped` / `crawl_resumed`)
+  reads "No manual action or security issue (checked <date>): Google's algorithmic quality judgement is limiting
+  crawling", asks for no Search Console check, names the content-triage queue (`aeo triage`) as the remedy, carries
+  `"executor": "info"` and `"checked"`, and its open row takes that text; `priority.executor_of` makes those rows `info`
+  (watch, never a Do next). The doctor's `index_coverage` text and the standup data line say the same. Without a check on
+  record the old asks stand. Crawl-stats notes (e.g. 404s for a removed plugin's files) appear once in the evidence.
+- IndexNow: `publish_index.indexnow_submit` returns `"not used"` without `INDEXNOW_KEY` (Bing URL Submission covers Bing);
+  the run record keeps `submit: "not used"` and page lines leave IndexNow out. `INDEXNOW_KEY` is not in the dashboard's
+  secret list or `setup_secrets.py --search`; a key, if ever set, is still used.
+- Crawl baseline `data/crawl/<domain>.json` gains `vantage`: `{"day", "unverifiable_live" (pages the runner could not
+  see), "google_verified", "unverifiable" (left), "covered" (google_verified >= 0.9 of unverifiable_live), "host_walled", "oldest_crawl" (the oldest
+  last_crawl used), "ai_outside" (see below)}`
+  and `google_fetch`: `{<norm url>: {"last_crawl", "verdict", "coverage"}}` from URL Inspection rows with page_fetch
+  SUCCESSFUL, indexing_state INDEXING_ALLOWED and a last_crawl at most 120 days old (`GOOGLE_FETCH_MAX_DAYS`), only for pages whose own Googlebot fetch the runner
+  could not see (a challenge on AI crawlers alone stays unverifiable: Google's fetch says nothing about it). These pages are reported as "verified by Google's fetch
+  on <last_crawl>", never as a live check: they stay out of the rows and raise or close no regression. Crawler results
+  gain `google_verified`; `unverifiable` counts only the pages left. Where `covered`, the `crawler vantage <domain>`
+  owner action closes (publish-index raises none, but only on a `vantage.day` of today or yesterday). The dashboard
+  Unlock step `bypass` counts as done when the token is set or every site with a crawl record has a `vantage` record
+  that is seen live or covered; a site walled and not covered, or crawled without a `vantage` record, keeps it open
+  (detail names the sites), and without any crawl record the token alone decides.
+- `data/crawl/outside-checks.json` (committed, owner-recorded): per site `{"checked", "source", "vantage", "agents":
+  {<user agent>: {"real_page", "challenge", "title", "size"}}, "robots_txt"}`, fetches from an outside address (not a
+  GitHub runner). For a site whose AI crawlers the runner is walled from, a record within 90 days words the crawler's
+  line as "AI crawlers: not verifiable from GitHub's runners; reachable from an outside address on <date> (<agents>)"
+  (run log, Monday post, result `ai_note`, `vantage.ai_outside`): information only, never a live check, never an action.
+- `duplicate_draft` (auto_fix kind, opt-in; `control.FIXES` and the API's FIXES carry the switch): one job per site per
+  run from `data/fixes/<domain>-duplicates.json` (entries gain `kinds`: `{post id: "posts"|"pages"}`), never for the
+  homepage or an address whose served copy is unknown. Duplicates are grouped by `exact_key` (a `?lang=` copy at its own
+  address is none), and a copy whose own link is another exact address is never changed. Fix record: `{"fix": "duplicate_draft", "url", "served_id",
+  "draft_id", "post_id", "before": {"status", "slug"}, "after": {"status": "draft"}, "backup":
+  "backups/<domain>/<id>-<day>-duplicate_draft.json", "live_status", "result": live | reverted | skipped | deferred |
+  error | unconfirmed}`. A live re-check that does not show 200 serving the kept post (asked twice when it cannot be
+  judged) restores the status and slug at once (`reverted`, retried after 7 days) and reads the post back: status, slug
+  and link must equal the backup's. A restore that fails, or reads back anything else, is `error` with an owner action
+  `duplicate-restore-<domain>-<id>`. The plan entry is risk `medium`. If updating the duplicates file or the ask fails
+  after a live draft, the record (draft_id, after) stays and still counts against the cap. A status change that raised and cannot be re-read gets the same
+  live re-check (restored when it fails); passing, it is `unconfirmed` and the next run reads the status again. The status change counts against `non_substantive_daily_cap` even
+  with the helper. A drafted copy leaves the duplicates file; the `duplicate-permalinks-<domain>` action closes when
+  none is left (executor `auto` while every listed address has a known served copy).

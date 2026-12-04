@@ -189,7 +189,7 @@ def test_duplicate_permalinks_are_recorded_and_the_owner_is_asked_to_trash_the_u
         {"target": "https://example.com/target/", "anchors": ["snake plant care"], "sources": [{"url": "https://example.com/c/"}]}]})
     fixer.run(_ctx(auto_fix=("internal_links",)), SITE, apply=True)
     rec = store.read_json(store.data("fixes", "example.com-duplicates.json"))
-    assert rec == {"checked": str(DAY), "duplicates": [{"url": dup, "post_ids": [7, 5], "served_id": 7}]}
+    assert rec == {"checked": str(DAY), "duplicates": [{"url": dup, "post_ids": [7, 5], "kinds": {"7": "posts", "5": "posts"}, "served_id": 7}]}
     acts = [a for a in store.open_actions("example.com") if a["key"] == "duplicate-permalinks-example.com"]
     assert len(acts) == 1 and "move the unserved copy to trash (post 5)" in acts[0]["action"] and acts[0]["owner"] == "owner"
     assert isinstance(store.read_json(store.data("fixes", "example.com.json")), list)        # the fix log keeps its shape

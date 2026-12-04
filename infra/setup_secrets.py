@@ -44,7 +44,7 @@ from aeo.http import BROWSER  # noqa: E402
 
 REPO = "douphealth/aeo-optimization"
 SIBLINGS = ("douphealth/amazon-optimization", "douphealth/index-engine")
-SEARCH = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY")
+SEARCH = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY")   # INDEXNOW_KEY is optional (--only): Bing URL Submission covers Bing
 # keys a sibling engine reads for its own search-data pull; the Google key is read-only, the Bing key can also
 # submit URLs for the owner's sites. WordPress logins and other write keys are never offered.
 SHARED = {"GSC_SERVICE_ACCOUNT_JSON": "read-only Search Console and GA4 data",
@@ -364,7 +364,7 @@ def catalogue(cfg) -> list[Secret]:
         Secret("ANTHROPIC_API_KEY", "AI answer engines", "Claude answers, plus drafting (intros, FAQs, titles, replies)", one("ANTHROPIC_API_KEY", "Anthropic API key"), check_anthropic),
         Secret("GSC_SERVICE_ACCOUNT_JSON", "Search data", "live Search Console + GA4 data (else read from amazon-optimization)", ask_gsc, check_gsc(domains)),
         Secret("BING_API_KEY", "Search data", "live Bing Webmaster data", one("BING_API_KEY", "Bing Webmaster API key"), check_bing(domains)),
-        Secret("INDEXNOW_KEY", "Search data", "same-day IndexNow submission of new and fixed pages", one("INDEXNOW_KEY", "IndexNow key"), check_indexnow(domains)),
+        Secret("INDEXNOW_KEY", "Search data", "optional: IndexNow for new and fixed pages (Bing is already covered by Bing URL Submission)", one("INDEXNOW_KEY", "IndexNow key"), check_indexnow(domains)),
         Secret("SLACK_WEBHOOK_URL", "Delivery", "reports to a Slack channel", one("SLACK_WEBHOOK_URL", "Slack webhook URL (channel)"),
                check_url(r"https://hooks\.slack\.com/services/", "Slack webhook")),
         Secret("SLACK_OWNER_WEBHOOK_URL", "Delivery", "owner DMs in Slack", one("SLACK_OWNER_WEBHOOK_URL", "Slack webhook URL (your DM)"),

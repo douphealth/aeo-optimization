@@ -67,9 +67,9 @@ each rule, with its source, to what the engine does.
 
 **Remote control.**
 - **What the dashboard can do:** approve or reject refreshes, close actions, approve question-panel changes and the weekly report, pause a site, switch a fix on or off per site, and start a run.
-- **How it writes:** through a small API ([`functions/api/`](functions/api/)) that only works behind a Cloudflare Access login and only writes a decision file to `control/decisions/` or starts a GitHub Actions run. The committed decision says "owner", never your login email.
-- **Setup:** one command, `infra/setup_remote.py`, after you create a Cloudflare API token and a GitHub fine-grained token (the script lists the permissions). It turns on the buttons and the hourly Cloudflare wake-up together.
-- **Without that setup:** every button shows the same decision as a GitHub "Run workflow" (works from the GitHub mobile app) and as a local `python -m aeo decide …` command.
+- **How it writes (default, nothing to set up):** through GitHub. A decision button opens a new issue with the command already filled in (`/done 12`, `/reject r-…`, `/approve r-…` with your fact check and evidence); submitting it records the decision for the repository owner only (`.github/workflows/aeo-comment-control.yml`), which replies once with what was recorded and closes the issue once the decision is saved (otherwise it stays open with the reason). Run now opens the autopilot workflow, where GitHub shows Run workflow. Works from the GitHub mobile app.
+- **Owner inbox:** with no Telegram, Slack or Discord owner channel set, what would have been a DM goes as one comment per run slot to the repository's `AEO inbox` issue (label `aeo-inbox`), written with the workflow's own token. It repeats only what the engine already commits to `reports/<date>/*-dm.md`, with e-mail addresses, secret values, lines carrying a credential, links to other issues and @-mentions taken out.
+- **Optional direct buttons:** a small API ([`functions/api/`](functions/api/)) behind a Cloudflare Access login (`infra/setup_remote.py`) writes the same decision file to `control/decisions/` or starts a run straight from the page. The committed decision says "owner", never your login email.
 
 **The dashboard was rebuilt.**
 - **Today:** Google and Bing clicks against the prior 28 days, index share, AI referrals, open actions and the 90-day plan's est. value; one inbox of decisions; what the autopilot did this week and runs next.
@@ -257,7 +257,7 @@ Then switch everything on with one command. It shows which secrets are set and a
 ```powershell
 .venv\Scripts\python.exe infra\setup_secrets.py            # set what is missing (Enter skips one)
 .venv\Scripts\python.exe infra\setup_secrets.py --check    # status only
-.venv\Scripts\python.exe infra\setup_secrets.py --search   # only Search Console, Bing and IndexNow
+.venv\Scripts\python.exe infra\setup_secrets.py --search   # only Search Console and Bing
 ```
 
 When a sibling repository's workflows read the Search Console or Bing key (the Amazon engine does), setup offers to save it there too, so one pass connects both engines. The Google key is read-only; the Bing key can also submit URLs for your own verified sites, and the prompt says so. WordPress logins (`WP_AUTH_*`) are never shared.
@@ -269,7 +269,7 @@ You can also add them by hand under Settings > Secrets and variables > Actions. 
 | `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | The AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY` also enables drafting: intros, FAQs, outlines, titles and Reddit replies |
 | `GSC_SERVICE_ACCOUNT_JSON`, `BING_API_KEY` | Live Search Console, GA4 and Bing data (traffic, crawl stats, crawl issues), the same secrets as the Amazon engine. With the Google secret, the Search Console analysis compares the two windows page by page and URL Inspection runs daily. With the Bing key, URLs are submitted to Bing daily. Without them, data is read from `douphealth/amazon-optimization` |
 | `WP_AUTH_<DOMAIN>` (e.g. `WP_AUTH_PLANTASTICHAVEN_COM` = `user:application password`) | The WordPress fixer for that site |
-| `INDEXNOW_KEY` | Same-day IndexNow submission when `submit_to_index: true` |
+| `INDEXNOW_KEY` | Optional, not needed: Bing URL Submission already covers Bing. If set, same-day IndexNow submission when `submit_to_index: true`; without it run records say IndexNow "not used" |
 | `SLACK_WEBHOOK_URL` / `DISCORD_WEBHOOK_URL` / `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | Posts to the report channel |
 | `SLACK_OWNER_WEBHOOK_URL` / `DISCORD_OWNER_WEBHOOK_URL` / `TELEGRAM_OWNER_CHAT_ID` | DMs to the owner (escalations, panel proposals, the weekly draft) |
 | `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USER_AGENT` | Fresh Reddit threads. Reddit requires approved API access |
@@ -286,7 +286,9 @@ So the engine treats two kinds of refusal as unverifiable, not as regressions:
 - a bot challenge page, because the real crawler skips it;
 - a plain refusal that a normal browser fetch from the same runner also gets, because then the runner itself is blocked.
 
-Unverifiable pages are skipped for the day. The baseline keeps yesterday's values, and one action asks you to let the runner through. A plain refusal that a browser does not get is a real crawler block and is reported.
+Unverifiable pages are skipped for the day. The baseline keeps yesterday's values. A plain refusal that a browser does not get is a real crawler block and is reported.
+
+Where the runner cannot see a page as Googlebot, Google's own fetch stands in (a challenge on AI crawlers alone is not covered, as Google's fetch says nothing about it): a URL Inspection row with a successful page fetch, indexing allowed and a last crawl at most 120 days old makes the page "verified by Google's fetch on <last crawl>". That is never a live check, so it raises and closes no regression. When it covers 90% of the pages the runner cannot see, nothing is asked of you (the bypass below stays optional); otherwise one action asks you to let the runner through. Where AI crawlers are walled from the runner, an owner-recorded fetch from an outside address (`data/crawl/outside-checks.json`) is cited as information: "AI crawlers: not verifiable from GitHub's runners; reachable from an outside address on <date>".
 
 To let the runner through, the repository's `AEO_BYPASS_TOKEN` secret holds a random token, with a git-ignored copy in `.secrets/aeo-bypass-token`. The engine sends it as an `X-AEO-Engine` header, only to the domains in `sites.yaml`. One Cloudflare WAF rule per zone, placed first, lets requests with that exact header skip the remaining custom rules, rate limiting, managed rules and the legacy security checks, plus Super Bot Fight Mode on Pro plans and above. `infra/cloudflare_bypass.py` adds or updates that rule on every zone. It needs a Cloudflare API token with Zone > Zone > Read and Zone > WAF > Edit; add Zone > Bot Management > Read to also see the Bot Fight Mode status:
 
@@ -350,14 +352,14 @@ Add `--no-post` to write reports without delivering them.
 `python -m aeo site` builds a static dashboard into `dist/`; Cloudflare Pages builds it on every push (`npm run build`, output `dist`) at https://aeo-optimization.pages.dev.
 - **Views:** Today, Decisions (inbox and content refreshes), Growth plan (90-day plan, actions), Search & indexation, AI answers (answers, citation targets, brand and competitors, crawlers), Pages, Monetization, Autopilot (runs and schedule, reports) and Settings, plus one page per site. Deep links (`#/refresh/<id>`, `#/site/<domain>`) work.
 - **Technical:** plain HTML, CSS and JS with a strict Content-Security-Policy and no outside requests; light and dark, phone width, keyboard accessible.
-- **Buttons:** they act through the control API when remote control is on (see `docs/control-and-refresh.md` and `infra/setup_remote.py`). Until then, each shows the equivalent GitHub "Run workflow" and CLI command.
+- **Buttons:** without a control API session (the default) they act through GitHub: a decision opens a prefilled issue that the owner submits, Run now opens the autopilot workflow (see `docs/control-and-refresh.md`). With the optional control API behind Cloudflare Access (`infra/setup_remote.py`) they act directly.
 - **Privacy:** `infra/setup_remote.py` also puts the dashboard behind a Cloudflare Access login. The data in this repository is public while the repository is public.
 
 ## Safety
 
 The rules from the skills, enforced in code:
 
-- Read-only on every third party. The engine never posts, comments, votes, emails, submits forms or signs up anywhere. Reddit replies and outreach are drafts for the owner.
+- Read-only on every third party. The engine never posts, comments, votes, emails, submits forms or signs up anywhere. Reddit replies and outreach are drafts for the owner. Its only comments are in this repository: one reply on the owner's decision issue or comment, and the owner inbox comment.
 - It never changes the question panel without the owner's approval.
 - The weekly report is published only after explicit approval. Silence is never approval.
 - DMs go only to the owner destination, and no message @-mentions anyone.
@@ -365,8 +367,10 @@ The rules from the skills, enforced in code:
   - keeps a backup and a WordPress revision;
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
+- `duplicate_draft` (on for the sites with their own `auto_fix` list) handles two published posts at one address: when a page-cache-bypassing fetch shows the live page serving the recorded post, the other copy is set to draft (never trash, never delete), one per site per run, within the daily cap. A JSON backup of its id, status, slug, link and modified date comes first; if the address then stops answering 200 with the kept post, the copy is restored at once and read back against the backup (a mismatch becomes an owner action).
+- Search Console checks only the owner can read (manual actions, security issues, removals, crawl stats) are recorded in `data/google/search-console-checks.json` with the day they were read. With no manual action or security issue on record from the last 90 days, a suppressed site is a watch item, not an ask.
 - Content refreshes publish only after the owner approves them (unless `refresh` is in a site's `auto_fix`). Each one is a list of exact edits found by visible text. Required edits all apply or nothing is saved. Every image, affiliate link and product box survives, and so does every other link unless an edit names it. New text may link only to the site's own live pages. The post may not shrink by more than 10%. A refresh whose anchors no longer match the live post is marked stale, never forced.
-- The dashboard's buttons write only through Cloudflare Access (a verified login) and only write a decision file to `control/decisions/` or start a run; the engine applies decisions with the same rules as the CLI.
+- The dashboard's buttons write only through Cloudflare Access (a verified login) or through an issue that only the repository owner's account can make count (GitHub's author_association, checked twice), and only write a decision file to `control/decisions/` or start a run; the engine applies decisions with the same rules as the CLI.
 - Answer boxes use only facts from the page itself. Every number must already appear in the page, or the box is not saved.
 - Internal links go only on a phrase that already sits in a paragraph of the source page: never in headings, existing links, the answer box, callouts, quotes, tables, product or affiliate boxes, reference lists, or pages about the site (about, editorial policy, methodology, disclaimers). The edit is made in a fresh copy of the post, and a post gets at most one engine edit per run, each with its own backup. At most 3 engine links per post, 10 per site per run, two per target.
 - Estimates are labelled: est. on every projection, confidence and effort stated per gap type, overlapping findings counted once, clicks, AI visibility and money never added together.

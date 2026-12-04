@@ -21,10 +21,10 @@ import re
 from collections import Counter
 from datetime import date
 
-from .. import store
+from .. import notify, scchecks, store
 from ..config import Config
 from ..searchdata import load as load_search
-from .indexation import bucket
+from .indexation import TRIAGE_REMEDY, bucket
 
 STALE_DAYS = 10            # Search Console data lags 2-3 days; a weekly copy is up to 10 days old
 SECRETS = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
@@ -183,11 +183,13 @@ def coverage_text(low: list[tuple[str, dict]]) -> str:
                 and v["inspection"].get("indexed_unseen")))
 
 
-def index_loss_text(lost: list[tuple[str, dict]]) -> str:
+def index_loss_text(lost: list[tuple[str, dict]], today: date | None = None) -> str:
     """URL Inspection says Google has not indexed most of the sitemap: the low Search Analytics coverage is real.
     Where the indexation check found a site-level suppression (Google has almost stopped crawling the site), the Do
-    next is the owner's Search Console checks instead of links and recrawls."""
-    parts, suppressed = [], []
+    next is the owner's Search Console checks instead of links and recrawls; where the owner has already read no
+    manual action and no security issue (scchecks.manual_clear), nothing is asked: the site is watched and the
+    content-triage queue is the remedy."""
+    parts, suppressed, checked = [], [], {}
     for d, v in lost:
         ev = v["inspection"]
         when = ev["date"] if ev["oldest"] == ev["date"] else f"{ev['oldest']} to {ev['date']}"
@@ -195,17 +197,24 @@ def index_loss_text(lost: list[tuple[str, dict]]) -> str:
         sup = (store.read_json(store.data("indexation", f"{d}.json"), {}) or {}).get("suppression") or {}
         crawl = ""
         if sup.get("suppressed"):
-            suppressed.append(d)
             crawl = f"; Google crawled {sup['crawled_30d']} of {sup['total']} within 30 days ({sup['crawl_recency']:.1%})"
+            clear = scchecks.manual_clear(d, today)
+            if clear:
+                checked[d] = clear
+            else:
+                suppressed.append(d)
         parts.append(f"{d} {ev['indexed']} of {ev['inspected']} inspected sitemap URLs indexed ({states}; inspected {when}), "
                      f"Search Analytics sees {v['pages']} page(s){crawl}")
     head = "Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: " + "; ".join(parts)
-    if suppressed:
-        rest = [d for d, _ in lost if d not in suppressed]
-        return (head + f". Do next: Owner ({', '.join(suppressed)}: site-level suppression, Google has almost stopped crawling): "
-                "Search Console > Security & Manual actions (manual actions and security issues), Indexing > Removals, "
-                "Settings > Crawl stats; if there is a manual action, fix the stated issue and file a reconsideration "
-                "request. Links and recrawl requests will not move a suppressed site"
+    watch = "".join(f". {d}: No manual action or security issue (checked {c}): Google's algorithmic quality judgement is "
+                    f"limiting crawling; watch, the remedy is {TRIAGE_REMEDY}" for d, c in checked.items())
+    if suppressed or checked:
+        rest = [d for d, _ in lost if d not in suppressed and d not in checked]
+        ask = (f". Do next: Owner ({', '.join(suppressed)}: site-level suppression, Google has almost stopped crawling): "
+               "Search Console > Security & Manual actions (manual actions and security issues), Indexing > Removals, "
+               "Settings > Crawl stats; if there is a manual action, fix the stated issue and file a reconsideration "
+               "request. Links and recrawl requests will not move a suppressed site") if suppressed else ""
+        return (head + ask + watch
                 + (f". {', '.join(rest)}: agent: link the unindexed URLs from indexed pages (internal-link plan); Eng: keep "
                    "the sitemap to indexable, canonical, 200 URLs" if rest else ""))
     return (head + ". Do next: agent: link the unindexed URLs from indexed pages (internal-link plan); "
@@ -221,7 +230,9 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     # written when freshness still sat inside the site's entry has it moved out
     old_sites = old.get("sites") if isinstance(old.get("sites"), dict) else {}
     old_fresh = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
-    report = {"checked": str(today), "secrets_in_this_run": env, "problems": [], "sites": {}}
+    # inbox: owner DMs can reach the "AEO inbox" issue in this run (GitHub Actions with its token), which counts as a
+    # delivery channel for "Unlock next" when no Telegram/Slack/Discord owner channel is set
+    report = {"checked": str(today), "secrets_in_this_run": env, "inbox": notify.inbox_available(), "problems": [], "sites": {}}
     fresh: dict[str, dict] = {}
     for d, v in old_sites.items():
         if d not in known or not isinstance(v, dict):
@@ -258,7 +269,7 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     if suspect:
         problems.append({"kind": "gsc_coverage", "sites": [d for d, _ in suspect], "text": coverage_text(suspect)})
     if lost:
-        problems.append({"kind": "index_coverage", "sites": [d for d, _ in lost], "text": index_loss_text(lost)})
+        problems.append({"kind": "index_coverage", "sites": [d for d, _ in lost], "text": index_loss_text(lost, today)})
     overdue = [{"site": d, "source": src, **{k: f.get(k) for k in ("age_days", "max_age_days", "status", "end")}}
                for d, v in sorted(fresh.items())
                for src, f in v.items() if isinstance(f, dict) and f.get("status") != "ok"]
@@ -287,7 +298,7 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
             "api": {k: v for k, v in env.items() if k in ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY")}}
 
 
-def freshness_line(domain: str) -> str:
+def freshness_line(domain: str, today: date | None = None) -> str:
     """One standup line when this site's search data is stale or missing; empty when fresh."""
     rep = store.read_json(store.data("connections.json"), {}) or {}
     v = (rep.get("sites") or {}).get(domain)
@@ -300,7 +311,10 @@ def freshness_line(domain: str) -> str:
     ev = gsc.get("inspection") if isinstance(gsc.get("inspection"), dict) else {}
     if coverage and gsc.get("coverage_cause") == "index_loss" and _d(ev.get("date")):
         sup = ((store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}).get("suppression") or {})
-        todo = ("site-level suppression: check Search Console → Security & Manual actions, Removals and Crawl stats"
+        clear = scchecks.manual_clear(domain, today) if sup.get("suppressed") else None
+        todo = (f"no manual action or security issue (checked {clear}): Google's algorithmic quality judgement is "
+                "limiting crawling; watch, remedy: the content-triage queue" if clear else
+                "site-level suppression: check Search Console → Security & Manual actions, Removals and Crawl stats"
                 if sup.get("suppressed") else "internal links, sitemap hygiene, recrawl")
         coverage = (f"Google indexes {ev.get('indexed', 0)} of {ev.get('inspected', 0)} inspected sitemap URLs "
                     f"(URL Inspection {store.fmt_short(_d(ev['date']))}) → index loss, not the property: {todo}")

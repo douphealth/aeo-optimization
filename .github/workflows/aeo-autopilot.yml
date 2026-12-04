@@ -109,6 +109,11 @@ jobs:
     concurrency:
       group: aeo-engine
       cancel-in-progress: false
+    # issues: write for the owner inbox only: with no owner DM channel set, the run adds one comment per slot to the
+    # open "AEO inbox" issue (aeo/notify.py flush_inbox), with this job's own token
+    permissions:
+      contents: write
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -168,6 +173,7 @@ jobs:
           APPLY: ${{ github.event_name != 'workflow_dispatch' || inputs.apply_fixes }}
           FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full_crawl || false }}
           POST: ${{ github.event_name != 'workflow_dispatch' || inputs.post }}
+          GITHUB_TOKEN: ${{ github.token }}   # the owner inbox issue (no delivery secret needed); never printed
         run: |
           args=("$CMD")
           if [ -n "$EXTRA" ]; then read -r -a extra <<< "$EXTRA"; args+=("${extra[@]}"); fi

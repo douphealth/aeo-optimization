@@ -98,6 +98,8 @@ test("bad requests are refused", async () => {
   const t = await good();
   assert.match((await call("decide", { method: "POST", token: t, body: { kind: "refresh", target: "x", decision: "publish" } })).error, /unknown decision/);
   assert.match((await call("decide", { method: "POST", token: t, body: { kind: "fix", target: "a.com:delete_all", decision: "enable" } })).error, /site:fix/);
+  // the duplicate_draft switch exists (aeo/control.py FIXES): it is accepted, not refused as an unknown fix
+  assert.equal((await call("decide", { method: "POST", token: t, body: { kind: "fix", target: "a.com:duplicate_draft", decision: "disable" } })).error, undefined);
   assert.equal((await call("decide", { method: "POST", token: t, origin: "https://evil.example", body: { kind: "action", target: "1", decision: "done" } })).error, "bad request");
   assert.match((await call("decide", { method: "POST", body: { kind: "action", target: "1", decision: "done" } })).error, /no Cloudflare Access login/);
   assert.match((await call("run", { method: "POST", token: t, body: { command: "rm -rf" } })).error, /not allowed/);
