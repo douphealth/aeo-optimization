@@ -56,6 +56,9 @@ class Site:
     skip_sitemaps: str = ""
     gsc_property: str = ""
     ga4_properties: list[str] = field(default_factory=list)
+    # "primary": AI referrals come from the first readable property, the others are only reported; "separate": the
+    # properties measure separate streams (different hosts or apps), so their sessions are added together
+    ga4_streams: str = "primary"
     bing_site: str = ""
     wordpress: bool = True
     auto_fix: list[str] | None = None        # None = the portfolio default
@@ -85,6 +88,8 @@ class Site:
                     or not math.isfinite(self.value_per_visit) or self.value_per_visit < 0):
                 raise ValueError(f"{self.domain}: value_per_visit must be a finite nonnegative revenue per organic visit")
         self.comparisons_used = _names(self.comparisons_used, f"{self.domain}: comparisons_used")
+        if self.ga4_streams not in ("primary", "separate"):
+            raise ValueError(f"{self.domain}: ga4_streams must be \"primary\" or \"separate\", not {self.ga4_streams!r}")
 
     @property
     def home(self) -> str:

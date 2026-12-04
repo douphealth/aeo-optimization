@@ -230,7 +230,9 @@ def plan(cfg: Config, site: Site, reg: dict, day: date, budget: int, engines=Non
         if not a.get("error"):
             key = (a["qid"], a["engine"])
             last[key] = max(last.get(key, ""), a["created"])
-    asked_today = {(a["qid"], a["engine"]) for a in history if a["created"][:10] == str(day)}
+    # asked on `day` = filed under that day's file. `created` is a UTC wall-clock stamp (a reused copy's is the time it
+    # was filed), so it names another date for a catch-up run, a run in another time zone than UTC, or a test's fixed day
+    asked_today = {(a["qid"], a["engine"]) for a in store.read_jsonl(store.data("answers", site.domain, f"{day}.jsonl"))}
     pairs = [(q, e) for q in reg.get("questions", []) for e in engines if (q["id"], e.name) not in asked_today]
     # never asked first, then oldest; brand questions break ties (they drive escalations)
     pairs.sort(key=lambda qe: (last.get((qe[0]["id"], qe[1].name), ""), qe[0]["monitor"] != "brand"))

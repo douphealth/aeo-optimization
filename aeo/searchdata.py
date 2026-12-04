@@ -467,51 +467,155 @@ def _ga4_report_meta(sess, prop: str, body: dict) -> tuple[list[dict], dict]:
             return rows, meta
 
 
-AI_REFERRAL_FIELDS = ["date", "source", "landing", "sessions", "new_users", "key_events", "channel"]
+AI_REFERRAL_FIELDS = ["date", "source", "landing", "sessions", "new_users", "key_events", "channel", "property"]
+# ai_referrals_history.csv: every AI-referral row ever pulled, per property, so a period can be compared with the one
+# before it. Each pull re-fetches a property's last REFETCH_DAYS covered days (GA4 still adds late hits to them) and
+# replaces exactly those rows; a property's first pull goes AI_BOOTSTRAP_DAYS back.
+AI_HISTORY = "ai_referrals_history.csv"
+AI_HISTORY_FIELDS = ["date", "property", "source", "landing", "channel", "sessions", "new_users", "key_events"]
+AI_WINDOW_DAYS = 35          # ai_referrals.csv keeps the window its readers have always had
+AI_BOOTSTRAP_DAYS = 63       # 28 days, the 28 before them, and a week to spare
+AI_HISTORY_KEEP_DAYS = 400
+
+
+def _ga4_ai_body(start: date, end: date) -> dict:
+    return {
+        "dateRanges": [{"startDate": str(start), "endDate": str(end)}],
+        "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "landingPage"}, {"name": "sessionDefaultChannelGroup"}],
+        "metrics": [{"name": "sessions"}, {"name": "newUsers"}, {"name": "keyEvents"}],
+        # a known AI source, or a session GA4 itself files under the AI Assistant channel
+        "dimensionFilter": {"orGroup": {"expressions": [
+            {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": GA4_AI_REGEX, "caseSensitive": False}}},
+            {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": GA4_AI_CHANNEL}}},
+        ]}},
+    }
+
+
+def _http_status(exc: Exception) -> int | None:
+    code = getattr(getattr(exc, "response", None), "status_code", None)
+    return code if isinstance(code, int) else None
+
+
+def _day(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10]) if v else None
+    except ValueError:
+        return None
 
 
 def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
+    """AI referrals from every configured GA4 property into ai_referrals_history.csv (rows tagged by property), each
+    property's status in meta.json `ga4_properties` (a 403 is "no_access", for the doctor), and ai_referrals.csv: the
+    last AI_WINDOW_DAYS of the stream readers use. Two properties of one site are never added together unless
+    sites.yaml says they measure separate streams (`ga4_streams: separate`); by default the first readable property is
+    the stream and the others are reported. True when at least one property was read."""
     if not site.ga4_properties:
         return False
-    start, end = today - timedelta(days=35), today - timedelta(days=1)
-    for prop in site.ga4_properties:
-        body = {
-            "dateRanges": [{"startDate": str(start), "endDate": str(end)}],
-            "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "landingPage"}, {"name": "sessionDefaultChannelGroup"}],
-            "metrics": [{"name": "sessions"}, {"name": "newUsers"}, {"name": "keyEvents"}],
-            # a known AI source, or a session GA4 itself files under the AI Assistant channel
-            "dimensionFilter": {"orGroup": {"expressions": [
-                {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": GA4_AI_REGEX, "caseSensitive": False}}},
-                {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": GA4_AI_CHANNEL}}},
-            ]}},
-        }
+    f = folder(site.domain)
+    meta = store.read_json(f / "meta.json", {}) or {}
+    old = meta.get("ga4_properties") if isinstance(meta.get("ga4_properties"), dict) else {}
+    history = _read_csv(f / AI_HISTORY)
+    end = today - timedelta(days=1)
+    props = list(dict.fromkeys(str(p) for p in site.ga4_properties))
+    status: dict[str, dict] = {}
+    read: list[str] = []
+    for prop in props:
+        before = old.get(prop) if isinstance(old.get(prop), dict) else {}
+        cov = before.get("history") if isinstance(before.get("history"), dict) else {}
+        c_start, c_end = _day(cov.get("start")), _day(cov.get("end"))
+        start = min(c_end - timedelta(days=REFETCH_DAYS - 1), end) if c_start and c_end else end - timedelta(days=AI_BOOTSTRAP_DAYS - 1)
         try:
-            got = _ga4_report(sess, str(prop), body)
+            got = _ga4_report(sess, prop, _ga4_ai_body(start, end))
         except Exception as exc:
-            log(f"[{site.domain}] GA4 {prop}: {exc}")
+            code = _http_status(exc)
+            state = "no_access" if code in (401, 403) else "error"
+            status[prop] = {**{k: v for k, v in before.items() if k == "history"}, "status": state, "http": code,
+                            "error": f"{type(exc).__name__}: {str(exc)[:160]}", "checked": str(today)}
+            log(f"[{site.domain}] GA4 {prop}: " + ("403, no access for the service account" if code == 403 else f"{exc}"))
             continue
         rows = []
         for row in got:
             d, src, landing, channel = (v["value"] for v in row["dimensionValues"])
             sessions, new_users, key_events = (float(v["value"]) for v in row["metricValues"])
-            rows.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "source": src, "landing": landing,
-                         "sessions": int(sessions), "new_users": int(new_users), "key_events": int(key_events), "channel": channel})
-        _write_csv(folder(site.domain) / "ai_referrals.csv", AI_REFERRAL_FIELDS, rows)
-        _meta(site.domain, "ga4", {"source": "api", "property": str(prop), "start": str(start), "end": str(end),
-                                   "channels": [GA4_AI_CHANNEL, "source regex"]})
-        assistant = sum(x["sessions"] for x in rows if x["channel"] == GA4_AI_CHANNEL)
-        log(f"[{site.domain}] GA4: {sum(x['sessions'] for x in rows)} AI-referral sessions in 35 days "
-            f"({assistant} in GA4's AI Assistant channel; {prop})")
+            rows.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "property": prop, "source": src, "landing": landing, "channel": channel,
+                         "sessions": int(sessions), "new_users": int(new_users), "key_events": int(key_events)})
+        history = [r for r in history if not (r.get("property") == prop and str(r.get("date")) >= str(start))] + rows
+        status[prop] = {"status": "ok", "http": 200, "checked": str(today),
+                        "history": {"start": str(min(c_start, start) if c_start else start), "end": str(end)},
+                        "fetched": {"start": str(start), "end": str(end)}, "sessions_fetched": sum(r["sessions"] for r in rows)}
+        read.append(prop)
+        log(f"[{site.domain}] GA4 {prop}: {sum(r['sessions'] for r in rows)} AI-referral sessions {start}..{end}")
+    keep_from = str(end - timedelta(days=AI_HISTORY_KEEP_DAYS))
+    history = sorted((r for r in history if str(r.get("date")) >= keep_from),
+                     key=lambda r: (r["date"], r.get("property", ""), r.get("source", ""), r.get("landing", "")))
+    for s in status.values():
+        h = s.get("history")
+        if h and h["start"] < keep_from:
+            h["start"] = keep_from
+    covered = [p for p in props if (status.get(p) or {}).get("history")]
+    stream = covered if site.ga4_streams == "separate" else covered[:1]
+    for p in props:
+        status[p]["role"] = "stream" if p in stream else ("reported" if p in covered else "unreadable")
+    _meta(site.domain, "ga4_properties", status)
+    if not read:
+        return False
+    _write_csv(f / AI_HISTORY, AI_HISTORY_FIELDS, history)
+    _meta(site.domain, "ga4_stream", {"mode": site.ga4_streams, "properties": stream, "updated": str(today)})
+    covs = [status[p]["history"] for p in stream]
+    s_start = max(_day(c["start"]) for c in covs)
+    s_end = min(_day(c["end"]) for c in covs)
+    w_start = max(s_start, s_end - timedelta(days=AI_WINDOW_DAYS - 1))
+    window = [r for r in history if r.get("property") in stream and str(w_start) <= str(r["date"]) <= str(s_end)]
+    _write_csv(f / "ai_referrals.csv", AI_REFERRAL_FIELDS, window)
+    _meta(site.domain, "ga4", {"source": "api", "property": stream[0], "properties": stream, "streams": site.ga4_streams,
+                               "start": str(w_start), "end": str(s_end), "channels": [GA4_AI_CHANNEL, "source regex"],
+                               "history": AI_HISTORY})
+    assistant = sum(int(_num(x["sessions"])) for x in window if x["channel"] == GA4_AI_CHANNEL)
+    others = [p for p in covered if p not in stream]
+    log(f"[{site.domain}] GA4: {sum(int(_num(x['sessions'])) for x in window)} AI-referral sessions {w_start}..{s_end} "
+        f"({assistant} in GA4's AI Assistant channel; {'+'.join(stream)})"
+        + (f"; also readable, reported only: {', '.join(others)}" if others else ""))
+    primary = stream[0]
+    if primary in read:
         try:
-            pull_ga4_affiliate(site, sess, str(prop), today, log=log)
+            pull_ga4_affiliate(site, sess, primary, today, log=log)
         except Exception as exc:   # the AI-referral file above stands on its own
             log(f"[{site.domain}] GA4 affiliate clicks skipped: {type(exc).__name__}: {exc}")
         try:
-            pull_ga4_revenue(site, sess, str(prop), today, log=log)
+            pull_ga4_revenue(site, sess, primary, today, log=log)
         except Exception as exc:   # optional: never undoes the files above
             log(f"[{site.domain}] GA4 revenue skipped: {type(exc).__name__}: {exc}")
-        return True
-    return False
+    return True
+
+
+def ai_stream(domain: str) -> tuple[list[dict], dict]:
+    """(AI-referral rows, coverage) of the stream readers compare: the history's rows of the stream properties, covered
+    from the latest first day to the earliest last day among them; else ai_referrals.csv alone (a sibling copy or a
+    pull from before the history existed), covered by the pull's own window, or by its first and last row's dates.
+    Coverage `basis` says which. No file: ([], {"source": None, ...})."""
+    f = folder(domain)
+    meta = store.read_json(f / "meta.json", {}) or {}
+    stream = meta.get("ga4_stream") if isinstance(meta.get("ga4_stream"), dict) else {}
+    pmeta = meta.get("ga4_properties") if isinstance(meta.get("ga4_properties"), dict) else {}
+    props = [str(p) for p in stream.get("properties") or []]
+    covs = [(pmeta.get(p) or {}).get("history") for p in props]
+    if props and all(isinstance(c, dict) and c.get("start") and c.get("end") for c in covs) and (f / AI_HISTORY).exists():
+        rows = [r for r in _read_csv(f / AI_HISTORY) if r.get("property") in props]
+        return rows, {"source": AI_HISTORY, "properties": props, "start": max(c["start"] for c in covs),
+                      "end": min(c["end"] for c in covs), "basis": "the GA4 pulls' covered days"}
+    path = f / "ai_referrals.csv"
+    if not path.exists():
+        return [], {"source": None, "properties": [], "start": None, "end": None, "basis": None}
+    rows = _read_csv(path)
+    ga4 = meta.get("ga4") if isinstance(meta.get("ga4"), dict) else {}
+    if ga4.get("source") == "api" and ga4.get("start") and ga4.get("end"):   # a sibling's dates describe its source totals
+        start, end, basis = str(ga4["start"]), str(ga4["end"]), "the GA4 pull's window"
+    else:
+        dates = sorted(str(r.get("date")) for r in rows if r.get("date"))
+        start, end = (dates[0], dates[-1]) if dates else (None, None)
+        basis = "first and last day with an AI-referral row (the pull's window is not recorded)"
+    props = sorted({str(r["property"]) for r in rows if r.get("property")}) or ([str(ga4["property"])] if ga4.get("property") else [])
+    return rows, {"source": "ai_referrals.csv", "properties": props, "start": start, "end": end, "basis": basis}
 
 
 # ---------------- GA4 revenue per channel (the Search Console window) ----------------

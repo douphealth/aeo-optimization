@@ -359,7 +359,8 @@ def test_without_keys_the_run_is_a_silent_no_op(home):
 def test_lost_citation_without_engines_makes_no_request(home):
     _registry(A, ["best misting fan?"])
     out = lost_citation.run(_ctx(_cfg()), A)
-    assert out == {"flags": 0, "skipped": "no engines"}
+    assert out["flags"] == 0 and out["skipped"] == "no engines" and "post" not in out
+    assert out["ai_referrals"] == "AI referrals n/a" and out["ai_raised"] == 0
 
 
 def test_budget_is_shared_and_persisted_so_a_rerun_never_exceeds_it(home, monkeypatch):
