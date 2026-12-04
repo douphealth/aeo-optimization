@@ -29,6 +29,24 @@ jobs:
     timeout-minutes: 10
     environment: aeo-tick
     steps:
+      - name: Guard against a spinning chain
+        id: guard
+        # the environment's wait timer is what spaces ticks; if it is ever removed (or the environment re-created
+        # without it), a tick less than 40 minutes after the previous one dispatches nothing at all, so neither the
+        # tick chain nor the autopilot's re-arm can spin. The cron restarts the chain.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          ok=true
+          prev=$(gh run list --workflow aeo-tick.yml --limit 5 --json databaseId,createdAt \
+                 --jq "[.[] | select(.databaseId != $RUN_ID)][0].createdAt // empty") || prev=""
+          if [ -n "$prev" ] && [ $(( $(date -u +%s) - $(date -u -d "$prev" +%s) )) -lt 2400 ]; then
+            ok=false
+            echo "::warning::previous tick started less than 40 minutes ago: dispatching nothing (the cron restarts the chain)"
+          fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: main
@@ -42,23 +60,14 @@ jobs:
         id: wake
         run: python3 -m aeo.wake
       - name: Start the autopilot
-        if: ${{ steps.wake.outputs.due != 'none' }}
+        if: ${{ steps.guard.outputs.ok == 'true' && steps.wake.outputs.due != 'none' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh workflow run aeo-autopilot.yml --ref main -f command=autopilot -f slot=auto -f wake=true
       - name: Arm the next tick
-        if: ${{ always() }}
+        if: ${{ always() && steps.guard.outputs.ok == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
-        run: |
-          # guard against a spinning chain (the environment's wait timer removed): the previous tick must be 40+ min old
-          prev=$(gh run list --workflow aeo-tick.yml --limit 5 --json databaseId,createdAt \
-                 --jq "[.[] | select(.databaseId != $RUN_ID)][0].createdAt // empty")
-          if [ -n "$prev" ] && [ $(( $(date -u +%s) - $(date -u -d "$prev" +%s) )) -lt 2400 ]; then
-            echo "::warning::previous tick started less than 40 minutes ago: not re-arming (the cron restarts the chain)"
-            exit 0
-          fi
-          gh workflow run aeo-tick.yml --ref main
+        run: gh workflow run aeo-tick.yml --ref main || { sleep 20; gh workflow run aeo-tick.yml --ref main; }

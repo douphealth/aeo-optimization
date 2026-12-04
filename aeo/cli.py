@@ -72,14 +72,21 @@ def _weekday_steps(d) -> list[str]:
     return {2: ["panel", "compare"], 3: ["entity"], 4: ["generate"]}.get(wd, [])
 
 
-def _ran(d) -> set[str]:
-    """Steps that any run record of day `d` lists (the morning chain, a slot or a single command)."""
+def _ran(d, names: tuple[str, ...] | None = None) -> set[str]:
+    """Steps that a portfolio-wide run record of day `d` lists (the morning chain, a slot or a single command; only
+    `{d}-<name>.json` for the given names). A run limited to some sites (`--site`) never counts for the portfolio."""
     out: set[str] = set()
     folder = store.data("runs")
     if not folder.exists():
         return out
-    for p in folder.glob(f"{d}-*.json"):
-        steps = (store.read_json(p, {}) or {}).get("steps")
+    paths = [folder / f"{d}-{n}.json" for n in names] if names else folder.glob(f"{d}-*.json")
+    for p in paths:
+        if "-site-" in p.name or not p.exists():
+            continue
+        rec = store.read_json(p, {}) or {}
+        if rec.get("sites"):
+            continue
+        steps = rec.get("steps")
         if isinstance(steps, dict):
             out.update(steps)
     return out
@@ -111,7 +118,7 @@ def catch_up(day) -> tuple[list[str], bool]:
             seen |= _ran(day - timedelta(days=k))
         missed += [s for s in wanted if s not in seen and s not in missed]
     y = day - timedelta(days=1)
-    afternoon_missed = str(y) > first and not store.data("runs", f"{y}-afternoon.json").exists()         and "publish-index" not in _ran(y)
+    afternoon_missed = str(y) > first and "publish-index" not in _ran(y, ("afternoon", "publish-index"))
     return missed, afternoon_missed
 
 
@@ -476,7 +483,7 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap) ->
     if unknown:
         ap.error(f"unknown command: {cmd}")
     summary = {"day": str(day), "slot": args.slot if cmd == "autopilot" else cmd, "steps": {}}
-    if cmd == "autopilot" and args.site:
+    if args.site:   # a site-limited run never stands in for the portfolio (resolve_slot, catch_up)
         summary["sites"] = sorted(args.site)
     started = time.monotonic()
     current: dict = {}

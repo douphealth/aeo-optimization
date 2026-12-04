@@ -469,9 +469,10 @@ def meta_jobs(ctx: Ctx, rows: dict, fixes: list[dict]) -> list[dict]:
 # a sentence ends at . ! or ? (closing quotes or brackets may follow) before a space or the end, not after an
 # abbreviation or an initial; a clause ends at ; : a spaced dash, or a comma that opens a new clause (", and what
 # light…"). A comma between list items is no clause end: a cut there leaves a broken list ("what light, watering.")
-SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]*(?=\s|$)")
-ABBREVIATION = re.compile(r"(?:\b(?:e\.g|i\.e|etc|vs|approx|incl|dr|mr|mrs|ms)|\b[A-Za-z]\.[A-Za-z]|(?:^|\s)[A-Z])$", re.I)
-CLAUSE_END = re.compile(r"(?:[;:]|\s[-–—]|,(?=\s+(and|or|nor|but|so|yet|while|which|who|whose|where|when|with|without|"
+SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]*(?=\s+[\"“‘(]?[A-Z]|\s*$)")
+ABBREVIATION = re.compile(r"(?:\b(?:e\.g|i\.e|etc|vs|approx|incl|dr|mr|mrs|ms|no|nos|st|mt|vol|fig|oz|ft|lbs?|in|inc|ltd|co|"
+                          r"jr|sr|est|min|max|ca|cf|al)|\b[A-Za-z]\.[A-Za-z]|(?:^|\s)[A-Z])$", re.I)
+CLAUSE_END = re.compile(r"(?:[;:]|(?<!\d)\s[-–—](?!\s*\d)|,(?=\s+(and|or|nor|but|so|yet|while|which|who|whose|where|when|with|without|"
                         r"including|plus|from|because|although|though|then|whether)\b))(?=\s)", re.I)
 # after another comma in the same sentence these start a list item, not a clause: "a, b, and c", "who…, how…, when…"
 LIST_JOIN = ("and", "or", "nor", "when", "where", "who", "whose", "whether")
@@ -497,7 +498,13 @@ def trim_description(text: str) -> str | None:
         cut = cut if cut[-1:] in (".", "!", "?") else cut + "."
         if DESC_FLOOR <= len(cut) <= DESC_CUT and (best is None or len(cut) > len(best)):
             best = cut
-    return best
+    return best if best and _balanced(best) else None
+
+
+def _balanced(text: str) -> bool:
+    """No bracket or quote left open (a cut inside "(models from 2024 - 2026: …" must not ship)."""
+    return (text.count("(") == text.count(")") and text.count("[") == text.count("]")
+            and text.count('"') % 2 == 0 and text.count("“") == text.count("”"))
 
 
 def redirect_findings(site: Site) -> tuple[dict, list, str]:
@@ -517,8 +524,8 @@ def redirect_findings(site: Site) -> tuple[dict, list, str]:
         src = str(link["source"])
         href = urljoin(src, html.unescape(str(link["href"])).strip()).split("#")[0]
         status, final = link.get("status"), link.get("final_status")
-        if status == 404 or final == 404:
-            broken.append({"source": src, "href": href, "status": 404})
+        if status in (404, 410) or final in (404, 410):
+            broken.append({"source": src, "href": href, "status": status if status in (404, 410) else final})
             continue
         loc = urljoin(href, str(link.get("location") or ""))
         if (status in REDIRECT_KEPT and link.get("location") and host(href) == own and host(loc) == own
@@ -625,13 +632,14 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list 
     for key, posts in seen.items():
         if len(posts) < 2 or (key not in out and duplicates is None):
             continue
+        unknown = False
         try:
             served = wp.find(posts[0]["link"])
         except Exception:      # NoAccess, network: an address the engine cannot resolve is never edited
-            served = None
+            served, unknown = None, True
         if duplicates is not None:
             duplicates.append({"url": posts[0]["link"], "post_ids": [p["id"] for p in posts],
-                               "served_id": served["id"] if served else None})
+                               "served_id": served["id"] if served else None, **({"unknown": True} if unknown else {})})
         if key not in out:
             continue
         if served:
@@ -652,15 +660,23 @@ def duplicates_found(ctx: Ctx, site: Site, dupes: list[dict]) -> None:
                 store.close_action(r["id"], ctx.day, f"no duplicate permalinks in the post listing on {ctx.day}")
         return
     parts = []
+    known = [d for d in dupes if not d.get("unknown")]
+    if not known:      # every lookup failed this run: say nothing rather than guess which copy to trash
+        return
+    dupes = known
     for d in dupes[:5]:
         others = [str(i) for i in d["post_ids"] if i != d["served_id"]]
         parts.append(f"move the unserved copy to trash (post {', '.join(others)}) at {d['url']}; the live page serves post {d['served_id']}"
                      if d["served_id"] else
                      f"{d['url']} has posts {', '.join(others)} and the live page names none of them: keep one, move the other to trash")
     more = f" (+{len(dupes) - 5} more in data/fixes/{site.domain}-duplicates.json)" if len(dupes) > 5 else ""
-    store.add_action(site.domain, f"{len(dupes)} address{'es have' if len(dupes) != 1 else ' has'} two published posts in WordPress: "
-                     + "; ".join(parts) + more, "fix", ctx.owner, link=dupes[0]["url"],
-                     evidence=f"post listing on {ctx.day}: {len(dupes)} duplicate permalinks", when=ctx.day, key=key)
+    text = (f"{len(dupes)} address{'es have' if len(dupes) != 1 else ' has'} two published posts in WordPress: "
+            + "; ".join(parts) + more)
+    evidence = f"post listing on {ctx.day}: {len(dupes)} duplicate permalinks"
+    row, created = store.add_action(site.domain, text, "fix", ctx.owner, link=dupes[0]["url"], evidence=evidence,
+                                    when=ctx.day, key=key)
+    if not created and row.get("action") != text:   # the list changed: the ask always names today's copies
+        store.update_action(row["id"], action=text, evidence=evidence)
 
 
 def _sibling_hold(site: Site, url: str, day) -> str:
@@ -958,6 +974,11 @@ def verify_redirect(href: str, site: Site) -> tuple[str | None, str]:
     """(final address, "") when `href` still redirects, within the site, to a page that answers 200 and names itself
     as canonical; (None, why) otherwise. A fresh GET as Googlebot, so a stale crawl is never trusted."""
     own = site.domain.lower().removeprefix("www.")
+    first = fetch_as(href, "Googlebot", follow=False)
+    if first.error or not first.status:
+        return None, f"the address was not fetched ({first.error or 'no answer'})"
+    if first.status not in REDIRECT_KEPT:
+        return None, f"the address answers HTTP {first.status}, not a permanent redirect"
     f = fetch_as(href, "Googlebot")
     if why := _live_ok(f):
         return None, why.replace("live page", "the address")
@@ -968,6 +989,8 @@ def verify_redirect(href: str, site: Site) -> tuple[str | None, str]:
         return None, f"redirects off the site's https address ({final})"
     if urlsplit(final).query:
         return None, f"the final address has a query string ({final})"
+    if not urlsplit(final).path.strip("/"):
+        return None, "redirects to the homepage (a removed page: left for the owner, never hard-coded)"
     canon = parse(final, f.text).canonical
     if not canon or exact_key(canon) != exact_key(final):
         return None, f"the final page's canonical is not itself ({canon or 'none'})"
@@ -1016,19 +1039,35 @@ def redirect_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, ke
     edit (wp.find, never a copy from earlier in the run)."""
     url = job["url"]
     rec = {"date": str(ctx.day), "url": url, "fix": "internal_redirect", "result": "skipped", "detail": ""}
-    mapping, why = {}, []
+    mapping, why, transient = {}, [], False
     for k in job["redirects"]:
         if k not in eligible:
             continue
         if k not in finals:
             finals[k] = verify_redirect(eligible[k]["href"], site)
         final, reason = finals[k]
-        if final:
+        if final and k + "@post" not in finals:
+            try:   # the final address must be a published post or page (never an archive or a soft 404)
+                finals[k + "@post"] = bool(wp.find(final))
+            except NoAccess:
+                raise
+            except Exception:
+                finals[k + "@post"] = None
+        if final and finals.get(k + "@post"):
             mapping[k] = final
+        elif final:
+            why.append(f"{eligible[k]['href']}: the final address is not a published post or page"
+                       if finals.get(k + "@post") is False else f"{eligible[k]['href']}: the final address could not be looked up")
+            if finals.get(k + "@post") is None:
+                transient = True
         else:
             why.append(f"{eligible[k]['href']}: {reason}")
+            if reason.startswith(("the address was not fetched", "the address answered a bot challenge")):
+                transient = True
     if not mapping:
         rec["detail"] = "; ".join(why) or "no redirecting address to change"
+        if transient and len(why) and all(("not fetched" in w or "bot challenge" in w or "could not be looked up" in w) for w in why):
+            rec["result"] = "deferred"     # a passing network error never parks the post for a week
         return rec
     post = wp.find(url)
     if not post:

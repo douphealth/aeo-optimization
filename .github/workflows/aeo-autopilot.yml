@@ -206,7 +206,8 @@ jobs:
   # A tick already waiting is replaced (the tick's concurrency group), so this never creates a second chain.
   rearm:
     needs: [gate, run]
-    if: ${{ always() }}
+    # only after a run that went ahead: a wake-up that yielded came from a tick that already armed its successor
+    if: ${{ always() && needs.gate.outputs.go != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

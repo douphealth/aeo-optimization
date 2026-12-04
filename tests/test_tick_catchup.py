@@ -80,10 +80,34 @@ def test_tick_chain_is_single_cheap_and_self_limiting():
     assert wf["concurrency"] == {"group": "aeo-tick", "cancel-in-progress": True}
     job = wf["jobs"]["tick"]
     assert job["environment"] == "aeo-tick" and job["timeout-minutes"] <= 10
-    sparse = job["steps"][0]["with"]["sparse-checkout"]
+    steps = job["steps"]
+    assert steps[0]["id"] == "guard"                     # the guard runs first and gates both dispatches
+    for st in steps:
+        if "gh workflow run" in st.get("run", ""):
+            assert "steps.guard.outputs.ok == 'true'" in st["if"]
+    assert "|| prev=" in steps[0]["run"]                  # a failed API call never ends the chain
+    sparse = next(st for st in steps if "with" in st)["with"]["sparse-checkout"]
     assert "aeo/wake.py" in sparse and "data/runs" in sparse
     run = "\n".join(s.get("run", "") for s in job["steps"])
     assert "python3 -m aeo.wake" in run and "-f wake=true" in run and "-lt 2400" in run
     ap = yaml.safe_load((ROOT / ".github/workflows/aeo-autopilot.yml").read_text(encoding="utf-8"))["jobs"]
-    assert ap["rearm"]["needs"] == ["gate", "run"] and ap["rearm"]["if"] == "${{ always() }}"
+    assert ap["rearm"]["needs"] == ["gate", "run"] and "needs.gate.outputs.go != 'false'" in ap["rearm"]["if"]
     assert "aeo-tick.yml" in ap["rearm"]["steps"][0]["run"]
+
+
+def test_site_limited_runs_never_stand_in_for_the_portfolio(home):
+    _run(home, "2026-11-27-morning.json", ["pull"])
+    p = home / "data" / "runs" / "2026-12-01-fix.json"          # an owner run with --site
+    p.write_text(json.dumps({"steps": {"gsc": {}, "hunt": {}}, "sites": ["a.com"]}), encoding="utf-8")
+    _run(home, "2026-12-02-morning-site-a.com.json", ["entity"])
+    missed, _ = cli.catch_up(FRI)
+    assert "hunt" in missed and "entity" in missed
+
+
+def test_every_missed_afternoon_is_caught_up_even_on_consecutive_days(home):
+    _run(home, "2026-11-27-morning.json", ["pull"])
+    for d in ("2026-12-01", "2026-12-02", "2026-12-03"):          # mornings ran (each catching up yesterday), afternoons never
+        _run(home, f"{d}-morning.json", ["pull", "publish-index"])
+    assert cli.catch_up(FRI)[1] is True
+    _run(home, "2026-12-03-afternoon.json", ["publish-index"])
+    assert cli.catch_up(FRI)[1] is False

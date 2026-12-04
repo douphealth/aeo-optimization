@@ -80,9 +80,21 @@ def _now() -> str:
 def _write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, values: dict) -> dict:
     """Write `values` into the SEO fields, then check the live page. Fills rec's result and detail."""
     keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
-    ok = wp.set_seo_meta(post["kind"], post["id"], keep_modified=True,
-                         **{k: v for k, v in values.items() if k in FIELDS})
     rec["post_id"], rec["kind"] = post["id"], post["kind"]
+    try:
+        ok = wp.set_seo_meta(post["kind"], post["id"], keep_modified=True,
+                             **{k: v for k, v in values.items() if k in FIELDS})
+    except Exception as exc:     # a 5xx or timeout after WordPress stored the value: re-read before deciding
+        try:
+            now = wp.get_seo_meta(post["kind"], post["id"]) or {}
+        except Exception as exc2:
+            rec.update(result="unconfirmed", detail=f"write raised {type(exc).__name__}; re-read raised "
+                                                    f"{type(exc2).__name__}: check the page before deciding again")
+            return rec
+        ok = all((now.get(k) or "") == v for k, v in values.items() if k in FIELDS)
+        if not ok:
+            rec.update(result="error", detail=f"write failed: {type(exc).__name__}: {str(exc)[:160]}")
+            return rec
     if not ok:
         rec.update(result="error", detail="WordPress did not store the values (a '<' or a %XX code its sanitizer would change, "
                                           "no access, or its answer did not show them); nothing else was changed")

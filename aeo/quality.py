@@ -125,20 +125,21 @@ def velocity_key(domain: str) -> str:
 def merge_velocity_rows(domain: str, day) -> int:
     """One edit-velocity action per site: rows raised before the key dropped the date (one per spike day) become one,
     the newest, re-keyed; the others close as the same finding. Returns how many rows changed."""
-    rows = store.actions()
-    key = velocity_key(domain)
-    mine = [r for r in rows if r.get("site") == domain and r.get("status") != "done" and r.get("source") == "quality"
-            and str(r.get("key", "")).startswith(key)]
-    if not mine or (len(mine) == 1 and mine[0].get("key") == key):
-        return 0
-    keep = max(mine, key=lambda r: r["id"])
-    keep["key"] = key
-    for r in mine:
-        if r is not keep:
-            r["status"], r["done"] = "done", str(day)
-            r["evidence"] = (r.get("evidence", "") + f" · done: same finding as #{keep['id']}").strip(" ·")
-    store.save_actions(rows)
-    return len(mine)
+    with store.LOCK:   # the crawl runs sites in parallel: no other thread may save actions.json in between
+        rows = store.actions()
+        key = velocity_key(domain)
+        mine = [r for r in rows if r.get("site") == domain and r.get("status") != "done" and r.get("source") == "quality"
+                and str(r.get("key", "")).startswith(key)]
+        if not mine or (len(mine) == 1 and mine[0].get("key") == key):
+            return 0
+        keep = max(mine, key=lambda r: r["id"])
+        keep["key"] = key
+        for r in mine:
+            if r is not keep:
+                r["status"], r["done"] = "done", str(day)
+                r["evidence"] = (r.get("evidence", "") + f" · done: same finding as #{keep['id']}").strip(" ·")
+        store.save_actions(rows)
+        return len(mine)
 
 
 def _owner_moved(site: Site, sitemap: dict, d: str) -> list[str]:
@@ -208,11 +209,12 @@ def run(ctx, site: Site, sitemap: dict, links: set[str], sd) -> dict:
         row, created = store.add_action(site.domain, text, "quality", "Owner", link=f"https://{site.domain}/",
                                         evidence=evidence, impact=100.0, when=day, key=key)
         if not created and (row.get("action") != text or row.get("evidence") != evidence):
-            rows = store.actions()
-            for r in rows:
-                if r["id"] == row["id"]:
-                    r["action"], r["evidence"] = text, evidence
-            store.save_actions(rows)
+            with store.LOCK:
+                rows = store.actions()
+                for r in rows:
+                    if r["id"] == row["id"]:
+                        r["action"], r["evidence"] = text, evidence
+                store.save_actions(rows)
     elif fresh and posts and not any(owner_share(x, posts) > ALERT_SHARE for x in velocity.get("days", [])):
         for r in store.open_actions(site.domain):   # 14 days without a bulk day: the ask is met
             if r.get("source") == "quality" and str(r.get("key", "")).startswith(key):

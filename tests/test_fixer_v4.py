@@ -96,10 +96,14 @@ def _setup(tmp_path, monkeypatch, wp, live):
     monkeypatch.setattr(fixer, "WordPress", lambda domain: wp)
     seen = []
 
-    def fetch(url, ua):
+    def fetch(url, ua, follow=True, **kw):
         seen.append(url)
         got = live(url.split("?aeo_nc=")[0].split("&aeo_nc=")[0])
-        return got if isinstance(got, Fetched) else Fetched(url=url, status=200, final_url=url, text=got)
+        got = got if isinstance(got, Fetched) else Fetched(url=url, status=200, final_url=url, text=got)
+        if not follow and got.redirects:      # the first hop only, as http.fetch(follow=False) answers it
+            seen.pop()
+            return Fetched(url=url, status=301, final_url=url, headers={"location": got.final_url})
+        return got
     monkeypatch.setattr(fixer, "fetch_as", fetch)
     monkeypatch.setattr(seo_meta, "fetch_as", fetch)
     monkeypatch.setattr("aeo.searchdata.load", lambda d: SimpleNamespace(index={}, page_value=lambda u: 0.0))
@@ -419,3 +423,43 @@ def test_old_backups_are_pruned_unless_a_recent_record_names_them(tmp_path, monk
     store.write_text(store.data("fixes", "example.com.json"), "{broken")
     store.write_text(store.path("backups", "example.com", f"7-{old}-x.html"), "x")
     assert fixer.prune_backups("example.com", DAY) == 0                 # an unreadable log: nothing is pruned
+
+
+def test_trim_never_cuts_after_an_abbreviation_a_number_range_or_inside_brackets():
+    base = "Pick the right size for your yard"
+    assert fixer.trim_description(base + " with approx. 3 ft of hose and a timer. " + "x " * 60) is None or         not fixer.trim_description(base + " with approx. 3 ft of hose and a timer. " + "x " * 60).endswith("approx.")
+    t = fixer.trim_description("Best misting fans (models from 2024 - 2026: tested on patios, decks and pergolas in hot "
+                               "dry climates; we compare noise, coverage and water use for every budget and size of yard)")
+    assert t is None or (t.count("(") == t.count(")"))
+    t = fixer.trim_description("Water every 7 - 10 days in summer and less in winter when growth slows down for the "
+                               "plant, which keeps roots healthy, avoids rot and saves you from the most common problem")
+    assert t is None or not t.endswith("7.")
+
+
+def test_a_redirect_to_the_homepage_or_a_non_post_is_never_hard_coded(tmp_path, monkeypatch):
+    a = _post(1, "a", f'<p>See <a href="{OLD}">guide</a>.</p>')
+    wp = FakeWP([a])
+    home = "https://example.com/"
+    _setup(tmp_path, monkeypatch, wp, lambda u: Fetched(url=u, status=200, final_url=home, redirects=1,
+                                                        text=f'<link rel="canonical" href="{home}">'))
+    _redirects([{"source": a["link"], "href": OLD, "status": 301, "location": home, "final_status": 200, "final_canonical_self": True}])
+    rec = fixer.run(_ctx(auto_fix=("internal_redirect",)), SITE, apply=True)["log"][0]
+    assert rec["result"] == "skipped" and "homepage" in rec["detail"] and wp.saved == []
+
+
+def test_seo_meta_write_that_raised_but_landed_is_recorded_not_lost(tmp_path, monkeypatch):
+    class WP:
+        meta = {"title": "Old", "description": "Old d."}
+        def set_seo_meta(self, kind, pid, keep_modified=True, **v):
+            self.meta.update(v)
+            raise TimeoutError("read timed out")
+        def get_seo_meta(self, kind, pid):
+            return dict(self.meta)
+        def helper_features(self):
+            return frozenset({"keep_modified"})
+    rec = {"url": "https://example.com/x/", "fix": "seo_meta", "after": {"title": "New"}}
+    monkeypatch.setattr(seo_meta.fixer, "_kept", lambda keep, mod, wp: True)
+    monkeypatch.setattr(seo_meta, "fetch_as", lambda u, ua: Fetched(url=u, status=200, final_url=u,
+                                                                  text=page(title="New", desc="Old d.")))
+    seo_meta._write(_ctx(), SITE, WP(), {"id": 4, "kind": "posts", "modified": "x"}, rec, {"title": "New"})
+    assert rec["result"] != "error" and rec["post_id"] == 4
