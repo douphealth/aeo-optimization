@@ -263,21 +263,9 @@ def test_first_seen_guards():
     assert "x.com/n1" not in crawler.update_first_seen(prev, many, DAY)   # a jump this big is a read glitch
 
 
-def test_conditional_jobs_rules():
-    u, v = "https://x.com/a/", "https://x.com/b/"
-    rows = {f"{u}|GPTBot": {"status": 200, "last_modified": "Mon, 30 Nov 2026 10:00:00 GMT"},
-            f"{u}|Googlebot": {"status": 200, "etag": '"abc"'}, f"{v}|GPTBot": {"status": 200}}
-    day = next(DAY + timedelta(days=d) for d in range(7) if (DAY.toordinal() + d + crawler._hash(u)) % 7)
-    jobs = [(u, "GPTBot"), (u, "Googlebot"), (v, "GPTBot")]
-    assert crawler.conditional_jobs(jobs, rows, set(), {}, day) == {(u, "GPTBot")}   # Googlebot needs a current audit row
-    assert crawler.conditional_jobs(jobs, rows, set(), {"x.com/a": {"v": SCORE_VERSION}}, day) == {(u, "GPTBot"), (u, "Googlebot")}
-    assert crawler.conditional_jobs(jobs, rows, {u}, {}, day) == set()                # full-crawler-set pages: always a full GET
-    weekly = next(DAY + timedelta(days=d) for d in range(7) if (DAY.toordinal() + d + crawler._hash(u)) % 7 == 0)
-    assert crawler.conditional_jobs(jobs, rows, set(), {}, weekly) == set()
-
-
 def _server(walled: set[str] = frozenset(), calls: list | None = None):
-    """A fake site: HTML with Last-Modified; 304 for a matching If-Modified-Since; a challenge for walled crawlers."""
+    """A fake site: HTML with Last-Modified (no longer used by the crawler); a challenge for walled crawlers; 404 for
+    any other address."""
     pages = {
         "https://example.com/": html("<p>" + "Trail shoes tested on real trails. " * 40 + "</p>", title="ExampleGear: Trail Shoes Tested on Real Trails"),
         "https://example.com/best-trail-shoes/": BAD.replace("pexels-photo-1234", "trail"),
@@ -292,8 +280,8 @@ def _server(walled: set[str] = frozenset(), calls: list | None = None):
             calls.append((url, ua, dict(headers or {})))
         if ua in walled:
             return Fetched(url=url, status=403, final_url=url, text=CF, headers={"content-type": "text/html"}, bytes=len(CF))
-        if (headers or {}).get("If-Modified-Since") == lm:
-            return Fetched(url=url, status=304, final_url=url, headers={"last-modified": lm})
+        if url not in pages:
+            return Fetched(url=url, status=404, final_url=url, text="<html>gone</html>", headers={"content-type": "text/html"}, bytes=17)
         body = pages[url]
         return Fetched(url=url, status=200, final_url=url, text=body, headers={"content-type": "text/html; charset=utf-8", "last-modified": lm},
                        bytes=len(body))
@@ -311,6 +299,7 @@ def _wire(monkeypatch, tmp_path, fetch_as, pages):
     monkeypatch.setattr(crawler, "pmap", lambda fn, items, workers=1: [fn(i) for i in items])
     monkeypatch.setattr(crawler, "publish", lambda ctx, module, site, lines: {"lines": lines})
     monkeypatch.setattr(crawler, "owner_dm", lambda ctx, module, site, lines: {"lines": lines})
+    monkeypatch.setattr(crawler, "LINK_INTERVAL", 0)
 
 
 def _ctx(day):
@@ -318,15 +307,16 @@ def _ctx(day):
                log=lambda *a: None, deliver=False)
 
 
-def test_crawler_revalidates_unchanged_pages_and_writes_quality(tmp_path, monkeypatch):
+def test_crawler_fetches_in_full_keeps_rows_steady_and_writes_quality(tmp_path, monkeypatch):
     calls: list = []
     pages, fetch_as = _server(calls=calls)
     _wire(monkeypatch, tmp_path, fetch_as, pages)
     site = Site(domain="example.com", name="ExampleGear", brand_names=["ExampleGear"])
     first = crawler.run(_ctx(DAY), site)
-    assert first["first_run"] and first["audited"] == 5 and first["revalidated"] == 0
-    rows = store.read_json(store.data("crawl", "example.com-rows.json"))
-    assert rows["https://example.com/about/|GPTBot"]["last_modified"] == "Mon, 30 Nov 2026 10:00:00 GMT"
+    assert first["first_run"] and first["audited"] == 5 and "revalidated" not in first
+    rows_path = store.data("crawl", "example.com-rows.json")
+    rows = store.read_json(rows_path)
+    assert not any("last_modified" in r or "etag" in r for r in rows.values())     # no validators kept
     audit_rows = store.read_json(store.data("audit", "example.com.json"))
     assert audit_rows["example.com/best-trail-shoes"]["v"] == SCORE_VERSION and audit_rows["example.com/best-trail-shoes"]["intent"] == "best"
     q = store.read_json(store.data("quality", "example.com.json"))
@@ -334,19 +324,16 @@ def test_crawler_revalidates_unchanged_pages_and_writes_quality(tmp_path, monkey
     assert q["site_signals"] == {"about": True, "editorial_policy": False, "author_pages": True, "contact": True}
     assert [e["url"] for e in q["exposed"]] == ["https://example.com/best-trail-shoes/"]
 
-    # the next day: unchanged pages answer 304 and keep yesterday's facts; the homepage (critical) is fetched in full
-    day2 = next(DAY + timedelta(days=d) for d in range(1, 8)
-                if any((DAY.toordinal() + d + crawler._hash(u)) % 7 for u in pages if u != "https://example.com/"))
+    # the next day: every fetch is a plain GET, nothing changed, so the rows file is byte for byte the same
+    before = rows_path.read_bytes()
     calls.clear()
+    day2 = DAY + timedelta(days=1)
     second = crawler.run(_ctx(day2), site)
-    expected = {(u, ua) for u in pages if u != "https://example.com/" and (day2.toordinal() + crawler._hash(u)) % 7
-                for ua in ("Googlebot", "GPTBot")}
-    assert {(u, ua) for u, ua, h in calls if "If-Modified-Since" in h} == expected and second["revalidated"] == len(expected)
-    assert all(not h for u, ua, h in calls if u == "https://example.com/")
+    assert calls and all(not h for _, _, h in calls)
     assert second["regressions"] == 0 and second["fixes"] == 0
+    assert rows_path.read_bytes() == before
     after = store.read_json(store.data("audit", "example.com.json"))
-    for u in {u for u, _ in expected}:
-        assert after[norm_url(u)]["checked"] == str(DAY)   # 304: the row stands as audited
+    assert all(after[norm_url(u)]["checked"] == str(day2) for u in pages)
 
 
 def test_challenged_host_is_probed_then_skipped(tmp_path, monkeypatch):

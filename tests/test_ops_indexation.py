@@ -472,9 +472,9 @@ def test_a_new_robots_disallow_raises_one_action_with_consistent_advice(tmp_path
     res = crawler.run(_ctx(day), site)
     acts = _open()
     # GPTBot and PerplexityBot have their robots owner actions; no second, contradictory row for them
-    assert set(acts) == {"robots search example.com", "robots policy example.com", f"crawler robots_training {day}"}
+    assert set(acts) == {"robots search example.com", "robots policy example.com", "crawler robots_training example.com"}
     assert "PerplexityBot" in acts["robots search example.com"]["action"] and "GPTBot" in acts["robots policy example.com"]["action"]
-    extra = acts[f"crawler robots_training {day}"]                         # CCBot has no robots owner action
+    extra = acts["crawler robots_training example.com"]                    # CCBot has no robots owner action
     assert extra["owner"] == "Owner" and extra["action"].startswith("confirm the AI-training opt-out")
     assert "CCBot" in extra["evidence"] and "GPTBot" not in extra["evidence"]
     lines = res["post"]["lines"]

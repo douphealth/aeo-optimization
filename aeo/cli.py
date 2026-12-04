@@ -31,6 +31,7 @@ import re
 import sys
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 
@@ -206,6 +207,10 @@ def failures(steps: dict) -> list[dict]:
     return out
 
 
+PARALLEL_STEPS = {"crawl", "publish-index"}   # sites run in parallel threads (store.LOCK guards the shared files)
+SITE_WORKERS = 3
+
+
 def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> dict:
     """Run one step for `sites`. A site result's `current_keys` (C6) goes into `current` as {(source, site): keys},
     never into the run summary."""
@@ -242,7 +247,7 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             ctx.log(f"doctor FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
             return {"error": f"{type(exc).__name__}: {exc}", "failed": True}
-    for site in sites:
+    def one(site) -> tuple[dict, dict | None]:
         started = time.monotonic()
         try:
             if step == "weekly":
@@ -260,10 +265,20 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             traceback.print_exc(file=sys.stderr)
             res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
         keys = (res or {}).get("current_keys") if isinstance(res, dict) else None
-        if current is not None and isinstance(keys, dict) and not res.get("failed"):
+        keys = keys if isinstance(keys, dict) and not res.get("failed") else None
+        res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
+        return res, keys
+
+    if step in PARALLEL_STEPS and len(sites) > 1:
+        # network-bound steps: a few sites at once (each keeps its own per-host concurrency); results in config order
+        with ThreadPoolExecutor(max_workers=SITE_WORKERS) as pool:
+            done = list(pool.map(one, sites))
+    else:
+        done = [one(site) for site in sites]
+    for site, (res, keys) in zip(sites, done):
+        if current is not None and keys:
             for src, ks in keys.items():
                 current[(src, site.domain)] = set(ks or ())
-        res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
         out[site.domain] = res
     if step == "plan":
         out["portfolio"] = {k: v for k, v in plan.portfolio(ctx.cfg, ctx.day).items() if k != "top"}

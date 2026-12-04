@@ -14,6 +14,9 @@ from dataclasses import dataclass, field, replace
 from urllib.parse import urlsplit
 
 import requests
+from requests.adapters import HTTPAdapter
+from requests.utils import DEFAULT_CA_BUNDLE_PATH
+from urllib3.util.ssl_ import create_urllib3_context
 
 CRAWLERS: dict[str, str] = {
     "GPTBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot",
@@ -25,14 +28,15 @@ CRAWLERS: dict[str, str] = {
 }
 AI_CRAWLERS = ("GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot")
 # robots.txt tokens checked for disallow rules (AI + search).
-ROBOTS_TOKENS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "anthropic-ai",
-                 "PerplexityBot", "Google-Extended", "CCBot", "Bingbot", "Googlebot", "Applebot-Extended")
-AI_TOKENS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "anthropic-ai",
-             "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended")
+ROBOTS_TOKENS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+                 "PerplexityBot", "Perplexity-User", "Google-Extended", "CCBot", "Bingbot", "Googlebot", "Applebot-Extended")
+AI_TOKENS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+             "PerplexityBot", "Perplexity-User", "Google-Extended", "CCBot", "Applebot-Extended")
 # Crawlers that fetch pages to answer a user's question right now (blocking them removes citations).
 # The other AI tokens (GPTBot, ClaudeBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended) govern
 # training and are a policy choice, reported but not scored.
-RETRIEVAL_TOKENS = ("OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot", "Googlebot", "Bingbot")
+RETRIEVAL_TOKENS = ("OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+                    "Googlebot", "Bingbot")
 BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 _local = threading.local()
@@ -60,12 +64,43 @@ class Fetched:
         return "html" in self.headers.get("content-type", "").lower()
 
 
+_tls = None
+_tls_lock = threading.Lock()
+
+
+def _tls_context():
+    """One TLS context for the process, with the CA bundle requests uses loaded once. Thread-safe to share."""
+    global _tls
+    with _tls_lock:
+        if _tls is None:
+            ctx = create_urllib3_context()          # CERT_REQUIRED and hostname checks, as urllib3's default
+            ctx.load_verify_locations(DEFAULT_CA_BUNDLE_PATH)
+            _tls = ctx
+    return _tls
+
+
+class SharedTLSAdapter(HTTPAdapter):
+    """Verifies certificates exactly like requests' default adapter, against a CA store loaded once: the default
+    reloads the whole CA bundle for every new connection (~0.25 s of CPU each; 53 connections, 13 s, in one site's
+    crawl measured on 2026-12-04)."""
+
+    def init_poolmanager(self, *args, **kwargs):
+        kwargs["ssl_context"] = _tls_context()
+        super().init_poolmanager(*args, **kwargs)
+
+    def cert_verify(self, conn, url, verify, cert):
+        super().cert_verify(conn, url, verify, cert)
+        if verify is True and url.lower().startswith("https"):
+            conn.ca_certs = None     # the shared context holds the same default bundle; cert_reqs stays CERT_REQUIRED
+
+
 def _session(ua: str) -> requests.Session:
     sessions = getattr(_local, "sessions", None)
     if sessions is None:
         sessions = _local.sessions = {}
     if ua not in sessions:
         s = requests.Session()
+        s.mount("https://", SharedTLSAdapter())
         s.max_redirects = 3
         s.headers.update({"User-Agent": ua, "Accept-Language": "en-US,en;q=0.9",
                           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})
@@ -112,38 +147,44 @@ def clear_memo() -> None:
         _head_memo.clear()
 
 
-def fetch(url: str, ua: str = BROWSER, timeout: float = 20, tries: int = 3, head: bool = False, headers: dict | None = None) -> Fetched:
+def fetch(url: str, ua: str = BROWSER, timeout: float = 20, tries: int = 3, head: bool = False, headers: dict | None = None,
+          follow: bool = True) -> Fetched:
     """GET (or HEAD) with backoff. Never raises: failures come back with `error` set.
-    `headers` adds request headers (conditional GETs send If-None-Match / If-Modified-Since); a 304 comes back
-    as status 304 with no body."""
-    memo_key = (url, ua) if head and not headers else None
+    `headers` adds request headers. `follow=False` returns the first answer as it is: a redirect comes back with its
+    3xx status and its Location header (headers["location"]), and no body."""
+    memo_key = (url, ua) if head and not headers and follow else None
     if memo_key:
         with _memo_lock:
             hit = _head_memo.get(memo_key)
         if hit is not None:
             return replace(hit, headers=dict(hit.headers))
-    got = _fetch(url, ua, timeout, tries, head, headers)
+    got = _fetch(url, ua, timeout, tries, head, headers, follow)
     if memo_key and got.status:
         with _memo_lock:
             _head_memo[memo_key] = got
     return got
 
 
-def _fetch(url: str, ua: str, timeout: float, tries: int, head: bool, headers: dict | None) -> Fetched:
+def _fetch(url: str, ua: str, timeout: float, tries: int, head: bool, headers: dict | None, follow: bool = True) -> Fetched:
     started = time.monotonic()
     last_error = ""
     extra = {**(headers or {}), **_extra_headers(url)}
     for attempt in range(tries):
         try:
             sess = _session(ua)
-            r = sess.head(url, timeout=timeout, allow_redirects=True, headers=extra) if head else sess.get(url, timeout=timeout, headers=extra)
+            if head:
+                r = sess.head(url, timeout=timeout, allow_redirects=follow, headers=extra)
+            elif follow:
+                r = sess.get(url, timeout=timeout, headers=extra)
+            else:
+                r = sess.get(url, timeout=timeout, headers=extra, allow_redirects=False)
             if r.status_code in RETRY and attempt < tries - 1:
                 time.sleep(min(2 ** attempt * 1.5, 8))
                 continue
             if not head and "charset" not in r.headers.get("content-type", "").lower():
                 m = re.search(rb'<meta[^>]+charset=["\']?([\w-]+)', r.content[:4000], re.I)
                 r.encoding = m.group(1).decode() if m else "utf-8"
-            body = "" if head else r.text
+            body = "" if head or (not follow and 300 <= r.status_code < 400) else r.text
             return Fetched(
                 url=url, status=r.status_code, final_url=r.url, text=body,
                 headers={k.lower(): v for k, v in r.headers.items()},

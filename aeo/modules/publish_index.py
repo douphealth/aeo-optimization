@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import os
 import re
+import threading
+import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urlsplit
 
@@ -38,6 +40,7 @@ INDEXNOW = "https://api.indexnow.org/indexnow"
 REFUSED = (401, 403, 429, 503)
 INSPECT_AFTER_DAYS = 2      # URL Inspection only for pages edited at least this many days ago
 INSPECT_PER_RUN = 50        # inspect() asks about this many URLs at most per run
+INSPECT_WORKERS = 3         # URL Inspection calls in flight per property
 MAX_CHANGED_PER_RUN = 40    # bounded crawl; unprocessed changes remain in the durable FIFO
 INSPECT_KEEP_DAYS = 7       # a queued inspection still unanswered this long after it fell due is dropped
 SAVE_WINDOW = timedelta(minutes=15)   # an engine save and the lastmod it set: clocks and the save itself
@@ -191,18 +194,56 @@ def inspect(site: Site, urls: list[str], log=print) -> dict[str, str]:
         return {}
     if not prop:
         return {}
-    out = {}
-    for u in urls[:50]:
+    quota = threading.Event()   # the first 429 stops the run's inspections: calls not yet started are not made
+
+    def one(u: str) -> str | None:
+        if quota.is_set():
+            return None
         try:
             r = sess.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", json={"inspectionUrl": u, "siteUrl": prop}, timeout=90)
             if r.status_code == 429:
-                out[u] = "quota"
-                break
+                quota.set()
+                return "quota"
             s = r.json().get("inspectionResult", {}).get("indexStatusResult", {})
-            out[u] = "indexed" if s.get("verdict") == "PASS" else (s.get("coverageState") or s.get("verdict") or f"HTTP {r.status_code}")
+            return "indexed" if s.get("verdict") == "PASS" else (s.get("coverageState") or s.get("verdict") or f"HTTP {r.status_code}")
         except Exception as exc:
-            out[u] = type(exc).__name__
-    return out
+            return type(exc).__name__
+
+    batch = urls[:INSPECT_PER_RUN]
+    return {u: v for u, v in zip(batch, pmap(one, batch, workers=INSPECT_WORKERS)) if v is not None}
+
+
+def fix_kind(fix: str) -> str:
+    """One tracker row per kind of fix: the fix text without its per-page details (parentheses, the example, counts).
+    Digits inside words and codes stay: "use exactly one H1", "restore HTTP 200"."""
+    kind = re.sub(r"\s*\(.*?\)|, e\.g\. \S+", "", fix)
+    kind = re.sub(r"(?<!\S)\d+(?=\s)", "", kind)     # a count before a word: "fix 3 broken internal link(s)"
+    return re.sub(r"\s+", " ", kind).strip()
+
+
+# Tracker keys the old kind rule (every digit stripped) produced, and the key the same fix has now.
+MANGLED_KINDS = {"use exactly one H": "use exactly one H1", "restore HTTP": "restore HTTP 200",
+                 "fix  broken internal link": "fix broken internal link"}
+
+
+def migrate_kind_keys(domain: str) -> int:
+    """Re-key this site's open publish-to-index rows that carry a digit-stripped kind, so the next recurrence of the
+    same fix updates them instead of opening a twin. Idempotent. Returns how many rows changed."""
+    with store.LOCK:
+        rows = store.actions()
+        n = 0
+        for r in rows:
+            old = str(r.get("key") or "").removeprefix("publish ")
+            if r.get("site") != domain or r.get("source") != "publish-to-index" or r.get("status") == "done" or old not in MANGLED_KINDS:
+                continue
+            new = MANGLED_KINDS[old]
+            r["key"] = f"publish {new}"
+            if str(r.get("action", "")).startswith(old + " "):
+                r["action"] = new + r["action"][len(old):]
+            n += 1
+        if n:
+            store.save_actions(rows)
+    return n
 
 
 def checked_history(domain: str) -> tuple[set[str], dict[str, int]]:
@@ -303,7 +344,11 @@ def run(ctx: Ctx, site: Site) -> dict:
 
     def inspect_due() -> dict[str, str]:
         due = [u for u, d in sorted(queue.items(), key=lambda kv: (kv[1], kv[0])) if d <= str(day)][:INSPECT_PER_RUN]
+        started = time.monotonic()
         answers = inspect(site, due, ctx.log) if due else {}
+        if due:
+            ctx.log(f"[{site.domain}] publish-index: URL Inspection of {len(due)} due URL(s): {len(answers)} answered "
+                    f"in {time.monotonic() - started:.1f} s" + (" (quota reached)" if "quota" in answers.values() else ""))
         for u, v in answers.items():
             if v != "quota":       # out of quota: asked again on the next run
                 queue.pop(u, None)
@@ -311,6 +356,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         return answers
 
     save_state()
+    migrate_kind_keys(site.domain)
     if engine_only:
         ctx.log(f"[{site.domain}] publish-index: {len(engine_only)} lastmod change(s) were the engine's own saves; not re-checked")
     if not changed:
@@ -390,7 +436,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     groups: dict[str, list[str]] = {}
     for r in need_fix:
         for fx in r["fixes"]:
-            kind = re.sub(r"\s*\(.*?\)|, e\.g\. \S+|\d+", "", fx).strip()
+            kind = fix_kind(fx)
             groups.setdefault(kind, []).append(r["url"])
     for kind, urls in sorted(groups.items(), key=lambda kv: -len(kv[1]))[:4]:
         store.add_action(site.domain, f"{kind} on {len(urls)} new/updated page(s), e.g. {urlsplit(urls[0]).path}", "publish-to-index", "Eng",
