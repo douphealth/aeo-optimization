@@ -356,17 +356,37 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
 
     A URL is due `inspect_due_days(url)` days after its last inspection, by this engine or by the portfolio
     repository (pull merges that copy into gsc_index.csv before this runs, newest row winning), so a URL the
-    sibling engine inspected recently is not asked again."""
+    sibling engine inspected recently is not asked again.
+
+    While the site is suppressed (indexation.canary_urls), its canaries go first on every run, due or not: the
+    unknown URLs the homepage links to and ~20 fixed URLs, so Google resuming crawl shows within days. URLs that left
+    the sitemap are inspected once more, after everything else, then labelled stale (index_stale.json). Every refresh
+    that inspected something appends a row to the indexation history. The 16-month Search Console history is
+    backfilled here too (monthly), because this is the step that runs daily with a Search Console session."""
     prop = gsc_property(sess, site)
     if not prop:
         return 0
+    try:
+        pull_history_16m(sess, prop, site.domain, today, log=log)
+    except Exception as exc:   # an extra: never stops URL Inspection
+        log(f"[{site.domain}] Search Console 16-month history skipped: {type(exc).__name__}: {exc}")
     f = folder(site.domain)
     known = {norm_url(r["url"]): r for r in _read_csv(f / "gsc_index.csv")}
     # exact URLs: the crawler's audit rows, then earlier inspections (sitemap keys are normalized, not exact)
     exact = {norm_url(r["url"]): r["url"] for r in known.values()}
     exact.update({k: r["url"] for k, r in (store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}).items() if r.get("url")})
-    live = set((store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}).get("sitemap_urls", [])) or set(exact)
+    crawl = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
+    sitemap = set(crawl.get("sitemap_urls", []))
+    live = sitemap or set(exact)
     wanted = [exact[k] for k in live if k in exact]
+    leavers, stale_doc = index_leavers(site.domain, known, sitemap, today,
+                                       complete=bool(sitemap) and crawl.get("sitemap_complete", True) is not False)
+    try:
+        from .modules.indexation import canary_urls
+        canary = canary_urls(site.domain, today)
+    except Exception as exc:
+        canary = []
+        log(f"[{site.domain}] URL Inspection canaries skipped: {type(exc).__name__}: {exc}")
 
     def rank(u: str) -> tuple:
         r = known.get(norm_url(u))
@@ -385,7 +405,13 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
         limit = min(limit, room.left)
         due_own = due
         due = lambda u: due_own(u) and co.should_inspect(site.domain, u, days=inspect_due_days(u), today=today, include_self=False).go  # noqa: E731
-    todo = [u for u in sorted(wanted, key=rank) if due(u)][:limit]
+    # canaries: every run, unless this engine or a sibling already asked about them today
+    first = [u for u in dict.fromkeys(canary) if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today)
+             and (co is None or co.should_inspect(site.domain, u, days=1, today=today, include_self=False).go)]
+    taken = {norm_url(u) for u in first}
+    todo = first + [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
+    taken |= {norm_url(u) for u in todo}
+    todo = (todo + [u for u in leavers if norm_url(u) not in taken])[:limit]
     # the budget is passed only when there is one, so simple stand-ins for inspect_urls keep working
     rows = inspect_urls(sess, prop, todo, today, log=log, **({"deadline": deadline} if deadline is not None else {}))
     for r in rows:
@@ -393,9 +419,16 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     if co is not None and rows:
         co.record(site.domain, "inspect", [{"url": r["url"], "detail": r.get("verdict", "")} for r in rows], today)
     _write_csv(f / "gsc_index.csv", INDEX_FIELDS, sorted(known.values(), key=lambda r: r["url"]))
+    mark_stale(site.domain, stale_doc, known, today)
     if rows:
         _meta(site.domain, "index", {"source": "api", "property": prop, "inspected": str(today), "count": len(known)})
-        log(f"[{site.domain}] URL Inspection: {len(rows)} URLs re-checked ({len(known)} known)")
+        log(f"[{site.domain}] URL Inspection: {len(rows)} URLs re-checked ({len(known)} known"
+            + (f"; {len([u for u in first if norm_url(u) in {norm_url(r['url']) for r in rows}])} canaries" if first else "") + ")")
+        try:
+            from .modules.indexation import record_history
+            record_history(site.domain, today, log=log)
+        except Exception as exc:
+            log(f"[{site.domain}] indexation history row skipped: {type(exc).__name__}: {exc}")
     return len(rows)
 
 
@@ -917,3 +950,116 @@ def load(domain: str) -> SearchData:
 
 def csv_rows(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text)))
+
+
+# ---------------- index stewardship (engine v4): stale rows, 16-month history ----------------
+
+STALE_INDEX_FILE = "index_stale.json"   # {"updated", "urls": {norm url: {"url", "left", "stale_since"}}}
+
+
+def index_leavers(domain: str, known: dict, sitemap: set, today: date, complete: bool) -> tuple[list[str], dict]:
+    """URLs with an inspection row that are no longer in the sitemap: (those still owed their one re-inspection,
+    the stale-label document). Only a complete sitemap read moves anything: a partial read would make every
+    unread URL look gone. A URL back in the sitemap loses its label."""
+    doc = store.read_json(folder(domain) / STALE_INDEX_FILE, {}) or {}
+    urls = doc.get("urls") if isinstance(doc.get("urls"), dict) else {}
+    doc = {"updated": doc.get("updated", ""), "urls": urls}
+    if not complete:
+        return [], doc
+    for k in [k for k in urls if k in sitemap or k not in known]:
+        urls.pop(k)
+    for k, r in known.items():
+        if k not in sitemap and r.get("url"):
+            urls.setdefault(k, {"url": r["url"], "left": str(today), "stale_since": ""})
+    todo = [e["url"] for k, e in sorted(urls.items()) if not e.get("stale_since")
+            and (known.get(k) or {}).get("inspected", "") < e["left"]]
+    return todo, doc
+
+
+def mark_stale(domain: str, doc: dict, known: dict, today: date) -> int:
+    """Label every leaver inspected since it left the sitemap as stale (from today). Returns how many are stale."""
+    urls = doc.get("urls") or {}
+    if not urls and not (folder(domain) / STALE_INDEX_FILE).exists():
+        return 0
+    for k, e in urls.items():
+        if not e.get("stale_since") and (known.get(k) or {}).get("inspected", "") >= e["left"]:
+            e["stale_since"] = str(today)
+    store.write_json(folder(domain) / STALE_INDEX_FILE, {"updated": str(today), "urls": urls})
+    return sum(1 for e in urls.values() if e.get("stale_since"))
+
+
+def stale_index_keys(domain: str) -> set[str]:
+    """Normalized URLs whose inspection row is stale: out of the sitemap and inspected once since. Triage, the
+    link plan and the doctor leave these rows out."""
+    doc = store.read_json(folder(domain) / STALE_INDEX_FILE, {}) or {}
+    urls = doc.get("urls") if isinstance(doc.get("urls"), dict) else {}
+    return {k for k, e in urls.items() if isinstance(e, dict) and e.get("stale_since")}
+
+
+HISTORY_16M_DAYS = 486          # Search Console keeps 16 months
+HISTORY_16M_EVERY = 30          # re-read monthly (the newest days also arrive daily in gsc_daily.csv)
+HISTORY_16M_MAX_ROWS = 200_000  # date x page rows read for the weekly page totals; past this they are skipped
+DAILY_16M_FIELDS = ["date", "clicks", "impressions", "position"]
+PAGE_WEEKLY_16M_FIELDS = ["page", "week_start", "clicks", "impressions", "position"]
+
+
+def _week_start(d: str) -> str:
+    x = date.fromisoformat(d)
+    return str(x - timedelta(days=x.weekday()))
+
+
+def pull_history_16m(sess, prop: str, domain: str, today: date, log=print, force: bool = False) -> str:
+    """gsc_daily_16m.csv (site totals per day, the gsc_daily.csv layout) and gsc_page_weekly_16m.csv (page totals
+    per Monday-starting week) for the 16 months Search Console keeps. Read-only; once, then every
+    HISTORY_16M_EVERY days or when the property changes. The weekly page file is written only when the date x page
+    rows stay under HISTORY_16M_MAX_ROWS. Returns "fresh" (nothing asked), "daily" or "daily+pages"."""
+    f = folder(domain)
+    meta = (store.read_json(f / "meta.json", {}) or {}).get("history_16m") or {}
+    if not force and meta.get("property") == prop and (f / "gsc_daily_16m.csv").exists() and \
+            str(meta.get("pulled") or "") > str(today - timedelta(days=HISTORY_16M_EVERY)):
+        return "fresh"
+    end = today - timedelta(days=LAG)
+    start = end - timedelta(days=HISTORY_16M_DAYS - 1)
+    daily = [{"date": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"]),
+              "position": round(r["position"], 2)}
+             for r in _gsc_query(sess, prop, {"startDate": str(start), "endDate": str(end), "type": "web", "dataState": "final",
+                                              "dimensions": ["date"]})]
+    _write_csv(f / "gsc_daily_16m.csv", DAILY_16M_FIELDS, sorted(daily, key=lambda r: r["date"]))
+    # weekly page totals from date x page rows, paged by hand so a large site stops at the cap instead of reading on
+    url = f"https://www.googleapis.com/webmasters/v3/sites/{quote(prop, safe='')}/searchAnalytics/query"
+    body = {"startDate": str(start), "endDate": str(end), "type": "web", "dataState": "final", "dimensions": ["date", "page"]}
+    weeks: dict[tuple[str, str], list[float]] = {}
+    got, complete = 0, True
+    while True:
+        r = sess.post(url, json={**body, "rowLimit": 25000, "startRow": got}, timeout=120)
+        r.raise_for_status()
+        batch = r.json().get("rows", [])
+        for x in batch:
+            w = weeks.setdefault((x["keys"][1], _week_start(x["keys"][0])), [0.0, 0.0, 0.0])
+            w[0] += x["clicks"]
+            w[1] += x["impressions"]
+            w[2] += x["position"] * x["impressions"]
+        got += len(batch)
+        if len(batch) < 25000:
+            break
+        if got >= HISTORY_16M_MAX_ROWS:
+            complete = False
+            break
+    if complete:
+        _write_csv(f / "gsc_page_weekly_16m.csv", PAGE_WEEKLY_16M_FIELDS,
+                   [{"page": p, "week_start": w, "clicks": int(c), "impressions": int(i), "position": round(pos / i, 2) if i else 0}
+                    for (p, w), (c, i, pos) in sorted(weeks.items(), key=lambda kv: (kv[0][1], kv[0][0]))])
+    _meta(domain, "history_16m", {"source": "api", "property": prop, "start": str(start), "end": str(end), "pulled": str(today),
+                                  "days": len(daily), "page_weeks": complete})
+    log(f"[{domain}] Search Console 16-month history: {len(daily)} days" + (f", {len(weeks)} page-weeks" if complete else
+                                                                            f"; page totals skipped ({got}+ rows)"))
+    return "daily+pages" if complete else "daily"
+
+
+def daily_16m(domain: str) -> tuple[list[dict], dict]:
+    """(gsc_daily_16m.csv rows oldest first, its meta). Days inside [start, end] with no row had no impressions."""
+    f = folder(domain)
+    meta = (store.read_json(f / "meta.json", {}) or {}).get("history_16m") or {}
+    rows = [{"date": r["date"], "clicks": _num(r.get("clicks")), "impressions": _num(r.get("impressions"))}
+            for r in _read_csv(f / "gsc_daily_16m.csv") if r.get("date")]
+    return sorted(rows, key=lambda r: r["date"]), meta

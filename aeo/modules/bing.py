@@ -6,7 +6,9 @@ from the Bing Webmaster API (BING_API_KEY) or the portfolio repository's copy of
 
 Findings (each from Bing's own numbers or the engine's crawl, never valued in clicks):
   - index bloat: Bing indexes many more URLs than the sitemap lists (old, parameter or archive URLs
-    competing for crawl and quality signals); the owner decides per URL pattern (410, noindex, keep)
+    competing for crawl and quality signals); the owner decides per URL pattern (410, noindex, keep). The
+    patterns Bing last crawled as redirects are named with what up to 5 of their URLs answer live now
+  - in_index trend: weekly points of Bing's running count (compared, never summed)
   - sitemap URLs that still fail (Bing's error and the engine's crawl agree), and sitemap URLs that
     redirect; addresses are compared exactly, so an http:// or www variant is never taken for the page
   - server errors: more URLs in Bing's 5xx count than a week earlier (code_* are Bing's running counts of
@@ -99,7 +101,55 @@ def sitemap_exact(crawl_state: dict, audit_rows: dict) -> dict[str, dict]:
     return out
 
 
-def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> dict | None:
+LIVE_PER_PATTERN = 5       # URLs per redirect pattern re-fetched live before the pattern is named (Bing's codes are its last crawl)
+TREND_WEEKS = 13
+
+
+def in_index_trend(crawl: list[dict]) -> list[dict]:
+    """Bing's in_index once a week (the last row on or before each weekly mark, newest last). in_index is a running
+    count of URLs, so the points are compared with each other, never added up."""
+    if not crawl:
+        return []
+    end = date.fromisoformat(crawl[-1]["date"])
+    out = []
+    for w in range(TREND_WEEKS - 1, -1, -1):
+        r = _row_on_or_before(crawl, str(end - timedelta(days=7 * w)))
+        if r and (not out or out[-1]["date"] != r["date"]):
+            out.append({"date": r["date"], "in_index": _i(r.get("in_index"))})
+    return out
+
+
+def redirect_patterns(issues: list[dict], host: str, checker=None, top: int = 3) -> list[dict]:
+    """The URL patterns Bing last crawled as redirects, biggest first, with up to LIVE_PER_PATTERN URLs of each
+    fetched live (`checker`: urls -> {url: status}, triage.live_check) so the report says what they answer now."""
+    groups: dict[str, list[str]] = {}
+    for r in issues:
+        if {"redirect_301", "redirect_302"} & _codes(r) and r.get("url"):
+            groups.setdefault(_pattern(r["url"], host), []).append(r["url"])
+    out = []
+    for pat, urls in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:top]:
+        picked = urls[:LIVE_PER_PATTERN]
+        live = {}
+        if checker is not None and picked:
+            try:
+                live = checker(picked) or {}
+            except Exception:   # a failed live check leaves Bing's code, labelled as such
+                live = {}
+        out.append({"pattern": pat, "urls": len(urls), "checked": len(live),
+                    "live": dict(Counter(str(s) for s in live.values())), "examples": picked[:3]})
+    return out
+
+
+def _pattern_text(p: dict) -> str:
+    if not p["checked"]:
+        return f"{p['pattern']} ({p['urls']}) as of Bing's last crawl, not re-checked"
+    mix = ", ".join(f"{code} ×{n}" for code, n in sorted(p["live"].items(), key=lambda kv: -kv[1]))
+    still = p["live"].get("301", 0)
+    head = "still redirect" if still == p["checked"] else "no longer redirect" if not still else "partly redirect"
+    return f"{p['pattern']} ({p['urls']}) {head}: {p['checked']} re-checked live answer {mix}"
+
+
+def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date, checker=None) -> dict | None:
     crawl, issues = sd.bing_crawl, sd.bing_issues
     if not crawl and not issues and not sd.bing_daily:
         return None
@@ -129,15 +179,17 @@ def analyze(site: Site, sd, crawl_state: dict, audit_rows: dict, day: date) -> d
         n = len(sitemap)
         evaluated += (["bing_bloat"] if n else []) + (["bing_index_drop"] if res["in_index_28d_ago"] is not None else []) \
             + (["bing_5xx"] if res["code_5xx_7d_ago"] is not None else [])
+        res["in_index_trend"] = in_index_trend(crawl)
         if n and res["in_index"] >= BLOAT_RATIO * n and res["in_index"] - n >= BLOAT_MIN_EXTRA:
-            redirects = Counter(_pattern(r["url"], host) for r in issues if {"redirect_301", "redirect_302"} & _codes(r))
-            sample = ", ".join(f"{p} ({c})" for p, c in redirects.most_common(3))
+            patterns = redirect_patterns(issues, host, checker)
+            res["redirect_patterns"] = patterns
+            sample = ", ".join(_pattern_text(p) for p in patterns)
             findings.append({
                 "key": "bing_bloat", "owner": "owner",
                 "action": (f"Bing indexes {res['in_index']:,} URLs but the sitemap lists {n}: list the extra URL patterns "
                            "(Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern"),
                 "evidence": f"{res['in_index']:,} in Bing's index vs {n} sitemap URLs ({res['in_index'] / n:.0f}x)"
-                            + (f"; redirecting URLs Bing still crawls: {sample}" if sample else "")})
+                            + (f"; URLs Bing last crawled as redirects, by pattern: {sample}" if sample else "")})
         before = res["in_index_28d_ago"]
         if before and before >= 50 and res["in_index"] <= before * 0.8:
             findings.append({"key": "bing_index_drop", "owner": "owner",
@@ -312,7 +364,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     sd = load_search(site.domain)
     crawl_state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
-    res = analyze(site, sd, crawl_state, audit_rows, day)
+    from .triage import live_check   # the same live Bingbot fetch triage uses (CLAUDE.md: re-check Bing's codes)
+    res = analyze(site, sd, crawl_state, audit_rows, day, checker=live_check)
     if not res:
         store.log_run("bing", site.domain, "no Bing crawl or traffic data (BING_API_KEY or the portfolio repository)", day)
         return {"skipped": "no Bing data"}
@@ -330,6 +383,10 @@ def run(ctx: Ctx, site: Site) -> dict:
         head += f" · {res['in_index']:,} URLs indexed" + (f" ({res['in_index'] - ago:+,} in 28 days)" if ago is not None else "") + \
                 f" · sitemap {res['sitemap_urls']} · crawl to {res['crawl_end']}"
     lines.append(head)
+    tr = res.get("in_index_trend") or []
+    if len(tr) >= 3:   # running counts: read as points, never summed
+        pts = [tr[0], tr[len(tr) // 2], tr[-1]]
+        lines.append("URLs in Bing's index: " + " → ".join(f"{p['in_index']:,} ({store.fmt_short(date.fromisoformat(p['date']))})" for p in pts))
     t = res.get("traffic")
     if t:
         lines.append(f"Bing clicks, 28 days to {t['end']}: {t['clicks']:,} (prior 28: {t['clicks_prior']:,}) · impressions {t['impressions']:,} "

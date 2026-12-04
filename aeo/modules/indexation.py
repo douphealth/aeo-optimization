@@ -13,21 +13,54 @@ same page, and says why each page is out and what moves it in:
 
 Site-level: the index rate, and when most URLs are out, an explicit "concentrate" recommendation (merge or
 noindex the weakest pages so crawl and quality signals go to the best ones). Pruning is never automatic.
+
+Site suppression: per-URL diagnosis assumes Google is still crawling the site. When Google indexes under 5% of 40+
+sitemap URLs, has crawled under 10% of them within 30 days of their inspection (`crawl_recency`), and 5+ URLs it has
+never seen are linked from pages it crawled after the link was there (`linked_unknown`), discovery is not the
+problem: Google has stopped coming. That is a site-level demotion (possibly a manual action, which only the owner can
+see), so the per-page discovery and concentrate asks are dropped (closed once, with the reason) and the owner gets the
+Search Console checks instead. URL Inspection refreshes (searchdata.refresh_index, daily) append a history row each
+time (`record_history`), with crawl_recency: Google crawling again is the recovery signal, raised when it moves.
+
+noindex_live (WordPress sites): published posts from the public REST API (read-only, ~1 request a second, cached
+7 days) against the sitemap, with up to 20 of the posts outside it fetched for meta robots.
 """
 from __future__ import annotations
 
+import json
 import re
+import time
+import zlib
 from collections import Counter
 from datetime import date, timedelta
 from urllib.parse import urlsplit
 
 from .. import store
 from ..config import Site, norm_url
+from ..http import fetch
+from ..page import parse as parse_page
 from ..searchdata import load as load_search
 from . import Ctx, publish
 
 MIN_MEASURED = 10
 BUCKETS = ("indexed", "technical", "unknown", "discovered", "crawled", "canonical_ok", "other")
+# site suppression: all four must hold
+SUPPRESS_RATE = 0.05          # indexed share of the sitemap below this
+SUPPRESS_MIN_TOTAL = 40       # sitemap URLs inspected, at least
+SUPPRESS_RECENCY = 0.10       # share of them Google crawled within RECENT_DAYS of their inspection, below this
+SUPPRESS_LINKED = 5           # unknown URLs linked from a page Google crawled after the link was there, at least
+RECENT_DAYS = 30
+CANARY_FIXED = 20             # fixed canary URLs per suppressed site, inspected every run with the homepage-linked unknowns
+CANARY_HOME_MAX = 40
+HISTORY_KEEP = 400            # history rows (one per inspection refresh, so about a year of daily runs)
+SIGNAL_DAYS = 28              # a crawl_recency move is compared with the oldest row this recent
+SIGNAL_MIN_POINTS = 0.05      # ... and must be 5+ points and a 1.5x change to count
+SIGNAL_RATIO = 1.5
+INVENTORY_DAYS = 7            # the WordPress post list is re-read weekly
+INVENTORY_MAX_PAGES = 60      # 6,000 posts
+INVENTORY_SAMPLE = 20         # posts outside the sitemap fetched for meta robots
+INLINK_SAMPLE = 30            # indexable sitemap pages fetched for their links to posts outside the sitemap
+_sleep = time.sleep           # tests replace it
 
 
 def bucket(row: dict) -> str:
@@ -155,11 +188,269 @@ def portfolio_per_page(cfg) -> tuple[float, float, int] | None:
     return (clicks / pages, clicks, pages) if pages else None
 
 
-def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fallback: tuple | None = None) -> dict:
+# ---------------- site suppression ----------------
+
+def _iso(s) -> date | None:
+    try:
+        return date.fromisoformat(str(s)[:10]) if s else None
+    except ValueError:
+        return None
+
+
+def crawl_recency(rows: dict) -> dict:
+    """How many URLs Google crawled within RECENT_DAYS of their own inspection date (each row's last_crawl as
+    URL Inspection reported it on that day)."""
+    recent = 0
+    for r in rows.values():
+        seen, asked = _iso(r.get("last_crawl")), _iso(r.get("inspected"))
+        if seen and asked and seen >= asked - timedelta(days=RECENT_DAYS):
+            recent += 1
+    return {"recent": recent, "total": len(rows), "share": round(recent / len(rows), 3) if rows else None}
+
+
+def linked_unknown(rows: dict, index: dict, audit_rows: dict) -> dict[str, list[str]]:
+    """{unknown sitemap URL key: [source URLs]} for URLs Google has never seen although a page it crawled links to
+    them, and crawled after the link was there: the source's last crawl is on or after its last change (modified,
+    else published), so the copy Google fetched is the one the engine's crawl read the link from."""
+    unknown = {k for k, r in rows.items() if bucket(r) == "unknown"}
+    out: dict[str, list[str]] = {}
+    if not unknown:
+        return out
+    for k, a in audit_rows.items():
+        seen = _iso((index.get(k) or {}).get("last_crawl"))
+        changed = _iso(a.get("modified") or a.get("published"))
+        if not seen or not changed or seen < changed:
+            continue
+        for t in set(a.get("links") or []) & unknown:
+            out.setdefault(t, []).append(a.get("url") or k)
+    return out
+
+
+def suppression(rows: dict, index: dict, audit_rows: dict) -> dict:
+    """The site-level test (module docstring): the evidence, and whether all four conditions hold."""
+    total = len(rows)
+    indexed = sum(1 for r in rows.values() if bucket(r) == "indexed")
+    rec = crawl_recency(rows)
+    linked = linked_unknown(rows, index, audit_rows)
+    rate = indexed / total if total else 0.0
+    hit = (total >= SUPPRESS_MIN_TOTAL and rate < SUPPRESS_RATE and rec["share"] is not None
+           and rec["share"] < SUPPRESS_RECENCY and len(linked) >= SUPPRESS_LINKED)
+    examples = sorted(linked.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:5]
+    return {"suppressed": bool(hit), "total": total, "indexed": indexed, "rate": round(rate, 3),
+            "crawl_recency": rec["share"], "crawled_30d": rec["recent"], "linked_unknown": len(linked),
+            "linked_examples": [{"url": (audit_rows.get(t) or {}).get("url") or t, "linked_from": sorted(s)[:3]} for t, s in examples]}
+
+
+def _sitemap_rows(index: dict, crawl_state: dict) -> dict:
+    sitemap = set(crawl_state.get("sitemap_urls", []))
+    return {k: r for k, r in index.items() if not sitemap or k in sitemap}
+
+
+def _history_path(domain: str):
+    return store.data("indexation", "history", f"{domain}.json")
+
+
+def _history_row(day: date, sup: dict, rows: dict, source: str) -> dict:
+    return {"date": str(day), "inspected": max((r.get("inspected", "") for r in rows.values()), default=""),
+            "total": sup["total"], "indexed": sup["indexed"], "counts": dict(Counter(bucket(r) for r in rows.values())),
+            "crawl_recency": sup["crawl_recency"], "crawled_30d": sup["crawled_30d"], "linked_unknown": sup["linked_unknown"],
+            "suppressed": sup["suppressed"], "source": source}
+
+
+def append_history(domain: str, row: dict) -> list[dict]:
+    """One row per day (a later refresh the same day replaces it), oldest first."""
+    hist = [h for h in store.read_json(_history_path(domain), []) or [] if isinstance(h, dict)]
+    if hist and hist[-1].get("date") == row["date"]:
+        hist[-1] = {**hist[-1], **row}
+    else:
+        hist.append(row)
+    hist = hist[-HISTORY_KEEP:]
+    store.write_json(_history_path(domain), hist)
+    return hist
+
+
+def crawl_signal(hist: list[dict]) -> dict | None:
+    """Google's crawl of the sitemap moving: the newest crawl_recency against the oldest one within SIGNAL_DAYS.
+    {"direction": "resumed"|"dropped", "from", "to", "since"} or None."""
+    rows = [h for h in hist if isinstance(h.get("crawl_recency"), (int, float)) and h.get("date")]
+    if len(rows) < 2:
+        return None
+    last = rows[-1]
+    cut = str(date.fromisoformat(last["date"]) - timedelta(days=SIGNAL_DAYS))
+    base = next((h for h in rows if h["date"] >= cut), None)
+    if base is None or base is last:
+        return None
+    a, b = float(base["crawl_recency"]), float(last["crawl_recency"])
+    if b - a >= SIGNAL_MIN_POINTS and b >= a * SIGNAL_RATIO:
+        direction = "resumed"
+    elif a - b >= SIGNAL_MIN_POINTS and a >= b * SIGNAL_RATIO:
+        direction = "dropped"
+    else:
+        return None
+    return {"direction": direction, "from": a, "to": b, "since": base["date"], "on": last["date"],
+            "suppressed": bool(base.get("suppressed"))}
+
+
+def signal_finding(sig: dict) -> dict:
+    if sig["direction"] == "resumed":
+        what = (f"Google is crawling the sitemap again: {sig['to']:.0%} of its URLs crawled within 30 days of inspection on "
+                f"{sig['on']}, against {sig['from']:.0%} on {sig['since']}"
+                + (" (the recovery signal after the suppression)" if sig["suppressed"] else "")
+                + ": watch Search Console > Pages and Crawl stats; judge indexing again once it holds for two weeks")
+    else:
+        what = (f"Google's crawl of the sitemap fell: {sig['to']:.0%} of its URLs crawled within 30 days of inspection on "
+                f"{sig['on']}, against {sig['from']:.0%} on {sig['since']}: check Search Console > Settings > Crawl stats "
+                "(host status, response codes) and Security & Manual actions")
+    return {"key": f"crawl_{sig['direction']}", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "action": what}
+
+
+def record_history(domain: str, day: date, log=print) -> dict | None:
+    """After a URL Inspection refresh: append today's row (counts, crawl_recency, the suppression test) to
+    data/indexation/history/<domain>.json, and raise an owner action when Google's crawl of the sitemap moves."""
+    sd = load_search(domain)
+    crawl_state = store.read_json(store.data("crawl", f"{domain}.json"), {}) or {}
+    audit_rows = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}
+    rows = _sitemap_rows(sd.index, crawl_state)
+    if not rows:
+        return None
+    row = _history_row(day, suppression(rows, sd.index, audit_rows), rows, "inspection")
+    sig = crawl_signal(append_history(domain, row))
+    if sig:
+        f = signal_finding(sig)
+        _, created = store.add_action(domain, f["action"], f"index:{f['key']}", f["owner"],
+                                      evidence=f"crawl_recency {sig['from']:.1%} → {sig['to']:.1%} (URL Inspection)",
+                                      when=day, key=f"index-{f['key']}")
+        if created:
+            log(f"[{domain}] indexation: {f['action']}")
+    return row
+
+
+def canary_urls(domain: str, day: date | None = None) -> list[str]:
+    """URLs to re-inspect on every run while the site is suppressed (its newest history row says so): the unknown
+    URLs the homepage links to, then CANARY_FIXED sitemap content URLs fixed by a hash of their address. Exact
+    addresses, from the crawler's audit rows. Empty when the site is not suppressed."""
+    hist = store.read_json(_history_path(domain), []) or []
+    if not hist or not hist[-1].get("suppressed"):
+        return []
+    sd = load_search(domain)
+    crawl_state = store.read_json(store.data("crawl", f"{domain}.json"), {}) or {}
+    audit_rows = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}
+    rows = _sitemap_rows(sd.index, crawl_state)
+    home = next((a for k, a in audit_rows.items() if a.get("url") and not urlsplit(a["url"]).path.strip("/")), {})
+    out = [k for k in sorted(set(home.get("links") or [])) if k in rows and bucket(rows[k]) == "unknown"][:CANARY_HOME_MAX]
+    pool = sorted((k for k in (crawl_state.get("sitemap_urls") or []) if k in audit_rows and not is_utility(audit_rows[k].get("url", ""))),
+                  key=lambda k: zlib.crc32(k.encode("utf-8")))
+    out += [k for k in pool if k not in out][:CANARY_FIXED]
+    return [audit_rows[k]["url"] for k in out if (audit_rows.get(k) or {}).get("url")]
+
+
+# ---------------- WordPress posts outside the sitemap (noindex_live) ----------------
+
+def _inventory_path(domain: str):
+    return store.data("indexation", "inventory", f"{domain}.json")
+
+
+def wp_posts(domain: str, log=print) -> tuple[list[str] | None, str]:
+    """Every published post's link from the public REST API, read-only, about one request a second.
+    (links, "") or (None, why not)."""
+    links: list[str] = []
+    for page in range(1, INVENTORY_MAX_PAGES + 1):
+        if page > 1:
+            _sleep(1.0)
+        r = fetch(f"https://{domain}/wp-json/wp/v2/posts?_fields=link&per_page=100&page={page}", tries=2, timeout=30)
+        if r.status == 400 and page > 1:
+            break                                  # WordPress answers 400 past the last page
+        if not r.ok:
+            return None, f"REST post list page {page}: {r.error or f'HTTP {r.status}'}"
+        try:
+            batch = json.loads(r.text)
+        except ValueError:
+            return None, f"REST post list page {page}: not JSON"
+        if not isinstance(batch, list):
+            return None, f"REST post list page {page}: unexpected answer"
+        links += [p["link"] for p in batch if isinstance(p, dict) and p.get("link")]
+        pages = str((r.headers or {}).get("x-wp-totalpages") or "")
+        if len(batch) < 100 or (pages.isdigit() and page >= int(pages)):
+            break
+    return links, ""
+
+
+def wp_inventory(site: Site, day: date, crawl_state: dict, audit_rows: dict, log=print) -> dict | None:
+    """Published posts against the sitemap, cached INVENTORY_DAYS. Inlinks count the links to posts outside the
+    sitemap on INLINK_SAMPLE indexable pages (sitemap pages the engine crawled answering 200 without noindex),
+    fetched live; up to INVENTORY_SAMPLE posts outside the sitemap, most linked first, are fetched for their meta
+    robots. All GETs, about one a second."""
+    p = _inventory_path(site.domain)
+    old = store.read_json(p, None) if p.exists() else None
+    if isinstance(old, dict) and old.get("status") == "measured" and old.get("checked", "") >= str(day - timedelta(days=INVENTORY_DAYS)):
+        return old
+    links, why = wp_posts(site.domain, log=log)
+    if links is None:
+        log(f"[{site.domain}] indexation: WordPress post list unavailable ({why}); keeping the last one")
+        return old if isinstance(old, dict) else {"status": "missing", "checked": str(day), "reason": why}
+    sitemap = set(crawl_state.get("sitemap_urls") or [])
+    indexable = {k: a for k, a in audit_rows.items() if a.get("status") == 200 and k in sitemap and a.get("url")
+                 and not any((i.get("code") if isinstance(i, dict) else "") == "noindex" for i in a.get("issues") or [])}
+    posts = {norm_url(u): u for u in links}
+    outside = {k: u for k, u in posts.items() if k not in sitemap}
+    # the crawler keeps only links to sitemap pages, so links to posts outside it are read from a fixed sample of
+    # indexable pages (the homepage first): inlinks are counts within that sample
+    srcs = sorted(indexable, key=lambda k: (bool(urlsplit(indexable[k]["url"]).path.strip("/")), zlib.crc32(k.encode("utf-8"))))
+    srcs = srcs[:INLINK_SAMPLE] if outside else []
+    inl: dict[str, list[str]] = {}
+    for k in srcs:
+        _sleep(1.0)
+        r = fetch(indexable[k]["url"], tries=1, timeout=20)
+        if r.status != 200:
+            continue
+        for t in {norm_url(x) for x in parse_page(indexable[k]["url"], r.text or "", r.status, r.headers).internal_links} & set(outside):
+            inl.setdefault(t, []).append(indexable[k]["url"])
+    order = sorted(outside, key=lambda k: (-len(inl.get(k, [])), zlib.crc32(k.encode("utf-8"))))
+    sample = []
+    for k in order[:INVENTORY_SAMPLE]:
+        _sleep(1.0)
+        r = fetch(outside[k], tries=1, timeout=20)
+        noindex = parse_page(outside[k], r.text or "", r.status, r.headers).noindex if r.status == 200 else None
+        sample.append({"url": outside[k], "status": r.status or None, "final_url": r.final_url or outside[k],
+                       "noindex": noindex, "inlinks": len(inl.get(k, []))})
+    res = {"status": "measured", "checked": str(day), "posts": len(posts), "in_sitemap": len(posts) - len(outside),
+           "outside": len(outside), "share": round(len(outside) / len(posts), 3) if posts else None,
+           "inlink_sources": len(srcs), "inlinks_total": sum(len(v) for v in inl.values()),
+           "outside_urls": [{"url": outside[k], "inlinks": len(inl.get(k, [])), "linked_from": sorted(inl.get(k, []))[:5]}
+                            for k in order],
+           "sample": sample}
+    store.write_json(p, res)
+    return res
+
+
+def noindex_finding(inv: dict | None) -> dict | None:
+    if not inv or inv.get("status") != "measured" or inv.get("outside", 0) < 10:
+        return None
+    checked = [s for s in inv.get("sample") or [] if s.get("noindex") is not None]
+    noidx = [s for s in checked if s["noindex"]]
+    if not noidx:
+        return None
+    est = round(len(noidx) / len(checked) * inv["outside"])
+    linked = inv.get("inlinks_total") or 0
+    top = [s for s in sorted(noidx, key=lambda s: -s["inlinks"]) if s["inlinks"]][:3]
+    return {"key": "noindex_live", "owner": "owner", "est_clicks": 0.0, "unvalued": True,
+            "count": inv["outside"], "share": inv["share"], "sample_noindex": len(noidx), "sample_checked": len(checked),
+            "top": [{"url": s["url"], "inlinks": s["inlinks"]} for s in sorted(noidx, key=lambda s: -s["inlinks"])[:10]],
+            "action": (f"{inv['outside']} of {inv['posts']} published posts ({inv['share']:.0%}) are live outside the sitemap; "
+                       f"{len(noidx)} of {len(checked)} sampled answer noindex (est. {est} noindexed, medium confidence)"
+                       + (f"; {inv.get('inlink_sources', 0)} sampled indexable pages link to them {linked} times" if linked else "")
+                       + ": decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, "
+                       "lift noindex on the best)"
+                       + ("; most linked noindexed: " + ", ".join(f"{urlsplit(s['url']).path} ({s['inlinks']})" for s in top) if top else ""))}
+
+
+def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fallback: tuple | None = None,
+            inventory: dict | None = None) -> dict:
     sitemap = set(crawl_state.get("sitemap_urls", []))
     rows = {k: r for k, r in sd.index.items() if not sitemap or k in sitemap}
     if not rows:
         return {}
+    sup = suppression(rows, sd.index, audit_rows)
     titles = Counter(_title_key(a.get("title", "")) for a in audit_rows.values() if a.get("title"))
     dup_titles = {t for t, n in titles.items() if n > 1 and t}
     clicks_by_page = {k: v.get("clicks", 0) for k, v in sd.pages.items()}
@@ -178,6 +469,8 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
                  f"capped at this site's own {own:.2f} ({indexed} indexed here, too few to measure alone)")
     else:
         per_page, basis = 0.0, f"not valued: {indexed} indexed pages, too few to measure"
+    if sup["suppressed"]:   # one more indexed page is worth nothing measurable while Google has stopped crawling the site
+        per_page, basis = 0.0, "not valued: site-level suppression (Google has almost stopped crawling the site)"
     pages = []
     for k, r in rows.items():
         b = bucket(r)
@@ -226,12 +519,14 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
                          "action": f"drop {len(utility)} utility URLs (search, archive, legal, contact) from the sitemap; "
                                    "Google will not index them and they dilute crawl of content pages"})
     thin = [p for p in pages if p["bucket"] == "crawled" and (p["words"] or 9999) < 300]
-    if total >= 40 and rate < 0.4:
+    if sup["suppressed"]:
+        findings.append(suppression_finding(sup, sd, site.domain))
+    elif total >= 40 and rate < 0.4:
         weak = sum(1 for p in pages if (p["words"] or 0) < 500 or (p["score"] or 100) < 60)
         findings.append({"key": "concentrate", "owner": "owner", "est_clicks": per_page * min(total - indexed, 50) * 0.3,
                          "action": f"concentrate: Google indexes {indexed} of {total} URLs ({rate:.0%}). Merge or noindex the weakest "
                                    f"{max(weak, len(thin))} (thin or low-scoring) and point internal links at the best 20 not-indexed pages"})
-    if counts["unknown"] + counts["discovered"] >= 10:
+    if counts["unknown"] + counts["discovered"] >= 10 and not sup["suppressed"]:
         findings.append({"key": "discovery", "owner": "agent", "est_clicks": per_page * (counts["unknown"] + counts["discovered"]) * 0.2,
                          "action": f"{counts['unknown'] + counts['discovered']} URLs are unknown to Google or not crawled yet: "
                                    "add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only"})
@@ -260,12 +555,48 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
         findings.append({"key": "sitemap_bloat", "owner": "Eng", "est_clicks": 0.0,
                          "action": f"Search Console reads {sm_urls} URLs from {len(fresh)} sitemaps, but the content crawl found {len(sitemap)} pages: "
                                    f"check each lists only pages you want indexed ({listed})"})
-    findings.sort(key=lambda f: -f["est_clicks"])
+    nl = noindex_finding(inventory)
+    if nl:
+        findings.append(nl)
+    # the site-level suppression comes first: nothing per page moves while it holds
+    findings.sort(key=lambda f: (f["key"] != "site_suppression", -f["est_clicks"]))
     return {"updated": str(day), "inspected": max((r.get("inspected", "") for r in rows.values()), default=""),
             "source": (sd.meta.get("index") or {}).get("source") or (sd.meta.get("gsc") or {}).get("source", ""),
             "total": total, "indexed": indexed, "rate": round(rate, 3), "counts": dict(counts), "per_page_clicks": round(per_page, 2),
-            "value_basis": basis,
+            "value_basis": basis, "suppression": sup,
+            "inventory": {k: v for k, v in (inventory or {}).items() if k not in ("outside_urls",)} or None,
             "sitemaps": sd.sitemaps, "findings": findings, "pages": pages}
+
+
+def _loss_dating(domain: str) -> str:
+    """The drop week updates.py dated from the 16-month Search Console history, when it found one."""
+    doc = store.read_json(store.data("google", "loss", f"{domain}.json"), {}) or {}
+    drop = next((d for d in doc.get("drops") or [] if isinstance(d, dict) and not d.get("held")), None)
+    if drop is None:
+        return ""
+    near = ", ".join(drop.get("updates") or []) or "no known core or spam update"
+    return (f"; Search Console impressions fell {drop['change_pct']:+.0f}% in the week of {drop['week_start']} "
+            f"({near})")
+
+
+def suppression_finding(sup: dict, sd, domain: str) -> dict:
+    """The owner checks for a site Google has almost stopped crawling. A hypothesis, not a diagnosis: only the owner
+    can see manual actions, so the text asks for the checks and names the evidence."""
+    g = sum(v.get("clicks", 0) for v in sd.pages.values())
+    b = sum(v.get("clicks", 0) for v in sd.bing_pages.values())
+    eg = "; ".join(f"{urlsplit(e['url']).path} from " + ", ".join(urlsplit(s).path or "/" for s in e["linked_from"])
+                   for e in sup["linked_examples"][:2])
+    evidence = (f"Google indexes {sup['indexed']} of {sup['total']} sitemap URLs ({sup['rate']:.1%}) and crawled "
+                f"{sup['crawled_30d']} ({sup['crawl_recency']:.1%}) within 30 days of their inspection; "
+                f"{sup['linked_unknown']} URLs it has never seen are linked from pages it crawled after the link was there"
+                + (f" (e.g. {eg})" if eg else "")
+                + (f"; Bing sends {b:.0f} clicks against Google's {g:.0f} (28 days, page reports)" if b > g else "")
+                + _loss_dating(domain))
+    return {"key": "site_suppression", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "evidence": evidence,
+            "action": ("site-level suppression, not a discovery problem: Google has almost stopped crawling the site. "
+                       "Check Search Console > Security & Manual actions (manual actions and security issues), "
+                       "Indexing > Removals, and Settings > Crawl stats. If there is a manual action, fix the stated issue "
+                       "and file a reconsideration request. Per-page links and recrawl requests will not move this")}
 
 
 def run(ctx: Ctx, site: Site) -> dict:
@@ -273,17 +604,26 @@ def run(ctx: Ctx, site: Site) -> dict:
     sd = load_search(site.domain)
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     crawl_state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
-    res = analyze(site, sd, audit_rows, crawl_state, day, fallback=portfolio_per_page(ctx.cfg))
+    inventory = None
+    # the post list matters only where a site has enough pages to lose: small sites are not asked
+    if site.wordpress and len(crawl_state.get("sitemap_urls") or []) >= SUPPRESS_MIN_TOTAL:
+        try:
+            inventory = wp_inventory(site, day, crawl_state, audit_rows, log=getattr(ctx, "log", print))
+        except Exception as exc:   # a read-only extra: never stops the indexation check
+            getattr(ctx, "log", print)(f"[{site.domain}] indexation: WordPress post list failed: {type(exc).__name__}: {exc}")
+    res = analyze(site, sd, audit_rows, crawl_state, day, fallback=portfolio_per_page(ctx.cfg), inventory=inventory)
     if not res:
         store.log_run("indexation", site.domain, "no URL Inspection data (API secret or portfolio repository)", day)
         return {"pages": 0}
+    prev = append_history(site.domain, _history_row(day, res["suppression"], _sitemap_rows(sd.index, crawl_state), "weekly"))
+    sig = crawl_signal(prev)
+    if sig:
+        res["findings"].insert(1 if res["findings"] and res["findings"][0]["key"] == "site_suppression" else 0, signal_finding(sig))
+    res["crawl_signal"] = sig
     store.write_json(store.data("indexation", f"{site.domain}.json"), res)   # every page: counts and lists must agree
-    prev = store.read_json(store.data("indexation", "history", f"{site.domain}.json"), []) or []
-    if not prev or prev[-1].get("inspected") != res["inspected"]:
-        prev.append({"date": str(day), "inspected": res["inspected"], "total": res["total"], "indexed": res["indexed"], "counts": res["counts"]})
-        store.write_json(store.data("indexation", "history", f"{site.domain}.json"), prev[-60:])
     for f in res["findings"]:
-        store.add_action(site.domain, f["action"], f"index:{f['key']}", f["owner"], evidence=f"{res['indexed']}/{res['total']} indexed",
+        store.add_action(site.domain, f["action"], f"index:{f['key']}", f["owner"],
+                         evidence=f.get("evidence") or f"{res['indexed']}/{res['total']} indexed",
                          impact=f["est_clicks"], when=day, key=f"index-{f['key']}")
     # asks that no longer apply are closed with the reason, but only after a complete read: a missing or partial
     # sitemap makes findings vanish without anything having changed
@@ -294,9 +634,14 @@ def run(ctx: Ctx, site: Site) -> dict:
         live = {f"index-{f['key']}" for f in res["findings"]}
         fine = {norm_url(p["url"]): p["bucket"] for p in res["pages"] if p["bucket"] == "stale"}
         fine.update({k: "indexed" for k, r in sd.index.items() if bucket(r) == "indexed"})
+        suppressed = res["suppression"]["suppressed"]
         for a in store.open_actions(site.domain):
             k, src = a.get("key") or "", str(a.get("source", ""))
-            if src.startswith("index:") and k.startswith("index-") and k not in live and "/" not in k:
+            if suppressed and k in ("index-discovery", "index-concentrate"):
+                store.close_action(a["id"], day, f"dropped on {day}: Google has almost stopped crawling the site (site-level "
+                                                 "suppression), so per-page discovery and concentration do not move it; "
+                                                 "see the site_suppression ask")
+            elif src.startswith("index:") and k.startswith("index-") and k not in live and "/" not in k:
                 store.close_action(a["id"], day, f"no longer found by the indexation check on {day}")
             elif src == "index:technical" and a.get("link") and norm_url(a["link"]) in fine:
                 why = "indexed" if fine[norm_url(a["link"])] == "indexed" else "the page answers 200 and is indexable; Google's verdict is outdated"
@@ -305,10 +650,13 @@ def run(ctx: Ctx, site: Site) -> dict:
         store.add_action(site.domain, f"{p['action']}: {urlsplit(p['url']).path}", "index:technical", p["owner"], link=p["url"],
                          evidence=p["reason"], impact=p["est_clicks"] + 1, when=day)
     trend = ""
-    if len(prev) >= 2:
-        d = prev[-1]["indexed"] - prev[-2]["indexed"]
-        trend = f" ({d:+d} since {prev[-2]['inspected']})"
+    if len(prev) >= 2:   # history has a row per inspection refresh: compare with the last one a week or more back
+        week = [h for h in prev[:-1] if h.get("date", "") <= str(day - timedelta(days=7))]
+        base = week[-1] if week else prev[-2]
+        d = prev[-1]["indexed"] - base["indexed"]
+        trend = f" ({d:+d} since {base.get('inspected') or base.get('date')})"
     c = res["counts"]
+    sup = res["suppression"]
     lines = ["*Do next*"] + [f"{n}. {f['owner']}: {f['action']}" for n, f in enumerate(res["findings"][:3], 1)]
     if len(lines) == 1:
         lines.append("1. nothing blocks indexing this week")
@@ -316,7 +664,11 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines.append(f"{c.get('crawled', 0)} crawled-not-indexed · {c.get('discovered', 0)} discovered-not-crawled · "
                  f"{c.get('unknown', 0)} unknown to Google · {c.get('technical', 0)} technical"
                  + (f" · {c['stale']} with an outdated Google verdict" if c.get("stale") else ""))
-    for p in res["pages"][:3]:
+    if sup["crawl_recency"] is not None:
+        lines.append(f"Google crawled {sup['crawled_30d']} of {sup['total']} ({sup['crawl_recency']:.0%}) within 30 days · "
+                     f"{sup['linked_unknown']} never-seen URLs linked from crawled pages"
+                     + (" · SUPPRESSED: owner checks first" if sup["suppressed"] else ""))
+    for p in res["pages"][:3 if not sup["suppressed"] else 1]:
         lines.append(f"• {urlsplit(p['url']).path} · {p['reason']}")
     lines.append(f"Details → {ctx.link(f'data/indexation/{site.domain}.json')}")
     return {"total": res["total"], "indexed": res["indexed"], "rate": res["rate"], "counts": c, "post": publish(ctx, "indexation", site, lines)}
