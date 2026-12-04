@@ -7,7 +7,8 @@ is not a publication: the fixer re-checked those pages itself. Each page is fetc
 checked for indexability, metadata, schema and sitemap coverage (FAQPage markup and llms.txt are not asked for:
 Google's FAQ rich results ended on 2026-05-07 and Search does not use llms.txt). A bot challenge from this runner
 makes a page unverifiable, never a fix. Report-only by default; with submit_to_index on, URLs that pass go to IndexNow (owned hosts only, existing
-key only). Search Console inspection runs only on pages edited 2+ days ago: Google cannot have recrawled a page
+key only). Without INDEXNOW_KEY IndexNow is "not used": Bing URL Submission (bing.py) already covers Bing, so a missing
+key is never reported as a problem or asked for. Search Console inspection runs only on pages edited 2+ days ago: Google cannot have recrawled a page
 edited hours ago, so each new or changed page waits in data/publish/<domain>.json ("inspect": url -> due day) and
 is inspected on the first run from that day. "Indexed" is counted only when inspection confirms it.
 Changes wait in a durable queue ("pending", MAX_CHANGED_PER_RUN checks a run). Once per site, the run reconciles
@@ -159,10 +160,13 @@ def check_url(site: Site, url: str, in_sitemap: bool = True, in_llms: bool | Non
     return res
 
 
+NOT_USED = "not used"     # no INDEXNOW_KEY: Bing URL Submission (bing.py) covers Bing; not a problem, never an ask
+
+
 def indexnow_submit(site: Site, urls: list[str], log=print) -> str:
     key = os.environ.get("INDEXNOW_KEY", "").strip()
     if not key:
-        return "skipped: no INDEXNOW_KEY"
+        return NOT_USED
     by_host: dict[str, list[str]] = {}
     for u in urls:
         host = urlsplit(u).netloc
@@ -378,7 +382,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     unverifiable = [r for r in results if r["unverifiable"]]
     passing = [r["url"] for r in checked if not r["fixes"] or all(f.startswith(("shorten", "set an og", "write the brand")) for f in r["fixes"])]
     submit = "report-only"
-    if ctx.cfg.submit_for(site):
+    if ctx.cfg.submit_for(site) and not os.environ.get("INDEXNOW_KEY", "").strip():
+        submit = NOT_USED      # no key: IndexNow is not part of the pipeline, whatever a sibling engine sent
+    elif ctx.cfg.submit_for(site):
         co = coord.active()
         to_send = passing
         if co is not None:
@@ -387,7 +393,8 @@ def run(ctx: Ctx, site: Site) -> dict:
                                                                today=day, include_self=False).go]
             if len(to_send) < len(passing):
                 ctx.log(f"[{site.domain}] IndexNow: {len(passing) - len(to_send)} URL(s) already sent by a sibling engine since they changed")
-        submit = indexnow_submit(site, to_send, ctx.log) if to_send else "sent by a sibling engine"
+        submit = (indexnow_submit(site, to_send, ctx.log) if to_send
+                  else "sent by a sibling engine" if passing else "nothing to submit")
         if co is not None and to_send and all(c in ("200", "202") for c in str(submit).split(",")):
             co.record(site.domain, "indexnow", to_send, day)
     gsc = inspect_due()
@@ -397,9 +404,14 @@ def run(ctx: Ctx, site: Site) -> dict:
     def gsc_state(u: str) -> str:
         return gsc.get(u) or (f"inspection queued for {queue[u]}" if u in queue else "not inspected")
 
+    used = submit != NOT_USED       # without a key IndexNow is simply not part of the pipeline: not mentioned per page
+
+    def indexnow(u: str) -> str:
+        return (f"IndexNow {submit if u in passing else 'skipped'}, " if used else "")
+
     log_lines = [f"- {day} {'recovered' if r['url'] in held else 'published'} {r['url']}; "
                  + (f"unverifiable from this runner: {r['unverifiable']}" if r["unverifiable"] else
-                    f"indexing: IndexNow {submit if r['url'] in passing else 'skipped'}, GSC {gsc_state(r['url'])}")
+                    f"indexing: {indexnow(r['url'])}GSC {gsc_state(r['url'])}")
                  + (f"; fixes: {'; '.join(r['fixes'])}" if r["fixes"] else "") for r in results]
     log_lines += [f"- {day} GSC inspection of {u}: {v}" for u, v in gsc.items() if u not in changed]
     store.prepend_section(site.domain, "Changelog", log_lines, keep=1500)
@@ -408,11 +420,19 @@ def run(ctx: Ctx, site: Site) -> dict:
             + (f" · {len(unverifiable)} unverifiable" if unverifiable else "")
             + (f" · {len(pending)} checks queued" if pending else "")
             + (f" · {len(recovered)} URLs the old {OLD_CAP}-URL cap skipped recovered" if recovered else ""))
+    # the crawler classifies what this runner cannot see from Google's own fetch: where that covers the site, the
+    # pages wait for Google's crawl and the owner is not asked for a bypass
+    crawl_state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
+    vantage = crawl_state.get("vantage") if isinstance(crawl_state, dict) else None
+    # only a vantage record from today's or yesterday's crawl counts: an older one says nothing about today's wall
+    covered = (isinstance(vantage, dict) and vantage.get("covered") is True
+               and str(vantage.get("day") or "") in (str(day), str(day - timedelta(days=1))))
     walled = (f"Owner: let the autopilot runner past bot protection ({len(unverifiable)} pages unverifiable, see the action queue)"
-              if unverifiable else "")
+              if unverifiable and not covered else "")
     if not need_fix:
         lines = [head, f"Do next: {walled or 'nothing.'}",
-                 f"{len(checked)} URLs passed every check · IndexNow {submit}" + (f" · {len(engine_only)} engine saves skipped" if engine_only else "")]
+                 f"{len(checked)} URLs passed every check" + (f" · IndexNow {submit}" if used else "")
+                 + (f" · {len(engine_only)} engine saves skipped" if engine_only else "")]
     else:
         lines = [head, "*Do next*"]
         for i, r in enumerate(need_fix[:3], 1):
@@ -423,11 +443,12 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines.append("*Why*")
         for r in sorted(checked, key=lambda r: -len(r["fixes"]))[:5]:
             lines.append(f"• {r['url']} · Googlebot {r['googlebot']} · GPTBot {r['gptbot']} · schema {'/'.join(r['schema']) or 'none'} · "
-                         f"sitemap {'pass' if r['sitemap'] else 'fail'} · IndexNow {submit} · GSC {gsc_state(r['url'])}")
+                         f"sitemap {'pass' if r['sitemap'] else 'fail'} · "
+                         + (f"IndexNow {submit if r['url'] in passing else 'skipped'} · " if used else "") + f"GSC {gsc_state(r['url'])}")
         if len(checked) > 5:
             lines.append(f"{len(checked) - len(need_fix)} more passed all checks")
         lines.append(f"Details → {ctx.master_link(site, 'Changelog')}")
-    if unverifiable:   # same key as the crawler's: one owner action per site, whichever module sees it first
+    if unverifiable and not covered:   # same key as the crawler's: one owner action per site, whichever module sees it first
         store.add_action(site.domain, f"Bot protection stops the autopilot's checks on {len(unverifiable)} new/updated page(s), so they "
                          f"were not checked: add a WAF rule that skips challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN secret",
                          "publish-to-index", "Owner", link=unverifiable[0]["url"], evidence=unverifiable[0]["unverifiable"],

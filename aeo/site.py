@@ -59,11 +59,11 @@ HEADERS = ("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referre
 ROBOTS = "User-agent: *\nDisallow: /\n"
 WORKFLOW = ".github/workflows/aeo-autopilot.yml"
 SETUP_CMD = r".venv\Scripts\python.exe infra\setup_secrets.py"
-# what each engine secret unlocks (README, Secrets); doctor.py records which ones the last run had
+# what each engine secret unlocks (README, Secrets); doctor.py records which ones the last run had. INDEXNOW_KEY is not
+# listed: Bing URL Submission covers Bing, so the dashboard never asks for it (publish_index still uses one if set)
 SECRET_INFO = (
     ("GSC_SERVICE_ACCOUNT_JSON", "Search data", "Live Google Search Console, GA4 and URL Inspection data, and daily re-checks of up to 300 URLs a site", "--search"),
     ("BING_API_KEY", "Search data", "Live Bing Webmaster data (traffic, crawl, index) and daily URL submission to Bing", "--search"),
-    ("INDEXNOW_KEY", "Search data", "Same-day IndexNow submission for new and changed pages (with submit_to_index: true)", "--search"),
     ("OPENAI_API_KEY", "AI answers", "ChatGPT in the AI-answer tracker (named and cited rates)", "--only OPENAI_API_KEY"),
     ("PERPLEXITY_API_KEY", "AI answers", "Perplexity in the AI-answer tracker", "--only PERPLEXITY_API_KEY"),
     ("GEMINI_API_KEY", "AI answers", "Gemini in the AI-answer tracker", "--only GEMINI_API_KEY"),
@@ -1089,6 +1089,33 @@ def _unlock(conn: dict, sites: list[dict]) -> list[dict]:
         missing = [d for d, ok in seen.items() if not ok]
         return (not missing), (f"not installed on {len(missing)} of {len(seen)} WordPress sites checked" if missing else "")
 
+    def bypass() -> tuple[bool | None, str]:
+        """The token, or the crawler's fallback: where every site the runner cannot see is covered by Google's own
+        fetch (crawl baseline `vantage.covered`, crawler.FALLBACK_COVERS), no bypass step is left to do."""
+        token = secret("AEO_BYPASS_TOKEN")
+        if token is True:
+            return True, ""
+        seen, open_, unknown = 0, [], []
+        for s in sites:
+            path = store.data("crawl", f"{s['domain']}.json")
+            if not path.exists():
+                continue          # never crawled: nothing recorded either way
+            base = _json(path, {}) or {}
+            v = base.get("vantage") if isinstance(base, dict) else None
+            n = v.get("unverifiable_live") if isinstance(v, dict) else None
+            if not isinstance(n, (int, float)):
+                unknown.append(s["domain"])     # a crawl record without a vantage record: not known to be live
+                continue
+            seen += 1
+            if n > 0 and v.get("covered") is not True:
+                open_.append(s["domain"])
+        if open_:
+            return False, f"the runner cannot see {', '.join(open_)} and Google's own fetch does not cover it"
+        if unknown:
+            return token, f"no vantage record yet for {', '.join(unknown)}"
+        # every site with a crawl record is seen live or covered by Google's fetch: nothing left to unlock
+        return (True, "") if seen else (token, "")
+
     channels = [secret(*group) for group in DELIVERY]
     states = {
         "anthropic": (secret("ANTHROPIC_API_KEY"), ""),
@@ -1097,7 +1124,7 @@ def _unlock(conn: dict, sites: list[dict]) -> list[dict]:
         # `inbox`); "missing" only when the check saw every channel unset and no inbox
         "delivery": (True if True in channels or conn.get("inbox") is True
                      else False if channels and all(c is False for c in channels) else None, ""),
-        "bypass": (secret("AEO_BYPASS_TOKEN"), ""),
+        "bypass": bypass(),
     }
     out = []
     for key, title, unlocks, commands in UNLOCKS:

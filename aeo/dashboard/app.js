@@ -35,8 +35,8 @@
   };
   const NOTE_MAX = 4000;   // the control API's limit for a decision note (C3)
   const main = document.getElementById("main");
-  const FIXES = ["faq_schema", "internal_links", "meta_trim", "internal_redirect", "answer_box", "refresh"];
-  const FIX_LABEL = { faq_schema: "FAQ schema", internal_links: "Internal links", meta_trim: "Trim long descriptions", internal_redirect: "Fix redirecting links", answer_box: "Answer boxes", refresh: "Auto-publish refreshes" };
+  const FIXES = ["faq_schema", "internal_links", "meta_trim", "internal_redirect", "duplicate_draft", "answer_box", "refresh"];
+  const FIX_LABEL = { faq_schema: "FAQ schema", internal_links: "Internal links", meta_trim: "Trim long descriptions", internal_redirect: "Fix redirecting links", duplicate_draft: "Draft duplicate copies", answer_box: "Answer boxes", refresh: "Auto-publish refreshes" };
   const STEP = {
     control: "Apply your decisions", pull: "Search data pull", doctor: "Data freshness check", crawl: "Crawler check + page audit",
     answers: "AI answers", alert: "Lost-citation alert", "bing-submit": "Bing URL submission", fix: "WordPress fixes", standup: "Daily standup",
@@ -2633,7 +2633,7 @@
       block({ id: "setup", title: "Setup commands (PowerShell, in the repository folder)", sub: "The setup script asks for each missing secret with hidden input, tests it against the real service, and saves it to GitHub. Nothing is printed or written to disk." },
         h("div", { class: "stack" },
           h("div", null, h("div", { class: "mini-h flush" }, "Set everything that is missing"), codeBlock(su.command || ".venv\\Scripts\\python.exe infra\\setup_secrets.py")),
-          h("div", null, h("div", { class: "mini-h flush" }, "Only Search Console, Bing and IndexNow"), codeBlock((su.command || ".venv\\Scripts\\python.exe infra\\setup_secrets.py") + " --search")),
+          h("div", null, h("div", { class: "mini-h flush" }, "Only Search Console and Bing"), codeBlock((su.command || ".venv\\Scripts\\python.exe infra\\setup_secrets.py") + " --search")),
           h("div", null, h("div", { class: "mini-h flush" }, "Show what is set, ask nothing"), codeBlock((su.command || ".venv\\Scripts\\python.exe infra\\setup_secrets.py") + " --check")))),
       block({ id: "data", title: "Data sources and freshness", sub: `Checked ${fmtDay(conn.checked)}. Stale (over 10 days) or missing sources are named in the standup.` },
         crow.length ? table([

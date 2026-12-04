@@ -19,7 +19,10 @@ sitemap URLs, has crawled under 10% of them within 30 days of their inspection (
 never seen are linked from pages it crawled after the link was there (`linked_unknown`), discovery is not the
 problem: Google has stopped coming. That is a site-level demotion (possibly a manual action, which only the owner can
 see), so the per-page discovery and concentrate asks are dropped (closed once, with the reason) and the owner gets the
-Search Console checks instead. URL Inspection refreshes (searchdata.refresh_index, daily) append a history row each
+Search Console checks instead. Once the owner has recorded those checks (data/google/search-console-checks.json, aeo/
+scchecks.py) with no manual action or security issue within 90 days, nothing is asked again: the ask becomes a watch
+item (executor info) saying Google's algorithmic quality judgement limits crawling, with the content-triage queue as
+the remedy. URL Inspection refreshes (searchdata.refresh_index, daily) append a history row each
 time (`record_history`), with crawl_recency: Google crawling again is the recovery signal, raised when it moves.
 
 noindex_live (WordPress sites): published posts from the public REST API (read-only, ~1 request a second, cached
@@ -35,7 +38,7 @@ from collections import Counter
 from datetime import date, timedelta
 from urllib.parse import urlsplit
 
-from .. import store
+from .. import scchecks, store
 from ..config import Site, norm_url
 from ..http import fetch
 from ..page import parse as parse_page
@@ -56,6 +59,10 @@ HISTORY_KEEP = 400            # history rows (one per inspection refresh, so abo
 SIGNAL_DAYS = 28              # a crawl_recency move is compared with the oldest row this recent
 SIGNAL_MIN_POINTS = 0.05      # ... and must be 5+ points and a 1.5x change to count
 SIGNAL_RATIO = 1.5
+# the remedy a suppressed site gets once the owner's Search Console checks found no manual action (scchecks)
+TRIAGE_REMEDY = ("the engine's content-triage queue (URL triage, `aeo triage`: improve, merge or noindex the weakest "
+                 "pages, so crawl and quality signals go to the best ones)")
+WATCH_KEYS = ("site_suppression", "crawl_dropped", "crawl_resumed")   # their open row takes today's text
 INVENTORY_DAYS = 7            # the WordPress post list is re-read weekly
 INVENTORY_MAX_PAGES = 60      # 6,000 posts
 INVENTORY_SAMPLE = 20         # posts outside the sitemap fetched for meta robots
@@ -291,17 +298,27 @@ def crawl_signal(hist: list[dict]) -> dict | None:
             "suppressed": bool(base.get("suppressed"))}
 
 
-def signal_finding(sig: dict) -> dict:
+def signal_finding(sig: dict, checked: str | None = None) -> dict:
+    """`checked`: the day the owner read no manual action and no security issue in Search Console
+    (scchecks.manual_clear); the finding is then a watch item that asks for no check."""
     if sig["direction"] == "resumed":
         what = (f"Google is crawling the sitemap again: {sig['to']:.0%} of its URLs crawled within 30 days of inspection on "
                 f"{sig['on']}, against {sig['from']:.0%} on {sig['since']}"
                 + (" (the recovery signal after the suppression)" if sig["suppressed"] else "")
-                + ": watch Search Console > Pages and Crawl stats; judge indexing again once it holds for two weeks")
+                + (": watch; the engine's URL Inspection history follows it, judge indexing again once it holds for two weeks"
+                   if checked else ": watch Search Console > Pages and Crawl stats; judge indexing again once it holds for two weeks"))
+    elif checked:
+        what = (f"Google's crawl of the sitemap fell: {sig['to']:.0%} of its URLs crawled within 30 days of inspection on "
+                f"{sig['on']}, against {sig['from']:.0%} on {sig['since']}. No manual action or security issue (checked "
+                f"{checked}): Google's algorithmic quality judgement is limiting crawling. Watch: {TRIAGE_REMEDY}")
     else:
         what = (f"Google's crawl of the sitemap fell: {sig['to']:.0%} of its URLs crawled within 30 days of inspection on "
                 f"{sig['on']}, against {sig['from']:.0%} on {sig['since']}: check Search Console > Settings > Crawl stats "
                 "(host status, response codes) and Security & Manual actions")
-    return {"key": f"crawl_{sig['direction']}", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "action": what}
+    out = {"key": f"crawl_{sig['direction']}", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "action": what}
+    if checked:
+        out["executor"] = "info"
+    return out
 
 
 def record_history(domain: str, day: date, log=print) -> dict | None:
@@ -316,10 +333,12 @@ def record_history(domain: str, day: date, log=print) -> dict | None:
     row = _history_row(day, suppression(rows, sd.index, audit_rows), rows, "inspection")
     sig = crawl_signal(append_history(domain, row))
     if sig:
-        f = signal_finding(sig)
-        _, created = store.add_action(domain, f["action"], f"index:{f['key']}", f["owner"],
-                                      evidence=f"crawl_recency {sig['from']:.1%} → {sig['to']:.1%} (URL Inspection)",
-                                      when=day, key=f"index-{f['key']}")
+        f = signal_finding(sig, scchecks.manual_clear(domain, day))
+        evidence = f"crawl_recency {sig['from']:.1%} → {sig['to']:.1%} (URL Inspection)"
+        a, created = store.add_action(domain, f["action"], f"index:{f['key']}", f["owner"],
+                                      evidence=evidence, when=day, key=f"index-{f['key']}")
+        if not created and a.get("action") != f["action"]:   # an ask raised before the owner's checks: today's text
+            store.update_action(a["id"], action=f["action"], evidence=evidence)
         if created:
             log(f"[{domain}] indexation: {f['action']}")
     return row
@@ -520,7 +539,7 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
                                    "Google will not index them and they dilute crawl of content pages"})
     thin = [p for p in pages if p["bucket"] == "crawled" and (p["words"] or 9999) < 300]
     if sup["suppressed"]:
-        findings.append(suppression_finding(sup, sd, site.domain))
+        findings.append(suppression_finding(sup, sd, site.domain, day))
     elif total >= 40 and rate < 0.4:
         weak = sum(1 for p in pages if (p["words"] or 0) < 500 or (p["score"] or 100) < 60)
         findings.append({"key": "concentrate", "owner": "owner", "est_clicks": per_page * min(total - indexed, 50) * 0.3,
@@ -579,9 +598,11 @@ def _loss_dating(domain: str) -> str:
             f"({near})")
 
 
-def suppression_finding(sup: dict, sd, domain: str) -> dict:
+def suppression_finding(sup: dict, sd, domain: str, day: date | None = None) -> dict:
     """The owner checks for a site Google has almost stopped crawling. A hypothesis, not a diagnosis: only the owner
-    can see manual actions, so the text asks for the checks and names the evidence."""
+    can see manual actions, so the text asks for the checks and names the evidence. Once the owner has read no
+    manual action and no security issue within scchecks.MANUAL_WINDOW_DAYS (data/google/search-console-checks.json),
+    nothing is asked again: the finding is a watch item (executor info) naming the content-triage queue as the remedy."""
     g = sum(v.get("clicks", 0) for v in sd.pages.values())
     b = sum(v.get("clicks", 0) for v in sd.bing_pages.values())
     eg = "; ".join(f"{urlsplit(e['url']).path} from " + ", ".join(urlsplit(s).path or "/" for s in e["linked_from"])
@@ -592,6 +613,13 @@ def suppression_finding(sup: dict, sd, domain: str) -> dict:
                 + (f" (e.g. {eg})" if eg else "")
                 + (f"; Bing sends {b:.0f} clicks against Google's {g:.0f} (28 days, page reports)" if b > g else "")
                 + _loss_dating(domain))
+    checked = scchecks.manual_clear(domain, day)
+    if checked:
+        read = scchecks.evidence(domain)
+        return {"key": "site_suppression", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "executor": "info",
+                "checked": checked, "evidence": evidence + (f"; {read}" if read else ""),
+                "action": (f"No manual action or security issue (checked {checked}): Google's algorithmic quality judgement "
+                           f"is limiting crawling. Watch: {TRIAGE_REMEDY}. Per-page links and recrawl requests will not move this")}
     return {"key": "site_suppression", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "evidence": evidence,
             "action": ("site-level suppression, not a discovery problem: Google has almost stopped crawling the site. "
                        "Check Search Console > Security & Manual actions (manual actions and security issues), "
@@ -618,13 +646,16 @@ def run(ctx: Ctx, site: Site) -> dict:
     prev = append_history(site.domain, _history_row(day, res["suppression"], _sitemap_rows(sd.index, crawl_state), "weekly"))
     sig = crawl_signal(prev)
     if sig:
-        res["findings"].insert(1 if res["findings"] and res["findings"][0]["key"] == "site_suppression" else 0, signal_finding(sig))
+        res["findings"].insert(1 if res["findings"] and res["findings"][0]["key"] == "site_suppression" else 0,
+                               signal_finding(sig, scchecks.manual_clear(site.domain, day)))
     res["crawl_signal"] = sig
     store.write_json(store.data("indexation", f"{site.domain}.json"), res)   # every page: counts and lists must agree
     for f in res["findings"]:
-        store.add_action(site.domain, f["action"], f"index:{f['key']}", f["owner"],
-                         evidence=f.get("evidence") or f"{res['indexed']}/{res['total']} indexed",
-                         impact=f["est_clicks"], when=day, key=f"index-{f['key']}")
+        evidence = f.get("evidence") or f"{res['indexed']}/{res['total']} indexed"
+        a, created = store.add_action(site.domain, f["action"], f"index:{f['key']}", f["owner"], evidence=evidence,
+                                      impact=f["est_clicks"], when=day, key=f"index-{f['key']}")
+        if not created and f["key"] in WATCH_KEYS and a.get("action") != f["action"]:
+            store.update_action(a["id"], action=f["action"], evidence=evidence)   # e.g. the owner's checks are now on file
     # asks that no longer apply are closed with the reason, but only after a complete read: a missing or partial
     # sitemap makes findings vanish without anything having changed
     last_total = prev[-2]["total"] if len(prev) >= 2 else res["total"]
@@ -657,9 +688,11 @@ def run(ctx: Ctx, site: Site) -> dict:
         trend = f" ({d:+d} since {base.get('inspected') or base.get('date')})"
     c = res["counts"]
     sup = res["suppression"]
-    lines = ["*Do next*"] + [f"{n}. {f['owner']}: {f['action']}" for n, f in enumerate(res["findings"][:3], 1)]
+    todo = [f for f in res["findings"] if f.get("executor") != "info"]      # a watch item is never a Do next
+    lines = ["*Do next*"] + [f"{n}. {f['owner']}: {f['action']}" for n, f in enumerate(todo[:3], 1)]
     if len(lines) == 1:
         lines.append("1. nothing blocks indexing this week")
+    lines += [f"Watch: {f['action']}" for f in res["findings"] if f.get("executor") == "info"][:1]
     lines.append(f"*Indexation — {store.fmt_short(day)}* · {res['indexed']}/{res['total']} sitemap URLs indexed ({res['rate']:.0%}){trend}")
     lines.append(f"{c.get('crawled', 0)} crawled-not-indexed · {c.get('discovered', 0)} discovered-not-crawled · "
                  f"{c.get('unknown', 0)} unknown to Google · {c.get('technical', 0)} technical"
@@ -667,7 +700,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     if sup["crawl_recency"] is not None:
         lines.append(f"Google crawled {sup['crawled_30d']} of {sup['total']} ({sup['crawl_recency']:.0%}) within 30 days · "
                      f"{sup['linked_unknown']} never-seen URLs linked from crawled pages"
-                     + (" · SUPPRESSED: owner checks first" if sup["suppressed"] else ""))
+                     + ((f" · SUPPRESSED: no manual action (checked {checked}), algorithmic"
+                         if (checked := scchecks.manual_clear(site.domain, day)) else " · SUPPRESSED: owner checks first")
+                        if sup["suppressed"] else ""))
     for p in res["pages"][:3 if not sup["suppressed"] else 1]:
         lines.append(f"• {urlsplit(p['url']).path} · {p['reason']}")
     lines.append(f"Details → {ctx.link(f'data/indexation/{site.domain}.json')}")
