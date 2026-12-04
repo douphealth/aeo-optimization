@@ -219,7 +219,8 @@ def test_text_keyed_gsc_actions_take_the_stable_key_and_duplicates_close_as_such
     assert q1["status"] == "open" and q1["key"] == "gsc page1_opportunity q1"           # worded as today: kept
     assert q1_old["status"] == "done" and q1_old["evidence"].endswith(f"same finding as #{q1['id']}")
     assert q2["status"] == "open" and q2["key"] == "gsc page1_opportunity q2"           # moved, not promoted: kept
-    assert x["status"] == "open" and x_old["evidence"].endswith(f"same finding as #{x['id']}")
+    assert x_old["evidence"].endswith(f"same finding as #{x['id']}")
+    assert x["status"] == "done" and "monitor only" in x["evidence"]                   # "monitor; no on-page fix" is no action
     assert xy["status"] == "done" and xy["evidence"].endswith("not re-detected on 2026-12-07")   # /x/y/ is not /x/
     assert len(store.actions()) == len(ids)                                              # nothing reopened
 

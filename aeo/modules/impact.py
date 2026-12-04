@@ -1,7 +1,11 @@
 """Impact (weekly, Monday): did the changes work? Search Console before/after for every change.
 
-Changes come from two places:
-  - the fixer's log (data/fixes/<domain>.json): FAQ markup, quick answers, internal links (on the target)
+Changes come from:
+  - the fixer's log (data/fixes/<domain>.json): FAQ markup, quick answers, internal links (on the target), SEO fields
+    written through the helper ("fix": "seo_meta"), refreshes
+  - published content refreshes (data/refresh/<domain>.json), as fix:refresh, once with the fixer's record
+  - actions closed as done that name a page: by the owner ("done by ... via ...", "closed by hand") or on the audit's
+    evidence ("audit ...: ... resolved"), from the tracker and its archive (priority.history), as action:<source>
   - the crawl: a page whose title, H1 or meta description changed since the engine last saw it, e.g. a
     CTR rewrite from the plan done by hand. Recorded with the date it was first seen.
 For each change, "before" is the newest archived 28-day window that ended before it and "after" is the
@@ -10,6 +14,9 @@ two windows is the control, so a sitewide swing is not credited to the change. B
 measured and the median lift (page change minus control change). Correlation, not proof; posts say so.
 A measurement whose span (before window start to after window end) overlaps a Google core or spam rollout is
 marked confounded with the update's name: still listed, never counted as a win, a loss or in the medians.
+Until the full windows exist, an early read compares the page's Search Console clicks in the 14 days after the change
+with the 14 days before (gsc_page_daily.csv), against the rest of the site: labelled "early", never a win or a loss.
+by_type keeps the unconfounded lifts (`lifts`), which the 90-day plan blends into its confidence once there are 5.
 """
 from __future__ import annotations
 
@@ -18,13 +25,18 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
 
-from .. import store
+import re
+
+from .. import priority, store
 from ..config import Site, norm_url
-from ..searchdata import windows_archived
+from ..searchdata import page_daily, windows_archived
 from . import Ctx, publish, updates
 
 SETTLE_DAYS = 7
 MIN_CONTROL_CLICKS = 20
+EARLY_DAYS = 14
+# a close that records a change on the page: the owner's own close or the audit seeing the issue gone
+CHANGE_CLOSE = re.compile(r"(?:^|· )done: (?:done by [^·]+? via \w+|closed by hand|audit \S+: [^·]*(?:resolved|present))")
 
 
 def page_metrics(path: Path) -> dict[str, dict]:
@@ -105,6 +117,53 @@ def confound(m: dict) -> dict:
     return out
 
 
+def early_read(change: dict, daily: list[dict], others: list[tuple[str, str]] = ()) -> dict | None:
+    """The page's clicks in the EARLY_DAYS days after the change against the EARLY_DAYS before, with the rest of the site
+    (pages changed in that span left out) as the control. None until the daily data covers the days after."""
+    if not daily:
+        return None
+    d = date.fromisoformat(change["date"])
+    b0, b1 = d - timedelta(days=EARLY_DAYS), d - timedelta(days=1)
+    a0, a1 = d + timedelta(days=1), d + timedelta(days=EARLY_DAYS)
+    if max(r["date"] for r in daily) < str(a1) or min(r["date"] for r in daily) > str(b0):
+        return None
+    k = norm_url(change["url"])
+    excluded = {u for dd, u in others if str(b0) <= dd <= str(a1)} | {k}
+    page, site = {"b": 0.0, "a": 0.0}, {"b": 0.0, "a": 0.0}
+    for r in daily:
+        side = "b" if str(b0) <= r["date"] <= str(b1) else "a" if str(a0) <= r["date"] <= str(a1) else None
+        if side is None:
+            continue
+        u = norm_url(r["page"])
+        if u == k:
+            page[side] += r["clicks"]
+        elif u not in excluded:
+            site[side] += r["clicks"]
+    control = _pct(site["a"], site["b"]) if site["b"] >= MIN_CONTROL_CLICKS else None
+    change_ = _pct(page["a"], page["b"])
+    return {"label": "early", "window": f"{b0}..{b1} vs {a0}..{a1}", "before_clicks": round(page["b"]),
+            "after_clicks": round(page["a"]), "page_change": None if change_ is None else round(change_, 3),
+            "control_change": None if control is None else round(control, 3),
+            "lift": None if change_ is None or control is None else round(change_ - control, 3)}
+
+
+def other_changes(site: Site) -> list[dict]:
+    """Published refreshes and the done actions that changed a page (CHANGE_CLOSE), as changes to measure."""
+    out = []
+    for rec in (store.read_json(store.data("refresh", f"{site.domain}.json"), {}) or {}).get("items", []) or []:
+        res = rec.get("result") or {}
+        if isinstance(rec, dict) and rec.get("status") == "published" and rec.get("url") and res.get("date"):
+            out.append({"date": str(res["date"])[:10], "url": rec["url"], "type": "fix:refresh", "from": "",
+                        "to": f"refresh {rec.get('id', '')}"[:160], "source": "refresh"})
+    for r in priority.history(site.domain):
+        link = str(r.get("link") or "")
+        if r.get("status") == "done" and r.get("done") and link.startswith("http") and site.owns(link) \
+                and CHANGE_CLOSE.search(str(r.get("evidence") or "")):
+            out.append({"date": str(r["done"])[:10], "url": link, "type": f"action:{r.get('source', '')}", "from": "",
+                        "to": f"#{r.get('id')} {str(r.get('action', ''))[:140]}", "source": "tracker"})
+    return out
+
+
 def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
     """Title / H1 / meta description changes since the last run, as changes to measure."""
     p = store.data("impact", "seen", f"{site.domain}.json")
@@ -137,6 +196,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         if f.get("result") in ("live", "saved", "unverified"):
             url = f.get("target") or f.get("url")
             new.append({"date": f["date"], "url": url, "type": f"fix:{f['fix']}", "from": "", "to": f.get("detail", "")[:160], "source": "fixer"})
+    new += other_changes(site)
     added = []
     for c in new:
         key = (c["date"], norm_url(c["url"]), c["type"])
@@ -149,9 +209,18 @@ def run(ctx: Ctx, site: Site) -> dict:
     others = [(c["date"], norm_url(c["url"])) for c in changes]
     # a measured change keeps its result: the windows it used are eventually pruned from the archive
     measured = [confound(c) if c.get("status") == "measured" else confound(measure(c, windows, cache, others)) for c in changes]
+    daily = None
+    for i, m in enumerate(measured):   # an early read until the full windows exist: listed, never a win or a loss
+        m.pop("early", None)
+        if m.get("status") != "measured" and m.get("url") and m.get("date"):
+            daily = page_daily(site.domain) if daily is None else daily
+            e = early_read(m, daily, others)
+            if e:
+                measured[i] = {**m, "early": e}
     by_type: dict[str, dict] = {}
     for m in measured:
-        t = by_type.setdefault(m["type"], {"changes": 0, "measured": 0, "confounded": 0, "lifts": [], "gain": 0.0})
+        t = by_type.setdefault(m["type"], {"changes": 0, "measured": 0, "confounded": 0, "lifts": [], "gain": 0.0, "early": 0})
+        t["early"] += 1 if m.get("early") else 0
         t["changes"] += 1
         if m.get("status") == "measured":
             t["measured"] += 1
@@ -162,7 +231,8 @@ def run(ctx: Ctx, site: Site) -> dict:
             if m.get("lift") is not None:
                 t["lifts"].append(m["lift"])
     summary = {t: {"changes": v["changes"], "measured": v["measured"], "confounded": v["confounded"],
-                   "median_lift": round(median(v["lifts"]), 3) if v["lifts"] else None, "click_gain": round(v["gain"], 1)}
+                   "median_lift": round(median(v["lifts"]), 3) if v["lifts"] else None, "click_gain": round(v["gain"], 1),
+                   "lifts": [round(x, 3) for x in v["lifts"]], "early": v["early"]}
                for t, v in by_type.items()}
     store.write_json(store.data("impact", f"{site.domain}.json"), {"updated": str(day), "changes": measured, "by_type": summary})
     done = [m for m in measured if m.get("status") == "measured"]
@@ -193,6 +263,12 @@ def run(ctx: Ctx, site: Site) -> dict:
             lift = "no result yet"
         lines.append(f"• {t}: {v['changes']} changes · {v['measured']} measured" + (f" ({v['confounded']} confounded)" if v["confounded"] else "")
                      + f" · {lift}")
+    early = [m for m in measured if m.get("early")]
+    if early:
+        up = sum(1 for m in early if (m["early"].get("lift") or 0) > 0.1)
+        down = sum(1 for m in early if (m["early"].get("lift") or 0) < -0.1)
+        lines.append(f"Early reads ({EARLY_DAYS} days vs {EARLY_DAYS}): {len(early)} changes · {up} ahead of the site trend · "
+                     f"{down} behind · not counted until the full windows exist")
     if mixed:
         names = sorted({n.strip() for m in mixed for n in m["confounded"].split(",")})
         lines.append(f"{len(mixed)} measurements overlap {', '.join(names[:2])}: listed in the data, not counted as wins or losses.")
