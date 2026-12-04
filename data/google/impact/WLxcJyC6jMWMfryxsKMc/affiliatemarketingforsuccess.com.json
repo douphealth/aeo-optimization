@@ -1,0 +1,19 @@
+{
+ "site": "affiliatemarketingforsuccess.com",
+ "update": "November 2026 core update",
+ "pre": {
+  "start": "2026-10-13",
+  "end": "2026-11-09",
+  "clicks": 2,
+  "impressions": 29
+ },
+ "post": {
+  "start": "2026-11-25",
+  "end": "2026-12-01",
+  "clicks": 1,
+  "impressions": 3
+ },
+ "change_pct": 100.0,
+ "pages": [],
+ "note": "Clicks per day, 28 days before the rollout vs 7 days after it ended (Search Console web search, all countries). The change coincides with the update window; it is not proof the update caused it. No per-page daily data (gsc_page_daily.csv) for these dates."
+}

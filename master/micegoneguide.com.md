@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -173,6 +173,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -185,7 +186,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-03_
+_Week to 2026-12-04_
 
 ## Docs answerability
 

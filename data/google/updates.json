@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-03T15:05:08Z",
+ "fetched": "2026-12-04T08:46:00Z",
  "updates": [
   {
    "id": "AXrqxXXdtSjj3672ux7X",
@@ -103,6 +103,20 @@
   }
  ],
  "docs": [
+  {
+   "date": "2026-12-03",
+   "title": "Bringing the ecosystem carousel to AI Mode",
+   "url": "https://developers.google.com/search/docs/appearance/ecosystem-carousel",
+   "source": "docs",
+   "first_seen": "2026-12-04"
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Consolidated the AI features documentation into the AI optimization guide",
+   "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+   "source": "docs",
+   "first_seen": "2026-12-04"
+  },
   {
    "date": "2026-12-02",
    "title": "Expanded the aggregator and supplier units to include South Africa",
@@ -508,20 +522,6 @@
    "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
    "source": "docs",
    "first_seen": "2026-06-17"
-  },
-  {
-   "date": "2026-06-15",
-   "title": "Clarifying guidance on llms.txt files",
-   "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide#mythbusting",
-   "source": "docs",
-   "first_seen": "2026-06-15"
-  },
-  {
-   "date": "2026-06-15",
-   "title": "Removing documentation for the FAQ rich result feature",
-   "url": "https://developers.google.com/search/docs/appearance/structured-data/faqpage",
-   "source": "docs",
-   "first_seen": "2026-06-15"
   }
  ]
 }

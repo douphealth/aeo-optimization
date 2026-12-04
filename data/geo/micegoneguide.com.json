@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "version": 1,
  "site": "micegoneguide.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-03",
-   "end": "2026-11-30",
+   "start": "2026-11-04",
+   "end": "2026-12-01",
    "age_days": 3,
-   "queries": 447,
-   "pages": 34,
+   "queries": 474,
+   "pages": 33,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-10-30",
    "end": "2026-11-26",
-   "age_days": 7,
+   "age_days": 8,
    "page_queries": 251,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-10-29",
-   "end": "2026-12-02",
+   "start": "2026-10-30",
+   "end": "2026-12-03",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
    "pages": 46,
-   "important": 24,
-   "checked_oldest": "2026-12-03",
-   "checked_newest": "2026-12-03",
+   "important": 25,
+   "checked_oldest": "2026-12-04",
+   "checked_newest": "2026-12-04",
    "age_days": 0,
    "v2_rows": 46,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 0,
+   "age_days": 1,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 2,
+   "age_days": 3,
    "drafts": 0,
    "stale": false
   },
@@ -65,15 +65,15 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-03"
+   "updated": "2026-12-04"
   }
  },
  "citation_evidence": {
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-10-29",
-   "end": "2026-12-02"
+   "start": "2026-10-30",
+   "end": "2026-12-03"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 2,
@@ -102,7 +102,7 @@
     "sources": {
      "perplexity": 1
     },
-    "google_index": "URL is unknown to Google"
+    "google_index": "Discovered - currently not indexed"
    }
   ],
   "pages_more": 0,
@@ -114,17 +114,17 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 46,
+   "count": 45,
    "pages": [
     {
      "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
      "clicks": 54,
-     "impressions": 2816
+     "impressions": 2818
     },
     {
      "url": "https://micegoneguide.com/mouse-droppings/",
      "clicks": 53,
-     "impressions": 2260
+     "impressions": 2264
     },
     {
      "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
@@ -134,12 +134,12 @@
     {
      "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
      "clicks": 22,
-     "impressions": 1015
+     "impressions": 1016
     },
     {
      "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
      "clicks": 27,
-     "impressions": 810
+     "impressions": 815
     },
     {
      "url": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
@@ -149,7 +149,7 @@
     {
      "url": "https://micegoneguide.com/foods-that-attract-mice/",
      "clicks": 8,
-     "impressions": 789
+     "impressions": 781
     },
     {
      "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
@@ -178,7 +178,7 @@
   "pages": [
    {
     "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-    "impressions": 2816,
+    "impressions": 2818,
     "clicks": 54,
     "queries": 49,
     "intents": {
@@ -188,7 +188,7 @@
      },
      "how": {
       "queries": 17,
-      "impressions": 95
+      "impressions": 96
      },
      "best": {
       "queries": 2,
@@ -243,13 +243,13 @@
    },
    {
     "url": "https://micegoneguide.com/mouse-droppings/",
-    "impressions": 2260,
+    "impressions": 2264,
     "clicks": 53,
-    "queries": 17,
+    "queries": 19,
     "intents": {
      "core": {
-      "queries": 7,
-      "impressions": 298
+      "queries": 9,
+      "impressions": 300
      },
      "what": {
       "queries": 8,
@@ -361,9 +361,9 @@
    },
    {
     "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
-    "impressions": 1015,
+    "impressions": 1016,
     "clicks": 22,
-    "queries": 18,
+    "queries": 19,
     "intents": {
      "troubleshoot": {
       "queries": 7,
@@ -374,8 +374,8 @@
       "impressions": 11
      },
      "yes_no": {
-      "queries": 4,
-      "impressions": 7
+      "queries": 5,
+      "impressions": 8
      }
     },
     "coverage": "lead+faq",
@@ -411,8 +411,8 @@
       "seen": false
      }
     ],
-    "not_seen_total": 11,
-    "not_seen_impressions": 22,
+    "not_seen_total": 12,
+    "not_seen_impressions": 23,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -479,21 +479,21 @@
    },
    {
     "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
-    "impressions": 810,
+    "impressions": 815,
     "clicks": 27,
-    "queries": 24,
+    "queries": 25,
     "intents": {
      "how": {
       "queries": 15,
-      "impressions": 87
+      "impressions": 86
      },
      "what": {
       "queries": 4,
       "impressions": 26
      },
      "core": {
-      "queries": 3,
-      "impressions": 4
+      "queries": 4,
+      "impressions": 6
      },
      "yes_no": {
       "queries": 1,
@@ -544,13 +544,13 @@
    },
    {
     "url": "https://micegoneguide.com/foods-that-attract-mice/",
-    "impressions": 789,
+    "impressions": 781,
     "clicks": 8,
     "queries": 65,
     "intents": {
      "what": {
       "queries": 38,
-      "impressions": 194
+      "impressions": 193
      },
      "core": {
       "queries": 10,
@@ -558,7 +558,7 @@
      },
      "yes_no": {
       "queries": 15,
-      "impressions": 22
+      "impressions": 21
      },
      "best": {
       "queries": 2,
@@ -577,13 +577,6 @@
       "seen": false
      },
      {
-      "q": "can mice smell food",
-      "intent": "yes_no",
-      "impressions": 2,
-      "position": 47.0,
-      "seen": false
-     },
-     {
       "q": "do mice like fruit",
       "intent": "yes_no",
       "impressions": 2,
@@ -596,10 +589,17 @@
       "impressions": 2,
       "position": 43.0,
       "seen": false
+     },
+     {
+      "q": "can mice eat dog food",
+      "intent": "yes_no",
+      "impressions": 1,
+      "position": 38.0,
+      "seen": false
      }
     ],
     "not_seen_total": 22,
-    "not_seen_impressions": 28,
+    "not_seen_impressions": 27,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -766,7 +766,7 @@
     {
      "q": "copper mesh vs steel wool for mice",
      "page": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
-     "impressions": 3,
+     "impressions": 2,
      "position": 3.0
     },
     {
@@ -787,7 +787,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 0,
+  "age_days": 1,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -801,10 +801,10 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 24,
+  "checked": 25,
   "listed": 0,
   "unknown_rows": 0,
-  "known": 24,
+  "known": 25,
   "listed_known": 0,
   "first_hand_unknown": 0,
   "no_byline": 0,
@@ -813,15 +813,15 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 24,
+  "checked": 25,
   "lead": {
-   "yes": 20,
+   "yes": 21,
    "partly": 3,
    "no": 1,
    "unknown": 0
   },
   "lead_measured": {
-   "yes": 11,
+   "yes": 12,
    "partly": 3,
    "no": 0
   },
@@ -876,13 +876,13 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 24,
-  "ok": 24,
+  "checked": 25,
+  "ok": 25,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-03",
+  "crawled": "2026-12-04",
   "problems_more": 0
  },
  "actions": [
@@ -893,10 +893,10 @@
    "page": "https://micegoneguide.com/where-to-place-mouse-traps/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 4 FAQ answers do not answer first; 455 impressions, 5 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 4 FAQ answers do not answer first; 463 impressions, 5 clicks",
    "metric": "impressions",
-   "value": 455,
-   "est": "est. 455 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 463,
+   "est": "est. 463 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -925,10 +925,10 @@
    "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 3 FAQ answers do not answer first; 81 impressions, 0 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 3 FAQ answers do not answer first; 83 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 81,
-   "est": "est. 81 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 83,
+   "est": "est. 83 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -941,10 +941,10 @@
    "page": "https://micegoneguide.com/foods-that-attract-mice/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 6 FAQ answers do not answer first; 789 impressions, 8 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 6 FAQ answers do not answer first; 781 impressions, 8 clicks",
    "metric": "impressions",
-   "value": 789,
-   "est": "est. 789 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 781,
+   "est": "est. 781 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "tracked",
    "existing_action": 173,

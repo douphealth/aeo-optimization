@@ -1,0 +1,98 @@
+{
+ "site": "plantastichaven.com",
+ "update": "November 2026 core update",
+ "pre": {
+  "start": "2026-10-13",
+  "end": "2026-11-09",
+  "clicks": 328,
+  "impressions": 27590
+ },
+ "post": {
+  "start": "2026-11-25",
+  "end": "2026-12-01",
+  "clicks": 11,
+  "impressions": 4369
+ },
+ "change_pct": -86.6,
+ "pages": [
+  {
+   "url": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "pre_clicks": 136,
+   "post_clicks": 5,
+   "change": -85.3
+  },
+  {
+   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "pre_clicks": 52,
+   "post_clicks": 1,
+   "change": -92.3
+  },
+  {
+   "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+   "pre_clicks": 20,
+   "post_clicks": 1,
+   "change": -80.0
+  },
+  {
+   "url": "https://plantastichaven.com/can-spider-plants-live-outside/",
+   "pre_clicks": 15,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/how-to-stake-philodendron/",
+   "pre_clicks": 13,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/yellow-house-plants/",
+   "pre_clicks": 12,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/blue-house-plants/",
+   "pre_clicks": 10,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/spider-plant-vs-dracaena/",
+   "pre_clicks": 10,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/",
+   "pre_clicks": 6,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
+   "pre_clicks": 6,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/purple-spider-plant/",
+   "pre_clicks": 6,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/pink-spider-plant/",
+   "pre_clicks": 5,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/house-plants-with-orange-flowers/",
+   "pre_clicks": 4,
+   "post_clicks": 0,
+   "change": -100.0
+  }
+ ],
+ "note": "Clicks per day, 28 days before the rollout vs 7 days after it ended (Search Console web search, all countries). The change coincides with the update window; it is not proof the update caused it."
+}

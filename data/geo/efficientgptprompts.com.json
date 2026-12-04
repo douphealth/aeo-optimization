@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "version": 1,
  "site": "efficientgptprompts.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-03",
-   "end": "2026-11-30",
+   "start": "2026-11-04",
+   "end": "2026-12-01",
    "age_days": 3,
-   "queries": 112,
-   "pages": 50,
+   "queries": 117,
+   "pages": 53,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-10-30",
    "end": "2026-11-26",
-   "age_days": 7,
+   "age_days": 8,
    "page_queries": 234,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-10-29",
-   "end": "2026-12-02",
+   "start": "2026-10-30",
+   "end": "2026-12-03",
    "age_days": 1,
    "stale": false
   },
@@ -33,23 +33,23 @@
    "status": "ok",
    "pages": 492,
    "important": 24,
-   "checked_oldest": "2026-11-30",
-   "checked_newest": "2026-12-03",
-   "age_days": 3,
-   "v2_rows": 358,
+   "checked_oldest": "2026-12-02",
+   "checked_newest": "2026-12-04",
+   "age_days": 2,
+   "v2_rows": 492,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 0,
+   "age_days": 1,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 2,
+   "age_days": 3,
    "drafts": 0,
    "stale": false
   },
@@ -65,15 +65,15 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-03"
+   "updated": "2026-12-04"
   }
  },
  "citation_evidence": {
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-10-29",
-   "end": "2026-12-02"
+   "start": "2026-10-30",
+   "end": "2026-12-03"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 0,
@@ -89,22 +89,22 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 125,
+   "count": 128,
    "pages": [
     {
      "url": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-     "clicks": 2,
-     "impressions": 356
+     "clicks": 3,
+     "impressions": 378
     },
     {
      "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
-     "clicks": 2,
+     "clicks": 1,
      "impressions": 205
     },
     {
      "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
      "clicks": 2,
-     "impressions": 128
+     "impressions": 131
     },
     {
      "url": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
@@ -114,12 +114,12 @@
     {
      "url": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
      "clicks": 0,
-     "impressions": 154
+     "impressions": 156
     },
     {
      "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
      "clicks": 2,
-     "impressions": 73
+     "impressions": 74
     },
     {
      "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
@@ -153,13 +153,13 @@
   "pages": [
    {
     "url": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-    "impressions": 356,
-    "clicks": 2,
+    "impressions": 378,
+    "clicks": 3,
     "queries": 22,
     "intents": {
      "core": {
       "queries": 17,
-      "impressions": 28
+      "impressions": 31
      },
      "how": {
       "queries": 3,
@@ -197,7 +197,7 @@
    {
     "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
     "impressions": 205,
-    "clicks": 2,
+    "clicks": 1,
     "queries": 10,
     "intents": {
      "examples": {
@@ -253,7 +253,7 @@
    },
    {
     "url": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
-    "impressions": 154,
+    "impressions": 156,
     "clicks": 0,
     "queries": 5,
     "intents": {
@@ -277,13 +277,13 @@
    },
    {
     "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
-    "impressions": 128,
+    "impressions": 131,
     "clicks": 2,
-    "queries": 13,
+    "queries": 14,
     "intents": {
      "core": {
-      "queries": 10,
-      "impressions": 25
+      "queries": 11,
+      "impressions": 27
      },
      "examples": {
       "queries": 3,
@@ -322,6 +322,26 @@
     "unknown_impressions": 0
    },
    {
+    "url": "https://promptgrade.efficientgptprompts.com/",
+    "impressions": 110,
+    "clicks": 0,
+    "queries": 4,
+    "intents": {
+     "core": {
+      "queries": 4,
+      "impressions": 93
+     }
+    },
+    "coverage": "unknown",
+    "coverage_confidence": null,
+    "seen": 0,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
     "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
     "impressions": 109,
     "clicks": 1,
@@ -342,38 +362,18 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://promptgrade.efficientgptprompts.com/",
-    "impressions": 108,
-    "clicks": 0,
-    "queries": 4,
-    "intents": {
-     "core": {
-      "queries": 4,
-      "impressions": 92
-     }
-    },
-    "coverage": "unknown",
-    "coverage_confidence": null,
-    "seen": 0,
-    "not_seen": [],
-    "not_seen_total": 0,
-    "not_seen_impressions": 0,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
     "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
-    "impressions": 73,
+    "impressions": 74,
     "clicks": 2,
-    "queries": 8,
+    "queries": 9,
     "intents": {
      "core": {
-      "queries": 5,
-      "impressions": 10
+      "queries": 6,
+      "impressions": 11
      },
      "how": {
       "queries": 1,
-      "impressions": 7
+      "impressions": 6
      },
      "what": {
       "queries": 1,
@@ -391,8 +391,8 @@
      {
       "q": "how to write a paper on historical event",
       "intent": "how",
-      "impressions": 7,
-      "position": 21.7,
+      "impressions": 6,
+      "position": 9.7,
       "seen": false
      },
      {
@@ -404,7 +404,7 @@
      }
     ],
     "not_seen_total": 2,
-    "not_seen_impressions": 8,
+    "not_seen_impressions": 7,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -565,7 +565,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 0,
+  "age_days": 1,
   "surfaces": 4,
   "conflicts": 2,
   "by_owner": {
@@ -602,19 +602,19 @@
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
   "checked": 24,
-  "listed": 14,
-  "unknown_rows": 4,
-  "known": 20,
-  "listed_known": 14,
-  "first_hand_unknown": 4,
+  "listed": 15,
+  "unknown_rows": 0,
+  "known": 24,
+  "listed_known": 15,
+  "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
    {
     "url": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
     "intent": "",
     "ai_sessions": 0,
-    "clicks": 2,
-    "impressions": 356,
+    "clicks": 3,
+    "impressions": 378,
     "missing": [
      "first_hand",
      "own_images",
@@ -629,7 +629,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 128,
+    "impressions": 131,
     "missing": [
      "first_hand",
      "own_images"
@@ -643,7 +643,7 @@
     "intent": "list",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 154,
+    "impressions": 156,
     "missing": [
      "first_hand",
      "own_images",
@@ -789,7 +789,7 @@
     "in_quality_exposed": false
    }
   ],
-  "pages_more": 2
+  "pages_more": 3
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
@@ -853,7 +853,7 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-03",
+  "crawled": "2026-12-04",
   "problems_more": 0
  },
  "actions": [
@@ -864,10 +864,10 @@
    "page": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 356 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 378 impressions, 3 clicks",
    "metric": "impressions",
-   "value": 356,
-   "est": "est. 356 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 378,
+   "est": "est. 378 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -880,10 +880,10 @@
    "page": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, methodology; 154 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, methodology; 156 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 154,
-   "est": "est. 154 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 156,
+   "est": "est. 156 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -896,10 +896,10 @@
    "page": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 128 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 131 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 128,
-   "est": "est. 128 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 131,
+   "est": "est. 131 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1018,6 +1018,6 @@
    "rank": 10
   }
  ],
- "actions_total": 17,
- "actions_new": 15
+ "actions_total": 18,
+ "actions_new": 16
 }

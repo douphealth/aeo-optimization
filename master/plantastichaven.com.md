@@ -1,6 +1,6 @@
 # PlantasticHaven — AEO master doc
 
-_Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 35
+- Open actions: 36
 - Google index: 152/161 sitemap URLs indexed (94%) · 9 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-11-30)
 - Search Console 2026-10-31..2026-11-27: 171 clicks · 19781 impressions · position 17.4 · 22 findings (period-over-period (api))
 - 90-day plan: +131 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,6 +17,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
+| 230 | November 2026 core update: clicks per day fell 87% (11.7→1.6). Compare the week after with the week before, list the pages and queries that dropped, self-assess | updates | owner | open | 2026-12-04 |  |
 | 58 | Bot protection stops the autopilot's crawler checks on 161 page(s), so they were skipped: add a WAF rule that skips challenges when header X-AEO-Engine equals t | crawler monitor | Owner | open | 2026-11-28 |  |
 | 66 | clicks fell 43% (331→188, 28 days vs the 28 before): add the GSC_SERVICE_ACCOUNT_JSON secret so next Monday's run names the pages and queries that lost them | gsc:site_drop | owner | open | 2026-11-30 |  |
 | 2 | answer "how often to water philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /watering-needs-of-philodendrons/ | seo:striking | agent | open | 2026-11-28 |  |
@@ -209,6 +210,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -221,7 +223,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-03_
+_Week to 2026-12-04_
 
 ## Docs answerability
 

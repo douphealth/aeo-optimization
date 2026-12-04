@@ -634,5 +634,46 @@
   "kept_modified": true,
   "at": "2026-12-03T15:23:19Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "8b906404f6"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://affiliatemarketingforsuccess.com/ai/the-power-of-large-language-models/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Marketing Success\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/; confirmed on the live page",
+  "anchors_sig": "1b13ff3ffa",
+  "anchor": "Marketing Success",
+  "post_id": 207944114,
+  "kept_modified": true,
+  "at": "2026-12-04T08:54:08Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "cdc65db3da"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/content-strategy-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "57fb2ea51d"
  }
 ]

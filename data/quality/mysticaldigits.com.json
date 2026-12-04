@@ -1,5 +1,5 @@
 {
- "day": "2026-12-03",
+ "day": "2026-12-04",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -54,6 +54,12 @@
     "date": "2026-12-02",
     "modified": 8,
     "share": 0.018,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-03",
+    "modified": 1,
+    "share": 0.002,
     "engine": 0
    }
   ],
@@ -146,6 +152,29 @@
    "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
    "title": "9 Ways to Master Vedic Numerology at Home in 2026",
    "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-boundary-setting/",
+   "title": "9 Numerology Boundary Hacks for Empaths in 2026",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-business-names-for-success/",
+   "title": "Best Numerology Business Names for Success in 2026",
+   "intent": "best",
    "missing": [
     "first_hand",
     "methodology",

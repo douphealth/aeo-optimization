@@ -824,7 +824,7 @@
   "evidence": "161 pages answer crawler User-Agents from this runner with a bot challenge",
   "impact": 150.0,
   "key": "crawler vantage plantastichaven.com",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 59,
@@ -2264,7 +2264,7 @@
   "evidence": "refresh r-3426-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3426-20261130",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 161,
@@ -2279,7 +2279,7 @@
   "evidence": "refresh r-3442-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3442-20261130",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 162,
@@ -2294,7 +2294,7 @@
   "evidence": "2 published refreshes with no first-hand material",
   "impact": 0.0,
   "key": "refresh-evidence:plantastichaven.com",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 163,
@@ -2347,11 +2347,11 @@
   "action": "replace the intro on https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/ with the drafted answer to \"How to Lose Weight for Summer: 10 Sustainable Fat Loss Tips\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-04: no_direct_answer resolved on https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
   "impact": 35,
   "key": "replace the intro on https gearuptofit com weight loss ways to lose weight for summer with the drafted answer to how to lose weight for summer 10 sustainable fa",
   "last_seen": "2026-12-01"
@@ -2362,11 +2362,11 @@
   "action": "replace the intro on https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/ with the drafted answer to \"Fastest Running Shoes 2026: Speed Guide for Regular Runners\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-04: no_direct_answer resolved on https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/",
   "impact": 35,
   "key": "replace the intro on https gearuptofit com review fastest running shoes for regular runners with the drafted answer to fastest running shoes 2026 speed guide fo",
   "last_seen": "2026-12-01"
@@ -2752,11 +2752,11 @@
   "action": "replace the intro on https://mysticaldigits.com/blog-articles/ with the drafted answer to \"Mystical Digits | Numerology, Life Path & Angel Numbers\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://mysticaldigits.com/blog-articles/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-04: no_direct_answer resolved on https://mysticaldigits.com/blog-articles/",
   "impact": 45,
   "key": "replace the intro on https mysticaldigits com blog articles with the drafted answer to mystical digits numerology life path angel numbers",
   "last_seen": "2026-12-01"
@@ -2947,11 +2947,11 @@
   "action": "replace the intro on https://efficientgptprompts.com/landing-page-copy-prompt/ with the drafted answer to \"chatgpt prompts for landing page copy\"",
   "source": "docs pass",
   "owner": "unassigned",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://efficientgptprompts.com/landing-page-copy-prompt/",
-  "evidence": "",
+  "evidence": "done: audit 2026-12-04: no_direct_answer resolved on https://efficientgptprompts.com/landing-page-copy-prompt/",
   "impact": 35,
   "key": "replace the intro on https efficientgptprompts com landing page copy prompt with the drafted answer to chatgpt prompts for landing page copy",
   "last_seen": "2026-12-01"
@@ -2999,7 +2999,7 @@
   "evidence": "2026-11-25: 1 posts (3%); 2026-11-28: 17 posts (59%); 2026-11-30: 11 posts (38%); 2026-12-03: 4 posts (14%)",
   "impact": 100.0,
   "key": "edit velocity micegoneguide.com 2026-12-03",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 210,
@@ -3007,11 +3007,11 @@
   "action": "shorten the meta description on 6 new/updated page(s), e.g. /health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-03",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
-  "evidence": "2026-12-03: 6 pages",
+  "evidence": "2026-12-03: 6 pages · done: audit 2026-12-04: meta_description_missing resolved on https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
   "impact": 22.0,
   "key": "publish shorten the meta description",
   "last_seen": "2026-12-03"
@@ -3052,11 +3052,11 @@
   "action": "add Article/BlogPosting schema on 4 new/updated page(s), e.g. /blog/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-03",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://gearuptogrow.com/blog/",
-  "evidence": "2026-12-03: 4 pages",
+  "evidence": "2026-12-03: 4 pages · done: audit 2026-12-04: no_article_schema resolved on https://gearuptogrow.com/blog/",
   "impact": 18.0,
   "key": "publish add Article/BlogPosting schema",
   "last_seen": "2026-12-03"
@@ -3082,11 +3082,11 @@
   "action": "shorten the meta description on 4 new/updated page(s), e.g. /ai/surfer-seo-alternatives/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-03",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
-  "evidence": "2026-12-03: 4 pages",
+  "evidence": "2026-12-03: 4 pages · done: audit 2026-12-04: meta_description_missing resolved on https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
   "impact": 18.0,
   "key": "publish shorten the meta description",
   "last_seen": "2026-12-03"
@@ -3127,11 +3127,11 @@
   "action": "add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-03",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://mysticaldigits.com/blog-articles/",
-  "evidence": "2026-12-03: 1 pages",
+  "evidence": "2026-12-03: 1 pages · done: audit 2026-12-04: no_article_schema resolved on https://mysticaldigits.com/blog-articles/",
   "impact": 12.0,
   "key": "publish add Article/BlogPosting schema",
   "last_seen": "2026-12-03"
@@ -3172,11 +3172,11 @@
   "action": "add Article/BlogPosting schema on 2 new/updated page(s), e.g. /french-bulldog-product-hub/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-03",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://frenchyfab.com/french-bulldog-product-hub/",
-  "evidence": "2026-12-03: 2 pages",
+  "evidence": "2026-12-03: 2 pages · done: audit 2026-12-04: no_article_schema resolved on https://frenchyfab.com/french-bulldog-product-hub/",
   "impact": 14.0,
   "key": "publish add Article/BlogPosting schema",
   "last_seen": "2026-12-03"
@@ -3262,11 +3262,11 @@
   "action": "shorten the meta description on 1 new/updated page(s), e.g. /promptgrade/",
   "source": "publish-to-index",
   "owner": "Eng",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-03",
-  "done": "",
+  "done": "2026-12-03",
   "link": "https://efficientgptprompts.com/promptgrade/",
-  "evidence": "2026-12-03: 1 pages",
+  "evidence": "2026-12-03: 1 pages · done: audit 2026-12-04: meta_description_missing resolved on https://efficientgptprompts.com/promptgrade/",
   "impact": 12.0,
   "key": "publish shorten the meta description",
   "last_seen": "2026-12-03"
@@ -3300,5 +3300,35 @@
   "impact": 12.0,
   "key": "publish set an og:image",
   "last_seen": "2026-12-03"
+ },
+ {
+  "id": 230,
+  "site": "plantastichaven.com",
+  "action": "November 2026 core update: clicks per day fell 87% (11.7→1.6). Compare the week after with the week before, list the pages and queries that dropped, self-assess them with Google's helpful-content questions",
+  "source": "updates",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-04",
+  "done": "",
+  "link": "https://github.com/douphealth/aeo-optimization/blob/main/reports/2026-12-04/google-update/WLxcJyC6jMWMfryxsKMc/plantastichaven.com.md",
+  "evidence": "Search Console 2026-10-13..2026-11-09 328 clicks vs 2026-11-25..2026-12-01 11 clicks · top losses: https://plantastichaven.com/plants-that-look-like-spider-plants/ 136→5, https://plantastichaven.com/dripping-water-in-philodendron-plants/ 52→1, https://plantastichaven.com/how-cold-can-philodendron-tolerate/ 20→1 · small position drops need no drastic action (https://developers.google.com/search/docs/appearance/core-updates) · unfair? Search Console Submit feedback with #NovemberCoreUpdate2026 (https://developers.google.com/search/docs/ranking/submit-feedback) · coincides with the update, not proof of cause",
+  "impact": 284.0,
+  "key": "google-update-WLxcJyC6jMWMfryxsKMc",
+  "last_seen": "2026-12-04"
+ },
+ {
+  "id": 231,
+  "site": "frenchyfab.com",
+  "action": "robots.txt on frenchyfab.com opts Google-Extended (161 of 161 sitemap paths), Applebot-Extended (161 of 161 sitemap paths) out: these tokens govern AI model training (Google-Extended also Gemini grounding), not search inclusion or ranking; keep them if that is your policy, else remove the Disallow (the engine never edits robots.txt)",
+  "source": "crawler monitor:robots",
+  "owner": "Owner",
+  "status": "open",
+  "added": "2026-12-04",
+  "done": "",
+  "link": "https://frenchyfab.com/robots.txt",
+  "evidence": "2026-12-04: e.g. /",
+  "impact": 20.0,
+  "key": "robots policy frenchyfab.com",
+  "last_seen": "2026-12-04"
  }
 ]

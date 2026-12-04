@@ -1,14 +1,14 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 84/100 over 483 articles
+- AEO page score: 85/100 over 483 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 492 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 22
+- Open actions: 20
 - Google index: 66/492 sitemap URLs indexed (13%) · 100 crawled-not-indexed · 137 discovered · 57 unknown (inspected 2026-11-30)
 - Search Console 2026-10-31..2026-11-27: 11 clicks · 1486 impressions · position 27.4 · 1 findings (period-over-period (api))
 - 90-day plan: +10 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -23,13 +23,11 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 | 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once) | seo:template | Eng | open | 2026-11-28 |  |
 | 203 | replace the intro on https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/ with the drafted answer to "AI Crisis-Management Prompts for  | docs pass | unassigned | open | 2026-12-01 |  |
 | 204 | replace the intro on https://efficientgptprompts.com/deserted-location-horror-scenarios/ with the drafted answer to "Deserted Location Horror Scenarios: 20 Aban | docs pass | unassigned | open | 2026-12-01 |  |
-| 206 | replace the intro on https://efficientgptprompts.com/landing-page-copy-prompt/ with the drafted answer to "chatgpt prompts for landing page copy" | docs pass | unassigned | open | 2026-12-01 |  |
 | 51 | fix og:image on 5 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 25 | add a relevant affiliate recommendation, display ads or an email opt-in on /family-drama-ya-writing-prompts/ | monetization | owner | open | 2026-11-28 |  |
 | 56 | set name on homepage schema to "EfficientGPTPrompts" | entity audit | Eng | open | 2026-11-28 |  |
 | 57 | set publisher on homepage schema to "Organization "EfficientGPTPrompts" (decide which entity publishes the site)" | entity audit | owner | open | 2026-11-28 |  |
 | 52 | shorten the title on 1 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 227 | shorten the meta description on 1 new/updated page(s), e.g. /promptgrade/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 228 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /promptgrade/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 229 | set an og:image on 1 new/updated page(s), e.g. /promptgrade/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 26 | add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/ | monetization | owner | open | 2026-11-28 |  |
@@ -39,6 +37,8 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 | 110 | add internal links to 8 pages that need them (plan: data/links/efficientgptprompts.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 68 | Consolidate "prompt score" onto /promptgrade/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-11-30 |  |
 | 130 | Consolidate "prompt score" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-11-30 |  |
+| 206 | replace the intro on https://efficientgptprompts.com/landing-page-copy-prompt/ with the drafted answer to "chatgpt prompts for landing page copy" | docs pass | unassigned | done | 2026-12-01 | 2026-12-03 |
+| 227 | shorten the meta description on 1 new/updated page(s), e.g. /promptgrade/ | publish-to-index | Eng | done | 2026-12-03 | 2026-12-03 |
 | 150 | shorten the meta description on 1 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/ | publish-to-index | Eng | done | 2026-12-01 | 2026-12-01 |
 | 205 | replace the intro on https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/ with the drafted answer to "Mental Health Writing Prompts: 30  | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 207 | replace the intro on https://efficientgptprompts.com/historical-events-report-prompts/ with the drafted answer to "how to write a paper on historical event" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
@@ -210,6 +210,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -222,7 +223,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-03_
+_Week to 2026-12-04_
 
 ## Docs answerability
 

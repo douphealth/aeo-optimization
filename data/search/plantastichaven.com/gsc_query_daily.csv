@@ -1,7 +1,4 @@
 date,query,country,clicks,impressions
-2026-11-10,outdoor plant that looks like a spider plant,usa,1,2
-2026-11-10,philodendron leaves dripping water,usa,1,2
-2026-11-10,plants similar to spider plants,usa,1,1
 2026-11-11,plants that look like spider plant,aus,1,3
 2026-11-11,spider plant similar,usa,1,1
 2026-11-11,spider plant similar plants,ind,1,1
@@ -9,205 +6,6 @@ date,query,country,clicks,impressions
 2026-11-13,indoor pink spider plant,ind,1,1
 2026-11-16,african indoor plants,usa,1,1
 2026-11-29,philodendron selloum propagation,zaf,1,1
-2026-11-10,..,ind,0,1
-2026-11-10,african plants,usa,0,1
-2026-11-10,airplane plant vs spider plant,usa,0,10
-2026-11-10,are pothos toxic to dogs,usa,0,1
-2026-11-10,are spider plants toxic to cats,usa,0,4
-2026-11-10,bedroom plants,usa,0,1
-2026-11-10,best cubicle plants,usa,0,1
-2026-11-10,best floor plant,usa,0,2
-2026-11-10,best light for snake plant,usa,0,1
-2026-11-10,best office plants,usa,0,2
-2026-11-10,best plants for a cubicle,usa,0,1
-2026-11-10,best plants for air conditioned offices,aus,0,1
-2026-11-10,blue house plant,gbr,0,1
-2026-11-10,blue house plants,gbr,0,6
-2026-11-10,blue house plants,usa,0,6
-2026-11-10,blue houseplants,gbr,0,1
-2026-11-10,blue houseplants,usa,0,1
-2026-11-10,blue indoor,usa,0,2
-2026-11-10,blue indoor plants,cze,0,1
-2026-11-10,blue indoor plants,fra,0,2
-2026-11-10,blue indoor plants,gbr,0,1
-2026-11-10,blue indoor plants,usa,0,2
-2026-11-10,blue plant names,fra,0,1
-2026-11-10,bonnie spider plant,usa,0,1
-2026-11-10,bonnie spider plants,usa,0,1
-2026-11-10,cactus spider,usa,0,1
-2026-11-10,calathea vs maranta,nor,0,1
-2026-11-10,calathea vs maranta,rou,0,1
-2026-11-10,chlorophytum comosum solid green,usa,0,2
-2026-11-10,colorful houseplants,ind,0,1
-2026-11-10,comosum alternatives,dnk,0,1
-2026-11-10,cordatum plant,aus,0,1
-2026-11-10,corporate office plants,usa,0,2
-2026-11-10,difference between maranta and calathea,ind,0,1
-2026-11-10,do snake plants need a lot of light,usa,0,2
-2026-11-10,epipremnum pet safe,usa,0,1
-2026-11-10,golden plants,gbr,0,1
-2026-11-10,grow light for snake plant,usa,0,1
-2026-11-10,grow lights for snake plants,usa,0,1
-2026-11-10,house plant care,usa,0,1
-2026-11-10,house plant with green and purple leaves,usa,0,1
-2026-11-10,house plant with orange flowers,gbr,0,1
-2026-11-10,house plant with yellow flowers,usa,0,1
-2026-11-10,houseplant mold,usa,0,1
-2026-11-10,houseplants for low light,usa,0,3
-2026-11-10,houseplants for office,usa,0,2
-2026-11-10,houseplants that thrive in low light,usa,0,1
-2026-11-10,how long can spider plants live outside,usa,0,1
-2026-11-10,how much light does a monstera deliciosa need,usa,0,1
-2026-11-10,how to grow philodendron,omn,0,1
-2026-11-10,indoor office plants,usa,0,3
-2026-11-10,indoor plants for aircon room,aus,0,1
-2026-11-10,indoor plants for office,aus,0,4
-2026-11-10,indoor plants for offices,usa,0,1
-2026-11-10,indoor plants low light,geo,0,1
-2026-11-10,indoor plants maintenance,are,0,1
-2026-11-10,indoor plants with blue leaves,usa,0,1
-2026-11-10,indoor plants with color,usa,0,2
-2026-11-10,indoor purple plants,gbr,0,1
-2026-11-10,indoor yellow flower plant,ind,0,2
-2026-11-10,indoor yellow plants,gbr,0,1
-2026-11-10,inside plants low light,deu,0,1
-2026-11-10,lickety split plant care,bra,0,1
-2026-11-10,looks like spider plant,gbr,0,2
-2026-11-10,low light houseplants,usa,0,1
-2026-11-10,low light plant indoor,deu,0,1
-2026-11-10,lowest light indoor plants,deu,0,1
-2026-11-10,lowest temp for philodendron,usa,0,1
-2026-11-10,mold in plant dirt,usa,0,3
-2026-11-10,mold in potting soil,usa,0,1
-2026-11-10,mold in soil of plant,usa,0,1
-2026-11-10,mold on houseplant soil,usa,0,1
-2026-11-10,mold on plant dirt,usa,0,1
-2026-11-10,mold on plant soil,usa,0,2
-2026-11-10,mold on soil,usa,0,1
-2026-11-10,monstera deliciosa leaves not splitting,usa,0,1
-2026-11-10,monstera leaf turning yellow,usa,0,2
-2026-11-10,monstera light requirements,usa,0,1
-2026-11-10,monstera yellow leaves,usa,0,1
-2026-11-10,mould in plant soil,usa,0,1
-2026-11-10,mould on soil in houseplants,usa,0,1
-2026-11-10,office interior plants,usa,0,1
-2026-11-10,office plants,can,0,1
-2026-11-10,office plants,usa,0,3
-2026-11-10,philodendron birkin,mys,0,1
-2026-11-10,philodendron burle marx common name,gbr,0,1
-2026-11-10,philodendron burle marx scientific name,gbr,0,1
-2026-11-10,philodendron cold tolerance,usa,0,3
-2026-11-10,philodendron cordatum,gbr,0,1
-2026-11-10,philodendron cordatum,usa,0,1
-2026-11-10,philodendron curling leaves,gbr,0,1
-2026-11-10,philodendron dripping water from leaves,usa,0,1
-2026-11-10,philodendron erubescens red emerald,gbr,0,1
-2026-11-10,philodendron imperial red,gbr,0,1
-2026-11-10,philodendron leaves dripping water,gbr,0,1
-2026-11-10,philodendron leaves turning yellow,gbr,0,1
-2026-11-10,philodendron leaves turning yellow and falling off,deu,0,1
-2026-11-10,philodendron lighting,usa,0,1
-2026-11-10,philodendron mayoi,gbr,0,1
-2026-11-10,philodendron mayoi,usa,0,1
-2026-11-10,philodendron micans,gbr,0,1
-2026-11-10,philodendron red emerald,can,0,1
-2026-11-10,philodendron red emerald,gbr,0,1
-2026-11-10,philodendron red emerald,nld,0,1
-2026-11-10,philodendron red emerald,pol,0,1
-2026-11-10,philodendron red emerald,usa,0,1
-2026-11-10,philodendron scandens micans,gbr,0,1
-2026-11-10,philodendron selloum plant,usa,0,1
-2026-11-10,philodendron shangri la,aus,0,1
-2026-11-10,philodendron shangri-la,usa,0,1
-2026-11-10,philodendron soil,gbr,0,1
-2026-11-10,philodendron soil,usa,0,1
-2026-11-10,philodendron soil mix ratio,ind,0,1
-2026-11-10,philodendron soil mix recipe,usa,0,1
-2026-11-10,philodendron squamiferum care,gbr,0,1
-2026-11-10,philodendron verrucosum,gbr,0,1
-2026-11-10,philodendron verrucosum uk,gbr,0,1
-2026-11-10,philodendron water droplets on leaves,usa,0,1
-2026-11-10,pink princess philodendron care,usa,0,1
-2026-11-10,pink spider plant,aus,0,1
-2026-11-10,pink spider plant,gbr,0,4
-2026-11-10,pink spider plant,ind,0,1
-2026-11-10,pink spider plant,mys,0,1
-2026-11-10,pink spider plant,usa,0,6
-2026-11-10,plant care guide,usa,0,1
-2026-11-10,plant low light indoor,deu,0,1
-2026-11-10,plant soil mould,usa,0,1
-2026-11-10,plant soil mouldy,usa,0,1
-2026-11-10,plant troubleshooting guide step,usa,0,1
-2026-11-10,plants for office buildings,usa,0,2
-2026-11-10,plants similar to spider plant,usa,0,2
-2026-11-10,plants that look like spider plant,usa,0,1
-2026-11-10,plants that look like spider plants,usa,0,2
-2026-11-10,plants with colorful leaves,usa,0,2
-2026-11-10,plants with colourful leaves,aus,0,1
-2026-11-10,plants+gold,gbr,0,1
-2026-11-10,purple house plant,gbr,0,1
-2026-11-10,purple house plants,gbr,0,1
-2026-11-10,purple house plants,usa,0,1
-2026-11-10,purple leaf houseplant,gbr,0,2
-2026-11-10,purple spider plant,ind,0,1
-2026-11-10,purple spider plant,usa,0,5
-2026-11-10,purple spider plants,gbr,0,1
-2026-11-10,quiet houseplant ideas,mdg,0,1
-2026-11-10,quiet houseplant ideas,rus,0,24
-2026-11-10,shangri la philodendron,usa,0,2
-2026-11-10,similar to spider plant,can,0,1
-2026-11-10,small plants that like humidity,gbr,0,1
-2026-11-10,snake plant leaves curling inward,gbr,0,1
-2026-11-10,snake plant leaves turning yellow,usa,0,1
-2026-11-10,snake plant light requirements,usa,0,4
-2026-11-10,snake plant lighting,usa,0,1
-2026-11-10,snake plant yellow leaves,pak,0,1
-2026-11-10,soil mold in house plants,usa,0,1
-2026-11-10,solid green spider plant,gbr,0,1
-2026-11-10,sometimes,jpn,0,1
-2026-11-10,spider plant and cats,aus,0,1
-2026-11-10,spider plant cats,usa,0,1
-2026-11-10,spider plant frost tolerance,arg,0,1
-2026-11-10,spider plant frost tolerance,chl,0,1
-2026-11-10,spider plant identification,usa,0,1
-2026-11-10,spider plant leaves bending,can,0,1
-2026-11-10,spider plant leaves bending,mys,0,1
-2026-11-10,spider plant leaves bending,pol,0,1
-2026-11-10,spider plant outside temp,usa,0,1
-2026-11-10,spider plant pruning,per,0,1
-2026-11-10,spider plant purple,bgd,0,1
-2026-11-10,spider plant similar plants,ind,0,1
-2026-11-10,spider plants outdoors,usa,0,1
-2026-11-10,split leaf philodendron,usa,0,2
-2026-11-10,split leaf philodendron care,usa,0,1
-2026-11-10,split leaf philodendron cold tolerance,usa,0,1
-2026-11-10,splitleaf philodendron,usa,0,1
-2026-11-10,string of pearls indoor care,are,0,1
-2026-11-10,string of pearls indoor care,gbr,0,1
-2026-11-10,top 10 rare philodendron,zaf,0,1
-2026-11-10,variegated plants,aus,0,1
-2026-11-10,variegated plants,usa,0,1
-2026-11-10,verrucosum,aus,0,3
-2026-11-10,verrucosum plant,aus,0,1
-2026-11-10,what are the benefits of having a philodendron cordatum in my home?,usa,0,2
-2026-11-10,what kind of pots do spider plants like,usa,0,1
-2026-11-10,why are the leaves curling,nzl,0,1
-2026-11-10,why do my spider plant leaves bend,can,0,1
-2026-11-10,why do my spider plant leaves bend,gbr,0,1
-2026-11-10,why does my philodendron have water droplets on leaves,sgp,0,1
-2026-11-10,why does my philodendron have water droplets on leaves,usa,0,1
-2026-11-10,why is my snake plant turning yellow,usa,0,2
-2026-11-10,yellow house plant,gbr,0,1
-2026-11-10,yellow house plant,usa,0,1
-2026-11-10,yellow house plants,gbr,0,2
-2026-11-10,yellow house plants,usa,0,2
-2026-11-10,yellow houseplants,usa,0,1
-2026-11-10,yellow indoor plant,usa,0,1
-2026-11-10,yellow indoor plants,aus,0,1
-2026-11-10,yellow indoor plants,gbr,0,4
-2026-11-10,yellow indoor plants,usa,0,1
-2026-11-10,yellow leaves on monstera,gbr,0,1
-2026-11-10,オリヅルランは？,jpn,0,1
 2026-11-11,airplane plant vs spider plant,mex,0,1
 2026-11-11,airplane plant vs spider plant,usa,0,3
 2026-11-11,airplane plants,usa,0,1
@@ -4639,3 +4437,391 @@ date,query,country,clicks,impressions
 2026-11-30,yellowing leaves monstera,usa,0,1
 2026-11-30,yellowing snake plant leaves,usa,0,1
 2026-11-30,اعطيني صوره لهم,dza,0,1
+2026-12-01,african plants,usa,0,1
+2026-12-01,airplane plant,mar,0,1
+2026-12-01,airplane plant,mdv,0,1
+2026-12-01,airplane plant,mmr,0,1
+2026-12-01,airplane plant,qat,0,1
+2026-12-01,airplane plant vs spider plant,usa,0,2
+2026-12-01,all green spider plant,usa,0,2
+2026-12-01,are pothos plants safe for cats,can,0,1
+2026-12-01,baby pink spider,zaf,0,1
+2026-12-01,bathroom plants that absorb moisture,can,0,1
+2026-12-01,best houseplant for dark room,bra,0,1
+2026-12-01,best houseplants for dark rooms,bel,0,1
+2026-12-01,best houseplants for dark rooms,fra,0,1
+2026-12-01,best houseplants for dark rooms,usa,0,1
+2026-12-01,best indoor plants for low light,usa,0,1
+2026-12-01,best kitchen plants,usa,0,1
+2026-12-01,best office plants,usa,0,1
+2026-12-01,best plant for dark room,usa,0,1
+2026-12-01,best plants for air conditioned offices,aus,0,1
+2026-12-01,best plants for bathroom low light high humidity,mex,0,1
+2026-12-01,best plants for dark rooms,usa,0,1
+2026-12-01,best plants for darker rooms,usa,0,1
+2026-12-01,blue house plants,gbr,0,1
+2026-12-01,blue house plants,usa,0,3
+2026-12-01,blue houseplants,svn,0,1
+2026-12-01,blue houseplants,usa,0,1
+2026-12-01,blue indoor plants,bgd,0,1
+2026-12-01,blue indoor plants,usa,0,1
+2026-12-01,blue plants indoor,usa,0,1
+2026-12-01,bonnie curly spider plant care,isr,0,1
+2026-12-01,burle marx plant,sgp,0,1
+2026-12-01,cebu blue pothos toxic to cats,usa,0,1
+2026-12-01,cheese plant leaf gone yellow,pak,0,1
+2026-12-01,cheese plant leaf gone yellow,per,0,1
+2026-12-01,chlorophytum bonnie,hun,0,1
+2026-12-01,chlorophytum comosum bonnie curly spider plant,phl,0,1
+2026-12-01,colorful foliage houseplants,ind,0,2
+2026-12-01,crochet house plants,nzl,0,1
+2026-12-01,curio rowleyanus,bih,0,1
+2026-12-01,dark room low light indoor plants,usa,0,2
+2026-12-01,dehumidifier plant,nzl,0,1
+2026-12-01,difference between calathea and maranta,ind,0,1
+2026-12-01,difference between fish tank and houseplant,alb,0,1
+2026-12-01,difference between fish tank and houseplant,arg,0,1
+2026-12-01,difference between fish tank and houseplant,bih,0,1
+2026-12-01,difference between fish tank and houseplant,cym,0,1
+2026-12-01,difference between fish tank and houseplant,gbr,0,1
+2026-12-01,difference between fish tank and houseplant,hkg,0,1
+2026-12-01,difference between fish tank and houseplant,hnd,0,1
+2026-12-01,difference between fish tank and houseplant,lby,0,1
+2026-12-01,difference between fish tank and houseplant,reu,0,2
+2026-12-01,difference between fish tank and houseplant,rus,0,1
+2026-12-01,difference between houseplant and fish tank,reu,0,1
+2026-12-01,difference between houseplant and fish tank,usa,0,1
+2026-12-01,do snake plants need sunlight,aus,0,1
+2026-12-01,do spider plants like humidity,usa,0,1
+2026-12-01,does spider plant like humidity,usa,0,1
+2026-12-01,dracena spider plant,jam,0,1
+2026-12-01,easiest house plants,usa,0,2
+2026-12-01,easiest indoor plants,usa,0,1
+2026-12-01,easy indoor plants for beginners,usa,0,1
+2026-12-01,fish tank vs houseplant,blr,0,1
+2026-12-01,fish tank vs houseplant,sxm,0,1
+2026-12-01,fish tank vs houseplant,tur,0,1
+2026-12-01,flowers with heart shaped leaves,usa,0,1
+2026-12-01,folded over spider plant leaves,arg,0,1
+2026-12-01,foliage houseplants,usa,0,1
+2026-12-01,good houseplants for bedroom,usa,0,1
+2026-12-01,good smell plants for home,mar,0,1
+2026-12-01,guide terrarium,usa,0,2
+2026-12-01,heart leaf,gbr,0,1
+2026-12-01,heart shaped leaf houseplant,gbr,0,1
+2026-12-01,heart shaped leaf houseplant,usa,0,1
+2026-12-01,heart shaped leaf indoor plant,usa,0,1
+2026-12-01,heart shaped leaf name,ind,0,1
+2026-12-01,heart shaped leaves houseplant,gbr,0,1
+2026-12-01,heart shaped leaves houseplant,usa,0,1
+2026-12-01,heart shaped leaves indoor plant,gbr,0,1
+2026-12-01,heart shaped leaves indoor plant,usa,0,1
+2026-12-01,heart shaped leaves plant,phl,0,1
+2026-12-01,high humidity plants,usa,0,3
+2026-12-01,house plant for dark room,deu,0,1
+2026-12-01,house plant for dark room,fra,0,1
+2026-12-01,house plant for low light,usa,0,1
+2026-12-01,house plant low light,usa,0,1
+2026-12-01,house plant purple flowers,usa,0,1
+2026-12-01,house plant with orange flowers,gbr,0,2
+2026-12-01,house plants for dark rooms,usa,0,1
+2026-12-01,house plants for low light areas,bra,0,1
+2026-12-01,house plants heart shaped leaves,gbr,0,1
+2026-12-01,house plants heart shaped leaves,usa,0,1
+2026-12-01,house plants in aquarium,swe,0,1
+2026-12-01,house plants low light,pak,0,1
+2026-12-01,house plants purple,usa,0,1
+2026-12-01,house plants with heart shaped leaves,gbr,0,1
+2026-12-01,house plants with heart shaped leaves,usa,0,1
+2026-12-01,house plants with purple flowers,usa,0,1
+2026-12-01,houseplant for dark room,usa,0,2
+2026-12-01,houseplant for home office 2024,lbn,0,1
+2026-12-01,houseplant for home office 2024,tur,0,1
+2026-12-01,houseplant for home office 2025,afg,0,1
+2026-12-01,houseplant for home office 2025,rus,0,1
+2026-12-01,houseplant green and purple leaves,gbr,0,1
+2026-12-01,houseplant green and purple leaves,usa,0,1
+2026-12-01,houseplant heart shaped leaves,gbr,0,1
+2026-12-01,houseplant heart shaped leaves,usa,0,2
+2026-12-01,houseplant light guide,deu,0,1
+2026-12-01,houseplant light guide,fra,0,2
+2026-12-01,houseplant light guide,gbr,0,4
+2026-12-01,houseplant light guide,usa,0,2
+2026-12-01,houseplant low light,pak,0,1
+2026-12-01,houseplant mold,usa,0,1
+2026-12-01,houseplant purple and green leaves,usa,0,1
+2026-12-01,houseplant vs fish tank,geo,0,1
+2026-12-01,houseplant vs fish tank,rus,0,1
+2026-12-01,houseplant vs fish tank,xkk,0,1
+2026-12-01,houseplant with green and purple leaves,usa,0,1
+2026-12-01,houseplant with heart shaped leaves,gbr,0,1
+2026-12-01,houseplant with purple flowers,usa,0,1
+2026-12-01,houseplants dark rooms,bel,0,1
+2026-12-01,houseplants for beginners,swe,0,1
+2026-12-01,houseplants for dark spaces,bel,0,1
+2026-12-01,houseplants for low light,bra,0,1
+2026-12-01,houseplants for low light,deu,0,1
+2026-12-01,houseplants for low light,fra,0,3
+2026-12-01,houseplants for low light,pak,0,1
+2026-12-01,houseplants for low light,usa,0,2
+2026-12-01,houseplants for low-light spaces,bel,0,1
+2026-12-01,houseplants for low-light spaces,deu,0,2
+2026-12-01,houseplants for low-light spaces,fra,0,2
+2026-12-01,houseplants for low-light spaces,usa,0,2
+2026-12-01,houseplants that do well in low light,usa,0,1
+2026-12-01,how much light does a monstera deliciosa need,usa,0,1
+2026-12-01,how much light does a snake plant need,usa,0,1
+2026-12-01,how much light does philodendron brasil need,bra,0,1
+2026-12-01,how much sun does a monstera need,usa,0,1
+2026-12-01,how much sunlight does a monstera need,usa,0,1
+2026-12-01,how much sunlight does monstera need,usa,0,1
+2026-12-01,how often should you water pothos,usa,0,1
+2026-12-01,how often to water a pothos,usa,0,1
+2026-12-01,how often to water golden pothos,usa,0,2
+2026-12-01,how to care for string of pearls,can,0,3
+2026-12-01,how to care for string of pearls,deu,0,1
+2026-12-01,how to care for string of pearls,grd,0,1
+2026-12-01,how to care for string of pearls,rus,0,9
+2026-12-01,how to care for string of pearls,usa,0,2
+2026-12-01,how to grow philodendron,can,0,1
+2026-12-01,how to grow philodendron,ecu,0,2
+2026-12-01,how to grow philodendron,usa,0,1
+2026-12-01,how to revive overwatered spider plant,are,0,1
+2026-12-01,how to revive overwatered spider plant,arg,0,1
+2026-12-01,how to start terrarium,usa,0,1
+2026-12-01,how to trim a spider plant,usa,0,1
+2026-12-01,how to trim spider plant,usa,0,1
+2026-12-01,how to trim spider plants,usa,0,1
+2026-12-01,humidity plants,gbr,0,1
+2026-12-01,indoor house plant low light,usa,0,1
+2026-12-01,indoor houseplants for low light,usa,0,1
+2026-12-01,indoor houseplants low light,usa,0,1
+2026-12-01,indoor office plants,usa,0,1
+2026-12-01,indoor plant care,usa,0,2
+2026-12-01,indoor plant for dark room,usa,0,1
+2026-12-01,indoor plant for low light,usa,0,3
+2026-12-01,indoor plant heart shaped leaves,gbr,0,1
+2026-12-01,indoor plant heart shaped leaves,usa,0,1
+2026-12-01,indoor plant purple flowers,usa,0,1
+2026-12-01,indoor plant tips for beginners,usa,0,1
+2026-12-01,indoor plant with green and purple leaves,gbr,0,1
+2026-12-01,indoor plant with green and purple leaves,usa,0,1
+2026-12-01,indoor plant with heart shaped leaves,gbr,0,1
+2026-12-01,indoor plant with heart shaped leaves,usa,0,1
+2026-12-01,indoor plant with heart-shaped leaves,gbr,0,1
+2026-12-01,indoor plant with heart-shaped leaves,usa,0,1
+2026-12-01,indoor plant with purple flowers,usa,0,1
+2026-12-01,indoor plants for a dark room,usa,0,1
+2026-12-01,indoor plants for aircon room,aus,0,1
+2026-12-01,indoor plants for dark places,fra,0,1
+2026-12-01,indoor plants for dark rooms,gbr,0,1
+2026-12-01,indoor plants for dark spaces,bra,0,1
+2026-12-01,indoor plants heart shaped leaves,gbr,0,1
+2026-12-01,indoor plants heart shaped leaves,usa,0,1
+2026-12-01,indoor plants light requirements,per,0,1
+2026-12-01,indoor plants that like dark rooms,bra,0,1
+2026-12-01,indoor plants that like dark rooms,deu,0,1
+2026-12-01,indoor plants that like dark rooms,usa,0,1
+2026-12-01,indoor plants with heart shaped leaves,gbr,0,1
+2026-12-01,indoor plants with heart shaped leaves,usa,0,1
+2026-12-01,indoor plants with purple flowers,usa,0,1
+2026-12-01,indoor purple plants,gbr,0,1
+2026-12-01,indoor purple plants,usa,0,1
+2026-12-01,indoor yellow plants,gbr,0,1
+2026-12-01,interior office plants,usa,0,1
+2026-12-01,is pothos plant poisonous,usa,0,1
+2026-12-01,is pothos poisonous,usa,0,1
+2026-12-01,is pothos toxic,usa,0,1
+2026-12-01,is pothos toxic to cats,usa,0,1
+2026-12-01,light requirements for snake plant,pak,0,1
+2026-12-01,live office plants,usa,0,1
+2026-12-01,low light house plant,usa,0,1
+2026-12-01,low light house plants,bra,0,1
+2026-12-01,low light house plants,deu,0,1
+2026-12-01,low light house plants,fra,0,2
+2026-12-01,low light house plants,usa,0,3
+2026-12-01,low light houseplants,bra,0,1
+2026-12-01,low light houseplants,pak,0,1
+2026-12-01,low light houseplants,usa,0,2
+2026-12-01,low light indoor house plants,usa,0,1
+2026-12-01,low light living room plants,bra,0,1
+2026-12-01,maranta vs calathea,usa,0,1
+2026-12-01,moisture loving plants for bathroom,aze,0,1
+2026-12-01,moisture loving plants for bathroom,mar,0,1
+2026-12-01,mold in houseplants,usa,0,1
+2026-12-01,monstera going yellow,gbr,0,1
+2026-12-01,monstera leaf not splitting,usa,0,1
+2026-12-01,monstera leaves not splitting,usa,0,1
+2026-12-01,monstera leaves yellow,gbr,0,2
+2026-12-01,monstera leaves yellow,usa,0,1
+2026-12-01,monstera leaves yellowing,gbr,0,1
+2026-12-01,monstera light needs,usa,0,1
+2026-12-01,monstera monkey mask yellow leaves,usa,0,1
+2026-12-01,monstera no fenestration,usa,0,1
+2026-12-01,monstera no fenestrations,usa,0,1
+2026-12-01,monstera plant water needs,idn,0,1
+2026-12-01,monstera plant yellow leaf,usa,0,1
+2026-12-01,monstera plant yellow leaves,usa,0,1
+2026-12-01,monstera plant yellowing leaf,usa,0,1
+2026-12-01,monstera plant yellowing leaves,usa,0,1
+2026-12-01,mould on plant soil,gbr,0,1
+2026-12-01,office plants,usa,0,1
+2026-12-01,office plants indoor,ven,0,1
+2026-12-01,outdoor spider plant care,usa,0,1
+2026-12-01,outdoor spider plants,can,0,1
+2026-12-01,pest control for houseplants,usa,0,1
+2026-12-01,philodendron aquarium,usa,0,1
+2026-12-01,philodendron birkin,gbr,0,1
+2026-12-01,philodendron birkin care instructions,pry,0,1
+2026-12-01,philodendron birkin care instructions,rus,0,1
+2026-12-01,philodendron birkin plant benefits,are,0,1
+2026-12-01,philodendron birkin yellow leaves,usa,0,2
+2026-12-01,philodendron burle marx,idn,0,1
+2026-12-01,philodendron burle marx plant care,pak,0,1
+2026-12-01,philodendron burle marx plant care,zmb,0,1
+2026-12-01,philodendron cordatum,usa,0,1
+2026-12-01,philodendron erubescens imperial red,usa,0,1
+2026-12-01,philodendron erubescens pink princess,usa,0,1
+2026-12-01,philodendron erubescens red emerald,fra,0,1
+2026-12-01,philodendron growing guide,tto,0,1
+2026-12-01,philodendron growing guide,usa,0,1
+2026-12-01,philodendron imperial green yellow leaves,usa,0,4
+2026-12-01,philodendron imperial red,can,0,1
+2026-12-01,philodendron imperial red,usa,0,1
+2026-12-01,philodendron leaf,usa,0,1
+2026-12-01,philodendron lemon,usa,0,2
+2026-12-01,philodendron lemon lime,usa,0,3
+2026-12-01,philodendron mayoi,usa,0,1
+2026-12-01,philodendron pink princess,dnk,0,1
+2026-12-01,philodendron plant propagation,can,0,1
+2026-12-01,philodendron propagation,usa,0,1
+2026-12-01,philodendron propagation in water,usa,0,1
+2026-12-01,philodendron red emerald,bel,0,1
+2026-12-01,philodendron red emerald,nld,0,2
+2026-12-01,philodendron red emerald,pol,0,1
+2026-12-01,philodendron red emerald,swe,0,1
+2026-12-01,philodendron selloum diseases,usa,0,1
+2026-12-01,philodendron types chart,can,0,1
+2026-12-01,philodendron verrucosum,usa,0,1
+2026-12-01,philodendron verrucosum care,usa,0,3
+2026-12-01,philodendron verrucosum dark form,bgd,0,1
+2026-12-01,philodendron verrucosum dark form,tun,0,1
+2026-12-01,philodendron water,usa,0,2
+2026-12-01,philodendron white knight,aus,0,1
+2026-12-01,philodendron yellow flame,usa,0,1
+2026-12-01,pink spider,gbr,0,1
+2026-12-01,pink spider,usa,0,3
+2026-12-01,pink spider plant,can,0,1
+2026-12-01,pink spider plant,gbr,0,1
+2026-12-01,pink spider plant,usa,0,3
+2026-12-01,plant bedroom,usa,0,1
+2026-12-01,plant like spider plant,ind,0,2
+2026-12-01,plant room halle,col,0,1
+2026-12-01,plant rooms,deu,0,1
+2026-12-01,plant soil growing mold,usa,0,1
+2026-12-01,plant styling,prt,0,1
+2026-12-01,plant that looks like a spider plant but isn t,gbr,0,1
+2026-12-01,plant that looks like a spider plant but isn t,usa,0,2
+2026-12-01,plant that looks like spider plant,usa,0,1
+2026-12-01,plant variegated leaves,usa,0,1
+2026-12-01,plant with variegated leaves,usa,0,1
+2026-12-01,planta aranha roxa,bra,0,2
+2026-12-01,plants for bedrooms with low light,usa,0,2
+2026-12-01,plants for dark rooms,bra,0,1
+2026-12-01,plants in the bedroom,deu,0,1
+2026-12-01,plants similar to spider plant,phl,0,1
+2026-12-01,plants that like humidity,usa,0,1
+2026-12-01,plants that look like spider plants,usa,0,1
+2026-12-01,plants variegated,can,0,1
+2026-12-01,plants variegated leaves,usa,0,1
+2026-12-01,plants with variegated foliage,usa,0,1
+2026-12-01,plants with variegated leaves,usa,0,1
+2026-12-01,pot size for spider plant,usa,0,1
+2026-12-01,pothos cat safe,can,0,1
+2026-12-01,pothos plant toxic to dogs,usa,0,1
+2026-12-01,pothos plant watering,can,0,1
+2026-12-01,pothos plants toxic to dogs,usa,0,1
+2026-12-01,pothos toxic to pets,bra,0,1
+2026-12-01,pothos watering,can,0,2
+2026-12-01,propagate philodendron,can,0,1
+2026-12-01,propagating philodendron in water,usa,0,1
+2026-12-01,pruning spider plant,usa,0,1
+2026-12-01,purple flowered house plant,usa,0,1
+2026-12-01,purple flowering indoor plants,usa,0,1
+2026-12-01,purple house plant,gbr,0,2
+2026-12-01,purple indoor plants,gbr,0,2
+2026-12-01,purple vine houseplant,bra,0,1
+2026-12-01,red imperial philodendron,alb,0,1
+2026-12-01,red leaf philodendron,usa,0,1
+2026-12-01,satin pothos toxic to dogs,bra,0,1
+2026-12-01,selloum propagation,mar,0,1
+2026-12-01,shangri la philodendron,usa,0,1
+2026-12-01,simple terrarium for beginners,arg,0,4
+2026-12-01,snake plant curling,usa,0,1
+2026-12-01,snake plant grow light,usa,0,2
+2026-12-01,snake plant leaves curling,pak,0,1
+2026-12-01,snake plant light requirements,bgd,0,1
+2026-12-01,snake plant lighting,usa,0,1
+2026-12-01,snake plant watering,gbr,0,1
+2026-12-01,snake plant with yellow,usa,0,1
+2026-12-01,snake plant yellow edges,usa,0,1
+2026-12-01,snake plant yellow tips,phl,0,1
+2026-12-01,snake plant yellow tips,usa,0,1
+2026-12-01,spider plant all green leaves,usa,0,1
+2026-12-01,spider plant care outdoor,usa,0,1
+2026-12-01,spider plant care outdoors,usa,0,1
+2026-12-01,spider plant care outside,usa,0,1
+2026-12-01,spider plant cats,usa,0,2
+2026-12-01,spider plant indoor care,nzl,0,2
+2026-12-01,spider plant leaf,usa,0,1
+2026-12-01,spider plant leaves,usa,0,1
+2026-12-01,spider plant leaves curling,can,0,1
+2026-12-01,spider plant look alike,sgp,0,1
+2026-12-01,spider plant non variegated,bra,0,1
+2026-12-01,spider plant non variegated,col,0,1
+2026-12-01,spider plant outdoors,can,0,1
+2026-12-01,spider plant outside,gbr,0,1
+2026-12-01,spider plant pink,fra,0,1
+2026-12-01,spider plant pot size,usa,0,1
+2026-12-01,spider plant pots,can,0,1
+2026-12-01,spider plant purple,brn,0,1
+2026-12-01,spider plant root rot,usa,0,1
+2026-12-01,spider plant similar plants,ind,0,1
+2026-12-01,spider plant similar plants,srb,0,1
+2026-12-01,spider plant vs dracaena,can,0,1
+2026-12-01,spider plants outdoor,can,0,1
+2026-12-01,spider plants outdoors,can,0,1
+2026-12-01,spider plants outside,can,0,1
+2026-12-01,spinnenplant buiten,bra,0,1
+2026-12-01,split leaf philodendron care,usa,0,4
+2026-12-01,split leaf philodendron plant,can,0,4
+2026-12-01,string of beads plant care,gbr,0,1
+2026-12-01,string of pearls growing guide,phl,0,2
+2026-12-01,string of pearls growing guide,pry,0,1
+2026-12-01,string of pearls growing guide,twn,0,1
+2026-12-01,string of pearls indoor care,can,0,2
+2026-12-01,string of pearls indoor care,usa,0,3
+2026-12-01,string of pearls plant care,gbr,0,1
+2026-12-01,taking care of indoor plants,usa,0,1
+2026-12-01,terrarium beginner,usa,0,1
+2026-12-01,terrarium for beginners,usa,0,1
+2026-12-01,terrariums for beginners,usa,0,1
+2026-12-01,types of philodendron,nld,0,1
+2026-12-01,variegated leaves houseplant,ven,0,1
+2026-12-01,variegated ornamental plants,mar,0,1
+2026-12-01,variegated ornamental plants,phl,0,1
+2026-12-01,variegated plants,gbr,0,4
+2026-12-01,what are the care requirements for pearls plants?,usa,0,1
+2026-12-01,what is the best indoor plant for a dark room,usa,0,1
+2026-12-01,what's the best way to get rid of pests on indoor plants?,nzl,0,1
+2026-12-01,when to plant philodendron,can,0,1
+2026-12-01,when to plant philodendron,usa,0,1
+2026-12-01,when to plant string of pearls,ltu,0,1
+2026-12-01,why are my spider plant leaves drooping,can,0,1
+2026-12-01,why is my philodendron turning yellow,usa,0,2
+2026-12-01,why is my snake plant turning yellow,can,0,1
+2026-12-01,yellow house plants,gbr,0,1
+2026-12-01,yellow indoor plants,gbr,0,5
+2026-12-01,yellow indoor plants,usa,0,1
+2026-12-01,you indoor succulents mix,bra,0,1
+2026-12-01,филодендрон white knight,ukr,0,1

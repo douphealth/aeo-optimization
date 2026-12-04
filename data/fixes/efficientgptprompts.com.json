@@ -702,5 +702,86 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /nature-and-environment-journal-prompts/: no anchor phrase in its text",
   "anchors_sig": "164507d343"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /the-small-town-with-big-secrets/: no linkable paragraph with an anchor phrase",
+  "anchors_sig": "0775d29ab0"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "6525438e10"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/cultivating-resilience-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "0bf2d4c4a5"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "0c1510d225"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/body-horror-writing-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "ac64e89539"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/space-opera-drama-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "ea416ad326"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/ya-sci-fi-writing-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /uncharted-worlds-sci-fi-prompts/: no anchor phrase in its text; /ethical-dilemmas-in-advanced-sci-fi-societies/: no anchor phrase in its text; /sci-fi-horror-crossover-prompts/: no anchor phrase in its text; /time-dilation-and-space-travel-consequences/: no anchor phrase in its text; /imagining-the-consequences-of-a-major-scientific-discovery/: no anchor phrase in its text; /futuristic-and-sci-fi-stories-for-kids/: no anchor phrase in its text; /sci-fi-universe-concepts/: no anchor phrase in its text; /sci-fi-horror-and-cosmic-fear/: no anchor phrase in its text",
+  "anchors_sig": "178d0a8199"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/inventor-and-innovation-story-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "bed0cdc850"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://efficientgptprompts.com/summer-romance-and-seasonal-love/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "742220be3b"
  }
 ]

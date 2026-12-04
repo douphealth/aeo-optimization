@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 109 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 18
+- Open actions: 17
 - Google index: 38/109 sitemap URLs indexed (35%) · 18 crawled-not-indexed · 38 discovered · 14 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 5 clicks · 1597 impressions · position 34.3 · 4 findings (period-over-period (api))
 - 90-day plan: +9 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -23,7 +23,6 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 | 178 | replace the intro on https://gearuptogrow.com/personal-development/self-improvement/ with the drafted answer to "Self-Improvement That Feels Useful, Not Overwhe | docs pass | unassigned | open | 2026-12-01 |  |
 | 179 | replace the intro on https://gearuptogrow.com/learning/ with the drafted answer to "Learning Hub: The Complete Practical System" | docs pass | unassigned | open | 2026-12-01 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
-| 213 | add Article/BlogPosting schema on 4 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 146 | use exactly one H on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
@@ -35,6 +34,7 @@ _Generated 2026-12-03 from data/ by the AEO engine. Do not edit by hand: change 
 | 128 | Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
 | 114 | 1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
 | 120 | Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 213 | add Article/BlogPosting schema on 4 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | done | 2026-12-03 | 2026-12-03 |
 | 145 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | done | 2026-12-01 | 2026-12-01 |
 | 180 | replace the intro on https://gearuptogrow.com/productivity/best-habit-tracker-apps/ with the drafted answer to "best habit tracker app" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 181 | replace the intro on https://gearuptogrow.com/productivity/free-time-blocking-template/ with the drafted answer to "Free Time Blocking Template: Daily, Weekly,  | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
@@ -175,6 +175,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-01 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -187,7 +188,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-03_
+_Week to 2026-12-04_
 
 ## Docs answerability
 

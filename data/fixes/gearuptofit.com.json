@@ -651,5 +651,14 @@
   "post_id": 87992,
   "kept_modified": false,
   "backup": "backups/gearuptofit.com/87992-2026-12-03-unlink.html"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "",
+  "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /nutrition/nutrition-plan-for-half-marathon/: no linkable paragraph with an anchor phrase",
+  "anchors_sig": "8118599b70"
  }
 ]
