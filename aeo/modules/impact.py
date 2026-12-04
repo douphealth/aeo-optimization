@@ -37,6 +37,10 @@ MIN_CONTROL_CLICKS = 20
 EARLY_DAYS = 14
 # a close that records a change on the page: the owner's own close or the audit seeing the issue gone
 CHANGE_CLOSE = re.compile(r"(?:^|· )done: (?:done by [^·]+? via \w+|closed by hand|audit \S+: [^·]*(?:resolved|present))")
+# a fix record (the fixer's, or a published refresh) and the tracker close or crawl edit of the same page within this
+# many days are one change: counted once, as the fix
+DEDUP_DAYS = 3
+FIX_RECORDS = ("fixer", "refresh")
 
 
 def page_metrics(path: Path) -> dict[str, dict]:
@@ -164,6 +168,31 @@ def other_changes(site: Site) -> list[dict]:
     return out
 
 
+def _day(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10])
+    except ValueError:
+        return None
+
+
+def dedupe(changes: list[dict]) -> list[dict]:
+    """Drop a tracker close or a crawl edit of a page that a fix record changed within DEDUP_DAYS days: the fixer's
+    answer box and the audit seeing the answer, or its title and the crawl seeing the new title, are one change, and
+    counting both would count its lift twice (plan.OBSERVED). The fix record is kept."""
+    fixed: dict[str, list[date]] = {}
+    for c in changes:
+        if c.get("source") in FIX_RECORDS and _day(c.get("date")):
+            fixed.setdefault(norm_url(str(c.get("url") or "")), []).append(_day(c["date"]))
+    out = []
+    for c in changes:
+        d = _day(c.get("date"))
+        if c.get("source") not in FIX_RECORDS and d and any(abs((d - f).days) <= DEDUP_DAYS
+                                                           for f in fixed.get(norm_url(str(c.get("url") or "")), [])):
+            continue
+        out.append(c)
+    return out
+
+
 def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
     """Title / H1 / meta description changes since the last run, as changes to measure."""
     p = store.data("impact", "seen", f"{site.domain}.json")
@@ -204,6 +233,9 @@ def run(ctx: Ctx, site: Site) -> dict:
             known.add(key)
             changes.append(c)
             added.append(c)
+    changes = dedupe(changes)
+    kept = {id(c) for c in changes}
+    added = [c for c in added if id(c) in kept]
     windows = windows_archived(site.domain)
     cache: dict = {}
     others = [(c["date"], norm_url(c["url"])) for c in changes]

@@ -361,15 +361,11 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     While the site is suppressed (indexation.canary_urls), its canaries go first on every run, due or not: the
     unknown URLs the homepage links to and ~20 fixed URLs, so Google resuming crawl shows within days. URLs that left
     the sitemap are inspected once more, after everything else, then labelled stale (index_stale.json). Every refresh
-    that inspected something appends a row to the indexation history. The 16-month Search Console history is
-    backfilled here too (monthly), because this is the step that runs daily with a Search Console session."""
+    that inspected something appends a row to the indexation history. The 16-month Search Console backfill is not
+    here: pull() runs it after this, outside the time budget URL Inspection gets (backfill_history)."""
     prop = gsc_property(sess, site)
     if not prop:
         return 0
-    try:
-        pull_history_16m(sess, prop, site.domain, today, log=log)
-    except Exception as exc:   # an extra: never stops URL Inspection
-        log(f"[{site.domain}] Search Console 16-month history skipped: {type(exc).__name__}: {exc}")
     f = folder(site.domain)
     known = {norm_url(r["url"]): r for r in _read_csv(f / "gsc_index.csv")}
     # exact URLs: the crawler's audit rows, then earlier inspections (sitemap keys are normalized, not exact)
@@ -955,6 +951,7 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print, full: bool = Fa
             except Exception as exc:
                 log(f"[{site.domain}] URL Inspection failed: {exc}")
             inspect_left -= time.monotonic() - began
+            backfill_history(site, sess_sc, today, log=log)   # after inspection, outside its timed window
         archive_window(site.domain)
         status[site.domain] = ", ".join(used) or "none"
     return status
@@ -1110,6 +1107,17 @@ PAGE_WEEKLY_16M_FIELDS = ["page", "week_start", "clicks", "impressions", "positi
 def _week_start(d: str) -> str:
     x = date.fromisoformat(d)
     return str(x - timedelta(days=x.weekday()))
+
+
+def backfill_history(site: Site, sess, today: date, log=print) -> str:
+    """The monthly 16-month Search Console backfill for one site, run by pull() after URL Inspection and its history row,
+    so its requests never eat the inspection deadline. An extra: a failure is logged, never raised."""
+    try:
+        prop = gsc_property(sess, site)
+        return pull_history_16m(sess, prop, site.domain, today, log=log) if prop else ""
+    except Exception as exc:
+        log(f"[{site.domain}] Search Console 16-month history skipped: {type(exc).__name__}: {exc}")
+        return ""
 
 
 def pull_history_16m(sess, prop: str, domain: str, today: date, log=print, force: bool = False) -> str:

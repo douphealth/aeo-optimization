@@ -842,16 +842,34 @@
   const priorityRank = (a) => { const m = String(a.priority || "").match(/^p?(\d)/i); return m ? +m[1] : 9; };
   // priority fields (docs contract A, aeo/priority.py): priority P1-P4, value (est., in unit; null = unvalued),
   // basis, confidence and executor (auto = the engine does it, owner = you, info = watched only, never in Do next)
-  const actVal = (a) => (isNum(a.value) ? a.value : -Infinity);
+  // priority.sort_key exactly: priority, then unit (clicks before AI sessions before page counts), then value x
+  // confidence weight (unvalued -1, after every valued row of its priority), then the date added, then the id. A row
+  // without a P1-P4 priority sorts after every prioritised one, by its legacy impact.
+  const UNIT_RANK = { "clicks/28d": 0, "ai_sessions/28d": 1, pages: 2 };
+  const CONF_WEIGHT = { high: 1, medium: 0.6, low: 0.35 };
+  function sortKey(a) {
+    const p = String(a.priority || "");
+    if (!/^P[1-4]$/.test(p)) return [9, 9, -(Number(a.impact) || 0), String(a.added || ""), Number(a.id) || 0];
+    const cw = Object.prototype.hasOwnProperty.call(CONF_WEIGHT, a.confidence || "low") ? CONF_WEIGHT[a.confidence || "low"] : 0.35;
+    const w = isNum(a.value) ? a.value * cw : -1;
+    const unit = Object.prototype.hasOwnProperty.call(UNIT_RANK, a.unit) ? UNIT_RANK[a.unit] : 3;
+    return [+p[1], unit, -w, String(a.added || ""), Number(a.id) || 0];
+  }
   function actionOrder(a, b) {
-    return priorityRank(a) - priorityRank(b) || (actVal(b) - actVal(a) || 0) || (b.impact || 0) - (a.impact || 0) ||
-      String(a.added || "").localeCompare(String(b.added || ""));
+    const x = sortKey(a), y = sortKey(b);
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
+    return 0;
   }
   const EXEC = { auto: "Engine will do", owner: "You decide or do", info: "Watching" };
   // without an executor (an action from before contract A), an action assigned to the owner is the owner's
   const execOf = (a) => (EXEC[a.executor] ? a.executor : ownerNames().has(String(a.owner || "").toLowerCase()) ? "owner" : "");
+  // open actions to do: a row held for a Google update (priority.apply sets `held` with the reason) is never a to-do;
+  // heldActions lists those for the collapsed "Held" group
   function openActions(exec, only) {
-    return DATA.actions.filter((a) => a.status !== "done" && (!only || a.site === only) && (!exec || execOf(a) === exec)).sort(actionOrder);
+    return DATA.actions.filter((a) => a.status !== "done" && !a.held && (!only || a.site === only) && (!exec || execOf(a) === exec)).sort(actionOrder);
+  }
+  function heldActions(only) {
+    return DATA.actions.filter((a) => a.status !== "done" && a.held && (!only || a.site === only)).sort(actionOrder);
   }
   // the owner's own open actions, by priority (P1 first), then estimated value, impact, oldest first; never an info row
   function ownerActions(only, n) { return openActions("owner", only).slice(0, n); }
@@ -872,7 +890,7 @@
   function actionItem(a) {
     const ex = execOf(a), eb = EXEC_BADGE[ex];
     return { group: ex === "owner" ? "owner" : "action", tone: "muted", icon: ex === "auto" ? "play" : ex === "info" ? "clock" : "check",
-      title: a.action, detail: a.evidence || "", basis: a.basis ? `Basis: ${a.basis}` : "",
+      title: a.action, detail: [a.held, a.evidence].filter(Boolean).join(" · "), basis: a.basis ? `Basis: ${a.basis}` : "",
       meta: [...prioMeta(a), eb ? badge(eb[0], eb[1]) : null, badge(siteName(a.site), "muted"),
         a.priority ? null : badge(`impact ${num(a.impact)}`, "muted"), a.added ? badge(`since ${fmtDay(a.added)}`, "muted") : null,
         a.link ? link(a.link, "open page", "small-link") : null],
@@ -883,6 +901,13 @@
     const rows = openActions("info", only);
     if (!rows.length) return emptyText ? h("p", { class: "note" }, emptyText) : null;
     return h("details", { class: "watching" }, h("summary", null, `Watching (${num(rows.length)}): monitor only, nothing to do yet`),
+      inboxList(rows.slice(0, 30).map(actionItem)), rows.length > 30 ? h("p", { class: "note" }, `${num(rows.length - 30)} more in `, h("a", { href: "#/actions" }, "Actions"), ".") : null);
+  }
+  // "Held": rows held for a Google update, collapsed and labelled with the reason, never a to-do until the hold ends
+  function heldBox(only) {
+    const rows = heldActions(only);
+    if (!rows.length) return null;
+    return h("details", { class: "watching held" }, h("summary", null, `Held (${num(rows.length)}): held for a Google update, not judged until it settles`),
       inboxList(rows.slice(0, 30).map(actionItem)), rows.length > 30 ? h("p", { class: "note" }, `${num(rows.length - 30)} more in `, h("a", { href: "#/actions" }, "Actions"), ".") : null);
   }
   // only = one site; grouped = several panel sites as one row; owners = how many owner actions to add
@@ -1068,7 +1093,15 @@
       status: sessions === null ? "missing" : have.length === 1 ? have[0].status : sessions < AI_FEW ? "too_few" : "measured",
       eligible: el.length ? { checked: sum(el, (r) => r.eligible.checked), eligible: sum(el, (r) => r.eligible.eligible), sites: el.length } : null,
       bing: bing.length ? { citations: sum(bing, (r) => r.bing_ai.citations), sites: bing.length } : null,
-      losses: rows.reduce((n, r) => n + (r.losses || []).length, 0) };
+      losses: rows.reduce((n, r) => n + (r.losses || []).length, 0),
+      // losses are a count only when every site was judged; a held or missing site would make 0 read as "nothing lost"
+      lossesJudged: rows.length > 0 && rows.every((r) => r.losses_status === "evaluated"),
+      lossesHeld: rows.some((r) => r.losses_status === "held") };
+  }
+  // the sites whose losses were not judged, with why: "held (reason)" or "missing (reason)"
+  function lossesUnjudged(rows) {
+    return rows.filter((r) => r.losses_status !== "evaluated").map((r) => `${siteName(r.site)}: ${r.losses_status === "held" ? "not judged (held)" : "missing"}` +
+      (r.losses_reason ? ` (${r.losses_reason})` : ""));
   }
   const fewText = (n) => `too few to judge: ${num(n)} session${n === 1 ? "" : "s"}, under ${AI_FEW}`;
   function aiSessionsKpi(one, ga4) {
@@ -1433,7 +1466,7 @@
     // decisions first, then your top actions by priority, then setup; sent decisions last. Never a watch-only (info) row.
     const shown = decisions.filter((i) => !i.sent).concat(pick("owner"), pick("setup"), decisions.filter((i) => i.sent)).slice(0, 10);
     const total = items.length - pick("owner").length + ownerTotal(state.site);
-    const engine = openActions("auto", state.site).length, watching = openActions("info", state.site).length;
+    const engine = openActions("auto", state.site).length, watching = openActions("info", state.site).length, held = heldActions(state.site).length;
     const sites = one ? [one] : DATA.sites;
     return [
       failureBanner(),
@@ -1444,8 +1477,9 @@
             h("p", { class: "meta" }, "Decisions waiting for you, then your top actions. ", remote.write ? "Buttons act directly." : "Buttons show the command or the GitHub route.")),
             h("a", { href: "#/decisions", class: "small-link" }, `All (${total})`)),
           inboxList(shown, "Nothing waits for you."),
-          engine || watching ? h("p", { class: "note" }, engine ? `The engine will do ${plural(engine, "action")} on its own` : "",
-            engine && watching ? " · " : "", watching ? `${plural(watching, "action")} watched, nothing to do yet` : "", " (", h("a", { href: "#/decisions" }, "Inbox"), ").") : null),
+          engine || watching || held ? h("p", { class: "note" }, engine ? `The engine will do ${plural(engine, "action")} on its own` : "",
+            engine && watching ? " · " : "", watching ? `${plural(watching, "action")} watched, nothing to do yet` : "",
+            (engine || watching) && held ? " · " : "", held ? `${plural(held, "action")} held for a Google update` : "", " (", h("a", { href: "#/decisions" }, "Inbox"), ").") : null),
         h("div", { class: "stack" }, googleCard(), autopilotCard())),
       kpiGrid(one),
       clicksCard(one),
@@ -1478,7 +1512,7 @@
         card(inboxList(owned, "No open action needs you."))),
       engineBlock(state.site),
       block({ title: "Watching", sub: "Monitor-only findings: nothing to do until they change. Never in Today's list." },
-        card(watchingBox(state.site, "Nothing is being watched."))),
+        card(watchingBox(state.site, "Nothing is being watched."), heldBox(state.site))),
       block({ title: "Sent, waiting for the engine", sub: "Recorded decisions the engine has not applied yet. It applies them at the start of its next run (the control API starts one right away)." },
         pending.length ? table([
           { key: "at", label: "Sent", render: (d) => (d.at ? `${fmtWhen(d.at)} (${rel(d.at)})` : "—") },
@@ -1748,7 +1782,7 @@
         h("section", { class: "card", "aria-labelledby": "s-act" }, h("div", { class: "card-head" }, h("h2", { id: "s-act" }, "Do next"), h("a", { class: "small-link", href: "#/actions" }, "All actions")),
           acts.length ? inboxList(acts.map(actionItem)) : h("p", { class: "note" }, "No open actions."),
           doNext.length > acts.length ? h("p", { class: "note" }, `${num(doNext.length - acts.length)} more in `, h("a", { href: "#/actions" }, "Actions"), ".") : null,
-          watchingBox(domain))),
+          watchingBox(domain), heldBox(domain))),
       block({ title: "Search, index and crawlers" }, h("div", { class: "grid-even" },
         h("section", { class: "card" }, h("h3", null, "Google index"), ix ? [bar(ix.rate), h("div", { class: "lines" },
           line("Indexed", `${num(ix.indexed)} of ${num(ix.total)} (${pct(ix.rate)})`), line("Crawled, not indexed", num((ix.counts || {}).crawled)),
@@ -1823,7 +1857,8 @@
       { key: "action", label: "Action", cls: "title-cell", render: (a) => [h("div", null, a.action), a.evidence ? h("div", { class: "url" }, a.evidence) : null,
         a.basis ? h("div", { class: "url" }, "Basis: " + a.basis) : null] },
       { key: "site", label: "Site", render: (a) => siteName(a.site) },
-      { key: "owner", label: "Owner", render: (a) => [badge(a.owner || "—", "muted"), EXEC_BADGE[a.executor] ? [" ", badge(EXEC_BADGE[a.executor][0], EXEC_BADGE[a.executor][1])] : null] },
+      { key: "owner", label: "Owner", render: (a) => [badge(a.owner || "—", "muted"), EXEC_BADGE[a.executor] ? [" ", badge(EXEC_BADGE[a.executor][0], EXEC_BADGE[a.executor][1])] : null,
+        a.held ? [" ", h("span", { class: "badge b-muted", title: a.held }, "held")] : null] },
       { key: "source", label: "Source" },
       { key: "added", label: "Added" },
       { key: "id", label: "#", num: true },
@@ -2044,7 +2079,7 @@
         tileText(few ? "Change vs prior 28d: too few to compare" : "Change vs prior 28d", few ? "—" : isNum(t.prior) && t.prior > 0 ? signed(change(t.sessions, t.prior)) : "no prior", few || !isNum(t.prior)),
         tileText("AI-eligible important pages", t.eligible ? `${num(t.eligible.eligible)} of ${num(t.eligible.checked)}` : "not checked", !t.eligible),
         tileText("Bing AI citations", t.bing ? num(t.bing.citations) : "missing", !t.bing),
-        tileText("Pages losing AI sessions", num(t.losses))),
+        tileText("Pages losing AI sessions", t.lossesJudged ? num(t.losses) : t.lossesHeld ? "not judged (held)" : "missing", !t.lossesJudged)),
       block({ id: "ai-sites", title: "By site", sub: `${t.sites} of ${t.rows} site${t.rows === 1 ? "" : "s"} measured${t.end ? `, to ${fmtDay(t.end)}` : ""}. Too few (under ${AI_FEW}) is shown as a count, never as a % change.` }, siteTable),
       block({ id: "ai-sources", title: "By source", sub: "GA4 sessions from each AI assistant, 28 days vs the 28 before." },
         sources.length ? table([
@@ -2076,7 +2111,8 @@
       block({ id: "ai-losses", title: "Losses", sub: "Pages whose AI-assistant sessions fell against the prior 28 days." },
         losses.length ? h("ul", { class: "gap-list" }, losses.map((l) => h("li", null, h("div", { class: "gap-text" }, link(l.url, pagePath(l.url), "url")),
           h("div", { class: "meta" }, badge(`${num(l.prior)} → ${num(l.recent)} sessions`, "warn"), state.site ? null : badge(siteName(l.site), "muted")),
-          l.note ? h("div", { class: "note flush" }, l.note) : null))) : h("p", { class: "note" }, "No page lost AI-assistant sessions in the period.")),
+          l.note ? h("div", { class: "note flush" }, l.note) : null))) : t.lossesJudged ? h("p", { class: "note" }, "No page lost AI-assistant sessions in the period.") : null,
+        t.lossesJudged ? null : h("p", { class: "note" }, "Not judged: " + lossesUnjudged(rows).join(" · "))),
       aiActions(rows, geo)];
   }
   // the GEO step's actions (data/geo, via intel.geo): est. with their confidence, first-hand evidence over volume

@@ -1497,6 +1497,7 @@ def first_not_none(*values):
 
 
 AI_VIS_STATUS = ("measured", "too_few", "missing")
+LOSS_STATUS = ("evaluated", "held", "not_evaluable", "missing")   # geo.py losses_status
 INDEX_STATES = ("indexed", "not_indexed", "unknown")
 
 
@@ -1539,6 +1540,8 @@ def _ai_visibility(doc) -> dict:
                         for r in rows(b.get("queries")) if _txt(r.get("query"), 120)][:10]}
     if _txt(b.get("hint"), 200):
         bing["hint"] = _txt(b.get("hint"), 200)      # optional: how to drop the AI Performance CSV in, when the GEO step says
+    losses = [{"url": url(r), "prior": _count(r.get("prior")), "recent": _count(r.get("recent")), "note": _txt(r.get("note"), 200)}
+              for r in rows(v.get("losses")) if url(r)][:10]
     return {"status": v.get("status") if v.get("status") in AI_VIS_STATUS else "missing",
             "period": _period(v.get("period")), "prior": _period(v.get("prior")),
             "sessions": _count(v.get("sessions")), "prior_sessions": _count(v.get("prior_sessions")),
@@ -1547,8 +1550,11 @@ def _ai_visibility(doc) -> dict:
             "pages": pages,
             "eligible": {"checked": _count(el.get("checked")), "eligible": _count(el.get("eligible"))} if el else None,
             "bing_ai": bing,
-            "losses": [{"url": url(r), "prior": _count(r.get("prior")), "recent": _count(r.get("recent")), "note": _txt(r.get("note"), 200)}
-                       for r in rows(v.get("losses")) if url(r)][:10],
+            "losses": losses,
+            # whether losses could be judged at all: [] alone would read as "nothing lost" while held or missing. A file
+            # from before the status was written counts as evaluated only when it lists a loss.
+            "losses_status": v["losses_status"] if v.get("losses_status") in LOSS_STATUS else "evaluated" if losses else "missing",
+            "losses_reason": _txt(v.get("losses_reason"), 200) or None,
             "updated": str(_day(v.get("updated"))) if _day(v.get("updated")) else None}
 
 

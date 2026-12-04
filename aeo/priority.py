@@ -57,6 +57,9 @@ PUBLISH_AI = re.compile(r"llms\.txt|GPTBot|AI crawler", re.I)
 PUBLISH_SEO_META = re.compile(r"\b(?:shorten|lengthen) the (?:title|meta description)\b|\badd a meta description\b", re.I)
 AI_SOURCES = ("entity audit", "lost-citation alert", "comparison monitor", "citation hunt", "reddit", "docs pass", "geo")
 CLICK_SOURCES = ("gsc:", "seo:", "index:", "links", "triage:")
+# indexation findings the module marks "unvalued" (est_clicks 0.0 is a placeholder, never a value); site-level
+# suppression is a blocker whose pages are not listed, so it lands at P2
+INDEX_UNVALUED = ("index:site_suppression", "index:noindex_live", "index:crawl_resumed", "index:crawl_dropped")
 MONITOR = re.compile(r"\bmonitor\b[^.]*\bno on-page fix\b", re.I)
 GROUPED = re.compile(r"\bon (\d+) (?:new/updated )?page\(s\)")
 # fixer result values that mean the fixer reached the site (fixer.COUNTED)
@@ -250,6 +253,11 @@ def value_of(r: dict, sx: SiteData) -> dict:
         return _v(None, None, "sitewide title template; no click estimate the data supports", "low")
     if src == "gsc:site_drop":
         return _v(r.get("impact") or 0, CLICKS, f"observed: clicks fell {r.get('impact') or 0:.0f} in 28 days", "medium")
+    if src in INDEX_UNVALUED:
+        f = _v(None, None, f"{src[6:]}: indexation finding with no click estimate the data supports", "low")
+        return {**f, "blocker": True} if src == "index:site_suppression" else f
+    if src == "triage:noindex":     # a count of noindex URLs by group: no URL list to price, and not a regression
+        return _v(None, None, "noindex review: no click estimate the data supports", "low")
     if src.startswith("triage:"):
         return at_risk(r, sx, "medium", "URL triage")
     if src.startswith(CLICK_SOURCES):

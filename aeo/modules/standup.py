@@ -30,6 +30,9 @@ ISSUE_PATTERNS = (
     ("no_article_schema", re.compile(r"article/blogposting schema")),
 )
 GROUPED = re.compile(r"\bon (\d+) (?:new/updated )?page\(s\)")
+# the sources that raise an action from an audit code the page had: only there does the code's absence mean "resolved".
+# A Search Console ask that merely mentions a "direct answer" (seo:striking) never had the code, so its absence proves nothing.
+AUDIT_SOURCES = ("docs pass", "publish-to-index", "crawler monitor")
 
 
 def evaluated(code: str, page: dict) -> bool:
@@ -68,7 +71,7 @@ def verify_done(row: dict, audit_rows: dict, alerts: list[dict], since: str) -> 
     text = row["action"].lower()
     if re.search(r"\bfaq ?page\b|\bfaq (schema|markup)\b", text):   # retired ask, whatever the page says now
         return "no longer an action: Google stopped showing FAQ rich results on 2026-05-07 (developers.google.com/search/updates)"
-    wanted = [code for code, rx in ISSUE_PATTERNS if rx.search(text)]
+    wanted = [code for code, rx in ISSUE_PATTERNS if rx.search(text)] if row.get("source") in AUDIT_SOURCES else []
     urls = _urls(row)
     pages = [audit_rows.get(norm_url(u)) for u in urls]
     if urls and all(p and p.get("checked", "") > row["added"] for p in pages):

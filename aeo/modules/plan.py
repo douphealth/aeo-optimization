@@ -102,9 +102,10 @@ def gap(kind: str, title: str, page: str, est_clicks_28d: float, evidence: str, 
 
 
 def observed_confidence(domain: str) -> dict[str, tuple[float, str]]:
-    """Gap type -> (confidence, basis) blended toward the median observed lift of the site's measured, unconfounded
-    changes of the matching kinds (data/impact/<domain>.json), once there are MIN_OBSERVED of them. The weight of the
-    observation grows with n: n / (n + 10). The profile's haircut stands until then."""
+    """Gap type -> (confidence, basis) blended toward the observed success rate (the share of lifts above 0) of the
+    site's measured, unconfounded changes of the matching kinds (data/impact/<domain>.json), once there are
+    MIN_OBSERVED of them. A confidence is a probability, so it moves toward how often such a change worked, never toward
+    the size of a lift. The weight of the observation grows with n: n / (n + 10). The profile's haircut stands until then."""
     by_type = (store.read_json(store.data("impact", f"{domain}.json"), {}) or {}).get("by_type") or {}
     out = {}
     for kind, types in OBSERVED.items():
@@ -112,9 +113,11 @@ def observed_confidence(domain: str) -> dict[str, tuple[float, str]]:
         if len(lifts) < MIN_OBSERVED:
             continue
         prior, n, m = PROFILES[kind][0], len(lifts), median(lifts)
+        wins = sum(1 for x in lifts if x > 0)
         w = n / (n + 10)
-        conf = round(min(max(prior * (1 - w) + min(max(m, 0.0), 1.0) * w, 0.05), 0.9), 2)
-        out[kind] = (conf, f"confidence {prior:.0%} → {conf:.0%}: median observed lift {m:+.0%} over {n} measured changes")
+        conf = round(min(max(prior * (1 - w) + (wins / n) * w, 0.05), 0.9), 2)
+        out[kind] = (conf, f"confidence {prior:.0%} → {conf:.0%}: {wins} of {n} measured changes lifted clicks "
+                           f"(median lift {m:+.0%})")
     return out
 
 

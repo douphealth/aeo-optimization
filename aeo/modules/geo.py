@@ -722,7 +722,12 @@ def ai_visibility(site: Site, day: date, important: list[tuple[str, dict]], quer
            "updated": str(day)}
     if cov.get("source") is None or not end or not start:
         return vis
-    span = aivis.window(cov) or (max(start, end - timedelta(days=aivis.PERIOD_DAYS - 1)), end)
+    span = aivis.window(cov)
+    if span is None:   # GA4 history shorter than the 28-day period: a "28 days" count would be a shorter one, so missing
+        have = (end - start).days + 1
+        vis["reason"] = f"GA4 history covers {have} of the {aivis.PERIOD_DAYS} days the period needs"
+        vis["losses_reason"] = vis["reason"]
+        return vis
     prior = aivis.window(cov, back=aivis.PERIOD_DAYS)
     sessions = aivis.sessions_in(rows, span)
     vis.update(status="measured" if sessions >= aivis.TOO_FEW else "too_few",
@@ -1028,7 +1033,7 @@ def _post(ctx: Ctx, site: Site, doc: dict) -> list[str]:
         el = vis["eligible"]
         prior = f" (prior 28 days {vis['prior_sessions']})" if vis.get("prior_sessions") is not None else ""
         got = (f"{vis['sessions']} AI-assistant sessions in 28 days{prior}" + (" — too few to compare" if vis["status"] == "too_few" else "")
-               if vis["status"] != "missing" else "AI-assistant sessions not measured")
+               if vis["status"] != "missing" else "AI-assistant sessions not measured" + (f" ({vis['reason']})" if vis.get("reason") else ""))
         lines.append(f"• AI visibility: {got} · {el['eligible']} of {el['checked']} important pages indexed, readable by AI "
                      "search fetchers and answer-first")
     lines.append("• Extractability and first-hand signals are engine heuristics, not Google ranking factors")

@@ -167,14 +167,14 @@ def test_ai_visibility_follows_contract_b_with_the_prior_period_and_eligible_pag
 
 def test_ai_visibility_is_too_few_under_ten_sessions_and_missing_without_ga4(home):
     put(home, "search/example.com/meta.json", {})
-    with_history(home, rows=[("2026-11-20", "chatgpt.com", "/a/", 3)], start="2026-11-10")
+    with_history(home, rows=[("2026-11-20", "chatgpt.com", "/a/", 3)], start="2026-11-01")
     rows, cov = searchdata.ai_stream("example.com")
     facts = aivis.PageFacts(SITE, searchdata.load("example.com"), {})
     v = geo.ai_visibility(SITE, DAY, [], {}, facts, {"status": "missing"}, (False, ""))
     assert v["status"] == "too_few" and v["sessions"] == 3 and v["prior"] is None and v["prior_sessions"] is None
     assert v["by_source"] == [{"source": "chatgpt.com", "sessions": 3, "prior": None}]
     assert v["losses"] == [] and v["losses_status"] == "not_evaluable"
-    assert v["period"] == {"start": "2026-11-10", "end": "2026-12-02"}          # never before the history begins
+    assert v["period"] == {"start": "2026-11-05", "end": "2026-12-02"}          # the full 28 days
     other = Site(domain="none.example")
     v = geo.ai_visibility(other, DAY, [], {}, aivis.PageFacts(other, searchdata.load("none.example"), {}), {"status": "missing"}, (False, ""))
     assert v["status"] == "missing" and v["sessions"] is None and v["period"] is None and v["losses_status"] == "missing"

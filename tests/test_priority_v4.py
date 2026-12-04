@@ -205,7 +205,7 @@ def test_plan_confidence_moves_toward_the_observed_lift_from_five_measured_chang
     assert plan.observed_confidence(D) == {}
     store.write_json(store.data("impact", f"{D}.json"), {"by_type": {"fix:internal_links": {"lifts": [0.8, 0.9, 1.2, 0.7, 0.85]}}})
     conf, basis = plan.observed_confidence(D)["links"]
-    assert conf == round(0.35 * (1 - 5 / 15) + 0.85 * 5 / 15, 2) and "5 measured changes" in basis
+    assert conf == round(0.35 * (1 - 5 / 15) + 1.0 * 5 / 15, 2) and "5 of 5 measured changes" in basis   # 5 of 5 lifted
     g = plan.gap("links", "link /x/", f"{P}/x/", 10.0, "", "agent", None, "links-plan", (conf, basis))
     assert g["confidence"] == conf and g["confidence_basis"] == basis
 
@@ -217,7 +217,8 @@ def _audit(**kw) -> dict:
 
 
 def test_verify_done_needs_every_url_of_a_grouped_row():
-    row = {"action": "shorten the title on 3 new/updated page(s), e.g. /a/", "link": f"{P}/a/", "added": "2026-12-01", "evidence": ""}
+    row = {"action": "shorten the title on 3 new/updated page(s), e.g. /a/", "link": f"{P}/a/", "added": "2026-12-01", "evidence": "",
+           "source": "publish-to-index"}
     rows = {"a.com/a": _audit()}
     assert standup.verify_done(row, rows, [], "2026-12-01") == ""          # no list: one example proves nothing
     row["urls"] = [f"{P}/a/", f"{P}/b/"]
@@ -227,7 +228,8 @@ def test_verify_done_needs_every_url_of_a_grouped_row():
 
 
 def test_verify_done_maps_codes_exactly_and_only_on_what_the_audit_evaluated():
-    one = lambda text, page: standup.verify_done({"action": text, "link": f"{P}/a/", "added": "2026-12-01", "evidence": ""},
+    one = lambda text, page: standup.verify_done({"action": text, "link": f"{P}/a/", "added": "2026-12-01", "evidence": "",
+                                                  "source": "publish-to-index"},
                                                  {"a.com/a": page}, [], "2026-12-01")
     length = _audit(issues=[{"code": "meta_description_length"}])
     assert one("shorten the meta description on 1 new/updated page(s), e.g. /a/", length) == ""

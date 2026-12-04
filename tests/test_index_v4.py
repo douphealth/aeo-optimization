@@ -177,7 +177,7 @@ def test_refresh_puts_canaries_first_reinspects_leavers_once_and_labels_them_sta
     searchdata.refresh_index(site, object(), DAY, log=lambda *a: None)
     canaries = indexation.canary_urls(DOM)
     # inspected 3 days ago, so not due: the canaries are asked anyway, first; the leaver last
-    assert asked[:len(canaries)] == canaries and asked[-1] == f"https://{DOM}/old/" and backfill == [DOM]
+    assert asked[:len(canaries)] == canaries and asked[-1] == f"https://{DOM}/old/" and backfill == []   # pull() backfills, after inspection
     assert searchdata.stale_index_keys(DOM) == {f"{DOM}/old"}
     hist = store.read_json(store.data("indexation", "history", f"{DOM}.json"))
     assert hist[-1]["date"] == str(DAY) and hist[-1]["source"] == "inspection"
