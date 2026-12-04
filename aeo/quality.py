@@ -68,10 +68,10 @@ def engine_saves(domain: str, since: str = "") -> dict[str, list[dict]]:
     """Engine writes that may have moved a post's modified date (FAQ markup, answer boxes, internal links, rel
     attributes), by norm URL, dated `since` or later. Saves that kept the date (kept_modified true, through the
     helper) cannot explain a moved lastmod and are left out; so are refreshes: they are substantive changes and count
-    as real edits."""
+    as real edits. A duplicate_draft changes the unserved copy, never the post the address serves: left out too."""
     out: dict[str, list[dict]] = {}
     for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
-        if r.get("url") and r.get("result") in SAVED and r.get("fix") != "refresh" and r.get("kept_modified") is not True \
+        if r.get("url") and r.get("result") in SAVED and r.get("fix") not in ("refresh", "duplicate_draft") and r.get("kept_modified") is not True \
                 and str(r.get("date", "")) >= since[:10]:
             out.setdefault(norm_url(r["url"]), []).append(r)
     return out

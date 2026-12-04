@@ -282,3 +282,39 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   `python -m aeo.wake` (standard library only) and dispatches the autopilot when a slot is due; `aeo.wake.slot_due` is the
   single rule `cli.resolve_slot` also uses. A morning catches up yesterday's missed publish-to-index (before the doctor)
   and the weekday-bound steps of the past six days that no run record lists (`cli.catch_up`).
+
+## C12. Engine v5 (December 2026): resolve or classify the remaining to-dos
+
+- `data/google/search-console-checks.json` (committed, owner-verified, `aeo/scchecks.py`): `{"about", "sites": {<domain>:
+  {"property", "checked": "YYYY-MM-DD", "source": "Search Console UI, read <date>", "manual_actions" | "security_issues" |
+  "removals": {"state": "none" | ..., "shown"}, "page_indexing"?: {counts as shown}, "crawl_stats"?: {"window_days"?,
+  "requests_shown", "by_response", "by_purpose", "host_status", "host_problems"?, "notes"?}}}}`. Values are copied from
+  the UI, never estimated. `scchecks.manual_clear(domain, day)` is the check day when manual actions and security issues
+  were both "none" within 90 days. Then the indexation `site_suppression` finding (and `crawl_dropped` / `crawl_resumed`)
+  reads "No manual action or security issue (checked <date>): Google's algorithmic quality judgement is limiting
+  crawling", asks for no Search Console check, names the content-triage queue (`aeo triage`) as the remedy, carries
+  `"executor": "info"` and `"checked"`, and its open row takes that text; `priority.executor_of` makes those rows `info`
+  (watch, never a Do next). The doctor's `index_coverage` text and the standup data line say the same. Without a check on
+  record the old asks stand. Crawl-stats notes (e.g. 404s for a removed plugin's files) appear once in the evidence.
+- IndexNow: `publish_index.indexnow_submit` returns `"not used"` without `INDEXNOW_KEY` (Bing URL Submission covers Bing);
+  the run record keeps `submit: "not used"` and page lines leave IndexNow out. `INDEXNOW_KEY` is not in the dashboard's
+  secret list or `setup_secrets.py --search`; a key, if ever set, is still used.
+- Crawl baseline `data/crawl/<domain>.json` gains `vantage`: `{"day", "unverifiable_live" (pages the runner could not
+  see), "google_verified", "unverifiable" (left), "covered" (google_verified >= 0.9 of unverifiable_live), "host_walled"}`
+  and `google_fetch`: `{<norm url>: {"last_crawl", "verdict", "coverage"}}` from URL Inspection rows with page_fetch
+  SUCCESSFUL, indexing_state INDEXING_ALLOWED and a last_crawl. These pages are reported as "verified by Google's fetch
+  on <last_crawl>", never as a live check: they stay out of the rows and raise or close no regression. Crawler results
+  gain `google_verified`; `unverifiable` counts only the pages left. Where `covered`, the `crawler vantage <domain>`
+  owner action closes (publish-index raises none). The dashboard Unlock step `bypass` counts as done when the token is
+  set or every site with a `vantage` record is seen live or covered; it stays open (detail names the sites) otherwise,
+  and without any `vantage` record the token alone decides.
+- `duplicate_draft` (auto_fix kind, opt-in; `control.FIXES` and the API's FIXES carry the switch): one job per site per
+  run from `data/fixes/<domain>-duplicates.json` (entries gain `kinds`: `{post id: "posts"|"pages"}`), never for the
+  homepage or an address whose served copy is unknown. Fix record: `{"fix": "duplicate_draft", "url", "served_id",
+  "draft_id", "post_id", "before": {"status", "slug"}, "after": {"status": "draft"}, "backup":
+  "backups/<domain>/<id>-<day>-duplicate_draft.json", "live_status", "result": live | reverted | skipped | deferred |
+  error | unconfirmed}`. A live re-check that does not show 200 serving the kept post (asked twice when it cannot be
+  judged) restores the status and slug at once (`reverted`, retried after 7 days); a restore that fails is `error` with
+  an owner action `duplicate-restore-<domain>-<id>`, so no draft stands unconfirmed. The status change counts against `non_substantive_daily_cap` even
+  with the helper. A drafted copy leaves the duplicates file; the `duplicate-permalinks-<domain>` action closes when
+  none is left (executor `auto` while every listed address has a known served copy).

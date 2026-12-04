@@ -24,6 +24,11 @@ internal_links and affiliate_rel):
   internal_redirect  (opt-in) a link in a post's running text to an address of the site that answers 301/308 with
                a final 200, self-canonical page (data/crawl/<domain>-redirects.json, re-checked live) points
                straight at the final address. The anchor text stays; a 404 is reported, never changed.
+  duplicate_draft  (opt-in) two published posts at one address (data/fixes/<domain>-duplicates.json, from the post
+               listing): when a cache-bypassing fetch shows the live page serving the recorded post, the other copy's
+               status is set to draft (never trash, never delete; one per site per run). A JSON backup (id, status,
+               slug, link, modified) is written first; the address is fetched again after and must still answer 200
+               serving the kept post, else the copy is restored to its backed-up status and slug at once.
 
 Modified dates: faq_schema, internal_links, affiliate_rel, meta_trim and internal_redirect are not content changes,
 so they are saved with keep_modified on sites that run the AEO helper (infra/wordpress/aeo-engine-helper.php).
@@ -73,7 +78,9 @@ MAX_ENGINE_LINKS_PER_POST = 3
 MAX_LINKS_PER_RUN = 10
 RETRY_SKIPPED_AFTER_DAYS = 7
 # fixes that change markup or links, not what the page says: they keep the post's modified date when they can
-NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect")
+NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "duplicate_draft")
+# a status change moves the post's modified date whatever the helper offers: it counts against the daily cap everywhere
+ALWAYS_CAPPED = ("duplicate_draft",)
 # a save that went through, whatever the live re-check found; "unconfirmed": the save may have landed
 APPLIED = ("live", "saved", "unverified")
 COUNTED = APPLIED + ("unconfirmed",)
@@ -429,6 +436,8 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
     if "internal_redirect" in allowed:
         eligible, _, checked = redirect_findings(site)
         out += redirect_jobs(ctx, fixes, eligible, checked)[: site.max_fixes_per_run]
+    if "duplicate_draft" in allowed:
+        out += duplicate_jobs(ctx, site, fixes)[:1]          # one per site per run
     return out
 
 
@@ -639,6 +648,7 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list 
             served, unknown = None, True
         if duplicates is not None:
             duplicates.append({"url": posts[0]["link"], "post_ids": [p["id"] for p in posts],
+                               "kinds": {str(p["id"]): p.get("kind") for p in posts if p.get("kind")},
                                "served_id": served["id"] if served else None, **({"unknown": True} if unknown else {})})
         if key not in out:
             continue
@@ -650,23 +660,32 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list 
 
 
 def duplicates_found(ctx: Ctx, site: Site, dupes: list[dict]) -> None:
-    """Record duplicate permalinks in data/fixes/<domain>-duplicates.json and ask the owner, in one action per site,
-    to move each unserved copy to the trash. The engine never deletes or trashes anything itself."""
+    """Record duplicate permalinks in data/fixes/<domain>-duplicates.json and ask, in one action per site, for each
+    unserved copy to go: the owner moves it to the trash, or with duplicate_draft on the engine sets it to draft
+    (draft_one). The engine never deletes or trashes anything itself."""
     store.write_json(store.data("fixes", f"{site.domain}-duplicates.json"), {"checked": str(ctx.day), "duplicates": dupes})
+    duplicates_ask(ctx, site, dupes, f"no duplicate permalinks in the post listing on {ctx.day}")
+
+
+def duplicates_ask(ctx: Ctx, site: Site, dupes: list[dict], gone: str) -> None:
+    """The one duplicate-permalinks action of a site: closed with `gone` when no duplicate is left, else today's list."""
     key = f"duplicate-permalinks-{site.domain}"
     if not dupes:
         for r in store.open_actions(site.domain):
             if r.get("key") == key:
-                store.close_action(r["id"], ctx.day, f"no duplicate permalinks in the post listing on {ctx.day}")
+                store.close_action(r["id"], ctx.day, gone)
         return
     parts = []
     known = [d for d in dupes if not d.get("unknown")]
     if not known:      # every lookup failed this run: say nothing rather than guess which copy to trash
         return
     dupes = known
+    drafts = "duplicate_draft" in ctx.cfg.fixes_for(site)
     for d in dupes[:5]:
         others = [str(i) for i in d["post_ids"] if i != d["served_id"]]
-        parts.append(f"move the unserved copy to trash (post {', '.join(others)}) at {d['url']}; the live page serves post {d['served_id']}"
+        parts.append((f"the engine sets the unserved copy (post {', '.join(others)}) at {d['url']} to draft" if drafts else
+                      f"move the unserved copy to trash (post {', '.join(others)}) at {d['url']}")
+                     + f"; the live page serves post {d['served_id']}"
                      if d["served_id"] else
                      f"{d['url']} has posts {', '.join(others)} and the live page names none of them: keep one, move the other to trash")
     more = f" (+{len(dupes) - 5} more in data/fixes/{site.domain}-duplicates.json)" if len(dupes) > 5 else ""
@@ -677,6 +696,150 @@ def duplicates_found(ctx: Ctx, site: Site, dupes: list[dict]) -> None:
                                     when=ctx.day, key=key)
     if not created and row.get("action") != text:   # the list changed: the ask always names today's copies
         store.update_action(row["id"], action=text, evidence=evidence)
+
+
+def duplicate_jobs(ctx: Ctx, site: Site, fixes: list[dict]) -> list[dict]:
+    """duplicate_draft jobs from data/fixes/<domain>-duplicates.json: addresses whose served copy is known, one job per
+    unserved copy not drafted yet. A copy skipped or failed in the last RETRY_SKIPPED_AFTER_DAYS waits; the homepage
+    address is never touched (the owner decides which front page stays)."""
+    doc = store.read_json(store.data("fixes", f"{site.domain}-duplicates.json"), {}) or {}
+    dupes = doc.get("duplicates") if isinstance(doc, dict) else None
+    recent = str(ctx.day - timedelta(days=RETRY_SKIPPED_AFTER_DAYS))
+    done = {f.get("post_id") for f in fixes if isinstance(f, dict) and f.get("fix") == "duplicate_draft" and f.get("result") in COUNTED}
+    waiting = {f.get("draft_id") for f in fixes if isinstance(f, dict) and f.get("fix") == "duplicate_draft"
+               and f.get("result") in ("skipped", "error", "reverted") and str(f.get("date", "")) > recent}
+    out = []
+    for d in dupes if isinstance(dupes, list) else []:
+        if not isinstance(d, dict) or d.get("unknown") or not isinstance(d.get("served_id"), int) or not d.get("url"):
+            continue
+        if not urlsplit(str(d["url"])).path.strip("/") or not site.owns(str(d["url"])):
+            continue
+        kinds = d.get("kinds") if isinstance(d.get("kinds"), dict) else {}
+        for pid in d.get("post_ids") or []:
+            if isinstance(pid, int) and pid != d["served_id"] and pid not in done and pid not in waiting:
+                out.append({"url": d["url"], "fix": "duplicate_draft", "row": {}, "served_id": d["served_id"],
+                            "draft_id": pid, "kind": kinds.get(str(pid))})
+    return out
+
+
+def _served(text: str) -> set[int]:
+    """The post ids a live WordPress page names for itself (body class, shortlink)."""
+    from ..wp import post_ids
+    return {i for _, i in post_ids(text)}
+
+
+def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> dict:
+    """duplicate_draft: set the unserved copy at a duplicate address to draft (reversible: never trash or delete).
+
+    Before: a cache-bypassing fetch must show the live address answering 200 and naming the kept post and not the
+    copy; the copy, read fresh, must still be published at that address. Then a JSON backup (id, status, slug, link,
+    modified), the status change, and a second cache-bypassing fetch (asked once more after a pause when it cannot be
+    judged): 200 naming the kept post makes it live; anything else (404/410, another post, a challenge, no answer)
+    restores the copy's status and slug at once ("reverted"), so no draft stands unconfirmed. A restore that fails is an
+    error with an owner action."""
+    url, keep_id, pid = job["url"], int(job["served_id"]), int(job["draft_id"])
+    rec = {"date": str(ctx.day), "url": url, "fix": "duplicate_draft", "result": "skipped", "detail": "",
+           "served_id": keep_id, "draft_id": pid}
+    if pid == keep_id or not urlsplit(url).path.strip("/"):
+        rec["detail"] = "the kept post or the homepage address: never changed by the engine"
+        return rec
+    live = fetch_as(busted(url), "Googlebot")
+    if why := _live_ok(live):
+        rec.update(result="deferred", detail=why)          # not a verdict: tried again next run
+        return rec
+    served = _served(live.text)
+    if keep_id not in served or pid in served:
+        rec["detail"] = (f"the live page names post(s) {', '.join(map(str, sorted(served))) or 'none'}, not only the kept post "
+                         f"{keep_id}: not changed (the next post listing records the address again)")
+        return rec
+    state = None
+    for kind in ([job["kind"]] if job.get("kind") in ("posts", "pages") else ["posts", "pages"]):
+        state = wp.post_state(kind, pid)
+        if state and state.get("id") == pid:
+            break
+        state = None
+    if not state:
+        rec["detail"] = f"post {pid} not found in WordPress"
+        return rec
+    if state.get("status") != "publish":
+        rec.update(detail=f"post {pid} is already {state.get('status')}: nothing to do", resolved=True)
+        return rec
+    if norm_url(str(state.get("link") or "")) != norm_url(url):
+        rec["detail"] = f"post {pid} is no longer at this address ({state.get('link')}): not changed"
+        return rec
+    if not apply:
+        rec.update(result="planned", detail=f"would set post {pid} to draft; the live page serves post {keep_id}")
+        return rec
+    before = {k: state.get(k) for k in ("id", "status", "slug", "link", "modified")}
+    rec.update(post_id=pid, before={"status": before["status"], "slug": before["slug"]},
+               backup=_backup_json(site, {"id": pid, "kind": state["kind"]}, ctx.day, "duplicate_draft", before))
+    try:
+        got = wp.set_status(state["kind"], pid, "draft")
+    except NoAccess:
+        raise
+    except Exception as exc:
+        # a save can commit and still fail: look before calling it an error
+        try:
+            again = wp.post_state(state["kind"], pid)
+        except Exception as exc2:
+            rec.update(result="unconfirmed", detail=f"status change raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
+            return rec
+        got = (again or {}).get("status") or ""
+        if got != "draft":
+            rec.update(result="error", detail=f"status change failed: {type(exc).__name__}: {str(exc)[:160]}")
+            return rec
+    if got != "draft":
+        rec.update(result="error", detail=f"WordPress answered status {got or 'none'}, not draft; nothing else changed")
+        return rec
+    rec["after"] = {"status": "draft"}
+    what = f"post {pid} (the unserved copy) set to draft; backup {rec['backup']}"
+    for wait in (2, 10):      # a second look only when the first cannot be judged (no answer, a challenge)
+        time.sleep(wait)
+        after = fetch_as(busted(url), "Googlebot")
+        if not _live_ok(after) or after.status in (404, 410):
+            break
+    now = _served(after.text) if not _live_ok(after) else set()
+    rec["live_status"] = after.status
+    if not _live_ok(after) and keep_id in now:
+        rec.update(result="live", detail=f"{what}; the live page still answers 200 serving post {keep_id}, on a cache-bypassing fetch")
+        return rec
+    seen = (_live_ok(after) or f"the live page answered HTTP 200 naming post(s) {', '.join(map(str, sorted(now))) or 'none'}")
+    try:
+        back = wp.set_status(state["kind"], pid, before["status"], slug=before["slug"])
+    except NoAccess:
+        back = "no access"
+    except Exception as exc:
+        back = f"{type(exc).__name__}"
+    if back == before["status"]:
+        rec.update(result="reverted", detail=f"{what}; then {seen}, not the kept post {keep_id}: post {pid} restored to "
+                                             f"{before['status']} at once (slug {before['slug']})")
+        return rec
+    rec.update(result="error", detail=f"{what}; then {seen}; restoring post {pid} to {before['status']} failed ({back})")
+    store.add_action(site.domain, f"Set post {pid} back to {before['status']} (slug {before['slug']}) in WordPress: the engine set it "
+                     f"to draft as an unserved duplicate of {url}, could not confirm the address afterwards, and its restore "
+                     f"failed (backup {rec['backup']})", "fix", ctx.owner, link=url, evidence=seen, when=ctx.day,
+                     key=f"duplicate-restore-{site.domain}-{pid}")
+    return rec
+
+
+def duplicate_drafted(ctx: Ctx, site: Site, rec: dict) -> None:
+    """After a draft (or a copy found already unpublished): take it off the address's entry in the duplicates file
+    and bring the site's duplicate-permalinks action up to date (closed once no duplicate is left)."""
+    p = store.data("fixes", f"{site.domain}-duplicates.json")
+    doc = store.read_json(p, {}) or {}
+    if not isinstance(doc, dict):
+        return
+    left = []
+    for d in doc.get("duplicates") or []:
+        if isinstance(d, dict) and norm_url(str(d.get("url") or "")) == norm_url(rec["url"]):
+            ids = [i for i in d.get("post_ids") or [] if i != rec["draft_id"]]
+            if len(ids) < 2:
+                continue
+            d = {**d, "post_ids": ids}
+        left.append(d)
+    store.write_json(p, {**doc, "duplicates": left})
+    duplicates_ask(ctx, site, left, f"the unserved copies are drafts now (duplicate_draft, {ctx.day}; backups in "
+                                    f"backups/{site.domain}/); no duplicate permalink left")
 
 
 def _sibling_hold(site: Site, url: str, day) -> str:
@@ -1166,8 +1329,12 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep:
 
 VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "validate_action_plan.py"
 PLAN_TYPES = {"faq_schema": "schema-change", "answer_box": "content-edit", "internal_links": "internal-link",
-              "affiliate_rel": "affiliate-link-change", "meta_trim": "metadata-change", "internal_redirect": "internal-link"}
+              "affiliate_rel": "affiliate-link-change", "meta_trim": "metadata-change", "internal_redirect": "internal-link",
+              "duplicate_draft": "publish"}     # a publish-state change (medium risk: rollback and permission stated)
 PLAN_TEXT = {
+    "duplicate_draft": ("two published posts share the address (post listing); a cache-bypassing fetch of the live page shows "
+                        "it serving the kept post, so the other copy is never shown to visitors or crawlers",
+                        "re-fetch the address past page caches and find HTTP 200 serving the kept post"),
     "meta_trim": (f"the page serves a hand-set meta description over {DESC_MAX} characters (engine audit; the SEO plugin's field "
                   "holds exactly that text); it is cut at a sentence or clause end, no word added",
                   "re-fetch the live page as Googlebot, past page caches, and find the shortened meta description"),
@@ -1198,8 +1365,12 @@ def action_plan(ctx: Ctx, site: Site, jobs: list[dict]) -> list[dict]:
         out.append({"title": f"{j['fix']} on {j['url']}", "target": written or j["url"], "link_target": j["url"] if j["fix"] == "internal_links" else "",
                     "action_type": PLAN_TYPES.get(j["fix"], j["fix"]),
                     "evidence": evidence, "validation": validation, "permission_level": "P3", "risk": "low",
-                    "backup": f"backups/{site.domain}/<post id>-{ctx.day}-{j['fix']}.html before the save; WordPress keeps a revision",
-                    "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+                    "backup": (f"backups/{site.domain}/<post id>-{ctx.day}-duplicate_draft.json (id, status, slug, link, modified) "
+                               "before the status change" if j["fix"] == "duplicate_draft" else
+                               f"backups/{site.domain}/<post id>-{ctx.day}-{j['fix']}.html before the save; WordPress keeps a revision"),
+                    "rollback": ("set the post's status and slug back to the backup's (done at once if the re-check fails)"
+                                 if j["fix"] == "duplicate_draft" else
+                                 "restore the backup's content to the post (or its previous WordPress revision)"),
                     "success_metric": "page clicks and impressions against the rest of the site (impact module)",
                     "observation_window": "28 days"})
     return out
@@ -1341,8 +1512,8 @@ def prune_backups(domain: str, day, keep_days: int = BACKUP_KEEP_DAYS) -> int:
 def moved_today(site: Site, day) -> int:
     """Non-substantive saves on this site today that moved a modified date, earlier runs today included."""
     return sum(1 for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
-               if f.get("date") == str(day) and f.get("fix") in NON_SUBSTANTIVE and f.get("result") in COUNTED
-               and not f.get("kept_modified"))
+               if f.get("date") == str(day) and f.get("fix") in NON_SUBSTANTIVE and not f.get("kept_modified")
+               and (f.get("result") in COUNTED or f.get("fix") in ALWAYS_CAPPED and bool(f.get("after"))))   # reverted too
 
 
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
@@ -1364,7 +1535,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     # one ping per run: with the helper, non-substantive saves keep the post's modified date and are not capped
     keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
     cap = ctx.cfg.daily_cap_for(site)
-    moved = 0 if keep else moved_today(site, ctx.day)
+    # with the helper only the saves that moved a date anyway count (duplicate_draft, a keep that did not hold)
+    moved = moved_today(site, ctx.day)
     if not keep and any(j["fix"] in NON_SUBSTANTIVE for j in jobs):
         ctx.log(f"[{site.domain}] no AEO helper: markup and link saves move modified dates; {max(0, cap - moved)} of {cap} left today")
     log = []
@@ -1411,11 +1583,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     for job in jobs:
         fix = job["fix"]
         try:
-            if fix in NON_SUBSTANTIVE and not keep and moved >= cap:
+            if fix in NON_SUBSTANTIVE and (not keep or fix in ALWAYS_CAPPED) and moved >= cap:
                 # not a verdict on the page: deferred jobs are not recorded, so the next run (or day) tries again
                 rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
                        "detail": f"{cap} saves that move a modified date already made on {site.domain} today "
-                                 "(non_substantive_daily_cap); the AEO helper (infra/install_helper.py) lets these fixes keep dates"}
+                                 "(non_substantive_daily_cap)" + ("" if fix in ALWAYS_CAPPED else
+                                                                 "; the AEO helper (infra/install_helper.py) lets these fixes keep dates")}
             elif fix != "internal_links" and (held := _sibling_hold(site, job["url"], ctx.day)):
                 rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
                        "detail": held}
@@ -1432,6 +1605,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 rec = meta_one(ctx, site, wp, job, apply, keep=keep)
             elif fix == "internal_redirect":
                 rec = redirect_one(ctx, site, wp, job, apply, keep, eligible, finals)
+            elif fix == "duplicate_draft":
+                rec = draft_one(ctx, site, wp, job, apply)
+                if apply and (rec["result"] == "live" or rec.get("resolved")):
+                    duplicate_drafted(ctx, site, rec)
             else:
                 rec = apply_one(ctx, site, wp, job, apply, keep=keep)
             if fix != "internal_links" and rec.get("result") in ("saved", "unconfirmed", "planned"):
@@ -1447,7 +1624,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             rec["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         log.append(rec)
         ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
-        if fix in NON_SUBSTANTIVE and rec["result"] in ("saved", "unconfirmed", "planned") and not rec.get("kept_modified"):
+        if fix in NON_SUBSTANTIVE and not rec.get("kept_modified") and (
+                rec["result"] in ("saved", "unconfirmed", "planned")
+                or fix in ALWAYS_CAPPED and (rec["result"] in COUNTED or bool(rec.get("after")))):
             moved += 1
         if apply and rec.get("post_id"):          # a save was sent
             first_save = first_save or time.monotonic()

@@ -30,7 +30,8 @@ crawl health, URL submission; API client in `aeo/bingapi.py`), `doctor.py` (data
 `refresh.py` (content refreshes: exact edits to a post, drafted by Claude or written by hand, published after
 approval) and `aeo/control.py` (owner decisions from the dashboard's control API in `functions/api/`, or
 `aeo decide`). The contract between them and the dashboard is `docs/control-and-refresh.md`.
-`updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
+`aeo/scchecks.py` (owner-verified Search Console UI checks in `data/google/search-console-checks.json`: a
+recent "no manual action" turns the suppression ask into a watch item). `updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
 update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates),
 `aeo/comment_control.py` (owner decisions from GitHub issue comments), the WordPress helper
 `infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`). Engine v4: `aeo/priority.py` (P1–P4,
@@ -64,6 +65,11 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   Switching Code Snippets on starts every snippet stored there as active: the installer switches those off at once
   and lists them in `data/helper/` (`aeo helper reactivate=ID,…` restores them). Never re-enable them unasked.
 
+- Google's fetch (URL Inspection) may classify pages the runner cannot see, always labelled "verified by Google's
+  fetch on <last_crawl>", never as live: it never raises or closes a crawler regression.
+- `duplicate_draft` only ever sets an unserved duplicate copy to draft (never trash or delete), after a cache-bypassing
+  fetch shows the kept post served, with a JSON backup, a live re-check and an immediate restore if the check fails.
+- A missing `INDEXNOW_KEY` is "not used", never a problem or an ask: Bing URL Submission covers Bing.
 - Bing crawl-issue codes are Bing's last crawl, not the current state: re-check before reporting a URL as broken.
   Bing's crawl stats code_* columns (and in_index) are running counts of URLs, not events per day: compare, never sum.
   Google's URL Inspection verdict is only as new as its last_crawl: today's crawl overrules an older one.

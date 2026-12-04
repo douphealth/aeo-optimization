@@ -257,7 +257,7 @@ Then switch everything on with one command. It shows which secrets are set and a
 ```powershell
 .venv\Scripts\python.exe infra\setup_secrets.py            # set what is missing (Enter skips one)
 .venv\Scripts\python.exe infra\setup_secrets.py --check    # status only
-.venv\Scripts\python.exe infra\setup_secrets.py --search   # only Search Console, Bing and IndexNow
+.venv\Scripts\python.exe infra\setup_secrets.py --search   # only Search Console and Bing
 ```
 
 When a sibling repository's workflows read the Search Console or Bing key (the Amazon engine does), setup offers to save it there too, so one pass connects both engines. The Google key is read-only; the Bing key can also submit URLs for your own verified sites, and the prompt says so. WordPress logins (`WP_AUTH_*`) are never shared.
@@ -269,7 +269,7 @@ You can also add them by hand under Settings > Secrets and variables > Actions. 
 | `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | The AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY` also enables drafting: intros, FAQs, outlines, titles and Reddit replies |
 | `GSC_SERVICE_ACCOUNT_JSON`, `BING_API_KEY` | Live Search Console, GA4 and Bing data (traffic, crawl stats, crawl issues), the same secrets as the Amazon engine. With the Google secret, the Search Console analysis compares the two windows page by page and URL Inspection runs daily. With the Bing key, URLs are submitted to Bing daily. Without them, data is read from `douphealth/amazon-optimization` |
 | `WP_AUTH_<DOMAIN>` (e.g. `WP_AUTH_PLANTASTICHAVEN_COM` = `user:application password`) | The WordPress fixer for that site |
-| `INDEXNOW_KEY` | Same-day IndexNow submission when `submit_to_index: true` |
+| `INDEXNOW_KEY` | Optional, not needed: Bing URL Submission already covers Bing. If set, same-day IndexNow submission when `submit_to_index: true`; without it run records say IndexNow "not used" |
 | `SLACK_WEBHOOK_URL` / `DISCORD_WEBHOOK_URL` / `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | Posts to the report channel |
 | `SLACK_OWNER_WEBHOOK_URL` / `DISCORD_OWNER_WEBHOOK_URL` / `TELEGRAM_OWNER_CHAT_ID` | DMs to the owner (escalations, panel proposals, the weekly draft) |
 | `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USER_AGENT` | Fresh Reddit threads. Reddit requires approved API access |
@@ -286,7 +286,9 @@ So the engine treats two kinds of refusal as unverifiable, not as regressions:
 - a bot challenge page, because the real crawler skips it;
 - a plain refusal that a normal browser fetch from the same runner also gets, because then the runner itself is blocked.
 
-Unverifiable pages are skipped for the day. The baseline keeps yesterday's values, and one action asks you to let the runner through. A plain refusal that a browser does not get is a real crawler block and is reported.
+Unverifiable pages are skipped for the day. The baseline keeps yesterday's values. A plain refusal that a browser does not get is a real crawler block and is reported.
+
+Where the runner cannot see a page, Google's own fetch stands in: a URL Inspection row with a successful page fetch and indexing allowed makes the page "verified by Google's fetch on <last crawl>". That is never a live check, so it raises and closes no regression. When it covers 90% of the pages the runner cannot see, nothing is asked of you (the bypass below stays optional); otherwise one action asks you to let the runner through.
 
 To let the runner through, the repository's `AEO_BYPASS_TOKEN` secret holds a random token, with a git-ignored copy in `.secrets/aeo-bypass-token`. The engine sends it as an `X-AEO-Engine` header, only to the domains in `sites.yaml`. One Cloudflare WAF rule per zone, placed first, lets requests with that exact header skip the remaining custom rules, rate limiting, managed rules and the legacy security checks, plus Super Bot Fight Mode on Pro plans and above. `infra/cloudflare_bypass.py` adds or updates that rule on every zone. It needs a Cloudflare API token with Zone > Zone > Read and Zone > WAF > Edit; add Zone > Bot Management > Read to also see the Bot Fight Mode status:
 
@@ -365,6 +367,8 @@ The rules from the skills, enforced in code:
   - keeps a backup and a WordPress revision;
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
+- `duplicate_draft` (on for the sites with their own `auto_fix` list) handles two published posts at one address: when a page-cache-bypassing fetch shows the live page serving the recorded post, the other copy is set to draft (never trash, never delete), one per site per run, within the daily cap. A JSON backup of its id, status, slug, link and modified date comes first; if the address then stops answering 200 with the kept post, the copy is restored at once.
+- Search Console checks only the owner can read (manual actions, security issues, removals, crawl stats) are recorded in `data/google/search-console-checks.json` with the day they were read. With no manual action or security issue on record from the last 90 days, a suppressed site is a watch item, not an ask.
 - Content refreshes publish only after the owner approves them (unless `refresh` is in a site's `auto_fix`). Each one is a list of exact edits found by visible text. Required edits all apply or nothing is saved. Every image, affiliate link and product box survives, and so does every other link unless an edit names it. New text may link only to the site's own live pages. The post may not shrink by more than 10%. A refresh whose anchors no longer match the live post is marked stale, never forced.
 - The dashboard's buttons write only through Cloudflare Access (a verified login) and only write a decision file to `control/decisions/` or start a run; the engine applies decisions with the same rules as the CLI.
 - Answer boxes use only facts from the page itself. Every number must already appear in the page, or the box is not saved.

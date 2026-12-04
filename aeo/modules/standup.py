@@ -190,7 +190,7 @@ def run(ctx: Ctx, site: Site) -> dict:
                   f"• crawler regressions: {regs} caught / {fixes} fixed"]
         if scores:
             lines.append(f"• AEO page score: {sum(scores) / len(scores):.0f}/100 average over {len(scores)} articles")
-        stale = doctor.freshness_line(site.domain)
+        stale = doctor.freshness_line(site.domain, day)
         tail = ([stale] if stale else []) + [f"Details → {details}"]
         weak = sorted(audit_rows.values(), key=lambda r: -(r.get("demand") or 0))
         gaps = Counter(i["code"] for r in weak[:50] for i in r.get("issues", []))
@@ -209,7 +209,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     n_shipped = next((int(m.group(1)) for l in shipped for m in [re.search(r"shipped: (\d+)", l)] if m), 0)
     lines = [f"*AEO daily — {store.fmt_day(day)}* · {n_shipped} shipped yesterday · {len(open_rows)} open actions ({mine} on {ctx.owner})", "*Do today*"]
     lines += [_action_line(i, r) for i, r in enumerate(actions, 1)] or ["Nothing open."]
-    stale = doctor.freshness_line(site.domain)
+    stale = doctor.freshness_line(site.domain, day)
     google, docs = google_lines(day)
     lines += google
     # 12-line cap: header, "Do today", actions, "Yesterday" and the details link are fixed; the rest share what is left
