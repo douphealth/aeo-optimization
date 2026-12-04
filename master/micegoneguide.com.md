@@ -68,6 +68,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 10 pages after co
 
 ## Changelog
 
+- 2026-12-04 GSC inspection of https://micegoneguide.com/mouse-traps-baits/: indexed
 - 2026-12-03 published https://micegoneguide.com; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-03 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
 - 2026-12-03 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05; fixes: shorten the title (77 chars)
@@ -147,8 +148,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 10 pages after co
 - 2026-11-29 published https://micegoneguide.com/humane-mouse-traps/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible); add to llms.txt
 - 2026-11-29 published https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-29 published https://micegoneguide.com/how-to-get-rid-of-mice-in-car/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-29 published https://micegoneguide.com/diy-mouse-traps/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (10 Q&A visible)
-_… 41 older lines in data/sections/micegoneguide.com/_
+_… 42 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

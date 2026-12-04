@@ -72,6 +72,9 @@ Non-overlapping estimate: **+0 organic clicks a month** across 2 pages after con
 
 ## Changelog
 
+- 2026-12-04 GSC inspection of https://frenchyfab.com/bite-prevention-in-french-bulldogs/: Discovered - currently not indexed
+- 2026-12-04 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Discovered - currently not indexed
+- 2026-12-04 GSC inspection of https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/: Discovered - currently not indexed
 - 2026-12-03 recovered https://frenchyfab.com/managing-french-bulldog-hyperactivity/; indexing: IndexNow sent by a sibling engine, GSC not inspected
 - 2026-12-03 recovered https://frenchyfab.com/raw-food-diet-for-french-bulldogs/; indexing: IndexNow sent by a sibling engine, GSC not inspected
 - 2026-12-03 recovered https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/; indexing: IndexNow sent by a sibling engine, GSC not inspected
@@ -149,10 +152,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 2 pages after con
 - 2026-12-01 published https://frenchyfab.com/french-bulldog-weight-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://frenchyfab.com/french-bulldog-sleeping-habits/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
 - 2026-12-01 published https://frenchyfab.com/french-bulldog-labor-whelping-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-- 2026-12-01 published https://frenchyfab.com/bite-prevention-in-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
-- 2026-12-01 published https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
-- 2026-12-01 published https://frenchyfab.com/french-bulldog-winter-care-bible/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed; fixes: shorten the meta description (166 chars)
-_… 60 older lines in data/sections/frenchyfab.com/_
+_… 63 older lines in data/sections/frenchyfab.com/_
 
 ## Entity audit
 

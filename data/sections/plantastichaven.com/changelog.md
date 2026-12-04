@@ -1,3 +1,4 @@
+- 2026-12-04 published https://plantastichaven.com/why-is-my-philodendron-turning-brown/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/philodendron-gloriosum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/philodendron-imperial-red-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/winter-houseplant-care-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner

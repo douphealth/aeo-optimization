@@ -1,3 +1,4 @@
+- 2026-12-04 GSC inspection of https://micegoneguide.com/mouse-traps-baits/: indexed
 - 2026-12-03 published https://micegoneguide.com; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-03 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
 - 2026-12-03 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05; fixes: shorten the title (77 chars)

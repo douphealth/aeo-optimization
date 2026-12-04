@@ -1,3 +1,6 @@
+- 2026-12-04 GSC inspection of https://frenchyfab.com/bite-prevention-in-french-bulldogs/: Discovered - currently not indexed
+- 2026-12-04 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Discovered - currently not indexed
+- 2026-12-04 GSC inspection of https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/: Discovered - currently not indexed
 - 2026-12-03 recovered https://frenchyfab.com/managing-french-bulldog-hyperactivity/; indexing: IndexNow sent by a sibling engine, GSC not inspected
 - 2026-12-03 recovered https://frenchyfab.com/raw-food-diet-for-french-bulldogs/; indexing: IndexNow sent by a sibling engine, GSC not inspected
 - 2026-12-03 recovered https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/; indexing: IndexNow sent by a sibling engine, GSC not inspected

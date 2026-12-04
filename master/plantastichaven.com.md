@@ -22,7 +22,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 | 66 | clicks fell 43% (331→188, 28 days vs the 28 before): add the GSC_SERVICE_ACCOUNT_JSON secret so next Monday's run names the pages and queries that lost them | gsc:site_drop | owner | open | 2026-11-30 |  |
 | 2 | answer "how often to water philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /watering-needs-of-philodendrons/ | seo:striking | agent | open | 2026-11-28 |  |
 | 152 | Stop bulk date changes: 48 of 134 posts (36%) on plantastichaven.com changed their sitemap date on 2026-11-30, 24 of them engine saves. Change a page's date onl | quality | Owner | open | 2026-12-01 |  |
-| 144 | restore HTTP on 40 new/updated page(s), e.g. /philodendron-propagation-methods-guide/ | publish-to-index | Eng | open | 2026-12-01 |  |
+| 144 | restore HTTP 200 on 40 new/updated page(s), e.g. /philodendron-propagation-methods-guide/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 132 | Position held but impressions fell on /plants-that-look-like-spider-plants/; likely lower demand. Monitor; no on-page fix indicated by the data. | gsc:declining_page | owner | open | 2026-11-30 |  |
 | 168 | replace the intro on https://plantastichaven.com/about/ with the drafted answer to "site:plantastichaven.com" | docs pass | unassigned | open | 2026-12-01 |  |
 | 3 | answer "string of pearls indoor care" in its own H2 with a 40-60 word direct answer, and use the query in the title on /string-of-pearls-plant-care/ | seo:striking | agent | open | 2026-11-28 |  |
@@ -104,6 +104,7 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 
 ## Changelog
 
+- 2026-12-04 published https://plantastichaven.com/why-is-my-philodendron-turning-brown/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/philodendron-gloriosum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/philodendron-imperial-red-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/winter-houseplant-care-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
@@ -183,8 +184,7 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 - 2026-12-03 recovered https://plantastichaven.com/orange-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/philodendron-leaves-curling-and-yellow/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-01 published https://plantastichaven.com/philodendron-propagation-methods-guide/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-- 2026-12-01 published https://plantastichaven.com/dripping-water-in-philodendron-plants/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-_… 78 older lines in data/sections/plantastichaven.com/_
+_… 79 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

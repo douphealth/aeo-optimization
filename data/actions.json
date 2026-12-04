@@ -376,7 +376,7 @@
   "evidence": "2026-11-28: 32 pages",
   "impact": 74.0,
   "key": "publish shorten the title",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 28,
@@ -409,7 +409,7 @@
  {
   "id": 30,
   "site": "gearuptofit.com",
-  "action": "fix  broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/",
+  "action": "fix broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/",
   "source": "publish-to-index",
   "owner": "Eng",
   "status": "open",
@@ -418,7 +418,7 @@
   "link": "https://gearuptofit.com/fitness-and-health-calculators/meal-calorie-calculator/",
   "evidence": "2026-11-28: 1 pages",
   "impact": 12.0,
-  "key": "publish fix  broken internal link",
+  "key": "publish fix broken internal link",
   "last_seen": "2026-12-03"
  },
  {
@@ -590,12 +590,12 @@
   "evidence": "2026-11-28: 1 pages",
   "impact": 12.0,
   "key": "publish add Article/BlogPosting schema",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 43,
   "site": "affiliatemarketingforsuccess.com",
-  "action": "fix  broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/",
+  "action": "fix broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/",
   "source": "publish-to-index",
   "owner": "Eng",
   "status": "open",
@@ -604,7 +604,7 @@
   "link": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
   "evidence": "2026-11-28: 1 pages",
   "impact": 12.0,
-  "key": "publish fix  broken internal link"
+  "key": "publish fix broken internal link"
  },
  {
   "id": 44,
@@ -689,12 +689,12 @@
   "evidence": "2026-11-28: 17 pages",
   "impact": 44.0,
   "key": "publish shorten the title",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 50,
   "site": "mysticaldigits.com",
-  "action": "use exactly one H on 1 new/updated page(s), e.g. /blog-articles/",
+  "action": "use exactly one H1 on 1 new/updated page(s), e.g. /blog-articles/",
   "source": "publish-to-index",
   "owner": "Eng",
   "status": "open",
@@ -703,8 +703,8 @@
   "link": "https://mysticaldigits.com/blog-articles/",
   "evidence": "2026-11-28: 1 pages",
   "impact": 12.0,
-  "key": "publish use exactly one H",
-  "last_seen": "2026-12-03"
+  "key": "publish use exactly one H1",
+  "last_seen": "2026-12-04"
  },
  {
   "id": 51,
@@ -719,7 +719,7 @@
   "evidence": "2026-11-28: 5 pages",
   "impact": 20.0,
   "key": "publish fix og:image",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 52,
@@ -2020,7 +2020,7 @@
  {
   "id": 144,
   "site": "plantastichaven.com",
-  "action": "restore HTTP on 40 new/updated page(s), e.g. /philodendron-propagation-methods-guide/",
+  "action": "restore HTTP 200 on 40 new/updated page(s), e.g. /philodendron-propagation-methods-guide/",
   "source": "publish-to-index",
   "owner": "Eng",
   "status": "open",
@@ -2029,7 +2029,7 @@
   "link": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
   "evidence": "2026-12-01: 40 pages",
   "impact": 90.0,
-  "key": "publish restore HTTP"
+  "key": "publish restore HTTP 200"
  },
  {
   "id": 145,
@@ -2048,7 +2048,7 @@
  {
   "id": 146,
   "site": "gearuptogrow.com",
-  "action": "use exactly one H on 1 new/updated page(s), e.g. /learning-development/self-expression/",
+  "action": "use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/",
   "source": "publish-to-index",
   "owner": "Eng",
   "status": "open",
@@ -2057,7 +2057,7 @@
   "link": "https://gearuptogrow.com/learning-development/self-expression/",
   "evidence": "2026-12-01: 1 pages",
   "impact": 12.0,
-  "key": "publish use exactly one H"
+  "key": "publish use exactly one H1"
  },
  {
   "id": 147,
@@ -3149,12 +3149,12 @@
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
   "key": "publish set an og:image",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 220,
   "site": "gearuptofit.com",
-  "action": "use exactly one H on 1 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/",
+  "action": "use exactly one H1 on 1 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/",
   "source": "publish-to-index",
   "owner": "Eng",
   "status": "open",
@@ -3163,8 +3163,8 @@
   "link": "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
-  "key": "publish use exactly one H",
-  "last_seen": "2026-12-03"
+  "key": "publish use exactly one H1",
+  "last_seen": "2026-12-04"
  },
  {
   "id": 221,
@@ -3229,7 +3229,7 @@
  {
   "id": 225,
   "site": "mysticaldigits.com",
-  "action": "restore HTTP on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/",
+  "action": "restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/",
   "source": "publish-to-index",
   "owner": "Eng",
   "status": "open",
@@ -3238,13 +3238,13 @@
   "link": "https://mysticaldigits.com/how-to-find-numerology-name-for-new-born-baby/",
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
-  "key": "publish restore HTTP",
+  "key": "publish restore HTTP 200",
   "last_seen": "2026-12-03"
  },
  {
   "id": 226,
   "site": "mysticaldigits.com",
-  "action": "fix  broken internal link on 1 new/updated page(s), e.g. /how-to-use-astrology-dice/",
+  "action": "fix broken internal link on 1 new/updated page(s), e.g. /how-to-use-astrology-dice/",
   "source": "publish-to-index",
   "owner": "Eng",
   "status": "open",
@@ -3253,7 +3253,7 @@
   "link": "https://mysticaldigits.com/how-to-use-astrology-dice/",
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
-  "key": "publish fix  broken internal link",
+  "key": "publish fix broken internal link",
   "last_seen": "2026-12-03"
  },
  {
@@ -3284,7 +3284,7 @@
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
   "key": "publish add Article/BlogPosting schema",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 229,
@@ -3299,7 +3299,7 @@
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
   "key": "publish set an og:image",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-04"
  },
  {
   "id": 230,
@@ -3329,6 +3329,66 @@
   "evidence": "2026-12-04: e.g. /",
   "impact": 20.0,
   "key": "robots policy frenchyfab.com",
+  "last_seen": "2026-12-04"
+ },
+ {
+  "id": 232,
+  "site": "gearuptofit.com",
+  "action": "shorten the meta description on 9 new/updated page(s), e.g. /review/amazfit-balance-2/",
+  "source": "publish-to-index",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-12-04",
+  "done": "",
+  "link": "https://gearuptofit.com/review/amazfit-balance-2/",
+  "evidence": "2026-12-04: 9 pages",
+  "impact": 28.0,
+  "key": "publish shorten the meta description",
+  "last_seen": "2026-12-04"
+ },
+ {
+  "id": 233,
+  "site": "gearuptofit.com",
+  "action": "add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/",
+  "source": "publish-to-index",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-12-04",
+  "done": "",
+  "link": "https://gearuptofit.com/running/running-pace-calculator/",
+  "evidence": "2026-12-04: 1 pages",
+  "impact": 12.0,
+  "key": "publish add a meta description",
+  "last_seen": "2026-12-04"
+ },
+ {
+  "id": 234,
+  "site": "efficientgptprompts.com",
+  "action": "shorten the meta description on 2 new/updated page(s), e.g. /ai-prompts-for-financial-modeling-and-saas-metrics/",
+  "source": "publish-to-index",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-12-04",
+  "done": "",
+  "link": "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
+  "evidence": "2026-12-04: 2 pages",
+  "impact": 14.0,
+  "key": "publish shorten the meta description",
+  "last_seen": "2026-12-04"
+ },
+ {
+  "id": 235,
+  "site": "mysticaldigits.com",
+  "action": "add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/",
+  "source": "publish-to-index",
+  "owner": "Eng",
+  "status": "open",
+  "added": "2026-12-04",
+  "done": "",
+  "link": "https://mysticaldigits.com/blog-articles/",
+  "evidence": "2026-12-04: 1 pages",
+  "impact": 12.0,
+  "key": "publish add Article/BlogPosting schema",
   "last_seen": "2026-12-04"
  }
 ]

@@ -1,3 +1,13 @@
+- 2026-12-04 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-06; fixes: add Article/BlogPosting schema
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/: Crawled - currently not indexed
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/: Crawled - currently not indexed
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/review/marketmuse-review/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/review/scalenut-review/: URL is unknown to Google
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the meta description (198 chars)

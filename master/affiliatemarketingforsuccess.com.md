@@ -25,7 +25,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 | 81 | concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 216 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /disclaimer/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 43 | fix  broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | open | 2026-11-28 |  |
+| 43 | fix broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | owner | open | 2026-11-28 |  |
 | 18 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 107 | add internal links to 3 pages that need them (plan: data/links/affiliatemarketingforsuccess.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
@@ -101,6 +101,16 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 
 ## Changelog
 
+- 2026-12-04 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-06; fixes: add Article/BlogPosting schema
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/: Crawled - currently not indexed
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/: Crawled - currently not indexed
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/review/marketmuse-review/: URL is unknown to Google
+- 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/review/scalenut-review/: URL is unknown to Google
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the meta description (198 chars)
@@ -171,17 +181,7 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/review/surfer-ai/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/review/scalenut-review/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/marketmuse-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (94 chars); shorten the meta description (188 chars)
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (68 chars)
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/bramework-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (73 chars); shorten the meta description (207 chars)
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/; indexing: IndexNow report-only, GSC not inspected; fixes: shorten the title (72 chars)
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/originality-ai-review/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/writesonic-review/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (73 chars); shorten the meta description (187 chars); add FAQPage schema (6 Q&A visible)
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/copy-ai-review/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (77 chars); shorten the meta description (195 chars); add FAQPage schema (6 Q&A visible)
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
-- 2026-11-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (6 Q&A visible)
-_… 9 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 19 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

@@ -24,7 +24,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 | 179 | replace the intro on https://gearuptogrow.com/learning/ with the drafted answer to "Learning Hub: The Complete Practical System" | docs pass | unassigned | open | 2026-12-01 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
 | 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 146 | use exactly one H on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | Eng | open | 2026-12-01 |  |
+| 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | Eng | open | 2026-12-01 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 76 | concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |

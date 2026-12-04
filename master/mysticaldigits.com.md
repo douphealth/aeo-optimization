@@ -8,7 +8,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 474 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 20
+- Open actions: 21
 - Google index: 47/474 sitemap URLs indexed (10%) · 250 crawled-not-indexed · 125 discovered · 50 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 1 clicks · 495 impressions · position 53.9 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -24,10 +24,11 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 | 195 | replace the intro on https://mysticaldigits.com/numerology-meanings-how-to-interpret-the-meaning-of-numbers-in-your-life/ with the drafted answer to "Numerology | docs pass | unassigned | open | 2026-12-01 |  |
 | 224 | shorten the meta description on 3 new/updated page(s), e.g. /the-zodiac-signs-and-their-compatibility/ | publish-to-index | Eng | open | 2026-12-03 |  |
 | 55 | set name on homepage schema to "Mystical Digits" | entity audit | Eng | open | 2026-11-28 |  |
-| 50 | use exactly one H on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | open | 2026-11-28 |  |
+| 50 | use exactly one H1 on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | open | 2026-11-28 |  |
 | 219 | set an og:image on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 225 | restore HTTP on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 226 | fix  broken internal link on 1 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | Eng | open | 2026-12-03 |  |
+| 225 | restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ | publish-to-index | Eng | open | 2026-12-03 |  |
+| 226 | fix broken internal link on 1 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | Eng | open | 2026-12-03 |  |
+| 235 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | open | 2026-12-04 |  |
 | 21 | add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 134 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/ | monetization | owner | open | 2026-11-30 |  |
@@ -87,87 +88,87 @@ Non-overlapping estimate: **+0 organic clicks a month** across 8 pages after con
 
 ## Changelog
 
-- 2026-12-03 recovered https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (74 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/essence-of-number-five-exploration/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/unveiling-the-power-of-numerology-number-10-in-marriage-life/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/star-signs-numerology-impact-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/electional-astrology-for-weddings-2025-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/finding-harmony-compatibility-life-path-3-and-8/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/how-effective-is-numerology-2025/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (73 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-career-guidance/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/demystifying-numerology-delving-into-life-path-number-35/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/how-to-check-numerology-for-baby-names/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/how-to-find-numerology-name-for-new-born-baby/; indexing: IndexNow skipped, GSC not inspected; fixes: restore HTTP 200 (Googlebot got 520)
-- 2026-12-03 recovered https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-compatibility-how-to-determine-compatibility-using-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/cafe-astrology-numerology-insights-into-your-destiny/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/career-best-suited-for-life-path-5/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (86 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/decoding-the-essence-of-birth-number-2-personality/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (83 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-life-change-age/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-influence-of-numerology-in-career-and-success/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (85 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/discover-your-true-self-with-birthday-numerology-calculations/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-personality-traits-of-numerology-number-three-explored/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/biblical-meaning-of-number-10-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/how-to-use-numerology-to-manifest-your-goals/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/astrology-what-are-my-houses/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/business-partnerships-and-astrology-finding-the-perfect-match/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/attitude-number-insights/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-for-career-change/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/astrological-birth-chart/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (97 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-and-feng-shui/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the meta description (168 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/astrology-and-life-path-numbers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-year-2025/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (78 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/unlocking-the-hidden-meanings-behind-number-two/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/astrology-and-aromatherapy/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-zodiac-signs-and-their-colors/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-house-number-1-meaning/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the meta description (179 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/decode-the-alphabet-with-numerological-numbers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/understanding-the-essence-of-house-three/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/meaning-of-name-number-55-in-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-zodiac-signs-and-their-crystals/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-influence-of-number-eight-on-your-homes-energy/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/dive-into-the-enigmatic-life-pattern-number/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (66 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/navigating-lifes-journey-with-number-6/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (81 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/where-does-numerology-come-from/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (69 chars); shorten the meta description (171 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/unlocking-karma-the-secrets-behind-karmic-number-sixteen/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-for-personal-development/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/personality-number-33-6-in-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (74 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/life-path-number-9-marriage/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-power-of-20-numerology-explore-no/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/unlocking-the-transformational-energy-of-year-six/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-for-creativity/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/discover-your-life-path-number-and-its-significance/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (72 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/calculate-your-karmic-number-with-our-calculator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-geometry-of-numbers-in-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/explore-harmony-and-balance-with-the-power-of-five/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/unraveling-the-insights-the-meaning-of-number-twenty-five/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/expression-number-insight/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/embrace-the-energy-of-15-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-conflict-resolution/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/revealing-the-birth-number-3-personality/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/how-calculate-numerology-for-name/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/decoding-the-symbolism-behind-number-3-in-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/dive-into-vibrant-energies-exploring-numerology-5/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/embrace-new-beginnings-with-numerology-1-a-fresh-start/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/master-numbers-exploration/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/using-numerology-to-find-your-lifes-purpose/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/how-to-use-numerology-to-choose-the-perfect-career/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-and-gemstones/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/unveiling-the-secrets-of-master-number-33-in-life-paths/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/how-to-learn-numerology-at-home/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/how-to-use-astrology-dice/; indexing: IndexNow skipped, GSC not inspected; fixes: fix 1 broken internal link(s), e.g. https://mysticaldigits.com/astrology-dice-guide
-- 2026-12-03 recovered https://mysticaldigits.com/planetary-transits-and-astrology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/the-numerology-of-your-lucky-numbers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://mysticaldigits.com/numerology-for-personal-transformation/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (90 chars)
-- 2026-12-03 recovered https://mysticaldigits.com/navigating-lifes-journey-personal-year-6-numerology/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-_… 125 older lines in data/sections/mysticaldigits.com/_
+- 2026-12-04 published https://mysticaldigits.com/blog-articles/; indexing: GSC inspection queued for 2026-12-06; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image
+- 2026-12-04 published https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/; indexing: GSC inspection queued for 2026-12-06
+- 2026-12-04 recovered https://mysticaldigits.com/astrology-and-chakras-alignment/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/astrology-and-yoga-benefits/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/personal-year-numerology/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/find-your-lucky-mobile-number-based-on-date-of-birth/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/; indexing: GSC not inspected; fixes: shorten the title (76 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/how-to-use-numerology-to-enhance-your-relationships/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/compatibility-analysis-life-path-numbers-3-and-7-explained/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/the-zodiac-signs-and-their-lucky-numbers/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/decoding-the-meaning-behind-numerology-number-21/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/life-path-number-4-compatibility/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/discovering-the-true-essence-of-life-path-number-13/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-for-creativity-2/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/the-secret-meaning-of-your-zodiac-signs-symbol/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/understanding-birth-number-4-personality/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/the-zodiac-signs-and-their-flowers/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/find-your-lucky-name-with-the-ultimate-calculator/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-and-engagement-timing/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/unlocking-hidden-meanings-the-power-of-numerology-2/; indexing: GSC not inspected; fixes: shorten the title (68 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve/; indexing: GSC not inspected; fixes: shorten the title (72 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-compatibility-for-marriage-by-date-of-birth/; indexing: GSC not inspected; fixes: shorten the meta description (167 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/weekly-horoscopes-navigating-lifes-challenges-with-astrology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/cultural-numerology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/karmic-relationships-and-numerology/; indexing: GSC not inspected; fixes: shorten the title (72 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/insights-into-18-numerology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-marriage-compatibility/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-stress-management/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/what-are-master-numbers-exploring-numerological-mastery/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/dive-into-meaning-and-symbolism-behind-numerology-number-six/; indexing: GSC not inspected; fixes: shorten the title (67 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-in-architecture-and-design/; indexing: GSC not inspected; fixes: shorten the title (73 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-in-art-and-creative-expressions/; indexing: GSC not inspected; fixes: shorten the title (66 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/the-numerology-of-nature-how-can-we-connect-with-the-energy-of-numbers/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-and-personal-empowerment/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/demystifying-the-science-of-numerology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/the-zodiac-signs-and-their-future/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-and-mindfulness/; indexing: GSC not inspected; fixes: shorten the title (72 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-in-friendship-and-social-connections/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-revealed-the-secrets-of-number-7/; indexing: GSC not inspected; fixes: shorten the title (73 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/numerology-name-numbers-reading-calculator/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/; indexing: GSC not inspected; fixes: shorten the title (73 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/lilith-in-astrology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/numerological-compatibility/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/astrology-houses/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/personal-year-forecast/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/unveiling-the-personality-of-numerology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/decode-the-secrets-of-24-number-numerology/; indexing: GSC not inspected; fixes: shorten the title (68 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/compatibility-revealed-life-path-number-10/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number/; indexing: GSC not inspected; fixes: shorten the title (81 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/decoding-the-mystery-of-31-numerology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/the-magic-behind-28-numerology/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/understanding-the-influence-of-number-4-in-numerology/; indexing: GSC not inspected; fixes: shorten the title (70 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/compatibility-between-life-path-5-and-8/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/cracking-the-code-unveiling-insights-into-numerology-number-28/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/decoding-the-hidden-meanings-behind-shanvi-numerology/; indexing: GSC not inspected; fixes: shorten the title (72 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/the-zodiac-signs-in-astrology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/how-is-number-3-in-numerology/; indexing: GSC not inspected; fixes: shorten the title (70 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/relationship-growth-and-numerology-life-cycles/; indexing: GSC not inspected; fixes: shorten the title (68 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/unraveling-the-hidden-meanings-of-numerology-letters/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/sathvik-name-numerology-unlock-its-secrets/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/how-to-use-numerology-to-improve-your-relationships/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/wisdom-and-guidance-from-29-numerology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/dive-into-the-enigma-of-21-numerology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/exploring-the-meaning-of-angel-numbers-in-numerology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/zodiac-compatibility-a-comprehensive-guide-to-love-and-relationships/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/; indexing: GSC not inspected; fixes: shorten the title (73 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/launching-your-business-successfully-with-electional-astrology/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/personal-year-numbers-and-relationship-planning/; indexing: GSC not inspected; fixes: shorten the title (75 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/astrology-and-relationships-advice/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/unlocking-the-secrets-behind-your-birthday-numerology-26/; indexing: GSC not inspected; fixes: shorten the title (67 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/what-zodiac-are-water-signs/; indexing: GSC not inspected
+- 2026-12-04 recovered https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning/; indexing: GSC not inspected; fixes: shorten the title (73 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/; indexing: GSC not inspected; fixes: shorten the title (73 chars)
+- 2026-12-04 recovered https://mysticaldigits.com/the-numerology-of-your-home-how-to-create-a-more-harmonious-space/; indexing: GSC not inspected
+_… 214 older lines in data/sections/mysticaldigits.com/_
 
 ## Entity audit
 
