@@ -1,0 +1,16 @@
+{
+  "note": "Owner-recorded fetches from an outside address (not a GitHub runner). Information only: the crawler cites them on the AI-crawler line of a site whose runner fetches are challenged; never a live check, never an action.",
+  "sites": {
+    "plantastichaven.com": {
+      "checked": "2026-12-04",
+      "source": "fetched 2026-12-04 from a residential IP address, not a GitHub runner",
+      "vantage": "residential IP, not a GitHub runner",
+      "agents": {
+        "GPTBot/1.2": {"real_page": true, "challenge": false, "title": "Snake Plant Watering Guide…", "size": "197 KB"},
+        "ClaudeBot/1.0": {"real_page": true, "challenge": false, "title": "Snake Plant Watering Guide…", "size": "197 KB"},
+        "PerplexityBot/1.0": {"real_page": true, "challenge": false, "title": "Snake Plant Watering Guide…", "size": "197 KB"}
+      },
+      "robots_txt": "lists GPTBot, ClaudeBot and PerplexityBot without disallowing content"
+    }
+  }
+}

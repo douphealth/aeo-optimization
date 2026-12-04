@@ -1095,19 +1095,25 @@ def _unlock(conn: dict, sites: list[dict]) -> list[dict]:
         token = secret("AEO_BYPASS_TOKEN")
         if token is True:
             return True, ""
-        seen, open_ = 0, []
+        seen, open_, unknown = 0, [], []
         for s in sites:
-            base = _json(store.data("crawl", f"{s['domain']}.json"), {}) or {}
+            path = store.data("crawl", f"{s['domain']}.json")
+            if not path.exists():
+                continue          # never crawled: nothing recorded either way
+            base = _json(path, {}) or {}
             v = base.get("vantage") if isinstance(base, dict) else None
-            if not isinstance(v, dict):
+            n = v.get("unverifiable_live") if isinstance(v, dict) else None
+            if not isinstance(n, (int, float)):
+                unknown.append(s["domain"])     # a crawl record without a vantage record: not known to be live
                 continue
             seen += 1
-            n = v.get("unverifiable_live")
-            if isinstance(n, (int, float)) and n > 0 and v.get("covered") is not True:
+            if n > 0 and v.get("covered") is not True:
                 open_.append(s["domain"])
         if open_:
             return False, f"the runner cannot see {', '.join(open_)} and Google's own fetch does not cover it"
-        # every site the crawler has recorded is seen live or covered by Google's fetch: nothing left to unlock
+        if unknown:
+            return token, f"no vantage record yet for {', '.join(unknown)}"
+        # every site with a crawl record is seen live or covered by Google's fetch: nothing left to unlock
         return (True, "") if seen else (token, "")
 
     channels = [secret(*group) for group in DELIVERY]

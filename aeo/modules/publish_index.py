@@ -382,7 +382,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     unverifiable = [r for r in results if r["unverifiable"]]
     passing = [r["url"] for r in checked if not r["fixes"] or all(f.startswith(("shorten", "set an og", "write the brand")) for f in r["fixes"])]
     submit = "report-only"
-    if ctx.cfg.submit_for(site):
+    if ctx.cfg.submit_for(site) and not os.environ.get("INDEXNOW_KEY", "").strip():
+        submit = NOT_USED      # no key: IndexNow is not part of the pipeline, whatever a sibling engine sent
+    elif ctx.cfg.submit_for(site):
         co = coord.active()
         to_send = passing
         if co is not None:
@@ -391,7 +393,8 @@ def run(ctx: Ctx, site: Site) -> dict:
                                                                today=day, include_self=False).go]
             if len(to_send) < len(passing):
                 ctx.log(f"[{site.domain}] IndexNow: {len(passing) - len(to_send)} URL(s) already sent by a sibling engine since they changed")
-        submit = indexnow_submit(site, to_send, ctx.log) if to_send else "sent by a sibling engine"
+        submit = (indexnow_submit(site, to_send, ctx.log) if to_send
+                  else "sent by a sibling engine" if passing else "nothing to submit")
         if co is not None and to_send and all(c in ("200", "202") for c in str(submit).split(",")):
             co.record(site.domain, "indexnow", to_send, day)
     gsc = inspect_due()
@@ -421,7 +424,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     # pages wait for Google's crawl and the owner is not asked for a bypass
     crawl_state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
     vantage = crawl_state.get("vantage") if isinstance(crawl_state, dict) else None
-    covered = isinstance(vantage, dict) and vantage.get("covered") is True
+    # only a vantage record from today's or yesterday's crawl counts: an older one says nothing about today's wall
+    covered = (isinstance(vantage, dict) and vantage.get("covered") is True
+               and str(vantage.get("day") or "") in (str(day), str(day - timedelta(days=1))))
     walled = (f"Owner: let the autopilot runner past bot protection ({len(unverifiable)} pages unverifiable, see the action queue)"
               if unverifiable and not covered else "")
     if not need_fix:

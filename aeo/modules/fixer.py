@@ -840,9 +840,21 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
     except Exception as exc:
         back = f"{type(exc).__name__}"
     if back == before["status"]:
-        rec.update(result="reverted", detail=f"{what}; then {seen}, not the kept post {keep_id}: post {pid} restored to "
-                                             f"{before['status']} at once (slug {before['slug']})")
-        return rec
+        # read the copy back: status, slug and link must be the backup's again, or the owner is asked to finish it
+        try:
+            again = wp.post_state(state["kind"], pid)
+            off = [k for k in ("status", "slug", "link") if (again or {}).get(k) != before[k]]
+            back = ("restored, but the post was not found when read back" if not again else
+                    "restored, but it reads back " + ", ".join(f"{k} {again.get(k)!r} (backup {before[k]!r})" for k in off)
+                    if off else "")
+        except NoAccess:
+            back = "restored, but no access to read it back"
+        except Exception as exc:
+            back = f"restored, but reading it back raised {type(exc).__name__}"
+        if not back:
+            rec.update(result="reverted", detail=f"{what}; then {seen}, not the kept post {keep_id}: post {pid} restored to "
+                                                 f"{before['status']} at once (slug {before['slug']}), read back matching the backup")
+            return rec
     rec.update(result="error", detail=f"{what}; then {seen}; restoring post {pid} to {before['status']} failed ({back})")
     store.add_action(site.domain, f"Set post {pid} back to {before['status']} (slug {before['slug']}) in WordPress: the engine set it "
                      f"to draft as an unserved duplicate of {url}, could not confirm the address afterwards, and its restore "
@@ -1393,7 +1405,8 @@ def action_plan(ctx: Ctx, site: Site, jobs: list[dict]) -> list[dict]:
         written = (" | ".join([*(j.get("sources") or []), anywhere]) if j["fix"] == "internal_links" else j["url"])
         out.append({"title": f"{j['fix']} on {j['url']}", "target": written or j["url"], "link_target": j["url"] if j["fix"] == "internal_links" else "",
                     "action_type": PLAN_TYPES.get(j["fix"], j["fix"]),
-                    "evidence": evidence, "validation": validation, "permission_level": "P3", "risk": "low",
+                    "evidence": evidence, "validation": validation, "permission_level": "P3",
+                    "risk": "medium" if j["fix"] == "duplicate_draft" else "low",
                     "backup": (f"backups/{site.domain}/<post id>-{ctx.day}-duplicate_draft.json (id, status, slug, link, modified) "
                                "before the status change" if j["fix"] == "duplicate_draft" else
                                f"backups/{site.domain}/<post id>-{ctx.day}-{j['fix']}.html before the save; WordPress keeps a revision"),
@@ -1637,7 +1650,13 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             elif fix == "duplicate_draft":
                 rec = draft_one(ctx, site, wp, job, apply)
                 if apply and (rec["result"] == "live" or rec.get("resolved")):
-                    duplicate_drafted(ctx, site, rec)
+                    try:
+                        duplicate_drafted(ctx, site, rec)
+                    except NoAccess:
+                        raise
+                    except Exception as exc:   # the draft stands: keep its record (and its count against the cap)
+                        rec["detail"] = (f"{rec.get('detail', '')}; updating the duplicates file and the owner ask failed "
+                                         f"({type(exc).__name__}): the next post listing brings them up to date")
             else:
                 rec = apply_one(ctx, site, wp, job, apply, keep=keep)
             if fix != "internal_links" and rec.get("result") in ("saved", "unconfirmed", "planned"):

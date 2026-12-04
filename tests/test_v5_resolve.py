@@ -212,7 +212,7 @@ def test_a_walled_host_is_classified_from_googles_fetch_never_as_a_live_check(tm
     assert res["checked"] == 0 and res["google_verified"] == 10 and res["unverifiable"] == 1 and res["regressions"] == 0
     base = store.read_json(store.data("crawl", "example.com.json"))
     assert base["vantage"] == {"day": str(eng.DAY), "unverifiable_live": 11, "google_verified": 10, "unverifiable": 1,
-                               "covered": True, "host_walled": True}
+                               "covered": True, "host_walled": True, "oldest_crawl": "2026-11-10"}
     assert base["google_fetch"][norm_url(urls[0])] == {"last_crawl": "2026-11-10", "verdict": "PASS", "coverage": "Submitted and indexed"}
     assert norm_url(urls[-1]) not in base["google_fetch"]
     assert store.read_json(store.data("crawl", "example.com-rows.json")) == {}      # nothing stored as if fetched live
@@ -262,7 +262,7 @@ def test_publish_index_asks_for_no_bypass_where_googles_fetch_covers_the_site(tm
     _publish(monkeypatch, tmp_path, url)
     monkeypatch.setattr(publish_index, "check_url", lambda site, u, in_sitemap=True, in_llms=None: {
         "url": u, "googlebot": "fail", "gptbot": "fail", "schema": [], "sitemap": True, "fixes": [], "unverifiable": "bot challenge"})
-    store.write_json(store.data("crawl", "example.com.json"), {"vantage": {"unverifiable_live": 161, "covered": True}})
+    store.write_json(store.data("crawl", "example.com.json"), {"vantage": {"day": str(ops.DAY), "unverifiable_live": 161, "covered": True}})
     res = publish_index.run(ops._ctx(ops.DAY), ops.SITE)
     assert res["unverifiable"] == 1 and not [a for a in store.open_actions("example.com") if a["key"].startswith("crawler vantage")]
     assert not any("let the autopilot runner past bot protection" in l for l in res["post"]["lines"])
@@ -520,3 +520,154 @@ def test_ai_only_challenges_are_not_covered_by_googles_fetch(tmp_path, monkeypat
     base = store.read_json(store.data("crawl", "example.com.json"))
     assert res["google_verified"] == 0 and base["vantage"]["covered"] is False and base["google_fetch"] == {}
     assert [a for a in store.open_actions("example.com") if a["key"] == "crawler vantage example.com"]
+
+
+# ---------------- v5 review nits ----------------
+
+def test_googles_fetch_older_than_120_days_is_not_used_and_the_oldest_date_is_reported(tmp_path, monkeypatch):
+    day = eng.DAY
+    pages = eng._pages(3)
+    urls = sorted(pages)
+    rows = [_row(urls[0], crawl=str(day - timedelta(days=120))), _row(urls[1], crawl=str(day - timedelta(days=121))),
+            _row(urls[2], crawl=str(day + timedelta(days=1))), _row(urls[3], crawl=str(day - timedelta(days=3)))]
+    sd = SimpleNamespace(index={norm_url(r["url"]): r for r in rows})
+    got = crawler.google_fetch(sd, urls, day)
+    assert sorted(got) == sorted([urls[0], urls[3]])                       # 121 days old and a future date: left out
+    assert len(crawler.google_fetch(sd, urls)) == 4                        # no day given: no age to judge
+    _walled(monkeypatch, tmp_path, pages, rows)
+    logs: list = []
+    res = crawler.run(eng._ctx(day, logs), Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=100))
+    assert res["google_verified"] == 2 and res["unverifiable"] == 2 and res["oldest_crawl"] == str(day - timedelta(days=120))
+    v = store.read_json(store.data("crawl", "example.com.json"))["vantage"]
+    assert v["oldest_crawl"] == str(day - timedelta(days=120)) and v["covered"] is False
+    assert any(f"oldest used {day - timedelta(days=120)}" in l and "none older than 120 days" in l for l in logs)
+
+
+def test_publish_index_trusts_only_a_vantage_record_from_today_or_yesterday(tmp_path, monkeypatch):
+    url = "https://example.com/new/"
+    for i, (vday, asked) in enumerate(((ops.DAY, False), (ops.DAY - timedelta(days=1), False),
+                                       (ops.DAY - timedelta(days=2), True), (None, True))):
+        _publish(monkeypatch, tmp_path / str(i), url)
+        monkeypatch.setattr(publish_index, "check_url", lambda site, u, in_sitemap=True, in_llms=None: {
+            "url": u, "googlebot": "fail", "gptbot": "fail", "schema": [], "sitemap": True, "fixes": [], "unverifiable": "bot challenge"})
+        store.write_json(store.data("crawl", "example.com.json"), {"vantage": {
+            **({"day": str(vday)} if vday else {}), "unverifiable_live": 161, "covered": True}})
+        res = publish_index.run(ops._ctx(ops.DAY), ops.SITE)
+        open_ = [a for a in store.open_actions("example.com") if a["key"] == "crawler vantage example.com"]
+        assert bool(open_) is asked, vday
+        assert any("let the autopilot runner past bot protection" in l for l in res["post"]["lines"]) is asked
+
+
+def test_unlock_bypass_needs_every_crawled_site_live_or_covered(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    conn = {"secrets_in_this_run": {"ANTHROPIC_API_KEY": True, "AEO_BYPASS_TOKEN": False, "SLACK_OWNER_WEBHOOK_URL": True}}
+    sites = [{"domain": "a.com", "wordpress": False}, {"domain": "b.com", "wordpress": False}, {"domain": "c.com", "wordpress": False}]
+    store.write_json(store.data("crawl", "a.com.json"), {"vantage": {"unverifiable_live": 161, "covered": True}})
+    store.write_json(store.data("crawl", "b.com.json"), {"robots_status": 200})       # crawled before vantage was recorded
+    [u] = dash._unlock(conn, sites)
+    assert u["key"] == "bypass" and "b.com" in u["detail"] and "a.com" not in u["detail"]
+    store.write_json(store.data("crawl", "b.com.json"), {"vantage": {"unverifiable_live": 0, "covered": False}})
+    assert [x["key"] for x in dash._unlock(conn, sites)] == []                         # c.com never crawled: no record
+
+
+def test_a_restore_that_reads_back_another_slug_goes_to_the_owner(tmp_path, monkeypatch):
+    class Renamed(DraftWP):
+        def set_status(self, kind, post_id, status, slug=None):
+            got = super().set_status(kind, post_id, status, slug)
+            if status == "publish":
+                self.slug[post_id] = "same-2"          # WordPress gave the restored copy another slug
+            return got
+    state = {"n": 0}
+
+    def live(u):
+        state["n"] += 1
+        return _served(7) if state["n"] == 1 else _served(7, 404)
+    wp = Renamed([fx._post(7, "same", "<p>kept</p>"), fx._post(5, "same", "<p>old copy</p>")])
+    fx._setup(tmp_path, monkeypatch, wp, live)
+    store.write_json(store.data("fixes", "example.com-duplicates.json"), {"checked": str(fx.DAY), "duplicates": [
+        {"url": DUP, "post_ids": [7, 5], "served_id": 7}]})
+    [rec] = fixer.run(fx._ctx(auto_fix=("duplicate_draft",)), fx.SITE, apply=True)["log"]
+    assert rec["result"] == "error" and "slug 'same-2' (backup 'same')" in rec["detail"]
+    [ask] = [a for a in store.open_actions("example.com") if a["key"] == "duplicate-restore-example.com-5"]
+    assert ask["action"].startswith("Set post 5 back to publish (slug same)")
+
+
+def test_a_matching_read_back_is_a_clean_revert(tmp_path, monkeypatch):
+    state = {"n": 0}
+
+    def live(u):
+        state["n"] += 1
+        return _served(7) if state["n"] == 1 else _served(7, 404)
+    wp, _ = _dup_env(tmp_path, monkeypatch, live)
+    [rec] = fixer.run(fx._ctx(auto_fix=("duplicate_draft",)), fx.SITE, apply=True)["log"]
+    assert rec["result"] == "reverted" and "read back matching the backup" in rec["detail"]
+    assert not [a for a in store.open_actions("example.com") if a["key"].startswith("duplicate-restore")]
+
+
+def test_a_failing_ask_update_after_a_live_draft_keeps_the_record_and_its_count(tmp_path, monkeypatch):
+    wp, _ = _dup_env(tmp_path, monkeypatch, lambda u: _served(7))
+    monkeypatch.setattr(fixer, "duplicate_drafted", lambda *a: (_ for _ in ()).throw(OSError("disk")))
+    [rec] = fixer.run(fx._ctx(auto_fix=("duplicate_draft",)), fx.SITE, apply=True)["log"]
+    assert rec["result"] == "live" and rec["draft_id"] == 5 and rec["after"] == {"status": "draft"} and rec["post_id"] == 5
+    assert "updating the duplicates file and the owner ask failed (OSError)" in rec["detail"]
+    hist = store.read_json(store.data("fixes", "example.com.json"))
+    assert hist[-1]["result"] == "live" and hist[-1]["draft_id"] == 5
+    # it counts against today's cap: with a cap of 1 another duplicate waits
+    store.write_json(store.data("fixes", "example.com-duplicates.json"), {"checked": str(fx.DAY), "duplicates": [
+        {"url": "https://example.com/other/", "post_ids": [8, 6], "served_id": 8}]})
+    out = fixer.run(fx._ctx(cap=1, auto_fix=("duplicate_draft",)), fx.SITE, apply=True)
+    assert [r["result"] for r in out["log"]] == ["deferred"]
+
+
+def test_the_duplicate_draft_plan_is_medium_risk():
+    job = {"url": DUP, "fix": "duplicate_draft", "row": {}, "served_id": 7, "draft_id": 5}
+    [a] = fixer.action_plan(fx._ctx(auto_fix=("duplicate_draft",)), fx.SITE, [job])
+    assert a["risk"] == "medium"
+    [b] = fixer.action_plan(fx._ctx(), fx.SITE, [{"url": DUP, "fix": "meta_trim", "row": {}}])
+    assert b["risk"] == "low"
+
+
+def test_no_key_is_not_used_even_when_a_sibling_engine_sent_the_urls(tmp_path, monkeypatch):
+    monkeypatch.delenv("INDEXNOW_KEY", raising=False)
+    url = "https://example.com/new/"
+    _publish(monkeypatch, tmp_path, url)
+    sibling = SimpleNamespace(should_submit=lambda *a, **k: SimpleNamespace(go=False),
+                              record=lambda *a, **k: pytest.fail("nothing to record"))
+    monkeypatch.setattr(publish_index.coord, "active", lambda: sibling)
+    ctx = Ctx(cfg=SimpleNamespace(owner="owner", repository="", submit_for=lambda s: True), day=ops.DAY, drafter=None,
+              log=lambda *a: None, deliver=False)
+    res = publish_index.run(ctx, ops.SITE)
+    assert res["submit"] == "not used"
+    assert "IndexNow" not in "\n".join(res["post"]["lines"]) + store.get_section("example.com", "Changelog")
+
+
+def test_the_outside_check_of_ai_crawlers_is_committed_dated_evidence():
+    doc = json.loads((ROOT / "data" / "crawl" / "outside-checks.json").read_text(encoding="utf-8"))
+    e = doc["sites"]["plantastichaven.com"]
+    assert e["checked"] == "2026-12-04" and "residential IP" in e["vantage"] and "not a GitHub runner" in e["vantage"]
+    assert sorted(e["agents"]) == ["ClaudeBot/1.0", "GPTBot/1.2", "PerplexityBot/1.0"]
+    for r in e["agents"].values():
+        assert r["real_page"] is True and r["challenge"] is False and r["title"].startswith("Snake Plant Watering Guide")
+        assert r["size"] == "197 KB"
+    assert "without disallowing content" in e["robots_txt"]
+
+
+def test_a_runner_walled_site_cites_the_outside_check_for_ai_crawlers_as_info(tmp_path, monkeypatch):
+    pages = eng._pages(3)
+    _walled(monkeypatch, tmp_path, pages, [_row(u) for u in pages])
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"], max_pages=100)
+    store.write_json(store.data("crawl", "outside-checks.json"), {"sites": {"example.com": {
+        "checked": "2026-12-04", "vantage": "residential IP, not a GitHub runner",
+        "agents": {"GPTBot/1.2": {"real_page": True, "challenge": False}, "ClaudeBot/1.0": {"real_page": True, "challenge": False}}}}})
+    crawler.run(eng._ctx(eng.DAY), site)               # baseline
+    monday = eng.DAY + timedelta(days=(7 - eng.DAY.weekday()) % 7 or 7)
+    res = crawler.run(eng._ctx(monday), site)
+    line = ("AI crawlers: not verifiable from GitHub's runners; reachable from an outside address on 2026-12-04 "
+            "(GPTBot/1.2, ClaudeBot/1.0)")
+    assert res["ai_note"] == line and line in res["post"]["lines"]
+    assert "Do next: nothing." in res["post"]["lines"]
+    assert store.read_json(store.data("crawl", "example.com.json"))["vantage"]["ai_outside"] == "2026-12-04"
+    assert not [a for a in store.open_actions("example.com") if "AI crawlers" in a["action"] or "outside address" in a["action"]]
+    # too old (over 90 days) or absent: no such line
+    assert crawler.outside_reach("example.com", date(2026, 12, 4) + timedelta(days=91)) is None
+    assert crawler.outside_reach("other.com", date(2026, 12, 4)) is None

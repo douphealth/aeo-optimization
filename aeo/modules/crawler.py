@@ -45,6 +45,11 @@ PROBES = 3              # fetches per crawler before deciding the host challenge
 # Google's own fetch (URL Inspection) stands in for pages the runner cannot see; the site counts as covered (no owner
 # bypass step, site.py _unlock) when it classifies at least this share of them
 FALLBACK_COVERS = 0.9
+GOOGLE_FETCH_MAX_DAYS = 120   # an older last crawl says too little about the page today: that page stays unverifiable
+# Owner-recorded fetches from an outside address (not a GitHub runner), per site: what AI crawler user agents got. Used
+# only to word the AI-crawler line of a runner-walled site as information; never a live check, never an action.
+OUTSIDE_CHECKS = "outside-checks.json"      # data/crawl/outside-checks.json
+OUTSIDE_MAX_DAYS = 90
 # robots.txt tokens checked against every sitemap URL. The first five fetch pages to rank or answer: a Disallow takes
 # the pages out of that engine. The other four govern AI model training (Google-Extended also Gemini grounding), not
 # search inclusion or ranking: keeping them out is the owner's policy choice.
@@ -871,13 +876,19 @@ def run(ctx: Ctx, site: Site) -> dict:
     # challenged, Google's fetch says nothing about the challenge (it may be the site's own AI-bot rule), so those
     # pages stay unverifiable and the site is not covered.
     google_blind = {u for u in unverifiable if blocked(all_facts.get(f"{u}|Googlebot") or {})}
-    by_google = google_fetch(sd, google_blind)
+    by_google = google_fetch(sd, google_blind, day)
     still = sorted(u for u in unverifiable if u not in by_google)
     covered = bool(unverifiable) and len(by_google) >= FALLBACK_COVERS * len(unverifiable)
     if by_google:
         crawls = sorted(v["last_crawl"] for v in by_google.values())
         log(f"[{site.domain}] {len(by_google)} of {len(unverifiable)} pages the runner cannot see verified by Google's fetch "
-            f"(URL Inspection, last crawl {crawls[0]} to {crawls[-1]}; not a live check); {len(still)} stay unverifiable")
+            f"(URL Inspection, last crawl {crawls[0]} to {crawls[-1]}, oldest used {crawls[0]}, none older than "
+            f"{GOOGLE_FETCH_MAX_DAYS} days; not a live check); {len(still)} stay unverifiable")
+    # AI crawlers the runner is walled from: an owner-recorded fetch from an outside address is cited as information
+    ai_walled = sorted(set(walled) & set(AI_CRAWLERS))
+    ai_seen = outside_reach(site.domain, day) if ai_walled else None
+    ai_note = (f"AI crawlers: not verifiable from GitHub's runners; reachable from an outside address on {ai_seen['checked']} "
+               f"({', '.join(ai_seen['agents'])})" if ai_seen else "")
 
     # ---------- baseline ----------
     robots_known = robots.status != 0 and robots.status not in BLOCK_STATUS and robots.status < 500
@@ -895,7 +906,9 @@ def run(ctx: Ctx, site: Site) -> dict:
         "links_checked": (base or {}).get("links_checked") or {},
         # what this run could not see live, and what Google's own fetch says about it (site.py _unlock reads `covered`)
         "vantage": {"day": str(day), "unverifiable_live": len(unverifiable), "google_verified": len(by_google),
-                    "unverifiable": len(still), "covered": covered, "host_walled": host_walled},
+                    "unverifiable": len(still), "covered": covered, "host_walled": host_walled,
+                    "oldest_crawl": min((v["last_crawl"] for v in by_google.values()), default=None),
+                    **({"ai_outside": ai_seen["checked"]} if ai_seen else {})},
         "google_fetch": {norm_url(u): v for u, v in sorted(by_google.items())},
     }
     # robots.txt against every content path (sitemap URLs, the home page): only when today's robots.txt was read. Only
@@ -1019,6 +1032,7 @@ def run(ctx: Ctx, site: Site) -> dict:
                          impact=150.0, when=day, key=vantage_key)
     result = {"checked": len(urls) - len(unverifiable), "unverifiable": len(still), "google_verified": len(by_google),
               "fetches": sum(1 for f in fetched.values() if f.status or not f.error.startswith("skipped")),
+              "ai_note": ai_note, "oldest_crawl": now_state["vantage"]["oldest_crawl"],
               "gptbot_fetches": sum(1 for u, ua in fetched if ua == "GPTBot"), "gptbot_all": escalated, "walled": sorted(walled),
               "internal_links": links_state.get("stats"),
               "regressions": len(regs), "fixes": len(fixes), "first_run": first_run,
@@ -1033,7 +1047,7 @@ def run(ctx: Ctx, site: Site) -> dict:
 
     # ---------- post / DM / silence ----------
     details = ctx.master_link(site, "Crawler change history")
-    seen_note = vantage_note(by_google, still)
+    seen_note = "; ".join(x for x in (vantage_note(by_google, still), ai_note) if x)
     if first_run:
         store.log_run("crawler", site.domain, f"baseline created: {len(urls) - len(unverifiable)} pages × crawlers"
                       + (f" ({seen_note})" if seen_note else ""), day)
@@ -1078,7 +1092,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines = [f"*AEO crawler check — {store.fmt_day(day)}* · {len(urls) - len(unverifiable)} pages × {len(CRAWLERS)} crawlers checked · 0 regressions",
                  "Do next: nothing." if covered or not unverifiable else
                  f"Do next: Owner: let the autopilot runner past bot protection ({len(still)} pages unverifiable, see the action queue).",
-                 *([seen_note[0].upper() + seen_note[1:]] if by_google else []),
+                 *([vantage_note(by_google, still)[0].upper() + vantage_note(by_google, still)[1:]] if by_google else []),
+                 *([ai_note] if ai_note else []),
                  f"sitemap coverage {in_sitemap_share:.0f}% · {coverage['checked_7d']} of {coverage['sitemap_urls']} sitemap URLs "
                  f"checked in 7 days · llms.txt coverage {llms_share:.0f}% · {last}"]
         result["post"] = publish(ctx, "crawler", site, lines)
@@ -1130,12 +1145,32 @@ def vantage_check(site: Site, facts: dict, log=print) -> tuple[set[str], str]:
     return out, "; ".join(why)
 
 
-def google_fetch(sd, urls) -> dict[str, dict]:
+def outside_reach(domain: str, today) -> dict | None:
+    """The owner's recorded fetch of `domain` from an outside address (data/crawl/outside-checks.json) within
+    OUTSIDE_MAX_DAYS: {"checked", "agents"} for the AI crawler user agents that got the real page with no challenge;
+    None without such a record. Information only: it never stands in for a live check and never closes anything."""
+    doc = store.read_json(store.data("crawl", OUTSIDE_CHECKS), {}) or {}
+    e = (doc.get("sites") or {}).get(domain) if isinstance(doc, dict) and isinstance(doc.get("sites"), dict) else None
+    if not isinstance(e, dict):
+        return None
+    try:
+        when = date.fromisoformat(str(e.get("checked") or "")[:10])
+    except ValueError:
+        return None
+    if when > today or (today - when).days > OUTSIDE_MAX_DAYS:
+        return None
+    agents = [a for a, r in (e.get("agents") or {}).items()
+              if isinstance(r, dict) and r.get("real_page") is True and r.get("challenge") is False]
+    return {"checked": str(when), "agents": agents} if agents else None
+
+
+def google_fetch(sd, urls, today=None) -> dict[str, dict]:
     """{url: {"last_crawl", "verdict", "coverage"}} for the pages Google's own last fetch classifies: a URL Inspection
     row (data/search/<domain>/gsc_index.csv) whose page fetch was SUCCESSFUL, with indexing allowed and a last crawl
     date. This is the fallback for pages the runner cannot see (a bot challenge or a refused runner): it says what
     Googlebot got on `last_crawl`, never what any crawler gets today, and nothing about AI crawlers. Pages without
-    such a row are left out (they stay unverifiable)."""
+    such a row are left out (they stay unverifiable), and so are rows whose last crawl is in `today`'s future or more
+    than GOOGLE_FETCH_MAX_DAYS before it."""
     out = {}
     index = getattr(sd, "index", None) or {}
     for u in sorted(urls):
@@ -1145,6 +1180,13 @@ def google_fetch(sd, urls) -> dict[str, dict]:
         crawl = str(r.get("last_crawl") or "")[:10]
         if (r.get("page_fetch") == "SUCCESSFUL" and r.get("indexing_state") == "INDEXING_ALLOWED"
                 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", crawl)):
+            if today is not None:
+                try:
+                    age = (today - date.fromisoformat(crawl)).days
+                except ValueError:
+                    continue
+                if age < 0 or age > GOOGLE_FETCH_MAX_DAYS:
+                    continue
             out[u] = {"last_crawl": crawl, "verdict": r.get("verdict") or "", "coverage": r.get("coverage") or ""}
     return out
 
