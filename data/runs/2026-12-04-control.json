@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-04",
+ "slot": "control",
+ "steps": {
+  "control": {
+   "applied": [
+    {
+     "id": "d-e0232587e1",
+     "at": "2026-12-04T11:09:35.261Z",
+     "applied": "2026-12-04",
+     "kind": "fix",
+     "target": "plantastichaven.com:internal_links",
+     "decision": "enable",
+     "result": "plantastichaven.com:internal_links enabled"
+    }
+   ]
+  },
+  "refresh": {
+   "gearuptofit.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "evidence_pending": 2,
+    "seconds": 0.8
+   },
+   "micegoneguide.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "seconds": 0.0
+   }
+  }
+ },
+ "errors": [],
+ "seconds": 1,
+ "finished": "2026-12-04T11:10:07+00:00"
+}

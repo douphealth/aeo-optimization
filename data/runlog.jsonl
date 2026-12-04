@@ -341,3 +341,12 @@
 {"date": "2026-12-04", "module": "generate", "site": "mysticaldigits.com", "summary": "llms.txt (for answer engines other than Google; Google Search ignores it) with 473 pages (458 missing from the live file)"}
 {"date": "2026-12-04", "module": "generate", "site": "outdoormisting.com", "summary": "llms.txt (for answer engines other than Google; Google Search ignores it) with 20 pages (20 missing from the live file)"}
 {"date": "2026-12-04", "module": "generate", "site": "efficientgptprompts.com", "summary": "llms.txt (for answer engines other than Google; Google Search ignores it) with 491 pages (466 missing from the live file)"}
+{"date": "2026-12-04", "module": "refresh", "site": "gearuptofit.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-04", "module": "refresh", "site": "plantastichaven.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0, \"evidence_pending\": 2}"}
+{"date": "2026-12-04", "module": "refresh", "site": "micegoneguide.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-04", "module": "refresh", "site": "gearuptogrow.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-04", "module": "refresh", "site": "affiliatemarketingforsuccess.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-04", "module": "refresh", "site": "frenchyfab.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-04", "module": "refresh", "site": "mysticaldigits.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-04", "module": "refresh", "site": "outdoormisting.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-04", "module": "refresh", "site": "efficientgptprompts.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}

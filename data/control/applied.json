@@ -1,0 +1,13 @@
+{
+ "applied": [
+  {
+   "id": "d-e0232587e1",
+   "at": "2026-12-04T11:09:35.261Z",
+   "applied": "2026-12-04",
+   "kind": "fix",
+   "target": "plantastichaven.com:internal_links",
+   "decision": "enable",
+   "result": "plantastichaven.com:internal_links enabled"
+  }
+ ]
+}

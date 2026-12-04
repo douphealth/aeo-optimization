@@ -1,0 +1,12 @@
+{
+ "paused": [],
+ "fixes": {
+  "plantastichaven.com": [
+   "affiliate_rel",
+   "meta_trim",
+   "internal_redirect",
+   "duplicate_draft",
+   "internal_links"
+  ]
+ }
+}
