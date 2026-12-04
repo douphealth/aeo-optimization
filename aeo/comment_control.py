@@ -39,6 +39,8 @@ SIMPLE = {"reject": ("refresh", "reject"), "done": ("action", "done"), "dismiss"
 COMMAND = re.compile(r"^/([a-z-]+)\s+(\S+)\s*$")
 LOOKS_LIKE_COMMAND = re.compile(r"^/[a-z-]+(\s+\S+)?\s*$", re.I)   # `/aprove r-1`, `/Pause x`, `/approve`
 EVIDENCE = re.compile(r"^(e\d+)\s*:\s*(.*)$", re.I)
+LINE_BREAK = re.compile(r"\r\n|\r|\n")                       # the line ends a comment box or the dashboard can make
+ODD_BREAK = re.compile("[\x0b\x0c\x1c-\x1f\x85\u2028\u2029]")   # what else str.splitlines() would break at
 WAIVE = re.compile(r"^waive\s*:\s*(.*)$", re.I)
 HELP = ("one command per line: `/approve r-…` (then a `fact-checked` line, `e1: …` evidence lines or a `waive: reason` "
         "line), `/reject r-…`, `/done 12`, `/dismiss 12`, `/pause domain`, `/resume domain`")
@@ -80,8 +82,20 @@ def read(body: str) -> tuple[list[dict], list[str]]:
             block["evidence"] = {k: t for k, v in fields.items() if k != "waive" and (t := _text(v))}
             block["waived"] = _text(fields.get("waive") or [])
 
-    for raw in (body or "").splitlines():
+    for raw in LINE_BREAK.split(body or ""):
         line = raw.strip()
+        if ODD_BREAK.search(raw):
+            # \v, \f, \x1c-\x1e, \x85, \u2028/9 split lines for str.splitlines() but not for a browser or a person:
+            # such a line is text (or not understood), never a command, an evidence start or a fact check
+            if not line:
+                pass
+            elif block is None:
+                stray.append(line)
+            elif field is None:
+                block["unread"].append(line)
+            else:
+                field[-1].append(line)
+            continue
         m = COMMAND.match(line)
         if m and (m.group(1).lower() == "approve" or m.group(1).lower() in SIMPLE):
             close()

@@ -3,7 +3,7 @@ name: AEO comment control
 # Approve, reject and pause from your phone: comment on any issue in this repository with one command per line,
 # e.g. "/approve r-plantastichaven-3426-20261201" followed by "fact-checked" and "e1: ..." lines, "/done 45" or "/pause domain".
 # A new issue whose body holds the same commands works too: the dashboard's buttons open one, prefilled, when its
-# control API is not available. That issue gets one reply saying what was recorded and is then closed.
+# control API is not available. That issue gets one reply saying what was recorded, and is closed once its decision is saved.
 # Only comments and issues by the repository OWNER are read (GitHub's author_association, checked here and again
 # in Python). The text reaches Python through an environment variable, never through the shell. The decision files
 # are committed, then the autopilot workflow is started with command=control, which applies them (and publishes an
@@ -56,6 +56,7 @@ jobs:
           REPLY_FILE: ${{ runner.temp }}/reply.md
         run: python -m aeo comment
       - name: Commit and start the control run
+        id: save
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
@@ -81,6 +82,7 @@ jobs:
             echo "::error::could not push the decisions from issue #$ISSUE; nothing was saved"
             exit 1
           fi
+          echo "saved=yes" >> "$GITHUB_OUTPUT"   # the decision issue is closed only after this
           if gh workflow run aeo-autopilot.yml -f command=control -f post=true; then
             printf '\n\nSaved. Applying now: %s/%s/actions/workflows/aeo-autopilot.yml (when the engine is busy, a later hourly wake-up applies them).\n' \
               "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$REPLY_FILE"
@@ -99,9 +101,11 @@ jobs:
               "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$REPLY_FILE"
           fi
           gh issue comment "$ISSUE" --body-file "$REPLY_FILE"
-      # a decision issue (opened from the dashboard) has done its job once answered; a comment's issue stays as it is
+      # a decision issue (opened from the dashboard) has done its job once its decision is saved and answered; one
+      # with nothing saved (refused, not understood, push failed) stays open with the reply, so the owner can comment
+      # there again. A comment's issue always stays as it is.
       - name: Close the decision issue
-        if: ${{ always() && github.event_name == 'issues' }}
+        if: ${{ always() && github.event_name == 'issues' && steps.save.outputs.saved == 'yes' }}
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}

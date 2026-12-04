@@ -36,7 +36,19 @@ def test_issue_body_reads_like_a_comment_crlf_included():
     assert json.loads(note) == {"fact_checked": True, "evidence": {"e1": "I grew it on a north sill\n\nfor two winters."}, "waived": "none"}
 
 
-@pytest.mark.parametrize("assoc, ok", [("OWNER", True), ("COLLABORATOR", False), ("MEMBER", False), ("CONTRIBUTOR", False),
+@pytest.mark.parametrize("sep", ["\x0b", "\x0c", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"])
+def test_a_command_hidden_behind_a_line_break_only_python_sees_is_never_read(sep):
+    """Review nit 1, parser side: these split lines for str.splitlines() but not in a comment box or the dashboard."""
+    cmds, stray = comment_control.read(f"/approve r-1\nfact-checked\ne1: I grew it{sep}/reject r-other-1")
+    assert [(c["kind"], c["decision"]) for c in cmds] == [("refresh", "approve")]
+    assert cmds[0]["unread"] == [f"e1: I grew it{sep}/reject r-other-1"] and cmds[0]["evidence"] == {}   # refused, shown back
+    assert comment_control.parse(f"{sep}/pause plantastichaven.com") == []
+    assert comment_control.read(f"ok{sep}/pause a.com")[1] == [f"ok{sep}/pause a.com"]   # listed as not understood
+    assert comment_control.parse("/done 4\r\n/dismiss 5\r/pause a.com") == [
+        ("action", "4", "done", ""), ("action", "5", "dismiss", ""), ("site", "a.com", "pause", "")]
+
+
+@pytest.mark.parametrize("assoc, ok",[("OWNER", True), ("COLLABORATOR", False), ("MEMBER", False), ("CONTRIBUTOR", False),
                                        ("FIRST_TIME_CONTRIBUTOR", False), ("NONE", False), ("owner", False), ("", False), (None, False)])
 def test_only_the_owner_is_authorized(assoc, ok):
     assert comment_control.authorized(assoc) is ok
@@ -97,6 +109,14 @@ def test_workflow_reads_new_issues_for_the_owner_only_and_closes_them():
         assert "github.event.issue.body" not in run and "github.event.comment.body" not in run   # only ever via env
     close = next(s for s in job["steps"] if s.get("name") == "Close the decision issue")
     assert "github.event_name == 'issues'" in close["if"] and "always()" in close["if"] and "gh issue close" in close["run"]
+    # closed only when the decision was saved (review nit 5): refused or unpushed ones stay open with the reply
+    assert "steps.save.outputs.saved == 'yes'" in close["if"]
+    save = next(s for s in job["steps"] if s.get("name") == "Commit and start the control run")
+    assert save["id"] == "save"
+    run = save["run"]
+    assert 'echo "saved=yes" >> "$GITHUB_OUTPUT"' in run
+    assert run.index("if git diff --cached --quiet; then exit 0; fi") < run.index('if [ "$pushed" != yes ]') \
+        < run.index('echo "saved=yes"') < run.index("gh workflow run")
     # one concurrency group per comment or issue: quick decisions from the dashboard never cancel each other
     group = wf["concurrency"]["group"]
     assert "github.event.issue.number" in group and "github.event.comment.id" in group and wf["concurrency"]["cancel-in-progress"] is False
@@ -181,7 +201,8 @@ def test_one_public_comment_per_slot_on_the_labelled_issue(github, monkeypatch):
                      "action #12 waits; https://a.com/p/#2 too"],
                     source="reports/2026-12-04/weekly-dm.md")
     notify.dm_owner(['[B] profile · bio is "x"; needs your login or decision.', "token is editor:abcd efgh ijkl",
-                     "Edit → https://b.com/about/"], source="reports/2026-12-04/entity-dm.md")
+                     "Edit → https://b.com/about/", "password: hunter2hunter2", "key ghp_" + "a1B2" * 9 + " was seen"],
+                    source="reports/2026-12-04/entity-dm.md")
     assert notify.flush_inbox("morning", TODAY) == {"issue": 7, "status": 201}
     posts = [c for c in calls if c[0] == "POST"]
     assert len(posts) == 1 and posts[0][1].endswith("/issues/7/comments")
@@ -192,12 +213,38 @@ def test_one_public_comment_per_slot_on_the_labelled_issue(github, monkeypatch):
     assert "@" not in body and "example.com" not in body and "abcd efgh" not in body and "utm_source" not in body
     assert "user:pw9" not in body and "see https://a.com/x and 1password" in body
     assert "action \\#12 waits; https://a.com/p/#2 too" in body                    # no issue cross-link, URLs intact
-    assert "needs your login" not in body and "a line about access is left out of this public issue (see reports/2026-12-04/entity-dm.md)" in body
+    # entity.py's main DM line is prose about a login, not a credential: it stays (review nit 3)
+    assert 'profile · bio is "x"; needs your login or decision.' in body and "token is [left out]" in body
+    assert "hunter2" not in body and "a1B2a1B2" not in body and "key [left out] was seen" in body
+    assert body.count("(a line carrying a credential is left out of this public issue (see reports/2026-12-04/entity-dm.md))") == 1
     # the same slot never gets a second comment; a slot with nothing for the owner gets none
     notify.dm_owner(["[A] later"])
     assert notify.flush_inbox("morning", TODAY) is None
     assert notify.flush_inbox("afternoon", TODAY) is None
     assert len([c for c in calls if c[0] == "POST"]) == 1
+
+
+@pytest.mark.parametrize("line, shown", [
+    ("see other/repo#12 and GH-5", "see `other/repo#12` and `GH-5`"),
+    ("PR https://github.com/x/y/pull/9 and https://github.com/x/y/issues/3#issuecomment-1",
+     "PR `https://github.com/x/y/pull/9` and `https://github.com/x/y/issues/3#issuecomment-1`"),
+    ("page https://a.com/p#2 and a.com/guide#3", "page https://a.com/p#2 and a.com/guide#3"),   # page anchors stay links
+    ("action #12", "action \\#12"),
+])
+def test_inbox_text_never_links_another_issue(line, shown):
+    assert notify.public_text(line) == shown
+
+
+@pytest.mark.parametrize("line", ["the site needs your login or decision", "Sign in to Search Console > Settings",
+                                  "3 tokens disallowed in robots.txt", "secrets are never shown", "login page /wp-login.php is slow"])
+def test_prose_about_access_stays(line):
+    assert notify.public_text(line) == line
+
+
+@pytest.mark.parametrize("line", ["password: x1", "API key = abc123", "token=abc123", "Authorization: Bearer abcdefgh1234",
+                                  "https://hooks.slack.com/services/T/B/x", "client_secret: zz"])
+def test_lines_carrying_a_credential_are_left_out(line):
+    assert notify.public_text(line, "reports/d/x-dm.md") == "(a line carrying a credential is left out of this public issue (see reports/d/x-dm.md))"
 
 
 def test_the_inbox_issue_is_created_with_its_label_when_missing(github, monkeypatch):
@@ -341,6 +388,24 @@ def test_refresh_text_the_parser_would_misread_takes_the_workflow_route(dash, mo
                   "type:ev-0=" + text, "click:Approve refresh")
     assert out["opened"] == []                                   # never a body read differently, or one that @-mentions
     assert "Run workflow" in out["panel"] and f"refresh {REFRESH['id']} approve" in out["panel"]
+
+
+@pytest.mark.parametrize("text", ["I grew it\x0b/reject r-other-1", "I grew it\u2028/reject r-other-1", "ok\x1c/pause a.com"])
+def test_line_breaks_only_python_sees_take_the_workflow_route(dash, monkeypatch, text):
+    """Review nit 1: Python's splitlines() breaks at \\v, \\f, \\x1c-\\x1e, \\x85 and \\u2028/9; the page never sends
+    such text in an issue."""
+    _session(monkeypatch, "access-off")
+    out = _render(dash, "2026-12-04T08:00:00Z", f"refresh/{REFRESH['id']}", "click:Approve", "check:fc-box",
+                  "type:ev-0=" + text, "click:Approve refresh")
+    assert out["opened"] == [] and "Run workflow" in out["panel"]
+
+
+def test_before_the_session_check_answers_nothing_leaves_for_github(dash, monkeypatch):
+    """Review nit 4: a signed-in owner who clicks before /api/session answers must not be sent to GitHub."""
+    _session(monkeypatch, "pending")
+    out = _render(dash, "2026-12-04T08:00:00Z", "actions", "click:Done", "click:#run-btn")
+    assert out["chip"] == "Checking…" and out["opened"] == []
+    assert "Checking whether this page can act for you" in out["panel"]
 
 
 def test_signed_in_session_keeps_the_control_api_path(dash, monkeypatch):

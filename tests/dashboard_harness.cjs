@@ -5,7 +5,9 @@
 // prints JSON: {"header": text, "nav": [visible menu items], "chip": remote chip text, "views": {view: {"title": text, "main": text}},
 //   "opened": [URLs given to window.open], "panel": the side panel's text, "toast": text, "api": [/api/* requests]}.
 // No network: /api/session answers as HARNESS_SESSION says ("write": signed in; "access-off": Cloudflare Access not
-// configured, as the live site answers today; unset: no control API), and every other /api/* request is refused.
+// configured, as the live site answers today; "pending": the check never answers; unset: no control API), and every
+// other /api/* request is refused. The process exits once the JSON is written (a pending check or a toast timer never
+// holds it open).
 "use strict";
 const fs = require("fs");
 const [appPath, dataPath, nowIso, ...hashes] = process.argv.slice(2);
@@ -64,6 +66,7 @@ Object.assign(globalThis, {
       apiCalls.push(String(url));
       if (url === "/api/session" && SESSION === "write") return jsonResp({ write: true, user: "owner", reason: "" });
       if (url === "/api/session" && SESSION === "access-off") return jsonResp({ write: false, user: null, reason: "Cloudflare Access is not configured for remote control" });
+      if (url === "/api/session" && SESSION === "pending") return new Promise(() => {});
     }
     throw new Error("no network in tests");
   },
@@ -105,5 +108,5 @@ const fire = (el, type) => (el.listeners[type] || []).forEach((fn) => fn({ type,
     await tick();
   }
   Object.assign(out, { opened, api: apiCalls, panel: ids["panel-body"] ? ids["panel-body"].textContent : "", toast: ids.toast ? ids.toast.textContent : "" });
-  process.stdout.write(JSON.stringify(out));
+  process.stdout.write(JSON.stringify(out), () => process.exit(0));
 })().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });

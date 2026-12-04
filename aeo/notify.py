@@ -13,8 +13,8 @@ Owner inbox without a delivery secret: when no owner-DM channel is set and the e
 DM text is held for the run slot instead and `flush_inbox` adds it as ONE comment to the repository's open issue
 titled "AEO inbox" (label aeo-inbox; created when missing) with the workflow's own GITHUB_TOKEN. The repository is
 public, so the comment carries only the DM lines the engine already commits to reports/<date>/<module>-dm.md,
-scrubbed again here: no e-mail address, no line about logins, passwords, tokens or keys (the report file path is
-given instead), no value of a secret in this run's environment and no @-mention. Outside Actions nothing is held.
+scrubbed again here: no e-mail address, no line carrying a credential such as a password or a key with its value
+(the report file path is given instead), no link to another issue or pull request, no value of a secret in this run's environment and no @-mention. Outside Actions nothing is held.
 """
 from __future__ import annotations
 
@@ -32,14 +32,24 @@ INBOX_MAX = 60000                   # GitHub's comment limit is 65,536 character
 GITHUB_API = "https://api.github.com"
 REPO_SLUG = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-PRIVATE = re.compile(r"\bpass(word|wd|phrase|code)|secret|token|api[ _-]?key|credential|\blog ?in\b|\blogins\b|"
-                     r"\bsign[ -]?in\b|\b2fa\b|\botp\b|one[- ]time code|webhook|bearer|authori[sz]ation|"
-                     r"application password|WP_AUTH", re.I)
+# a line that carries a credential (not one that only says "needs your login"): a password, a key, token or secret
+# given a value, a bearer or basic credential, a private key, a webhook address
+PRIVATE = re.compile(r"\bpass(word|wd|phrase|code)\b|"
+                     r"\b(token|secret|api[ _-]?key|access[ _-]?key|client[ _-]?secret|auth|credentials?|otp)\s*[:=]\s*\S|"
+                     r"\b(bearer|basic)\s+[A-Za-z0-9._~+/=-]{8,}|-----BEGIN [A-Z ]*PRIVATE KEY|"
+                     r"hooks\.slack\.com/|discord(app)?\.com/api/webhooks/|api\.telegram\.org/bot", re.I)
+# credential shapes that need no label (GitHub, OpenAI/Anthropic, Slack, AWS, Google keys): the value is cut, the line stays
+TOKEN_SHAPE = re.compile(r"\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|"
+                         r"xox[abprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,})")
 SECRET_ENV = re.compile(r"TOKEN|SECRET|KEY|PASSWORD|WEBHOOK|AUTH|CREDENTIAL|SERVICE_ACCOUNT", re.I)
 QUERY = re.compile(r"(https?://[^\s?#]+)\?[^\s#]*")
 USERINFO = re.compile(r"(https?://)[^/\s@]+@")
 MENTION = re.compile(r"(?<![\w`])@(?=[A-Za-z0-9])")   # GitHub logins may start with a digit
 ISSUE_REF = re.compile(r"(?<![\w&/#\\])#(?=\d)")
+# references that would link and cross-reference another issue or pull request: owner/repo#12, GH-5, and
+# github.com issue, pull or discussion addresses; shown as code instead
+GH_URL = re.compile(r"https?://(?:www\.)?github\.com/[\w.-]+/[\w.-]+/(?:issues|pull|discussions)/\d+[^\s`]*", re.I)
+REPO_REF = re.compile(r"(?<![\w.:/`-])[A-Za-z0-9-]+/[\w.-]+#\d+\b|(?<![\w`-])[Gg][Hh]-\d+\b")   # owners have no dots
 
 
 def disable() -> None:
@@ -111,9 +121,10 @@ def inbox_in_use() -> bool:
 
 
 def public_text(text: str, source: str = "") -> str:
-    """`text` as it may appear in the public repository: secret values of this run's environment, e-mail addresses,
-    URL query strings and @-mentions taken out, and a line about logins, passwords, tokens or keys replaced by a
-    pointer to the committed report file."""
+    """`text` as it may appear in the public repository: secret values of this run's environment, credential-shaped
+    values, e-mail addresses, URL logins and query strings and @-mentions taken out, references to other issues or
+    pull requests shown as code, and a line that carries a credential (a password, a key or token with its value)
+    replaced by a pointer to the committed report file. Prose such as "needs your login" stays."""
     for k, v in os.environ.items():
         v = (v or "").strip()
         if len(v) >= 6 and SECRET_ENV.search(k) and v in text:
@@ -122,11 +133,15 @@ def public_text(text: str, source: str = "") -> str:
     where = f" (see {source})" if source else ""
     for line in text.splitlines():
         if PRIVATE.search(line):
-            out.append(f"(a line about access is left out of this public issue{where})")
+            out.append(f"(a line carrying a credential is left out of this public issue{where})")
             continue
-        line = EMAIL.sub("[e-mail left out]", USERINFO.sub(r"\1", line))
-        # `#12` would link (and cross-reference) issue 12 of this repository: shown as text instead
-        out.append(ISSUE_REF.sub(r"\\#", MENTION.sub("", QUERY.sub(r"\1", line))))
+        line = TOKEN_SHAPE.sub("[left out]", line)
+        line = EMAIL.sub("[e-mail left out]", USERINFO.sub(r"\1", QUERY.sub(r"\1", line)))
+        line = MENTION.sub("", line)
+        # links to other issues and pull requests would cross-reference them: code instead; a bare `#12` (issue 12
+        # of this repository) is escaped
+        line = REPO_REF.sub(lambda m: f"`{m.group(0)}`", GH_URL.sub(lambda m: f"`{m.group(0)}`", line))
+        out.append(ISSUE_REF.sub(r"\\#", line))
     return _clean(out)
 
 

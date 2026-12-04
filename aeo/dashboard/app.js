@@ -284,10 +284,11 @@
   /* ---------------- the GitHub route (no control API session) ----------------
      Without a signed-in control API session, a decision button opens a new GitHub issue in a new tab with the command
      the comment parser reads (aeo/comment_control.py) already in its body; .github/workflows/aeo-comment-control.yml
-     records it for the repository owner only, replies once and closes the issue. "Run now" opens the autopilot
+     records it for the repository owner only, replies once and closes the issue when the decision was saved. "Run now" opens the autopilot
      workflow's page, where GitHub shows "Run workflow". Nothing is sent from this page itself. */
   const ghRepo = () => (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo()) ? repo() : "");
-  const viaGitHub = () => !remote.write && !!ghRepo();
+  // only once the session check has answered: until then a signed-in owner's click must not leave for GitHub
+  const viaGitHub = () => remote.checked && !remote.write && !!ghRepo();
   const workflowUrl = () => (ghRepo() ? `https://github.com/${ghRepo()}/actions/workflows/aeo-autopilot.yml` : "");
   const inboxUrl = () => (ghRepo() ? `https://github.com/${ghRepo()}/issues?q=is%3Aissue%20is%3Aopen%20label%3Aaeo-inbox` : "");
   // kind|decision → the comment command (aeo/comment_control.py SIMPLE); a refresh approval is built by approveBody
@@ -312,6 +313,8 @@
     if (!/^[^\s@]+$/.test(id) || !note.fact_checked) return null;
     const out = [`/approve ${id}`, "fact-checked"];
     const field = (key, text) => {
+      // Python's splitlines() also breaks lines at these, where this page would see one line: never sent that way
+      if (/[\r\x0b\x0c\x1c-\x1f\x85\u2028\u2029]/.test(String(text))) return false;
       const lines = String(text).split(/\r?\n/).map((l) => l.trim());
       // a line the parser would misread, or an @-mention the new issue would send: the workflow route instead
       if (lines.some((l) => l && parserLine(l)) || /(^|[^\w`])@[A-Za-z0-9]/.test(String(text))) return false;
@@ -621,7 +624,7 @@
   function remoteLine() {
     if (!remote.checked) return "Checking whether this page can act for you…";
     if (remote.write) return `Signed in as ${remote.user || "owner"}.`;
-    if (viaGitHub()) return "This page acts through GitHub: the button opens a new issue with the command filled in. Submit it, and the engine records the decision (for the repository owner only), replies there and closes the issue.";
+    if (viaGitHub()) return "This page acts through GitHub: the button opens a new issue with the command filled in. Submit it, and the engine records the decision (for the repository owner only), replies there and closes the issue once it is saved.";
     if (remote.available) return `This page is read-only for you (${remote.reason}), so here is the same step to run yourself.`;
     return `Remote control is off here (${remote.reason}), so here is the same step to run yourself.`;
   }
@@ -840,7 +843,7 @@
       const viaIssue = viaGitHub() ? issueUrl(`AEO: approve the refresh of ${pagePath(r.url)}`, approveBody(r.id, note)) : null;
       if (viaIssue) {
         openTab(viaIssue);
-        fill(out, h("p", { class: "note" }, "A GitHub issue with this approval opened in a new tab. Submit it: the engine records the approval, replies with what will go on the page word for word, and closes the issue. ",
+        fill(out, h("p", { class: "note" }, "A GitHub issue with this approval opened in a new tab. Submit it: the engine records the approval, replies with what will go on the page word for word, and closes the issue once it is saved. ",
           link(viaIssue, "Open it again")));
         return;
       }
@@ -2594,7 +2597,7 @@
         viaGitHub() ? card(h("div", { class: "run-status" }, h("span", { class: "big-dot good", "aria-hidden": "true" }),
           h("div", null, h("strong", null, "Acts through GitHub"),
             h("div", { class: "meta" }, "A decision button opens a new GitHub issue with the command filled in. Submit it: the engine records the decision " +
-              "(only for the repository owner), replies with what it recorded and closes the issue. Run now opens the autopilot workflow, where GitHub shows Run workflow."))),
+              "(only for the repository owner), replies with what it recorded and closes the issue once it is saved (otherwise it stays open with the reason). Run now opens the autopilot workflow, where GitHub shows Run workflow."))),
           h("ul", { class: "plain" },
             h("li", null, link(workflowUrl(), "Autopilot workflow (Run workflow)")),
             h("li", null, link(inboxUrl(), "Owner inbox: the AEO inbox issue"), " · messages for you when no Telegram, Slack or Discord channel is set"),

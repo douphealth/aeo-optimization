@@ -136,7 +136,8 @@ The control API below is optional. Without a signed-in session (`/api/session` a
 - **Submitting the issue** starts `.github/workflows/aeo-comment-control.yml` (`issues: opened`). Only an issue
   whose author is the repository OWNER is read (GitHub's `author_association`, checked by the workflow and again by
   `aeo comment`); the decision files are committed exactly as for a comment, the control run is started, the
-  issue gets one reply saying what was recorded (or why not), and it is closed.
+  issue gets one reply saying what was recorded (or why not). It is closed once its decision is saved; when nothing
+  was saved it stays open with the reply, and a comment there with the corrected command works.
 - **Run now** opens `https://github.com/<repository>/actions/workflows/aeo-autopilot.yml`, where GitHub shows
   Run workflow.
 
@@ -150,7 +151,8 @@ with the label `aeo-inbox` (created when missing), using the workflow's own `GIT
 job has `issues: write`). A slot with nothing for the owner adds nothing; outside Actions nothing happens. The
 repository is public, so the comment repeats only what the engine already commits to `reports/<date>/<module>-dm.md`,
 scrubbed again: no e-mail address, no URL query string, no value of a secret from the run's environment, no
-@-mention, and a line about logins, passwords, tokens or keys is replaced by a pointer to the report file. The run
+@-mention, references to other issues or pull requests shown as code, and a line carrying a credential (a password,
+a key or token with its value) replaced by a pointer to the report file (prose such as "needs your login" stays). The run
 record (`data/runs/<day>-<slot>.json`) carries `inbox: {"issue", "status"}`. The doctor records `inbox: true` in
 `data/connections.json` when the run could write the inbox, and the dashboard's "Unlock next" then counts the
 delivery step as done.
