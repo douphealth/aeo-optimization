@@ -1,3 +1,25 @@
+- 2026-12-05 published https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/; indexing: GSC inspection queued for 2026-12-07
+- 2026-12-05 published https://efficientgptprompts.com/nonfiction-crafting-informative-and-captivating-narratives/; indexing: GSC inspection queued for 2026-12-07
+- 2026-12-05 published https://efficientgptprompts.com/horror-spine-tingling-scares-supernatural-phenomena-and-psychological-thrills/; indexing: GSC inspection queued for 2026-12-07
+- 2026-12-05 published https://efficientgptprompts.com/everyday-heroes-childrens-stories/; indexing: GSC inspection queued for 2026-12-07; fixes: fix og:image (403)
+- 2026-12-05 published https://efficientgptprompts.com/dystopian-world-ya-prompts/; indexing: GSC inspection queued for 2026-12-07; fixes: fix og:image (403)
+- 2026-12-05 published https://efficientgptprompts.com/alien-encounter-horror-prompts/; indexing: GSC inspection queued for 2026-12-07; fixes: fix og:image (403)
+- 2026-12-05 published https://efficientgptprompts.com/cult-and-ritual-horror-writing-ideas/; indexing: GSC inspection queued for 2026-12-07
+- 2026-12-05 published https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-05 published https://efficientgptprompts.com/ai-prompts-for-esg-reporting-and-csr-analysis/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-05 published https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-05 published https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/epic-quests-and-heroic-journeys/: indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/long-distance-relationship-challenges/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/love-in-the-time-of-war/: Discovered - currently not indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/love-triangle-tensions/: indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/medieval-times-life-in-castles/: indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/parallel-universe-exploration/: indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/sci-fi-universe-concepts/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/the-abandoned-asylum-secrets/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/the-crusades-religion-and-conflict/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://efficientgptprompts.com/unconventional-love-stories/: URL is unknown to Google
 - 2026-12-04 published https://efficientgptprompts.com/technology-and-society-essay-prompts/; indexing: GSC inspection queued for 2026-12-06; fixes: fix og:image (404)
 - 2026-12-04 published https://efficientgptprompts.com/into-the-abyss-horror-prompts/; indexing: GSC inspection queued for 2026-12-06
 - 2026-12-04 published https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/; indexing: GSC inspection queued for 2026-12-06

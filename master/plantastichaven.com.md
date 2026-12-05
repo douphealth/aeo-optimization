@@ -104,6 +104,9 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 
 ## Changelog
 
+- 2026-12-05 published https://plantastichaven.com/bonnie-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-05 GSC inspection of https://plantastichaven.com/how-often-to-water-pothos/: indexed
+- 2026-12-05 GSC inspection of https://plantastichaven.com/pothos-yellow-leaves/: indexed
 - 2026-12-04 published https://plantastichaven.com/why-is-my-philodendron-turning-brown/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/philodendron-gloriosum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/philodendron-imperial-red-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
@@ -181,10 +184,7 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 - 2026-12-03 recovered https://plantastichaven.com/where-to-buy-a-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/is-your-spider-plant-dying/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/spider-plant-leaves-bending/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/orange-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/philodendron-leaves-curling-and-yellow/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-01 published https://plantastichaven.com/philodendron-propagation-methods-guide/; indexing: IndexNow skipped, GSC indexed; fixes: restore HTTP 200 (Googlebot got 403)
-_… 79 older lines in data/sections/plantastichaven.com/_
+_… 82 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

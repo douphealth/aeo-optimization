@@ -68,6 +68,14 @@ Non-overlapping estimate: **+0 organic clicks a month** across 10 pages after co
 
 ## Changelog
 
+- 2026-12-05 GSC inspection of https://micegoneguide.com: indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/how-to-remove-mice-droppings-safely/: indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/mouse-cleanup-safety/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/mouse-elimination-plan/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/rodent-infestation-cleanup-protocols/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/where-to-place-mouse-traps/: indexed
 - 2026-12-04 GSC inspection of https://micegoneguide.com/mouse-traps-baits/: indexed
 - 2026-12-03 published https://micegoneguide.com; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-03 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
@@ -140,15 +148,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 10 pages after co
 - 2026-11-29 published https://micegoneguide.com/rats-vs-mice-whats-the-difference/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); add to llms.txt
 - 2026-11-29 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-29 published https://micegoneguide.com/foods-that-attract-mice/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-29 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (15 Q&A visible)
-- 2026-11-29 published https://micegoneguide.com/mice-allergy-risks/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://micegoneguide.com/safely-remove-mice/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-29 published https://micegoneguide.com/peppermint-oil-for-mouse-repellent/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://micegoneguide.com/humane-mouse-traps/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible); add to llms.txt
-- 2026-11-29 published https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://micegoneguide.com/how-to-get-rid-of-mice-in-car/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-_… 42 older lines in data/sections/micegoneguide.com/_
+_… 50 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

@@ -1,3 +1,11 @@
+- 2026-12-05 GSC inspection of https://micegoneguide.com: indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/how-to-remove-mice-droppings-safely/: indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/mouse-cleanup-safety/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/mouse-elimination-plan/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/rodent-infestation-cleanup-protocols/: Crawled - currently not indexed
+- 2026-12-05 GSC inspection of https://micegoneguide.com/where-to-place-mouse-traps/: indexed
 - 2026-12-04 GSC inspection of https://micegoneguide.com/mouse-traps-baits/: indexed
 - 2026-12-03 published https://micegoneguide.com; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-03 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05

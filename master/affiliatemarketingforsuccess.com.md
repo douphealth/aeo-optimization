@@ -101,6 +101,9 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 
 ## Changelog
 
+- 2026-12-05 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema
+- 2026-12-05 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/; indexing: GSC inspection queued for 2026-12-07
+- 2026-12-05 GSC inspection of https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/: URL is unknown to Google
 - 2026-12-04 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-06; fixes: add Article/BlogPosting schema
 - 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/: URL is unknown to Google
 - 2026-12-04 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/: URL is unknown to Google
@@ -178,10 +181,7 @@ Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after co
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/surfer-ai/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/review/scalenut-review/; indexing: IndexNow report-only, GSC not inspected
-_… 19 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 22 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

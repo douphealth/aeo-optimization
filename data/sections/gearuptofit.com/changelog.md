@@ -1,3 +1,68 @@
+- 2026-12-05 published https://gearuptofit.com/review/nike-pegasus-turbo-review/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (73 chars)
+- 2026-12-05 published https://gearuptofit.com/review/bowflex-selecttech-552/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (70 chars)
+- 2026-12-05 published https://gearuptofit.com/running/garmin-enduro-3/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (73 chars)
+- 2026-12-05 published https://gearuptofit.com/fitness/mobility-training/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (83 chars)
+- 2026-12-05 published https://gearuptofit.com/running/running-outside-for-beginners/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (68 chars)
+- 2026-12-05 published https://gearuptofit.com/review/garmin-instinct-2x-review/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (84 chars)
+- 2026-12-05 published https://gearuptofit.com/review/best-running-shoes-for-overpronation/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (72 chars)
+- 2026-12-05 published https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (69 chars)
+- 2026-12-05 published https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (75 chars)
+- 2026-12-05 published https://gearuptofit.com/nutrition/ranking-the-best-choline-supplements/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (78 chars)
+- 2026-12-05 published https://gearuptofit.com/nutrition/ranking-the-best-raspberry-ketone-supplements/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (76 chars)
+- 2026-12-05 published https://gearuptofit.com/fitness/exercising-with-kids/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (66 chars)
+- 2026-12-05 published https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise/; indexing: GSC inspection queued for 2026-12-06; fixes: fix 1 broken internal link(s), e.g. https://gearuptofit.com/author/alex/
+- 2026-12-05 published https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (76 chars)
+- 2026-12-05 published https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (83 chars)
+- 2026-12-05 published https://gearuptofit.com/running/does-running-give-you-abs/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (80 chars)
+- 2026-12-05 published https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (70 chars)
+- 2026-12-05 published https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (81 chars)
+- 2026-12-05 published https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/; indexing: GSC inspection queued for 2026-12-06
+- 2026-12-05 published https://gearuptofit.com/fitness/how-long-does-it-take-to-walk-2-miles/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (79 chars)
+- 2026-12-05 published https://gearuptofit.com/weight-loss/how-to-lose-weight-after-a-tummy-tuck/; indexing: GSC inspection queued for 2026-12-06
+- 2026-12-05 published https://gearuptofit.com/review/best-yoga-mats-for-beginners/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (76 chars)
+- 2026-12-05 published https://gearuptofit.com/fitness/how-many-calories-does-hiit-burn/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (71 chars)
+- 2026-12-05 published https://gearuptofit.com/review/polar-pacer-pro-gps-watch/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (70 chars)
+- 2026-12-05 published https://gearuptofit.com/review/apple-watch-ultra-2/; indexing: GSC inspection queued for 2026-12-06
+- 2026-12-05 published https://gearuptofit.com/review/coros-pace-3-review/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (73 chars)
+- 2026-12-05 published https://gearuptofit.com/review/best-shoes-for-rowing/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (80 chars)
+- 2026-12-05 published https://gearuptofit.com/review/suunto-5-peak-review/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (87 chars)
+- 2026-12-05 published https://gearuptofit.com/fitness/personalized-workout-plan/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (70 chars)
+- 2026-12-05 published https://gearuptofit.com/review/amazfit-gtr-4-review/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (76 chars)
+- 2026-12-05 published https://gearuptofit.com/review/fitbit-sense-2-review/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (72 chars)
+- 2026-12-05 published https://gearuptofit.com/review/upright-go-s-posture-trainer-review/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (79 chars)
+- 2026-12-05 published https://gearuptofit.com/review/apple-watch-vs-garmin/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (74 chars)
+- 2026-12-05 published https://gearuptofit.com/review/amazfit-band-7/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (80 chars)
+- 2026-12-05 published https://gearuptofit.com/review/on-cloudsurfer-2/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (75 chars)
+- 2026-12-05 published https://gearuptofit.com/review/adidas-adios-pro-4-vs-nike-alphafly-3/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (93 chars)
+- 2026-12-05 published https://gearuptofit.com/review/garmin-forerunner-970/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (77 chars)
+- 2026-12-05 published https://gearuptofit.com/review/oneplus-watch-3/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (73 chars)
+- 2026-12-05 published https://gearuptofit.com/review/garmin-fenix-8-pro/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (80 chars)
+- 2026-12-05 published https://gearuptofit.com/review/garmin-venu-4/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (73 chars)
+- 2026-12-05 recovered https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/; indexing: GSC not inspected; fixes: shorten the title (76 chars)
+- 2026-12-05 recovered https://gearuptofit.com/fitness-and-health-calculators/fat-loss-protein-calculator/; indexing: GSC not inspected; fixes: shorten the title (77 chars)
+- 2026-12-05 recovered https://gearuptofit.com/running/running-for-weight-loss/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-05 recovered https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/; indexing: GSC not inspected; fixes: shorten the title (79 chars)
+- 2026-12-05 recovered https://gearuptofit.com/weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/; indexing: GSC not inspected; fixes: shorten the title (66 chars)
+- 2026-12-05 recovered https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/; indexing: GSC not inspected; fixes: shorten the title (78 chars)
+- 2026-12-05 recovered https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/; indexing: GSC not inspected; fixes: shorten the title (78 chars)
+- 2026-12-05 recovered https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/; indexing: GSC not inspected; fixes: fix 1 broken internal link(s), e.g. https://gearuptofit.com/calculate-bmi-bmr-and-whr-now/
+- 2026-12-05 recovered https://gearuptofit.com/nutrition/ranking-the-best-stevia/; indexing: GSC not inspected; fixes: shorten the title (68 chars)
+- 2026-12-05 recovered https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
+- 2026-12-05 recovered https://gearuptofit.com/fitness/how-much-rest-between-hiit-workouts/; indexing: GSC not inspected; fixes: shorten the title (74 chars)
+- 2026-12-05 recovered https://gearuptofit.com/nutrition/21-nutritious-sports-snacks-for-kids/; indexing: GSC not inspected; fixes: shorten the title (69 chars)
+- 2026-12-05 recovered https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/; indexing: GSC not inspected; fixes: shorten the title (82 chars)
+- 2026-12-05 recovered https://gearuptofit.com/review/best-running-shoes/; indexing: GSC not inspected; fixes: shorten the title (80 chars); shorten the meta description (185 chars)
+- 2026-12-05 recovered https://gearuptofit.com/; indexing: GSC not inspected; fixes: shorten the title (72 chars); add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-05 recovered https://gearuptofit.com/shoe-finder/; indexing: GSC not inspected; fixes: shorten the title (69 chars); add Article/BlogPosting schema
+- 2026-12-05 recovered https://gearuptofit.com/blog/; indexing: GSC not inspected; fixes: set an og:image
+- 2026-12-05 GSC inspection of https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/: URL is unknown to Google
+- 2026-12-05 GSC inspection of https://gearuptofit.com/fitness/breathwork-athletic-performance/: URL is unknown to Google
+- 2026-12-05 GSC inspection of https://gearuptofit.com/fitness/crossfit-vs-pilates/: URL is unknown to Google
+- 2026-12-05 GSC inspection of https://gearuptofit.com/review/best-racquetball-glove/: URL is unknown to Google
+- 2026-12-05 GSC inspection of https://gearuptofit.com/review/best-sports-watches-for-triathletes/: URL is unknown to Google
+- 2026-12-05 GSC inspection of https://gearuptofit.com/review/garmin-forerunner-965-review/: URL is unknown to Google
+- 2026-12-05 GSC inspection of https://gearuptofit.com/running/why-are-you-running/: URL is unknown to Google
+- 2026-12-05 GSC inspection of https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/: URL is unknown to Google
 - 2026-12-04 published https://gearuptofit.com/fitness/swimming-workouts-for-runners/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (82 chars)
 - 2026-12-04 published https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/; indexing: GSC inspection queued for 2026-12-06; fixes: shorten the title (66 chars)
 - 2026-12-04 published https://gearuptofit.com/fitness/crossfit-for-endurance/; indexing: GSC inspection queued for 2026-12-06
