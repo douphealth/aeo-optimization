@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 109 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 17
+- Open actions: 13
 - Google index: 38/109 sitemap URLs indexed (35%) · 18 crawled-not-indexed · 38 discovered · 14 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 5 clicks · 1597 impressions · position 34.3 · 4 findings (period-over-period (api))
 - 90-day plan: +9 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,23 +17,23 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 136 | put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg | crawler monitor | Eng | open | 2026-11-30 |  |
-| 208 | put the URLs back in llms.txt on 3 page(s), e.g. https://amazon.com/dp/B077K8JVW4 | crawler monitor | Eng | open | 2026-12-02 |  |
-| 154 | Stop bulk date changes: 9 of 85 posts (11%) on gearuptogrow.com changed their sitemap date on 2026-11-30, 5 of them engine saves. Change a page's date only with | quality | Owner | open | 2026-12-01 |  |
-| 178 | replace the intro on https://gearuptogrow.com/personal-development/self-improvement/ with the drafted answer to "Self-Improvement That Feels Useful, Not Overwhe | docs pass | unassigned | open | 2026-12-01 |  |
-| 179 | replace the intro on https://gearuptogrow.com/learning/ with the drafted answer to "Learning Hub: The Complete Practical System" | docs pass | unassigned | open | 2026-12-01 |  |
-| 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
-| 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | Eng | open | 2026-12-01 |  |
+| 154 | Stop bulk date changes: 9 of 85 posts (11%) on gearuptogrow.com changed their sitemap date on 2026-11-30, 5 of them engine saves. Change a page's date only with | quality | owner | open | 2026-12-01 |  |
+| 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | open | 2026-11-30 |  |
+| 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | owner | open | 2026-12-01 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 76 | concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
-| 77 | 52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 77 | 52 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 106 | add internal links to 4 pages that need them (plan: data/links/gearuptogrow.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
-| 127 | Build on momentum for "context switching": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
-| 128 | Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
-| 114 | 1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
+| 127 | Build on momentum for "context switching": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | open | 2026-11-30 |  |
+| 128 | Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | open | 2026-11-30 |  |
+| 114 | 1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | owner | open | 2026-11-30 |  |
 | 120 | Bing indexes 2,541 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 136 | put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg | crawler monitor | Eng | done | 2026-11-30 | 2026-12-05 |
+| 178 | replace the intro on https://gearuptogrow.com/personal-development/self-improvement/ with the drafted answer to "Self-Improvement That Feels Useful, Not Overwhe | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
+| 179 | replace the intro on https://gearuptogrow.com/learning/ with the drafted answer to "Learning Hub: The Complete Practical System" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
+| 208 | put the URLs back in llms.txt on 3 page(s), e.g. https://amazon.com/dp/B077K8JVW4 | crawler monitor | Eng | done | 2026-12-02 | 2026-12-05 |
 | 213 | add Article/BlogPosting schema on 4 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | done | 2026-12-03 | 2026-12-03 |
 | 145 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /blog/ | publish-to-index | Eng | done | 2026-12-01 | 2026-12-01 |
 | 180 | replace the intro on https://gearuptogrow.com/productivity/best-habit-tracker-apps/ with the drafted answer to "best habit tracker app" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |

@@ -3,81 +3,101 @@
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/mouse-droppings/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 3533
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 3533,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 531
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 531,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/diseases-from-mice/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 37
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 37,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/diy-mouse-traps/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 51
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 51,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 323
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 323,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 3525
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 3525,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/humane-mouse-traps/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 78
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 78,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/mouse-removal/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 3155
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 3155,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/how-to-get-rid-of-mice/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 23
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 23,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 536
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 536,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
@@ -230,5 +250,26 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
   "anchors_sig": "f275ce28d0"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://micegoneguide.com/mouse-removal/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://micegoneguide.com/about-us/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
  }
 ]

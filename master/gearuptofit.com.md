@@ -1,14 +1,14 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 80/100 over 516 articles
+- AEO page score: 79/100 over 516 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 530 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 20
+- Open actions: 18
 - Google index: 1/530 sitemap URLs indexed (0%) · 151 crawled-not-indexed · 0 discovered · 378 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 2 clicks · 35 impressions · position 13.1 · 0 findings (period-over-period (api))
 - 90-day plan: +15 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,26 +17,26 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 151 | Stop bulk date changes: 64 of 501 posts (13%) on gearuptofit.com changed their sitemap date on 2026-11-30, 11 of them engine saves. Change a page's date only wi | quality | Owner | open | 2026-12-01 |  |
-| 72 | 378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
-| 27 | shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 1 | drop "/ GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once) | seo:template | Eng | open | 2026-11-28 |  |
-| 164 | replace the intro on https://gearuptofit.com/review/best-yoga-mats-for-beginners/ with the drafted answer to "7 Best Yoga Mats for Beginners 2026: Expert Grip G | docs pass | unassigned | open | 2026-12-01 |  |
-| 165 | replace the intro on https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/ with the drafted answer to "Best Budget Smartwatches for Fitn | docs pass | unassigned | open | 2026-12-01 |  |
-| 232 | shorten the meta description on 9 new/updated page(s), e.g. /review/amazfit-balance-2/ | publish-to-index | Eng | open | 2026-12-04 |  |
+| 151 | Stop bulk date changes: 175 of 501 posts (35%) on gearuptofit.com changed their sitemap date on 2026-12-04 without an engine save. Change a page's date only wit | quality | owner | open | 2026-12-01 |  |
+| 72 | 378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
+| 27 | shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 1 | drop "/ GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
+| 232 | shorten the meta description on 9 new/updated page(s), e.g. /review/amazfit-balance-2/ | publish-to-index | owner | open | 2026-12-04 |  |
 | 123 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/fascia-release-methods/ | monetization | owner | open | 2026-11-30 |  |
 | 11 | add a relevant affiliate recommendation, display ads or an email opt-in on /shoe-finder/ | monetization | owner | open | 2026-11-28 |  |
-| 142 | add to llms.txt on 3 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/ | publish-to-index | Eng | open | 2026-12-01 |  |
+| 142 | add to llms.txt on 3 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/ | publish-to-index | owner | open | 2026-12-01 |  |
 | 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | owner | open | 2026-11-28 |  |
-| 53 | set name on homepage schema to "GearUpToFit" | entity audit | Eng | open | 2026-11-28 |  |
+| 53 | set name on homepage schema to "GearUpToFit" | entity audit | owner | open | 2026-11-28 |  |
 | 73 | concentrate: Google indexes 1 of 530 URLs (0%). Merge or noindex the weakest 25 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 138 | add internal links to 29 pages that need them (plan: data/links/gearuptofit.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-12-01 |  |
-| 30 | fix broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 220 | use exactly one H1 on 1 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 233 | add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ | publish-to-index | Eng | open | 2026-12-04 |  |
+| 30 | fix broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 220 | use exactly one H1 on 1 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 233 | add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ | publish-to-index | owner | open | 2026-12-04 |  |
 | 137 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/the-best-sports-to-play-for-a-good-workout/ | monetization | owner | open | 2026-11-30 |  |
-| 75 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | Eng | open | 2026-11-30 |  |
+| 75 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
 | 117 | Bing indexes 99,067 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each patter | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 164 | replace the intro on https://gearuptofit.com/review/best-yoga-mats-for-beginners/ with the drafted answer to "7 Best Yoga Mats for Beginners 2026: Expert Grip G | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
+| 165 | replace the intro on https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/ with the drafted answer to "Best Budget Smartwatches for Fitn | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 166 | replace the intro on https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/ with the drafted answer to "How to Lose Weight for Summer: 10 Sustainab | docs pass | unassigned | done | 2026-12-01 | 2026-12-03 |
 | 167 | replace the intro on https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/ with the drafted answer to "Fastest Running Shoes 2026: Speed Gui | docs pass | unassigned | done | 2026-12-01 | 2026-12-03 |
 | 210 | shorten the meta description on 6 new/updated page(s), e.g. /health/supplements/ranking-the-best-pills-to-lose-belly-fat/ | publish-to-index | Eng | done | 2026-12-03 | 2026-12-03 |

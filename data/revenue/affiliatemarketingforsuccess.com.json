@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "domain": "affiliatemarketingforsuccess.com",
  "status": "not_tracked",
- "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-04..2026-12-01",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-05..2026-12-02",
  "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-04",
-  "end": "2026-12-01",
+  "start": "2026-11-05",
+  "end": "2026-12-02",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "USD",
  "organic": {
   "channel": "Organic Search",
-  "sessions": 160,
+  "sessions": 161,
   "revenue": null,
   "ad_impressions": 0
  },
  "all_channels": {
-  "sessions": 3347,
+  "sessions": 3410,
   "revenue": null,
   "ad_impressions": 0
  },
@@ -42,7 +42,7 @@
   {
    "key": "no_ad_revenue_link",
    "gap": "Ads are on the site but no ad revenue reaches GA4",
-   "evidence": "2 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-04..2026-12-01",
+   "evidence": "2 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-05..2026-12-02",
    "fix": "Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value",
    "owner": "owner"
   },
@@ -64,7 +64,7 @@
  "source": {
   "kind": "ga4",
   "property": "260509481",
-  "pulled": "2026-12-04",
+  "pulled": "2026-12-05",
   "time_zone": "Europe/Athens"
  }
 }

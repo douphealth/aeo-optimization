@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-04T08:46:00Z",
+ "fetched": "2026-12-05T03:31:47Z",
  "updates": [
   {
    "id": "AXrqxXXdtSjj3672ux7X",
@@ -104,6 +104,27 @@
  ],
  "docs": [
   {
+   "date": "2026-12-04",
+   "title": "Added button label options and a new button attribute to the favorites documentation",
+   "url": "https://developers.google.com/search/docs/appearance/favorites#button-label",
+   "source": "docs",
+   "first_seen": "2026-12-05"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "Bringing the aggregator and supplier features to AI Mode and AI Overviews",
+   "url": "https://developers.google.com/search/docs/appearance/aggregator-feature",
+   "source": "docs",
+   "first_seen": "2026-12-05"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "Moved Storebot-Google to the special-case crawlers documentation",
+   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers#google-storebot",
+   "source": "crawling",
+   "first_seen": "2026-12-05"
+  },
+  {
    "date": "2026-12-03",
    "title": "Bringing the ecosystem carousel to AI Mode",
    "url": "https://developers.google.com/search/docs/appearance/ecosystem-carousel",
@@ -120,7 +141,7 @@
   {
    "date": "2026-12-02",
    "title": "Expanded the aggregator and supplier units to include South Africa",
-   "url": "https://developers.google.com/search/docs/appearance/aggregator-unit",
+   "url": "https://developers.google.com/search/docs/appearance/aggregator-feature",
    "source": "docs",
    "first_seen": "2026-12-03"
   },
@@ -260,7 +281,7 @@
   {
    "date": "2026-11-09",
    "title": "Added \"things to do\" query support to the aggregator and supplier units",
-   "url": "https://developers.google.com/search/docs/appearance/aggregator-unit",
+   "url": "https://developers.google.com/search/docs/appearance/aggregator-feature",
    "source": "docs",
    "first_seen": "2026-11-09"
   },
@@ -365,7 +386,7 @@
   {
    "date": "2026-09-18",
    "title": "Added local business query support to the aggregator and supplier units",
-   "url": "https://developers.google.com/search/docs/appearance/aggregator-unit",
+   "url": "https://developers.google.com/search/docs/appearance/aggregator-feature",
    "source": "docs",
    "first_seen": "2026-09-18"
   },
@@ -400,7 +421,7 @@
   {
    "date": "2026-09-08",
    "title": "Added documentation about regional differences in Search experience",
-   "url": "https://developers.google.com/search/docs/appearance/aggregator-features",
+   "url": "https://developers.google.com/search/docs/appearance/overview-regional-differences",
    "source": "docs",
    "first_seen": "2026-09-08"
   },
@@ -501,27 +522,6 @@
    "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
    "source": "docs",
    "first_seen": "2026-07-07"
-  },
-  {
-   "date": "2026-07-07",
-   "title": "Clarified how to specify sale price effective dates in Product structured data",
-   "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing#sale-duration",
-   "source": "docs",
-   "first_seen": "2026-07-07"
-  },
-  {
-   "date": "2026-07-01",
-   "title": "Updating our AMP documentation",
-   "url": "https://developers.google.com/search/docs/crawling-indexing/amp",
-   "source": "docs",
-   "first_seen": "2026-07-01"
-  },
-  {
-   "date": "2026-06-17",
-   "title": "Site move guidance now includes information on domain variants",
-   "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
-   "source": "docs",
-   "first_seen": "2026-06-17"
   }
  ]
 }

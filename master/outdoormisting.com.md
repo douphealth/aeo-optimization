@@ -1,6 +1,6 @@
 # Outdoor Misting — AEO master doc
 
-_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 21 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 0
-- Open actions: 13
+- Open actions: 10
 - Google index: 7/21 sitemap URLs indexed (33%) · 4 crawled-not-indexed · 8 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 11 clicks · 1794 impressions · position 23.9 · 2 findings (period-over-period (api))
 - 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,19 +17,19 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 7 | drop "- outdoormisting.com" from the SEO title template (fixes 18 titles over 65 characters at once) | seo:template | Eng | open | 2026-11-28 |  |
-| 198 | replace the intro on https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/ with the drafted answer to "Why 2025 Is the Tipping-Point Year for  | docs pass | unassigned | open | 2026-12-01 |  |
-| 199 | replace the intro on https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/ with the drafted answer to "Outdoor Cooling Benefits in 2025: How I Cut  | docs pass | unassigned | open | 2026-12-01 |  |
-| 200 | replace the intro on https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/ with the drafted answer to "Outdoor Cooling Systems Case Studies: Tr | docs pass | unassigned | open | 2026-12-01 |  |
+| 7 | drop "- outdoormisting.com" from the SEO title template (fixes 18 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
 | 23 | add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ | monetization | owner | open | 2026-11-28 |  |
 | 24 | add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ | monetization | owner | open | 2026-11-28 |  |
-| 139 | add internal links to 10 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-12-01 |  |
-| 71 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-cooling-solutions/ | seo:striking | agent | open | 2026-11-30 |  |
-| 92 | 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
-| 67 | Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-11-30 |  |
-| 94 | drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | Eng | open | 2026-11-30 |  |
+| 139 | add internal links to 10 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | owner | open | 2026-12-01 |  |
+| 71 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-cooling-solutions/ | seo:striking | owner | open | 2026-11-30 |  |
+| 92 | 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
+| 67 | Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
+| 94 | drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
 | 113 | remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02) | index:sitemap_stale | owner | open | 2026-11-30 |  |
-| 129 | Build on momentum for "outdoor cooling system": strengthen the ranking page or create a dedicated page. | gsc:rising_query | agent | open | 2026-11-30 |  |
+| 129 | Build on momentum for "outdoor cooling system": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | open | 2026-11-30 |  |
+| 198 | replace the intro on https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/ with the drafted answer to "Why 2025 Is the Tipping-Point Year for  | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
+| 199 | replace the intro on https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/ with the drafted answer to "Outdoor Cooling Benefits in 2025: How I Cut  | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
+| 200 | replace the intro on https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/ with the drafted answer to "Outdoor Cooling Systems Case Studies: Tr | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 201 | replace the intro on https://www.outdoormisting.com/outdoor-cooling-solutions/ with the drafted answer to "Ultimate Guide to Outdoor Cooling Solutions in 2025" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 202 | replace the intro on https://www.outdoormisting.com/how-evaporative-coolers-work/ with the drafted answer to "evaporative cooling" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 93 | Search Console reads 41 URLs from the sitemaps but 21 are content pages: drop feeds, tag/category and other non-content sitemaps from the index | index:sitemap_bloat | Eng | done | 2026-11-30 | 2026-11-30 |

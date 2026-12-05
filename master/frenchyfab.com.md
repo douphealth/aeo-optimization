@@ -1,6 +1,6 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
-- Open actions: 16
+- Open actions: 13
 - Google index: 32/161 sitemap URLs indexed (20%) · 34 crawled-not-indexed · 70 discovered · 25 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 0 clicks · 96 impressions · position 9.1 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,22 +17,22 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 157 | Stop bulk date changes: 58 of 146 posts (40%) on frenchyfab.com changed their sitemap date on 2026-11-30, 24 of them engine saves. Change a page's date only wit | quality | Owner | open | 2026-12-01 |  |
-| 188 | replace the intro on https://frenchyfab.com/french-bulldog-care-guide/ with the drafted answer to "French Bulldog Care Guide: Daily Health, Feeding, Grooming, T | docs pass | unassigned | open | 2026-12-01 |  |
-| 189 | replace the intro on https://frenchyfab.com/blog/ with the drafted answer to "site:frenchyfab.com" | docs pass | unassigned | open | 2026-12-01 |  |
-| 190 | replace the intro on https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/ with the drafted answer to "French Bulldog Health Issues: Sym | docs pass | unassigned | open | 2026-12-01 |  |
-| 231 | robots.txt on frenchyfab.com opts Google-Extended (161 of 161 sitemap paths), Applebot-Extended (161 of 161 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | Owner | open | 2026-12-04 |  |
-| 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-dog-food-for-french-bulldogs-with-sensitive-stomach/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 222 | set an og:image on 2 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 149 | shorten the title on 1 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ | publish-to-index | Eng | open | 2026-12-01 |  |
-| 223 | add a meta description on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | Eng | open | 2026-12-03 |  |
+| 157 | Stop bulk date changes: 58 of 146 posts (40%) on frenchyfab.com changed their sitemap date on 2026-11-30, 24 of them engine saves. Change a page's date only wit | quality | owner | open | 2026-12-01 |  |
+| 231 | robots.txt on frenchyfab.com opts Google-Extended (161 of 161 sitemap paths), Applebot-Extended (161 of 161 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
+| 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-dog-food-for-french-bulldogs-with-sensitive-stomach/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 222 | set an og:image on 2 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 149 | shorten the title on 1 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ | publish-to-index | owner | open | 2026-12-01 |  |
+| 223 | add a meta description on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | owner | open | 2026-11-28 |  |
 | 20 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /cost-of-owning-a-french-bulldog/ | monetization | owner | open | 2026-11-28 |  |
-| 83 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | Eng | open | 2026-11-30 |  |
+| 83 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
 | 84 | concentrate: Google indexes 32 of 161 URLs (20%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
-| 85 | 95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 85 | 95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 108 | add internal links to 4 pages that need them (plan: data/links/frenchyfab.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 188 | replace the intro on https://frenchyfab.com/french-bulldog-care-guide/ with the drafted answer to "French Bulldog Care Guide: Daily Health, Feeding, Grooming, T | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
+| 189 | replace the intro on https://frenchyfab.com/blog/ with the drafted answer to "site:frenchyfab.com" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
+| 190 | replace the intro on https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/ with the drafted answer to "French Bulldog Health Issues: Sym | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 221 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | Eng | done | 2026-12-03 | 2026-12-03 |
 | 148 | shorten the meta description on 3 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ | publish-to-index | Eng | done | 2026-12-01 | 2026-12-01 |
 | 191 | replace the intro on https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/ with the drafted answer to "French Bulldog History: Where the Breed Came Fr | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |

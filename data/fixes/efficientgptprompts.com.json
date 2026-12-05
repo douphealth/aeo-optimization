@@ -233,33 +233,41 @@
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1561
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1561,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1687
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1687,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/deserted-location-horror-scenarios/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1745
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1745,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/coming-of-age-ya-story-prompts/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1752
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1752,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -273,33 +281,41 @@
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 3719
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 3719,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/time-dilation-and-space-travel-consequences/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1564
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1564,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-harlem-renaissance-culture-and-creativity/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1590
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1590,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1593
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1593,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -313,9 +329,11 @@
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1578
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1578,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -329,9 +347,11 @@
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/life-balance-journal-prompts/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1473
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1473,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -345,25 +365,31 @@
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/futuristic-technology-and-innovations/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1542
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1542,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1572
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1572,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-secret-society-conspiracy/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1628
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1628,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -377,9 +403,11 @@
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/celebrating-everyday-moments/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1672
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1672,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -393,33 +421,41 @@
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-symphony-of-the-streets/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1677
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1677,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-fabric-of-friendship/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1682
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1682,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-ethics-of-artificial-intelligence/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1692
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1692,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://efficientgptprompts.com/the-influence-of-music-on-culture/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1697
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1697,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -489,11 +525,13 @@
   "url": "https://efficientgptprompts.com/the-regency-era-romance-and-manners/",
   "target": "https://efficientgptprompts.com/world-war-ii-untold-stories/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"World War II\" → https://efficientgptprompts.com/world-war-ii-untold-stories/ (not visible yet)",
+  "result": "live",
+  "detail": "\"World War II\" → https://efficientgptprompts.com/world-war-ii-untold-stories/ (not visible yet); confirmed on a cache-bypassing fetch on 2026-12-05",
   "anchors_sig": "17d552db65",
   "anchor": "World War II",
-  "post_id": 1579
+  "post_id": 1579,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",

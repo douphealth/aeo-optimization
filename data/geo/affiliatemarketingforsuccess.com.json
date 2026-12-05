@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "version": 1,
  "site": "affiliatemarketingforsuccess.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-04",
-   "end": "2026-12-01",
+   "start": "2026-11-05",
+   "end": "2026-12-02",
    "age_days": 3,
    "queries": 1,
    "pages": 1,
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-10-30",
    "end": "2026-11-26",
-   "age_days": 8,
+   "age_days": 9,
    "page_queries": 45,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-10-30",
-   "end": "2026-12-03",
+   "start": "2026-10-31",
+   "end": "2026-12-04",
    "age_days": 1,
    "stale": false
   },
@@ -33,8 +33,8 @@
    "status": "ok",
    "pages": 120,
    "important": 13,
-   "checked_oldest": "2026-12-04",
-   "checked_newest": "2026-12-04",
+   "checked_oldest": "2026-12-05",
+   "checked_newest": "2026-12-05",
    "age_days": 0,
    "v2_rows": 120,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 3,
+   "age_days": 4,
    "drafts": 0,
    "stale": false
   },
@@ -65,15 +65,20 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-04"
+   "updated": "2026-12-05"
+  },
+  "bing_ai": {
+   "status": "missing",
+   "folder": "data/bing/ai-performance/affiliatemarketingforsuccess.com/",
+   "reason": "no export in data/bing/ai-performance/affiliatemarketingforsuccess.com/ (Bing Webmaster Tools > AI Performance > Export; Bing has no API for this report)"
   }
  },
  "citation_evidence": {
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-10-30",
-   "end": "2026-12-03"
+   "start": "2026-10-31",
+   "end": "2026-12-04"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 15,
@@ -177,7 +182,7 @@
     {
      "url": "https://affiliatemarketingforsuccess.com/",
      "clicks": 4,
-     "impressions": 30
+     "impressions": 29
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
@@ -215,7 +220,7 @@
    "errors": 0,
    "cited_answers": 0,
    "cited_pages": [],
-   "reason": "no fresh tracked AI answers in 30 days (the tracker needs an answer-engine API key); cached answers are never counted as citations"
+   "reason": "no fresh tracked AI answers in 30 days: AI citations are not measured here (GA4 AI-assistant sessions and Bing's AI Performance export are); cached answers are never counted as citations"
   }
  },
  "query_fanout": {
@@ -551,7 +556,12 @@
     "page": null,
     "lead": null
    }
-  ]
+  ],
+  "bing_grounding": {
+   "status": "missing",
+   "queries": [],
+   "reason": "no export in data/bing/ai-performance/affiliatemarketingforsuccess.com/ (Bing Webmaster Tools > AI Performance > Export; Bing has no API for this report)"
+  }
  },
  "competitor_gaps": {
   "status": "missing",
@@ -565,7 +575,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 1,
+  "age_days": 2,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -619,6 +629,10 @@
    "no": 0
   },
   "faq_weak_pages": 0,
+  "lead_issues": {
+   "internal_note": 0,
+   "box_first": 0
+  },
   "pages": [
    {
     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
@@ -626,6 +640,8 @@
     "question_source": "title",
     "lead": "partly",
     "why": "first 70 words cover 2/5 terms of \"Best Affiliate Networks 2026: Top High-Paying Platforms\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
     "faq_pairs": 5,
     "faq_weak": [],
     "faq_weak_total": 0,
@@ -642,10 +658,121 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-04",
+  "crawled": "2026-12-05",
   "problems_more": 0
  },
+ "ai_visibility": {
+  "status": "measured",
+  "period": {
+   "start": "2026-11-07",
+   "end": "2026-12-04"
+  },
+  "prior": {
+   "start": "2026-10-10",
+   "end": "2026-11-06"
+  },
+  "sessions": 12,
+  "prior_sessions": 6,
+  "by_source": [
+   {
+    "source": "chatgpt.com",
+    "sessions": 7,
+    "prior": 2
+   },
+   {
+    "source": "l.meta.ai",
+    "sessions": 4,
+    "prior": 0
+   },
+   {
+    "source": "perplexity",
+    "sessions": 1,
+    "prior": 2
+   }
+  ],
+  "pages": [
+   {
+    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-ultimate-guide-to-affiliate-marketing",
+    "sessions": 6,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "unknown",
+    "google_verdict": null,
+    "bing_ai_citations": null,
+    "answer_first": null,
+    "crawlers_ok": null
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review",
+    "sessions": 4,
+    "sources": [
+     "l.meta.ai"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/how-to-start/criteria-for-profitable-affiliate-niches",
+    "sessions": 1,
+    "sources": [
+     "perplexity"
+    ],
+    "google_index": "unknown",
+    "google_verdict": null,
+    "bing_ai_citations": null,
+    "answer_first": null,
+    "crawlers_ok": null
+   }
+  ],
+  "eligible": {
+   "checked": 13,
+   "eligible": 0
+  },
+  "bing_ai": {
+   "status": "missing",
+   "period": null,
+   "citations": null,
+   "pages": [],
+   "queries": []
+  },
+  "losses": [],
+  "losses_status": "evaluated",
+  "losses_reason": null,
+  "updated": "2026-12-05"
+ },
  "actions": [
+  {
+   "key": "geo:ai_index:affiliatemarketingforsuccess.com/review/impact-affiliate-network-review",
+   "kind": "ai_index",
+   "action": "find why Google does not index /review/impact-affiliate-network-review (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-07..2026-12-04: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
+   "metric": "ai_sessions",
+   "value": 4,
+   "est": "est. 4 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 1
+  },
   {
    "key": "geo:query_fanout:affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram",
    "kind": "query_fanout",
@@ -660,7 +787,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 1
+   "rank": 2
   },
   {
    "key": "geo:original_evidence:affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide",
@@ -676,9 +803,25 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 2
+   "rank": 3
+  },
+  {
+   "key": "geo:ai_index:affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
+   "kind": "ai_index",
+   "action": "find why Google does not index /affiliate-marketing/join-the-best-affiliate-networks (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-07..2026-12-04: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "metric": "ai_sessions",
+   "value": 1,
+   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 4
   }
  ],
- "actions_total": 2,
- "actions_new": 2
+ "actions_total": 4,
+ "actions_new": 4
 }

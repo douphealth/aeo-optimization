@@ -3,25 +3,31 @@
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 67635
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 67635,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 67441
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 67441,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 71025
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 71025,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
@@ -34,9 +40,11 @@
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 18918
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 18918,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
@@ -49,9 +57,11 @@
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 74058
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 74058,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
@@ -64,9 +74,11 @@
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 73018
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 73018,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
@@ -79,41 +91,51 @@
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/fitness/how-much-rest-between-hiit-workouts/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 66942
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 66942,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/running/how-should-trail-running-shoes-fit/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 56093
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 56093,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/review/garmin-fenix-8/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 79478
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 79478,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/nutrition/21-nutritious-sports-snacks-for-kids/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 9104
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 9104,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
   "url": "https://gearuptofit.com/running/return-to-running-after-injury/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 73859
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 73859,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-11-30",
@@ -287,25 +309,31 @@
   "date": "2026-12-01",
   "url": "https://gearuptofit.com/fitness/breathing-exercises-for-runners/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 73002
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 73002,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 71901
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 71901,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 67444
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 67444,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -318,9 +346,11 @@
   "date": "2026-12-01",
   "url": "https://gearuptofit.com/review/best-running-shoes/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 83106
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 83106,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -432,11 +462,13 @@
   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
   "target": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Thermogenic supplements\" → https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/ (not visible yet)",
+  "result": "live",
+  "detail": "\"Thermogenic supplements\" → https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/ (not visible yet); confirmed on a cache-bypassing fetch on 2026-12-05",
   "anchors_sig": "8e61bf46db",
   "anchor": "Thermogenic supplements",
-  "post_id": 47868
+  "post_id": 47868,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -570,13 +602,14 @@
   "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the live page yet (cache?)",
+  "detail": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (change not on the page)",
   "anchors_sig": "8118599b70",
   "anchor": "Half Marathon Training",
   "post_id": 87992,
   "kept_modified": false,
   "at": "2026-12-03T15:20:24Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-05"
  },
  {
   "date": "2026-12-03",

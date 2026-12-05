@@ -1,6 +1,6 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 474 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 21
+- Open actions: 19
 - Google index: 47/474 sitemap URLs indexed (10%) · 250 crawled-not-indexed · 125 discovered · 50 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 1 clicks · 495 impressions · position 53.9 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,27 +17,27 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 158 | Stop bulk date changes: 255 of 450 posts (57%) on mysticaldigits.com changed their sitemap date on 2026-11-30, 10 of them engine saves. Change a page's date onl | quality | Owner | open | 2026-12-01 |  |
-| 47 | add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 49 | shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 194 | replace the intro on https://mysticaldigits.com/best-numerology-calculator/ with the drafted answer to "site:mysticaldigits.com" | docs pass | unassigned | open | 2026-12-01 |  |
-| 195 | replace the intro on https://mysticaldigits.com/numerology-meanings-how-to-interpret-the-meaning-of-numbers-in-your-life/ with the drafted answer to "Numerology | docs pass | unassigned | open | 2026-12-01 |  |
-| 224 | shorten the meta description on 3 new/updated page(s), e.g. /the-zodiac-signs-and-their-compatibility/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 55 | set name on homepage schema to "Mystical Digits" | entity audit | Eng | open | 2026-11-28 |  |
-| 50 | use exactly one H1 on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 219 | set an og:image on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 225 | restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 226 | fix broken internal link on 1 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 235 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | open | 2026-12-04 |  |
+| 158 | Stop bulk date changes: 255 of 450 posts (57%) on mysticaldigits.com changed their sitemap date on 2026-11-30, 10 of them engine saves. Change a page's date onl | quality | owner | open | 2026-12-01 |  |
+| 47 | add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 49 | shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 224 | shorten the meta description on 3 new/updated page(s), e.g. /the-zodiac-signs-and-their-compatibility/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 55 | set name on homepage schema to "Mystical Digits" | entity audit | owner | open | 2026-11-28 |  |
+| 50 | use exactly one H1 on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 219 | set an og:image on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 225 | restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 226 | fix broken internal link on 1 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 235 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-12-04 |  |
 | 21 | add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 134 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/ | monetization | owner | open | 2026-11-30 |  |
-| 87 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | Eng | open | 2026-11-30 |  |
+| 87 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
 | 88 | concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed page | index:concentrate | owner | open | 2026-11-30 |  |
-| 89 | 175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 89 | 175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 109 | add internal links to 14 pages that need them (plan: data/links/mysticaldigits.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
-| 115 | 2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
+| 115 | 2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | owner | open | 2026-11-30 |  |
 | 122 | Bing indexes 3,687 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 194 | replace the intro on https://mysticaldigits.com/best-numerology-calculator/ with the drafted answer to "site:mysticaldigits.com" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
+| 195 | replace the intro on https://mysticaldigits.com/numerology-meanings-how-to-interpret-the-meaning-of-numbers-in-your-life/ with the drafted answer to "Numerology | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 193 | replace the intro on https://mysticaldigits.com/blog-articles/ with the drafted answer to "Mystical Digits / Numerology, Life Path & Angel Numbers" | docs pass | unassigned | done | 2026-12-01 | 2026-12-03 |
 | 218 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | Eng | done | 2026-12-03 | 2026-12-03 |
 | 196 | replace the intro on https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/ with the drafted answer to "8 digits money" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |

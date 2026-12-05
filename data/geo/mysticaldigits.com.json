@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-04",
-   "end": "2026-12-01",
+   "start": "2026-11-05",
+   "end": "2026-12-02",
    "age_days": 3,
    "queries": 239,
-   "pages": 50,
+   "pages": 52,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-10-30",
    "end": "2026-11-26",
-   "age_days": 8,
+   "age_days": 9,
    "page_queries": 95,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-10-30",
-   "end": "2026-12-03",
+   "start": "2026-10-31",
+   "end": "2026-12-04",
    "age_days": 1,
    "stale": false
   },
@@ -33,8 +33,8 @@
    "status": "ok",
    "pages": 474,
    "important": 28,
-   "checked_oldest": "2026-12-03",
-   "checked_newest": "2026-12-04",
+   "checked_oldest": "2026-12-04",
+   "checked_newest": "2026-12-05",
    "age_days": 1,
    "v2_rows": 474,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 3,
+   "age_days": 4,
    "drafts": 0,
    "stale": false
   },
@@ -65,15 +65,20 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-04"
+   "updated": "2026-12-05"
+  },
+  "bing_ai": {
+   "status": "missing",
+   "folder": "data/bing/ai-performance/mysticaldigits.com/",
+   "reason": "no export in data/bing/ai-performance/mysticaldigits.com/ (Bing Webmaster Tools > AI Performance > Export; Bing has no API for this report)"
   }
  },
  "citation_evidence": {
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-10-30",
-   "end": "2026-12-03"
+   "start": "2026-10-31",
+   "end": "2026-12-04"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 5,
@@ -150,7 +155,7 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 65,
+   "count": 67,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
@@ -203,7 +208,7 @@
    "errors": 0,
    "cited_answers": 0,
    "cited_pages": [],
-   "reason": "no fresh tracked AI answers in 30 days (the tracker needs an answer-engine API key); cached answers are never counted as citations"
+   "reason": "no fresh tracked AI answers in 30 days: AI citations are not measured here (GA4 AI-assistant sessions and Bing's AI Performance export are); cached answers are never counted as citations"
   }
  },
  "query_fanout": {
@@ -654,7 +659,12 @@
     "page": null,
     "lead": null
    }
-  ]
+  ],
+  "bing_grounding": {
+   "status": "missing",
+   "queries": [],
+   "reason": "no export in data/bing/ai-performance/mysticaldigits.com/ (Bing Webmaster Tools > AI Performance > Export; Bing has no API for this report)"
+  }
  },
  "competitor_gaps": {
   "status": "missing",
@@ -681,7 +691,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 1,
+  "age_days": 2,
   "surfaces": 2,
   "conflicts": 1,
   "by_owner": {
@@ -779,8 +789,8 @@
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
   "checked": 27,
   "lead": {
-   "yes": 23,
-   "partly": 3,
+   "yes": 21,
+   "partly": 5,
    "no": 1,
    "unknown": 0
   },
@@ -790,6 +800,10 @@
    "no": 0
   },
   "faq_weak_pages": 1,
+  "lead_issues": {
+   "internal_note": 0,
+   "box_first": 2
+  },
   "pages": [
    {
     "url": "https://mysticaldigits.com/life-path-numbers/",
@@ -797,7 +811,22 @@
     "question_source": "title",
     "lead": "no",
     "why": "first 70 words cover 0/3 terms of \"site:mysticaldigits.com\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
     "faq_pairs": 4,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
+    "question": "Astrology Across Cultures: The 2026 Guide to Zodiac Signs | Mystical Digits",
+    "question_source": "title",
+    "lead": "partly",
+    "why": "first 70 words cover 2/7 terms of \"Astrology Across Cultures: The 2026 Guide to Zodiac Signs | Mystical Digits\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 8,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -808,6 +837,8 @@
     "question_source": "title",
     "lead": "partly",
     "why": "opens with filler (\"Are you tired of relying solely…\")",
+    "lead_issue": null,
+    "lead_issue_detail": null,
     "faq_pairs": 5,
     "faq_weak": [
      "Is Numerology the Only Method for Choosing Lottery Numbers?"
@@ -816,11 +847,39 @@
     "draft": false
    },
    {
+    "url": "https://mysticaldigits.com/house-numerology-calculator-guide/",
+    "question": "apartment number numerology",
+    "question_source": "title",
+    "lead": "partly",
+    "why": "first 70 words state no answer",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
+    "faq_pairs": 5,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
+    "question": "111 angel number meaning love",
+    "question_source": "title",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
+    "faq_pairs": 4,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
     "url": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
     "question": "what does 9 and 11 mean",
     "question_source": "title",
     "lead": "partly",
     "why": "first 70 words state no answer",
+    "lead_issue": null,
+    "lead_issue_detail": null,
     "faq_pairs": 0,
     "faq_weak": [],
     "faq_weak_total": 0,
@@ -832,6 +891,8 @@
     "question_source": "title",
     "lead": "partly",
     "why": "first 70 words cover 1/3 terms of \"site:mysticaldigits.com\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
     "faq_pairs": 2,
     "faq_weak": [],
     "faq_weak_total": 0,
@@ -848,8 +909,81 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-04",
+  "crawled": "2026-12-05",
   "problems_more": 0
+ },
+ "ai_visibility": {
+  "status": "too_few",
+  "period": {
+   "start": "2026-11-07",
+   "end": "2026-12-04"
+  },
+  "prior": {
+   "start": "2026-10-10",
+   "end": "2026-11-06"
+  },
+  "sessions": 3,
+  "prior_sessions": 10,
+  "by_source": [
+   {
+    "source": "chatgpt.com",
+    "sessions": 3,
+    "prior": 7
+   }
+  ],
+  "pages": [
+   {
+    "url": "https://mysticaldigits.com/",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "indexed",
+    "google_verdict": "Submitted and indexed",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://mysticaldigits.com/life-path-numbers",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "indexed",
+    "google_verdict": "Submitted and indexed",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "Crawled - currently not indexed",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
+   }
+  ],
+  "eligible": {
+   "checked": 28,
+   "eligible": 14
+  },
+  "bing_ai": {
+   "status": "missing",
+   "period": null,
+   "citations": null,
+   "pages": [],
+   "queries": []
+  },
+  "losses": [],
+  "losses_status": "evaluated",
+  "losses_reason": null,
+  "updated": "2026-12-05"
  },
  "actions": [
   {
@@ -901,6 +1035,22 @@
    "rank": 3
   },
   {
+   "key": "geo:answer_extraction:mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career",
+   "kind": "answer_extraction",
+   "action": "start /angel-number-111-meaning-in-love-twin-flames-career/ with its answer; keep the disclosure clear and the product box after the first paragraph",
+   "page": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 20 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 20,
+   "est": "est. 20 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 4
+  },
+  {
    "key": "geo:original_evidence:mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career",
    "kind": "original_evidence",
    "action": "on /angel-number-111-meaning-in-love-twin-flames-career/, add what you tested, measured or photographed yourself",
@@ -914,7 +1064,23 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 4
+   "rank": 5
+  },
+  {
+   "key": "geo:answer_extraction:mysticaldigits.com/house-numerology-calculator-guide",
+   "kind": "answer_extraction",
+   "action": "start /house-numerology-calculator-guide/ with its answer; keep the disclosure clear and the product box after the first paragraph",
+   "page": "https://mysticaldigits.com/house-numerology-calculator-guide/",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 14 impressions, 1 clicks",
+   "metric": "impressions",
+   "value": 14,
+   "est": "est. 14 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 6
   },
   {
    "key": "geo:original_evidence:mysticaldigits.com/numerology-calculators",
@@ -930,7 +1096,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 5
+   "rank": 7
   },
   {
    "key": "geo:answer_extraction:mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology",
@@ -946,7 +1112,23 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 6
+   "rank": 8
+  },
+  {
+   "key": "geo:ai_index:mysticaldigits.com/the-role-of-birthdays-in-relationships",
+   "kind": "ai_index",
+   "action": "find why Google does not index /the-role-of-birthdays-in-relationships (\"Crawled - currently not indexed\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-07..2026-12-04: 1 AI-assistant session (chatgpt.com); URL Inspection: Crawled - currently not indexed",
+   "metric": "ai_sessions",
+   "value": 1,
+   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 9
   },
   {
    "key": "geo:entity:set name on homepage schema to \"mystical digits\" (now \"mysti",
@@ -962,9 +1144,9 @@
    "confidence": null,
    "status": "tracked",
    "existing_action": 55,
-   "rank": 7
+   "rank": 10
   }
  ],
- "actions_total": 7,
- "actions_new": 6
+ "actions_total": 10,
+ "actions_new": 9
 }

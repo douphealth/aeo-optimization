@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "version": 1,
  "site": "gearuptofit.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-04",
-   "end": "2026-12-01",
+   "start": "2026-11-05",
+   "end": "2026-12-02",
    "age_days": 3,
    "queries": 3,
    "pages": 1,
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-10-30",
    "end": "2026-11-26",
-   "age_days": 8,
+   "age_days": 9,
    "page_queries": 390,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-10-30",
-   "end": "2026-12-03",
+   "start": "2026-10-31",
+   "end": "2026-12-04",
    "age_days": 1,
    "stale": false
   },
@@ -33,23 +33,23 @@
    "status": "ok",
    "pages": 530,
    "important": 40,
-   "checked_oldest": "2026-12-01",
-   "checked_newest": "2026-12-04",
+   "checked_oldest": "2026-12-02",
+   "checked_newest": "2026-12-05",
    "age_days": 3,
-   "v2_rows": 498,
+   "v2_rows": 530,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 3,
+   "age_days": 4,
    "drafts": 0,
    "stale": false
   },
@@ -65,33 +65,26 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-04"
+   "updated": "2026-12-05"
+  },
+  "bing_ai": {
+   "status": "missing",
+   "folder": "data/bing/ai-performance/gearuptofit.com/",
+   "reason": "no export in data/bing/ai-performance/gearuptofit.com/ (Bing Webmaster Tools > AI Performance > Export; Bing has no API for this report)"
   }
  },
  "citation_evidence": {
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-10-30",
-   "end": "2026-12-03"
+   "start": "2026-10-31",
+   "end": "2026-12-04"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 70,
-  "pages_with_sessions": 26,
+  "sessions": 69,
+  "pages_with_sessions": 27,
   "unattributed_sessions": 7,
   "pages": [
-   {
-    "url": "https://gearuptofit.com/watch-match",
-    "sessions": 12,
-    "key_events": 0,
-    "assistant_channel": 11,
-    "first": "2026-11-04",
-    "last": "2026-12-03",
-    "sources": {
-     "chatgpt.com": 12
-    },
-    "google_index": "URL is unknown to Google"
-   },
    {
     "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
     "sessions": 11,
@@ -99,6 +92,18 @@
     "assistant_channel": 11,
     "first": "2026-10-31",
     "last": "2026-12-01",
+    "sources": {
+     "chatgpt.com": 11
+    },
+    "google_index": "URL is unknown to Google"
+   },
+   {
+    "url": "https://gearuptofit.com/watch-match",
+    "sessions": 11,
+    "key_events": 0,
+    "assistant_channel": 11,
+    "first": "2026-11-04",
+    "last": "2026-12-03",
     "sources": {
      "chatgpt.com": 11
     },
@@ -129,18 +134,6 @@
     "google_index": "Submitted and indexed"
    },
    {
-    "url": "https://gearuptofit.com/watch-match/running-android-smartwatch-minimal",
-    "sessions": 3,
-    "key_events": 0,
-    "assistant_channel": 2,
-    "first": "2026-12-03",
-    "last": "2026-12-03",
-    "sources": {
-     "chatgpt.com": 3
-    },
-    "google_index": null
-   },
-   {
     "url": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners",
     "sessions": 2,
     "key_events": 0,
@@ -159,6 +152,18 @@
     "assistant_channel": 2,
     "first": "2026-12-01",
     "last": "2026-12-01",
+    "sources": {
+     "chatgpt.com": 2
+    },
+    "google_index": null
+   },
+   {
+    "url": "https://gearuptofit.com/watch-match/running-android-smartwatch-minimal",
+    "sessions": 2,
+    "key_events": 0,
+    "assistant_channel": 2,
+    "first": "2026-12-03",
+    "last": "2026-12-03",
     "sources": {
      "chatgpt.com": 2
     },
@@ -225,12 +230,12 @@
     "google_index": "URL is unknown to Google"
    }
   ],
-  "pages_more": 14,
+  "pages_more": 15,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
    "inspected": 21,
    "not_indexed": 20,
-   "not_inspected": 5
+   "not_inspected": 6
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
@@ -287,7 +292,7 @@
    "errors": 0,
    "cited_answers": 0,
    "cited_pages": [],
-   "reason": "no fresh tracked AI answers in 30 days (the tracker needs an answer-engine API key); cached answers are never counted as citations"
+   "reason": "no fresh tracked AI answers in 30 days: AI citations are not measured here (GA4 AI-assistant sessions and Bing's AI Performance export are); cached answers are never counted as citations"
   }
  },
  "query_fanout": {
@@ -353,39 +358,10 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 2,
-    "not_seen": [
-     {
-      "q": "best over the counter weight loss medication",
-      "intent": "best",
-      "impressions": 7,
-      "position": 4.6,
-      "seen": false
-     },
-     {
-      "q": "what good diet pill is good over the counter for",
-      "intent": "what",
-      "impressions": 6,
-      "position": 6.0,
-      "seen": false
-     },
-     {
-      "q": "best over the counter diet pills that really work",
-      "intent": "best",
-      "impressions": 5,
-      "position": 6.6,
-      "seen": false
-     },
-     {
-      "q": "what is the best diet pill over the counter",
-      "intent": "best",
-      "impressions": 1,
-      "position": 2.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 5,
-    "not_seen_impressions": 20,
+    "seen": 7,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -607,7 +583,7 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 2,
+    "seen": 1,
     "not_seen": [
      {
       "q": "best running shoes for arched feet",
@@ -624,22 +600,22 @@
       "seen": false
      },
      {
+      "q": "best shoes for women with supination and high arches",
+      "intent": "best",
+      "impressions": 2,
+      "position": 1.0,
+      "seen": false
+     },
+     {
       "q": "adidas sl2 good for high arch supinator to neutral runner?",
       "intent": "for_audience",
       "impressions": 1,
       "position": 4.0,
       "seen": false
-     },
-     {
-      "q": "are asics one of the better sneakers to help with supination?",
-      "intent": "yes_no",
-      "impressions": 1,
-      "position": 1.0,
-      "seen": false
      }
     ],
-    "not_seen_total": 5,
-    "not_seen_impressions": 9,
+    "not_seen_total": 6,
+    "not_seen_impressions": 11,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -765,7 +741,12 @@
     "page": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
     "lead": "yes"
    }
-  ]
+  ],
+  "bing_grounding": {
+   "status": "missing",
+   "queries": [],
+   "reason": "no export in data/bing/ai-performance/gearuptofit.com/ (Bing Webmaster Tools > AI Performance > Export; Bing has no API for this report)"
+  }
  },
  "competitor_gaps": {
   "status": "missing",
@@ -810,7 +791,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 1,
+  "age_days": 2,
   "surfaces": 4,
   "conflicts": 1,
   "by_owner": {
@@ -838,10 +819,10 @@
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
   "checked": 39,
-  "listed": 13,
+  "listed": 14,
   "unknown_rows": 0,
   "known": 39,
-  "listed_known": 13,
+  "listed_known": 14,
   "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
@@ -912,6 +893,21 @@
     "missing": [
      "first_hand",
      "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/coros-pace-4/",
+    "intent": "review",
+    "ai_sessions": 1,
+    "clicks": 0,
+    "impressions": 0,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "methodology"
     ],
     "unknown": [],
     "no_first_hand": true,
@@ -1005,46 +1001,51 @@
     "unknown": [],
     "no_first_hand": true,
     "in_quality_exposed": true
-   },
-   {
-    "url": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-    "intent": "list",
-    "ai_sessions": 0,
-    "clicks": 6,
-    "impressions": 150,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": true
    }
   ],
-  "pages_more": 1
+  "pages_more": 2
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
   "checked": 39,
   "lead": {
-   "yes": 22,
-   "partly": 17,
-   "no": 0,
+   "yes": 29,
+   "partly": 9,
+   "no": 1,
    "unknown": 0
   },
   "lead_measured": {
    "yes": 10,
-   "partly": 4,
-   "no": 0
+   "partly": 3,
+   "no": 1
   },
   "faq_weak_pages": 0,
+  "lead_issues": {
+   "internal_note": 1,
+   "box_first": 16
+  },
   "pages": [
+   {
+    "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
+    "question": "How to Start Running from Scratch: 2026 Beginner Guide",
+    "question_source": "h1",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "internal_note",
+    "lead_issue_detail": "2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.",
+    "faq_pairs": 0,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
    {
     "url": "https://gearuptofit.com/watch-match/",
     "question": "Fitness Watch Match — Find the Right Watch for Your Training",
     "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 2/6 terms of \"Fitness Watch Match — Find the Right Watch for Your Training\"",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
     "faq_pairs": 0,
     "faq_weak": [],
     "faq_weak_total": 0,
@@ -1056,7 +1057,22 @@
     "question_source": "title",
     "lead": "partly",
     "why": "first 70 words state no answer",
+    "lead_issue": null,
+    "lead_issue_detail": null,
     "faq_pairs": 7,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-smartwatches-for-kids/",
+    "question": "7 Best Smartwatches for Kids 2026: GPS & Safety Guide",
+    "question_source": "title",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
+    "faq_pairs": 8,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -1067,7 +1083,22 @@
     "question_source": "title",
     "lead": "partly",
     "why": "first 70 words cover 2/6 terms of \"7 Best Protein Powders for Muscle Gain (2026 Expert Reviews)\"",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
     "faq_pairs": 8,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/",
+    "question": "nutrition for athletes",
+    "question_source": "query",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
+    "faq_pairs": 7,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -1076,8 +1107,10 @@
     "url": "https://gearuptofit.com/review/best-running-shoes-for-plantar-fasciitis/",
     "question": "7 Best Running Shoes for Plantar Fasciitis (2026 Reviews)",
     "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words state no answer",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
     "faq_pairs": 5,
     "faq_weak": [],
     "faq_weak_total": 0,
@@ -1087,20 +1120,24 @@
     "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
     "question": "weight lifting for women over 60",
     "question_source": "query",
-    "lead": "partly",
-    "why": "first 70 words cover 1/3 terms of \"weight lifting for women over 60\"",
+    "lead": "no",
+    "why": "first 70 words cover 0/3 terms of \"weight lifting for women over 60\"",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
     "faq_pairs": 7,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
    },
    {
-    "url": "https://gearuptofit.com/review/polar-pacer-pro-gps-watch/",
-    "question": "Polar Pacer Pro Review 2026: GPS, Battery & Hill Splitter",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 3/8 terms of \"Polar Pacer Pro Review 2026: GPS, Battery & Hill Splitter\"",
-    "faq_pairs": 7,
+    "url": "https://gearuptofit.com/review/nike-pegasus-trail-5/",
+    "question": "Nike Pegasus Trail 5 GORE-TEX Review: Best Road-to-Trail Shoe?",
+    "question_source": "h1",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
+    "faq_pairs": 8,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -1111,6 +1148,8 @@
     "question_source": "title",
     "lead": "partly",
     "why": "first 70 words state no answer",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
     "faq_pairs": 8,
     "faq_weak": [],
     "faq_weak_total": 0,
@@ -1120,59 +1159,30 @@
     "url": "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/",
     "question": "Best Waist Trainers 2026: Expert Fit & Safety Guide",
     "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 2/5 terms of \"Best Waist Trainers 2026: Expert Fit & Safety Guide\"",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
     "faq_pairs": 8,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
    },
    {
-    "url": "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
-    "question": "Adidas Adizero Dropset Pro Review: Best HYROX & HIIT Shoe",
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
+    "question": "Best OTC Weight Loss Pills 2026: Evidence & Safety Guide",
     "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words state no answer",
-    "faq_pairs": 8,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
-    "url": "https://gearuptofit.com/review/coros-pace-4/",
-    "question": "COROS Pace 4 Review: AMOLED Upgrade & Performance Test",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 3/7 terms of \"COROS Pace 4 Review: AMOLED Upgrade & Performance Test\"",
-    "faq_pairs": 5,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
-    "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
-    "question": "how to lose weight in 2 weeks",
-    "question_source": "query",
-    "lead": "partly",
-    "why": "first 70 words cover 0/3 terms of \"how to lose weight in 2 weeks\"",
-    "faq_pairs": 0,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
-    "url": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
-    "question": "Garmin Forerunner 170 Music Review: AMOLED Run Watch Guide",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words state no answer",
-    "faq_pairs": 8,
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "a product box above the first paragraph",
+    "faq_pairs": 7,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
    }
   ],
-  "pages_more": 5
+  "pages_more": 9
  },
  "ai_access": {
   "status": "measured",
@@ -1182,10 +1192,334 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-04",
+  "crawled": "2026-12-05",
   "problems_more": 0
  },
+ "ai_visibility": {
+  "status": "measured",
+  "period": {
+   "start": "2026-11-07",
+   "end": "2026-12-04"
+  },
+  "prior": {
+   "start": "2026-10-10",
+   "end": "2026-11-06"
+  },
+  "sessions": 58,
+  "prior_sessions": 66,
+  "by_source": [
+   {
+    "source": "chatgpt.com",
+    "sessions": 50,
+    "prior": 51
+   },
+   {
+    "source": "perplexity",
+    "sessions": 4,
+    "prior": 1
+   },
+   {
+    "source": "claude.ai",
+    "sessions": 3,
+    "prior": 9
+   },
+   {
+    "source": "l.meta.ai",
+    "sessions": 1,
+    "prior": 3
+   }
+  ],
+  "pages": [
+   {
+    "url": "https://gearuptofit.com/watch-match",
+    "sessions": 10,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo",
+    "sessions": 9,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "Crawled - currently not indexed",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
+    "sessions": 8,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/",
+    "sessions": 4,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "indexed",
+    "google_verdict": "Submitted and indexed",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners",
+    "sessions": 2,
+    "sources": [
+     "claude.ai"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/5k-training-plan",
+    "sessions": 2,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "unknown",
+    "google_verdict": null,
+    "bing_ai_citations": null,
+    "answer_first": null,
+    "crawlers_ok": null
+   },
+   {
+    "url": "https://gearuptofit.com/watch-match/running-android-smartwatch-minimal",
+    "sessions": 2,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "unknown",
+    "google_verdict": null,
+    "bing_ai_citations": null,
+    "answer_first": null,
+    "crawlers_ok": null
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/high-protein-snack-ideas-for-active-adults-and-athletes",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "unknown",
+    "google_verdict": null,
+    "bing_ai_citations": null,
+    "answer_first": null,
+    "crawlers_ok": null
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/sample-weekly-meal-plan-for-vegetarian-athletes",
+    "sessions": 1,
+    "sources": [
+     "l.meta.ai"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "Crawled - currently not indexed",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "Crawled - currently not indexed",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/adidas-adizero-dropset-pro",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/adidas-evo-sl-atr",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "unknown",
+    "google_verdict": null,
+    "bing_ai_citations": null,
+    "answer_first": null,
+    "crawlers_ok": null
+   },
+   {
+    "url": "https://gearuptofit.com/review/apple-watch-ultra-4",
+    "sessions": 1,
+    "sources": [
+     "perplexity"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners",
+    "sessions": 1,
+    "sources": [
+     "perplexity"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-running-shoes-for-plantar-fasciitis",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-shoes-for-rowing-machine",
+    "sessions": 1,
+    "sources": [
+     "perplexity"
+    ],
+    "google_index": "unknown",
+    "google_verdict": null,
+    "bing_ai_citations": null,
+    "answer_first": null,
+    "crawlers_ok": null
+   },
+   {
+    "url": "https://gearuptofit.com/review/coros-pace-4",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/garmin-forerunner-165",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "Crawled - currently not indexed",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/huawei-watch-gt-5-pro",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "unknown",
+    "google_verdict": null,
+    "bing_ai_citations": null,
+    "answer_first": null,
+    "crawlers_ok": null
+   }
+  ],
+  "eligible": {
+   "checked": 40,
+   "eligible": 0
+  },
+  "bing_ai": {
+   "status": "missing",
+   "period": null,
+   "citations": null,
+   "pages": [],
+   "queries": []
+  },
+  "losses": [],
+  "losses_status": "evaluated",
+  "losses_reason": null,
+  "updated": "2026-12-05"
+ },
  "actions": [
+  {
+   "key": "geo:answer_extraction:gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
+   "kind": "answer_extraction",
+   "action": "remove the note \"2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.\" from the opening of /running/how-to-start-running-from-scratch-the-smart-guide/",
+   "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "heuristic: the first 70 words hold an internal note (\"2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.\"); 11 AI-assistant sessions (GA4); no search data",
+   "metric": "ai_sessions",
+   "value": 11,
+   "est": "est. 11 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 1
+  },
+  {
+   "key": "geo:answer_extraction:gearuptofit.com/watch-match",
+   "kind": "answer_extraction",
+   "action": "start /watch-match/ with its answer; keep the disclosure clear and the product box after the first paragraph",
+   "page": "https://gearuptofit.com/watch-match/",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 11 AI-assistant sessions (GA4); no search data",
+   "metric": "ai_sessions",
+   "value": 11,
+   "est": "est. 11 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 2
+  },
   {
    "key": "geo:original_evidence:gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
    "kind": "original_evidence",
@@ -1200,23 +1534,103 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 1
+   "rank": 3
+  },
+  {
+   "key": "geo:ai_index:gearuptofit.com/watch-match",
+   "kind": "ai_index",
+   "action": "find why Google does not index /watch-match (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://gearuptofit.com/watch-match",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-07..2026-12-04: 10 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "metric": "ai_sessions",
+   "value": 10,
+   "est": "est. 10 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 4
+  },
+  {
+   "key": "geo:ai_index:gearuptofit.com/review/adidas-adizero-evo-sl-exo",
+   "kind": "ai_index",
+   "action": "find why Google does not index /review/adidas-adizero-evo-sl-exo (\"Crawled - currently not indexed\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-07..2026-12-04: 9 AI-assistant sessions (chatgpt.com); URL Inspection: Crawled - currently not indexed",
+   "metric": "ai_sessions",
+   "value": 9,
+   "est": "est. 9 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
+  },
+  {
+   "key": "geo:ai_index:gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
+   "kind": "ai_index",
+   "action": "find why Google does not index /running/how-to-start-running-from-scratch-the-smart-guide (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-07..2026-12-04: 8 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "metric": "ai_sessions",
+   "value": 8,
+   "est": "est. 8 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 6
+  },
+  {
+   "key": "geo:answer_extraction:gearuptofit.com/nutrition/nutrition-plan-for-an-athlete",
+   "kind": "answer_extraction",
+   "action": "start /nutrition/nutrition-plan-for-an-athlete/ with its answer to \"nutrition for athletes\"; keep the disclosure clear and the product box after the first paragraph",
+   "page": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 1 AI-assistant session (GA4); 7,890 impressions, 22 clicks",
+   "metric": "impressions",
+   "value": 7890,
+   "est": "est. 7,890 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 7
+  },
+  {
+   "key": "geo:answer_extraction:gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills",
+   "kind": "answer_extraction",
+   "action": "start /health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/ with its answer; keep the disclosure clear and the product box after the first paragraph",
+   "page": "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 2,622 impressions, 37 clicks",
+   "metric": "impressions",
+   "value": 2622,
+   "est": "est. 2,622 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 8
   },
   {
    "key": "geo:answer_extraction:gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks",
    "kind": "answer_extraction",
-   "action": "answer \"how to lose weight in 2 weeks\" in the opening sentences of /weight-loss/how-to-lose-weight-in-2-weeks/",
+   "action": "start /weight-loss/how-to-lose-weight-in-2-weeks/ with its answer to \"how to lose weight in 2 weeks\"; keep the disclosure clear and the product box after the first paragraph",
    "page": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
-   "owner": "agent",
+   "owner": "owner",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words cover 0/3 terms of \"how to lose weight in 2 weeks\"); 1,172 impressions, 25 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 1,172 impressions, 25 clicks",
    "metric": "impressions",
    "value": 1172,
    "est": "est. 1,172 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 2
+   "rank": 9
   },
   {
    "key": "geo:original_evidence:gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks",
@@ -1232,121 +1646,9 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 3
-  },
-  {
-   "key": "geo:original_evidence:gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60",
-   "kind": "original_evidence",
-   "action": "on /health/supplements/best-supplements-for-increasing-muscle-mass-after-60/, add what you tested, measured or photographed yourself",
-   "page": "https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, methodology; 1,162 impressions, 52 clicks",
-   "metric": "impressions",
-   "value": 1162,
-   "est": "est. 1,162 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 4
-  },
-  {
-   "key": "geo:answer_extraction:gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60",
-   "kind": "answer_extraction",
-   "action": "answer \"weight lifting for women over 60\" in the opening sentences of /fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
-   "page": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
-   "owner": "agent",
-   "effort": "S",
-   "evidence": "lead: partly (first 70 words cover 1/3 terms of \"weight lifting for women over 60\"); 0 of 7 FAQ answers do not answer first; 1 AI-assistant session (GA4); 369 impressions, 10 clicks",
-   "metric": "impressions",
-   "value": 369,
-   "est": "est. 369 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 5
-  },
-  {
-   "key": "geo:answer_extraction:gearuptofit.com/running/how-to-choose-the-right-running-shoes",
-   "kind": "answer_extraction",
-   "action": "answer \"choosing the right running shoes\" in the opening sentences of /running/how-to-choose-the-right-running-shoes/",
-   "page": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "owner": "agent",
-   "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 8 FAQ answers do not answer first; 349 impressions, 8 clicks",
-   "metric": "impressions",
-   "value": 349,
-   "est": "est. 349 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 6
-  },
-  {
-   "key": "geo:original_evidence:gearuptofit.com/running/how-to-choose-the-right-running-shoes",
-   "kind": "original_evidence",
-   "action": "on /running/how-to-choose-the-right-running-shoes/, add what you tested, measured or photographed yourself",
-   "page": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 349 impressions, 8 clicks",
-   "metric": "impressions",
-   "value": 349,
-   "est": "est. 349 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 7
-  },
-  {
-   "key": "geo:original_evidence:gearuptofit.com/review/li-ning-feidian-6-elite",
-   "kind": "original_evidence",
-   "action": "on /review/li-ning-feidian-6-elite/, add what you tested, measured or photographed yourself",
-   "page": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, methodology; 275 impressions, 4 clicks",
-   "metric": "impressions",
-   "value": 275,
-   "est": "est. 275 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 8
-  },
-  {
-   "key": "geo:original_evidence:gearuptofit.com/review/best-yoga-mats-for-beginners",
-   "kind": "original_evidence",
-   "action": "on /review/best-yoga-mats-for-beginners/, add what you tested, measured or photographed yourself",
-   "page": "https://gearuptofit.com/review/best-yoga-mats-for-beginners/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, methodology; 187 impressions, 5 clicks",
-   "metric": "impressions",
-   "value": 187,
-   "est": "est. 187 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 9
-  },
-  {
-   "key": "geo:original_evidence:gearuptofit.com/fitness/12-week-crossfit-program-for-beginners",
-   "kind": "original_evidence",
-   "action": "on /fitness/12-week-crossfit-program-for-beginners/, add what you tested, measured or photographed yourself",
-   "page": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 150 impressions, 6 clicks",
-   "metric": "impressions",
-   "value": 150,
-   "est": "est. 150 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
    "rank": 10
   }
  ],
- "actions_total": 19,
- "actions_new": 17
+ "actions_total": 47,
+ "actions_new": 46
 }

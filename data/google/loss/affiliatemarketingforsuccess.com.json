@@ -1,0 +1,369 @@
+{
+ "updated": "2026-12-05",
+ "source": "gsc_daily_16m.csv",
+ "start": "2025-08-04",
+ "end": "2026-11-23",
+ "weeks": [
+  {
+   "week_start": "2025-08-04",
+   "clicks": 0,
+   "impressions": 45
+  },
+  {
+   "week_start": "2025-08-11",
+   "clicks": 0,
+   "impressions": 23
+  },
+  {
+   "week_start": "2025-08-18",
+   "clicks": 0,
+   "impressions": 29
+  },
+  {
+   "week_start": "2025-08-25",
+   "clicks": 0,
+   "impressions": 52
+  },
+  {
+   "week_start": "2025-09-01",
+   "clicks": 0,
+   "impressions": 24
+  },
+  {
+   "week_start": "2025-09-08",
+   "clicks": 0,
+   "impressions": 45
+  },
+  {
+   "week_start": "2025-09-15",
+   "clicks": 0,
+   "impressions": 143
+  },
+  {
+   "week_start": "2025-09-22",
+   "clicks": 0,
+   "impressions": 52
+  },
+  {
+   "week_start": "2025-09-29",
+   "clicks": 0,
+   "impressions": 92
+  },
+  {
+   "week_start": "2025-10-06",
+   "clicks": 0,
+   "impressions": 143
+  },
+  {
+   "week_start": "2025-10-13",
+   "clicks": 0,
+   "impressions": 61
+  },
+  {
+   "week_start": "2025-10-20",
+   "clicks": 0,
+   "impressions": 31
+  },
+  {
+   "week_start": "2025-10-27",
+   "clicks": 0,
+   "impressions": 63
+  },
+  {
+   "week_start": "2025-11-03",
+   "clicks": 0,
+   "impressions": 52
+  },
+  {
+   "week_start": "2025-11-10",
+   "clicks": 1,
+   "impressions": 49
+  },
+  {
+   "week_start": "2025-11-17",
+   "clicks": 0,
+   "impressions": 51
+  },
+  {
+   "week_start": "2025-11-24",
+   "clicks": 0,
+   "impressions": 53
+  },
+  {
+   "week_start": "2025-12-01",
+   "clicks": 0,
+   "impressions": 58
+  },
+  {
+   "week_start": "2025-12-08",
+   "clicks": 0,
+   "impressions": 32
+  },
+  {
+   "week_start": "2025-12-15",
+   "clicks": 0,
+   "impressions": 18
+  },
+  {
+   "week_start": "2025-12-22",
+   "clicks": 0,
+   "impressions": 10
+  },
+  {
+   "week_start": "2025-12-29",
+   "clicks": 0,
+   "impressions": 6
+  },
+  {
+   "week_start": "2026-01-05",
+   "clicks": 0,
+   "impressions": 4
+  },
+  {
+   "week_start": "2026-01-12",
+   "clicks": 0,
+   "impressions": 11
+  },
+  {
+   "week_start": "2026-01-19",
+   "clicks": 0,
+   "impressions": 7
+  },
+  {
+   "week_start": "2026-01-26",
+   "clicks": 0,
+   "impressions": 10
+  },
+  {
+   "week_start": "2026-02-02",
+   "clicks": 0,
+   "impressions": 12
+  },
+  {
+   "week_start": "2026-02-09",
+   "clicks": 1,
+   "impressions": 4
+  },
+  {
+   "week_start": "2026-02-16",
+   "clicks": 0,
+   "impressions": 10
+  },
+  {
+   "week_start": "2026-02-23",
+   "clicks": 0,
+   "impressions": 11
+  },
+  {
+   "week_start": "2026-03-02",
+   "clicks": 0,
+   "impressions": 47
+  },
+  {
+   "week_start": "2026-03-09",
+   "clicks": 0,
+   "impressions": 11
+  },
+  {
+   "week_start": "2026-03-16",
+   "clicks": 0,
+   "impressions": 15
+  },
+  {
+   "week_start": "2026-03-23",
+   "clicks": 0,
+   "impressions": 8
+  },
+  {
+   "week_start": "2026-03-30",
+   "clicks": 0,
+   "impressions": 20
+  },
+  {
+   "week_start": "2026-04-06",
+   "clicks": 1,
+   "impressions": 51
+  },
+  {
+   "week_start": "2026-04-13",
+   "clicks": 1,
+   "impressions": 45
+  },
+  {
+   "week_start": "2026-04-20",
+   "clicks": 0,
+   "impressions": 109
+  },
+  {
+   "week_start": "2026-04-27",
+   "clicks": 1,
+   "impressions": 24
+  },
+  {
+   "week_start": "2026-05-04",
+   "clicks": 0,
+   "impressions": 18
+  },
+  {
+   "week_start": "2026-05-11",
+   "clicks": 0,
+   "impressions": 6
+  },
+  {
+   "week_start": "2026-05-18",
+   "clicks": 0,
+   "impressions": 5
+  },
+  {
+   "week_start": "2026-05-25",
+   "clicks": 0,
+   "impressions": 10
+  },
+  {
+   "week_start": "2026-06-01",
+   "clicks": 0,
+   "impressions": 25
+  },
+  {
+   "week_start": "2026-06-08",
+   "clicks": 0,
+   "impressions": 8
+  },
+  {
+   "week_start": "2026-06-15",
+   "clicks": 0,
+   "impressions": 10
+  },
+  {
+   "week_start": "2026-06-22",
+   "clicks": 0,
+   "impressions": 12
+  },
+  {
+   "week_start": "2026-06-29",
+   "clicks": 0,
+   "impressions": 47
+  },
+  {
+   "week_start": "2026-07-06",
+   "clicks": 0,
+   "impressions": 34
+  },
+  {
+   "week_start": "2026-07-13",
+   "clicks": 0,
+   "impressions": 22
+  },
+  {
+   "week_start": "2026-07-20",
+   "clicks": 0,
+   "impressions": 8
+  },
+  {
+   "week_start": "2026-07-27",
+   "clicks": 0,
+   "impressions": 10
+  },
+  {
+   "week_start": "2026-08-03",
+   "clicks": 0,
+   "impressions": 16
+  },
+  {
+   "week_start": "2026-08-10",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "week_start": "2026-08-17",
+   "clicks": 0,
+   "impressions": 7
+  },
+  {
+   "week_start": "2026-08-24",
+   "clicks": 0,
+   "impressions": 6
+  },
+  {
+   "week_start": "2026-08-31",
+   "clicks": 0,
+   "impressions": 18
+  },
+  {
+   "week_start": "2026-09-07",
+   "clicks": 0,
+   "impressions": 34
+  },
+  {
+   "week_start": "2026-09-14",
+   "clicks": 0,
+   "impressions": 9
+  },
+  {
+   "week_start": "2026-09-21",
+   "clicks": 0,
+   "impressions": 2
+  },
+  {
+   "week_start": "2026-09-28",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "week_start": "2026-10-05",
+   "clicks": 0,
+   "impressions": 9
+  },
+  {
+   "week_start": "2026-10-12",
+   "clicks": 0,
+   "impressions": 2
+  },
+  {
+   "week_start": "2026-10-19",
+   "clicks": 0,
+   "impressions": 10
+  },
+  {
+   "week_start": "2026-10-26",
+   "clicks": 1,
+   "impressions": 10
+  },
+  {
+   "week_start": "2026-11-02",
+   "clicks": 1,
+   "impressions": 7
+  },
+  {
+   "week_start": "2026-11-09",
+   "clicks": 1,
+   "impressions": 12
+  },
+  {
+   "week_start": "2026-11-16",
+   "clicks": 1,
+   "impressions": 9
+  },
+  {
+   "week_start": "2026-11-23",
+   "clicks": 0,
+   "impressions": 0
+  }
+ ],
+ "drops": [
+  {
+   "week_start": "2025-10-13",
+   "week_end": "2025-10-19",
+   "change_pct": -51.9,
+   "impressions_per_week_before": 108,
+   "impressions_per_week_after": 52,
+   "clicks_before": 0,
+   "clicks_after": 0,
+   "weeks_after": 4,
+   "updates": [],
+   "update_ids": [],
+   "held": ""
+  }
+ ],
+ "note": "Weeks where impressions per week fell by half or more (4 weeks after vs 4 before), with the Google updates rolling out that week or the week before. Coincidence in time, not proof of cause."
+}

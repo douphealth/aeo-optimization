@@ -1,5 +1,5 @@
 {
- "day": "2026-12-04",
+ "day": "2026-12-05",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -53,7 +53,49 @@
   ],
   "max_share": 0.397,
   "alert": true,
-  "posts": 146
+  "posts": 146,
+  "bulk": {
+   "date": "2026-11-30",
+   "owner_modified": 34,
+   "engine": 24,
+   "posts": 146,
+   "visible": 32,
+   "clicks_28d": 0,
+   "urls": [
+    "https://frenchyfab.com/calm-whiny-french-bulldog/",
+    "https://frenchyfab.com/french-bulldog-stress-signs-fixes/",
+    "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+    "https://frenchyfab.com/travel-essentials-for-french-bulldog-owners/",
+    "https://frenchyfab.com/noise-fear-in-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-ear-infection-blueprint/",
+    "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
+    "https://frenchyfab.com/french-bulldog-digestive-problems/",
+    "https://frenchyfab.com/french-bulldog-weight-management-framework/",
+    "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+    "https://frenchyfab.com/french-bulldog-separation-anxiety/",
+    "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection/",
+    "https://frenchyfab.com/leash-training-french-bulldogs/",
+    "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
+    "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
+    "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+    "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+    "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+    "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+    "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+    "https://frenchyfab.com/french-bulldog-health-101-guide/",
+    "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
+    "https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/",
+    "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
+    "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/",
+    "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
+    "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
+    "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+    "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+    "https://frenchyfab.com/french-bulldog-celebrities/",
+    "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/"
+   ]
+  }
  },
  "exposed": [
   {

@@ -185,17 +185,20 @@
   "date": "2026-12-01",
   "url": "https://mysticaldigits.com/revealing-insights-into-16-numerology/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 1483
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 1483,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
   "fix": "faq_schema",
   "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 2347
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (change not on the page)",
+  "post_id": 2347,
+  "rechecked": "2026-12-05"
  },
  {
   "date": "2026-12-01",
@@ -209,17 +212,21 @@
   "date": "2026-12-01",
   "url": "https://mysticaldigits.com/astrology-and-self-discovery/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 5925
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 5925,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
   "url": "https://mysticaldigits.com/angel-number-1221-meaning/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?)",
-  "post_id": 16387
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+  "post_id": 16387,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -262,11 +269,13 @@
   "url": "https://mysticaldigits.com/the-vibrant-energy-of-life-path-twenty-one/",
   "target": "https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"manifest your dreams\" → https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/ (not visible yet)",
+  "result": "live",
+  "detail": "\"manifest your dreams\" → https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/ (not visible yet); confirmed on a cache-bypassing fetch on 2026-12-05",
   "anchors_sig": "790906e191",
   "anchor": "manifest your dreams",
-  "post_id": 311
+  "post_id": 311,
+  "rechecked": "2026-12-05",
+  "live_status": 200
  },
  {
   "date": "2026-12-01",
@@ -327,14 +336,15 @@
   "url": "https://mysticaldigits.com/exploring-your-life-path-through-natal-astrology/",
   "target": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Understanding natal astrology\" → https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/; not visible on the live page yet (cache?)",
+  "result": "live",
+  "detail": "\"Understanding natal astrology\" → https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/; not visible on the live page yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
   "anchors_sig": "e738676d3f",
   "anchor": "Understanding natal astrology",
   "post_id": 5761,
   "kept_modified": true,
   "at": "2026-12-02T11:59:55Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-05"
  },
  {
   "date": "2026-12-02",
@@ -407,5 +417,294 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (575 posts searched, 0 read again)",
   "anchors_sig": "e738676d3f"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/life-path-number-calculator/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/why-do-i-keep-seeing-1111/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/zodiac-12-september-sign/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 164 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Uncover the September 12 zodiac sign (Virgo): Key traits, love compatibility, and spiritual insights. Dive deeper into your astrological profile at Mystical Digits."
+  },
+  "after": {
+   "description": "Uncover the September 12 zodiac sign (Virgo): Key traits, love compatibility, and spiritual insights."
+  },
+  "backup": "backups/mysticaldigits.com/6419-2026-12-05-meta_trim.json",
+  "post_id": 6419,
+  "kept_modified": true,
+  "at": "2026-12-05T03:55:16Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/angel-number-666-meaning/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/how-to-read-numerology-chart/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 161 to 81 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Learn how to read a complete numerology chart with a step-by-step worked example. Understand Life Path, Expression, Soul Urge, Personality, and Maturity numbers."
+  },
+  "after": {
+   "description": "Learn how to read a complete numerology chart with a step-by-step worked example."
+  },
+  "backup": "backups/mysticaldigits.com/12185-2026-12-05-meta_trim.json",
+  "post_id": 12185,
+  "kept_modified": true,
+  "at": "2026-12-05T03:55:28Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/scorpio-and-aquarius-compatibility/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 161 to 130 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Explore Scorpio and Aquarius compatibility in love and life. Discover key astrological insights, challenges, and hidden potential. Free guide at Mystical Digits."
+  },
+  "after": {
+   "description": "Explore Scorpio and Aquarius compatibility in love and life. Discover key astrological insights, challenges, and hidden potential."
+  },
+  "backup": "backups/mysticaldigits.com/7473-2026-12-05-meta_trim.json",
+  "post_id": 7473,
+  "kept_modified": true,
+  "at": "2026-12-05T03:55:39Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/numerology-compatibility-for-marriage-by-date-of-birth/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 154 characters"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/numerology-in-architecture-and-design/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 161 to 79 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Want to blend harmony & beauty? Explore how numerology influences architecture. Click to discover how spiritual meets design in building creation, free insights!"
+  },
+  "after": {
+   "description": "Want to blend harmony & beauty? Explore how numerology influences architecture."
+  },
+  "backup": "backups/mysticaldigits.com/8281-2026-12-05-meta_trim.json",
+  "post_id": 8281,
+  "kept_modified": true,
+  "at": "2026-12-05T03:55:51Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/compatibility-check-life-path-numbers-6-and-9/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 164 to 79 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "A grounded guide to life path 6 & 9 compatibility: love, marriage & karma 2026, with meanings, examples, common mistakes, and practical reflection-first next steps."
+  },
+  "after": {
+   "description": "A grounded guide to life path 6 & 9 compatibility: love, marriage & karma 2026."
+  },
+  "backup": "backups/mysticaldigits.com/2391-2026-12-05-meta_trim.json",
+  "post_id": 2391,
+  "kept_modified": true,
+  "at": "2026-12-05T03:56:02Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/angel-number-1010-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/",
+   "https://mysticaldigits.com/angel-number-333-meaning/": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/"
+  },
+  "post_id": 16362,
+  "kept_modified": true,
+  "at": "2026-12-05T03:56:14Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/angel-number-777-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/",
+   "https://mysticaldigits.com/angel-number-333-meaning/": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/"
+  },
+  "post_id": 16356,
+  "kept_modified": true,
+  "at": "2026-12-05T03:56:25Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/angel-number-999-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/",
+   "https://mysticaldigits.com/angel-number-333-meaning/": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/"
+  },
+  "post_id": 16358,
+  "kept_modified": true,
+  "at": "2026-12-05T03:56:35Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/decode-your-personality-birth-number-7/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 2,
+  "hrefs": {
+   "https://mysticaldigits.com/numerology/": 2
+  },
+  "redirects": {
+   "https://mysticaldigits.com/advanced-numerology-for-health-and-wellness/": "https://mysticaldigits.com/numerology/",
+   "https://mysticaldigits.com/11-personality-unlocking-the-secrets-of-birth-number-11/": "https://mysticaldigits.com/life-path-numbers/"
+  },
+  "post_id": 2101,
+  "kept_modified": true,
+  "at": "2026-12-05T03:56:47Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/what-are-master-numbers-exploring-numerological-mastery/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/numerology-stress-management/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/numerology/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/birth-date-numerology/": "https://mysticaldigits.com/numerology/",
+   "https://mysticaldigits.com/birth-number-calculator/": "https://mysticaldigits.com/numerology-calculators/"
+  },
+  "post_id": 7915,
+  "kept_modified": true,
+  "at": "2026-12-05T03:57:00Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-elements/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/astrology/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/astrology-software-guide/": "https://mysticaldigits.com/astrology/",
+   "https://mysticaldigits.com/celebrity-birth-chart-analysis/": "https://mysticaldigits.com/astrology/"
+  },
+  "post_id": 6860,
+  "kept_modified": true,
+  "at": "2026-12-05T03:57:13Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/how-calculate-numerology-for-name/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/chaldean-numerology-calculator/": 3
+  },
+  "redirects": {
+   "https://mysticaldigits.com/chaldean-numerology-calculator-guide/": "https://mysticaldigits.com/chaldean-numerology-calculator/"
+  },
+  "post_id": 1224,
+  "kept_modified": true,
+  "at": "2026-12-05T03:57:25Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://mysticaldigits.com/angel-number-808-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/"
+  },
+  "post_id": 16381,
+  "kept_modified": true,
+  "at": "2026-12-05T03:57:35Z",
+  "live_status": 200
  }
 ]

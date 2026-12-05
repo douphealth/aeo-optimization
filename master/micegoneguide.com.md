@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 11
+- Open actions: 9
 - Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 2 discovered · 2 unknown (inspected 2026-11-27)
 - Search Console 2026-10-31..2026-11-27: 1 clicks · 1299 impressions · position 41.6 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,17 +17,17 @@ _Generated 2026-12-04 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 153 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-11-30, 8 of them engine saves. Change a page's date only wi | quality | Owner | open | 2026-12-01 |  |
-| 209 | Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03. Change a page's date only with a substantial update ( | quality | Owner | open | 2026-12-03 |  |
-| 173 | replace the intro on https://micegoneguide.com/foods-that-attract-mice/ with the drafted answer to "what food do mice like" | docs pass | unassigned | open | 2026-12-01 |  |
-| 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | Eng | open | 2026-11-28 |  |
-| 211 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  | publish-to-index | Eng | open | 2026-12-03 |  |
-| 212 | set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | Eng | open | 2026-12-03 |  |
-| 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | agent | open | 2026-11-28 |  |
+| 209 | Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 without an engine save. Change a page's date only with | quality | owner | open | 2026-12-03 |  |
+| 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 211 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  | publish-to-index | owner | open | 2026-12-03 |  |
+| 212 | set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | owner | open | 2026-11-28 |  |
 | 105 | add internal links to 1 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 153 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-11-30, 8 of them engine saves. Change a page's date only wi | quality | Owner | done | 2026-12-01 | 2026-12-05 |
+| 173 | replace the intro on https://micegoneguide.com/foods-that-attract-mice/ with the drafted answer to "what food do mice like" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 174 | replace the intro on https://micegoneguide.com/how-to-remove-mice-droppings-safely/ with the drafted answer to "rodent droppings cleanup" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 175 | replace the intro on https://micegoneguide.com/mouse-removal/ with the drafted answer to "extirpation mouse" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 176 | replace the intro on https://micegoneguide.com/can-mice-climb-walls/ with the drafted answer to "Can Mice Climb Walls? How High, How Fast, and How to Stop Them" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |

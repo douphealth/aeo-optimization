@@ -1,6 +1,6 @@
 {
  "domain": "gearuptogrow.com",
- "day": "2026-12-04",
+ "day": "2026-12-05",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -53,10 +53,8 @@
   }
  },
  "inspect_today": {
-  "left": 1841,
-  "used": {
-   "douphealth/amazon-optimization": 109
-  },
+  "left": 1950,
+  "used": {},
   "unknown": [
    "douphealth/index-engine"
   ]

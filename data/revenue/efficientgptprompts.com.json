@@ -1,32 +1,56 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "domain": "efficientgptprompts.com",
- "status": "missing",
- "reason": "GA4 recorded no sessions in 2026-11-04..2026-12-01",
- "ga4_status": "missing",
+ "status": "not_tracked",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-05..2026-12-02",
+ "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-04",
-  "end": "2026-12-01",
+  "start": "2026-11-05",
+  "end": "2026-12-02",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "USD",
- "organic": null,
- "all_channels": null,
+ "organic": {
+  "channel": "Organic Search",
+  "sessions": 2,
+  "revenue": null,
+  "ad_impressions": 0
+ },
+ "all_channels": {
+  "sessions": 23,
+  "revenue": null,
+  "ad_impressions": 0
+ },
  "revenue_per_organic_visit": null,
  "value_per_visit": null,
  "excludes": [
+  "ad revenue",
   "affiliate commissions"
  ],
  "lower_bound": true,
  "tracking_gaps": [
   {
-   "key": "ga4_no_sessions",
-   "gap": "GA4 recorded no sessions, so organic sessions and revenue per visit are missing",
-   "evidence": "property 546666742: 0 channel rows, 0 sessions, 2026-11-04..2026-12-01",
-   "fix": "Check that the site's pages carry the GA4 tag of property 546666742 (GA4 Admin > Data streams) and that ga4_properties in sites.yaml names that property, then run `python -m aeo pull`",
+   "key": "no_revenue_tracking",
+   "gap": "GA4 records no revenue: revenue per visit is missing, not zero",
+   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
+   "fix": "Link AdSense or Ad Manager in GA4 (Admin > Product links), or send purchase / ad_impression events with value and currency",
+   "owner": "owner"
+  },
+  {
+   "key": "no_ad_revenue_link",
+   "gap": "Ads are on the site but no ad revenue reaches GA4",
+   "evidence": "1 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-05..2026-12-02",
+   "fix": "Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value",
+   "owner": "owner"
+  },
+  {
+   "key": "no_affiliate_click_events",
+   "gap": "Affiliate clicks are not measured",
+   "evidence": "45 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-05..2026-12-02",
+   "fix": "Turn on Enhanced measurement > Outbound clicks in GA4, or send an affiliate_click event from the links",
    "owner": "owner"
   },
   {
@@ -47,7 +71,7 @@
  "source": {
   "kind": "ga4",
   "property": "546666742",
-  "pulled": "2026-12-04",
+  "pulled": "2026-12-05",
   "time_zone": "Europe/Athens"
  }
 }

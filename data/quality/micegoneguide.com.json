@@ -1,5 +1,5 @@
 {
- "day": "2026-12-04",
+ "day": "2026-12-05",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -35,7 +35,21 @@
   ],
   "max_share": 0.586,
   "alert": true,
-  "posts": 29
+  "posts": 29,
+  "bulk": {
+   "date": "2026-12-03",
+   "owner_modified": 4,
+   "engine": 0,
+   "posts": 29,
+   "visible": 4,
+   "clicks_28d": 1,
+   "urls": [
+    "https://micegoneguide.com/best-bait-for-mouse-traps/",
+    "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+    "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+    "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/"
+   ]
+  }
  },
  "exposed": [
   {

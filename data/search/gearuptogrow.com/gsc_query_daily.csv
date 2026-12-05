@@ -1,16 +1,4 @@
 date,query,country,clicks,impressions
-2026-11-11,active recall,sgp,0,1
-2026-11-11,context switching,usa,0,1
-2026-11-11,context switching in communication,deu,0,1
-2026-11-11,context switching in communication,gbr,0,1
-2026-11-11,context switching in communication,usa,0,1
-2026-11-11,context-switching,usa,0,1
-2026-11-11,growos,ind,0,1
-2026-11-11,habit hub booster,fra,0,1
-2026-11-11,habit hub booster,ita,0,1
-2026-11-11,habit hub booster,swe,0,1
-2026-11-11,productivity hub,can,0,1
-2026-11-11,us habit tracker app market,deu,0,1
 2026-11-12,best habit tracker app,usa,0,1
 2026-11-12,content switching productivity solutions,gbr,0,1
 2026-11-12,context switching,gbr,0,1
@@ -608,3 +596,45 @@ date,query,country,clicks,impressions
 2026-12-01,weekly review template,usa,0,1
 2026-12-01,what is active recall,gbr,0,1
 2026-12-01,what is active recall,usa,0,1
+2026-12-02,active recall,usa,0,1
+2026-12-02,active recall and spaced repetition,col,0,1
+2026-12-02,active recall method,aus,0,1
+2026-12-02,active recalling,aus,0,1
+2026-12-02,adhd time blocking,gbr,0,1
+2026-12-02,best apps for checklists,usa,0,1
+2026-12-02,best checklist apps,usa,0,1
+2026-12-02,best do list app,usa,0,2
+2026-12-02,best habit tracking app,usa,0,1
+2026-12-02,best habit tracking apps,usa,0,1
+2026-12-02,best time for weekly review,can,0,1
+2026-12-02,best to do app,usa,0,2
+2026-12-02,best to do list,gbr,0,1
+2026-12-02,best to do list app,usa,0,4
+2026-12-02,best to do list app 2018,usa,0,1
+2026-12-02,best to do list apps,usa,0,3
+2026-12-02,best todo app,usa,0,1
+2026-12-02,content switching productivity solutions,gbr,0,1
+2026-12-02,content switching productivity solutions,usa,0,1
+2026-12-02,context switching,usa,0,3
+2026-12-02,context switching in communication,gbr,0,1
+2026-12-02,context-switching,usa,0,1
+2026-12-02,growth plan,sgp,0,1
+2026-12-02,habit tracking apps,usa,0,2
+2026-12-02,pomodoro vs deep work,ind,0,1
+2026-12-02,reduce context switching slack,usa,0,1
+2026-12-02,reduce context switching slack teams,deu,0,2
+2026-12-02,reduce context switching slack teams,usa,0,5
+2026-12-02,spaced repetition schedule,usa,0,2
+2026-12-02,stress and burnout,deu,0,1
+2026-12-02,time block schedule,usa,0,2
+2026-12-02,time blocking,deu,0,2
+2026-12-02,time blocking app for adhd,usa,0,1
+2026-12-02,to do list extension,usa,0,1
+2026-12-02,todo apps,usa,0,2
+2026-12-02,weekly mission review framework,can,0,3
+2026-12-02,weekly review,usa,0,3
+2026-12-02,weekly review commitments,can,0,2
+2026-12-02,weekly review schedule,can,0,1
+2026-12-02,weekly review template,usa,0,1
+2026-12-02,what's the best habit tracker app?,usa,0,1
+2026-12-02,when to do a weekly review,can,0,1

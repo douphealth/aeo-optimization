@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "groups": [],
  "currencies": [],
@@ -14,15 +14,14 @@
    "gearuptogrow.com",
    "affiliatemarketingforsuccess.com",
    "frenchyfab.com",
-   "mysticaldigits.com"
+   "mysticaldigits.com",
+   "efficientgptprompts.com"
   ],
   "owner_set": [],
   "no_ga4": [
    "outdoormisting.com"
   ],
-  "missing": [
-   "efficientgptprompts.com"
-  ]
+  "missing": []
  },
  "owner_set": [],
  "note": "Measured GA4 revenue only, grouped by currency and period; different currencies or periods are never added together. Sites whose GA4 property reports no currency are listed one by one in currency_unknown, never summed."
