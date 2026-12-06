@@ -672,5 +672,19 @@
   "kept_modified": true,
   "at": "2026-12-05T03:37:21Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://gearuptogrow.com/productivity/productivity-mindset/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://gearuptogrow.com/learning-development/self-expression/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
  }
 ]

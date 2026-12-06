@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:plantastichaven.com",
-  "start": "2026-11-05",
-  "end": "2026-12-02",
-  "prior_start": "2026-10-08",
-  "prior_end": "2026-11-04",
+  "start": "2026-11-06",
+  "end": "2026-12-03",
+  "prior_start": "2026-10-09",
+  "prior_end": "2026-11-05",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "378647208"
   ],
   "streams": "primary",
-  "start": "2026-10-31",
-  "end": "2026-12-04",
+  "start": "2026-11-01",
+  "end": "2026-12-05",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,12 +26,12 @@
  "bing": {
   "source": "api",
   "site_url": "https://plantastichaven.com/",
-  "pulled": "2026-12-05",
+  "pulled": "2026-12-06",
   "weeks": 4,
   "start": "2026-10-30",
   "end": "2026-11-26",
   "daily_end": "2026-12-02",
-  "crawl_end": "2026-12-03",
+  "crawl_end": "2026-12-05",
   "crawl_ok": true,
   "site_clicks_in_window": 17,
   "page_clicks_in_window": 15,
@@ -40,22 +40,22 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-05"
+  "pulled": "2026-12-06"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-05",
-  "crawl_end": "2026-12-03"
+  "pulled": "2026-12-06",
+  "crawl_end": "2026-12-05"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:plantastichaven.com",
-  "start": "2026-08-05",
-  "end": "2026-12-02",
-  "pulled": "2026-12-05",
-  "settled_through": "2026-11-30",
+  "start": "2026-08-06",
+  "end": "2026-12-03",
+  "pulled": "2026-12-06",
+  "settled_through": "2026-12-01",
   "days_fetched": 3,
-  "rows": 10869
+  "rows": 10946
  },
  "brand": {
   "status": "unsupported",
@@ -66,18 +66,18 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "378647208",
-  "start": "2026-11-07",
-  "end": "2026-12-04",
-  "pulled": "2026-12-05",
+  "start": "2026-11-08",
+  "end": "2026-12-05",
+  "pulled": "2026-12-06",
   "outbound_clicks": 0,
   "affiliate_clicks": 0
  },
  "ga4_revenue": {
   "source": "api",
   "property": "378647208",
-  "start": "2026-11-05",
-  "end": "2026-12-02",
-  "pulled": "2026-12-05",
+  "start": "2026-11-06",
+  "end": "2026-12-03",
+  "pulled": "2026-12-06",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -85,16 +85,16 @@
   "378647208": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-05",
+   "checked": "2026-12-06",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-04"
+    "end": "2026-12-05"
    },
    "fetched": {
-    "start": "2026-10-03",
-    "end": "2026-12-04"
+    "start": "2026-12-02",
+    "end": "2026-12-05"
    },
-   "sessions_fetched": 2,
+   "sessions_fetched": 0,
    "role": "stream"
   }
  },
@@ -103,7 +103,7 @@
   "properties": [
    "378647208"
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
  },
  "history_16m": {
   "source": "api",

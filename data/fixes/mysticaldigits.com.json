@@ -706,5 +706,243 @@
   "kept_modified": true,
   "at": "2026-12-05T03:57:35Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/the-role-of-prime-numbers-in-numerology/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 165 to 92 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Explore the mystical role of prime numbers in numerology and how they shape spiritual paths. Uncover their hidden meanings with expert insights from Mystical Digits."
+  },
+  "after": {
+   "description": "Explore the mystical role of prime numbers in numerology and how they shape spiritual paths."
+  },
+  "backup": "backups/mysticaldigits.com/8268-2026-12-06-meta_trim.json",
+  "post_id": 8268,
+  "kept_modified": true,
+  "at": "2026-12-06T03:36:59Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/what-are-angel-numbers/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 161 to 133 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Angel numbers explained: what they are, why people see them, the digit grammar from 111 to 999, and a grounded interpretation method. Reflection, not prediction."
+  },
+  "after": {
+   "description": "Angel numbers explained: what they are, why people see them, the digit grammar from 111 to 999, and a grounded interpretation method."
+  },
+  "backup": "backups/mysticaldigits.com/16685-2026-12-06-meta_trim.json",
+  "post_id": 16685,
+  "kept_modified": true,
+  "at": "2026-12-06T03:37:09Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the page serves another description than the SEO field holds (template output or another plugin); not changed"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/finding-harmony-compatibility-life-path-3-and-8/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 163 to 78 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "A grounded guide to finding harmony: life path 3 & 8 compatibility guide 2026, with meanings, examples, common mistakes, and practical reflection-first next steps."
+  },
+  "after": {
+   "description": "A grounded guide to finding harmony: life path 3 & 8 compatibility guide 2026."
+  },
+  "backup": "backups/mysticaldigits.com/12089-2026-12-06-meta_trim.json",
+  "post_id": 12089,
+  "kept_modified": true,
+  "at": "2026-12-06T03:37:22Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 153 characters"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/numerology-house-number-1-meaning/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 157 characters"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/where-does-numerology-come-from/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 153 characters"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/daily-numerology-insights/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 3,
+  "hrefs": {
+   "https://mysticaldigits.com/discover-your-true-self-with-birthday-numerology-calculations/": 1,
+   "https://mysticaldigits.com/astrology/": 1,
+   "https://mysticaldigits.com/numerology-calculators/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/decoding-the-prophetic-meaning-of-111-numerology/": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
+   "https://mysticaldigits.com/astrology-and-manifestation-techniques/": "https://mysticaldigits.com/astrology/",
+   "https://mysticaldigits.com/astrology-and-mindfulness-practices/": "https://mysticaldigits.com/astrology/",
+   "https://mysticaldigits.com/destiny-number-significance/": "https://mysticaldigits.com/numerology-calculators/",
+   "https://mysticaldigits.com/discover-your-true-self-with-birthday-numerological-calculations/": "https://mysticaldigits.com/discover-your-true-self-with-birthday-numerology-calculations/"
+  },
+  "post_id": 7841,
+  "kept_modified": true,
+  "at": "2026-12-06T03:37:40Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/how-is-14-in-numerology/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 5,
+  "hrefs": {
+   "https://mysticaldigits.com/chaldean-numerology-calculator/": 2,
+   "https://mysticaldigits.com/angel-numbers/": 3,
+   "https://mysticaldigits.com/numerology/": 2
+  },
+  "redirects": {
+   "https://mysticaldigits.com/14-day-creative-challenge/": "https://mysticaldigits.com/numerology/",
+   "https://mysticaldigits.com/14-manifestation-method/": "https://mysticaldigits.com/numerology/",
+   "https://mysticaldigits.com/angel-number-14/": "https://mysticaldigits.com/angel-numbers/",
+   "https://mysticaldigits.com/chaldean-numerology/": "https://mysticaldigits.com/chaldean-numerology-calculator/",
+   "https://mysticaldigits.com/cracking-the-code-unraveling-the-mystery-of-path-number-9/": "https://mysticaldigits.com/life-path-number-9-meaning-compatibility/"
+  },
+  "post_id": 1216,
+  "kept_modified": true,
+  "at": "2026-12-06T03:37:54Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/the-numerology-of-coincidences-what-do-they-mean/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/": 1,
+   "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/cracking-the-code-understanding-1010-numerology/": "https://mysticaldigits.com/angel-numbers/",
+   "https://mysticaldigits.com/decoding-the-prophetic-meaning-of-111-numerology/": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
+   "https://mysticaldigits.com/discover-strengths-and-challenges-of-life-path-number-6/": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/"
+  },
+  "post_id": 6521,
+  "kept_modified": true,
+  "at": "2026-12-06T03:38:06Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/numerology-stress-management/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/numerology/": 2
+  },
+  "redirects": {
+   "https://mysticaldigits.com/birth-date-numerology/": "https://mysticaldigits.com/numerology/",
+   "https://mysticaldigits.com/birth-number-calculator/": "https://mysticaldigits.com/numerology-calculators/",
+   "https://mysticaldigits.com/daily-numerology-routine/": "https://mysticaldigits.com/numerology/"
+  },
+  "post_id": 7915,
+  "kept_modified": true,
+  "at": "2026-12-06T03:38:20Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/delving-deeper-understanding-the-meaning-of-number-nine/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 2,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-numbers/": 1,
+   "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/cracking-the-code-understanding-1010-numerology/": "https://mysticaldigits.com/angel-numbers/",
+   "https://mysticaldigits.com/decoding-the-prophetic-meaning-of-111-numerology/": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/"
+  },
+  "post_id": 6522,
+  "kept_modified": true,
+  "at": "2026-12-06T03:38:34Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/delve-into-the-meaning-of-26-through-number-numerology/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 2,
+  "hrefs": {
+   "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/": 2
+  },
+  "redirects": {
+   "https://mysticaldigits.com/discover-your-unique-numerology-number/": "https://mysticaldigits.com/life-path-number-calculator/",
+   "https://mysticaldigits.com/calculate-your-personal-year-with-numerology/": "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/"
+  },
+  "post_id": 305,
+  "kept_modified": true,
+  "at": "2026-12-06T03:38:46Z",
+  "live_status": 200
  }
 ]

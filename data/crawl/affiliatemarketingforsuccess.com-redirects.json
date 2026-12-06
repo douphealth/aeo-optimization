@@ -1,19 +1,19 @@
 {
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "links": [
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/walmart-program/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-funnels/",
    "href": "/affiliate-marketing/imposter-syndrome-types-strategies/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/start-here/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
-   "href": "/affiliate-marketing/affiliate-niche-selection-mistakes",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-niche-selection-mistakes/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -43,17 +43,49 @@
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
-   "href": "/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
-   "final_status": 200,
-   "final_canonical_self": true
+   "href": "/affiliate-marketing/step-by-step-in-affiliate-marketing",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
-   "href": "/affiliate-marketing/keys-to-successful-affiliate-marketing",
+   "href": "/affiliate-marketing/the-power-of-ai-in-seo",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-power-of-ai-in-seo/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+   "href": "/ai-prompt-writing",
+   "status": 410,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+   "href": "/ai/autoblogging-ai-review",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/review/autoblogging-ai/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+   "href": "/ai/best-detector",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/ai/best-detector/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -66,36 +98,36 @@
    "final_canonical_self": null
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-avoid-common-affiliate-marketing-mistakes/",
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/",
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/",
    "final_status": 200,
    "final_canonical_self": true
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/keys-to-successful-affiliate-marketing/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/top-10-affiliate-marketing-trends-in-2026/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/top-10-affiliate-marketing-trends-in-2025/",
+   "final_status": 200,
+   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/make-money-fast/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/top-10-affiliate-marketing-trends-in-2026/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/top-10-affiliate-marketing-trends-in-2025/",
    "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-avoid-common-affiliate-marketing-mistakes/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/",
-   "final_status": 200,
-   "final_canonical_self": true
+   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
@@ -104,6 +136,22 @@
    "location": "https://affiliatemarketingforsuccess.com/seo/website-architecture-that-drives-conversions/",
    "final_status": 200,
    "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "href": "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2026/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
+   "final_status": 200,
+   "final_canonical_self": true
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
@@ -122,20 +170,12 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram",
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+   "href": "/affiliate-marketing/top-10-affiliate-marketing-trends-in-2026/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/top-10-affiliate-marketing-trends-in-2025/",
    "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
-   "final_status": 200,
-   "final_canonical_self": true
+   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
@@ -146,36 +186,12 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide-to-affiliate-marketing/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/walmart-program/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
    "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-affiliate-marketing-on-blog/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/keys-to-successful-affiliate-marketing/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
-   "final_status": 200,
-   "final_canonical_self": true
+   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
@@ -210,12 +226,36 @@
    "final_canonical_self": null
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2026/",
+   "source": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
+   "href": "/ai-content-workflows/",
+   "status": 410,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
+   "href": "/ai-vs-human-writing/",
+   "status": 410,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/",
+   "href": "/ai/deepseek-r1-vs-chatgpt/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
+   "location": "https://affiliatemarketingforsuccess.com/ai/deepseek-vs-chatgpt/",
    "final_status": 200,
-   "final_canonical_self": true
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+   "href": "/affiliate-marketing/walmart-program/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
+   "final_status": 200,
+   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
@@ -224,6 +264,14 @@
    "location": null,
    "final_status": null,
    "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
+   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/repurpose-long-form-content-into-short-form-videos/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/",
+   "final_status": 200,
+   "final_canonical_self": true
   }
  ]
 }

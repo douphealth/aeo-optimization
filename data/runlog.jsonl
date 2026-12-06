@@ -396,3 +396,45 @@
 {"date": "2026-12-05", "module": "publish_index", "site": "micegoneguide.com", "summary": "no public URLs changed; GSC inspected 8, 4 indexed"}
 {"date": "2026-12-05", "module": "publish_index", "site": "frenchyfab.com", "summary": "no public URLs changed"}
 {"date": "2026-12-05", "module": "publish_index", "site": "outdoormisting.com", "summary": "no public URLs changed"}
+{"date": "2026-12-06", "module": "coord", "site": "gearuptofit.com", "summary": "630 own claims; last 30 days, with siblings: 437 URLs sent to Bing by both, 60 inspected within 7 days of each other, 15 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "coord", "site": "plantastichaven.com", "summary": "214 own claims; last 30 days, with siblings: 161 URLs sent to Bing by both, 0 inspected within 7 days of each other, 41 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "coord", "site": "micegoneguide.com", "summary": "58 own claims; last 30 days, with siblings: 46 URLs sent to Bing by both, 2 inspected within 7 days of each other, 9 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "coord", "site": "gearuptogrow.com", "summary": "127 own claims; last 30 days, with siblings: 109 URLs sent to Bing by both, 0 inspected within 7 days of each other, 2 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "coord", "site": "affiliatemarketingforsuccess.com", "summary": "185 own claims; last 30 days, with siblings: 120 URLs sent to Bing by both, 0 inspected within 7 days of each other, 11 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "coord", "site": "frenchyfab.com", "summary": "211 own claims; last 30 days, with siblings: 161 URLs sent to Bing by both, 0 inspected within 7 days of each other, 25 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "coord", "site": "mysticaldigits.com", "summary": "432 own claims; last 30 days, with siblings: 402 URLs sent to Bing by both, 0 inspected within 7 days of each other, 18 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "coord", "site": "outdoormisting.com", "summary": "21 own claims; last 30 days, with siblings: 21 URLs sent to Bing by both, 0 inspected within 7 days of each other, 0 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "coord", "site": "efficientgptprompts.com", "summary": "456 own claims; last 30 days, with siblings: 405 URLs sent to Bing by both, 0 inspected within 7 days of each other, 2 posts saved within 3 days of each other; unknown: index-engine"}
+{"date": "2026-12-06", "module": "updates", "site": "portfolio", "summary": "preannounced: December 2026 core update"}
+{"date": "2026-12-06", "module": "crawler", "site": "plantastichaven.com", "summary": "no regressions on 0 pages checked live; 158 verified by Google's fetch on 2026-08-19 to 2026-12-03 (URL Inspection, not a live check); 3 unverifiable from this runner; AI crawlers: not verifiable from GitHub's runners; reachable from an outside address on 2026-12-04 (GPTBot/1.2, ClaudeBot/1.0, PerplexityBot/1.0)"}
+{"date": "2026-12-06", "module": "crawler", "site": "micegoneguide.com", "summary": "no regressions on 47 pages checked live"}
+{"date": "2026-12-06", "module": "crawler", "site": "gearuptogrow.com", "summary": "no regressions on 109 pages checked live"}
+{"date": "2026-12-06", "module": "crawler", "site": "frenchyfab.com", "summary": "no regressions on 161 pages checked live"}
+{"date": "2026-12-06", "module": "crawler", "site": "gearuptofit.com", "summary": "no regressions on 250 pages checked live"}
+{"date": "2026-12-06", "module": "crawler", "site": "affiliatemarketingforsuccess.com", "summary": "no regressions on 120 pages checked live"}
+{"date": "2026-12-06", "module": "crawler", "site": "outdoormisting.com", "summary": "no regressions on 22 pages checked live"}
+{"date": "2026-12-06", "module": "crawler", "site": "efficientgptprompts.com", "summary": "no regressions on 250 pages checked live"}
+{"date": "2026-12-06", "module": "crawler", "site": "mysticaldigits.com", "summary": "no regressions on 250 pages checked live"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "gearuptofit.com", "summary": "no answer engines configured; AI referrals 58 in 28 days vs 65 the 28 before"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "plantastichaven.com", "summary": "no answer engines configured; AI referrals 2 in 28 days vs 0 the 28 before (under 10: too few to compare)"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "micegoneguide.com", "summary": "no answer engines configured; AI referrals 2 in 28 days vs 4 the 28 before (under 10: too few to compare)"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "gearuptogrow.com", "summary": "no answer engines configured; AI referrals 1 in 28 days vs 4 the 28 before (under 10: too few to compare)"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "affiliatemarketingforsuccess.com", "summary": "no answer engines configured; AI referrals 13 in 28 days vs 4 the 28 before; 1 lost AI landing page(s) raised"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "frenchyfab.com", "summary": "no answer engines configured; AI referrals 0 in 28 days vs 0 the 28 before (under 10: too few to compare)"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "mysticaldigits.com", "summary": "no answer engines configured; AI referrals 3 in 28 days vs 10 the 28 before"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "outdoormisting.com", "summary": "no answer engines configured; AI referrals n/a"}
+{"date": "2026-12-06", "module": "lost_citation", "site": "efficientgptprompts.com", "summary": "no answer engines configured; AI referrals 0 in 28 days vs 0 the 28 before (under 10: too few to compare)"}
+{"date": "2026-12-06", "module": "bing-submit", "site": "gearuptofit.com", "summary": "48 URLs submitted to Bing (0 waiting)"}
+{"date": "2026-12-06", "module": "bing-submit", "site": "gearuptogrow.com", "summary": "1 URLs submitted to Bing (0 waiting)"}
+{"date": "2026-12-06", "module": "bing-submit", "site": "affiliatemarketingforsuccess.com", "summary": "1 URLs submitted to Bing (0 waiting)"}
+{"date": "2026-12-06", "module": "bing-submit", "site": "mysticaldigits.com", "summary": "1 URLs submitted to Bing (0 waiting)"}
+{"date": "2026-12-06", "module": "bing-submit", "site": "efficientgptprompts.com", "summary": "8 URLs submitted to Bing (0 waiting)"}
+{"date": "2026-12-06", "module": "refresh", "site": "gearuptofit.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-06", "module": "refresh", "site": "plantastichaven.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0, \"evidence_pending\": 2}"}
+{"date": "2026-12-06", "module": "refresh", "site": "micegoneguide.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-06", "module": "refresh", "site": "gearuptogrow.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-06", "module": "refresh", "site": "affiliatemarketingforsuccess.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-06", "module": "refresh", "site": "frenchyfab.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-06", "module": "refresh", "site": "mysticaldigits.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-06", "module": "refresh", "site": "outdoormisting.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-06", "module": "refresh", "site": "efficientgptprompts.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}

@@ -27,6 +27,7 @@ active recall study method,usa,0,2,9.5
 active recall studying,usa,0,2,11.5
 active recall technique,egy,0,1,37
 active recall techniques,usa,0,1,15
+active recall vs retrieval practice,usa,0,1,37
 active recalling,aus,0,3,17.33
 active recalling method,aus,0,1,11
 active retrieval,usa,0,1,54
@@ -40,16 +41,17 @@ apps like habitica,phl,0,1,26
 apps like habitica,usa,0,1,31
 asana time blocking,usa,0,1,55
 best app for checklist,usa,0,1,25
-best app for to do list,usa,0,1,16
+best app for to do list,usa,0,2,16.5
 best app to build a standing habit gradually,usa,0,2,10
 best apps for checklists,usa,0,1,22
 best checklist apps,usa,0,1,18
 best do list app,usa,0,3,13.33
+best habit app,gbr,0,1,4
 best habit builder app,usa,0,2,62.5
 best habit building app,usa,0,2,32.5
 best habit tracker,usa,0,1,15
 best habit tracker app,per,0,1,8
-best habit tracker app,usa,0,33,64.36
+best habit tracker app,usa,0,34,62.74
 best habit tracker app 2025,usa,0,5,37.6
 best habit tracker apps,usa,0,1,15
 best habit tracking app,usa,0,8,63.5
@@ -60,19 +62,21 @@ best habit tracking apps 2026,usa,0,1,46
 "best habit-tracking services that offer personalized voice interaction for quick, actionable check-ins.",deu,0,2,7
 best iphone todo list app,usa,0,1,51
 best list app,usa,0,1,15
-best online to do list,usa,0,2,15.5
+best online to,usa,0,1,59
+best online to do list,jpn,0,1,28
+best online to do list,usa,0,3,15.33
 best spaced repetition schedule,usa,0,1,44
 best subscription-free habit tracker,che,0,1,11
-best task app,usa,0,1,26
+best task app,usa,0,4,21.75
 best task list app,usa,0,5,20.8
 best time for weekly review,can,0,1,38
-best to do app,usa,0,4,46.25
+best to do app,usa,0,5,48
 best to do app 2025,usa,0,1,55
 best to do apps 2025,usa,0,1,54
-best to do list,gbr,0,1,61
+best to do list,gbr,0,2,38
 best to do list app,gbr,0,1,17
-best to do list app,usa,0,11,15.91
-best to do list app 2018,usa,0,1,22
+best to do list app,usa,0,13,18.62
+best to do list app 2018,usa,0,2,25
 best to do list apps,usa,0,7,18
 best to do list apps 2025,usa,0,2,30
 best to do software,usa,0,3,25
@@ -80,17 +84,19 @@ best to-do apps,usa,0,1,49
 best to-do list app 2025,usa,0,1,11
 best to-do list apps 2025,usa,0,1,55
 best to-do lists apps,usa,0,4,10.75
+best todo app,idn,0,2,16
 best todo app,usa,0,2,31.5
 best todo app 2025,usa,0,1,45
 best todo app iphone,usa,0,2,14
 best todo apps,usa,0,2,11.5
 best todo apps 2025,usa,0,1,55
-best todo list app,usa,0,3,42.33
+best todo list app,usa,0,4,34.5
 best todo list app for iphone,usa,0,1,14
 block of time it support plan,usa,0,3,71.33
 block time schedule,usa,0,1,66
 block time scheduling,usa,0,2,75
 block work schedule,usa,0,5,67.8
+blocking chart,usa,0,1,67
 blocking plan,usa,0,1,44
 blocking schedule,usa,0,8,67.38
 blocking template,usa,0,1,59
@@ -99,30 +105,33 @@ burnout how difference find relief,usa,0,3,89.67
 burnout versus stress,usa,0,2,70
 burnout vs stress,usa,0,2,56
 calendar blocking,usa,0,1,12
+calendar blocking template,usa,0,2,57
 constant context switching,usa,0,4,76
 constant context switching at work,can,0,1,63
+contact switching,usa,0,1,49
 content switching,ita,0,1,49
-content switching productivity solutions,deu,0,14,55.71
-content switching productivity solutions,gbr,0,23,67.3
-content switching productivity solutions,usa,0,23,63.74
+content switching productivity solutions,deu,0,15,55.67
+content switching productivity solutions,gbr,0,24,66.88
+content switching productivity solutions,usa,0,23,64.65
 context shifting,gbr,0,2,81
 context shifting,usa,0,5,76.2
 context switcher,can,0,2,65
 context switching,aus,0,1,45
 context switching,can,0,3,82
 context switching,deu,0,1,77
-context switching,gbr,0,11,79.18
+context switching,gbr,0,14,79.07
 context switching,isr,0,1,79
 context switching,ita,0,1,37
-context switching,usa,0,78,77.65
+context switching,nor,0,1,70
+context switching,usa,0,81,77.63
 context switching at work,usa,0,1,67
 context switching explained,usa,0,1,35
 context switching in communication,deu,0,8,71
-context switching in communication,gbr,0,20,76.15
-context switching in communication,usa,0,17,74.06
-context switching productivity,usa,0,1,79
+context switching in communication,gbr,0,20,75
+context switching in communication,usa,0,18,73.5
+context switching productivity,usa,0,2,82
 context switching que es,bgd,0,1,60
-context-switching,usa,0,27,84.37
+context-switching,usa,0,27,83.67
 deeply focused,usa,0,1,38
 difference between burnout and stress,usa,0,1,65
 difference between stress and burnout,usa,0,1,94
@@ -153,7 +162,7 @@ how do you reduce context switching for traders and portfolio managers?,usa,0,1,
 how to active recall,usa,0,1,8
 how to do active recall,gbr,0,1,9
 how to do spaced repetition,usa,0,1,46
-how to do weekly review,usa,0,6,65.17
+how to do weekly review,usa,0,7,65.14
 how to reduce context switching,gbr,0,8,62.12
 how to reduce context switching,usa,0,1,49
 i want to start a subscription for a guided reflection and habit tracking service today.,deu,0,6,6.5
@@ -167,25 +176,29 @@ pomodoro vs deep work,aus,0,1,10
 pomodoro vs deep work,ind,0,1,10
 pomodoro vs deep work,usa,0,5,9.8
 productivity frameworks,usa,0,1,36
-productivity hub,aut,0,2,27.5
+productivity hub,aut,0,5,25.4
 productivity hub,bel,0,1,30
 productivity hub,can,0,3,28.33
+productivity hub,che,0,1,28
 productivity hub,cze,0,5,26.4
-productivity hub,deu,0,1,30
-productivity hub,est,0,3,26.67
+productivity hub,deu,0,2,26.5
+productivity hub,est,0,6,26
 productivity hub,hun,0,4,26.75
+productivity hub,jpn,0,1,30
 productivity hub,ltu,0,1,31
-productivity hub,nzl,0,2,26
-productivity hub,swe,0,1,25
+productivity hub,nor,0,3,24.67
+productivity hub,nzl,0,4,27.5
+productivity hub,sgp,0,2,28.5
+productivity hub,swe,0,6,26.33
+productivity hub,ukr,0,1,24
 productivity management framework,usa,0,4,57.25
 productivity tab,ind,0,1,35
 reduce context switching,usa,0,1,65
 reduce context switching sales,usa,0,15,58.67
 reduce context switching slack,usa,0,2,54
-reduce context switching slack teams,deu,0,6,40.17
-reduce context switching slack teams,gbr,0,5,52.6
-reduce context switching slack teams,usa,0,9,49.22
-routine behavior,tha,0,1,49
+reduce context switching slack teams,deu,0,7,40.71
+reduce context switching slack teams,gbr,0,6,52.17
+reduce context switching slack teams,usa,0,10,49.5
 schedule blocking,usa,0,1,57
 schedule review,can,0,1,35
 shift context,bgd,0,1,40
@@ -198,8 +211,8 @@ spaced repetition intervals,usa,0,1,18
 spaced repetition schedule,aus,0,1,44
 spaced repetition schedule,can,0,1,49
 spaced repetition schedule,gbr,0,1,46
-spaced repetition schedule,ind,0,1,62
-spaced repetition schedule,usa,0,11,50.09
+spaced repetition schedule,ind,0,2,63
+spaced repetition schedule,usa,0,12,50.17
 stop progress,usa,0,1,7
 stress and burnout,deu,0,1,29
 stress vs burnout,usa,0,10,80.7
@@ -207,7 +220,7 @@ switch context,can,0,1,65
 switching focus,usa,0,2,24
 system habits,mar,0,1,70
 time block adhd,usa,0,6,59.17
-time block schedule,usa,0,3,69.33
+time block schedule,usa,0,4,69.5
 time block scheduling,usa,0,1,72
 time blocking,can,0,2,11
 time blocking,cze,0,409,5.99
@@ -216,7 +229,7 @@ time blocking,nld,0,3,9.67
 time blocking,usa,0,30,10.17
 time blocking adhd,usa,0,4,68.25
 time blocking app for adhd,usa,0,1,21
-time blocking example,usa,0,10,73
+time blocking example,usa,0,11,73
 time blocking examples,usa,0,1,79
 time blocking for adhd,usa,0,11,60.91
 to do list extension,usa,0,1,10
@@ -227,39 +240,41 @@ us habit tracker app market,deu,0,22,82
 us habit tracker app market,sgp,0,1,89
 us habit tracker app market,usa,0,7,72.57
 week in review meaning,usa,0,1,60
-week review,usa,0,5,81
+week review,usa,0,7,78.29
 week review template,usa,0,1,69
 weekly checklist,gbr,0,1,99
 weekly mission review framework,can,0,5,13.6
 weekly project review checklist,aus,0,1,93
 weekly recommendation,dza,0,1,72
 weekly recommendation,tun,0,1,93
-weekly review,usa,0,45,77.73
+weekly review,gbr,0,1,69
+weekly review,usa,0,48,77.52
 weekly review checklist,ind,0,2,55
 weekly review checklist,phl,0,1,63
-weekly review checklist,usa,0,7,49
-weekly review checklist template,usa,0,5,34.4
+weekly review checklist,usa,0,8,50
+weekly review checklist gtd,usa,0,1,54
+weekly review checklist template,usa,0,6,37.67
 weekly review commitments,can,0,3,43
-weekly review document,usa,0,7,59
+weekly review document,usa,0,8,59.38
 weekly review form,usa,0,1,57
-weekly review guide,usa,0,7,64.14
-weekly review list,usa,0,6,53.33
-weekly review process,usa,0,5,62.4
-weekly review productivity,usa,0,11,68.82
+weekly review guide,usa,0,8,63.75
+weekly review list,usa,0,7,53.43
+weekly review process,usa,0,6,61.33
+weekly review productivity,usa,0,12,68.58
 weekly review routine,usa,0,2,71
 weekly review schedule,can,0,1,48
-weekly review template,usa,0,17,62.35
+weekly review template,usa,0,19,62.68
 weekly review worksheet,usa,0,1,91
 weekly schedule review routine,usa,0,4,63.5
 weekly task review routine,usa,0,1,40
 weekly time blocking,aut,0,1,44
-weekly time blocking,usa,0,1,68
+weekly time blocking,usa,0,1,51
 what adhd telehealth option fits my busy work schedule?,aut,0,1,1
 what adhd telehealth option fits my busy work schedule?,che,0,1,6
 what adhd telehealth option fits my busy work schedule?,gbr,0,1,11
 what adhd telehealth option fits my busy work schedule?,grc,0,2,8.5
 what adhd telehealth option fits my busy work schedule?,ita,0,1,6
-what is a weekly review,usa,0,3,67.67
+what is a weekly review,usa,0,4,65
 what is active recall,can,0,1,56
 what is active recall,gbr,0,1,21
 what is active recall,usa,0,7,14.57
@@ -272,7 +287,7 @@ what's the best habit tracker app?,usa,0,1,7
 what's the most efficient way to eliminate app switching during brief writing?,usa,0,1,9
 "what's worth buying to support habit stacking, like a habit tracker, a refillable bottle or a pill organiser, and how do i choose?",gbr,0,1,9
 whats active recall,aus,0,2,19.5
-when to do a weekly review,can,0,1,70
+when to do a weekly review,can,0,2,70
 where can i purchase a subscription for a phone-based reflection and habit tracker?,deu,0,6,9.33
 which guided focus routines work best before long writing sessions? comparison,aut,0,1,1
 which guided focus routines work best before long writing sessions? comparison,deu,0,1,1

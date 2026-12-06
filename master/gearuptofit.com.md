@@ -1,6 +1,6 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -28,7 +28,7 @@ _Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change 
 | 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | owner | open | 2026-11-28 |  |
 | 53 | set name on homepage schema to "GearUpToFit" | entity audit | owner | open | 2026-11-28 |  |
 | 73 | concentrate: Google indexes 1 of 530 URLs (0%). Merge or noindex the weakest 25 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
-| 237 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. / | publish-to-index | Eng | open | 2026-12-05 |  |
+| 237 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. / | publish-to-index | owner | open | 2026-12-05 |  |
 | 138 | add internal links to 29 pages that need them (plan: data/links/gearuptofit.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-12-01 |  |
 | 30 | fix broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 220 | use exactly one H1 on 1 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/ | publish-to-index | owner | open | 2026-12-03 |  |

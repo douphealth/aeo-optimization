@@ -1,5 +1,5 @@
 {
- "day": "2026-12-05",
+ "day": "2026-12-06",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -55,6 +55,12 @@
     "modified": 175,
     "share": 0.349,
     "engine": 0
+   },
+   {
+    "date": "2026-12-05",
+    "modified": 10,
+    "share": 0.02,
+    "engine": 0
    }
   ],
   "max_share": 0.537,
@@ -65,7 +71,7 @@
    "owner_modified": 175,
    "engine": 0,
    "posts": 501,
-   "visible": 175,
+   "visible": 170,
    "clicks_28d": 0,
    "urls": [
     "https://gearuptofit.com/review/amazfit-balance-2/",
@@ -102,8 +108,6 @@
     "https://gearuptofit.com/review/amazfit-gtr-4-review/",
     "https://gearuptofit.com/review/fitbit-sense-2-review/",
     "https://gearuptofit.com/review/upright-go-s-posture-trainer-review/",
-    "https://gearuptofit.com/running/garmin-enduro-3/",
-    "https://gearuptofit.com/review/apple-watch-vs-garmin/",
     "https://gearuptofit.com/review/amazfit-band-7/",
     "https://gearuptofit.com/review/on-cloudsurfer-2/",
     "https://gearuptofit.com/review/adidas-adios-pro-4-vs-nike-alphafly-3/",
@@ -117,7 +121,9 @@
     "https://gearuptofit.com/review/asics-sonicblast/",
     "https://gearuptofit.com/review/asics-gel-nimbus-28/",
     "https://gearuptofit.com/review/puma-magmax-2/",
-    "https://gearuptofit.com/review/garmin-venu-x1/"
+    "https://gearuptofit.com/review/garmin-venu-x1/",
+    "https://gearuptofit.com/review/suunto-vertical-2-2/",
+    "https://gearuptofit.com/review/saucony-endorphin-azura/"
    ]
   }
  },
@@ -1260,6 +1266,7 @@
    "title": "Garmin Enduro 3 Review: The Best Ultra-Endurance Watch 2025 | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology"
    ],
    "affiliate_links": 8,
@@ -1318,6 +1325,7 @@
    "title": "Amazfit T-Rex 3 Pro 44mm Review: GPS Accuracy & Power Features | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology",
     "own_photos"
    ],
@@ -1552,6 +1560,7 @@
    "title": "Garmin Venu 2 Plus Waterproof Capabilities and Tips | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology"
    ],
    "affiliate_links": 6,
@@ -1835,6 +1844,7 @@
    "title": "Gentle Stretches Before Sleep: Science-Backed Tips for Better Rest | GearUpToFit",
    "intent": "list",
    "missing": [
+    "first_hand",
     "methodology",
     "own_photos"
    ],
@@ -2246,6 +2256,7 @@
    "title": "7 Core Power Secrets to Boost Running Speed Effectively | GearUpToFit",
    "intent": "best",
    "missing": [
+    "first_hand",
     "methodology",
     "own_photos"
    ],
@@ -2362,6 +2373,7 @@
    "title": "Huawei Watch GT Runner 2 Review: Best Garmin Alternative? - Gear Up to Fit",
    "intent": "alternatives",
    "missing": [
+    "first_hand",
     "methodology",
     "own_photos",
     "citations"
@@ -2388,6 +2400,18 @@
     "methodology",
     "own_photos",
     "citations"
+   ],
+   "affiliate_links": 3,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/oneplus-watch-3/",
+   "title": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025 | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos"
    ],
    "affiliate_links": 3,
    "clicks_28d": 0
@@ -2477,6 +2501,7 @@
    "title": "7 Breathing Exercises for Runners | GearUpToFit",
    "intent": "list",
    "missing": [
+    "first_hand",
     "methodology"
    ],
    "affiliate_links": 2,
@@ -2579,6 +2604,7 @@
    "title": "Amazon Fitness Secret: Amazfit Band 7 Review & Waterproof Features | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology",
     "citations"
    ],
@@ -2675,17 +2701,6 @@
   {
    "url": "https://gearuptofit.com/review/new-balance-1080-v14/",
    "title": "New Balance 1080 v14 Review (2026) | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "methodology",
-    "own_photos"
-   ],
-   "affiliate_links": 1,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/review/oneplus-watch-3/",
-   "title": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025 | GearUpToFit",
    "intent": "review",
    "missing": [
     "methodology",

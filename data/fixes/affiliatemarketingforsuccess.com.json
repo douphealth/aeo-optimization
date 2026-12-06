@@ -1262,7 +1262,7 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-niche-selection-mistakes/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-06 (change not on the page)",
   "links": 1,
   "hrefs": {
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/": 1
@@ -1274,7 +1274,8 @@
   "post_id": 207940022,
   "kept_modified": true,
   "at": "2026-12-05T03:50:25Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-06"
  },
  {
   "date": "2026-12-05",
@@ -1312,6 +1313,230 @@
   "post_id": 33488,
   "kept_modified": true,
   "at": "2026-12-05T03:50:52Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 188 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "MarketMuse review for content teams, agencies, and authority sites that need strategy before writing: verdict, best use cases, alternatives, workflow, risks, FAQs, and affiliate-safe CTAs."
+  },
+  "after": {
+   "description": "MarketMuse review for content teams, agencies, and authority sites that need strategy before writing."
+  },
+  "backup": "backups/affiliatemarketingforsuccess.com/207939051-2026-12-06-meta_trim.json",
+  "post_id": 207939051,
+  "kept_modified": true,
+  "at": "2026-12-06T03:33:03Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 198 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Practical guide for SEOs, affiliate marketers, and agencies comparing content optimization platforms: best tools, decision framework, SEO workflow, mistakes to avoid, FAQs, and safe recommendations."
+  },
+  "after": {
+   "description": "Practical guide for SEOs, affiliate marketers, and agencies comparing content optimization platforms."
+  },
+  "backup": "backups/affiliatemarketingforsuccess.com/207943863-2026-12-06-meta_trim.json",
+  "post_id": 207943863,
+  "kept_modified": true,
+  "at": "2026-12-06T03:33:19Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/": 1
+  },
+  "redirects": {
+   "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2026/": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/"
+  },
+  "post_id": 207943655,
+  "kept_modified": true,
+  "at": "2026-12-06T03:34:09Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/": 1
+  },
+  "redirects": {
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/em-walcotts-guide-to-successful-affiliate-marketing-strategies/": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/"
+  },
+  "post_id": 207936001,
+  "kept_modified": true,
+  "at": "2026-12-06T03:34:26Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/repurpose-long-form-content-into-short-form-videos/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/generative-ai/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/common-affiliate-program-gaps/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/niche-specific-affiliate-gap-analysis/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/high-value-affiliate-keywords/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/competitive-affiliate-gap-analysis-us-market/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-gap-analysis-tools/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/email-marketing/craft-irresistible-email-newsletters/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/": 1
+  },
+  "redirects": {
+   "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2026/": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/"
+  },
+  "post_id": 26021,
+  "kept_modified": true,
+  "at": "2026-12-06T03:35:26Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-affiliate-marketing-helps-you-to-become-an-influencer/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/ai/auto-ai-transforming-industries-with-automation/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/": 1
+  },
+  "redirects": {
+   "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2026/": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/"
+  },
+  "post_id": 207940780,
+  "kept_modified": true,
+  "at": "2026-12-06T03:35:44Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/optimize-your-affiliate-marketing-website-for-seo/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/": 2
+  },
+  "redirects": {
+   "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2026/": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/"
+  },
+  "post_id": 207939776,
+  "kept_modified": true,
+  "at": "2026-12-06T03:36:02Z",
   "live_status": 200
  }
 ]

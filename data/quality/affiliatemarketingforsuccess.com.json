@@ -1,5 +1,5 @@
 {
- "day": "2026-12-05",
+ "day": "2026-12-06",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-22",
-    "modified": 1,
-    "share": 0.01,
-    "engine": 0
-   },
    {
     "date": "2026-11-25",
     "modified": 4,
@@ -55,6 +49,12 @@
     "modified": 1,
     "share": 0.01,
     "engine": 0
+   },
+   {
+    "date": "2026-12-05",
+    "modified": 2,
+    "share": 0.02,
+    "engine": 0
    }
   ],
   "max_share": 0.471,
@@ -65,14 +65,13 @@
    "owner_modified": 23,
    "engine": 25,
    "posts": 102,
-   "visible": 19,
+   "visible": 18,
    "clicks_28d": 0,
    "urls": [
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners/",
     "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-    "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
     "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
     "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",

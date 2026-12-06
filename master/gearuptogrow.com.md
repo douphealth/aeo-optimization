@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -21,7 +21,7 @@ _Generated 2026-12-05 from data/ by the AEO engine. Do not edit by hand: change 
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | open | 2026-11-30 |  |
 | 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | owner | open | 2026-12-01 |  |
-| 236 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/ | publish-to-index | Eng | open | 2026-12-05 |  |
+| 236 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/ | publish-to-index | owner | open | 2026-12-05 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 76 | concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |

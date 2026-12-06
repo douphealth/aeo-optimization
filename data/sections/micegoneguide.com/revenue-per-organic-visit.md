@@ -1,7 +1,7 @@
-**Status: not_tracked** · GA4 recorded no revenue of any kind in any channel, 2026-11-05..2026-12-02
+**Status: not_tracked** · GA4 recorded no revenue of any kind in any channel, 2026-11-06..2026-12-03
 
-- Period 2026-11-05..2026-12-02 (28 days, aligned with gsc) · GA4 session default channel group, property reporting attribution model
-- Organic Search: 519 sessions · revenue missing (not tracked)
+- Period 2026-11-06..2026-12-03 (28 days, aligned with gsc) · GA4 session default channel group, property reporting attribution model
+- Organic Search: 506 sessions · revenue missing (not tracked)
 - Revenue per organic visit: missing · excludes affiliate commissions
 
 **Tracking gaps**

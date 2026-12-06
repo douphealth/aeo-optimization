@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "version": 1,
  "site": "gearuptofit.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-05",
-   "end": "2026-12-02",
+   "start": "2026-11-06",
+   "end": "2026-12-03",
    "age_days": 3,
    "queries": 3,
    "pages": 1,
@@ -17,24 +17,24 @@
    "status": "ok",
    "start": "2026-10-30",
    "end": "2026-11-26",
-   "age_days": 9,
+   "age_days": 10,
    "page_queries": 390,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-10-31",
-   "end": "2026-12-04",
+   "start": "2026-11-01",
+   "end": "2026-12-05",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
    "pages": 530,
-   "important": 40,
-   "checked_oldest": "2026-12-02",
-   "checked_newest": "2026-12-05",
+   "important": 39,
+   "checked_oldest": "2026-12-03",
+   "checked_newest": "2026-12-06",
    "age_days": 3,
    "v2_rows": 530,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 2,
+   "age_days": 3,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 4,
+   "age_days": 5,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-05"
+   "updated": "2026-12-06"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,26 +77,14 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-10-31",
-   "end": "2026-12-04"
+   "start": "2026-11-01",
+   "end": "2026-12-05"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 69,
-  "pages_with_sessions": 27,
+  "sessions": 65,
+  "pages_with_sessions": 26,
   "unattributed_sessions": 7,
   "pages": [
-   {
-    "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
-    "sessions": 11,
-    "key_events": 0,
-    "assistant_channel": 11,
-    "first": "2026-10-31",
-    "last": "2026-12-01",
-    "sources": {
-     "chatgpt.com": 11
-    },
-    "google_index": "URL is unknown to Google"
-   },
    {
     "url": "https://gearuptofit.com/watch-match",
     "sessions": 11,
@@ -111,25 +99,37 @@
    },
    {
     "url": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo",
-    "sessions": 10,
+    "sessions": 9,
     "key_events": 0,
-    "assistant_channel": 10,
-    "first": "2026-10-31",
+    "assistant_channel": 9,
+    "first": "2026-11-08",
     "last": "2026-12-02",
     "sources": {
-     "chatgpt.com": 10
+     "chatgpt.com": 9
     },
     "google_index": "Crawled - currently not indexed"
    },
    {
-    "url": "https://gearuptofit.com/",
-    "sessions": 4,
+    "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
+    "sessions": 8,
     "key_events": 0,
-    "assistant_channel": 4,
-    "first": "2026-11-25",
-    "last": "2026-12-03",
+    "assistant_channel": 8,
+    "first": "2026-11-07",
+    "last": "2026-12-01",
     "sources": {
-     "chatgpt.com": 4
+     "chatgpt.com": 8
+    },
+    "google_index": "URL is unknown to Google"
+   },
+   {
+    "url": "https://gearuptofit.com/",
+    "sessions": 5,
+    "key_events": 0,
+    "assistant_channel": 5,
+    "first": "2026-11-25",
+    "last": "2026-12-05",
+    "sources": {
+     "chatgpt.com": 5
     },
     "google_index": "Submitted and indexed"
    },
@@ -218,23 +218,23 @@
     "google_index": "Crawled - currently not indexed"
    },
    {
-    "url": "https://gearuptofit.com/nutrition/ranking-the-best-multivitamins-for-women",
+    "url": "https://gearuptofit.com/review/adidas-adizero-dropset-pro",
     "sessions": 1,
     "key_events": 0,
     "assistant_channel": 1,
-    "first": "2026-10-31",
-    "last": "2026-10-31",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
     "sources": {
      "chatgpt.com": 1
     },
     "google_index": "URL is unknown to Google"
    }
   ],
-  "pages_more": 15,
+  "pages_more": 14,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 21,
-   "not_indexed": 20,
+   "inspected": 20,
+   "not_indexed": 19,
    "not_inspected": 6
   },
   "top_search_pages_without": {
@@ -791,7 +791,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 2,
+  "age_days": 3,
   "surfaces": 4,
   "conflicts": 1,
   "by_owner": {
@@ -818,10 +818,10 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 39,
+  "checked": 38,
   "listed": 14,
   "unknown_rows": 0,
-  "known": 39,
+  "known": 38,
   "listed_known": 14,
   "first_hand_unknown": 0,
   "no_byline": 0,
@@ -829,7 +829,7 @@
    {
     "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
     "intent": "",
-    "ai_sessions": 11,
+    "ai_sessions": 8,
     "clicks": 0,
     "impressions": 0,
     "missing": [
@@ -1007,11 +1007,11 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 39,
+  "checked": 38,
   "lead": {
-   "yes": 29,
-   "partly": 9,
-   "no": 1,
+   "yes": 28,
+   "partly": 8,
+   "no": 2,
    "unknown": 0
   },
   "lead_measured": {
@@ -1026,19 +1026,6 @@
   },
   "pages": [
    {
-    "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
-    "question": "How to Start Running from Scratch: 2026 Beginner Guide",
-    "question_source": "h1",
-    "lead": "yes",
-    "why": "answers in the first 70 words",
-    "lead_issue": "internal_note",
-    "lead_issue_detail": "2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.",
-    "faq_pairs": 0,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
     "url": "https://gearuptofit.com/watch-match/",
     "question": "Fitness Watch Match — Find the Right Watch for Your Training",
     "question_source": "title",
@@ -1046,6 +1033,19 @@
     "why": "answers in the first 70 words",
     "lead_issue": "box_first",
     "lead_issue_detail": "a product box above the first paragraph",
+    "faq_pairs": 0,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
+    "question": "How to Start Running from Scratch: 2026 Beginner Guide",
+    "question_source": "h1",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": "internal_note",
+    "lead_issue_detail": "2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.",
     "faq_pairs": 0,
     "faq_weak": [],
     "faq_weak_total": 0,
@@ -1186,32 +1186,32 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 40,
-  "ok": 40,
+  "checked": 39,
+  "ok": 39,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-05",
+  "crawled": "2026-12-06",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "measured",
   "period": {
-   "start": "2026-11-07",
-   "end": "2026-12-04"
+   "start": "2026-11-08",
+   "end": "2026-12-05"
   },
   "prior": {
-   "start": "2026-10-10",
-   "end": "2026-11-06"
+   "start": "2026-10-11",
+   "end": "2026-11-07"
   },
   "sessions": 58,
-  "prior_sessions": 66,
+  "prior_sessions": 65,
   "by_source": [
    {
     "source": "chatgpt.com",
     "sessions": 50,
-    "prior": 51
+    "prior": 50
    },
    {
     "source": "perplexity",
@@ -1256,7 +1256,7 @@
    },
    {
     "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
-    "sessions": 8,
+    "sessions": 7,
     "sources": [
      "chatgpt.com"
     ],
@@ -1268,7 +1268,7 @@
    },
    {
     "url": "https://gearuptofit.com/",
-    "sessions": 4,
+    "sessions": 5,
     "sources": [
      "chatgpt.com"
     ],
@@ -1472,7 +1472,7 @@
    }
   ],
   "eligible": {
-   "checked": 40,
+   "checked": 39,
    "eligible": 0
   },
   "bing_ai": {
@@ -1485,25 +1485,9 @@
   "losses": [],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
  },
  "actions": [
-  {
-   "key": "geo:answer_extraction:gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
-   "kind": "answer_extraction",
-   "action": "remove the note \"2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.\" from the opening of /running/how-to-start-running-from-scratch-the-smart-guide/",
-   "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words hold an internal note (\"2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.\"); 11 AI-assistant sessions (GA4); no search data",
-   "metric": "ai_sessions",
-   "value": 11,
-   "est": "est. 11 ai sessions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 1
-  },
   {
    "key": "geo:answer_extraction:gearuptofit.com/watch-match",
    "kind": "answer_extraction",
@@ -1518,23 +1502,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 2
-  },
-  {
-   "key": "geo:original_evidence:gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
-   "kind": "original_evidence",
-   "action": "on /running/how-to-start-running-from-scratch-the-smart-guide/, add what you tested, measured or photographed yourself",
-   "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 11 AI-assistant sessions (GA4); no search data",
-   "metric": "ai_sessions",
-   "value": 11,
-   "est": "est. 11 ai sessions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 3
+   "rank": 1
   },
   {
    "key": "geo:ai_index:gearuptofit.com/watch-match",
@@ -1543,14 +1511,14 @@
    "page": "https://gearuptofit.com/watch-match",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-07..2026-12-04: 10 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-08..2026-12-05: 10 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 10,
    "est": "est. 10 ai sessions at stake (measured demand on this page, not a forecast)",
    "confidence": "medium",
    "status": "new",
    "existing_action": null,
-   "rank": 4
+   "rank": 2
   },
   {
    "key": "geo:ai_index:gearuptofit.com/review/adidas-adizero-evo-sl-exo",
@@ -1559,11 +1527,43 @@
    "page": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-07..2026-12-04: 9 AI-assistant sessions (chatgpt.com); URL Inspection: Crawled - currently not indexed",
+   "evidence": "GA4 2026-11-08..2026-12-05: 9 AI-assistant sessions (chatgpt.com); URL Inspection: Crawled - currently not indexed",
    "metric": "ai_sessions",
    "value": 9,
    "est": "est. 9 ai sessions at stake (measured demand on this page, not a forecast)",
    "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 3
+  },
+  {
+   "key": "geo:answer_extraction:gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
+   "kind": "answer_extraction",
+   "action": "remove the note \"2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.\" from the opening of /running/how-to-start-running-from-scratch-the-smart-guide/",
+   "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "heuristic: the first 70 words hold an internal note (\"2026 canonical beginner running guide: this page now serves as the main GearUpToFit beginner-running hub.\"); 8 AI-assistant sessions (GA4); no search data",
+   "metric": "ai_sessions",
+   "value": 8,
+   "est": "est. 8 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 4
+  },
+  {
+   "key": "geo:original_evidence:gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
+   "kind": "original_evidence",
+   "action": "on /running/how-to-start-running-from-scratch-the-smart-guide/, add what you tested, measured or photographed yourself",
+   "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 8 AI-assistant sessions (GA4); no search data",
+   "metric": "ai_sessions",
+   "value": 8,
+   "est": "est. 8 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 5
@@ -1575,10 +1575,10 @@
    "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-07..2026-12-04: 8 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-08..2026-12-05: 7 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
-   "value": 8,
-   "est": "est. 8 ai sessions at stake (measured demand on this page, not a forecast)",
+   "value": 7,
+   "est": "est. 7 ai sessions at stake (measured demand on this page, not a forecast)",
    "confidence": "medium",
    "status": "new",
    "existing_action": null,

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "version": 1,
  "site": "affiliatemarketingforsuccess.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-05",
-   "end": "2026-12-02",
+   "start": "2026-11-06",
+   "end": "2026-12-03",
    "age_days": 3,
    "queries": 1,
    "pages": 1,
@@ -17,24 +17,24 @@
    "status": "ok",
    "start": "2026-10-30",
    "end": "2026-11-26",
-   "age_days": 9,
+   "age_days": 10,
    "page_queries": 45,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-10-31",
-   "end": "2026-12-04",
+   "start": "2026-11-01",
+   "end": "2026-12-05",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
    "pages": 120,
-   "important": 13,
-   "checked_oldest": "2026-12-05",
-   "checked_newest": "2026-12-05",
+   "important": 14,
+   "checked_oldest": "2026-12-06",
+   "checked_newest": "2026-12-06",
    "age_days": 0,
    "v2_rows": 120,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 2,
+   "age_days": 3,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 4,
+   "age_days": 5,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-05"
+   "updated": "2026-12-06"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,12 +77,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-10-31",
-   "end": "2026-12-04"
+   "start": "2026-11-01",
+   "end": "2026-12-05"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 15,
-  "pages_with_sessions": 6,
+  "sessions": 16,
+  "pages_with_sessions": 7,
   "unattributed_sessions": 0,
   "pages": [
    {
@@ -156,13 +156,25 @@
      "chatgpt.com": 1
     },
     "google_index": "URL is unknown to Google"
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/contact-us",
+    "sessions": 1,
+    "key_events": 0,
+    "assistant_channel": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-05",
+    "sources": {
+     "chatgpt.com": 1
+    },
+    "google_index": "URL is unknown to Google"
    }
   ],
   "pages_more": 0,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 3,
-   "not_indexed": 3,
+   "inspected": 4,
+   "not_indexed": 4,
    "not_inspected": 3
   },
   "top_search_pages_without": {
@@ -181,8 +193,8 @@
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/",
-     "clicks": 4,
-     "impressions": 29
+     "clicks": 3,
+     "impressions": 27
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
@@ -575,7 +587,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 2,
+  "age_days": 3,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -589,14 +601,30 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 12,
-  "listed": 1,
+  "checked": 13,
+  "listed": 2,
   "unknown_rows": 0,
-  "known": 12,
-  "listed_known": 1,
+  "known": 13,
+  "listed_known": 2,
   "first_hand_unknown": 0,
-  "no_byline": 0,
+  "no_byline": 1,
   "pages": [
+   {
+    "url": "https://affiliatemarketingforsuccess.com/contact-us/",
+    "intent": "",
+    "ai_sessions": 1,
+    "clicks": 0,
+    "impressions": 0,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "author",
+     "numbers_or_tables"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
    {
     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
     "intent": "",
@@ -616,11 +644,11 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 12,
+  "checked": 13,
   "lead": {
    "yes": 11,
    "partly": 1,
-   "no": 0,
+   "no": 1,
    "unknown": 0
   },
   "lead_measured": {
@@ -646,37 +674,50 @@
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/contact-us/",
+    "question": "Contact Affiliate Marketing for Success",
+    "question_source": "title",
+    "lead": "no",
+    "why": "first 70 words cover 0/4 terms of \"Contact Affiliate Marketing for Success\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 5,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
    }
   ],
   "pages_more": 0
  },
  "ai_access": {
   "status": "measured",
-  "checked": 13,
-  "ok": 13,
+  "checked": 14,
+  "ok": 14,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-05",
+  "crawled": "2026-12-06",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "measured",
   "period": {
-   "start": "2026-11-07",
-   "end": "2026-12-04"
+   "start": "2026-11-08",
+   "end": "2026-12-05"
   },
   "prior": {
-   "start": "2026-10-10",
-   "end": "2026-11-06"
+   "start": "2026-10-11",
+   "end": "2026-11-07"
   },
-  "sessions": 12,
-  "prior_sessions": 6,
+  "sessions": 13,
+  "prior_sessions": 4,
   "by_source": [
    {
     "source": "chatgpt.com",
-    "sessions": 7,
+    "sessions": 8,
     "prior": 2
    },
    {
@@ -728,6 +769,18 @@
     "crawlers_ok": true
    },
    {
+    "url": "https://affiliatemarketingforsuccess.com/contact-us",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
     "url": "https://affiliatemarketingforsuccess.com/how-to-start/criteria-for-profitable-affiliate-niches",
     "sessions": 1,
     "sources": [
@@ -741,7 +794,7 @@
    }
   ],
   "eligible": {
-   "checked": 13,
+   "checked": 14,
    "eligible": 0
   },
   "bing_ai": {
@@ -751,10 +804,17 @@
    "pages": [],
    "queries": []
   },
-  "losses": [],
+  "losses": [
+   {
+    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-ultimate-guide-to-affiliate-marketing",
+    "prior": 6,
+    "recent": 0,
+    "note": "6 AI sessions 2026-10-25..2026-11-21, none since 2026-11-22; Google: not inspected; AI crawlers: no AI crawler fetch on record; last edit: unknown"
+   }
+  ],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
  },
  "actions": [
   {
@@ -764,7 +824,7 @@
    "page": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-07..2026-12-04: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-08..2026-12-05: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 4,
    "est": "est. 4 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -812,7 +872,7 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-07..2026-12-04: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-08..2026-12-05: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -820,8 +880,40 @@
    "status": "new",
    "existing_action": null,
    "rank": 4
+  },
+  {
+   "key": "geo:ai_index:affiliatemarketingforsuccess.com/contact-us",
+   "kind": "ai_index",
+   "action": "find why Google does not index /contact-us (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://affiliatemarketingforsuccess.com/contact-us",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-08..2026-12-05: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "metric": "ai_sessions",
+   "value": 1,
+   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
+  },
+  {
+   "key": "geo:original_evidence:affiliatemarketingforsuccess.com/contact-us",
+   "kind": "original_evidence",
+   "action": "on /contact-us/, add what you tested, measured or photographed yourself and show who wrote it (a byline linked to an author page)",
+   "page": "https://affiliatemarketingforsuccess.com/contact-us/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, author, numbers or tables; 1 AI-assistant session (GA4); no search data",
+   "metric": "ai_sessions",
+   "value": 1,
+   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 6
   }
  ],
- "actions_total": 4,
- "actions_new": 4
+ "actions_total": 6,
+ "actions_new": 6
 }
