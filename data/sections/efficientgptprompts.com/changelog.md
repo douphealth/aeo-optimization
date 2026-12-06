@@ -1,3 +1,14 @@
+- 2026-12-06 published https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/; indexing: GSC inspection queued for 2026-12-08
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/: indexed
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/: indexed
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/: indexed
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/futuristic-utopia-ya-ideas/: URL is unknown to Google
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/heros-journey-narrative-prompts/: indexed
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/interstellar-exploration-prompts/: URL is unknown to Google
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/into-the-abyss-horror-prompts/: Excluded by ‘noindex’ tag
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/: Crawled - currently not indexed
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/technology-and-society-essay-prompts/: Crawled - currently not indexed
+- 2026-12-06 GSC inspection of https://efficientgptprompts.com/virtual-reality-ya-story-ideas/: indexed
 - 2026-12-05 published https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/; indexing: GSC inspection queued for 2026-12-07
 - 2026-12-05 published https://efficientgptprompts.com/nonfiction-crafting-informative-and-captivating-narratives/; indexing: GSC inspection queued for 2026-12-07
 - 2026-12-05 published https://efficientgptprompts.com/horror-spine-tingling-scares-supernatural-phenomena-and-psychological-thrills/; indexing: GSC inspection queued for 2026-12-07

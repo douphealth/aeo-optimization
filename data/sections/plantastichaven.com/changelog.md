@@ -1,3 +1,5 @@
+- 2026-12-06 published https://plantastichaven.com/how-often-to-water-pothos/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-06 GSC inspection of https://plantastichaven.com/why-is-my-philodendron-turning-brown/: Crawled - currently not indexed
 - 2026-12-05 published https://plantastichaven.com/bonnie-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-05 GSC inspection of https://plantastichaven.com/how-often-to-water-pothos/: indexed
 - 2026-12-05 GSC inspection of https://plantastichaven.com/pothos-yellow-leaves/: indexed

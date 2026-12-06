@@ -104,6 +104,8 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 
 ## Changelog
 
+- 2026-12-06 published https://plantastichaven.com/how-often-to-water-pothos/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-06 GSC inspection of https://plantastichaven.com/why-is-my-philodendron-turning-brown/: Crawled - currently not indexed
 - 2026-12-05 published https://plantastichaven.com/bonnie-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-05 GSC inspection of https://plantastichaven.com/how-often-to-water-pothos/: indexed
 - 2026-12-05 GSC inspection of https://plantastichaven.com/pothos-yellow-leaves/: indexed
@@ -182,9 +184,7 @@ Non-overlapping estimate: **+131 organic clicks a month** across 27 pages after 
 - 2026-12-03 recovered https://plantastichaven.com/crochet-house-plants-patterns/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/solid-green-spider-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/where-to-buy-a-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/is-your-spider-plant-dying/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/spider-plant-leaves-bending/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-_… 82 older lines in data/sections/plantastichaven.com/_
+_… 84 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 
