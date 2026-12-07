@@ -1,0 +1,107 @@
+{
+ "day": "2026-12-07",
+ "slot": "afternoon",
+ "steps": {
+  "control": {
+   "applied": []
+  },
+  "publish-index": {
+   "gearuptofit.com": {
+    "urls": 40,
+    "need_fix": 33,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 50,
+    "pending_checks": 42,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 122.3
+   },
+   "plantastichaven.com": {
+    "urls": 5,
+    "need_fix": 0,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 5,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 6.6
+   },
+   "micegoneguide.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "seconds": 5.2
+   },
+   "gearuptogrow.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 1,
+    "indexed": 0,
+    "seconds": 8.8
+   },
+   "affiliatemarketingforsuccess.com": {
+    "urls": 1,
+    "need_fix": 1,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 1,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 17.1
+   },
+   "frenchyfab.com": {
+    "urls": 1,
+    "need_fix": 0,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 2.5
+   },
+   "mysticaldigits.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 1,
+    "indexed": 0,
+    "seconds": 10.0
+   },
+   "outdoormisting.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "seconds": 2.3
+   },
+   "efficientgptprompts.com": {
+    "urls": 20,
+    "need_fix": 4,
+    "indexed": 6,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 10,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 49.4
+   }
+  }
+ },
+ "errors": [],
+ "seconds": 122,
+ "finished": "2026-12-07T13:07:23+00:00"
+}

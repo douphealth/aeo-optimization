@@ -94,6 +94,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 20 pages after co
 
 ## Changelog
 
+- 2026-12-07 GSC inspection of https://mysticaldigits.com/blog-articles/: URL is unknown to Google
 - 2026-12-06 published https://mysticaldigits.com/blog-articles/; indexing: GSC inspection queued for 2026-12-07; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image
 - 2026-12-06 recovered https://mysticaldigits.com/soul-destiny-number/; indexing: GSC not inspected
 - 2026-12-06 recovered https://mysticaldigits.com/numerology-and-the-fibonacci-sequence/; indexing: GSC not inspected
@@ -173,8 +174,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 20 pages after co
 - 2026-12-05 recovered https://mysticaldigits.com/daily-numerology-insights/; indexing: GSC not inspected; fixes: shorten the title (72 chars)
 - 2026-12-05 recovered https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/; indexing: GSC not inspected
 - 2026-12-05 recovered https://mysticaldigits.com/the-enigmatic-power-of-26-numerology/; indexing: GSC not inspected
-- 2026-12-05 recovered https://mysticaldigits.com/revealing-the-mysteries-of-19-numerology/; indexing: GSC not inspected
-_… 348 older lines in data/sections/mysticaldigits.com/_
+_… 349 older lines in data/sections/mysticaldigits.com/_
 
 ## Entity audit
 

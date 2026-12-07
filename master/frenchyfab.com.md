@@ -81,6 +81,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 32 pages after co
 
 ## Changelog
 
+- 2026-12-07 published https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/; indexing: GSC inspection queued for 2026-12-09
 - 2026-12-04 GSC inspection of https://frenchyfab.com/bite-prevention-in-french-bulldogs/: Discovered - currently not indexed
 - 2026-12-04 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Discovered - currently not indexed
 - 2026-12-04 GSC inspection of https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/: Discovered - currently not indexed
@@ -160,8 +161,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 32 pages after co
 - 2026-12-01 published https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://frenchyfab.com/french-bulldog-weight-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://frenchyfab.com/french-bulldog-sleeping-habits/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
-- 2026-12-01 published https://frenchyfab.com/french-bulldog-labor-whelping-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-_… 63 older lines in data/sections/frenchyfab.com/_
+_… 64 older lines in data/sections/frenchyfab.com/_
 
 ## Entity audit
 

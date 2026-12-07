@@ -1,3 +1,5 @@
+- 2026-12-07 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-09; fixes: add Article/BlogPosting schema
+- 2026-12-07 GSC inspection of https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/: URL is unknown to Google
 - 2026-12-05 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema
 - 2026-12-05 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/; indexing: GSC inspection queued for 2026-12-07
 - 2026-12-05 GSC inspection of https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/: URL is unknown to Google

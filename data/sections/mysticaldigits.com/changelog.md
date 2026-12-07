@@ -1,3 +1,4 @@
+- 2026-12-07 GSC inspection of https://mysticaldigits.com/blog-articles/: URL is unknown to Google
 - 2026-12-06 published https://mysticaldigits.com/blog-articles/; indexing: GSC inspection queued for 2026-12-07; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image
 - 2026-12-06 recovered https://mysticaldigits.com/soul-destiny-number/; indexing: GSC not inspected
 - 2026-12-06 recovered https://mysticaldigits.com/numerology-and-the-fibonacci-sequence/; indexing: GSC not inspected
