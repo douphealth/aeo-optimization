@@ -1,34 +1,11 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-07",
  "suggestions": [
-  {
-   "target": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
-   "title": "Outdoor Cooling: 9 Surprising Tech Solutions Revealed! - outdoormisting.com",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.3,
-   "anchors": [
-    "Comparing Outdoor Cooling Technologies"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://www.outdoormisting.com/types-outdoor-cooling-solutions/",
-   "title": "Outdoor Cooling: 9 Surprising Solutions [2024] – Ultimate - outdoormisting.com",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.3,
-   "anchors": [
-    "cooling system for external use",
-    "outdoor cooling and mist systems"
-   ],
-   "context": {},
-   "sources": []
-  },
   {
    "target": "https://www.outdoormisting.com/outdoor-cooling-solutions/",
    "title": "Outdoor Cooling Solutions 2025: Misting, Fans & More - outdoormisting.com",
    "reason": "not indexed (discovered)",
-   "est_clicks": 0.3,
+   "est_clicks": 0.2,
    "anchors": [
     "Ultimate Guide to Outdoor Cooling Solutions in 2025"
    ],
@@ -36,51 +13,10 @@
    "sources": []
   },
   {
-   "target": "https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/",
-   "title": "Outdoor Cooling: 5 Secret Solutions for Summer [2024] - outdoormisting.com",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.3,
-   "anchors": [
-    "Tipping-Point Year for Backyard Comfort"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/",
-   "title": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide 2024 - outdoormisting.com",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.3,
-   "anchors": [
-    "anticyclone cooling system with landscape-integrated outlets",
-    "open-air cooling systems in public spaces",
-    "outdoor cooling strategies",
-    "Outdoor Cooling Systems Case Studies",
-    "Cooling Systems Case Studies",
-    "Systems Case Studies",
-    "Case Studies"
-   ],
-   "context": {
-    "Cooling Systems Case Studies": [
-     "Outdoor"
-    ],
-    "Systems Case Studies": [
-     "Outdoor",
-     "Cooling"
-    ],
-    "Case Studies": [
-     "Outdoor",
-     "Cooling",
-     "Systems"
-    ]
-   },
-   "sources": []
-  },
-  {
    "target": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/",
    "title": "Outdoor Cooling Benefits in 2025: Beat Heat, Save Energy & Enjoy Your Patio - outdoormisting.com",
    "reason": "not indexed (discovered)",
-   "est_clicks": 0.3,
+   "est_clicks": 0.2,
    "anchors": [
     "Outdoor Cooling Benefits in 2025",
     "Outdoor Cooling Benefits",
@@ -106,11 +42,8 @@
    "target": "https://www.outdoormisting.com/troubleshooting-outdoor-cooling-solutions/",
    "title": "Outdoor Cooling Fixes: 7 Surprising Ways to Instantly Cool! - outdoormisting.com",
    "reason": "not indexed (unknown)",
-   "est_clicks": 0.3,
+   "est_clicks": 0.2,
    "anchors": [
-    "how to fix fan with water mist systems",
-    "misting fan umbrella not working",
-    "misting system issue",
     "Outdoor Cooling Fixes",
     "Cooling Fixes"
    ],
@@ -122,43 +55,58 @@
    "sources": []
   },
   {
-   "target": "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/",
-   "title": "Outdoor Cooling: 5 Surprising Ways to Save Money [Year] - outdoormisting.com",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.3,
+   "target": "https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/",
+   "title": "Outdoor Cooling: 5 Secret Solutions for Summer [2024] - outdoormisting.com",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
    "anchors": [
-    "cost of operation for public outdoor cooling systems",
-    "cost of operation for outdoor cooling systems"
+    "Tipping-Point Year for Backyard Comfort"
    ],
    "context": {},
    "sources": []
   },
   {
-   "target": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
-   "title": "Outdoor Cooling: 7 Surprising Ways to Reduce Impact - outdoormisting.com",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.3,
+   "target": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
+   "title": "Outdoor Cooling: 9 Surprising Tech Solutions Revealed! - outdoormisting.com",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
    "anchors": [
-    "how open water can help cooling outdoor areas",
-    "how might cooling features prevent environmental degradation",
-    "environmental cooling system"
+    "Comparing Outdoor Cooling Technologies"
    ],
    "context": {},
    "sources": []
   },
   {
-   "target": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
-   "title": "Outdoor Cooling Solutions: Misting, Shade & AC for Heat - outdoormisting.com",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.3,
+   "target": "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/",
+   "title": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide 2024 - outdoormisting.com",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.1,
    "anchors": [
-    "outdoor cooling and mist systems",
-    "cooling system for external use"
+    "Outdoor Cooling Systems Case Studies",
+    "Cooling Systems Case Studies",
+    "Systems Case Studies",
+    "Case Studies"
    ],
-   "context": {},
+   "context": {
+    "Cooling Systems Case Studies": [
+     "Outdoor"
+    ],
+    "Systems Case Studies": [
+     "Outdoor",
+     "Cooling"
+    ],
+    "Case Studies": [
+     "Outdoor",
+     "Cooling",
+     "Systems"
+    ]
+   },
    "sources": []
   }
  ],
- "targets": 13,
- "orphans": 1
+ "targets": 12,
+ "orphans": 1,
+ "suppressed": false,
+ "stopped": 0,
+ "noindex_links": []
 }

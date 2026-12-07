@@ -944,5 +944,203 @@
   "kept_modified": true,
   "at": "2026-12-06T03:38:46Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/how-is-14-in-numerology/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/chaldean-numerology-calculator/": 2,
+   "https://mysticaldigits.com/expression-number-insight/": 1,
+   "https://mysticaldigits.com/angel-numbers/": 3,
+   "https://mysticaldigits.com/numerology/": 2
+  },
+  "redirects": {
+   "https://mysticaldigits.com/14-day-creative-challenge/": "https://mysticaldigits.com/numerology/",
+   "https://mysticaldigits.com/14-manifestation-method/": "https://mysticaldigits.com/numerology/",
+   "https://mysticaldigits.com/angel-number-14/": "https://mysticaldigits.com/angel-numbers/",
+   "https://mysticaldigits.com/chaldean-numerology/": "https://mysticaldigits.com/chaldean-numerology-calculator/",
+   "https://mysticaldigits.com/cracking-the-code-unraveling-the-mystery-of-path-number-9/": "https://mysticaldigits.com/life-path-number-9-meaning-compatibility/",
+   "https://mysticaldigits.com/expression-number/": "https://mysticaldigits.com/expression-number-insight/"
+  },
+  "post_id": 1216,
+  "kept_modified": true,
+  "at": "2026-12-07T03:46:01Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/daily-numerology-insights/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 3,
+  "hrefs": {
+   "https://mysticaldigits.com/numerology-calculators/": 1,
+   "https://mysticaldigits.com/how-to-read-numerology-chart/": 1,
+   "https://mysticaldigits.com/life-path-number-7/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/discover-your-unique-numerology-number/": "https://mysticaldigits.com/life-path-number-calculator/",
+   "https://mysticaldigits.com/embarking-on-a-journey-with-life-path-number-7/": "https://mysticaldigits.com/life-path-number-7/",
+   "https://mysticaldigits.com/find-your-perfect-match-which-numerology-numbers-complement-each-other/": "https://mysticaldigits.com/compatibility/",
+   "https://mysticaldigits.com/how-do-i-calculate-my-name-in-numerology/": "https://mysticaldigits.com/numerology-calculators/",
+   "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart/": "https://mysticaldigits.com/how-to-read-numerology-chart/"
+  },
+  "post_id": 305,
+  "kept_modified": true,
+  "at": "2026-12-07T03:46:22Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/astrology-who-will-i-marry/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 4,
+  "hrefs": {
+   "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/": 2,
+   "https://mysticaldigits.com/the-power-of-life-path-number-1-2/": 1,
+   "https://mysticaldigits.com/life-path-number-7/": 2,
+   "https://mysticaldigits.com/compatibility/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/embarking-on-a-journey-with-life-path-number-7/": "https://mysticaldigits.com/life-path-number-7/",
+   "https://mysticaldigits.com/find-your-perfect-match-which-numerology-numbers-complement-each-other/": "https://mysticaldigits.com/compatibility/",
+   "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart/": "https://mysticaldigits.com/how-to-read-numerology-chart/",
+   "https://mysticaldigits.com/a-journey-to-self-transformation-exploring-life-path-number-ten/": "https://mysticaldigits.com/the-power-of-life-path-number-1-2/",
+   "https://mysticaldigits.com/exploring-the-power-of-life-path-number-6/": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/"
+  },
+  "post_id": 7479,
+  "kept_modified": true,
+  "at": "2026-12-07T03:46:35Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 2,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-numbers/": 1,
+   "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/": 1,
+   "https://mysticaldigits.com/how-to-read-numerology-chart/": 1,
+   "https://mysticaldigits.com/compatibility/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/cracking-the-code-understanding-1010-numerology/": "https://mysticaldigits.com/angel-numbers/",
+   "https://mysticaldigits.com/decoding-the-prophetic-meaning-of-111-numerology/": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
+   "https://mysticaldigits.com/find-your-perfect-match-which-numerology-numbers-complement-each-other/": "https://mysticaldigits.com/compatibility/",
+   "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart/": "https://mysticaldigits.com/how-to-read-numerology-chart/"
+  },
+  "post_id": 6522,
+  "kept_modified": true,
+  "at": "2026-12-07T03:46:48Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 3,
+  "hrefs": {
+   "https://mysticaldigits.com/numerology-calculators/": 2,
+   "https://mysticaldigits.com/life-path-number-7/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/embarking-on-a-journey-with-life-path-number-7/": "https://mysticaldigits.com/life-path-number-7/",
+   "https://mysticaldigits.com/how-do-i-calculate-my-name-in-numerology/": "https://mysticaldigits.com/numerology-calculators/",
+   "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart/": "https://mysticaldigits.com/how-to-read-numerology-chart/",
+   "https://mysticaldigits.com/expression-number-profiles/": "https://mysticaldigits.com/numerology-calculators/"
+  },
+  "post_id": 6534,
+  "kept_modified": true,
+  "at": "2026-12-07T03:47:00Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/the-numerology-of-coincidences-what-do-they-mean/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/uncover-the-power-of-number-8-in-numerology/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 2,
+  "hrefs": {
+   "https://mysticaldigits.com/numerology-calculators/": 1,
+   "https://mysticaldigits.com/angel-numbers/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/cracking-the-code-understanding-1010-numerology/": "https://mysticaldigits.com/angel-numbers/",
+   "https://mysticaldigits.com/finding-harmony-compatibility-of-life-path-three-and-eight/": "https://mysticaldigits.com/compatibility/",
+   "https://mysticaldigits.com/explore-your-destiny-with-numerology-by-date-of-birth/": "https://mysticaldigits.com/numerology-calculators/"
+  },
+  "post_id": 235,
+  "kept_modified": true,
+  "at": "2026-12-07T03:47:16Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/numerology-name-change-after-divorce/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 3,
+  "hrefs": {
+   "https://mysticaldigits.com/compatibility/": 1,
+   "https://mysticaldigits.com/life-path-number-calculator/": 2
+  },
+  "redirects": {
+   "https://mysticaldigits.com/discover-your-unique-numerology-number/": "https://mysticaldigits.com/life-path-number-calculator/",
+   "https://mysticaldigits.com/find-your-perfect-match-which-numerology-numbers-complement-each-other/": "https://mysticaldigits.com/compatibility/",
+   "https://mysticaldigits.com/find-your-numerology-number/": "https://mysticaldigits.com/life-path-number-calculator/"
+  },
+  "post_id": 4573,
+  "kept_modified": true,
+  "at": "2026-12-07T03:47:29Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 2,
+  "hrefs": {
+   "https://mysticaldigits.com/life-path-number-7/": 1,
+   "https://mysticaldigits.com/compatibility/": 1
+  },
+  "redirects": {
+   "https://mysticaldigits.com/embarking-on-a-journey-with-life-path-number-7/": "https://mysticaldigits.com/life-path-number-7/",
+   "https://mysticaldigits.com/find-your-perfect-match-which-numerology-numbers-complement-each-other/": "https://mysticaldigits.com/compatibility/",
+   "https://mysticaldigits.com/find-your-numerology-number/": "https://mysticaldigits.com/life-path-number-calculator/"
+  },
+  "post_id": 6569,
+  "kept_modified": true,
+  "at": "2026-12-07T03:47:40Z",
+  "live_status": 200
  }
 ]

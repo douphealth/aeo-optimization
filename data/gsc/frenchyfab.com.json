@@ -1,23 +1,23 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "mode": "period-over-period (api)",
  "property": "sc-domain:frenchyfab.com",
  "window": [
-  "2026-10-31",
-  "2026-11-27"
+  "2026-11-07",
+  "2026-12-04"
  ],
  "prior": [
-  "2026-10-03",
-  "2026-10-30"
+  "2026-10-10",
+  "2026-11-06"
  ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 0,
   "clicks_prior": 0,
-  "impressions": 96,
-  "impressions_prior": 53,
-  "position": 9.12,
-  "position_prior": 6.02,
+  "impressions": 65,
+  "impressions_prior": 86,
+  "position": 15.06,
+  "position_prior": 4.73,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -38,7 +38,7 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 29.0
+     "position": 28.5
     }
    },
    "countries": [],
@@ -97,5 +97,6 @@
    "note": ""
   }
  ],
- "not_evaluated": []
+ "not_evaluated": [],
+ "held": ""
 }

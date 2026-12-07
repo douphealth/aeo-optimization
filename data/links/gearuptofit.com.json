@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-07",
  "suggestions": [
   {
    "target": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
    "title": "Walking vs HIIT: Which Boosts Fat Loss Faster in 2025? | GearUpToFit",
    "reason": "orphan: no internal links",
-   "est_clicks": 1.0,
+   "est_clicks": 0.0,
    "anchors": [
     "Long Walk vs HIIT",
     "Walking vs HIIT"
@@ -22,282 +22,50 @@
    ]
   },
   {
-   "target": "https://gearuptofit.com/fitness/hiit-for-flexibility/",
-   "title": "Discover How HIIT Boosts Flexibility for All Ages | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
+   "target": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
+   "title": "Calisthenics & Fat Burning: Science-Backed Benefits | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "est_clicks": 0.0,
    "anchors": [
-    "HIIT for Flexibility",
-    "Discover How HIIT Boosts Flexibility for All Ages",
-    "Discover How HIIT Boosts Flexibility",
-    "HIIT Boosts Flexibility"
+    "Does Calisthenics Burn Fat? 2026 Science-Backed Guide",
+    "Calisthenics & Fat Burning"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness/mobility-training/",
-     "title": "Ultimate Mobility Training 2026: 5 Proven Drills to Boost Flexibility | GearUpToFit",
-     "relevance": 0.37,
-     "strength": 0.0,
-     "score": 0.37
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
-   "title": "Li-Ning Feidian 6 Elite Review: Bouncy Carbon Racer | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "li ning feidian 6 elite",
-    "feidian 6 elite",
-    "li-ning feidian 6 elite",
-    "feidian elite 6",
-    "feidan 6 elite",
-    "fidean elete 6",
-    "Li-Ning Feidian 6 Elite Review"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/fitness/sample-weekly-gym-workout-routines-for-men-over-40/",
-   "title": "Secret Flexibility Exercises & Recovery for Men 40+ | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Gym Workout Routines for Men Over 40",
-    "Secret Flexibility Exercises & Recovery for Men 40+",
-    "Gym Workout Routines for Men"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/nutrition/free-food-scanner-app/",
-   "title": "Free Food Scanner App: Scan, See Why, Choose Better | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Free Food Scanner App"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/review/nike-pegasus-trail-5/",
-   "title": "Nike Pegasus Trail 5 GORE-TEX Review | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Nike Pegasus Trail 5 GORE-TEX Review",
-    "Nike Pegasus Trail 5 GORE-TEX"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
-     "title": "Nike ACG Pegasus Trail Review 2026: Road-to-Trail Shoe for Dry Gravel, Dirt and Mixed Routes | GearUpToFit",
-     "relevance": 0.65,
-     "strength": 15.2,
-     "score": 10.551
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
-   "title": "15-Minute Full-Body Stretch Routine: Timed Steps | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "15-Minute Full Body Stretch",
-    "15-Minute Full-Body Stretch Routine"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout/",
-     "title": "10-Minute Full Body Workout to Increase Muscle & Boost Metabolism | GearUpToFit",
-     "relevance": 0.32,
-     "strength": 0.0,
-     "score": 0.325
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
-   "title": "Thermogenic Supplements for Fat Loss: A Buyer's Guide | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Best Thermogenic Supplements 2026",
-    "Thermogenic Supplements for Fat Loss",
-    "Thermogenic Supplements 2026",
-    "Thermogenic Supplements"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/nutrition/best-vitamin-e-supplements/",
-   "title": "Top 5 Vitamin E Supplements for 2025: Expert-Backed Choices | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Best Vitamin E Supplements 2026",
-    "Top 5 Vitamin E Supplements for 2025",
-    "Vitamin E Supplements 2026",
-    "5 Vitamin E Supplements"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
-   "title": "Best Smartwatches for Weightlifting and Strength Training | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Best Smartwatches for Weightlifting 2026",
-    "Best Smartwatches for Weightlifting and Strength Training",
-    "Smartwatches for Weightlifting 2026",
-    "Smartwatches for Weightlifting"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness/crossfit-vs-weightlifting/",
-     "title": "CrossFit vs Weightlifting: Which Workout Offers Better Results? | GearUpToFit",
-     "relevance": 0.41,
-     "strength": 0.4,
-     "score": 0.553
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/nutrition/ranking-the-best-lecithin-supplements/",
-   "title": "Best Lecithin Supplements: Rankings and Buying Guide | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Best Lecithin Supplements 2026",
-    "Best Lecithin Supplements",
-    "Lecithin Supplements 2026",
-    "Lecithin Supplements"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/nutrition/best-almond-butter/",
-   "title": "Best Almond Butter Brands in 2026 for Healthy Nut Butters | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Best Almond Butter 2026",
-    "Almond Butter 2026",
-    "Almond Butter Brands in 2026",
-    "Almond Butter Brands"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/fitness/benefits-of-fasted-training/",
-   "title": "Fasted Training Science: Risks and Benefits Explained | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Benefits of Fasted Training",
-    "Fasted Training Science"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
-   "title": "How to Gain Weight With a Fast Metabolism: Realistic Plan | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "how to gain weight with a fast metabolism",
-    "how to gain weight with fast metabolism",
-    "how to gain weight fast with fast metabolism",
-    "how to gain weight with high metabolism"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
-     "title": "Body Fat and Metabolism Secrets for Rapid Fitness Gains | GearUpToFit",
+     "url": "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit/",
+     "title": "20 Minute HIIT for Beginners: Burn Fat & Build Muscle Fast | GearUpToFit",
      "relevance": 0.36,
      "strength": 0.0,
-     "score": 0.362
-    },
-    {
-     "url": "https://gearuptofit.com/nutrition/best-foods-for-increasing-metabolism/",
-     "title": "7 Proven Foods to Boost Your Metabolism Fast and Naturally | GearUpToFit",
-     "relevance": 0.31,
-     "strength": 0.0,
-     "score": 0.314
+     "score": 0.371
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
-   "title": "7 Proven Vegetarian Meals for Rapid Weight Loss in 2025 | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
+   "target": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+   "title": "High-Intensity Treadmill Workout for Rapid Fat Loss Success | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "est_clicks": 0.0,
    "anchors": [
-    "7 Vegetarian Meals for Weight Loss"
+    "Treadmill Workout for Weight Loss",
+    "High-Intensity Treadmill Workout for Rapid Fat Loss Success"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness/sample-weekly-meal-plan-for-vegetarian-athletes/",
-     "title": "7-Day Vegetarian Meal Guide for Peak Performance and Energy | GearUpToFit",
-     "relevance": 0.52,
-     "strength": 15.1,
-     "score": 8.368
-    },
-    {
-     "url": "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
-     "title": "Calorie Cycling Guide: Proven Strategies for Rapid Weight Loss | GearUpToFit",
-     "relevance": 0.43,
-     "strength": 0.0,
-     "score": 0.442
-    },
-    {
-     "url": "https://gearuptofit.com/weight-loss/24-hour-fast/",
-     "title": "Breaking News: Effective Fast Meal Plans for Rapid Fat Loss! | GearUpToFit",
-     "relevance": 0.36,
-     "strength": 0.0,
-     "score": 0.356
+     "url": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
+     "title": "2025 Hybrid Workout Plan for Rapid Fat Loss & Muscle Gain | GearUpToFit",
+     "relevance": 0.38,
+     "strength": 3.6,
+     "score": 1.75
     }
    ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
-   "title": "Prevent Ankle Injuries During Rebounding with Safe Techniques | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "rebounding side effects",
-    "rebounding and flat feet",
-    "exercise foot injurywith rebounder",
-    "rebounder and joint issues",
-    "dangers of rebounding",
-    "Negative Side Effects of Rebounding",
-    "Prevent Ankle Injuries During Rebounding with Safe Techniques"
-   ],
-   "context": {},
-   "sources": []
   },
   {
    "target": "https://gearuptofit.com/nutrition/what-is-the-role-of-glycogen/",
    "title": "How Glycogen Energy Storage Impacts Athletic Performance | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "est_clicks": 0.0,
    "anchors": [
     "How Glycogen Energy Storage Impacts Athletic Performance"
    ],
@@ -315,242 +83,191 @@
   {
    "target": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
    "title": "Cross-Training Benefits for Runners: Boost Performance & Prevent Injuries | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "est_clicks": 0.0,
    "anchors": [
     "Cross-Training & Strength Training for Runners"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
-     "title": "Strength Training for Runners: Unlock Proven Injury Prevention Tips | GearUpToFit",
-     "relevance": 0.57,
-     "strength": 0.0,
-     "score": 0.571
-    },
-    {
-     "url": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
-     "title": "Aqua Jogging Benefits: Low-Impact Cross-Training for Runners 2025 | GearUpToFit",
-     "relevance": 0.43,
-     "strength": 0.0,
-     "score": 0.427
-    },
-    {
      "url": "https://gearuptofit.com/fitness/swimming-workouts-for-runners/",
      "title": "Swimming Workouts for Runners: Cross-Training for Speed and Recovery | GearUpToFit",
      "relevance": 0.34,
-     "strength": 0.2,
-     "score": 0.401
-    },
-    {
-     "url": "https://gearuptofit.com/running/exploring-cross-training-how-running-and-cycling-complement-each-other/",
-     "title": "Benefits of Cross-Training Plans for Faster Weight Loss in 2025 | GearUpToFit",
-     "relevance": 0.33,
-     "strength": 0.0,
-     "score": 0.33
+     "strength": 0.3,
+     "score": 0.428
     }
    ]
   },
   {
    "target": "https://gearuptofit.com/running/heart-rate-training-for-runners/",
    "title": "Unlock the Power of Heart Rate Zones for Better Running Performance | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "est_clicks": 0.0,
    "anchors": [
     "Heart Rate Training for Runners"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/fat-burning-heart-rate-calculator/",
-     "title": "Unlock Fat Oxidation Exercise for Effective Fat Loss Tips | GearUpToFit",
-     "relevance": 0.51,
-     "strength": 0.0,
-     "score": 0.51
-    },
-    {
      "url": "https://gearuptofit.com/running/zone-2-running-calculator/",
      "title": "Zone 2 Running Calculator: Find Your Easy Heart Rate and Pace | GearUpToFit",
      "relevance": 0.43,
      "strength": 0.0,
      "score": 0.449
-    },
-    {
-     "url": "https://gearuptofit.com/running/heart-rate-zone-calculator/",
-     "title": "Heart Rate Zone Calculator: Karvonen, LTHR | Gear Up to Fit",
-     "relevance": 0.45,
-     "strength": 0.0,
-     "score": 0.449
     }
    ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/",
-   "title": "Fitness Trackers for Weight Loss 2026: Pick by Habit | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "12 Best Fitness Trackers for Weight Loss 2026",
-    "Fitness Trackers for Weight Loss 2026"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
-   "title": "Proven Meal Plan for Losing Belly Fat and Boosting Metabolism | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Meal Plan to Lose Belly Fat"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/nutrition/breakfast-recipes-to-lose-belly-fat/",
-     "title": "7 Proven Belly Fat Burning Breakfast Recipes for Fast Results | GearUpToFit",
-     "relevance": 0.32,
-     "strength": 0.0,
-     "score": 0.317
-    },
-    {
-     "url": "https://gearuptofit.com/weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/",
-     "title": "Antioxidant-Rich Smoothies Proven to Boost Weight Loss in 2025 | GearUpToFit",
-     "relevance": 0.32,
-     "strength": 0.0,
-     "score": 0.317
-    },
-    {
-     "url": "https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/",
-     "title": "5 Proven Walking Tips to Lose Belly Fat Fast | GearUpToFit",
-     "relevance": 0.32,
-     "strength": 0.0,
-     "score": 0.317
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
-   "title": "2025 Half Marathon Training Hacks: Proven Tips to Improve Your Race | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "2026 Half Marathon Training Guide",
-    "2025 Half Marathon Training Hacks",
-    "2026 Half Marathon Training",
-    "Half Marathon Training Guide",
-    "Half Marathon Training",
-    "Half Marathon Training Hacks"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
-     "title": "Hydration Tips for Half Marathon: Optimize Your Performance | GearUpToFit",
-     "relevance": 0.36,
-     "strength": 0.0,
-     "score": 0.361
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/health/metabolism-slow-symptoms/",
-   "title": "Boost Your Metabolism Naturally with Expert Tips to Fight Fat | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "7 Slow Metabolism Symptoms & Recovery Guide (2026)"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/running/running-outside-for-beginners/",
-   "title": "Running Outside for Beginners: Tips and an 8-Week Plan | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Running Outside for Beginners",
-    "Outside for Beginners"
-   ],
-   "context": {
-    "Outside for Beginners": [
-     "Running"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/",
-   "title": "Fastest Running Shoes for Regular Runners 2026: Race, Speed | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Fastest Running Shoes 2026",
-    "Fastest Running Shoes for Regular Runners 2026",
-    "Fastest Running Shoes"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
-   "title": "Best Running Shoes for Shin Splints 2026: Expert Reviews - Gear Up to Fit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Best Running Shoes for Shin Splints 2026",
-    "Shoes for Shin Splints 2026"
-   ],
-   "context": {
-    "Shoes for Shin Splints 2026": [
-     "Running"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
-   "title": "Half Marathon Nutrition & Carb Loading Tips for Runners | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "What to Eat Before a Half Marathon",
-    "Eat Before a Half Marathon"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
-   "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews) - Gear Up to Fit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "metatarsal pain when walking",
-    "best women's sneakers for metatarsalgia",
-    "shoes for forefoot pain",
-    "recommended shoes for metatarsalgia",
-    "ryka running shoes reviews",
-    "best shoes for ball of foot pain"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
-   "title": "Aqua Jogging Benefits: Low-Impact Cross-Training for Runners 2025 | GearUpToFit",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "7 Aqua Jogging Benefits for Runners",
-    "Aqua Jogging Benefits"
-   ],
-   "context": {},
-   "sources": []
   }
  ],
- "targets": 510,
- "orphans": 38
+ "targets": 511,
+ "orphans": 39,
+ "suppressed": true,
+ "stopped": 32,
+ "noindex_links": [
+  {
+   "target": "https://gearuptofit.com/review/5k-training-plan/",
+   "inlinks": 5,
+   "linked_from": [
+    "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
+    "https://gearuptofit.com/review/amazfit-falcon/",
+    "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
+    "https://gearuptofit.com/running/creatine-for-runners/",
+    "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/health/metabolic-health/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
+    "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/weight-loss/5-healthy-dinners-for-weight-loss/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
+    "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/health/metabolism-makeover/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
+    "https://gearuptofit.com/review/apple-watch-ultra-2/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/weight-loss/foods-speed-up-metabolism-and-burn-fat/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
+    "https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/weight-loss/calorie-calculation-tool/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/",
+    "https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
+    "https://gearuptofit.com/fitness/how-carbs-can-impact-performance/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/health/5-fun-forms-of-summer-exercise-to-keep-you-active/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/nutrition/best-keto-supplements/",
+    "https://gearuptofit.com/running/does-running-make-you-lose-weight/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/fitness/the-importance-of-zone-two-cardio/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/",
+    "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/running-shoes/asics-mens-gt-2000-8-running-shoes/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/nutrition/healthy-food-to-boost-your-energy-levels/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/weight-loss/protein-rich-diet-plan/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/running/how-to-get-better-at-running/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/fitness/how-carbs-can-impact-performance/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/weight-loss/best-foods-to-lose-belly-fat/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/fitness/benefits-of-adding-an-upright-bike-to-your-workout/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/best-gps-running-watches-for-marathon-beginners/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/running/creatine-for-runners/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/nutrition/low-calorie-meal-prep-ideas/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/nutrition/vitamin-b1-decoding-vitamin-b1-to-boost-immunity/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/nutrition/best-keto-supplements/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/running/trail-running/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/review/amazfit-falcon/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/health/sleep-and-weight-loss-surprising-link-you-need-to-know/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/"
+   ]
+  }
+ ]
 }

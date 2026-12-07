@@ -1,18 +1,113 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "sitemap_urls": 530,
  "source": "api",
- "pulled": "2026-11-30",
- "crawl_end": "2026-11-29",
- "in_index": 99003,
- "in_index_28d_ago": 94317,
- "crawled_7d": 28371,
+ "pulled": "2026-12-07",
+ "crawl_end": "2026-12-06",
+ "in_index": 96607,
+ "in_index_28d_ago": 98110,
+ "crawled_7d": 20438,
  "code_5xx": 0,
- "code_4xx": 77,
+ "code_4xx": 165,
  "blocked_by_robots": 196,
- "code_5xx_7d_ago": 1,
- "code_5xx_28d_ago": 6,
- "crawled_per_day": 4053,
+ "code_5xx_7d_ago": 0,
+ "code_5xx_28d_ago": 5,
+ "crawled_per_day": 2920,
+ "in_index_trend": [
+  {
+   "date": "2026-09-13",
+   "in_index": 35743
+  },
+  {
+   "date": "2026-09-20",
+   "in_index": 40384
+  },
+  {
+   "date": "2026-09-27",
+   "in_index": 49405
+  },
+  {
+   "date": "2026-10-04",
+   "in_index": 65990
+  },
+  {
+   "date": "2026-10-11",
+   "in_index": 72841
+  },
+  {
+   "date": "2026-10-18",
+   "in_index": 74157
+  },
+  {
+   "date": "2026-10-25",
+   "in_index": 82618
+  },
+  {
+   "date": "2026-11-01",
+   "in_index": 94317
+  },
+  {
+   "date": "2026-11-08",
+   "in_index": 98110
+  },
+  {
+   "date": "2026-11-15",
+   "in_index": 98600
+  },
+  {
+   "date": "2026-11-22",
+   "in_index": 99600
+  },
+  {
+   "date": "2026-11-29",
+   "in_index": 99003
+  },
+  {
+   "date": "2026-12-06",
+   "in_index": 96607
+  }
+ ],
+ "redirect_patterns": [
+  {
+   "pattern": "top-level pages",
+   "urls": 517,
+   "checked": 5,
+   "live": {
+    "404": 5
+   },
+   "examples": [
+    "https://gearuptofit.com/umidigi-smart-watch-fitness-tracker-uwatch3-smart-watch-for-android-phone-activity-tracker-with-heart-rate-monitor-5atm-waterproof-smartwatch-iphone-compatible-for-kids-men-women-onyx-black",
+    "https://gearuptofit.com/umidigi-smart-watch-uwatch2-fitness-tracker%C3%AF%C2%BC%C5%92with-all-day-heart-rate-activity-tracking-sleep-monitoring-ip67%C3%AF%C2%BC%C5%92ultra-long-battery-life-smartwatch-for-men-women-compatible-with-iphone",
+    "https://gearuptofit.com/100-natural-keratosis-pilaris-cure-banishmybumps-com"
+   ]
+  },
+  {
+   "pattern": "/tag/ archives",
+   "urls": 18,
+   "checked": 5,
+   "live": {
+    "404": 5
+   },
+   "examples": [
+    "https://gearuptofit.com/tag/best-exercise-to-lose-weight",
+    "https://gearuptofit.com/tag/diet-plan-to-lose-weight-fast",
+    "https://gearuptofit.com/tag/fitness-in"
+   ]
+  },
+  {
+   "pattern": "/2019/... pages",
+   "urls": 3,
+   "checked": 3,
+   "live": {
+    "404": 3
+   },
+   "examples": [
+    "https://gearuptofit.com/2019/10",
+    "https://gearuptofit.com/2019/11",
+    "https://gearuptofit.com/2019/12"
+   ]
+  }
+ ],
  "issue_urls": 642,
  "errors_by_type": {
   "4xx": 95,
@@ -24,13 +119,13 @@
  "bing_pages_outside_sitemap": [
   {
    "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
-   "clicks": 12.0,
-   "impressions": 207.0
+   "clicks": 13.0,
+   "impressions": 355.0
   },
   {
-   "url": "https://gearuptofit.com/review/adidas-dropset-pro-hybrid/",
-   "clicks": 1.0,
-   "impressions": 7.0
+   "url": "https://gearuptofit.com/shoe-finder/compare/adidas-boston-13-vs-adidas-adios-pro-4/",
+   "clicks": 2.0,
+   "impressions": 4.0
   },
   {
    "url": "https://gearuptofit.com/weight-loss/fat-protein-efficient-diet/",
@@ -46,23 +141,47 @@
    "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-vs-suunto-race",
    "clicks": 1.0,
    "impressions": 2.0
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-active-max-vs-amazfit-balance-2",
+   "clicks": 1.0,
+   "impressions": 2.0
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-70-vs-garmin-instinct-e-45mm",
+   "clicks": 1.0,
+   "impressions": 1.0
   }
  ],
  "traffic": {
-  "end": "2026-11-28",
-  "clicks": 577,
-  "clicks_prior": 634,
-  "impressions": 101373,
-  "impressions_prior": 108532
+  "end": "2026-12-05",
+  "clicks": 548,
+  "clicks_prior": 605,
+  "impressions": 95106,
+  "impressions_prior": 105261
  },
- "submitted_7d": 100,
- "submitted_total": 100,
+ "submitted_7d": 392,
+ "submitted_total": 451,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 99,003 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "99,003 in Bing's index vs 530 sitemap URLs (187x); redirecting URLs Bing still crawls: top-level pages (517), /tag/ archives (18), /2019/... pages (3)"
+   "action": "Bing indexes 96,607 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "96,607 in Bing's index vs 530 sitemap URLs (182x); URLs Bing last crawled as redirects, by pattern: top-level pages (517) no longer redirect: 5 re-checked live answer 404 ×5, /tag/ archives (18) no longer redirect: 5 re-checked live answer 404 ×5, /2019/... pages (3) no longer redirect: 3 re-checked live answer 404 ×3"
+  },
+  {
+   "key": "bing_outside_sitemap",
+   "owner": "owner",
+   "action": "7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too",
+   "evidence": "20 Bing clicks; e.g. /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70, /shoe-finder/compare/adidas-boston-13-vs-adidas-adios-pro-4/, /weight-loss/fat-protein-efficient-diet/"
   }
+ ],
+ "evaluated": [
+  "bing_5xx",
+  "bing_bloat",
+  "bing_index_drop",
+  "bing_outside_sitemap",
+  "bing_sitemap_errors",
+  "bing_sitemap_redirects"
  ]
 }

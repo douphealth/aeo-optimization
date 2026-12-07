@@ -1,48 +1,77 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-07",
  "suggestions": [
   {
-   "target": "https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/",
-   "title": "How To Use Numerology To Make Better Decisions: 2026",
+   "target": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
+   "title": "Gift Number Calculator: Discover Your 2026 Numerology Talents",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "How To Use Numerology To Make Better Decisions",
-    "Numerology To Make Better Decisions"
+    "Gift Number Calculator"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://mysticaldigits.com/numerology-spiritual-gifts/",
+     "title": "Numerology Spiritual Gifts: How People Interpret Intuition, Purpose, and…",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "score": 0.31
+    }
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/how-to-learn-numerology-free/",
+   "title": "Learn Numerology Free: 7-Step Life Path Guide",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Learn Numerology Free"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
+     "title": "Best Books to Learn Chaldean Numerology in 2026",
+     "relevance": 0.32,
+     "strength": 2.0,
+     "score": 0.963
+    },
+    {
+     "url": "https://mysticaldigits.com/how-to-learn-numerology-in-hindi/",
+     "title": "How to Learn Numerology in Hindi: A Step-by-Step 2026 Roadmap",
+     "relevance": 0.55,
+     "strength": 0.0,
+     "score": 0.553
+    },
+    {
+     "url": "https://mysticaldigits.com/how-to-learn-numerology-at-home/",
+     "title": "How to Learn Numerology at Home in 7 Days",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "score": 0.321
+    }
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
+   "title": "Understanding Natal Astrology in 2026: How to Read Your Birth Chart Like…",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Understanding Natal Astrology in 2026",
+    "Understanding Natal Astrology"
    ],
    "context": {},
    "sources": []
   },
   {
-   "target": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
-   "title": "9 Ways to Master Vedic Numerology at Home in 2026",
+   "target": "https://mysticaldigits.com/numerology-marriage-compatibility/",
+   "title": "Uniting Souls: The 2026 Blueprint to Numerology Marriage Compatibility…",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "Master Vedic Numerology at Home"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://mysticaldigits.com/attitude-number-insights/",
-   "title": "Attitude Number Insights: Decode Your First Impression",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Attitude Number Insights"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://mysticaldigits.com/how-to-use-astrology-dice/",
-   "title": "How to Use Astrology Dice: Step-by-Step Guide",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "How to Use Astrology Dice",
-    "Astrology Dice"
+    "Uniting Souls"
    ],
    "context": {},
    "sources": []
@@ -55,6 +84,18 @@
    "anchors": [
     "How Numerology Can Help You Manifest Your Dreams",
     "Manifest Your Dreams"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/",
+   "title": "How To Use Numerology To Make Better Decisions: 2026",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "How To Use Numerology To Make Better Decisions",
+    "Numerology To Make Better Decisions"
    ],
    "context": {},
    "sources": []
@@ -74,7 +115,7 @@
      "title": "House Numerology Calculator Guide: Home Number Meaning and Interpretation",
      "relevance": 0.59,
      "strength": 5.3,
-     "score": 3.702
+     "score": 3.69
     },
     {
      "url": "https://mysticaldigits.com/numerology-calculators/",
@@ -112,15 +153,15 @@
      "score": 0.684
     },
     {
-     "url": "https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/",
-     "title": "Street Address Compatibility Calculators: How House Number Numerology Is…",
-     "relevance": 0.59,
-     "strength": 0.0,
-     "score": 0.601
-    },
-    {
      "url": "https://mysticaldigits.com/astrological-birth-chart/",
      "title": "Astrological Birth Chart Guide: Houses, Planets, and Responsible Interpretation | Mystical Digits",
+     "relevance": 0.59,
+     "strength": 0.1,
+     "score": 0.625
+    },
+    {
+     "url": "https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/",
+     "title": "Street Address Compatibility Calculators: How House Number Numerology Is…",
      "relevance": 0.59,
      "strength": 0.0,
      "score": 0.601
@@ -144,105 +185,128 @@
    "sources": []
   },
   {
-   "target": "https://mysticaldigits.com/exploring-the-meaning-of-angel-numbers-in-numerology/",
-   "title": "Angel Numbers 2026: Complete Guide & Meanings",
+   "target": "https://mysticaldigits.com/astrology-and-dream-interpretation/",
+   "title": "Astrology Dream Interpretation: 2026 Guide | Mystical Digits",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "Ultimate Angel Numbers 2026"
+    "Astrology Dream Interpretation"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://mysticaldigits.com/understanding-the-essence-decoding-numerology-6/",
-     "title": "Numerology Number 6: Ultimate 2026 Guide to Love, Wealth & Soulful…",
-     "relevance": 0.4,
+     "url": "https://mysticaldigits.com/astrology-for-beginners-guide/",
+     "title": "Astrology for Beginners: Birth Charts, Signs, Houses, and Safe Interpretation | Mystical Digits",
+     "relevance": 0.59,
      "strength": 0.0,
-     "score": 0.403
-    },
-    {
-     "url": "https://mysticaldigits.com/zodiac-compatibility-a-comprehensive-guide-to-love-and-relationships/",
-     "title": "Zodiac Compatibility: Ultimate 2026 Guide to Love & Relationships",
-     "relevance": 0.34,
-     "strength": 0.0,
-     "score": 0.337
-    },
-    {
-     "url": "https://mysticaldigits.com/the-art-of-electional-astrology/",
-     "title": "The Ultimate 2026 Guide to Electional Astrology: Choosing the Perfect…",
-     "relevance": 0.34,
-     "strength": 0.0,
-     "score": 0.337
+     "score": 0.588
     }
    ]
   },
   {
-   "target": "https://mysticaldigits.com/numerology-for-career-change/",
-   "title": "9 Numerology Career Change Hacks That Work in 2026",
+   "target": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/",
+   "title": "The Numerology Of Angel Numbers What Do Angel Numbers Mean",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "Career Change Hacks That Work"
-   ],
-   "context": {
-    "Career Change Hacks That Work": [
-     "Numerology"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://mysticaldigits.com/how-calculate-numerology-for-name/",
-   "title": "How to Calculate Numerology for Name (2026 Formula)",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "How to Calculate Numerology for Name (2026 Formula)"
+    "Angel Numbers Mean"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-     "title": "Destiny Number Calculator by Name: Expression Number Method & Meanings | Mystical Digits",
-     "relevance": 0.57,
-     "strength": 3.9,
-     "score": 2.801
-    },
-    {
-     "url": "https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success/",
-     "title": "Business Name Numerology Calculator: 2026 Brand-Vibration Formula",
+     "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
+     "title": "Money Numbers in Numerology: 8, Your Money Number & How to Read It | Mystical Digits",
      "relevance": 0.68,
+     "strength": 3.1,
+     "score": 2.784
+    },
+    {
+     "url": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
+     "title": "Numerology 911: Meaning, Significance & Interpretation | Mystical Digits",
+     "relevance": 0.58,
+     "strength": 0.4,
+     "score": 0.801
+    },
+    {
+     "url": "https://mysticaldigits.com/the-significance-of-life-path-numbers-and-how-to-calculate-yours/",
+     "title": "Life Path Number: How to Calculate It & What It Means",
+     "relevance": 0.6,
      "strength": 0.0,
-     "score": 0.68
+     "score": 0.605
     }
    ]
   },
   {
-   "target": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
-   "title": "Understanding Natal Astrology in 2026: How to Read Your Birth Chart Like…",
+   "target": "https://mysticaldigits.com/zodiac-12-september-sign/",
+   "title": "Virgo: 2026 Guide to Sept 12 Zodiac Sign Traits",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "Understanding Natal Astrology in 2026",
-    "Understanding Natal Astrology"
+    "sept 12 zodiac"
    ],
    "context": {},
    "sources": []
   },
   {
-   "target": "https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/",
-   "title": "Numerology Event Planning: Align Dates for Success [2026]",
+   "target": "https://mysticaldigits.com/astrological-number-a-guide-to-understanding-its-significance/",
+   "title": "Astrological Numbers 2026: Cosmic Digits & Your Life Path",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "Numerology Event Planning",
-    "Event Planning"
+    "Astrological Numbers 2026"
    ],
-   "context": {
-    "Event Planning": [
-     "Numerology"
-    ]
-   },
+   "context": {},
+   "sources": [
+    {
+     "url": "https://mysticaldigits.com/astrology-and-life-purpose/",
+     "title": "2026 Astrological Life Purpose Guide: Decode Your Cosmic Blueprint",
+     "relevance": 0.59,
+     "strength": 0.0,
+     "score": 0.594
+    }
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/numerology-in-relationship-counseling/",
+   "title": "Numerology in Relationship Counseling: 2026 Guide to Real Harmony",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Numerology in Relationship Counseling",
+    "Relationship Counseling"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/",
+   "title": "Crystal Numerology Manifestation: 2026 Guide | Mystical Digits",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Crystal Numerology Manifestation"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://mysticaldigits.com/angel-number-888-meaning-money-career-manifestation/",
+     "title": "Angel Number 888 Meaning for Money, Career and Manifestation | Mystical Digits",
+     "relevance": 0.49,
+     "strength": 0.0,
+     "score": 0.486
+    }
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/numerology-and-mindfulness/",
+   "title": "Mindful Numerology in 2026: How Conscious Number Work Boosted My Income…",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Mindful Numerology in 2026",
+    "Mindful Numerology"
+   ],
+   "context": {},
    "sources": []
   },
   {
@@ -291,30 +355,20 @@
    ]
   },
   {
-   "target": "https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/",
-   "title": "Discover the Power of Numerology in Personal Development",
+   "target": "https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/",
+   "title": "Numerology Event Planning: Align Dates for Success [2026]",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "Discover the Power of Numerology in Personal Development"
+    "Numerology Event Planning",
+    "Event Planning"
    ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://mysticaldigits.com/numerology-for-personal-development/",
-     "title": "Numerology for Personal Development: 2026 Power Guide",
-     "relevance": 0.77,
-     "strength": 0.0,
-     "score": 0.77
-    },
-    {
-     "url": "https://mysticaldigits.com/astrology-and-personal-development/",
-     "title": "Astrology and Personal Development: Birth Chart Insights for Growth",
-     "relevance": 0.5,
-     "strength": 0.0,
-     "score": 0.5
-    }
-   ]
+   "context": {
+    "Event Planning": [
+     "Numerology"
+    ]
+   },
+   "sources": []
   },
   {
    "target": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
@@ -329,44 +383,158 @@
    "sources": []
   },
   {
-   "target": "https://mysticaldigits.com/zodiac-12-september-sign/",
-   "title": "Virgo: 2026 Guide to Sept 12 Zodiac Sign Traits",
+   "target": "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways/",
+   "title": "Esoteric Numerology: Core Principles, Spiritual Symbolism & Safe Interpretation | Mystical Digits",
    "reason": "not indexed (discovered)",
    "est_clicks": 0.0,
    "anchors": [
-    "sep 12thstar sign",
-    "sept 12 starsign",
-    "star signs for sept 12",
-    "sep 12 star sgn",
-    "sept 12 zodiac"
+    "Esoteric Numerology"
    ],
    "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://mysticaldigits.com/numerology-spiritual-community/",
-   "title": "2026 Numerology Spiritual Community Guide",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "2026 Numerology Spiritual Community Guide",
-    "2026 Numerology Spiritual Community",
-    "Numerology Spiritual Community Guide",
-    "Numerology Spiritual Community",
-    "Spiritual Community Guide",
-    "Spiritual Community"
-   ],
-   "context": {
-    "Spiritual Community Guide": [
-     "Numerology"
-    ],
-    "Spiritual Community": [
-     "Numerology"
-    ]
-   },
    "sources": []
   }
  ],
  "targets": 416,
- "orphans": 0
+ "orphans": 1,
+ "suppressed": false,
+ "stopped": 0,
+ "noindex_links": [
+  {
+   "target": "https://mysticaldigits.com/numerology-ancestral-healing/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://mysticaldigits.com/how-to-read-astrology-houses/",
+    "https://mysticaldigits.com/the-zodiac-signs-and-their-past-lives/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/life-path-number-4/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/",
+    "https://mysticaldigits.com/the-zodiac-signs-and-their-planetary-rulers/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/romance-compatibility-calculator/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://mysticaldigits.com/how-to-read-astrology-houses/",
+    "https://mysticaldigits.com/the-numerology-of-your-pet-what-does-your-animals-number-reveal/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/angel-number-calculator-discover-messages-from-above/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/",
+    "https://mysticaldigits.com/what-zodiac-are-water-signs/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/life-path-number-8-mastery/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/learn-baby-name-numerology-free-online/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/the-zodiac-signs-and-their-planetary-rulers/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/astrology-for-financial-success/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/what-zodiac-are-water-signs/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/the-numerology-of-your-dreams-what-do-your-dreams-mean/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/know-thyself-what-does-your-personal-numerology-reveal/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/numerology-and-relationship-dynamics/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/practical-numerology/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/numerology-marriage-compatibility/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/unlock-your-destiny-with-free-numerology/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/numerology-marriage-compatibility/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/health-insights-profiles/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/free-kabbalah-numerology-reading/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/demystifying-numerology-delving-into-life-path-number-35/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/numerical-secrets-unveiled-decoding-the-language-of-numbers/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/life-path-number-1-compatibility/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/what-zodiac-are-water-signs/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/numerology-for-money-manifestation/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/demystifying-numerology-delving-into-life-path-number-35/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/astrological-compatibility-testing-are-you-truly-compatible/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/numerology-marriage-compatibility/"
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/the-power-and-influence-of-life-path-number-ten/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/"
+   ]
+  }
+ ]
 }

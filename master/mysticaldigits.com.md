@@ -1,6 +1,6 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,9 +8,9 @@ _Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 474 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 19
-- Google index: 47/474 sitemap URLs indexed (10%) · 250 crawled-not-indexed · 125 discovered · 50 unknown (inspected 2026-11-27)
-- Search Console 2026-10-31..2026-11-27: 1 clicks · 495 impressions · position 53.9 · 0 findings (period-over-period (api))
+- Open actions: 22
+- Google index: 48/474 sitemap URLs indexed (10%) · 261 crawled-not-indexed · 118 discovered · 45 unknown (inspected 2026-12-04)
+- Search Console 2026-11-07..2026-12-04: 1 clicks · 501 impressions · position 54.0 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
@@ -27,15 +27,19 @@ _Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change 
 | 225 | restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 226 | fix broken internal link on 1 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 235 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-12-04 |  |
-| 21 | add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 134 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/ | monetization | owner | open | 2026-11-30 |  |
+| 278 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
 | 87 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
 | 88 | concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed page | index:concentrate | owner | open | 2026-11-30 |  |
 | 89 | 175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 109 | add internal links to 14 pages that need them (plan: data/links/mysticaldigits.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 115 | 2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | owner | open | 2026-11-30 |  |
 | 122 | Bing indexes 3,687 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 259 | 111 of 560 published posts (20%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 105 noindexed, medium confidence); 30 sampled indexable pag | index:noindex_live | owner | open | 2026-12-07 |  |
+| 268 | 301-merge 9 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | owner | open | 2026-12-07 |  |
+| 269 | decide on 102 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | owner | open | 2026-12-07 |  |
+| 21 | add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/ | monetization | owner | done | 2026-11-28 | 2026-12-07 |
 | 194 | replace the intro on https://mysticaldigits.com/best-numerology-calculator/ with the drafted answer to "site:mysticaldigits.com" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 195 | replace the intro on https://mysticaldigits.com/numerology-meanings-how-to-interpret-the-meaning-of-numbers-in-your-life/ with the drafted answer to "Numerology | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 193 | replace the intro on https://mysticaldigits.com/blog-articles/ with the drafted answer to "Mystical Digits / Numerology, Life Path & Angel Numbers" | docs pass | unassigned | done | 2026-12-01 | 2026-12-03 |
@@ -55,36 +59,38 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+0 organic clicks a month** across 8 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+0 organic clicks a month** across 20 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
-- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /what-are-my-astrology-houses/ from /house-numerology-calculator-guide/)
-  - drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
-  - Bing indexes 3,692 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or k · +0/mo adj. · 50% conf. · 1w
-  - link /what-are-my-astrology-houses/ from /house-numerology-calculator-guide/ · +0/mo adj. · 35% conf. · 1w
-  - link /what-is-my-master-number-in-numerology/ from /the-power-trio-decoding-numerology-numbers-11-22-and-33/ · +0/mo adj. · 35% conf. · 1w
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /how-to-calculate-your-gift-number-in-numerology/ from /numerology-spiritual-gifts/)
+  - drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
+  - Bing indexes 3,693 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or k · +0/mo adj. · 50% conf. · 1w
+  - link /how-to-calculate-your-gift-number-in-numerology/ from /numerology-spiritual-gifts/ · +0/mo adj. · 35% conf. · 1w
+  - link /how-to-learn-numerology-free/ from /best-books-to-learn-chaldean-numerology/ · +0/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
-- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link)
-  - 175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to · +0/mo adj. · 30% conf. · 2w
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 163 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link)
+  - 163 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to · +0/mo adj. · 30% conf. · 2w
   - 2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod · +0/mo adj. · 30% conf. · 2w
+  - 111 of 560 published posts (20%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 105 noindexed, medium confidence); 30 s · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
-  - concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 12 (thin or low-scoring) and point internal links at the best · +0/mo adj. · 30% conf. · 4w
+  - concentrate: Google indexes 48 of 474 URLs (10%). Merge or noindex the weakest 13 (thin or low-scoring) and point internal links at the best · +0/mo adj. · 30% conf. · 4w
 
 **AI visibility** (not valued in clicks)
-- #47 Eng: add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/
-- #48 Eng: add FAQPage schema on 31 new/updated page(s), e.g. /the-numerology-of-angel-numbers-what-do-angel-numbers-mean/
-- #55 Eng: set name on homepage schema to "Mystical Digits"
+- #158 owner: Stop bulk date changes: 255 of 450 posts (57%) on mysticaldigits.com changed their sitemap date on 2026-11-30, 10 of them engine saves. Chan · P3 · est. +0 clicks/28d, None conf.
+- #47 owner: add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/ · P3 · unvalued
+- #55 owner: set name on homepage schema to "Mystical Digits" · P3 · unvalued
 
 **Monetization** (not valued in clicks)
-- #21 owner: add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/
-- #22 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/
-- #134 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/
+- #21 owner: add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/ · P3 · unvalued
+- #22 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ · P3 · unvalued
+- #134 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/ · P3 · unvalued
 
 **Search hygiene** (not valued in clicks)
-- #49 Eng: shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/
-- #50 Eng: use exactly one H on 1 new/updated page(s), e.g. /blog-articles/
+- #225 owner: restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ · P3 · est. +0 clicks/28d, None conf.
+- #49 owner: shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/ · P3 · est. 17 pages, None conf.
+- #224 owner: shorten the meta description on 3 new/updated page(s), e.g. /the-zodiac-signs-and-their-compatibility/ · P4 · est. 3 pages, None conf.
 
 ## Changelog
 
@@ -184,6 +190,7 @@ Unchecked (blocked or down): none
 
 ## Weekly results
 
+- 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 501.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 359.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 359.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 359.0}
@@ -194,6 +201,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -207,7 +215,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-04_
+_Week to 2026-12-07_
 
 ## Docs answerability
 

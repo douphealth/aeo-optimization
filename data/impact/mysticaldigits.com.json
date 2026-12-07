@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "changes": [
   {
    "date": "2026-11-30",
@@ -100,20 +100,458 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/angel-number-919-meaning/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/angel-number-1111-meaning/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/the-zodiac-signs-in-numerology/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/revealing-insights-into-16-numerology/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (change not on the page)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/astrology-and-self-discovery/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/angel-number-1221-meaning/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"manifest your dreams\" → https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/ (not visible yet); confirmed on a cache-bypassing fetch on",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-02",
+   "url": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Understanding natal astrology\" → https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/; not visible on the live page yet (cac",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-09"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/zodiac-12-september-sign/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 164 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/how-to-read-numerology-chart/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 161 to 81 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/scorpio-and-aquarius-compatibility/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 161 to 130 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/numerology-in-architecture-and-design/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 161 to 79 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/compatibility-check-life-path-numbers-6-and-9/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 164 to 79 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/angel-number-1010-meaning/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/angel-number-777-meaning/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/angel-number-999-meaning/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/decode-your-personality-birth-number-7/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/numerology-stress-management/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-elements/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/how-calculate-numerology-for-name/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mysticaldigits.com/angel-number-808-meaning/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-role-of-prime-numbers-in-numerology/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 165 to 92 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/what-are-angel-numbers/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 161 to 133 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/finding-harmony-compatibility-life-path-3-and-8/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 163 to 78 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/daily-numerology-insights/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/how-is-14-in-numerology/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-numerology-of-coincidences-what-do-they-mean/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/numerology-stress-management/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://mysticaldigits.com/how-is-14-in-numerology/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://mysticaldigits.com/astrology-who-will-i-marry/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://mysticaldigits.com/uncover-the-power-of-number-8-in-numerology/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://mysticaldigits.com/numerology-name-change-after-divorce/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://mysticaldigits.com/blog-articles/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#193 replace the intro on https://mysticaldigits.com/blog-articles/ with the drafted answer to \"Mystical Digits | Numerology, Life Path & Angel N",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#197 replace the intro on https://mysticaldigits.com/the-wisdom-of-chinese-numerology/ with the drafted answer to \"Chinese Numerology 2026: Lucky",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://mysticaldigits.com/blog-articles/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#218 add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
   }
  ],
  "by_type": {
   "edit:meta": {
    "changes": 1,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   },
   "fix:faq_schema": {
-   "changes": 10,
+   "changes": 18,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_links": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:meta_trim": {
+   "changes": 8,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_redirect": {
+   "changes": 22,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:docs pass": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:publish-to-index": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
  }
 }

@@ -1,18 +1,113 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "sitemap_urls": 120,
  "source": "api",
- "pulled": "2026-11-30",
- "crawl_end": "2026-11-29",
- "in_index": 14099,
- "in_index_28d_ago": 14297,
- "crawled_7d": 6317,
- "code_5xx": 6,
- "code_4xx": 26,
- "blocked_by_robots": 730,
- "code_5xx_7d_ago": 7,
- "code_5xx_28d_ago": 10,
- "crawled_per_day": 902,
+ "pulled": "2026-12-07",
+ "crawl_end": "2026-12-06",
+ "in_index": 13346,
+ "in_index_28d_ago": 14842,
+ "crawled_7d": 3735,
+ "code_5xx": 3,
+ "code_4xx": 11,
+ "blocked_by_robots": 495,
+ "code_5xx_7d_ago": 6,
+ "code_5xx_28d_ago": 13,
+ "crawled_per_day": 534,
+ "in_index_trend": [
+  {
+   "date": "2026-09-13",
+   "in_index": 8843
+  },
+  {
+   "date": "2026-09-20",
+   "in_index": 9563
+  },
+  {
+   "date": "2026-09-27",
+   "in_index": 10707
+  },
+  {
+   "date": "2026-10-04",
+   "in_index": 11994
+  },
+  {
+   "date": "2026-10-11",
+   "in_index": 12428
+  },
+  {
+   "date": "2026-10-18",
+   "in_index": 12546
+  },
+  {
+   "date": "2026-10-25",
+   "in_index": 13229
+  },
+  {
+   "date": "2026-11-01",
+   "in_index": 14297
+  },
+  {
+   "date": "2026-11-08",
+   "in_index": 14842
+  },
+  {
+   "date": "2026-11-15",
+   "in_index": 14779
+  },
+  {
+   "date": "2026-11-22",
+   "in_index": 14625
+  },
+  {
+   "date": "2026-11-29",
+   "in_index": 14099
+  },
+  {
+   "date": "2026-12-06",
+   "in_index": 13346
+  }
+ ],
+ "redirect_patterns": [
+  {
+   "pattern": "top-level pages",
+   "urls": 651,
+   "checked": 5,
+   "live": {
+    "410": 5
+   },
+   "examples": [
+    "https://affiliatemarketingforsuccess.com/tu-exito-en-multinivel-lulu-ramirez",
+    "https://affiliatemarketingforsuccess.com/1-affiliate-marketing-email-marketing-step-by-step-videos-from-experts",
+    "https://affiliatemarketingforsuccess.com/1-dan-f-sullivans-how-to-bug-out-forever"
+   ]
+  },
+  {
+   "pattern": "http:// variants",
+   "urls": 33,
+   "checked": 5,
+   "live": {
+    "301": 5
+   },
+   "examples": [
+    "http://affiliatemarketingforsuccess.com/",
+    "http://affiliatemarketingforsuccess.com/about-us",
+    "http://affiliatemarketingforsuccess.com/affiliate-disclosure"
+   ]
+  },
+  {
+   "pattern": "/category/ archives",
+   "urls": 13,
+   "checked": 5,
+   "live": {
+    "301": 5
+   },
+   "examples": [
+    "https://affiliatemarketingforsuccess.com/category/about-us",
+    "https://affiliatemarketingforsuccess.com/category/affiliate-marketing",
+    "https://affiliatemarketingforsuccess.com/category/affiliate-marketing/page/2"
+   ]
+  }
+ ],
  "issue_urls": 837,
  "errors_by_type": {
   "4xx": 50,
@@ -26,20 +121,28 @@
  "sitemap_redirects": [],
  "bing_pages_outside_sitemap": [],
  "traffic": {
-  "end": "2026-11-28",
-  "clicks": 22,
+  "end": "2026-12-05",
+  "clicks": 8,
   "clicks_prior": 45,
-  "impressions": 2272,
-  "impressions_prior": 2835
+  "impressions": 1826,
+  "impressions_prior": 2997
  },
- "submitted_7d": 100,
- "submitted_total": 100,
+ "submitted_7d": 32,
+ "submitted_total": 120,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 14,099 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "14,099 in Bing's index vs 120 sitemap URLs (117x); redirecting URLs Bing still crawls: top-level pages (651), http:// variants (33), /category/ archives (13)"
+   "action": "Bing indexes 13,346 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "13,346 in Bing's index vs 120 sitemap URLs (111x); URLs Bing last crawled as redirects, by pattern: top-level pages (651) no longer redirect: 5 re-checked live answer 410 ×5, http:// variants (33) still redirect: 5 re-checked live answer 301 ×5, /category/ archives (13) still redirect: 5 re-checked live answer 301 ×5"
   }
+ ],
+ "evaluated": [
+  "bing_5xx",
+  "bing_bloat",
+  "bing_index_drop",
+  "bing_outside_sitemap",
+  "bing_sitemap_errors",
+  "bing_sitemap_redirects"
  ]
 }

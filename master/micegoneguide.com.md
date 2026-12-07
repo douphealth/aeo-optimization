@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,9 +8,9 @@ _Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 9
-- Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 2 discovered · 2 unknown (inspected 2026-11-27)
-- Search Console 2026-10-31..2026-11-27: 1 clicks · 1299 impressions · position 41.6 · 0 findings (period-over-period (api))
+- Open actions: 13
+- Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 3 discovered · 1 unknown (inspected 2026-12-04)
+- Search Console 2026-11-07..2026-12-04: 1 clicks · 1799 impressions · position 41.8 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
@@ -23,9 +23,14 @@ _Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change 
 | 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 211 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  | publish-to-index | owner | open | 2026-12-03 |  |
 | 212 | set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | owner | open | 2026-11-28 |  |
+| 272 | check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured on / | monetization | owner | open | 2026-12-07 |  |
+| 245 | add a specific answer for these 9 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "when is a | seo:questions | owner | open | 2026-12-07 |  |
+| 246 | add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them: "what attracts mice"; "what food do mice like";  | seo:questions | owner | open | 2026-12-07 |  |
+| 247 | add a specific answer for these 4 questions to /signs-of-mice-infestation/, inside the sections that cover them: "how many babies do mice have"; "how long are h | seo:questions | owner | open | 2026-12-07 |  |
+| 273 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
 | 105 | add internal links to 1 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | owner | done | 2026-11-28 | 2026-12-07 |
 | 153 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-11-30, 8 of them engine saves. Change a page's date only wi | quality | Owner | done | 2026-12-01 | 2026-12-05 |
 | 173 | replace the intro on https://micegoneguide.com/foods-that-attract-mice/ with the drafted answer to "what food do mice like" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 174 | replace the intro on https://micegoneguide.com/how-to-remove-mice-droppings-safely/ with the drafted answer to "rodent droppings cleanup" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
@@ -41,30 +46,38 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+0 organic clicks a month** across 10 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+0 organic clicks a month** across 14 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /how-to-get-rid-of-mice-in-apartment/ from )
 - Scope and baseline the indexation work so month 3 starts from evidence (driver: add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages:)
-- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/)
-  - Bing indexes 1,022 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or ke · +0/mo adj. · 50% conf. · 1w
-  - link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/ · +0/mo adj. · 35% conf. · 1w
+  - link /how-to-get-rid-of-mice-in-apartment/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /snap-traps-for-mice/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /prevent-mice-in-kitchen/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /mouse-cleanup-safety/ from  · +0/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
 - Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages:)
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/ · +0/mo adj. · 25% conf. · 4w
+  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prevent-mice-in-kitchen/ · +0/mo adj. · 25% conf. · 4w
+  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /mouse-cleanup-safety/ · +0/mo adj. · 25% conf. · 4w
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /natural-mouse-repellents/ · +0/mo adj. · 25% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /safely-remove-mice/ · +0/mo adj. · 25% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /rodent-infestation-cleanup-p · +0/mo adj. · 25% conf. · 4w
+  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /diseases-from-mice/ · +0/mo adj. · 25% conf. · 4w
 
 **AI visibility** (not valued in clicks)
-- #35 Eng: add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/
-- #36 Eng: add FAQPage schema on 9 new/updated page(s), e.g. /mouse-droppings/
-- #38 Eng: add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/
+- #209 owner: Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 without an engine save. Change a p · P3 · est. +1 clicks/28d, None conf.
+- #35 owner: add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ · P3 · unvalued
+- #119 owner: Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or ke · P3 · unvalued
+
+**Monetization** (not valued in clicks)
+- #272 owner: check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured on / · P3 · unvalued
+- #273 owner: check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robot · P3 · unvalued
 
 **Search hygiene** (not valued in clicks)
-- #37 Eng: shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/
+- #37 owner: shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ · P4 · est. 2 pages, None conf.
+- #211 owner: set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  · P4 · est. 1 pages, None conf.
+- #212 owner: set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/ · P4 · est. 1 pages, None conf.
 
 ## Changelog
 
@@ -163,6 +176,7 @@ Unchecked (blocked or down): none
 
 ## Weekly results
 
+- 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 1799.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 271.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 271.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 271.0}
@@ -173,6 +187,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -186,7 +201,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-04_
+_Week to 2026-12-07_
 
 ## Docs answerability
 

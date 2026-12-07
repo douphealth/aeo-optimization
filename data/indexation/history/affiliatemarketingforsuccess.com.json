@@ -9,5 +9,21 @@
    "unknown": 102,
    "crawled": 17
   }
+ },
+ {
+  "date": "2026-12-07",
+  "inspected": "2026-12-04",
+  "total": 120,
+  "indexed": 1,
+  "counts": {
+   "indexed": 1,
+   "unknown": 96,
+   "crawled": 23
+  },
+  "crawl_recency": 0.142,
+  "crawled_30d": 17,
+  "linked_unknown": 51,
+  "suppressed": false,
+  "source": "weekly"
  }
 ]

@@ -1,24 +1,83 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "sitemap_urls": 161,
  "source": "api",
- "pulled": "2026-11-30",
- "crawl_end": "2026-11-29",
- "in_index": 440,
- "in_index_28d_ago": 495,
- "crawled_7d": 6222,
- "code_5xx": 8,
- "code_4xx": 5,
- "blocked_by_robots": 17,
+ "pulled": "2026-12-07",
+ "crawl_end": "2026-12-06",
+ "in_index": 429,
+ "in_index_28d_ago": 471,
+ "crawled_7d": 4745,
+ "code_5xx": 9,
+ "code_4xx": 7,
+ "blocked_by_robots": 18,
  "code_5xx_7d_ago": 8,
  "code_5xx_28d_ago": 15,
- "crawled_per_day": 889,
+ "crawled_per_day": 678,
+ "in_index_trend": [
+  {
+   "date": "2026-09-13",
+   "in_index": 463
+  },
+  {
+   "date": "2026-09-20",
+   "in_index": 484
+  },
+  {
+   "date": "2026-09-27",
+   "in_index": 489
+  },
+  {
+   "date": "2026-10-04",
+   "in_index": 481
+  },
+  {
+   "date": "2026-10-11",
+   "in_index": 485
+  },
+  {
+   "date": "2026-10-18",
+   "in_index": 485
+  },
+  {
+   "date": "2026-10-25",
+   "in_index": 492
+  },
+  {
+   "date": "2026-11-01",
+   "in_index": 495
+  },
+  {
+   "date": "2026-11-08",
+   "in_index": 471
+  },
+  {
+   "date": "2026-11-15",
+   "in_index": 465
+  },
+  {
+   "date": "2026-11-22",
+   "in_index": 456
+  },
+  {
+   "date": "2026-11-29",
+   "in_index": 440
+  },
+  {
+   "date": "2026-12-06",
+   "in_index": 429
+  }
+ ],
  "issue_urls": 0,
  "errors_by_type": {},
  "sitemap_errors": [],
  "sitemap_recovered": [],
  "sitemap_redirects": [],
  "bing_pages_outside_sitemap": [
+  {
+   "url": "https://frenchyfab.com/french-bulldog-training-for-kids/",
+   "clicks": 2.0,
+   "impressions": 6.0
+  },
   {
    "url": "https://frenchyfab.com/the-importance-of-proper-hydration-for-french-bulldogs/",
    "clicks": 1.0,
@@ -31,13 +90,21 @@
   }
  ],
  "traffic": {
-  "end": "2026-11-28",
+  "end": "2026-12-05",
   "clicks": 102,
-  "clicks_prior": 146,
-  "impressions": 14973,
-  "impressions_prior": 12018
+  "clicks_prior": 121,
+  "impressions": 14605,
+  "impressions_prior": 12331
  },
- "submitted_7d": 100,
- "submitted_total": 100,
- "findings": []
+ "submitted_7d": 72,
+ "submitted_total": 161,
+ "findings": [],
+ "evaluated": [
+  "bing_5xx",
+  "bing_bloat",
+  "bing_index_drop",
+  "bing_outside_sitemap",
+  "bing_sitemap_errors",
+  "bing_sitemap_redirects"
+ ]
 }

@@ -1,18 +1,73 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "sitemap_urls": 474,
  "source": "api",
- "pulled": "2026-11-30",
- "crawl_end": "2026-11-29",
- "in_index": 3692,
- "in_index_28d_ago": 3671,
- "crawled_7d": 12988,
- "code_5xx": 18,
- "code_4xx": 6,
+ "pulled": "2026-12-07",
+ "crawl_end": "2026-12-06",
+ "in_index": 3693,
+ "in_index_28d_ago": 3665,
+ "crawled_7d": 12097,
+ "code_5xx": 17,
+ "code_4xx": 3,
  "blocked_by_robots": 6,
  "code_5xx_7d_ago": 18,
- "code_5xx_28d_ago": 99,
- "crawled_per_day": 1855,
+ "code_5xx_28d_ago": 96,
+ "crawled_per_day": 1728,
+ "in_index_trend": [
+  {
+   "date": "2026-09-13",
+   "in_index": 3393
+  },
+  {
+   "date": "2026-09-20",
+   "in_index": 3464
+  },
+  {
+   "date": "2026-09-27",
+   "in_index": 3508
+  },
+  {
+   "date": "2026-10-04",
+   "in_index": 3652
+  },
+  {
+   "date": "2026-10-11",
+   "in_index": 3672
+  },
+  {
+   "date": "2026-10-18",
+   "in_index": 3672
+  },
+  {
+   "date": "2026-10-25",
+   "in_index": 3672
+  },
+  {
+   "date": "2026-11-01",
+   "in_index": 3671
+  },
+  {
+   "date": "2026-11-08",
+   "in_index": 3665
+  },
+  {
+   "date": "2026-11-15",
+   "in_index": 3667
+  },
+  {
+   "date": "2026-11-22",
+   "in_index": 3681
+  },
+  {
+   "date": "2026-11-29",
+   "in_index": 3692
+  },
+  {
+   "date": "2026-12-06",
+   "in_index": 3693
+  }
+ ],
+ "redirect_patterns": [],
  "issue_urls": 0,
  "errors_by_type": {},
  "sitemap_errors": [],
@@ -20,20 +75,28 @@
  "sitemap_redirects": [],
  "bing_pages_outside_sitemap": [],
  "traffic": {
-  "end": "2026-11-28",
-  "clicks": 4,
-  "clicks_prior": 13,
-  "impressions": 8438,
-  "impressions_prior": 8815
+  "end": "2026-12-05",
+  "clicks": 6,
+  "clicks_prior": 10,
+  "impressions": 8010,
+  "impressions_prior": 8757
  },
- "submitted_7d": 100,
- "submitted_total": 100,
+ "submitted_7d": 306,
+ "submitted_total": 403,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 3,692 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "3,692 in Bing's index vs 474 sitemap URLs (8x)"
+   "action": "Bing indexes 3,693 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "3,693 in Bing's index vs 474 sitemap URLs (8x)"
   }
+ ],
+ "evaluated": [
+  "bing_5xx",
+  "bing_bloat",
+  "bing_index_drop",
+  "bing_outside_sitemap",
+  "bing_sitemap_errors",
+  "bing_sitemap_redirects"
  ]
 }

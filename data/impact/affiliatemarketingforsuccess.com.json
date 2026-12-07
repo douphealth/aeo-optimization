@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "changes": [
   {
    "date": "2026-11-30",
@@ -225,14 +225,612 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+   "type": "edit:meta",
+   "from": "Discover 5 proven strategies to monetize your blog in 2025, from ads to digital products. Start earning from your content today!",
+   "to": "Discover 7 proven strategies to monetize your blog in 2026, from ads to digital products. Start earning from your content today!",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/disclaimer/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/privacy-policy/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"best affiliate programs for beginners\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commissio",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-02",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"programs for beginners\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/; confirmed o",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-09"
+  },
+  {
+   "date": "2026-12-02",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?);",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-09"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?);",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Affiliate marketing vs dropshipping\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/; confirmed on the live",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"affiliate marketing success\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/; not visible on the live page yet (cac",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Affiliate marketing tracking\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; co",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Marketing Success\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/; confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-11"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 161 to 120 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 164 to 125 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 164 to 139 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 170 to 88 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 188 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 185 to 110 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 172 to 123 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/review/writesonic-review/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 187 to 100 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 195 to 108 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 168 to 94 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 207 to 120 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 168 to 152 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 174 to 96 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 162 to 76 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "10 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/ai/how-chatbot-can-make-you-money/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-vs-tinyemail/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/review/frase-io-vs-quillbot/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-boost-the-ranking-of-an-existing-page-on-search-engines/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-niche-selection-mistakes/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a ",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-clickfunnels/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://affiliatemarketingforsuccess.com/make-money-online/writing-articles/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 188 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 198 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/craft-irresistible-email-newsletters/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://affiliatemarketingforsuccess.com/ai/auto-ai-transforming-industries-with-automation/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/optimize-your-affiliate-marketing-website-for-seo/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#186 replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ with the d",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#187 replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/ with the drafted answer ",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
   }
  ],
  "by_type": {
   "fix:faq_schema": {
-   "changes": 25,
+   "changes": 40,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "edit:meta": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_links": {
+   "changes": 8,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:meta_trim": {
+   "changes": 16,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_redirect": {
+   "changes": 19,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:docs pass": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
  }
 }

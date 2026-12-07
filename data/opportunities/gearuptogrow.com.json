@@ -1,4 +1,79 @@
 {
- "updated": "2026-11-30",
- "items": []
+ "updated": "2026-12-07",
+ "items": [
+  {
+   "type": "questions",
+   "page": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
+   "query": "best habit tracker app",
+   "queries": [
+    "best habit tracker app",
+    "best habit tracking app",
+    "i want to start a subscription for a guided reflection and habit tracking service today.",
+    "where can i purchase a subscription for a phone-based reflection and habit tracker?",
+    "best habit tracker app 2025",
+    "best to do app",
+    "best todo app",
+    "best habit app",
+    "habbit tracker app price",
+    "best habit builder app",
+    "best habit building app",
+    "best habit tracking apps 2025"
+   ],
+   "clicks": 0,
+   "impressions": 111.0,
+   "position": 18.0,
+   "action": "add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections that cover them: \"best habit tracker app\"; \"best habit tracking app\"; \"i want to start a subscription for a guided reflection and habit tracking service today.\" and 9 more",
+   "impact": 6.5
+  },
+  {
+   "type": "questions",
+   "page": "https://gearuptogrow.com/productivity/weekly-review-checklist/",
+   "query": "weekly review template",
+   "queries": [
+    "weekly review template",
+    "weekly review checklist",
+    "weekly review productivity",
+    "weekly review document",
+    "how to do weekly review",
+    "weekly review guide",
+    "weekly review list",
+    "weekly review checklist template",
+    "weekly review process",
+    "weekly mission review framework",
+    "weekly schedule review routine",
+    "what is a weekly review"
+   ],
+   "clicks": 0,
+   "impressions": 127.0,
+   "position": 56.1,
+   "action": "add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections that cover them: \"weekly review template\"; \"weekly review checklist\"; \"weekly review productivity\" and 9 more",
+   "impact": 2.5
+  },
+  {
+   "type": "questions",
+   "page": "https://gearuptogrow.com/productivity/best-todo-list-apps/",
+   "query": "best to do list app",
+   "queries": [
+    "best to do list app",
+    "best online to do list",
+    "best to do list apps",
+    "best task list app",
+    "best to-do lists apps",
+    "best todo list app",
+    "best do list app",
+    "best app for to do list",
+    "best list app",
+    "best to do list",
+    "best to do list app 2018",
+    "best to do list apps 2025"
+   ],
+   "clicks": 0,
+   "impressions": 75.0,
+   "position": 23.3,
+   "action": "add a specific answer for these 12 questions to /productivity/best-todo-list-apps/, inside the sections that cover them: \"best to do list app\"; \"best online to do list\"; \"best to do list apps\" and 9 more",
+   "impact": 2.3
+  }
+ ],
+ "last_new_page": "",
+ "new_pages_held": 0
 }

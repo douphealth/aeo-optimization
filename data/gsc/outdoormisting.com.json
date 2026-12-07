@@ -1,23 +1,23 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "mode": "period-over-period (api)",
  "property": "sc-domain:outdoormisting.com",
  "window": [
-  "2026-10-31",
-  "2026-11-27"
+  "2026-11-07",
+  "2026-12-04"
  ],
  "prior": [
-  "2026-10-03",
-  "2026-10-30"
+  "2026-10-10",
+  "2026-11-06"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 11,
-  "clicks_prior": 2,
-  "impressions": 1794,
-  "impressions_prior": 1359,
-  "position": 23.93,
-  "position_prior": 21.71,
+  "clicks": 14,
+  "clicks_prior": 3,
+  "impressions": 2014,
+  "impressions_prior": 1487,
+  "position": 25.14,
+  "position_prior": 22.22,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -34,9 +34,9 @@
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
    "query": "outdoor cooling solutions",
    "priority": "unrated",
-   "est_clicks": 1.5,
+   "est_clicks": 1.4,
    "basis": "est.",
-   "evidence": "3 URLs share 108 impr.: /popular-outdoor-cooling-brands/ 61%, /future-trends-outdoor-cooling-solutions/ 25%, /outdoor-cooling-solutions-humid-climates/ 14%",
+   "evidence": "2 URLs share 103 impr.: /popular-outdoor-cooling-brands/ 70%, /outdoor-cooling-solutions-humid-climates/ 21%",
    "action": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check."
   },
   {
@@ -46,7 +46,7 @@
    "priority": "unrated",
    "est_clicks": 0.0,
    "basis": "est.",
-   "evidence": "Impr +30%, pos ↓4.5",
+   "evidence": "Impr +58%, pos ↓7.1",
    "action": "Build on momentum for \"outdoor cooling system\": strengthen the ranking page or create a dedicated page."
   }
  ],
@@ -59,7 +59,20 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 95.4
+     "position": 94.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "advanced air cooling innovation trends",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 44.0
     }
    },
    "countries": [],
@@ -79,26 +92,13 @@
    "note": ""
   },
   {
-   "query": "airflow tutorial for outdoor enthusiasts",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 8.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
    "query": "backyard cooling",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 23.17
+     "position": 20.35
     }
    },
    "countries": [],
@@ -123,5 +123,6 @@
    "note": ""
   }
  ],
- "not_evaluated": []
+ "not_evaluated": [],
+ "held": ""
 }

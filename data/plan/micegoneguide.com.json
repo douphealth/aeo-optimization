@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "headline": {
   "adjusted_monthly_clicks": 0.0,
-  "pages": 10,
+  "pages": 14,
   "site_wide_items": 1
  },
  "phases": [
@@ -11,42 +11,106 @@
    "focus": "Fixes that need no new content and pay back fastest.",
    "workstreams": [
     {
-     "workstream": "Scope and baseline the indexation work so month 3 starts from evidence",
-     "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
-     "area": "Indexation"
+     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
+     "driver": "link /how-to-get-rid-of-mice-in-apartment/ from ",
+     "area": "Internal links"
     },
     {
-     "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
-     "driver": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
-     "area": "Internal links"
+     "workstream": "Scope and baseline the indexation work so month 3 starts from evidence",
+     "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prevent-mice-in-kitchen/",
+     "area": "Indexation"
     }
    ],
    "items": [
     {
-     "type": "bing_index",
-     "area": "Indexation",
-     "title": "Bing indexes 1,022 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-     "page": "",
-     "evidence": "1,022 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
-     "owner": "owner",
-     "raw_monthly_clicks": 0.0,
-     "confidence": 0.5,
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /how-to-get-rid-of-mice-in-apartment/ from ",
+     "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+     "evidence": "not indexed (discovered)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
+     "confidence": 0.35,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.0
+     "score": 0.45,
+     "action_key": "links-plan"
     },
     {
      "type": "links",
      "area": "Internal links",
-     "title": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
-     "page": "https://micegoneguide.com/mice-allergy-risks/",
+     "title": "link /snap-traps-for-mice/ from ",
+     "page": "https://micegoneguide.com/snap-traps-for-mice/",
      "evidence": "not indexed (discovered)",
      "owner": "agent",
-     "raw_monthly_clicks": 0.0,
+     "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
      "confidence": 0.35,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.0
+     "score": 0.45,
+     "action_key": "links-plan"
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /prevent-mice-in-kitchen/ from ",
+     "page": "https://micegoneguide.com/prevent-mice-in-kitchen/",
+     "evidence": "not indexed (crawled)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.45,
+     "action_key": "links-plan"
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /mouse-cleanup-safety/ from ",
+     "page": "https://micegoneguide.com/mouse-cleanup-safety/",
+     "evidence": "not indexed (crawled)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.45,
+     "action_key": "links-plan"
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /natural-mouse-repellents/ from ",
+     "page": "https://micegoneguide.com/natural-mouse-repellents/",
+     "evidence": "not indexed (crawled)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.45,
+     "action_key": "links-plan"
+    },
+    {
+     "type": "links",
+     "area": "Internal links",
+     "title": "link /rodent-infestation-cleanup-protocols/ from ",
+     "page": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+     "evidence": "not indexed (crawled)",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
+     "confidence": 0.35,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 1,
+     "score": 0.45,
+     "action_key": "links-plan"
     }
    ]
   },
@@ -62,7 +126,7 @@
    "workstreams": [
     {
      "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
-     "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
+     "driver": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prevent-mice-in-kitchen/",
      "area": "Indexation"
     }
    ],
@@ -70,15 +134,32 @@
     {
      "type": "index_quality",
      "area": "Indexation",
-     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
-     "page": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prevent-mice-in-kitchen/",
+     "page": "https://micegoneguide.com/prevent-mice-in-kitchen/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
      "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
      "confidence": 0.25,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 4,
-     "score": 0.08
+     "score": 0.08,
+     "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages prevent mice in kitchen"
+    },
+    {
+     "type": "index_quality",
+     "area": "Indexation",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /mouse-cleanup-safety/",
+     "page": "https://micegoneguide.com/mouse-cleanup-safety/",
+     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
+     "confidence": 0.25,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 4,
+     "score": 0.08,
+     "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages mouse cleanup safety"
     },
     {
      "type": "index_quality",
@@ -88,23 +169,27 @@
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
      "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
      "confidence": 0.25,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 4,
-     "score": 0.08
+     "score": 0.08,
+     "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages natural mouse repellents"
     },
     {
      "type": "index_quality",
      "area": "Indexation",
-     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /safely-remove-mice/",
-     "page": "https://micegoneguide.com/safely-remove-mice/",
+     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /diseases-from-mice/",
+     "page": "https://micegoneguide.com/diseases-from-mice/",
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
      "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
      "confidence": 0.25,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 4,
-     "score": 0.08
+     "score": 0.08,
+     "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages diseases from mice"
     },
     {
      "type": "index_quality",
@@ -114,36 +199,12 @@
      "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
      "owner": "agent",
      "raw_monthly_clicks": 0.1,
+     "est_clicks_28d": 0.1,
      "confidence": 0.25,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 4,
-     "score": 0.08
-    },
-    {
-     "type": "index_quality",
-     "area": "Indexation",
-     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /diy-mouse-traps/",
-     "page": "https://micegoneguide.com/diy-mouse-traps/",
-     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.1,
-     "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.0,
-     "effort_weeks": 4,
-     "score": 0.08
-    },
-    {
-     "type": "index_quality",
-     "area": "Indexation",
-     "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /role-of-cats-in-controlling-mice-populations/",
-     "page": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
-     "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-     "owner": "agent",
-     "raw_monthly_clicks": 0.1,
-     "confidence": 0.25,
-     "adjusted_monthly_clicks": 0.0,
-     "effort_weeks": 4,
-     "score": 0.08
+     "score": 0.08,
+     "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages rodent infestation cleanup protocols"
     }
    ]
   }
@@ -151,27 +212,72 @@
  "other": {
   "ai_visibility": [
    {
+    "id": 209,
+    "action": "Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+    "owner": "owner",
+    "priority": "P3",
+    "value": 1.0,
+    "unit": "clicks/28d"
+   },
+   {
     "id": 35,
     "action": "add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/",
-    "owner": "Eng"
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
    },
    {
-    "id": 36,
-    "action": "add FAQPage schema on 9 new/updated page(s), e.g. /mouse-droppings/",
-    "owner": "Eng"
-   },
-   {
-    "id": 38,
-    "action": "add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/",
-    "owner": "Eng"
+    "id": 119,
+    "action": "Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
    }
   ],
-  "monetization": [],
+  "monetization": [
+   {
+    "id": 272,
+    "action": "check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured on /",
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
+   },
+   {
+    "id": 273,
+    "action": "check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligible (Amazon reports +1% commission on eligible sales) and that Amazonbot may be used to train Amazon AI models; this site's robots.txt allows Amazonbot",
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
+   }
+  ],
   "search_hygiene": [
    {
     "id": 37,
     "action": "shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/",
-    "owner": "Eng"
+    "owner": "owner",
+    "priority": "P4",
+    "value": 2.0,
+    "unit": "pages"
+   },
+   {
+    "id": 211,
+    "action": "set an og:image from the page, not the site logo on 1 new/updated page(s), e.g. ",
+    "owner": "owner",
+    "priority": "P4",
+    "value": 1.0,
+    "unit": "pages"
+   },
+   {
+    "id": 212,
+    "action": "set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/",
+    "owner": "owner",
+    "priority": "P4",
+    "value": 1.0,
+    "unit": "pages"
    }
   ]
  },
@@ -269,17 +375,124 @@
  },
  "gaps": [
   {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /how-to-get-rid-of-mice-in-apartment/ from ",
+   "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.45,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /snap-traps-for-mice/ from ",
+   "page": "https://micegoneguide.com/snap-traps-for-mice/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.45,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /prevent-mice-in-kitchen/ from ",
+   "page": "https://micegoneguide.com/prevent-mice-in-kitchen/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.45,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /mouse-cleanup-safety/ from ",
+   "page": "https://micegoneguide.com/mouse-cleanup-safety/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.45,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /natural-mouse-repellents/ from ",
+   "page": "https://micegoneguide.com/natural-mouse-repellents/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.45,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /rodent-infestation-cleanup-protocols/ from ",
+   "page": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.45,
+   "action_key": "links-plan"
+  },
+  {
    "type": "index_quality",
    "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /best-bait-for-mouse-traps/",
-   "page": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prevent-mice-in-kitchen/",
+   "page": "https://micegoneguide.com/prevent-mice-in-kitchen/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
    "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
    "confidence": 0.25,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.08,
+   "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages prevent mice in kitchen"
+  },
+  {
+   "type": "index_quality",
+   "area": "Indexation",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /mouse-cleanup-safety/",
+   "page": "https://micegoneguide.com/mouse-cleanup-safety/",
+   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
+   "confidence": 0.25,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 4,
+   "score": 0.08,
+   "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages mouse cleanup safety"
   },
   {
    "type": "index_quality",
@@ -289,75 +502,12 @@
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
    "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
    "confidence": 0.25,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 4,
-   "score": 0.08
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /safely-remove-mice/",
-   "page": "https://micegoneguide.com/safely-remove-mice/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 4,
-   "score": 0.08
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /rodent-infestation-cleanup-protocols/",
-   "page": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 4,
-   "score": 0.08
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /diy-mouse-traps/",
-   "page": "https://micegoneguide.com/diy-mouse-traps/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 4,
-   "score": 0.08
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /role-of-cats-in-controlling-mice-populations/",
-   "page": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 4,
-   "score": 0.08
-  },
-  {
-   "type": "index_quality",
-   "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /humane-mouse-traps/",
-   "page": "https://micegoneguide.com/humane-mouse-traps/",
-   "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
-   "owner": "agent",
-   "raw_monthly_clicks": 0.1,
-   "confidence": 0.25,
-   "adjusted_monthly_clicks": 0.0,
-   "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.08,
+   "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages natural mouse repellents"
   },
   {
    "type": "index_quality",
@@ -367,49 +517,147 @@
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
    "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
    "confidence": 0.25,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.08,
+   "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages diseases from mice"
   },
   {
    "type": "index_quality",
    "area": "Indexation",
-   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /rats-vs-mice-whats-the-difference/",
-   "page": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
+   "title": "add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /rodent-infestation-cleanup-protocols/",
+   "page": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
    "evidence": "crawled, not indexed: Google judged it not worth indexing yet",
    "owner": "agent",
    "raw_monthly_clicks": 0.1,
+   "est_clicks_28d": 0.1,
    "confidence": 0.25,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 4,
-   "score": 0.08
+   "score": 0.08,
+   "action_key": "add what competing results lack first hand detail data comparison table and link to it from indexed pages rodent infestation cleanup protocols"
   },
   {
    "type": "bing_index",
    "area": "Indexation",
-   "title": "Bing indexes 1,022 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "title": "Bing indexes 1,017 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
    "page": "",
-   "evidence": "1,022 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
+   "evidence": "1,017 in Bing's index vs 46 sitemap URLs (22x); not valued in clicks",
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.5,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "bing-bing_bloat"
   },
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /mice-allergy-risks/ from /the-hidden-health-risks-of-a-mouse-infestation/",
+   "title": "link /mice-allergy-risks/ from ",
    "page": "https://micegoneguide.com/mice-allergy-risks/",
-   "evidence": "not indexed (discovered)",
+   "evidence": "not indexed (unknown)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /safely-remove-mice/ from ",
+   "page": "https://micegoneguide.com/safely-remove-mice/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /diy-mouse-traps/ from ",
+   "page": "https://micegoneguide.com/diy-mouse-traps/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /role-of-cats-in-controlling-mice-populations/ from ",
+   "page": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /the-mouse-life-cycle-from-birth-to-maturity/ from ",
+   "page": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /identifying-mouse-nests-in-your-home/ from ",
+   "page": "https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /mouse-elimination-plan/ from ",
+   "page": "https://micegoneguide.com/mouse-elimination-plan/",
+   "evidence": "not indexed (crawled)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
   }
  ]
 }

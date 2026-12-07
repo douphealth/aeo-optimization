@@ -1,10 +1,14 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "summary": {
   "pages": 120,
   "monetized": 118,
-  "affiliate_pages": 24,
+  "affiliate_pages": 8,
   "ad_pages": 2,
+  "email_capture_pages": 118,
+  "email_only_pages": 108,
+  "multi_channel_pages": 10,
+  "no_channel_pages": 2,
   "no_disclosure": 0
  },
  "items": [
@@ -13,6 +17,12 @@
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3.1
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/tools/commission-calculator/",
@@ -99,6 +109,12 @@
    "impact": 3
   },
   {
+   "url": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  },
+  {
    "url": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
@@ -112,12 +128,6 @@
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
@@ -213,7 +223,25 @@
    "impact": 3
   },
   {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  },
+  {
    "url": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
@@ -231,82 +259,31 @@
    "impact": 3
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-disclosure-examples/",
-   "issue": "6 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
-   "issue": "1 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review/",
-   "issue": "3 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
-   "issue": "3 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/",
-   "issue": "2 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
-   "issue": "1 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
-   "issue": "3 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
-   "issue": "4 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
-   "issue": "3 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
-   "issue": "13 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
-   "issue": "2 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/",
-   "issue": "2 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-   "issue": "1 affiliate links without rel=sponsored",
-   "action": "add rel=\"sponsored nofollow\" to affiliate links",
-   "impact": 2.0
+   "url": "https://affiliatemarketingforsuccess.com/",
+   "issue": "GA4 recorded 0 outbound link clicks in 28 days on pages with a combined 1786 sessions",
+   "action": "check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured",
+   "impact": 3.0
   }
- ]
+ ],
+ "affiliate_clicks": {
+  "source": "GA4 outbound click events on affiliate hosts",
+  "start": "2026-11-09",
+  "end": "2026-12-06",
+  "tracked": false,
+  "outbound_clicks": 0,
+  "clicks": 0,
+  "sessions": 1786,
+  "amazon_clicks": 0,
+  "ctr_note": "affiliate clicks / sessions on the page",
+  "top": [],
+  "zero_click": [],
+  "redirect_unmeasured_count": 0,
+  "redirect_unmeasured": []
+ },
+ "amazonbot": {
+  "robots": "allowed",
+  "amazon_links": "5 audited pages link to Amazon",
+  "source": "https://developer.amazon.com/amazonbot",
+  "checked": "2026-12-07"
+ }
 }

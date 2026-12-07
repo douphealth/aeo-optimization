@@ -1,22 +1,265 @@
 {
- "updated": "2026-11-30",
- "urls": 482,
+ "updated": "2026-12-07",
+ "urls": 483,
  "counts": {
-  "indexable-not-indexed": 427,
-  "unclassified": 8,
-  "healthy-indexed": 47
+  "indexable-not-indexed": 426,
+  "unclassified": 9,
+  "healthy-indexed": 48
  },
  "risk": {
-  "high": 20,
-  "medium": 415,
-  "low": 47
+  "high": 25,
+  "medium": 410,
+  "low": 48
  },
  "status_sources": {
   "crawl": 474,
-  "none": 8
+  "none": 9
  },
  "live_checked": 0,
  "confirmed_5xx_count": 0,
  "confirmed_5xx": [],
- "review": []
+ "review": [],
+ "noindex_review": {
+  "checked": "2026-12-07",
+  "posts": 560,
+  "outside": 111,
+  "groups": {
+   "lift_noindex": {
+    "count": 0,
+    "urls": []
+   },
+   "merge_301": {
+    "count": 9,
+    "urls": [
+     {
+      "url": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-numerology/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/from-numerology-love-compatibility/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/numerology-love-compatibility/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/how-effective-is-numerology/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/how-effective-is-numerology-2025/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/life-path-number-1-compatibility/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true,
+      "into": "https://mysticaldigits.com/life-path-number-compatibility/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/life-path-number-4/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true,
+      "into": "https://mysticaldigits.com/life-path-numbers/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/scorpio-aquarius-compatibility-2025/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/scorpio-and-aquarius-compatibility/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/life-path-number-calculator-numerology-compatibility/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/life-path-number-compatibility/",
+      "similarity": 0.67
+     },
+     {
+      "url": "https://mysticaldigits.com/love-compatibility-life-path-number-six-and-six/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/life-path-number-compatibility/",
+      "similarity": 0.67
+     },
+     {
+      "url": "https://mysticaldigits.com/unraveling-the-secrets-of-numerology-number-25/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/numerology-revealed-the-secrets-of-number-7/",
+      "similarity": 0.6
+     }
+    ]
+   },
+   "gone_410": {
+    "count": 102,
+    "urls": [
+     {
+      "url": "https://mysticaldigits.com/numerology-ancestral-healing/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/romance-compatibility-calculator/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/angel-number-calculator-discover-messages-from-above/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/life-path-number-8-mastery/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/learn-baby-name-numerology-free-online/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/astrology-for-financial-success/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/the-numerology-of-your-dreams-what-do-your-dreams-mean/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/know-thyself-what-does-your-personal-numerology-reveal/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/cracking-the-code-unraveling-the-mystery-of-path-number-9/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://mysticaldigits.com/numerology-and-relationship-dynamics/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/practical-numerology/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/unlock-your-destiny-with-free-numerology/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/health-insights-profiles/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/free-kabbalah-numerology-reading/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/numerical-secrets-unveiled-decoding-the-language-of-numbers/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/numerology-for-money-manifestation/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/astrological-compatibility-testing-are-you-truly-compatible/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/the-power-and-influence-of-life-path-number-ten/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://mysticaldigits.com/numerology-neurofeedback/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://mysticaldigits.com/astrology-for-better-sleep/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://mysticaldigits.com/attitude-number-influence/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://mysticaldigits.com/master-numbers-analysis/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://mysticaldigits.com/telephone-number-compatibility-calculator/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://mysticaldigits.com/find-your-lucky-numbers-if-youre-born-on-the-22nd/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://mysticaldigits.com/quantum-numerology/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     }
+    ]
+   }
+  }
+ }
 }

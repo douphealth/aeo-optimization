@@ -1,23 +1,23 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "mode": "period-over-period (api)",
  "property": "sc-domain:micegoneguide.com",
  "window": [
-  "2026-10-31",
-  "2026-11-27"
+  "2026-11-07",
+  "2026-12-04"
  ],
  "prior": [
-  "2026-10-03",
-  "2026-10-30"
+  "2026-10-10",
+  "2026-11-06"
  ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 1,
-  "clicks_prior": 1,
-  "impressions": 1299,
-  "impressions_prior": 436,
-  "position": 41.65,
-  "position_prior": 67.75,
+  "clicks_prior": 0,
+  "impressions": 1799,
+  "impressions_prior": 321,
+  "position": 41.77,
+  "position_prior": 70.13,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -31,6 +31,19 @@
  "items": [],
  "declining_source": "page totals",
  "breakdown": [
+  {
+   "query": "allergic to mouse poop",
+   "clicks": 0,
+   "devices": {
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 91.5
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
   {
    "query": "are house mice dangerous to humans",
    "clicks": 0,
@@ -58,49 +71,32 @@
    "note": ""
   },
   {
-   "query": "attic mice removal",
+   "query": "are mice harmful to humans",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 65.0
-    },
-    "mobile": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 92.08
+     "position": 74.4
     }
    },
    "countries": [],
    "note": ""
   },
   {
-   "query": "attic mouse removal",
+   "query": "are mouse traps humane",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 14.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "best enclosed mouse trap",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 48.0
+     "position": 79.33
     }
    },
    "countries": [],
    "note": ""
   }
  ],
- "not_evaluated": []
+ "not_evaluated": [],
+ "held": ""
 }

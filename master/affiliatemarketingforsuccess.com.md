@@ -1,6 +1,6 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,10 +8,10 @@ _Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 13
-- Google index: 1/120 sitemap URLs indexed (1%) · 17 crawled-not-indexed · 0 discovered · 102 unknown (inspected 2026-11-27)
-- Search Console 2026-10-31..2026-11-27: 4 clicks · 36 impressions · position 4.5 · 0 findings (period-over-period (api))
-- 90-day plan: +2 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- Open actions: 20
+- Google index: 1/120 sitemap URLs indexed (1%) · 23 crawled-not-indexed · 0 discovered · 96 unknown (inspected 2026-12-04)
+- Search Console 2026-11-07..2026-12-04: 3 clicks · 27 impressions · position 2.8 · 0 findings (period-over-period (api))
+- 90-day plan: +5 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
@@ -26,10 +26,17 @@ _Generated 2026-12-06 from data/ by the AEO engine. Do not edit by hand: change 
 | 43 | fix broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | owner | open | 2026-11-28 |  |
 | 18 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/ | monetization | owner | open | 2026-11-28 |  |
+| 275 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ | monetization | owner | open | 2026-12-07 |  |
 | 238 | check /affiliate-marketing/the-ultimate-guide-to-affiliate-marketing still answers the question AI assistants sent readers for (indexed, readable, last edit unk | lost-citation alert | owner | open | 2026-12-06 |  |
+| 251 | add a specific answer for these 12 questions to /affiliate-marketing/affiliate-marketing-on-pinterest/, inside the sections that cover them: "how to earn money  | seo:questions | owner | open | 2026-12-07 |  |
 | 107 | add internal links to 3 pages that need them (plan: data/links/affiliatemarketingforsuccess.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 82 | drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
+| 276 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
 | 121 | Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each patter | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 258 | 213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noindexed, medium confidence); 30 sampled indexable pag | index:noindex_live | owner | open | 2026-12-07 |  |
+| 265 | lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | owner | open | 2026-12-07 |  |
+| 266 | 301-merge 1 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | owner | open | 2026-12-07 |  |
+| 267 | decide on 188 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | owner | open | 2026-12-07 |  |
 | 156 | put the URLs back in llms.txt on 6 page(s), e.g. https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/.” | crawler monitor | Eng | done | 2026-12-01 | 2026-12-05 |
 | 183 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/ with the drafted answer to "YouTub | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 215 | shorten the meta description on 4 new/updated page(s), e.g. /ai/surfer-seo-alternatives/ | publish-to-index | Eng | done | 2026-12-03 | 2026-12-03 |
@@ -48,34 +55,40 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+2 organic clicks a month** across 17 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
-  - drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
-  - Bing indexes 14,099 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or  · +0/mo adj. · 50% conf. · 1w
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /blogging/how-to-write-a-high-ranking-blog-post/ from )
+  - link /blogging/how-to-write-a-high-ranking-blog-post/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /review/systeme-io-affiliate-program-review/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /review/skool-affiliate-program-review/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /review/getresponse-vs-mailchimp/ from  · +0/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
-- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link)
-  - 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to · +2/mo adj. · 30% conf. · 2w
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 96 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link )
+  - 96 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +1/mo adj. · 30% conf. · 2w
+  - 213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noindexed, medium confidence); 30 s · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
-  - concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 · +1/mo adj. · 30% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /affiliate-marketing/affiliat · +0/mo adj. · 25% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /affiliate-marketing/affiliat · +0/mo adj. · 25% conf. · 4w
+  - concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 3 (thin or low-scoring) and point internal links at the best 20 · +1/mo adj. · 30% conf. · 4w
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /affiliate-marketing/warriorp · +0/mo adj. · 25% conf. · 4w
+  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /tools/script-timer-tool/ · +0/mo adj. · 25% conf. · 4w
+  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /blogging/start-affiliate-mar · +0/mo adj. · 25% conf. · 4w
 
 **AI visibility** (not valued in clicks)
-- #40 Eng: add FAQPage schema on 8 new/updated page(s), e.g. /how-to-start/how-to-choose-your-niche/
-- #42 Eng: add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/
-- #121 owner: Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or 
+- #155 owner: Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-11-30, 25 of them engin · P3 · est. +0 clicks/28d, None conf.
+- #238 owner: check /affiliate-marketing/the-ultimate-guide-to-affiliate-marketing still answers the question AI assistants sent readers for (indexed, rea · P3 · est. +6 ai_sessions/28d, None conf.
+- #121 owner: Bing indexes 14,379 URLs but the sitemap lists 120: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or  · P3 · unvalued
 
 **Monetization** (not valued in clicks)
-- #17 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marke
-- #18 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/
+- #17 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marke · P3 · unvalued
+- #18 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/ · P3 · unvalued
+- #275 owner: add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ · P3 · unvalued
 
 **Search hygiene** (not valued in clicks)
-- #59 Eng: shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/
-- #43 Eng: fix  broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/
+- #59 owner: shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/ · P4 · est. 6 pages, None conf.
+- #216 owner: set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /disclaimer/ · P4 · est. 2 pages, None conf.
+- #43 owner: fix broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ · P4 · est. 1 pages, None conf.
 
 ## Crawler change history
 
@@ -197,6 +210,7 @@ Unchecked (blocked or down): none
 
 ## Weekly results
 
+- 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 3.0, 'weekday': 2.0, 'nonbrand': None, 'impressions': 27.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0, 'weekday': 0, 'nonbrand': 0, 'impressions': 0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0, 'weekday': 0, 'nonbrand': 0, 'impressions': 0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0, 'weekday': 0, 'nonbrand': 0, 'impressions': 0}
@@ -207,6 +221,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-02 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -220,7 +235,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-04_
+_Week to 2026-12-07_
 
 ## Docs answerability
 

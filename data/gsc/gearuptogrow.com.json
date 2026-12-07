@@ -1,23 +1,23 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "mode": "period-over-period (api)",
  "property": "sc-domain:gearuptogrow.com",
  "window": [
-  "2026-10-31",
-  "2026-11-27"
+  "2026-11-07",
+  "2026-12-04"
  ],
  "prior": [
-  "2026-10-03",
-  "2026-10-30"
+  "2026-10-10",
+  "2026-11-06"
  ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 5,
-  "clicks_prior": 2,
-  "impressions": 1597,
-  "impressions_prior": 541,
-  "position": 34.28,
-  "position_prior": 57.25,
+  "clicks_prior": 4,
+  "impressions": 2248,
+  "impressions_prior": 608,
+  "position": 33.55,
+  "position_prior": 58.13,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -25,7 +25,7 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 4
+  "unrated": 5
  },
  "low_volume": true,
  "items": [
@@ -34,9 +34,9 @@
    "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
    "query": "time blocking",
    "priority": "unrated",
-   "est_clicks": 18.5,
+   "est_clicks": 19.1,
    "basis": "est.",
-   "evidence": "Impr +5800%, pos ↑78.0",
+   "evidence": "Impr +6400%, pos ↑77.7",
    "action": "Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page."
   },
   {
@@ -44,20 +44,10 @@
    "page": "https://gearuptogrow.com/productivity/context-switching/",
    "query": "context switching",
    "priority": "unrated",
-   "est_clicks": 0.2,
+   "est_clicks": 0.3,
    "basis": "est.",
-   "evidence": "Impr +862%, pos ↑18.7",
+   "evidence": "Impr +800%, pos ↑18.1",
    "action": "Build on momentum for \"context switching\": strengthen the ranking page or create a dedicated page."
-  },
-  {
-   "type": "rising_query",
-   "page": "https://gearuptogrow.com/learning/active-recall/",
-   "query": "active recall",
-   "priority": "unrated",
-   "est_clicks": 0.1,
-   "basis": "est.",
-   "evidence": "Impr +191%, pos ↑35.4",
-   "action": "Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page."
   },
   {
    "type": "rising_query",
@@ -66,36 +56,32 @@
    "priority": "unrated",
    "est_clicks": 0.1,
    "basis": "est.",
-   "evidence": "Impr +317%, pos ↑5.2",
+   "evidence": "Impr +256%, pos ↑5.4",
    "action": "Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://gearuptogrow.com/learning/active-recall/",
+   "query": "active recall",
+   "priority": "unrated",
+   "est_clicks": 0.1,
+   "basis": "est.",
+   "evidence": "Impr +164%, pos ↑43.7",
+   "action": "Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page."
+  },
+  {
+   "type": "rising_query",
+   "page": "https://gearuptogrow.com/productivity/weekly-review-checklist/",
+   "query": "weekly review",
+   "priority": "unrated",
+   "est_clicks": 0.1,
+   "basis": "est.",
+   "evidence": "Impr +79%, pos ↑13.4",
+   "action": "Build on momentum for \"weekly review\": strengthen the ranking page or create a dedicated page."
   }
  ],
  "declining_source": "page totals",
  "breakdown": [
-  {
-   "query": "habit hub booster",
-   "clicks": 2,
-   "devices": {
-    "mobile": {
-     "clicks": 2,
-     "share": 1.0,
-     "position": 29.88
-    }
-   },
-   "countries": [
-    {
-     "country": "deu",
-     "clicks": 1,
-     "share": 0.5
-    },
-    {
-     "country": "ind",
-     "clicks": 1,
-     "share": 0.5
-    }
-   ],
-   "note": ""
-  },
   {
    "query": "best to do list app 2026",
    "clicks": 1,
@@ -122,12 +108,25 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 58.45
+     "position": 50.43
     },
     "mobile": {
      "clicks": 0,
      "share": 0.0,
-     "position": 26.5
+     "position": 26.33
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "active recall and spaced repetition",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 52.0
     }
    },
    "countries": [],
@@ -153,12 +152,13 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 15.5
+     "position": 12.67
     }
    },
    "countries": [],
    "note": ""
   }
  ],
- "not_evaluated": []
+ "not_evaluated": [],
+ "held": ""
 }

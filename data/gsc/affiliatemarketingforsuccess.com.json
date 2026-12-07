@@ -1,23 +1,23 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "mode": "period-over-period (api)",
  "property": "sc-domain:affiliatemarketingforsuccess.com",
  "window": [
-  "2026-10-31",
-  "2026-11-27"
+  "2026-11-07",
+  "2026-12-04"
  ],
  "prior": [
-  "2026-10-03",
-  "2026-10-30"
+  "2026-10-10",
+  "2026-11-06"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 4,
-  "clicks_prior": 0,
-  "impressions": 36,
-  "impressions_prior": 23,
-  "position": 4.53,
-  "position_prior": 10.26,
+  "clicks": 3,
+  "clicks_prior": 2,
+  "impressions": 27,
+  "impressions_prior": 30,
+  "position": 2.78,
+  "position_prior": 10.73,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -33,7 +33,7 @@
  "breakdown": [
   {
    "query": "site:affiliatemarketingforsuccess.com",
-   "clicks": 4,
+   "clicks": 3,
    "devices": {
     "desktop": {
      "clicks": 0,
@@ -41,43 +41,31 @@
      "position": 1.0
     },
     "mobile": {
-     "clicks": 4,
+     "clicks": 3,
      "share": 1.0,
      "position": 1.0
     }
    },
    "countries": [
     {
-     "country": "aze",
-     "clicks": 1,
-     "share": 0.25
-    },
-    {
      "country": "che",
      "clicks": 1,
-     "share": 0.25
+     "share": 0.333
     },
     {
-     "country": "tun",
+     "country": "rus",
      "clicks": 1,
-     "share": 0.25
+     "share": 0.333
+    },
+    {
+     "country": "usa",
+     "clicks": 1,
+     "share": 0.333
     }
    ],
    "note": ""
-  },
-  {
-   "query": "seo",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 1.0
-    }
-   },
-   "countries": [],
-   "note": ""
   }
  ],
- "not_evaluated": []
+ "not_evaluated": [],
+ "held": ""
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "changes": [
   {
    "date": "2026-11-30",
@@ -225,14 +225,314 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://plantastichaven.com/philodendron-light-requirements/",
+   "type": "fix:refresh",
+   "from": "",
+   "to": "r-3426-20261130: 15 edits",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
+   "type": "fix:refresh",
+   "from": "",
+   "to": "r-3442-20261130: 15 edits",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/philodendron-birkin/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/snake-plant-mushy-leaves/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/spider-plant-vs-dracaena/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/african-house-plants/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/spider-cactus-plant/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/maranta-vs-calathea/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/monstera-light-requirements/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/how-often-to-water-indoor-plants/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/monstera-not-splitting/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/lemon-lime-philodendron-care/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/philodendron-mayoi/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/monstera-care-guide/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/snake-plant-yellow-leaves/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/plant-care-starter/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/pruning-spider-plants/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/pothos-and-philodendron-differences/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/snake-plant-watering-guide/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/houseplants-for-bathrooms/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/house-plant-appreciation-day/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/houseplant-subscription-boxes/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/spider-plant-leaves-curling/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"string of pearls\" → https://plantastichaven.com/string-of-pearls-plant-care/ (not visible yet); not confirmed on a cache-bypassing fetch on 2026-12-05 (live pa",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/houseplants-for-mental-health/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"mental health\" → https://plantastichaven.com/houseplants-for-mental-health/ (not visible yet); not confirmed on a cache-bypassing fetch on 2026-12-05 (live pag",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"philodendron temperature tolerance\" → https://plantastichaven.com/how-cold-can-philodendron-tolerate/; live page answered a bot challenge (HTTP 403), not check",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/silver-sword-philodendron/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Silver Sword\" → https://plantastichaven.com/silver-sword-philodendron/; live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-by",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://plantastichaven.com/philodendron-melanochrysum/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Philodendron melanochrysum\" → https://plantastichaven.com/philodendron-melanochrysum/; live page answered a bot challenge (HTTP 403), not checked; not confirme",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
   }
  ],
  "by_type": {
   "fix:faq_schema": {
-   "changes": 25,
+   "changes": 49,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:refresh": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_links": {
+   "changes": 5,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
  }
 }

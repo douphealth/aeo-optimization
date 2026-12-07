@@ -11,5 +11,23 @@
    "discovered": 38,
    "technical": 1
   }
+ },
+ {
+  "date": "2026-12-07",
+  "inspected": "2026-12-04",
+  "total": 109,
+  "indexed": 40,
+  "counts": {
+   "indexed": 40,
+   "crawled": 23,
+   "discovered": 30,
+   "unknown": 15,
+   "technical": 1
+  },
+  "crawl_recency": 0.431,
+  "crawled_30d": 47,
+  "linked_unknown": 15,
+  "suppressed": false,
+  "source": "weekly"
  }
 ]

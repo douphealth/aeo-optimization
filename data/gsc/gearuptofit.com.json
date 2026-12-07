@@ -1,23 +1,23 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "mode": "period-over-period (api)",
  "property": "https://gearuptofit.com/",
  "window": [
-  "2026-10-31",
-  "2026-11-27"
+  "2026-11-07",
+  "2026-12-04"
  ],
  "prior": [
-  "2026-10-03",
-  "2026-10-30"
+  "2026-10-10",
+  "2026-11-06"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 2,
-  "clicks_prior": 0,
-  "impressions": 35,
-  "impressions_prior": 42,
-  "position": 13.14,
-  "position_prior": 1.64,
+  "clicks": 1,
+  "clicks_prior": 1,
+  "impressions": 33,
+  "impressions_prior": 34,
+  "position": 16.73,
+  "position_prior": 1.97,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -31,6 +31,32 @@
  "items": [],
  "declining_source": "page totals",
  "breakdown": [
+  {
+   "query": "empower",
+   "clicks": 0,
+   "devices": {
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 5.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "gear runner",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 74.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
   {
    "query": "gear running store",
    "clicks": 0,
@@ -63,5 +89,6 @@
    "note": ""
   }
  ],
- "not_evaluated": []
+ "not_evaluated": [],
+ "held": ""
 }

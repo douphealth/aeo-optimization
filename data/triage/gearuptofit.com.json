@@ -1,27 +1,446 @@
 {
- "updated": "2026-11-30",
- "urls": 1470,
+ "updated": "2026-12-07",
+ "urls": 1315,
  "counts": {
-  "indexable-not-indexed": 532,
-  "unclassified": 295,
+  "indexable-not-indexed": 529,
+  "unclassified": 143,
   "redirect": 542,
   "missing-no-known-value": 100,
   "healthy-indexed": 1
  },
  "risk": {
   "high": 140,
-  "medium": 1329,
+  "medium": 1174,
   "low": 1
  },
  "status_sources": {
   "crawl": 530,
-  "google-inspection": 3,
-  "none": 295,
+  "none": 143,
   "bing-last-crawl": 592,
   "live": 50
  },
  "live_checked": 50,
  "confirmed_5xx_count": 0,
  "confirmed_5xx": [],
- "review": []
+ "review": [],
+ "noindex_review": {
+  "checked": "2026-12-07",
+  "posts": 1350,
+  "outside": 849,
+  "groups": {
+   "lift_noindex": {
+    "count": 8,
+    "urls": [
+     {
+      "url": "https://gearuptofit.com/weight-loss/fat-protein-efficient-diet/",
+      "inlinks": 0,
+      "search_value": 1.1,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/crossfit-or-weight-training/",
+      "inlinks": 0,
+      "search_value": 0.3,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/review/adidas-adizero-boston-13/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/review/brooks-ghost-17/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/review/5k-training-plan/",
+      "inlinks": 5,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/health/metabolic-health/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/how-to-lead-a-healthier-life/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     }
+    ]
+   },
+   "merge_301": {
+    "count": 62,
+    "urls": [
+     {
+      "url": "https://gearuptofit.com/nutrition/ai-recipe-generator/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/ai-recipe-generator/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/adidas-ultraboost-19-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/adidas-ultraboost-21-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/apple-watch-series-10/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/apple-watch-series-12/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/apple-watch-series-6/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/apple-watch-series-12/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/best-running-shoes-2026/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/best-running-shoes/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/best-running-shoes-for-women-in-2024/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/best-running-shoes-for-women/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/garmin-forerunner-35-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/pixel-watch-3/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/pixel-watch-5/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/running-shoes/the-best-running-shoes-of-2024/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/best-running-shoes/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach-2/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-a-week/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://gearuptofit.com/review/amazfit-t-rex-pro-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+      "similarity": 0.8
+     },
+     {
+      "url": "https://gearuptofit.com/running/how-running-shoes-should-fit/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/running/how-should-trail-running-shoes-fit/",
+      "similarity": 0.8
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/how-to-choose-the-best-running-shoe/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/is-cardio-good-for-weight-loss/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/fitness/the-best-cardio-for-weight-loss/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/low-impact-hiit-workout/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/fitness/low-impact-workout/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/health/how-to-speed-up-your-metabolism/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/nutrition/meal-prep-and-planning-for-athletes/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/nutrition/meal-planning-for-athletes/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/nutrition/the-low-carb-diet-for-beginners/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/nutrition/low-carb-diet/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/nutrition/vegan-1200-calorie-meal-plan/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/review/adidas-running-shoes-for-women/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/best-running-shoes-for-women/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/review/amazfit-gtr-3-pro-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/amazfit-gtr-4-review/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/review/apple-watch-ultra-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/apple-watch-ultra-4/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/review/samsung-galaxy-watch-3-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/samsung-galaxy-watch-7/",
+      "similarity": 0.75
+     }
+    ]
+   },
+   "gone_410": {
+    "count": 779,
+    "urls": [
+     {
+      "url": "https://gearuptofit.com/weight-loss/5-healthy-dinners-for-weight-loss/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/health/metabolism-makeover/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/weight-loss/foods-speed-up-metabolism-and-burn-fat/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/weight-loss/calorie-calculation-tool/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/health/5-fun-forms-of-summer-exercise-to-keep-you-active/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/the-importance-of-zone-two-cardio/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/review/running-shoes/asics-mens-gt-2000-8-running-shoes/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/weight-loss/protein-rich-diet-plan/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/running/how-to-get-better-at-running/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/weight-loss/best-foods-to-lose-belly-fat/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/benefits-of-adding-an-upright-bike-to-your-workout/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/review/best-gps-running-watches-for-marathon-beginners/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/nutrition/low-calorie-meal-prep-ideas/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/nutrition/vitamin-b1-decoding-vitamin-b1-to-boost-immunity/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/running/trail-running/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/health/sleep-and-weight-loss-surprising-link-you-need-to-know/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/health/how-to-live-longer-ways-to-increase-your-life-expectancy/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/resting-metabolic-rate-rmr-calculation-tool/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/gear-up-to-fit/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/fitness-can-be-a-fun-thing/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/weight-loss/weight-loss-results-on-keto-diet/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/the-ultimate-guide-to-hiit-workout/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/weight-loss/calorie-deficit-diet-plan/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://gearuptofit.com/nutrition/what-is-the-primary-role-of-carbohydrates/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     }
+    ]
+   }
+  }
+ }
 }

@@ -2,7 +2,7 @@
  "schema": "portfolio-coord/1",
  "repo": "douphealth/aeo-optimization",
  "domain": "micegoneguide.com",
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "keep_days": 30,
  "acts": ["bing","indexnow","inspect","edit"],
  "covers": ["bing","edit","inspect"],

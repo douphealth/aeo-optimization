@@ -1,10 +1,14 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "summary": {
   "pages": 161,
   "monetized": 161,
   "affiliate_pages": 92,
   "ad_pages": 3,
+  "email_capture_pages": 161,
+  "email_only_pages": 69,
+  "multi_channel_pages": 92,
+  "no_channel_pages": 0,
   "no_disclosure": 0
  },
  "items": [
@@ -12,13 +16,13 @@
    "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 4.0
+   "impact": 3.7
   },
   {
    "url": "https://frenchyfab.com/review-methodology/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.7
+   "impact": 3.3
   },
   {
    "url": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",
@@ -26,5 +30,26 @@
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
   }
- ]
+ ],
+ "affiliate_clicks": {
+  "source": "GA4 outbound click events on affiliate hosts",
+  "start": "2026-11-09",
+  "end": "2026-12-06",
+  "tracked": true,
+  "outbound_clicks": 1,
+  "clicks": 0,
+  "sessions": 134,
+  "amazon_clicks": 0,
+  "ctr_note": "affiliate clicks / sessions on the page",
+  "top": [],
+  "zero_click": [],
+  "redirect_unmeasured_count": 0,
+  "redirect_unmeasured": []
+ },
+ "amazonbot": {
+  "robots": "allowed",
+  "amazon_links": "92 audited pages link to Amazon",
+  "source": "https://developer.amazon.com/amazonbot",
+  "checked": "2026-12-07"
+ }
 }

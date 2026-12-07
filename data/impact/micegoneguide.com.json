@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "changes": [
   {
    "date": "2026-11-30",
@@ -90,14 +90,44 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#174 replace the intro on https://micegoneguide.com/how-to-remove-mice-droppings-safely/ with the drafted answer to \"rodent droppings cleanup\"",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://micegoneguide.com/can-mice-climb-walls/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#176 replace the intro on https://micegoneguide.com/can-mice-climb-walls/ with the drafted answer to \"Can Mice Climb Walls? How High, How Fast, a",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
   }
  ],
  "by_type": {
   "fix:faq_schema": {
    "changes": 10,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:docs pass": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
  }
 }

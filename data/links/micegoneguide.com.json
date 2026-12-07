@@ -1,29 +1,57 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-07",
  "suggestions": [
   {
-   "target": "https://micegoneguide.com/snap-traps-for-mice/",
-   "title": "Snap Traps for Mice: How to Set, Place & Use Them Safely",
-   "reason": "not indexed (unknown)",
+   "target": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+   "title": "How to Get Rid of Mice in an Apartment",
+   "reason": "not indexed (discovered)",
    "est_clicks": 0.1,
    "anchors": [
-    "how to lock a mouse trap",
-    "setting snap mouse trap"
+    "how to get rid of mouse in apartment",
+    "mouse in apartment"
    ],
    "context": {},
    "sources": []
   },
   {
-   "target": "https://micegoneguide.com/best-bait-for-mouse-traps/",
-   "title": "Best Bait for Mouse Traps: Peanut Butter, Setup & Mistakes",
+   "target": "https://micegoneguide.com/snap-traps-for-mice/",
+   "title": "Snap Traps for Mice: How to Set, Place & Use Them Safely",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.1,
+   "anchors": [
+    "how to set a snap trap",
+    "Snap Traps for Mice"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://micegoneguide.com/prevent-mice-in-kitchen/",
+   "title": "How to Prevent Mice in the Kitchen: Food Storage & Sealing",
    "reason": "not indexed (crawled)",
    "est_clicks": 0.1,
    "anchors": [
-    "what is the best bait for a mousetrap",
-    "mouse trap bait suggestions",
-    "mouse trap bait ideas"
+    "How to Prevent Mice in the Kitchen",
+    "Prevent Mice in the Kitchen"
    ],
    "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://micegoneguide.com/mouse-cleanup-safety/",
+   "title": "Mouse Cleanup Safety: Disinfection, Disposal & Next Steps",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Mouse Cleanup Safety Hub",
+    "Mouse Cleanup Safety",
+    "Cleanup Safety Hub"
+   ],
+   "context": {
+    "Cleanup Safety Hub": [
+     "Mouse"
+    ]
+   },
    "sources": []
   },
   {
@@ -32,27 +60,8 @@
    "reason": "not indexed (crawled)",
    "est_clicks": 0.1,
    "anchors": [
-    "natural mice deterrents",
-    "natural rodent repellents",
-    "natural mice repellent indoors",
     "what is a natural mouse repellent",
     "Natural Mouse Repellents"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://micegoneguide.com/safely-remove-mice/",
-   "title": "How to Remove Mice Safely: A Step-by-Step Guide",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.1,
-   "anchors": [
-    "humane mouse control",
-    "mice extermination process step by step with pictures",
-    "how to get rid of mice humanley",
-    "laser mice removal",
-    "How to Remove Mice Safely",
-    "Remove Mice Safely"
    ],
    "context": {},
    "sources": []
@@ -69,17 +78,44 @@
    "sources": []
   },
   {
+   "target": "https://micegoneguide.com/mice-allergy-risks/",
+   "title": "Mice Allergy Symptoms, Risks, and Relief at Home",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "allergic to mice",
+    "Mouse Allergy Risks",
+    "Mice Allergy Symptoms, Risks, and Relief at Home",
+    "Allergy Risks"
+   ],
+   "context": {
+    "Allergy Risks": [
+     "Mouse"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://micegoneguide.com/safely-remove-mice/",
+   "title": "How to Remove Mice Safely: A Step-by-Step Guide",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "How to Remove Mice Safely",
+    "Remove Mice Safely"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
    "target": "https://micegoneguide.com/diy-mouse-traps/",
    "title": "Homemade Mouse Traps: DIY Designs, Risks & Safer Alternatives",
    "reason": "not indexed (crawled)",
-   "est_clicks": 0.1,
+   "est_clicks": 0.0,
    "anchors": [
-    "homemade mouse trap",
     "homemade mouse traps",
     "diy mouse trap",
-    "homemade mouse traps that work",
-    "mouse trap diy",
-    "DIY Mouse Traps"
+    "diy mouse traps"
    ],
    "context": {},
    "sources": []
@@ -88,14 +124,8 @@
    "target": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
    "title": "Cats and Mice: Hunting, Control Limits & Household Precautions",
    "reason": "not indexed (crawled)",
-   "est_clicks": 0.1,
+   "est_clicks": 0.0,
    "anchors": [
-    "domestic cat and house mouse interaction",
-    "cat species groups that impact mouse population",
-    "cats and mice control",
-    "cats population effect on mouse lifespan",
-    "what do cats do to deterr mice",
-    "cat species that impact mouse population",
     "Cats vs Mice",
     "Cats and Mice"
    ],
@@ -103,112 +133,18 @@
    "sources": []
   },
   {
-   "target": "https://micegoneguide.com/humane-mouse-traps/",
-   "title": "Humane Mouse Traps: Catch-and-Release Guide & Honest Limits",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.1,
-   "anchors": [
-    "most effective mouse traps uk",
-    "humane mouse traps",
-    "how to use a humain mouse trap",
-    "how to get rid of mice humanely",
-    "humane mouse control",
-    "ethical mouse traps"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://micegoneguide.com/diseases-from-mice/",
-   "title": "Diseases From Mice: Health Risks, Symptoms, and Prevention",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.1,
-   "anchors": [
-    "disease from mice",
-    "what diseases do mice carry",
-    "do mice carry disease",
-    "mice diseases to humans",
-    "can mice cause health problems",
-    "Diseases from Mice"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
-   "title": "Rats vs Mice: Key Differences in Signs, Size, and Behavior",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.1,
-   "anchors": [
-    "mouse or rat",
-    "rats or mice identification",
-    "physical differences between adult mice and rats"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://micegoneguide.com/mice-allergy-risks/",
-   "title": "Mice Allergy Symptoms, Risks, and Relief at Home",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "allergic to mice",
-    "do mice have allergies",
-    "could mice in the house cause indoor allergies",
-    "can you have anaphylaxis from mouse urine allergy",
-    "mice allergy symptoms",
-    "Mice Allergy Symptoms, Risks, and Relief at Home"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
-     "title": "Mouse Infestation Health Risks: Disease, Allergies & More",
-     "relevance": 0.32,
-     "strength": 88.2,
-     "score": 28.34
-    }
-   ]
-  },
-  {
-   "target": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
-   "title": "How to Get Rid of Mice in an Apartment",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "mouse in apartment squeaking but cannot find mouse"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://micegoneguide.com/prevent-mice-in-kitchen/",
-   "title": "How to Prevent Mice in the Kitchen: Food Storage & Sealing",
+   "target": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+   "title": "How Fast Do Mice Reproduce? Litters, Gestation & Infestation Growth",
    "reason": "not indexed (crawled)",
    "est_clicks": 0.0,
    "anchors": [
-    "should i try to keep mice over stove",
-    "mouse proofing stove",
-    "mouse reflction in on the kitchen tiles",
-    "How to Prevent Mice in the Kitchen",
-    "Prevent Mice in the Kitchen"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://micegoneguide.com/mouse-cleanup-safety/",
-   "title": "Mouse Cleanup Safety: Disinfection, Disposal & Next Steps",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Mouse Cleanup Safety Hub",
-    "Mouse Cleanup Safety",
-    "Cleanup Safety Hub"
+    "life cycle of mice",
+    "The Mouse Life Cycle",
+    "Mouse Life Cycle",
+    "Life Cycle"
    ],
    "context": {
-    "Cleanup Safety Hub": [
+    "Life Cycle": [
      "Mouse"
     ]
    },
@@ -240,5 +176,17 @@
   }
  ],
  "targets": 18,
- "orphans": 0
+ "orphans": 0,
+ "suppressed": false,
+ "stopped": 0,
+ "noindex_links": [
+  {
+   "target": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://micegoneguide.com/humane-mouse-traps/",
+    "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/"
+   ]
+  }
+ ]
 }

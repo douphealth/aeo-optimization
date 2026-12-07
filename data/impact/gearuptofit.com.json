@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "changes": [
   {
    "date": "2026-11-30",
@@ -99,14 +99,527 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-05",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/new-balance-1080-v14/",
+   "type": "edit:title",
+   "from": "New Balance 1080 v14 Review (2026): Tested for 50+ Miles | GearUpToFit",
+   "to": "New Balance 1080 v14 Review (2026) | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/new-balance-1080-v14/",
+   "type": "edit:meta",
+   "from": "Hands-on New Balance 1080 v14 review after 50+ miles. Fresh Foam X comfort, 360g weight, 6mm drop, and whether it",
+   "to": "New Balance 1080 v14 review: Fresh Foam X comfort, 360g weight, 6mm drop, and whether it",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "type": "edit:title",
+   "from": "Nike Alphafly 4 Review 2026: Price, Release Date, Specs & vs Vaporfly 4 | GearUpToFit",
+   "to": "Nike Alphafly 4 Review: Lab Results, Fit & AF3 Upgrade | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "type": "edit:h1",
+   "from": "Nike Alphafly 4 Review (2026): Price, Release Date, Specs, vs Vaporfly 4 & What’s New",
+   "to": "Nike Alphafly 4 Review (2026): Is It Worth the Upgrade?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "type": "edit:meta",
+   "from": "Nike Alphafly 4 review: $275 (Oct 29 release), 208g, ZoomX LT foam, 10% more energy return vs Alphafly 3. Full specs, comparisons, sizing & FAQ.",
+   "to": "Nike Alphafly 4 review: independent lab results, fit, wet grip, durability and Alphafly 3 vs 4. Find out if the $280 marathon racer suits you.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/",
+   "type": "edit:h1",
+   "from": "12 Best Fitness Trackers for Weight Loss 2026: Lab Tested Accuracy",
+   "to": "12 Best Fitness Trackers for Weight Loss 2026: Accuracy Compared",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/garmin-forerunner-970/",
+   "type": "edit:meta",
+   "from": "Hands-on Garmin Forerunner 970 review for runners: AMOLED display, maps, training tools, battery life, price, and whether it is worth upgrading from the 965 or ",
+   "to": "In-depth Garmin Forerunner 970 review for runners: AMOLED display, maps, training tools, battery life, price, and whether it is worth upgrading from the 965 or ",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/best-treadmills-for-home/",
+   "type": "edit:title",
+   "from": "Best Treadmills for Home 2026: Tested & Reviewed | GearUpToFit",
+   "to": "Best Treadmills for Home 2026: Compared & Reviewed | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/best-treadmills-for-home/",
+   "type": "edit:h1",
+   "from": "Best Treadmill for Home Running 2026: Top Tested Picks",
+   "to": "Best Treadmill for Home Running 2026: Top Picks Compared",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/best-treadmills-for-home/",
+   "type": "edit:meta",
+   "from": "Find the best home treadmill for your gym. Read our testing methodology, deck cushioning, and noise reviews of the top folding and running treadmills.",
+   "to": "Find the best home treadmill for your gym. Read our evaluation methodology and compare deck cushioning, noise and features of the top folding and running treadm",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/running/best-running-sunglasses/",
+   "type": "edit:title",
+   "from": "Best Running Sunglasses in 2026: Tested for Road, Trail & Budget | GearUpToFit",
+   "to": "Best Running Sunglasses in 2026: For Road, Trail & Budget | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/running/best-running-sunglasses/",
+   "type": "edit:meta",
+   "from": "Best running sunglasses in 2026: 6 tested picks for road, trail & budget runners. Expert lens & fit advice to help you buy the right pair.",
+   "to": "Best running sunglasses in 2026: 6 picks for road, trail & budget runners. Expert lens & fit advice to help you buy the right pair.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-plantar-fasciitis/",
+   "type": "edit:meta",
+   "from": "2024 plantar fasciitis shoe recommendations. Choose from our tested running shoes for maximum comfort and support. Feel great on every run!",
+   "to": "2024 plantar fasciitis shoe recommendations. Choose from our recommended running shoes for maximum comfort and support. Feel great on every run!",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
+   "type": "edit:title",
+   "from": "Best Running Shoes for Heavy Runners 2026: Stable, Cushioned Picks Tested | GearUpToFit",
+   "to": "Best Running Shoes for Heavy Runners 2026: Stable, Cushioned Picks | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
+   "type": "edit:meta",
+   "from": "The best running shoes for heavy runners over 200 lbs, tested for durable cushioning, wide platform stability, and impact protection across 180+ test miles.",
+   "to": "The best running shoes for heavy runners over 200 lbs, compared for durable cushioning, wide platform stability, and impact protection.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-05",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/suunto-vertical-2-2/",
+   "type": "edit:meta",
+   "from": "Hands-on review of the Suunto Vertical 2 — AMOLED display, multi-day battery, dual-frequency GNSS, offline maps and advanced training metrics. Who should buy it",
+   "to": "In-depth review of the Suunto Vertical 2 — AMOLED display, multi-day battery, dual-frequency GNSS, offline maps and advanced training metrics. Who should buy it",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/garmin-venu-x1/",
+   "type": "edit:title",
+   "from": "Garmin Venu X1 Hands-On: 2-inch AMOLED, Titanium & Topo Maps | GearUpToFit",
+   "to": "Garmin Venu X1 Review: 2-inch AMOLED, Titanium & Topo Maps | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/puma-magmax-2/",
+   "type": "edit:meta",
+   "from": "Hands-on review of the Puma MagMax 2 — 42g lighter, retuned Nitrofoam, 46mm/8mm stack and a roomier toe box.",
+   "to": "In-depth review of the Puma MagMax 2 — 42g lighter, retuned Nitrofoam, 46mm/8mm stack and a roomier toe box.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/coros-pace-4/",
+   "type": "edit:title",
+   "from": "Hands-on COROS Pace 4 Review — AMOLED, Better HR Accuracy & Voice RPE | GearUpToFit",
+   "to": "COROS Pace 4 Review — AMOLED, Better HR Accuracy & Voice RPE | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/coros-pace-4/",
+   "type": "edit:meta",
+   "from": "Hands-on review of the COROS Pace 4: 1500‑nit AMOLED, upgraded wrist HR sensor and algorithms, voice memos/RPE, action button and multi‑band GPS",
+   "to": "In-depth review of the COROS Pace 4: 1500‑nit AMOLED, upgraded wrist HR sensor and algorithms, voice memos/RPE, action button and multi‑band GPS",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/nutrition/best-spirulina-supplements/",
+   "type": "edit:h1",
+   "from": "6 Best Spirulina Supplements 2026: Lab-Tested Purity Guide",
+   "to": "6 Best Spirulina Supplements 2026: Purity Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/new-balance-1080v15/",
+   "type": "edit:title",
+   "from": "New Balance 1080v15 Review: Plush Daily Trainer Tested | GearUpToFit",
+   "to": "New Balance 1080v15 Review: Plush Daily Trainer | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
+   "type": "edit:title",
+   "from": "Garmin Forerunner 170 Music Review 2026: Tested with Offline Music & GPS | GearUpToFit",
+   "to": "Garmin Forerunner 170 Music Review 2026: Offline Music & GPS | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
+   "type": "edit:meta",
+   "from": "In-depth Garmin Forerunner 170 Music review. Tested for GPS accuracy, offline Spotify battery drain, Bluetooth audio stability, and Garmin Coach workouts.",
+   "to": "In-depth Garmin Forerunner 170 Music review: GPS accuracy, offline Spotify battery drain, Bluetooth audio stability, and Garmin Coach workouts.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/puma-deviate-nitro-4/",
+   "type": "edit:meta",
+   "from": "Puma Deviate Nitro 4 review: 100+ miles tested. Discover its speed, comfort, grip, and why it may be 2026’s top super trainer.",
+   "to": "Puma Deviate Nitro 4 review: speed, comfort, grip, and why it may be 2026’s top super trainer.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-05",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/google-pixel-watch-4/",
+   "type": "edit:meta",
+   "from": "Hands-on Pixel Watch 4 review: Wear OS 6 & Gemini AI, dual-frequency GPS, user-replaceable battery/display, and satellite emergency SOS.",
+   "to": "In-depth Pixel Watch 4 review: Wear OS 6 & Gemini AI, dual-frequency GPS, user-replaceable battery/display, and satellite emergency SOS.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
+   "type": "edit:title",
+   "from": "Samsung Galaxy Watch 8 Classic Review 2026: Tested for Android Runners | GearUpToFit",
+   "to": "Samsung Galaxy Watch 8 Classic Review 2026: For Android Runners | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-07",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
+   "type": "edit:meta",
+   "from": "Hands-on Samsung Galaxy Watch 8 Classic review for runners. Tested over 48 miles for dual-frequency GPS accuracy, rotating bezel usability, optical HR, and batt",
+   "to": "Samsung Galaxy Watch 8 Classic review for runners: dual-frequency GPS, rotating bezel usability, optical HR and battery life explained.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-14"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
+   "type": "edit:meta",
+   "from": "My battle-tested review of the Garmin Instinct 3 Crossover AMOLED. Uncover the truth about its hybrid design, rugged GPS, and AMOLED display.",
+   "to": "In-depth review of the Garmin Instinct 3 Crossover AMOLED. Uncover the truth about its hybrid design, rugged GPS, and AMOLED display.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+   "type": "edit:meta",
+   "from": "Hands-on review of the Amazfit T-Rex 3 Pro rugged outdoor watch with 3000-nit display, offline route generation & dual-LED flashlight.",
+   "to": "In-depth review of the Amazfit T-Rex 3 Pro rugged outdoor watch with 3000-nit display, offline route generation & dual-LED flashlight.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review-methodology/testing-log/",
+   "type": "edit:title",
+   "from": "GearUpToFit Testing Log — Verified Field Data for Every Review | GearUpToFit",
+   "to": "GearUpToFit Evidence Log — What Each Review Is Based On | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review-methodology/testing-log/",
+   "type": "edit:h1",
+   "from": "GearUpToFit Testing Log — Verified Field Data for Every Review",
+   "to": "GearUpToFit Evidence Log — What Each Review Is Based On",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-06",
+   "since": "2026-11-30",
+   "url": "https://gearuptofit.com/review-methodology/",
+   "type": "edit:h1",
+   "from": "How We Test: Our Review Methodology | GearUpToFit",
+   "to": "How We Review: Our Review Methodology | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-13"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptofit.com/fitness/breathing-exercises-for-runners/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptofit.com/review/best-running-shoes/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Thermogenic supplements\" → https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/ (not visible yet); confirmed on a cache-bypass",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://gearuptofit.com/running/half-marathon-training-guide/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the liv",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://gearuptofit.com/running/half-marathon-training-guide/",
+   "type": "fix:unlink",
+   "from": "",
+   "to": "removed 1 engine link(s), text kept; modified date moved (AEO helper not installed); the live page still shows a link to the target (cache?)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-11-28",
+   "url": "https://gearuptofit.com/review/best-compression-boots/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#29 shorten the meta description on 1 new/updated page(s), e.g. /review/best-compression-boots/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-05"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#143 shorten the meta description on 2 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-02",
+   "url": "https://gearuptofit.com/running/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#163 replace the intro on https://gearuptofit.com/running/ with the drafted answer to \"Run smarter with training guides, shoe advice, pace tools,",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-09"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#166 replace the intro on https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/ with the drafted answer to \"How to Lose Weight for ",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#167 replace the intro on https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/ with the drafted answer to \"Fastest Running S",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#210 shorten the meta description on 6 new/updated page(s), e.g. /health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
   }
  ],
  "by_type": {
   "fix:faq_schema": {
+   "changes": 15,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "edit:title": {
    "changes": 11,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "edit:meta": {
+   "changes": 16,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "edit:h1": {
+   "changes": 6,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_links": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:unlink": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:publish-to-index": {
+   "changes": 3,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:docs pass": {
+   "changes": 3,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
  }
 }

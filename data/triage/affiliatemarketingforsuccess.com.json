@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "urls": 971,
  "counts": {
   "server-error": 35,
@@ -13,8 +13,8 @@
  },
  "risk": {
   "critical": 35,
-  "high": 12,
-  "medium": 922,
+  "high": 15,
+  "medium": 919,
   "low": 2
  },
  "status_sources": {
@@ -531,5 +531,329 @@
    "sources": "bing-issue",
    "in_indexation": false
   }
- ]
+ ],
+ "noindex_review": {
+  "checked": "2026-12-07",
+  "posts": 314,
+  "outside": 213,
+  "groups": {
+   "lift_noindex": {
+    "count": 24,
+    "urls": [
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/",
+      "inlinks": 0,
+      "search_value": 0.2,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-publisher-tax-records-documentation/",
+      "inlinks": 24,
+      "search_value": 0.1,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-reviews/",
+      "inlinks": 2,
+      "search_value": 0.1,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/enhance-your-affiliate-marketing-content/",
+      "inlinks": 1,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-vs-grammarly/",
+      "inlinks": 1,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-an-affiliate-marketing-strategy/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2025/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-same-answers/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/best-topics-on-your-digital-marketing-blog/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/seo/google-ranking-factors/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-rephrase-a-sentence/",
+      "inlinks": 24,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/tools/best-seo-tools-affiliate-marketers/",
+      "inlinks": 11,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/review/grammarly/",
+      "inlinks": 6,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/review/cloudways/",
+      "inlinks": 5,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/review/semrush/",
+      "inlinks": 5,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/essential-tools-for-a-blogger/",
+      "inlinks": 4,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/review/frase/",
+      "inlinks": 4,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/semrush-vs-ahrefs-for-affiliate-marketing/",
+      "inlinks": 3,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
+      "inlinks": 3,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/seo/improve-your-ranking-in-seo/",
+      "inlinks": 3,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-read-images/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
+     }
+    ]
+   },
+   "merge_301": {
+    "count": 1,
+    "urls": [
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/content-strategy/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://affiliatemarketingforsuccess.com/content-strategy-guide/",
+      "similarity": 0.67
+     }
+    ]
+   },
+   "gone_410": {
+    "count": 188,
+    "urls": [
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-create-evergreen-content/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/how-chatbot-can-make-you-money/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/best-chatgpt-alternatives/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/neuronwriter-vs-surfer/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/email-marketing/understanding-email-marketing/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/tools/nexus-ai-free-seo-toolkit/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/ai-future-of-seo/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/review/wpx-hosting-review/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-use-new-methods-to-capture-leads/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-ai-detection-free/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-networks/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-quickly-generate-leads/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/what-is-a-creative-copywriter/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/google-pagespeed-insights/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/generative-ai/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/gemini-vs-chatgpt-vs-grok/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-citation-readiness-checklist/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-with-no-audience/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/seo/web-positioning-in-google/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/a-guide-to-copyediting-vs-copywriting/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/high-ticket-affiliate-marketing/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/how-to-start/criteria-for-profitable-affiliate-niches/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/seo/how-will-voice-search-impact-your-seo-strategy/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-affiliate-marketing-helps-you-to-become-an-influencer/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": null
+     }
+    ]
+   }
+  }
+ }
 }

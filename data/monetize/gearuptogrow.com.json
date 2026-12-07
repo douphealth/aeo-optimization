@@ -1,33 +1,37 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "summary": {
   "pages": 109,
   "monetized": 51,
   "affiliate_pages": 48,
   "ad_pages": 1,
+  "email_capture_pages": 3,
+  "email_only_pages": 2,
+  "multi_channel_pages": 1,
+  "no_channel_pages": 58,
   "no_disclosure": 0
  },
  "items": [
   {
-   "url": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 5.0
-  },
-  {
    "url": "https://gearuptogrow.com/productivity/best-todo-list-apps/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 5.0
+   "impact": 9.1
   },
   {
-   "url": "https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/",
+   "url": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.4
+   "impact": 6.2
   },
   {
    "url": "https://gearuptogrow.com/productivity/productivity-extensions/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.3
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3.2
@@ -38,5 +42,26 @@
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
   }
- ]
+ ],
+ "affiliate_clicks": {
+  "source": "GA4 outbound click events on affiliate hosts",
+  "start": "2026-11-09",
+  "end": "2026-12-06",
+  "tracked": false,
+  "outbound_clicks": 0,
+  "clicks": 0,
+  "sessions": 192,
+  "amazon_clicks": 0,
+  "ctr_note": "affiliate clicks / sessions on the page",
+  "top": [],
+  "zero_click": [],
+  "redirect_unmeasured_count": 0,
+  "redirect_unmeasured": []
+ },
+ "amazonbot": {
+  "robots": "allowed",
+  "amazon_links": "48 audited pages link to Amazon",
+  "source": "https://developer.amazon.com/amazonbot",
+  "checked": "2026-12-07"
+ }
 }

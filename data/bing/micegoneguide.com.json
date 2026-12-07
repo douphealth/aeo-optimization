@@ -1,18 +1,73 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "sitemap_urls": 46,
  "source": "api",
- "pulled": "2026-11-30",
- "crawl_end": "2026-11-29",
- "in_index": 1022,
- "in_index_28d_ago": 1045,
- "crawled_7d": 833,
+ "pulled": "2026-12-07",
+ "crawl_end": "2026-12-06",
+ "in_index": 1017,
+ "in_index_28d_ago": 1035,
+ "crawled_7d": 595,
  "code_5xx": 0,
- "code_4xx": 1,
+ "code_4xx": 0,
  "blocked_by_robots": 3,
  "code_5xx_7d_ago": 0,
  "code_5xx_28d_ago": 0,
- "crawled_per_day": 119,
+ "crawled_per_day": 85,
+ "in_index_trend": [
+  {
+   "date": "2026-09-13",
+   "in_index": 1077
+  },
+  {
+   "date": "2026-09-20",
+   "in_index": 1073
+  },
+  {
+   "date": "2026-09-27",
+   "in_index": 1069
+  },
+  {
+   "date": "2026-10-04",
+   "in_index": 1061
+  },
+  {
+   "date": "2026-10-11",
+   "in_index": 1058
+  },
+  {
+   "date": "2026-10-18",
+   "in_index": 1058
+  },
+  {
+   "date": "2026-10-25",
+   "in_index": 1053
+  },
+  {
+   "date": "2026-11-01",
+   "in_index": 1045
+  },
+  {
+   "date": "2026-11-08",
+   "in_index": 1035
+  },
+  {
+   "date": "2026-11-15",
+   "in_index": 1028
+  },
+  {
+   "date": "2026-11-22",
+   "in_index": 1024
+  },
+  {
+   "date": "2026-11-29",
+   "in_index": 1022
+  },
+  {
+   "date": "2026-12-06",
+   "in_index": 1017
+  }
+ ],
+ "redirect_patterns": [],
  "issue_urls": 0,
  "errors_by_type": {},
  "sitemap_errors": [],
@@ -21,25 +76,33 @@
  "bing_pages_outside_sitemap": [
   {
    "url": "https://micegoneguide.com/rodent-proofing-for-new-constructions/",
-   "clicks": 1.0,
-   "impressions": 3.0
+   "clicks": 2.0,
+   "impressions": 6.0
   }
  ],
  "traffic": {
-  "end": "2026-11-28",
-  "clicks": 250,
-  "clicks_prior": 353,
-  "impressions": 21324,
-  "impressions_prior": 20084
+  "end": "2026-12-05",
+  "clicks": 193,
+  "clicks_prior": 331,
+  "impressions": 19656,
+  "impressions_prior": 19987
  },
- "submitted_7d": 46,
+ "submitted_7d": 9,
  "submitted_total": 46,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 1,022 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "1,022 in Bing's index vs 46 sitemap URLs (22x)"
+   "action": "Bing indexes 1,017 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "1,017 in Bing's index vs 46 sitemap URLs (22x)"
   }
+ ],
+ "evaluated": [
+  "bing_5xx",
+  "bing_bloat",
+  "bing_index_drop",
+  "bing_outside_sitemap",
+  "bing_sitemap_errors",
+  "bing_sitemap_redirects"
  ]
 }

@@ -1,15 +1,64 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "items": [
+  {
+   "type": "questions",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "query": "best outdoor cooling system",
+   "queries": [
+    "best outdoor cooling system",
+    "which cooling solutions work well for a backyard adu?",
+    "best natural cooler",
+    "who offers reliable cooling maintenance during summer?",
+    "best cooling system for wenatchee summers",
+    "best outdoor patio cooling system",
+    "cool-off vs aeromist",
+    "most popular cooling solutions for a home right now",
+    "tommy cool air alternatives",
+    "what are a list of cooling devices for cooling people in hot climates"
+   ],
+   "clicks": 0,
+   "impressions": 67.0,
+   "position": 10.9,
+   "action": "add a specific answer for these 10 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: \"best outdoor cooling system\"; \"which cooling solutions work well for a backyard adu?\"; \"best natural cooler\" and 7 more",
+   "impact": 5.3
+  },
+  {
+   "type": "questions",
+   "page": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
+   "query": "how do evaporative coolers work",
+   "queries": [
+    "how do evaporative coolers work",
+    "how does evaporative cooling work",
+    "how evaporative cooling works",
+    "how does an evaporative cooler work",
+    "how does an evap cooler work",
+    "how does evaporative cooler work",
+    "how do swamp cooler related to physics",
+    "evaporative cooling how does it work",
+    "how do evaporative air coolers work",
+    "how does a evaporative cooler work",
+    "how does evap cooling work",
+    "how does evaporative air conditioning work"
+   ],
+   "clicks": 0,
+   "impressions": 43.0,
+   "position": 65.7,
+   "action": "add a specific answer for these 12 questions to /how-evaporative-coolers-work/, inside the sections that cover them: \"how do evaporative coolers work\"; \"how does evaporative cooling work\"; \"how evaporative cooling works\" and 9 more",
+   "impact": 0.9
+  },
   {
    "type": "template",
    "page": "",
    "query": "",
+   "suffix": "- outdoormisting.com",
    "clicks": 0,
    "impressions": 0,
    "position": 0,
    "action": "drop \"- outdoormisting.com\" from the SEO title template (fixes 18 titles over 65 characters at once)",
-   "impact": 60.0
+   "impact": null
   }
- ]
+ ],
+ "last_new_page": "",
+ "new_pages_held": 0
 }

@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "headline": {
   "adjusted_monthly_clicks": 0.0,
-  "pages": 8,
-  "site_wide_items": 5
+  "pages": 20,
+  "site_wide_items": 6
  },
  "phases": [
   {
@@ -12,7 +12,7 @@
    "workstreams": [
     {
      "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
-     "driver": "link /what-are-my-astrology-houses/ from /house-numerology-calculator-guide/",
+     "driver": "link /how-to-calculate-your-gift-number-in-numerology/ from /numerology-spiritual-gifts/",
      "area": "Internal links"
     }
    ],
@@ -20,80 +20,92 @@
     {
      "type": "index_utility",
      "area": "Indexation",
-     "title": "drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+     "title": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
      "page": "",
-     "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+     "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
      "owner": "Eng",
      "raw_monthly_clicks": 0.0,
+     "est_clicks_28d": 0.0,
      "confidence": 0.5,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.0
+     "score": 0.0,
+     "action_key": "index-utility_in_sitemap"
     },
     {
      "type": "bing_index",
      "area": "Indexation",
-     "title": "Bing indexes 3,692 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+     "title": "Bing indexes 3,693 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
      "page": "",
-     "evidence": "3,692 in Bing's index vs 474 sitemap URLs (8x); not valued in clicks",
+     "evidence": "3,693 in Bing's index vs 474 sitemap URLs (8x); not valued in clicks",
      "owner": "owner",
      "raw_monthly_clicks": 0.0,
+     "est_clicks_28d": 0.0,
      "confidence": 0.5,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.0
+     "score": 0.0,
+     "action_key": "bing-bing_bloat"
     },
     {
      "type": "links",
      "area": "Internal links",
-     "title": "link /what-are-my-astrology-houses/ from /house-numerology-calculator-guide/",
-     "page": "https://mysticaldigits.com/what-are-my-astrology-houses/",
+     "title": "link /how-to-calculate-your-gift-number-in-numerology/ from /numerology-spiritual-gifts/",
+     "page": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
      "evidence": "not indexed (discovered)",
      "owner": "agent",
      "raw_monthly_clicks": 0.0,
+     "est_clicks_28d": 0.0,
      "confidence": 0.35,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.0
+     "score": 0.0,
+     "action_key": "links-plan"
     },
     {
      "type": "links",
      "area": "Internal links",
-     "title": "link /what-is-my-master-number-in-numerology/ from /the-power-trio-decoding-numerology-numbers-11-22-and-33/",
-     "page": "https://mysticaldigits.com/what-is-my-master-number-in-numerology/",
+     "title": "link /how-to-learn-numerology-free/ from /best-books-to-learn-chaldean-numerology/",
+     "page": "https://mysticaldigits.com/how-to-learn-numerology-free/",
      "evidence": "not indexed (discovered)",
      "owner": "agent",
      "raw_monthly_clicks": 0.0,
+     "est_clicks_28d": 0.0,
      "confidence": 0.35,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.0
+     "score": 0.0,
+     "action_key": "links-plan"
     },
     {
      "type": "links",
      "area": "Internal links",
-     "title": "link /exploring-compatibility-with-life-path-number-33/ from /the-power-of-life-path-number-1-2/",
-     "page": "https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/",
+     "title": "link /demystifying-natal-astrology-understanding-your-birth-chart/ from ",
+     "page": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
      "evidence": "not indexed (discovered)",
      "owner": "agent",
      "raw_monthly_clicks": 0.0,
+     "est_clicks_28d": 0.0,
      "confidence": 0.35,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.0
+     "score": 0.0,
+     "action_key": "links-plan"
     },
     {
      "type": "links",
      "area": "Internal links",
-     "title": "link /compatibility-check-life-path-numbers-6-and-9/ from /the-power-of-life-path-number-1-2/",
-     "page": "https://mysticaldigits.com/compatibility-check-life-path-numbers-6-and-9/",
+     "title": "link /numerology-marriage-compatibility/ from ",
+     "page": "https://mysticaldigits.com/numerology-marriage-compatibility/",
      "evidence": "not indexed (discovered)",
      "owner": "agent",
      "raw_monthly_clicks": 0.0,
+     "est_clicks_28d": 0.0,
      "confidence": 0.35,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 1,
-     "score": 0.0
+     "score": 0.0,
+     "action_key": "links-plan"
     }
    ]
   },
@@ -103,7 +115,7 @@
    "workstreams": [
     {
      "workstream": "Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones",
-     "driver": "175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "driver": "163 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "area": "Indexation"
     }
    ],
@@ -111,28 +123,47 @@
     {
      "type": "index_discovery",
      "area": "Indexation",
-     "title": "175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+     "title": "163 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "page": "",
-     "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+     "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
      "owner": "agent",
-     "raw_monthly_clicks": 0.8,
+     "raw_monthly_clicks": 0.7,
+     "est_clicks_28d": 0.7,
      "confidence": 0.3,
      "adjusted_monthly_clicks": 0.2,
      "effort_weeks": 2,
-     "score": 1.44
+     "score": 1.31,
+     "action_key": "index-discovery"
     },
     {
      "type": "index_discovery",
      "area": "Indexation",
      "title": "2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
      "page": "",
-     "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+     "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
      "owner": "agent",
      "raw_monthly_clicks": 0.0,
+     "est_clicks_28d": 0.0,
      "confidence": 0.3,
      "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 2,
-     "score": 0.02
+     "score": 0.02,
+     "action_key": "index-stale_verdicts"
+    },
+    {
+     "type": "index_discovery",
+     "area": "Indexation",
+     "title": "111 of 560 published posts (20%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 105 noindexed, medium confidence); 30 sampled indexable pages link to them 29 times: decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, lift noindex on the best); most linked noindexed: /numerology-ancestral-healing/ (2), /life-path-number-4/ (2), /romance-compatibility-calculator/ (2)",
+     "page": "",
+     "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
+     "owner": "owner",
+     "raw_monthly_clicks": 0.0,
+     "est_clicks_28d": 0.0,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.0,
+     "effort_weeks": 2,
+     "score": 0.0,
+     "action_key": "index-noindex_live"
     }
    ]
   },
@@ -144,15 +175,17 @@
     {
      "type": "index_concentrate",
      "area": "Indexation",
-     "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 12 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+     "title": "concentrate: Google indexes 48 of 474 URLs (10%). Merge or noindex the weakest 13 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
      "page": "",
-     "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+     "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
      "owner": "owner",
      "raw_monthly_clicks": 0.3,
+     "est_clicks_28d": 0.3,
      "confidence": 0.3,
      "adjusted_monthly_clicks": 0.1,
      "effort_weeks": 4,
-     "score": 0.31
+     "score": 0.3,
+     "action_key": "index-concentrate"
     }
    ]
   }
@@ -160,48 +193,80 @@
  "other": {
   "ai_visibility": [
    {
-    "id": 47,
-    "action": "add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/",
-    "owner": "Eng"
+    "id": 158,
+    "action": "Stop bulk date changes: 255 of 450 posts (57%) on mysticaldigits.com changed their sitemap date on 2026-11-30, 10 of them engine saves. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+    "owner": "owner",
+    "priority": "P3",
+    "value": 0.0,
+    "unit": "clicks/28d"
    },
    {
-    "id": 48,
-    "action": "add FAQPage schema on 31 new/updated page(s), e.g. /the-numerology-of-angel-numbers-what-do-angel-numbers-mean/",
-    "owner": "Eng"
+    "id": 47,
+    "action": "add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/",
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
    },
    {
     "id": 55,
     "action": "set name on homepage schema to \"Mystical Digits\"",
-    "owner": "Eng"
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
    }
   ],
   "monetization": [
    {
     "id": 21,
     "action": "add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/",
-    "owner": "owner"
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
    },
    {
     "id": 22,
     "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /best-numerology-calculator/",
-    "owner": "owner"
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
    },
    {
     "id": 134,
     "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /life-path-numbers/",
-    "owner": "owner"
+    "owner": "owner",
+    "priority": "P3",
+    "value": null,
+    "unit": null
    }
   ],
   "search_hygiene": [
    {
-    "id": 49,
-    "action": "shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/",
-    "owner": "Eng"
+    "id": 225,
+    "action": "restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/",
+    "owner": "owner",
+    "priority": "P3",
+    "value": 0.0,
+    "unit": "clicks/28d"
    },
    {
-    "id": 50,
-    "action": "use exactly one H on 1 new/updated page(s), e.g. /blog-articles/",
-    "owner": "Eng"
+    "id": 49,
+    "action": "shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/",
+    "owner": "owner",
+    "priority": "P3",
+    "value": 17.0,
+    "unit": "pages"
+   },
+   {
+    "id": 224,
+    "action": "shorten the meta description on 3 new/updated page(s), e.g. /the-zodiac-signs-and-their-compatibility/",
+    "owner": "owner",
+    "priority": "P4",
+    "value": 3.0,
+    "unit": "pages"
    }
   ]
  },
@@ -301,67 +366,182 @@
   {
    "type": "index_discovery",
    "area": "Indexation",
-   "title": "175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
+   "title": "163 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
    "page": "",
-   "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+   "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
    "owner": "agent",
-   "raw_monthly_clicks": 0.8,
+   "raw_monthly_clicks": 0.7,
+   "est_clicks_28d": 0.7,
    "confidence": 0.3,
    "adjusted_monthly_clicks": 0.2,
    "effort_weeks": 2,
-   "score": 1.44
+   "score": 1.31,
+   "action_key": "index-discovery"
   },
   {
    "type": "index_concentrate",
    "area": "Indexation",
-   "title": "concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 12 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
+   "title": "concentrate: Google indexes 48 of 474 URLs (10%). Merge or noindex the weakest 13 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
    "page": "",
-   "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+   "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
    "owner": "owner",
    "raw_monthly_clicks": 0.3,
+   "est_clicks_28d": 0.3,
    "confidence": 0.3,
    "adjusted_monthly_clicks": 0.1,
    "effort_weeks": 4,
-   "score": 0.31
+   "score": 0.3,
+   "action_key": "index-concentrate"
   },
   {
    "type": "index_discovery",
    "area": "Indexation",
    "title": "2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
    "page": "",
-   "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+   "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.3,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 2,
-   "score": 0.02
+   "score": 0.02,
+   "action_key": "index-stale_verdicts"
   },
   {
    "type": "index_utility",
    "area": "Indexation",
-   "title": "drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
+   "title": "drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
    "page": "",
-   "evidence": "47/474 indexed · value measured: 1 clicks over 47 indexed pages in 28 days",
+   "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
    "owner": "Eng",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.5,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "index-utility_in_sitemap"
+  },
+  {
+   "type": "index_discovery",
+   "area": "Indexation",
+   "title": "111 of 560 published posts (20%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 105 noindexed, medium confidence); 30 sampled indexable pages link to them 29 times: decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, lift noindex on the best); most linked noindexed: /numerology-ancestral-healing/ (2), /life-path-number-4/ (2), /romance-compatibility-calculator/ (2)",
+   "page": "",
+   "evidence": "48/474 indexed · value measured: 1 clicks over 48 indexed pages in 28 days",
+   "owner": "owner",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 2,
+   "score": 0.0,
+   "action_key": "index-noindex_live"
   },
   {
    "type": "bing_index",
    "area": "Indexation",
-   "title": "Bing indexes 3,692 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "title": "Bing indexes 3,693 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
    "page": "",
-   "evidence": "3,692 in Bing's index vs 474 sitemap URLs (8x); not valued in clicks",
+   "evidence": "3,693 in Bing's index vs 474 sitemap URLs (8x); not valued in clicks",
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.5,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "bing-bing_bloat"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /how-to-calculate-your-gift-number-in-numerology/ from /numerology-spiritual-gifts/",
+   "page": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /how-to-learn-numerology-free/ from /best-books-to-learn-chaldean-numerology/",
+   "page": "https://mysticaldigits.com/how-to-learn-numerology-free/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /demystifying-natal-astrology-understanding-your-birth-chart/ from ",
+   "page": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /numerology-marriage-compatibility/ from ",
+   "page": "https://mysticaldigits.com/numerology-marriage-compatibility/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /how-numerology-can-help-you-manifest-your-dreams/ from ",
+   "page": "https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /how-to-use-numerology-to-make-better-decisions/ from ",
+   "page": "https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
   },
   {
    "type": "links",
@@ -371,101 +551,207 @@
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
   },
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /what-is-my-master-number-in-numerology/ from /the-power-trio-decoding-numerology-numbers-11-22-and-33/",
-   "page": "https://mysticaldigits.com/what-is-my-master-number-in-numerology/",
+   "title": "link /numerology-name-change-after-divorce/ from ",
+   "page": "https://mysticaldigits.com/numerology-name-change-after-divorce/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
   },
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /exploring-compatibility-with-life-path-number-33/ from /the-power-of-life-path-number-1-2/",
-   "page": "https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/",
+   "title": "link /astrology-and-dream-interpretation/ from /astrology-for-beginners-guide/",
+   "page": "https://mysticaldigits.com/astrology-and-dream-interpretation/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
   },
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /compatibility-check-life-path-numbers-6-and-9/ from /the-power-of-life-path-number-1-2/",
-   "page": "https://mysticaldigits.com/compatibility-check-life-path-numbers-6-and-9/",
+   "title": "link /the-numerology-of-angel-numbers-what-do-angel-numbers-mean/ from /the-numerology-of-your-money-how-to-attract-abundance/",
+   "page": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
   },
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /how-calculate-numerology-for-name/ from /calculate-destiny-number-by-name/",
-   "page": "https://mysticaldigits.com/how-calculate-numerology-for-name/",
+   "title": "link /zodiac-12-september-sign/ from ",
+   "page": "https://mysticaldigits.com/zodiac-12-september-sign/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
   },
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /numerology-house-number-1-meaning/ from /house-numerology-calculator-guide/",
-   "page": "https://mysticaldigits.com/numerology-house-number-1-meaning/",
+   "title": "link /astrological-number-a-guide-to-understanding-its-significance/ from /astrology-and-life-purpose/",
+   "page": "https://mysticaldigits.com/astrological-number-a-guide-to-understanding-its-significance/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
   },
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /discover-compatibility-between-life-path-3-and-11/ from /the-power-of-life-path-number-1-2/",
-   "page": "https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/",
+   "title": "link /numerology-in-relationship-counseling/ from ",
+   "page": "https://mysticaldigits.com/numerology-in-relationship-counseling/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
   },
   {
    "type": "links",
    "area": "Internal links",
-   "title": "link /numerology-mastery-number-33-meaning/ from /the-power-trio-decoding-numerology-numbers-11-22-and-33/",
-   "page": "https://mysticaldigits.com/numerology-mastery-number-33-meaning/",
+   "title": "link /the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/ from /angel-number-888-meaning-money-career-manifestation/",
+   "page": "https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/",
    "evidence": "not indexed (discovered)",
    "owner": "agent",
    "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
    "confidence": 0.35,
    "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 1,
-   "score": 0.0
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /numerology-and-mindfulness/ from ",
+   "page": "https://mysticaldigits.com/numerology-and-mindfulness/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /astrology-and-self-discovery/ from /numerology-number-meanings-1-9/",
+   "page": "https://mysticaldigits.com/astrology-and-self-discovery/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /calculate-your-soul-number-with-our-free-calculator/ from /soul-urge-personal-profiles/",
+   "page": "https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /how-to-use-numerology-to-plan-important-events-like-weddings/ from ",
+   "page": "https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /the-zodiac-signs-and-their-animals/ from ",
+   "page": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
+  },
+  {
+   "type": "links",
+   "area": "Internal links",
+   "title": "link /esoteric-numerology-spiritual-pathways/ from ",
+   "page": "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways/",
+   "evidence": "not indexed (discovered)",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.0,
+   "est_clicks_28d": 0.0,
+   "confidence": 0.35,
+   "adjusted_monthly_clicks": 0.0,
+   "effort_weeks": 1,
+   "score": 0.0,
+   "action_key": "links-plan"
   }
  ]
 }

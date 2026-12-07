@@ -1538,5 +1538,12 @@
   "kept_modified": true,
   "at": "2026-12-06T03:36:02Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
  }
 ]

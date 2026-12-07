@@ -1,9 +1,12 @@
-Non-overlapping estimate: **+1 organic clicks a month** across 5 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /outdoor-cooling-solutions/ from )
 - Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "- outdoormisting.com" from the SEO title template (fixes 18 titles over 65 characters at once))
-  - drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
-  - drop "- outdoormisting.com" from the SEO title template (fixes 18 titles over 65 characters at once) · +0/mo adj. · 50% conf. · 1w
+  - link /outdoor-cooling-solutions/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /benefits-outdoor-cooling-solutions/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /troubleshooting-outdoor-cooling-solutions/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /choosing-right-outdoor-cooling-solution/ from  · +0/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 - One URL per query: merge split pages and redirect the rest (driver: Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing)
@@ -16,10 +19,10 @@ Non-overlapping estimate: **+1 organic clicks a month** across 5 pages after con
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /cost-efficiency-outdoor-cool · +0/mo adj. · 25% conf. · 4w
-  - make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /environmenta · +0/mo adj. · 25% conf. · 4w
-  - make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /outdoor-cool · +0/mo adj. · 25% conf. · 4w
-  - make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /installation · +0/mo adj. · 25% conf. · 4w
+  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /outdoor-cooling-solutions-ho · +0/mo adj. · 25% conf. · 4w
+  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /installation-tips-outdoor-co · +0/mo adj. · 25% conf. · 4w
 
 **Monetization** (not valued in clicks)
-- #23 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/
-- #24 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/
+- #23 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ · P3 · unvalued
+- #24 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ · P3 · unvalued
+- #279 owner: check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robot · P3 · unvalued

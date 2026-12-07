@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "changes": [
   {
    "date": "2026-11-30",
@@ -216,14 +216,287 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/deserted-location-horror-scenarios/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/coming-of-age-ya-story-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/overcoming-fear-journal-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/time-dilation-and-space-travel-consequences/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-harlem-renaissance-culture-and-creativity/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/life-balance-journal-prompts/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/dystopian-society-scenarios/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/futuristic-technology-and-innovations/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-secret-society-conspiracy/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-art-of-letting-go/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/celebrating-everyday-moments/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/echoes-of-the-ancestors/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-symphony-of-the-streets/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-fabric-of-friendship/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-ethics-of-artificial-intelligence/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/the-influence-of-music-on-culture/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/world-war-ii-untold-stories/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"World War II\" → https://efficientgptprompts.com/world-war-ii-untold-stories/ (not visible yet); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-02",
+   "url": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"young adult fiction\" → https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/; modified date moved (AEO helper not inst",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-09"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"young adult fiction\" → https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/; modified date moved (AEO helper not inst",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#207 replace the intro on https://efficientgptprompts.com/historical-events-report-prompts/ with the drafted answer to \"how to write a paper on h",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
   }
  ],
  "by_type": {
   "fix:faq_schema": {
-   "changes": 24,
+   "changes": 48,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_links": {
+   "changes": 3,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:docs pass": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
  }
 }

@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "domain": "plantastichaven.com",
  "status": "not_tracked",
- "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-06..2026-12-03",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-07..2026-12-04",
  "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-06",
-  "end": "2026-12-03",
+  "start": "2026-11-07",
+  "end": "2026-12-04",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "USD",
  "organic": {
   "channel": "Organic Search",
-  "sessions": 35,
+  "sessions": 40,
   "revenue": null,
   "ad_impressions": 0
  },
  "all_channels": {
-  "sessions": 291,
+  "sessions": 325,
   "revenue": null,
   "ad_impressions": 0
  },
@@ -41,7 +41,7 @@
   {
    "key": "no_affiliate_click_events",
    "gap": "Affiliate clicks are not measured",
-   "evidence": "137 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-06..2026-12-03",
+   "evidence": "137 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-07..2026-12-04",
    "fix": "Turn on Enhanced measurement > Outbound clicks in GA4, or send an affiliate_click event from the links",
    "owner": "owner"
   },
@@ -63,7 +63,7 @@
  "source": {
   "kind": "ga4",
   "property": "378647208",
-  "pulled": "2026-12-06",
+  "pulled": "2026-12-07",
   "time_zone": "America/Los_Angeles"
  }
 }

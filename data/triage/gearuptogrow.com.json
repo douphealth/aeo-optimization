@@ -1,18 +1,18 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "urls": 502,
  "counts": {
-  "indexable-not-indexed": 71,
+  "indexable-not-indexed": 69,
   "robots-blocked": 1,
   "unclassified": 4,
   "redirect": 246,
   "missing-no-known-value": 142,
-  "healthy-indexed": 38
+  "healthy-indexed": 40
  },
  "risk": {
-  "high": 13,
-  "medium": 451,
-  "low": 38
+  "high": 12,
+  "medium": 450,
+  "low": 40
  },
  "status_sources": {
   "crawl": 109,
@@ -38,5 +38,85 @@
    "sources": "bing-issue",
    "in_indexation": false
   }
- ]
+ ],
+ "noindex_review": {
+  "checked": "2026-12-07",
+  "posts": 94,
+  "outside": 10,
+  "groups": {
+   "lift_noindex": {
+    "count": 0,
+    "urls": []
+   },
+   "merge_301": {
+    "count": 0,
+    "urls": []
+   },
+   "gone_410": {
+    "count": 10,
+    "urls": [
+     {
+      "url": "https://gearuptogrow.com/productivity/sixty-second-focus-reset/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/productivity/exhale-comfort-ladder/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/productivity/zero-initiation-stack/",
+      "inlinks": 2,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/productivity/discrimination-first-mixing-ratio/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/productivity/generative-friction/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/productivity/morning-signal-ladder/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/productivity/cortisol-to-parasympathetic-shift-protocol/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/productivity/presence-contract-cycle/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/productivity/attention-recovery-ladder/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://gearuptogrow.com/mental-wellness/mental-evolution/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     }
+    ]
+   }
+  }
+ }
 }

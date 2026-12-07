@@ -1,23 +1,23 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "mode": "period-over-period (api)",
  "property": "sc-domain:efficientgptprompts.com",
  "window": [
-  "2026-10-31",
-  "2026-11-27"
+  "2026-11-07",
+  "2026-12-04"
  ],
  "prior": [
-  "2026-10-03",
-  "2026-10-30"
+  "2026-10-10",
+  "2026-11-06"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 11,
-  "clicks_prior": 3,
-  "impressions": 1486,
-  "impressions_prior": 830,
-  "position": 27.38,
-  "position_prior": 47.16,
+  "clicks": 8,
+  "clicks_prior": 8,
+  "impressions": 1833,
+  "impressions_prior": 667,
+  "position": 29.39,
+  "position_prior": 52.85,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -36,12 +36,30 @@
    "priority": "unrated",
    "est_clicks": 0.2,
    "basis": "est.",
-   "evidence": "3 URLs share 70 impr.: /prompt-testing-methodology/ 14%, /promptgrade/ 33%, / 53%",
+   "evidence": "3 URLs share 80 impr.: /prompt-testing-methodology/ 10%, / 54%, /promptgrade/ 36%",
    "action": "Consolidate \"prompt score\" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check."
   }
  ],
  "declining_source": "page totals",
  "breakdown": [
+  {
+   "query": "adventure story ideas",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 5.0
+    },
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 7.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
   {
    "query": "ai consultancy project template",
    "clicks": 0,
@@ -49,7 +67,7 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 98.0
+     "position": 95.33
     }
    },
    "countries": [],
@@ -63,19 +81,6 @@
      "clicks": 0,
      "share": 0.0,
      "position": 18.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "ai prompt analyzer",
-   "clicks": 0,
-   "devices": {
-    "mobile": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 46.0
     }
    },
    "countries": [],
@@ -101,12 +106,13 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 88.73
+     "position": 90.52
     }
    },
    "countries": [],
    "note": ""
   }
  ],
- "not_evaluated": []
+ "not_evaluated": [],
+ "held": ""
 }

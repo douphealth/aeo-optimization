@@ -1,0 +1,153 @@
+{
+ "status": "measured",
+ "checked": "2026-12-07",
+ "posts": 94,
+ "in_sitemap": 84,
+ "outside": 10,
+ "share": 0.106,
+ "inlink_sources": 30,
+ "inlinks_total": 11,
+ "outside_urls": [
+  {
+   "url": "https://gearuptogrow.com/productivity/sixty-second-focus-reset/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptogrow.com/blog/",
+    "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/"
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/exhale-comfort-ladder/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptogrow.com/blog/",
+    "https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/"
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/zero-initiation-stack/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptogrow.com/blog/",
+    "https://gearuptogrow.com/productivity/best-habit-tracker-apps/"
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/discrimination-first-mixing-ratio/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptogrow.com/blog/"
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/generative-friction/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptogrow.com/blog/"
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/morning-signal-ladder/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptogrow.com/blog/"
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/cortisol-to-parasympathetic-shift-protocol/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptogrow.com/blog/"
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/presence-contract-cycle/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptogrow.com/blog/"
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/attention-recovery-ladder/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/mental-evolution/",
+   "inlinks": 0,
+   "linked_from": []
+  }
+ ],
+ "sample": [
+  {
+   "url": "https://gearuptogrow.com/productivity/sixty-second-focus-reset/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/sixty-second-focus-reset/",
+   "noindex": true,
+   "inlinks": 2
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/exhale-comfort-ladder/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/exhale-comfort-ladder/",
+   "noindex": true,
+   "inlinks": 2
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/zero-initiation-stack/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/zero-initiation-stack/",
+   "noindex": true,
+   "inlinks": 2
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/discrimination-first-mixing-ratio/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/discrimination-first-mixing-ratio/",
+   "noindex": true,
+   "inlinks": 1
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/generative-friction/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/generative-friction/",
+   "noindex": true,
+   "inlinks": 1
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/morning-signal-ladder/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/morning-signal-ladder/",
+   "noindex": true,
+   "inlinks": 1
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/cortisol-to-parasympathetic-shift-protocol/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/cortisol-to-parasympathetic-shift-protocol/",
+   "noindex": true,
+   "inlinks": 1
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/presence-contract-cycle/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/presence-contract-cycle/",
+   "noindex": true,
+   "inlinks": 1
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/attention-recovery-ladder/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/attention-recovery-ladder/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/mental-evolution/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/mental-wellness/mental-evolution/",
+   "noindex": true,
+   "inlinks": 0
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "actions": [
+  {
+   "title": "internal_redirect on https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "link_target": "",
+   "action_type": "internal-link",
+   "evidence": "the post links to an address of the site that answers 301/308 with a final 200, self-canonical page (crawler redirect check, verified live before the edit)",
+   "validation": "re-fetch the live page as Googlebot, past page caches, and find the links pointing at the final address",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/affiliatemarketingforsuccess.com/<post id>-2026-12-07-internal_redirect.html before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  }
+ ],
+ "validation": {
+  "actions_checked": 1,
+  "errors": [],
+  "warnings": [],
+  "status": "ready"
+ }
+}

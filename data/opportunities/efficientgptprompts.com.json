@@ -1,15 +1,18 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "items": [
   {
    "type": "template",
    "page": "",
    "query": "",
+   "suffix": "| EfficientGPTPrompts",
    "clicks": 0,
    "impressions": 0,
    "position": 0,
    "action": "drop \"| EfficientGPTPrompts\" from the SEO title template (fixes 24 titles over 65 characters at once)",
-   "impact": 60.0
+   "impact": null
   }
- ]
+ ],
+ "last_new_page": "",
+ "new_pages_held": 0
 }

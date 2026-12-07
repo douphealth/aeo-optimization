@@ -1,5 +1,5 @@
 {
- "day": "2026-12-06",
+ "day": "2026-12-07",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -61,6 +61,12 @@
     "modified": 10,
     "share": 0.02,
     "engine": 0
+   },
+   {
+    "date": "2026-12-06",
+    "modified": 9,
+    "share": 0.018,
+    "engine": 0
    }
   ],
   "max_share": 0.537,
@@ -71,7 +77,7 @@
    "owner_modified": 175,
    "engine": 0,
    "posts": 501,
-   "visible": 170,
+   "visible": 167,
    "clicks_28d": 0,
    "urls": [
     "https://gearuptofit.com/review/amazfit-balance-2/",
@@ -112,7 +118,6 @@
     "https://gearuptofit.com/review/on-cloudsurfer-2/",
     "https://gearuptofit.com/review/adidas-adios-pro-4-vs-nike-alphafly-3/",
     "https://gearuptofit.com/review/garmin-forerunner-970/",
-    "https://gearuptofit.com/review/oneplus-watch-3/",
     "https://gearuptofit.com/review/garmin-fenix-8-pro/",
     "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
     "https://gearuptofit.com/review/garmin-venu-4/",
@@ -123,7 +128,8 @@
     "https://gearuptofit.com/review/puma-magmax-2/",
     "https://gearuptofit.com/review/garmin-venu-x1/",
     "https://gearuptofit.com/review/suunto-vertical-2-2/",
-    "https://gearuptofit.com/review/saucony-endorphin-azura/"
+    "https://gearuptofit.com/review/saucony-endorphin-azura/",
+    "https://gearuptofit.com/review/amazfit-t-rex-ultra-2/"
    ]
   }
  },
@@ -859,6 +865,7 @@
    "title": "Garmin Venu 4 Review: Features, ECG, Flashlight and Battery | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology",
     "own_photos",
     "citations"
@@ -932,6 +939,7 @@
    "title": "COROS APEX 4 Review 2025: Rugged, Advanced & Unbeatable? | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology",
     "citations"
    ],
@@ -1047,6 +1055,7 @@
    "title": "HOKA Bondi 9 Review 2026: Specs, Fit and Value | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology",
     "citations"
    ],
@@ -1081,6 +1090,7 @@
    "title": "Puma MagMax 2 Reviewed: Lighter, Bouncier High‑Stack Trainer | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology",
     "own_photos"
    ],
@@ -2006,6 +2016,7 @@
    "title": "Top 10 Plant-Based Pre-Workout Foods for Natural Energy Boost | GearUpToFit",
    "intent": "list",
    "missing": [
+    "first_hand",
     "methodology"
    ],
    "affiliate_links": 4,
@@ -2127,7 +2138,7 @@
   },
   {
    "url": "https://gearuptofit.com/review/new-balance-1080v15/",
-   "title": "New Balance 1080v15 Review: Plush Daily Trainer Tested | GearUpToFit",
+   "title": "New Balance 1080v15 Review: Plush Daily Trainer | GearUpToFit",
    "intent": "review",
    "missing": [
     "first_hand",
@@ -2490,6 +2501,7 @@
    "title": "Upright GO S Features: Improve Your Posture & Back Health Quickly | GearUpToFit",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology",
     "own_photos"
    ],
@@ -2637,6 +2649,7 @@
    "title": "Breaking News: Effective Fast Meal Plans for Rapid Fat Loss! | GearUpToFit",
    "intent": "list",
    "missing": [
+    "first_hand",
     "methodology",
     "citations"
    ],

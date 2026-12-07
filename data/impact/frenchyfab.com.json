@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "changes": [
   {
    "date": "2026-11-30",
@@ -216,14 +216,332 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/leash-training-french-bulldogs/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/french-bulldog-health-101-guide/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/crate-training-french-bulldog-guide/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/contact-us/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/french-bulldog-celebrities/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+   "type": "fix:faq_schema",
+   "from": "",
+   "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"pet insurance\" → https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/; confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 175 to 147 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://frenchyfab.com/frenchie-asmr/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 170 to 82 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#148 shorten the meta description on 3 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#191 replace the intro on https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/ with the drafted answer to \"French Bulldog History: Whe",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://frenchyfab.com/french-bulldog-product-hub/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#221 add Article/BlogPosting schema on 2 new/updated page(s), e.g. /french-bulldog-product-hub/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
   }
  ],
  "by_type": {
   "fix:faq_schema": {
-   "changes": 24,
+   "changes": 47,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_links": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:meta_trim": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_redirect": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:publish-to-index": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:docs pass": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
  }
 }

@@ -1,18 +1,73 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "sitemap_urls": 161,
  "source": "api",
- "pulled": "2026-11-30",
- "crawl_end": "2026-11-29",
- "in_index": 2367,
- "in_index_28d_ago": 2402,
- "crawled_7d": 4958,
+ "pulled": "2026-12-07",
+ "crawl_end": "2026-12-06",
+ "in_index": 2481,
+ "in_index_28d_ago": 2367,
+ "crawled_7d": 3875,
  "code_5xx": 1,
- "code_4xx": 10,
+ "code_4xx": 6,
  "blocked_by_robots": 14,
  "code_5xx_7d_ago": 1,
  "code_5xx_28d_ago": 13,
- "crawled_per_day": 708,
+ "crawled_per_day": 554,
+ "in_index_trend": [
+  {
+   "date": "2026-09-13",
+   "in_index": 1863
+  },
+  {
+   "date": "2026-09-20",
+   "in_index": 1939
+  },
+  {
+   "date": "2026-09-27",
+   "in_index": 2126
+  },
+  {
+   "date": "2026-10-04",
+   "in_index": 2256
+  },
+  {
+   "date": "2026-10-11",
+   "in_index": 2336
+  },
+  {
+   "date": "2026-10-18",
+   "in_index": 2343
+  },
+  {
+   "date": "2026-10-25",
+   "in_index": 2413
+  },
+  {
+   "date": "2026-11-01",
+   "in_index": 2402
+  },
+  {
+   "date": "2026-11-08",
+   "in_index": 2367
+  },
+  {
+   "date": "2026-11-15",
+   "in_index": 2350
+  },
+  {
+   "date": "2026-11-22",
+   "in_index": 2341
+  },
+  {
+   "date": "2026-11-29",
+   "in_index": 2367
+  },
+  {
+   "date": "2026-12-06",
+   "in_index": 2481
+  }
+ ],
+ "redirect_patterns": [],
  "issue_urls": 0,
  "errors_by_type": {},
  "sitemap_errors": [],
@@ -22,24 +77,32 @@
   {
    "url": "https://plantastichaven.com/wp-content/uploads/2026/08/plant-care-checklist-v1.0-20260802.pdf",
    "clicks": 2.0,
-   "impressions": 72.0
+   "impressions": 74.0
   }
  ],
  "traffic": {
-  "end": "2026-11-28",
-  "clicks": 16,
-  "clicks_prior": 22,
-  "impressions": 3142,
-  "impressions_prior": 2961
+  "end": "2026-12-05",
+  "clicks": 13,
+  "clicks_prior": 18,
+  "impressions": 3276,
+  "impressions_prior": 3038
  },
- "submitted_7d": 100,
- "submitted_total": 100,
+ "submitted_7d": 61,
+ "submitted_total": 161,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 2,367 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "2,367 in Bing's index vs 161 sitemap URLs (15x)"
+   "action": "Bing indexes 2,481 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "2,481 in Bing's index vs 161 sitemap URLs (15x)"
   }
+ ],
+ "evaluated": [
+  "bing_5xx",
+  "bing_bloat",
+  "bing_index_drop",
+  "bing_outside_sitemap",
+  "bing_sitemap_errors",
+  "bing_sitemap_redirects"
  ]
 }

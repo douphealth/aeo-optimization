@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "changes": [
   {
    "date": "2026-11-30",
@@ -54,14 +54,278 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptogrow.com/mental-wellness/stress-response/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"stress response\" → https://gearuptogrow.com/mental-wellness/stress-response/; modified date moved (AEO helper not installed); not visible on the live page yet ",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptogrow.com/personal-development/goal-achievement/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"goal achievement\" → https://gearuptogrow.com/personal-development/goal-achievement/; not visible on the live page yet (cache?); confirmed on a cache-bypassing ",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptogrow.com/personal-development/morning-routine/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"morning routine\" → https://gearuptogrow.com/personal-development/morning-routine/; confirmed on the live page",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-02",
+   "url": "https://gearuptogrow.com/personal-development/morning-routine/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"morning routine\" → https://gearuptogrow.com/personal-development/morning-routine/; not visible on the live page yet (cache?); confirmed on a cache-bypassing fe",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-09"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://gearuptogrow.com/personal-development/morning-routine/",
+   "type": "fix:unlink",
+   "from": "",
+   "to": "removed 1 engine link(s), text kept; the live page still shows a link to the target (cache?)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/health/mental-health-sleep/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/mental-wellness/stress-creativity/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/personal-development/stop-excuses/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/personal-development/success-habits/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/productivity/motivational-quotes/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/productivity/productivity-mindset/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/productivity/time-management/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/learning-development/self-expression/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-12"
+  },
+  {
+   "date": "2026-11-28",
+   "url": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+   "type": "action:seo:striking",
+   "from": "",
+   "to": "#6 answer \"time blocking\" in its own H2 with a 40-60 word direct answer, and use the query in the title on /productivity/time-blocking-guide/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-05"
+  },
+  {
+   "date": "2026-11-28",
+   "url": "https://gearuptogrow.com/blog/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#39 add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-05"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+   "type": "action:seo:striking",
+   "from": "",
+   "to": "#70 answer \"time blocking\" in its own H2 with a 40-60 word direct answer, and use the query in the title on /productivity/time-blocking-guide/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-07"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptogrow.com/blog/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#145 add Article/BlogPosting schema on 2 new/updated page(s), e.g. /blog/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#180 replace the intro on https://gearuptogrow.com/productivity/best-habit-tracker-apps/ with the drafted answer to \"best habit tracker app\"",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#181 replace the intro on https://gearuptogrow.com/productivity/free-time-blocking-template/ with the drafted answer to \"Free Time Blocking Templ",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-01",
+   "url": "https://gearuptogrow.com/productivity/context-switching/",
+   "type": "action:docs pass",
+   "from": "",
+   "to": "#182 replace the intro on https://gearuptogrow.com/productivity/context-switching/ with the drafted answer to \"context switching\"",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-08"
+  },
+  {
+   "date": "2026-12-03",
+   "url": "https://gearuptogrow.com/blog/",
+   "type": "action:publish-to-index",
+   "from": "",
+   "to": "#213 add Article/BlogPosting schema on 4 new/updated page(s), e.g. /blog/",
+   "source": "tracker",
+   "status": "measuring: first full window after the change ends about 2027-01-10"
   }
  ],
  "by_type": {
   "fix:faq_schema": {
    "changes": 6,
    "measured": 0,
+   "confounded": 0,
    "median_lift": null,
-   "click_gain": 0.0
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_links": {
+   "changes": 4,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:unlink": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_redirect": {
+   "changes": 10,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:seo:striking": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:publish-to-index": {
+   "changes": 3,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "action:docs pass": {
+   "changes": 3,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
  }
 }

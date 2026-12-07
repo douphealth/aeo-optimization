@@ -1,0 +1,66 @@
+{
+ "status": "measured",
+ "checked": "2026-12-07",
+ "posts": 150,
+ "in_sitemap": 146,
+ "outside": 4,
+ "share": 0.027,
+ "inlink_sources": 30,
+ "inlinks_total": 2,
+ "outside_urls": [
+  {
+   "url": "https://frenchyfab.com/understanding-macronutrients-for-french-bulldogs/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/"
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/best-french-bulldog-toys-guide/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://frenchyfab.com/french-bulldog-vaccination-guide/"
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-eating-habits/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://frenchyfab.com/low-calorie-treats-french-bulldogs/",
+   "inlinks": 0,
+   "linked_from": []
+  }
+ ],
+ "sample": [
+  {
+   "url": "https://frenchyfab.com/understanding-macronutrients-for-french-bulldogs/",
+   "status": 200,
+   "final_url": "https://frenchyfab.com/understanding-macronutrients-for-french-bulldogs/",
+   "noindex": true,
+   "inlinks": 1
+  },
+  {
+   "url": "https://frenchyfab.com/best-french-bulldog-toys-guide/",
+   "status": 200,
+   "final_url": "https://frenchyfab.com/best-french-bulldog-toys-guide/",
+   "noindex": true,
+   "inlinks": 1
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-eating-habits/",
+   "status": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-eating-habits/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://frenchyfab.com/low-calorie-treats-french-bulldogs/",
+   "status": 200,
+   "final_url": "https://frenchyfab.com/low-calorie-treats-french-bulldogs/",
+   "noindex": true,
+   "inlinks": 0
+  }
+ ]
+}

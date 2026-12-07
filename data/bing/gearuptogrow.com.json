@@ -1,18 +1,113 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "sitemap_urls": 109,
  "source": "api",
- "pulled": "2026-11-30",
- "crawl_end": "2026-11-29",
- "in_index": 2539,
- "in_index_28d_ago": 2549,
- "crawled_7d": 477,
+ "pulled": "2026-12-07",
+ "crawl_end": "2026-12-06",
+ "in_index": 2523,
+ "in_index_28d_ago": 2548,
+ "crawled_7d": 372,
  "code_5xx": 0,
  "code_4xx": 6,
- "blocked_by_robots": 78,
+ "blocked_by_robots": 76,
  "code_5xx_7d_ago": 0,
  "code_5xx_28d_ago": 1,
- "crawled_per_day": 68,
+ "crawled_per_day": 53,
+ "in_index_trend": [
+  {
+   "date": "2026-09-13",
+   "in_index": 2538
+  },
+  {
+   "date": "2026-09-20",
+   "in_index": 2536
+  },
+  {
+   "date": "2026-09-27",
+   "in_index": 2530
+  },
+  {
+   "date": "2026-10-04",
+   "in_index": 2536
+  },
+  {
+   "date": "2026-10-11",
+   "in_index": 2540
+  },
+  {
+   "date": "2026-10-18",
+   "in_index": 2541
+  },
+  {
+   "date": "2026-10-25",
+   "in_index": 2545
+  },
+  {
+   "date": "2026-11-01",
+   "in_index": 2549
+  },
+  {
+   "date": "2026-11-08",
+   "in_index": 2548
+  },
+  {
+   "date": "2026-11-15",
+   "in_index": 2547
+  },
+  {
+   "date": "2026-11-22",
+   "in_index": 2546
+  },
+  {
+   "date": "2026-11-29",
+   "in_index": 2539
+  },
+  {
+   "date": "2026-12-06",
+   "in_index": 2523
+  }
+ ],
+ "redirect_patterns": [
+  {
+   "pattern": "top-level pages",
+   "urls": 82,
+   "checked": 5,
+   "live": {
+    "404": 5
+   },
+   "examples": [
+    "https://gearuptogrow.com/%C3%B0%C5%B8%E2%80%9D%C2%A5clickbank-training-marketing-tips-tricks-%C3%B0%C5%B8%E2%80%98%E2%80%B0clickbank-affiliate-marketing-tools-software%C3%B0%C5%B8%E2%80%98%E2%82%AC",
+    "https://gearuptogrow.com/100-free-secret-quality-traffic-for-affiliate-products-clickbank",
+    "https://gearuptogrow.com/100-great-sex-games"
+   ]
+  },
+  {
+   "pattern": "?page&product= parameters",
+   "urls": 51,
+   "checked": 5,
+   "live": {
+    "410": 5
+   },
+   "examples": [
+    "https://gearuptogrow.com/product/google-pixel?page&product=google-pixel&post_type=product&name=google-pixel&add_to_wishlist=2710",
+    "https://gearuptogrow.com/product/high-performance-rca-voyager-pro-7-inches-16gb-touchscreen-tablet-with-keyboard-case-quad-core-processor-1g-memory-16gb-hard-drive-webcam-wifi-android-tablet-1-year-warranty?page&product=high-performance-rca-voyager-pro-7-inches-16gb-touchscreen-tablet-with-keyboard-case-quad-core-processor-1g-memory-16gb-hard-drive-webcam-wifi-android-tablet-1-year-warranty&post_type=product&name=high-performance-rca-voyager-pro-7-inches-16gb-touchscreen-tablet-with-keyboard-case-quad-core-processor-1g-memory-16gb-hard-drive-webcam-wifi-android-tablet-1-year-warranty&add_to_wishlist=1229",
+    "https://gearuptogrow.com/product/lenovo-15-6-hd-premium-home-and-business-laptop-amd-dual-core-a9-9425-processor-upto-3-7ghz-16gb-ram-1tb-hdd-dvd-rw-amd-radeon-r5-graphics-wifi-hdmi-webcam-bluetooth-windows-10?page&product=lenovo-15-6-hd-premium-home-and-business-laptop-amd-dual-core-a9-9425-processor-upto-3-7ghz-16gb-ram-1tb-hdd-dvd-rw-amd-radeon-r5-graphics-wifi-hdmi-webcam-bluetooth-windows-10&post_type=product&name=lenovo-15-6-hd-premium-home-and-business-laptop-amd-dual-core-a9-9425-processor-upto-3-7ghz-16gb-ram-1tb-hdd-dvd-rw-amd-radeon-r5-graphics-wifi-hdmi-webcam-bluetooth-windows-10&add_to_wishlist=490"
+   ]
+  },
+  {
+   "pattern": "?product= parameters",
+   "urls": 22,
+   "checked": 5,
+   "live": {
+    "410": 5
+   },
+   "examples": [
+    "https://gearuptogrow.com/?product=all-new-fire-hd-10-tablet-10-1-1080p-full-hd-display&post_type=product&name=all-new-fire-hd-10-tablet-10-1-1080p-full-hd-display&add_to_wishlist=1205",
+    "https://gearuptogrow.com/?product=apple-13in-macbook-air-1-8ghz-intel-core-i5-dual-core-processor-8gb-ram-128gb-ssd-mac-os-silver-mqd32ll-a-newest-version-renewed&post_type=product&name=apple-13in-macbook-air-1-8ghz-intel-core-i5-dual-core-processor-8gb-ram-128gb-ssd-mac-os-silver-mqd32ll-a-newest-version-renewed&add_to_wishlist=1752",
+    "https://gearuptogrow.com/?product=apple-iphone-7&post_type=product&name=apple-iphone-7&add_to_wishlist=3003"
+   ]
+  }
+ ],
  "issue_urls": 389,
  "errors_by_type": {
   "4xx": 116,
@@ -24,20 +119,28 @@
  "sitemap_redirects": [],
  "bing_pages_outside_sitemap": [],
  "traffic": {
-  "end": "2026-11-28",
-  "clicks": 3,
+  "end": "2026-12-05",
+  "clicks": 4,
   "clicks_prior": 2,
-  "impressions": 2027,
-  "impressions_prior": 1858
+  "impressions": 2181,
+  "impressions_prior": 1979
  },
- "submitted_7d": 100,
- "submitted_total": 100,
+ "submitted_7d": 14,
+ "submitted_total": 109,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 2,539 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "2,539 in Bing's index vs 109 sitemap URLs (23x); redirecting URLs Bing still crawls: top-level pages (82), ?page&product= parameters (51), ?product= parameters (22)"
+   "action": "Bing indexes 2,523 URLs but the sitemap lists 109: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "2,523 in Bing's index vs 109 sitemap URLs (23x); URLs Bing last crawled as redirects, by pattern: top-level pages (82) no longer redirect: 5 re-checked live answer 404 ×5, ?page&product= parameters (51) no longer redirect: 5 re-checked live answer 410 ×5, ?product= parameters (22) no longer redirect: 5 re-checked live answer 410 ×5"
   }
+ ],
+ "evaluated": [
+  "bing_5xx",
+  "bing_bloat",
+  "bing_index_drop",
+  "bing_outside_sitemap",
+  "bing_sitemap_errors",
+  "bing_sitemap_redirects"
  ]
 }

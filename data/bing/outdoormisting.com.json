@@ -1,18 +1,72 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "sitemap_urls": 21,
  "source": "api",
- "pulled": "2026-11-30",
- "crawl_end": "2026-11-29",
+ "pulled": "2026-12-07",
+ "crawl_end": "2026-12-06",
  "in_index": 27,
  "in_index_28d_ago": 27,
- "crawled_7d": 48,
+ "crawled_7d": 35,
  "code_5xx": 0,
  "code_4xx": 0,
  "blocked_by_robots": 0,
  "code_5xx_7d_ago": 0,
  "code_5xx_28d_ago": 0,
- "crawled_per_day": 7,
+ "crawled_per_day": 5,
+ "in_index_trend": [
+  {
+   "date": "2026-09-13",
+   "in_index": 27
+  },
+  {
+   "date": "2026-09-20",
+   "in_index": 27
+  },
+  {
+   "date": "2026-09-27",
+   "in_index": 27
+  },
+  {
+   "date": "2026-10-04",
+   "in_index": 27
+  },
+  {
+   "date": "2026-10-11",
+   "in_index": 27
+  },
+  {
+   "date": "2026-10-18",
+   "in_index": 27
+  },
+  {
+   "date": "2026-10-25",
+   "in_index": 27
+  },
+  {
+   "date": "2026-11-01",
+   "in_index": 27
+  },
+  {
+   "date": "2026-11-08",
+   "in_index": 27
+  },
+  {
+   "date": "2026-11-15",
+   "in_index": 27
+  },
+  {
+   "date": "2026-11-22",
+   "in_index": 27
+  },
+  {
+   "date": "2026-11-29",
+   "in_index": 27
+  },
+  {
+   "date": "2026-12-06",
+   "in_index": 27
+  }
+ ],
  "issue_urls": 0,
  "errors_by_type": {},
  "sitemap_errors": [],
@@ -20,13 +74,21 @@
  "sitemap_redirects": [],
  "bing_pages_outside_sitemap": [],
  "traffic": {
-  "end": "2026-11-28",
+  "end": "2026-12-05",
   "clicks": 1,
-  "clicks_prior": 4,
-  "impressions": 204,
-  "impressions_prior": 218
+  "clicks_prior": 2,
+  "impressions": 234,
+  "impressions_prior": 186
  },
- "submitted_7d": 21,
+ "submitted_7d": 0,
  "submitted_total": 21,
- "findings": []
+ "findings": [],
+ "evaluated": [
+  "bing_5xx",
+  "bing_bloat",
+  "bing_index_drop",
+  "bing_outside_sitemap",
+  "bing_sitemap_errors",
+  "bing_sitemap_redirects"
+ ]
 }

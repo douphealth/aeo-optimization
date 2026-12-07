@@ -1,0 +1,31 @@
+{
+ "status": "measured",
+ "checked": "2026-12-07",
+ "posts": 135,
+ "in_sitemap": 134,
+ "outside": 1,
+ "share": 0.007,
+ "inlink_sources": 30,
+ "inlinks_total": 4,
+ "outside_urls": [
+  {
+   "url": "https://plantastichaven.com/houseplant-propagation-station/",
+   "inlinks": 4,
+   "linked_from": [
+    "https://plantastichaven.com/can-spider-plants-live-outside/",
+    "https://plantastichaven.com/how-to-propagate-a-philodendron-birkin/",
+    "https://plantastichaven.com/how-to-propagate-philodendron-selloum/",
+    "https://plantastichaven.com/white-princess-philodendron-care/"
+   ]
+  }
+ ],
+ "sample": [
+  {
+   "url": "https://plantastichaven.com/houseplant-propagation-station/",
+   "status": 200,
+   "final_url": "https://plantastichaven.com/houseplant-propagation-station/",
+   "noindex": true,
+   "inlinks": 4
+  }
+ ]
+}
