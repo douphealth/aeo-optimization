@@ -313,6 +313,17 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   posts at one address; one owner action per site asks to trash the unserved copy (never deleted by the engine).
 - New fix records in `data/fixes/<domain>.json`: `meta_trim` (before, after, backup), `internal_redirect` (links, hrefs,
   redirects), `seo_meta` / `seo_meta_revert` (before, after, backup, by); older records may gain `rechecked`.
+- v6 fixer: `internal_404` records (links, unlinked, hrefs, left, changed, dead); `internal_redirect` records gain
+  `changed` (exact keys of the addresses changed). Fixes saved together in one post carry `batch` (the fix kinds of that
+  save) and share `at` and one `backup`. `internal_links` records carry `how` (exact | stem | pair | related). A link
+  the engine changed that is back in its post is one record with result `info` (post_id, href, detail naming the
+  link, e.g. a Link Whisper keyword link) and is not edited again. Backups are `backups/<domain>/<id>-<day>-<fix[+fix…]>.html.gz`
+  (older ones `.html`; `fixer.read_backup` reads both). The corpus cache `.cache/wp/<domain>.json.gz` (aeo/corpus.py) is
+  outside git (the autopilot workflow keeps `.cache/wp` with actions/cache, key `wp-corpus-<run id>-<attempt>`,
+  restore key `wp-corpus-`); deleting it costs one full read. Its `checked` map (exact key -> day, status, location)
+  orders link resolution (never checked, then longest ago, 400 a run) and stands in for a request: a 200 for 7 days,
+  any other answer the same day. A dead link is pointed at a same-slug page only when that page is in the sitemap
+  (data/crawl) and can carry links; an engine Related line whose link goes is removed whole.
 - `data/search/<domain>/ai_referrals_history.csv` (date, property, source, landing, channel, sessions, new_users,
   key_events): append-only; each pull re-fetches the last 3 covered days and replaces only those rows. Two GA4 properties
   of one site are never added unless `ga4_streams: separate`.

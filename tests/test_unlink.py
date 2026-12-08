@@ -58,7 +58,7 @@ def test_unlink_backs_up_saves_and_logs(tmp_path, monkeypatch):
     rec = fixer.unlink(ctx, Site(domain="ex.com"), SRC, TGT, apply=True)
     assert rec["result"] == "saved" and rec["post_id"] == 87992 and "gone from the live page" in rec["detail"]
     assert "aeo-link\" href=\"https://ex.com/running/half-marathon/" not in FakeWP.last
-    assert (tmp_path / rec["backup"]).read_text(encoding="utf-8") == RAW
+    assert rec["backup"].endswith(".html.gz") and fixer.read_backup(tmp_path / rec["backup"]) == RAW
     log = store.read_json(store.data("fixes", "ex.com.json"))
     assert log[-1]["fix"] == "unlink" and log[-1]["result"] == "saved"
 

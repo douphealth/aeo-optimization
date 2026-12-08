@@ -1,0 +1,201 @@
+"""The WordPress corpus cache: a per-site index of every published post and page, kept between runs, so the fixer
+does not download every post's content on every run (46-78 s per large site, measured 2026-12-08).
+
+File: .cache/wp/<domain>.json.gz (relative to the repository or $AEO_HOME; gitignored; the workflow keeps it with
+actions/cache). One entry per post: kind, id, link, modified, modified_gmt, title, a hash of the raw content, the
+linkable prose paragraphs (the text an engine link may go into, aeo.modules.fixer.post_summary) and the internal
+links (absolute href, whether it sits in running text, its class and title). No raw content is kept: every edit is
+made in a fresh copy read from WordPress just before the save.
+
+A sync reads the cheap listing (id, link, modified of every published item, no content), drops what is gone
+(deleted, unpublished), and reads the content of what is new or changed: posts modified after the last sync
+(modified_after, one day of overlap), then by id whatever the listing shows changed that the first read did not
+bring (a new link, a post published with an old date), plus posts a sibling engine or this engine saved since
+(saves that keep the modified date do not show in the listing). A missing, unreadable or week-old cache is
+rebuilt with a full read.
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import time
+from datetime import datetime, timedelta, timezone
+
+from . import store
+
+VERSION = 1
+MAX_AGE = timedelta(days=7)        # older than this (since the last full read): read everything again
+OVERLAP = timedelta(days=1)        # modified_after looks back this far before the newest date seen at the last sync
+RESOLVED_DAYS = 7                  # a link target that answered 200 is not asked again for this long
+OTHER_DAYS = 0                     # ...any other answer (a redirect, a 404) only the same day (0: today's runs)
+
+
+def cache_path(domain: str):
+    return store.path(".cache", "wp", f"{domain.lower().removeprefix('www.')}.json.gz")
+
+
+def content_hash(raw: str) -> str:
+    return hashlib.sha1((raw or "").encode("utf-8")).hexdigest()[:16]
+
+
+def _key(kind: str, pid) -> str:
+    return f"{kind}:{pid}"
+
+
+def load(domain: str) -> dict | None:
+    p = cache_path(domain)
+    try:
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            doc = json.load(f)
+    except (OSError, ValueError, EOFError):
+        return None
+    if not isinstance(doc, dict) or doc.get("version") != VERSION or doc.get("domain") != domain.lower().removeprefix("www.") \
+            or not isinstance(doc.get("posts"), dict):
+        return None
+    return doc
+
+
+def save(domain: str, doc: dict) -> None:
+    p = cache_path(domain)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(p.name + ".tmp")
+    with gzip.open(tmp, "wt", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+    tmp.replace(p)
+
+
+def _parse(value: str) -> datetime | None:
+    try:
+        d = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def entry(post: dict, summarize) -> dict:
+    """The cached form of one post read with its content: no raw, a hash of it, and what summarize(raw, link) says."""
+    return {"kind": post["kind"], "id": post["id"], "link": post["link"], "modified": post.get("modified") or "",
+            "modified_gmt": post.get("modified_gmt") or "", "title": post.get("title") or "",
+            "hash": content_hash(post.get("raw") or ""), **summarize(post.get("raw") or "", post["link"])}
+
+
+class Cache:
+    """One site's corpus for this run. `posts`: key -> entry (raw only on the entries read this run, in `raw`)."""
+
+    def __init__(self, domain: str, doc: dict | None, now: datetime):
+        self.domain, self.now = domain.lower().removeprefix("www."), now
+        self.doc = doc or {}
+        self.posts: dict[str, dict] = {}
+        self.raw: dict[str, str] = {}
+        self.stats: dict = {}
+
+    def full(self, wp, summarize) -> None:
+        self.posts, self.raw = {}, {}
+        for post in wp.all_posts():
+            k = _key(post["kind"], post["id"])
+            self.posts[k] = entry(post, summarize)
+            self.raw[k] = post.get("raw") or ""
+        self.doc = {"version": VERSION, "domain": self.domain, "full_sync": self.now.isoformat(timespec="seconds"),
+                    "checked": self._checked()}
+        self.stats.update(mode="full", read=len(self.posts))
+
+    def incremental(self, wp, summarize, also: set[str]) -> None:
+        cached = self.doc["posts"]
+        listing = {_key(i["kind"], i["id"]): i for i in wp.post_index()}
+        changed = {k for k, i in listing.items() if k not in cached or cached[k].get("link") != i["link"]
+                   or (cached[k].get("modified_gmt") or cached[k].get("modified")) != (i.get("modified_gmt") or i.get("modified"))}
+        want = changed | {k for k in listing if k in also or k.split(":", 1)[1] in also
+                          or (listing[k].get("link") and listing[k]["link"] in also)}
+        got: dict[str, dict] = {}
+        newest = _parse(self.doc.get("max_modified") or "")
+        if changed and newest:            # dated changes: one listing of what moved since the last sync
+            after = (newest - OVERLAP).replace(tzinfo=None).isoformat(timespec="seconds")
+            for post in wp.posts_modified_after(after):
+                k = _key(post["kind"], post["id"])
+                if k in listing:
+                    got[k] = post
+        rest: dict[str, list] = {}
+        for k in sorted(want - set(got)):
+            kind, pid = k.split(":", 1)
+            rest.setdefault(kind, []).append(int(pid))
+        for kind, ids in rest.items():
+            for post in wp.posts_by_ids(kind, ids):
+                got[_key(post["kind"], post["id"])] = post
+        self.posts = {}
+        for k, i in listing.items():
+            if k in got:
+                self.posts[k] = entry(got[k], summarize)
+                self.raw[k] = got[k].get("raw") or ""
+            elif k in cached:
+                self.posts[k] = {**cached[k], "link": i["link"]}
+            # listed but neither cached nor readable by id: left out until the next sync reads it
+        self.stats.update(mode="incremental", listed=len(listing), read=len(got), gone=len(set(cached) - set(listing)),
+                          changed=len(changed))
+
+    def update(self, post: dict, raw: str, summarize) -> None:
+        """After a save: the entry follows the saved content, so the next run does not plan the same edit again."""
+        k = _key(post["kind"], post["id"])
+        self.posts[k] = entry({**post, "raw": raw}, summarize)
+        self.raw[k] = raw
+
+    def _checked(self) -> dict:
+        """exact key -> {"day", "status", "location"} of every address looked at lately (older caches kept only the
+        days of 200s, as "resolved")."""
+        doc = self.doc or {}
+        if isinstance(doc.get("checked"), dict):
+            return doc["checked"]
+        return {k: {"day": d, "status": 200} for k, d in (doc.get("resolved") or {}).items() if isinstance(d, str)}
+
+    def last_checked(self, exact: str) -> str:
+        """The day this address was last resolved ("" when never): the oldest go first, so every address gets its turn."""
+        return str((self._checked().get(exact) or {}).get("day") or "")
+
+    def known(self, exact: str) -> dict | None:
+        """The remembered answer while it still counts: a 200 for RESOLVED_DAYS, any other answer for OTHER_DAYS."""
+        c = self._checked().get(exact)
+        if not isinstance(c, dict) or not c.get("day"):
+            return None
+        days = RESOLVED_DAYS if c.get("status") == 200 else OTHER_DAYS
+        if str(c["day"]) < str((self.now - timedelta(days=days)).date()):
+            return None
+        return {"status": c.get("status"), "location": c.get("location")}
+
+    def remember(self, exact: str, result: dict) -> None:
+        checked = self._checked()
+        checked[exact] = {"day": str(self.now.date()), "status": result.get("status"),
+                          **({"location": result["location"]} if result.get("location") else {})}
+        self.doc["checked"] = checked
+        self.doc.pop("resolved", None)
+
+    def write(self) -> None:
+        since = str((self.now - timedelta(days=RESOLVED_DAYS)).date())
+        mods = [p.get("modified") for p in self.posts.values() if p.get("modified")]
+        doc = {"version": VERSION, "domain": self.domain, "full_sync": self.doc.get("full_sync") or self.now.isoformat(timespec="seconds"),
+               "synced": self.now.isoformat(timespec="seconds"), "max_modified": max(mods) if mods else "",
+               "checked": {k: c for k, c in self._checked().items() if str(c.get("day") or "") >= since},
+               "posts": self.posts}
+        save(self.domain, doc)
+        self.doc = doc
+
+
+def sync(wp, domain: str, summarize, now: datetime | None = None, also=(), log=print) -> Cache:
+    """This run's corpus of `domain`: incremental from the cache when it is there and less than MAX_AGE old (and the
+    client offers the cheap listing), else a full read. `also`: post ids or links to read again whatever their dates
+    say (saves made with the modified date kept), or a function of the last sync's day returning them. Writes the cache back; a failed write is logged, never fatal."""
+    now = now or datetime.now(timezone.utc)
+    began = time.monotonic()
+    doc = load(domain)
+    c = Cache(domain, doc, now)
+    full_at = _parse((doc or {}).get("full_sync") or "")
+    if doc and full_at and now - full_at < MAX_AGE and callable(getattr(wp, "post_index", None)):
+        since = str(doc.get("synced") or doc.get("full_sync") or "")[:10]
+        c.incremental(wp, summarize, {str(a) for a in (also(since) if callable(also) else also)})
+    else:
+        c.full(wp, summarize)
+    c.stats["seconds"] = round(time.monotonic() - began, 1)
+    try:
+        c.write()
+    except OSError as exc:
+        log(f"[{domain}] corpus cache not written ({type(exc).__name__})")
+    return c

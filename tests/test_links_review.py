@@ -43,9 +43,11 @@ def test_a_link_never_writes_over_a_fix_saved_earlier_in_the_run(tmp_path, monke
         {"target": TARGET, "anchors": ["Philodendron Silver Sword"], "sources": [{"url": post["link"]}]}]})
     ctx = SimpleNamespace(cfg=Config(sites=[SITE], auto_fix=["faq_schema", "internal_links"]), day=DAY, log=lambda *a: None, owner="owner")
     out = fixer.run(ctx, SITE, apply=True)
-    assert [r["result"] for r in out["log"]] == ["live", "deferred"]   # one edit per post per run; the link waits
-    assert "FAQPage" in wp.posts[0]["raw"] and len(wp.saved) == 1
-    assert store.path("backups", "example.com", f"3-{DAY}-faq_schema.html").exists()
+    # both changes go into one save of the fresh copy: one backup naming both, one record each
+    assert [(r["fix"], r["result"]) for r in out["log"]] == [("faq_schema", "live"), ("internal_links", "live")]
+    assert "FAQPage" in wp.posts[0]["raw"] and "aeo-link" in wp.posts[0]["raw"] and len(wp.saved) == 1
+    assert fixer.read_backup(store.path("backups", "example.com", f"3-{DAY}-faq_schema+internal_links.html.gz")) ==         "<p>The Philodendron Silver Sword turns silver.</p><h2>FAQ</h2><p>Q?</p>"
+    assert all(r["batch"] == ["faq_schema", "internal_links"] for r in out["log"])
 
 
 def test_the_link_is_made_in_a_fresh_copy_of_the_post(tmp_path, monkeypatch):

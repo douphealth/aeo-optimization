@@ -40,3 +40,6 @@ node_modules/
 
 # implementer worktrees (Claude workflows)
 .claude/worktrees/
+
+# the fixer's WordPress corpus cache (aeo/corpus.py; restored by the workflow with actions/cache)
+.cache/

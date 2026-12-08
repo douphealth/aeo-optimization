@@ -315,7 +315,7 @@ def test_internal_redirect_run_verifies_live_backs_up_and_finds_other_posts(tmp_
     assert [(r["url"], r["result"]) for r in out["log"]] == [(a["link"], "live"), (b["link"], "live")]
     assert wp.posts[0]["raw"] == f'<p>See <a href="{NEW}">the new guide</a>.</p><p><a href="https://example.com/dead/">dead</a></p>'
     assert wp.posts[1]["raw"] == f'<p>Also <a href="{NEW}">this</a>.</p>' and wp.saved == [(1, True), (2, True)]
-    assert store.path("backups", "example.com", f"1-{DAY}-internal_redirect.html").read_text(encoding="utf-8") == \
+    assert fixer.read_backup(store.path("backups", "example.com", f"1-{DAY}-internal_redirect.html.gz")) == \
         f'<p>See <a href="{OLD}">the new guide</a>.</p><p><a href="https://example.com/dead/">dead</a></p>'
     assert out["broken_links"] == 1 and sum(1 for u in seen if norm_url(u) == norm_url(OLD)) == 1    # one live check per address
     assert fixer.plan(_ctx(auto_fix=("internal_redirect",)), SITE, ["internal_redirect"]) == []     # done until the next crawl
@@ -327,8 +327,9 @@ def test_a_redirect_that_no_longer_holds_live_is_not_followed(tmp_path, monkeypa
     _setup(tmp_path, monkeypatch, wp, lambda u: Fetched(url=u, status=200, final_url=NEW, redirects=1,
                                                         text='<link rel="canonical" href="https://example.com/other/">'))
     _redirects([{"source": a["link"], "href": OLD, "status": 301, "location": NEW, "final_status": 200, "final_canonical_self": True}])
-    rec = fixer.run(_ctx(auto_fix=("internal_redirect",)), SITE, apply=True)["log"][0]
-    assert rec["result"] == "skipped" and "canonical is not itself" in rec["detail"] and wp.saved == []
+    out = fixer.run(_ctx(auto_fix=("internal_redirect",)), SITE, apply=True)
+    assert out["log"] == [] and wp.saved == []         # no job: the pass names why in its stats
+    assert "canonical is not itself" in out["links_checked"]["not_fixed"][OLD]
 
 
 # ---------------- 6. owner-typed SEO meta ----------------
@@ -443,8 +444,8 @@ def test_a_redirect_to_the_homepage_or_a_non_post_is_never_hard_coded(tmp_path, 
     _setup(tmp_path, monkeypatch, wp, lambda u: Fetched(url=u, status=200, final_url=home, redirects=1,
                                                         text=f'<link rel="canonical" href="{home}">'))
     _redirects([{"source": a["link"], "href": OLD, "status": 301, "location": home, "final_status": 200, "final_canonical_self": True}])
-    rec = fixer.run(_ctx(auto_fix=("internal_redirect",)), SITE, apply=True)["log"][0]
-    assert rec["result"] == "skipped" and "homepage" in rec["detail"] and wp.saved == []
+    out = fixer.run(_ctx(auto_fix=("internal_redirect",)), SITE, apply=True)
+    assert out["log"] == [] and wp.saved == [] and "homepage" in out["links_checked"]["not_fixed"][OLD]
 
 
 def test_seo_meta_write_that_raised_but_landed_is_recorded_not_lost(tmp_path, monkeypatch):
