@@ -86,6 +86,8 @@ NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel", "meta_trim",
                    "duplicate_draft")
 # a status change moves the post's modified date whatever the helper offers: it counts against the daily cap everywhere
 ALWAYS_CAPPED = ("duplicate_draft",)
+# Tier A's small content edits (aeo/modules/tier_a.py) keep the date with the helper and count against the cap without it
+NON_SUBSTANTIVE += ("content_tier_a", "content_revert")
 # a save that went through, whatever the live re-check found; "unconfirmed": the save may have landed
 APPLIED = ("live", "saved", "unverified")
 COUNTED = APPLIED + ("unconfirmed",)
@@ -1086,6 +1088,9 @@ EDIT_HOLD_DAYS = 3        # a post saved by any engine is left alone this many d
 # own records that changed a post and passed (or could not be judged by) the live re-check; "saved" after the re-check
 # means the change was not on the page, so the edit may be made again
 OWN_HELD = ("live", "unverified", "unconfirmed")
+# review 2026-12-08: a save whose re-check did not see it yet ("saved") or a save a stopped run left ("saving") is
+# still a save of the post: it holds the post too (both ways between the fixer and Tier A, no same-day double save)
+OWN_HELD += ("saved", "saving")
 
 
 def _sibling_hold(site: Site, url: str, day, post_id=None) -> str:
@@ -2361,6 +2366,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             store.log_run("fix", site.domain, "blocked by the action-plan safety check", ctx.day)
             return {"planned": len(jobs), "applied": 0, "reason": "blocked by the action-plan safety check"}
     wp = WordPress(site.domain)
+    if apply:   # a Tier A save a stopped run left "saving" is settled first: it holds the post only if it landed
+        try:
+            from .tier_a import reconcile as tier_a_reconcile
+            tier_a_reconcile(ctx, site, wp)
+        except Exception as exc:
+            ctx.log(f"[{site.domain}] tier A reconcile: {type(exc).__name__}: {str(exc)[:120]}")
     # one ping per run: with the helper, non-substantive saves keep the post's modified date and are not capped
     keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
     cap = ctx.cfg.daily_cap_for(site)

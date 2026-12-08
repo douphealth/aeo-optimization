@@ -37,6 +37,8 @@
   const main = document.getElementById("main");
   const FIXES = ["faq_schema", "internal_links", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "answer_box", "refresh", "prune_noindex"];
   const FIX_LABEL = { faq_schema: "FAQ schema", internal_links: "Internal links", meta_trim: "Trim long descriptions", internal_redirect: "Fix redirecting links", internal_404: "Fix links to 404s", duplicate_draft: "Draft duplicate copies", answer_box: "Answer boxes", refresh: "Auto-publish refreshes", prune_noindex: "Noindex pages with no traffic" };
+  FIXES.push("content_tier_a");
+  FIX_LABEL.content_tier_a = "No-new-fact content edits (Tier A)";
   FIXES.push("demand_draft"); FIX_LABEL.demand_draft = "Draft pages from search demand (drafts only)";
   const STEP = {
     control: "Apply your decisions", pull: "Search data pull", doctor: "Data freshness check", crawl: "Crawler check + page audit",
@@ -1000,6 +1002,7 @@
           r.growth_warning ? badge("growth warning", "warn") : null,
           r.preview ? badge(r.preview.ok ? "preview applies" : "preview: needs a look", r.preview.ok ? "good" : "warn") : null, p ? sentBadge(p) : null],
         acts: p ? [h("a", { class: "btn small", href }, "View")] : [h("a", { class: "btn small", href }, "Review"),
+          r.preview_url ? h("a", { class: "btn small", href: r.preview_url, target: "_blank", rel: "noopener" }, "Before/after") : null,
           h("button", { type: "button", class: "btn small primary", onclick: () => approvePanel(r) }, "Approve")],
       });
     }
@@ -1662,7 +1665,7 @@
   ];
   function refreshListView() {
     const rows = bySite(DATA.refreshes);
-    if (!DATA.refreshes.length) return [empty("No content refreshes yet. The engine drafts them on Mondays from declining pages; ask for one any time, or run", "python -m aeo refresh --draft")];
+    if (!DATA.refreshes.length) return [draftsIssueNote(), empty("No content refreshes yet. The engine drafts them every morning from flagged and declining pages; ask for one any time, or run", "python -m aeo refresh --draft"), tierAView()];
     const st = state.refresh;
     const pm = pendingMap();
     if (!st.filter) {   // open on the first status that has refreshes in it
@@ -1675,6 +1678,7 @@
       h("button", { type: "button", "aria-pressed": String(st.filter === key), onclick: () => { st.filter = key; render(); } }, `${label} (${rows.filter(fn).length})`)));
     return [
       h("p", { class: "note lead" }, "A refresh is a set of exact edits to one post. Approve it and the engine publishes it with a backup and a live re-check; the SEO title and meta description you paste into Yoast yourself."),
+      draftsIssueNote(),
       filters,
       shown.length ? h("div", { class: "refresh-list" }, shown.map((r) => {
         const p = pm.get("refresh|" + r.id);
@@ -1684,12 +1688,38 @@
           h("div", { class: "page" }, pagePath(r.url)),
           r.why ? h("div", { class: "why clip" }, r.why) : null);
       })) : empty(`No refresh is ${f[1].toLowerCase()}.`),
+      tierAView(),
     ];
+  }
+  // the morning's "AEO drafts <date>" issue (aeo/drafts_issue.py): one comment there approves the batch
+  function draftsIssueNote() {
+    const d = DATA.drafts_issue;
+    if (!d || !d.open) return null;
+    return h("div", { class: "callout" }, h("strong", null, `${plural(d.open, "draft")} wait in one list. `),
+      "Approve them all with one comment ", h("code", null, "/approve-all"), " (your fact check for that batch), or ",
+      h("code", null, "/approve 1,3"), " / ", h("code", null, "/reject 2"), " on ",
+      d.url ? h("a", { href: d.url, target: "_blank", rel: "noopener" }, `issue #${d.issue}`) : `issue #${d.issue}`, ".");
+  }
+  // Tier A: content edits that add no new facts, published without the fact check (aeo/modules/tier_a.py)
+  function tierAView() {
+    const rows = DATA.content_edits || [];
+    const what = (e) => (e.edits || []).map((x) => x.type === "summary_added" ? `Summary added: “${x.after}”`
+      : `Removed: ${(x.sentences || []).map((t) => `“${t}”`).join(" ")}${x.paragraph_removed ? " (paragraph removed)" : ""}`).join(" · ");
+    return block({ title: "No-new-fact edits (Tier A)", sub: "Published without your fact check: unverifiable first-person money claims removed, answer-first summaries built only from the page's own text. Each has a backup; the undo command restores it while the post is unchanged since." },
+      rows.length ? h("div", { class: "refresh-list" }, rows.map((e) => h("div", { class: "card refresh-item" },
+        h("div", { class: "top" }, badge(e.fix === "content_revert" ? "undo" : (e.undone ? "undone" : e.result || "?"),
+          e.result === "live" && !e.undone ? "good" : e.result === "reverted" || e.result === "revert_failed" || e.result === "error" ? "bad" : "muted"),
+          badge(siteName(e.site), "muted"), e.ymyl ? badge("YMYL page", "warn") : null,
+          h("span", { class: "meta" }, `${fmtDay(e.date)} · ${e.fix === "content_revert" ? `undo of ${e.of}` : `${num(e.words_before)} → ${num(e.words_after)} words`}`)),
+        h("div", { class: "page" }, pagePath(e.url)),
+        e.fix === "content_revert" ? (e.detail ? h("div", { class: "why" }, e.detail) : null) : h("div", { class: "why clip" }, what(e)),
+        e.undo ? h("div", { class: "note" }, "Undo: ", h("code", null, e.undo)) : null))) : empty("No Tier A edit yet."));
   }
   const OP_LABEL = {
     replace_paragraph: "Replace paragraph", insert_after_paragraph: "Insert after paragraph", insert_before_heading: "Insert before heading",
     insert_after_heading: "Insert after heading", replace_heading: "Replace heading", remove_section: "Remove section",
     remove_paragraph: "Remove paragraph", remove_jsonld: "Remove JSON-LD block",
+    insert_at_start: "Insert at the top", remove_sentences: "Remove sentences",
   };
   function opCard(op, i, r) {
     const kind = String(op.op || "");
@@ -1705,7 +1735,9 @@
       beforeSide = h("div", { class: "op-side " + (insert ? "anchor" : "before") }, h("div", { class: "side-label" }, insert ? (kind.includes("heading") ? "Next to heading" : "After paragraph") : removal ? "Removed" : "Before"),
         rendered(op.match, r.url, removal ? "removed" : ""), insert ? null : h("p", { class: "note" }, "Matched by its visible text in the live post."));
     }
-    afterSide = removal ? h("div", { class: "op-side after" }, h("div", { class: "side-label" }, "After"), h("div", { class: "rendered gone" }, "Removed from the page."))
+    afterSide = kind === "remove_sentences" && !op.paragraph_removed && op.paragraph_after
+      ? h("div", { class: "op-side after" }, h("div", { class: "side-label" }, "Paragraph after"), h("p", null, op.paragraph_after))
+      : removal ? h("div", { class: "op-side after" }, h("div", { class: "side-label" }, "After"), h("div", { class: "rendered gone" }, op.paragraph_removed ? "Removed from the page, with the rest of its paragraph." : "Removed from the page."))
       : h("div", { class: "op-side after" }, h("div", { class: "side-label" }, insert ? "Inserted" : "After"), rendered(op.html || "", r.url));
     const src = h("div", { hidden: true }, op.match ? [h("div", { class: "mini-h flush" }, "Match"), h("pre", { class: "source" }, op.match)] : null,
       op.html ? [h("div", { class: "mini-h flush" }, "New HTML"), h("pre", { class: "source" }, op.html)] : null);
@@ -1792,7 +1824,8 @@
           (pv.added_headings || []).length ? line("Headings added", pv.added_headings.join(", ")) : null,
           (pv.removed_headings || []).length ? line("Headings removed", pv.removed_headings.join(", ")) : null,
           pv.stale ? line("Stale", String(pv.stale === true ? "anchors no longer match" : pv.stale)) : null,
-          pv.error ? line("Error", pv.error) : null),
+          pv.error ? line("Error", pv.error) : null,
+          r.preview_url ? line("Before/after", h("a", { href: r.preview_url, target: "_blank", rel: "noopener" }, "Open the preview")) : null),
         (pv.skipped || []).length ? h("ul", { class: "plain note" }, pv.skipped.map((s) => h("li", null, `Edit ${s.op}: ${s.reason || "skipped"}`))) : null));
     } else facts.push(h("section", { class: "card" }, h("h3", null, "Preview"), h("p", { class: "note" }, "Not previewed yet. The engine checks every draft against the live page before it asks you.")));
     facts.push(h("section", { class: "card", "aria-label": "Publish result" }, h("h3", null, "Publish result"), res ? h("div", { class: "lines" },
@@ -1820,7 +1853,9 @@
       title: p ? `${cap(p.decision)} sent; applies on the next run` : null,
       onclick: () => decide({ kind: "fix", target: `${s.domain}:${f}`, decision: on ? "disable" : "enable", cta: on ? "Turn off" : "Turn on",
         title: `${on ? "Turn off" : "Turn on"} ${FIX_LABEL[f]} on ${s.name}`,
-        what: f === "refresh" ? (on ? "Engine-drafted refreshes will wait for your approval again." : "Engine-drafted refreshes publish without asking you first. Owner requests still follow the same checks.")
+        what: f === "content_tier_a" ? (on ? "The engine stops removing unverifiable first-person money claims and adding answer-first summaries built from the page's own text. Drafts with new facts still wait for you as before."
+            : "The engine removes unverifiable first-person money claims and adds answer-first summaries built only from the page's own text, without asking you (at most 3 pages a site a day, each with a backup and an undo). New facts, health or money advice and product claims still wait for you.")
+          : f === "refresh" ? (on ? "Engine-drafted refreshes will wait for your approval again." : "Engine-drafted refreshes publish without asking you first. Owner requests still follow the same checks.")
           : `${on ? "Stops" : "Starts"} the ${FIX_LABEL[f]} fixer on this site from the next run${on ? "" : " (it needs the site's WP_AUTH secret)"}. This overrides sites.yaml.` }) },
     h("span", { class: "track", "aria-hidden": "true" }), h("span", null, FIX_LABEL[f]), p ? badge("sent", "info") : null);
   }

@@ -81,6 +81,16 @@ The engine applies an approval only when `fact_checked` is true and every requir
 inserted verbatim (HTML-escaped) under its anchor heading. `python -m aeo decide refresh <id> approve --note '<json>'`
 accepts the same note.
 
+Narrowed 2026-12-08 (owner decision): edits that add no new facts (Tier A, C15) publish without this approval.
+Everything else needs the owner's fact check, which a batch approval provides: one owner comment `/approve-all` (or
+`/approve 1,3`) on the morning's "AEO drafts <date>" issue records, per listed draft,
+```json
+{"fact_checked": true, "waived": "owner batch approval #41: no first-hand evidence given", "batch": 41, "content_hash": "<12 hex>"}
+```
+and the approved record carries `approved.batch` and `approved.fact_check_evidence: "owner batch approval #41"`. An
+approval whose `content_hash` differs from the draft's current `refresh.content_hash` (its ops, SEO fields, evidence
+asks and page) is refused: a number approves only the content it was listed with.
+
 ## C4. Quality signals (`aeo/score.py`, `aeo/page.py`, crawler)
 Audit rows keep `issues` as dicts (`code, category, points, message, fix, owner, auto`) whose codes are all keys of
 `score.ISSUES`, plus `affiliate_hosts` (distinct affiliate link hosts). The FAQ-markup and llms.txt
@@ -338,6 +348,12 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   `python -m aeo.wake` (standard library only) and dispatches the autopilot when a slot is due; `aeo.wake.slot_due` is the
   single rule `cli.resolve_slot` also uses. A morning catches up yesterday's missed publish-to-index (before the doctor)
   and the weekday-bound steps of the past six days that no run record lists (`cli.catch_up`).
+
+Drafting volume (2026-12-08): the refresh step drafts in every morning chain, at most
+`drafting.drafts_per_site_per_day` (default 2) a site a day; without a provider key `Drafter.available` is false and
+nothing is drafted (Tier A claim removals still run: they use no AI). Tier A summaries use the `standard` tier with
+`SUMMARY_SCHEMA` `{"summary": str}`; `drafted_by` goes on the edit. The `insert_at_start` op exists for Tier A's
+YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS`).
 
 ## C12. Engine v5 (December 2026): resolve or classify the remaining to-dos
 
@@ -600,3 +616,38 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   faq_schema, duplicate_draft: the fixer's own per-page kinds), in `control.FIXES` and switched on for the site;
   never affiliate_rel (hygiene), prune_noindex/demand_draft (not judged), consolidate or refresh (owner's call); and
   no owner `enable` after an engine `disable` of the same switch.
+
+## C15. Tier A content edits, previews and the drafts issue (December 2026, `aeo/modules/tier_a.py`)
+- auto_fix kind `content_tier_a` (control.FIXES, functions/api FIXES, dashboard switch). sites.yaml
+  `content_tier_a: {daily_cap: 3}` (pages per site per day; attempts that saved or tried to save count).
+- `data/fixes/<domain>.json` records `fix: "content_tier_a"` (id `ta-<site>-<post id>-<YYYYMMDD>`) and
+  `fix: "content_revert"` (id `tr-…`, `of: <ta id>`); shape in docs/control-and-refresh.md "Tier A". `result` in
+  `live | saved | unverified | unconfirmed` means the edit is on the post; `saving` is settled on the next run
+  (`reconcile`: `unconfirmed` or `interrupted`). Both kinds are engine saves for prune (`prune.ENGINE_FIXES`) and the
+  3-day own-edit hold (`fixer.own_edits`).
+- `data/tier_a/<domain>.json` (overwritten each run): `{"day", "candidates", "ymyl_pages", "picked": [{"url", "id",
+  "result"}], "skipped": [{"url", "reason"}], "owner": [{"url", "refresh", "why"}], "sections": [{"url", "findings":
+  [{"type": "empty_section | duplicate_heading | contradiction", …}]}], "held"?, "counts"}`.
+- YMYL (`tier_a.is_ymyl(title, h1, url, categories, headings=, body=, summary=)` → `(bool, term)`) and product
+  (`tier_a.is_product(title, h1, url, raw, summary)` → `(bool, why)`): deterministic keyword matches; a guarded page
+  gets claim removals only, its summary becomes a refresh with `source: "tier a summary"`. Tier A owner drafts
+  (`tier a summary`, `tier a claims`) count in `refresh.drafted_today` (`refresh.DRAFT_SOURCES`).
+- Dates: Tier A saves and reverts pass `keep_modified` when the helper offers it and record `kept_modified`; both
+  kinds are in `fixer.NON_SUBSTANTIVE`, so without the helper (or with `kept_modified: false`) they count in
+  `fixer.moved_today` against `non_substantive_daily_cap`. `fixer.OWN_HELD` includes `saved` and `saving` (no same-day double save).
+- `data/tier_a/<domain>-summaries.json`: `{<norm_url>: {"date", "url", "problem"}}`, summary attempts that failed their
+  checks or found no room in today's drafts as an owner draft (no new attempt for 30 days).
+- Claims: `tier_a.claim_plan(raw, title)` → `{"edits": [{"start", "end", "replacement", "sentences", "anchors",
+  "paragraph_before", "paragraph_after", "paragraph_removed", "match" (the whole removed text), "hrefs"}], "why",
+  "owner": [reasons]}`. A claim goes with its paragraph's cluster (own-figure companions, dependent sentences, a
+  stranded question after, a lead-in before); a non-empty `owner` means nothing on the page publishes on its own and
+  the edits become a refresh with `source: "tier a claims"` and ops `tier_a.owner_ops`: `{"op": "remove_sentences",
+  "match", "paragraph_before", "sentences", "paragraph_after", "paragraph_removed", "required": true, "allow_drop"}`,
+  applied by `tier_a.remove_sentences` (the same cut; the paragraph must still read `paragraph_before`, else `Stale`).
+  Older drafts with `replace_paragraph` / `remove_paragraph` ops still apply as before. `plan.owner[].why` is
+  `"claims need the owner"` or `"summary needs the owner"`. Tier A owner drafts are written after the refresh drafts
+  (`tier_a.run(..., reserve=, deferred=)`, `tier_a.write_owner_drafts`).
+- Previews: refresh records gain `preview_file` (`reports/<day>/previews/<id>.html`); the dashboard payload gains
+  `preview_url`, `content_edits` and `drafts_issue` (docs/control-and-refresh.md "Dashboard data").
+- `data/drafts/batches.json`: `{"batches": [{"issue", "date", "updated", "title", "items": [{"n", "id", "site", "url",
+  "hash", "source", "listed", "state": "open | settled | changed (listed again below)"}]}]}` (last 60 issues).
