@@ -395,8 +395,8 @@ def main(argv: list[str] | None = None) -> int:
                           "open_actions": {s.domain: len(store.open_actions(s.domain)) for s in sites}}, indent=1))
         return 0
     if cmd == "done":
-        ok = store.close_action(int(args.rest[0]), day, "closed by hand")
-        print("closed" if ok else "no open action with that id")
+        ok = store.close_group(int(args.rest[0]), day, "closed by hand")     # a cross-site template ask: every site (C17.C)
+        print(f"closed {ok}" if ok else "no open action with that id")
         masterdoc.render_all(cfg, cfg.sites, day)
         return 0 if ok else 1
     if cmd == "init":

@@ -217,6 +217,12 @@ def add_action(site: str, action: str, source: str, owner: str = "unassigned", l
         match = next((r for r in rows if r["site"] == site and r.get("key") == text_key and r["status"] != "done"), None)
         if match is not None:
             match["key"], changed = k, True
+    if match is None:
+        # the same source asking the same thing in the same words under another key: one row, not a twin (C17.C)
+        match = next((r for r in rows if r["site"] == site and r.get("source") == source and r["status"] != "done"
+                      and _key(str(r.get("action", ""))) == text_key), None)
+        if match is not None and match.get("key") != k:
+            match["key"], changed = k, True      # the latest key: the sweep (C6) checks the keys reported this run
     if match is not None:
         if str(match.get("last_seen") or "") < day:     # never moves back on a replayed day
             match["last_seen"], changed = day, True
@@ -316,6 +322,30 @@ def close_action(action_id: int, when: date | None = None, evidence: str = "") -
             save_actions(rows)
             return True
     return False
+
+
+@_locked
+def close_group(action_id: int, when: date | None = None, evidence: str = "") -> int:
+    """Close an open action and every open action on other sites that asks the same thing from the same source in the
+    same words (a cross-site template the owner's views show as one row, C17.C). The others carry `closed_with` (the
+    id decided on) and the same evidence. Returns how many closed (0 when the action is not open)."""
+    rows = actions()
+    first = next((r for r in rows if r.get("id") == action_id and r.get("status") != "done"), None)
+    if first is None:
+        return 0
+    same = (str(first.get("source", "")), _key(str(first.get("action", ""))))
+    day, n = str(when or date.today()), 0
+    for r in rows:
+        if r.get("status") == "done" or (str(r.get("source", "")), _key(str(r.get("action", "")))) != same:
+            continue
+        r["status"], r["done"] = "done", day
+        if evidence:
+            r["evidence"] = (r.get("evidence", "") + f" · done: {evidence}").strip(" ·")
+        if r is not first:
+            r["closed_with"] = action_id
+        n += 1
+    save_actions(rows)
+    return n
 
 
 @_locked

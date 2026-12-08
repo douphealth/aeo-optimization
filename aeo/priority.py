@@ -48,6 +48,21 @@ HELD_SOURCES = ("gsc:declining_page", "gsc:site_drop")      # plus every "refres
 WATCH_SOURCES = ("index:site_suppression", "index:crawl_dropped", "index:crawl_resumed")
 ARCHIVE_AFTER_DAYS = 30
 ARCHIVE_DIR = "actions-archive"
+# The owner queue (C17.C). The default view shows a row when it is P1/P2 or carries an estimated gain of at least
+# FOCUS_MIN_VALUE clicks or AI-assistant sessions per 28 days (an estimate under one rounds to nothing at this data's
+# precision; a page count measures the size of the work, not what it is worth). Everything else stays behind "show all".
+FOCUS_UNITS = (CLICKS, AI)
+FOCUS_MIN_VALUE = 1.0
+# Expiry of event-style asks (C17.C), never a C6 source: these modules raise an ask when they see something and stamp
+# last_seen each time they see it again; none of them recomputes all its findings, so store.sweep may not close their
+# rows. A row is closed as expired when its module ran on the site EXPIRE_RUNS times since it last raised it (one failed
+# fetch, a capped or walled run is not "gone") and EXPIRE_DAYS have passed (a weekly module had its weekly run).
+# source -> the run step (data/runs/<day>-<slot>.json "steps") that raises it. Not here: quality (closes its own ask
+# after 14 clean days), refresh (the owner's own obligations, C3), updates, indexation (its own close), the crawler
+# (regressions: blockers verified by the standup), fix:* (failed reverts and other safety asks).
+EXPIRE_SOURCES = {"publish-to-index": "publish-index", "entity audit": "entity", "lost-citation alert": "alert"}
+EXPIRE_RUNS = 3
+EXPIRE_DAYS = 7
 
 # crawler regression codes (crawler.py FIX_TEXT): what blocks Google search, what only AI crawlers or llms.txt
 SEARCH_BLOCKERS = {"status": "high", "robots_meta": "high", "canonical": "high", "bytes_drop": "medium",
@@ -92,6 +107,21 @@ def doable(r: dict) -> bool:
 
 def do_next(rows: list[dict], limit: int) -> list[dict]:
     return sorted([r for r in rows if doable(r)], key=sort_key)[:limit]
+
+
+def in_focus(r: dict) -> bool:
+    """In the owner's default view (dashboard and Monday post): doable, and P1/P2 or an estimated gain of at least
+    FOCUS_MIN_VALUE clicks or AI-assistant sessions per 28 days."""
+    if not doable(r):
+        return False
+    v = r.get("value")
+    return str(r.get("priority") or "") in ("P1", "P2") or \
+        (isinstance(v, (int, float)) and r.get("unit") in FOCUS_UNITS and v >= FOCUS_MIN_VALUE)
+
+
+def group_key(r: dict) -> str:
+    """The identity of a cross-site template ask: the same source and the same words (store._key)."""
+    return f"{r.get('source', '')}|{store._key(str(r.get('action', '')))}"
 
 
 def label(r: dict) -> str:
@@ -336,12 +366,96 @@ def _close_stale(cfg: Config, site: Site, sx: SiteData, day: date) -> int:
     from .modules import gsc
     n = gsc.close_monitor_only(site.domain, day)
     n += 1 if quality.merge_velocity_rows(site.domain, day) else 0
+    n += merge_duplicates(site.domain, day)
     api = api_window(site.domain, sx.meta)
     if api:
         for r in store.open_actions(site.domain):
             if r.get("source") == "gsc:site_drop" and "GSC_SERVICE_ACCOUNT_JSON" in str(r.get("action", "")):
                 n += store.close_action(r["id"], day, f"Search Console runs from the API (GSC_SERVICE_ACCOUNT_JSON is set: {api}); "
                                                        "the weekly period-over-period run names the pages and queries")
+    return n
+
+
+def _runs_by_step(day: date) -> dict[tuple[str, str], list[str]]:
+    """(step, site) -> the days of the run records (data/runs/*.json, before `day`) in which the step finished on the
+    site: a site result that is a dict, not failed and not skipped."""
+    out: dict[tuple[str, str], list[str]] = {}
+    folder = store.data("runs")
+    for p in sorted(folder.glob("*.json")) if folder.exists() else []:
+        rec = store.read_json(p, {}) or {}
+        d = str(rec.get("day") or "")
+        if not d or d > str(day) or not isinstance(rec.get("steps"), dict):
+            continue
+        for step, res in rec["steps"].items():
+            if not isinstance(res, dict):
+                continue
+            for site, r in res.items():
+                if isinstance(r, dict) and not r.get("failed") and not r.get("skipped"):
+                    out.setdefault((step, site), []).append(d)
+    return out
+
+
+def expire_events(domain: str, day: date, runs: dict | None = None) -> int:
+    """Close the owner's event-style asks (EXPIRE_SOURCES) their module stopped raising: open, the owner's (not the
+    engine's, not watch-only), not in the default view (in_focus: never a P1/P2 or valued row), last raised
+    EXPIRE_DAYS or more ago, and the module finished EXPIRE_RUNS runs on the site after that day. The evidence says
+    "expired". An ask raised again later opens a new row. Returns how many closed."""
+    runs = _runs_by_step(day) if runs is None else runs
+    n = 0
+    for r in store.open_actions(domain):
+        step = EXPIRE_SOURCES.get(str(r.get("source", "")))
+        if not step or r.get("executor") in ("auto", "info") or in_focus(r):
+            continue
+        seen = str(r.get("last_seen") or r.get("added") or "")[:10]
+        if not seen or seen > str(day - timedelta(days=EXPIRE_DAYS)):
+            continue
+        after = sorted({d for d in runs.get((step, domain), []) if d > seen})
+        if len(after) >= EXPIRE_RUNS:
+            n += store.close_action(r["id"], day, f"expired: {r.get('source')} has not raised it since {seen}, over "
+                                                   f"{len(after)} runs of `{step}` on this site ({after[0]}..{after[-1]})")
+    return n
+
+
+def merge_duplicates(domain: str, day: date) -> int:
+    """Close an open row that repeats another open row of the site word for word from the same source (a key
+    changed under it): the oldest stays and keeps the latest last_seen. Returns how many closed."""
+    rows = store.open_actions(domain)
+    first: dict[str, dict] = {}
+    n = 0
+    for r in sorted(rows, key=lambda x: x.get("id", 0)):
+        k = group_key(r)
+        if k not in first:
+            first[k] = r
+            continue
+        keep = first[k]
+        if str(r.get("last_seen") or "") > str(keep.get("last_seen") or ""):
+            store.update_action(keep["id"], last_seen=r["last_seen"])
+        n += store.close_action(r["id"], day, f"duplicate of #{keep['id']} (same source, same words)")
+    return n
+
+
+def mark_groups(rows: list[dict], order: list[str]) -> int:
+    """Write `group` (group_key) and `group_sites` (the sites, in sites.yaml order) onto every open row whose source
+    and words are open on two or more sites; clear them elsewhere. Returns the number of groups."""
+    by: dict[str, list[dict]] = {}
+    for r in rows:
+        if r.get("status") != "done":
+            by.setdefault(group_key(r), []).append(r)
+    rank = {d: i for i, d in enumerate(order)}
+    n = 0
+    for k, rs in by.items():
+        sites = sorted({str(r.get("site")) for r in rs}, key=lambda d: (rank.get(d, len(rank)), d))
+        for r in rs:
+            if len(sites) > 1:
+                r["group"], r["group_sites"] = k, sites
+            else:
+                r.pop("group", None)
+                r.pop("group_sites", None)
+        n += len(sites) > 1
+    for r in rows:
+        if r.get("status") == "done":
+            r.pop("group", None)
+            r.pop("group_sites", None)
     return n
 
 
@@ -362,7 +476,7 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
     ctx = {s.domain: SiteData(cfg, s, day, (gaps or {}).get(s.domain)) for s in sites}
     closed = sum(_close_stale(cfg, s, ctx[s.domain], day) for s in sites)
     rows = store.actions()
-    counts = {"priority": {}, "executor": {}, "held": 0, "closed": closed}
+    counts = {"priority": {}, "executor": {}, "held": 0, "closed": closed, "expired": 0}
     for r in rows:
         sx = ctx.get(r.get("site"))
         if r.get("status") == "done" or sx is None:
@@ -384,7 +498,14 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
             r.pop("held", None)
         counts["priority"][r["priority"]] = counts["priority"].get(r["priority"], 0) + 1
         counts["executor"][ex] = counts["executor"].get(ex, 0) + 1
+    counts["groups"] = mark_groups(rows, [s.domain for s in cfg.sites])
     store.save_actions(rows)
+    # expiry reads the fields just written (executor, priority, value): after the save
+    runs = _runs_by_step(day)
+    counts["expired"] = sum(expire_events(s.domain, day, runs) for s in sites)
+    if counts["expired"]:
+        counts["groups"] = mark_groups(rows := store.actions(), [s.domain for s in cfg.sites])
+        store.save_actions(rows)
     return counts
 
 

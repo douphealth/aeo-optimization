@@ -826,3 +826,34 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   (a `ga4_revenue.json` of another property is treated as not pulled), the dashboard (`site._meta`, `site._ai_csv`).
 - The pull: `pull_ga4` first rewrites meta.json through `drop_stale_ga4` (logged), even for a site with no property
   configured; `pull_ga4_pages_90d` is "fresh" only when its stored `properties` + `failed` equal the configured ids.
+
+### C17.C The owner queue (`aeo/priority.py`, `aeo/store.py`, `aeo/control.py`, dashboard, `standup.py`)
+- Duplicates. `store.add_action` also matches an open row of the same site and `source` whose words are the same
+  (`store._key` of the text) under another key: one row, its `key` set to the newest key (the sweep, C6, checks this
+  run's keys) and `last_seen` stamped. `priority.merge_duplicates(domain, day)` (in `priority.apply`) closes the
+  younger of two such open rows: "duplicate of #<id> (same source, same words)"; the oldest keeps the later
+  `last_seen`.
+- Cross-site templates. `priority.group_key(r)` = `"<source>|<text key>"`. `priority.mark_groups(rows, order)` (each
+  `priority.apply`) writes `group` and `group_sites` (domains in sites.yaml order) on every open row whose group key is
+  open on 2+ sites, and clears both elsewhere and on closed rows. The dashboard shows one row per group (badge "N
+  sites"); the Monday post names it once, in the first site's post, with "same ask on N more sites (...)".
+  `store.close_group(id, day, evidence) -> int` closes the row and every open row with the same source and words on
+  any site (others carry `closed_with: <id>`); used by `control.apply` (dashboard Done/Dismiss, issue-comment
+  /done, /dismiss) and `aeo done <id>`.
+- Expiry (separate from `store.sweep`, never a C6 source). `priority.EXPIRE_SOURCES` = {"publish-to-index":
+  "publish-index", "entity audit": "entity", "lost-citation alert": "alert"} (source -> run step). These modules raise
+  an ask when they see something and stamp `last_seen` when they see it again, but do not recompute all their
+  findings, so the sweep may not close them. `priority.expire_events(domain, day)` (end of `priority.apply`) closes an
+  open owner row (executor not auto or info) of such a source when it is not in the default view (`in_focus` false:
+  never P1/P2, never valued), its `last_seen` is `EXPIRE_DAYS` (7) or more days old, and the step finished
+  `EXPIRE_RUNS` (3) times on that site after that day (`data/runs/*.json` `steps.<step>.<domain>` a dict, not
+  `failed`, not `skipped`). Evidence "expired: <source> has not raised it since <day>, over N runs of `<step>` ...".
+  A daily step needs 7 days, a weekly one 3 weeks; one failed or capped run never counts as "gone". Not expiring:
+  C6 sources (the sweep closes them), quality (closes its own ask), refresh (the owner's obligations, C3), updates,
+  indexation, crawler regressions, fix:*. Raised again later, the ask opens a new row.
+  `priority.apply` returns `expired` and `groups` counts too.
+- Default view. `priority.in_focus(r)`: doable (C11) and P1/P2, or `value` >= `FOCUS_MIN_VALUE` (1) in clicks/28d or
+  ai_sessions/28d (a page count sizes the work, not its worth). The dashboard's "You decide or do" and Today's inbox
+  list only those by default; "Show all (N more)" (`state.ownerAll`) lists the rest. The Monday post's "This week's
+  priorities" lists only in-focus rows (up to 6) and ends with "+N more open, P3/P4 without a value: dashboard Inbox,
+  "show all"". The daily "Do today" is unchanged (`priority.do_next`).

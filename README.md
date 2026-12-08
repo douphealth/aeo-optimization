@@ -8,6 +8,19 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Engine v8 gates: 2026-12-08
+
+- **Owner edits judged by what they did** ([`aeo/revisions.py`](aeo/revisions.py)): pruning and merging no longer
+  treat every recent save as yours. With the site's WordPress login the engine reads the post's revisions and counts
+  one as your edit only when it rewrote 25+ words of running text that no engine or sibling save explains; links,
+  product boxes, shortcodes, markup, dates and numbers never count. Revisions it cannot read still count as yours.
+- **Removed GA4 properties no longer block**: only the properties sites.yaml lists now count (gearuptofit.com
+  375653719 and frenchyfab.com 409497113 were removed on 2026-12-08); the pull drops their old errors.
+- **A shorter to-do list**: the same ask from the same source is one row; an ask that is the same on several sites
+  (e.g. Amazon Content Partners on 8 sites) is one row that one Done closes everywhere; publish-to-index, entity and
+  lost-citation asks not raised again for 7 days over 3 runs close as expired. The dashboard and the Monday post show
+  P1/P2 and valued items; the rest is behind "Show all".
+
 ## Pages from real demand, and keep only what works: 2026-12-08
 
 - **Demand briefs** ([`aeo/modules/demand.py`](aeo/modules/demand.py), Thursday after the entity audit,

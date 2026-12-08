@@ -284,3 +284,158 @@ def test_doctor_revenue_and_the_ai_stream_see_only_configured_properties(tmp_pat
         "date,source,landing,sessions,new_users,key_events,channel,property\n2026-12-01,chatgpt.com,/a/,3,1,0,AI Assistant,1\n"
         "2026-12-01,chatgpt.com,/b/,5,1,0,AI Assistant,9\n", encoding="utf-8")
     assert [r["landing"] for r in searchdata.load(DOM).ai_referrals] == ["/a/"]
+
+
+# ---------------- 3. the owner queue: duplicates, cross-site templates, expiry, the default view ----------------
+
+from aeo import control, priority                                                   # noqa: E402
+from aeo.modules import standup                                                    # noqa: E402
+
+QDAY = date(2026, 12, 8)
+
+
+@pytest.fixture
+def qhome(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    return tmp_path
+
+
+def _ask(site, action, source, key=None, when=QDAY, **fields):
+    row = store.add_action(site, action, source, "owner", when=when, key=key)[0]
+    if fields:
+        row = store.update_action(row["id"], **fields)
+    return row
+
+
+def _runs(step, site, days, failed=()):
+    for d in days:
+        res = {"failed": True} if d in failed else {"checked": 3}
+        store.write_json(store.data("runs", f"{d}-morning.json"), {"day": str(d), "steps": {step: {site: res}}})
+
+
+def test_same_words_new_key_is_one_row_and_carries_the_latest_key(qhome):
+    a = _ask("a.com", "Check Amazon content partners", "monetization", key="k1", when=QDAY - timedelta(days=3))
+    b = _ask("a.com", "Check Amazon content partners", "monetization", key="k2")
+    assert a["id"] == b["id"] and len(store.open_actions("a.com")) == 1
+    row = store.open_actions("a.com")[0]
+    assert row["key"] == "k2" and row["last_seen"] == str(QDAY)                    # the sweep (C6) sees this run's key
+    _ask("a.com", "Check Amazon content partners", "entity audit", key="k3")      # another source: its own row
+    assert len(store.open_actions("a.com")) == 2
+
+
+def test_merge_duplicates_keeps_the_oldest_and_its_latest_sighting(qhome):
+    rows = [{"id": i, "site": "a.com", "action": "Fix the sitemap", "source": "publish-to-index", "owner": "owner",
+             "status": "open", "added": "2026-12-01", "last_seen": seen, "key": f"k{i}"} for i, seen in ((1, "2026-12-02"), (2, "2026-12-07"))]
+    rows.append({**rows[0], "id": 3, "site": "b.com"})                              # another site: not a duplicate
+    store.save_actions(rows)
+    assert priority.merge_duplicates("a.com", QDAY) == 1
+    by = {r["id"]: r for r in store.actions()}
+    assert by[1]["status"] == "open" and by[1]["last_seen"] == "2026-12-07"
+    assert by[2]["status"] == "done" and "duplicate of #1" in by[2]["evidence"]
+    assert by[3]["status"] == "open"
+
+
+def test_cross_site_template_is_one_group_and_one_decision_closes_it_everywhere(qhome):
+    ids = [_ask(d, "Check Amazon content partners", "monetization")["id"] for d in ("b.com", "a.com", "c.com")]
+    _ask("a.com", "Something only a.com needs", "monetization")
+    rows = store.actions()
+    assert priority.mark_groups(rows, ["a.com", "b.com", "c.com"]) == 1
+    store.save_actions(rows)
+    grouped = [r for r in store.actions() if r.get("group")]
+    assert {r["id"] for r in grouped} == set(ids) and all(r["group_sites"] == ["a.com", "b.com", "c.com"] for r in grouped)
+    assert store.close_group(ids[1], QDAY, "done by owner via dashboard") == 3
+    done = {r["id"]: r for r in store.actions() if r["status"] == "done"}
+    assert set(done) == set(ids) and done[ids[0]]["closed_with"] == ids[1] and "closed_with" not in done[ids[1]]
+    assert [r["action"] for r in store.open_actions()] == ["Something only a.com needs"]
+    rows = store.actions()
+    assert priority.mark_groups(rows, ["a.com"]) == 0 and not any(r.get("group") for r in rows)
+    assert store.close_group(ids[0], QDAY) == 0                                    # already closed
+
+
+def test_a_dashboard_decision_on_a_template_closes_every_site(qhome, monkeypatch):
+    ids = [_ask(d, "Check Amazon content partners", "monetization")["id"] for d in ("a.com", "b.com")]
+    n = store.close_group(ids[0], QDAY, "dismissed by owner via dashboard")
+    assert n == 2 and not store.open_actions()
+    src = (control.__file__ and open(control.__file__, encoding="utf-8").read())
+    assert "store.close_group(int(target)" in src                                  # the control API path uses it
+
+
+@pytest.mark.parametrize("fields,source,runs,failed,closed", [
+    ({}, "publish-to-index", 3, (), True),                                         # 3 clean runs, 7+ days: gone
+    ({}, "publish-to-index", 2, (), False),                                        # too few runs
+    ({}, "publish-to-index", 3, (1,), False),                                      # a failed run is not "gone"
+    ({"priority": "P2"}, "publish-to-index", 5, (), False),                        # never a P1/P2 ask
+    ({"priority": "P3", "value": 4, "unit": "clicks/28d"}, "publish-to-index", 5, (), False),   # never a valued ask
+    ({"executor": "auto"}, "publish-to-index", 5, (), False),                      # the engine's, not the owner's
+    ({}, "monetization", 5, (), False),                                            # a C6 source: only store.sweep closes it
+    ({}, "refresh", 5, (), False),                                                 # the owner's own obligations (C3)
+    ({}, "entity audit", 3, (), True),
+])
+def test_event_style_asks_expire_only_after_clean_runs_and_days(qhome, fields, source, runs, failed, closed):
+    step = priority.EXPIRE_SOURCES.get(source, "publish-index")
+    seen = QDAY - timedelta(days=priority.EXPIRE_DAYS + 3)
+    row = _ask("a.com", "Add the new page to the sitemap", source, when=seen, **{"priority": "P3", "executor": "owner", **fields})
+    days = [seen + timedelta(days=i + 1) for i in range(runs)]
+    _runs(step, "a.com", days, failed=[days[i] for i in failed])
+    assert priority.expire_events("a.com", QDAY) == int(closed)
+    r = next(x for x in store.actions() if x["id"] == row["id"])
+    assert (r["status"] == "done") is closed
+    if closed:
+        assert r["evidence"].split("done: ")[-1].startswith("expired:") and str(seen) in r["evidence"]
+
+
+def test_a_recent_sighting_never_expires(qhome):
+    seen = QDAY - timedelta(days=priority.EXPIRE_DAYS - 1)
+    _ask("a.com", "Add the new page to the sitemap", "publish-to-index", when=seen, priority="P3", executor="owner")
+    _runs("publish-index", "a.com", [seen + timedelta(days=i) for i in range(1, 6) if seen + timedelta(days=i) <= QDAY])
+    assert priority.expire_events("a.com", QDAY) == 0
+
+
+@pytest.mark.parametrize("row,focus", [
+    ({"priority": "P1"}, True), ({"priority": "P2", "value": None}, True),
+    ({"priority": "P3", "value": 1, "unit": "clicks/28d"}, True), ({"priority": "P4", "value": 2.5, "unit": "ai_sessions/28d"}, True),
+    ({"priority": "P3", "value": 0.4, "unit": "clicks/28d"}, False),               # under one: nothing at this precision
+    ({"priority": "P3", "value": 40, "unit": "pages"}, False),                     # a page count sizes the work, not its worth
+    ({"priority": "P3", "value": None}, False),
+    ({"priority": "P1", "executor": "info"}, False), ({"priority": "P1", "held": "core update"}, False),
+])
+def test_in_focus_is_p1_p2_or_valued(row, focus):
+    assert priority.in_focus({"status": "open", "executor": "owner", **row}) is focus
+
+
+def test_the_monday_post_lists_only_focus_rows_and_a_template_once(qhome):
+    a, b = Site(domain="a.com", name="A", brand_names=["A"]), Site(domain="b.com", name="B", brand_names=["B"])
+    _ask("a.com", "P1 ROW", "crawler monitor", priority="P1", executor="owner")
+    _ask("a.com", "LOW ROW", "publish-to-index", priority="P3", executor="owner", value=None)
+    _ask("a.com", "VALUED ROW", "gsc:striking", priority="P3", executor="owner", value=3, unit="clicks/28d")
+    for d in ("a.com", "b.com"):
+        _ask(d, "TEMPLATE ROW", "monetization", priority="P2", executor="owner")
+    rows = store.actions()
+    priority.mark_groups(rows, ["a.com", "b.com"])
+    store.save_actions(rows)
+    week, rest = standup._week_focus(a, 6)
+    assert [r["action"] for r in week] == ["P1 ROW", "TEMPLATE ROW", "VALUED ROW"] and rest == 1
+    assert "same ask on 1 more site (b.com)" in standup._focus_line(2, week[1])
+    week_b, rest_b = standup._week_focus(b, 6)
+    assert week_b == [] and rest_b == 0                                            # named in a.com's post, not again
+
+
+def test_dashboard_default_owner_view_shows_focus_rows_and_one_template_row(tmp_path, monkeypatch):
+    import test_dashboard_v4 as dv
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    (tmp_path / "sites.yaml").write_text(dv.SITES_YAML, encoding="utf-8")
+    tpl = {"owner": "owner", "status": "open", "added": "2026-11-30", "impact": 1, "priority": "P2", "value": None, "unit": None,
+           "basis": "constant", "confidence": "low", "executor": "owner", "source": "monetization",
+           "action": "TEMPLATE-ROW check content partners", "group": "monetization|tpl", "group_sites": ["a.com", "b.com"]}
+    rows = dv.ACTIONS + [
+        {**tpl, "id": 10, "site": "a.com"}, {**tpl, "id": 11, "site": "b.com"},
+        {**tpl, "id": 12, "site": "a.com", "action": "LOW-ROW unvalued", "priority": "P3", "group": None, "group_sites": None},
+        {**tpl, "id": 13, "site": "a.com", "action": "SMALL-VALUE-ROW", "priority": "P4", "value": 3, "unit": "clicks/28d",
+         "group": None, "group_sites": None}]
+    dv._write(tmp_path / "data" / "actions.json", rows)
+    dv._write(tmp_path / "data" / "connections.json", {"checked": "2026-12-04", "secrets_in_this_run": {}})
+    dv._write(tmp_path / ".github" / "workflows" / "aeo-tick.yml", dv.TICK)
+    out = dv._render(dv._build(tmp_path), "2026-12-04T08:00:00Z", "decisions")
+    dec = out["views"]["decisions"]["main"]
+    assert "LOW-ROW" not in dec and "SMALL-VALUE-ROW" in dec and 'Show all (1 more)' in dec
+    assert dec.count("TEMPLATE-ROW") == 1 and "2 sites" in dec

@@ -146,6 +146,22 @@ def _choose(site: Site, limit: int) -> list[dict]:
     return priority.do_next(store.open_actions(site.domain), limit)
 
 
+def _week_focus(site: Site, limit: int) -> tuple[list[dict], int]:
+    """The Monday post's priorities (C17.C): only P1/P2 rows and rows with an estimated gain (priority.in_focus); a
+    cross-site template ask only in the post of the first site that has it (it names the others). Returns (rows,
+    how many open rows to do are left out: the dashboard's "show all")."""
+    rows = [r for r in store.open_actions(site.domain) if priority.doable(r)]
+    lead = [r for r in rows if not r.get("group_sites") or r["group_sites"][0] == site.domain]
+    focus = sorted([r for r in lead if priority.in_focus(r)], key=priority.sort_key)
+    return focus[:limit], len(lead) - len(focus[:limit])
+
+
+def _focus_line(i: int, r: dict) -> str:
+    line = _action_line(i, r)
+    others = [d for d in r.get("group_sites") or [] if d != r.get("site")]
+    return line + (f" · same ask on {len(others)} more site{'s' if len(others) != 1 else ''} ({', '.join(others)})" if others else "")
+
+
 def google_lines(day: date) -> tuple[list[str], list[str]]:
     """(the "Google:" line when the phase is not quiet, up to DOC_LINES docs changes first seen today)."""
     line = updates.status_line(day)
@@ -181,8 +197,11 @@ def run(ctx: Ctx, site: Site) -> dict:
         audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
         scores = [r["score"] for r in audit_rows.values() if r.get("kind") == "article"]
         google, docs = google_lines(day)
-        lines = ["*This week's priorities*"]
-        lines += [_action_line(i, r) for i, r in enumerate(_choose(site, 6), 1)]
+        lines = ["*This week's priorities* (P1/P2 and valued)"]
+        week, rest = _week_focus(site, 6)
+        lines += [_focus_line(i, r) for i, r in enumerate(week, 1)] or ["Nothing at P1/P2 or with a value."]
+        if rest:
+            lines.append(f"+{rest} more open, P3/P4 without a value: dashboard Inbox, \"show all\"")
         lines += google + docs
         lines += ["*Last week in numbers*",
                   f"• tracker: {len(done)} done / {len(added)} added / {len(old)} open >14 days",

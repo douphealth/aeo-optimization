@@ -67,6 +67,11 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   current finding (`current_keys`, C6) and the action's key is not among them. Opt in only a module that recomputes
   all its findings (today gsc, bing, monetize, links, opportunities, triage, and the crawler's robots.txt actions
   `crawler monitor:robots`, only on runs that read robots.txt and the whole sitemap), never an event-style one.
+  Event-style owner asks expire only through `priority.expire_events` (C17.C): sources in `EXPIRE_SOURCES`, never
+  P1/P2 or valued, not raised for 7+ days and over 3 clean runs of their step. Never add a C6 source to it.
+- The owner queue (C17.C): same source + same words is one row; a cross-site template is one row (`group`) that one
+  decision closes everywhere (`store.close_group`); the default dashboard view and the Monday post show only P1/P2
+  and valued rows (`priority.in_focus`), the rest behind "show all".
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
   Drafts (Reddit replies, outreach) are for the owner to review and send by hand.
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
