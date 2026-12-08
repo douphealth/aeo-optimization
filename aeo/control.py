@@ -26,7 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from . import store
@@ -156,6 +156,9 @@ def check_note(note: str) -> str | None:
     return None if ok else "note must be a JSON object"
 
 
+_LAST_AT: datetime | None = None   # last `at` this process recorded (record keeps them strictly increasing)
+
+
 def record(kind: str, target: str, decision: str, by: str = "owner", note: str = "", cfg: Config | None = None) -> dict:
     err = validate(kind, target, decision) or check_note(note)
     if err:
@@ -163,7 +166,12 @@ def record(kind: str, target: str, decision: str, by: str = "owner", note: str =
     if kind == "seo_meta":
         from .modules import seo_meta
         note = seo_meta.note_for(*seo_meta.parse_note(note)) if decision == "set" else ""
-    at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    global _LAST_AT
+    now = datetime.now(timezone.utc)
+    if _LAST_AT is not None and now <= _LAST_AT:      # decisions sort by `at`: two in one millisecond must keep their order
+        now = _LAST_AT + timedelta(milliseconds=1)
+    _LAST_AT = now
+    at = now.isoformat(timespec="milliseconds").replace("+00:00", "Z")
     rec = {"id": "d-" + hashlib.sha1(f"{at}|{kind}|{target}|{decision}".encode()).hexdigest()[:10], "at": at, "by": by,
            "kind": kind, "target": str(target), "decision": decision, "note": str(note or "")[:NOTE_MAX]}
     store.write_json(_dir() / f"{rec['id']}.json", rec)

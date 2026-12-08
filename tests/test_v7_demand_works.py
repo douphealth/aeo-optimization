@@ -7,7 +7,7 @@ import csv
 import json
 import math
 import random
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -591,3 +591,21 @@ def test_no_new_asks_and_no_drafts_during_an_update_hold(tmp_path, monkeypatch):
     res = demand.run(ctx, ctx.cfg.sites[0], apply=True, read_h2=_h2, wp_factory=wpf)
     assert res["briefs"] == 3 and res["asked"] == 0 and not FakeWP.created and "Google update" in res["draft"]
     assert not [r for r in store.open_actions(DOM) if r["source"] == "demand"]
+
+
+def test_two_decisions_in_one_millisecond_keep_their_order(tmp_path, monkeypatch):
+    """CI flake on PR #11: an engine disable and an owner enable written in the same millisecond sorted by hash id."""
+    _works_home(tmp_path, monkeypatch, effect=0.6)
+    ctx = _ctx(auto=["internal_links"])
+    fixed = datetime(2026, 12, 9, 8, 0, 0, 123000, tzinfo=timezone.utc)
+
+    class Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fixed
+    monkeypatch.setattr(control, "datetime", Frozen)
+    a = control.record("fix", f"{DOM}:internal_links", "disable", by=impact.ENGINE_BY, cfg=ctx.cfg)
+    b = control.record("fix", f"{DOM}:internal_links", "enable", by="owner", cfg=ctx.cfg)
+    assert a["at"] < b["at"]
+    mine = [d for d in control.decisions() if d.get("target") == f"{DOM}:internal_links"]
+    assert [d["decision"] for d in mine][-2:] == ["disable", "enable"]
