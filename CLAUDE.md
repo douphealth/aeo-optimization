@@ -51,8 +51,9 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   2026-05-07), llms.txt as a Google signal, one page per query variant, or self-promotional outreach. Content work asks
   for first-hand evidence, not volume. Tier A edits that add no new facts (removing unverifiable first-person money
   claims, an answer-first summary built only from the page's own text; `aeo/modules/tier_a.py`, C14) publish on their
-  own; everything else, YMYL summaries included, needs the owner's fact check, which a batch approval on the "AEO
-  drafts" issue provides (C3).
+  own; everything else, summaries on health, safety, money, review or product pages included, needs the owner's fact
+  check, which a batch approval on the "AEO drafts" issue provides (C3). Tier A edits are small engine edits: they
+  keep the modified date (helper) or count against `non_substantive_daily_cap`.
 - While a core or spam update rolls out, and until the site's Search Console data covers its end + 7 days
   (`updates.evaluation_hold(day, domain)`), do not judge or act on traffic changes.
 - Never change a year on a page to make it look current: a stale year is fixed by a refresh that updates the content,

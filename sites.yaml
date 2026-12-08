@@ -49,7 +49,9 @@ auto_fix: [internal_links, affiliate_rel, content_tier_a]   # content_tier_a: Wo
 
 # content_tier_a (aeo/modules/tier_a.py): content edits that add no new facts publish without the owner's fact check
 # (owner decision 2026-12-08): unverifiable first-person money claims removed, and an answer-first summary built only
-# from the page's own text (AI; on YMYL pages it waits for the owner). At most daily_cap pages per site per day.
+# from the page's own text (AI; on health, safety, money, review and product pages it waits for the owner). At most
+# daily_cap pages per site per day; small engine edits, so they keep the modified date with the helper and count
+# against non_substantive_daily_cap without it.
 content_tier_a:
   daily_cap: 3
 

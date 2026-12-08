@@ -26,7 +26,7 @@ TITLE = "AEO drafts {day}"
 LABEL = "aeo-drafts"
 BODY_MAX = 60000
 KINDS = {"engine draft": "Tier B: new-fact refresh (needs your fact check)",
-         "tier a summary": "Tier A summary on a YMYL page (needs your fact check)",
+         "tier a summary": "Summary on a health, safety, money or product page (needs your fact check)",
          "tier a claims": "Claim removals the engine could not make safely on its own (needs your check)",
          "owner request": "Owner-requested refresh"}
 
@@ -105,8 +105,11 @@ def body(cfg, day, batch: dict, recs: dict[str, dict]) -> str:
              "comment `/approve r-…` with `fact-checked` and `e1: …` lines instead.",
              "- `/approve 1,3`: only those numbers. `/reject 2`: reject (numbers, comma-separated).",
              "",
-             "Edits that add no new facts (removing unverifiable first-person money claims, a summary built only from the "
-             "page's own text) publish on their own and are not listed here; health, money and product claims always are.",
+             "Not listed here because they publish on their own (no new facts): unverifiable first-person money claims "
+             "the engine can remove whole, and a summary built only from the page's own text on pages that are not about "
+             "health, safety, money or products. Listed here for you: those summaries on health, safety, money, review "
+             "and product pages (and any that states a price, rating or spec), claims the engine could not remove "
+             "cleanly, and every refresh that adds facts.",
              ""]
     for it in batch["items"]:
         r = recs.get(it["id"])

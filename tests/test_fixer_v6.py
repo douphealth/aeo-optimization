@@ -458,8 +458,9 @@ def test_a_post_a_sibling_saved_is_held_for_sibling_by_post_id(tmp_path, monkeyp
     assert wp.saved == []
 
 
-@pytest.mark.parametrize("last, days_ago, held", [("live", 2, True), ("unverified", 3, True), ("saved", 1, False),
-                                                  ("error", 1, False), ("live", 4, False)])
+# "saved" and "saving" hold too since 2026-12-08 (no same-day double save between the fixer and Tier A)
+@pytest.mark.parametrize("last, days_ago, held", [("live", 2, True), ("unverified", 3, True), ("saved", 1, True),
+                                                  ("saving", 0, True), ("error", 1, False), ("live", 4, False)])
 def test_this_engine_edits_a_post_once_in_three_days_unless_the_last_edit_failed_its_live_check(tmp_path, monkeypatch, last, days_ago, held):
     a = _post(7, "a", f'<p><a href="{AMZ}">Buy</a></p>')
     wp = FakeWP([a])

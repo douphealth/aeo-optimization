@@ -222,9 +222,35 @@ def batch_note(issue: int, item: dict) -> str:
                        "batch": issue, "content_hash": item.get("hash", "")}, ensure_ascii=False)
 
 
-def _batch(c: dict, by: str, cfg, issue) -> list[str]:
+def _picks(c: dict, items: dict) -> list[int]:
+    """The list numbers a batch command names (`all`: every open draft)."""
+    if c["target"] == "all":
+        return [n for n, it in sorted(items.items()) if it.get("state") == "open"]
+    picks: list[int] = []
+    for n in (int(x) for x in c["target"].split(",")):
+        if n not in picks:
+            picks.append(n)
+    return picks
+
+
+def batch_conflicts(cmds: list[dict], issue) -> set[int]:
+    """List numbers one comment both approves and rejects (`/reject 2` with `/approve-all`): none of them is recorded."""
+    from . import drafts_issue
+    batch = drafts_issue.batch_for(issue) if issue else None
+    if batch is None:
+        return set()
+    items = {it["n"]: it for it in batch.get("items") or [] if isinstance(it, dict) and isinstance(it.get("n"), int)}
+    named: dict[str, set[int]] = {"approve": set(), "reject": set()}
+    for c in cmds:
+        if c["kind"] == "batch":
+            named.setdefault(c["decision"], set()).update(_picks(c, items))
+    return named["approve"] & named["reject"]
+
+
+def _batch(c: dict, by: str, cfg, issue, conflicts: set[int] = frozenset()) -> list[str]:
     """Record one decision per listed draft a batch command names. Every one is checked first, exactly as a single
-    approval is (refresh.approve_check), and one refused never stops the others."""
+    approval is (refresh.approve_check), and one refused never stops the others. A number the same comment both
+    approves and rejects (`conflicts`) is refused."""
     from . import drafts_issue
     from .modules import refresh as R
     cmd = "/approve-all" if c["target"] == "all" else f"/{c['decision']} {c['target']}"
@@ -233,20 +259,18 @@ def _batch(c: dict, by: str, cfg, issue) -> list[str]:
         return [f"- not recorded: {cmd}: this issue has no draft list. Use it on an \"AEO drafts <date>\" issue (a list "
                 "posted in the last few minutes may not be saved yet: comment again shortly)."]
     items = {it["n"]: it for it in batch.get("items") or [] if isinstance(it, dict) and isinstance(it.get("n"), int)}
-    if c["target"] == "all":
-        picks = [n for n, it in sorted(items.items()) if it.get("state") == "open"]
-        if not picks:
-            return [f"- not recorded: {cmd}: no draft on this list is open any more"]
-    else:
-        picks = []
-        for n in (int(x) for x in c["target"].split(",")):
-            if n not in picks:
-                picks.append(n)
+    picks = _picks(c, items)
+    if c["target"] == "all" and not picks:
+        return [f"- not recorded: {cmd}: no draft on this list is open any more"]
     out = []
     for n in picks:
         it = items.get(n)
         if it is None:
             out.append(f"- not recorded: {n}: no draft {n} on this list")
+            continue
+        if n in conflicts:
+            out.append(f"- not recorded: {c['decision']} {n}: this comment both approves and rejects {n}; comment "
+                       "again with one decision for it")
             continue
         if it.get("state") != "open":
             out.append(f"- not recorded: {n}: {it.get('state')}")
@@ -278,10 +302,11 @@ def _batch(c: dict, by: str, cfg, issue) -> list[str]:
 def run(body: str, by: str, cfg, issue=None) -> str:
     cmds, stray = read(body)
     lines = [] if cmds else [f"No command found. Use {HELP}."]
+    conflicts = batch_conflicts(cmds, issue)
     for c in cmds:
         kind, target, decision = c["kind"], c["target"], c["decision"]
         if kind == "batch":
-            lines += _batch(c, by, cfg, issue)
+            lines += _batch(c, by, cfg, issue, conflicts)
             continue
         note, show = "", []
         if kind == "refresh" and decision == "approve":

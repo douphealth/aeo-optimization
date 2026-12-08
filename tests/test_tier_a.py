@@ -286,6 +286,29 @@ def test_summary_must_be_grounded_in_the_page(summary, why):
     assert (problem == "") if not why else (why in problem), problem
 
 
+# a summary with no price, rating or spec (those go to the owner: product claims)
+SUMMARY_OK = "Tool 1 works with Trello on the basic plan. It covers 3 users and 10 projects for small teams."
+
+MICE = ("Snap traps are the fastest way to catch mice in a garage. Place 3 traps along the walls, 2 feet apart. "
+        "Check them every morning. Peanut butter works well as bait. Mice breed quickly, so act within a week. "
+        "Step 5: seal gaps with steel wool.")
+
+
+@pytest.mark.parametrize("summary, why", [         # the review's new facts (2026-12-08): each is rejected
+    ("Snap traps catch mice in a garage. Peppermint oil and ultrasonic repellers also keep mice away for good.", "Peppermint"),
+    ("Snap traps catch mice in a garage. Mice spread hantavirus and salmonella, so wear gloves and a respirator.", "spread"),
+    ("Snap traps catch mice in a garage. Place seven traps along the walls and check them every morning.", "number 7"),
+    ("Snap traps do not catch mice in a garage. Check them every morning and seal gaps with steel wool.", "negation"),
+    ("Snap traps catch mice in a garage. Each trap catches 5 mice with peanut butter bait.", "5 with 'mice'"),
+    ("Snap traps catch mice in a garage. Place 3 traps along the walls, two meters apart.", "meters"),
+    ("Snap traps are the fastest way to catch mice in a garage. Place 3 traps along the walls, 2 feet apart, and check "
+     "them every morning.", ""),
+])
+def test_summary_new_facts_are_rejected(summary, why):
+    problem = T.grounding_problem(summary, MICE, "How to Get Rid of Mice in the Garage")
+    assert (problem == "") if not why else (why in problem), problem
+
+
 def test_a_page_that_opens_with_an_answer_gets_no_summary():
     assert T.opens_with_answer("<p>Quick answer: Tool 1.</p>" + RAW, "which tool")
     assert T.opens_with_answer(f'<p class="{T.SUMMARY_MARK}">x</p>', "")
@@ -309,12 +332,21 @@ class FakeWP:
     def get(self, kind, pid):
         return next((dict(p) for p in FakeWP.posts.values() if p["id"] == pid), None)
 
+    features: frozenset = frozenset()
+    keeps: list = []
+
+    def helper_features(self):
+        return FakeWP.features
+
     def save(self, kind, pid, content, keep_modified=False):
-        assert keep_modified is False                     # a content edit: the modified date moves
+        # a small engine edit: the helper is asked to keep the modified date whenever it offers that
+        assert keep_modified is ("keep_modified" in FakeWP.features)
+        FakeWP.keeps.append(keep_modified)
         FakeWP.saves.append((pid, content))
         for p in FakeWP.posts.values():
             if p["id"] == pid:
                 p["raw"] = content
+                self.last_modified = p.get("modified") if keep_modified else "2026-12-08T10:00:00"
         return content
 
     def categories(self, kind, pid):
@@ -348,7 +380,7 @@ def home(tmp_path, monkeypatch):
         "repository: example/aeo\nowner: sam\nauto_fix: [content_tier_a]\ncontent_tier_a:\n  daily_cap: 3\n"
         "dashboard_url: https://dash.example.pages.dev\nsites:\n  - domain: ex.com\n", encoding="utf-8")
     FakeWP.posts = {URL: {"id": 11, "kind": "posts", "raw": RAW, "link": URL, "title": "Best tools", "modified": "2026-11-01T00:00:00"}}
-    FakeWP.saves, FakeWP.cats, FakeWP.down_after_save = [], [], False
+    FakeWP.saves, FakeWP.cats, FakeWP.down_after_save, FakeWP.features, FakeWP.keeps = [], [], False, frozenset(), []
     monkeypatch.setattr(wpmod, "WordPress", FakeWP)
     monkeypatch.setattr(wpmod, "auth_for", lambda d: ("u", "p"))
     monkeypatch.setattr(T, "fetch_as", _live)
@@ -442,7 +474,7 @@ def test_summary_added_on_an_ordinary_page_and_sent_to_the_owner_on_a_ymyl_page(
                     URL3: {"id": 13, "kind": "posts", "raw": plain, "link": URL3, "title": "Keto diet guide", "modified": ""}}
     _audit(home, [{"url": URL2, "title": "Other tools", "issues": [{"code": "no_direct_answer"}], "question": "what is the cheapest software for agencies", "impressions": 50},
                   {"url": URL3, "title": "Keto diet guide", "issues": [{"code": "no_direct_answer"}], "question": "keto", "impressions": 40}])
-    d = Drafter("Tool 1 works with Trello and costs 12 dollars a month on the basic plan. It covers 3 users and 10 projects.")
+    d = Drafter(SUMMARY_OK)
     T.run(_ctx(home, d), home.site, apply=True)
     assert [pid for pid, _ in FakeWP.saves] == [12]                  # the YMYL page is not saved
     assert FakeWP.saves[0][1].startswith(f'<!-- wp:paragraph {{"className":"{T.SUMMARY_MARK}"}} -->')
@@ -460,7 +492,7 @@ def test_a_category_makes_a_page_ymyl_and_unreadable_categories_count_as_ymyl(ho
     FakeWP.posts = {URL2: {"id": 12, "kind": "posts", "raw": plain, "link": URL2, "title": "Other tools", "modified": ""}}
     _audit(home, [{"url": URL2, "title": "Other tools", "issues": [{"code": "no_direct_answer"}], "question": "what is the cheapest software for agencies"}])
     FakeWP.cats = ["Supplements"]
-    d = Drafter("Tool 1 works with Trello and costs 12 dollars a month on the basic plan. It covers 3 users and 10 projects.")
+    d = Drafter(SUMMARY_OK)
     T.run(_ctx(home, d), home.site, apply=True)
     assert FakeWP.saves == [] and R.load("ex.com")[0]["source"] == "tier a summary"
 
@@ -684,3 +716,264 @@ def test_dashboard_shows_tier_a_edits_with_undo_and_drafts_with_previews(tmp_pat
     view = _render(out / "data.json", f"{TODAY}T08:00:00Z", "refresh")["views"]["refresh"]["main"]
     assert "No-new-fact edits (Tier A)" in view and "revert-content ta-ex-11-20261203" in view and CLAIM1 in view
     assert "/approve-all" in view and "issue #41" in view
+
+
+# ---------------- independent review of 5e5e6d3 (2026-12-08): one regression test per finding ----------------
+
+PLAIN = RAW.replace(CLAIM1, "").replace(CLAIM2, "Plain text here.")
+
+
+@pytest.mark.parametrize("title, url", [
+    ("Is Rat Poison Safe Around Dogs and Kids?", "https://micegoneguide.com/rat-poison-safe-pets/"),
+    ("Are Snake Plants Toxic to Cats?", "https://plantastichaven.com/snake-plant-toxic-cats/"),
+    ("Pre-Workout Side Effects You Should Know", "https://gearuptofit.com/fitness/pre-workout-side-effects/"),
+    ("How Much Money Can You Make With Affiliate Marketing?", "https://affiliatemarketingforsuccess.com/how-much-money/"),
+    ("Creatine Supplementation for Beginners", "https://gearuptofit.com/fitness/creatine-guide/"),
+    ("Natural Remedies for Insomnia", "https://ex.com/sleep/natural-remedies-insomnia/"),
+    ("Hantavirus From Mice: What to Know", "https://micegoneguide.com/hantavirus-mice/"),
+    ("Angel Number 888 Meaning for Money and Wealth", "https://mysticaldigits.com/angel-number-888/"),
+    ("Best Testosterone Boosters", "https://gearuptofit.com/testosterone-boosters/"),
+    ("How Much Do Affiliate Marketers Earn per Month", "https://affiliatemarketingforsuccess.com/affiliate-earn/"),
+    ("Pothos", "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/"),       # real page (data/audit)
+])
+def test_review_1_ymyl_guard_misses(title, url):
+    assert T.is_ymyl(title, "", url)[0]
+
+
+def test_review_1_ymyl_reads_h2s_the_body_and_the_summary():
+    assert T.is_ymyl("Garage tips", headings=["Is rat poison safe for dogs?"])[0]
+    assert T.is_ymyl("Garage tips", summary="Mice carry hantavirus, so wear gloves.")[0]
+    assert T.is_ymyl("Plant care", body="The sap is toxic. Symptoms include drooling. Toxicity varies by plant.")[0]
+    assert T.is_ymyl("Plant care", body="Water weekly and keep it toxic-free.") == (False, "")   # one passing mention
+
+
+def test_review_1_the_pothos_page_in_data_is_guarded():
+    rows = json.loads((ROOT / "data" / "audit" / "plantastichaven.com.json").read_text(encoding="utf-8"))
+    rows = rows.values() if isinstance(rows, dict) else rows
+    hit = [r for r in rows if isinstance(r, dict) and "pothos-toxic-to-cats-and-dogs" in str(r.get("url"))]
+    if not hit:
+        pytest.skip("no pothos page in data/audit")
+    assert T.is_ymyl(hit[0].get("title", ""), hit[0].get("h1", ""), hit[0]["url"])[0]
+
+
+@pytest.mark.parametrize("title, url, raw, summary, product", [
+    ("Garmin Instinct 3 Review", "https://ex.com/review/garmin/", "", "", True),
+    ("Best Snap Traps", "https://ex.com/best-snap-traps/", "", "", True),
+    ("Garage tips", "https://ex.com/garage/", '<p><a href="https://amzn.to/x" rel="sponsored">Buy</a></p>', "", True),
+    ("Garage tips", "https://ex.com/garage/", "", "It costs $29 a month. It works with Trello.", True),
+    ("Garage tips", "https://ex.com/garage/", "", "It is rated 4.5 out of 5. It works well.", True),
+    ("Garage tips", "https://ex.com/garage/", "", "It holds a 5000 mAh battery. It works well.", True),
+    ("Garage tips", "https://ex.com/garage/", "", "Seal the gaps first. Then set the traps.", False),
+])
+def test_review_3_product_pages_and_product_facts_wait_for_the_owner(title, url, raw, summary, product):
+    assert T.is_product(title, "", url, raw, summary)[0] is product
+
+
+def test_review_3_a_summary_with_a_price_goes_to_the_owner(home):
+    FakeWP.posts = {URL2: {"id": 12, "kind": "posts", "raw": PLAIN, "link": URL2, "title": "Other tools", "modified": ""}}
+    _audit(home, [{"url": URL2, "title": "Other tools", "issues": [{"code": "no_direct_answer"}], "question": "what is the cheapest software for agencies"}])
+    T.run(_ctx(home, Drafter("Tool 1 works with Trello and costs 12 dollars a month on the basic plan. It covers 3 users "
+                             "and 10 projects.")), home.site, apply=True)
+    assert FakeWP.saves == []
+    [draft] = R.load("ex.com")
+    assert draft["source"] == "tier a summary" and "price" in draft["why"]
+
+
+def _ymyl_page(home):
+    FakeWP.posts = {URL3: {"id": 13, "kind": "posts", "raw": PLAIN, "link": URL3, "title": "Keto diet guide", "modified": ""}}
+    _audit(home, [{"url": URL3, "title": "Keto diet guide", "issues": [{"code": "no_direct_answer"}], "question": "keto"}])
+
+
+def test_review_4_a_rejected_owner_summary_is_not_redrafted(home):
+    from datetime import timedelta
+    _ymyl_page(home)
+    d = Drafter(SUMMARY_OK)
+    T.run(_ctx(home, d), home.site, apply=True)
+    [first] = R.load("ex.com")
+    R.decide(f"ex.com:{first['id']}", "reject", DAY)
+    ctx2 = _ctx(home, d)
+    ctx2.day = DAY + timedelta(days=1)
+    T.run(ctx2, home.site, apply=True)
+    assert [r["status"] for r in R.load("ex.com")] == ["rejected"] and d.calls == 1
+
+
+def test_review_5_a_published_owner_summary_carries_the_mark_and_never_doubles(home):
+    _ymyl_page(home)
+    T.run(_ctx(home, Drafter(SUMMARY_OK)), home.site, apply=True)
+    [rec] = R.load("ex.com")
+    after = R.apply_op(PLAIN, rec["ops"][0], set())
+    assert f'class="{T.SUMMARY_MARK}"' in after and T.opens_with_answer(after, "keto")
+    with pytest.raises(R.RefreshError):
+        R.apply_op(after, rec["ops"][0], set())                        # a second summary: refused
+    assert T.place_summary(after, SUMMARY_OK)[1] == "the page already has a summary"
+
+
+def test_review_6_each_site_gets_a_share_of_the_ai_budget_and_the_order_turns_daily(monkeypatch):
+    from aeo import cli
+    sites = [SimpleNamespace(domain=f"s{i}.com", wordpress=True) for i in range(9)]
+    ctx = SimpleNamespace(cfg=SimpleNamespace(sites=sites), drafter=SimpleNamespace(budget=40, used=0), day=DAY, log=lambda *a: None)
+    assert R.ai_share(ctx) == 4
+    seen = []
+    monkeypatch.setattr(cli.refresh, "run", lambda ctx, site, **kw: seen.append(site.domain) or {})
+    args = SimpleNamespace(autopilot=False, apply=False, slot="", command="refresh", draft=False, no_fix=False)
+    out = cli.run_step("refresh", ctx, list(sites), args)
+    k = DAY.toordinal() % 9
+    assert seen == [s.domain for s in sites[k:] + sites[:k]] and list(out) == [s.domain for s in sites]
+
+
+def test_review_6_a_failed_summary_is_not_asked_again_for_30_days(home):
+    from datetime import timedelta
+    FakeWP.posts = {URL2: {"id": 12, "kind": "posts", "raw": PLAIN, "link": URL2, "title": "Other tools", "modified": ""}}
+    _audit(home, [{"url": URL2, "title": "Other tools", "issues": [{"code": "no_direct_answer"}], "question": "what is the cheapest software for agencies"}])
+    d = Drafter("Tool 1 works with Asana. It covers 3 users.")         # not grounded
+    T.run(_ctx(home, d), home.site, apply=True)
+    assert d.calls == 1
+    for later in (1, 29):
+        ctx = _ctx(home, d)
+        ctx.day = DAY + timedelta(days=later)
+        T.run(ctx, home.site, apply=True)
+    assert d.calls == 1
+    ctx = _ctx(home, d)
+    ctx.day = DAY + timedelta(days=31)
+    T.run(ctx, home.site, apply=True)
+    assert d.calls == 2
+
+
+def test_review_6_no_new_ai_work_after_the_run_clock(home, monkeypatch):
+    import time as _t
+    monkeypatch.setattr(R, "STARTED", _t.monotonic() - 2 * 3600)
+    FakeWP.posts = {URL2: {"id": 12, "kind": "posts", "raw": PLAIN, "link": URL2, "title": "Other tools", "modified": ""}}
+    _audit(home, [{"url": URL2, "title": "Other tools", "issues": [{"code": "no_direct_answer"}], "question": "what is the cheapest software for agencies"}])
+    d = Drafter(SUMMARY_OK)
+    T.run(_ctx(home, d), home.site, apply=True)
+    assert d.calls == 0 and FakeWP.saves == []
+
+
+def test_review_7_owner_drafts_count_in_the_daily_draft_budget(home):
+    home.cfg.raw["drafting"] = {"drafts_per_site_per_day": 1}
+    plain = PLAIN
+    FakeWP.posts = {URL3: {"id": 13, "kind": "posts", "raw": plain, "link": URL3, "title": "Keto diet guide", "modified": ""},
+                    "https://ex.com/blog/supplement-guide/": {"id": 14, "kind": "posts", "raw": plain,
+                                                             "link": "https://ex.com/blog/supplement-guide/",
+                                                             "title": "Supplement guide", "modified": ""}}
+    _audit(home, [{"url": URL3, "title": "Keto diet guide", "issues": [{"code": "no_direct_answer"}], "question": "keto"},
+                  {"url": "https://ex.com/blog/supplement-guide/", "title": "Supplement guide",
+                   "issues": [{"code": "no_direct_answer"}], "question": "supplements"}])
+    d = Drafter(SUMMARY_OK)
+    T.run(_ctx(home, d), home.site, apply=True)
+    assert len(R.load("ex.com")) == 1 and R.drafted_today(R.load("ex.com"), DAY) == 1 and d.calls == 1
+
+
+def test_review_8_with_the_helper_the_modified_date_is_kept(home):
+    FakeWP.features = frozenset({"keep_modified"})
+    T.run(_ctx(home), home.site, apply=True)
+    assert FakeWP.keeps and all(FakeWP.keeps)
+    [rec] = [r for r in T.history("ex.com") if r["fix"] == T.KIND]
+    assert rec["kept_modified"] is True
+
+
+def test_review_8_without_the_helper_tier_a_shares_the_date_moving_cap(home):
+    from aeo.modules import fixer
+    store.write_json(store.data("fixes", "ex.com.json"), [
+        {"id": f"f{i}", "fix": "internal_links", "date": str(DAY), "url": f"https://ex.com/x{i}/", "post_id": 100 + i,
+         "result": "live"} for i in range(home.cfg.daily_cap_for(home.site))])
+    T.run(_ctx(home), home.site, apply=True)
+    assert FakeWP.saves == []
+    skipped = store.read_json(store.data("tier_a", "ex.com.json"), {})["skipped"]
+    assert any("non_substantive_daily_cap" in s["reason"] for s in skipped)
+    assert T.KIND in fixer.NON_SUBSTANTIVE        # and the fixer counts Tier A's date-moving saves
+
+
+def test_review_9_a_fixer_save_the_same_day_holds_the_post(home):
+    for result in ("saved", "saving"):
+        store.write_json(store.data("fixes", "ex.com.json"), [
+            {"id": "f1", "fix": "internal_links", "date": str(DAY), "url": URL, "post_id": 11, "result": result}])
+        T.run(_ctx(home), home.site, apply=True)
+        assert FakeWP.saves == [], result
+
+
+def test_review_nit_summary_goes_after_the_content_h1_and_never_into_a_builder_layout(home):
+    raw = "<h1>Other tools</h1>\n" + PLAIN
+    FakeWP.posts = {URL2: {"id": 12, "kind": "posts", "raw": raw, "link": URL2, "title": "Other tools", "modified": ""}}
+    _audit(home, [{"url": URL2, "title": "Other tools", "issues": [{"code": "no_direct_answer"}], "question": "what is the cheapest software for agencies"}])
+    T.run(_ctx(home, Drafter(SUMMARY_OK)), home.site, apply=True)
+    new = FakeWP.saves[-1][1]
+    assert new.index("<h1>") < new.index(T.SUMMARY_MARK)
+    assert T.place_summary("[vc_row][vc_column]<p>Text here.</p>[/vc_column][/vc_row]", SUMMARY_OK)[0] == ""
+    assert T.place_summary('<div class="wp-block-group"><h1>T</h1></div><p>x</p>', SUMMARY_OK)[0] == ""
+
+
+def test_review_nit_a_revert_that_reads_back_different_is_an_error_and_may_be_retried(home, monkeypatch):
+    T.run(_ctx(home), home.site, apply=True)
+    [rec] = [r for r in T.history("ex.com") if r["fix"] == T.KIND]
+    real = FakeWP.save
+    monkeypatch.setattr(FakeWP, "save", lambda self, kind, pid, content, keep_modified=False: (
+        FakeWP.posts[URL].update(raw=content + "<p>x</p>"), content + "<p>x</p>")[1])
+    out = T.revert(_ctx(home), home.site, rec["id"])
+    rec2 = next(r for r in T.history("ex.com") if r["id"] == rec["id"])
+    assert out["result"] == "error" and out["retryable"] is True and "undone" not in rec2
+    assert any("revert-content" in json.dumps(a) for a in store.open_actions("ex.com"))
+    monkeypatch.setattr(FakeWP, "save", real)
+    again = T.revert(_ctx(home), home.site, rec["id"])
+    assert again["result"] == "live" and FakeWP.posts[URL]["raw"] == RAW
+
+
+def test_review_nit_a_500_after_the_save_behind_a_bot_challenge_is_restored(home, monkeypatch):
+    states = iter(["challenge", "down", "down"])
+    monkeypatch.setattr(T, "_state", lambda live: next(states))
+    T.run(_ctx(home), home.site, apply=True)
+    [rec] = [r for r in T.history("ex.com") if r["fix"] == T.KIND]
+    assert rec["result"] == "reverted" and FakeWP.posts[URL]["raw"] == RAW
+
+
+def test_review_nit_an_older_failed_draft_is_never_overwritten(home):
+    from datetime import timedelta
+    _ymyl_page(home)
+    old = R.add("ex.com", {"url": URL3, "post_id": 13, "ops": [{"op": "replace_paragraph", "match": "Plain text here.",
+                                                               "html": "<p>Other.</p>", "required": True}]},
+                DAY - timedelta(days=90), "engine draft")
+    items = R.load("ex.com")
+    items[0]["status"] = "failed"
+    R.save("ex.com", items)
+    T.run(_ctx(home, Drafter(SUMMARY_OK)), home.site, apply=True)
+    [only] = R.load("ex.com")
+    assert only["id"] == old["id"] and only["status"] == "failed" and only["source"] == "engine draft"
+
+
+def test_review_nit_an_error_with_nothing_changed_does_not_hold_the_page(home):
+    from datetime import timedelta
+    store.write_json(store.data("fixes", "ex.com.json"), [
+        {"id": "ta-ex-11-x", "fix": T.KIND, "date": str(DAY - timedelta(days=2)), "url": URL, "post_id": 11,
+         "result": "error", "detail": "save failed, nothing changed"}])
+    assert [c["url"] for c in T.candidates(home.site, DAY)] == [URL]
+
+
+@pytest.mark.parametrize("wrap", [
+    "<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\">{p}</div>\n"
+    "<!-- /wp:column --></div>\n<!-- /wp:columns -->",
+    "<div id=\"disclaimer-area\">\n{p}\n</div>",
+    "<div class=\"pros-list\">\n{p}\n</div>",
+    "<div class=\"my-cons\">\n{p}\n</div>",
+])
+def test_review_nit_columns_and_disclaimer_pros_cons_boxes_are_never_touched(wrap):
+    p = f"<!-- wp:paragraph -->\n<p>Some running text before it. {CLAIM1} More text after it here.</p>\n<!-- /wp:paragraph -->"
+    raw = "<p>Intro paragraph with enough words to count as prose here.</p>\n" + wrap.format(p=p)
+    assert T.claim_plan(raw, "Tools")["edits"] == []
+
+
+def test_review_nit_a_comment_that_approves_and_rejects_one_draft_records_neither_for_it(home, monkeypatch):
+    gh = GH()
+    monkeypatch.setattr(notify, "_gh", gh)
+    monkeypatch.setattr(notify, "inbox_available", lambda: True)
+    _drafts(3)
+    drafts_issue.flush(home.cfg, DAY, log=lambda *a: None)
+    reply = comment_control.run("/reject 2\n/approve-all", by="sam", cfg=home.cfg, issue=41)
+    assert reply.count("recorded `d-") == 2, reply
+    assert "both approves and rejects 2" in reply
+    assert [d["decision"] for d in control.pending()] == ["approve", "approve"]     # 1 and 3; nothing for 2
+
+
+def test_review_nit_tier_a_is_switched_on_in_sites_yaml_not_by_a_hand_edited_switch():
+    settings = json.loads((ROOT / "control" / "settings.json").read_text(encoding="utf-8"))
+    assert all(T.KIND not in v for v in settings.get("fixes", {}).values())
+    assert T.KIND in (ROOT / "sites.yaml").read_text(encoding="utf-8")

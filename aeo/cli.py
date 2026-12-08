@@ -298,6 +298,12 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
         # network-bound steps: a few sites at once (each keeps its own per-host concurrency); results in config order
         with ThreadPoolExecutor(max_workers=SITE_WORKERS) as pool:
             done = list(pool.map(one, sites))
+    elif step == "refresh" and len(sites) > 1:
+        # the run's AI budget is shared per site (refresh.ai_share); the order turns daily so no site is always last
+        k = ctx.day.toordinal() % len(sites)
+        turned = list(sites[k:]) + list(sites[:k])
+        by = {s.domain: r for s, r in zip(turned, [one(site) for site in turned])}
+        done = [by[s.domain] for s in sites]
     else:
         done = [one(site) for site in sites]
     for site, (res, keys) in zip(sites, done):

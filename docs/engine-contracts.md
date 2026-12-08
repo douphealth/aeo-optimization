@@ -529,13 +529,21 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
 - `data/tier_a/<domain>.json` (overwritten each run): `{"day", "candidates", "ymyl_pages", "picked": [{"url", "id",
   "result"}], "skipped": [{"url", "reason"}], "owner": [{"url", "refresh", "why"}], "sections": [{"url", "findings":
   [{"type": "empty_section | duplicate_heading | contradiction", …}]}], "held"?, "counts"}`.
-- YMYL (`tier_a.is_ymyl(title, h1, url, categories)` → `(bool, term)`): a deterministic keyword match; a guarded page
-  gets claim removals only, its summary becomes a refresh with `source: "tier a summary"`.
+- YMYL (`tier_a.is_ymyl(title, h1, url, categories, headings=, body=, summary=)` → `(bool, term)`) and product
+  (`tier_a.is_product(title, h1, url, raw, summary)` → `(bool, why)`): deterministic keyword matches; a guarded page
+  gets claim removals only, its summary becomes a refresh with `source: "tier a summary"`. Tier A owner drafts
+  (`tier a summary`, `tier a claims`) count in `refresh.drafted_today` (`refresh.DRAFT_SOURCES`).
+- Dates: Tier A saves and reverts pass `keep_modified` when the helper offers it and record `kept_modified`; both
+  kinds are in `fixer.NON_SUBSTANTIVE`, so without the helper they count in `fixer.moved_today` against
+  `non_substantive_daily_cap`. `fixer.OWN_HELD` includes `saved` and `saving` (no same-day double save).
+- `data/tier_a/<domain>-summaries.json`: `{<norm_url>: {"date", "url", "problem"}}`, summary attempts that failed their
+  checks (no new attempt for 30 days).
 - Claims: `tier_a.claim_plan(raw, title)` → `{"edits": [{"start", "end", "replacement", "sentences", "anchors",
   "paragraph_before", "paragraph_after", "paragraph_removed", "match", "html"}], "why", "owner": [reasons]}`. A claim
   goes with its paragraph's cluster (own-figure companions and dependent sentences); a non-empty `owner` means nothing
   on the page publishes on its own and the edits become a refresh with `source: "tier a claims"` (ops
-  `replace_paragraph` / `remove_paragraph`); `plan.owner[].why` is `"claims need the owner"` or `"YMYL summary"`.
+  `replace_paragraph` / `remove_paragraph`); `plan.owner[].why` is `"claims need the owner"` or `"summary needs the
+  owner"`.
 - Previews: refresh records gain `preview_file` (`reports/<day>/previews/<id>.html`); the dashboard payload gains
   `preview_url`, `content_edits` and `drafts_issue` (docs/control-and-refresh.md "Dashboard data").
 - `data/drafts/batches.json`: `{"batches": [{"issue", "date", "updated", "title", "items": [{"n", "id", "site", "url",

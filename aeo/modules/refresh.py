@@ -667,8 +667,12 @@ def apply_op(raw: str, op: dict, allowed_links: set[str] | None) -> str:
             if not rest.strip():          # the script was all the block held: remove the block with it
                 return raw[:b.start] + raw[b.end:]
         return raw[:m.start()] + raw[m.end():]
-    if kind == "insert_at_start":          # the top of the post content, right under the theme's H1
-        return _fit(new_html, gutenberg, None).lstrip("\n") + raw
+    if kind == "insert_at_start":          # Tier A's summary: under the content's H1 (or the theme's), with its mark
+        from .tier_a import place_summary
+        new, why = place_summary(raw, visible(new_html)[0].strip())
+        if why:
+            raise RefreshError(why)
+        return new
     if kind in ("replace_paragraph", "insert_after_paragraph", "remove_paragraph"):
         u = paragraph(raw, match)
         region = raw[u.start:u.end]
@@ -1180,12 +1184,41 @@ def drafted_this_week(items: list[dict], day: date) -> int:
     return sum(1 for r in items if r.get("source") == "engine draft" and str(r.get("created", "")) >= str(day - timedelta(days=6)))
 
 
+# every draft the engine writes for the owner's batch: one daily budget (drafting.drafts_per_site_per_day)
+DRAFT_SOURCES = ("engine draft", "tier a summary", "tier a claims")
+
+
 def drafted_today(items: list[dict], day: date) -> int:
-    """Engine drafts written today: new records and older records an engine draft replaced today."""
-    return sum(1 for r in items if r.get("source") == "engine draft" and (
+    """Engine drafts written today (Tier A's owner drafts included): new records and older records a draft
+    replaced today."""
+    return sum(1 for r in items if r.get("source") in DRAFT_SOURCES and (
         str(r.get("created", "")) == str(day)
         or any(isinstance(h, dict) and h.get("date") == str(day) and h.get("event") == "updated"
-               and str(h.get("detail", "")).startswith("engine draft") for h in r.get("history") or [])))
+               and str(h.get("detail", "")).startswith(DRAFT_SOURCES) for h in r.get("history") or [])))
+
+
+STARTED = time.monotonic()            # this process's start: the morning run's clock for AI work
+AI_WALL_SECONDS = 60 * 60             # no new AI work after this (the workflow is stopped at 120 minutes)
+
+
+def ai_time_left() -> bool:
+    """True while the run is young enough to start AI work (drafts, Tier A summaries)."""
+    return time.monotonic() - STARTED < AI_WALL_SECONDS
+
+
+def ai_share(ctx: Ctx) -> int:
+    """One site's share of the run's AI calls (the drafter's budget, llm max_drafts_per_run, over the WordPress
+    sites, at least 1), so the sites drafted last still get theirs. No limit when the drafter states no budget."""
+    budget = getattr(ctx.drafter, "budget", None)
+    if not isinstance(budget, int) or isinstance(budget, bool):
+        return 10 ** 6
+    n = sum(1 for s in getattr(ctx.cfg, "sites", None) or [] if getattr(s, "wordpress", False)) or 1
+    return max(1, budget // n)
+
+
+def ai_used(ctx: Ctx) -> int:
+    v = getattr(ctx.drafter, "used", 0)
+    return v if isinstance(v, int) else 0
 
 
 def drafts_per_day(cfg) -> int:
@@ -1761,6 +1794,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
         ctx.log(f"[{site.domain}] refresh drafting held: {why}")
     from . import tier_a as TA
     tier_on = tier_a and TA.enabled(ctx, site)
+    ai_start, share = ai_used(ctx), ai_share(ctx)
     # the content checks read every post (public listing) when this run can draft from them or Tier A acts on them
     posts: list[dict] | None = None
     if site.wordpress and ((draft_new and not held and ctx.drafter.available) or (tier_on and apply)):
@@ -1785,6 +1819,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
         from ..wp import post_ids
         for cand in draft_order(site, ctx.day, items)[:max(0, budget)]:
             if not ctx.drafter.available:    # budget spent or every provider's limit reached: stop cleanly
+                break
+            if ai_used(ctx) - ai_start >= share or not ai_time_left():   # this site's share, the run's clock
+                out["drafting"] = "site share used" if ai_time_left() else "run time limit"
                 break
             try:
                 page = requests.get(cand["url"], headers={"User-Agent": BROWSER}, timeout=40)

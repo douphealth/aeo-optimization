@@ -22,26 +22,34 @@ step (aeo/modules/refresh.py) in the morning chain and by `aeo refresh --apply`.
             product box or reference list (fixer.prose_paragraphs and the refresh block guards), never under a
             heading such as "Case study" or "Results", never on a page built on its own results ("income report",
             "case study", "how I made"), and at most MAX_REMOVALS a page (more: the owner's call).
-  summary   AI (standard tier), only with a drafting provider: 2-3 sentences, at most SUMMARY_MAX_WORDS words, at the top
-            of a page whose opening does not answer its question (audit issue no_direct_answer, re-checked on the
-            post). Every number, quantity, date, proper noun, brand and URL must appear in the page's own text
-            (after the claim removals), and no comparative, superlative or claim word the page does not use; no
-            first person. Rejected otherwise. YMYL pages (is_ymyl: health, weight loss, supplements, medical,
-            finance, investing, earnings) get claim removals only: their summary becomes a refresh draft for the
-            owner's batch approval.
+  summary   AI (standard tier), only with a drafting provider: 2-3 sentences, at most SUMMARY_MAX_WORDS words, class
+            SUMMARY_MARK, after the content's first H1 or at the top (place_summary; never in a page-builder layout,
+            never a second one) of a page whose opening does not answer its question (audit issue no_direct_answer,
+            re-checked on the post). grounding_problem: every content word (lemmatised), number (number words as
+            digits, each in one page sentence with its word), quantity, date, proper noun, brand and URL in the page's
+            own text (after the claim removals), no negation the page does not make, no comparative, superlative or
+            claim word the page does not use, no first person. Rejected otherwise (no new attempt on that page for
+            SUMMARY_RETRY_DAYS). YMYL pages (is_ymyl: health, safety, toxicity, hormones, sleep, supplements, medical,
+            legal, money, finance, earnings; title, H1, address, categories, H2s, body, the summary) and product pages
+            or product facts (is_product: reviews, best-of, prices, specs, affiliate links, a price, rating or spec in
+            the summary) get claim removals only: their summary becomes a refresh draft for the owner's batch
+            approval, counted in the site's drafts per day. AI calls stay within the site's share of the run's
+            budget (refresh.ai_share) and stop after refresh.AI_WALL_SECONDS.
   sections  detection only (section_findings): an empty section, a heading repeated, a table value the text
             contradicts. Listed for the owner (data/tier_a/<domain>.json, the drafts issue), never changed: the
             right value cannot be known without the owner.
 
 Every write: the action-plan check (fixer.validate_plan, fail closed), the post read fresh (WordPress.find, edit
 context), the edits computed on that copy, a backup
-(backups/<domain>/<id>-<day>-content_tier_a.html.gz), all edits of the page in one save (the modified date moves:
-these are content edits, so no keep_modified and never a date), the record written as `saving` before the save,
-then a cache-busted live re-check; a page that stops answering 200 is restored from the backup at once. Holds:
+(backups/<domain>/<id>-<day>-content_tier_a.html.gz), all edits of the page in one save (small engine edits,
+docs/google-2026.md: keep_modified with the helper, else counted against non_substantive_daily_cap; never a date),
+the record written as `saving` before the save, then a cache-busted live re-check; a page that stops answering 200
+(or that showed a bot challenge before and answers an error after) is restored from the backup at once. Holds:
 the switch, the site not paused, no Google update hold (updates.evaluation_hold), no save of the post by this
-engine or a sibling within fixer.EDIT_HOLD_DAYS, no open refresh on the page, at most daily_cap pages per site per
-day (sites.yaml content_tier_a.daily_cap, default 3). One record per page in data/fixes/<domain>.json; `aeo
-revert-content <id> --site D` restores the backup while the post is still exactly what the engine saved.
+engine (fixer.OWN_HELD, `saved` and `saving` included) or a sibling within fixer.EDIT_HOLD_DAYS, nothing
+refresh._busy holds on the page, at most daily_cap pages per site per day (sites.yaml content_tier_a.daily_cap,
+default 3). One record per page in data/fixes/<domain>.json; `aeo revert-content <id> --site D` restores the
+backup while the post is still exactly what the engine saved (a revert that reads back different may be retried).
 """
 from __future__ import annotations
 
@@ -67,6 +75,7 @@ MAX_SHRINK = 0.10                # a page never loses more than this share of it
 SUMMARY_MAX_WORDS = 60
 SUMMARY_TRIES = 6                # answer-first summaries asked of the drafting provider per site per run, at most
 REEDIT_DAYS = 30                 # a page this engine edited under Tier A is not edited again for this long
+SUMMARY_RETRY_DAYS = 30          # a page whose summary failed its checks gets no new AI attempt for this long
 RECHECK_WAIT = 3
 # saves attempted today (a crash after "saving" still counts): the daily cap
 ATTEMPTS = ("saving", "live", "saved", "unverified", "unconfirmed", "reverted", "revert_failed", "interrupted")
@@ -81,18 +90,72 @@ YMYL = re.compile(
     r"diets?|dieting|keto|fasting|calories?|nutrition\w*|supplements?|vitamins?|creatine|collagen|probiotics?|"
     r"protein powders?|detox|pills?|drugs?|dosage|cbd|financ\w*|invest\w*|stocks?|crypto\w*|bitcoin|trading|"
     r"retirement|401k|ira|loans?|mortgages?|credit cards?|credit scores?|debt|tax|taxes|insurance|make money|"
-    r"making money|earn money|earning money|earnings|income|passive income|side hustles?|salary|budget\w*)\b", re.I)
+    r"making money|earn money|earning money|earnings|income|passive income|side hustles?|salary|budget\w*|"
+    # review 2026-12-08: safety, toxicity, side effects, remedies, hormones, sleep and every money word
+    r"toxic\w*|poison\w*|venom\w*|safe|safety|unsafe|hazard\w*|dangers?|dangerous|side[- ]effects?|remed(?:y|ies)|"
+    r"hormon\w*|testosterone|estrogen|sleep\w*|insomnia|dos(?:e|es|ing)|disease\w*|viral|virus\w*|hantavirus|"
+    r"bacteri\w*|salmonella|parasit\w*|ticks?|fleas?|bites?|stings?|rabies|lyme|pre[- ]?workout|steroids?|"
+    r"supplement\w*|boosters?|fertility|menopause|pregnancy|infant|baby|babies|toddlers?|child safety|kids|"
+    r"pets? safety|money|wealth|rich|earn\w*|profit\w*|revenue|commissions?|cash|paid|payouts?|wages?|"
+    r"jobs?|careers?|legal|lawyers?|lawsuits?)\b", re.I)
+# the body of a page is guarded by its strong topic words only (a passing "safe" or "money" is not the page's topic)
+YMYL_BODY = re.compile(
+    r"\b(?:medical|medicine|medications?|disease\w*|illness|symptoms?|diagnos\w*|treatments?|doctors?|veterinar\w*|"
+    r"pregnan\w*|diabet\w*|cancer|blood pressure|cholesterol|anxiety|depression|allerg\w*|infections?|weight[- ]loss|"
+    r"lose weight|fat[- ]loss|keto|fasting|calories|nutrition\w*|supplement\w*|vitamins?|creatine|dosage|dos(?:e|es|ing)|"
+    r"toxic\w*|poison\w*|side[- ]effects?|hormon\w*|testosterone|insomnia|virus\w*|hantavirus|bacteri\w*|salmonella|"
+    r"rabies|steroids?|invest\w*|stocks?|crypto\w*|bitcoin|loans?|mortgages?|credit scores?|debt|taxes|insurance|"
+    r"retirement|income|earnings|revenue|commissions?|salary|profit\w*)\b", re.I)
+YMYL_BODY_HITS = 3
 
 
-def is_ymyl(title: str = "", h1: str = "", url: str = "", categories=()) -> tuple[bool, str]:
-    """(True, the matched term) when the page's title, H1, address path or category names name a health, weight
-    loss, supplement, medical, finance, investing or earnings topic. Deterministic and deliberately wide: a page it
-    guards only waits for the owner's fact check, never loses an edit it should not get."""
+def is_ymyl(title: str = "", h1: str = "", url: str = "", categories=(), headings=(), body: str = "",
+            summary: str = "") -> tuple[bool, str]:
+    """(True, the matched term) when the page's title, H1, address path, category names, H2s or the summary drafted
+    for it name a health, safety, toxicity, weight loss, supplement, medical, legal, finance, investing or earnings
+    topic, or its body text names one of the strong topic words (YMYL_BODY) YMYL_BODY_HITS times or more.
+    Deterministic and deliberately wide: a page it guards only waits for the owner's fact check, never loses an edit
+    it should not get."""
     from urllib.parse import urlsplit
     path = urlsplit(url or "").path.replace("-", " ").replace("_", " ").replace("/", " ")
-    hay = " | ".join([str(title or ""), str(h1 or ""), path, *[str(c) for c in categories or ()]])
+    hay = " | ".join([str(title or ""), str(h1 or ""), path, *[str(c) for c in categories or ()],
+                      *[str(h) for h in headings or ()], str(summary or "")])
     m = YMYL.search(hay)
-    return (True, m.group(0).lower()) if m else (False, "")
+    if m:
+        return True, m.group(0).lower()
+    hits = YMYL_BODY.findall(body or "")
+    if len(hits) >= YMYL_BODY_HITS:
+        return True, f"{hits[0].lower()} (body, {len(hits)} mentions)"
+    return False, ""
+
+
+# product, review and price pages: a summary there would state product facts, so the owner checks it
+PRODUCT_PAGE = re.compile(r"\b(?:reviews?|reviewed|best|top \d+|vs\.?|versus|compar\w*|alternatives?|prices?|pricing|"
+                          r"costs?|cheap\w*|deals?|coupons?|discounts?|buy|buying|specs?|specifications?|ratings?|rated|"
+                          r"brands?|models?|products?|picks?|recommend\w*)\b", re.I)
+RATING = re.compile(r"\b\d(?:\.\d)?\s*(?:/|out of)\s*(?:5|10)\b|\bstars?\b|\brat(?:ed|ing|ings)\b|\bscore[sd]?\b", re.I)
+SPEC = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mah|w|watts?|v|volts?|gb|tb|mb|ghz|mhz|hz|psi|mph|rpm|oz|ounces?|lbs?|"
+                  r"pounds?|kg|g|grams?|mm|cm|inch(?:es)?|in|ft|feet|gallons?|liters?|litres?|ml|l|hours?|hrs?|"
+                  r"btu|db|lumens?|mp|fps|k)\b", re.I)
+
+
+def is_product(title: str = "", h1: str = "", url: str = "", raw: str = "", summary: str = "") -> tuple[bool, str]:
+    """(True, why) for a review, comparison, best-of, price or spec page (title, H1, address), a page with affiliate
+    links, or a summary that states a price, a rating or a spec: product claims wait for the owner."""
+    from urllib.parse import urlsplit
+    from . import refresh as R
+    path = urlsplit(url or "").path.replace("-", " ").replace("_", " ").replace("/", " ")
+    m = PRODUCT_PAGE.search(" | ".join([str(title or ""), str(h1 or ""), path]))
+    if m:
+        return True, f"a product page ({m.group(0).lower()!r})"
+    if raw and R.has_affiliate(raw):
+        return True, "a page with affiliate links"
+    s = summary or ""
+    for rx, what in ((MONEY_RE, "a price"), (RATING, "a rating"), (SPEC, "a spec")):
+        hit = rx.search(s)
+        if hit:
+            return True, f"the summary states {what} ({hit.group(0)!r})"
+    return False, ""
 
 
 # ---------------- claims ----------------
@@ -187,7 +250,7 @@ def _inline_balanced(masked_span: str) -> bool:
 
 EMPTY_INLINE = re.compile(r"<(strong|em|b|i|u|mark|span)\b[^>]*>\s*</\1\s*>", re.I)
 PLAIN_WRAPPERS = {"div", "section", "article", "main"}
-BOXY = re.compile(r"box|product|review|quote|faq|card|note|toc|author|bio|disclos|testimonial|rating|pros|cons|verdict|"
+BOXY = re.compile(r"box|product|review|quote|faq|card|note|toc|author|bio|disclos|disclaim|column|media|testimonial|rating|pros|cons|verdict|"
                   r"table|summary|callout|tip|alert|notice|highlight|takeaway|warning|info", re.I)
 
 
@@ -508,6 +571,88 @@ def _plain(s: str) -> str:
     return norm_text(s)
 
 
+# words a summary may use without the page using them: function words only (every content word must be on the page)
+STOP = set("""a an the and or but nor so yet for of in on at to by with from into onto over under about above below
+between through during before after since until upon off out up down as than then that this these those there here it
+its it's they them their theirs he she his her him you your yours is are was were be been being am do does did done
+have has had having can could will would shall should may might must also just very too each both any some such
+own same other another which who whom whose what when where why how while if whether because although though one ones
+own's s t not no""".split())
+NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+                "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+                "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+                "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100, "thousand": 1000,
+                "million": 1000000, "dozen": 12, "zero": 0}
+NUMBER_WORD = re.compile(r"\b(" + "|".join(NUMBER_WORDS) + r")\b", re.I)
+NEGATION_ANY = re.compile(r"\b(?:not|no|never|none|nothing|nobody|nowhere|neither|nor|without|cannot)\b|n't\b", re.I)
+CONTENT_WORD = re.compile(r"[a-z][a-z'-]*", re.I)
+
+
+def _stem(w: str) -> str:
+    """A crude lemma: lower case, no possessive, and one plural, -ing, -ed or -ly ending off (stems of 3 letters
+    or more). Enough to match "traps" with "trap" and "covered" with "covers"; anything else must match as written."""
+    w = w.lower().strip("'-")
+    if w.endswith("'s"):
+        w = w[:-2]
+    for suf, rep in (("ies", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", ""), ("ly", "")):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[:-len(suf)] + rep
+    return w
+
+
+def _stems(text: str) -> set[str]:
+    out = set()
+    for w in CONTENT_WORD.findall(text.lower()):
+        out.add(w)
+        out.add(_stem(w))
+        for part in re.split(r"[-']", w):          # "zodiac-based" also counts as "zodiac" and "based"
+            if part:
+                out.add(part)
+                out.add(_stem(part))
+    return out
+
+
+def _content(text: str) -> list[str]:
+    """The content words of a sentence, in order (function words and number words out)."""
+    return [w for w in CONTENT_WORD.findall(text.lower()) if w.strip("'-") not in STOP and w not in NUMBER_WORDS
+            and len(w.strip("'-")) > 1]
+
+
+def _new_facts(s: str, page_sents: list[str]) -> str:
+    """The review's checks (2026-12-08): every content word on the page (lemmatised), number words as digits, each
+    number on the page in one sentence with the word that goes with it, and no negation the page does not make about
+    the same things. '' when none is broken."""
+    page_all = " ".join(page_sents)
+    stems = _stems(page_all)
+    for w in _content(s):
+        if w not in stems and _stem(w) not in stems and not all(
+                (p in stems or _stem(p) in stems) for p in re.split(r"[-']", w) if p):
+            return f"word {w!r} is not in the page"
+    digits = NUMBER_WORD.sub(lambda m: str(NUMBER_WORDS[m.group(1).lower()]), s)
+    page_stems = [_stems(p) for p in page_sents]
+    for m in NUMBER.finditer(digits):
+        num = m.group(0)
+        if not re.search(rf"(?<![\d.,]){re.escape(num)}(?![\d])", page_all):
+            return f"number {num} is not in the page" + (" (written as a word)" if num not in s else "")
+        after = _content(digits[m.end():m.end() + 40])[:1]
+        before = _content(digits[max(0, m.start() - 40):m.start()])[-1:]
+        word = (after or before or [""])[0]
+        if not word:
+            continue
+        ok = any(re.search(rf"(?<![\d.,]){re.escape(num)}(?![\d])", p) and (word in st or _stem(word) in st)
+                 for p, st in zip(page_sents, page_stems))
+        if not ok:
+            return f"{num} with {word!r} is not stated together in the page"
+    for a, z in sentences(s):
+        sent = s[a:z]
+        if not NEGATION_ANY.search(sent):
+            continue
+        mine = {_stem(w) for w in _content(sent)}
+        if not any(NEGATION_ANY.search(p) and len(mine & {_stem(w) for w in _content(p)}) >= 2 for p in page_sents):
+            return f"the negation in {sent[:60]!r} is not in the page"
+    return ""
+
+
 def grounding_problem(summary: str, page: str, title: str = "") -> str:
     """Why the summary may not go on the page ('' when it may): 2-3 sentences, at most SUMMARY_MAX_WORDS words, every
     number, quantity, date, proper noun, brand and URL in the page's own text (or its title), no comparative,
@@ -562,7 +707,8 @@ def grounding_problem(summary: str, page: str, title: str = "") -> str:
         for m in re.finditer(r"\b(\w+er) than\b", s, re.I):
             if m.group(1).lower() not in page_words:
                 return f"comparison {m.group(0)!r} is not in the page"
-    return ""
+    page_sents = [hay[a:z] for a, z in sentences(hay)] or [hay]
+    return _new_facts(s, page_sents)
 
 
 ANSWERED_TOP = re.compile(r"quick answer|short answer|tl;?\s?dr|in short\b|in a nutshell|key takeaways?|bottom line|"
@@ -607,6 +753,55 @@ def summary_html(text: str, gutenberg: bool) -> str:
     p = f'<p class="{SUMMARY_MARK}">{H.escape(text, quote=False)}</p>'
     return (f'<!-- wp:paragraph {{"className":"{SUMMARY_MARK}"}} -->\n{p}\n<!-- /wp:paragraph -->\n\n' if gutenberg
             else p + "\n\n")
+
+
+def _open_elements(masked: str, pos: int) -> list[str]:
+    """The elements still open at `pos` (any element, a plain div included; an unclosed <p> is closed by the next)."""
+    from .refresh import TAGS, VOID
+    stack: list[str] = []
+    for m in TAGS.finditer(masked, 0, pos):
+        closing, name, selfc = m.group(1), m.group(2).lower(), m.group(3)
+        if name in VOID or selfc or name == "p":
+            continue
+        if closing:
+            for i in range(len(stack) - 1, -1, -1):
+                if stack[i] == name:
+                    del stack[i:]
+                    break
+        else:
+            stack.append(name)
+    return stack
+
+
+# page builders keep their layout in shortcodes or their own markup: no place in it is known to be safe
+BUILDER = re.compile(r"\[(?:vc_|et_pb_|fusion_|cs_|av_|fl_builder|tatsu|themify|brizy|ct_|wpb_|mk_|us_|tdc_|tm_)|"
+                     r"\belementor\b|\bfl-builder\b|\bet_pb_|\bbrxe-|\boxy-", re.I)
+
+
+def place_summary(raw: str, text: str) -> tuple[str, str]:
+    """(the content with the summary (class SUMMARY_MARK) at its top, '') or ('', why not): right after the
+    content's first H1 when it has one (not inside a layout block), else at the very start. Never on a page whose
+    content is laid out by a page builder ([vc_row], Divi, Elementor...) or that already has one."""
+    from . import refresh as R
+    from .fixer import mask
+    if SUMMARY_MARK in raw:
+        return "", "the page already has a summary"
+    masked = mask(raw)
+    if BUILDER.search(masked) or BUILDER.search(raw[:4000]):
+        return "", "a page builder lays out this page: no safe place for a summary"
+    html_ = summary_html(text, "<!-- wp:" in raw)
+    m = re.search(r"<h1\b[^>]*>.*?</h1\s*>", masked, re.I | re.S)
+    if not m:
+        return html_ + raw, ""
+    if _wrapped(raw, masked, m.start()) or _open_elements(masked, m.start()):
+        return "", "the page's H1 sits inside a layout block: no safe place for a summary"
+    at = m.end()
+    b = R.block_at(R.blocks(raw), m.start())
+    if b is not None:
+        if b.name.removeprefix("core/") != "heading":
+            return "", f"the page's H1 sits inside a {b.name} block: no safe place for a summary"
+        at = b.end
+    return raw[:at].rstrip() + "\n\n" + html_.rstrip("\n") + "\n\n" + raw[at:].lstrip(), ""
 
 
 # ---------------- broken or contradictory sections (detection only) ----------------
@@ -709,6 +904,26 @@ def enabled(ctx: Ctx, site: Site) -> bool:
 
 # ---------------- selection ----------------
 
+def _summaries_path(domain: str):
+    return store.data("tier_a", f"{domain}-summaries.json")
+
+
+def summary_failures(domain: str, day: date) -> set[str]:
+    """Pages (norm_url) whose summary attempt failed within SUMMARY_RETRY_DAYS: no AI call is spent on them again."""
+    since = str(day - timedelta(days=SUMMARY_RETRY_DAYS))
+    d = store.read_json(_summaries_path(domain), {}) or {}
+    return {k for k, v in (d.items() if isinstance(d, dict) else []) if isinstance(v, dict) and str(v.get("date", "")) >= since}
+
+
+def note_summary_failure(domain: str, url: str, day: date, problem: str) -> None:
+    d = store.read_json(_summaries_path(domain), {}) or {}
+    d = d if isinstance(d, dict) else {}
+    since = str(day - timedelta(days=SUMMARY_RETRY_DAYS))
+    d = {k: v for k, v in d.items() if isinstance(v, dict) and str(v.get("date", "")) >= since}
+    d[norm_url(url)] = {"date": str(day), "url": url, "problem": str(problem)[:200]}
+    store.write_json(_summaries_path(domain), d)
+
+
 def _audit(domain: str) -> dict:
     d = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}
     return d if isinstance(d, dict) else {}
@@ -721,19 +936,24 @@ def _issue_codes(row: dict) -> set[str]:
 def candidates(site: Site, day: date) -> list[dict]:
     """Pages to look at today, in order: pages with first-person money claims on record (aeo.quality content
     findings), then pages whose opening does not answer their question (audit issue no_direct_answer), most Search
-    Console impressions first. Left out: pages with an open refresh, a Tier A edit within REEDIT_DAYS, or a Tier A
-    edit the owner undid (never again), the homepage and anything not a 200 article."""
+    Console impressions first. Left out: pages the refresh drafting leaves alone (refresh._busy: an open refresh, one
+    published, failed or stale lately, one the owner rejected lately), a Tier A edit on the post within REEDIT_DAYS, or
+    a Tier A edit the owner undid (never again), the homepage and anything not a 200 article. A page whose summary
+    failed its checks within SUMMARY_RETRY_DAYS gets no new summary attempt."""
     from .. import quality
     from . import refresh as R
-    open_refresh = {norm_url(r["url"]) for r in R.load(site.domain) if r.get("status") in ("drafted", "approved") and r.get("url")}
+    busy = R._busy(R.load(site.domain), day, rejected=True)
     since = str(day - timedelta(days=REEDIT_DAYS))
     recent, undone = set(), set()
     for r in history(site.domain):
         if r.get("fix") == KIND and r.get("url"):
             if r.get("undone") or r.get("result") in ("reverted", "revert_failed"):
                 undone.add(norm_url(r["url"]))
-            if str(r.get("date") or "") >= since:
+            # only an edit that is (or may be) on the post holds the page: an error with nothing changed does not
+            if str(r.get("date") or "") >= since and r.get("result") in DONE + ("saving",):
                 recent.add(norm_url(r["url"]))
+    no_summary = summary_failures(site.domain, day)
+    open_refresh = busy
     audit = {norm_url(r["url"]): r for r in _audit(site.domain).values() if isinstance(r, dict) and r.get("url")}
     out: dict[str, dict] = {}
 
@@ -751,6 +971,8 @@ def candidates(site: Site, day: date) -> list[dict]:
                   key=lambda r: (-float(r.get("impressions") or 0), -float(r.get("clicks") or 0), r["url"]))
     for r in rows:
         k = norm_url(r["url"])
+        if k in no_summary:
+            continue
         if k in out:
             out[k]["summary"] = True
         else:
@@ -818,10 +1040,10 @@ def _visible_changes(text: str, rec: dict) -> tuple[bool, int, int]:
     return all(checks) and bool(checks), len(checks), sum(checks)
 
 
-def _restore(wp, post: dict, raw: str) -> tuple[bool, str]:
+def _restore(wp, post: dict, raw: str, keep: bool = False) -> tuple[bool, str]:
     """Put the backed-up content back and read it again: (restored, detail)."""
     try:
-        wp.save(post["kind"], post["id"], raw)
+        _save(wp, post, raw, keep)
         again = wp.get(post["kind"], post["id"])
     except Exception as exc:
         return False, f"restore failed ({type(exc).__name__}: {str(exc)[:120]})"
@@ -836,9 +1058,18 @@ def _owner_restore_action(ctx: Ctx, site: Site, rec: dict) -> None:
                      "refresh", ctx.owner, key=f"tier-a-restore-{site.domain}-{rec.get('post_id')}")
 
 
-def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str) -> dict:
+def _save(wp, post: dict, content: str, keep: bool) -> str:
+    """Save the post's content; with `keep` (the helper is installed) WordPress keeps its modified date."""
+    if keep:
+        return wp.save(post["kind"], post["id"], content, keep_modified=True)
+    return wp.save(post["kind"], post["id"], content)
+
+
+def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str, keep: bool = False) -> dict:
     """Save `new` over the post (read fresh by the caller) with a backup and a live re-check; restore at once when the
-    page stops answering 200. Every step's state is in `rec`, written before and after the save."""
+    page stops answering 200 (a page behind a bot challenge before the save counts as answering). Every step's state
+    is in `rec`, written before and after the save. `keep`: the helper keeps the modified date (a small engine edit,
+    docs/google-2026.md); `kept_modified` records whether it held."""
     from .fixer import write_backup
     raw = post["raw"]
     before_state = _state(_look(rec["url"])[0])
@@ -851,7 +1082,9 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str) -> dict:
     from ..wp import NoAccess
     saved = None
     try:
-        saved = wp.save(post["kind"], post["id"], new)
+        saved = _save(wp, post, new, keep)
+        after = getattr(wp, "last_modified", None)
+        rec["kept_modified"] = bool(keep and not (after and post.get("modified") and after != post["modified"]))
     except NoAccess as exc:                # 401/403: WordPress refused the save, nothing was written
         rec.update(result="error", detail=f"WordPress refused the save: {exc}")
         _put(site.domain, rec)
@@ -868,7 +1101,7 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str) -> dict:
             _put(site.domain, rec)
             return rec
         if now is None or not _same(now["raw"], new):
-            ok, how = _restore(wp, post, raw)
+            ok, how = _restore(wp, post, raw, keep)
             rec.update(result="reverted" if ok else "revert_failed", detail=f"the save failed part-way; {how}")
             if not ok:
                 _owner_restore_action(ctx, site, rec)
@@ -876,7 +1109,7 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str) -> dict:
             return rec
         saved = now["raw"]
     if not _same(saved, new):             # WordPress changed the content on save (filters): never keep that
-        ok, how = _restore(wp, post, raw)
+        ok, how = _restore(wp, post, raw, keep)
         rec.update(result="reverted" if ok else "revert_failed", detail=f"WordPress saved different content; {how}")
         if not ok:
             _owner_restore_action(ctx, site, rec)
@@ -892,8 +1125,8 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str) -> dict:
         live, via = _look(rec["url"])
         state = _state(live)
     rec["http_status"] = live.status
-    if state == "down" and before_state == "ok":
-        ok, how = _restore(wp, post, raw)
+    if state == "down":                   # it answered (or showed a bot challenge) before the save: undo at once
+        ok, how = _restore(wp, post, raw, keep)
         rec.update(result="reverted" if ok else "revert_failed", verified=False,
                    detail=f"live page answered HTTP {live.status} after the save; {how}")
         if not ok:
@@ -943,9 +1176,11 @@ def _record_id(site: Site, post_id, day: date) -> str:
     return f"ta-{stem}-{post_id}-{day:%Y%m%d}"
 
 
-def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = True) -> tuple[str, list[dict], dict | None, str, bool]:
-    """(new raw, edit records, YMYL summary spec for the owner or None, why nothing, whether a summary was asked of the
-    drafting provider) for one fresh post. `summary_ok` False: claims only, no AI call."""
+def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = True,
+              owner_room: bool = True) -> tuple[str, list[dict], dict | None, str, bool]:
+    """(new raw, edit records, a refresh spec for the owner or None, why nothing, whether a summary was asked of the
+    drafting provider) for one fresh post. `summary_ok` False: claims only, no AI call. `owner_room` False: today's
+    drafts are used up, so no summary is drafted for a page whose summary would go to the owner (YMYL or product)."""
     from . import refresh as R
     raw = post["raw"]
     cp = claim_plan(raw, post.get("title") or cand.get("title", ""))
@@ -971,28 +1206,48 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
     owner_spec = None
     notes = [why] if why else []
     tried = False
-    if summary_ok and cand.get("summary") and not opens_with_answer(new, cand.get("question") or post.get("title", "")):
-        tried = True
+    title = post.get("title") or cand.get("title", "")
+    if summary_ok and cand.get("summary") and not opens_with_answer(new, cand.get("question") or title):
+        _, spot = place_summary(new, "x")
         page = R.page_text(new)
-        text, problem, by = draft_summary(ctx, cand["url"], post.get("title", ""), cand.get("question", ""), page)
-        if text and cand.get("ymyl"):
-            owner_spec = {"url": cand["url"], "post_id": post["id"], "label": "tier a summary", "why": (
-                f"Answer-first summary built only from the page's own text. The page's topic is YMYL "
-                f"(\"{cand.get('ymyl_term')}\"), so it waits for your fact check (Tier A publishes it only on other pages)."),
-                "target_queries": [cand["question"]] if cand.get("question") else [],
-                "ops": [{"op": "insert_at_start", "match": "", "html": f"<p>{H.escape(text, quote=False)}</p>",
-                         "required": True, "allow_drop": []}], "evidence_needed": [], "sources": [],
-                "seo_title": "", "meta_description": "", "based_on_modified": post.get("modified", "")}
-            if by:
-                owner_spec["drafted_by"] = by
-        elif text:
-            new = summary_html(text, "<!-- wp:" in new) + new
-            e = {"type": "summary_added", "after": text}
-            if by:
-                e["drafted_by"] = by
-            edits.append(e)
-        elif problem:
-            notes.append(f"summary: {problem}")
+        h2s = [R.visible(m.group(0))[0].strip() for m in re.finditer(r"<h2\b[^>]*>.*?</h2\s*>", new, re.I | re.S)]
+        guarded = cand.get("ymyl") or is_ymyl(title, cand.get("h1", ""), cand["url"], cand.get("categories", ()),
+                                              headings=h2s, body=page)[0] or is_product(title, cand.get("h1", ""), cand["url"], raw)[0]
+        if spot:
+            notes.append(f"summary: {spot}")
+        elif guarded and not owner_room:
+            notes.append("summary: the page's summary would wait for the owner and today's drafts are used up")
+        else:
+            tried = True
+            text, problem, by = draft_summary(ctx, cand["url"], title, cand.get("question", ""), page)
+            ymyl, term = is_ymyl(title, cand.get("h1", ""), cand["url"], cand.get("categories", ()), headings=h2s,
+                                 body=page, summary=text)
+            product, pwhy = is_product(title, cand.get("h1", ""), cand["url"], raw, text)
+            if text and (ymyl or product):
+                topic = f"its topic is YMYL (\"{term}\")" if ymyl else f"it is {pwhy}" if pwhy.startswith("a ") else pwhy
+                owner_spec = {"url": cand["url"], "post_id": post["id"], "label": "tier a summary", "why": (
+                    f"Answer-first summary built only from the page's own text. It waits for your fact check because "
+                    f"{topic} (Tier A publishes summaries on its own only on other pages)."),
+                    "target_queries": [cand["question"]] if cand.get("question") else [],
+                    "ops": [{"op": "insert_at_start", "match": "", "html": f"<p>{H.escape(text, quote=False)}</p>",
+                             "required": True, "allow_drop": []}], "evidence_needed": [], "sources": [],
+                    "seo_title": "", "meta_description": "", "based_on_modified": post.get("modified", "")}
+                if by:
+                    owner_spec["drafted_by"] = by
+            elif text:
+                placed, spot = place_summary(new, text)
+                if spot:
+                    notes.append(f"summary: {spot}")
+                else:
+                    new = placed
+                    e = {"type": "summary_added", "after": text}
+                    if by:
+                        e["drafted_by"] = by
+                    edits.append(e)
+            else:
+                notes.append(f"summary: {problem}")
+                if problem != "no drafting provider":
+                    note_summary_failure(site.domain, cand["url"], ctx.day, problem)
     return new, edits, owner_spec, "; ".join(notes), tried
 
 
@@ -1029,11 +1284,29 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None) -> d
         used = attempts_today(rows, ctx.day)
         mine = own_edits(site, ctx.day, rows)
         drafted = tries = 0
+        # AI: this site's share of the run's budget (the refresh drafts after this keep theirs), the run's clock
+        ai_start, share = R.ai_used(ctx), R.ai_share(ctx)
+        summary_cap = min(SUMMARY_TRIES, max(0, share - R.drafts_per_day(ctx.cfg)))
+        # dates: with the helper these small edits keep the modified date; without it they share the fixer's daily
+        # cap of date-moving saves (non_substantive_daily_cap)
+        keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
+        from .fixer import moved_today
+        date_room = None if keep else max(0, ctx.cfg.daily_cap_for(site) - moved_today(site, ctx.day))
+
+        def owner_room() -> bool:
+            return R.drafts_per_day(ctx.cfg) - R.drafted_today(R.load(site.domain), ctx.day) > 0
+
         for cand in cands:
             if used >= cap:
                 plan["skipped"].append({"url": cand["url"], "reason": f"daily cap ({cap} pages a day)"})
                 break
-            summary_ok = ctx.drafter.available and tries < SUMMARY_TRIES and not (cand["ymyl"] and drafted >= cap)
+            if date_room is not None and date_room <= 0:
+                plan["skipped"].append({"url": cand["url"], "reason": "no AEO helper and today's date-moving saves are "
+                                                                     "used up (non_substantive_daily_cap)"})
+                break
+            room = owner_room()
+            summary_ok = (ctx.drafter.available and tries < summary_cap and R.ai_time_left()
+                          and R.ai_used(ctx) - ai_start < share and not (cand["ymyl"] and not room))
             if not cand["claims"] and not summary_ok:
                 continue                  # a summary-only page needs a provider (and this run's AI budget)
             reason = _sibling_hold(site, cand["url"], ctx.day) or _own_hold(mine, cand["url"])
@@ -1057,11 +1330,16 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None) -> d
                 continue
             if cand["summary"] and not cand["ymyl"]:
                 cand = {**cand, **_topic(wp, post, cand)}   # the post's categories count too (a summary only)
-            summary_ok = summary_ok and not (cand["ymyl"] and drafted >= cap)
-            new, edits, owner_spec, note, tried = plan_page(ctx, site, cand, post, summary_ok)
+            summary_ok = summary_ok and not (cand["ymyl"] and not room)
+            new, edits, owner_spec, note, tried = plan_page(ctx, site, cand, post, summary_ok, owner_room=room)
             tries += tried
             label = owner_spec.pop("label", "tier a summary") if owner_spec else ""
-            if owner_spec and drafted < cap:
+            kept = next((r for r in R.load(site.domain) if norm_url(r.get("url") or "") == norm_url(cand["url"])
+                         and r.get("status") in ("stale", "failed")), None) if owner_spec else None
+            if kept is not None:          # an older draft the owner may still want to see is never overwritten
+                note = "; ".join(x for x in (note, f"owner draft not written: {kept['id']} is {kept['status']} on this page") if x)
+                owner_spec = None
+            if owner_spec and owner_room():
                 rec = R.add(site.domain, owner_spec, ctx.day, label)
                 items = R.load(site.domain)
                 rec = next(r for r in items if r["id"] == rec["id"])
@@ -1074,7 +1352,7 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None) -> d
                 R.save(site.domain, items)
                 drafted += 1
                 plan["owner"].append({"url": cand["url"], "refresh": rec["id"],
-                                      "why": "claims need the owner" if label == "tier a claims" else "YMYL summary"})
+                                      "why": "claims need the owner" if label == "tier a claims" else "summary needs the owner"})
             if not edits:
                 plan["skipped"].append({"url": cand["url"], "reason": note or "nothing to change on the post"})
                 continue
@@ -1092,7 +1370,7 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None) -> d
                 plan["skipped"].append({"url": cand["url"], "reason": check})
                 continue
             try:
-                write(ctx, site, wp, post, rec, new)
+                write(ctx, site, wp, post, rec, new, keep=keep)
             except NoAccess as exc:
                 rec.update(result="error", detail=f"WordPress refused: {exc}")
                 _put(site.domain, rec)
@@ -1100,6 +1378,8 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None) -> d
                 plan["skipped"].append({"url": cand["url"], "reason": rec.get("detail", "")})
                 continue
             used += 1
+            if date_room is not None and not rec.get("kept_modified") and rec.get("result") not in ("error", "skipped"):
+                date_room -= 1
             mine = own_edits(site, ctx.day)
             plan["picked"].append({"url": cand["url"], "id": rec["id"], "result": rec.get("result")})
             _bump(out, f"tier_a_{rec.get('result')}")
@@ -1174,23 +1454,38 @@ def revert(ctx: Ctx, site: Site, record_id: str, apply: bool = True) -> dict:
     post = wp.get(rec.get("kind") or "posts", rec["post_id"])
     if post is None:
         return {"result": "refused", "detail": "the post is not published any more"}
-    if _sha(post["raw"]) != rec.get("after_sha") and not (rec.get("after_sha") is None and _sha(post["raw"]) == rec.get("new_sha")):
+    sha = _sha(post["raw"])
+    # what the engine saved, or what WordPress kept from an earlier revert attempt that read back different
+    known = {rec.get("after_sha"), (rec.get("revert_attempt") or {}).get("sha")} - {None}
+    if sha not in known and not (rec.get("after_sha") is None and sha == rec.get("new_sha")):
         return {"result": "refused", "detail": f"the post changed since the engine's edit; restore it by hand from {rec.get('backup')} "
                                                "or WordPress revisions, keeping the newer changes"}
     if not apply:
         return {"result": "planned", "detail": f"would restore post {post['id']} from {rec['backup']}"}
+    keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
     try:
-        saved = wp.save(post["kind"], post["id"], backup)
+        saved = _save(wp, post, backup, keep)
     except Exception as exc:              # nothing recorded as undone: read the post before trying again
         return {"result": "error", "detail": f"the restore save failed ({type(exc).__name__}: {str(exc)[:160]}); "
                                              "check the post: running the command again refuses if it changed"}
     ok = _same(saved, backup)
+    if not ok:                            # not undone: the owner checks the post; the command may be run again
+        rec["revert_attempt"] = {"date": str(ctx.day), "sha": _sha(saved)}
+        _put(site.domain, rec)
+        store.add_action(site.domain, f"Undo of Tier A edit {record_id} on {rec['url']}: WordPress saved different content "
+                         f"than the backup. Check the post against {rec.get('backup')} (WordPress → Revisions); "
+                         f"`python -m aeo revert-content {record_id} --site {site.domain}` may be run again",
+                         "refresh", ctx.owner, key=f"tier-a-revert-{site.domain}-{rec.get('post_id')}")
+        return {"result": "error", "retryable": True,
+                "detail": "WordPress saved different content than the backup: not undone; check the post, then run the "
+                          "command again"}
     live, _ = _look(rec["url"])
+    after = getattr(wp, "last_modified", None)
     out = {"id": f"tr-{record_id.removeprefix('ta-')}-{ctx.day:%Y%m%d}", "fix": REVERT_KIND, "date": str(ctx.day),
            "at": store.now().isoformat(timespec="seconds"), "url": rec["url"], "post_id": post["id"], "kind": post["kind"],
            "of": record_id, "http_status": live.status,
-           "result": ("live" if ok and _state(live) == "ok" else "unverified" if ok else "error"),
-           "detail": ("restored from the backup" if ok else "WordPress saved different content than the backup: check the post")}
+           "kept_modified": bool(keep and not (after and post.get("modified") and after != post["modified"])),
+           "result": "live" if _state(live) == "ok" else "unverified", "detail": "restored from the backup"}
     _put(site.domain, out)
     rec["undone"] = {"date": str(ctx.day), "by": "owner", "result": out["result"]}
     _put(site.domain, rec)

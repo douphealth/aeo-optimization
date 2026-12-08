@@ -134,8 +134,8 @@ Text only, every character escaped, no script or style. The dashboard build copi
 **The drafts issue and batch approval** (`aeo/drafts_issue.py`, owner decision 2026-12-08). Once per morning run
 (autopilot, morning slot, in Actions), when drafts wait (status `drafted`, edits of their own, a preview that applies),
 the engine opens that day's issue `AEO drafts <date>` (label `aeo-drafts`, the workflow's own `GITHUB_TOKEN`) or
-updates its body: one numbered line per draft with the page, the kind (Tier B new-fact refresh, or a Tier A summary on
-a YMYL page), what changes, the numbers to check, the evidence asks and the preview link. A number never changes
+updates its body: one numbered line per draft with the page, the kind (Tier B new-fact refresh, a Tier A summary on
+a health, safety, money or product page, or claim removals Tier A could not make cleanly), what changes, the numbers to check, the evidence asks and the preview link. A number never changes
 within an issue; a draft redrafted after it was listed gets a new number and the old one shows `changed`. Older open
 drafts issues are closed when a new day's opens (their lists still answer a comment). `data/drafts/batches.json`
 keeps each issue's numbers, ids, sites and the `content_hash` each number stands for. The owner answers with one
@@ -172,27 +172,50 @@ pace and holds.
   $47K/month"), the story runs on into the paragraph before or after (an own-figure sentence there, the next paragraph
   opening with a back reference, the previous one ending with a colon), a cluster sentence holds a link or other
   markup, or a paragraph to drop holds a link.
-- *Answer-first summary* (AI, standard tier, only with a provider): 2-3 sentences, at most 60 words, at the top of the
-  post content (right under the theme's H1) when the audit says the page does not answer its question first and the
-  post does not open with an answer. Every number, quantity, date, proper noun, brand and URL must be in the page's
-  own text; no comparative, superlative or claim word the page does not use; no first person. Otherwise rejected.
+- *Answer-first summary* (AI, standard tier, only with a provider): 2-3 sentences, at most 60 words, with the class
+  `aeo-summary`, right after the content's first H1 when it has one (else at the top, under the theme's H1), when the
+  audit says the page does not answer its question first and the post does not open with an answer (an existing
+  `aeo-summary` counts: never a second one). Never on a page laid out by a page builder (`[vc_row]`, Divi, Elementor…)
+  or whose H1 sits inside a layout block. Every content word must be on the page (lemmatised; function words aside),
+  every number too (number words read as digits) and in one page sentence with the word beside it ("5 mice" is
+  refused when the page only has "Step 5"); every quantity, date, proper noun, brand and URL in the page's own text;
+  no negation the page does not make about the same things; no comparative, superlative or claim word the page does not
+  use; no first person. Otherwise rejected, and that page gets no new attempt for 30 days
+  (`data/tier_a/<domain>-summaries.json`).
 - *Broken or contradictory sections*: detection only (an empty section, a heading repeated, a table value the text
   contradicts), listed in `data/tier_a/<domain>.json`. The right value is not knowable without the owner, so nothing is
   changed.
 
-YMYL pages (title, H1, address or WordPress categories name health, weight loss, diet, supplements, medical topics,
-finance, investing or earnings: `tier_a.is_ymyl`; categories that cannot be read count as YMYL) get claim removals
-only; their summary becomes a refresh draft (`source: "tier a summary"`, op `insert_at_start`) for the batch.
+YMYL pages get claim removals only; their summary becomes a refresh draft (`source: "tier a summary"`, op
+`insert_at_start`) for the batch. `tier_a.is_ymyl` is deterministic and wide: the title, H1, address, WordPress
+categories (unreadable ones count as YMYL), the H2s or the drafted summary name health, medical topics, safety,
+toxicity or poison, side effects, remedies, hormones, sleep, supplements, weight loss or diet, pests and disease, legal
+topics, finance, investing, money, earnings or income; or the body names a strong one of those (toxic, symptoms,
+dosage, income…) 3 times or more. Product claims wait the same way (`tier_a.is_product`): review, best-of,
+comparison, price and spec pages (title, H1, address), pages with affiliate links, and any summary that states a
+price, a rating or a spec. These owner drafts count in `drafting.drafts_per_site_per_day` with the refresh drafts; a
+draft the owner rejected is not drafted again within the refresh cooldown (`refresh._busy`), and an older stale or
+failed draft of the page is never overwritten.
+
+AI calls: each site gets its share of the run's budget (`drafting.max_drafts_per_run` over the WordPress sites;
+Tier A summaries take what the site's refresh drafts leave, at most 6), the refresh step turns the site order daily,
+and no new AI work starts once the run has gone 60 minutes (the workflow stops at 120).
 
 Every Tier A write: the post read fresh (`WordPress.find`), all its edits in one save, a backup
 (`backups/<domain>/<id>-<day>-content_tier_a.html.gz`), links, images, shortcodes and non-paragraph blocks checked
 unchanged and at most 10% of the words gone, the record written as `saving` before the save, a cache-busted live
 re-check, and a restore from the backup at once when WordPress saves different content or the page stops answering
-200. These are content edits: the modified date moves as WordPress moves it (no keep-modified, never a date set).
-Holds: the switch, the site not paused, no Google update hold (`updates.evaluation_hold`), no save of the post by this
-engine or a sibling engine within 3 days, no open refresh on the page, no Tier A edit of the page in 30 days or ever
-undone, and at most `content_tier_a.daily_cap` pages per site per day (sites.yaml, default 3). One record per page in
-`data/fixes/<domain>.json`:
+200 (a page behind a bot challenge before the save counts as answering). These are small engine edits
+(docs/google-2026.md): with the AEO helper they are saved with keep_modified (`kept_modified` in the record);
+without it each counts against `non_substantive_daily_cap` with the fixer's date-moving saves (`fixer.NON_SUBSTANTIVE`
+lists `content_tier_a` and `content_revert`), and never a date set. Holds: the switch, the site not paused, no
+Google update hold (`updates.evaluation_hold`), no save of the post by this engine (any fix, records `live`, `saved`,
+`unverified`, `unconfirmed` or `saving`; the fixer settles Tier A's `saving` records first) or a sibling engine
+within 3 days, nothing the refresh drafting leaves alone on the page, no Tier A edit on the post in 30 days (an
+error with nothing changed does not count) or ever undone, and at most `content_tier_a.daily_cap` pages per site per
+day (sites.yaml, default 3). The switch is in sites.yaml `auto_fix`; a site whose dashboard switches are stored in
+`control/settings.json` (plantastichaven.com) keeps those until the owner turns `content_tier_a` on there. One
+record per page in `data/fixes/<domain>.json`:
 
 ```json
 {"id": "ta-plantastichaven-3426-20261208", "fix": "content_tier_a", "date": "2026-12-08", "url": "...", "post_id": 3426,
@@ -207,7 +230,9 @@ undone, and at most `content_tier_a.daily_cap` pages per site per day (sites.yam
 `prune.ENGINE_FIXES` counts these as engine saves. Undo: `python -m aeo revert-content <ta-id> --site <domain>`
 (workflow `command: revert-content`) puts the backup back while the post is still exactly what the engine saved
 (otherwise it refuses: restore by hand from the backup or WordPress revisions), writes a `content_revert` record and
-marks the edit `undone`; an undone page is never edited by Tier A again. The dashboard lists Tier A edits with their
+marks the edit `undone`; an undone page is never edited by Tier A again. When WordPress saves something other than
+the backup, the edit is not marked undone: the answer is `error` with `retryable`, the owner gets an action to check
+the post, and the command may be run again (`revert_attempt` on the record lets it recognise its own last attempt). The dashboard lists Tier A edits with their
 undo command (`content_edits` in `data.json`).
 
 ## Acting through GitHub (the default: no Cloudflare Access, no extra secret)
