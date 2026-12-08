@@ -818,11 +818,16 @@ def test_ga4_403_is_reported_and_asked_weekly_and_thresholds_mark_incomplete(tmp
     assert m["thresholded"] == ["1"] and not m["complete"]
 
 
-def test_frenchyfab_is_not_switched_to_prune_while_its_ga4_property_answers_403():
+def test_prune_sites_list_no_ga4_property_known_to_answer_403():
+    # a site with prune on must list only GA4 properties the engine can read, or its 90-day visits are never complete
+    # (409497113 and 375653719 answered 403 on 2026-12-08 and were taken out of sites.yaml)
     from aeo.config import load
     cfg = load(Path(__file__).resolve().parents[1] / "sites.yaml")
+    unreadable = {"409497113", "375653719"}
+    for s in cfg.sites:
+        assert not unreadable & {str(p) for p in s.ga4_properties}, s.domain
     fr = next(s for s in cfg.sites if s.domain == "frenchyfab.com")
-    assert prune.KIND not in cfg.fixes_for(fr) and "unverified" not in prune.WRITTEN
+    assert prune.KIND in cfg.fixes_for(fr) and "unverified" not in prune.WRITTEN
 
 
 # ---------------- 5. prune: edits no engine explains are the owner's ----------------
