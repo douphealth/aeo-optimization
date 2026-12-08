@@ -38,7 +38,8 @@ a per-run "limit reached" stop; web search stays Anthropic only; GitHub Models w
 `updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
 update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates, and the stale-year and
 unverifiable-claim content checks whose pages refresh drafting takes first),
-`aeo/comment_control.py` (owner decisions from GitHub issue comments), the WordPress helper
+`aeo/comment_control.py` (owner decisions from GitHub issue comments), `consolidate.py` (merges thin, overlapping
+posts into the strongest one on sites under 50% indexed: sections moved, old post drafted, 301 via helper v4; `aeo unmerge`), the WordPress helper
 `infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`; version 3 adds the Yoast / Rank Math
 noindex fields). `prune.py` (pruning: noindex pages with no traffic over the stored history, `prune_noindex`) and
 `aeo/housekeeping.py` (per-run artefacts nobody reads). Engine v4: `aeo/priority.py` (P1–P4,
@@ -71,7 +72,11 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
   weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
-- The only writes to live sites are the fixes named in `auto_fix`, on sites whose
+- Merges (`consolidate`): thin weak posts only, prose and lists only, never images, boxes, shortcodes or affiliate links;
+  the weak post goes to draft, never trash; the redirect serves only while its address 404s; any failed live check
+  undoes all, keeper first and by the merge's own class (never by matching text); a keeper that cannot be cleaned
+  keeps the post drafted and the redirect. Never auto-undo a post the owner published again (`owner_restored`).
+- The only writes to live sites are the fixes named in `auto_fix` (consolidate and prune_noindex included), on sites whose
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus owner `seo_meta` decisions (text the owner
   typed; the engine never composes titles or descriptions), plus the helper install (`aeo helper`,
   dispatched by the owner, never scheduled; one site first, switched off again if the site stops answering).

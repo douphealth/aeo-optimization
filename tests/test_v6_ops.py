@@ -501,7 +501,7 @@ def test_prune_noindex_is_a_switch_everywhere():
     app = (root / "aeo" / "dashboard" / "app.js").read_text(encoding="utf-8")
     assert f'"{prune.KIND}"]' in app and f"{prune.KIND}: " in app
     php = (root / "infra" / "wordpress" / "aeo-engine-helper.php").read_text(encoding="utf-8")
-    assert "define('AEO_ENGINE_HELPER_VERSION', 3)" in php and "'robots'" in php
+    assert "define('AEO_ENGINE_HELPER_VERSION', 4)" in php and "'robots'" in php
     assert "register_post_meta($type, '_yoast_wpseo_meta-robots-noindex', $args)" in php
     assert "register_post_meta($type, 'rank_math_robots', $args)" in php
     assert php.count("current_user_can('edit_post', $post_id)") >= 3       # the robots fields keep the per-post check

@@ -38,6 +38,7 @@ FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_tr
          "duplicate_draft", "refresh", "prune_noindex",
          "content_tier_a")
 FIXES += ("demand_draft",)   # WordPress drafts from Search Console demand (aeo/modules/demand.py), never published
+FIXES += ("consolidate",)   # merge thin, overlapping posts into the strongest one (aeo/modules/consolidate.py)
 URL = re.compile(r"^https?://[^\s/]+\.[^\s/]+(/\S*)?$", re.I)
 NOTE_MAX = 4000
 

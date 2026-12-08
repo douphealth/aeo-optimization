@@ -1,8 +1,9 @@
 """Install the AEO engine helper on the portfolio's WordPress sites (run by the owner).
 
 The helper (infra/wordpress/aeo-engine-helper.php) lets the engine save markup and link fixes without moving a
-post's modified date, and write the Yoast or Rank Math SEO title and description over REST. Its header says
-exactly what it does; it adds nothing else.
+post's modified date, write the Yoast or Rank Math SEO title, description and noindex field over REST, and (version
+4) answer 301 for the address of a post the engine merged into another one (aeo/modules/consolidate.py), only once
+that address has no published post. Its header says exactly what it does; it adds nothing else.
 
     .venv\\Scripts\\python.exe infra\\install_helper.py --wordpress-file logins.tsv              # every WordPress site
     .venv\\Scripts\\python.exe infra\\install_helper.py --wordpress-file logins.tsv --site frenchyfab.com
@@ -45,8 +46,10 @@ HELPER_FILE = ROOT / "infra" / "wordpress" / "aeo-engine-helper.php"
 # the version this file defines; a site answering an older one gets the new code
 HELPER_VERSION = int(re.search(r"define\('AEO_ENGINE_HELPER_VERSION',\s*(\d+)\)", HELPER_FILE.read_text(encoding="utf-8")).group(1))
 SNIPPET_NAME = "AEO engine helper"
-SNIPPET_DESC = ("Lets the AEO engine save markup and link fixes without moving modified dates, and write SEO titles "
-                "and descriptions over REST. Source: infra/wordpress/aeo-engine-helper.php in douphealth/aeo-optimization.")
+SNIPPET_DESC = ("Lets the AEO engine save markup and link fixes without moving modified dates, write SEO titles, "
+                "descriptions and noindex over REST, and send the addresses of merged posts to the post they were merged "
+                "into (301, only while the old address answers 404). "
+                "Source: infra/wordpress/aeo-engine-helper.php in douphealth/aeo-optimization.")
 DONE = ("present", "installed", "would install", "inspected", "probed", "isolated", "reactivated")
 
 

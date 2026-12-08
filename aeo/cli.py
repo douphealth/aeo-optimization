@@ -15,6 +15,9 @@
   opportunities | monetize | generate | fix [--apply]
   prune [--apply]                               noindex pages with no traffic on sites under 50% indexed (auto_fix prune_noindex)
   unprune <url> --site D                        put a pruned page's robots field back
+  consolidate [--apply]                         merge thin, overlapping posts into the strongest one on sites under 50%
+                                                indexed, 301 from the old address (auto_fix consolidate)
+  unmerge <old url> --site D                    undo one merge: the post published again, redirect and moved sections out
   refresh [--apply] [--draft]                   content refreshes: check, publish the approved ones, Tier A edits, draft new ones
   revert-content <ta-id> --site D               undo one Tier A edit (no-new-fact content edit) from its backup
   demand [--apply]                              briefs for searches no page answers; --apply: WordPress drafts (auto_fix demand_draft)
@@ -48,6 +51,7 @@ from .modules import (answerability, answers, bing, citation_hunt, comparison, c
                       impact, indexation, links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit,
                       prune, refresh, revenue, standup, triage, updates, weekly)
 from .modules import demand
+from .modules import consolidate
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -58,12 +62,14 @@ PER_SITE = {
     "coord": coord.run, "revenue": revenue.run, "geo": geo.run, "prune": prune.run,
 }
 PER_SITE["demand"] = demand.run
+PER_SITE["consolidate"] = consolidate.run
 
 
 WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper", "prune",
           "unprune",
           "revert-content"}
 WRITES.add("demand")   # WordPress drafts (auto_fix demand_draft), never published
+WRITES |= {"consolidate", "unmerge"}
 CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
@@ -158,6 +164,8 @@ def due(day, slot: str, cfg) -> list[str]:
     steps += [s for s in MONDAY_STEPS if s in weekly]
     if any(prune.KIND in cfg.fixes_for(s) for s in cfg.sites):
         steps.append("prune")   # after triage (Mondays) and the indexation check it reads; its own cap of 10 a site a day
+    if any(consolidate.KIND in cfg.fixes_for(s) for s in cfg.sites):
+        steps.append("consolidate")   # after the fixer's corpus sync and prune; its own cap of 2 merges a site a day
     steps.append("refresh")   # publishes approved refreshes, runs Tier A and drafts new ones (up to 2 a site) every morning
     steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "demand", "generate") if s in weekly]
     return steps
@@ -285,6 +293,8 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                                  and not getattr(args, "no_fix", False))
             elif step == "impact":    # measured always; an automatic switch-off is a write: never with --no-fix
                 res = impact.run(ctx, site, write=not getattr(args, "no_fix", False))
+            elif step == "consolidate":
+                res = consolidate.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "refresh":
                 auto = getattr(args, "autopilot", False)
                 morning = auto and getattr(args, "slot", "") == "morning"
@@ -459,6 +469,13 @@ def main(argv: list[str] | None = None) -> int:
         rec = prune.revert_page(ctx, sites[0], args.rest[0], apply=not args.no_fix)
         print(json.dumps(rec, indent=1))
         return 0 if rec["result"] in ("unpruned", "planned") else 1
+    if cmd == "unmerge":   # owner-dispatched: undo one merge (python -m aeo unmerge <old url> --site D)
+        if len(sites) != 1 or len(args.rest) != 1:
+            print("usage: python -m aeo unmerge <old post URL> --site <domain>")
+            return 1
+        rec = consolidate.unmerge(ctx, sites[0], args.rest[0], apply=not args.no_fix)
+        print(json.dumps(rec, indent=1, default=str))
+        return 0 if rec["result"] in ("unmerged", "planned") else 1
     if cmd == "panel" and args.approve:
         for s in sites:
             print(f"[{s.domain}] " + "; ".join(panel.approve(s, args.approve, day)))
@@ -507,7 +524,7 @@ def _autopilot(slot: str, auto: bool, ctx: Ctx, sites, args, cfg, day, ap) -> in
         args.autopilot, args.slot = True, slot
         if not args.site:      # only a portfolio-wide run counts as the slot's attempt (resolve_slot)
             _attempt(day, slot)
-        steps = [s for s in due(day, slot, cfg) if not (args.no_fix and s in ("fix", "prune"))]
+        steps = [s for s in due(day, slot, cfg) if not (args.no_fix and s in ("fix", "prune", "consolidate"))]
         code = max(code, _execute("autopilot", steps, ctx, sites, args, cfg, day, ap))
         if not auto:
             break

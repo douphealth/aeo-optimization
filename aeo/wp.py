@@ -47,7 +47,8 @@ def post_ids(html: str) -> list[tuple[str, int]]:
 
 
 # what the helper may offer; anything else in its answer is ignored
-HELPER_FEATURES = frozenset({"keep_modified", "seo_meta"})
+HELPER_FEATURES = frozenset({"keep_modified", "seo_meta",
+                             "robots", "redirects"})   # robots: version 3 (prune); redirects: version 4 (consolidate)
 
 
 def nocache() -> dict:
