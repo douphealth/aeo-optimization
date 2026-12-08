@@ -12,8 +12,9 @@ Only these change no words and never count:
     paragraph that is mostly affiliate-link text ("Check the price on Amazon"): their words are not the article's;
   - a written date changed ("Updated December 2025" to "January 2026"): a date is one token;
   - whitespace and entity spelling (&#8217; or a typographic apostrophe).
-Numbers, prices, ratings and model codes are words: a changed fact counts. Chinese, Japanese and Korean text counts one
-token per character (no spaces between words there).
+Numbers, prices, ratings and model codes are words, and a changed number counts NUMBER_WEIGHT (3) words: a fact
+rewrite (prices, durations, counts) is the maintenance that shows the owner keeps a page alive, so 9 changed numbers
+are an edit on their own. Chinese, Japanese and Korean text counts one token per character (no spaces there).
 PROSE_MIN_WORDS is the line between a touch and an edit: an average English sentence runs 15 to 20 words, so 25
 changed words is more than one sentence rewritten or added, while a typo, a changed price or a one-line disclosure stays
 under it (measured on the engine's own fixtures: link insertion 0, box insertion 0, a date refresh 0, a one-sentence
@@ -39,6 +40,8 @@ MAX_TEXT_READS = 30           # revision texts read for one post; more in the wi
 CTA_LINK_SHARE = 0.5          # a short paragraph whose words are mostly affiliate-link text is a call to action ...
 CTA_MAX_WORDS = 12            # ... "short": at most this many words (a button line, not a paragraph of prose)
 SAME_TIME_S = 60              # a revision this close to the modified time is the save that set it
+NUMBER_WEIGHT = 3             # a changed number (price, duration, count) counts as this many words: a fact rewrite is
+                              # the owner's maintenance, so 9 changed numbers cross PROSE_MIN_WORDS on their own
 
 ENTITY = re.compile(r"&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);", re.I)
 WORD = re.compile(r"[^\W_](?:[\w'’.,-]*[^\W_])?", re.U)
@@ -118,6 +121,12 @@ def _not_article(raw: str, masked: str) -> bytearray:
     return out
 
 
+def _weight(tok: str) -> int:
+    """What a changed token counts: NUMBER_WEIGHT for a number (any token with a digit; a written date is "#date"),
+    else 1."""
+    return NUMBER_WEIGHT if any(c.isdigit() for c in tok) else 1
+
+
 def words(raw: str) -> tuple[list[str], list[bool]]:
     """(the visible words in order as tokens, whether each counts: not in a product box or call-to-action line)."""
     from .modules.fixer import SHORTCODE, TAG, mask
@@ -148,14 +157,16 @@ def words(raw: str) -> tuple[list[str], list[bool]]:
 
 def prose_change(old: str, new: str) -> int:
     """Visible words changed between two versions of a post's HTML: inserted plus deleted words, a replaced run
-    counting its longer side; words in product boxes and call-to-action lines never count."""
+    counting its longer side; a number counts NUMBER_WEIGHT words; words in product boxes and call-to-action lines
+    never count."""
     a, ca = words(old)
     b, cb = words(new)
     n = 0
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if op == "equal":
             continue
-        da, db = sum(ca[i1:i2]), sum(cb[j1:j2])
+        da = sum(_weight(t) for t, c in zip(a[i1:i2], ca[i1:i2]) if c)
+        db = sum(_weight(t) for t, c in zip(b[j1:j2], cb[j1:j2]) if c)
         n += max(da, db) if op == "replace" else da + db
     return n
 

@@ -12,7 +12,7 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 
 - **Owner edits judged by what they did** ([`aeo/revisions.py`](aeo/revisions.py)): pruning and merging no longer
   treat every recent save as yours. With the site's WordPress login the engine reads the post's revisions and counts
-  one as your edit only when it changed 25+ words you can see (anywhere: callouts, tables, quotes, prices too) that
+  one as your edit only when it changed 25+ words you can see (anywhere: callouts, tables, quotes, a changed price or number counts as 3 words) that
   no engine or sibling save that writes text explains; links, product boxes, shortcodes, markup and date refreshes
   never count. Revisions it cannot read, or a trimmed revision history, still count as yours.
 - **Removed GA4 properties no longer block**: only the properties sites.yaml lists now count (gearuptofit.com

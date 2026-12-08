@@ -790,7 +790,7 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   element whose start tag carries `fixer.BOX_MARK` (product boxes), shortcodes, a `<p>` of at most `CTA_MAX_WORDS`
   (12) words that is at least half affiliate-link text, and a written date (month + year, day month year, ISO,
   slashed: one token `#date`; a month name alone, "may", "march", is a word). Tokens: lower case, one apostrophe,
-  outer punctuation off; numbers, prices and ratings stay as written (a changed fact counts); CJK text one token per
+  outer punctuation off; numbers, prices and ratings stay as written and a changed one counts `NUMBER_WEIGHT` (3) words (9 changed numbers are an edit on their own); CJK text one token per
   character. So markup, links put on or taken off words, boxes, shortcodes, CTA lines, date refreshes, whitespace and
   entity spelling change nothing. `PROSE_MIN_WORDS = 25` (more than one average sentence).
 - `prune.judge(wp, kind, id, state, saves, day) -> revisions.Verdict {"owner", "explained", "quiet", "words",

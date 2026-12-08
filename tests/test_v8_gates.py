@@ -78,9 +78,13 @@ def test_owner_words_count_wherever_they_stand(old, new):
 def test_a_date_is_one_token_but_may_and_march_are_words_and_prices_count():
     assert revisions.prose_change("<p>Updated Dec 5, 2025 by me</p>", "<p>Updated January 12, 2026 by me</p>") == 0
     assert revisions.prose_change("<p>you may water it</p>", "<p>you should water it</p>") == 1
-    assert revisions.prose_change("<p>it costs $29 today</p>", "<p>it costs $49 today</p>") == 1
+    assert revisions.prose_change("<p>it costs $29 today</p>", "<p>it costs $49 today</p>") == revisions.NUMBER_WEIGHT == 3
     facts = "The pump runs {} hours on {} batteries and weighs {} pounds at ${}. "
-    assert revisions.prose_change("<p>" + facts.format(12, 2, 3, 40) * 3 + "</p>", "<p>" + facts.format(4, 6, 9, 90) * 3 + "</p>") == 12
+    old, new = "<p>" + facts.format(12, 2, 3, 40) * 3 + "</p>", "<p>" + facts.format(4, 6, 9, 90) * 3 + "</p>"
+    assert revisions.prose_change(old, new) == 36                    # 12 changed numbers x 3: a fact rewrite is an edit
+    assert "no engine save explains" in _judge([(T_OLD, old), (T2, new)])[0]
+    box = '<div class="aawp"><p>' + facts.format(12, 2, 3, 40) * 3 + "</p></div>"
+    assert revisions.prose_change(PROSE + box, PROSE + box.replace("12 hours", "4 hours")) == 0   # a box's numbers never count
 
 
 # ---------------- judging a post's revisions ----------------

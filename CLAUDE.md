@@ -124,7 +124,7 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   thresholded). A run stopped mid-save leaves `saving`: the next run settles it before any new write; `unprune` never
   overwrites a value someone else set and never frees a slot of the day's cap.
 - Owner edits (prune, consolidate) are judged by what a WordPress revision did (`aeo/revisions.py`, C17.A): every
-  visible word counts wherever it stands (callouts, tables, quotes, numbers and prices too); only product boxes
+  visible word counts wherever it stands (callouts, tables, quotes, a changed number counts 3 words); only product boxes
   (BOX_MARK), shortcodes, short affiliate CTA lines, links, markup and written dates do not. Saves and revisions match
   one to one, quiet revisions first; only a save that writes words (or one stamped at the revision's time) explains
   a revision that changed words; 25+ unexplained words is an owner edit. Unreadable, unkept, trimmed (oldest kept
