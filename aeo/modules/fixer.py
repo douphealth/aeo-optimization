@@ -250,6 +250,7 @@ def _has_words(text: str, words: list[str]) -> bool:
 
 
 PARA = re.compile(r"<p\b([^>]*)>(.*?)</p\s*>", re.S | re.I)
+HEADING = re.compile(r"<h([23])\b[^>]*>(.*?)</h\1\s*>", re.S | re.I)
 
 
 def prose_paragraphs(raw: str, masked: str | None = None) -> list[tuple[re.Match, bool]]:
@@ -319,7 +320,10 @@ def post_summary(raw: str, link: str) -> dict:
             if v and v[0]:
                 item["cls" if name == "class" else "title"] = html.unescape(v[0])[:80]
         links.append(item)
-    return {"paras": texts, "links": links}
+    # H2/H3 texts: the topics a post covers, for the merge step's similarity (aeo/modules/consolidate.py)
+    heads = [h for h in (" ".join(html.unescape(TAG.sub(" ", m.group(2))).split())[:120]
+                         for m in HEADING.finditer(masked)) if h][:40]
+    return {"paras": texts, "links": links, "heads": heads}
 
 
 def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "",
@@ -1102,8 +1106,8 @@ def _sibling_hold(site: Site, url: str, day, post_id=None) -> str:
 
 def own_edits(site: Site, day, history: list | None = None) -> list[dict]:
     """This engine's saves of the last EDIT_HOLD_DAYS days that changed a post: fixer records that passed or could not
-    be judged by the live re-check (duplicate_draft changes another copy's status, not the post) and published
-    refreshes. [{"date", "fix", "url", "post_id"}]"""
+    be judged by the live re-check (duplicate_draft changes another copy's status, not the post), published
+    refreshes and merges that saved a keeper (aeo/modules/consolidate.py). [{"date", "fix", "url", "post_id"}]"""
     since = str(day - timedelta(days=EDIT_HOLD_DAYS))
     if history is None:
         history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
@@ -1114,6 +1118,10 @@ def own_edits(site: Site, day, history: list | None = None) -> list[dict]:
         res = r.get("result") if isinstance(r, dict) and isinstance(r.get("result"), dict) else {}
         if r.get("status") == "published" and res.get("saved") is not False and str(res.get("date") or "")[:10] >= since:
             out.append({"date": str(res["date"])[:10], "fix": "refresh", "url": r.get("url") or "", "post_id": r.get("post_id")})
+    for r in store.read_json(store.data("consolidate", f"{site.domain}.json"), []) or []:   # a merge saved the keeper
+        k = r.get("keeper") if isinstance(r, dict) and isinstance(r.get("keeper"), dict) else {}
+        if "keeper_saved" in (r.get("steps") or []) and str(r.get("date") or "") >= since and k.get("url"):
+            out.append({"date": str(r["date"]), "fix": "consolidate", "url": k["url"], "post_id": k.get("post_id")})
     return out
 
 

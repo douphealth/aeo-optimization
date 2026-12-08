@@ -501,3 +501,84 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   module, the dashboard or the control API reads, older than their keep window: `data/fixes/plans/<domain>-<day>.json`
   (30 days) and opportunity snapshots `data/search/<domain>/snapshots/<day>.json` older than 63 days, always keeping
   the newest one at least 21 days old (the one `opportunities._snapshot` reads). Nothing else is deleted.
+
+## C14. Engine v7 (December 2026): merging (`aeo/modules/consolidate.py`, auto_fix kind `consolidate`)
+Owner decision 2026-12-08 (chat): "merge, not just noindex, on the suppressed sites: fold thin and overlapping posts
+into the strongest one on the topic, then redirect the old addresses; reversible like pruning."
+- Switch: `consolidate` in a site's `auto_fix` or the dashboard switch (`control.FIXES`, the API's and the dashboard's
+  FIXES). cli step `consolidate` runs in the morning chain after `fix` (its corpus sync) and `prune`, before `refresh`,
+  whenever a site has the switch; `--no-fix` skips it. `python -m aeo consolidate [--apply]` runs it by hand (report
+  only without `--apply`); `python -m aeo unmerge <old url> --site <domain>` undoes one merge.
+- Sites: `data/indexation/<domain>.json` `rate` under 0.5 (prune's gate); WordPress posts only (never pages).
+- Clusters (`consolidate.plan`): from the fixer's corpus cache (`aeo/corpus.py` VERSION 2: entries carry `heads`, the
+  H2/H3 texts; an older cache is read again in full). A pair is one topic when the TF-IDF cosine of title x3 +
+  headings x2 + prose is at least 0.40 and the titles share at least 0.5 of the heavier title's words (each word
+  weighted log(1 + max(posts, 100) / titles holding it)), or 0.4 when the pages' query sets (Search Console 28 days and
+  the 28 before, Bing page queries; an old address redirecting to a page counts as the page) overlap 0.5 or more. Never
+  one topic: titles naming different model or item numbers ("Race 2" / "Path 6"; years and list counts ignored); a
+  product review (title with "review", or a YMYL roundup) whose title words (review words and numbers left out) the
+  other post's title does not hold at 0.8 (headings do not count: "Kinsta vs WPX" in a Kinsta review is no WPX review); two pages with 3+ queries each and none shared. Clusters are stars: pages strongest first, each takes
+  up to 4 not yet taken pages directly similar to it (most similar first). Strength order: Google + Bing clicks
+  (16-month history), GA4 visits 90d + AI referrals, indexed (triage `indexed`, else URL Inspection PASS), Google
+  impressions, internal inlinks (corpus links or the audit, the larger), words.
+- A weak page merges only when every condition holds (else `why` in the plan): audit 200 and self-served; not the
+  homepage, a trust or utility path (`prune.TRUST`, `prune.UTILITY_TYPES`), noindex (triage) or pruned; not the keeper
+  of an earlier merge; published more than 180 days ago; not edited by the owner in 90 days (prune's engine-save
+  explanation, plus this module's own keeper saves); no open refresh or decision; not in the homepage's navigation;
+  a product review only into a keeper on the same product (0.8 of its title words); affiliate links only into a keeper
+  with its own (the weak page's affiliate links are dropped with it, never moved); traffic none (prune's: 0 Google
+  clicks, under 20 impressions over the stored history, 0 Bing clicks, 0 GA4 visits, 0 AI referrals) or small (at most
+  10 Google clicks, 3 Bing clicks, 30 GA4 visits, 500 impressions, 0 AI referrals) when the keeper has 5x its clicks and
+  visits and at least half of its queries also bring up the keeper. The keeper must answer 200, self-canonical, not
+  noindex, not blocked, and not edited by the owner in 90 days. Any `prune.load_evidence` blocker stops the site's writes.
+- Content (`consolidate.prepare`): a weak top-level H2 section (not inside a container block) moves when no keeper
+  heading shares 0.6 of its words, its text has TF-IDF cosine under 0.6 with every keeper section, it is not a closing
+  or boilerplate section (conclusion, FAQ, sources, table of contents, disclosure, top picks, author bio, methodology),
+  not a numbered list item ("2. Oatmeal"), and it keeps 40+ words
+  after cleaning. Only `p`, `ul`, `ol`, `h3`, `h4`, rebuilt from their text with links (absolute; rel limited to
+  nofollow/ugc/noopener/noreferrer; links to the keeper, the weak post or another weak post of the run unwrapped), bold,
+  italics, code. Never images, tables, embeds, forms, shortcodes, plugin blocks, product/affiliate/callout boxes,
+  affiliate or sponsored links, disclosures or reference lines (the element is left out). Sentences `quality.claims`
+  flags (first-person money or result claims) are dropped; an element with markup holding one is left out whole. At
+  most 3 sections and 600 words a merge. The sections go before the keeper's closing run of H2 sections, else before its last H2; a
+  keeper with no top-level H2 takes nothing (redirect only). Every moved element carries class `aeo-merged`; Gutenberg
+  keepers get block markup. The words lived on the owner's site, so they are no new fact (owner decision).
+- Redirect: helper version 4 feature `redirects` (`infra/wordpress/aeo-engine-helper.php`): option
+  `aeo_engine_redirects` (not autoloaded) maps a path key (path without trailing slash, lower case; no query, nothing
+  under wp-admin, wp-json, wp-content, wp-includes, feed; at most 300 characters; at most 2000 entries) to a post id.
+  `template_redirect` priority 1 answers 301 (`wp_safe_redirect`) only when WordPress answers 404 for the path, only to a
+  published post or page, never to the same path. `GET /wp-json/aeo/v1/redirects` (edit_posts) lists;
+  `POST {path, post_id}` (edit_others_posts and edit_post on the target; target published and not at the same path)
+  adds and answers `{path, post_id, target}`; `DELETE ?path=` (edit_others_posts and edit_post on the target) removes.
+  The Redirection plugin is detected and named in the reason, never written: the helper is the only mechanism.
+- Writes (`consolidate.merge_one`), only with the switch, `--apply` or autopilot, a WP_AUTH secret, the site not
+  paused, no `updates.evaluation_hold`, the helper answering version 4 with `redirects`, the portfolio-growth
+  validator passing the plan (`action_type: redirect`, P4, approval, historical review, equivalent intent, backup,
+  rollback), no plan blocker, no unsettled `saving` record, at most 2 merges per site per day (`COUNTED` results dated
+  that day) and one per keeper per run. For each: both posts found at their addresses (`WordPress.find`), both
+  `publish` with WordPress links equal to the planned addresses; the sibling 3-day hold and own 3-day hold on both;
+  WordPress `date_gmt` older than 180 days; `prune.owner_edit` (revisions) clear for both; the affiliate and
+  product-review rules again on the fresh raw content; keeper live (200, self-canonical, no noindex) and the weak
+  address 200 naming the weak post id. Then: backups `backups/<domain>/<keeper id>-<day>-consolidate.json` (content,
+  modified) and `<weak id>-<day>-consolidate.json` (status, slug, link, modified); the record written `saving`; keeper
+  saved (a real edit, its modified date moves) and re-checked live (every moved heading shown); redirect added; weak
+  post set to draft (`WordPress.set_status`, never trash or delete); old address (cache-busted, no follow) must answer
+  301 to the keeper and the keeper 200 again. Any failure undoes in reverse (`_undo`): weak post status and slug back
+  and read back; then the redirect removed (kept while the post is not published again, so the address never 404s);
+  then exactly the inserted text taken out of the keeper (refused when it is not found exactly once). Undo results
+  `reverted`, or `restore_failed` with an owner action. A run with `--apply` first settles `saving` records
+  (`reconcile`): fully in place and live -> `merged`; otherwise undone. Merged weak addresses are dropped from the
+  corpus's remembered link answers (`forget_old`), so the fixer's next link resolution sees the 301 and
+  `internal_redirect` points links at the keeper. Keeper saves count in `fixer.own_edits` and `coord` (`edit`).
+- Records `data/consolidate/<domain>.json` (list): `{"id", "date", "fix", "url" (the weak address), "keeper": {"url",
+  "post_id", "kind"}, "weak": {"url", "post_id", "kind"}, "rule", "similarity": {"cosine", "title", "queries"},
+  "query_share", "evidence": {"keeper": {...}, "weak": {...}} (google_clicks_16m, google_impressions, bing_clicks,
+  ga4_visits_90d, ai_referrals, indexed, internal_inlinks, words, published, title, windows, backlinks), "backlinks",
+  "affiliate_links": {"weak", "keeper", "moved": 0}, "moved": [{"heading", "words", "left_out", "claims_dropped"}],
+  "skipped_sections", "words_added", "content_note", "redirect": {"via", "path", "key", "post_id"}, "keeper_backup",
+  "weak_backup", "weak_before": {"status", "slug", "link"}, "keeper_modified_before", "keeper_saves", "steps"
+  (keeper_saved, redirect_added, weak_drafted), "inserted", "recheck", "undo", "settled", "unmerged", "result": merged |
+  reverted | restore_failed | saving | interrupted | deferred | unmerged | unmerge_partial, "detail"}`. The day's plan
+  (clusters, keepers, weak pages with evidence and reasons, blockers) is `data/consolidate/plans/<domain>.json`.
+- `consolidate.unmerge` (`aeo unmerge`) takes the latest record `merged`, `saving`, `restore_failed` or
+  `unmerge_partial` for the address and runs the same undo: `unmerged`, or `unmerge_partial` with an owner action.

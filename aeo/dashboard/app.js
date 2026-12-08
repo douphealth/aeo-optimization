@@ -36,7 +36,9 @@
   const NOTE_MAX = 4000;   // the control API's limit for a decision note (C3)
   const main = document.getElementById("main");
   const FIXES = ["faq_schema", "internal_links", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "answer_box", "refresh", "prune_noindex"];
+  FIXES.push("consolidate");
   const FIX_LABEL = { faq_schema: "FAQ schema", internal_links: "Internal links", meta_trim: "Trim long descriptions", internal_redirect: "Fix redirecting links", internal_404: "Fix links to 404s", duplicate_draft: "Draft duplicate copies", answer_box: "Answer boxes", refresh: "Auto-publish refreshes", prune_noindex: "Noindex pages with no traffic" };
+  FIX_LABEL.consolidate = "Merge overlapping posts";
   const STEP = {
     control: "Apply your decisions", pull: "Search data pull", doctor: "Data freshness check", crawl: "Crawler check + page audit",
     answers: "AI answers", alert: "Lost-citation alert", "bing-submit": "Bing URL submission", fix: "WordPress fixes", standup: "Daily standup",

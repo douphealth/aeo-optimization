@@ -20,6 +20,7 @@ const KINDS = {
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
 };
 const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "refresh", "prune_noindex"];
+FIXES.push("consolidate");   // merge thin, overlapping posts into the strongest one (aeo/modules/consolidate.py)
 // the owner's SEO title and meta description (aeo/modules/seo_meta.py refuses the same)
 const SEO_MAX = { title: 60, description: 155 };
 const URL_MAX = 300;

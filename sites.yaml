@@ -44,6 +44,9 @@ drafting:
 # AEO helper runs: it noindexes, reversibly, up to 10 pages a day that had no Google click, under 20 impressions over
 # the 16-month history, no GA4 visit in 90 days and no AI referral (README "Pruning"). Sites under 50% without the
 # helper (gearuptofit.com, efficientgptprompts.com) are reported as "needs helper" and left alone.
+# consolidate (aeo/modules/consolidate.py) is on for the same sites (owner decision 2026-12-08: merge, not just
+# noindex): thin, overlapping posts are folded into the strongest post on the topic and their old address answers
+# 301 to it, through the helper version 4; at most 2 merges a site a day; `aeo unmerge` undoes one (README "Merging").
 auto_fix: [internal_links, affiliate_rel]
 
 # Markup, link and rel fixes are not content changes, so they keep a post's modified date on sites that
@@ -105,7 +108,8 @@ sites:
     subreddits: [productivity, getdisciplined]
     gsc_property: "sc-domain:gearuptogrow.com"
     ga4_properties: [300847192]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex,   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+               consolidate]   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
 
   - domain: affiliatemarketingforsuccess.com
     name: Affiliate Marketing for Success
@@ -114,7 +118,8 @@ sites:
     subreddits: [Affiliatemarketing, juststart, Blogging]
     gsc_property: "sc-domain:affiliatemarketingforsuccess.com"
     ga4_properties: [260509481]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex,   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+               consolidate]   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
 
   - domain: frenchyfab.com
     name: Frenchy Fab
@@ -124,7 +129,8 @@ sites:
     gsc_property: "sc-domain:frenchyfab.com"
     # 409497113 removed 2026-12-08: the service account gets HTTP 403 on it; 407291494 is the readable stream property
     ga4_properties: [407291494]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex,   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+               consolidate]   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
 
   - domain: mysticaldigits.com
     name: Mystical Digits
@@ -136,7 +142,8 @@ sites:
     concurrency: 2               # its server times out under parallel load (seen 2026-11-28)
     max_fixes_per_run: 10
     fix_pause: 8
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex,   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+               consolidate]   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
 
   - domain: outdoormisting.com
     name: Outdoor Misting

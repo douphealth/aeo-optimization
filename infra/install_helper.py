@@ -1,8 +1,9 @@
 """Install the AEO engine helper on the portfolio's WordPress sites (run by the owner).
 
 The helper (infra/wordpress/aeo-engine-helper.php) lets the engine save markup and link fixes without moving a
-post's modified date, and write the Yoast or Rank Math SEO title and description over REST. Its header says
-exactly what it does; it adds nothing else.
+post's modified date, write the Yoast or Rank Math SEO title, description and noindex field over REST, and (version
+4) answer 301 for the address of a post the engine merged into another one (aeo/modules/consolidate.py), only once
+that address has no published post. Its header says exactly what it does; it adds nothing else.
 
     .venv\\Scripts\\python.exe infra\\install_helper.py --wordpress-file logins.tsv              # every WordPress site
     .venv\\Scripts\\python.exe infra\\install_helper.py --wordpress-file logins.tsv --site frenchyfab.com

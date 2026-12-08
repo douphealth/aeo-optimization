@@ -8,6 +8,32 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Merging: 2026-12-08
+
+- **Merging** (`consolidate`, [`aeo/modules/consolidate.py`](aeo/modules/consolidate.py)), the owner's decision of
+  2026-12-08: on sites under 50% indexed, thin posts that overlap a stronger post on the same topic are folded into it
+  and their old address answers 301 to it. Same topic means similar text (TF-IDF over titles, headings and prose) and
+  mostly the same title words (or shared Search Console queries); two reviews of different products, or titles naming
+  different model numbers, never are. The keeper is the post with the most Google and Bing clicks, then GA4 visits,
+  indexed status, impressions, internal links and words. A weak post merges only with no traffic (prune's rule), or
+  small traffic (up to 10 Google clicks, 30 GA4 visits) when the keeper has 5x as much and half its queries also bring
+  up the keeper; never the homepage, trust or utility pages, navigation links, posts under 180 days old or edited by
+  the owner in 90, and an affiliate page only into a keeper with its own affiliate links (the weak page's are dropped,
+  never moved). Sections the keeper lacks (by heading and text) move in as plain prose and lists, before its
+  conclusion or FAQ, up to 600 words; never images, tables, shortcodes, boxes, plugin blocks or affiliate links, and
+  first-person money claims are dropped. Then the weak post becomes a draft (never trashed) and the helper (version 4,
+  `redirects`) answers 301 for its address, only while that address has no published post. Both pages are re-checked
+  live; anything wrong undoes everything in reverse. 2 merges a site a day; paused sites, update holds, sibling and own
+  3-day holds respected. `python -m aeo unmerge <old url> --site <domain>` puts the post back, removes the redirect and
+  takes the moved sections out. On for gearuptogrow.com, affiliatemarketingforsuccess.com, frenchyfab.com and
+  mysticaldigits.com; it waits for `aeo helper` to upgrade them to version 4.
+- Measured on a copy of the data (2026-12-08, public post listings, nothing written): 7 sites under 50% indexed, 47 clusters (52 weak posts)
+  (gearuptofit.com 25, mysticaldigits.com 15, efficientgptprompts.com 6, frenchyfab.com 1, affiliatemarketingforsuccess.com
+  0, gearuptogrow.com 0; outdoormisting.com's post listing answers 404), 2 merges qualifying today (both
+  efficientgptprompts.com, which has no helper, so neither is written). 49 of the 52 weak posts (and 48 keepers) were
+  edited within 90 days without an engine save on record, so they are left alone as owner edits; 30 weak posts have
+  sections the keeper lacks (12,693 words in all, within the cap of 600 a merge).
+
 ## Faster mornings, pruning and repository size: 2026-12-08
 
 - **Parallel sites.** The slow per-site steps measured in `data/runs` (2026-11-28..12-08: indexation up to 414 s,
@@ -345,6 +371,8 @@ python -m aeo panel --approve 1,3         # or all | skip
 python -m aeo fix [--apply]               # dry run without --apply
 python -m aeo prune [--apply]             # pages with no traffic on sites under 50% indexed (auto_fix prune_noindex)
 python -m aeo unprune <url> --site gearuptogrow.com  # put a pruned page's robots field back
+python -m aeo consolidate [--apply]       # merge thin, overlapping posts into the strongest one (auto_fix consolidate)
+python -m aeo unmerge <old url> --site gearuptogrow.com  # undo one merge
 python -m aeo refresh [--apply] [--draft]  # check open refreshes; publish approved ones; draft new ones
 python -m aeo decide refresh r-plantastichaven-3426-<date> approve --note '{"fact_checked": true, "evidence": {"e1": "..."}}'   # or reject; action 12 done; site frenchyfab.com pause; fix plantastichaven.com:refresh enable
 python -m aeo control                     # apply pending decisions, then publish approved refreshes
@@ -371,6 +399,7 @@ Add `--no-post` to write reports without delivering them.
 | `data/connections.json` | Source and age of each site's search data, checked daily |
 | `data/fixes/plans/` | Each fixer run's action plan and the safety check's verdict (deleted after 30 days: nothing reads them) |
 | `data/prune/<domain>.json`, `data/prune/plans/<domain>.json` | Every page the pruning step noindexed, reverted or put back, with its evidence numbers; the day's picks, blockers and skip reasons |
+| `data/consolidate/<domain>.json`, `data/consolidate/plans/<domain>.json` | Every merge (keeper, weak post, evidence, moved sections, redirect, backups, result); the day's clusters and reasons |
 | `data/search/<domain>/windows/` | 28-day query x page windows (one every 3+ days, kept 150 days), for period-over-period comparisons and impact |
 | `reports/<date>/search-console/<domain>.md`, `reports/pitches/` | The skill's full Search Console report (with a prior window) and pitches |
 | `generated/<domain>/` | llms.txt, llms-full.txt and JSON-LD drafts |
@@ -423,6 +452,7 @@ The rules from the skills, enforced in code:
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
 - `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click and under 20 impressions over the stored 16-month history, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, unedited for 90, outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
+- `consolidate` (on per site, only under 50% indexed and with the helper v4) folds a thin post into the strongest post on its topic: sections the keeper lacks move in (prose and lists only, 600 words at most), the thin post becomes a draft and its address answers 301 to the keeper. Backups of both posts and a record come first; the keeper must show the sections live and the old address must answer 301, or everything is undone in reverse; 2 merges a site a day; `aeo unmerge` undoes one.
 - `duplicate_draft` (on for the sites with their own `auto_fix` list) handles two published posts at one address: when a page-cache-bypassing fetch shows the live page serving the recorded post, the other copy is set to draft (never trash, never delete), one per site per run, within the daily cap. A JSON backup of its id, status, slug, link and modified date comes first; if the address then stops answering 200 with the kept post, the copy is restored at once and read back against the backup (a mismatch becomes an owner action).
 - Search Console checks only the owner can read (manual actions, security issues, removals, crawl stats) are recorded in `data/google/search-console-checks.json` with the day they were read. With no manual action or security issue on record from the last 90 days, a suppressed site is a watch item, not an ask.
 - Content refreshes publish only after the owner approves them (unless `refresh` is in a site's `auto_fix`). Each one is a list of exact edits found by visible text. Required edits all apply or nothing is saved. Every image, affiliate link and product box survives, and so does every other link unless an edit names it. New text may link only to the site's own live pages. The post may not shrink by more than 10%. A refresh whose anchors no longer match the live post is marked stale, never forced.

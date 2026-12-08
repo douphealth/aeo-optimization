@@ -3,8 +3,8 @@ does not download every post's content on every run (46-78 s per large site, mea
 
 File: .cache/wp/<domain>.json.gz (relative to the repository or $AEO_HOME; gitignored; the workflow keeps it with
 actions/cache). One entry per post: kind, id, link, modified, modified_gmt, title, a hash of the raw content, the
-linkable prose paragraphs (the text an engine link may go into, aeo.modules.fixer.post_summary) and the internal
-links (absolute href, whether it sits in running text, its class and title). No raw content is kept: every edit is
+linkable prose paragraphs (the text an engine link may go into, aeo.modules.fixer.post_summary), its H2/H3 texts
+(heads, for the merge step) and the internal links (absolute href, whether it sits in running text, its class and title). No raw content is kept: every edit is
 made in a fresh copy read from WordPress just before the save.
 
 A sync reads the cheap listing (id, link, modified of every published item, no content), drops what is gone
@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 
 from . import store
 
-VERSION = 1
+VERSION = 2                        # 2: entries carry "heads" (H2/H3 texts); an older cache is read again in full
 MAX_AGE = timedelta(days=7)        # older than this (since the last full read): read everything again
 OVERLAP = timedelta(days=1)        # modified_after looks back this far before the newest date seen at the last sync
 RESOLVED_DAYS = 7                  # a link target that answered 200 is not asked again for this long
