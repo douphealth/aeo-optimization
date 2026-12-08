@@ -218,6 +218,7 @@ def test_one_pass_fixes_every_redirecting_and_dead_link_in_one_save_per_post(tmp
                  {**_post(4, "x", "<p>moved</p>"), "link": MOVED_HOME}])
     calls = []
     _setup(tmp_path, monkeypatch, wp, _site_fetch(wp, calls))
+    store.write_json(store.data("crawl", "example.com.json"), {"sitemap_urls": [norm_url(MOVED_HOME)], "sitemap_complete": True})
     out = fixer.run(_ctx(("internal_redirect", "internal_404")), SITE, apply=True)
     log = {(r["url"], r["fix"]): r for r in out["log"]}
     ra, ra4 = log[(a["link"], "internal_redirect")], log[(a["link"], "internal_404")]
@@ -241,7 +242,7 @@ def test_one_pass_fixes_every_redirecting_and_dead_link_in_one_save_per_post(tmp
     assert wp.saved == [] and [r for r in out["log"] if r["result"] != "deferred"] == []
 
 
-def test_links_are_resolved_four_at_a_time(monkeypatch):
+def test_links_are_resolved_four_at_a_time_or_fewer_on_a_slow_site(tmp_path, monkeypatch):
     seen = []
     monkeypatch.setattr(fixer, "pmap", lambda fn, items, workers=6: seen.append(workers) or [fn(i) for i in items])
     monkeypatch.setattr(fixer, "fetch_as", lambda url, ua, **kw: Fetched(url=url, status=200))
@@ -249,6 +250,17 @@ def test_links_are_resolved_four_at_a_time(monkeypatch):
         exact_key("https://example.com/a/"): {"status": 200, "location": None},
         exact_key("https://example.com/b/"): {"status": 200, "location": None}}
     assert seen == [4]
+    assert fixer.link_workers(SITE) == 4 and fixer.link_workers(Site(domain="s.com", name="S", concurrency=2)) == 2
+    assert fixer.link_workers(Site(domain="s.com", name="S", concurrency=8)) == 4
+    # mysticaldigits runs at concurrency 2: resolve and the redirect follow-ups both stay at 2
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    slow = Site(domain="example.com", name="Example", wordpress=True, concurrency=2)
+    src = _post(1, "a", f'<p>See <a href="{OLD}">the guide</a>.</p>')
+    wp = FakeWP([src, _post(3, "new-slug", "<p>final</p>")])
+    monkeypatch.setattr(fixer, "fetch_as", _site_fetch(wp, []))
+    seen.clear()
+    jobs, _, _ = fixer.link_pass(_ctx(("internal_redirect",)), slow, fixer.site_posts(wp), None, ("internal_redirect",), [])
+    assert jobs and seen == [2, 2]
 
 
 def test_a_link_that_came_back_is_left_alone_and_reported_once(tmp_path, monkeypatch):
@@ -427,7 +439,7 @@ def test_a_post_takes_one_new_engine_link_per_run_even_in_a_batch():
                         corpus, None, b)
     assert r1["result"] == "planned" and r1["url"] == src["link"]
     assert r2["result"] == "deferred" and r2["url"] == "" and "already takes an engine link" in r2["detail"]
-    assert len(b.batches[norm_url(src["link"])].changes) == 1
+    assert [len(x.changes) for x in b.ordered()] == [1]
 
 
 # ---------------- 5. coordination ----------------
@@ -493,3 +505,106 @@ def test_internal_404_is_a_fix_switch_everywhere():
     cfg = (root / "sites.yaml").read_text(encoding="utf-8")
     assert all("internal_404" in line for line in cfg.splitlines() if "internal_redirect" in line and "auto_fix" in line)
     assert fixer.PLAN_TYPES["internal_404"] == "internal-link" and "internal_404" in fixer.NON_SUBSTANTIVE
+
+
+# ---------------- review of f24c289 ----------------
+
+def _recorder(answers, calls):
+    """fetch_as stand-in: answers[url without the cache-busting parameter] -> Fetched kwargs (by HEAD or GET)."""
+    def fetch(url, ua, head=False, follow=True, **kw):
+        calls.append((url, head, follow))
+        u = url.split("?aeo_nc=")[0].split("&aeo_nc=")[0]
+        a = answers.get(u) or {"status": 200}
+        a = a(head, follow) if callable(a) else a
+        return Fetched(url=u, **a)
+    return fetch
+
+
+def test_resolution_rotates_by_last_check_and_remembers_every_answer(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setattr(fixer, "MAX_RESOLVE", 2)
+    t = [f"https://example.com/t{i}/" for i in range(4)]
+    wp = FakeWP([_post(1, "a", "<p>" + " ".join(f'<a href="{u}">t</a>' for u in t) + "</p>")])
+    corpus = fixer.site_posts(wp)
+    cache = wpcorpus.Cache("example.com", {"checked": {
+        exact_key(t[0]): {"day": "2026-11-30", "status": 200},     # a 200 older than 7 days: asked again
+        exact_key(t[2]): {"day": "2026-12-07", "status": 301},     # yesterday's redirect: asked again
+        exact_key(t[3]): {"day": "2026-12-08", "status": 404}}}, NOW)    # today's 404: remembered
+    calls = []
+    monkeypatch.setattr(fixer, "fetch_as", _recorder({t[1]: {"status": 404}}, calls))
+    _, _, stats = fixer.link_pass(_ctx(()), SITE, corpus, cache, (), [])
+    asked = list(dict.fromkeys(c[0].split("?")[0] for c in calls))
+    assert asked == [t[1], t[0]]                      # never checked first, then the longest ago; t2 waits, t3 known
+    assert stats["resolved"] == 2 and stats["known"] == 1 and stats["left"] == 1
+    assert cache.known(exact_key(t[1])) == {"status": 404, "location": None}      # a non-200 is remembered (today)
+    assert [c for c in calls if not c[1] and c[0].startswith(t[1])][0][0].startswith(t[1] + "?aeo_nc=")   # 404 confirmed past caches
+    calls.clear()
+    fixer.link_pass(_ctx(()), SITE, corpus, cache, (), [])
+    assert list(dict.fromkeys(c[0].split("?")[0] for c in calls)) == [t[2]]      # the next run takes the one left
+    later = wpcorpus.Cache("example.com", cache.doc, NOW + timedelta(days=1))
+    assert later.known(exact_key(t[1])) is None and later.known(exact_key(t[0])) == {"status": 200, "location": None}
+    old = wpcorpus.Cache("example.com", {"resolved": {exact_key(t[0]): "2026-12-07"}}, NOW)    # the first cache format
+    assert old.known(exact_key(t[0])) == {"status": 200, "location": None}
+
+
+def test_the_final_address_of_a_redirect_is_read_past_page_caches(monkeypatch):
+    calls = []
+    page = f'<link rel="canonical" href="{NEW}">'
+    monkeypatch.setattr(fixer, "fetch_as", _recorder({OLD: {"status": 200, "final_url": NEW + "?aeo_nc=ab12", "redirects": 1,
+                                                            "text": page, "headers": {"content-type": "text/html"}}}, calls))
+    assert fixer.check_final(SITE, OLD, {exact_key(NEW)}) == (NEW, "")
+    assert calls[0][0].startswith(OLD + "?aeo_nc=")
+
+
+def test_a_dead_related_line_goes_whole_in_internal_404_and_unlink():
+    t, base = "https://example.com/t/", "https://example.com/a/"
+    body = "<p>This paragraph has more than eight words about snake plant watering.</p>"
+    for raw in (f"<!-- wp:paragraph -->\n{body}\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2>Next</h2>\n<!-- /wp:heading -->",
+                body + "<h2>Next</h2>"):
+        new, _ = fixer.related_line(raw, t, "Target Title", base)
+        assert "Related:" in new
+        got, moved, _, cut, changed = fixer.rewrite_links(new, base, {}, {exact_key(t)})
+        assert (got, moved, cut, changed) == (raw, 0, 1, [exact_key(t)])          # no bare "Related:" left behind
+        assert fixer.remove_engine_link(new, t, base) == (raw, 1)
+    edited = f'{body}<p class="aeo-related">Related: <a class="aeo-link" href="{t}">Target</a> and our own notes.</p>'
+    assert fixer.rewrite_links(edited, base, {}, {exact_key(t)})[0] == \
+        f'{body}<p class="aeo-related">Related: Target and our own notes.</p>'      # an edited line loses only its link
+
+
+def test_no_related_line_inside_a_list():
+    long_p = "<p>This paragraph has more than eight words about snake plant watering.</p>"
+    for raw in (f"<ul><li>{long_p}</li></ul>", f"<ol><li>{long_p}</li></ol>",
+                f"<!-- wp:list --><ul><li>{long_p}</li></ul><!-- /wp:list -->"):
+        assert fixer.related_line(raw, "https://example.com/t/", "T") is None
+    assert fixer.related_line(f"<ul><li>One</li></ul>{long_p}", "https://example.com/t/", "T") is not None
+
+
+@pytest.mark.parametrize("sitemap, rejected, want", [
+    ({"in"}, False, "rewrite"), (None, False, "held"), (set(), False, "unlink"), ({"in"}, True, "unlink")])
+def test_a_404_points_at_the_same_slug_only_when_that_page_is_in_the_sitemap_and_linkable(tmp_path, monkeypatch, sitemap, rejected, want):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    dead, same = "https://example.com/2024/moved-page/", "https://example.com/moved-page/"
+    wp = FakeWP([_post(1, "a", f'<p>See <a href="{dead}">this</a>.</p>'), _post(2, "moved-page", "<p>Here.</p>")])
+    cache = wpcorpus.sync(wp, "example.com", _summary, now=NOW)
+    corpus = fixer.site_posts(wp, exclude={norm_url(same)} if rejected else set(), cache=cache)
+    monkeypatch.setattr(fixer, "fetch_as", _recorder({dead: {"status": 404}}, []))
+    sm = None if sitemap is None else {norm_url(same) for _ in sitemap}
+    jobs, _, stats = fixer.link_pass(_ctx(("internal_404",)), SITE, corpus, cache, ("internal_404",), [], sitemap=sm)
+    if want == "held":
+        assert jobs == [] and stats["dead_held"] == 1
+    else:
+        (job,) = jobs
+        assert (job["mapping"], job["unlink"]) == (({exact_key(dead): same}, []) if want == "rewrite" else ({}, [exact_key(dead)]))
+
+
+def test_batches_are_kept_apart_by_post_not_by_address():
+    en = _post(1, "p", "<p>English text with a phrase.</p>")
+    fr = {**_post(2, "p", "<p>Texte français avec une phrase.</p>"), "link": "https://example.com/p/?lang=fr"}
+    wp = FakeWP([en, fr])
+    b = fixer.Batcher(_ctx(()), SITE, wp, False, True, None, [])
+    mark = lambda tag: (lambda raw, base: (raw + tag, {}))      # noqa: E731
+    assert b.add(b.read(en["link"], "posts", 1), "faq_schema", {}, mark("<!--en-->"), None)
+    assert b.add(b.read(fr["link"], "posts", 2), "faq_schema", {}, mark("<!--fr-->"), None)
+    assert [x.post["id"] for x in b.ordered()] == [1, 2]
+    assert b.working(fr).endswith("<!--fr-->") and "<!--en-->" not in b.working(fr)
+    assert b.has(fr["link"], "faq_schema") and b.read(fr["link"], "posts", 2)["id"] == 2

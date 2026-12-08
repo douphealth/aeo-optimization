@@ -28,6 +28,7 @@ VERSION = 1
 MAX_AGE = timedelta(days=7)        # older than this (since the last full read): read everything again
 OVERLAP = timedelta(days=1)        # modified_after looks back this far before the newest date seen at the last sync
 RESOLVED_DAYS = 7                  # a link target that answered 200 is not asked again for this long
+OTHER_DAYS = 0                     # ...any other answer (a redirect, a 404) only the same day (0: today's runs)
 
 
 def cache_path(domain: str):
@@ -96,7 +97,7 @@ class Cache:
             self.posts[k] = entry(post, summarize)
             self.raw[k] = post.get("raw") or ""
         self.doc = {"version": VERSION, "domain": self.domain, "full_sync": self.now.isoformat(timespec="seconds"),
-                    "resolved": (self.doc or {}).get("resolved") or {}}
+                    "checked": self._checked()}
         self.stats.update(mode="full", read=len(self.posts))
 
     def incremental(self, wp, summarize, also: set[str]) -> None:
@@ -138,20 +139,41 @@ class Cache:
         self.posts[k] = entry({**post, "raw": raw}, summarize)
         self.raw[k] = raw
 
-    def resolved(self, exact: str) -> bool:
-        """Did this address answer 200 within RESOLVED_DAYS?"""
-        day = ((self.doc.get("resolved") or {}).get(exact) or "")
-        return bool(day) and day >= str((self.now - timedelta(days=RESOLVED_DAYS)).date())
+    def _checked(self) -> dict:
+        """exact key -> {"day", "status", "location"} of every address looked at lately (older caches kept only the
+        days of 200s, as "resolved")."""
+        doc = self.doc or {}
+        if isinstance(doc.get("checked"), dict):
+            return doc["checked"]
+        return {k: {"day": d, "status": 200} for k, d in (doc.get("resolved") or {}).items() if isinstance(d, str)}
 
-    def mark_resolved(self, exact: str) -> None:
-        self.doc.setdefault("resolved", {})[exact] = str(self.now.date())
+    def last_checked(self, exact: str) -> str:
+        """The day this address was last resolved ("" when never): the oldest go first, so every address gets its turn."""
+        return str((self._checked().get(exact) or {}).get("day") or "")
+
+    def known(self, exact: str) -> dict | None:
+        """The remembered answer while it still counts: a 200 for RESOLVED_DAYS, any other answer for OTHER_DAYS."""
+        c = self._checked().get(exact)
+        if not isinstance(c, dict) or not c.get("day"):
+            return None
+        days = RESOLVED_DAYS if c.get("status") == 200 else OTHER_DAYS
+        if str(c["day"]) < str((self.now - timedelta(days=days)).date()):
+            return None
+        return {"status": c.get("status"), "location": c.get("location")}
+
+    def remember(self, exact: str, result: dict) -> None:
+        checked = self._checked()
+        checked[exact] = {"day": str(self.now.date()), "status": result.get("status"),
+                          **({"location": result["location"]} if result.get("location") else {})}
+        self.doc["checked"] = checked
+        self.doc.pop("resolved", None)
 
     def write(self) -> None:
         since = str((self.now - timedelta(days=RESOLVED_DAYS)).date())
         mods = [p.get("modified") for p in self.posts.values() if p.get("modified")]
         doc = {"version": VERSION, "domain": self.domain, "full_sync": self.doc.get("full_sync") or self.now.isoformat(timespec="seconds"),
                "synced": self.now.isoformat(timespec="seconds"), "max_modified": max(mods) if mods else "",
-               "resolved": {k: d for k, d in (self.doc.get("resolved") or {}).items() if d >= since},
+               "checked": {k: c for k, c in self._checked().items() if str(c.get("day") or "") >= since},
                "posts": self.posts}
         save(self.domain, doc)
         self.doc = doc

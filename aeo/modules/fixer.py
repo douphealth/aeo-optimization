@@ -430,6 +430,18 @@ def _block_stack(raw: str, pos: int) -> list[str]:
     return stack
 
 
+LIST_TAG = re.compile(r"<(/?)(ul|ol|li)\b[^>]*?(/?)>", re.I)
+
+
+def _in_list(masked: str, pos: int) -> bool:
+    """Is `pos` inside a ul, ol or li (a paragraph in a list item: a Related line there would break the list)?"""
+    depth = 0
+    for m in LIST_TAG.finditer(masked, 0, pos):
+        if not m.group(3):
+            depth = max(0, depth + (-1 if m.group(1) else 1))
+    return depth > 0
+
+
 RELATED_MARK = "aeo-related"
 BLOCK_END_PARAGRAPH = re.compile(r"\s*<!--\s+/wp:paragraph\s+-->")
 
@@ -452,7 +464,7 @@ def related_line(raw: str, target_url: str, title: str, base: str = "", score=No
         if len(words.split()) < 8 or words.endswith(":"):
             continue
         stack = _block_stack(raw, pm.start())
-        if _open_containers(masked, pm.start()):
+        if _open_containers(masked, pm.start()) or _in_list(masked, pm.start()):
             continue
         if stack == ["paragraph"]:
             close = BLOCK_END_PARAGRAPH.match(raw, pm.end())
@@ -473,6 +485,28 @@ def related_line(raw: str, target_url: str, title: str, base: str = "", score=No
          f'{html.escape(text, quote=False)}</a></p>')
     piece = f'\n\n<!-- wp:paragraph {{"className":"{RELATED_MARK}"}} -->\n{p}\n<!-- /wp:paragraph -->' if block else f"\n\n{p}"
     return raw[:at] + piece + raw[at:], text
+
+
+# an engine Related line as related_line writes it: the paragraph, its block comments (block content) and the blank
+# line before it
+RELATED_PARA = re.compile(r"\s*(?:<!--\s+wp:paragraph\s+\{[^}]*aeo-related[^}]*\}\s+-->\s*)?"
+                          r"<p\b[^>]*\bclass=\"[^\"]*\baeo-related\b[^\"]*\"[^>]*>(.*?)</p\s*>"
+                          r"(?:\s*<!--\s+/wp:paragraph\s+-->)?", re.S | re.I)
+
+
+def related_para_at(raw: str, pos: int) -> tuple[int, int] | None:
+    """The span of the engine Related line holding position `pos` (blank line and block comments included), when the
+    line is still only "Related:" and one link; None otherwise (a line someone edited loses only its link)."""
+    for m in RELATED_PARA.finditer(raw):
+        if m.start(1) <= pos < m.end(1):
+            inner = m.group(1)
+            rest = re.sub(r"<a\b.*?</a\s*>", "", inner, flags=re.S | re.I)
+            if len(re.findall(r"<a\b", inner, re.I)) == 1 and _plain(TAG.sub(" ", html.unescape(rest))) == "Related:":
+                return m.start(), m.end()
+            return None
+        if m.start() > pos:
+            break
+    return None
 
 
 # one attribute of a start tag: its name, then an optional double-quoted, single-quoted or bare value
@@ -1153,7 +1187,9 @@ class Batch:
 
 class Batcher:
     """This run's batches: fresh copies read once per post, the holds (sibling engines, this engine's own last 3 days),
-    and how many new saves the daily cap still allows (None: no limit, the helper keeps dates)."""
+    and how many new saves the daily cap still allows (None: no limit, the helper keeps dates). Batches are keyed by
+    the post's kind and id (two items at one address, such as ?lang= translations, never share a batch); an address
+    finds its batch by exact_key."""
 
     def __init__(self, ctx: Ctx, site: Site, wp, apply: bool, keep: bool, room: int | None, edits: list[dict],
                  closed: set[str] = frozenset()):
@@ -1162,37 +1198,52 @@ class Batcher:
         self.batches: dict[str, Batch] = {}
         self.fresh: dict[str, dict | None] = {}
 
+    @staticmethod
+    def key(post: dict) -> str:
+        return f"{post.get('kind')}:{post['id']}" if post.get("id") else "url:" + exact_key(post.get("link") or "")
+
+    def batch_for(self, url: str = "", post: dict | None = None) -> Batch | None:
+        """This run's batch for the post (by kind and id when known, else by the exact address)."""
+        if post and post.get("id"):
+            return self.batches.get(self.key(post))
+        k = exact_key(url or (post or {}).get("link") or "")
+        return next((b for b in self.batches.values() if exact_key(b.base) == k), None)
+
     def read(self, url: str, kind: str | None = None, post_id=None) -> dict | None:
-        """The post as it is now (one read per post per run; custom permalinks through WordPress.find)."""
-        k = norm_url(url)
-        if k in self.batches:
-            return self.batches[k].post
-        if k not in self.fresh:
+        """The post as it is now (one read per post per run; custom permalinks through WordPress.find). A post that
+        already has a batch this run comes back as that batch's copy."""
+        if b := self.batch_for(url, {"kind": kind, "id": post_id} if kind and post_id else None):
+            return b.post
+        fk = f"{kind}:{post_id}" if kind and post_id else "url:" + exact_key(url)
+        if fk not in self.fresh:
             post = self.wp.get(kind, post_id) if kind and post_id else None
-            if post and norm_url(post.get("link") or "") != k:
+            if post and norm_url(post.get("link") or "") != norm_url(url):
                 post = None
             post = post or self.wp.find(url)
-            self.fresh[k] = {**post, "link": post.get("link") or url} if post else None
-        return self.fresh[k]
+            self.fresh[fk] = {**post, "link": post.get("link") or url} if post else None
+        post = self.fresh[fk]
+        if post and (b := self.batches.get(self.key(post))):
+            return b.post
+        return post
 
     def hold(self, url: str, post_id=None) -> str:
         return _sibling_hold(self.site, url, self.ctx.day, post_id) or _own_hold(self.edits, url, post_id)
 
-    def can_open(self, url: str) -> bool:
-        return norm_url(url) in self.batches or self.room is None or len(self.batches) < self.room
+    def can_open(self, url: str, post: dict | None = None) -> bool:
+        return self.batch_for(url, post) is not None or self.room is None or len(self.batches) < self.room
 
     def working(self, post: dict) -> str:
-        b = self.batches.get(norm_url(post["link"]))
+        b = self.batches.get(self.key(post))
         return b.work if b else post["raw"]
 
-    def has(self, url: str, fix: str) -> bool:
+    def has(self, url: str, fix: str, post: dict | None = None) -> bool:
         """Does this run's batch for the post already carry a change of this kind? (one new engine link per post per run)"""
-        b = self.batches.get(norm_url(url))
+        b = self.batch_for(url, post)
         return bool(b) and any(c["fix"] == fix for c in b.changes)
 
     def add(self, post: dict, fix: str, rec: dict, apply, check) -> bool:
         """Accept one change into the post's batch: it must apply to the copy as the earlier changes left it."""
-        k = norm_url(post["link"])
+        k = self.key(post)
         b = self.batches.get(k) or Batch(post)
         new, fields = apply(b.work, b.base)
         if new is None or new == b.work:
@@ -1387,7 +1438,7 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                 if hint:
                     why.append(f"{urlsplit(src).path}: no anchor phrase in its text")
                 continue
-        if key in b.closed or b.has(src, "internal_links"):
+        if key in b.closed or b.has(src, "internal_links", (entry or {}).get("post")):
             busy = True
             why.append(f"{urlsplit(src).path}: already takes an engine link this run")
             continue
@@ -1421,7 +1472,7 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
             if hint or corpus is None:
                 why.append(f"{urlsplit(src).path}: no paragraph with an anchor phrase")
             continue
-        if not b.can_open(src):
+        if not b.can_open(src, post):
             busy = True
             why.append(f"{urlsplit(src).path}: the day's date-moving saves are used up (non_substantive_daily_cap)")
             continue
@@ -1439,13 +1490,13 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
             entry = corpus[key]
             p = entry["post"]
             if key in related["used"] or str(p.get("id")) in related["used"] or key in b.closed \
-                    or b.has(p["link"], "internal_links"):
+                    or b.has(p["link"], "internal_links", p):
                 continue
             if _links_target(entry, target) or _engine_count(entry) >= MAX_ENGINE_LINKS_PER_POST:
                 continue
             if b.hold(p["link"], p.get("id")):
                 continue
-            if not b.can_open(p["link"]):
+            if not b.can_open(p["link"], p):
                 break
             post = b.read(p["link"], p.get("kind"), p.get("id"))
             if not post or RELATED_MARK in b.working(post):
@@ -1517,6 +1568,15 @@ def busted(url: str) -> str:
     """The address with a one-off query parameter (wp.nocache), so a page cache or CDN answers from WordPress."""
     base = url.split("#")[0]
     return base + ("&" if urlsplit(base).query else "?") + urlencode(nocache())
+
+
+def unbusted(url: str) -> str:
+    """The address without busted's one-off parameter (a redirect may carry the query string over)."""
+    parts = urlsplit(url)
+    if "aeo_nc=" not in parts.query:
+        return url
+    q = "&".join(x for x in parts.query.split("&") if not x.startswith("aeo_nc="))
+    return parts._replace(query=q).geturl()
 
 
 def _live_ok(live) -> str:
@@ -1641,7 +1701,8 @@ def verify_redirect(href: str, site: Site) -> tuple[str | None, str]:
 # ---------------- internal_redirect and internal_404: one pass over every post's links ----------------
 
 LINK_WORKERS = 4          # requests at once to the site while its links are resolved
-MAX_RESOLVE = 400         # addresses resolved per site per run (never-checked first); a 200 is remembered 7 days
+MAX_RESOLVE = 400         # addresses resolved per site per run (never checked, then longest ago, first); a 200 is
+                          # remembered 7 days, any other answer the same day (aeo.corpus)
 # addresses that are no page: uploads, feeds, the REST API, admin, files
 NOT_A_PAGE = re.compile(r"/(wp-content|wp-admin|wp-includes|wp-json|feed|xmlrpc\.php|cdn-cgi|wp-login\.php)(/|$)|"
                         r"\.(jpe?g|png|gif|webp|avif|svg|ico|pdf|zip|mp4|mp3|webm|css|js|xml|txt|csv|docx?|xlsx?)$", re.I)
@@ -1669,10 +1730,16 @@ def link_addresses(site: Site, corpus: dict[str, dict], published: set[str]) -> 
     return out
 
 
-def resolve(hrefs: list[str]) -> dict[str, dict]:
-    """exact key -> {"status", "location"} for each address, as Googlebot, LINK_WORKERS at a time: a HEAD without
-    following redirects, a GET when the HEAD is refused or fails, and a GET to confirm a 404/410 (a HEAD can be
-    wrong). A challenge or no answer leaves the address out (unknown: nothing is changed for it)."""
+def link_workers(site: Site) -> int:
+    """Requests at once to the site: LINK_WORKERS, never more than the site's own concurrency (a slow server has 2)."""
+    return max(1, min(LINK_WORKERS, int(site.concurrency or 1)))
+
+
+def resolve(hrefs: list[str], workers: int = LINK_WORKERS) -> dict[str, dict]:
+    """exact key -> {"status", "location"} for each address, as Googlebot, `workers` at a time: a HEAD without
+    following redirects, a GET when the HEAD is refused or fails, and a GET past page caches (busted) to confirm a
+    404/410 (a HEAD or a cached copy can be wrong). A challenge or no answer leaves the address out (unknown:
+    nothing is changed for it)."""
     def one(h: str):
         f = fetch_as(h, "Googlebot", head=True, follow=False, timeout=15, tries=2)
         if f.error or not f.status or f.status in (400, 403, 405, 429, 501) or is_challenge(f.status, f.headers, f.text):
@@ -1682,22 +1749,23 @@ def resolve(hrefs: list[str]) -> dict[str, dict]:
         loc = f.headers.get("location") if 300 <= f.status < 400 else None
         res = {"status": f.status, "location": urljoin(h, loc) if loc else None}
         if f.status in DEAD:
-            g = fetch_as(h, "Googlebot", timeout=15, tries=2)
+            g = fetch_as(busted(h), "Googlebot", timeout=15, tries=2)
             if g.error or not g.status or is_challenge(g.status, g.headers, g.text):
                 return h, None
             if g.status not in DEAD:
                 res = {"status": g.status, "location": None, "head_said": f.status}
         return h, res
-    return {exact_key(h): r for h, r in pmap(one, hrefs, workers=LINK_WORKERS) if r}
+    return {exact_key(h): r for h, r in pmap(one, hrefs, workers=workers) if r}
 
 
 def check_final(site: Site, href: str, published: set[str]) -> tuple[str | None, str]:
     """(final address, "") when the redirecting `href`, followed, ends within the site at a published post or page that
-    answers 200 and names itself as canonical (the same rules as verify_redirect); (None, why) otherwise."""
-    f = fetch_as(href, "Googlebot")
+    answers 200 and names itself as canonical (the same rules as verify_redirect); (None, why) otherwise. Fetched past
+    page caches (busted), so a cached redirect or final page is never trusted."""
+    f = fetch_as(busted(href), "Googlebot")
     if why := _live_ok(f):
         return None, why.replace("live page", "the address")
-    final = (f.final_url or href).split("#")[0]
+    final = unbusted((f.final_url or href).split("#")[0])
     if not f.redirects or exact_key(final) == exact_key(href):
         return None, "no longer redirects"
     if not _own_host(site, final) or urlsplit(final).scheme != "https":
@@ -1734,30 +1802,49 @@ def _reported(history: list[dict]) -> set[tuple[str, str]]:
             if isinstance(r, dict) and r.get("result") == "info" and r.get("href")}
 
 
-def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, history: list[dict]) -> tuple[list[dict], list[dict], dict]:
+def sitemap_norms(site: Site) -> set[str] | None:
+    """norm_url keys of the site's sitemap as the crawler last read it (data/crawl), or None when it was not read whole."""
+    state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
+    urls = state.get("sitemap_urls") if isinstance(state, dict) else None
+    if not urls or not isinstance(urls, list) or state.get("sitemap_complete") is False:
+        return None
+    return {norm_url(u) for u in urls if isinstance(u, str)}
+
+
+def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, history: list[dict],
+              sitemap: set[str] | None = ...) -> tuple[list[dict], list[dict], dict]:
     """internal_redirect and internal_404 jobs for every post, from one resolution of every distinct internal address
     the corpus links to in running text. Returns (jobs, info records, stats).
 
     A redirect (301/308 on the site) is fixed when its target ends at a published, self-canonical 200 page. A link to a
     404/410 is pointed at the one published post with the same slug, or else unlinked (the anchor text stays). A link
     this engine already changed in a post that is in the post again (a plugin such as Link Whisper puts its keyword
-    links back) is left alone from then on, and reported once as an info record naming the link."""
+    links back) is left alone from then on, and reported once as an info record naming the link.
+
+    A 404 is pointed elsewhere only at a page in the site's sitemap (`sitemap`: norm_url keys, default data/crawl) that
+    can carry links (`corpus`: not rejected by Google, not a utility page). With one such same-slug post not usable,
+    or the sitemap unknown, the link is left alone; with none, it is unlinked.
+
+    Addresses are resolved never-checked first, then by the day each was last resolved (any answer), at most
+    MAX_RESOLVE per run, so a site with more addresses is covered over several runs; a remembered answer (aeo.corpus:
+    a 200 for 7 days, anything else the same day) stands in for a request."""
     published = {exact_key(e["link"]) for e in cache.posts.values()} if cache is not None else \
         {exact_key(e["post"]["link"]) for e in corpus.values()}
     addresses = link_addresses(site, corpus, published)
-    todo = [h for k, h in sorted(addresses.items()) if not (cache is not None and cache.resolved(k))]
-    seen = {k for k in addresses if cache is not None and cache.resolved(k)}
-    todo = todo[:MAX_RESOLVE]
-    results = resolve(todo) if todo else {}
-    for k, r in results.items():
-        if r["status"] == 200 and cache is not None:
-            cache.mark_resolved(k)
+    known = {k: r for k in addresses if cache is not None and (r := cache.known(k))}
+    order = sorted((k for k in addresses if k not in known), key=lambda k: (cache.last_checked(k) if cache is not None else "", k))
+    todo = [addresses[k] for k in order[:MAX_RESOLVE]]
+    fresh = resolve(todo, workers=link_workers(site)) if todo else {}
+    if cache is not None:
+        for k, r in fresh.items():
+            cache.remember(k, r)
+    results = {**known, **fresh}
     redirects = {k: r for k, r in results.items() if r["status"] in REDIRECT_KEPT and r.get("location") and _own_host(site, r["location"])}
     keys = sorted(redirects)
-    finals = dict(zip(keys, pmap(lambda k: check_final(site, addresses[k], published), keys, workers=LINK_WORKERS)))
+    finals = dict(zip(keys, pmap(lambda k: check_final(site, addresses[k], published), keys, workers=link_workers(site))))
     mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
     dead = {k for k, r in results.items() if r["status"] in DEAD}
-    stats = {"addresses": len(addresses), "resolved": len(results), "cached_200": len(seen), "left": max(0, len(addresses) - len(seen) - len(todo)),
+    stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known), "left": max(0, len(addresses) - len(known) - len(todo)),
              "redirects": len(redirects), "fixable_redirects": len(mapping), "dead": len(dead),
              "not_fixed": {addresses[k]: why for k, (f, why) in sorted(finals.items()) if not f}}
     rewrite404: dict[str, str] = {}
@@ -1769,18 +1856,27 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                     f"answered HTTP {home.status or home.error}: not trusted this run, nothing unlinked")
             stats["dead_untrusted"] = True
             dead = set()
+        if sitemap is ...:
+            sitemap = sitemap_norms(site)
         slugs: dict[str, list[str]] = {}
         for e in (cache.posts.values() if cache is not None else (c["post"] for c in corpus.values())):
             seg = urlsplit(e["link"]).path.rstrip("/").rsplit("/", 1)[-1]
             if seg:
                 slugs.setdefault(seg.lower(), []).append(e["link"])
+        held404 = 0
         for k in dead:
             seg = urlsplit(addresses[k]).path.rstrip("/").rsplit("/", 1)[-1].lower()
-            same = list(dict.fromkeys(slugs.get(seg) or []))
-            if len(same) == 1 and exact_key(same[0]) != k:
-                rewrite404[k] = same[0]
-            else:
+            same = [u for u in dict.fromkeys(slugs.get(seg) or []) if exact_key(u) != k]
+            if not same or len(same) > 1:
                 unlink404.add(k)
+            elif sitemap is not None and norm_url(same[0]) in sitemap and norm_url(same[0]) in corpus:
+                rewrite404[k] = same[0]
+            elif sitemap is None:
+                held404 += 1          # a page with the slug exists, the sitemap is unknown: left for a later run
+            else:
+                unlink404.add(k)      # the one same-slug page is not in the sitemap, rejected by Google or a utility page
+        if held404:
+            stats["dead_held"] = held404
     before = _changed_before(history)
     reported = _reported(history)
     jobs, info = [], []
@@ -1844,6 +1940,11 @@ def rewrite_links(raw: str, base: str, mapping: dict[str, str], unlink=frozenset
             moved += 1
             changed.append(k)
         elif k in unlink:
+            if span := related_para_at(raw, start):
+                edits.append((span[0], span[1], ""))      # the whole Related line goes, never a bare "Related:"
+                cut += 1
+                changed.append(k)
+                continue
             tag_end = masked.index(">", start) + 1
             close = re.compile(r"</a\s*>", re.I).search(masked, tag_end)
             nxt = A_START.search(masked, tag_end)
@@ -2311,7 +2412,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         extra, info, stats = link_pass(ctx, site, corpus, cache, allowed, history)
         out_extra["links_checked"] = stats
         ctx.log(f"[{site.domain}] links in running text: {stats['addresses']} addresses, {stats['resolved']} resolved "
-                f"({stats['cached_200']} known 200), {stats['fixable_redirects']} redirects to fix, {stats['dead']} dead")
+                f"({stats['known']} remembered, {stats['left']} left for later runs), {stats['fixable_redirects']} redirects to fix, {stats['dead']} dead")
         if extra and apply and validate_plan(action_plan(ctx, site, extra)).get("status") == "blocked":
             extra = []
         jobs = [j for j in jobs if j["fix"] != "internal_redirect"] + extra     # the pass covers the crawler's findings
@@ -2346,7 +2447,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 log.append(rec)
                 continue
             rec = {"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "skipped", "detail": ""}
-            if not b.can_open(job["url"]):
+            if not b.can_open(job["url"], job.get("post")):
                 log.append(deferred(job, cap_note))
                 continue
             p = job.get("post") or {}
@@ -2447,7 +2548,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             if not any(r.get("kept_modified") for r in recs if r["result"] in COUNTED):
                 moved += 1
             time.sleep(max(POLITE_PAUSE, site.fix_pause))
-    touched = {k for k, batch in b.batches.items() if any(c["rec"]["result"] in ("saved", "unconfirmed", "planned") for c in batch.changes)}
+    touched = {norm_url(batch.base) for batch in b.batches.values() if any(c["rec"]["result"] in ("saved", "unconfirmed", "planned") for c in batch.changes)}
     for job, _ in singles:
         if stop:
             break
@@ -2567,9 +2668,18 @@ ENGINE_A = re.compile(r"<a\b([^>]*)>(.*?)</a\s*>", re.I | re.S)
 
 
 def remove_engine_link(raw: str, target: str, base: str) -> tuple[str, int]:
-    """Unwrap this engine's own links (class aeo-link) to `target`, keeping their text. Other links are never
-    touched, whoever added them."""
+    """Unwrap this engine's own links (class aeo-link) to `target`, keeping their text; an engine Related line whose
+    link it is goes whole (never a bare "Related:" left behind). Other links are never touched, whoever added them."""
     want, n = norm_url(target), 0
+    for m in reversed(list(RELATED_PARA.finditer(raw))):
+        a = ENGINE_A.search(m.group(1))
+        if not a or not re.search(rf"""\bclass\s*=\s*["']{LINK_MARK}["']""", a.group(1)):
+            continue
+        href = HREF.search(a.group(1))
+        h = html.unescape(next((g for g in href.groups() if g), "")) if href else ""
+        if h and norm_url(urljoin(base, h)) == want and (span := related_para_at(raw, m.start(1))):
+            raw = raw[:span[0]] + raw[span[1]:]
+            n += 1
 
     def unwrap(m: re.Match) -> str:
         nonlocal n
