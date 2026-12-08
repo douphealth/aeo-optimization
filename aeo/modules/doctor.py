@@ -12,6 +12,8 @@ Each site also gets its freshness: every source's age against its expected caden
 stopped updating is flagged before the 10-day "stale" status. It sits at report["freshness"][<domain>], never under
 report["sites"][<domain>] (every object there but "wordpress" is a source row with a status); report["freshness"]["stale"]
 lists the overdue ones.
+Drafting (report["drafting"], from llm.status()): whether any AI provider is set up for drafting, which ones, the
+model each tier would use first, and whether web search (Anthropic only) is available. Names only, never values.
 Secrets are only ever checked for presence, never read out.
 """
 from __future__ import annotations
@@ -21,7 +23,7 @@ import re
 from collections import Counter
 from datetime import date
 
-from .. import notify, scchecks, store
+from .. import llm, notify, scchecks, store
 from ..config import Config
 from ..searchdata import load as load_search
 from .indexation import TRIAGE_REMEDY, bucket
@@ -232,7 +234,8 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     old_fresh = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
     # inbox: owner DMs can reach the "AEO inbox" issue in this run (GitHub Actions with its token), which counts as a
     # delivery channel for "Unlock next" when no Telegram/Slack/Discord owner channel is set
-    report = {"checked": str(today), "secrets_in_this_run": env, "inbox": notify.inbox_available(), "problems": [], "sites": {}}
+    report = {"checked": str(today), "secrets_in_this_run": env, "inbox": notify.inbox_available(), "drafting": llm.status(),
+              "problems": [], "sites": {}}
     fresh: dict[str, dict] = {}
     for d, v in old_sites.items():
         if d not in known or not isinstance(v, dict):

@@ -60,7 +60,7 @@ each rule, with its source, to what the engine does.
 - **Status:** they publish on the first run after the `WP_AUTH_PLANTASTICHAVEN_COM` secret is set (`.venv\Scripts\python.exe infra\setup_secrets.py --wordpress`, or `--wordpress-file <path>` to read every site's user name and application password from a table with Website, Username and Rest API columns; a wp-admin password column is never read). The new SEO titles and meta descriptions go into Yoast by hand; the dashboard shows them with copy buttons.
 
 **The refresh engine** ([`refresh.py`](aeo/modules/refresh.py)) does this for any page from now on.
-- **Weekly drafting:** every Monday Claude drafts refreshes for pages that lost 3+ positions on real impressions (`ANTHROPIC_API_KEY`).
+- **Weekly drafting:** every Monday the engine drafts refreshes (at most 2 per site per 7 days), first for pages the content checks flag (a past year presented as current, an unverifiable first-person money or result claim; `data/quality/<domain>.json` → `content`), then for pages that lost 3+ positions on real impressions. Drafting needs one AI key: `ANTHROPIC_API_KEY`, else `OPENAI_API_KEY`, else `GEMINI_API_KEY` (aeo/llm.py routes cheap, standard and flagship work to the first one set and falls back on rate limits and outages; each draft records the provider and model). The engine never changes a year itself; a draft that only sets a year is dropped, and every draft still waits for your fact check.
 - **What a refresh is:** a list of exact edits, each found by its visible text, so it can be checked against the public page and applied to the raw WordPress post (blocks or classic).
 - **Publishing:** after approval it publishes with a backup and a live re-check, and `impact.py` measures it.
 - **Safety rules:** see Safety below.
@@ -266,7 +266,7 @@ You can also add them by hand under Settings > Secrets and variables > Actions. 
 
 | Secret | Unlocks |
 |---|---|
-| `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | The AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY` also enables drafting: intros, FAQs, outlines, titles and Reddit replies |
+| `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | The AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY` also enables drafting (refreshes, intros, outlines, titles, Reddit replies), in that order of preference. Web search for the tracker's Claude engine and the citation hunt needs `ANTHROPIC_API_KEY`. GitHub Models cannot stand in: GitHub retired it on 2026-07-30 |
 | `GSC_SERVICE_ACCOUNT_JSON`, `BING_API_KEY` | Live Search Console, GA4 and Bing data (traffic, crawl stats, crawl issues), the same secrets as the Amazon engine. With the Google secret, the Search Console analysis compares the two windows page by page and URL Inspection runs daily. With the Bing key, URLs are submitted to Bing daily. Without them, data is read from `douphealth/amazon-optimization` |
 | `WP_AUTH_<DOMAIN>` (e.g. `WP_AUTH_PLANTASTICHAVEN_COM` = `user:application password`) | The WordPress fixer for that site |
 | `INDEXNOW_KEY` | Optional, not needed: Bing URL Submission already covers Bing. If set, same-day IndexNow submission when `submit_to_index: true`; without it run records say IndexNow "not used" |

@@ -147,8 +147,12 @@ def run(ctx: Ctx, site: Site) -> dict:
                 "with their own words. "
                 + (f'If, and only if, a resource is genuinely useful, you may mention {site.brand_names[0]} once with the disclosure "I work on {site.brand_names[0]}".' if may_name else
                    f"Do not mention {site.brand_names[0]} or any product you are affiliated with."),
-                f"Subreddit: r/{t['subreddit']}\nTitle: {t['title']}\nPost: {t['selftext']}", max_tokens=1200)
-            t["draft"] = with_experience(out.strip(), (site.topics or [site.name])[0]) if out else "(no draft: set ANTHROPIC_API_KEY)"
+                f"Subreddit: r/{t['subreddit']}\nTitle: {t['title']}\nPost: {t['selftext']}", max_tokens=1200, tier="standard")
+            t["draft"] = with_experience(out.strip(), (site.topics or [site.name])[0]) if out else "(no draft: no AI provider answered; see the run log)"
+            if out:
+                from ..llm import drafted_by
+                if drafted_by(ctx.drafter):
+                    t["drafted_by"] = drafted_by(ctx.drafter)
             drafted_so_far += 1
             if may_name and site.brand_names[0].lower() in t["draft"].lower():
                 branded_so_far += 1

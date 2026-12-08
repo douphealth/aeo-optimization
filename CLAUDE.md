@@ -31,8 +31,11 @@ crawl health, URL submission; API client in `aeo/bingapi.py`), `doctor.py` (data
 approval) and `aeo/control.py` (owner decisions from the dashboard's control API in `functions/api/`, or
 `aeo decide`). The contract between them and the dashboard is `docs/control-and-refresh.md`.
 `aeo/scchecks.py` (owner-verified Search Console UI checks in `data/google/search-console-checks.json`: a
-recent "no manual action" turns the suppression ask into a watch item). `updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
-update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates),
+recent "no manual action" turns the suppression ask into a watch item). `aeo/llm.py` (drafting providers: Anthropic, OpenAI, Gemini; tiers cheap/standard/flagship with fallback on 429/5xx and
+a per-run "limit reached" stop; web search stays Anthropic only; GitHub Models was retired 2026-07-30 and is not used).
+`updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
+update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates, and the stale-year and
+unverifiable-claim content checks whose pages refresh drafting takes first),
 `aeo/comment_control.py` (owner decisions from GitHub issue comments), the WordPress helper
 `infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`). Engine v4: `aeo/priority.py` (P1–P4,
 value/unit/basis/confidence and executor on every open action; archive of old done actions), `aeo/aivis.py` and
@@ -47,6 +50,8 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   for first-hand evidence, not volume. No refresh publishes without the owner's fact-check confirmation (C3).
 - While a core or spam update rolls out, and until the site's Search Console data covers its end + 7 days
   (`updates.evaluation_hold(day, domain)`), do not judge or act on traffic changes.
+- Never change a year on a page to make it look current: a stale year is fixed by a refresh that updates the content,
+  published only after the owner's fact check (C3). `refresh.screen` drops edits that only set a year.
 - Small engine edits are non-substantive: they keep the modified date (helper) or are capped per day; never move dates
   to look fresh.
 - `store.sweep` closes an action only when its module reported, for that site and that run, the keys of every

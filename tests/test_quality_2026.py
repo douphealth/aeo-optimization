@@ -223,7 +223,8 @@ def test_quality_run_writes_contract_file_exposed_by_clicks_and_one_action(tmp_p
     moved = {i: "2026-12-01T05:00:00+00:00" for i in range(4)}
     out = quality.run(ctx, SITE, _sitemap(20, moved), {"https://example.com/contact/", "https://other.com/about/"}, sd)
     data = store.read_json(store.data("quality", "example.com.json"))
-    assert set(data) == {"day", "site_signals", "edit_velocity", "exposed"} and data["day"] == "2026-12-01"
+    assert set(data) == {"day", "site_signals", "edit_velocity", "exposed", "content"} and data["day"] == "2026-12-01"
+    assert data["content"]["pages"] == [] and data["content"]["audited"] == 5 and data["content"]["wordpress_day"] is None
     assert data["site_signals"] == {"about": True, "editorial_policy": False, "author_pages": False, "contact": True}
     assert [e["url"] for e in data["exposed"]] == ["https://example.com/best-b/", "https://example.com/best-a/"]
     assert data["exposed"][0] == {"url": "https://example.com/best-b/", "title": "Best B", "intent": "best",

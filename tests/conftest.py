@@ -23,3 +23,12 @@ def _no_owner_inbox(monkeypatch):
     yield
     notify.INBOX.clear()
     notify.INBOX_POSTED.clear()
+
+
+@pytest.fixture(autouse=True)
+def _no_ai_keys(monkeypatch):
+    """Drafting and the AI-answer tracker see no provider unless a test sets one: a key in the developer's own
+    environment must never route a test's drafting call to a real provider."""
+    for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    yield

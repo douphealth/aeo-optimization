@@ -1761,8 +1761,12 @@
     out.push(h("div", { class: "card" },
       h("div", { class: "card-head" }, h("div", { class: "min0" }, h("h2", null, pagePath(r.url)), h("p", { class: "meta" }, link(r.url, short(r.url)))),
         h("div", { class: "pill-list right" }, badge(refreshLabel[r.status] || r.status || "?", refreshTone[r.status]))),
-      h("dl", { class: "kv" }, kv("Site", siteName(r.site)), kv("Created", fmtDay(r.created)), kv("Source", r.source), kv("Post ID", r.post_id), kv("Refresh ID", h("code", null, r.id))),
+      h("dl", { class: "kv" }, kv("Site", siteName(r.site)), kv("Created", fmtDay(r.created)), kv("Source", r.source), kv("Post ID", r.post_id), kv("Refresh ID", h("code", null, r.id)),
+        r.drafted_by ? kv("Drafted by", `${r.drafted_by.provider} ${r.drafted_by.model}`) : null),
       r.why ? [h("h3", { class: "mini-h" }, "Why"), h("p", null, r.why)] : null,
+      r.quality && ((r.quality.stale_years || []).length || (r.quality.claims || []).length) ? [h("h3", { class: "mini-h" }, "Content checks"),
+        h("ul", { class: "plain" }, (r.quality.stale_years || []).map((y) => h("li", null, `${y.year} presented as current (${y.where}): “${y.text}”`)),
+          (r.quality.claims || []).map((c) => h("li", null, `Unverifiable ${c.kind} claim: “${c.text}”`)))] : null,
       (r.target_queries || []).length ? [h("h3", { class: "mini-h" }, "Target queries"), h("div", { class: "chips" }, r.target_queries.map((q) => badge(`“${q}”`, "accent")))] : null,
       r.growth_warning ? h("div", { class: "callout warn" }, h("strong", null, "Growth warning: "), growthText(r.growth_warning)) : null,
       evidenceOf(r).items.length ? [h("h3", { class: "mini-h" }, "Evidence the engine asks you for"),
@@ -2623,6 +2627,9 @@
           { key: "unlocks", label: "Unlocks", cls: "title-cell" },
           { key: "command", label: "Set it (PowerShell)", nosort: true, render: (r) => (r.set === true || optionalKey(r) ? h("span", { class: "note flush" }, "—") : copyBtn(r.command, `Copy the setup command for ${r.secret}`)) },
         ], su.items, { sort: "set", dir: 1 }) : empty("No secret status recorded yet.", "python -m aeo doctor"),
+        su.drafting ? h("p", { class: "note" }, su.drafting.available
+          ? `Drafting: on, via ${(su.drafting.providers || []).join(", ")} (refresh drafts: ${(su.drafting.tiers || {}).flagship || "?"}).`
+          : "Drafting: off in the last run (no AI provider was set up), so refreshes, intros and replies were not drafted.") : null,
         (su.wordpress || []).length ? [h("h3", { class: "mini-h" }, "WordPress logins (one per site)"), table([
           { key: "site", label: "Site", render: (r) => siteName(r.site) },
           { key: "secret", label: "Secret", render: (r) => h("code", null, r.secret) },

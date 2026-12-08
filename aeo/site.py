@@ -64,9 +64,9 @@ SETUP_CMD = r".venv\Scripts\python.exe infra\setup_secrets.py"
 SECRET_INFO = (
     ("GSC_SERVICE_ACCOUNT_JSON", "Search data", "Live Google Search Console, GA4 and URL Inspection data, and daily re-checks of up to 300 URLs a site", "--search"),
     ("BING_API_KEY", "Search data", "Live Bing Webmaster data (traffic, crawl, index) and daily URL submission to Bing", "--search"),
-    ("OPENAI_API_KEY", "AI answers", "ChatGPT in the AI-answer tracker (named and cited rates)", "--only OPENAI_API_KEY"),
+    ("OPENAI_API_KEY", "AI answers", "ChatGPT in the AI-answer tracker (named and cited rates), plus drafting when no Claude key is set", "--only OPENAI_API_KEY"),
     ("PERPLEXITY_API_KEY", "AI answers", "Perplexity in the AI-answer tracker", "--only PERPLEXITY_API_KEY"),
-    ("GEMINI_API_KEY", "AI answers", "Gemini in the AI-answer tracker", "--only GEMINI_API_KEY"),
+    ("GEMINI_API_KEY", "AI answers", "Gemini in the AI-answer tracker, plus drafting when no Claude or OpenAI key is set", "--only GEMINI_API_KEY"),
     ("ANTHROPIC_API_KEY", "AI answers", "Claude in the AI-answer tracker, plus drafting: answer-first intros, FAQs, outlines, titles, refreshes and Reddit replies", "--only ANTHROPIC_API_KEY"),
     ("AEO_BYPASS_TOKEN", "Crawling", "Lets the GitHub runner past Cloudflare bot challenges on your own sites, so crawler checks verify every page", "--only AEO_BYPASS_TOKEN"),
 )
@@ -580,7 +580,9 @@ def _setup(conn: dict, sites: list[dict]) -> dict:
     missing = [i["secret"] for i in items if i["set"] is False] + [w["secret"] for w in wp if not w["set"]]
     return {"checked": conn.get("checked") or None, "known": bool(env), "command": SETUP_CMD, "items": items, "wordpress": wp,
             "missing": missing, "ai_connected": any(env.get(k) for k in AI_KEYS) if env else None,
-            "problems": [p for p in conn.get("problems") or [] if isinstance(p, dict)]}
+            "problems": [p for p in conn.get("problems") or [] if isinstance(p, dict)],
+            # which AI provider drafts (doctor's llm.status() record): names and model ids only
+            "drafting": conn.get("drafting") if isinstance(conn.get("drafting"), dict) else None}
 
 
 def _expand(field: str, lo: int, hi: int) -> set[int]:

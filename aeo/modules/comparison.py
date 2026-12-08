@@ -73,7 +73,7 @@ def extract_entities(ctx: Ctx, site: Site, answers: list[dict]) -> list[str]:
             "You extract named products, brands, tools and vendors from AI search answers. Return only names that appear verbatim. Exclude generic nouns, people and the publisher site itself.",
             f"Site being measured: {site.name} ({site.domain}). Answers:\n\n" + "\n---\n".join(texts),
             {"type": "object", "properties": {"entities": {"type": "array", "items": {"type": "string"}}},
-             "required": ["entities"], "additionalProperties": False}, max_tokens=3000)
+             "required": ["entities"], "additionalProperties": False}, max_tokens=3000, tier="cheap")
         if out:
             names += [e.strip() for e in out.get("entities", []) if 2 < len(e.strip()) < 60]
     return list(dict.fromkeys(names))[:60]
@@ -142,7 +142,7 @@ def run(ctx: Ctx, site: Site) -> dict:
             f"Site: {site.name} ({site.domain}), topics: {', '.join(site.topics)}.\nEntity AI engines keep naming: {s['name']} "
             f"(named {s['named']}x this week; our site absent in {s['absent']}).\nQuestions where it appears: {s['questions']}\n"
             f"Sources engines cite for it: {s['sources']}\nOur existing page: {s['page'] or 'none'} (improve it rather than add a page)\n\n"
-            "Outline the page and its evidence plan.", OUTLINE_SCHEMA, max_tokens=4000) or fallback_outline(site, s)
+            "Outline the page and its evidence plan.", OUTLINE_SCHEMA, max_tokens=4000, tier="standard") or fallback_outline(site, s)
         outlines.append((s, o))
     evidence_pages = [s for s in ranked if s["page"] and s["status"] != "HAS PAGE + CITED" and s not in eligible[:len(outlines)]]
 

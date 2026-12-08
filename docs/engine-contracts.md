@@ -94,8 +94,21 @@ codes are no longer scored (Google: FAQ rich results ended 2026-05-07; Search ig
                    "max_share": 0.5, "alert": true},
  "exposed": [{"url", "title", "intent": "best|vs|review|alternatives|list",
               "missing": ["first_hand", "author", "methodology", "own_photos", "disclosure", "citations"],
-              "affiliate_links": 9, "clicks_28d": 14}]}
+              "affiliate_links": 9, "clicks_28d": 14}],
+ "content": {"day": "…", "year": 2026, "audited": 95, "wordpress_day": "…|null", "wordpress_posts": 120,
+             "stale_year_pages": 3, "claim_pages": 1,
+             "pages": [{"url", "title", "source": "audit|wordpress|audit+wordpress",
+                        "stale_years": [{"where": "title|h1|h2|intro", "year": 2025, "text": "…", "source": "audit|wordpress"}],
+                        "claims": [{"kind": "money|result", "text": "…", "source": "audit|wordpress"}]}]}}
 ```
+`content` (aeo/quality.py `content_findings`): deterministic checks, no AI. `stale_years`: a past year (current year
+minus 1 or older) presented as current in the title, H1, an H2 or the first paragraph; history ("since 2019", "In 2024,
+…", ranges, past-tense sentences) and fields that also name the current year are not flagged. `claims`: first-person
+money results (earnings of 100+, spending of 1,000+, "… in revenue" with an earning verb about the author's own work)
+and growth figures (%, x, visitors, pounds). The crawler's daily run re-derives the audit part (title, H1, intro) with
+no request; the refresh step re-reads the public WordPress post listing on drafting days (`scan_content`, read-only) and
+the last listing's findings stand until the next one. Pages are sorted claims first, then a stale title or H1; at most
+400 are kept. Refresh drafting takes these pages first (C3). The engine never changes a year itself.
 
 ## C5. WordPress helper (`aeo/wp.py`, `infra/wordpress/aeo-engine-helper.php`)
 - `WordPress.helper_features() -> frozenset` of `{"keep_modified", "seo_meta"}` from `GET /wp-json/aeo/v1/ping`
@@ -203,12 +216,27 @@ are never added together and there is no portfolio total. A measured record with
 own in `currency_unknown` (its own figures, never summed: two such properties may report different currencies) and is
 not in `currencies` or `currency_mismatch`. Owner inputs are listed in `owner_set`, never summed with measurements.
 
+## C3a. Drafting providers (`aeo/llm.py`)
+`Drafter.json(system, prompt, schema, max_tokens, tier)` / `Drafter.text(system, prompt, max_tokens, tier)`, tier
+`cheap` (titles, meta, extraction), `standard` (intros, outlines, replies) or `flagship` (refresh drafts). Each tier
+goes to the first provider whose key is set, Anthropic → OpenAI → Gemini (model ids in `llm.MODELS`, verified
+2026-12-08), and falls back on 429, 5xx, timeouts, a missing model, a refused key or unparsable JSON. A provider still
+answering 429 after the retries is `limit reached` for the rest of the run; when every provider is, `Drafter.limit_reached`
+is true, drafting stops and the refresh step's run summary says `"drafting": "limit reached"` (never a failure). A
+refusal is not retried elsewhere. Every engine refresh draft records `drafted_by: {"provider", "model", "tier"}` and,
+when the content checks flagged its page, `quality` (the C4 findings it was drafted for); both are dropped when newer
+content replaces the draft. Screening drops any edit that only sets a year (`year_bump`) and an SEO title that does.
+Web search (`ask_with_search`) is Anthropic only (`llm.has_search()`): no other provider stands in for the AI-answer
+tracker or the citation hunt. GitHub Models is not a provider: GitHub retired it on 2026-07-30.
+
 ## C10. Data check (`aeo/modules/doctor.py`)
 `data/connections.json`, written after the daily pull; a run for some sites keeps the other configured sites' last check. `inbox`: the run could write the owner inbox issue (GitHub Actions with its token;
 `docs/control-and-refresh.md`), which counts as the delivery step in the dashboard's "Unlock next".
 ```json
 {"checked": "2026-12-03", "secrets_in_this_run": {"GSC_SERVICE_ACCOUNT_JSON": true},
  "inbox": true,
+ "drafting": {"available": true, "providers": ["openai"], "search": false, "verified": "2026-12-08",
+              "tiers": {"cheap": "openai:gpt-6-luna", "standard": "openai:gpt-6.1-terra", "flagship": "openai:gpt-6.2-astra"}},
  "problems": [{"kind": "gsc|url_inspection|bing|ga4|gsc_coverage|index_coverage", "sites": ["…"], "text": "…"}],
  "sites": {"<domain>": {"gsc|url_inspection|bing|ga4": {"source": "api|copy from …|none", "end": "…|null",
                                                        "age_days": 3, "status": "ok|stale|missing"},
