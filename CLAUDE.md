@@ -37,7 +37,9 @@ a per-run "limit reached" stop; web search stays Anthropic only; GitHub Models w
 update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates, and the stale-year and
 unverifiable-claim content checks whose pages refresh drafting takes first),
 `aeo/comment_control.py` (owner decisions from GitHub issue comments), the WordPress helper
-`infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`). Engine v4: `aeo/priority.py` (P1–P4,
+`infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`; version 3 adds the Yoast / Rank Math
+noindex fields). `prune.py` (pruning: noindex pages with no traffic over the stored history, `prune_noindex`) and
+`aeo/housekeeping.py` (per-run artefacts nobody reads). Engine v4: `aeo/priority.py` (P1–P4,
 value/unit/basis/confidence and executor on every open action; archive of old done actions), `aeo/aivis.py` and
 `aeo/bing_ai.py` (AI visibility without LLM keys: GA4 AI referrals, index and crawler eligibility, Bing AI Performance
 CSV drop-ins), `aeo/modules/seo_meta.py` (owner-typed titles and descriptions), `aeo/wake.py` with
@@ -91,6 +93,22 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - The control API writes only behind a verified Cloudflare Access login, and only appends decisions or starts runs.
 - Estimates say est., state their confidence and effort, count overlapping findings once, and never add
   clicks, AI visibility and money together. A value the data cannot support is left unvalued.
+- Engine v6 (docs/engine-contracts.md C13): `aeo/modules/prune.py` (auto_fix `prune_noindex`, cli step `prune` after
+  triage; `aeo unprune <url> --site D` restores) noindexes, through the helper v3 robots field, pages with no Google
+  click and under 20 impressions over the whole stored 16-month history, no Bing click, no GA4 visit in 90 days
+  (`ga4_pages_90d.csv`), no AI referral, thin, older than 180 days and unedited for 90, outside the navigation, on sites
+  under 50% indexed; utility pages (cart, checkout, account, login, thank-you, search) of the open
+  `index-utility_in_sitemap` ask too, never legal, contact or archive pages. A missing source blocks the site, never
+  reads as 0. Backup + record before the write, live re-check, revert on failure, 10 writes a site a day, pause and
+  update holds respected, validator-gated. Backlinks are not checked (no data). A stale or missing source blocks the
+  site (Bing API pull with every weekly bucket, daily Search Console rows joining the 16-month file, GA4 not 403 or
+  thresholded). A run stopped mid-save leaves `saving`: the next run settles it before any new write; `unprune` never
+  overwrites a value someone else set and never frees a slot of the day's cap.
+- Parallel steps (`cli.PARALLEL_STEPS`, 4 sites at a time, pull too): a module may join only if it touches its own
+  site's files and remote properties and writes shared files only through `store` helpers (store.LOCK). Never `fix`,
+  `refresh`, `prune`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,
+  answerability). `aeo/housekeeping.py` deletes only per-run artefacts no code reads; keep history files plain text
+  (gzip defeats git's delta compression: measured 2x the packed growth).
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
   checks their hashes against `aeo/vendor/MANIFEST.json`.
 

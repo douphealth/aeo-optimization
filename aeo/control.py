@@ -35,7 +35,7 @@ from .config import Config
 KINDS = {"refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
          "site": {"pause", "resume"}, "fix": {"enable", "disable"}, "seo_meta": {"set", "revert"}}
 FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "duplicate_draft",
-         "refresh")
+         "refresh", "prune_noindex")
 URL = re.compile(r"^https?://[^\s/]+\.[^\s/]+(/\S*)?$", re.I)
 NOTE_MAX = 4000
 

@@ -10,6 +10,7 @@ the same columns the sibling repository publishes, so both sources read the same
 
   bing_daily.csv          date, clicks, impressions          complete daily site totals
   bing_pages.csv          page, clicks, impressions, position the last WEEKS weekly buckets
+  bing_pages_all.csv      page, clicks, impressions           every weekly bucket GetPageStats answers (~6 months)
   bing_queries.csv        query, clicks, impressions, position
   bing_page_queries.csv   page, query, clicks, impressions, position   top queries of the busiest pages
   bing_crawl.csv          date, crawled_pages (that day), in_index and code_* (Bing's running counts of URLs)
@@ -202,6 +203,10 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     pages = aggregate(page_rows, "Query", window)
     queries = aggregate(query_rows, "Query", window)
     page_list = sorted(({"page": k, **v} for k, v in pages.items()), key=lambda r: (-r["clicks"], -r["impressions"]))
+    # every weekly bucket GetPageStats answers (about 6 months): the pruning step asks "any Bing click at all"
+    all_buckets = {bing_date(r["Date"]) for r in page_rows}
+    pages_all = sorted(({"page": k, "clicks": v["clicks"], "impressions": v["impressions"]}
+                        for k, v in aggregate(page_rows, "Query", all_buckets).items()), key=lambda r: r["page"])
     # a weekly bucket dated D covers D-7..D-1 (checked by the sibling engine against daily totals on all nine sites)
     first, last = (min(window) - timedelta(days=7), max(window) - timedelta(days=1)) if window else (None, None)
 
@@ -236,6 +241,7 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     # every traffic call succeeded: write that set together (and the crawl set when it succeeded too)
     _write(folder / "bing_daily.csv", ["date", "clicks", "impressions"], daily)
     _write(folder / "bing_pages.csv", ["page", "clicks", "impressions", "position"], page_list)
+    _write(folder / "bing_pages_all.csv", ["page", "clicks", "impressions"], pages_all)
     _write(folder / "bing_queries.csv", ["query", "clicks", "impressions", "position"],
            sorted(({"query": k, **v} for k, v in queries.items()), key=lambda r: (-r["clicks"], -r["impressions"])))
     if not reuse:
@@ -248,6 +254,9 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     page_clicks = sum(p["clicks"] for p in page_list)
     meta = {"source": "api", "site_url": site_url, "pulled": str(today), "weeks": len(window),
             "start": str(first) if first else None, "end": str(last) if last else None,
+            "pages_all_start": str(min(all_buckets) - timedelta(days=7)) if all_buckets else None,
+            "pages_all_end": str(max(all_buckets) - timedelta(days=1)) if all_buckets else None,
+            "pages_all_weeks": len(all_buckets),
             "daily_end": daily[-1]["date"] if daily else None, "crawl_end": crawl[-1]["date"] if crawl else None,
             "crawl_ok": crawl is not None, "site_clicks_in_window": site_clicks, "page_clicks_in_window": page_clicks,
             "page_queries_pulled": prev.get("page_queries_pulled") if reuse else str(today),

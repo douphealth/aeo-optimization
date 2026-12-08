@@ -375,3 +375,109 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   live re-check (restored when it fails); passing, it is `unconfirmed` and the next run reads the status again. The status change counts against `non_substantive_daily_cap` even
   with the helper. A drafted copy leaves the duplicates file; the `duplicate-permalinks-<domain>` action closes when
   none is left (executor `auto` while every listed address has a known served copy).
+
+## C13. Engine v6 (December 2026): parallel per-site steps, pruning, repository growth
+
+### C13.A Parallel per-site steps (`aeo/cli.py`, `aeo/searchdata.py`)
+- `cli.PARALLEL_STEPS = {crawl, publish-index, indexation, triage, bing}` run their sites `cli.SITE_WORKERS` (4) at a
+  time; results are merged in sites.yaml order. Each of these touches only its own site's files and remote properties;
+  shared files (`data/actions.json`, `data/runlog.jsonl`, posts, sections) are written only through the `store`
+  helpers, which hold `store.LOCK`. Serial on purpose: `fix`, `refresh`, `prune` (live writes, own caps), `entity` and
+  `answerability` (they read `actions.json`, change rows and save outside the lock; answerability also shares
+  `data/answerability/<retired>.json`), `bing-submit` (one Bing key, its quota and throttle state).
+- `searchdata.pull(..., workers=4)` (cli passes `SITE_WORKERS`): sites pulled in parallel, status dict in site order.
+  URL Inspection time is shared through `_InspectBudget` (each site takes an equal part of what is left for the sites
+  not yet started and gives back what it did not use, so concurrent sites never hold more than `INSPECT_BUDGET_S`);
+  the 2,000/day URL Inspection quota is per property, so per site, and the sibling engines' use of it is read from
+  `coord` (its own lock). The Bing API calls of the sites stay one at a time (`_BING_LOCK`). A site raising an
+  unexpected error is re-raised after the other sites finished.
+- Run records gain `step_seconds: {step: wall seconds}` (a parallel step's per-site `seconds` overlap).
+
+### C13.B GA4 page visits over 90 days (`aeo/searchdata.py`)
+- `data/search/<domain>/ga4_pages_90d.csv`: `page,sessions,views` (GA4 `pagePath`, `sessions`, `screenPageViews`) for
+  the last 90 days ending yesterday, summed over every configured GA4 property. Re-read weekly. meta.json
+  `ga4_pages_90d: {"source", "properties": [read], "failed": [unread or thresholded], "forbidden": [HTTP 403],
+  "thresholded": [metadata.subjectToThresholding], "start", "end", "pulled", "complete"}`; `complete` is false when
+  any configured property could not be read or answered thresholded. A pull whose only missing properties are
+  forbidden or thresholded is not repeated for 7 days (other failures are asked again the next day). Only reader:
+  `aeo/modules/prune.py`.
+- Bing (`aeo/bingapi.py`): `bing_pages_all.csv` `page,clicks,impressions` over every weekly bucket GetPageStats
+  answers (about 6 months); meta `bing` gains `pages_all_start`, `pages_all_end`, `pages_all_weeks`. Only reader:
+  prune.
+
+### C13.C Pruning (`aeo/modules/prune.py`, auto_fix kind `prune_noindex`)
+- Switch: `prune_noindex` in a site's `auto_fix` (sites.yaml) or the dashboard switch (`control.FIXES`, the API's and
+  the dashboard's FIXES). cli step `prune` runs in the morning chain after the Monday steps (after `triage`) and before
+  `refresh` whenever a site has the switch; `--no-fix` skips it. `python -m aeo prune [--apply]` runs it by hand
+  (report only without `--apply`); `python -m aeo unprune <url> --site <domain>` restores a page.
+- Selection (`prune.plan`, `prune.select`), only on sites whose `data/indexation/<domain>.json` `rate` is under 0.5.
+  A page is picked when every condition holds: audit status 200; not the homepage; not a trust or utility page
+  (`prune.TRUST`, `prune.UTILITY_TYPES`); not already noindex (triage); published more than 180 days ago and not
+  modified within 90 days (audit dates, re-read from WordPress `date_gmt` / `modified_gmt` before the write); Google
+  clicks 0 in `gsc_page_weekly_16m.csv` plus the `gsc_page_daily.csv` rows dated after its end, and in each newer
+  page file (`gsc_page_daily.csv`, `gsc_pages.csv`, `gsc_pages_prior.csv`, `windows/*.csv`); impressions under 20
+  (largest of that 16-month-plus-daily total and each newer file's total; web search only, the evidence says so);
+  Bing clicks 0 over every stored weekly bucket (`bing_pages_all.csv`); GA4 sessions + views 0 in `ga4_pages_90d.csv`; AI referrals 0
+  (`ai_referrals_history.csv`, `ai_referrals.csv`; landing path, case and trailing slash ignored); under 600 words or
+  triage class `thin` / `missing-no-known-value`; linked from at most 5 internal pages (the larger of the audit's
+  `inlinks` and a count over the audit rows' `links`); no refresh item other than `rejected`, no pending control
+  decision and no open `refresh*` / `seo_meta*` / `docs pass` action naming it; not linked from the homepage's nav,
+  header, footer, aside or menu elements (`page._is_chrome`; the homepage is fetched once, and a homepage that does not
+  answer blocks every pick). A site-level blocker stops every pick: no 16-month page history (or under 365 days),
+  daily page rows ending more than 10 days ago or starting after the 16-month file's end + 1 day, no Bing API pull
+  with `bing_pages_all.csv` within 10 days, no complete GA4 90-day file ending within 10 days (a 403 or thresholded
+  property is named), no readable GA4 property (AI referrals unmeasured). When GA4 is the
+  only blocker, `waiting_for_ga4` lists the pages that meet everything else (evidence `ga4_visits_90d: "not available"`),
+  never written.
+- Utility pages: while the site's `index-utility_in_sitemap` action is open, its utility URLs whose path is a thank-you,
+  cart, checkout, account, login, register or search page and that WordPress serves as a page (`kind == "pages"`) are
+  noindexed with the same safety (not the traffic conditions). Legal, contact and archive URLs are never touched. The
+  action's evidence gains what was noindexed and what is left; it closes when nothing is left.
+- Writes, one page at a time, only with the switch, `--apply` or autopilot, a WP_AUTH secret, the site not paused, no
+  `updates.evaluation_hold`, the helper answering version 3 or later with Yoast or Rank Math (else "needs helper"),
+  the robots field exposed in the post's REST `meta` (else skipped), the portfolio-growth validator passing the action
+  plan (`action_type: noindex`, P4, `approval_required`, `historical_review`, backup, rollback), at most
+  `CAP_PER_DAY` (10) writes per site per day (`prune.COUNTED`: records with result noindexed, reverted, revert_failed,
+  saving, interrupted, unpruned dated that day; a crash after "saving" still counts and an unprune frees no slot). A
+  Rank Math field holding a directive outside the helper's `$known` list is skipped (a save or revert would drop it). Yoast: `_yoast_wpseo_meta-robots-noindex` = "1"; Rank Math:
+  `rank_math_robots` keeps its other directives, drops `index`, adds `noindex`. Every write sends `aeo_keep_modified`;
+  a save that moved the modified date stops prune writes for the run.
+- Backup `backups/<domain>/<id>-<day>-prune_noindex.json`: `{"post_id", "kind", "url", "key", "value", "seo_plugin"}`
+  (the field before the save). The record keeps the same value in `before`, so a revert never needs the backup file
+  (fixer's backup pruning may delete it after its keep window).
+- Live re-check: the page fetched with a one-off query parameter must answer 200 (no bot challenge) with a noindex
+  robots meta or X-Robots-Tag; one more look after 5 s. Anything else puts the old value back (unset when it was
+  empty; Yoast's unset and "0" are the same setting) and reads the answer: `reverted`, or `revert_failed` with an
+  owner action carrying the backup path. The save, check and revert run inside try/finally: a run stopped there (a
+  cancelled job) leaves the record `saving`. Each run with `--apply` first settles every `saving` record
+  (`prune.reconcile`): field equal to the engine's value and the live page noindex -> `noindexed`; engine's value
+  without a live noindex -> put back (`reverted` / `revert_failed`); field still the old value -> `interrupted`;
+  anything else -> `interrupted` and an owner action, field untouched. A record that cannot be read stays `saving` and
+  no new write runs. A field that already says noindex because of an earlier engine save (record `saving`,
+  `interrupted`, `noindexed`, `revert_failed`) is recorded `already` with `engine_noindex: true` and the owner's
+  original `before`, so `unprune` restores that, never the engine's value.
+- Records `data/prune/<domain>.json` (list): `{"id", "date", "url", "why": prune|utility, "fix", "evidence": {
+  "google_clicks", "google_clicks_16m", "google_impressions", "google_impressions_16m", "bing_clicks", "ga4_visits_90d",
+  "ai_referrals", "words", "triage_class", "published", "modified", "internal_inlinks", "backlinks"}, "backlinks":
+  "not checked (no backlink data in the engine)", "post_id", "kind", "seo_plugin", "key", "before", "after",
+  "published", "modified_before", "modified_after", "backup", "recheck", "result": noindexed | already | reverted |
+  revert_failed | saving | interrupted | unpruned, "revert", "engine_noindex", "settled"}`; evidence also has
+  `"google_search_types": "web only"` and `"windows": {"google", "bing", "ga4", "ai"}` (the date range of each source).
+- `prune.revert_page` (`aeo unprune`) takes records `noindexed`, `revert_failed`, `saving` or engine `already`; the old
+  value comes from `before`, else the backup. It reads the field first: already the old value -> `unpruned` without a
+  write; neither the old nor the engine's value -> `refused` (changed by someone else), nothing written. The day's plan (every pick with its evidence, blockers, skip reasons) is
+  `data/prune/plans/<domain>.json`, overwritten each run.
+- Helper version 3 (`infra/wordpress/aeo-engine-helper.php`): ping features gain `robots`; registers
+  `_yoast_wpseo_meta-robots-noindex` (string; "0" | "1" | "2" | "" unless Yoast's sanitizer runs) and
+  `rank_math_robots` (array of index, noindex, follow, nofollow, noarchive, noimageindex, nosnippet unless Rank Math's
+  sanitizer runs) for posts and pages, writable only by a user who may edit that post. `aeo helper` upgrades sites that
+  answer an older version (owner-dispatched).
+
+### C13.D Repository growth (`aeo/housekeeping.py`)
+- Measured 2026-12-08 over the last 10 autopilot commits (3.8 days): see README "Repository size". Git stores every
+  version delta-compressed, so a file rewritten daily costs only its changed lines; gzip inside the repository defeats
+  that (each version becomes a new blob), so history files stay plain text.
+- `housekeeping.run(day)` (end of every command that writes, in cli `_execute`) deletes per-run artefacts that no
+  module, the dashboard or the control API reads, older than their keep window: `data/fixes/plans/<domain>-<day>.json`
+  (30 days) and opportunity snapshots `data/search/<domain>/snapshots/<day>.json` older than 63 days, always keeping
+  the newest one at least 21 days old (the one `opportunities._snapshot` reads). Nothing else is deleted.
