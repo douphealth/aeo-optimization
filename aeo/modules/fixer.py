@@ -86,6 +86,8 @@ NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel", "meta_trim",
                    "duplicate_draft")
 # a status change moves the post's modified date whatever the helper offers: it counts against the daily cap everywhere
 ALWAYS_CAPPED = ("duplicate_draft",)
+# Tier A's small content edits (aeo/modules/tier_a.py) keep the date with the helper and count against the cap without it
+NON_SUBSTANTIVE += ("content_tier_a", "content_revert")
 # a save that went through, whatever the live re-check found; "unconfirmed": the save may have landed
 APPLIED = ("live", "saved", "unverified")
 COUNTED = APPLIED + ("unconfirmed",)
@@ -217,6 +219,8 @@ def _prose(raw: str, masked: str, pm: re.Match) -> bool:
     attrs, inner = raw[pm.start(1):pm.end(1)], raw[pm.start(2):pm.end(2)]
     if AFFILIATE_BOX.search(inner) or REFERENCE_CLASS.search(attrs) or "doi.org/" in inner:
         return False
+    if "aeo-merged" in attrs:      # moved in by a merge (consolidate.py): unmerge takes it out whole, nothing is added
+        return False
     text = html.unescape(TAG.sub(" ", masked[pm.start(2):pm.end(2)]))
     if REFERENCE_TEXT.match(text):
         return False
@@ -250,6 +254,7 @@ def _has_words(text: str, words: list[str]) -> bool:
 
 
 PARA = re.compile(r"<p\b([^>]*)>(.*?)</p\s*>", re.S | re.I)
+HEADING = re.compile(r"<h([23])\b[^>]*>(.*?)</h\1\s*>", re.S | re.I)
 
 
 def prose_paragraphs(raw: str, masked: str | None = None) -> list[tuple[re.Match, bool]]:
@@ -319,7 +324,10 @@ def post_summary(raw: str, link: str) -> dict:
             if v and v[0]:
                 item["cls" if name == "class" else "title"] = html.unescape(v[0])[:80]
         links.append(item)
-    return {"paras": texts, "links": links}
+    # H2/H3 texts: the topics a post covers, for the merge step's similarity (aeo/modules/consolidate.py)
+    heads = [h for h in (" ".join(html.unescape(TAG.sub(" ", m.group(2))).split())[:120]
+                         for m in HEADING.finditer(masked)) if h][:40]
+    return {"paras": texts, "links": links, "heads": heads}
 
 
 def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "",
@@ -1086,6 +1094,9 @@ EDIT_HOLD_DAYS = 3        # a post saved by any engine is left alone this many d
 # own records that changed a post and passed (or could not be judged by) the live re-check; "saved" after the re-check
 # means the change was not on the page, so the edit may be made again
 OWN_HELD = ("live", "unverified", "unconfirmed")
+# review 2026-12-08: a save whose re-check did not see it yet ("saved") or a save a stopped run left ("saving") is
+# still a save of the post: it holds the post too (both ways between the fixer and Tier A, no same-day double save)
+OWN_HELD += ("saved", "saving")
 
 
 def _sibling_hold(site: Site, url: str, day, post_id=None) -> str:
@@ -1102,8 +1113,8 @@ def _sibling_hold(site: Site, url: str, day, post_id=None) -> str:
 
 def own_edits(site: Site, day, history: list | None = None) -> list[dict]:
     """This engine's saves of the last EDIT_HOLD_DAYS days that changed a post: fixer records that passed or could not
-    be judged by the live re-check (duplicate_draft changes another copy's status, not the post) and published
-    refreshes. [{"date", "fix", "url", "post_id"}]"""
+    be judged by the live re-check (duplicate_draft changes another copy's status, not the post), published
+    refreshes and merges that saved a keeper (aeo/modules/consolidate.py). [{"date", "fix", "url", "post_id"}]"""
     since = str(day - timedelta(days=EDIT_HOLD_DAYS))
     if history is None:
         history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
@@ -1114,6 +1125,12 @@ def own_edits(site: Site, day, history: list | None = None) -> list[dict]:
         res = r.get("result") if isinstance(r, dict) and isinstance(r.get("result"), dict) else {}
         if r.get("status") == "published" and res.get("saved") is not False and str(res.get("date") or "")[:10] >= since:
             out.append({"date": str(res["date"])[:10], "fix": "refresh", "url": r.get("url") or "", "post_id": r.get("post_id")})
+    from .consolidate import keeper_save_days
+    for r in store.read_json(store.data("consolidate", f"{site.domain}.json"), []) or []:   # a merge saved the keeper
+        k = r.get("keeper") if isinstance(r, dict) and isinstance(r.get("keeper"), dict) else {}
+        days = keeper_save_days(r) if k.get("url") else []
+        if days and days[-1] >= since:           # its latest save: the merge, its undo or an unmerge
+            out.append({"date": days[-1], "fix": "consolidate", "url": k["url"], "post_id": k.get("post_id")})
     return out
 
 
@@ -1898,7 +1915,8 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                          "detail": f"the link to {l['href']} is in the post again after this engine changed it on "
                                    f"{before[pid][k]}; it is {kw}: change its address where it is set (the plugin's "
                                    "keyword settings), the engine leaves this link alone"})
-        m = {k: mapping[k] for k in hrefs if k in mapping and k not in came_back}
+        m = {k: mapping[k] for k in hrefs if k in mapping and k not in came_back
+             and exact_key(mapping[k]) != exact_key(p["link"])}       # never a link from a post to itself
         if m and "internal_redirect" in allowed and key not in waiting["internal_redirect"]:
             jobs.append({"url": p["link"], "fix": "internal_redirect", "row": {}, "mapping": m, "post": p,
                          "redirects": [hrefs[k]["href"] for k in m]})
@@ -1934,6 +1952,8 @@ def rewrite_links(raw: str, base: str, mapping: dict[str, str], unlink=frozenset
         absu, _, frag = urljoin(base, h).partition("#")
         k = exact_key(absu)
         final = mapping.get(k)
+        if final and exact_key(final.split("#")[0]) == exact_key(base):
+            continue                  # it would link the post to itself (an address merged into this post): left
         if final:
             value = html.escape(final + (f"#{frag}" if frag else ""), quote=True)
             edits.append((href[1], href[2], value if href[3] else f'"{value}"'))
@@ -2361,6 +2381,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             store.log_run("fix", site.domain, "blocked by the action-plan safety check", ctx.day)
             return {"planned": len(jobs), "applied": 0, "reason": "blocked by the action-plan safety check"}
     wp = WordPress(site.domain)
+    if apply:   # a Tier A save a stopped run left "saving" is settled first: it holds the post only if it landed
+        try:
+            from .tier_a import reconcile as tier_a_reconcile
+            tier_a_reconcile(ctx, site, wp)
+        except Exception as exc:
+            ctx.log(f"[{site.domain}] tier A reconcile: {type(exc).__name__}: {str(exc)[:120]}")
     # one ping per run: with the helper, non-substantive saves keep the post's modified date and are not capped
     keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
     cap = ctx.cfg.daily_cap_for(site)

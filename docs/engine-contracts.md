@@ -81,6 +81,16 @@ The engine applies an approval only when `fact_checked` is true and every requir
 inserted verbatim (HTML-escaped) under its anchor heading. `python -m aeo decide refresh <id> approve --note '<json>'`
 accepts the same note.
 
+Narrowed 2026-12-08 (owner decision): edits that add no new facts (Tier A, C15) publish without this approval.
+Everything else needs the owner's fact check, which a batch approval provides: one owner comment `/approve-all` (or
+`/approve 1,3`) on the morning's "AEO drafts <date>" issue records, per listed draft,
+```json
+{"fact_checked": true, "waived": "owner batch approval #41: no first-hand evidence given", "batch": 41, "content_hash": "<12 hex>"}
+```
+and the approved record carries `approved.batch` and `approved.fact_check_evidence: "owner batch approval #41"`. An
+approval whose `content_hash` differs from the draft's current `refresh.content_hash` (its ops, SEO fields, evidence
+asks and page) is refused: a number approves only the content it was listed with.
+
 ## C4. Quality signals (`aeo/score.py`, `aeo/page.py`, crawler)
 Audit rows keep `issues` as dicts (`code, category, points, message, fix, owner, auto`) whose codes are all keys of
 `score.ISSUES`, plus `affiliate_hosts` (distinct affiliate link hosts). The FAQ-markup and llms.txt
@@ -339,6 +349,12 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   single rule `cli.resolve_slot` also uses. A morning catches up yesterday's missed publish-to-index (before the doctor)
   and the weekday-bound steps of the past six days that no run record lists (`cli.catch_up`).
 
+Drafting volume (2026-12-08): the refresh step drafts in every morning chain, at most
+`drafting.drafts_per_site_per_day` (default 2) a site a day; without a provider key `Drafter.available` is false and
+nothing is drafted (Tier A claim removals still run: they use no AI). Tier A summaries use the `standard` tier with
+`SUMMARY_SCHEMA` `{"summary": str}`; `drafted_by` goes on the edit. The `insert_at_start` op exists for Tier A's
+YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS`).
+
 ## C12. Engine v5 (December 2026): resolve or classify the remaining to-dos
 
 - `data/google/search-console-checks.json` (committed, owner-verified, `aeo/scchecks.py`): `{"about", "sites": {<domain>:
@@ -501,3 +517,264 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   module, the dashboard or the control API reads, older than their keep window: `data/fixes/plans/<domain>-<day>.json`
   (30 days) and opportunity snapshots `data/search/<domain>/snapshots/<day>.json` older than 63 days, always keeping
   the newest one at least 21 days old (the one `opportunities._snapshot` reads). Nothing else is deleted.
+
+## C14.D Demand briefs (`aeo/modules/demand.py`, auto_fix kind `demand_draft`; owner decision 2026-12-08)
+- Step `demand`: Thursday, right after `entity` (cli `_weekday_steps`, caught up like the other weekday steps);
+  `python -m aeo demand [--apply]`. In `cli.WRITES` (it may create drafts), so pending decisions apply first and a
+  paused site is skipped. Drafts only from the autopilot or `--apply`, never with `--no-fix`.
+- Input: the page x query windows: `data/search/<domain>/gsc_queries.csv`, then the prior window as gsc.find_prior
+  reads it (`gsc_queries_prior.csv` when meta.json has `prior_start`, else the archived window of the same length
+  ending just before), then the other `windows/*.csv`, newest first, never overlapping, up to 90 days. `coverage.days`
+  is what was actually read: on 2026-12-08 it was 56 days on every site (current + prior; every archived window
+  overlaps them). Branded queries are left out with gsc.settings_for's `brand_terms` (the joined form of each brand
+  name, a spaced name only when the site's topics do not use it as a generic phrase, the owner's `brand_terms`),
+  matched as whole words: "outdoormisting" never drops "outdoor misting system for patio".
+- Spelling: a misspelt word folds onto the site's spelling before clustering (`spell_fold`): one edit apart inside
+  the word (5+ letters, same first letter, not the same stem, not differing only at the end), onto the ranking page's
+  title/H1/slug word when those hold half the search's other words, else onto a better-attested spelling (site
+  headings, site text, more queries) that appears with another word of the search in a query or a page heading. A
+  word the site itself uses is not folded by the second rule. Briefs show the spelled form; `queries[].searched_as`
+  keeps what was searched. Pages: `data/audit/<domain>.json` (title, H1, slug, intro, FAQ questions) and, when the fixer has
+  cached it, `.cache/wp/<domain>.json.gz` (aeo/corpus.py: every post's prose); H2s of the pages a brief targets are
+  read live (at most 15 pages a site a run; a failed read is "not read", never "none").
+- Topics: queries cluster on IDF-weighted key words (weights over the site's own queries, so "plant" on a plant site
+  glues nothing): a query joins the topic of a more-searched head query when it shares 60% of the weight and two key
+  words, or is the head with a modifier. One brief per topic; expand topics on one page merge into one brief; new-page
+  topics sharing 34% of the weight merge. H2s come from the distinct questions (a variant whose key words another
+  heading holds is not a section); an H2 the target already has is left out; at most 6 (new) or 3 (expand).
+- Opportunity: 50+ impressions; no page with 10%+ of the topic's impressions in the top 10; no page whose title, H1,
+  slug or H2s hold 80% of the topic's weighted key words; no post whose text (50+ words) has TF-IDF similarity 0.45+.
+  Expand: the page Google shows most for it, when it holds half the key words, or any of them and it is in the top
+  20 or gets 80%+ of the topic's impressions (Google already maps the searches to it); else the nearest page holding
+  half of them. Otherwise new page.
+- Update hold (`updates.evaluation_hold`, as refresh reads it; an unreadable feed holds): briefs are still written,
+  but no new owner ask (`status` held, `held` names the update) and no draft.
+- `data/demand/<domain>.json`: `{"updated", "coverage": {"days", "start", "end", "windows"}, "stats", "counts": {"new",
+  "expand", "asked"}, "briefs": [...], "drafts": [...] (last 50), "drafted_keys" (every key ever drafted, kept apart
+  from the capped list), "last_new_page", "new_topics", "draft_status"}`. A brief: `key` ("demand expand <norm url>"
+  or "demand new <stems>"; a new-page topic that matches one in `new_topics` (a third of its key words) keeps that
+  topic's key, so a shifted head query never sweeps the owner's open ask), `type` new|expand, `head`, `why`, `impressions`, `clicks`,
+  `days`, `best_position`, `best_page`, `ranking_page`, `ranking_position`, `queries` [{query, impressions, clicks,
+  position, searched_as?}] (top 15), `outline`, `first_hand`, `est_clicks` (impressions per 28 days x 1.8%, the CTR at position 10;
+  0 when counted in another ask), `target`/`existing_h2`/`h2_read`/`section` (expand) or `title`/`nearest` (new),
+  `links_from`, `links_to`, `status` asked|held|covered, `action`, `held`, `covered_by`, `draft`.
+  `reports/<day>/demand-<domain>.md` holds every brief in full; the channel post is `reports/<day>/demand.md`.
+- Owner actions: source `demand`, owner the configured owner, `key` the brief's key, `impact` its `est_clicks`;
+  priority.py values it in clicks/28d at low confidence. Top 3 briefs a site; a new page only when the last one was
+  raised 30+ days ago (`last_new_page`). A brief whose page has an open `seo:questions` ask, or whose query an open
+  `seo:questions`/`seo:gap` ask quotes, raises nothing (`status` covered); nor does a key the owner closed in the last
+  90 days (`status` closed; a sweep close "not re-detected" does not count), nor a new-page topic sharing a third of
+  its key words with one already asked (`new_topics`: another wording of the same page). `current_keys: {"demand":
+  [...]}` lists every brief's keys, held ones too (C6).
+- Drafts (`demand_draft` in the site's fixes, an AI provider available, WordPress with WP_AUTH): one a site per 7
+  days, a new page one per 30 days; the top asked brief, an expand brief before a new page with under twice its
+  impressions. The model returns JSON (title, intro, sections of paragraphs and bullets); the engine escapes all of it
+  (no model markup) and writes every square bracket outside its own placeholders as `&#91;`/`&#93;` (no shortcode
+  runs), turns every sentence with a digit into `[CHECK THIS NUMBER: ...]`, ends each section without one with an
+  `[ADD YOUR EXPERIENCE: ...]` from the brief, and refuses a text or heading with a first-person claim (I, we, our,
+  my, me, lower-case "us"; "US" the country is not one). `POST /wp/v2/posts` with `status: draft` (comments and pings
+  closed); a reported status other than draft is set back to draft and read again (`post_state`). Once WordPress
+  returned a post id it is always recorded and uses the week; if the post is still not a draft (or its status cannot
+  be read), `result` "not a draft", an owner action (key `demand draft status <id>`, kept in `current_keys` until the
+  owner closes it) and a DM go out at once. A draft record: `{date, key, type, head, target, post_id, status, title,
+  result, drafted_by, edit, saved_as?, revert_error?, read_error?, warning?}`; attempts with no post id (refused, no
+  model output, the POST failed) are recorded without `post_id` and do not use the week.
+
+## C14.W What works (`aeo/modules/impact.py` `what_works`, `switch_off`; owner decision 2026-12-08)
+- Runs inside `impact` (Monday; `impact.run(ctx, site, write)`, `write` False with `--no-fix`).
+  `data/impact/<domain>.json` gains `"works": {kind: row}` and `"works_history": {kind: [{"day", "verdict", "n",
+  "clusters", "effect"}]}` (one entry per day, a rerun the same day replaces it, last 12); the dashboard payload
+  carries `works` as `impact[<domain>].works` (Results → "What works").
+- Kinds: internal_links, internal_redirect, internal_404, meta_trim, affiliate_rel, faq_schema, duplicate_draft,
+  prune_noindex, content_tier_a, consolidate, refresh, demand_draft, plus any other `fix:<kind>` change. A kind's
+  units come from the impact change list (`fix:<kind>` records from data/fixes and published refreshes) and
+  `data/prune/<domain>.json`; a kind that writes `{"fix": "<kind>", "result": "live"|"saved"|"unverified", "date",
+  "target" or "url"}` into data/fixes is measured with no further change.
+- Data: Search Console page clicks and impressions per Monday week (gsc_page_daily.csv for the weeks it covers
+  whole, else gsc_page_weekly_16m.csv up to its last whole week); GA4 AI referrals per landing page
+  (ai_referrals_history.csv); AI-answer citations per page (data/answers/<domain>/*.jsonl, whole weeks only). A
+  source without data is "n 0, no data source", never zeros.
+- Unit and control: one page per kind at its first change of that kind; PRE 4 weeks before the change week, POST 4
+  weeks from the first Monday 7+ days after, TREND 4 weeks before PRE. Mixed (another kind on the page in the span)
+  and confounded (the span overlaps a core or spam rollout) units are left out. Controls: the 5 pages closest in PRE
+  level and PRE-vs-TREND trend, never a page changed in the span, a page changed earlier by the same kind, or the
+  source post of a link fix (data/fixes `url` when it differs from `target`).
+- Interval: clustered by change week (CR1 standard error, Student t with G - 1 degrees of freedom; exact quantiles
+  up to 30): units changed the same week share dates, controls and that week's shocks. Verdict "not enough data"
+  under 20 pages or under 3 distinct change weeks.
+- Row: `{"units", "mixed", "confounded", "waiting", "clicks"|"impressions"|"ai_referrals"|"ai_citations": {"n",
+  "clusters", "effect" (mean log1p difference in differences), "ci95", "ci99", "effect_pct", "ci95_pct"}, "primary",
+  "weeks" (change weeks of the primary metric), "halves" (mean effect of the earlier and the later change weeks),
+  "verdict" (helps | no effect | hurts | not enough data | held | not judged), "why", "note" (hygiene), "switch" (why a
+  hurting kind stayed on), "switched_off" (decision id)}`.
+- Switch-off: `control.record("fix", "<domain>:<kind>", "disable", by="engine:impact", note=<JSON evidence>)`, then
+  `control.apply_settings`; one owner-inbox message (owner_dm, module "impact"). Conditions, all: verdict hurts with
+  3+ change weeks; the 99% interval's upper end below log(0.95); impressions not helped (95%); a "hurts" in
+  `works_history` 6+ days earlier AND new evidence since (more units than then, or both `halves` at a 5%+ loss: the
+  same units measured again add nothing); no evaluation hold; the site not paused and the run writing (not
+  `--no-fix`); the kind in `impact.SWITCHABLE` (internal_links, internal_redirect, internal_404, meta_trim,
+  faq_schema, duplicate_draft: the fixer's own per-page kinds), in `control.FIXES` and switched on for the site;
+  never affiliate_rel (hygiene), prune_noindex/demand_draft (not judged), consolidate or refresh (owner's call); and
+  no owner `enable` after an engine `disable` of the same switch.
+
+## C15. Tier A content edits, previews and the drafts issue (December 2026, `aeo/modules/tier_a.py`)
+- auto_fix kind `content_tier_a` (control.FIXES, functions/api FIXES, dashboard switch). sites.yaml
+  `content_tier_a: {daily_cap: 3}` (pages per site per day; attempts that saved or tried to save count).
+- `data/fixes/<domain>.json` records `fix: "content_tier_a"` (id `ta-<site>-<post id>-<YYYYMMDD>`) and
+  `fix: "content_revert"` (id `tr-…`, `of: <ta id>`); shape in docs/control-and-refresh.md "Tier A". `result` in
+  `live | saved | unverified | unconfirmed` means the edit is on the post; `saving` is settled on the next run
+  (`reconcile`: `unconfirmed` or `interrupted`). Both kinds are engine saves for prune (`prune.ENGINE_FIXES`) and the
+  3-day own-edit hold (`fixer.own_edits`).
+- `data/tier_a/<domain>.json` (overwritten each run): `{"day", "candidates", "ymyl_pages", "picked": [{"url", "id",
+  "result"}], "skipped": [{"url", "reason"}], "owner": [{"url", "refresh", "why"}], "sections": [{"url", "findings":
+  [{"type": "empty_section | duplicate_heading | contradiction", …}]}], "held"?, "counts"}`.
+- YMYL (`tier_a.is_ymyl(title, h1, url, categories, headings=, body=, summary=)` → `(bool, term)`) and product
+  (`tier_a.is_product(title, h1, url, raw, summary)` → `(bool, why)`): deterministic keyword matches; a guarded page
+  gets claim removals only, its summary becomes a refresh with `source: "tier a summary"`. Tier A owner drafts
+  (`tier a summary`, `tier a claims`) count in `refresh.drafted_today` (`refresh.DRAFT_SOURCES`).
+- Dates: Tier A saves and reverts pass `keep_modified` when the helper offers it and record `kept_modified`; both
+  kinds are in `fixer.NON_SUBSTANTIVE`, so without the helper (or with `kept_modified: false`) they count in
+  `fixer.moved_today` against `non_substantive_daily_cap`. `fixer.OWN_HELD` includes `saved` and `saving` (no same-day double save).
+- `data/tier_a/<domain>-summaries.json`: `{<norm_url>: {"date", "url", "problem"}}`, summary attempts that failed their
+  checks or found no room in today's drafts as an owner draft (no new attempt for 30 days).
+- Claims: `tier_a.claim_plan(raw, title)` → `{"edits": [{"start", "end", "replacement", "sentences", "anchors",
+  "paragraph_before", "paragraph_after", "paragraph_removed", "match" (the whole removed text), "hrefs"}], "why",
+  "owner": [reasons]}`. A claim goes with its paragraph's cluster (own-figure companions, dependent sentences, a
+  stranded question after, a lead-in before); a non-empty `owner` means nothing on the page publishes on its own and
+  the edits become a refresh with `source: "tier a claims"` and ops `tier_a.owner_ops`: `{"op": "remove_sentences",
+  "match", "paragraph_before", "sentences", "paragraph_after", "paragraph_removed", "required": true, "allow_drop"}`,
+  applied by `tier_a.remove_sentences` (the same cut; the paragraph must still read `paragraph_before`, else `Stale`).
+  Older drafts with `replace_paragraph` / `remove_paragraph` ops still apply as before. `plan.owner[].why` is
+  `"claims need the owner"` or `"summary needs the owner"`. Tier A owner drafts are written after the refresh drafts
+  (`tier_a.run(..., reserve=, deferred=)`, `tier_a.write_owner_drafts`).
+- Previews: refresh records gain `preview_file` (`reports/<day>/previews/<id>.html`); the dashboard payload gains
+  `preview_url`, `content_edits` and `drafts_issue` (docs/control-and-refresh.md "Dashboard data").
+- `data/drafts/batches.json`: `{"batches": [{"issue", "date", "updated", "title", "items": [{"n", "id", "site", "url",
+  "hash", "source", "listed", "state": "open | settled | changed (listed again below)"}]}]}` (last 60 issues).
+
+## C16. Engine v7 (December 2026): merging (`aeo/modules/consolidate.py`, auto_fix kind `consolidate`)
+Owner decision 2026-12-08 (chat): "merge, not just noindex, on the suppressed sites: fold thin and overlapping posts
+into the strongest one on the topic, then redirect the old addresses; reversible like pruning."
+- Switch: `consolidate` in a site's `auto_fix` or the dashboard switch (`control.FIXES`, the API's and the dashboard's
+  FIXES). cli step `consolidate` runs in the morning chain after `fix` (its corpus sync) and `prune`, before `refresh`,
+  whenever a site has the switch; `--no-fix` skips it. `python -m aeo consolidate [--apply]` runs it by hand (report
+  only without `--apply`); `python -m aeo unmerge <old url> --site <domain>` undoes one merge.
+- Sites: `data/indexation/<domain>.json` `rate` under 0.5 (prune's gate); WordPress posts only (never pages).
+- Clusters (`consolidate.plan`): from the fixer's corpus cache (`aeo/corpus.py` VERSION 2: entries carry `heads`, the
+  H2/H3 texts; an older cache is read again in full). A pair is one topic when the TF-IDF cosine of title x3 +
+  headings x2 + prose is at least 0.40 and the titles share at least 0.5 of the heavier title's words (each word
+  weighted log(1 + max(posts, 100) / titles holding it); template words weigh 0: every stem of a run of 3 title stems
+  found in 3+ titles ("... What the Comparison Means and Where It Stops") and every stem in 10% of the titles (at least
+  5); a site name after " | " is left out), or 0.4 when the pages' query sets (Search Console 28 days and the 28 before,
+  Bing page queries; an old address redirecting to a page counts as the page) overlap 0.5 or more. Without that query
+  overlap the prose alone (corpus paragraphs) must have TF-IDF cosine 0.55 or more, or 0.40 when one of the two pages
+  has no traffic at all (0 Google clicks, 0 Bing clicks, 0 GA4 visits, 0 AI referrals: `no_traffic`) and the
+  template-discounted title score is 0.7 or more (owner decision 2026-12-08); such a pair is marked `relaxed` and
+  only its page without traffic may be the weak one. A list count ("7 ... Recipes" / "10 ... Recipes") is no item.
+  Never one topic
+  (`subject_problem`, in neither direction): titles whose model or item numbers differ, or only one of which names one
+  (a general page never goes into a page on one item: "Angel Numbers" / "Angel Number 1212"); numbers right after a word
+  ("Race 2", "Life Path 1 & 11"), model codes ("S23", "GPT-4") and years naming a model ("Ultraboost 2020") count,
+  recent years (this year - 3 to next year) and list counts do not; an "X vs Y" (or "compared to") title whose every
+  side the keeper's title does not name; a product review (title with "review", or a YMYL roundup) whose title words
+  (review words and numbers left out) the other post's title does not hold at 0.8 (headings do not count: "Kinsta vs
+  WPX" in a Kinsta review is no WPX review); a money or health (YMYL) title whose own words are not all in the keeper's
+  title; two pages with 3+ queries each and none shared. Clusters are stars: pages strongest first, each takes
+  up to 4 not yet taken pages directly similar to it (most similar first). Strength order: Google + Bing clicks
+  (16-month history), GA4 visits 90d + AI referrals, indexed (triage `indexed`, else URL Inspection PASS), Google
+  impressions, internal inlinks (corpus links or the audit, the larger), words.
+- A weak page merges only when every condition holds (else `why` in the plan): audit 200 and self-served; not the
+  homepage, a trust or utility path (`prune.TRUST`, `prune.UTILITY_TYPES`), noindex (triage) or pruned; not the keeper
+  of an earlier merge; published more than 180 days ago; not edited by the owner in 90 days (prune's engine-save
+  explanation, plus this module's own keeper saves); no open refresh or decision; not in the homepage's navigation;
+  `subject_problem` clear (above) in the weak -> keeper direction; thin (prune's rule: under 600 words or triage class
+  thin / missing-no-known-value), or short enough that 70% of it can move (planned only up to 857 words; at the write
+  the moved words must be 70% of the post's words, else nothing is written: a long page is never folded away);
+  affiliate links only into a keeper
+  with its own (the weak page's affiliate links are dropped with it, never moved); traffic none (prune's: 0 Google
+  clicks, under 20 impressions over the stored history, 0 Bing clicks, 0 GA4 visits, 0 AI referrals) or small (at most
+  10 Google clicks, 3 Bing clicks, 30 GA4 visits, 500 impressions, 0 AI referrals) when the keeper has 5x its clicks and
+  visits and at least half of its queries also bring up the keeper. The keeper must answer 200, self-canonical, not
+  noindex, not blocked, and not edited by the owner in 90 days. Any `prune.load_evidence` blocker stops the site's writes.
+- Content (`consolidate.prepare`): a weak top-level H2 section (not inside a container block) moves when no keeper
+  heading shares 0.6 of its words, its text has TF-IDF cosine under 0.6 with every keeper section, it is not a closing
+  or boilerplate section (conclusion, FAQ, sources, table of contents, disclosure, top picks, author bio, methodology),
+  not a numbered list item ("2. Oatmeal"), and it keeps 40+ words
+  after cleaning. Only `p`, `ul`, `ol`, `h3`, `h4`, rebuilt from their text with links (absolute; rel limited to
+  nofollow/ugc/noopener/noreferrer; links to the keeper, the weak post or another weak post of the run unwrapped), bold,
+  italics, code. Never images, tables, embeds, forms, shortcodes, plugin blocks, product/affiliate/callout boxes,
+  affiliate or sponsored links, disclosures or reference lines (the element is left out). Sentences `quality.claims`
+  flags (first-person money or result claims) are dropped; an element with markup holding one is left out whole. At
+  most 3 sections and 600 words a merge. The sections go before the keeper's closing run of H2 sections, else before its last H2; a
+  keeper with no top-level H2 takes nothing (redirect only). Every moved element carries the classes `aeo-merged` and
+  `aeo-merge-<id>` (8 hex digits of the record id; a class, since Gutenberg keeps `className` and calls a core block
+  with an unknown attribute invalid); Gutenberg keepers get block markup. The fixer's link passes never treat an
+  `aeo-merged` paragraph as prose (`fixer._prose`), so nothing is added inside moved text. The keeper's own links to
+  the weak post (prose; an engine Related line to it goes whole) are unwrapped in the same save, their text kept, and
+  recorded (`unlinked`: 40 characters of context each side) so an undo puts them back; `fixer.rewrite_links` and the
+  link pass also never map a link to the post that holds it. The words lived on the owner's site, so they are no new
+  fact (owner decision).
+- Redirect: helper version 4 feature `redirects` (`infra/wordpress/aeo-engine-helper.php`): option
+  `aeo_engine_redirects` (not autoloaded) maps a path key (path without trailing slash, lower case; no query, nothing
+  under wp-admin, wp-json, wp-content, wp-includes, feed; at most 300 characters; at most 2000 entries) to a post id.
+  `template_redirect` priority 1 answers 301 (`wp_safe_redirect`) only when WordPress answers 404 for the path, only to a
+  published post or page, never to the same path; the old path's `/feed/` (and `/feed/<type>/`), `/amp/`, `/page/N/` and
+  `/comment-page-N/` go to the same post; the query string goes along. `GET /wp-json/aeo/v1/redirects`
+  (edit_others_posts) lists; `POST {path, post_id}` (edit_others_posts and edit_post on the target; target published and
+  not at the same path) adds and answers `{path, post_id, target}`; `DELETE ?path=` (edit_others_posts, and edit_post
+  on the target while that post exists) removes. The engine never sends a path over 300 characters (the merge is
+  skipped before any write). The Redirection plugin is detected and named in the reason, never written: the helper is
+  the only mechanism. A 301 may be cached by browsers and CDNs: after an unmerge the old address answers 200 again at
+  the origin at once, in caches only as they expire, so an unmerge is best-effort for visitors who saw the 301.
+- Writes (`consolidate.merge_one`), only with the switch, `--apply` or autopilot, a WP_AUTH secret, the site not
+  paused, no `updates.evaluation_hold`, the helper answering version 4 with `redirects`, the portfolio-growth
+  validator passing the plan (`action_type: redirect`, P4, approval, historical review, equivalent intent, backup,
+  rollback), no plan blocker, no unsettled `saving` record, at most 2 merges per site per day (`COUNTED` results dated
+  that day) and one per keeper per run. For each: both posts found at their addresses (`WordPress.find`), both
+  `publish` with WordPress links equal to the planned addresses; the sibling 3-day hold and own 3-day hold on both;
+  WordPress `date_gmt` older than 180 days; `prune.owner_edit` (revisions) clear for both; the affiliate rule and
+  `subject_problem` again on the fresh titles and content; keeper live (200, self-canonical, no noindex) and the weak
+  address 200 naming the weak post id; the thin rule on the post's own words (thin, or 70% of them moving). Then: backups `backups/<domain>/<keeper id>-<day>-consolidate.json` (content,
+  modified) and `<weak id>-<day>-consolidate.json` (status, slug, link, modified); the record written `saving`; keeper
+  saved (a real edit, its modified date moves) and re-checked live (every moved heading shown); redirect added; weak
+  post set to draft (`WordPress.set_status`, never trash or delete); old address (cache-busted, no follow) must answer
+  301 to the keeper and the keeper 200 again. Any failure undoes (`_undo`), keeper first: the keeper is read fresh and
+  this merge's elements are cut by their `aeo-merge-<id>` class (with their block comments, whatever was edited inside
+  them since), the unwrapped links put back where their context is found (one that is not is noted, not fatal), and
+  saved with `keep_modified` where the helper offers it. Refused (nothing else touched) when the keeper cannot be read,
+  when elements of this merge are left after the cut, or when a moved heading is on the page without this merge's
+  class; a keeper changed by WordPress beyond the moved part on the merge's own save gets its whole backup back only
+  while its content still hashes as saved (`keeper_saved_sha`). Then the weak post's status and slug back and read
+  back (kept as a draft while the keeper still holds its words); then the redirect removed (kept while the post is
+  not published again, so the address never 404s). A save that raised and never landed leaves no element of this
+  merge, so its undo is "nothing to do", never a false `restore_failed`. Undo results `reverted`, or `restore_failed`
+  with an owner action. Publishing the post again goes through WordPress's REST status change, which fires the usual
+  publish hooks (`transition_post_status`, `publish_post`): plugins that act on a first publication (social sharing,
+  newsletters) usually check that and stay quiet, others may treat it as new; the engine has no quieter way that keeps
+  WordPress's caches and slug handling. A run with `--apply` first settles `saving` records
+  (`reconcile`: fully in place, keeper carrying this merge's class, and live -> `merged`; otherwise undone), then looks
+  at every `merged` weak post (`watch`): one published again by someone else is recorded `owner_restored` with an
+  owner action (its keeper still holds the moved sections; `aeo unmerge` takes them out) and never touched again. A
+  pair undone twice (`reverted` / `restore_failed`) is not tried again: an owner action says so. Merged weak addresses
+  are dropped from the corpus's remembered link answers (`forget_old`), so the fixer's next link resolution sees the
+  301 and `internal_redirect` points links at the keeper. Every keeper save (the merge, its undo, an unmerge) is in
+  `keeper_saves` as `{"day", "at" (modified time read back, when it moved), "moved"}`; `fixer.own_edits` holds the
+  keeper 3 days from the latest, `coord` reports an `edit` claim per save day, and `prune.engine_saves` reads them
+  (a kept-date save explains no date and no revision). `prune.select` never picks a keeper whose merge may still hold
+  moved sections (`merged`, `saving`, `restore_failed`, `unmerge_partial`, `owner_restored`).
+- Records `data/consolidate/<domain>.json` (list): `{"id", "date", "fix", "url" (the weak address), "keeper": {"url",
+  "post_id", "kind"}, "weak": {"url", "post_id", "kind"}, "rule", "similarity": {"cosine", "title", "queries"},
+  "query_share", "evidence": {"keeper": {...}, "weak": {...}} (google_clicks_16m, google_impressions, bing_clicks,
+  ga4_visits_90d, ai_referrals, indexed, internal_inlinks, words, published, title, windows, backlinks), "backlinks",
+  "affiliate_links": {"weak", "keeper", "moved": 0}, "moved": [{"heading", "words", "left_out", "claims_dropped"}],
+  "skipped_sections", "words_added", "weak_words", "content_note", "merge_id", "unlinked": [{"before", "old", "new",
+  "after"}], "redirect": {"via", "path", "key", "post_id"}, "keeper_backup", "weak_backup", "weak_before": {"status",
+  "slug", "link"}, "keeper_modified_before", "keeper_saves", "keeper_saved_sha", "keeper_restore", "steps"
+  (keeper_save_sent, keeper_saved, keeper_save_raised, redirect_added, weak_status_sent, weak_drafted), "inserted"
+  (for reading only; the undo cuts by class), "recheck", "undo": {"ok", "keeper", "weak", "redirect", "note"},
+  "settled", "unmerged", "owner_restored", "result": merged | reverted | restore_failed | saving | deferred | skipped |
+  unmerged | unmerge_partial | owner_restored, "detail"}` (skipped and deferred ones are reported, not stored). The
+  day's plan (clusters, keepers, weak pages with evidence and reasons, blockers) is `data/consolidate/plans/<domain>.json`.
+- `consolidate.unmerge` (`aeo unmerge`) takes the latest record `merged`, `saving`, `restore_failed`, `unmerge_partial`
+  or `owner_restored` for the address and runs the same undo (an `owner_restored` post is left as the owner published
+  it): `unmerged`, or `unmerge_partial` with an owner action.

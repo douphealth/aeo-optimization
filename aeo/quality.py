@@ -13,9 +13,10 @@
                "2019-2025") is not flagged. The engine never changes the year itself: a date moves only with a real
                content update, drafted as a refresh and published only after the owner's fact check (C3).
   claims       first-person money or result claims no reader can verify ("I've personally spent $12,450",
-               "my site made $847,000 in revenue", "we grew traffic by 300%"): the owner proves or removes them.
-  Read daily from the crawl audit (title, H1, intro: no request), and on refresh-drafting days from the site's public
-  WordPress REST listing (title, H2s, first paragraph and full text of every post; fetch_posts, read-only).
+               "my site made $847,000 in revenue", "we grew traffic by 300%"): Tier A removes the high-confidence
+               money claims on its own (aeo/modules/tier_a.py); the owner proves or removes the rest.
+  Read daily from the crawl audit (title, H1, intro: no request), and on refresh-drafting and Tier A mornings from the
+  site's public WordPress REST listing (title, H2s, first paragraph and full text of every post; fetch_posts, read-only).
 """
 from __future__ import annotations
 
@@ -510,12 +511,15 @@ def content_findings(day: date, rows: dict, posts: list[dict] | None = None, pre
             "pages": out[:CONTENT_PAGES_MAX]}
 
 
-def scan_content(site: Site, day: date, get=None) -> dict:
-    """Read the site's WordPress posts (public listing) and write the merged content findings. Returns them."""
+def scan_content(site: Site, day: date, get=None, sink: list | None = None) -> dict:
+    """Read the site's WordPress posts (public listing) and write the merged content findings. Returns them; the posts
+    read ({url, title, html}) go into `sink` when one is given (Tier A's section checks read them, no second listing)."""
     qpath = store.data("quality", f"{site.domain}.json")
     data = store.read_json(qpath, {}) or {}
     rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     posts, complete = fetch_posts(site.domain, get=get) if site.wordpress else (None, False)
+    if sink is not None and posts:
+        sink.extend(posts)
     data["content"] = content_findings(day, rows, posts=posts, previous=data.get("content"), complete=complete)
     store.write_json(qpath, data)
     return data["content"]

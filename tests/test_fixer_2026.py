@@ -372,7 +372,7 @@ def test_faq_schema_keeps_the_date_but_answer_box_never_asks():
     plain = Plain()
     assert fixer._save(plain, {"kind": "posts", "id": 2}, "c", keep=False) is False and plain.called == ("posts", 2, "c")
     assert fixer.NON_SUBSTANTIVE == ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect",
-                                     "internal_404", "duplicate_draft")
+                                     "internal_404", "duplicate_draft", "content_tier_a", "content_revert")
     assert "answer_box" not in fixer.NON_SUBSTANTIVE
 
 
@@ -387,7 +387,8 @@ def test_affiliate_rel_passes_the_action_plan_validator():
 
 def test_portfolio_defaults_in_sites_yaml():
     cfg = load(ROOT / "sites.yaml")
-    assert cfg.auto_fix == ["internal_links", "affiliate_rel"] and "faq_schema" not in cfg.auto_fix
+    # content_tier_a: no-new-fact content edits, owner decision 2026-12-08 (WordPress sites only: tier_a.enabled)
+    assert cfg.auto_fix == ["internal_links", "affiliate_rel", "content_tier_a", "demand_draft"] and "faq_schema" not in cfg.auto_fix
     assert cfg.non_substantive_daily_cap == 5
     assert all(s.comparisons_used == [] and cfg.daily_cap_for(s) == 5 for s in cfg.sites)
 
@@ -423,7 +424,7 @@ def test_the_helper_plugin_does_what_the_contract_says_and_nothing_else():
     php = (ROOT / "infra" / "wordpress" / "aeo-engine-helper.php").read_text(encoding="utf-8")
     assert php.startswith("<?php") and "defined('ABSPATH') || exit;" in php
     assert "register_rest_route('aeo/v1', '/ping'" in php and "current_user_can('edit_posts')" in php
-    assert "'features'   => array('keep_modified', 'seo_meta', 'robots')" in php and "'yoast'" in php and "'rankmath'" in php
+    assert "'features'   => array('keep_modified', 'seo_meta', 'robots', 'redirects')" in php and "'yoast'" in php and "'rankmath'" in php
     assert "rest_pre_insert_{$aeo_engine_type}" in php and "get_param('aeo_keep_modified')" in php
     assert "current_user_can('edit_post', $prepared->ID)" in php and "add_filter('wp_insert_post_data'" in php
     assert "post_modified_gmt" in php
@@ -437,8 +438,9 @@ def test_the_helper_plugin_does_what_the_contract_says_and_nothing_else():
     code = _php_code_only(php)
     for o, c in ("{}", "()", "[]"):
         assert code.count(o) == code.count(c), f"unbalanced {o}{c}"
-    # nothing else: no options, tables, cron, remote calls, output or file writes
-    for forbidden in ("update_option", "add_option", "$wpdb", "wp_schedule", "wp_remote_", "echo ", "file_put_contents", "eval("):
+    # nothing else: one option (the redirect map, version 4), no tables, cron, remote calls, output or file writes
+    assert uncommented.count("update_option(") == 2 and uncommented.count("update_option('aeo_engine_redirects', $map, false)") == 2
+    for forbidden in ("add_option", "delete_option", "$wpdb", "wp_schedule", "wp_remote_", "echo ", "file_put_contents", "eval("):
         assert forbidden not in code
 
 
@@ -471,7 +473,8 @@ class SiteSession:
             if self._active():
                 if self.ping_after != 200:
                     return Resp(self.ping_after, {"code": "internal_server_error"})
-                return Resp(200, {"version": self.version, "features": ["keep_modified", "seo_meta"], "seo_plugin": "yoast"})
+                return Resp(200, {"version": self.version, "features": ["keep_modified", "seo_meta", "robots", "redirects"],
+                                  "seo_plugin": "yoast"})
             return Resp(404, {"code": "rest_no_route"})
         if url.endswith("/code-snippets/v1/snippets"):
             return Resp(self.snippets_status, self.snippets if self.snippets_status == 200 else {"code": "rest_forbidden"})

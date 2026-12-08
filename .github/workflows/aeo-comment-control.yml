@@ -2,6 +2,7 @@ name: AEO comment control
 
 # Approve, reject and pause from your phone: comment on any issue in this repository with one command per line,
 # e.g. "/approve r-plantastichaven-3426-20261201" followed by "fact-checked" and "e1: ..." lines, "/done 45" or "/pause domain".
+# On an "AEO drafts <date>" issue, "/approve-all", "/approve 1,3" and "/reject 2" decide on the drafts listed there.
 # A new issue whose body holds the same commands works too: the dashboard's buttons open one, prefilled, when its
 # control API is not available. That issue gets one reply saying what was recorded, and is closed once its decision is saved.
 # Only comments and issues by the repository OWNER are read (GitHub's author_association, checked here and again
@@ -53,6 +54,8 @@ jobs:
           COMMENT_BODY: ${{ github.event_name == 'issues' && github.event.issue.body || github.event.comment.body }}
           COMMENT_AUTHOR: ${{ github.event_name == 'issues' && github.event.issue.user.login || github.event.comment.user.login }}
           COMMENT_ASSOCIATION: ${{ github.event_name == 'issues' && github.event.issue.author_association || github.event.comment.author_association }}
+          # the issue the comment is on: /approve-all and /approve 1,3 act on the draft list the engine posted there
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
           REPLY_FILE: ${{ runner.temp }}/reply.md
         run: python -m aeo comment
       - name: Commit and start the control run

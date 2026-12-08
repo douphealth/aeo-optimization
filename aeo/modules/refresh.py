@@ -12,6 +12,11 @@ rendered page (no login) and then applied to the raw post (WP_AUTH_<DOMAIN>).
   remove_section          match, allow_drop   the heading and everything up to the next heading of the same or higher level
   remove_paragraph        match, allow_drop
   remove_jsonld           match         the one ld+json script whose text contains `match`
+  insert_at_start         html          Tier A's answer-first summary (tier_a.place_summary), for the owner
+  remove_sentences        paragraph_before, sentences, paragraph_after, paragraph_removed   Tier A's claim removals
+                                        for the owner: the paragraph whose visible text is still exactly
+                                        paragraph_before, cut as Tier A cuts (tier_a.remove_sentences); `match` is the
+                                        removed text
 
 Each op has `required`. Required ops all apply or nothing is saved; an optional op that cannot be applied
 safely is skipped and reported. New html may use only p, h2-h4, ul, ol, li, strong, em, a, table parts and br,
@@ -31,9 +36,16 @@ An approval applies only with `fact_checked: true` and the owner's own words (or
 anchor heading, through the same guards and the same all-or-nothing rule as every other edit.
 
 Pacing: at most 1 refresh published per site per day and 3 per rolling 7 days (the rest wait, still approved);
-at most 2 engine drafts per site per 7 days, none while a Google core or spam update rolls out and until Search
-Console data reaches a week after it ends (aeo.modules.updates.evaluation_hold). A draft that grows the page by more
-than 60% carries `growth_warning`.
+at most drafts_per_day engine drafts per site per day (sites.yaml drafting.drafts_per_site_per_day, default 2), drafted
+every morning, none while a Google core or spam update rolls out and until Search Console data reaches a week after
+it ends (aeo.modules.updates.evaluation_hold). A draft that grows the page by more than 60% carries `growth_warning`.
+Each draft gets a before/after preview (reports/<day>/previews/<id>.html, `preview_file`), and every morning the
+waiting drafts are listed in one GitHub issue (aeo/drafts_issue.py) that the owner approves with one comment
+(`/approve-all`, `/approve 1,3`, `/reject 2`; aeo/comment_control.py): a batch approval is the owner's fact check for
+the drafts it lists (approved.fact_check_evidence "owner batch approval #N"), pinned to their content (content_hash).
+
+Tier A (aeo/modules/tier_a.py, auto_fix content_tier_a): edits that add no new facts publish without the fact check
+(owner decision 2026-12-08). Everything else above still needs it.
 
 Drafting order (draft_order): pages the content checks flag (aeo.quality: a past year presented as current, an
 unverifiable first-person money or result claim) first, then pages that lost rankings. Drafts use the flagship tier
@@ -63,7 +75,10 @@ from . import Ctx
 from .fixer import BLOCK, OPAQUE, SHORTCODE, mask
 
 OPS = ("replace_paragraph", "insert_after_paragraph", "insert_before_heading", "insert_after_heading", "replace_heading",
-       "remove_section", "remove_paragraph", "remove_jsonld")
+       "remove_section", "remove_paragraph", "remove_jsonld",
+       "insert_at_start",         # Tier A's answer-first summary on a YMYL page (aeo/modules/tier_a.py); never drafted by AI ops
+       "remove_sentences")        # Tier A's claim removals for the owner (tier_a.remove_sentences); never drafted by AI ops
+DRAFT_OPS = tuple(o for o in OPS if o not in ("insert_at_start", "remove_sentences"))
 ALLOWED_TAGS = {"p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "a", "table", "thead", "tbody", "tr", "th", "td", "br"}
 BLOCK_TAGS = {"p", "div", "section", "article", "header", "footer", "aside", "nav", "figure", "figcaption", "ul", "ol", "li",
               "table", "thead", "tbody", "tfoot", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6", "br", "hr",
@@ -78,7 +93,7 @@ SRC = re.compile(r"""\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
 HEADING = re.compile(r"<h([1-6])\b[^>]*>(.*?)</h\1\s*>", re.S | re.I)
 LDJSON = re.compile(r"<script\b[^>]*type\s*=\s*[\"']application/ld\+json[\"'][^>]*>(.*?)</script\s*>", re.S | re.I)
 STATUSES = ("drafted", "approved", "published", "failed", "stale", "rejected")
-MAX_DRAFTS_PER_SITE = 2          # engine drafts per site per rolling 7 days
+MAX_DRAFTS_PER_SITE = 2          # engine drafts per site per day (sites.yaml drafting.drafts_per_site_per_day)
 COOLDOWN_DAYS = 60
 PUBLISH_PER_DAY = 1              # refreshes published per site per day
 PUBLISH_PER_WEEK = 3             # ... and per rolling 7 days
@@ -643,10 +658,13 @@ def apply_op(raw: str, op: dict, allowed_links: set[str] | None) -> str:
         raise RefreshError(f"unknown op {kind!r}")
     gutenberg = "<!-- wp:" in raw
     new_html = op.get("html", "")
-    if kind not in ("remove_section", "remove_paragraph", "remove_jsonld"):
+    if kind not in ("remove_section", "remove_paragraph", "remove_jsonld", "remove_sentences"):
         problems = check_html(new_html, allowed_links)
         if problems:
             raise RefreshError("; ".join(problems[:4]))
+    if kind == "remove_sentences":         # Tier A's claim removals, approved by the owner: the same cut Tier A makes
+        from .tier_a import remove_sentences
+        return remove_sentences(raw, op)
     if kind == "remove_jsonld":
         hits = [m for m in LDJSON.finditer(raw) if match in m.group(1)]
         if len(hits) != 1:
@@ -658,6 +676,12 @@ def apply_op(raw: str, op: dict, allowed_links: set[str] | None) -> str:
             if not rest.strip():          # the script was all the block held: remove the block with it
                 return raw[:b.start] + raw[b.end:]
         return raw[:m.start()] + raw[m.end():]
+    if kind == "insert_at_start":          # Tier A's summary: under the content's H1 (or the theme's), with its mark
+        from .tier_a import place_summary
+        new, why = place_summary(raw, visible(new_html)[0].strip())
+        if why:
+            raise RefreshError(why)
+        return new
     if kind in ("replace_paragraph", "insert_after_paragraph", "remove_paragraph"):
         u = paragraph(raw, match)
         region = raw[u.start:u.end]
@@ -802,6 +826,10 @@ def approval_problem(rec: dict, approval: dict | None) -> str:
     if approval.get("fact_checked") is not True:
         return ("fact_checked is not true: check every fact, number, title and description by hand, then approve with "
                 f'{{"fact_checked": true}} ({FACT_CHECK_DOC})')
+    seen = str(approval.get("content_hash") or "")
+    if seen and seen != content_hash(rec):
+        return (f"the draft changed after it was listed{' in batch #' + str(approval['batch']) if approval.get('batch') else ''}: "
+                "approve it from the newer list")
     given = _given(approval)
     missing = [i for i in (rec.get("requires") or requires(rec))["evidence"] if i not in given]
     if missing and not str(approval.get("waived") or "").strip():
@@ -856,6 +884,7 @@ def add(domain: str, spec: dict, day: date, source: str, approved: dict | None =
                 r.update(status="drafted", approved=None)
             if changed:
                 r.pop("preview", None)
+                r.pop("preview_file", None)
                 r.pop("blocked", None)
                 r.pop("growth_warning", None)
                 r.pop("stale_reason", None)
@@ -944,6 +973,11 @@ def decide(rid: str, decision: str, day: date, by: str = "owner", via: str = "cl
         rec.update(status="approved", approved={
             "by": by, "on": str(day), "via": via, "note": "" if ap else str(note or "")[:500], "fact_checked": True,
             "evidence": {k: v for k, v in _given(ap).items() if k in asked}, "waived": str(ap.get("waived") or "")[:WAIVE_MAX]})
+        if isinstance(ap.get("batch"), int) and not isinstance(ap.get("batch"), bool):
+            # one owner comment on the drafts issue approved a list: that comment is the fact check's evidence
+            rec["approved"].update(batch=ap["batch"], fact_check_evidence=f"owner batch approval #{ap['batch']}")
+        if ap.get("content_hash"):
+            rec["approved"]["content_hash"] = str(ap["content_hash"])[:40]
         rec.pop("blocked", None)
     elif decision == "reject":
         if rec["status"] == "published":
@@ -1004,15 +1038,18 @@ def preview(rec: dict, raw: str, allowed: set[str], day: date, source: str) -> d
 
 def _snippets(rec: dict, applied: list[int]) -> tuple[list[str], list[str]]:
     """Text that must appear on the live page after publishing (the first words of every applied insert or
-    replacement) and text that must be gone (removed headings)."""
+    replacement) and text that must be gone (the sentences a remove_sentences op cut)."""
     ops = rec.get("ops") or []
-    show = []
+    show, gone = [], []
     for i in applied:
-        html_ = (ops[i] or {}).get("html", "")
-        words = norm_text(re.sub(r"<[^>]+>", " ", html_)).split()
+        op = ops[i] or {}
+        if op.get("op") == "remove_sentences":
+            gone += [norm_text(t) for t in op.get("sentences") or [] if norm_text(t)]
+            continue
+        words = norm_text(re.sub(r"<[^>]+>", " ", op.get("html", ""))).split()
         if words:
             show.append(" ".join(words[:8]))
-    return show, []
+    return show, gone
 
 
 P_OPEN = re.compile(r"<p\b[^>]*>", re.I)
@@ -1062,12 +1099,16 @@ def _evidence_in_place(raw: str, anchor: str, ops: list[dict]) -> bool:
 
 
 def already_in(raw: str, rec: dict) -> bool:
-    """True when every insert and replacement of the refresh is already in the post (it was published before but
-    its status was not saved): publishing again would duplicate content. Owner evidence counts only as its own
-    paragraphs right under its anchor heading, where the refresh inserts it; other new text by its first 8 words
-    when it has at least 5 (a shorter text could be one the post already had). An insert that cannot be checked
-    proves nothing: with no checkable insert the refresh is not in the post."""
-    text, checks, adds = None, [], 0
+    """True when every edit of the refresh is already in the post (it was published before but its status was not
+    saved): publishing again would duplicate content. Owner evidence counts only as its own paragraphs right under its
+    anchor heading, where the refresh inserts it. A replaced or removed paragraph counts only when the text it removes
+    (`match`) is gone from the post (and a replacement's new text is there); a remove_sentences op only when its
+    paragraph no longer reads as it did and the paragraph it leaves is there; Tier A's summary (insert_at_start)
+    only when the post carries the summary mark and its text. Other new text by its first 8 words when it has at least
+    5 (a shorter text could be one the post already had). An insert that cannot be checked proves nothing: with no
+    checkable edit the refresh is not in the post."""
+    from .tier_a import SUMMARY_MARK
+    text, checks, adds = visible(raw)[0], [], 0
     by_anchor: dict[str, list[dict]] = {}
     for o in rec.get("ops") or []:
         o = o or {}
@@ -1076,18 +1117,34 @@ def already_in(raw: str, rec: dict) -> bool:
     placed = {a: _evidence_in_place(raw, group[0].get("match", ""), group) for a, group in by_anchor.items()}
     for o in rec.get("ops") or []:
         o = o or {}
-        if not o.get("html"):
-            continue
+        kind, match = o.get("op"), norm_text(o.get("match", ""))
+        new = norm_text(visible(o.get("html", ""))[0]) if o.get("html") else ""
         if o.get("evidence"):
             ok = placed[norm_text(o.get("match", ""))]
+        elif kind == "remove_sentences":
+            before, after = norm_text(o.get("paragraph_before") or ""), norm_text(o.get("paragraph_after") or "")
+            if not before:
+                continue
+            ok = before not in text and (not after or after in text) and not any(
+                norm_text(t) and norm_text(t) in text for t in o.get("sentences") or [] if norm_text(t) not in after)
+        elif kind == "insert_at_start":
+            ok = SUMMARY_MARK in raw and bool(new) and new in text
+        elif kind in ("replace_paragraph", "remove_paragraph"):
+            if not match:
+                continue
+            if kind == "replace_paragraph" and match in new:
+                ok = bool(new) and new in text      # the new paragraph keeps the anchor: the whole of it must be there
+            else:
+                ok = match not in text and (kind == "remove_paragraph" or not new or new in text)
+        elif not o.get("html"):
+            continue
         else:
-            words = norm_text(re.sub(r"<[^>]+>", " ", o["html"])).split()[:8]
+            words = new.split()[:8]
             if len(words) < 5:
                 continue
-            text = visible(raw)[0] if text is None else text
             ok = " ".join(words) in text
         checks.append(ok)
-        adds += o.get("op") != "replace_heading"
+        adds += kind != "replace_heading"
     return adds > 0 and all(checks)
 
 
@@ -1120,14 +1177,14 @@ def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -
         return {**base, "status": "unverified", "http_status": live.status,
                 "detail": f"saved to WordPress; the live re-check got HTTP {live.status} ({what}), so no edit is verified on the live page"}
     text = visible(live.text)[0]
-    show, _ = _snippets(spec, pv["result"].applied)
-    gone = [norm_text(h) for h in pv["result"].removed_headings if h]
-    missing = [s for s in show if s not in text]
+    show, cut = _snippets(spec, pv["result"].applied)
+    gone = [norm_text(h) for h in pv["result"].removed_headings if h] + cut
+    missing = [s for s in show if s not in text] + [s for s in cut if s in text]
     ok = not missing and not any(h in text for h in gone)
     seen = "" if via == "Googlebot" else " (read as a browser: Googlebot's user agent was refused)"
     return {**base, "status": "live" if ok else "saved", "http_status": 200,
             "detail": (f"every edit confirmed on the live page{seen}" if ok
-                       else f"saved; live page 200{seen}, {len(missing)} of {len(show)} edits not visible yet (cache?)")}
+                       else f"saved; live page 200{seen}, {len(missing)} of {len(show) + len(cut)} edits not visible yet (cache?)")}
 
 
 def recheck(url: str):
@@ -1157,6 +1214,58 @@ def pace(items: list[dict], day: date) -> str:
 
 def drafted_this_week(items: list[dict], day: date) -> int:
     return sum(1 for r in items if r.get("source") == "engine draft" and str(r.get("created", "")) >= str(day - timedelta(days=6)))
+
+
+# every draft the engine writes for the owner's batch: one daily budget (drafting.drafts_per_site_per_day)
+DRAFT_SOURCES = ("engine draft", "tier a summary", "tier a claims")
+
+
+def drafted_today(items: list[dict], day: date) -> int:
+    """Engine drafts written today (Tier A's owner drafts included): new records and older records a draft
+    replaced today."""
+    return sum(1 for r in items if r.get("source") in DRAFT_SOURCES and (
+        str(r.get("created", "")) == str(day)
+        or any(isinstance(h, dict) and h.get("date") == str(day) and h.get("event") == "updated"
+               and str(h.get("detail", "")).startswith(DRAFT_SOURCES) for h in r.get("history") or [])))
+
+
+STARTED = time.monotonic()            # this process's start: the morning run's clock for AI work
+AI_WALL_SECONDS = 60 * 60             # no new AI work after this (the workflow is stopped at 120 minutes)
+
+
+def ai_time_left() -> bool:
+    """True while the run is young enough to start AI work (drafts, Tier A summaries)."""
+    return time.monotonic() - STARTED < AI_WALL_SECONDS
+
+
+def ai_share(ctx: Ctx) -> int:
+    """One site's share of the run's AI calls (the drafter's budget, llm max_drafts_per_run, over the WordPress
+    sites, at least 1), so the sites drafted last still get theirs. No limit when the drafter states no budget."""
+    budget = getattr(ctx.drafter, "budget", None)
+    if not isinstance(budget, int) or isinstance(budget, bool):
+        return 10 ** 6
+    n = sum(1 for s in getattr(ctx.cfg, "sites", None) or [] if getattr(s, "wordpress", False)) or 1
+    return max(1, budget // n)
+
+
+def ai_used(ctx: Ctx) -> int:
+    v = getattr(ctx.drafter, "used", 0)
+    return v if isinstance(v, int) else 0
+
+
+def drafts_per_day(cfg) -> int:
+    """sites.yaml drafting.drafts_per_site_per_day (a whole number of 0 or more), else MAX_DRAFTS_PER_SITE."""
+    raw = getattr(cfg, "raw", None) or {}
+    d = raw.get("drafting") if isinstance(raw, dict) else None
+    v = d.get("drafts_per_site_per_day", MAX_DRAFTS_PER_SITE) if isinstance(d, dict) else MAX_DRAFTS_PER_SITE
+    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else MAX_DRAFTS_PER_SITE
+
+
+def content_hash(rec: dict) -> str:
+    """A fingerprint of what an approval approves (edits, SEO fields, evidence asks, page): a batch approval names
+    the hash it saw, so a draft replaced after it was listed is never approved by that listing."""
+    keep = {k: rec.get(k) for k in ("url", "ops", "seo_title", "meta_description", "evidence_needed")}
+    return hashlib.sha1(json.dumps(keep, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()[:12]
 
 
 def hold(day: date, domain: str | None = None) -> tuple[bool, str]:
@@ -1275,7 +1384,7 @@ SPEC_SCHEMA = {
         "why": {"type": "string"}, "target_queries": {"type": "array", "items": {"type": "string"}},
         "seo_title": {"type": "string"}, "meta_description": {"type": "string"},
         "ops": {"type": "array", "items": {"type": "object", "properties": {
-            "op": {"type": "string", "enum": list(OPS)}, "match": {"type": "string"}, "html": {"type": "string"},
+            "op": {"type": "string", "enum": list(DRAFT_OPS)}, "match": {"type": "string"}, "html": {"type": "string"},
             "required": {"type": "boolean"}, "allow_drop": {"type": "array", "items": {"type": "string"}}},
             "required": ["op", "match", "html", "required", "allow_drop"], "additionalProperties": False}},
         "evidence_needed": {"type": "array", "items": {"type": "object", "properties": {
@@ -1418,7 +1527,7 @@ def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str, seo_cur
         return None
     from ..llm import drafted_by
     by = drafted_by(ctx.drafter)
-    proposed = [o for o in spec.get("ops") or [] if isinstance(o, dict)]
+    proposed = [o for o in spec.get("ops") or [] if isinstance(o, dict) and o.get("op") in DRAFT_OPS]
     ops, dropped, numbers = screen(proposed, text)
     # an edit anchored on a heading that only a dropped edit would have added cannot apply: it goes too
     on_page = {norm_text(h) for h in _headings(content)}
@@ -1638,10 +1747,12 @@ def seo_meta(ctx: Ctx, site: Site, rec: dict, wp: WordPress | None, apply: bool)
     return "action"
 
 
-def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> dict:
-    """Check every open refresh against the live post, publish the approved ones (paced), and on Mondays draft new
-    ones for pages that lost rankings. Every change to a record is saved at once, so a crash later in the run never
-    loses a publish. No draft publishes without the owner's fact check, `refresh` in auto_fix included."""
+def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier_a: bool = False) -> dict:
+    """Check every open refresh against the live post, publish the approved ones (paced), run Tier A (`tier_a`, the
+    auto_fix kind content_tier_a: edits that add no new facts, aeo/modules/tier_a.py) and, with `draft_new` (every
+    morning), draft new ones for flagged pages and pages that lost rankings, up to drafts_per_day a site, each with a
+    before/after preview (aeo/modules/previews.py). Every change to a record is saved at once, so a crash later in the
+    run never loses a publish. No draft publishes without the owner's fact check, `refresh` in auto_fix included."""
     items = load(site.domain)
     allowed = live_urls(site.domain)
     wp = WordPress(site.domain) if site.wordpress and auth_for(site.domain) else None
@@ -1713,19 +1824,42 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
     if held:
         out["held"] = why
         ctx.log(f"[{site.domain}] refresh drafting held: {why}")
-    # the content checks read every post (public listing) only when this run can draft from them
-    if draft_new and site.wordpress and not held and ctx.drafter.available:
+    from . import tier_a as TA
+    tier_on = tier_a and TA.enabled(ctx, site)
+    ai_start, share = ai_used(ctx), ai_share(ctx)
+    # the content checks read every post (public listing) when this run can draft from them or Tier A acts on them
+    posts: list[dict] | None = None
+    if site.wordpress and ((draft_new and not held and ctx.drafter.available) or (tier_on and apply)):
         try:
             from .. import quality
-            content = quality.scan_content(site, ctx.day)
+            posts = []
+            content = quality.scan_content(site, ctx.day, sink=posts)
             out["content_flagged"] = sum(1 for p in content.get("pages") or [] if quality.refreshable(p))
         except Exception as exc:   # a failed scan leaves the last findings in place; drafting goes on without it
+            posts = None
             ctx.log(f"[{site.domain}] content checks failed: {type(exc).__name__}: {str(exc)[:160]}")
-    budget = MAX_DRAFTS_PER_SITE - drafted_this_week(items, ctx.day)
-    if draft_new and not held and ctx.drafter.available:   # a property, not a method
+    budget = drafts_per_day(ctx.cfg) - drafted_today(items, ctx.day)
+    will_draft = draft_new and not held and ctx.drafter.available
+    deferred: list[dict] = []
+    if tier_on:
+        # the refresh drafts (Tier B) come first within drafts_per_day: Tier A's owner drafts are written after them,
+        # in what is left, and plan with room for what the refresh drafting is expected to take
+        reserve = min(max(0, budget), len(draft_order(site, ctx.day, items))) if will_draft else 0
+        try:
+            for k, v in TA.run(ctx, site, apply=apply, posts=posts, reserve=reserve, deferred=deferred).items():
+                out[k] = v
+        except Exception as exc:   # Tier A never stops the refresh step; its records are saved as they go
+            out["tier_a_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+            ctx.log(f"[{site.domain}] tier A FAILED: {out['tier_a_error']}")
+        items = load(site.domain)
+        budget = drafts_per_day(ctx.cfg) - drafted_today(items, ctx.day)
+    if will_draft:   # ctx.drafter.available is a property, not a method
         from ..wp import post_ids
         for cand in draft_order(site, ctx.day, items)[:max(0, budget)]:
             if not ctx.drafter.available:    # budget spent or every provider's limit reached: stop cleanly
+                break
+            if ai_used(ctx) - ai_start >= share or not ai_time_left():   # this site's share, the run's clock
+                out["drafting"] = "site share used" if ai_time_left() else "run time limit"
                 break
             try:
                 page = requests.get(cand["url"], headers={"User-Agent": BROWSER}, timeout=40)
@@ -1743,7 +1877,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
             rec = add(site.domain, spec, ctx.day, "engine draft")
             items = load(site.domain)
             rec = next(r for r in items if r["id"] == rec["id"])
-            preview(rec, post_html, allowed, ctx.day, "public rendered page")
+            pv = preview(rec, post_html, allowed, ctx.day, "public rendered page")
+            if pv.get("ok"):
+                from . import previews
+                rec["preview_file"] = previews.write(rec, page_text(post_html), page_text(pv["result"].raw), ctx.day)
             if spec.get("stale_reason"):     # screening removed a required edit: shown, never applied half
                 rec.update(status="stale", stale_reason=spec["stale_reason"])
                 _event(rec, ctx.day, "stale", spec["stale_reason"])
@@ -1752,6 +1889,14 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
                 _event(rec, ctx.day, "failed", "draft failed the checks: " + rec["preview"]["error"])
             save(site.domain, items)
             out["drafted"] += 1
+    if deferred:
+        try:
+            n = TA.write_owner_drafts(ctx, site, deferred)
+            if n:
+                out["tier_a_owner_drafts"] = n
+        except Exception as exc:   # never stops the refresh step
+            out["tier_a_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+            ctx.log(f"[{site.domain}] tier A owner drafts FAILED: {out['tier_a_error']}")
     if draft_new and getattr(ctx.drafter, "limit_reached", False) is True:
         out["drafting"] = "limit reached"
     pending = evidence_followups(ctx, site)

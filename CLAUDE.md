@@ -20,6 +20,8 @@ GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
 | search-console-seo | `aeo/modules/gsc.py` (runs `aeo/vendor/search_console_seo/gsc_analyze.py`) | `python -m aeo gsc` |
 | new-business-pitch-builder | `aeo/modules/pitch.py` (runs `aeo/vendor/pitch_builder/build_pitch.py`); its method drives `plan.py` | `python -m aeo pitch …`, `python -m aeo plan` |
 | portfolio-growth-command-center | `aeo/modules/triage.py` (runs `aeo/vendor/portfolio_growth/classify_url_inventory.py`); `fixer.py` gates writes with its `validate_action_plan.py` | `python -m aeo triage` |
+| (owner decision 2026-12-08: pages from real demand) | `aeo/modules/demand.py` (briefs; WordPress drafts with `demand_draft`) | `python -m aeo demand [--apply]` |
+| (owner decision 2026-12-08: keep only what works) | `aeo/modules/impact.py` (`what_works`, `switch_off`) | `python -m aeo impact` |
 | none: revenue per organic visit, measured in GA4 (morning cadence, after `alert`; no API calls) | `aeo/modules/revenue.py` (reads `data/search/<domain>/ga4_revenue.json`, writes `data/revenue/<domain>.json` and `portfolio.json`; `plan.py` reads its value per visit; shapes in `docs/engine-contracts.md` C9) | `python -m aeo revenue` |
 | none: GEO/AEO evidence per site (morning cadence, after `revenue`; no API calls) | `aeo/modules/geo.py` (reads only files other modules wrote; writes `data/geo/<domain>.json`) | `python -m aeo geo` |
 
@@ -36,7 +38,8 @@ a per-run "limit reached" stop; web search stays Anthropic only; GitHub Models w
 `updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
 update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates, and the stale-year and
 unverifiable-claim content checks whose pages refresh drafting takes first),
-`aeo/comment_control.py` (owner decisions from GitHub issue comments), the WordPress helper
+`aeo/comment_control.py` (owner decisions from GitHub issue comments), `consolidate.py` (merges thin, overlapping
+posts into the strongest one on sites under 50% indexed: sections moved, old post drafted, 301 via helper v4; `aeo unmerge`), the WordPress helper
 `infra/wordpress/aeo-engine-helper.php` (installed by `infra/install_helper.py`; version 3 adds the Yoast / Rank Math
 noindex fields). `prune.py` (pruning: noindex pages with no traffic over the stored history, `prune_noindex`) and
 `aeo/housekeeping.py` (per-run artefacts nobody reads). Engine v4: `aeo/priority.py` (P1–P4,
@@ -49,7 +52,11 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 ## Rules that carry over from the skills
 - Follow `docs/google-2026.md` (verified 2026-12-01). Never recommend FAQPage markup for Google (rich results ended
   2026-05-07), llms.txt as a Google signal, one page per query variant, or self-promotional outreach. Content work asks
-  for first-hand evidence, not volume. No refresh publishes without the owner's fact-check confirmation (C3).
+  for first-hand evidence, not volume. Tier A edits that add no new facts (removing unverifiable first-person money
+  claims, an answer-first summary built only from the page's own text; `aeo/modules/tier_a.py`, C15) publish on their
+  own; everything else, summaries on health, safety, money, review or product pages included, needs the owner's fact
+  check, which a batch approval on the "AEO drafts" issue provides (C3). Tier A edits are small engine edits: they
+  keep the modified date (helper) or count against `non_substantive_daily_cap`.
 - While a core or spam update rolls out, and until the site's Search Console data covers its end + 7 days
   (`updates.evaluation_hold(day, domain)`), do not judge or act on traffic changes.
 - Never change a year on a page to make it look current: a stale year is fixed by a refresh that updates the content,
@@ -65,7 +72,11 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
   weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
-- The only writes to live sites are the fixes named in `auto_fix`, on sites whose
+- Merges (`consolidate`): thin weak posts only, prose and lists only, never images, boxes, shortcodes or affiliate links;
+  the weak post goes to draft, never trash; the redirect serves only while its address 404s; any failed live check
+  undoes all, keeper first and by the merge's own class (never by matching text); a keeper that cannot be cleaned
+  keeps the post drafted and the redirect. Never auto-undo a post the owner published again (`owner_restored`).
+- The only writes to live sites are the fixes named in `auto_fix` (consolidate and prune_noindex included), on sites whose
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus owner `seo_meta` decisions (text the owner
   typed; the engine never composes titles or descriptions), plus the helper install (`aeo helper`,
   dispatched by the owner, never scheduled; one site first, switched off again if the site stops answering).
@@ -109,6 +120,16 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   `refresh`, `prune`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,
   answerability). `aeo/housekeeping.py` deletes only per-run artefacts no code reads; keep history files plain text
   (gzip defeats git's delta compression: measured 2x the packed growth).
+- Demand briefs cluster query variants into one topic: one page or one section per topic, never per variant; a new
+  page is asked at most once per site per 30 days, and an engine draft (`demand_draft`) is a WordPress draft only,
+  with first-hand placeholders, never published by the engine.
+- "What works" switches a fixer kind off only on a 99% loss of 5%+ over 20+ pages in 3+ change weeks (interval
+  clustered by change week) against a matched control, confirmed 6+ days later with new evidence, outside update holds,
+  not on a paused site or a `--no-fix` run, never a hygiene kind, consolidation or refresh, and never again after the
+  owner switched it back on.
+- Demand folds misspelt searches onto the site's spelling and never titles a page or H2 with a typo; a topic Google
+  already maps to one page is an expand brief for that page. A demand draft that WordPress does not keep as a draft
+  is recorded and goes to the owner at once.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
   checks their hashes against `aeo/vendor/MANIFEST.json`.
 

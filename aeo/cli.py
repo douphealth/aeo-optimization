@@ -15,7 +15,12 @@
   opportunities | monetize | generate | fix [--apply]
   prune [--apply]                               noindex pages with no traffic on sites under 50% indexed (auto_fix prune_noindex)
   unprune <url> --site D                        put a pruned page's robots field back
-  refresh [--apply] [--draft]                   content refreshes: check, publish the approved ones, draft new ones
+  consolidate [--apply]                         merge thin, overlapping posts into the strongest one on sites under 50%
+                                                indexed, 301 from the old address (auto_fix consolidate)
+  unmerge <old url> --site D                    undo one merge: the post published again, redirect and moved sections out
+  refresh [--apply] [--draft]                   content refreshes: check, publish the approved ones, Tier A edits, draft new ones
+  revert-content <ta-id> --site D               undo one Tier A edit (no-new-fact content edit) from its backup
+  demand [--apply]                              briefs for searches no page answers; --apply: WordPress drafts (auto_fix demand_draft)
   decide <kind> <target> <decision> [--note ..] record an owner decision (refresh r-… approve, action 12 done, site x pause;
                                          seo_meta <url> title=… description=…; seo_meta_revert <url>)
   control                                       apply pending decisions, then publish approved refreshes
@@ -45,6 +50,8 @@ from .modules import Ctx
 from .modules import (answerability, answers, bing, citation_hunt, comparison, crawler, doctor, entity, fixer, generate, geo, gsc,
                       impact, indexation, links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit,
                       prune, refresh, revenue, standup, triage, updates, weekly)
+from .modules import demand
+from .modules import consolidate
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -54,10 +61,15 @@ PER_SITE = {
     "bing": bing.run, "bing-submit": bing.submit_run, "triage": triage.run,
     "coord": coord.run, "revenue": revenue.run, "geo": geo.run, "prune": prune.run,
 }
+PER_SITE["demand"] = demand.run
+PER_SITE["consolidate"] = consolidate.run
 
 
 WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper", "prune",
-          "unprune"}
+          "unprune",
+          "revert-content"}
+WRITES.add("demand")   # WordPress drafts (auto_fix demand_draft), never published
+WRITES |= {"consolidate", "unmerge"}
 CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
@@ -72,7 +84,7 @@ def _weekday_steps(d) -> list[str]:
         return list(MONDAY_STEPS)
     if wd == 1:
         return ["hunt"] + (["answerability"] if d.day <= 7 else [])  # first Tuesday of the month
-    return {2: ["panel", "compare"], 3: ["entity"], 4: ["generate"]}.get(wd, [])
+    return {2: ["panel", "compare"], 3: ["entity", "demand"], 4: ["generate"]}.get(wd, [])
 
 
 def _ran(d, names: tuple[str, ...] | None = None) -> set[str]:
@@ -152,8 +164,10 @@ def due(day, slot: str, cfg) -> list[str]:
     steps += [s for s in MONDAY_STEPS if s in weekly]
     if any(prune.KIND in cfg.fixes_for(s) for s in cfg.sites):
         steps.append("prune")   # after triage (Mondays) and the indexation check it reads; its own cap of 10 a site a day
-    steps.append("refresh")   # publishes approved refreshes daily; on Mondays (after gsc) it also drafts new ones
-    steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "generate") if s in weekly]
+    if any(consolidate.KIND in cfg.fixes_for(s) for s in cfg.sites):
+        steps.append("consolidate")   # after the fixer's corpus sync and prune; its own cap of 2 merges a site a day
+    steps.append("refresh")   # publishes approved refreshes, runs Tier A and drafts new ones (up to 2 a site) every morning
+    steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "demand", "generate") if s in weekly]
     return steps
 
 
@@ -274,10 +288,20 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                 res = fixer.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "prune":
                 res = prune.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
+            elif step == "demand":    # briefs always; WordPress drafts only from the autopilot or --apply, never with --no-fix
+                res = demand.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
+                                 and not getattr(args, "no_fix", False))
+            elif step == "impact":    # measured always; an automatic switch-off is a write: never with --no-fix
+                res = impact.run(ctx, site, write=not getattr(args, "no_fix", False))
+            elif step == "consolidate":
+                res = consolidate.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "refresh":
                 auto = getattr(args, "autopilot", False)
+                morning = auto and getattr(args, "slot", "") == "morning"
+                # drafting and Tier A run in the morning chain (and `aeo refresh`), not in the control runs a comment starts
+                tier = morning or getattr(args, "command", "") == "refresh"
                 res = refresh.run(ctx, site, apply=(getattr(args, "apply", False) or auto) and not getattr(args, "no_fix", False),
-                                  draft_new=getattr(args, "draft", False) or (auto and ctx.day.weekday() == 0))
+                                  draft_new=getattr(args, "draft", False) or morning, **({"tier_a": True} if tier else {}))
             else:
                 res = PER_SITE[step](ctx, site)
         except Exception as exc:  # one site failing must never stop the portfolio
@@ -293,6 +317,12 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
         # network-bound steps: a few sites at once (each keeps its own per-host concurrency); results in config order
         with ThreadPoolExecutor(max_workers=SITE_WORKERS) as pool:
             done = list(pool.map(one, sites))
+    elif step == "refresh" and len(sites) > 1:
+        # the run's AI budget is shared per site (refresh.ai_share); the order turns daily so no site is always last
+        k = ctx.day.toordinal() % len(sites)
+        turned = list(sites[k:]) + list(sites[:k])
+        by = {s.domain: r for s, r in zip(turned, [one(site) for site in turned])}
+        done = [by[s.domain] for s in sites]
     else:
         done = [one(site) for site in sites]
     for site, (res, keys) in zip(sites, done):
@@ -389,7 +419,9 @@ def main(argv: list[str] | None = None) -> int:
         from . import comment_control
         assoc = os.environ.get("COMMENT_ASSOCIATION", "")
         if comment_control.authorized(assoc):
-            reply = comment_control.run(os.environ.get("COMMENT_BODY", ""), by=os.environ.get("COMMENT_AUTHOR") or cfg.owner, cfg=cfg)
+            issue = os.environ.get("ISSUE_NUMBER", "").strip()   # GitHub's event data (the workflow), never the comment
+            reply = comment_control.run(os.environ.get("COMMENT_BODY", ""), by=os.environ.get("COMMENT_AUTHOR") or cfg.owner, cfg=cfg,
+                                        issue=int(issue) if issue.isdigit() else None)
         else:   # the workflow already skips everyone else; this is the second check, and it records nothing
             reply = comment_control.REFUSED
         if os.environ.get("REPLY_FILE"):
@@ -422,6 +454,14 @@ def main(argv: list[str] | None = None) -> int:
         rec = fixer.unlink(ctx, sites[0], args.rest[0], args.rest[1], apply=not args.no_fix)
         print(json.dumps(rec, indent=1))
         return 0 if rec["result"] in ("saved", "planned", "absent") else 1
+    if cmd == "revert-content":   # owner-dispatched: undo one Tier A edit from its backup (python -m aeo revert-content <id> --site D)
+        from .modules import tier_a
+        if len(sites) != 1 or len(args.rest) != 1:
+            print("usage: python -m aeo revert-content <record id, ta-…> --site <domain>")
+            return 1
+        rec = tier_a.revert(ctx, sites[0], args.rest[0], apply=not args.no_fix)
+        print(json.dumps(rec, indent=1))
+        return 0 if rec["result"] in ("live", "unverified", "planned") else 1
     if cmd == "unprune":   # owner-dispatched: put a pruned page's robots field back (python -m aeo unprune <url> --site D)
         if len(sites) != 1 or len(args.rest) != 1:
             print("usage: python -m aeo unprune <page URL> --site <domain>")
@@ -429,6 +469,13 @@ def main(argv: list[str] | None = None) -> int:
         rec = prune.revert_page(ctx, sites[0], args.rest[0], apply=not args.no_fix)
         print(json.dumps(rec, indent=1))
         return 0 if rec["result"] in ("unpruned", "planned") else 1
+    if cmd == "unmerge":   # owner-dispatched: undo one merge (python -m aeo unmerge <old url> --site D)
+        if len(sites) != 1 or len(args.rest) != 1:
+            print("usage: python -m aeo unmerge <old post URL> --site <domain>")
+            return 1
+        rec = consolidate.unmerge(ctx, sites[0], args.rest[0], apply=not args.no_fix)
+        print(json.dumps(rec, indent=1, default=str))
+        return 0 if rec["result"] in ("unmerged", "planned") else 1
     if cmd == "panel" and args.approve:
         for s in sites:
             print(f"[{s.domain}] " + "; ".join(panel.approve(s, args.approve, day)))
@@ -477,7 +524,7 @@ def _autopilot(slot: str, auto: bool, ctx: Ctx, sites, args, cfg, day, ap) -> in
         args.autopilot, args.slot = True, slot
         if not args.site:      # only a portfolio-wide run counts as the slot's attempt (resolve_slot)
             _attempt(day, slot)
-        steps = [s for s in due(day, slot, cfg) if not (args.no_fix and s in ("fix", "prune"))]
+        steps = [s for s in due(day, slot, cfg) if not (args.no_fix and s in ("fix", "prune", "consolidate"))]
         code = max(code, _execute("autopilot", steps, ctx, sites, args, cfg, day, ap))
         if not auto:
             break
@@ -531,6 +578,14 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap) ->
                 summary["housekeeping"] = gone
         except Exception as exc:
             ctx.log(f"housekeeping skipped: {type(exc).__name__}: {exc}")
+    if cmd == "autopilot" and summary["slot"] == "morning" and not args.site:
+        try:   # drafts waiting for the owner: one "AEO drafts <date>" issue, approved with one comment (in Actions only)
+            from . import drafts_issue
+            listed = drafts_issue.flush(cfg, day, log=ctx.log)
+            if listed:
+                summary["drafts_issue"] = listed
+        except Exception as exc:
+            ctx.log(f"drafts issue skipped: {type(exc).__name__}: {exc}")
     # owner DMs held this slot (no DM channel set, in Actions): one comment on the "AEO inbox" issue
     inbox = notify.flush_inbox(summary["slot"], day)
     if inbox:

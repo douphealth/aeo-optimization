@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "autopilot, control, decide, refresh, daily, crawl, pull, gsc, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit, helper (installs the WordPress helper; apply_fixes off = look only)"
+        description: "autopilot, control, decide, refresh, daily, crawl, pull, gsc, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit, helper (installs the WordPress helper; apply_fixes off = look only), revert-content (args: the ta-… record id, with site)"
         default: autopilot
       slot:
         description: "autopilot slot (auto = whatever today's run records say is due)"
@@ -110,7 +110,8 @@ jobs:
       group: aeo-engine
       cancel-in-progress: false
     # issues: write for the owner inbox only: with no owner DM channel set, the run adds one comment per slot to the
-    # open "AEO inbox" issue (aeo/notify.py flush_inbox), with this job's own token
+    # open "AEO inbox" issue (aeo/notify.py flush_inbox), with this job's own token; and for the morning's
+    # "AEO drafts <date>" issue listing the drafts that wait for approval (aeo/drafts_issue.py)
     permissions:
       contents: write
       issues: write
