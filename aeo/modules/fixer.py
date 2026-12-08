@@ -37,7 +37,7 @@ per day; the rest wait for the next run (and the post listing is skipped when no
 adds text: its date moves.
 
 Safety: dry run unless --apply; only sites whose WP_AUTH_<DOMAIN> secret is set; a copy of the old
-content goes to backups/<domain>/<post id>-<date>-<fix>.html (.json for SEO fields) and WordPress keeps a
+content goes to backups/<domain>/<post id>-<date>-<fix[+fix…]>.html.gz (.json for SEO fields) and WordPress keeps a
 revision; backups older than 90 days are pruned unless a recent record names them; markers make every fix
 idempotent; one engine edit per post per run, always made in a copy of the post read just before the save. After
 the batch, one pass re-fetches every saved page as Googlebot with a one-off query parameter, so page caches and
@@ -48,9 +48,11 @@ status is kept). Earlier saves left saved or unverified are checked again the sa
 from __future__ import annotations
 
 import csv
+import gzip
 import hashlib
 import html
 import json
+import math
 import re
 import subprocess
 import sys
@@ -61,10 +63,12 @@ from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 
 from .. import coord, store
+from .. import corpus as wpcorpus
 from ..config import Site, exact_key, norm_url
 from ..http import fetch_as, is_challenge, pmap
 from ..page import is_affiliate, parse
 from ..score import key_terms
+from .links import WORD, TfIdf, bigrams, content_stems, stem, stems
 from ..wp import NoAccess, WordPress, auth_for, nocache
 from . import Ctx
 from .answerability import draft_for, numbers_grounded
@@ -78,7 +82,8 @@ MAX_ENGINE_LINKS_PER_POST = 3
 MAX_LINKS_PER_RUN = 10
 RETRY_SKIPPED_AFTER_DAYS = 7
 # fixes that change markup or links, not what the page says: they keep the post's modified date when they can
-NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "duplicate_draft")
+NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404",
+                   "duplicate_draft")
 # a status change moves the post's modified date whatever the helper offers: it counts against the daily cap everywhere
 ALWAYS_CAPPED = ("duplicate_draft",)
 # a save that went through, whatever the live re-check found; "unconfirmed": the save may have landed
@@ -244,6 +249,79 @@ def _has_words(text: str, words: list[str]) -> bool:
     return any(set(key_terms(w)) & found for w in words)
 
 
+PARA = re.compile(r"<p\b([^>]*)>(.*?)</p\s*>", re.S | re.I)
+
+
+def prose_paragraphs(raw: str, masked: str | None = None) -> list[tuple[re.Match, bool]]:
+    """Every <p> of running text (classic content or a core paragraph block, _prose) as (match on masked, linkable):
+    linkable when a phrase in it may become a link (not the quick-answer box or an engine Related line, no shortcode)."""
+    masked = mask(raw) if masked is None else masked
+    out = []
+    for pm in PARA.finditer(masked):
+        if block_at(raw, pm.start()) not in (None, "paragraph"):   # None: classic content or a top-level Classic block
+            continue
+        if not _prose(raw, masked, pm):
+            continue
+        attrs, (s, e) = raw[pm.start(1):pm.end(1)], pm.span(2)
+        out.append((pm, not (ANSWER_MARK in attrs or RELATED_MARK in attrs or SHORTCODE.search(raw[s:e]))))
+    return out
+
+
+def linkable_paragraphs(raw: str, masked: str | None = None) -> list[re.Match]:
+    return [pm for pm, ok in prose_paragraphs(raw, masked) if ok]
+
+
+def _segments(masked: str, s: int, e: int) -> list[tuple[int, int]]:
+    """The paragraph's text runs outside links, buttons and labels, as (start, end) between its tags."""
+    out, depth, pos = [], 0, s
+    for tm in list(TAG.finditer(masked, s, e)) + [None]:
+        end = tm.start() if tm else e
+        if not depth and end > pos:
+            out.append((pos, end))
+        if tm is None:
+            break
+        low = tm.group(0).lower()
+        if re.match(r"<(a|button|label)\b", low):
+            depth += 1
+        elif re.match(r"</(a|button|label)\s*>", low):
+            depth = max(0, depth - 1)
+        pos = tm.end()
+    return out
+
+
+def para_text(masked: str, pm: re.Match) -> str:
+    """The linkable text of a paragraph, its runs joined by " | " (a phrase never spans a link or a tag)."""
+    runs = (" ".join(html.unescape(masked[s:e]).split()) for s, e in _segments(masked, *pm.span(2)))
+    return " | ".join(r for r in runs if r)
+
+
+def post_summary(raw: str, link: str) -> dict:
+    """What the corpus cache keeps of a post: its linkable paragraphs' text and its internal links (absolute href
+    without fragment; prose: inside a <p> of running text, the only place the engine changes a link; cls and title
+    as written, so a plugin's keyword link can be named)."""
+    masked = mask(raw)
+    paras = prose_paragraphs(raw, masked)
+    texts = [para_text(masked, pm) for pm, ok in paras if ok]
+    spans = [(pm.start(), pm.end()) for pm, _ in paras]
+    own = (urlsplit(link).hostname or "").lower().removeprefix("www.")
+    links = []
+    for start, attrs in anchor_tags(raw):
+        href = attrs.get("href")
+        h = html.unescape(href[0] or "").strip() if href else ""
+        if not h or h.startswith(("#", "mailto:", "tel:", "javascript:")):
+            continue
+        absu = urljoin(link, h).split("#")[0]
+        if urlsplit(absu).scheme not in ("http", "https") or (urlsplit(absu).hostname or "").lower().removeprefix("www.") != own:
+            continue
+        item = {"href": absu, "prose": any(s <= start < e for s, e in spans)}
+        for name in ("class", "title"):
+            v = attrs.get(name)
+            if v and v[0]:
+                item["cls" if name == "class" else "title"] = html.unescape(v[0])[:80]
+        links.append(item)
+    return {"paras": texts, "links": links}
+
+
 def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "",
                 context: dict[str, list[str]] | None = None) -> tuple[str, str] | None:
     """Link the first natural occurrence of an anchor phrase in a paragraph's visible text.
@@ -257,52 +335,144 @@ def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "",
     also holds one of them. Never when the post already links to the target (absolute, relative or unquoted
     href) or carries MAX_ENGINE_LINKS_PER_POST engine links. Returns (new_raw, anchor_text) or None.
     """
+    hit = link_in(raw, target_url, anchors, base, context, stemmed=False)
+    return (hit[0], hit[1]) if hit else None
+
+
+def _word_runs(masked: str, segs: list[tuple[int, int]]) -> list[list[tuple[int, int, str]]]:
+    """Per text run: its words as (start, end, stem)."""
+    return [[(m.start(), m.end(), stem(m.group(0))) for m in WORD.finditer(masked, s, e)] for s, e in segs]
+
+
+def _ok_span(raw: str, masked: str, start: int, end: int, run_end: int) -> bool:
+    return (raw[start:end] == masked[start:end] and not _inside(masked, start)
+            and not CODE_AFTER.match(masked, end, run_end))
+
+
+def link_in(raw: str, target_url: str, anchors: list[str], base: str = "", context: dict[str, list[str]] | None = None,
+            pairs: list[str] = (), score=None, stemmed: bool = True) -> tuple[str, str, str] | None:
+    """The best place for one engine link to the target, with insert_link's rules (never in excluded blocks, an
+    existing link, a heading; never before a numeral or model code; context words; never twice; at most
+    MAX_ENGINE_LINKS_PER_POST). Three tiers, the first that matches wins: an anchor as written (case aside), an
+    anchor in another word form (stemmed: "watering monstera plants" for "water monstera plant", two words or
+    more), then a two-word `pairs` phrase (links.bigrams: it names only the target). Within a tier the anchors keep
+    their order; paragraphs go by `score(text)` (TF-IDF relevance to the target, highest first), then by place.
+    Returns (new_raw, linked_text, tier) or None."""
     if links_to(raw, target_url, base) or engine_links(raw) >= MAX_ENGINE_LINKS_PER_POST:
         return None
     masked = mask(raw)
     href = html.escape(target_url, quote=True)
     context = {k.lower(): v for k, v in (context or {}).items()}
-    paragraphs = None
-    for anchor in anchors:
+    paragraphs = linkable_paragraphs(raw, masked)
+    if score is not None and len(paragraphs) > 1:
+        ranked = sorted(enumerate(paragraphs), key=lambda ip: (-score(para_text(masked, ip[1])), ip[0]))
+        paragraphs = [pm for _, pm in ranked]
+    runs_of: dict[int, tuple] = {}
+
+    def put(start: int, end: int, tier: str):
+        text = raw[start:end]
+        return raw[:start] + f'<a class="{LINK_MARK}" href="{href}">{text}</a>' + raw[end:], text, tier
+
+    def fits(pm, need) -> bool:
+        s, e = pm.span(2)
+        return not need or _has_words(html.unescape(TAG.sub(" ", masked[s:e])), need)
+
+    for anchor in anchors:                                # tier 1: as written
         words = anchor.split()
         if not words:
             continue
         need = context.get(" ".join(words).lower())
         pat = re.compile(r"(?<![\w-])(" + r"\s+".join(re.escape(w) for w in words) + r")(?![\w-])", re.I)
-        if paragraphs is None:   # the linkable paragraphs, worked out once per post
-            paragraphs = []
-            for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p\s*>", masked, re.S | re.I):
-                s, e = pm.span(2)
-                if ANSWER_MARK in raw[pm.start(1):pm.end(1)] or SHORTCODE.search(raw[s:e]):
-                    continue
-                if block_at(raw, pm.start()) not in (None, "paragraph"):   # None: classic content or a top-level Classic block
-                    continue
-                if not _prose(raw, masked, pm):
-                    continue
-                paragraphs.append(pm)
         for pm in paragraphs:
-            s, e = pm.span(2)
-            if need and not _has_words(html.unescape(TAG.sub(" ", masked[s:e])), need):
+            if not fits(pm, need):
                 continue
-            depth, pos = 0, s
-            for tm in list(TAG.finditer(masked, s, e)) + [None]:
-                end = tm.start() if tm else e
-                if not depth:
-                    for m in pat.finditer(masked, pos, end):
-                        if CODE_AFTER.match(masked, m.end(), end):
-                            continue
-                        if raw[m.start():m.end()] == masked[m.start():m.end()] and not _inside(masked, m.start()):
-                            text = raw[m.start():m.end()]
-                            return raw[:m.start()] + f'<a class="{LINK_MARK}" href="{href}">{text}</a>' + raw[m.end():], text
-                if tm is None:
-                    break
-                low = tm.group(0).lower()
-                if re.match(r"<(a|button|label)\b", low):
-                    depth += 1
-                elif re.match(r"</(a|button|label)\s*>", low):
-                    depth = max(0, depth - 1)
-                pos = tm.end()
+            for s, e in _segments(masked, *pm.span(2)):
+                for m in pat.finditer(masked, s, e):
+                    if _ok_span(raw, masked, m.start(), m.end(), e):
+                        return put(m.start(), m.end(), "exact")
+    tiers = ([("stem", a) for a in anchors if len(a.split()) >= 2] if stemmed else []) + [("pair", p) for p in pairs]
+    for tier, phrase in tiers:                            # tiers 2 and 3: word forms, then two-word names
+        want = stems(phrase)
+        if len(want) < 2:
+            continue
+        need = context.get(" ".join(phrase.split()).lower()) if tier == "stem" else None
+        for pm in paragraphs:
+            if not fits(pm, need):
+                continue
+            if pm.start() not in runs_of:
+                segs = _segments(masked, *pm.span(2))
+                runs_of[pm.start()] = (segs, _word_runs(masked, segs))
+            segs, runs = runs_of[pm.start()]
+            for (s, e), words in zip(segs, runs):
+                for i in range(len(words) - len(want) + 1):
+                    if any(words[i + j][2] != want[j] for j in range(len(want))):
+                        continue
+                    if any(masked[words[i + j][1]:words[i + j + 1][0]].strip() for j in range(len(want) - 1)):
+                        continue          # words of one phrase are separated by spaces only
+                    start, end = words[i][0], words[i + len(want) - 1][1]
+                    if _ok_span(raw, masked, start, end, e):
+                        return put(start, end, tier)
     return None
+
+
+def _block_stack(raw: str, pos: int) -> list[str]:
+    stack: list[str] = []
+    for m in BLOCK.finditer(raw, 0, pos):
+        closing, name, selfclose = m.groups()
+        if selfclose:
+            continue
+        if closing:
+            if name in stack:
+                while stack and stack.pop() != name:
+                    pass
+        else:
+            stack.append(name)
+    return stack
+
+
+RELATED_MARK = "aeo-related"
+BLOCK_END_PARAGRAPH = re.compile(r"\s*<!--\s+/wp:paragraph\s+-->")
+
+
+def related_line(raw: str, target_url: str, title: str, base: str = "", score=None) -> tuple[str, str] | None:
+    """The fallback when no source holds an anchor phrase: one short paragraph "Related: <a>Target title</a>" right
+    after the most relevant top-level paragraph of running text (`score`, then the earliest). No generated prose: the
+    words are "Related:" and the target's own title. Never in a post that already links to the target, already
+    carries a Related line or MAX_ENGINE_LINKS_PER_POST engine links; never after a paragraph that opens a list
+    (ends with ":"), or inside a container, a quote, a table, a callout or a plugin block. Returns (new_raw, title)."""
+    text = _plain(TAG.sub(" ", html.unescape(title or "")))
+    if not text or len(text) > 120 or RELATED_MARK in raw:
+        return None
+    if links_to(raw, target_url, base) or engine_links(raw) >= MAX_ENGINE_LINKS_PER_POST:
+        return None
+    masked = mask(raw)
+    best = None
+    for i, pm in enumerate(linkable_paragraphs(raw, masked)):
+        words = html.unescape(TAG.sub(" ", masked[pm.start(2):pm.end(2)])).strip()
+        if len(words.split()) < 8 or words.endswith(":"):
+            continue
+        stack = _block_stack(raw, pm.start())
+        if _open_containers(masked, pm.start()):
+            continue
+        if stack == ["paragraph"]:
+            close = BLOCK_END_PARAGRAPH.match(raw, pm.end())
+            if not close:
+                continue
+            at, block = close.end(), True
+        elif not stack:
+            at, block = pm.end(), False
+        else:
+            continue
+        s = score(para_text(masked, pm)) if score else 0.0
+        if best is None or s > best[0]:
+            best = (s, at, block)
+    if best is None:
+        return None
+    _, at, block = best
+    p = (f'<p class="{RELATED_MARK}">Related: <a class="{LINK_MARK}" href="{html.escape(target_url, quote=True)}">'
+         f'{html.escape(text, quote=False)}</a></p>')
+    piece = f'\n\n<!-- wp:paragraph {{"className":"{RELATED_MARK}"}} -->\n{p}\n<!-- /wp:paragraph -->' if block else f"\n\n{p}"
+    return raw[:at] + piece + raw[at:], text
 
 
 # one attribute of a start tag: its name, then an optional double-quoted, single-quoted or bare value
@@ -545,31 +715,6 @@ def redirect_findings(site: Site) -> tuple[dict, list, str]:
     return eligible, broken, str(data.get("checked") or "")
 
 
-def more_redirect_jobs(ctx: Ctx, site: Site, jobs: list[dict], corpus: dict, eligible: dict) -> list[dict]:
-    """internal_redirect jobs for posts the crawler did not name: any published post whose running text links to an
-    address the crawler found redirecting, up to max_fixes_per_run redirect jobs in all."""
-    room = site.max_fixes_per_run - sum(1 for j in jobs if j["fix"] == "internal_redirect")
-    if not eligible or room <= 0 or not any(j["fix"] == "internal_redirect" for j in jobs):
-        return []
-    fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
-    waiting, done = _waiting_and_done(ctx, fixes, ("internal_redirect",))
-    have = {norm_url(j["url"]) for j in jobs if j["fix"] == "internal_redirect"}
-    paths = {k: urlsplit(e["href"]).path for k, e in eligible.items()}
-    out = []
-    for key, entry in corpus.items():
-        if key in have or key in waiting or key in done:
-            continue
-        raw, link = entry["post"]["raw"], entry["post"]["link"]
-        hits = [k for k, p in paths.items() if p and p.strip("/") and p.rstrip("/") in raw]
-        if hits:
-            _, n, _ = rewrite_redirects(raw, link, {k: eligible[k]["href"] for k in hits})
-            if n:
-                out.append({"url": link, "fix": "internal_redirect", "row": {}, "redirects": hits})
-        if len(out) >= room:
-            break
-    return out
-
-
 def redirect_jobs(ctx: Ctx, fixes: list[dict], eligible: dict, checked: str) -> list[dict]:
     """internal_redirect: one job per source post, the one with most redirecting links first. A post fixed since
     the crawler last looked waits for its next look; a skip waits a week."""
@@ -607,8 +752,12 @@ def affiliate_jobs(ctx: Ctx, rows: dict, fixes: list[dict]) -> list[dict]:
     return out
 
 
+# the matcher's version is part of a wording's signature: a skip under an older matcher does not hold the target back
+MATCHER = "m2"
+
+
 def anchors_sig(anchors: list[str]) -> str:
-    return hashlib.sha1("|".join(anchors).encode("utf-8")).hexdigest()[:10]
+    return hashlib.sha1((MATCHER + "|" + "|".join(anchors)).encode("utf-8")).hexdigest()[:10]
 
 
 def flat_text(raw: str) -> str:
@@ -623,22 +772,38 @@ NOT_A_LINK_SOURCE = re.compile(r"/(about(-[a-z0-9-]*)?|editorial[a-z0-9-]*|[a-z0
                                r"write-for-us|work-with-us|newsletter|subscribe|how-we-[a-z0-9-]+)(/|$)", re.I)
 
 
-def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list | None = None) -> dict[str, dict]:
-    """norm url -> {post, flat} for every published post and page a link may go into: not the homepage, utility
+def corpus_entry(post: dict, summary: dict | None = None) -> dict:
+    """{post: kind, id, link, modified, title (and raw when read this run), flat, paras, links} of one post. flat: the
+    lower-case text of its linkable paragraphs, runs joined by " | " (the cheap does-it-hold-the-phrase check)."""
+    s = summary if summary is not None else post_summary(post.get("raw") or "", post["link"])
+    keep = {k: post.get(k) for k in ("kind", "id", "link", "modified", "title")}
+    if post.get("raw") is not None:
+        keep["raw"] = post["raw"]
+    return {"post": keep, "flat": " | ".join(" ".join(p.lower().split()) for p in s["paras"]),
+            "paras": s["paras"], "links": s["links"]}
+
+
+def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list | None = None, cache=None) -> dict[str, dict]:
+    """norm url -> corpus_entry for every published post and page a link may go into: not the homepage, utility
     pages (contact, privacy), pages about the site itself (about, editorial policy, methodology, disclaimers)
     or `exclude` (pages Google rejected: noindex, 404, redirect). Two published items at one address are resolved
     through `wp.find` (the copy the live page serves); when it cannot tell, the address is left out. With
     `duplicates` (a list), every exact address (exact_key: query kept, so ?lang= translations are apart) with two or
     more published items is added to it as {"url", "post_ids", "served_id"} (served_id None when the live page names
-    none of them)."""
+    none of them). `cache`: this run's corpus (aeo.corpus.Cache); without it every post is read from WordPress."""
     out, seen = {}, {}
-    for post in wp.all_posts():
+    if cache is None:
+        items = ((p, None) for p in wp.all_posts())
+    else:
+        items = (({**e, "raw": cache.raw.get(k)}, {"paras": e.get("paras") or [], "links": e.get("links") or []})
+                 for k, e in cache.posts.items())
+    for post, summary in items:
         key = norm_url(post["link"])
         seen.setdefault(key, []).append(post)
         path = urlsplit(post["link"]).path
         if (path.strip("/") and not is_utility(post["link"]) and not NOT_A_LINK_SOURCE.search(path)
                 and key not in exclude):
-            out[key] = {"post": post, "flat": flat_text(post["raw"])}
+            out[key] = corpus_entry(post, summary)
     for key, posts in seen.items():
         if len(posts) < 2 or (key not in out and duplicates is None):
             continue
@@ -667,7 +832,7 @@ def site_posts(wp: WordPress, exclude: set[str] = frozenset(), duplicates: list 
         if key not in out:
             continue
         if served:
-            out[key] = {"post": served, "flat": flat_text(served["raw"])}
+            out[key] = corpus_entry(served)
         else:
             del out[key]
     return out
@@ -883,35 +1048,322 @@ def duplicate_drafted(ctx: Ctx, site: Site, rec: dict) -> None:
                                     f"backups/{site.domain}/); no duplicate permalink left")
 
 
-def _sibling_hold(site: Site, url: str, day) -> str:
+EDIT_HOLD_DAYS = 3        # a post saved by any engine is left alone this many days (coordination, docs/coordination.md)
+# own records that changed a post and passed (or could not be judged by) the live re-check; "saved" after the re-check
+# means the change was not on the page, so the edit may be made again
+OWN_HELD = ("live", "unverified", "unconfirmed")
+
+
+def _sibling_hold(site: Site, url: str, day, post_id=None) -> str:
     """Why a sibling engine's recent save of this post makes this fix wait, or "" (no run coordination: never)."""
     co = coord.active()
     if co is None or not url:
         return ""
-    d = co.post_recently_edited(site.domain, url, today=day)
-    return "" if d.go else f"{d.reason}; tried again on a later run"
+    for ref in ([str(post_id)] if post_id else []) + [url]:
+        d = co.post_recently_edited(site.domain, ref, days=EDIT_HOLD_DAYS, today=day)
+        if not d.go:
+            return f"held for sibling: {d.reason}; tried again on a later run"
+    return ""
 
 
-def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str],
-             corpus: dict[str, dict] | None = None, rank=None, keep: bool = False) -> dict:
-    """internal_links: add one contextual link to the target from a post where an anchor already reads naturally.
+def own_edits(site: Site, day, history: list | None = None) -> list[dict]:
+    """This engine's saves of the last EDIT_HOLD_DAYS days that changed a post: fixer records that passed or could not
+    be judged by the live re-check (duplicate_draft changes another copy's status, not the post) and published
+    refreshes. [{"date", "fix", "url", "post_id"}]"""
+    since = str(day - timedelta(days=EDIT_HOLD_DAYS))
+    if history is None:
+        history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+    out = [{"date": str(r.get("date")), "fix": r.get("fix"), "url": r.get("url") or "", "post_id": r.get("post_id")}
+           for r in history if isinstance(r, dict) and r.get("result") in OWN_HELD and r.get("fix") != "duplicate_draft"
+           and str(r.get("date") or "") >= since]
+    for r in (store.read_json(store.data("refresh", f"{site.domain}.json"), {}) or {}).get("items") or []:
+        res = r.get("result") if isinstance(r, dict) and isinstance(r.get("result"), dict) else {}
+        if r.get("status") == "published" and res.get("saved") is not False and str(res.get("date") or "")[:10] >= since:
+            out.append({"date": str(res["date"])[:10], "fix": "refresh", "url": r.get("url") or "", "post_id": r.get("post_id")})
+    return out
 
-    With `corpus` (every published post, read once per run) any post on the site can carry the link: the
-    planner's sources are tried first, then the rest by search demand (`rank`), and only posts whose visible
-    text holds an anchor phrase are looked at closely. Without it, only the planner's sources are tried.
-    `keep`: save with keep_modified (the helper is installed). A save comes back "saved"; run() checks the live page."""
+
+def _own_hold(edits: list[dict], url: str, post_id=None) -> str:
+    k = norm_url(url or "")
+    hit = [e for e in edits if (post_id and e.get("post_id") and str(e["post_id"]) == str(post_id))
+           or (k and e.get("url") and norm_url(e["url"]) == k)]
+    if not hit:
+        return ""
+    last = max(hit, key=lambda e: e["date"])
+    return (f"held: this engine saved this post on {last['date']} ({last['fix']}); one edit per post in "
+            f"{EDIT_HOLD_DAYS} days unless the last one failed its live check")
+
+
+# ---------------- backups ----------------
+
+def backup_name(post_id, day, kinds) -> str:
+    return f"{post_id}-{day}-{'+'.join(kinds)}.html.gz"
+
+
+def write_backup(site: Site, post_id, day, kinds, raw: str) -> str:
+    """The post's content before this run's save, gzip-compressed: backups/<domain>/<id>-<day>-<fix[+fix…]>.html.gz,
+    one per post per run naming every fix kind in the save. An earlier backup of the same name (either form) is the
+    older copy and stays. Returns its path relative to the store."""
+    name = backup_name(post_id, day, kinds)
+    p = store.path("backups", site.domain, name)
+    plain = p.with_name(name[:-3])
+    if not p.exists() and not plain.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_name(name + ".tmp")
+        with gzip.open(tmp, "wt", encoding="utf-8", newline="") as f:
+            f.write(raw)
+        tmp.replace(p)
+    return str((p if p.exists() else plain).relative_to(store.path())).replace("\\", "/")
+
+
+def read_backup(path) -> str | None:
+    """A backup's content, from <name>.html or <name>.html.gz (either may be given); None when neither exists."""
+    p = Path(path)
+    if not p.is_absolute() and not p.exists():
+        p = store.path(str(path))
+    cands = [p] + ([p.with_name(p.name[:-3])] if p.name.endswith(".gz") else [p.with_name(p.name + ".gz")])
+    for c in cands:
+        if c.is_file():
+            if c.name.endswith(".gz"):
+                with gzip.open(c, "rt", encoding="utf-8", newline="") as f:
+                    return f.read()
+            return c.read_text(encoding="utf-8")
+    return None
+
+
+# ---------------- one save per post per run ----------------
+
+# the order changes go into one post: link targets first (a new engine link never points at an old address), then
+# rel, schema, and the new links last
+BATCH_ORDER = ("internal_redirect", "internal_404", "affiliate_rel", "faq_schema", "internal_links")
+
+
+class Batch:
+    """Every change of this run to one post, applied to one fresh copy and saved once."""
+
+    def __init__(self, post: dict):
+        self.post = post                    # the copy read this run (kind, id, link, raw)
+        self.work = post["raw"]             # that copy with the changes accepted so far
+        self.changes: list[dict] = []       # {"fix", "rec", "apply": fn(raw, base) -> (new | None, fields | why), "check": fn(raw, base) -> bool}
+
+    @property
+    def base(self) -> str:
+        return self.post.get("link") or ""
+
+
+class Batcher:
+    """This run's batches: fresh copies read once per post, the holds (sibling engines, this engine's own last 3 days),
+    and how many new saves the daily cap still allows (None: no limit, the helper keeps dates)."""
+
+    def __init__(self, ctx: Ctx, site: Site, wp, apply: bool, keep: bool, room: int | None, edits: list[dict],
+                 closed: set[str] = frozenset()):
+        self.ctx, self.site, self.wp, self.apply, self.keep, self.room = ctx, site, wp, apply, keep, room
+        self.edits, self.closed = edits, set(closed)
+        self.batches: dict[str, Batch] = {}
+        self.fresh: dict[str, dict | None] = {}
+
+    def read(self, url: str, kind: str | None = None, post_id=None) -> dict | None:
+        """The post as it is now (one read per post per run; custom permalinks through WordPress.find)."""
+        k = norm_url(url)
+        if k in self.batches:
+            return self.batches[k].post
+        if k not in self.fresh:
+            post = self.wp.get(kind, post_id) if kind and post_id else None
+            if post and norm_url(post.get("link") or "") != k:
+                post = None
+            post = post or self.wp.find(url)
+            self.fresh[k] = {**post, "link": post.get("link") or url} if post else None
+        return self.fresh[k]
+
+    def hold(self, url: str, post_id=None) -> str:
+        return _sibling_hold(self.site, url, self.ctx.day, post_id) or _own_hold(self.edits, url, post_id)
+
+    def can_open(self, url: str) -> bool:
+        return norm_url(url) in self.batches or self.room is None or len(self.batches) < self.room
+
+    def working(self, post: dict) -> str:
+        b = self.batches.get(norm_url(post["link"]))
+        return b.work if b else post["raw"]
+
+    def has(self, url: str, fix: str) -> bool:
+        """Does this run's batch for the post already carry a change of this kind? (one new engine link per post per run)"""
+        b = self.batches.get(norm_url(url))
+        return bool(b) and any(c["fix"] == fix for c in b.changes)
+
+    def add(self, post: dict, fix: str, rec: dict, apply, check) -> bool:
+        """Accept one change into the post's batch: it must apply to the copy as the earlier changes left it."""
+        k = norm_url(post["link"])
+        b = self.batches.get(k) or Batch(post)
+        new, fields = apply(b.work, b.base)
+        if new is None or new == b.work:
+            return False
+        b.work = new
+        if isinstance(fields, dict):
+            rec.update(fields)
+        b.changes.append({"fix": fix, "rec": rec, "apply": apply, "check": check})
+        self.batches[k] = b
+        return True
+
+    def ordered(self) -> list[Batch]:
+        return list(self.batches.values())
+
+
+def save_batch(ctx: Ctx, site: Site, wp, b: Batch, keep: bool, cache=None) -> list[dict]:
+    """Save one post's batch: read it again just before the save, replay every change on that copy (a change that no
+    longer applies is skipped, never forced), write one backup naming every fix kind, save once, and give every
+    change its own record. A save that raised is looked at again: each change must be in the re-read copy for any
+    of them to count as saved. Returns the records (a re-check of the live page follows in run)."""
+    recs = [c["rec"] for c in b.changes]
+    post = wp.get(b.post["kind"], b.post["id"]) if b.post.get("id") else None
+    if not post or norm_url(post.get("link") or "") != norm_url(b.base):
+        for r in recs:
+            r.update(result="skipped", detail="the post is no longer published at this address")
+        return recs
+    raw, applied = post["raw"], []
+    base = post.get("link") or b.base
+    for c in b.changes:
+        new, fields = c["apply"](raw, base)
+        if new is None or new == raw:
+            c["rec"].update(result="skipped", detail=f"the post changed since it was read this run: {fields or 'nothing to change'}")
+            continue
+        raw = new
+        if isinstance(fields, dict):
+            c["rec"].update(fields)
+        applied.append(c)
+    if not applied:
+        return recs
+    kinds = list(dict.fromkeys(c["fix"] for c in applied))
+    backup = write_backup(site, post["id"], ctx.day, kinds, post["raw"])
+    for c in applied:
+        c["rec"].update(post_id=post["id"], backup=backup, **({"batch": kinds} if len(applied) > 1 else {}))
+    kept = None
+    try:
+        kept = _save(wp, post, raw, keep)
+    except NoAccess:
+        raise
+    except Exception as exc:
+        try:
+            after = wp.get(post["kind"], post["id"])
+        except Exception as exc2:      # cannot tell whether the write landed: count it, so the cap holds
+            for c in applied:
+                c["rec"].update(result="unconfirmed", detail=f"save raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
+            return recs
+        if not (after and all(c["check"](after["raw"], base) for c in applied)):
+            for c in applied:
+                c["rec"].update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
+            return recs
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    for c in applied:
+        c["rec"].update(result="saved", detail=c["rec"].get("done", c["rec"].get("detail", "")) + _date_note(keep, kept),
+                        kept_modified=kept, at=at)
+        c["rec"].pop("done", None)
+    if cache is not None:
+        cache.update(post, raw, post_summary)
+    return recs
+
+
+# ---------------- internal_links: where the link goes ----------------
+
+STRONG = 0.20             # TF-IDF cosine of a source's paragraphs to the target from which a two-word name may be linked
+RELATED_MIN = 0.30        # ...and from which a Related line may be added when no anchor phrase is anywhere
+RELATED_PER_DAY = 3       # Related lines per site per day; never more than one in a post, ever
+
+
+class Relevance:
+    """TF-IDF over the corpus's linkable paragraphs: how close a source post and each of its paragraphs are to a target."""
+
+    def __init__(self, corpus: dict[str, dict]):
+        self.tf = TfIdf({k: " ".join(e.get("paras") or []) for k, e in corpus.items()})
+        self.targets: dict[str, dict] = {}
+
+    def target(self, key: str, entry: dict | None, title: str, anchors: list[str]) -> dict:
+        if key not in self.targets:
+            extra = Counter()
+            for _ in range(3):                      # the target's own name weighs more than its body
+                extra.update(content_stems(" ".join([title, *anchors])))
+            self.targets[key] = self.tf.vector(" ".join((entry or {}).get("paras") or []), extra)
+        return self.targets[key]
+
+    def source(self, key: str, tvec: dict) -> float:
+        return TfIdf.cosine(self.tf.vectors.get(key) or {}, tvec)
+
+    def paragraph(self, tvec: dict):
+        return lambda text: TfIdf.cosine(self.tf.vector(text), tvec)
+
+
+def _stem_flat(entry: dict) -> str:
+    if "sflat" not in entry:
+        entry["sflat"] = " " + " | ".join(" ".join(stems(p)) for p in entry.get("paras") or []) + " "
+    return entry["sflat"]
+
+
+def _may_hold(entry: dict, phrases: list[str], stem_phrases: list[str], pair_phrases: list[str]) -> bool:
+    """Cheap look at the cached text: could link_in find something here?"""
+    flat, sflat = entry.get("flat") or "", None
+    if any(ph in flat for ph in phrases):
+        return True
+    for ph in stem_phrases + pair_phrases:
+        sflat = sflat or _stem_flat(entry)
+        if f" {ph} " in sflat:
+            return True
+    return False
+
+
+def _links_target(entry: dict, target: str) -> bool:
+    tk = norm_url(target)
+    return any(norm_url(l.get("href") or "") == tk for l in entry.get("links") or [])
+
+
+def _engine_count(entry: dict) -> int:
+    return sum(1 for l in entry.get("links") or [] if LINK_MARK in (l.get("cls") or "").split())
+
+
+def link_change(target: str, anchors, context, pairs, score, how: str, title: str):
+    """The change one engine link makes (re-applied to the copy read just before the save)."""
+    def apply(raw: str, base: str):
+        if how == "related":
+            hit = related_line(raw, target, title, base, score)
+            return (hit[0], {"anchor": hit[1]}) if hit else (None, "no top-level paragraph left for the Related line")
+        hit = link_in(raw, target, anchors, base, context, pairs if how == "pair" else (), score, stemmed=how != "exact")
+        return (hit[0], {"anchor": hit[1], "how": hit[2]}) if hit else (None, "no anchor phrase left in a linkable paragraph")
+    return apply, (lambda raw, base: links_to(raw, target, base))
+
+
+def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batcher, rel: Relevance | None = None,
+             related: dict | None = None) -> dict:
+    """internal_links: one contextual link to the target from a post where an anchor already reads naturally.
+
+    With `corpus` any published post can carry it: the planner's sources first, then the rest by relevance to the
+    target (TF-IDF over the cached paragraphs) and search value. The cached text says where to look; the link is
+    made in a fresh copy (Batcher.read) and goes into that post's one save of the run. An anchor as written comes
+    first, then another word form of it, then (in a strongly related source) a two-word name of the target. When no
+    source has any of them, `related` (the day's room for Related lines) lets one "Related: <title>" line go after the
+    most relevant paragraph of the most related source. A post held for a sibling engine or saved by this engine
+    in the last 3 days is passed over (the job is deferred, not parked)."""
     target = job["target"]
     tk = norm_url(target)
     rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped", "detail": "",
            "anchors_sig": anchors_sig(job["anchors"])}
-    phrases = [" ".join(a.lower().split()) for a in job["anchors"] if a.strip()]
+    anchors = [a for a in job["anchors"] if a.strip()]
+    phrases = [" ".join(a.lower().split()) for a in anchors]
     hinted = [norm_url(u) for u in job["sources"]]
+    tentry = (corpus or {}).get(tk)
+    title = _plain(TAG.sub(" ", html.unescape(job.get("title") or ((tentry or {}).get("post") or {}).get("title") or "")))
+    tvec = rel.target(tk, tentry, title, anchors) if rel else None
+    pairs = bigrams(anchors + [title], title, [html.unescape(e["post"].get("title") or "") for k, e in (corpus or {}).items()
+                                               if k != tk]) if rel else []
+    stem_phrases = [" ".join(stems(a)) for a in anchors if len(a.split()) >= 2] if rel else []
+    pair_stems = [" ".join(stems(p)) for p in pairs]
     if corpus is None:
         order = list(dict.fromkeys(hinted))
         urls = {norm_url(u): u for u in job["sources"]}
+        scores = {}
     else:
+        scores = {k: rel.source(k, tvec) for k in corpus} if rel else {}
         hint_set = set(hinted)
-        rest = sorted((k for k in corpus if k not in hint_set), key=lambda k: -(rank(k) if rank else 0.0))
+        rest = sorted((k for k in corpus if k not in hint_set),
+                      key=lambda k: -(scores.get(k, 0.0) * (1 + math.log1p(max(rank(k) if rank else 0.0, 0.0)))
+                                      if rel else (rank(k) if rank else 0.0)))
         order = list(dict.fromkeys(hinted + rest))
         urls = {**{norm_url(u): u for u in job["sources"]}, **{k: corpus[k]["post"]["link"] for k in corpus}}
     why, busy, looked = [], False, 0
@@ -920,88 +1372,120 @@ def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touche
             continue
         hint = key in hinted
         src = urls.get(key, key)
-        post = None
+        entry = (corpus or {}).get(key)
+        strong = bool(rel) and scores.get(key, 0.0) >= STRONG
         if corpus is not None:
-            entry = corpus.get(key)
             if entry is None:
                 if hint:
                     why.append(f"{urlsplit(src).path}: not a published post or page")
                 continue
-            if not any(ph in entry["flat"] for ph in phrases):
+            if _links_target(entry, target) or _engine_count(entry) >= MAX_ENGINE_LINKS_PER_POST:
+                if hint:
+                    why.append(f"{urlsplit(src).path}: already links to it or has {MAX_ENGINE_LINKS_PER_POST} engine links")
+                continue
+            if not _may_hold(entry, phrases, stem_phrases, pair_stems if strong else []):
                 if hint:
                     why.append(f"{urlsplit(src).path}: no anchor phrase in its text")
                 continue
-            # the copy read at the start of the run only says where to look; check it against that copy first
-            # (cheap), then edit a fresh read, so a save made earlier in this run is never written over
-            if (links_to(entry["post"]["raw"], target, src) or engine_links(entry["post"]["raw"]) >= MAX_ENGINE_LINKS_PER_POST
-                    or not insert_link(entry["post"]["raw"], target, job["anchors"], base=src, context=job.get("context"))):
-                if hint:
-                    why.append(f"{urlsplit(src).path}: no linkable paragraph with an anchor phrase")
-                continue
-            post = entry["post"]
-        if key in touched:
+        if key in b.closed or b.has(src, "internal_links"):
             busy = True
-            why.append(f"{urlsplit(src).path}: already edited this run")
+            why.append(f"{urlsplit(src).path}: already takes an engine link this run")
             continue
-        if held := _sibling_hold(site, src, ctx.day):
+        pid = (entry or {}).get("post", {}).get("id")
+        if held := b.hold(src, pid):
             busy = True           # a wait, not a verdict on the wording: the job is deferred and tried again
             why.append(f"{urlsplit(src).path}: {held}")
             continue
-        if post is None or corpus is not None:
-            fresh = wp.get(post["kind"], post["id"]) if post is not None else wp.find(src)
-            if not fresh:
-                why.append(f"{urlsplit(src).path}: no WordPress post or page at this URL")
-                continue
-            post = fresh
+        p = (entry or {}).get("post") or {}
+        post = b.read(src, p.get("kind"), p.get("id"))
+        if not post:
+            why.append(f"{urlsplit(src).path}: no WordPress post or page at this URL")
+            continue
         looked += 1
-        if links_to(post["raw"], target, src):
+        if pid is None and (held := b.hold(src, post.get("id"))):
+            busy = True
+            why.append(f"{urlsplit(src).path}: {held}")
+            continue
+        work = b.working(post)
+        if links_to(work, target, src):
             if hint or corpus is None:
                 why.append(f"{urlsplit(src).path}: already links to it")
             continue
-        if engine_links(post["raw"]) >= MAX_ENGINE_LINKS_PER_POST:
+        if engine_links(work) >= MAX_ENGINE_LINKS_PER_POST:
             if hint or corpus is None:
                 why.append(f"{urlsplit(src).path}: already has {MAX_ENGINE_LINKS_PER_POST} engine links")
             continue
-        hit = insert_link(post["raw"], target, job["anchors"], base=src, context=job.get("context"))
+        score = rel.paragraph(tvec) if rel else None
+        hit = link_in(work, target, anchors, src, job.get("context"), pairs if strong else (), score, stemmed=bool(rel))
         if not hit:
             if hint or corpus is None:
                 why.append(f"{urlsplit(src).path}: no paragraph with an anchor phrase")
             continue
-        new, anchor = hit
-        rec.update(url=src, anchor=anchor)
-        touched.add(key)          # dry runs choose sources exactly as --apply would
-        if not apply:
-            rec.update(result="planned", detail=f'would link "{anchor}" → {target} in post {post["id"]}')
-            return rec
-        backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-internal_links.html")
-        if not backup.exists():
-            store.write_text(backup, post["raw"])
-        rec["post_id"] = post["id"]
-        kept = None
-        try:
-            kept = _save(wp, post, new, keep)
-        except NoAccess:
-            raise
-        except Exception as exc:
-            # a save can commit and still fail (timeout, a hook's 500): look before calling it an error
-            try:
-                after = wp.find(src)
-            except Exception as exc2:   # cannot tell whether the write landed: count it, so the cap holds
-                rec.update(result="unconfirmed", detail=f"save raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
-                return rec
-            if not (after and links_to(after["raw"], target, src)):
-                rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
-                return rec
-        if corpus is not None and key in corpus:
-            corpus[key] = {"post": {**post, "raw": new}, "flat": flat_text(new)}
-        rec.update(result="saved", detail=f'"{anchor}" → {target}' + _date_note(keep, kept), kept_modified=kept)
+        if not b.can_open(src):
+            busy = True
+            why.append(f"{urlsplit(src).path}: the day's date-moving saves are used up (non_substantive_daily_cap)")
+            continue
+        apply, check = link_change(target, anchors, job.get("context"), pairs, score, hit[2], title)
+        if not b.add(post, "internal_links", rec, apply, check):
+            why.append(f"{urlsplit(src).path}: the link did not apply to the post as this run's other changes left it")
+            continue
+        rec.update(url=post["link"], anchor=hit[1], how=hit[2])
+        rec.update(result="planned", detail=f'would link "{hit[1]}" → {target} in post {post["id"]}'
+                   + ("" if hit[2] == "exact" else f" ({'another word form of an anchor' if hit[2] == 'stem' else 'a two-word name of the target'})"),
+                   done=f'"{hit[1]}" → {target}')
         return rec
+    if related is not None and rel and corpus is not None and related.get("left", 0) > 0 and title:
+        for key in sorted((k for k in corpus if k != tk and scores.get(k, 0.0) >= RELATED_MIN), key=lambda k: -scores[k]):
+            entry = corpus[key]
+            p = entry["post"]
+            if key in related["used"] or str(p.get("id")) in related["used"] or key in b.closed \
+                    or b.has(p["link"], "internal_links"):
+                continue
+            if _links_target(entry, target) or _engine_count(entry) >= MAX_ENGINE_LINKS_PER_POST:
+                continue
+            if b.hold(p["link"], p.get("id")):
+                continue
+            if not b.can_open(p["link"]):
+                break
+            post = b.read(p["link"], p.get("kind"), p.get("id"))
+            if not post or RELATED_MARK in b.working(post):
+                continue
+            score = rel.paragraph(tvec)
+            apply, check = link_change(target, anchors, None, (), score, "related", title)
+            if not b.add(post, "internal_links", rec, apply, check):
+                continue
+            rec.update(url=post["link"], how="related")
+            related["left"] -= 1
+            related["used"].update({key, str(post["id"])})
+            rec.update(result="planned", detail=f'would add "Related: {rec["anchor"]}" → {target} in post {post["id"]} '
+                                                f'(no anchor phrase in any post; relevance {scores[key]:.2f})',
+                       done=f'"Related: {rec["anchor"]}" → {target} (no anchor phrase in any post)')
+            return rec
     if corpus is not None:
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
                       f"({len(corpus)} posts searched, {looked} read again)")
     rec["detail"] = "; ".join(why) or "no sources"
     if busy:
         rec["result"] = "deferred"   # a source was busy, not unusable: try again next run, do not park the target
+    return rec
+
+
+def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str],
+             corpus: dict[str, dict] | None = None, rank=None, keep: bool = False) -> dict:
+    """internal_links on its own (one job, one save): link_job, then, with `apply`, save_batch. `touched`: posts that
+    take no edit this run."""
+    edits = own_edits(site, ctx.day) if apply or store.data("fixes", f"{site.domain}.json").exists() else []
+    b = Batcher(ctx, site, wp, apply, keep, None, edits, closed=touched)
+    rec = link_job(ctx, site, job, corpus, rank, b, Relevance(corpus) if corpus else None)
+    if rec["result"] != "planned":
+        return rec
+    if not apply:
+        rec.pop("done", None)
+        return rec
+    for batch in b.ordered():
+        save_batch(ctx, site, wp, batch, keep)
+    if rec["result"] == "planned":
+        rec.pop("done", None)
     return rec
 
 
@@ -1027,53 +1511,6 @@ def _date_note(keep: bool, kept: bool | None) -> str:
 
 
 HIDDEN_FAQ = "FAQPage is in the post but not on the live page (something strips it when the page is shown); not changed"
-
-
-def affiliate_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: bool = False) -> dict:
-    """affiliate_rel: add "sponsored" to the rel of the post's affiliate links that have neither sponsored nor
-    nofollow. The post is read just before the edit (wp.find reads it now, never a copy from earlier in the run)."""
-    url = job["url"]
-    rec = {"date": str(ctx.day), "url": url, "fix": "affiliate_rel", "result": "skipped", "detail": ""}
-    post = wp.find(url)
-    if not post:
-        rec["detail"] = "no published post/page with this URL"
-        return rec
-    base = post.get("link") or url
-    new, n, changed, boxed = sponsor_links(post["raw"], base)
-    left = f"; {boxed} in plugin blocks left as they are" if boxed else ""
-    if not n:
-        rec["detail"] = ("no affiliate link in the post's content lacks sponsored or nofollow; the audit's count can include "
-                         "links the theme, a widget or a plugin adds, and an audit made before links to a network's own "
-                         "site (impact.com, partnerstack.com) or to Amazon sites other than the store stopped counting; "
-                         "those are citations and are left as they are" + left)
-        return rec
-    expect = sponsored_counts(new, base)
-    rec.update(links=n, hrefs={h: expect[h] for h in changed})
-    if not apply:
-        rec.update(result="planned", detail=f'would add rel="sponsored" to {n} affiliate links in post {post["id"]}{left}')
-        return rec
-    backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-affiliate_rel.html")
-    if not backup.exists():
-        store.write_text(backup, post["raw"])
-    rec["post_id"] = post["id"]
-    kept = None
-    try:
-        kept = _save(wp, post, new, keep)
-    except NoAccess:
-        raise
-    except Exception as exc:
-        # a save can commit and still fail: look before calling it an error
-        try:
-            after = wp.find(url)
-        except Exception as exc2:
-            rec.update(result="unconfirmed", detail=f"save raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
-            return rec
-        if not after or set(sponsor_links(after["raw"], base)[2]) & set(changed):
-            rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
-            return rec
-    rec.update(result="saved", detail=f'rel="sponsored" added to {n} affiliate links{left}' + _date_note(keep, kept),
-               kept_modified=kept)
-    return rec
 
 
 def busted(url: str) -> str:
@@ -1201,15 +1638,196 @@ def verify_redirect(href: str, site: Site) -> tuple[str | None, str]:
     return final, ""
 
 
-def rewrite_redirects(raw: str, base: str, mapping: dict[str, str]) -> tuple[str, int, dict[str, int]]:
+# ---------------- internal_redirect and internal_404: one pass over every post's links ----------------
+
+LINK_WORKERS = 4          # requests at once to the site while its links are resolved
+MAX_RESOLVE = 400         # addresses resolved per site per run (never-checked first); a 200 is remembered 7 days
+# addresses that are no page: uploads, feeds, the REST API, admin, files
+NOT_A_PAGE = re.compile(r"/(wp-content|wp-admin|wp-includes|wp-json|feed|xmlrpc\.php|cdn-cgi|wp-login\.php)(/|$)|"
+                        r"\.(jpe?g|png|gif|webp|avif|svg|ico|pdf|zip|mp4|mp3|webm|css|js|xml|txt|csv|docx?|xlsx?)$", re.I)
+DEAD = (404, 410)
+
+
+def _own_host(site: Site, url: str) -> bool:
+    return (urlsplit(url).hostname or "").lower().removeprefix("www.") == site.domain.lower().removeprefix("www.")
+
+
+def link_addresses(site: Site, corpus: dict[str, dict], published: set[str]) -> dict[str, str]:
+    """exact key -> address of every internal link in running text across the corpus that may need a fix: not a
+    published post's own address (those answer 200), not the homepage, no query string, no file or feed."""
+    out: dict[str, str] = {}
+    for e in corpus.values():
+        for l in e.get("links") or []:
+            h = l.get("href") or ""
+            if not l.get("prose") or not h or not _own_host(site, h):
+                continue
+            k = exact_key(h)
+            parts = urlsplit(h)
+            if k in published or k in out or parts.query or not parts.path.strip("/") or NOT_A_PAGE.search(parts.path):
+                continue
+            out[k] = h
+    return out
+
+
+def resolve(hrefs: list[str]) -> dict[str, dict]:
+    """exact key -> {"status", "location"} for each address, as Googlebot, LINK_WORKERS at a time: a HEAD without
+    following redirects, a GET when the HEAD is refused or fails, and a GET to confirm a 404/410 (a HEAD can be
+    wrong). A challenge or no answer leaves the address out (unknown: nothing is changed for it)."""
+    def one(h: str):
+        f = fetch_as(h, "Googlebot", head=True, follow=False, timeout=15, tries=2)
+        if f.error or not f.status or f.status in (400, 403, 405, 429, 501) or is_challenge(f.status, f.headers, f.text):
+            f = fetch_as(h, "Googlebot", follow=False, timeout=15, tries=2)
+        if f.error or not f.status or is_challenge(f.status, f.headers, f.text):
+            return h, None
+        loc = f.headers.get("location") if 300 <= f.status < 400 else None
+        res = {"status": f.status, "location": urljoin(h, loc) if loc else None}
+        if f.status in DEAD:
+            g = fetch_as(h, "Googlebot", timeout=15, tries=2)
+            if g.error or not g.status or is_challenge(g.status, g.headers, g.text):
+                return h, None
+            if g.status not in DEAD:
+                res = {"status": g.status, "location": None, "head_said": f.status}
+        return h, res
+    return {exact_key(h): r for h, r in pmap(one, hrefs, workers=LINK_WORKERS) if r}
+
+
+def check_final(site: Site, href: str, published: set[str]) -> tuple[str | None, str]:
+    """(final address, "") when the redirecting `href`, followed, ends within the site at a published post or page that
+    answers 200 and names itself as canonical (the same rules as verify_redirect); (None, why) otherwise."""
+    f = fetch_as(href, "Googlebot")
+    if why := _live_ok(f):
+        return None, why.replace("live page", "the address")
+    final = (f.final_url or href).split("#")[0]
+    if not f.redirects or exact_key(final) == exact_key(href):
+        return None, "no longer redirects"
+    if not _own_host(site, final) or urlsplit(final).scheme != "https":
+        return None, f"redirects off the site's https address ({final})"
+    if urlsplit(final).query:
+        return None, f"the final address has a query string ({final})"
+    if not urlsplit(final).path.strip("/"):
+        return None, "redirects to the homepage (a removed page: left for the owner, never hard-coded)"
+    canon = parse(final, f.text).canonical
+    if not canon or exact_key(canon) != exact_key(final):
+        return None, f"the final page's canonical is not itself ({canon or 'none'})"
+    if exact_key(final) not in published:
+        return None, "the final address is not a published post or page"
+    return final, ""
+
+
+def _changed_before(history: list[dict]) -> dict[str, dict[str, str]]:
+    """post id -> {exact key of a link this engine changed in it: the day}, from internal_redirect / internal_404 saves
+    (newer records list `changed`; older internal_redirect records only their `redirects` map)."""
+    out: dict[str, dict[str, str]] = {}
+    for r in history:
+        if not isinstance(r, dict) or r.get("fix") not in ("internal_redirect", "internal_404") or r.get("result") not in APPLIED:
+            continue
+        if not r.get("post_id"):
+            continue
+        keys = r.get("changed") if isinstance(r.get("changed"), list) else list((r.get("redirects") or {}).keys())
+        for h in keys:
+            out.setdefault(str(r["post_id"]), {})[exact_key(urljoin(r.get("url") or "", h))] = str(r.get("date") or "")
+    return out
+
+
+def _reported(history: list[dict]) -> set[tuple[str, str]]:
+    return {(str(r.get("post_id")), exact_key(r.get("href") or "")) for r in history
+            if isinstance(r, dict) and r.get("result") == "info" and r.get("href")}
+
+
+def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, history: list[dict]) -> tuple[list[dict], list[dict], dict]:
+    """internal_redirect and internal_404 jobs for every post, from one resolution of every distinct internal address
+    the corpus links to in running text. Returns (jobs, info records, stats).
+
+    A redirect (301/308 on the site) is fixed when its target ends at a published, self-canonical 200 page. A link to a
+    404/410 is pointed at the one published post with the same slug, or else unlinked (the anchor text stays). A link
+    this engine already changed in a post that is in the post again (a plugin such as Link Whisper puts its keyword
+    links back) is left alone from then on, and reported once as an info record naming the link."""
+    published = {exact_key(e["link"]) for e in cache.posts.values()} if cache is not None else \
+        {exact_key(e["post"]["link"]) for e in corpus.values()}
+    addresses = link_addresses(site, corpus, published)
+    todo = [h for k, h in sorted(addresses.items()) if not (cache is not None and cache.resolved(k))]
+    seen = {k for k in addresses if cache is not None and cache.resolved(k)}
+    todo = todo[:MAX_RESOLVE]
+    results = resolve(todo) if todo else {}
+    for k, r in results.items():
+        if r["status"] == 200 and cache is not None:
+            cache.mark_resolved(k)
+    redirects = {k: r for k, r in results.items() if r["status"] in REDIRECT_KEPT and r.get("location") and _own_host(site, r["location"])}
+    keys = sorted(redirects)
+    finals = dict(zip(keys, pmap(lambda k: check_final(site, addresses[k], published), keys, workers=LINK_WORKERS)))
+    mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
+    dead = {k for k, r in results.items() if r["status"] in DEAD}
+    stats = {"addresses": len(addresses), "resolved": len(results), "cached_200": len(seen), "left": max(0, len(addresses) - len(seen) - len(todo)),
+             "redirects": len(redirects), "fixable_redirects": len(mapping), "dead": len(dead),
+             "not_fixed": {addresses[k]: why for k, (f, why) in sorted(finals.items()) if not f}}
+    rewrite404: dict[str, str] = {}
+    unlink404: set[str] = set()
+    if dead and "internal_404" in allowed:
+        home = fetch_as(f"https://{site.domain}/", "Googlebot", head=True, timeout=15, tries=2)
+        if home.status not in (200, 301, 308) or (len(dead) > 10 and len(dead) > 0.5 * max(len(results), 1)):
+            ctx.log(f"[{site.domain}] internal_404: {len(dead)} of {len(results)} addresses answered 404/410 and the homepage "
+                    f"answered HTTP {home.status or home.error}: not trusted this run, nothing unlinked")
+            stats["dead_untrusted"] = True
+            dead = set()
+        slugs: dict[str, list[str]] = {}
+        for e in (cache.posts.values() if cache is not None else (c["post"] for c in corpus.values())):
+            seg = urlsplit(e["link"]).path.rstrip("/").rsplit("/", 1)[-1]
+            if seg:
+                slugs.setdefault(seg.lower(), []).append(e["link"])
+        for k in dead:
+            seg = urlsplit(addresses[k]).path.rstrip("/").rsplit("/", 1)[-1].lower()
+            same = list(dict.fromkeys(slugs.get(seg) or []))
+            if len(same) == 1 and exact_key(same[0]) != k:
+                rewrite404[k] = same[0]
+            else:
+                unlink404.add(k)
+    before = _changed_before(history)
+    reported = _reported(history)
+    jobs, info = [], []
+    waiting = {}
+    for fix in ("internal_redirect", "internal_404"):
+        waiting[fix] = _waiting_and_done(ctx, history, (fix,))[0]
+    for key, e in sorted(corpus.items()):
+        p = e["post"]
+        pid = str(p.get("id") or "")
+        hrefs = {exact_key(l["href"]): l for l in e.get("links") or [] if l.get("prose")}
+        came_back = {k: l for k, l in hrefs.items() if k in before.get(pid, {})}
+        for k, l in came_back.items():
+            if (pid, k) in reported:
+                continue
+            kw = ("a Link Whisper keyword link" + (f' (keyword "{l["title"]}")' if l.get("title") else "")
+                  if "wpil_keyword_link" in (l.get("cls") or "") else (f'a link with class "{l["cls"]}"' if l.get("cls") else "a link"))
+            info.append({"date": str(ctx.day), "url": p["link"], "fix": "internal_404" if k in dead else "internal_redirect",
+                         "result": "info", "post_id": p.get("id"), "href": l["href"],
+                         "detail": f"the link to {l['href']} is in the post again after this engine changed it on "
+                                   f"{before[pid][k]}; it is {kw}: change its address where it is set (the plugin's "
+                                   "keyword settings), the engine leaves this link alone"})
+        m = {k: mapping[k] for k in hrefs if k in mapping and k not in came_back}
+        if m and "internal_redirect" in allowed and key not in waiting["internal_redirect"]:
+            jobs.append({"url": p["link"], "fix": "internal_redirect", "row": {}, "mapping": m, "post": p,
+                         "redirects": [hrefs[k]["href"] for k in m]})
+        r4 = {k: rewrite404[k] for k in hrefs if k in rewrite404 and k not in came_back}
+        u4 = sorted(k for k in hrefs if k in unlink404 and k not in came_back)
+        if (r4 or u4) and key not in waiting["internal_404"]:
+            jobs.append({"url": p["link"], "fix": "internal_404", "row": {}, "mapping": r4, "unlink": u4, "post": p,
+                         "dead": [hrefs[k]["href"] for k in [*r4, *u4]]})
+    for fix in ("internal_redirect", "internal_404"):
+        mine = sorted((j for j in jobs if j["fix"] == fix), key=lambda j: -len(j.get("redirects") or j.get("dead") or []))
+        drop = mine[site.max_fixes_per_run:]
+        jobs = [j for j in jobs if j not in drop]
+    return jobs, info, stats
+
+
+def rewrite_links(raw: str, base: str, mapping: dict[str, str], unlink=frozenset()) -> tuple[str, int, dict[str, int], int, list[str]]:
     """Point links in running text whose address (exact_key, resolved against `base`) is a key of `mapping` at its
-    value, keeping the fragment, the anchor text and every other attribute. Only links inside a <p> of classic
+    value, keeping the fragment, the anchor text and every other attribute; unwrap those whose address is in `unlink`
+    (the anchor text and anything inside it stay; the <a> start and end tags go). Only links inside a <p> of classic
     content or a core paragraph block that is prose (_prose: never a callout, quote, table, product box or reference
-    list). Returns (new_raw, links changed, final address -> how many links to it the new content holds)."""
+    list). Returns (new_raw, links pointed elsewhere, final address -> links to it in the new content, links
+    unwrapped, the changed addresses' exact keys)."""
     masked = mask(raw)
-    spans = [(pm.start(), pm.end()) for pm in re.finditer(r"<p\b([^>]*)>(.*?)</p\s*>", masked, re.S | re.I)
-             if block_at(raw, pm.start()) in (None, "paragraph") and _prose(raw, masked, pm)]
-    edits = []
+    spans = [(pm.start(), pm.end()) for pm, _ in prose_paragraphs(raw, masked)]
+    edits, changed, moved, cut = [], [], 0, 0
     for start, attrs in anchor_tags(raw):
         href = attrs.get("href")
         if not href or href[0] is None or not any(s <= start < e for s, e in spans):
@@ -1218,33 +1836,96 @@ def rewrite_redirects(raw: str, base: str, mapping: dict[str, str]) -> tuple[str
         if not h or h.startswith(("#", "mailto:", "tel:", "javascript:")):
             continue
         absu, _, frag = urljoin(base, h).partition("#")
-        final = mapping.get(exact_key(absu))
-        if not final:
-            continue
-        value = html.escape(final + (f"#{frag}" if frag else ""), quote=True)
-        edits.append((href[1], href[2], value if href[3] else f'"{value}"'))
-    for s, e, text in reversed(edits):
+        k = exact_key(absu)
+        final = mapping.get(k)
+        if final:
+            value = html.escape(final + (f"#{frag}" if frag else ""), quote=True)
+            edits.append((href[1], href[2], value if href[3] else f'"{value}"'))
+            moved += 1
+            changed.append(k)
+        elif k in unlink:
+            tag_end = masked.index(">", start) + 1
+            close = re.compile(r"</a\s*>", re.I).search(masked, tag_end)
+            nxt = A_START.search(masked, tag_end)
+            if not close or (nxt and nxt.start() < close.start()):
+                continue              # no clean end tag before the next link: left as it is
+            edits += [(start, tag_end, ""), (close.start(), close.end(), "")]
+            cut += 1
+            changed.append(k)
+    for s, e, text in sorted(edits, reverse=True):
         raw = raw[:s] + text + raw[e:]
     counts: dict[str, int] = {}
-    if edits:
+    if moved:
         finals = {exact_key(u): u for u in mapping.values()}
         for _, attrs in anchor_tags(raw):
             h = html.unescape((attrs.get("href") or (None,))[0] or "").strip()
             k = exact_key(urljoin(base, h).split("#")[0]) if h else ""
             if k in finals:
                 counts[finals[k]] = counts.get(finals[k], 0) + 1
-    return raw, len(edits), counts
+    return raw, moved, counts, cut, list(dict.fromkeys(changed))
 
 
-def redirect_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: bool,
-                 eligible: dict, finals: dict) -> dict:
-    """internal_redirect: point the post's links to redirecting addresses of the site straight at the final address.
-    Each address is checked live once per run (`finals` caches verify_redirect); the post is read just before the
-    edit (wp.find, never a copy from earlier in the run)."""
-    url = job["url"]
-    rec = {"date": str(ctx.day), "url": url, "fix": "internal_redirect", "result": "skipped", "detail": ""}
+def rewrite_redirects(raw: str, base: str, mapping: dict[str, str]) -> tuple[str, int, dict[str, int]]:
+    new, n, counts, _, _ = rewrite_links(raw, base, mapping)
+    return new, n, counts
+
+
+def links_change(fix: str, mapping: dict[str, str], unlink=()):
+    unlink = set(unlink)
+
+    def apply(raw: str, base: str):
+        new, moved, counts, cut, changed = rewrite_links(raw, base, mapping, unlink)
+        if not moved and not cut:
+            return None, "no such link left in the post's running text"
+        left = {}
+        if cut:
+            for _, attrs in anchor_tags(new):
+                h = html.unescape((attrs.get("href") or (None,))[0] or "").strip()
+                k = exact_key(urljoin(base, h).split("#")[0]) if h else ""
+                if k in unlink:
+                    left[k] = left.get(k, 0) + 1
+        fields = {"links": moved + cut, "hrefs": counts, "changed": changed}
+        if fix == "internal_404":
+            fields.update(unlinked=cut, left={k: left.get(k, 0) for k in unlink if k in changed})
+        return new, fields
+
+    def check(raw: str, base: str) -> bool:
+        _, moved, _, cut, _ = rewrite_links(raw, base, mapping, unlink)
+        return not moved and not cut
+    return apply, check
+
+
+def affiliate_change():
+    def apply(raw: str, base: str):
+        new, n, changed, boxed = sponsor_links(raw, base)
+        if not n:
+            return None, "no affiliate link in the post's content lacks sponsored or nofollow"
+        expect = sponsored_counts(new, base)
+        return new, {"links": n, "hrefs": {h: expect[h] for h in changed},
+                     **({"boxed": boxed} if boxed else {})}
+
+    def check(raw: str, base: str) -> bool:
+        return not sponsor_links(raw, base)[1]
+    return apply, check
+
+
+def faq_change(url: str, pairs: list[dict]):
+    def apply(raw: str, base: str):
+        if "FAQPage" in raw or FAQ_MARK in raw:
+            return None, "FAQPage already in the post"
+        return raw.rstrip() + faq_block(url, pairs, "<!-- wp:" in raw), {}
+
+    def check(raw: str, base: str) -> bool:
+        return "FAQPage" in raw or FAQ_MARK in raw
+    return apply, check
+
+
+def crawler_mapping(site: Site, wp, job: dict, eligible: dict, finals: dict) -> tuple[dict, list[str], bool]:
+    """internal_redirect without the corpus (the post listing failed): the crawler's redirecting addresses named for
+    this post, each verified live once per run (verify_redirect) and its final address looked up in WordPress.
+    Returns (mapping, why not, every failure passing)."""
     mapping, why, transient = {}, [], False
-    for k in job["redirects"]:
+    for k in job.get("redirects") or []:
         if k not in eligible:
             continue
         if k not in finals:
@@ -1262,52 +1943,12 @@ def redirect_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, ke
         elif final:
             why.append(f"{eligible[k]['href']}: the final address is not a published post or page"
                        if finals.get(k + "@post") is False else f"{eligible[k]['href']}: the final address could not be looked up")
-            if finals.get(k + "@post") is None:
-                transient = True
+            transient = transient or finals.get(k + "@post") is None
         else:
             why.append(f"{eligible[k]['href']}: {reason}")
-            if reason.startswith(("the address was not fetched", "the address answered a bot challenge")):
-                transient = True
-    if not mapping:
-        rec["detail"] = "; ".join(why) or "no redirecting address to change"
-        if transient and len(why) and all(("not fetched" in w or "bot challenge" in w or "could not be looked up" in w) for w in why):
-            rec["result"] = "deferred"     # a passing network error never parks the post for a week
-        return rec
-    post = wp.find(url)
-    if not post:
-        rec["detail"] = "no published post/page with this URL"
-        return rec
-    base = post.get("link") or url
-    new, n, counts = rewrite_redirects(post["raw"], base, mapping)
-    if not n:
-        rec["detail"] = ("no link to a redirecting address in the post's running text (callouts, quotes, tables, product "
-                         "boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)")
-        return rec
-    rec.update(links=n, hrefs=counts, redirects={eligible[k]["href"]: v for k, v in mapping.items()})
-    if not apply:
-        rec.update(result="planned", detail=f"would point {n} links in post {post['id']} at the final address of their redirect")
-        return rec
-    backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-internal_redirect.html")
-    if not backup.exists():
-        store.write_text(backup, post["raw"])
-    rec["post_id"] = post["id"]
-    kept = None
-    try:
-        kept = _save(wp, post, new, keep)
-    except NoAccess:
-        raise
-    except Exception as exc:
-        try:
-            after = wp.find(url)
-        except Exception as exc2:
-            rec.update(result="unconfirmed", detail=f"save raised {type(exc).__name__}; re-read raised {type(exc2).__name__}")
-            return rec
-        if not after or rewrite_redirects(after["raw"], base, mapping)[1]:
-            rec.update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
-            return rec
-    rec.update(result="saved", detail=f"{n} internal links now point at the final address instead of a 301/308 redirect"
-               + _date_note(keep, kept), kept_modified=kept)
-    return rec
+            transient = transient or reason.startswith(("the address was not fetched", "the address answered a bot challenge"))
+    passing = transient and bool(why) and all(("not fetched" in w or "bot challenge" in w or "could not be looked up" in w) for w in why)
+    return mapping, why, passing
 
 
 def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: bool = False) -> dict:
@@ -1358,9 +1999,7 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep:
     if not apply:
         rec.update(result="planned", detail=f"would save post {post['id']}")
         return rec
-    backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-{fix}.html")
-    if not backup.exists():
-        store.write_text(backup, raw)
+    rec["backup"] = write_backup(site, post["id"], ctx.day, [fix], raw)
     keep = keep and fix in NON_SUBSTANTIVE        # answer_box adds text: its date moves
     kept = _save(wp, post, new, keep)
     rec["post_id"] = post["id"]
@@ -1371,6 +2010,7 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep:
 VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "validate_action_plan.py"
 PLAN_TYPES = {"faq_schema": "schema-change", "answer_box": "content-edit", "internal_links": "internal-link",
               "affiliate_rel": "affiliate-link-change", "meta_trim": "metadata-change", "internal_redirect": "internal-link",
+              "internal_404": "internal-link",
               "duplicate_draft": "publish"}     # a publish-state change (medium risk: rollback and permission stated)
 PLAN_TEXT = {
     "duplicate_draft": ("two published posts share the address (post listing); a cache-bypassing fetch of the live page shows "
@@ -1382,6 +2022,10 @@ PLAN_TEXT = {
     "internal_redirect": ("the post links to an address of the site that answers 301/308 with a final 200, self-canonical page "
                           "(crawler redirect check, verified live before the edit)",
                           "re-fetch the live page as Googlebot, past page caches, and find the links pointing at the final address"),
+    "internal_404": ("a link in the post's running text goes to an address of the site that answers 404/410 (resolved live in "
+                     "this run, a GET confirming a HEAD); it is pointed at the one published post with the same slug, or "
+                     "unlinked keeping its anchor text",
+                     "re-fetch the live page as Googlebot, past page caches, and find no link to the dead address left by the save"),
     "affiliate_rel": ("the live page has affiliate links whose rel has neither sponsored nor nofollow (engine audit); Google's "
                       "link spam policy asks for rel=\"sponsored\" or nofollow on them "
                       "(https://developers.google.com/search/docs/essentials/spam-policies#link-spam)",
@@ -1409,7 +2053,8 @@ def action_plan(ctx: Ctx, site: Site, jobs: list[dict]) -> list[dict]:
                     "risk": "medium" if j["fix"] == "duplicate_draft" else "low",
                     "backup": (f"backups/{site.domain}/<post id>-{ctx.day}-duplicate_draft.json (id, status, slug, link, modified) "
                                "before the status change" if j["fix"] == "duplicate_draft" else
-                               f"backups/{site.domain}/<post id>-{ctx.day}-{j['fix']}.html before the save; WordPress keeps a revision"),
+                               f"backups/{site.domain}/<post id>-{ctx.day}-<fix[+fix…]>.html.gz (one per post per run, naming "
+                               "every fix in its save) before the save; WordPress keeps a revision"),
                     "rollback": ("set the post's status and slug back to the backup's (done at once if the re-check fails)"
                                  if j["fix"] == "duplicate_draft" else
                                  "restore the backup's content to the post (or its previous WordPress revision)"),
@@ -1454,6 +2099,17 @@ def visible(rec: dict, text: str) -> bool:
             if h:
                 have[exact_key(urljoin(rec["url"], h).split("#")[0])] += 1
         return bool(rec.get("hrefs")) and all(have[exact_key(u)] >= n for u, n in rec["hrefs"].items())
+    if fix == "internal_404":
+        # every link pointed elsewhere is there as often as the saved post holds it, and an unwrapped address is linked
+        # no more often than the saved post still links it (a menu's or widget's copy makes it "saved", never "live")
+        have = Counter()
+        for _, attrs in anchor_tags(text):
+            h = html.unescape((attrs.get("href") or (None,))[0] or "").strip()
+            if h:
+                have[exact_key(urljoin(rec["url"], h).split("#")[0])] += 1
+        moved, left = rec.get("hrefs") or {}, rec.get("left") or {}
+        return bool(moved or left) and all(have[exact_key(u)] >= n for u, n in moved.items()) \
+            and all(have[k] <= n for k, n in left.items())
     if fix in ("meta_trim", "seo_meta", "seo_meta_revert"):
         # each field written with text of its own (not empty, no template variable) shows as written
         page, after, checks = parse(rec["url"], text), rec.get("after") or {}, []
@@ -1465,7 +2121,8 @@ def visible(rec: dict, text: str) -> bool:
     return False
 
 
-RECHECKABLE = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "seo_meta")
+RECHECKABLE = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404",
+               "seo_meta")
 
 
 def judge(rec: dict, live) -> None:
@@ -1486,9 +2143,10 @@ def recheck(recs: list[dict], first_save: float) -> None:
     wait = RECHECK_AFTER - (time.monotonic() - first_save)
     if wait > 0:
         time.sleep(wait)
-    pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), recs, workers=RECHECK_WORKERS)
-    for rec, live in zip(recs, pages):
-        judge(rec, live)
+    urls = list(dict.fromkeys(r["url"] for r in recs))      # one fetch per page covers every fix of its one save
+    pages = dict(zip(urls, pmap(lambda u: fetch_as(busted(u), "Googlebot"), urls, workers=RECHECK_WORKERS)))
+    for rec in recs:
+        judge(rec, pages[rec["url"]])
 
 
 def recheck_stored(site: Site, day, limit: int = RECHECK_STORED) -> dict:
@@ -1516,7 +2174,7 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED) -> dict:
     return {"rechecked": len(todo), "live": up}
 
 
-BACKUP_DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})(?:-[A-Za-z_]+)?\.(?:html|json)$")
+BACKUP_DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})(?:-[A-Za-z0-9_+]+)?\.(?:html|json)(?:\.gz)?$")
 
 
 def prune_backups(domain: str, day, keep_days: int = BACKUP_KEEP_DAYS) -> int:
@@ -1552,10 +2210,38 @@ def prune_backups(domain: str, day, keep_days: int = BACKUP_KEEP_DAYS) -> int:
 
 
 def moved_today(site: Site, day) -> int:
-    """Non-substantive saves on this site today that moved a modified date, earlier runs today included."""
-    return sum(1 for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
-               if f.get("date") == str(day) and f.get("fix") in NON_SUBSTANTIVE and not f.get("kept_modified")
-               and (f.get("result") in COUNTED or f.get("fix") in ALWAYS_CAPPED and bool(f.get("after"))))   # reverted too
+    """Saves on this site today that moved a modified date (non-substantive fixes, earlier runs today included). The
+    records of one batched save share its time (`at`) and count once."""
+    seen, n = set(), 0
+    for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []:
+        if not (f.get("date") == str(day) and f.get("fix") in NON_SUBSTANTIVE and not f.get("kept_modified")
+                and (f.get("result") in COUNTED or f.get("fix") in ALWAYS_CAPPED and bool(f.get("after")))):   # reverted too
+            continue
+        key = (f.get("post_id") or f.get("url"), f.get("at")) if f.get("at") and f.get("batch") else id(f)
+        if key not in seen:
+            seen.add(key)
+            n += 1
+    return n
+
+
+def _recent_saves(site: Site, history: list[dict]):
+    """For the corpus sync: post ids and links saved by a sibling engine or this engine since `since` (a day). Those
+    saves may have kept the modified date, so the listing alone would not show them."""
+    def also(since: str) -> set[str]:
+        out: set[str] = set()
+        for r in history:
+            if isinstance(r, dict) and str(r.get("date") or "") >= since and r.get("result") in COUNTED:
+                out.update(x for x in (str(r.get("post_id") or ""), r.get("url") or "") if x)
+        co = coord.active()
+        if co is not None:
+            try:
+                for c in co.siblings(site.domain):
+                    if c.kind == "edit" and c.day >= since:
+                        out.update(x for x in (c.post_id, c.url) if x)
+            except Exception:       # coordination never stops a run
+                pass
+        return out
+    return also
 
 
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
@@ -1579,24 +2265,23 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     cap = ctx.cfg.daily_cap_for(site)
     # with the helper only the saves that moved a date anyway count (duplicate_draft, a keep that did not hold)
     moved = moved_today(site, ctx.day)
-    if not keep and any(j["fix"] in NON_SUBSTANTIVE for j in jobs):
+    if not keep and (any(j["fix"] in NON_SUBSTANTIVE for j in jobs) or {"internal_redirect", "internal_404"} & set(allowed)):
         ctx.log(f"[{site.domain}] no AEO helper: markup and link saves move modified dates; {max(0, cap - moved)} of {cap} left today")
-    log = []
-    touched: set[str] = set()
+    history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+    history = history if isinstance(history, list) else []
+    log: list[dict] = []
     pending: list[dict] = []
     first_save = None
-    corpus = rank = None
+    corpus = rank = cache = None
     listing_failed = False
+    out_extra: dict = {}
     eligible, broken, _ = redirect_findings(site) if "internal_redirect" in allowed else ({}, [], "")
     finals: dict = {}
-    if broken:
-        ctx.log(f"[{site.domain}] {len(broken)} links in posts point at a 404 (reported, never changed): "
-                + "; ".join(f"{b['href']} in {b['source']}" for b in broken[:3]))
-    # every job waits on the daily cap: listing every post (46-78 s on the larger sites) would buy nothing
-    no_save = not keep and moved >= cap and bool(jobs) and all(j["fix"] in NON_SUBSTANTIVE for j in jobs)
+    # every job waits on the daily cap: listing every post would buy nothing
+    no_save = not keep and moved >= cap and all(j["fix"] in NON_SUBSTANTIVE for j in jobs)
     if no_save:
         ctx.log(f"[{site.domain}] daily cap of {cap} date-moving saves reached: post listing skipped, every job waits")
-    elif any(j["fix"] in ("internal_links", "internal_redirect") for j in jobs):
+    elif any(j["fix"] in ("internal_links", "internal_redirect") for j in jobs) or {"internal_redirect", "internal_404"} & set(allowed):
         try:
             from ..searchdata import load as load_search
             from .indexation import bucket
@@ -1604,49 +2289,183 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             stale = {norm_url(p["url"]) for p in (store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}).get("pages", [])
                      if p.get("bucket") == "stale"}
             rejected = {k for k, r in sd.index.items() if bucket(r) == "technical" and k not in stale}
+            cache = wpcorpus.sync(wp, site.domain, post_summary, also=_recent_saves(site, history), log=ctx.log)
             dupes: list = []
-            corpus = site_posts(wp, exclude=rejected, duplicates=dupes)
+            corpus = site_posts(wp, exclude=rejected, duplicates=dupes, cache=cache)
             rank = lambda k: sd.page_value(corpus[k]["post"]["link"])
-            ctx.log(f"[{site.domain}] internal_links: searching {len(corpus)} published posts and pages")
+            ctx.log(f"[{site.domain}] corpus: {len(cache.posts)} published posts and pages ({cache.stats.get('mode')}, "
+                    f"{cache.stats.get('read', 0)} read, {cache.stats.get('seconds')} s); {len(corpus)} can carry links")
+            out_extra["corpus"] = dict(cache.stats)
             if apply:
                 duplicates_found(ctx, site, dupes)
             if dupes:
                 ctx.log(f"[{site.domain}] {len(dupes)} addresses have two published posts: " + "; ".join(d["url"] for d in dupes[:3]))
-            extra = more_redirect_jobs(ctx, site, jobs, corpus, eligible)
-            if extra and apply and validate_plan(action_plan(ctx, site, extra)).get("status") == "blocked":
-                extra = []
-            jobs += extra
         except NoAccess:
             raise
         except Exception as exc:      # fall back to the planner's sources, read one by one
             ctx.log(f"[{site.domain}] internal_links: could not read all posts ({type(exc).__name__}); trying the planned sources only")
-            corpus = rank = None
+            corpus = rank = cache = None
             listing_failed = True
-    for job in jobs:
+    info: list[dict] = []
+    if corpus is not None and {"internal_redirect", "internal_404"} & set(allowed):
+        extra, info, stats = link_pass(ctx, site, corpus, cache, allowed, history)
+        out_extra["links_checked"] = stats
+        ctx.log(f"[{site.domain}] links in running text: {stats['addresses']} addresses, {stats['resolved']} resolved "
+                f"({stats['cached_200']} known 200), {stats['fixable_redirects']} redirects to fix, {stats['dead']} dead")
+        if extra and apply and validate_plan(action_plan(ctx, site, extra)).get("status") == "blocked":
+            extra = []
+        jobs = [j for j in jobs if j["fix"] != "internal_redirect"] + extra     # the pass covers the crawler's findings
+    elif broken:
+        ctx.log(f"[{site.domain}] {len(broken)} links in posts point at a 404 (crawler; fixed from the corpus when it can be read): "
+                + "; ".join(f"{b['href']} in {b['source']}" for b in broken[:3]))
+    room = None if keep else max(0, cap - moved)
+    b = Batcher(ctx, site, wp, apply, keep, room, own_edits(site, ctx.day, history))
+    singles: list[tuple[dict, dict | None]] = []
+
+    def deferred(job, detail):
+        return {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": job["fix"], "result": "deferred",
+                "detail": detail}
+    cap_note = (f"{cap} saves that move a modified date already made on {site.domain} today (non_substantive_daily_cap)"
+                "; the AEO helper (infra/install_helper.py) lets these fixes keep dates")
+    body = [j for j in jobs if j["fix"] in BATCH_ORDER and j["fix"] != "internal_links"]
+    body.sort(key=lambda j: BATCH_ORDER.index(j["fix"]))
+    link_jobs = [j for j in jobs if j["fix"] == "internal_links"]
+    rel = Relevance(corpus) if corpus is not None and link_jobs else None
+    today_related = sum(1 for r in history if isinstance(r, dict) and r.get("date") == str(ctx.day) and r.get("how") == "related"
+                        and r.get("result") in COUNTED)
+    related = {"left": max(0, RELATED_PER_DAY - today_related),
+               "used": {x for r in history if isinstance(r, dict) and r.get("how") == "related" and r.get("result") in COUNTED
+                        for x in (norm_url(r.get("url") or ""), str(r.get("post_id") or "")) if x}}
+    for job in body + link_jobs:
+        fix = job["fix"]
+        try:
+            if fix == "internal_links":
+                rec = link_job(ctx, site, job, corpus, rank, b, rel, related)
+                if listing_failed and rec["result"] == "skipped":
+                    rec["result"] = "deferred"   # the post list could not be read: not a verdict on this wording
+                log.append(rec)
+                continue
+            rec = {"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "skipped", "detail": ""}
+            if not b.can_open(job["url"]):
+                log.append(deferred(job, cap_note))
+                continue
+            p = job.get("post") or {}
+            if held := b.hold(job["url"], p.get("id")):
+                log.append(deferred(job, held))
+                continue
+            post = b.read(job["url"], p.get("kind"), p.get("id"))
+            if not post:
+                rec["detail"] = "no published post/page with this URL"
+                log.append(rec)
+                continue
+            if not p and (held := b.hold(job["url"], post["id"])):
+                log.append(deferred(job, held))
+                continue
+            if fix == "affiliate_rel":
+                apply_fn, check_fn = affiliate_change()
+                planned = "would add rel=\"sponsored\" to {links} affiliate links in post {id}"
+                done = 'rel="sponsored" added to {links} affiliate links'
+                none = ("no affiliate link in the post's content lacks sponsored or nofollow; the audit's count can include "
+                        "links the theme, a widget or a plugin adds, and an audit made before links to a network's own "
+                        "site (impact.com, partnerstack.com) or to Amazon sites other than the store stopped counting; "
+                        "those are citations and are left as they are")
+            elif fix == "faq_schema":
+                raw = b.working(post)
+                if "FAQPage" in raw or FAQ_MARK in raw:
+                    live = fetch_as(job["url"], "Googlebot")
+                    rec["detail"] = HIDDEN_FAQ if live.status == 200 and "FAQPage" not in live.text else "FAQPage already in the post"
+                    log.append(rec)
+                    continue
+                pairs = (job.get("row") or {}).get("faq_pairs") or []
+                if len(pairs) < 2:
+                    rec["detail"] = "fewer than 2 visible Q&A pairs"
+                    log.append(rec)
+                    continue
+                apply_fn, check_fn = faq_change(job["url"], pairs)
+                planned, done, none = "would save post {id}", f"FAQPage JSON-LD from {len(pairs)} visible Q&A pairs", "FAQPage already in the post"
+            elif fix in ("internal_redirect", "internal_404"):
+                mapping = job.get("mapping")
+                if mapping is None:          # a crawler job: the listing failed, so its addresses are checked one by one
+                    mapping, why, passing = crawler_mapping(site, wp, job, eligible, finals)
+                    if not mapping:
+                        rec.update(detail="; ".join(why) or "no redirecting address to change", **({"result": "deferred"} if passing else {}))
+                        log.append(rec)
+                        continue
+                    job["redirects"] = [eligible[k]["href"] for k in mapping]
+                apply_fn, check_fn = links_change(fix, mapping, job.get("unlink") or ())
+                rec["redirects" if fix == "internal_redirect" else "dead"] = (
+                    {eligible.get(k, {}).get("href") or h: mapping[k] for k, h in zip(mapping, job.get("redirects") or mapping)}
+                    if fix == "internal_redirect" else job.get("dead") or [])
+                if fix == "internal_redirect":
+                    planned = "would point {links} links in post {id} at the final address of their redirect"
+                    done = "{links} internal links now point at the final address instead of a 301/308 redirect"
+                else:
+                    planned = "would fix {links} links to a 404 in post {id} ({unlinked} unlinked, anchor text kept)"
+                    done = "{links} links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text"
+                none = ("no such link in the post's running text (callouts, quotes, tables, product boxes and reference lists "
+                        "are left alone; a link the theme or a widget adds is not in the post)")
+            else:
+                singles.append((job, None))
+                continue
+            if not b.add(post, fix, rec, apply_fn, check_fn):
+                rec["detail"] = none
+                log.append(rec)
+                continue
+            fmt = {"links": rec.get("links", 0), "id": post["id"], "unlinked": rec.get("unlinked", 0)}
+            rec.update(result="planned", detail=planned.format(**fmt), done=done.format(**fmt))
+            log.append(rec)
+        except NoAccess as exc:
+            log.append({"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "no access", "detail": str(exc)})
+            b.batches.clear()
+            singles = []
+            break
+        except Exception as exc:  # one post failing must not stop the rest
+            log.append({"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "error",
+                        "detail": f"{type(exc).__name__}: {str(exc)[:200]}"})
+    singles += [(j, None) for j in jobs if j["fix"] not in BATCH_ORDER]
+    stop = any(r["result"] == "no access" for r in log)
+    for batch in b.ordered():
+        if not apply or stop:
+            for c in batch.changes:
+                c["rec"].pop("done", None)
+            continue
+        try:
+            save_batch(ctx, site, wp, batch, keep, cache)
+        except NoAccess as exc:
+            for c in batch.changes:
+                c["rec"].update(result="no access", detail=str(exc))
+            stop = True
+            continue
+        except Exception as exc:
+            for c in batch.changes:
+                c["rec"].update(result="error", detail=f"{type(exc).__name__}: {str(exc)[:200]}")
+            continue
+        recs = [c["rec"] for c in batch.changes]
+        if any(r.get("post_id") for r in recs if r["result"] in COUNTED):
+            first_save = first_save or time.monotonic()
+            pending += [r for r in recs if r["result"] == "saved"]
+            if not any(r.get("kept_modified") for r in recs if r["result"] in COUNTED):
+                moved += 1
+            time.sleep(max(POLITE_PAUSE, site.fix_pause))
+    touched = {k for k, batch in b.batches.items() if any(c["rec"]["result"] in ("saved", "unconfirmed", "planned") for c in batch.changes)}
+    for job, _ in singles:
+        if stop:
+            break
         fix = job["fix"]
         try:
             if fix in NON_SUBSTANTIVE and (not keep or fix in ALWAYS_CAPPED) and moved >= cap:
                 # not a verdict on the page: deferred jobs are not recorded, so the next run (or day) tries again
-                rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
-                       "detail": f"{cap} saves that move a modified date already made on {site.domain} today "
-                                 "(non_substantive_daily_cap)" + ("" if fix in ALWAYS_CAPPED else
-                                                                 "; the AEO helper (infra/install_helper.py) lets these fixes keep dates")}
-            elif fix != "internal_links" and (held := _sibling_hold(site, job["url"], ctx.day)):
-                rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "deferred",
-                       "detail": held}
-            elif fix != "internal_links" and norm_url(job["url"]) in touched:
-                rec = {"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "deferred",
-                       "detail": "the post was already edited this run"}
-            elif fix == "internal_links":
-                rec = link_one(ctx, site, wp, job, apply, touched, corpus, rank, keep=keep)
-                if listing_failed and rec["result"] == "skipped":
-                    rec["result"] = "deferred"   # the post list could not be read: not a verdict on this wording
-            elif fix == "affiliate_rel":
-                rec = affiliate_one(ctx, site, wp, job, apply, keep=keep)
+                rec = deferred(job, f"{cap} saves that move a modified date already made on {site.domain} today "
+                                    "(non_substantive_daily_cap)" + ("" if fix in ALWAYS_CAPPED else
+                                                                     "; the AEO helper (infra/install_helper.py) lets these fixes keep dates"))
+            elif fix != "duplicate_draft" and (held := b.hold(job["url"])):
+                rec = deferred(job, held)
+            elif fix == "duplicate_draft" and (held := _sibling_hold(site, job["url"], ctx.day)):
+                rec = deferred(job, held)
+            elif norm_url(job["url"]) in touched:
+                rec = deferred(job, "the post was already saved this run (this fix is not part of that save)")
             elif fix == "meta_trim":
                 rec = meta_one(ctx, site, wp, job, apply, keep=keep)
-            elif fix == "internal_redirect":
-                rec = redirect_one(ctx, site, wp, job, apply, keep, eligible, finals)
             elif fix == "duplicate_draft":
                 rec = draft_one(ctx, site, wp, job, apply)
                 if apply and (rec["result"] == "live" or rec.get("resolved")):
@@ -1659,7 +2478,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                                          f"({type(exc).__name__}): the next post listing brings them up to date")
             else:
                 rec = apply_one(ctx, site, wp, job, apply, keep=keep)
-            if fix != "internal_links" and rec.get("result") in ("saved", "unconfirmed", "planned"):
+            if rec.get("result") in ("saved", "unconfirmed", "planned"):
                 touched.add(norm_url(job["url"]))   # one edit per post per run
         except NoAccess as exc:
             log.append({"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "no access", "detail": str(exc)})
@@ -1667,11 +2486,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         except Exception as exc:  # one post failing must not stop the rest
             rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "error",
                    "detail": f"{type(exc).__name__}: {str(exc)[:200]}"}
-        if apply and rec.get("post_id") and rec["result"] in COUNTED:
+        if apply and rec.get("post_id") and rec["result"] in COUNTED and not rec.get("at"):
             # when the save went out (UTC): publish-index tells this save's sitemap lastmod from a later real edit
             rec["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         log.append(rec)
-        ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
         if fix in NON_SUBSTANTIVE and not rec.get("kept_modified") and (
                 rec["result"] in ("saved", "unconfirmed", "planned")
                 or fix in ALWAYS_CAPPED and (rec["result"] in COUNTED or bool(rec.get("after")))):
@@ -1681,26 +2499,44 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             if rec["result"] == "saved":
                 pending.append(rec)
             time.sleep(max(POLITE_PAUSE, site.fix_pause))
+    for rec in log:
+        rec.pop("done", None)
+        if rec.get("result") != "no access":
+            ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
     if pending:
         recheck(pending, first_save)
         for rec in pending:
             ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} live check: HTTP {rec.get('live_status')}")
+    if info:
+        for r in info:
+            ctx.log(f"[{site.domain}] {r['fix']:<11} info     {r['url']} {r['detail']}")
     hidden = [r["url"] for r in log if r.get("detail") == HIDDEN_FAQ]
     if apply and hidden:
         store.add_action(site.domain, (f"{len(hidden)} posts have" if len(hidden) != 1 else "1 post has") + " FAQPage markup in WordPress that never reaches the live page: "
                          "find the plugin or theme setting that strips <script> from post content, e.g. "
                          f"{hidden[0]}", "fix", ctx.owner, link=hidden[0],
                          evidence=f"{len(hidden)} posts on {ctx.day}", key=f"hidden-faqpage-{site.domain}")
+    if apply and info:
+        store.add_action(site.domain, f"{len(info)} link(s) the engine fixed came back in their posts (e.g. a Link Whisper keyword "
+                         f"link): {info[0]['detail'][:300]} ({info[0]['url']})", "fix", ctx.owner, link=info[0]["url"],
+                         evidence=f"{len(info)} on {ctx.day}; data/fixes/{site.domain}.json result info", when=ctx.day,
+                         key=f"links-came-back-{site.domain}")
     stored = pruned = None
     if apply:
         stored = recheck_stored(site, ctx.day)
         if stored["rechecked"]:
             ctx.log(f"[{site.domain}] earlier saves checked again past page caches: {stored['rechecked']}, {stored['live']} now live")
         history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
-        store.write_json(store.data("fixes", f"{site.domain}.json"), history + [r for r in log if r["result"] not in ("planned", "deferred")])
+        store.write_json(store.data("fixes", f"{site.domain}.json"),
+                         history + [r for r in log if r["result"] not in ("planned", "deferred")] + info)
         pruned = prune_backups(site.domain, ctx.day)
         if pruned:
             ctx.log(f"[{site.domain}] {pruned} backups older than {BACKUP_KEEP_DAYS} days removed (WordPress keeps revisions)")
+    if cache is not None:
+        try:
+            cache.write()
+        except OSError as exc:
+            ctx.log(f"[{site.domain}] corpus cache not written ({type(exc).__name__})")
     path = store.path("reports", str(ctx.day), "fix-log.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
     new_file = not path.exists()
@@ -1708,9 +2544,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         w = csv.DictWriter(f, fieldnames=["date", "site", "url", "target", "fix", "result", "detail"], extrasaction="ignore")
         if new_file:
             w.writeheader()
-        for r in log:
+        for r in log + info:
             w.writerow({**r, "site": site.domain})
-    out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log}
+    out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log,
+           **out_extra}
+    if info:
+        out["info"] = info
     if no_save:
         out["listing"] = "skipped: daily cap reached"
     if broken:
@@ -1770,12 +2609,10 @@ def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) 
     elif not apply:
         rec.update(result="planned", detail=f"would remove {n} engine link(s), keeping the text")
     else:
-        backup = store.path("backups", site.domain, f"{post['id']}-{ctx.day}-unlink.html")
-        if not backup.exists():
-            store.write_text(backup, post["raw"])
+        backup = write_backup(site, post["id"], ctx.day, ["unlink"], post["raw"])
         keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
         kept = _save(wp, post, new, keep)
-        rec.update(result="saved", kept_modified=kept, backup=str(backup.relative_to(store.path())).replace("\\", "/"),
+        rec.update(result="saved", kept_modified=kept, backup=backup,
                    detail=f"removed {n} engine link(s), text kept" + _date_note(keep, kept))
         time.sleep(2)
         live = fetch_as(busted(source), "Googlebot")

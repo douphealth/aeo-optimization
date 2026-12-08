@@ -19,7 +19,7 @@ const KINDS = {
   refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
 };
-const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "duplicate_draft", "refresh"];
+const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "refresh"];
 // the owner's SEO title and meta description (aeo/modules/seo_meta.py refuses the same)
 const SEO_MAX = { title: 60, description: 155 };
 const URL_MAX = 300;

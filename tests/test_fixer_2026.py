@@ -247,7 +247,7 @@ def test_with_the_helper_fixes_keep_dates_are_not_capped_and_are_checked_once_af
     assert [r["result"] for r in out["log"]] == ["live", "live", "live"] and out["applied"] == 3 and out["keep_modified"] is True
     assert wp.saved == [(3, True), (2, True), (1, True)]                      # busiest first, all with keep_modified
     assert all(r["kept_modified"] is True and r["live_status"] == 200 for r in out["log"])
-    assert store.path("backups", "example.com", f"3-{DAY}-affiliate_rel.html").read_text(encoding="utf-8") == \
+    assert fixer.read_backup(store.path("backups", "example.com", f"3-{DAY}-affiliate_rel.html.gz")) == \
         f'<p>Pick <a href="{AMZ}&amp;n=3">this</a>.</p>'
     # the politeness pause (fix_pause 2.0) per save; the re-check bypasses page caches, so no wait for them after
     assert clock.slept == [2.0, 2.0, 2.0]
@@ -325,8 +325,10 @@ def test_one_edit_per_post_per_run_across_affiliate_and_link_fixes(tmp_path, mon
     store.write_json(store.data("links", "example.com.json"), {"suggestions": [
         {"target": "https://example.com/silver-sword/", "anchors": ["Philodendron Silver Sword"], "sources": [{"url": source["link"]}]}]})
     out = fixer.run(ctx, SITE, apply=True)
-    assert [(r["fix"], r["result"]) for r in out["log"]] == [("affiliate_rel", "live"), ("internal_links", "deferred")]
-    assert wp.saved == [(3, True)]
+    # merged: one fresh copy, one save, one backup naming both fixes, one live check covering both
+    assert [(r["fix"], r["result"]) for r in out["log"]] == [("affiliate_rel", "live"), ("internal_links", "live")]
+    assert wp.saved == [(3, True)] and 'rel="sponsored"' in wp.posts[0]["raw"] and "aeo-link" in wp.posts[0]["raw"]
+    assert {r["backup"] for r in out["log"]} == {f"backups/example.com/3-{DAY}-affiliate_rel+internal_links.html.gz"}
 
 
 def test_plan_waits_for_a_new_audit_after_a_fix_and_a_week_after_a_skip(tmp_path, monkeypatch):
@@ -369,7 +371,8 @@ def test_faq_schema_keeps_the_date_but_answer_box_never_asks():
             self.called = (kind, post_id, content)
     plain = Plain()
     assert fixer._save(plain, {"kind": "posts", "id": 2}, "c", keep=False) is False and plain.called == ("posts", 2, "c")
-    assert fixer.NON_SUBSTANTIVE == ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "duplicate_draft")
+    assert fixer.NON_SUBSTANTIVE == ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect",
+                                     "internal_404", "duplicate_draft")
     assert "answer_box" not in fixer.NON_SUBSTANTIVE
 
 
