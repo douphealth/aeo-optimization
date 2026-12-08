@@ -68,6 +68,14 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   current finding (`current_keys`, C6) and the action's key is not among them. Opt in only a module that recomputes
   all its findings (today gsc, bing, monetize, links, opportunities, triage, and the crawler's robots.txt actions
   `crawler monitor:robots`, only on runs that read robots.txt and the whole sitemap), never an event-style one.
+  Event-style owner asks expire only through `priority.expire_events` (C17.C): sources in `EXPIRE_SOURCES`, never
+  P1/P2, valued or a blocker (`EXPIRE_NEVER`), not raised for 7+ days and over 3 clean runs of their step (a skipped,
+  capped or bot-walled run is not clean). Never add a C6 source to it.
+- The owner queue (C17.C): same source + same words is one row; a cross-site template is one row (`group`) that one
+  decision closes everywhere (`store.close_group`) only when it points at one third-party link (`store.site_free`);
+  asks that depend on each site's data stay per site. Rows closed with another site's decision say "closed with
+  #id", never a change of their own. The default dashboard view and the Monday post show only P1/P2 and valued rows
+  (`priority.in_focus`), the rest behind "show all"; a template is led by its best row (`priority.group_lead`).
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
   Drafts (Reddit replies, outreach) are for the owner to review and send by hand.
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
@@ -126,6 +134,15 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   site (Bing API pull with every weekly bucket, daily Search Console rows joining the 16-month file, GA4 not 403 or
   thresholded). A run stopped mid-save leaves `saving`: the next run settles it before any new write; `unprune` never
   overwrites a value someone else set and never frees a slot of the day's cap.
+- Owner edits (prune, consolidate) are judged by what a WordPress revision did (`aeo/revisions.py`, C17.A): every
+  visible word counts wherever it stands (callouts, tables, quotes, a changed number counts 3 words); only product boxes
+  (BOX_MARK), shortcodes, short affiliate CTA lines, links, markup and written dates do not. Saves and revisions match
+  one to one, quiet revisions first; only a save that writes words (or one stamped at the revision's time) explains
+  a revision that changed words; 25+ unexplained words is an owner edit. Unreadable, unkept, trimmed (oldest kept
+  revision inside the window) or unmeasurable revisions, and a moved date with no revision whose text differs from
+  the newest, stay owner edits (fail closed); every write judges the post again; stored reviews only steer planning.
+- Only the GA4 properties sites.yaml configures now count: read GA4 fields of meta.json through
+  `searchdata.read_meta` / `current_meta`, never the raw file (C17.B); a removed property never blocks or asks.
 - Parallel steps (`cli.PARALLEL_STEPS`, 4 sites at a time, pull too): a module may join only if it touches its own
   site's files and remote properties and writes shared files only through `store` helpers (store.LOCK). Never `fix`,
   `refresh`, `prune`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,

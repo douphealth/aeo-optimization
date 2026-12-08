@@ -32,6 +32,21 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 - **Not built**: alt text (47 images without alt on the six helper sites, all with only a file name to go on) and
   structured data (every sampled page already has Article, author Person, BreadcrumbList, WebSite, Organization).
 
+## Engine v8 gates: 2026-12-08
+
+- **Owner edits judged by what they did** ([`aeo/revisions.py`](aeo/revisions.py)): pruning and merging no longer
+  treat every recent save as yours. With the site's WordPress login the engine reads the post's revisions and counts
+  one as your edit only when it changed 25+ words you can see (anywhere: callouts, tables, quotes, a changed price or number counts as 3 words) that
+  no engine or sibling save that writes text explains; links, product boxes, shortcodes, markup and date refreshes
+  never count. Revisions it cannot read, or a trimmed revision history, still count as yours.
+- **Removed GA4 properties no longer block**: only the properties sites.yaml lists now count (gearuptofit.com
+  375653719 and frenchyfab.com 409497113 were removed on 2026-12-08); the pull drops their old errors.
+- **A shorter to-do list**: the same ask from the same source is one row; an ask about the same third-party page on
+  several sites (e.g. Amazon Content Partners on 8 sites) is one row that one Done closes everywhere (asks about each
+  site's own pages stay per site); publish-to-index, entity and lost-citation asks not raised again for 7 days over 3
+  clean runs close as expired (never a blocker such as an error page or a noindex). The dashboard and the Monday post
+  show P1/P2 and valued items; the rest is behind "Show all".
+
 ## Pages from real demand, and keep only what works: 2026-12-08
 
 - **Demand briefs** ([`aeo/modules/demand.py`](aeo/modules/demand.py), Thursday after the entity audit,
@@ -529,7 +544,7 @@ The rules from the skills, enforced in code:
   - keeps a backup and a WordPress revision;
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
-- `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click and under 20 impressions over the stored 16-month history, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, unedited for 90, outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
+- `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click and under 20 impressions over the stored 16-month history, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, not edited by the owner for 90 (a WordPress revision counts when it changed 25+ visible words that no engine save writing text explains; links, product boxes, markup and date refreshes never do), outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
 - `demand_draft` creates WordPress posts with status draft only (checked after the save, set back to draft if
   WordPress reports anything else and read again; a post still not a draft is recorded and goes to the owner as an
   action and a DM at once), at most one a site a week; it never edits or publishes a live post.
