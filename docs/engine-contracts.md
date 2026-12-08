@@ -501,3 +501,69 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   module, the dashboard or the control API reads, older than their keep window: `data/fixes/plans/<domain>-<day>.json`
   (30 days) and opportunity snapshots `data/search/<domain>/snapshots/<day>.json` older than 63 days, always keeping
   the newest one at least 21 days old (the one `opportunities._snapshot` reads). Nothing else is deleted.
+
+## C14.D Demand briefs (`aeo/modules/demand.py`, auto_fix kind `demand_draft`; owner decision 2026-12-08)
+- Step `demand`: Thursday, right after `entity` (cli `_weekday_steps`, caught up like the other weekday steps);
+  `python -m aeo demand [--apply]`. In `cli.WRITES` (it may create drafts), so pending decisions apply first and a
+  paused site is skipped. Drafts only from the autopilot or `--apply`, never with `--no-fix`.
+- Input: the page x query windows `data/search/<domain>/gsc_queries.csv`, `gsc_queries_prior.csv` and
+  `windows/*.csv`, newest first, never overlapping, up to 90 days (56 today: the archive is kept 150 days but its
+  windows overlap the current and prior ones); branded queries (sites.yaml `brand_names`, the domain's first label)
+  are left out. Pages: `data/audit/<domain>.json` (title, H1, slug, intro, FAQ questions) and, when the fixer has
+  cached it, `.cache/wp/<domain>.json.gz` (aeo/corpus.py: every post's prose); H2s of the pages a brief targets are
+  read live (at most 15 pages a site a run; a failed read is "not read", never "none").
+- Topics: queries cluster on IDF-weighted key words (weights over the site's own queries, so "plant" on a plant site
+  glues nothing): a query joins the topic of a more-searched head query when it shares 60% of the weight and two key
+  words, or is the head with a modifier. One brief per topic; expand topics on one page merge into one brief; new-page
+  topics sharing 34% of the weight merge. H2s come from the distinct questions (a variant whose key words another
+  heading holds is not a section); an H2 the target already has is left out; at most 6 (new) or 3 (expand).
+- Opportunity: 50+ impressions; no page with 10%+ of the topic's impressions in the top 10; no page whose title, H1,
+  slug or H2s hold 80% of the topic's weighted key words; no post whose text (50+ words) has TF-IDF similarity 0.45+.
+  Expand: the page Google shows most for it, when it is in the top 20 with any key word or holds half of them; else
+  the nearest page holding half of them. Otherwise new page.
+- `data/demand/<domain>.json`: `{"updated", "coverage": {"days", "start", "end", "windows"}, "stats", "counts": {"new",
+  "expand", "asked"}, "briefs": [...], "drafts": [...], "last_new_page", "draft_status"}`. A brief: `key` ("demand expand
+  <norm url>" or "demand new <stems>", stable across runs), `type` new|expand, `head`, `why`, `impressions`, `clicks`,
+  `days`, `best_position`, `best_page`, `ranking_page`, `ranking_position`, `queries` [{query, impressions, clicks,
+  position}] (top 15), `outline`, `first_hand`, `est_clicks` (impressions per 28 days x 1.8%, the CTR at position 10;
+  0 when counted in another ask), `target`/`existing_h2`/`h2_read`/`section` (expand) or `title`/`nearest` (new),
+  `links_from`, `links_to`, `status` asked|held|covered, `action`, `held`, `covered_by`, `draft`.
+  `reports/<day>/demand-<domain>.md` holds every brief in full; the channel post is `reports/<day>/demand.md`.
+- Owner actions: source `demand`, owner the configured owner, `key` the brief's key, `impact` its `est_clicks`;
+  priority.py values it in clicks/28d at low confidence. Top 3 briefs a site; a new page only when the last one was
+  raised 30+ days ago (`last_new_page`). A brief whose page has an open `seo:questions` ask, or whose query an open
+  `seo:questions`/`seo:gap` ask quotes, raises nothing (`status` covered); nor does a key the owner closed in the last
+  90 days (`status` closed; a sweep close "not re-detected" does not count), nor a new-page topic sharing a third of
+  its key words with one already asked (`new_topics`: another wording of the same page). `current_keys: {"demand":
+  [...]}` lists every brief's keys, held ones too (C6).
+- Drafts (`demand_draft` in the site's fixes, an AI provider available, WordPress with WP_AUTH): one a site per 7
+  days, a new page one per 30 days; the top asked brief, an expand brief before a new page with under twice its
+  impressions. The model returns JSON (title, intro, sections of paragraphs and bullets); the engine escapes all of it
+  (no model markup), turns every sentence with a digit into `[CHECK THIS NUMBER: ...]`, ends each section without one
+  with an `[ADD YOUR EXPERIENCE: ...]` from the brief, and refuses a text with a first-person claim. `POST
+  /wp/v2/posts` with `status: draft` (comments and pings closed); a reported status other than draft is set back to
+  draft at once and recorded with a warning. A draft record: `{date, key, type, head, target, post_id, status, title,
+  result, drafted_by, edit}`; failed or refused attempts are recorded without `post_id` and do not use the week.
+
+## C14.W What works (`aeo/modules/impact.py` `what_works`, `switch_off`; owner decision 2026-12-08)
+- Runs inside `impact` (Monday). `data/impact/<domain>.json` gains `"works": {kind: row}`; the dashboard payload
+  carries it as `impact[<domain>].works` (Results → "What works").
+- Kinds: internal_links, internal_redirect, internal_404, meta_trim, affiliate_rel, faq_schema, duplicate_draft,
+  prune_noindex, content_tier_a, consolidate, refresh, demand_draft, plus any other `fix:<kind>` change. A kind's
+  units come from the impact change list (`fix:<kind>` records from data/fixes and published refreshes) and
+  `data/prune/<domain>.json`; a kind that writes `{"fix": "<kind>", "result": "live"|"saved"|"unverified", "date",
+  "target" or "url"}` into data/fixes is measured with no further change.
+- Data: Search Console page clicks and impressions per Monday week (gsc_page_daily.csv for the weeks it covers
+  whole, else gsc_page_weekly_16m.csv up to its last whole week); GA4 AI referrals per landing page
+  (ai_referrals_history.csv); AI-answer citations per page (data/answers/<domain>/*.jsonl, whole weeks only). A
+  source without data is "n 0, no data source", never zeros.
+- Row: `{"units", "mixed", "confounded", "waiting", "clicks"|"impressions"|"ai_referrals"|"ai_citations": {"n",
+  "effect" (mean log1p difference in differences), "ci95", "ci99", "effect_pct", "ci95_pct"}, "primary", "verdict"
+  (helps | no effect | hurts | not enough data | held | not judged), "why", "note" (hygiene), "switch" (why a hurting
+  kind stayed on), "switched_off" (decision id)}`.
+- Switch-off: `control.record("fix", "<domain>:<kind>", "disable", by="engine:impact", note=<JSON evidence>)`, then
+  `control.apply_settings`; one owner-inbox message (owner_dm, module "impact"). Conditions: verdict hurts, the 99%
+  interval's upper end below log(0.95), the previous weekly run's verdict for the kind also hurts (the stored `works`),
+  impressions not helped (95%), no evaluation hold, kind in `control.FIXES` and switched on for the site, not hygiene
+  (affiliate_rel), not prune_noindex/demand_draft (not judged) and not consolidate (owner's call: it retires pages by
+  design), and no owner `enable` after an engine `disable` of the same switch.

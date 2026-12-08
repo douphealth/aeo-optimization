@@ -37,6 +37,7 @@
   const main = document.getElementById("main");
   const FIXES = ["faq_schema", "internal_links", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "answer_box", "refresh", "prune_noindex"];
   const FIX_LABEL = { faq_schema: "FAQ schema", internal_links: "Internal links", meta_trim: "Trim long descriptions", internal_redirect: "Fix redirecting links", internal_404: "Fix links to 404s", duplicate_draft: "Draft duplicate copies", answer_box: "Answer boxes", refresh: "Auto-publish refreshes", prune_noindex: "Noindex pages with no traffic" };
+  FIXES.push("demand_draft"); FIX_LABEL.demand_draft = "Draft pages from search demand (drafts only)";
   const STEP = {
     control: "Apply your decisions", pull: "Search data pull", doctor: "Data freshness check", crawl: "Crawler check + page audit",
     answers: "AI answers", alert: "Lost-citation alert", "bing-submit": "Bing URL submission", fix: "WordPress fixes", standup: "Daily standup",
@@ -2283,6 +2284,21 @@
         .map(([k, label]) => h("div", { class: "card" }, h("h3", null, label), h("ul", { class: "plain" }, other[k].map((a) => h("li", null, `#${a.id} ${a.owner}: ${a.action}`)))));
       out.push(section(`${siteName(d)}: 90-day plan`, sub, phaseCards, streams.length ? [h("div", { class: "gap" }), h("div", { class: "cards" }, streams)] : null));
     }
+    // what works: every engine change kind against matched unchanged pages, 28 days before and after (aeo/modules/impact.py)
+    const works = bySite(Object.entries(DATA.impact || {}).flatMap(([d, x]) => Object.entries((x && x.works) || {})
+      .filter(([, v]) => v && v.units).map(([k, v]) => ({ ...v, kind: k, site: d }))));
+    const pctTxt = (x) => (x === null || x === undefined ? "—" : (x >= 0 ? "+" : "") + Math.round(x * 100) + "%");
+    if (works.length) out.push(section("What works", "Each kind of engine change, measured on the changed pages against unchanged pages of the same site with the same trend, 28 days before and after (est., correlation not proof). A kind that hurts with confidence is switched off by the engine; switch it back on in Controls.",
+      table([
+        { key: "site", label: "Site", render: (r) => siteName(r.site) },
+        { key: "kind", label: "Change", render: (r) => badge(FIX_LABEL[r.kind] || r.kind, "info") },
+        { key: "units", label: "Pages changed", num: true },
+        { key: "n", label: "Measured", render: (r) => num(((r[r.primary || "clicks"] || {}).n) || 0), sort: (r) => ((r[r.primary || "clicks"] || {}).n) || 0 },
+        { key: "effect", label: "Est. effect", render: (r) => { const p = r[r.primary || "clicks"] || {}; return p.effect_pct === undefined ? "—" : `${pctTxt(p.effect_pct)} ${r.primary}`; } },
+        { key: "ci", label: "95% interval", render: (r) => { const c = (r[r.primary || "clicks"] || {}).ci95_pct; return c ? `${pctTxt(c[0])} to ${pctTxt(c[1])}` : "—"; } },
+        { key: "verdict", label: "Verdict", render: (r) => badge(r.switched_off ? "hurts: switched off" : r.verdict, r.verdict === "helps" ? "good" : r.verdict === "hurts" ? "bad" : "muted") },
+        { key: "why", label: "Why", cls: "title-cell", render: (r) => [r.why || "", r.note ? ` ${r.note}` : "", r.switch ? ` ${r.switch}` : ""].join("") },
+      ], works, state.plan, ["wsort", "wdir", "wpage"], null, { pageSize: 30, id: "t-works" })));
     const imp = bySite(DATA.impact_rows || []);
     out.push(section("Impact", "Before/after Search Console clicks for every change, against the rest of the site over the same windows. Correlation, not proof.",
       imp.length ? table([

@@ -1724,7 +1724,7 @@ def collect(today: date | None = None) -> dict:
             plans[d] = {k: pl.get(k) for k in ("updated", "headline", "headline_value", "phases", "other")}
         im = _json(store.data("impact", f"{d}.json"), {}) or {}
         if isinstance(im, dict) and isinstance(im.get("changes"), list):
-            impact[d] = {"updated": im.get("updated"), "by_type": im.get("by_type") or {}}
+            impact[d] = {"updated": im.get("updated"), "by_type": im.get("by_type") or {}, "works": im.get("works") or {}}
             impact_rows += [{**c, "site": d} for c in im["changes"][-150:] if isinstance(c, dict)]
 
         scored = [p for p in pages if isinstance(p.get("score"), (int, float))]

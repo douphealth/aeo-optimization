@@ -20,6 +20,8 @@ GitHub Actions runs on schedule (`.github/workflows/aeo-autopilot.yml`).
 | search-console-seo | `aeo/modules/gsc.py` (runs `aeo/vendor/search_console_seo/gsc_analyze.py`) | `python -m aeo gsc` |
 | new-business-pitch-builder | `aeo/modules/pitch.py` (runs `aeo/vendor/pitch_builder/build_pitch.py`); its method drives `plan.py` | `python -m aeo pitch …`, `python -m aeo plan` |
 | portfolio-growth-command-center | `aeo/modules/triage.py` (runs `aeo/vendor/portfolio_growth/classify_url_inventory.py`); `fixer.py` gates writes with its `validate_action_plan.py` | `python -m aeo triage` |
+| (owner decision 2026-12-08: pages from real demand) | `aeo/modules/demand.py` (briefs; WordPress drafts with `demand_draft`) | `python -m aeo demand [--apply]` |
+| (owner decision 2026-12-08: keep only what works) | `aeo/modules/impact.py` (`what_works`, `switch_off`) | `python -m aeo impact` |
 | none: revenue per organic visit, measured in GA4 (morning cadence, after `alert`; no API calls) | `aeo/modules/revenue.py` (reads `data/search/<domain>/ga4_revenue.json`, writes `data/revenue/<domain>.json` and `portfolio.json`; `plan.py` reads its value per visit; shapes in `docs/engine-contracts.md` C9) | `python -m aeo revenue` |
 | none: GEO/AEO evidence per site (morning cadence, after `revenue`; no API calls) | `aeo/modules/geo.py` (reads only files other modules wrote; writes `data/geo/<domain>.json`) | `python -m aeo geo` |
 
@@ -109,6 +111,12 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   `refresh`, `prune`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,
   answerability). `aeo/housekeeping.py` deletes only per-run artefacts no code reads; keep history files plain text
   (gzip defeats git's delta compression: measured 2x the packed growth).
+- Demand briefs cluster query variants into one topic: one page or one section per topic, never per variant; a new
+  page is asked at most once per site per 30 days, and an engine draft (`demand_draft`) is a WordPress draft only,
+  with first-hand placeholders, never published by the engine.
+- "What works" switches a kind off only on a 99% loss of 5%+ over 20+ pages against a matched control in two weekly
+  runs in a row, outside update holds, never a hygiene kind or consolidation, and never again after the owner switched
+  it back on.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
   checks their hashes against `aeo/vendor/MANIFEST.json`.
 

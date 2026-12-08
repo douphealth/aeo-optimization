@@ -16,6 +16,7 @@
   prune [--apply]                               noindex pages with no traffic on sites under 50% indexed (auto_fix prune_noindex)
   unprune <url> --site D                        put a pruned page's robots field back
   refresh [--apply] [--draft]                   content refreshes: check, publish the approved ones, draft new ones
+  demand [--apply]                              briefs for searches no page answers; --apply: WordPress drafts (auto_fix demand_draft)
   decide <kind> <target> <decision> [--note ..] record an owner decision (refresh r-… approve, action 12 done, site x pause;
                                          seo_meta <url> title=… description=…; seo_meta_revert <url>)
   control                                       apply pending decisions, then publish approved refreshes
@@ -45,6 +46,7 @@ from .modules import Ctx
 from .modules import (answerability, answers, bing, citation_hunt, comparison, crawler, doctor, entity, fixer, generate, geo, gsc,
                       impact, indexation, links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit,
                       prune, refresh, revenue, standup, triage, updates, weekly)
+from .modules import demand
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -54,10 +56,12 @@ PER_SITE = {
     "bing": bing.run, "bing-submit": bing.submit_run, "triage": triage.run,
     "coord": coord.run, "revenue": revenue.run, "geo": geo.run, "prune": prune.run,
 }
+PER_SITE["demand"] = demand.run
 
 
 WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper", "prune",
           "unprune"}
+WRITES.add("demand")   # WordPress drafts (auto_fix demand_draft), never published
 CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
@@ -72,7 +76,7 @@ def _weekday_steps(d) -> list[str]:
         return list(MONDAY_STEPS)
     if wd == 1:
         return ["hunt"] + (["answerability"] if d.day <= 7 else [])  # first Tuesday of the month
-    return {2: ["panel", "compare"], 3: ["entity"], 4: ["generate"]}.get(wd, [])
+    return {2: ["panel", "compare"], 3: ["entity", "demand"], 4: ["generate"]}.get(wd, [])
 
 
 def _ran(d, names: tuple[str, ...] | None = None) -> set[str]:
@@ -153,7 +157,7 @@ def due(day, slot: str, cfg) -> list[str]:
     if any(prune.KIND in cfg.fixes_for(s) for s in cfg.sites):
         steps.append("prune")   # after triage (Mondays) and the indexation check it reads; its own cap of 10 a site a day
     steps.append("refresh")   # publishes approved refreshes daily; on Mondays (after gsc) it also drafts new ones
-    steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "generate") if s in weekly]
+    steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "demand", "generate") if s in weekly]
     return steps
 
 
@@ -274,6 +278,9 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                 res = fixer.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "prune":
                 res = prune.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
+            elif step == "demand":    # briefs always; WordPress drafts only from the autopilot or --apply, never with --no-fix
+                res = demand.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
+                                 and not getattr(args, "no_fix", False))
             elif step == "refresh":
                 auto = getattr(args, "autopilot", False)
                 res = refresh.run(ctx, site, apply=(getattr(args, "apply", False) or auto) and not getattr(args, "no_fix", False),

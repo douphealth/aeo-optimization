@@ -21,6 +21,7 @@ by_type keeps the unconfounded lifts (`lifts`), which the 90-day plan blends int
 from __future__ import annotations
 
 import csv
+from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
@@ -266,7 +267,10 @@ def run(ctx: Ctx, site: Site) -> dict:
                    "median_lift": round(median(v["lifts"]), 3) if v["lifts"] else None, "click_gain": round(v["gain"], 1),
                    "lifts": [round(x, 3) for x in v["lifts"]], "early": v["early"]}
                for t, v in by_type.items()}
-    store.write_json(store.data("impact", f"{site.domain}.json"), {"updated": str(day), "changes": measured, "by_type": summary})
+    works = what_works(ctx, site, measured)
+    switched = switch_off(ctx, site, works, prev=state.get("works") if isinstance(state.get("works"), dict) else None)
+    store.write_json(store.data("impact", f"{site.domain}.json"), {"updated": str(day), "changes": measured, "by_type": summary,
+                                                                    "works": works})
     done = [m for m in measured if m.get("status") == "measured"]
     mixed = [m for m in done if m.get("confounded")]
     clean = [m for m in done if not m.get("confounded")]
@@ -304,5 +308,337 @@ def run(ctx: Ctx, site: Site) -> dict:
     if mixed:
         names = sorted({n.strip() for m in mixed for n in m["confounded"].split(",")})
         lines.append(f"{len(mixed)} measurements overlap {', '.join(names[:2])}: listed in the data, not counted as wins or losses.")
+    verdicts = Counter(v.get("verdict") for v in works.values() if v.get("units"))
+    if verdicts:
+        lines.append("What works (28 days vs matched unchanged pages): " + " · ".join(f"{n} {v}" for v, n in sorted(verdicts.items()))
+                     + (f" · switched off: {', '.join(k for k, v in works.items() if v.get('switched_off'))}" if switched else ""))
     lines.append("Gain = clicks after minus clicks before scaled by the rest of the site's change. Correlation, not proof.")
-    return {"changes": len(changes), "measured": len(done), "new": len(added), "post": publish(ctx, "impact", site, lines)}
+    return {"changes": len(changes), "measured": len(done), "new": len(added), "switched_off": len(switched),
+            "post": publish(ctx, "impact", site, lines)}
+
+
+# ---------------- what works: every engine change kind against a matched control (owner decision, 2026-12-08) ----------------
+#
+# Unit: one page and one kind, at the first change of that kind on the page (a link fix counts on its target). Its
+# windows, in whole Monday weeks: PRE the 4 weeks before the change's week, POST the 4 weeks from the first week that
+# starts SETTLE_DAYS+ after the change (Google needs time to recrawl), TREND the 4 weeks before PRE. A unit is left out
+# when its page had a change of another kind (or an owner edit) inside TREND..POST (mixed), or that span overlaps a
+# Google core or spam rollout (confounded). Control: for each unit and metric, the CONTROLS_PER_PAGE pages of the same
+# site with no tracked change inside the unit's span whose PRE level and PRE-vs-TREND trend (log1p) are closest.
+# Effect per unit = (log1p POST - log1p PRE) of the page minus the same for its controls' mean (difference in
+# differences, so a sitewide swing and the page's own pre-trend are not credited to the change). Per kind: the mean
+# effect over units whose page had any data in the metric, with a t interval (normal approximation with a small-sample
+# correction). Units share controls and dates, so the interval is approximate; that is why a switch-off asks for more
+# than a "hurts" verdict.
+#
+# Verdict per kind and site, on clicks (impressions when fewer than WORK_MIN_PAGES pages have clicks): not enough data
+# (fewer than WORK_MIN_PAGES units with a full POST window), helps / hurts (95% interval above / below 0), no effect.
+# Automatic switch-off (control.record, by "engine:impact", shown on the dashboard and undone there): "hurts" with the
+# 99% interval wholly below a SWITCH_MIN_LOSS loss in this and the previous weekly run, impressions not helped, outside
+# every update hold, only for a kind the site has switched on and that control.FIXES knows, never for a hygiene kind or
+# consolidation (OWNER_ONLY), and never again after the owner switched it back on. "No effect" only reports.
+
+WORK_KINDS = ("internal_links", "internal_redirect", "internal_404", "meta_trim", "affiliate_rel", "faq_schema",
+              "duplicate_draft", "prune_noindex", "content_tier_a", "consolidate", "refresh", "demand_draft")
+WORK_MIN_PAGES = 20
+WORK_WEEKS = 4
+CONTROLS_PER_PAGE = 5
+SWITCH_MIN_LOSS = 0.05        # a switch-off needs the 99% interval below a 5% loss
+Z95, Z99 = 1.96, 2.576
+ENGINE_BY = "engine:impact"
+HYGIENE = {"affiliate_rel": 'Google asks for rel="sponsored" on affiliate links: required hygiene, reported, never switched off'}
+# measured and reported, but a switch-off is the owner's call: consolidation retires pages by design, so the pages a
+# record names may lose clicks while the site gains
+OWNER_ONLY = {"consolidate": "consolidation retires pages by design: reported for the owner, never switched off by the engine"}
+NOT_PER_PAGE = {
+    "prune_noindex": "a noindexed page leaves the index by design, so its own clicks fall to zero: a per-page effect says "
+                     "nothing about the site; counted, not judged",
+    "demand_draft": "an engine draft is not live; the owner publishes it by hand as a new page or section, with no "
+                    "before period to compare; counted, not judged",
+}
+METRICS = ("clicks", "impressions", "ai_referrals", "ai_citations")
+
+
+def _monday(d: date) -> date:
+    return d - timedelta(days=d.weekday())
+
+
+def _complete_weeks(start: date, end: date) -> set[date]:
+    w, out = _monday(start) + (timedelta(days=7) if start.weekday() else timedelta(0)), set()
+    while w + timedelta(days=6) <= end:
+        out.add(w)
+        w += timedelta(days=7)
+    return out
+
+
+def search_weeks(domain: str) -> tuple[dict[str, dict[date, list[float]]], set[date]]:
+    """norm url -> Monday -> [clicks, impressions], and the weeks covered. Weeks the 120-day daily file covers whole
+    come from it (fresher); older weeks from the 16-month weekly file (pulled monthly), up to its last whole week."""
+    from ..searchdata import _read_csv, folder
+    series: dict[str, dict[date, list[float]]] = {}
+    covered: set[date] = set()
+    daily = page_daily(domain)
+    dweeks: set[date] = set()
+    if daily:
+        dweeks = _complete_weeks(date.fromisoformat(daily[0]["date"]), date.fromisoformat(daily[-1]["date"]))
+        for r in daily:
+            w = _monday(date.fromisoformat(r["date"]))
+            if w in dweeks:
+                a = series.setdefault(norm_url(r["page"]), {}).setdefault(w, [0.0, 0.0])
+                a[0] += r["clicks"]
+                a[1] += r["impressions"]
+        covered |= dweeks
+    meta = (store.read_json(folder(domain) / "meta.json", {}) or {}).get("history_16m") or {}
+    try:
+        wstart, wend = date.fromisoformat(str(meta.get("start"))), date.fromisoformat(str(meta.get("end")))
+    except ValueError:
+        wstart = wend = None
+    if wstart and meta.get("page_weeks"):
+        wweeks = _complete_weeks(wstart, wend) - dweeks
+        for r in _read_csv(folder(domain) / "gsc_page_weekly_16m.csv"):
+            try:
+                w = date.fromisoformat(r.get("week_start") or "")
+            except ValueError:
+                continue
+            if w in wweeks:
+                a = series.setdefault(norm_url(r.get("page") or ""), {}).setdefault(w, [0.0, 0.0])
+                a[0] += float(r.get("clicks") or 0)
+                a[1] += float(r.get("impressions") or 0)
+        covered |= wweeks
+    return series, covered
+
+
+def ai_weeks(site: Site) -> dict[str, tuple[dict[str, dict[date, float]], set[date]]]:
+    """GA4 AI-assistant referrals per landing page and AI-answer citations per page, per Monday week, with the weeks
+    each source covers ({} for a source with no data: missing data is never zeros)."""
+    from ..searchdata import _read_csv, folder
+    out: dict[str, tuple[dict, set]] = {}
+    rows = [r for r in _read_csv(folder(site.domain) / "ai_referrals_history.csv") if r.get("date") and r.get("landing")]
+    if rows:
+        days = sorted(r["date"] for r in rows)
+        s: dict[str, dict[date, float]] = {}
+        for r in rows:
+            w = _monday(date.fromisoformat(r["date"]))
+            u = norm_url(site.abs(r["landing"]))
+            s.setdefault(u, {})[w] = s.get(u, {}).get(w, 0.0) + float(r.get("sessions") or 0)
+        out["ai_referrals"] = (s, _complete_weeks(date.fromisoformat(days[0]), date.fromisoformat(days[-1])))
+    folder_a = store.data("answers", site.domain)
+    files = sorted(folder_a.glob("*.jsonl")) if folder_a.exists() else []
+    if files:
+        s, seen = {}, set()
+        for p in files:
+            try:
+                d = date.fromisoformat(p.stem)
+            except ValueError:
+                continue
+            seen.add(d)
+            for a in store.read_jsonl(p):
+                for c in a.get("citations") or []:
+                    if isinstance(c, dict) and site.owns(str(c.get("url") or "")):
+                        u = norm_url(c["url"])
+                        s.setdefault(u, {})[_monday(d)] = s.get(u, {}).get(_monday(d), 0.0) + 1
+        weeks = {w for w in {_monday(d) for d in seen} if all(w + timedelta(days=i) in seen for i in range(7))}
+        out["ai_citations"] = (s, weeks)
+    return out
+
+
+def _t(z: float, df: int) -> float:
+    """Student t quantile from the normal one (Cornish-Fisher, first two terms): within 1% for df >= 10."""
+    df = max(df, 1)
+    return z + (z ** 3 + z) / (4 * df) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df ** 2)
+
+
+def summarize(effects: list[float]) -> dict:
+    """Mean log effect with 95% and 99% intervals, also as % change (exp - 1)."""
+    import math
+    n = len(effects)
+    if not n:
+        return {"n": 0}
+    m = sum(effects) / n
+    sd = math.sqrt(sum((e - m) ** 2 for e in effects) / (n - 1)) if n > 1 else 0.0
+    se = sd / math.sqrt(n) if n > 1 else float("inf")
+    lo95, hi95 = m - _t(Z95, n - 1) * se, m + _t(Z95, n - 1) * se
+    lo99, hi99 = m - _t(Z99, n - 1) * se, m + _t(Z99, n - 1) * se
+    pct = lambda x: round(math.exp(x) - 1, 3) if math.isfinite(x) else None
+    return {"n": n, "effect": round(m, 4), "ci95": [round(lo95, 4), round(hi95, 4)] if n > 1 else None,
+            "ci99": [round(lo99, 4), round(hi99, 4)] if n > 1 else None,
+            "effect_pct": pct(m), "ci95_pct": [pct(lo95), pct(hi95)] if n > 1 else None}
+
+
+def _windows(d: date) -> dict[str, list[date]]:
+    cw = _monday(d)
+    post0 = _monday(d + timedelta(days=SETTLE_DAYS + 6))       # the first Monday at least SETTLE_DAYS after the change
+    return {"trend": [cw - timedelta(days=7 * k) for k in range(2 * WORK_WEEKS, WORK_WEEKS, -1)],
+            "pre": [cw - timedelta(days=7 * k) for k in range(WORK_WEEKS, 0, -1)],
+            "post": [post0 + timedelta(days=7 * k) for k in range(WORK_WEEKS)]}
+
+
+def _sum(series: dict, url: str, weeks: list[date], i: int | None) -> float:
+    """A page's total over `weeks`: series values are [clicks, impressions] (i picks one) or a plain number (i None)."""
+    s = series.get(url) or {}
+    if i is None:
+        return sum(s.get(w, 0.0) for w in weeks)
+    return sum(s[w][i] for w in weeks if w in s)
+
+
+def kind_units(measured: list[dict], site: Site) -> tuple[list[dict], dict[str, list[tuple[date, str]]]]:
+    """(units: {"kind", "url", "date"} at the first change of a kind on a page; every page's change dates and kinds)."""
+    first: dict[tuple[str, str], dict] = {}
+    touched: dict[str, list[tuple[date, str]]] = {}
+    rows = list(measured)
+    try:
+        from .prune import records as prune_records
+        rows += [{"type": f"fix:{r.get('fix') or 'prune_noindex'}", "url": r["url"], "date": r["date"]}
+                 for r in prune_records(site.domain) if isinstance(r, dict) and r.get("url") and r.get("date")
+                 and r.get("result") in ("noindexed", "revert_failed", "interrupted")]
+    except Exception:
+        pass
+    for c in rows:
+        d = _day(c.get("date"))
+        url = str(c.get("url") or "")
+        if not d or not url:
+            continue
+        t = str(c.get("type") or "")
+        kind = t[4:] if t.startswith("fix:") else t
+        k = norm_url(url)
+        touched.setdefault(k, []).append((d, kind))
+        if t.startswith("fix:"):
+            cur = first.get((kind, k))
+            if cur is None or d < cur["date"]:
+                first[(kind, k)] = {"kind": kind, "url": url, "key": k, "date": d}
+    return sorted(first.values(), key=lambda u: (u["kind"], u["date"], u["key"])), touched
+
+
+def unit_effect(u: dict, series: dict, covered: set[date], touched: dict, metric_i: int | None, pool: list[str]) -> float | str:
+    """One unit's difference-in-differences effect on one metric, or why it has none."""
+    import math
+    w = _windows(u["date"])
+    need = w["trend"] + w["pre"] + w["post"]
+    if not all(x in covered for x in need):
+        return "window"
+    span0, span1 = need[0], need[-1] + timedelta(days=6)
+    pre_t = _sum(series, u["key"], w["pre"], metric_i)
+    post_t = _sum(series, u["key"], w["post"], metric_i)
+    trend_t = _sum(series, u["key"], w["trend"], metric_i)
+    if pre_t + post_t + trend_t <= 0:
+        return "no data"
+    lvl, tr = math.log1p(pre_t), math.log1p(pre_t) - math.log1p(trend_t)
+    cands = []
+    for c in pool:
+        if c == u["key"] or any(span0 <= d <= span1 for d, _ in touched.get(c, ())):
+            continue
+        pre, trend = _sum(series, c, w["pre"], metric_i), _sum(series, c, w["trend"], metric_i)
+        cl, ctr = math.log1p(pre), math.log1p(pre) - math.log1p(trend)
+        cands.append((abs(cl - lvl) + abs(ctr - tr), c, pre))
+    if len(cands) < CONTROLS_PER_PAGE:
+        return "control"
+    cands.sort()
+    ctrl = [math.log1p(_sum(series, c, w["post"], metric_i)) - math.log1p(pre) for _, c, pre in cands[:CONTROLS_PER_PAGE]]
+    return (math.log1p(post_t) - math.log1p(pre_t)) - sum(ctrl) / len(ctrl)
+
+
+def what_works(ctx: Ctx, site: Site, measured: list[dict]) -> dict:
+    """kind -> {"units", "mixed", "confounded", "waiting", metric -> summarize(), "verdict", "why", "switched_off"}."""
+    units, touched = kind_units(measured, site)
+    series, covered = search_weeks(site.domain)
+    sources = {"clicks": (series, covered, 0), "impressions": (series, covered, 1)}
+    for name, (s, wk) in ai_weeks(site).items():
+        sources[name] = (s, wk, None)
+    hold, why_hold = updates.evaluation_hold(ctx.day, site.domain)
+    out: dict[str, dict] = {}
+    # every page the site has data for is a possible control, also for the AI metrics (a page with no AI visit is a 0)
+    pools = {name: sorted(set(series) | set(s)) for name, (s, _, _) in sources.items()}
+    for kind in list(WORK_KINDS) + sorted({u["kind"] for u in units} - set(WORK_KINDS)):
+        mine = [u for u in units if u["kind"] == kind]
+        row: dict = {"units": len(mine), "mixed": 0, "confounded": 0, "waiting": 0}
+        if kind in NOT_PER_PAGE:
+            row.update(verdict="not judged", why=NOT_PER_PAGE[kind])
+            out[kind] = row
+            continue
+        effects: dict[str, list[float]] = {m: [] for m in sources}
+        for u in mine:
+            w = _windows(u["date"])
+            span0, span1 = w["trend"][0], w["post"][-1] + timedelta(days=6)
+            if any(span0 <= d <= span1 and k != kind for d, k in touched.get(u["key"], ())):
+                row["mixed"] += 1
+                continue
+            if updates.overlaps(span0, span1):
+                row["confounded"] += 1
+                continue
+            if span1 > ctx.day:
+                row["waiting"] += 1
+                continue
+            for m, (s, wk, i) in sources.items():
+                e = unit_effect(u, s, wk, touched, i, pools[m])
+                if isinstance(e, float):
+                    effects[m].append(e)
+        for m in sources:
+            row[m] = summarize(effects[m])
+        for m in METRICS:
+            row.setdefault(m, {"n": 0, "why": "no data source"})
+        primary = "clicks" if row["clicks"].get("n", 0) >= WORK_MIN_PAGES else "impressions"
+        row["primary"] = primary
+        p = row[primary]
+        if p.get("n", 0) < WORK_MIN_PAGES:
+            row.update(verdict="not enough data",
+                       why=f"{p.get('n', 0)} of {WORK_MIN_PAGES} pages measured over 28 days before and after "
+                           f"({row['waiting']} still in their window, {row['mixed']} mixed with other changes, "
+                           f"{row['confounded']} overlap a Google update)")
+        elif hold:
+            row.update(verdict="held", why=f"not judged during a Google update: {why_hold}")
+        else:
+            lo, hi = p["ci95"]
+            row["verdict"] = "helps" if lo > 0 else "hurts" if hi < 0 else "no effect"
+            row["why"] = (f"{primary} est. {p['effect_pct']:+.0%} vs matched unchanged pages "
+                          f"(95% CI {p['ci95_pct'][0]:+.0%} to {p['ci95_pct'][1]:+.0%}, n={p['n']})")
+        if kind in HYGIENE:
+            row["note"] = HYGIENE[kind]
+        out[kind] = row
+    return out
+
+
+def switch_off(ctx: Ctx, site: Site, works: dict, prev: dict | None = None) -> list[dict]:
+    """Record an engine decision switching a kind off where it hurts with confidence (see the notes above) and the
+    previous weekly run (`prev`, its works) found it hurting too: one week's noise never switches anything. Each
+    switch-off also goes to the owner inbox. Returns the decisions recorded."""
+    import json
+    import math
+    from .. import control
+    from . import owner_dm
+    done = []
+    if getattr(ctx, "cfg", None) is None:     # no configuration to switch (a bare report run)
+        return done
+    enabled = set(ctx.cfg.fixes_for(site))
+    history = [d for d in control.decisions() if d.get("kind") == "fix"]
+    for kind, row in works.items():
+        p = row.get(row.get("primary") or "clicks") or {}
+        imp = row.get("impressions") or {}
+        if row.get("verdict") != "hurts" or kind in HYGIENE or kind in NOT_PER_PAGE or kind not in control.FIXES \
+                or kind not in enabled or not p.get("ci99"):
+            continue
+        if kind in OWNER_ONLY:
+            row["switch"] = OWNER_ONLY[kind]
+            continue
+        if ((prev or {}).get(kind) or {}).get("verdict") != "hurts":
+            row["switch"] = "kept on this week: switched off only when the next weekly measurement agrees"
+            continue
+        if p["ci99"][1] >= math.log(1 - SWITCH_MIN_LOSS) or (imp.get("ci95") and imp["ci95"][0] > 0):
+            row["switch"] = "kept on: the loss is not certain enough for an automatic switch-off"
+            continue
+        target = f"{site.domain}:{kind}"
+        mine = [d for d in history if d.get("target") == target]
+        if any(d.get("by") == ENGINE_BY and d.get("decision") == "disable" for d in mine) and \
+                mine and mine[-1].get("decision") == "enable":
+            row["switch"] = "kept on: the owner switched it back on after the engine's switch-off"
+            continue
+        note = json.dumps({"why": row["why"], "primary": row.get("primary"), "n": p.get("n"), "ci99": p.get("ci99"),
+                           "day": str(ctx.day)})
+        d = control.record("fix", target, "disable", by=ENGINE_BY, note=note, cfg=ctx.cfg)
+        control.apply_settings(ctx.cfg)
+        row["switched_off"] = d["id"]
+        done.append(d)
+        owner_dm(ctx, "impact", site, [f"Switched off {kind} on {site.domain}: {row['why']}.",
+                                       f"Measured against unchanged pages with the same trend, 28 days before and after; "
+                                       f"99% CI {math.exp(p['ci99'][0]) - 1:+.0%} to {math.exp(p['ci99'][1]) - 1:+.0%}.",
+                                       f"Switch it back on in the dashboard (Controls) or: aeo decide fix {target} enable"])
+    return done

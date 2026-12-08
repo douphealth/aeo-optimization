@@ -262,6 +262,10 @@ def value_of(r: dict, sx: SiteData) -> dict:
         return _v(None, None, "noindex review: no click estimate the data supports", "low")
     if src.startswith("triage:"):
         return at_risk(r, sx, "medium", "URL triage")
+    if src == "demand":    # aeo/modules/demand.py: a page or section for searches no page answers
+        est = float(r.get("impact") or 0)
+        return (_v(est, CLICKS, f"est. {est:.0f} clicks/28d if the page or section reaches position 10", "low") if est
+                else _v(None, None, "demand brief; its value is counted in the search-console ask it overlaps", "low"))
     if src.startswith(CLICK_SOURCES):
         pv = plan_value(r, sx)
         if pv:
