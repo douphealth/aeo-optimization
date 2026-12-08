@@ -1054,6 +1054,11 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print, full: bool = Fa
                 budget.settle(share, time.monotonic() - began)
             backfill_history(site, sess_sc, today, log=log)   # after inspection, outside its timed window
         archive_window(site.domain)
+        try:   # every day: gsc_index.csv keeps only the newest inspection per URL, impact's log keeps the states seen
+            from .modules.impact import inspection_log
+            inspection_log(site.domain)
+        except Exception as exc:
+            log(f"[{site.domain}] inspection log not updated: {type(exc).__name__}: {exc}")
         return ", ".join(used) or "none"
 
     if workers > 1 and len(sites) > 1:

@@ -156,13 +156,14 @@ class TfIdf:
         return sum(x * b.get(s, 0.0) for s, x in a.items())
 
 
-def bigrams(phrases, own_title: str, other_titles, max_owners: int = 1) -> list[str]:
+def bigrams(phrases, own_title: str, other_titles, max_owners: int = 1, owned: list[set[str]] | None = None) -> list[str]:
     """Two-word anchors cut from the target's anchors and title: both words name something (no weak word, no bare
-    number), and no other post's title holds both stems (`other_titles`: the rest of the site's titles), so the pair
-    names only this target. Both words come from the target's title. Longest words first, at most 6."""
+    number), and no other post's title holds both stems (`other_titles`: the rest of the site's titles, or `owned`:
+    their stem sets, already cut), so the pair names only this target. Both words come from the target's title.
+    Longest words first, at most 6."""
     if not (own_title or "").strip():
         return []
-    owned = [set(stems(t)) for t in other_titles]
+    owned = owned if owned is not None else [set(stems(t)) for t in other_titles]
     title = set(stems(own_title))
     out: dict[str, None] = {}
     for ph in phrases:
@@ -454,22 +455,62 @@ class CorpusCheck:
         self.used_related = set(used_related)
         self.may_source = may_source
         self.titles = {k: html.unescape(e["post"].get("title") or "") for k, e in corpus.items()}
-        # postings (stem -> [(post, weight)]): one pass per target scores every post (same sums as Relevance.source)
+        self.title_stems = {k: set(stems(t)) for k, t in self.titles.items()}
+        # postings (stem -> [(post, weight)]), for _above: the same sums as Relevance.source, over the posts that share
+        # a stem with the target only
         self.postings: dict[str, list[tuple[str, float]]] = {}
         for k, v in self.rel.tf.vectors.items():
             for st, x in v.items():
                 self.postings.setdefault(st, []).append((k, x))
+        self.maxw = {st: max(y for _, y in post) for st, post in self.postings.items()}
+        self.words: dict[str, set[str]] = {}       # each post's stemmed words (from fixer._stem_flat), on first use
         self.linked = {k: {norm_url(str(l.get("href") or "")) for l in e.get("links") or []} for k, e in corpus.items()}
 
-    def _scores(self, tvec: dict[str, float]) -> Counter:
-        sc: Counter = Counter()
-        for st, x in tvec.items():
+    def _above(self, tvec: dict[str, float], eligible: set[str], floor: float) -> dict[str, float]:
+        """Exact relevance of each post in `eligible` that scores `floor` or more. Target stems are taken heaviest
+        first; a source vector has unit length, so once the stems left weigh under `floor` (their norm) a post not
+        reached yet cannot get there, and a reached one is finished only while its sum plus that norm can."""
+        items = sorted(tvec.items(), key=lambda kv: -kv[1] * self.maxw.get(kv[0], 0.0))
+        sq, ms = [0.0] * (len(items) + 1), [0.0] * (len(items) + 1)
+        for i in range(len(items) - 1, -1, -1):
+            sq[i] = sq[i + 1] + items[i][1] ** 2
+            ms[i] = ms[i + 1] + items[i][1] * self.maxw.get(items[i][0], 0.0)
+        rest = [min(math.sqrt(a), b) for a, b in zip(sq, ms)]
+        sc: dict[str, float] = {}
+        i = 0
+        while i < len(items) and rest[i] >= floor:      # a post not reached yet may still get to floor
+            st, x = items[i]
             for k, y in self.postings.get(st, ()):
-                sc[k] += x * y
-        return sc
+                if k in eligible:
+                    sc[k] = sc.get(k, 0.0) + x * y
+            i += 1
+        vec = self.rel.tf.vectors
+        for j in range(i, len(items)):                              # only the posts already reached can
+            bound = rest[j]
+            sc = {k: s for k, s in sc.items() if s + bound >= floor}
+            if not sc:
+                break
+            st, x = items[j]
+            post = self.postings.get(st, ())
+            if len(sc) < len(post):
+                for k in sc:
+                    sc[k] += x * vec[k].get(st, 0.0)
+            else:
+                for k, y in post:
+                    if k in sc:
+                        sc[k] += x * y
+        return {k: s for k, s in sc.items() if s >= floor}
+
+    def _holds(self, k: str, e: dict, padded: list[tuple[str, set[str]]]) -> bool:
+        words = self.words.get(k)
+        if words is None:
+            words = self.words[k] = set(self.fx._stem_flat(e).split())
+        return any(need <= words and p in e["sflat"] for p, need in padded)
 
     def check(self, target: str, title: str, anchors: list[str]) -> tuple[str, list[tuple[str, float]]]:
-        """("anchor", [(source key, relevance)...] best first) or ("related", [(key, relevance)]) or ("", [])."""
+        """("anchor", [(source key, relevance)...] best first) or ("related", [(key, relevance)]) or ("", []).
+        Cheap filters first (room, already linked, may_source, the anchor phrases in the cached text); only the posts
+        left are scored."""
         fx = self.fx
         tk = norm_url(target)
         anchors = [a for a in anchors if a.strip()]
@@ -477,24 +518,33 @@ class CorpusCheck:
         tvec = self.rel.target(tk, self.corpus.get(tk), title, anchors)
         phrases = [" ".join(a.lower().split()) for a in anchors]
         stem_phrases = [" ".join(stems(a)) for a in anchors if len(a.split()) >= 2]
-        pairs = bigrams(anchors + [title], title, [t for k, t in self.titles.items() if k != tk])
+        pairs = bigrams(anchors + [title], title, (), owned=[s for k, s in self.title_stems.items() if k != tk])
         pair_stems = [" ".join(stems(p)) for p in pairs]
-        scores = self._scores(tvec)
-        hits, best = [], None
-        for k, e in self.corpus.items():   # cheap filters first
-            if k == tk or self.room.get(k, 0) <= 0 or tk in self.linked[k] or not self.may_source(k):
-                continue
-            sc = scores.get(k, 0.0)
-            if fx._may_hold(e, phrases, stem_phrases, pair_stems if sc >= fx.STRONG else []):
-                hits.append((k, sc))
-            elif sc >= fx.RELATED_MIN and k not in self.used_related and e.get("related", True) \
-                    and (best is None or sc > best[1]):
-                best = (k, sc)
+        cands = [k for k in self.corpus if k != tk and self.room.get(k, 0) > 0 and tk not in self.linked[k]
+                 and self.may_source(k)]
+        hits = []
+        # fixer._may_hold's test, with the padded stem phrases built once per target rather than once per post
+        # (a padded stem phrase can be in the text only if each of its stems is one of the post's words: checked first)
+        spad = [(f" {p} ", set(p.split())) for p in stem_phrases]
+        ppad = [(f" {p} ", set(p.split())) for p in pair_stems]
+        for k in cands:
+            e = self.corpus[k]
+            flat = e.get("flat") or ""
+            if any(ph in flat for ph in phrases) or (spad and self._holds(k, e, spad)):
+                hits.append((k, self.rel.source(k, tvec)))
+            elif ppad and self._holds(k, e, ppad):
+                # a two-word name of the target counts only in a strongly related post
+                sc = self.rel.source(k, tvec)
+                if sc >= fx.STRONG:
+                    hits.append((k, sc))
         if hits:
             hits.sort(key=lambda h: -h[1])
             self.room[hits[0][0]] -= 1
             return "anchor", hits[:SOURCES_PER_TARGET]
-        if best:
+        eligible = {k for k in cands if k not in self.used_related and self.corpus[k].get("related", True)}
+        found = self._above(tvec, eligible, fx.RELATED_MIN) if eligible else {}
+        if found:
+            best = max(found.items(), key=lambda kv: kv[1])
             self.room[best[0]] -= 1
             self.used_related.add(best[0])
             return "related", [best]

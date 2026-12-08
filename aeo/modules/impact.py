@@ -276,10 +276,12 @@ def run(ctx: Ctx, site: Site, write: bool = True) -> dict:
         m.pop("index", None)
         d, rows = _day(m.get("date")), log.get(norm_url(str(m.get("url") or "")))
         if d and rows:
-            b, a = seen_before(rows, d), (state_at(rows, d + timedelta(days=INDEX_DAYS)) if d + timedelta(days=INDEX_DAYS) <= day else None)
+            end = d + timedelta(days=INDEX_DAYS)
+            b, a = seen_before(rows, d), (state_at(rows, end) if end <= day else None)
             m["index"] = {"before": b[0] if b else None, "before_crawl": b[1] if b else None,
                           "after": a[0] if a else None, "after_crawl": a[1] if a else None,
-                          "crawled_since": None if a is None else bool(a[1] and a[1] > str(d))}
+                          "crawled_since": None if a is None else bool(a[1] and a[1] > str(d)),
+                          "unreadable": a is None and end <= day and logged_after(rows, end)}
     works = what_works(ctx, site, measured, log)
     hist = state.get("works_history") if isinstance(state.get("works_history"), dict) else {}
     switched = switch_off(ctx, site, works, history=hist, write=write)
@@ -327,7 +329,9 @@ def run(ctx: Ctx, site: Site, write: bool = True) -> dict:
     if reads:
         lines.append(f"Index and crawl ({INDEX_DAYS} days after): {len(reads)} changed pages read · "
                      f"{sum(1 for m in reads if m['index']['crawled_since'])} crawled since the change · "
-                     f"{sum(1 for m in reads if m['index']['after'] == 'indexed' and m['index']['before'] != 'indexed')} newly indexed")
+                     f"{sum(1 for m in reads if m['index']['after'] == 'indexed' and m['index']['before'] != 'indexed')} newly indexed"
+                     + (f" · {unread} unreadable (crawled again before the next inspection)" if (unread := sum(
+                         1 for m in measured if (m.get("index") or {}).get("unreadable"))) else ""))
     verdicts = Counter(v.get("verdict") for v in works.values() if v.get("units"))
     if verdicts:
         lines.append("What works (28 days vs matched unchanged pages): " + " · ".join(f"{n} {v}" for v, n in sorted(verdicts.items()))
@@ -352,16 +356,16 @@ def run(ctx: Ctx, site: Site, write: bool = True) -> dict:
 # counts as one draw. A control is never a page changed in the span, a page changed earlier by the same kind, or the
 # source post of a link fix.
 #
-# Verdict per kind and site, on clicks (impressions when fewer than WORK_MIN_PAGES pages have clicks): not enough data
-# (fewer than WORK_MIN_PAGES units with a full POST window, or fewer than WORK_MIN_WEEKS distinct change weeks), helps /
-# hurts (95% interval above / below 0), no effect.
+# Verdict per kind and site, on the first metric of PRIMARY_ORDER with WORK_MIN_PAGES pages in WORK_MIN_WEEKS change
+# weeks (Google impressions when none has): not enough data (fewer than WORK_MIN_PAGES units with a full POST window,
+# or fewer than WORK_MIN_WEEKS distinct change weeks), helps / hurts (95% interval above / below 0), no effect.
 # Automatic switch-off (control.record, by "engine:impact", shown on the dashboard and undone there), all of: "hurts"
-# with the 99% interval wholly below a SWITCH_MIN_LOSS loss and impressions not helped; a "hurts" verdict recorded
-# CONFIRM_DAYS+ days earlier (works_history, one entry per day) AND new evidence since (more units than then, or the
-# earlier and later change weeks each showing the loss on their own: a rerun of the same units adds nothing); outside
-# every update hold; the site not paused and the run allowed to write (not --no-fix); only a kind in SWITCHABLE that the
-# site has switched on; never a hygiene kind, consolidation or refresh (OWNER_ONLY); never again after the owner
-# switched it back on. "No effect" only reports.
+# with the 99% interval wholly below a SWITCH_MIN_LOSS loss and the same engine's impressions not helped; a "hurts"
+# verdict on the same metric recorded CONFIRM_DAYS+ days earlier (works_history, one entry per day) AND new evidence
+# since (more units than then, or the earlier and later change weeks each showing the loss on their own: a rerun of
+# the same units adds nothing); outside every update hold; the site not paused and the run allowed to write (not
+# --no-fix); only a kind in SWITCHABLE that the site has switched on; never a hygiene kind, consolidation or refresh (OWNER_ONLY); never again after the owner
+# switched it back on; not while the index read says "helps". "No effect" only reports.
 
 WORK_KINDS = ("internal_links", "internal_redirect", "internal_404", "meta_trim", "affiliate_rel", "faq_schema",
               "duplicate_draft", "prune_noindex", "content_tier_a", "consolidate", "refresh", "demand_draft")
@@ -392,6 +396,22 @@ METRICS = ("clicks", "impressions", "bing_clicks", "bing_impressions", "ai_refer
 # the verdict's metric, first with WORK_MIN_PAGES measured pages: Google clicks, then Bing clicks (on sites Google barely
 # indexes, Bing sends most clicks), then Google impressions. Bing clicks get the same rules as Google clicks.
 PRIMARY_ORDER = ("clicks", "bing_clicks")
+# a metric with 20+ pages but fewer than WORK_MIN_WEEKS change weeks is passed over for the next one (then impressions)
+IMPRESSIONS_OF = {"clicks": "impressions", "bing_clicks": "bing_impressions"}   # the switch-off's "impressions helped"
+LABELS = {"clicks": "Google clicks", "impressions": "Google impressions", "bing_clicks": "Bing clicks",
+          "bing_impressions": "Bing impressions", "ai_referrals": "AI-assistant visits", "ai_citations": "AI-answer citations"}
+
+
+def pick_primary(row: dict) -> str:
+    """The verdict's metric: the first of PRIMARY_ORDER measured on WORK_MIN_PAGES pages in WORK_MIN_WEEKS change weeks,
+    else Google impressions."""
+    return next((m for m in PRIMARY_ORDER if (row.get(m) or {}).get("n", 0) >= WORK_MIN_PAGES
+                 and (row.get(m) or {}).get("clusters", 0) >= WORK_MIN_WEEKS), "impressions")
+
+
+def label(metric: str | None) -> str:
+    return LABELS.get(metric or "", metric or "the same metric")
+
 
 # ---------------- index and crawl reads (engine v8) ----------------
 #
@@ -404,8 +424,12 @@ PRIMARY_ORDER = ("clicks", "bing_clicks")
 # the kind, with the same BEFORE group (indexed / not indexed / not seen) and last-crawl age band, at least
 # INDEX_CONTROLS of them with a known outcome (the group alone when the band has too few). Effect per unit = its outcome
 # (0/1) minus its controls' mean, so per kind a difference in rates (percentage points), clustered by change week like
-# the clicks read. Units whose span overlaps a Google update are left out. These reads inform the owner and can keep a
-# kind on ("helps": the switch-off waits), never switch one off: that still takes the clicks rule above.
+# the clicks read. Units whose span overlaps a Google update, or whose page had another kind of change in the span
+# (mixed: any save moves lastmod and invites a crawl), are left out. A unit whose log has passed d + INDEX_DAYS but
+# cannot tell the state on it (Google crawled again before the next inspection) is "unreadable", not waiting. The pull
+# feeds the log every day (searchdata.pull), so each 6-12 day inspection is kept, not only Monday's newest. These reads
+# inform the owner and never switch a kind off; an index "helps" (pages becoming indexed) keeps one on while it lasts. A
+# crawl read never does: more crawling is the mechanical effect of any edit, not evidence that the change works.
 INDEX_DAYS = 14
 INDEX_CONTROLS = 5
 INDEX_SPAN_BEFORE = 28        # days before the change in which a control must have no tracked change
@@ -458,6 +482,11 @@ def state_at(rows: list[list[str]], d: date) -> tuple[str, str] | None:
     return None
 
 
+def logged_after(rows: list[list[str]], d: date) -> bool:
+    """Whether any logged inspection falls after `d`."""
+    return any(r[1] > str(d) for r in rows)
+
+
 def seen_before(rows: list[list[str]], d: date) -> tuple[str, str] | None:
     """The state as last seen on or before `d` (pre-change information only), or None."""
     s = str(d)
@@ -490,12 +519,14 @@ def _outcomes(rows: list[list[str]], d: date) -> dict[str, int] | None:
 
 def index_read(u: dict, log: dict, touched: dict, pool: list[str]) -> dict | str:
     """One unit's index and crawl read: {"before", "after", "crawl": effect, "index": effect or None, "controls"}, or
-    why it has none ("window": the log does not cover d + INDEX_DAYS yet, "control": too few matched pages)."""
+    why it has none ("window": no logged inspection after d + INDEX_DAYS yet; "unreadable": the log has passed that
+    day but cannot tell the state on it, as Google crawled the page again before the next inspection; "control": too
+    few matched pages)."""
     d = u["date"]
     rows = log.get(u["key"]) or []
     out = _outcomes(rows, d)
     if out is None:
-        return "window"
+        return "unreadable" if logged_after(rows, d + timedelta(days=INDEX_DAYS)) else "window"
     g, band = _group(seen_before(rows, d), d)
     span0, span1 = d - timedelta(days=INDEX_SPAN_BEFORE), d + timedelta(days=INDEX_DAYS)
     exact, loose = [], []
@@ -534,17 +565,24 @@ def index_verdicts(mine: list[dict], log: dict, touched: dict, hold: bool, day: 
     pool = sorted(log)
     eff = {"crawl": [], "index": []}
     wk = {"crawl": [], "index": []}
-    waiting = control = confounded = 0
+    waiting = control = confounded = mixed = unreadable = 0
     for u in mine:
-        if u["date"] + timedelta(days=INDEX_DAYS) > day:
+        span0, span1 = u["date"] - timedelta(days=INDEX_SPAN_BEFORE), u["date"] + timedelta(days=INDEX_DAYS)
+        if any(span0 <= d <= span1 and k != u["kind"] for d, k in touched.get(u["key"], ())):
+            mixed += 1     # another kind of change on the page in the span (a save moves lastmod and invites a crawl)
+            continue
+        if span1 > day:
             waiting += 1
             continue
-        if updates.overlaps(u["date"] - timedelta(days=INDEX_SPAN_BEFORE), u["date"] + timedelta(days=INDEX_DAYS)):
+        if updates.overlaps(span0, span1):
             confounded += 1
             continue
         r = index_read(u, log, touched, pool)
         if r == "window":
             waiting += 1
+            continue
+        if r == "unreadable":
+            unreadable += 1
             continue
         if r == "control":
             control += 1
@@ -553,7 +591,8 @@ def index_verdicts(mine: list[dict], log: dict, touched: dict, hold: bool, day: 
             if r[m] is not None:
                 eff[m].append(r[m])
                 wk[m].append(_monday(u["date"]))
-    out: dict = {"days": INDEX_DAYS, "waiting": waiting, "no_control": control, "confounded": confounded}
+    out: dict = {"days": INDEX_DAYS, "waiting": waiting, "unreadable": unreadable, "no_control": control,
+                 "confounded": confounded, "mixed": mixed}
     for m in ("crawl", "index"):
         p = _pp(eff[m], wk[m])
         if p["n"] < WORK_MIN_PAGES or p["clusters"] < WORK_MIN_WEEKS:
@@ -855,7 +894,7 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
             row[m] = summarize(effects[m], weeks[m])
         for m in METRICS:
             row.setdefault(m, {"n": 0, "clusters": 0, "why": "no data source"})
-        primary = next((m for m in PRIMARY_ORDER if row[m].get("n", 0) >= WORK_MIN_PAGES), "impressions")
+        primary = pick_primary(row)
         row["primary"] = primary
         p = row[primary]
         if primary in weeks:
@@ -864,7 +903,7 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
             row["halves"] = [round(h, 4) for h in halves] if halves else None
         if p.get("n", 0) < WORK_MIN_PAGES or p.get("clusters", 0) < WORK_MIN_WEEKS:
             row.update(verdict="not enough data",
-                       why=f"{p.get('n', 0)} of {WORK_MIN_PAGES} pages, changed in {p.get('clusters', 0)} of "
+                       why=f"{label(primary)}: {p.get('n', 0)} of {WORK_MIN_PAGES} pages, changed in {p.get('clusters', 0)} of "
                            f"{WORK_MIN_WEEKS} distinct weeks, measured over 28 days before and after "
                            f"({row['waiting']} still in their window, {row['mixed']} mixed with other changes, "
                            f"{row['confounded']} overlap a Google update)")
@@ -873,7 +912,7 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
         else:
             lo, hi = p["ci95"]
             row["verdict"] = "helps" if lo > 0 else "hurts" if hi < 0 else "no effect"
-            row["why"] = (f"{primary} est. {p['effect_pct']:+.0%} vs matched unchanged pages "
+            row["why"] = (f"{label(primary)} est. {p['effect_pct']:+.0%} vs matched unchanged pages "
                           f"(95% CI {p['ci95_pct'][0]:+.0%} to {p['ci95_pct'][1]:+.0%}, n={p['n']} pages in "
                           f"{p['clusters']} change weeks)")
         if kind in HYGIENE:
@@ -883,10 +922,10 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
 
 
 def history_entry(row: dict, day: date) -> dict:
-    """What a later run needs to know of this verdict: its day, verdict, units and change weeks."""
+    """What a later run needs to know of this verdict: its day, verdict, metric, units and change weeks."""
     p = row.get(row.get("primary") or "clicks") or {}
-    return {"day": str(day), "verdict": row.get("verdict"), "n": p.get("n", 0), "clusters": p.get("clusters", 0),
-            "effect": p.get("effect")}
+    return {"day": str(day), "verdict": row.get("verdict"), "primary": row.get("primary"), "n": p.get("n", 0),
+            "clusters": p.get("clusters", 0), "effect": p.get("effect")}
 
 
 def record_history(hist: dict, works: dict, day: date) -> dict:
@@ -901,13 +940,16 @@ def record_history(hist: dict, works: dict, day: date) -> dict:
 
 
 def confirmed(row: dict, past: list[dict], day: date) -> str:
-    """Why this "hurts" is not yet confirmed ("" when it is): a "hurts" CONFIRM_DAYS+ days before, and new evidence
-    since (more units, or the earlier and the later change weeks each showing the loss on their own)."""
+    """Why this "hurts" is not yet confirmed ("" when it is): a "hurts" on the same metric CONFIRM_DAYS+ days before
+    (an entry without its metric, from before engine v8, never counts), and new evidence since (more units, or the
+    earlier and the later change weeks each showing the loss on their own)."""
     import math
     cut = str(day - timedelta(days=CONFIRM_DAYS))
-    before = [h for h in past if h.get("verdict") == "hurts" and str(h.get("day") or "") <= cut]
+    before = [h for h in past if h.get("verdict") == "hurts" and str(h.get("day") or "") <= cut
+              and h.get("primary") and h.get("primary") == row.get("primary")]
     if not before:
-        return f"kept on: switched off only when a measurement {CONFIRM_DAYS}+ days later agrees"
+        return (f"kept on: switched off only when a measurement on {label(row.get('primary'))} {CONFIRM_DAYS}+ days "
+                f"later agrees")
     p = row.get(row.get("primary") or "clicks") or {}
     more = p.get("n", 0) > max(int(h.get("n") or 0) for h in before)
     halves = row.get("halves") or []
@@ -933,7 +975,7 @@ def switch_off(ctx: Ctx, site: Site, works: dict, history: dict | None = None, w
     paused = site.domain in (control.settings().get("paused") or [])
     for kind, row in works.items():
         p = row.get(row.get("primary") or "clicks") or {}
-        imp = row.get("impressions") or {}
+        imp = row.get(IMPRESSIONS_OF.get(row.get("primary") or "clicks", "impressions")) or {}   # the same search engine
         if row.get("verdict") != "hurts" or kind in HYGIENE or kind in NOT_PER_PAGE or kind not in enabled or not p.get("ci99"):
             continue
         if kind in OWNER_ONLY:
@@ -952,10 +994,10 @@ def switch_off(ctx: Ctx, site: Site, works: dict, history: dict | None = None, w
         if why:
             row["switch"] = why
             continue
-        helped = [m for m in ("crawl", "index") if ((row.get("index") or {}).get(m) or {}).get("verdict") == "helps"]
-        if helped:   # evidence for the kind keeps it on; index and crawl reads never switch one off
-            row["switch"] = (f"kept on: Google {' and '.join({'crawl': 'crawls', 'index': 'indexes'}[m] for m in helped)} "
-                             f"the changed pages more than matched unchanged ones within {INDEX_DAYS} days")
+        ix = (row.get("index") or {}).get("index") or {}
+        if ix.get("verdict") == "helps":   # pages becoming indexed keep the kind on; a crawl read never does
+            row["switch"] = (f"kept on: Google indexes the changed pages more than matched unchanged ones within "
+                             f"{INDEX_DAYS} days (est. {ix.get('effect_pp', 0):+.1f} pts, n={ix.get('n', 0)})")
             continue
         target = f"{site.domain}:{kind}"
         mine = [d for d in decisions if d.get("target") == target]

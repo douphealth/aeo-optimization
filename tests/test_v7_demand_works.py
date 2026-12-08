@@ -416,7 +416,7 @@ def test_a_rerun_the_same_day_never_confirms_a_switch_off_and_a_week_later_needs
 
 def test_the_same_units_measured_again_are_no_new_evidence():
     row = {"verdict": "hurts", "primary": "clicks", "clicks": {"n": 25, "clusters": 5}, "halves": [-0.3, 0.01]}
-    past = [{"day": str(DAY - timedelta(days=7)), "verdict": "hurts", "n": 25}]
+    past = [{"day": str(DAY - timedelta(days=7)), "verdict": "hurts", "primary": "clicks", "n": 25}]
     assert "no new evidence" in impact.confirmed(row, past, DAY)
     assert impact.confirmed({**row, "clicks": {"n": 30, "clusters": 6}}, past, DAY) == ""        # more units
     assert impact.confirmed({**row, "halves": [-0.3, -0.2]}, past, DAY) == ""                    # both halves lose

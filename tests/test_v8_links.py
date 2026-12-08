@@ -234,17 +234,17 @@ def _works(tmp_path, monkeypatch, crawled_treated=True):
     return ctx, site, changes, log
 
 
-def test_index_read_compares_crawl_with_matched_unchanged_pages_and_keeps_a_helping_kind_on(tmp_path, monkeypatch):
+def test_index_read_compares_crawl_with_matched_unchanged_pages_and_a_crawl_gain_never_holds_a_switch_off(tmp_path, monkeypatch):
     ctx, site, changes, log = _works(tmp_path, monkeypatch)
     works = impact.what_works(ctx, site, changes, log)
     row = works["internal_links"]
-    assert row["verdict"] == "hurts" and row["primary"] == "clicks"
+    assert row["verdict"] == "hurts" and row["primary"] == "clicks" and row["why"].startswith("Google clicks est. ")
     crawl = row["index"]["crawl"]
     assert crawl["n"] == 25 and crawl["clusters"] == 5 and crawl["effect_pp"] == 100.0 and crawl["verdict"] == "helps"
     assert row["index"]["index"]["verdict"] == "not enough data" or row["index"]["index"]["effect_pp"] == 0.0
     earlier = {k: [impact.history_entry(v, DAY - timedelta(days=7))] for k, v in works.items()}
-    assert impact.switch_off(ctx, site, works, history=earlier) == []
-    assert works["internal_links"]["switch"].startswith("kept on: Google crawls")
+    # more crawling is what any edit does (lastmod moves): it is no evidence for the kind against a confirmed loss
+    assert len(impact.switch_off(ctx, site, works, history=earlier)) == 1
 
 
 def test_without_crawl_evidence_the_clicks_rule_alone_still_switches_off(tmp_path, monkeypatch):
@@ -298,3 +298,145 @@ def test_pull_site_writes_bing_weekly_page_buckets(tmp_path):
         got = list(csv.DictReader(fh))
     assert got == [{"page": _u("a"), "week_start": "2026-11-15", "clicks": "2", "impressions": "30"},
                    {"page": _u("b"), "week_start": "2026-11-22", "clicks": "1", "impressions": "9"}]
+
+
+# ---------------- review fixes: switch-off rules, unreadable index reads, Related waits, the corpus check's speed ----------------
+
+def _ctx(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    site = Site(domain=D, name="G", auto_fix=["internal_links"])
+    return Ctx(cfg=Config(sites=[site], owner="owner"), day=DAY, drafter=None, log=lambda *a: None, deliver=False), site
+
+
+def _hurt_row(primary: str, n: int, imp_ci95=(-0.1, 0.2), bimp_ci95=None) -> dict:
+    p = {"n": n, "clusters": 5, "effect": -0.5, "ci95": [-0.7, -0.3], "ci99": [-0.8, -0.2], "effect_pct": -0.39,
+         "ci95_pct": [-0.5, -0.26]}
+    row = {"units": n, "verdict": "hurts", "primary": primary, primary: p, "why": f"{primary} est. -39%",
+           "impressions": {"n": 40, "clusters": 5, "ci95": list(imp_ci95)}, "halves": [-0.6, -0.4]}
+    if bimp_ci95:
+        row["bing_impressions"] = {"n": n, "clusters": 5, "ci95": list(bimp_ci95)}
+    return row
+
+
+def test_a_switch_off_is_confirmed_only_by_an_earlier_hurts_on_the_same_metric(tmp_path, monkeypatch):
+    ctx, site = _ctx(tmp_path, monkeypatch)
+    earlier = impact.history_entry(_hurt_row("impressions", 30), DAY - timedelta(days=7))
+    assert earlier["primary"] == "impressions"
+    works = {"internal_links": _hurt_row("bing_clicks", 31)}
+    assert impact.switch_off(ctx, site, works, history={"internal_links": [earlier]}) == []
+    assert works["internal_links"]["switch"].startswith("kept on: switched off only when a measurement on Bing clicks")
+    old = {k: v for k, v in impact.history_entry(_hurt_row("bing_clicks", 30), DAY - timedelta(days=7)).items()
+           if k != "primary"}                                            # an entry from before v8: never counts
+    assert impact.switch_off(ctx, site, {"internal_links": _hurt_row("bing_clicks", 31)}, history={"internal_links": [old]}) == []
+    same = impact.history_entry(_hurt_row("bing_clicks", 30), DAY - timedelta(days=7))
+    assert len(impact.switch_off(ctx, site, {"internal_links": _hurt_row("bing_clicks", 31)},
+                                 history={"internal_links": [same]})) == 1
+
+
+def test_a_bing_clicks_loss_is_checked_against_bing_impressions(tmp_path, monkeypatch):
+    ctx, site = _ctx(tmp_path, monkeypatch)
+    earlier = impact.history_entry(_hurt_row("bing_clicks", 25), DAY - timedelta(days=7))
+    works = {"internal_links": _hurt_row("bing_clicks", 31, imp_ci95=(-0.1, 0.2), bimp_ci95=(0.2, 0.6))}
+    assert impact.switch_off(ctx, site, works, history={"internal_links": [earlier]}) == []
+    assert works["internal_links"]["switch"].startswith("kept on: the loss is not certain enough")
+
+
+def test_only_an_index_gain_holds_a_confirmed_loss_a_crawl_gain_does_not(tmp_path, monkeypatch):
+    ctx, site = _ctx(tmp_path, monkeypatch)
+    earlier = impact.history_entry(_hurt_row("clicks", 25), DAY - timedelta(days=7))
+    row = _hurt_row("clicks", 31)
+    row["index"] = {"crawl": {"verdict": "helps", "n": 25}, "index": {"verdict": "not enough data", "n": 3}}
+    assert len(impact.switch_off(ctx, site, {"internal_links": row}, history={"internal_links": [earlier]})) == 1
+    ctx, site = _ctx(tmp_path / "b", monkeypatch)
+    row = _hurt_row("clicks", 31)
+    row["index"] = {"crawl": {"verdict": "no effect", "n": 25}, "index": {"verdict": "helps", "n": 22, "effect_pp": 18.0}}
+    assert impact.switch_off(ctx, site, {"internal_links": row}, history={"internal_links": [earlier]}) == []
+    assert row["switch"].startswith("kept on: Google indexes the changed pages") and "est. +18.0 pts" in row["switch"]
+
+
+def test_the_verdict_metric_passes_over_one_with_too_few_change_weeks():
+    row = {"clicks": {"n": 25, "clusters": 2}, "bing_clicks": {"n": 22, "clusters": 4}}
+    assert impact.pick_primary(row) == "bing_clicks"
+    assert impact.pick_primary({"clicks": {"n": 25, "clusters": 2}}) == "impressions"
+    assert impact.pick_primary({"clicks": {"n": 25, "clusters": 3}}) == "clicks"
+
+
+def test_an_index_read_the_log_has_passed_but_cannot_tell_is_unreadable_not_waiting(monkeypatch):
+    monkeypatch.setattr(impact.updates, "overlaps", lambda a, b: False)
+    d = date(2026, 11, 2)
+    u = {"kind": "internal_links", "key": "g.com/a", "url": "https://g.com/a/", "date": d}
+    # crawled 11-05 (inside the window) and again 11-20, before the inspection of 11-23: the state on 11-16 is unknown
+    log = {"g.com/a": [["2026-10-26", "2026-10-26", "unknown", ""], ["2026-11-23", "2026-11-23", "crawled", "2026-11-20"]]}
+    for i in range(5):
+        log[f"g.com/c{i}"] = [["2026-10-26", "2026-11-23", "unknown", ""]]
+    assert impact.index_read(u, log, {}, sorted(log)) == "unreadable"
+    out = impact.index_verdicts([u], log, {}, False, DAY)
+    assert out["unreadable"] == 1 and out["waiting"] == 0
+    log["g.com/a"] = [["2026-10-26", "2026-11-10", "unknown", ""]]            # the log has not reached 11-16 yet
+    assert impact.index_read(u, log, {}, sorted(log)) == "window"
+
+
+def test_the_daily_pull_feeds_the_inspection_log(tmp_path, monkeypatch):
+    from aeo import searchdata
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    monkeypatch.setattr(searchdata, "google_info", lambda: None)
+    monkeypatch.delenv("BING_API_KEY", raising=False)
+    site = Site(domain=D)
+    cfg = Config(sites=[site], owner="owner")
+    f = tmp_path / "data" / "search" / D / "gsc_index.csv"
+    row = lambda ins, lc: {"url": _u("a"), "inspected": ins, "verdict": "NEUTRAL",  # noqa: E731
+                           "coverage": "Crawled - currently not indexed", "last_crawl": lc}
+    _csv(f, INDEX_FIELDS, [row("2026-11-05", "2026-11-04")])     # a Thursday inspection, replaced before Monday
+    searchdata.pull(cfg, [site], date(2026, 11, 5), log=lambda *a: None)
+    _csv(f, INDEX_FIELDS, [row("2026-11-14", "2026-11-12")])
+    searchdata.pull(cfg, [site], date(2026, 11, 14), log=lambda *a: None)
+    log = store.read_json(store.data("impact", "inspections", f"{D}.json"), {})
+    assert [r[0] for r in log[norm_url(_u("a"))]] == ["2026-11-05", "2026-11-14"]
+
+
+def test_an_index_read_leaves_out_a_page_with_another_kind_of_change_in_its_span(monkeypatch):
+    monkeypatch.setattr(impact.updates, "overlaps", lambda a, b: False)
+    d = date(2026, 11, 2)
+    u = {"kind": "internal_links", "key": "g.com/a", "url": "https://g.com/a/", "date": d}
+    log = {"g.com/a": [["2026-10-20", "2026-10-20", "unknown", ""], ["2026-11-25", "2026-11-25", "crawled", "2026-11-04"]]}
+    for i in range(5):
+        log[f"g.com/c{i}"] = [["2026-10-20", "2026-11-25", "unknown", ""]]
+    touched = {"g.com/a": [(d, "internal_links"), (d + timedelta(days=1), "meta_trim")]}
+    out = impact.index_verdicts([u], log, touched, False, DAY)
+    assert out["crawl"]["n"] == 0 and out["mixed"] == 1
+    out = impact.index_verdicts([u], log, {"g.com/a": [(d, "internal_links")]}, False, DAY)
+    assert out["crawl"]["n"] == 1 and out["crawl"]["effect_pp"] == 100.0 and out["mixed"] == 0
+
+
+def test_a_related_only_job_past_the_day_budget_is_deferred_not_parked():
+    corpus = {norm_url(_u("src")): _entry(1, "src", [ZOO], "Animal Notes"),
+              norm_url(_u("t")): _entry(2, "t", [ZOO], "Zebra Quokka Habitat Guide")}
+    for i in range(8):
+        corpus[norm_url(_u(f"f{i}"))] = _entry(10 + i, f"f{i}", [FILLER], f"Shoe {i}")
+    job = {"target": _u("t"), "anchors": ["zebra quokka habitat"], "sources": [_u("src")], "context": {}}
+    b = SimpleNamespace(closed=set(), has=lambda *a: False, hold=lambda *a: "", can_open=lambda *a: True)
+    rec = fixer.link_job(SimpleNamespace(day=DAY), Site(domain=D), job, corpus, None, b, fixer.Relevance(corpus),
+                         {"left": 0, "used": set()})
+    assert rec["result"] == "deferred" and rec["detail"].startswith("waiting: today's Related lines are used up (/src/")
+    b.can_open = lambda *a: False
+    rec = fixer.link_job(SimpleNamespace(day=DAY), Site(domain=D), job, corpus, None, b, fixer.Relevance(corpus),
+                         {"left": 2, "used": set()})
+    assert rec["result"] == "deferred" and "non_substantive_daily_cap" in rec["detail"]
+
+
+def test_the_corpus_check_scores_only_posts_that_can_reach_the_floor_and_scores_them_exactly():
+    rnd = random.Random(5)
+    words = [f"w{i}x" for i in range(400)]
+    corpus = {norm_url(_u(f"p{i}")): _entry(i, f"p{i}", [" ".join(rnd.choices(words, k=60)) for _ in range(4)], f"P {i}")
+              for i in range(80)}
+    check = links.CorpusCheck(corpus, set())
+    tk = norm_url(_u("p0"))
+    tvec = check.rel.target(tk, corpus[tk], "P 0", ["w1x w2x"])
+    brute = {k: check.rel.source(k, tvec) for k in corpus if k != tk}
+    ranked = sorted(brute.values(), reverse=True)
+    for i in (0, 3, 20, 60):          # floors between neighbouring scores: a few posts, some, most
+        floor = (ranked[i] + ranked[i + 1]) / 2
+        got = check._above(tvec, set(brute), floor)
+        assert set(got) == {k for k, v in brute.items() if v >= floor} and len(got) == i + 1
+        assert all(abs(got[k] - brute[k]) < 1e-9 for k in got)
+    assert check._above(tvec, set(brute), ranked[0] + 0.01) == {}

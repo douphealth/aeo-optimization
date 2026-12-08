@@ -1519,7 +1519,8 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                    + ("" if hit[2] == "exact" else f" ({'another word form of an anchor' if hit[2] == 'stem' else 'a two-word name of the target'})"),
                    done=f'"{hit[1]}" → {target}')
         return rec
-    if related is not None and rel and corpus is not None and related.get("left", 0) > 0 and title:
+    wait = ""     # a Related line fits a post, but the day's budget for it is spent: a wait, not a verdict
+    if related is not None and rel and corpus is not None and title:
         for key in sorted((k for k in corpus if k != tk and scores.get(k, 0.0) >= RELATED_MIN), key=lambda k: -scores[k]):
             entry = corpus[key]
             p = entry["post"]
@@ -1530,7 +1531,12 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                 continue
             if b.hold(p["link"], p.get("id")):
                 continue
+            if related.get("left", 0) <= 0:
+                wait = f"today's Related lines are used up ({urlsplit(p['link']).path} could take one)"
+                break
             if not b.can_open(p["link"], p):
+                wait = (f"the day's date-moving saves are used up (non_substantive_daily_cap; {urlsplit(p['link']).path} "
+                        f"could take a Related line)")
                 break
             post = b.read(p["link"], p.get("kind"), p.get("id"))
             if not post or RELATED_MARK in b.working(post):
@@ -1549,6 +1555,9 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
     if corpus is not None:
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
                       f"({len(corpus)} posts searched, {looked} read again)")
+    if wait:
+        why.insert(0, f"waiting: {wait}; tried again next run")
+        busy = True
     rec["detail"] = "; ".join(why) or "no sources"
     if busy:
         rec["result"] = "deferred"   # a source was busy, not unusable: try again next run, do not park the target
