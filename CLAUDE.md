@@ -81,7 +81,7 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
   weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
-- Engine SEO titles and descriptions (`seo_title`, `seo_description`; `aeo/modules/seo_auto.py`, C17.S) use only the
+- Engine SEO titles and descriptions (`seo_title`, `seo_description`; `aeo/modules/seo_auto.py`, C19) use only the
   page's own words and pass Tier A's no-new-facts checks (no number, claim, superlative, first person or year the page
   or field lacks; never a year to look fresh). Each description sentence and title part restates a page sentence,
   heading or part of the current title with the same polarity: never a negation dropped, a myth or a question stated

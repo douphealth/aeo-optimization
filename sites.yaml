@@ -32,7 +32,7 @@ drafting:
 # Fixes the engine may apply to WordPress on its own, only on sites whose WP_AUTH_<DOMAIN> secret is
 # set. internal_links: one contextual link to a page that needs it (not indexed, page-1 push, orphan)
 # from an indexed page on the same subject, on a phrase already in the source's text (max 10 per site per
-# run, 3 per post). affiliate_rel: adds "sponsored" to the rel of affiliate links that carry neither
+# run, 20 where Google indexes under 50% of the site; 3 per post). affiliate_rel: adds "sponsored" to the rel of affiliate links that carry neither
 # sponsored nor nofollow, keeping the rel words already there (Google's link spam policy asks for
 # rel="sponsored" or nofollow on affiliate links:
 # https://developers.google.com/search/docs/essentials/spam-policies#link-spam).

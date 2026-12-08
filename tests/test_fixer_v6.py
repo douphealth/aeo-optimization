@@ -421,7 +421,7 @@ def test_related_fallback_one_per_post_ever_and_three_a_day(tmp_path, monkeypatc
         job = {"target": wp.posts[-1]["link"], "anchors": [f"zebra quokka {n}"], "sources": [], "title": ""}
         rec = fixer.link_job(ctx, SITE, job, corpus, lambda k: 0.0, b, rel, related)
         got.append((rec["result"], rec.get("how"), rec["url"]))
-    assert [g[0] for g in got] == ["planned", "planned", "planned", "skipped"]          # 3 a day
+    assert [g[0] for g in got] == ["planned", "planned", "planned", "deferred"]   # 3 a day; the 4th waits for tomorrow
     assert len({g[2] for g in got[:3]}) == 3 and wp.posts[0]["link"] not in {g[2] for g in got}
     assert all(g[1] == "related" for g in got[:3])
 

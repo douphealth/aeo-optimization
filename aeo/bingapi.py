@@ -11,6 +11,8 @@ the same columns the sibling repository publishes, so both sources read the same
   bing_daily.csv          date, clicks, impressions          complete daily site totals
   bing_pages.csv          page, clicks, impressions, position the last WEEKS weekly buckets
   bing_pages_all.csv      page, clicks, impressions           every weekly bucket GetPageStats answers (~6 months)
+  bing_page_weekly.csv    page, week_start, clicks, impressions   the same buckets one by one (week_start = bucket date
+                          - 7: a bucket dated D covers D-7..D-1); rows with a click or an impression only (impact.py)
   bing_queries.csv        query, clicks, impressions, position
   bing_page_queries.csv   page, query, clicks, impressions, position   top queries of the busiest pages
   bing_crawl.csv          date, crawled_pages (that day), in_index and code_* (Bing's running counts of URLs)
@@ -207,6 +209,10 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     all_buckets = {bing_date(r["Date"]) for r in page_rows}
     pages_all = sorted(({"page": k, "clicks": v["clicks"], "impressions": v["impressions"]}
                         for k, v in aggregate(page_rows, "Query", all_buckets).items()), key=lambda r: r["page"])
+    weekly = sorted(({"page": r["Query"], "week_start": str(bing_date(r["Date"]) - timedelta(days=7)),
+                      "clicks": r.get("Clicks", 0), "impressions": r.get("Impressions", 0)}
+                     for r in page_rows if r.get("Query") and (r.get("Clicks") or r.get("Impressions"))),
+                    key=lambda r: (r["page"], r["week_start"]))
     # a weekly bucket dated D covers D-7..D-1 (checked by the sibling engine against daily totals on all nine sites)
     first, last = (min(window) - timedelta(days=7), max(window) - timedelta(days=1)) if window else (None, None)
 
@@ -242,6 +248,7 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
     _write(folder / "bing_daily.csv", ["date", "clicks", "impressions"], daily)
     _write(folder / "bing_pages.csv", ["page", "clicks", "impressions", "position"], page_list)
     _write(folder / "bing_pages_all.csv", ["page", "clicks", "impressions"], pages_all)
+    _write(folder / "bing_page_weekly.csv", ["page", "week_start", "clicks", "impressions"], weekly)
     _write(folder / "bing_queries.csv", ["query", "clicks", "impressions", "position"],
            sorted(({"query": k, **v} for k, v in queries.items()), key=lambda r: (-r["clicks"], -r["impressions"])))
     if not reuse:

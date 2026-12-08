@@ -2353,15 +2353,19 @@
     const works = bySite(Object.entries(DATA.impact || {}).flatMap(([d, x]) => Object.entries((x && x.works) || {})
       .filter(([, v]) => v && v.units).map(([k, v]) => ({ ...v, kind: k, site: d }))));
     const pctTxt = (x) => (x === null || x === undefined ? "—" : (x >= 0 ? "+" : "") + Math.round(x * 100) + "%");
-    if (works.length) out.push(section("What works", "Each kind of engine change, measured on the changed pages against unchanged pages of the same site with the same trend, 28 days before and after (est., correlation not proof). A kind that hurts with confidence is switched off by the engine; switch it back on in Controls.",
+    // impact.LABELS: the verdict's metric in words
+    const METRIC_LABEL = { clicks: "Google clicks", impressions: "Google impressions", bing_clicks: "Bing clicks", bing_impressions: "Bing impressions", ai_referrals: "AI-assistant visits", ai_citations: "AI-answer citations" };
+    if (works.length) out.push(section("What works", "Each kind of engine change, measured on the changed pages against unchanged pages of the same site with the same trend, 28 days before and after (est., correlation not proof). Crawl / index: whether Google crawled or indexed the changed pages within 14 days, against matched unchanged pages (est., percentage points); more indexing holds a switch-off, more crawling does not. A kind that hurts clicks with confidence is switched off by the engine; switch it back on in Controls.",
       table([
         { key: "site", label: "Site", render: (r) => siteName(r.site) },
         { key: "kind", label: "Change", render: (r) => badge(FIX_LABEL[r.kind] || r.kind, "info") },
         { key: "units", label: "Pages changed", num: true },
         { key: "n", label: "Measured", render: (r) => num(((r[r.primary || "clicks"] || {}).n) || 0), sort: (r) => ((r[r.primary || "clicks"] || {}).n) || 0 },
-        { key: "effect", label: "Est. effect", render: (r) => { const p = r[r.primary || "clicks"] || {}; return p.effect_pct === undefined ? "—" : `${pctTxt(p.effect_pct)} ${r.primary}`; } },
+        { key: "effect", label: "Est. effect", render: (r) => { const p = r[r.primary || "clicks"] || {}; return p.effect_pct === undefined ? "—" : `${pctTxt(p.effect_pct)} ${METRIC_LABEL[r.primary] || r.primary || ""}`; } },
         { key: "ci", label: "95% interval", render: (r) => { const c = (r[r.primary || "clicks"] || {}).ci95_pct; return c ? `${pctTxt(c[0])} to ${pctTxt(c[1])}` : "—"; } },
         { key: "verdict", label: "Verdict", render: (r) => badge(r.switched_off ? "hurts: switched off" : r.verdict, r.verdict === "helps" ? "good" : r.verdict === "hurts" ? "bad" : "muted") },
+        // index and crawl reads 14 days after the change, against matched unchanged pages (percentage points; never a switch-off)
+        { key: "index", label: "Crawl / index (14 d)", render: (r) => ["crawl", "index"].map((m) => { const x = (r.index || {})[m] || {}; return x.effect_pp === undefined ? `${m}: ${x.verdict || "—"}` : `${m} est. ${x.effect_pp >= 0 ? "+" : ""}${x.effect_pp} pts (n=${x.n}, ${x.verdict})`; }).join(" · ") },
         { key: "why", label: "Why", cls: "title-cell", render: (r) => [r.why || "", r.note ? ` ${r.note}` : "", r.switch ? ` ${r.switch}` : ""].join("") },
       ], works, state.plan, ["wsort", "wdir", "wpage"], null, { pageSize: 30, id: "t-works" })));
     const imp = bySite(DATA.impact_rows || []);

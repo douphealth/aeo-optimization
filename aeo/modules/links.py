@@ -18,15 +18,24 @@ philodendron page).
 On a site the indexation check found suppressed (Google has almost stopped crawling it), links between unindexed
 pages do nothing: a source must already have value (indexed in Google, or Google or Bing clicks or impressions), and a
 target without such a source is dropped. Links from indexable pages to posts sampled as noindexed are flagged.
+With the fixer's corpus cache (aeo/corpus.py, read only here), a target is planned only when some published post
+already holds one of its anchors (the fixer's own cheap check, `fixer._may_hold`, on the cached linkable paragraphs) in
+a post that can still take an engine link, or, failing that, when a post is close enough on topic for a Related line
+(fixer.RELATED_MIN; one per post, ever). Anchor targets come first, Related-only ones after. On a site whose Google
+index share is under LOW_SHARE, every indexable sitemap article Google has not indexed is a candidate too, and up to
+MAX_TARGETS_LOW_SHARE targets are planned (MAX_TARGETS elsewhere, and without the cache).
 """
 from __future__ import annotations
 
 import functools
+import html
 import math
 import re
 from collections import Counter
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
+from .. import corpus as wpcorpus
 from .. import store
 from ..config import Site, norm_url
 from ..score import key_terms
@@ -35,6 +44,10 @@ from . import Ctx, publish
 from .indexation import bucket, is_utility
 
 MAX_TARGETS = 40
+MAX_TARGETS_LOW_SHARE = 150   # with the corpus check, on a site Google indexes under LOW_SHARE of
+LOW_SHARE = 0.5               # prune.SHARE_MAX: the same "under 50% indexed" line
+SITEMAP_MIN_WORDS = 300       # an indexable sitemap article this long is worth a link on a low-share site
+CORPUS_MAX_AGE_DAYS = 14      # an older corpus cache says too little about today's posts: plan without it
 SOURCES_PER_TARGET = 8
 MAX_PER_SOURCE = 6      # targets that may list one source; the fixer still adds at most 3 links per post
 MAX_ANCHORS = 12
@@ -143,13 +156,14 @@ class TfIdf:
         return sum(x * b.get(s, 0.0) for s, x in a.items())
 
 
-def bigrams(phrases, own_title: str, other_titles, max_owners: int = 1) -> list[str]:
+def bigrams(phrases, own_title: str, other_titles, max_owners: int = 1, owned: list[set[str]] | None = None) -> list[str]:
     """Two-word anchors cut from the target's anchors and title: both words name something (no weak word, no bare
-    number), and no other post's title holds both stems (`other_titles`: the rest of the site's titles), so the pair
-    names only this target. Both words come from the target's title. Longest words first, at most 6."""
+    number), and no other post's title holds both stems (`other_titles`: the rest of the site's titles, or `owned`:
+    their stem sets, already cut), so the pair names only this target. Both words come from the target's title.
+    Longest words first, at most 6."""
     if not (own_title or "").strip():
         return []
-    owned = [set(stems(t)) for t in other_titles]
+    owned = owned if owned is not None else [set(stems(t)) for t in other_titles]
     title = set(stems(own_title))
     out: dict[str, None] = {}
     for ph in phrases:
@@ -342,11 +356,216 @@ def noindex_links(inventory: dict | None) -> list[dict]:
     return sorted(out, key=lambda x: -x["inlinks"])
 
 
+def index_share(domain: str) -> float | None:
+    from .prune import index_share as share
+    return share(domain)
+
+
+def low_share(domain: str) -> bool:
+    """Google indexes under LOW_SHARE of the site's sitemap (data/indexation `rate`); False when unknown."""
+    s = index_share(domain)
+    return s is not None and s < LOW_SHARE
+
+
+def site_corpus(domain: str, exclude: set[str] | frozenset = frozenset(), today: date | None = None) -> dict[str, dict] | None:
+    """The fixer's corpus as its last sync cached it (aeo/corpus.py; read only): norm url -> fixer.corpus_entry of every
+    post a link may go into, by fixer.site_posts' rules (not the homepage, utility or about-the-site pages, `exclude`).
+    An address two cached posts share is left out (only the fixer can tell which one the live page serves). None
+    without a cache, or with one older than CORPUS_MAX_AGE_DAYS."""
+    from .fixer import NOT_A_LINK_SOURCE, corpus_entry
+    doc = wpcorpus.load(domain)
+    if not doc:
+        return None
+    stamp = str(doc.get("synced") or doc.get("full_sync") or "")
+    try:
+        synced = datetime.fromisoformat(stamp.replace("Z", "+00:00")).date()
+    except ValueError:
+        return None
+    if (today or datetime.now(timezone.utc).date()) - synced > timedelta(days=CORPUS_MAX_AGE_DAYS):
+        return None
+    out: dict[str, dict] = {}
+    seen: Counter = Counter()
+    for e in doc["posts"].values():
+        link = str((e or {}).get("link") or "")
+        if not link:
+            continue
+        key = norm_url(link)
+        seen[key] += 1
+        path = urlsplit(link).path
+        if path.strip("/") and not is_utility(link) and not NOT_A_LINK_SOURCE.search(path) and key not in exclude:
+            out[key] = corpus_entry(e, {"paras": e.get("paras") or [], "links": e.get("links") or []})
+            if "related" in e:        # a top-level paragraph for a Related line (entries cached before v8: unknown)
+                out[key]["related"] = bool(e["related"])
+    return {k: v for k, v in out.items() if seen[k] == 1}
+
+
+def held_back(site: Site, day: date) -> set[str]:
+    """Pages a link must not go to (norm urls): what prune would noindex today (its picks and the pages waiting only
+    for GA4 data, the homepage navigation not read, so a wider set), pages it noindexed or is writing, and the weak
+    posts of a merge that is active or planned (consolidate). Prune and merges run daily, the plan weekly."""
+    from . import prune
+    out: set[str] = set()
+    try:
+        p = prune.plan(site, day, nav_html="<html></html>")
+        out |= {norm_url(x["url"]) for x in (p.get("picks") or []) + (p.get("waiting_for_ga4") or []) if x.get("url")}
+    except Exception:          # a prune plan that cannot be made holds nothing back here; its records still do
+        pass
+    out |= prune_held(site.domain) | merge_held(site.domain)
+    return out
+
+
+def prune_held(domain: str) -> set[str]:
+    """Pages whose newest prune record leaves them noindexed or in a write (not reverted or unpruned)."""
+    from . import prune
+    last: dict[str, str] = {}
+    for r in prune.records(domain):
+        if isinstance(r, dict) and r.get("url"):
+            last[norm_url(r["url"])] = str(r.get("result") or "")
+    return {k for k, res in last.items() if res in ("saving", "interrupted", "noindexed", "revert_failed", "already")}
+
+
+def merge_held(domain: str) -> set[str]:
+    """Weak posts of an active merge (consolidate.ACTIVE) or of one in the day's merge plan."""
+    from . import consolidate
+    out = {norm_url(r["url"]) for r in consolidate.records(domain)
+           if isinstance(r, dict) and r.get("url") and r.get("result") in consolidate.ACTIVE}
+    plan_doc = store.read_json(store.data("consolidate", "plans", f"{domain}.json"), {}) or {}
+    out |= {norm_url(m["weak"]) for m in plan_doc.get("merges") or [] if isinstance(m, dict) and m.get("weak")}
+    return out
+
+
+def related_used(domain: str) -> set[str]:
+    """Posts (norm url) that already carry an engine Related line (the fixer's log): one per post, ever."""
+    from .fixer import COUNTED
+    return {norm_url(str(r.get("url") or "")) for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []
+            if isinstance(r, dict) and r.get("fix") == "internal_links" and r.get("how") == "related"
+            and r.get("result") in COUNTED and r.get("url")}
+
+
+class CorpusCheck:
+    """Which cached posts could carry a link to a target: the fixer's link_job tiers, on the cached text (an anchor
+    as written, another word form of it, a two-word name of the target in a strongly related post), then the Related
+    fallback. Room per post: fixer.MAX_ENGINE_LINKS_PER_POST engine links, minus what the plan already gave it."""
+
+    def __init__(self, corpus: dict[str, dict], used_related: set[str], may_source=lambda k: True):
+        from . import fixer
+        self.fx, self.corpus = fixer, corpus
+        self.rel = fixer.Relevance(corpus)
+        self.room = {k: fixer.MAX_ENGINE_LINKS_PER_POST - fixer._engine_count(e) for k, e in corpus.items()}
+        self.used_related = set(used_related)
+        self.may_source = may_source
+        self.titles = {k: html.unescape(e["post"].get("title") or "") for k, e in corpus.items()}
+        self.title_stems = {k: set(stems(t)) for k, t in self.titles.items()}
+        # postings (stem -> [(post, weight)]), for _above: the same sums as Relevance.source, over the posts that share
+        # a stem with the target only
+        self.postings: dict[str, list[tuple[str, float]]] = {}
+        for k, v in self.rel.tf.vectors.items():
+            for st, x in v.items():
+                self.postings.setdefault(st, []).append((k, x))
+        self.maxw = {st: max(y for _, y in post) for st, post in self.postings.items()}
+        self.words: dict[str, set[str]] = {}       # each post's stemmed words (from fixer._stem_flat), on first use
+        self.linked = {k: {norm_url(str(l.get("href") or "")) for l in e.get("links") or []} for k, e in corpus.items()}
+
+    def _above(self, tvec: dict[str, float], eligible: set[str], floor: float) -> dict[str, float]:
+        """Exact relevance of each post in `eligible` that scores `floor` or more. Target stems are taken heaviest
+        first; a source vector has unit length, so once the stems left weigh under `floor` (their norm) a post not
+        reached yet cannot get there, and a reached one is finished only while its sum plus that norm can."""
+        items = sorted(tvec.items(), key=lambda kv: -kv[1] * self.maxw.get(kv[0], 0.0))
+        sq, ms = [0.0] * (len(items) + 1), [0.0] * (len(items) + 1)
+        for i in range(len(items) - 1, -1, -1):
+            sq[i] = sq[i + 1] + items[i][1] ** 2
+            ms[i] = ms[i + 1] + items[i][1] * self.maxw.get(items[i][0], 0.0)
+        rest = [min(math.sqrt(a), b) for a, b in zip(sq, ms)]
+        sc: dict[str, float] = {}
+        i = 0
+        while i < len(items) and rest[i] >= floor:      # a post not reached yet may still get to floor
+            st, x = items[i]
+            for k, y in self.postings.get(st, ()):
+                if k in eligible:
+                    sc[k] = sc.get(k, 0.0) + x * y
+            i += 1
+        vec = self.rel.tf.vectors
+        for j in range(i, len(items)):                              # only the posts already reached can
+            bound = rest[j]
+            sc = {k: s for k, s in sc.items() if s + bound >= floor}
+            if not sc:
+                break
+            st, x = items[j]
+            post = self.postings.get(st, ())
+            if len(sc) < len(post):
+                for k in sc:
+                    sc[k] += x * vec[k].get(st, 0.0)
+            else:
+                for k, y in post:
+                    if k in sc:
+                        sc[k] += x * y
+        return {k: s for k, s in sc.items() if s >= floor}
+
+    def _holds(self, k: str, e: dict, padded: list[tuple[str, set[str]]]) -> bool:
+        words = self.words.get(k)
+        if words is None:
+            words = self.words[k] = set(self.fx._stem_flat(e).split())
+        return any(need <= words and p in e["sflat"] for p, need in padded)
+
+    def check(self, target: str, title: str, anchors: list[str]) -> tuple[str, list[tuple[str, float]]]:
+        """("anchor", [(source key, relevance)...] best first) or ("related", [(key, relevance)]) or ("", []).
+        Cheap filters first (room, already linked, may_source, the anchor phrases in the cached text); only the posts
+        left are scored."""
+        fx = self.fx
+        tk = norm_url(target)
+        anchors = [a for a in anchors if a.strip()]
+        title = _clean_space(self.titles.get(tk) or title)      # the post's own title first, as link_job takes it
+        tvec = self.rel.target(tk, self.corpus.get(tk), title, anchors)
+        phrases = [" ".join(a.lower().split()) for a in anchors]
+        stem_phrases = [" ".join(stems(a)) for a in anchors if len(a.split()) >= 2]
+        pairs = bigrams(anchors + [title], title, (), owned=[s for k, s in self.title_stems.items() if k != tk])
+        pair_stems = [" ".join(stems(p)) for p in pairs]
+        cands = [k for k in self.corpus if k != tk and self.room.get(k, 0) > 0 and tk not in self.linked[k]
+                 and self.may_source(k)]
+        hits = []
+        # fixer._may_hold's test, with the padded stem phrases built once per target rather than once per post
+        # (a padded stem phrase can be in the text only if each of its stems is one of the post's words: checked first)
+        spad = [(f" {p} ", set(p.split())) for p in stem_phrases]
+        ppad = [(f" {p} ", set(p.split())) for p in pair_stems]
+        for k in cands:
+            e = self.corpus[k]
+            flat = e.get("flat") or ""
+            if any(ph in flat for ph in phrases) or (spad and self._holds(k, e, spad)):
+                hits.append((k, self.rel.source(k, tvec)))
+            elif ppad and self._holds(k, e, ppad):
+                # a two-word name of the target counts only in a strongly related post
+                sc = self.rel.source(k, tvec)
+                if sc >= fx.STRONG:
+                    hits.append((k, sc))
+        if hits:
+            hits.sort(key=lambda h: -h[1])
+            self.room[hits[0][0]] -= 1
+            return "anchor", hits[:SOURCES_PER_TARGET]
+        eligible = {k for k in cands if k not in self.used_related and self.corpus[k].get("related", True)}
+        found = self._above(tvec, eligible, fx.RELATED_MIN) if eligible else {}
+        if found:
+            best = max(found.items(), key=lambda kv: kv[1])
+            self.room[best[0]] -= 1
+            self.used_related.add(best[0])
+            return "related", [best]
+        return "", []
+
+
+def _clean_space(s: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", html.unescape(s)).split())
+
+
 def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, opp_state: dict,
-         inventory: dict | None = None, stale_keys: set[str] | frozenset = frozenset()) -> dict:
+         inventory: dict | None = None, stale_keys: set[str] | frozenset = frozenset(),
+         corpus: dict[str, dict] | None = None, used_related: set[str] | frozenset = frozenset(),
+         share: float | None = None, sitemap: set[str] | None = None, held: set[str] | frozenset = frozenset()) -> dict:
     """`stale_keys`: inspection rows for URLs out of the sitemap (searchdata.stale_index_keys), left out. On a site
     the indexation check found suppressed, a link counts only from a source that already has value (indexed in
-    Google, or Google or Bing clicks or impressions): links between unindexed pages do nothing there."""
+    Google, or Google or Bing clicks or impressions): links between unindexed pages do nothing there.
+    `corpus` (site_corpus): plan only targets some post can carry (CorpusCheck); `used_related`: posts with a Related
+    line already. `share`: the site's Google index share; under LOW_SHARE every indexable article of `sitemap` (norm
+    urls; all audit rows when None) that Google has not indexed is a candidate, and the corpus plan holds up to
+    MAX_TARGETS_LOW_SHARE targets. `held` (held_back): never a target."""
     pages = {k: r for k, r in audit_rows.items() if r.get("status") == 200 and not is_utility(r.get("url", ""))}
     if not pages:
         return {}
@@ -388,7 +607,7 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
     targets: dict[str, dict] = {}
 
     def add(k: str, reason: str, value: float) -> None:
-        if k in pages and k not in targets and k not in rejected:
+        if k in pages and k not in targets and k not in rejected and k not in held:
             targets[k] = {"reason": reason, "value": value}
 
     for p in (index_state or {}).get("pages", []):
@@ -403,16 +622,34 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
     for k, r in pages.items():
         if r.get("inlinks") == 0 and r.get("kind") == "article":
             add(k, "orphan: no internal links", 1.0)
+    low = share is not None and share < LOW_SHARE
+    expanded = 0
+    if low:   # Google indexes under half the site: every indexable sitemap article it has not indexed is worth a link
+        for k, r in pages.items():
+            codes = {i.get("code") for i in r.get("issues") or [] if isinstance(i, dict)}
+            if (r.get("kind") == "article" and k not in indexed and k not in targets and (sitemap is None or k in sitemap)
+                    and not codes & {"noindex", "canonical_elsewhere", "thin"} and num(r.get("words")) >= SITEMAP_MIN_WORDS):
+                add(k, "not indexed (in the sitemap)", 0.2 + strength(k) / 100)
+                expanded += k in targets
 
     def owners(phrase: str) -> set[str]:
         t = set(key_terms(phrase))
         return {pk for pk, ts in page_terms.items() if t <= ts}
 
-    ranked = sorted(targets.items(), key=lambda kv: -kv[1]["value"])[:MAX_TARGETS]
+    ranked = sorted(targets.items(), key=lambda kv: -kv[1]["value"])
+    cap = MAX_TARGETS_LOW_SHARE if low and corpus is not None else MAX_TARGETS
+    if corpus is None:
+        ranked = ranked[:MAX_TARGETS]
+        check = None
+    else:   # on a suppressed site only a post with value carries the link (the rule above, for the corpus too)
+        check = CorpusCheck(corpus, set(used_related), may_source=(lambda sk: has_value(sk) and sk not in rejected)
+                            if suppressed else (lambda sk: sk not in rejected))
     used = Counter()
-    out = []
-    stopped = 0
+    out, later = [], []
+    stopped = no_anchor = checked = 0
     for k, t in ranked:
+        if len(out) + len(later) >= cap:
+            break
         row = pages[k]
         bq = [r for r in sd.bing_page_queries if norm_url(r.get("page", "")) == k]
         qrows = sorted(sd.queries_for(row["url"]) + bq, key=lambda r: (-num(r.get("impressions")), -num(r.get("clicks"))))
@@ -421,7 +658,30 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         tt = terms(row, q)
         if len(tt) < 2:
             continue
-        cands = []
+        cands: list[dict] = []
+        if check is not None:
+            needs: dict[str, list[str]] = {}
+            anchors = anchors_for(row, queries, site.brand_names + site.brand_terms, distinctive,
+                                  unique=lambda ph, k=k: owners(ph) <= {k} and set(key_terms(ph)) <= terms(row, " ".join(queries)),
+                                  context=needs)
+            if not anchors:
+                continue
+            checked += 1
+            how, found = check.check(row["url"], row.get("title", ""), anchors)
+            if not how:
+                no_anchor += 1
+                continue
+            cands = [{"url": corpus[sk]["post"]["link"], "title": _clean_space(corpus[sk]["post"].get("title") or ""),
+                      "relevance": round(sc, 2), "strength": round(strength(sk), 1), "score": round(sc * (1 + strength(sk)), 3)}
+                     for sk, sc in found]
+            reason = t["reason"]
+            if suppressed and reason.startswith("not indexed"):
+                reason += " · for Bing and readers: Google suppresses the site, so this does not get it indexed"
+            (out if how == "anchor" else later).append(
+                {"target": row["url"], "title": row.get("title", ""), "reason": reason, "how": how,
+                 "est_clicks": round(t["value"], 1) if not suppressed and t["reason"] != "not indexed (in the sitemap)" else 0.0,
+                 "anchors": anchors, "context": {a: w for a, w in needs.items() if a in anchors}, "sources": cands})
+            continue
         t_weight = sum(idf(x) for x in tt)
         # the target's subject (title head and top query), so pages that only share aspects like "soil" don't match
         subject = {x for x in set(key_terms(_clean_title(row.get("h1") or row.get("title", "")))) | set(key_terms(q)) if distinctive(x)} & tt
@@ -466,8 +726,14 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
                     "est_clicks": round(t["value"], 1) if not suppressed else 0.0,
                     "anchors": anchors, "context": {a: w for a, w in needs.items() if a in anchors}, "sources": cands})
     orphans = sum(1 for r in pages.values() if r.get("inlinks") == 0 and r.get("kind") == "article")
-    res = {"suggestions": out, "targets": len(targets), "orphans": orphans, "suppressed": suppressed,
+    res = {"suggestions": out + later, "targets": len(targets), "orphans": orphans, "suppressed": suppressed,
            "stopped": stopped, "noindex_links": noindex_links(inventory)}
+    if check is not None:
+        res.update(corpus=len(corpus), checked=checked, no_anchor=no_anchor, anchor=len(out), related=len(later), cap=cap)
+    if low:
+        res.update(low_share=True, expanded=expanded)
+    if held:
+        res["held_back"] = len(set(held) & set(pages))
     return res
 
 
@@ -478,11 +744,17 @@ def run(ctx: Ctx, site: Site) -> dict:
         store.log_run("links", site.domain, "no page audit yet (run the crawler first)", day)
         return {"suggestions": 0}
     sd = load_search(site.domain)
-    res = plan(site, audit_rows, sd, store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {},
+    index_state = store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}
+    stale = {norm_url(p["url"]) for p in index_state.get("pages", []) if p.get("bucket") == "stale"}
+    rejected = {k for k, r in sd.index.items() if bucket(r) == "technical" and k not in stale}
+    corpus = site_corpus(site.domain, exclude=rejected, today=day)
+    sm = (store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}).get("sitemap_urls")
+    res = plan(site, audit_rows, sd, index_state,
                store.read_json(store.data("gsc", f"{site.domain}.json"), {}) or {},
                store.read_json(store.data("opportunities", f"{site.domain}.json"), {}) or {},
                inventory=store.read_json(store.data("indexation", "inventory", f"{site.domain}.json"), None),
-               stale_keys=stale_index_keys(site.domain))
+               stale_keys=stale_index_keys(site.domain), corpus=corpus, used_related=related_used(site.domain),
+               share=index_share(site.domain), sitemap={norm_url(u) for u in sm} if sm else None, held=held_back(site, day))
     if not res:
         return {"suggestions": 0}
     sug = res["suggestions"]
@@ -505,7 +777,12 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines.append("1. no internal links needed this week")
     lines.append(f"*Internal links — {store.fmt_short(day)}* · {len(sug)} pages to link · {res['orphans']} orphans"
                  + (" · auto-fix on" if auto else ""))
-    if res.get("suppressed"):
+    if res.get("corpus") is not None:
+        lines.append(f"Checked against {res['corpus']} published posts: {res['anchor']} targets have an anchor phrase in a post, "
+                     f"{res['related']} get a Related line, {res['no_anchor']} have neither and wait"
+                     + (f" · index share under {LOW_SHARE:.0%}: up to {res['cap']} targets" if res.get("low_share") else "")
+                     + (" · Google suppresses this site: only posts with Google or Bing value count" if res.get("suppressed") else ""))
+    elif res.get("suppressed"):
         lines.append(f"Google suppresses this site: links only from pages with Google or Bing value; {res['stopped']} targets "
                      "stopped (every candidate source was unindexed with no traffic)")
     nl = res.get("noindex_links") or []

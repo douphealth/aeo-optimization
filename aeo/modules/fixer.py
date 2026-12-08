@@ -329,7 +329,9 @@ def post_summary(raw: str, link: str) -> dict:
     # H2/H3 texts: the topics a post covers, for the merge step's similarity (aeo/modules/consolidate.py)
     heads = [h for h in (" ".join(html.unescape(TAG.sub(" ", m.group(2))).split())[:120]
                          for m in HEADING.finditer(masked)) if h][:40]
-    return {"paras": texts, "links": links, "heads": heads}
+    # could a Related line go in now (a top-level paragraph of running text, none there yet)? links.py plans by it
+    spot = RELATED_MARK not in raw and related_line(raw, "https://related.invalid/", "x", link) is not None
+    return {"paras": texts, "links": links, "heads": heads, "related": spot}
 
 
 def insert_link(raw: str, target_url: str, anchors: list[str], base: str = "",
@@ -640,11 +642,15 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
         # only the same wording waits: a new plan with other anchors is tried at once
         waiting = {(f.get("target"), f.get("anchors_sig")) for f in history
                    if f.get("result") in ("skipped", "error") and f.get("date", "") > recent}
+        # the plan is weekly; prune and merges run daily: a target noindexed or folded away since is dropped
+        from .links import merge_held, prune_held
+        gone = prune_held(site.domain) | merge_held(site.domain)
         jobs = [{"url": s["target"], "fix": "internal_links", "row": {}, "target": s["target"], "anchors": s.get("anchors", []),
                  "context": s.get("context") or {}, "sources": [c["url"] for c in s.get("sources", [])]}
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
-                if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting]
-        out += jobs[:MAX_LINKS_PER_RUN]
+                if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting
+                and norm_url(s["target"]) not in gone]
+        out += jobs[:link_budget(site)[0]]
     if "meta_trim" in allowed:
         out += meta_jobs(ctx, rows, fixes)[: site.max_fixes_per_run]
     if "internal_redirect" in allowed:
@@ -1337,6 +1343,17 @@ def save_batch(ctx: Ctx, site: Site, wp, b: Batch, keep: bool, cache=None) -> li
 STRONG = 0.20             # TF-IDF cosine of a source's paragraphs to the target from which a two-word name may be linked
 RELATED_MIN = 0.30        # ...and from which a Related line may be added when no anchor phrase is anywhere
 RELATED_PER_DAY = 3       # Related lines per site per day; never more than one in a post, ever
+RELATED_PER_DAY_LOW_SHARE = 10   # ...on a site Google indexes under links.LOW_SHARE of (engine v8)
+MAX_LINKS_PER_RUN_LOW_SHARE = 20  # link jobs per run there: the plan holds only targets a post can carry
+
+
+def link_budget(site: Site) -> tuple[int, int]:
+    """(link jobs per run, Related lines per day) for the site: more where Google indexes under half of it (the plan
+    there is checked against the corpus, so a job is rarely a skip). The per-post limits never change."""
+    from .links import low_share
+    if low_share(site.domain):
+        return MAX_LINKS_PER_RUN_LOW_SHARE, RELATED_PER_DAY_LOW_SHARE
+    return MAX_LINKS_PER_RUN, RELATED_PER_DAY
 
 
 class Relevance:
@@ -1504,7 +1521,8 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                    + ("" if hit[2] == "exact" else f" ({'another word form of an anchor' if hit[2] == 'stem' else 'a two-word name of the target'})"),
                    done=f'"{hit[1]}" → {target}')
         return rec
-    if related is not None and rel and corpus is not None and related.get("left", 0) > 0 and title:
+    wait = ""     # a Related line fits a post, but the day's budget for it is spent: a wait, not a verdict
+    if related is not None and rel and corpus is not None and title:
         for key in sorted((k for k in corpus if k != tk and scores.get(k, 0.0) >= RELATED_MIN), key=lambda k: -scores[k]):
             entry = corpus[key]
             p = entry["post"]
@@ -1515,7 +1533,12 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                 continue
             if b.hold(p["link"], p.get("id")):
                 continue
+            if related.get("left", 0) <= 0:
+                wait = f"today's Related lines are used up ({urlsplit(p['link']).path} could take one)"
+                break
             if not b.can_open(p["link"], p):
+                wait = (f"the day's date-moving saves are used up (non_substantive_daily_cap; {urlsplit(p['link']).path} "
+                        f"could take a Related line)")
                 break
             post = b.read(p["link"], p.get("kind"), p.get("id"))
             if not post or RELATED_MARK in b.working(post):
@@ -1534,6 +1557,9 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
     if corpus is not None:
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
                       f"({len(corpus)} posts searched, {looked} read again)")
+    if wait:
+        why.insert(0, f"waiting: {wait}; tried again next run")
+        busy = True
     rec["detail"] = "; ".join(why) or "no sources"
     if busy:
         rec["result"] = "deferred"   # a source was busy, not unusable: try again next run, do not park the target
@@ -2466,7 +2492,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     rel = Relevance(corpus) if corpus is not None and link_jobs else None
     today_related = sum(1 for r in history if isinstance(r, dict) and r.get("date") == str(ctx.day) and r.get("how") == "related"
                         and r.get("result") in COUNTED)
-    related = {"left": max(0, RELATED_PER_DAY - today_related),
+    related = {"left": max(0, link_budget(site)[1] - today_related),
                "used": {x for r in history if isinstance(r, dict) and r.get("how") == "related" and r.get("result") in COUNTED
                         for x in (norm_url(r.get("url") or ""), str(r.get("post_id") or "")) if x}}
     for job in body + link_jobs:

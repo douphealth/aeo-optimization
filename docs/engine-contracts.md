@@ -780,7 +780,7 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   or `owner_restored` for the address and runs the same undo (an `owner_restored` post is left as the owner published
   it): `unmerged`, or `unmerge_partial` with an owner action.
 
-## C17.S Engine SEO titles and descriptions (`aeo/modules/seo_auto.py`, auto_fix kinds `seo_title`, `seo_description`; owner decision 2026-12-08)
+## C19 Engine SEO titles and descriptions (`aeo/modules/seo_auto.py`, auto_fix kinds `seo_title`, `seo_description`; owner decision 2026-12-08)
 
 - Step `seo-auto` (`python -m aeo seo-auto [--apply]`), in the morning chain after the fixer, prune and consolidate
   where a site has either kind switched on; writes only from the autopilot or `--apply`, never with `--no-fix`. Each
@@ -945,3 +945,68 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   list only those by default; "Show all (N more)" (`state.ownerAll`) lists the rest. The Monday post's "This week's
   priorities" lists only in-focus rows (up to 6) and ends with "+N more open, P3/P4 without a value: dashboard Inbox,
   "show all"". The daily "Do today" is unchanged (`priority.do_next`).
+
+## C18. Engine v8 (December 2026): link throughput, index-aware impact, where redirecting addresses come from
+
+### C18.A Link plan checked against the corpus (`aeo/modules/links.py`, `aeo/modules/fixer.py`)
+- `fixer.post_summary` (the corpus cache entry, `aeo/corpus.py`) gains `"related": bool`: a Related line could go
+  in the post now (a top-level paragraph of running text, no Related line yet). Entries cached before v8 lack it
+  (unknown: treated as possible); no cache version bump.
+- `links.site_corpus(domain, exclude, today)` reads that cache, read only (None without one or when older than
+  14 days); `links.CorpusCheck` runs the fixer's cheap check (`fixer._may_hold`: an anchor as written, another word
+  form, a two-word name in a post with relevance >= `fixer.STRONG`) per target, then the Related fallback (best post
+  with relevance >= `fixer.RELATED_MIN`, `related` not False, no Related line in data/fixes). Room per post: 3 engine
+  links minus the ones it has and the ones the plan gave it. On a suppressed site only posts with value count. The
+  cheap filters (room, already linked, may_source, the phrases in the cached text) run first; only the posts left are
+  scored, the Related fallback only for posts that can still reach `RELATED_MIN` (`CorpusCheck._above`: exact scores,
+  max-score pruning). Synthetic 1,350 posts / 530 low-share targets: 35.7 s before, 14.8 s after.
+- `data/links/<domain>.json` suggestions gain `"how": "anchor" | "related"` (anchor ones first) and, when the cache
+  was read, the plan gains `"corpus"` (posts), `"checked"`, `"no_anchor"` (left out), `"anchor"`, `"related"`, `"cap"`.
+  Sources of a corpus plan are the posts holding an anchor, best relevance first (or the one Related post).
+- Index share under `links.LOW_SHARE` (0.5, data/indexation `rate`): `"low_share": true`, `"expanded"` (indexable
+  sitemap articles of 300+ words Google has not indexed, added as `not indexed (in the sitemap)`, est_clicks 0), cap
+  `MAX_TARGETS_LOW_SHARE` (150) with the cache (40 otherwise). `fixer.link_budget(site)` -> (20 link jobs per run,
+  10 Related lines per day) there, (10, 3) elsewhere. One engine edit per post per run, 3 engine links per post and
+  one Related line per post, ever, are unchanged. A Related-only job past the day's Related lines, or stopped by
+  `non_substantive_daily_cap`, ends `"deferred"` ("waiting: today's Related lines are used up ...") and is tried again
+  next run, never parked as skipped.
+- Never a target (`links.held_back`, `"held_back"`: how many audit pages it holds): pages prune would noindex today
+  (`prune.plan` picks and `waiting_for_ga4`, homepage navigation not read), pages whose newest prune record leaves
+  them noindexed or mid-write (`links.prune_held`), and the weak post of a merge that is active (`consolidate.ACTIVE`)
+  or in the day's merge plan (`links.merge_held`). The plan is weekly, prune and merges daily: `fixer.plan` drops a
+  link job whose target `prune_held` or `merge_held` holds.
+
+### C18.B Index and crawl reads, Bing weeks (`aeo/modules/impact.py`, `aeo/bingapi.py`)
+- `data/impact/inspections/<domain>.json`: `{norm url: [[first_inspected, last_inspected, bucket, last_crawl], ...]}`
+  from gsc_index.csv after every daily pull (`searchdata.pull`, so each 6-12 day inspection is kept, not only the
+  newest row on a Monday) and each impact run; a new entry only when the bucket (indexation.bucket) or last_crawl
+  changed; 12 kept per URL. `state_at(rows, d)` (None when a crawl may have happened between the log's inspections),
+  `logged_after(rows, d)` and `seen_before(rows, d)` (pre-change information only).
+- Each change in `data/impact/<domain>.json` gains `"index": {"before", "before_crawl", "after", "after_crawl",
+  "crawled_since", "unreadable"}` (after = 14 days later; None until then or when the log cannot tell; `unreadable`
+  true when the log has passed that day but cannot tell, because Google crawled again before the next inspection).
+- `works[kind]["index"] = {"days": 14, "waiting", "unreadable", "no_control", "confounded", "mixed", "crawl": {...},
+  "index": {...}}`, each
+  `{"n", "clusters", "effect_pp", "ci95_pp", "verdict"}`: unit outcome (crawled in the 14 days; indexed by then, for
+  pages not indexed before) minus the mean of 5+ matched unchanged pages (same before group and last-crawl age band),
+  clustered by change week, the same 20 pages / 3 weeks minimum, update and mixed rules as the clicks read (a unit
+  whose page had another kind of change in d - 28 .. d + 14 is `mixed`, left out). `waiting`: no logged inspection
+  after d + 14 yet; `unreadable`: the log has passed it and cannot tell. Only an index "helps" keeps a hurting kind
+  on (`switch`: "kept on: Google indexes the changed pages ... (est. +X pts, n=N)"); a crawl read never does (more
+  crawling is what any edit does); nothing here switches a kind off.
+- `bing_page_weekly.csv` (bingapi.pull_site): `page, week_start, clicks, impressions`, every GetPageStats bucket with
+  a click or an impression (week_start = bucket date - 7). impact keys a bucket by the Monday of its last day.
+  Metrics `bing_clicks`, `bing_impressions`; the verdict's metric (`primary`, `impact.pick_primary`) is the first of
+  `PRIMARY_ORDER` (clicks, bing_clicks) with 20+ measured pages in 3+ change weeks, else impressions; the switch-off
+  rules are the same for either, with that engine's impressions as the "impressions helped" check
+  (`IMPRESSIONS_OF`: bing_clicks -> bing_impressions). `why` and the dashboard name the metric (`impact.LABELS`:
+  "Google clicks", "Bing clicks", ...).
+- `works_history` entries gain `"primary"`; a switch-off is confirmed only by an earlier "hurts" on the same metric
+  (an entry without `primary`, from before v8, never confirms).
+
+### C18.C Redirecting addresses (`aeo/modules/triage.py`)
+- `data/triage/<domain>.json` gains `"redirects": {"total", "in_sitemap" (exact addresses of the crawl's sitemap
+  list; None without it), "bing_last_crawl_only"}` and the post one line with them. On 2026-12-08 the triage
+  "redirect" class held 542 (gearuptofit.com) and 717 (affiliatemarketingforsuccess.com) addresses, all from Bing's
+  crawl issues: 0 were in the live sitemaps (every listed URL answered 200), and 23 of 24 sampled now answer 404
+  (gearuptofit) or 410 (affiliatemarketingforsuccess): legacy product and old-slug pages Bing still remembers.
