@@ -778,3 +778,46 @@ into the strongest one on the topic, then redirect the old addresses; reversible
 - `consolidate.unmerge` (`aeo unmerge`) takes the latest record `merged`, `saving`, `restore_failed`, `unmerge_partial`
   or `owner_restored` for the address and runs the same undo (an `owner_restored` post is left as the owner published
   it): `unmerged`, or `unmerge_partial` with an owner action.
+
+## C17.S Engine SEO titles and descriptions (`aeo/modules/seo_auto.py`, auto_fix kinds `seo_title`, `seo_description`; owner decision 2026-12-08)
+
+- Step `seo-auto` (`python -m aeo seo-auto [--apply]`), in the morning chain after the fixer, prune and consolidate
+  where a site has either kind switched on; writes only from the autopilot or `--apply`, never with `--no-fix`. Each
+  kind is a fix switch of its own (control.FIXES, the control API, the dashboard's toggles) with a daily cap per site
+  (`seo_title.daily_cap` / `seo_description.daily_cap` in sites.yaml, default 5 pages).
+- Candidates: Search Console page x query rows (data/search, 28 days, positions 1-20, branded queries left out) and
+  the crawler's audit. Reasons per field: `ctr` (100+ impressions, CTR under half what the positions earn, 2+ clicks
+  short; what a position earns is the lower of the site's own non-branded CTR there, from 300+ impressions over 5+
+  pages, and gsc's industry curve), `missing`, `truncated` (title over 60 characters or ending in an ellipsis;
+  description ending in one or over fixer.DESC_MAX), `no_query` (the field lacks a word of the page's top
+  non-branded query with 10+ impressions). Never: a page with an open or recent refresh, a page the owner gave a
+  title or description (any `seo_meta` / `seo_meta_revert` record or a pending `seo_meta` decision), a field this
+  module wrote within 90 days or that was ever reverted, a post the engine or a sibling saved within
+  fixer.EDIT_HOLD_DAYS, a site that is paused or under an update hold, or a page whose SEO plugin field differs from
+  what it serves.
+- Text: deterministic first (`compose_title`: the query's words as the page phrases them leading the current title,
+  the site's brand suffix kept; truncated: only the brand suffix goes; missing: the H1. `compose_description`: the
+  page's first answer-like running-text sentence(s), whole, 70-155 characters; a written description is never
+  swapped for a page sentence). With a drafting provider (C3a), on pages that are neither YMYL nor product pages, a
+  model proposal is used only when it passes the same `grounding_problem` (tier_a._new_facts plus: no claim word,
+  superlative or comparative, number, address, first person or year that the page or the current field lacks). The
+  page's punctuation (dashes, quotes) is written as the page has it.
+- Write: helper `seo_meta` with keep_modified only (no helper, no write), validate_plan first, a JSON backup
+  `backups/<domain>/<id>-<day>-seo_auto.json` (`{"before", "after"}`), records `saving` before the write, a
+  cache-busted live re-check; a page that stops answering 200 gets its fields back (`reverted`). A moved modified
+  date stops the site for the day.
+- Records in `data/fixes/<domain>.json`, one per field: `{"id" (shared by the fields of one write), "date", "at",
+  "url", "fix": "seo_title" | "seo_description", "post_id", "kind", "result": saving | live | saved | unverified |
+  unconfirmed | reverted | revert_failed | error, "detail", "before": {field}, "after": {field}, "served_before",
+  "reasons", "how", "query", "impressions", "clicks", "expected_clicks", "drafted_by"?, "backup", "kept_modified",
+  "reverted"?}`. impact.py measures them like any fixer kind and may switch a kind off (C14.W). `gsc.recent_seo_meta`
+  counts them, so search-console-seo does not ask the owner to rewrite a field the engine just wrote.
+- Undo: `aeo decide seo_meta_revert <url>` (seo_meta.revert) restores every field of the newest engine write (records
+  sharing its id and time) and marks them `reverted`; the module never writes that page's field again.
+- The run's picks and skips with reasons: `data/seo_auto/<domain>.json` `{"day", "kinds", "picked": [{"url",
+  "query", "gap", "changes": [{"kind", "before", "after", "reasons", "how"}], "result"?}], "skipped": [{"url",
+  "kind"?, "reason"}], "stats", "counts", "stopped"?}`.
+- Not built (measured 2026-12-08): alt text (47 images without alt over 16 posts on the six helper sites, every one
+  with no caption or title attribute: only a file name, mostly hashes or Amazon/stock ids) and structured data (every
+  sampled page already carries Article with author Person, WebPage, BreadcrumbList, WebSite and Organization from
+  Yoast or the theme; micegoneguide's own markup has the same).

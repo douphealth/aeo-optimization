@@ -52,6 +52,7 @@ from .modules import (answerability, answers, bing, citation_hunt, comparison, c
                       prune, refresh, revenue, standup, triage, updates, weekly)
 from .modules import demand
 from .modules import consolidate
+from .modules import seo_auto
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -63,6 +64,7 @@ PER_SITE = {
 }
 PER_SITE["demand"] = demand.run
 PER_SITE["consolidate"] = consolidate.run
+PER_SITE["seo-auto"] = seo_auto.run   # engine SEO titles / descriptions from the page's own words
 
 
 WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper", "prune",
@@ -70,6 +72,7 @@ WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-sub
           "revert-content"}
 WRITES.add("demand")   # WordPress drafts (auto_fix demand_draft), never published
 WRITES |= {"consolidate", "unmerge"}
+WRITES.add("seo-auto")   # SEO title / description fields through the helper (auto_fix seo_title, seo_description)
 CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
@@ -166,6 +169,8 @@ def due(day, slot: str, cfg) -> list[str]:
         steps.append("prune")   # after triage (Mondays) and the indexation check it reads; its own cap of 10 a site a day
     if any(consolidate.KIND in cfg.fixes_for(s) for s in cfg.sites):
         steps.append("consolidate")   # after the fixer's corpus sync and prune; its own cap of 2 merges a site a day
+    if any(set(seo_auto.KINDS) & set(cfg.fixes_for(s)) for s in cfg.sites):
+        steps.append("seo-auto")   # after the fixer and merges (one engine edit per post in 3 days); its own caps
     steps.append("refresh")   # publishes approved refreshes, runs Tier A and drafts new ones (up to 2 a site) every morning
     steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "demand", "generate") if s in weekly]
     return steps
@@ -293,6 +298,9 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                                  and not getattr(args, "no_fix", False))
             elif step == "impact":    # measured always; an automatic switch-off is a write: never with --no-fix
                 res = impact.run(ctx, site, write=not getattr(args, "no_fix", False))
+            elif step == "seo-auto":   # titles / descriptions written from the autopilot or --apply, never with --no-fix
+                res = seo_auto.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
+                                   and not getattr(args, "no_fix", False))
             elif step == "consolidate":
                 res = consolidate.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "refresh":

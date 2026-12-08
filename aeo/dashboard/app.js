@@ -42,6 +42,8 @@
   FIX_LABEL.content_tier_a = "No-new-fact content edits (Tier A)";
   FIXES.push("demand_draft"); FIX_LABEL.demand_draft = "Draft pages from search demand (drafts only)";
   FIX_LABEL.consolidate = "Merge overlapping posts";
+  FIXES.push("seo_title"); FIX_LABEL.seo_title = "SEO titles from the page's words";
+  FIXES.push("seo_description"); FIX_LABEL.seo_description = "Meta descriptions from the page's sentences";
   const STEP = {
     control: "Apply your decisions", pull: "Search data pull", doctor: "Data freshness check", crawl: "Crawler check + page audit",
     answers: "AI answers", alert: "Lost-citation alert", "bing-submit": "Bing URL submission", fix: "WordPress fixes", standup: "Daily standup",
@@ -1857,6 +1859,8 @@
         title: `${on ? "Turn off" : "Turn on"} ${FIX_LABEL[f]} on ${s.name}`,
         what: f === "content_tier_a" ? (on ? "The engine stops removing unverifiable first-person money claims and adding answer-first summaries built from the page's own text. Drafts with new facts still wait for you as before."
             : "The engine removes unverifiable first-person money claims and adds answer-first summaries built only from the page's own text, without asking you (at most 3 pages a site a day, each with a backup and an undo). New facts, health or money advice and product claims still wait for you.")
+          : (f === "seo_title" || f === "seo_description") ? (on ? `The engine stops writing ${f === "seo_title" ? "SEO titles" : "meta descriptions"}; what it wrote stays (undo one with "revert" on the page's SEO meta).`
+            : `The engine writes ${f === "seo_title" ? "SEO titles" : "meta descriptions"} built only from the page's own words where Search Console shows a missing, cut-off or off-query one or a CTR well below its positions (at most 5 pages a site a day, never over a title or description you set, with a backup, an undo and the modified date kept).`)
           : f === "refresh" ? (on ? "Engine-drafted refreshes will wait for your approval again." : "Engine-drafted refreshes publish without asking you first. Owner requests still follow the same checks.")
           : `${on ? "Stops" : "Starts"} the ${FIX_LABEL[f]} fixer on this site from the next run${on ? "" : " (it needs the site's WP_AUTH secret)"}. This overrides sites.yaml.` }) },
     h("span", { class: "track", "aria-hidden": "true" }), h("span", null, FIX_LABEL[f]), p ? badge("sent", "info") : null);

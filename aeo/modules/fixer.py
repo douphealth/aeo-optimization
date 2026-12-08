@@ -88,6 +88,8 @@ NON_SUBSTANTIVE = ("faq_schema", "internal_links", "affiliate_rel", "meta_trim",
 ALWAYS_CAPPED = ("duplicate_draft",)
 # Tier A's small content edits (aeo/modules/tier_a.py) keep the date with the helper and count against the cap without it
 NON_SUBSTANTIVE += ("content_tier_a", "content_revert")
+# engine SEO titles and descriptions (aeo/modules/seo_auto.py): written only with keep_modified, counted if a date moves anyway
+NON_SUBSTANTIVE += ("seo_title", "seo_description")
 # a save that went through, whatever the live re-check found; "unconfirmed": the save may have landed
 APPLIED = ("live", "saved", "unverified")
 COUNTED = APPLIED + ("unconfirmed",)
@@ -2199,6 +2201,9 @@ def validate_plan(actions: list[dict]) -> dict:
     return res
 
 
+SEO_AUTO = ("seo_title", "seo_description")   # aeo/modules/seo_auto.py: one field each, checked like seo_meta
+
+
 def visible(rec: dict, text: str) -> bool:
     """Is the saved change on this copy of the live page?"""
     fix = rec["fix"]
@@ -2231,7 +2236,7 @@ def visible(rec: dict, text: str) -> bool:
         moved, left = rec.get("hrefs") or {}, rec.get("left") or {}
         return bool(moved or left) and all(have[exact_key(u)] >= n for u, n in moved.items()) \
             and all(have[k] <= n for k, n in left.items())
-    if fix in ("meta_trim", "seo_meta", "seo_meta_revert"):
+    if fix in ("meta_trim", "seo_meta", "seo_meta_revert") + SEO_AUTO:
         # each field written with text of its own (not empty, no template variable) shows as written
         page, after, checks = parse(rec["url"], text), rec.get("after") or {}, []
         for field, shown in (("title", page.title), ("description", page.meta_description)):
@@ -2244,6 +2249,7 @@ def visible(rec: dict, text: str) -> bool:
 
 RECHECKABLE = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404",
                "seo_meta")
+RECHECKABLE += ("seo_title", "seo_description")
 
 
 def judge(rec: dict, live) -> None:

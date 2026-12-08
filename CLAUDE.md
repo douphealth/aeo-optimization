@@ -45,7 +45,8 @@ noindex fields). `prune.py` (pruning: noindex pages with no traffic over the sto
 `aeo/housekeeping.py` (per-run artefacts nobody reads). Engine v4: `aeo/priority.py` (P1–P4,
 value/unit/basis/confidence and executor on every open action; archive of old done actions), `aeo/aivis.py` and
 `aeo/bing_ai.py` (AI visibility without LLM keys: GA4 AI referrals, index and crawler eligibility, Bing AI Performance
-CSV drop-ins), `aeo/modules/seo_meta.py` (owner-typed titles and descriptions), `aeo/wake.py` with
+CSV drop-ins), `aeo/modules/seo_meta.py` (owner-typed titles and descriptions), `aeo/modules/seo_auto.py` (engine
+titles and descriptions from the page's own words, `aeo seo-auto`), `aeo/wake.py` with
 `.github/workflows/aeo-tick.yml` (the engine's own hourly clock). Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
@@ -72,13 +73,18 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
   weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
+- Engine SEO titles and descriptions (`seo_title`, `seo_description`; `aeo/modules/seo_auto.py`, C17.S) use only the
+  page's own words and pass Tier A's no-new-facts checks (no number, claim, superlative, first person or year the page
+  or field lacks; never a year to look fresh). Only through the helper with keep_modified, at most 5 pages a site a day
+  per kind, never over a title or description the owner set (`aeo decide seo_meta`, pending or done), never again on a
+  page whose engine write was reverted. A written description is replaced only by an AI proposal that passes the checks.
 - Merges (`consolidate`): thin weak posts only, prose and lists only, never images, boxes, shortcodes or affiliate links;
   the weak post goes to draft, never trash; the redirect serves only while its address 404s; any failed live check
   undoes all, keeper first and by the merge's own class (never by matching text); a keeper that cannot be cleaned
   keeps the post drafted and the redirect. Never auto-undo a post the owner published again (`owner_restored`).
 - The only writes to live sites are the fixes named in `auto_fix` (consolidate and prune_noindex included), on sites whose
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus owner `seo_meta` decisions (text the owner
-  typed; the engine never composes titles or descriptions), plus the helper install (`aeo helper`,
+  typed), plus the helper install (`aeo helper`,
   dispatched by the owner, never scheduled; one site first, switched off again if the site stops answering).
   Switching Code Snippets on starts every snippet stored there as active: the installer switches those off at once
   and lists them in `data/helper/` (`aeo helper reactivate=ID,…` restores them). Never re-enable them unasked.

@@ -372,7 +372,8 @@ def test_faq_schema_keeps_the_date_but_answer_box_never_asks():
     plain = Plain()
     assert fixer._save(plain, {"kind": "posts", "id": 2}, "c", keep=False) is False and plain.called == ("posts", 2, "c")
     assert fixer.NON_SUBSTANTIVE == ("faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect",
-                                     "internal_404", "duplicate_draft", "content_tier_a", "content_revert")
+                                     "internal_404", "duplicate_draft", "content_tier_a", "content_revert",
+                                     "seo_title", "seo_description")
     assert "answer_box" not in fixer.NON_SUBSTANTIVE
 
 

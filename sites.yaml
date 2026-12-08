@@ -58,6 +58,16 @@ auto_fix: [internal_links, affiliate_rel, content_tier_a, demand_draft]   # cont
 content_tier_a:
   daily_cap: 3
 
+# seo_title / seo_description (aeo/modules/seo_auto.py): SEO titles and meta descriptions written from the page's own
+# words (no new facts: owner decision 2026-12-08) where Search Console shows a missing, cut-off or off-query one, or a
+# CTR well below what the page's positions earn. Through the helper's seo_meta fields with the modified date kept
+# (nothing without the helper), never over a title or description the owner set, each with a backup, a live re-check
+# and `aeo decide seo_meta_revert <url>`. At most daily_cap pages per site per day for each kind.
+seo_title:
+  daily_cap: 5
+seo_description:
+  daily_cap: 5
+
 # the dashboard's address: drafts-issue preview links open there (behind its Cloudflare Access login)
 dashboard_url: https://aeo-optimization.pages.dev
 
@@ -102,7 +112,8 @@ sites:
     subreddits: [houseplants, IndoorGarden, plantclinic]
     gsc_property: "sc-domain:plantastichaven.com"
     ga4_properties: [378647208]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, content_tier_a, demand_draft]   # helper keeps dates (data/runs 12-02, 12-03)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, content_tier_a, demand_draft,   # helper keeps dates (data/runs 12-02, 12-03)
+               seo_title, seo_description]   # engine titles/descriptions from the page's own words (2026-12-08)
 
   - domain: micegoneguide.com
     name: Mice Gone Guide
@@ -111,7 +122,8 @@ sites:
     subreddits: [pestcontrol, HomeImprovement]
     gsc_property: "sc-domain:micegoneguide.com"
     ga4_properties: [546636374]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, content_tier_a, demand_draft]   # helper keeps dates (data/runs 12-02, 12-03)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, content_tier_a, demand_draft,   # helper keeps dates (data/runs 12-02, 12-03)
+               seo_title, seo_description]   # engine titles/descriptions from the page's own words (2026-12-08)
 
   - domain: gearuptogrow.com
     name: Gear Up to Grow
@@ -121,7 +133,8 @@ sites:
     gsc_property: "sc-domain:gearuptogrow.com"
     ga4_properties: [300847192]
     auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex,   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
-               content_tier_a, demand_draft, consolidate]   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
+               content_tier_a, demand_draft, consolidate,   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
+               seo_title, seo_description]   # engine titles/descriptions from the page's own words (2026-12-08)
 
   - domain: affiliatemarketingforsuccess.com
     name: Affiliate Marketing for Success
@@ -131,7 +144,8 @@ sites:
     gsc_property: "sc-domain:affiliatemarketingforsuccess.com"
     ga4_properties: [260509481]
     auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex,   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
-               content_tier_a, demand_draft, consolidate]   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
+               content_tier_a, demand_draft, consolidate,   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
+               seo_title, seo_description]   # engine titles/descriptions from the page's own words (2026-12-08)
 
   - domain: frenchyfab.com
     name: Frenchy Fab
@@ -142,7 +156,8 @@ sites:
     # 409497113 removed 2026-12-08: the service account gets HTTP 403 on it; 407291494 is the readable stream property
     ga4_properties: [407291494]
     auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex,   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
-               content_tier_a, demand_draft, consolidate]   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
+               content_tier_a, demand_draft, consolidate,   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
+               seo_title, seo_description]   # engine titles/descriptions from the page's own words (2026-12-08)
 
   - domain: mysticaldigits.com
     name: Mystical Digits
@@ -155,7 +170,8 @@ sites:
     max_fixes_per_run: 10
     fix_pause: 8
     auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex,   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
-               content_tier_a, demand_draft, consolidate]   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
+               content_tier_a, demand_draft, consolidate,   # merges: owner decision 2026-12-08; waits for helper v4 (`aeo helper`)
+               seo_title, seo_description]   # engine titles/descriptions from the page's own words (2026-12-08)
 
   - domain: outdoormisting.com
     name: Outdoor Misting
