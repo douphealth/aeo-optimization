@@ -115,6 +115,12 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   site (Bing API pull with every weekly bucket, daily Search Console rows joining the 16-month file, GA4 not 403 or
   thresholded). A run stopped mid-save leaves `saving`: the next run settles it before any new write; `unprune` never
   overwrites a value someone else set and never frees a slot of the day's cap.
+- Owner edits (prune, consolidate) are judged by what a WordPress revision did (`aeo/revisions.py`, C17.A): only a
+  prose change no engine save explains counts (25+ words over the unexplained revisions); markup, links, boxes,
+  shortcodes, dates and numbers never do. Unreadable, unkept or unmeasurable revisions stay owner edits (fail closed),
+  and every write judges the post again from WordPress; stored reviews only steer planning.
+- Only the GA4 properties sites.yaml configures now count: read GA4 fields of meta.json through
+  `searchdata.read_meta` / `current_meta`, never the raw file (C17.B); a removed property never blocks or asks.
 - Parallel steps (`cli.PARALLEL_STEPS`, 4 sites at a time, pull too): a module may join only if it touches its own
   site's files and remote properties and writes shared files only through `store` helpers (store.LOCK). Never `fix`,
   `refresh`, `prune`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,

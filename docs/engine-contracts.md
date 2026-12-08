@@ -426,7 +426,8 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   `ga4_pages_90d: {"source", "properties": [read], "failed": [unread or thresholded], "forbidden": [HTTP 403],
   "thresholded": [metadata.subjectToThresholding], "start", "end", "pulled", "complete"}`; `complete` is false when
   any configured property could not be read or answered thresholded. A pull whose only missing properties are
-  forbidden or thresholded is not repeated for 7 days (other failures are asked again the next day). Only reader:
+  forbidden or thresholded is not repeated for 7 days (other failures are asked again the next day), unless the
+  configured properties changed since. Only properties sites.yaml configures now count (C17.B). Only reader:
   `aeo/modules/prune.py`.
 - Bing (`aeo/bingapi.py`): `bing_pages_all.csv` `page,clicks,impressions` over every weekly bucket GetPageStats
   answers (about 6 months); meta `bing` gains `pages_all_start`, `pages_all_end`, `pages_all_weeks`. Only reader:
@@ -447,9 +448,9 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   date, or a sibling's per-post save read through the run's `coord.Coord` (one save per sibling, post and day). Refresh
   and `seo_meta` records are the owner's words and explain nothing; a sibling whose saves cannot be read (index-engine,
   any sibling that does not answer, every sibling outside a run) explains nothing (`plan()["engine_edits"]` lists them
-  and counts the explained pages per engine; a pick's evidence names the save in `modified_by`). Before the write every
-  WordPress revision dated within 90 days (`/<kind>/<id>/revisions`, UTC, one per time) must be matched one to one
-  by an engine save of the post; unreadable or no revisions leave the page (`owner_edit`); Google
+  and counts the explained pages per engine; a pick's evidence names the save in `modified_by`), or a stored revision
+  review of that date (C17.A). Before the write `prune.judge` reads the post's revisions and counts only prose edits
+  no engine save explains (C17.A; unreadable, none kept or unmeasurable revisions leave the page); Google
   clicks 0 in `gsc_page_weekly_16m.csv` plus the `gsc_page_daily.csv` rows dated after its end, and in each newer
   page file (`gsc_page_daily.csv`, `gsc_pages.csv`, `gsc_pages_prior.csv`, `windows/*.csv`); impressions under 20
   (largest of that 16-month-plus-daily total and each newer file's total; web search only, the evidence says so);
@@ -778,3 +779,50 @@ into the strongest one on the topic, then redirect the old addresses; reversible
 - `consolidate.unmerge` (`aeo unmerge`) takes the latest record `merged`, `saving`, `restore_failed`, `unmerge_partial`
   or `owner_restored` for the address and runs the same undo (an `owner_restored` post is left as the owner published
   it): `unmerged`, or `unmerge_partial` with an owner action.
+
+## C17. Engine v8 gates (December 2026)
+
+### C17.A Owner edits judged by what a revision did (`aeo/revisions.py`, `prune.judge`, `prune.review_posts`)
+- `revisions.prose_change(old_html, new_html) -> int`: words of running text changed between two versions (inserted +
+  deleted, a replaced run counting its longer side). Running text: `<p>`, `<li>`, `<h1-6>` outside product or
+  affiliate boxes, callouts, tables, figures, quotes and reference lists (the fixer's prose rules), and not a
+  call-to-action paragraph whose words are mostly affiliate-link text. Words are tokens: lower case, one apostrophe,
+  any word with a digit is `#`, month names `#m`. So markup, links put on or taken off words, shortcodes, boxes, CTA
+  lines, dates, numbers, whitespace and entity spelling change nothing. Text with no paragraph, list item or heading
+  counts every changed word. `PROSE_MIN_WORDS = 25` (more than one average sentence).
+- `prune.judge(wp, kind, id, state, saves, day) -> revisions.Verdict {"owner", "explained", "quiet", "words",
+  "revisions"}`; `prune.owner_edit` returns `(owner, explanation)` from it. Reads `/<kind>/<id>/revisions` (context
+  edit, `id,date_gmt,author`, 100) and, for each revision time within 90 days (one change per time, read from the
+  newest revision of that time) and the one before it, `/<kind>/<id>/revisions/<rid>` (`content.rendered`, else
+  `raw`). A revision with 0 prose change needs no save; the others are matched one to one with engine saves that
+  saved the post (`Save.revision`), the smallest change first, so the largest stays unexplained when one save could
+  explain either. The prose words of the unmatched ones add up: 25+ is an owner edit. Fail closed (an owner edit):
+  the list unreadable, no revisions kept, 100+ revisions all within 90 days, more than `MAX_TEXT_READS` (30) times to
+  read, a text unreadable, or the first in-window revision without a kept predecessor. A modified date with no
+  revision at its time is a save that changed no revisioned field: no owner edit by itself.
+- Reviews `data/prune/revisions/<domain>.json`: `{norm url: {"url", "post_id", "kind", "modified_gmt", "checked",
+  "owner_edit" (why, or ""), "explained"}}`, written by every write-time check (prune and consolidate) and by
+  `prune.review_posts`. Planning (`prune.select`, `consolidate._owner_edited`) lets a recent modified date pass when a
+  review of the same post found no owner edit at the same date (exact `modified_gmt` in consolidate; the crawled day
+  within 1 day in prune); its pick says `modified_by: "revision check ..."` and `engine_edits.explained` counts
+  `"revision check"`. Every write still judges the post again from WordPress.
+- `prune.plan()["edit_review"]` (pages every other check but GA4 and the navigation passes) and
+  `consolidate.plan()["edit_review"]` (keepers and weak posts left by "owner edit"): with the site's WP_AUTH login, not
+  paused, `prune.run` / `consolidate.run` call `prune.review_posts` (read-only; `REVIEW_CAP` 25 new verdicts a site and
+  run; a stored verdict for the post's current `modified_gmt` is not read again) and plan again when one cleared.
+  Results `revision_review: {"read", "cleared", "owner", "kept", "failed"}` and `edit_review` (count).
+
+### C17.B Only GA4 properties sites.yaml configures (`aeo/searchdata.py`)
+- `searchdata.configured_ga4(domain) -> [id] | None` (None: sites.yaml unreadable or the site not in it: nothing is
+  filtered). `searchdata.current_meta(domain, meta, props=None)` returns meta.json as the configured properties see
+  it: `ga4_properties` and `ga4_stream` keep configured ids (dropped when empty); an API (`source: api`) `ga4`,
+  `ga4_affiliate` or `ga4_revenue` entry of a property no longer configured is dropped; `ga4_pages_90d` keeps configured
+  ids in `properties`, `failed`, `forbidden`, `thresholded`, adds `not_asked` (configured, never asked: also in
+  `failed`) and `complete` = every configured property read, none failed; with none configured it is dropped. Sibling
+  copies (`source: github:...`) are left as they are. `searchdata.read_meta(domain)` = current_meta of the file.
+- Readers: `searchdata.load` (doctor, geo, monetize, revenue through it; `ga4_affiliate.csv` is not read when its meta
+  entry was dropped; `ai_referrals.csv` rows of other properties are left out), `searchdata.ai_stream`,
+  `prune.load_evidence` (consolidate through it; a `not_asked` property blocks as "not asked yet"), `revenue.run`
+  (a `ga4_revenue.json` of another property is treated as not pulled), the dashboard (`site._meta`, `site._ai_csv`).
+- The pull: `pull_ga4` first rewrites meta.json through `drop_stale_ga4` (logged), even for a site with no property
+  configured; `pull_ga4_pages_90d` is "fresh" only when its stored `properties` + `failed` equal the configured ids.

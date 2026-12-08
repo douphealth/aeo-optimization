@@ -417,9 +417,24 @@ def _compact(by_day: dict[date, float], days: int = 90) -> dict | None:
     return {"start": str(start), "end": str(end), "clicks": vals}
 
 
+def _meta(folder: Path, domain: str) -> dict:
+    """The site's search meta.json as readers see it: GA4 entries of properties sites.yaml no longer configures are
+    left out (searchdata.current_meta)."""
+    from .searchdata import current_meta
+    meta = _json(folder / "meta.json", {}) or {}
+    return current_meta(domain, meta) if isinstance(meta, dict) else {}
+
+
+def _ai_csv(folder: Path) -> list[dict]:
+    """ai_referrals.csv without rows of a GA4 property sites.yaml no longer configures (the folder is the domain)."""
+    from .searchdata import configured_ga4
+    rows, keep = _csv(folder / "ai_referrals.csv"), configured_ga4(folder.name)
+    return rows if keep is None else [r for r in rows if not r.get("property") or str(r["property"]) in keep]
+
+
 def _search(domain: str, today: date) -> dict:
     folder = store.data("search", domain)
-    meta = _json(folder / "meta.json", {}) or {}
+    meta = _meta(folder, domain)
     google_days = _daily(_csv(folder / "gsc_daily.csv"))
     bing_days = _daily(_csv(folder / "bing_daily.csv"))
     extra = {"google": _windows(google_days), "bing": _windows(bing_days),
@@ -429,7 +444,7 @@ def _search(domain: str, today: date) -> dict:
     daily.sort()
     daily = daily[-90:]
     referrals, by_source, landing = None, Counter(), Counter()
-    ai = _csv(folder / "ai_referrals.csv")
+    ai = _ai_csv(folder)
     if ai:
         since = str(today - timedelta(days=28))
         referrals = 0
@@ -476,7 +491,7 @@ def _ai_windows(folder: Path, meta: dict, today: date) -> dict | None:
             return None
         total = sum(int(_num(r.get("sessions"))) for r in src if is_ai_row(r))
         return {"sessions": total, "prior": None, "end": ga.get("end"), "basis": "GA4 sources (no daily split)"}
-    by_day = _daily(_csv(path), "sessions")
+    by_day = _daily(_ai_csv(folder), "sessions")
     end = _day(ga.get("end")) or (max(by_day) if by_day else today)
     start, prior_start = end - timedelta(days=27), end - timedelta(days=55)
     first = _day(ga.get("start"))
@@ -1379,8 +1394,7 @@ def _intel_site(s: dict, today: date, conn: dict) -> tuple[dict, dict]:
     """(channels, freshness) for one site."""
     d = s["domain"]
     folder = store.data("search", d)
-    meta = _json(folder / "meta.json", {}) or {}
-    meta = meta if isinstance(meta, dict) else {}
+    meta = _meta(folder, d)
     mend = lambda k, *f: max([x for x in (_day((meta.get(k) or {}).get(n)) for n in f) if x], default=None) if isinstance(meta.get(k), dict) else None
     cs = (conn.get("sites") or {}).get(d) if isinstance(conn.get("sites"), dict) else None
     cs = cs if isinstance(cs, dict) else {}
@@ -1482,7 +1496,7 @@ def _intel_gaps(d: str, channels: dict, revenue: dict) -> list[dict]:
                 "send an explicit affiliate_click event from the redirect and validate it in GA4", "redirect_unmeasured")
     # ga4_affiliate.csv (aeo/searchdata.py): outbound_clicks 0 in its meta means GA4 does not measure the clicks
     aff_rows = _csv(store.data("search", d, "ga4_affiliate.csv"))
-    meta = _json(store.data("search", d, "meta.json"), {}) or {}
+    meta = _meta(store.data("search", d), d)
     am = meta.get("ga4_affiliate") if isinstance(meta, dict) and isinstance(meta.get("ga4_affiliate"), dict) else None
     window = f" ({am.get('start') or '?'} to {am.get('end') or '?'})" if am else ""
     clicks = sum(int(_num(r.get("clicks"))) for r in aff_rows)

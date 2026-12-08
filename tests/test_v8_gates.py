@@ -1,0 +1,286 @@
+"""v8 gates: the owner-edit rule judges what a revision did (aeo/revisions.py, prune.judge), stale GA4 properties never
+block pruning (searchdata.current_meta), and the owner queue stays short (expiry of event-style asks, duplicates,
+cross-site templates, the default P1/P2-or-valued view). No network: WordPress is a fake."""
+from __future__ import annotations
+
+from datetime import date, timedelta
+
+import pytest
+
+from aeo import revisions, store
+from aeo.config import Site, norm_url
+from aeo.modules import prune
+
+from test_v6_ops import (DAY, DOM, EDIT_DAY, Resp, _ctx, _fixes, _home, _picked, _plan, _row, _siblings, _u, _writer,
+                         _edit_row)
+
+PROSE = ("<p>Monstera plants grow slowly in the colder winter months, so the plant care routine changes. Water only when "
+         "the top inch of soil is dry, and keep the pot away from cold drafts near doors. Updated December 2025.</p>"
+         "<p>Light matters more than fertilizer at this time of year. A bright window facing east gives enough sun "
+         "without scorching the leaves, and a quarter turn each week keeps the stems straight.</p>")
+REWRITE = "<p>" + "My own notes from three winters show the leaves yellow when the soil stays wet for a week. " * 4 + "</p>"
+
+
+# ---------------- 1. what a revision did to the prose ----------------
+
+@pytest.mark.parametrize("new,most", [
+    (PROSE.replace("plant care", '<a href="https://x.com/care/">plant care</a>', 1), 0),                 # link only
+    (PROSE.replace("monstera", '<a href="https://amzn.to/x" rel="sponsored">monstera</a>', 1), 0),       # affiliate link on a word
+    (PROSE + '<div class="aawp"><p>Best pot for monstera, great value, check price today</p></div>', 0),  # product box
+    (PROSE + '<p><a href="https://amzn.to/x" rel="sponsored">Check the price of this pot on Amazon</a></p>', 0),  # CTA line
+    (PROSE + '[aawp box="B0X"]', 0),                                                                     # shortcode
+    (PROSE.replace("<p>", '<!-- wp:paragraph {"className":"x"} --><p class="x">').replace("</p>", "</p><!-- /wp:paragraph -->"), 0),
+    (PROSE.replace("December 2025", "January 2026", 1), 0),                                              # date only
+    (PROSE.replace(". ", ".\n\n   "), 0),                                                                # whitespace
+    (PROSE.replace("</p>", " I water it every second week with rain water from the barrel.</p>", 1), 24),  # one sentence
+])
+def test_prose_change_ignores_markup_links_boxes_dates_and_counts_sentences(new, most):
+    assert revisions.prose_change(PROSE, new) <= most
+    if most:
+        assert revisions.prose_change(PROSE, new) > 0
+
+
+def test_an_apostrophe_spelled_as_an_entity_or_typed_is_the_same_word():
+    a = PROSE.replace("the plant care", "the plant&#8217;s care", 1)
+    assert revisions.prose_change(a, PROSE.replace("the plant care", "the plant’s care", 1)) == 0
+    assert revisions.prose_change(a, PROSE.replace("the plant care", "the plant's care", 1)) == 0
+
+
+def test_a_rewritten_paragraph_is_a_prose_edit_and_text_without_paragraphs_counts_every_word():
+    assert revisions.prose_change(PROSE, PROSE + REWRITE) >= revisions.PROSE_MIN_WORDS
+    assert revisions.prose_change(PROSE, REWRITE) >= revisions.PROSE_MIN_WORDS
+    assert revisions.prose_change("plain words " * 10, "other words " * 10) == 10     # nothing tells prose apart: all count
+
+
+# ---------------- judging a post's revisions ----------------
+
+class RevWP:
+    """WordPress revisions: [(date_gmt, html or None)] oldest first; html None = the revision's text cannot be read.
+    `listing` False: the revision list itself cannot be read."""
+
+    def __init__(self, revs, listing=True):
+        self.revs, self.listing, self.base, self.reads = revs, listing, "https://x.com/wp-json/wp/v2", 0
+        from types import SimpleNamespace
+        self.session = SimpleNamespace(get=self.get)
+
+    def get(self, url, params=None, timeout=None):
+        if url.endswith("/revisions"):
+            if not self.listing:
+                return Resp(403, {"code": "rest_forbidden"})
+            return Resp(200, [{"id": i + 1, "date_gmt": t, "author": 1} for i, (t, _) in enumerate(self.revs)][::-1])
+        rid = int(url.rsplit("/", 1)[1])
+        self.reads += 1
+        text = self.revs[rid - 1][1]
+        return Resp(200, {"id": rid, "content": {"rendered": text}}) if text is not None else Resp(500, {})
+
+
+T_OLD = "2025-05-01T10:00:00"
+T1 = f"{EDIT_DAY}T08:00:00"
+T2 = f"{EDIT_DAY}T15:00:00"
+
+
+def _judge(revs, mod=T2, saves=(), listing=True):
+    return prune.owner_edit(RevWP(revs, listing), "posts", 1, {"modified_gmt": mod}, set(saves), DAY)
+
+
+def test_an_unexplained_revision_that_only_added_a_box_or_links_is_no_owner_edit():
+    box = PROSE + '<div class="product-box"><p>Our pick: the ceramic pot, check price</p></div>'
+    why, note = _judge([(T_OLD, PROSE), (T1, box), (T2, box.replace("plant care", '<a href="/c/">plant care</a>'))])
+    assert why == "" and "2 revisions without a prose edit" in note
+
+
+def test_an_unexplained_prose_rewrite_is_an_owner_edit_and_small_ones_add_up():
+    why, _ = _judge([(T_OLD, PROSE), (T2, PROSE + REWRITE)])
+    assert "no engine save explains" in why and "words of the post's prose" in why
+    one = PROSE.replace("</p>", " I water it every second week with rain water.</p>", 1)
+    two = one.replace("</p>", " The pot drains through three holes at the base of it.</p>", 1)
+    why, _ = _judge([(T_OLD, PROSE), (T1, one), (T2, two)])
+    assert why == ""                                           # 9 + 11 words: under the line
+    three = two.replace("</p>", " In summer it moves outside to the shaded porch for the warm months.</p>", 1)
+    why, _ = _judge([(T_OLD, PROSE), (T1, one), (T2, two), (f"{EDIT_DAY}T18:00:00", three)], mod=f"{EDIT_DAY}T18:00:00")
+    assert "change" in why and "words" in why                  # three small edits together pass the line
+
+
+@pytest.mark.parametrize("revs,listing,detail", [
+    ([(T_OLD, PROSE), (T2, None)], True, "cannot be measured"),                 # the revision's text unreadable
+    ([(T2, PROSE)], True, "revision before it is not kept"),                   # no predecessor kept
+    ([(T_OLD, PROSE), (T2, PROSE)], False, "could not be read"),               # the listing unreadable
+    ([], True, "keeps no revisions"),
+])
+def test_unreadable_or_unmeasurable_revisions_fail_closed(revs, listing, detail):
+    why, _ = _judge(revs, listing=listing)
+    assert detail in why
+
+
+def test_a_modified_date_without_a_revision_is_a_field_save_not_an_owner_edit():
+    why, note = _judge([(T_OLD, PROSE)], mod=T2)
+    assert why == "" and note == ""
+
+
+def test_one_day_save_explains_the_smaller_revision_so_an_owner_rewrite_never_hides_behind_a_box():
+    sib = prune.Save(EDIT_DAY, "amazon-optimization", "box_added")       # one save that day, no time
+    small = PROSE.replace("</p>", " See the pot below.</p>", 1)
+    why, _ = _judge([(T_OLD, PROSE), (T1, small), (T2, small + REWRITE)], saves=[sib])
+    assert "no engine save explains" in why and T2[:10] in why
+    why, note = _judge([(T_OLD, PROSE), (T1, PROSE + REWRITE), (T2, PROSE + REWRITE + '<div class="aawp">box</div>')],
+                       saves=[sib])
+    assert why == "" and "amazon-optimization box_added" in note      # the rewrite is the sibling's save, the box no edit
+
+
+def test_too_many_revisions_in_the_window_are_not_all_checked():
+    revs = [(T_OLD, PROSE)] + [(f"{EDIT_DAY}T{h:02d}:{m:02d}:00", PROSE) for h in range(4) for m in range(0, 60, 7)][:revisions.MAX_TEXT_READS + 1]
+    why, _ = _judge(revs, mod=revs[-1][0])
+    assert "more than" in why
+
+
+# ---------------- planning with stored reviews, the review pass, the write ----------------
+
+def test_a_stored_review_of_the_same_date_lets_planning_past_the_edit_rule(tmp_path, monkeypatch):
+    _home(tmp_path, monkeypatch, [_row("dead0", modified=str(EDIT_DAY))])
+    p = _plan()
+    assert _picked(p) == set() and p["edit_review"] == [_u("dead0")]
+    prune.record_review(DOM, _u("dead0"), "posts", 1, {"modified_gmt": T2}, "", "1 revision without a prose edit", DAY)
+    p = _plan()
+    assert _picked(p) == {"dead0"} and p["picks"][0]["evidence"]["modified_by"].startswith("revision check")
+    assert p["engine_edits"]["explained"] == {"revision check": 1} and p["edit_review"] == []
+    # a review that found an owner edit, or one of another date, clears nothing
+    prune.record_review(DOM, _u("dead0"), "posts", 1, {"modified_gmt": T2}, "WordPress revisions ... edited by the owner?", "", DAY)
+    assert _picked(_plan()) == set()
+    prune.record_review(DOM, _u("dead0"), "posts", 1, {"modified_gmt": "2026-08-01T00:00:00"}, "", "", DAY)
+    assert _picked(_plan()) == set()
+
+
+class ReviewWP(RevWP):
+    """A FakeWP-like WordPress for prune.run: one post, its state, revisions and the robots field."""
+
+    def __init__(self, revs, modified=T2):
+        super().__init__(revs)
+        self.modified, self.writes, self.robots = modified, [], ""
+        from types import SimpleNamespace
+        self.session = SimpleNamespace(get=self.get, post=self.post)
+
+    def helper(self):
+        return {"version": 3, "features": frozenset({"keep_modified", "seo_meta", "robots"}), "seo_plugin": "yoast"}
+
+    def find(self, url):
+        return {"kind": "posts", "id": 1, "link": _u("dead0"), "modified": self.modified, "raw": ""} if "dead0" in url else None
+
+    def get(self, url, params=None, timeout=None):
+        if "/revisions" in url:
+            return super().get(url, params, timeout)
+        return Resp(200, {"id": 1, "status": "publish", "link": _u("dead0"), "date_gmt": "2025-01-10T00:00:00",
+                          "modified_gmt": self.modified, "meta": {prune.YOAST_KEY: self.robots}})
+
+    def post(self, url, params=None, json=None, timeout=None):
+        self.writes.append(json)
+        self.robots = json["meta"][prune.YOAST_KEY]
+        return Resp(200, {"id": 1, "meta": {prune.YOAST_KEY: self.robots}, "modified_gmt": self.modified})
+
+
+def test_the_run_reviews_pages_only_the_edit_rule_leaves_and_prunes_a_box_only_edit(tmp_path, monkeypatch):
+    box = PROSE + '<div class="aawp"><p>Our pick: the ceramic pot</p></div>'
+    wp = ReviewWP([(T_OLD, PROSE), (T2, box)])
+    _writer(tmp_path, monkeypatch, wp=wp, rows=[_row("dead0", modified=str(EDIT_DAY))])
+    out = prune.run(_ctx(), Site(domain=DOM, auto_fix=[prune.KIND]), apply=True)
+    assert out["revision_review"]["cleared"] == 1 and out["applied"] == 1
+    assert prune.reviews(DOM)[norm_url(_u("dead0"))]["owner_edit"] == ""
+    assert "without a prose edit" in prune.records(DOM)[0]["edits_by_engines"]
+    # the next run keeps the verdict for the same modified date: no second read
+    reads = wp.reads
+    prune.review_posts(Site(domain=DOM), wp, [_u("dead0")], DAY)
+    assert wp.reads == reads
+
+
+def test_the_run_never_prunes_a_prose_rewrite_and_records_why(tmp_path, monkeypatch):
+    wp = ReviewWP([(T_OLD, PROSE), (T2, PROSE + REWRITE)])
+    _writer(tmp_path, monkeypatch, wp=wp, rows=[_row("dead0", modified=str(EDIT_DAY))])
+    out = prune.run(_ctx(), Site(domain=DOM, auto_fix=[prune.KIND]), apply=True)
+    assert out["revision_review"]["owner"] == 1 and out["applied"] == 0 and wp.writes == []
+    assert "edited by the owner" in prune.reviews(DOM)[norm_url(_u("dead0"))]["owner_edit"]
+
+
+def test_consolidate_reads_the_same_stored_reviews():
+    from aeo.modules import consolidate
+    p = {"url": _u("dead0"), "post_id": 1, "modified_gmt": T2}
+    assert consolidate._owner_edited(p, DAY, {}) .startswith("edited")
+    rev = {norm_url(_u("dead0")): {"modified_gmt": T2, "owner_edit": "", "checked": str(DAY)}}
+    assert consolidate._owner_edited(p, DAY, {}, rev) == ""
+    assert consolidate._owner_edited(dict(p, modified_gmt=T1), DAY, {}, rev).startswith("edited")   # another date
+
+
+# ---------------- 2. GA4 properties no longer in sites.yaml ----------------
+
+STALE_META = {   # gearuptofit.com's meta.json on 2026-12-08: 375653719 was taken out of sites.yaml that day
+    "ga4": {"source": "api", "property": "1", "properties": ["1"], "start": "2026-11-03", "end": "2026-12-07"},
+    "ga4_properties": {"1": {"status": "ok", "http": 200, "history": {"start": "2026-10-03", "end": "2026-12-07"}, "role": "stream"},
+                       "9": {"status": "no_access", "http": 403, "error": "HTTPError: 403", "checked": "2026-12-08", "role": "unreadable"}},
+    "ga4_stream": {"mode": "primary", "properties": ["1"]},
+    "ga4_pages_90d": {"source": "api", "properties": ["1"], "failed": ["9"], "forbidden": ["9"], "thresholded": [],
+                      "start": str(DAY - timedelta(days=90)), "end": str(DAY - timedelta(days=1)), "pulled": str(DAY), "complete": False},
+}
+
+
+def _sites_yaml(props):
+    store.path("sites.yaml").write_text(f"sites:\n  - domain: {DOM}\n    ga4_properties: {props}\n", encoding="utf-8")
+
+
+def test_current_meta_keeps_only_configured_properties_and_judges_completeness_on_them():
+    from aeo.searchdata import current_meta
+    m = current_meta(DOM, STALE_META, ["1"])
+    assert list(m["ga4_properties"]) == ["1"] and m["ga4_pages_90d"]["complete"] is True
+    assert m["ga4_pages_90d"]["failed"] == [] and m["ga4_pages_90d"]["forbidden"] == []
+    assert STALE_META["ga4_pages_90d"]["failed"] == ["9"]                      # the input is not changed
+    m = current_meta(DOM, STALE_META, ["1", "5"])                              # 5 added since the last pull
+    assert m["ga4_pages_90d"]["not_asked"] == ["5"] and not m["ga4_pages_90d"]["complete"]
+    m = current_meta(DOM, STALE_META, ["5"])                                   # the stream property itself removed
+    assert "ga4" not in m and "ga4_stream" not in m and "ga4_properties" not in m
+    m = current_meta(DOM, STALE_META, [])
+    assert not any(k.startswith("ga4") for k in m)
+    sib = dict(STALE_META, ga4={"source": "github:douphealth/x", "property": "77"})
+    assert current_meta(DOM, sib, ["1"])["ga4"] == sib["ga4"]                  # a sibling's copy is not ours to judge
+    assert current_meta(DOM, STALE_META, None) is STALE_META or current_meta(DOM, STALE_META, None) == STALE_META
+
+
+def test_prune_is_not_blocked_by_a_property_removed_from_sites_yaml(tmp_path, monkeypatch):
+    from aeo import searchdata
+    _home(tmp_path, monkeypatch, [_row("dead0")])
+    store.write_json(searchdata.folder(DOM) / "meta.json",
+                     {**store.read_json(searchdata.folder(DOM) / "meta.json"), **STALE_META})
+    p = _plan()
+    assert any("GA4 90-day page visits incomplete: 9 answers HTTP 403" in b for b in p["blockers"])   # no sites.yaml: as stored
+    _sites_yaml("[1]")
+    p = _plan()
+    assert not any("GA4" in b for b in p["blockers"]) and _picked(p) == {"dead0"}
+    _sites_yaml("[1, 5]")
+    assert any("5 not asked yet" in b for b in _plan()["blockers"])
+
+
+def test_the_pull_drops_stale_entries_and_asks_a_new_property_at_once(tmp_path, monkeypatch):
+    from aeo import searchdata
+    from test_v6_ops import _GA4
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    store.write_json(searchdata.folder(DOM) / "meta.json", STALE_META)
+    assert searchdata.drop_stale_ga4(DOM, ["1"]) == ["9"]
+    m = store.read_json(searchdata.folder(DOM) / "meta.json")
+    assert "9" not in m["ga4_properties"] and m["ga4_pages_90d"]["complete"] and m["ga4_pages_90d"]["failed"] == []
+    assert searchdata.drop_stale_ga4(DOM, ["1"]) == []                        # nothing left to drop
+    (searchdata.folder(DOM) / searchdata.PAGES_90D).write_text("page,sessions,views" + chr(10), encoding="utf-8")
+    g = _GA4({"1": {"/a/": (1, 1)}, "5": {"/b/": (2, 2)}})
+    assert searchdata.pull_ga4_pages_90d(Site(domain=DOM), g, ["1"], DAY + timedelta(days=1)) == "fresh"
+    assert searchdata.pull_ga4_pages_90d(Site(domain=DOM), g, ["1", "5"], DAY + timedelta(days=1), log=lambda *a: None) == "ok"
+    assert {p for p, _ in g.bodies} == {"1", "5"}
+
+
+def test_doctor_revenue_and_the_ai_stream_see_only_configured_properties(tmp_path, monkeypatch):
+    from aeo import searchdata
+    from aeo.modules import doctor
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    _sites_yaml("[1]")
+    store.write_json(searchdata.folder(DOM) / "meta.json", dict(STALE_META, ga4_revenue={"source": "api", "property": "9"}))
+    st = doctor.site_status(DOM, DAY, wordpress=False)
+    assert list(st["ga4"]["properties"]) == ["1"]                              # no "give access to 9" ask
+    assert "ga4_revenue" not in searchdata.read_meta(DOM)
+    (searchdata.folder(DOM) / "ai_referrals.csv").write_text(
+        "date,source,landing,sessions,new_users,key_events,channel,property\n2026-12-01,chatgpt.com,/a/,3,1,0,AI Assistant,1\n"
+        "2026-12-01,chatgpt.com,/b/,5,1,0,AI Assistant,9\n", encoding="utf-8")
+    assert [r["landing"] for r in searchdata.load(DOM).ai_referrals] == ["/a/"]

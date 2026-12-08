@@ -61,6 +61,104 @@ def folder(domain: str) -> Path:
     return store.data("search", domain)
 
 
+# ---------------- GA4 entries of properties sites.yaml still configures ----------------
+
+GA4_API_KEYS = ("ga4", "ga4_affiliate", "ga4_revenue")   # single-property entries an API pull writes
+_CONFIGURED: dict = {}
+
+
+def configured_ga4(domain: str) -> list[str] | None:
+    """The GA4 property ids sites.yaml configures for the site now, as strings; None when sites.yaml cannot be read
+    or does not list the site (nothing is filtered then). Read once per change of the file."""
+    p = store.path("sites.yaml")
+    try:
+        key = (str(p.resolve()), p.stat().st_mtime_ns)
+    except OSError:
+        return None
+    if _CONFIGURED.get("key") != key:
+        try:
+            from .config import load
+            sites = {s.domain: [str(x) for x in s.ga4_properties] for s in load(p).sites}
+        except Exception:
+            sites = None
+        _CONFIGURED.clear()
+        _CONFIGURED.update(key=key, sites=sites)
+    sites = _CONFIGURED.get("sites")
+    return None if sites is None else sites.get(domain)
+
+
+def current_meta(domain: str, meta: dict, props: list[str] | None = None) -> dict:
+    """meta.json as the properties configured now see it (`props`, default configured_ga4): a property removed from
+    sites.yaml leaves no trace a reader acts on. `ga4_properties` keeps only configured ids; `ga4_stream` its
+    configured ones (dropped when none is left); an API entry of `ga4`, `ga4_affiliate` or `ga4_revenue` read from a
+    property no longer configured is dropped (the next pull writes it again from a configured one); `ga4_pages_90d`
+    keeps the configured ids in `properties`, `failed`, `forbidden` and `thresholded`, lists a configured property no
+    pull asked yet in `not_asked` (and in `failed`), and is `complete` only when every configured property was read
+    and none failed; with no property configured it is dropped. A sibling's copy (source github:...) is left as is.
+    Returns a new dict; the input is not changed."""
+    props = configured_ga4(domain) if props is None else props
+    if props is None or not isinstance(meta, dict):
+        return meta
+    keep = [str(p) for p in props]
+    out = dict(meta)
+    pm = out.get("ga4_properties")
+    if isinstance(pm, dict):
+        out["ga4_properties"] = {k: v for k, v in pm.items() if str(k) in keep}
+        if not out["ga4_properties"]:
+            out.pop("ga4_properties")
+    st = out.get("ga4_stream")
+    if isinstance(st, dict):
+        ps = [p for p in st.get("properties") or [] if str(p) in keep]
+        if ps:
+            out["ga4_stream"] = {**st, "properties": ps}
+        else:
+            out.pop("ga4_stream")
+    for k in GA4_API_KEYS:
+        e = out.get(k)
+        if isinstance(e, dict) and e.get("source") == "api":
+            if str(e.get("property") or "") not in keep:
+                out.pop(k)
+            elif isinstance(e.get("properties"), list):
+                out[k] = {**e, "properties": [p for p in e["properties"] if str(p) in keep]}
+    g = out.get("ga4_pages_90d")
+    if isinstance(g, dict) and str(g.get("source", "api")) == "api":
+        if not keep:
+            out.pop("ga4_pages_90d")
+        else:
+            pick = lambda name: [str(p) for p in g.get(name) or [] if str(p) in keep]
+            read, failed = pick("properties"), pick("failed")
+            not_asked = [p for p in keep if p not in read and p not in failed]
+            out["ga4_pages_90d"] = {**g, "properties": read, "failed": failed + not_asked, "forbidden": pick("forbidden"),
+                                    "thresholded": pick("thresholded"), "not_asked": not_asked,
+                                    "complete": bool(read) and not failed and not not_asked}
+    return out
+
+
+def read_meta(domain: str) -> dict:
+    """data/search/<domain>/meta.json for readers: current_meta of the stored file."""
+    return current_meta(domain, store.read_json(folder(domain) / "meta.json", {}) or {})
+
+
+def _ga4_ids(meta: dict) -> set[str]:
+    g = meta.get("ga4_pages_90d") if isinstance(meta.get("ga4_pages_90d"), dict) else {}
+    ids = {str(k) for k in (meta.get("ga4_properties") or {})} | {str(x) for x in (g.get("properties") or []) + (g.get("failed") or [])}
+    ids |= {str((meta.get(k) or {}).get("property") or "") for k in GA4_API_KEYS if (meta.get(k) or {}).get("source") == "api"}
+    return ids - {""}
+
+
+def drop_stale_ga4(domain: str, props: list[str]) -> list[str]:
+    """Rewrite meta.json without the GA4 entries of properties sites.yaml no longer configures (current_meta), at
+    the start of every GA4 pull. Returns the dropped property ids."""
+    p = folder(domain) / "meta.json"
+    with store.LOCK:
+        meta = store.read_json(p, {}) or {}
+        new = current_meta(domain, meta, props)
+        if new == meta:
+            return []
+        store.write_json(p, new)
+    return sorted(_ga4_ids(meta) - {str(x) for x in props})
+
+
 def _write_csv(p: Path, fields: list[str], rows: list[dict]) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("w", newline="", encoding="utf-8") as f:
@@ -538,6 +636,9 @@ def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
     last AI_WINDOW_DAYS of the stream readers use. Two properties of one site are never added together unless
     sites.yaml says they measure separate streams (`ga4_streams: separate`); by default the first readable property is
     the stream and the others are reported. True when at least one property was read."""
+    gone = drop_stale_ga4(site.domain, [str(p) for p in site.ga4_properties])
+    if gone:
+        log(f"[{site.domain}] GA4: {', '.join(gone)} no longer in sites.yaml: dropped from meta.json")
     if not site.ga4_properties:
         return False
     f = folder(site.domain)
@@ -627,7 +728,7 @@ def ai_stream(domain: str) -> tuple[list[dict], dict]:
     pull from before the history existed), covered by the pull's own window, or by its first and last row's dates.
     Coverage `basis` says which. No file: ([], {"source": None, ...})."""
     f = folder(domain)
-    meta = store.read_json(f / "meta.json", {}) or {}
+    meta = read_meta(domain)
     stream = meta.get("ga4_stream") if isinstance(meta.get("ga4_stream"), dict) else {}
     pmeta = meta.get("ga4_properties") if isinstance(meta.get("ga4_properties"), dict) else {}
     props = [str(p) for p in stream.get("properties") or []]
@@ -640,6 +741,9 @@ def ai_stream(domain: str) -> tuple[list[dict], dict]:
     if not path.exists():
         return [], {"source": None, "properties": [], "start": None, "end": None, "basis": None}
     rows = _read_csv(path)
+    configured = configured_ga4(domain)
+    if configured is not None:   # rows tagged with a property sites.yaml no longer configures are not this site's stream
+        rows = [r for r in rows if not r.get("property") or str(r["property"]) in configured]
     ga4 = meta.get("ga4") if isinstance(meta.get("ga4"), dict) else {}
     if ga4.get("source") == "api" and ga4.get("start") and ga4.get("end"):   # a sibling's dates describe its source totals
         start, end, basis = str(ga4["start"]), str(ga4["end"]), "the GA4 pull's window"
@@ -823,7 +927,9 @@ def pull_ga4_pages_90d(site: Site, sess, props: list[str], today: date, log=prin
     meta = (store.read_json(f / "meta.json", {}) or {}).get("ga4_pages_90d") or {}
     recent = str(meta.get("pulled") or "") > str(today - timedelta(days=PAGES_90D_EVERY))
     settled = set(meta.get("failed") or []) <= set(meta.get("forbidden") or []) | set(meta.get("thresholded") or [])
-    if not force and recent and settled and ((f / PAGES_90D).exists() or not meta.get("properties")):
+    # a property added to sites.yaml since the last pull is asked at once, not after the weekly wait
+    asked = {str(p) for p in (meta.get("properties") or []) + (meta.get("failed") or [])} == {str(p) for p in props}
+    if not force and recent and settled and asked and ((f / PAGES_90D).exists() or not meta.get("properties")):
         return "fresh"
     end = today - timedelta(days=1)
     start = end - timedelta(days=PAGES_90D_DAYS - 1)
@@ -1141,7 +1247,8 @@ def brand_daily(domain: str) -> list[dict]:
 
 def load(domain: str) -> SearchData:
     f = folder(domain)
-    sd = SearchData(domain=domain, meta=store.read_json(f / "meta.json", {}) or {})
+    raw = store.read_json(f / "meta.json", {}) or {}
+    sd = SearchData(domain=domain, meta=current_meta(domain, raw))
     for r in _read_csv(f / "gsc_pages.csv"):
         sd.pages[norm_url(r["page"])] = {"url": r["page"], "clicks": _num(r["clicks"]), "impressions": _num(r["impressions"]), "position": _num(r["position"])}
     sd.queries = [{**r, "clicks": _num(r["clicks"]), "impressions": _num(r["impressions"]), "position": _num(r["position"])} for r in _read_csv(f / "gsc_queries.csv")]
@@ -1155,9 +1262,13 @@ def load(domain: str) -> SearchData:
     sd.bing_issues = _read_csv(f / "bing_crawl_issues.csv")
     sd.daily = _read_csv(f / "gsc_daily.csv")
     sd.query_daily = _read_csv(f / "gsc_query_daily.csv")
-    sd.ai_referrals = _read_csv(f / "ai_referrals.csv")
+    configured = configured_ga4(domain)
+    sd.ai_referrals = [r for r in _read_csv(f / "ai_referrals.csv")
+                       if configured is None or not r.get("property") or str(r["property"]) in configured]
     sd.ga4_sources = _read_csv(f / "ga4_sources.csv")
-    sd.ga4_affiliate = _read_csv(f / "ga4_affiliate.csv")
+    # an API pull's affiliate file from a property no longer configured: its meta entry is gone, the file is not read
+    stale_aff = isinstance(raw.get("ga4_affiliate"), dict) and "ga4_affiliate" not in sd.meta
+    sd.ga4_affiliate = [] if stale_aff else _read_csv(f / "ga4_affiliate.csv")
     sd.index = {norm_url(r["url"]): r for r in _read_csv(f / "gsc_index.csv") if r.get("url")}
     sd.sitemaps = _read_csv(f / "gsc_sitemaps.csv")
     return sd
