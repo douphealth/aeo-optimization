@@ -159,19 +159,30 @@ pace and holds.
   money claim and that names the author's own earning or spending with an amount ("I've personally spent $12,450",
   "my site made $847,000 in revenue") is removed with its cluster (`tier_a.claim_plan`): the other sentences of the
   same paragraph that state the author's own money, income, traffic or growth figure ("Generated $47 in
-  commissions.", "The site was making $2,300/month when I got the letter", "charged me $450") and every sentence that
-  leans on a removed one ("That's…", "It…", "Then…", "Same content.", "You can skip that expense.", "The consultant…"
-  after "consultations"), all in one edit. A paragraph left under 12 words, or left with only verbless scraps, goes
-  whole. Never a question, a quotation, a hypothetical, a negation, a third party's figure, a disclosure, anything
-  inside a quote, callout, table, list, product box or styled box, a section headed like "Case study" or "Results", a
-  page about its own results ("income report", "how I made"), or more than 4 claim sentences on one page (then the
-  page is built on them: the owner decides).
+  commissions.", "The site was making $2,300/month when I got the letter", "charged me $450"), every sentence whose
+  subject points back at a removed one ("That's…", "It's the same one…", "Then I…", "So it…", "Same content.", "You
+  can skip that expense.", "The consultant…" after "consultations"; not advice such as "It is important to compare
+  plans", "Then compare the plans" or "These tools are free"), a short question about it right after ("Was it worth
+  it?") and a sentence that only announces it right before ("Let me be honest about what this cost me."), all in one
+  edit; a line break left between two kept lines stays one. A paragraph left under 12 words, or left with only verbless
+  scraps, goes whole. Never a question, a quotation, a hypothetical, a negation, a third party's figure, a disclosure
+  (any sentence saying disclosure, transparency or affiliate link/commission, amount or not), a first-hand product
+  purchase told as experience ("We spent $1,200 on the espresso machine and it still works"), anything inside a quote,
+  callout, table, list, product box or styled box, a section headed like "Case study" or "Results", a page about its
+  own results ("income report", "how I made"), or more than 4 claim sentences on one page (then the page is built on
+  them: the owner decides).
 - *Claims for the owner*: when a cluster is not clean, nothing on the page publishes on its own and the proposed
-  removals become a refresh draft (`source: "tier a claims"`, ops `replace_paragraph` / `remove_paragraph`, the reasons
+  removals become a refresh draft (`source: "tier a claims"`, one op `remove_sentences` per paragraph:
+  `paragraph_before`, `sentences`, `paragraph_after`, `paragraph_removed`, `match` = the whole removed text, the reasons
   in `why`) for the drafts batch: a money result with no clear owner stays beside the claim ("The .net was making
   $47K/month"), the story runs on into the paragraph before or after (an own-figure sentence there, the next paragraph
   opening with a back reference, the previous one ending with a colon), a cluster sentence holds a link or other
-  markup, or a paragraph to drop holds a link.
+  markup, or a paragraph to drop holds a link (its links go with it: `allow_drop`). Publishing re-runs Tier A's own
+  cut on the fresh paragraph (`tier_a.remove_sentences`), so it changes exactly what the preview showed: a paragraph
+  whose text changed since the draft makes the refresh `stale` (never forced, never reverting a newer edit). An
+  approved draft counts as already published only when its paragraph no longer reads as before, the paragraph it
+  leaves is there and the removed sentences are gone (`refresh.already_in`; a replaced or removed paragraph likewise
+  only when its old text is gone, a Tier A summary only with its `aeo-summary` mark).
 - *Answer-first summary* (AI, standard tier, only with a provider): 2-3 sentences, at most 60 words, with the class
   `aeo-summary`, right after the content's first H1 when it has one (else at the top, under the theme's H1), when the
   audit says the page does not answer its question first and the post does not open with an answer (an existing
@@ -180,8 +191,14 @@ pace and holds.
   every number too (number words read as digits) and in one page sentence with the word beside it ("5 mice" is
   refused when the page only has "Step 5"); every quantity, date, proper noun, brand and URL in the page's own text;
   no negation the page does not make about the same things; no comparative, superlative or claim word the page does not
-  use; no first person. Otherwise rejected, and that page gets no new attempt for 30 days
-  (`data/tier_a/<domain>-summaries.json`).
+  use; no first person. And every summary sentence restates one page sentence, or two adjacent ones
+  (`tier_a._aligned`): all its content words are in that span (the page title's may frame it), at least 80% of them in
+  the span's own order (so "toxic to dogs, not cats" never restates "toxic to cats, not dogs"), every number sits
+  between the same words as there, a word the span binds to a number ("2 years") comes only with that number (no added
+  "a year"), the same negations bear on the same words, and must, should, never, always, only, if, unless,
+  comparatives and superlatives appear only when the span has them. Otherwise rejected, and that page gets no new
+  attempt for 30 days (`data/tier_a/<domain>-summaries.json`); so does a summary that would go to the owner when
+  today's drafts leave no room for it.
 - *Broken or contradictory sections*: detection only (an empty section, a heading repeated, a table value the text
   contradicts), listed in `data/tier_a/<domain>.json`. The right value is not knowable without the owner, so nothing is
   changed.
@@ -193,8 +210,10 @@ toxicity or poison, side effects, remedies, hormones, sleep, supplements, weight
 topics, finance, investing, money, earnings or income; or the body names a strong one of those (toxic, symptoms,
 dosage, income…) 3 times or more. Product claims wait the same way (`tier_a.is_product`): review, best-of,
 comparison, price and spec pages (title, H1, address), pages with affiliate links, and any summary that states a
-price, a rating or a spec. These owner drafts count in `drafting.drafts_per_site_per_day` with the refresh drafts; a
-draft the owner rejected is not drafted again within the refresh cooldown (`refresh._busy`), and an older stale or
+price, a rating or a spec. These owner drafts count in `drafting.drafts_per_site_per_day` with the refresh drafts,
+which come first: Tier A's owner drafts are written after the refresh drafting, in what it leaves (an AI summary for
+the owner is asked only with room beside what the refresh drafting is expected to take), and never over a draft the
+refresh drafting just wrote for the page; a draft the owner rejected is not drafted again within the refresh cooldown (`refresh._busy`), and an older stale or
 failed draft of the page is never overwritten.
 
 AI calls: each site gets its share of the run's budget (`drafting.max_drafts_per_run` over the WordPress sites;
@@ -207,7 +226,8 @@ unchanged and at most 10% of the words gone, the record written as `saving` befo
 re-check, and a restore from the backup at once when WordPress saves different content or the page stops answering
 200 (a page behind a bot challenge before the save counts as answering). These are small engine edits
 (docs/google-2026.md): with the AEO helper they are saved with keep_modified (`kept_modified` in the record);
-without it each counts against `non_substantive_daily_cap` with the fixer's date-moving saves (`fixer.NON_SUBSTANTIVE`
+without it (or when the helper's save moved the date anyway: `kept_modified: false`, after which the helper is not
+trusted for the rest of the run) each counts against `non_substantive_daily_cap` with the fixer's date-moving saves (`fixer.NON_SUBSTANTIVE`
 lists `content_tier_a` and `content_revert`), and never a date set. Holds: the switch, the site not paused, no
 Google update hold (`updates.evaluation_hold`), no save of the post by this engine (any fix, records `live`, `saved`,
 `unverified`, `unconfirmed` or `saving`; the fixer settles Tier A's `saving` records first) or a sibling engine

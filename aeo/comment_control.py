@@ -233,18 +233,35 @@ def _picks(c: dict, items: dict) -> list[int]:
     return picks
 
 
-def batch_conflicts(cmds: list[dict], issue) -> set[int]:
-    """List numbers one comment both approves and rejects (`/reject 2` with `/approve-all`): none of them is recorded."""
+def _rid(target: str) -> str:
+    """A refresh id without its `<domain>:` prefix."""
+    return str(target or "").rsplit(":", 1)[-1].strip()
+
+
+def batch_conflicts(cmds: list[dict], issue) -> tuple[set[int], set[str]]:
+    """The drafts one comment both approves and rejects, as (list numbers, refresh ids): `/reject 2` with
+    `/approve-all`, `/reject r-…` with `/approve 1,3` (a refresh id is mapped to its numbers through the batch's
+    items), or `/approve r-…` with `/reject r-…`. None of them is recorded."""
     from . import drafts_issue
     batch = drafts_issue.batch_for(issue) if issue else None
-    if batch is None:
-        return set()
-    items = {it["n"]: it for it in batch.get("items") or [] if isinstance(it, dict) and isinstance(it.get("n"), int)}
+    items = {it["n"]: it for it in (batch or {}).get("items") or [] if isinstance(it, dict) and isinstance(it.get("n"), int)}
+    numbers_of: dict[str, set[int]] = {}
+    for n, it in items.items():
+        numbers_of.setdefault(str(it.get("id") or ""), set()).add(n)
     named: dict[str, set[int]] = {"approve": set(), "reject": set()}
+    ids: dict[str, set[str]] = {"approve": set(), "reject": set()}
     for c in cmds:
-        if c["kind"] == "batch":
-            named.setdefault(c["decision"], set()).update(_picks(c, items))
-    return named["approve"] & named["reject"]
+        if c["kind"] == "batch" and batch is not None:
+            picks = _picks(c, items)
+            named.setdefault(c["decision"], set()).update(picks)
+            ids.setdefault(c["decision"], set()).update(str(items[n].get("id") or "") for n in picks if n in items)
+        elif c["kind"] == "refresh" and c["decision"] in ("approve", "reject"):
+            rid = _rid(c["target"])
+            ids[c["decision"]].add(rid)
+            named[c["decision"]].update(numbers_of.get(rid, set()))
+    both_ids = (ids["approve"] & ids["reject"]) - {""}
+    both = (named["approve"] & named["reject"]) | {n for i in both_ids for n in numbers_of.get(i, set())}
+    return both, both_ids | {str(items[n].get("id") or "") for n in both if n in items} - {""}
 
 
 def _batch(c: dict, by: str, cfg, issue, conflicts: set[int] = frozenset()) -> list[str]:
@@ -302,11 +319,15 @@ def _batch(c: dict, by: str, cfg, issue, conflicts: set[int] = frozenset()) -> l
 def run(body: str, by: str, cfg, issue=None) -> str:
     cmds, stray = read(body)
     lines = [] if cmds else [f"No command found. Use {HELP}."]
-    conflicts = batch_conflicts(cmds, issue)
+    conflicts, conflict_ids = batch_conflicts(cmds, issue)
     for c in cmds:
         kind, target, decision = c["kind"], c["target"], c["decision"]
         if kind == "batch":
             lines += _batch(c, by, cfg, issue, conflicts)
+            continue
+        if kind == "refresh" and _rid(target) in conflict_ids:
+            lines.append(f"- not recorded: {kind} {target} {decision}: this comment both approves and rejects it; "
+                         "comment again with one decision for it")
             continue
         note, show = "", []
         if kind == "refresh" and decision == "approve":

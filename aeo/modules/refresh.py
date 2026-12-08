@@ -12,6 +12,11 @@ rendered page (no login) and then applied to the raw post (WP_AUTH_<DOMAIN>).
   remove_section          match, allow_drop   the heading and everything up to the next heading of the same or higher level
   remove_paragraph        match, allow_drop
   remove_jsonld           match         the one ld+json script whose text contains `match`
+  insert_at_start         html          Tier A's answer-first summary (tier_a.place_summary), for the owner
+  remove_sentences        paragraph_before, sentences, paragraph_after, paragraph_removed   Tier A's claim removals
+                                        for the owner: the paragraph whose visible text is still exactly
+                                        paragraph_before, cut as Tier A cuts (tier_a.remove_sentences); `match` is the
+                                        removed text
 
 Each op has `required`. Required ops all apply or nothing is saved; an optional op that cannot be applied
 safely is skipped and reported. New html may use only p, h2-h4, ul, ol, li, strong, em, a, table parts and br,
@@ -71,8 +76,9 @@ from .fixer import BLOCK, OPAQUE, SHORTCODE, mask
 
 OPS = ("replace_paragraph", "insert_after_paragraph", "insert_before_heading", "insert_after_heading", "replace_heading",
        "remove_section", "remove_paragraph", "remove_jsonld",
-       "insert_at_start")         # Tier A's answer-first summary on a YMYL page (aeo/modules/tier_a.py); never drafted by AI ops
-DRAFT_OPS = tuple(o for o in OPS if o != "insert_at_start")
+       "insert_at_start",         # Tier A's answer-first summary on a YMYL page (aeo/modules/tier_a.py); never drafted by AI ops
+       "remove_sentences")        # Tier A's claim removals for the owner (tier_a.remove_sentences); never drafted by AI ops
+DRAFT_OPS = tuple(o for o in OPS if o not in ("insert_at_start", "remove_sentences"))
 ALLOWED_TAGS = {"p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "a", "table", "thead", "tbody", "tr", "th", "td", "br"}
 BLOCK_TAGS = {"p", "div", "section", "article", "header", "footer", "aside", "nav", "figure", "figcaption", "ul", "ol", "li",
               "table", "thead", "tbody", "tfoot", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6", "br", "hr",
@@ -652,10 +658,13 @@ def apply_op(raw: str, op: dict, allowed_links: set[str] | None) -> str:
         raise RefreshError(f"unknown op {kind!r}")
     gutenberg = "<!-- wp:" in raw
     new_html = op.get("html", "")
-    if kind not in ("remove_section", "remove_paragraph", "remove_jsonld"):
+    if kind not in ("remove_section", "remove_paragraph", "remove_jsonld", "remove_sentences"):
         problems = check_html(new_html, allowed_links)
         if problems:
             raise RefreshError("; ".join(problems[:4]))
+    if kind == "remove_sentences":         # Tier A's claim removals, approved by the owner: the same cut Tier A makes
+        from .tier_a import remove_sentences
+        return remove_sentences(raw, op)
     if kind == "remove_jsonld":
         hits = [m for m in LDJSON.finditer(raw) if match in m.group(1)]
         if len(hits) != 1:
@@ -1029,15 +1038,18 @@ def preview(rec: dict, raw: str, allowed: set[str], day: date, source: str) -> d
 
 def _snippets(rec: dict, applied: list[int]) -> tuple[list[str], list[str]]:
     """Text that must appear on the live page after publishing (the first words of every applied insert or
-    replacement) and text that must be gone (removed headings)."""
+    replacement) and text that must be gone (the sentences a remove_sentences op cut)."""
     ops = rec.get("ops") or []
-    show = []
+    show, gone = [], []
     for i in applied:
-        html_ = (ops[i] or {}).get("html", "")
-        words = norm_text(re.sub(r"<[^>]+>", " ", html_)).split()
+        op = ops[i] or {}
+        if op.get("op") == "remove_sentences":
+            gone += [norm_text(t) for t in op.get("sentences") or [] if norm_text(t)]
+            continue
+        words = norm_text(re.sub(r"<[^>]+>", " ", op.get("html", ""))).split()
         if words:
             show.append(" ".join(words[:8]))
-    return show, []
+    return show, gone
 
 
 P_OPEN = re.compile(r"<p\b[^>]*>", re.I)
@@ -1087,12 +1099,16 @@ def _evidence_in_place(raw: str, anchor: str, ops: list[dict]) -> bool:
 
 
 def already_in(raw: str, rec: dict) -> bool:
-    """True when every insert and replacement of the refresh is already in the post (it was published before but
-    its status was not saved): publishing again would duplicate content. Owner evidence counts only as its own
-    paragraphs right under its anchor heading, where the refresh inserts it; other new text by its first 8 words
-    when it has at least 5 (a shorter text could be one the post already had). An insert that cannot be checked
-    proves nothing: with no checkable insert the refresh is not in the post."""
-    text, checks, adds = None, [], 0
+    """True when every edit of the refresh is already in the post (it was published before but its status was not
+    saved): publishing again would duplicate content. Owner evidence counts only as its own paragraphs right under its
+    anchor heading, where the refresh inserts it. A replaced or removed paragraph counts only when the text it removes
+    (`match`) is gone from the post (and a replacement's new text is there); a remove_sentences op only when its
+    paragraph no longer reads as it did and the paragraph it leaves is there; Tier A's summary (insert_at_start)
+    only when the post carries the summary mark and its text. Other new text by its first 8 words when it has at least
+    5 (a shorter text could be one the post already had). An insert that cannot be checked proves nothing: with no
+    checkable edit the refresh is not in the post."""
+    from .tier_a import SUMMARY_MARK
+    text, checks, adds = visible(raw)[0], [], 0
     by_anchor: dict[str, list[dict]] = {}
     for o in rec.get("ops") or []:
         o = o or {}
@@ -1101,18 +1117,34 @@ def already_in(raw: str, rec: dict) -> bool:
     placed = {a: _evidence_in_place(raw, group[0].get("match", ""), group) for a, group in by_anchor.items()}
     for o in rec.get("ops") or []:
         o = o or {}
-        if not o.get("html"):
-            continue
+        kind, match = o.get("op"), norm_text(o.get("match", ""))
+        new = norm_text(visible(o.get("html", ""))[0]) if o.get("html") else ""
         if o.get("evidence"):
             ok = placed[norm_text(o.get("match", ""))]
+        elif kind == "remove_sentences":
+            before, after = norm_text(o.get("paragraph_before") or ""), norm_text(o.get("paragraph_after") or "")
+            if not before:
+                continue
+            ok = before not in text and (not after or after in text) and not any(
+                norm_text(t) and norm_text(t) in text for t in o.get("sentences") or [] if norm_text(t) not in after)
+        elif kind == "insert_at_start":
+            ok = SUMMARY_MARK in raw and bool(new) and new in text
+        elif kind in ("replace_paragraph", "remove_paragraph"):
+            if not match:
+                continue
+            if kind == "replace_paragraph" and match in new:
+                ok = bool(new) and new in text      # the new paragraph keeps the anchor: the whole of it must be there
+            else:
+                ok = match not in text and (kind == "remove_paragraph" or not new or new in text)
+        elif not o.get("html"):
+            continue
         else:
-            words = norm_text(re.sub(r"<[^>]+>", " ", o["html"])).split()[:8]
+            words = new.split()[:8]
             if len(words) < 5:
                 continue
-            text = visible(raw)[0] if text is None else text
             ok = " ".join(words) in text
         checks.append(ok)
-        adds += o.get("op") != "replace_heading"
+        adds += kind != "replace_heading"
     return adds > 0 and all(checks)
 
 
@@ -1145,14 +1177,14 @@ def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -
         return {**base, "status": "unverified", "http_status": live.status,
                 "detail": f"saved to WordPress; the live re-check got HTTP {live.status} ({what}), so no edit is verified on the live page"}
     text = visible(live.text)[0]
-    show, _ = _snippets(spec, pv["result"].applied)
-    gone = [norm_text(h) for h in pv["result"].removed_headings if h]
-    missing = [s for s in show if s not in text]
+    show, cut = _snippets(spec, pv["result"].applied)
+    gone = [norm_text(h) for h in pv["result"].removed_headings if h] + cut
+    missing = [s for s in show if s not in text] + [s for s in cut if s in text]
     ok = not missing and not any(h in text for h in gone)
     seen = "" if via == "Googlebot" else " (read as a browser: Googlebot's user agent was refused)"
     return {**base, "status": "live" if ok else "saved", "http_status": 200,
             "detail": (f"every edit confirmed on the live page{seen}" if ok
-                       else f"saved; live page 200{seen}, {len(missing)} of {len(show)} edits not visible yet (cache?)")}
+                       else f"saved; live page 200{seen}, {len(missing)} of {len(show) + len(cut)} edits not visible yet (cache?)")}
 
 
 def recheck(url: str):
@@ -1806,16 +1838,22 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
         except Exception as exc:   # a failed scan leaves the last findings in place; drafting goes on without it
             posts = None
             ctx.log(f"[{site.domain}] content checks failed: {type(exc).__name__}: {str(exc)[:160]}")
+    budget = drafts_per_day(ctx.cfg) - drafted_today(items, ctx.day)
+    will_draft = draft_new and not held and ctx.drafter.available
+    deferred: list[dict] = []
     if tier_on:
+        # the refresh drafts (Tier B) come first within drafts_per_day: Tier A's owner drafts are written after them,
+        # in what is left, and plan with room for what the refresh drafting is expected to take
+        reserve = min(max(0, budget), len(draft_order(site, ctx.day, items))) if will_draft else 0
         try:
-            for k, v in TA.run(ctx, site, apply=apply, posts=posts).items():
+            for k, v in TA.run(ctx, site, apply=apply, posts=posts, reserve=reserve, deferred=deferred).items():
                 out[k] = v
         except Exception as exc:   # Tier A never stops the refresh step; its records are saved as they go
             out["tier_a_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
             ctx.log(f"[{site.domain}] tier A FAILED: {out['tier_a_error']}")
         items = load(site.domain)
-    budget = drafts_per_day(ctx.cfg) - drafted_today(items, ctx.day)
-    if draft_new and not held and ctx.drafter.available:   # a property, not a method
+        budget = drafts_per_day(ctx.cfg) - drafted_today(items, ctx.day)
+    if will_draft:   # ctx.drafter.available is a property, not a method
         from ..wp import post_ids
         for cand in draft_order(site, ctx.day, items)[:max(0, budget)]:
             if not ctx.drafter.available:    # budget spent or every provider's limit reached: stop cleanly
@@ -1851,6 +1889,14 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
                 _event(rec, ctx.day, "failed", "draft failed the checks: " + rec["preview"]["error"])
             save(site.domain, items)
             out["drafted"] += 1
+    if deferred:
+        try:
+            n = TA.write_owner_drafts(ctx, site, deferred)
+            if n:
+                out["tier_a_owner_drafts"] = n
+        except Exception as exc:   # never stops the refresh step
+            out["tier_a_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+            ctx.log(f"[{site.domain}] tier A owner drafts FAILED: {out['tier_a_error']}")
     if draft_new and getattr(ctx.drafter, "limit_reached", False) is True:
         out["drafting"] = "limit reached"
     pending = evidence_followups(ctx, site)

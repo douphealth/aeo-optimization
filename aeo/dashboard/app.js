@@ -1718,7 +1718,7 @@
     replace_paragraph: "Replace paragraph", insert_after_paragraph: "Insert after paragraph", insert_before_heading: "Insert before heading",
     insert_after_heading: "Insert after heading", replace_heading: "Replace heading", remove_section: "Remove section",
     remove_paragraph: "Remove paragraph", remove_jsonld: "Remove JSON-LD block",
-    insert_at_start: "Insert at the top",
+    insert_at_start: "Insert at the top", remove_sentences: "Remove sentences",
   };
   function opCard(op, i, r) {
     const kind = String(op.op || "");
@@ -1734,7 +1734,9 @@
       beforeSide = h("div", { class: "op-side " + (insert ? "anchor" : "before") }, h("div", { class: "side-label" }, insert ? (kind.includes("heading") ? "Next to heading" : "After paragraph") : removal ? "Removed" : "Before"),
         rendered(op.match, r.url, removal ? "removed" : ""), insert ? null : h("p", { class: "note" }, "Matched by its visible text in the live post."));
     }
-    afterSide = removal ? h("div", { class: "op-side after" }, h("div", { class: "side-label" }, "After"), h("div", { class: "rendered gone" }, "Removed from the page."))
+    afterSide = kind === "remove_sentences" && !op.paragraph_removed && op.paragraph_after
+      ? h("div", { class: "op-side after" }, h("div", { class: "side-label" }, "Paragraph after"), h("p", null, op.paragraph_after))
+      : removal ? h("div", { class: "op-side after" }, h("div", { class: "side-label" }, "After"), h("div", { class: "rendered gone" }, op.paragraph_removed ? "Removed from the page, with the rest of its paragraph." : "Removed from the page."))
       : h("div", { class: "op-side after" }, h("div", { class: "side-label" }, insert ? "Inserted" : "After"), rendered(op.html || "", r.url));
     const src = h("div", { hidden: true }, op.match ? [h("div", { class: "mini-h flush" }, "Match"), h("pre", { class: "source" }, op.match)] : null,
       op.html ? [h("div", { class: "mini-h flush" }, "New HTML"), h("pre", { class: "source" }, op.html)] : null);

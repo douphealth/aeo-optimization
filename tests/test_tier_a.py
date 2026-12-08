@@ -200,10 +200,11 @@ def test_an_owner_cluster_page_becomes_a_draft_and_nothing_is_saved(home):
     assert FakeWP.saves == [] and out.get("tier_a_owner_drafts") == 1
     [draft] = R.load("ex.com")
     assert draft["source"] == "tier a claims" and draft["status"] == "drafted" and draft["url"] == URL
-    assert draft["ops"] == [{"op": "replace_paragraph", "match": "I spent $8,500 for a .com once.",
-                             "html": "<p>Don't buy from squatters unless the site is already making money. The .net was "
-                                     "making $47K/month, so it made sense. Don't overpay early.</p>",
-                             "required": True, "allow_drop": []}]
+    kept = ("Don't buy from squatters unless the site is already making money. The .net was making $47K/month, so it "
+            "made sense. Don't overpay early.")
+    assert draft["ops"] == [{"op": "remove_sentences", "match": "I spent $8,500 for a .com once.", "paragraph_before": par,
+                             "sentences": ["I spent $8,500 for a .com once."], "paragraph_after": kept,
+                             "paragraph_removed": False, "required": True, "allow_drop": []}]
     assert "no clear owner" in draft["why"] and draft["preview"]["ok"] is True
     assert drafts_issue.KINDS["tier a claims"]
     plan = store.read_json(store.data("tier_a", "ex.com.json"), {})
@@ -271,7 +272,9 @@ PAGE = ("Tool 1 works with Trello and costs 12 dollars a month. The basic plan c
 
 
 @pytest.mark.parametrize("summary, why", [
-    ("Tool 1 costs 12 dollars a month and works with Trello. The basic plan covers 3 users and 10 projects.", ""),
+    ("Tool 1 works with Trello and costs 12 dollars a month. The basic plan covers 3 users and 10 projects.", ""),
+    # the page's order is the alignment rule (review 2026-12-08): a reordered restatement goes, even a harmless one
+    ("Tool 1 costs 12 dollars a month and works with Trello. The basic plan covers 3 users and 10 projects.", "order"),
     ("Tool 1 costs 15 dollars a month. It works with Trello.", "number 15"),
     ("Tool 1 works with Asana. The plan covers 3 users.", "'Asana'"),
     ("Tool 1 is the cheapest option. It works with Trello.", "cheapest"),
@@ -993,3 +996,295 @@ def test_review_nit_tier_a_is_switched_on_in_sites_yaml_not_by_a_hand_edited_swi
     settings = json.loads((ROOT / "control" / "settings.json").read_text(encoding="utf-8"))
     assert all(T.KIND not in v for v in settings.get("fixes", {}).values())
     assert T.KIND in (ROOT / "sites.yaml").read_text(encoding="utf-8")
+
+
+# ---------------- second-round review of e01eb51 (2026-12-08): one regression test per finding ----------------
+
+FILL = "".join(f"<!-- wp:paragraph -->\n<p>Filler paragraph number {i} with enough words to count as running prose for "
+               f"readers today.</p>\n<!-- /wp:paragraph -->\n\n" for i in range(12))
+UNOWNED = "The .net was making $47K/month when it sold, and the buyer kept the content."
+FREE = "The free plans are good enough for most readers who start out."
+OWNER_PAR = ("Don't buy from squatters unless the site is already making money. I spent $8,500 for a .com once. "
+             "The .net was making $47K/month, so it made sense. Don't overpay early.")
+
+
+def _para(inner, attrs="", pcls=""):
+    p = f'<p class="{pcls}">' if pcls else "<p>"
+    return f"<!-- wp:paragraph{attrs} -->\n{p}{inner}</p>\n<!-- /wp:paragraph -->"
+
+
+def _filled(body):
+    return FILL + body + "\n\n" + FILL
+
+
+def test_rr1_an_approved_claims_draft_publishes_and_is_never_taken_as_already_in(home, monkeypatch):
+    monkeypatch.setattr(R, "fetch_as", _live)
+    monkeypatch.setattr(R, "fetch", _live)
+    monkeypatch.setattr(R.time, "sleep", lambda s: None)
+    raw = RAW.replace(f"<p>{CLAIM2}</p>", f"<p>{OWNER_PAR}</p>").replace(f" {CLAIM1}", "")
+    FakeWP.posts = {URL: {"id": 11, "kind": "posts", "raw": raw, "link": URL, "title": "Best tools", "modified": "2026-11-01T00:00:00"}}
+    T.run(_ctx(home), home.site, apply=True)
+    [draft] = R.load("ex.com")
+    assert not R.already_in(raw, R.with_evidence(draft))
+    # the old op shape (kept text as a replacement) is not "already in" either while the claim is on the page
+    kept = OWNER_PAR.replace(" I spent $8,500 for a .com once.", "")
+    assert not R.already_in(raw, {"ops": [{"op": "replace_paragraph", "match": "I spent $8,500 for a .com once.",
+                                           "html": f"<p>{kept}</p>"}]})
+    R.decide(f"ex.com:{draft['id']}", "approve", DAY, by="sam", via="github", note='{"fact_checked": true, "waived": "x"}')
+    [draft] = R.load("ex.com")
+    res = R.publish(_ctx(home), home.site, draft, FakeWP("ex.com"), set())
+    new = FakeWP.posts[URL]["raw"]
+    assert "I spent $8,500 for a .com once." not in new and kept in new
+    assert res["status"] == "live" and res.get("saved") is not False, res
+    assert R.already_in(new, R.with_evidence(draft))
+
+
+def test_rr1_a_summary_copying_a_page_sentence_is_in_only_with_its_mark_and_a_replacement_only_with_the_old_text_gone():
+    s = "Tool 1 works with Trello and costs 12 dollars a month on the basic plan. It covers 3 users and 10 projects."
+    op = {"op": "insert_at_start", "match": "", "html": f"<p>{s}</p>"}
+    assert not R.already_in(PLAIN, {"ops": [op]})
+    after = R.apply_op(PLAIN, op, set())
+    assert R.already_in(after, {"ops": [op]})
+    rep = {"op": "replace_paragraph", "match": "Plain text here.", "html": "<p>New words for this paragraph here.</p>"}
+    assert not R.already_in(PLAIN, {"ops": [rep]})
+    assert R.already_in(R.apply_op(PLAIN, rep, set()), {"ops": [rep]})
+
+
+OWNER_CASES = {
+    "plain": _para(f"{CLAIM1} {UNOWNED} {FREE}"),
+    "aligned": _para(f"{CLAIM1} {UNOWNED} {FREE}", ' {"align":"center"}', "has-text-align-center"),
+    "link with target": _para(f'{CLAIM1} {UNOWNED} See <a href="https://x.com/g" target="_blank" rel="noopener">our '
+                              "guide</a> for the free plans most readers start with."),
+    "code and kbd": _para(f"{CLAIM1} {UNOWNED} Press <kbd>Ctrl</kbd> and <code>S</code> to save the settings in the free plan."),
+    "span with class": _para(f'{CLAIM1} {UNOWNED} The <span class="hl">free plans</span> are good enough for most readers '
+                             "who start out."),
+    "entity apostrophe": _para(f"I&#8217;ve personally spent $12,450 testing these tools. {UNOWNED} {FREE}"),
+    "sentence also in a quote": _para(f"{CLAIM1} {UNOWNED} {FREE}") + "\n\n<!-- wp:quote -->\n<blockquote "
+                                "class=\"wp-block-quote\"><p>" + CLAIM1 + "</p></blockquote>\n<!-- /wp:quote -->",
+    "second paragraph dropped": _para(f"{CLAIM1} {UNOWNED} {FREE}") + "\n\n<!-- wp:heading -->\n<h2>Next</h2>\n"
+                                "<!-- /wp:heading -->\n\n" + _para("We spent $3,000 on ads last spring."),
+    "two sentences cut": _para(f"{CLAIM1} Same content. {UNOWNED} {FREE}"),
+}
+
+
+@pytest.mark.parametrize("name", list(OWNER_CASES))
+def test_rr2_an_owner_claims_draft_applies_exactly_what_its_preview_showed(name):
+    raw = _filled(OWNER_CASES[name])
+    cp = T.claim_plan(raw, "Tools guide")
+    assert cp["owner"] and cp["edits"], cp
+    ops = T.owner_ops(cp["edits"])
+    assert all(o["op"] == "remove_sentences" and o["match"] == " ".join(o["sentences"]) for o in ops)
+    shown = T.apply_edits(raw, cp["edits"])
+    assert R.apply_refresh(raw, {"ops": ops}, set()).raw == shown
+    assert (CLAIM1 in R.visible(shown)[0]) == (name == "sentence also in a quote")     # the quote keeps its copy
+    if name == "two sentences cut":
+        assert ops[0]["match"] == f"{CLAIM1} Same content."
+
+
+def test_rr2_an_owner_edit_of_the_paragraph_after_the_draft_makes_it_stale_and_is_never_reverted(home):
+    raw = _filled(_para(f"{CLAIM1} {UNOWNED} {FREE}"))
+    ops = T.owner_ops(T.claim_plan(raw, "Tools guide")["edits"])
+    edited = raw.replace(FREE, "Since May 2026 the free plans cap exports at 3 a month, so most readers need the paid plan.")
+    with pytest.raises(R.Stale):
+        R.apply_refresh(edited, {"ops": ops}, set())
+    rec = {"ops": ops}
+    assert R.preview(rec, edited, set(), DAY, "raw post") == {"ok": False} and rec["preview"]["stale"] is True
+
+
+@pytest.mark.parametrize("s", [
+    "Disclosure: I've earned $300 in commissions from these links.",
+    "In the spirit of transparency, we earned $1,500 in affiliate commissions last month.",
+    "Full disclosure: I made $2,000 from this program last year.",
+])
+def test_rr3_a_disclosure_stating_an_amount_stays(s):
+    assert not T.high_confidence(s) and not T.companion(s) and not T.unattributed(s)
+    raw = _filled(_para(f"{s} The free plans are good enough for most readers who start out with these tools today."))
+    assert T.claim_plan(raw, "Tools guide") == {"edits": [], "why": "", "owner": []}
+
+
+GROUND_PAGE = ("Lilies are toxic to cats, not dogs. Snap traps are the fastest way to catch mice in a garage. "
+               "Place 3 traps along the walls, 2 feet apart. Check them every morning. Peanut butter works well as bait. "
+               "Mice breed quickly, so act within a week. Step 5: seal gaps with steel wool. "
+               "The trap costs 12 dollars and lasts 2 years. Mice can squeeze through a gap of 6 mm. "
+               "In 2019 the city banned glue traps. Glue traps are cruel and slow. Ultrasonic repellers do not work. "
+               "Keep bait away from children and pets. Use gloves when you handle a dead mouse. "
+               "Poison works slower than traps and can harm pets.")
+GROUND_TITLE = "How to Get Rid of Mice in the Garage"
+
+
+@pytest.mark.parametrize("summary", [
+    "Lilies are toxic to dogs, not cats. Snap traps catch mice in a garage.",                  # reordered
+    "Lilies are not toxic to cats. Snap traps catch mice in a garage.",                         # negation moved
+    "Ultrasonic repellers work well in a garage. Snap traps catch mice quickly.",               # negation dropped
+    "Ultrasonic repellers work. Snap traps catch mice in a garage.",
+    "Place 2 traps along the walls, 3 feet apart. Check them every morning.",                   # numbers swapped
+    "Place 3 traps along the walls, 6 mm apart. Check them every morning.",                     # unit swapped
+    "Place 2-3 traps along the walls. Check them every morning.",                               # range invented
+    "Snap traps cost 2 to 12 dollars. Check them every morning.",
+    "Traps work slower than poison. Check them every morning.",                                  # comparative flipped
+    "Traps are slower than poison and can harm pets. Check them every morning.",
+    "In 2019 the city banned snap traps. Check them every morning.",                             # subject/date moved
+    "If mice breed, poison can harm children. Check traps every morning.",                     # conditional added
+    "Poison is safe around pets. Check traps every morning.",
+    "Glue traps work well as bait in a garage. Peanut butter is cruel and slow.",
+    "Peanut butter traps mice in a week. Gloves are the fastest way to catch mice.",            # subjects swapped
+    "The trap lasts 12 dollars and costs 2 years. Check them every morning.",
+    "Peanut butter is toxic to children and pets. Keep bait away from them.",                   # new hazard
+    "Mice must be poisoned within a week. Check traps every morning.",                          # new imperative
+    "All mice can squeeze through a gap. Check traps every morning.",
+    "Pets should handle a dead mouse with gloves. Check traps every morning.",
+    "Poison can harm pets within a week. Check traps every morning.",
+    "The trap costs 12 dollars a year. Check them every morning.",                              # time qualifier added
+    "The trap lasts two weeks. Check them every morning.",
+])
+def test_rr4_meaning_changing_recombinations_are_rejected(summary):
+    assert T.grounding_problem(summary, GROUND_PAGE, GROUND_TITLE) != ""
+
+
+@pytest.mark.parametrize("summary", [
+    "Snap traps are the fastest way to catch mice in a garage. Place 3 traps along the walls, 2 feet apart, and check "
+    "them every morning.",
+    "Peanut butter works well as bait. Glue traps are cruel and slow, and ultrasonic repellers do not work.",
+])
+def test_rr4_faithful_summaries_pass(summary):
+    assert T.grounding_problem(summary, GROUND_PAGE, GROUND_TITLE) == ""
+
+
+def _issue(monkeypatch, n=3):
+    monkeypatch.setattr(notify, "_gh", GH())
+    monkeypatch.setattr(notify, "inbox_available", lambda: True)
+    recs = _drafts(n)
+    drafts_issue.flush(home_cfg := load(store.path("sites.yaml")), DAY, log=lambda *a: None)
+    return recs, home_cfg
+
+
+@pytest.mark.parametrize("body, recorded, refused", [
+    ("/approve-all\n/reject {id2}", {1, 3}, 2),                  # the reject names the draft id, not its number
+    ("/approve 1,3\n/reject ex.com:{id1}", {3}, 1),
+    ("/approve {id2}\nwaive: none\n/reject 2\n/approve 3", {3}, 2),
+])
+def test_rr5_a_batch_that_approves_and_rejects_one_draft_by_id_records_neither_for_it(home, monkeypatch, body, recorded, refused):
+    recs, cfg = _issue(monkeypatch)
+    ids = {i + 1: r["id"] for i, r in enumerate(recs)}
+    reply = comment_control.run(body.format(id1=ids[1], id2=ids[2]), by="sam", cfg=cfg, issue=41)
+    got = {d["target"].split(":")[-1]: d["decision"] for d in control.pending()}
+    assert set(got) == {ids[n] for n in recorded} and all(v == "approve" for v in got.values()), reply
+    assert ids[refused] not in got and "both approves and rejects" in reply, reply
+
+
+def test_rr5_one_id_approved_and_rejected_outside_a_drafts_issue_records_neither(home, monkeypatch):
+    recs, cfg = _issue(monkeypatch, 1)
+    reply = comment_control.run(f"/approve {recs[0]['id']}\nwaive: none\n/reject {recs[0]['id']}", by="sam", cfg=cfg)
+    assert control.pending() == [] and "both approves and rejects" in reply
+
+
+# ---------------- second-round review nits ----------------
+
+def test_rr_nit_a_cut_between_line_breaks_leaves_one():
+    raw = _filled(_para(f"First line of the paragraph with a few words.<br>{CLAIM1}<br>Third line of the paragraph with "
+                        "enough words here."))
+    [e] = T.claim_plan(raw, "Tools guide")["edits"]
+    assert e["replacement"] == ("First line of the paragraph with a few words.<br>Third line of the paragraph with enough "
+                                "words here.")
+
+
+@pytest.mark.parametrize("par, gone, kept", [
+    (f"Let me be honest about what this cost me. {CLAIM1} The free plans are good enough for most readers who start out "
+     "with these tools today.", "Let me be honest", "The free plans"),
+    (f"{CLAIM1} Was it worth it? The free plans are good enough for most readers who start out with these tools today.",
+     "Was it worth it?", "The free plans"),
+    # ordinary advice stays: only a subject that points back at the removed figure goes with it
+    (f"{CLAIM1} It is important to compare plans before you pay for anything on a yearly basis.", CLAIM1,
+     "It is important to compare plans"),
+    (f"{CLAIM1} Then compare the free plans before you pay for anything on a yearly basis.", CLAIM1, "Then compare"),
+    (f"{CLAIM1} These tools all have free plans that are good enough for most readers today.", CLAIM1, "These tools"),
+])
+def test_rr_nit_lead_ins_and_stranded_questions_go_ordinary_advice_stays(par, gone, kept):
+    raw = _filled(_para(par))
+    plan = T.claim_plan(raw, "Tools guide")
+    assert plan["owner"] == []
+    [e] = plan["edits"]
+    assert gone not in e["paragraph_after"] and e["paragraph_after"].startswith(kept), e
+
+
+@pytest.mark.parametrize("s", [
+    "We spent $1,200 on the espresso machine and it still works after five years.",
+    "I paid $1,499 for the Pro license, which includes two years of updates.",
+])
+def test_rr_nit_a_first_hand_product_purchase_is_experience_and_stays(s):
+    assert not T.high_confidence(s) and not T.companion(s) and not T.unattributed(s)
+    raw = _filled(_para(f"{s} The free plans are good enough for most readers who start out with these tools today."))
+    assert T.claim_plan(raw, "Espresso at home") == {"edits": [], "why": "", "owner": []}
+
+
+def test_rr_nit_a_product_summary_with_no_draft_room_waits_30_days(home):
+    from datetime import timedelta
+    home.cfg.raw["drafting"] = {"drafts_per_site_per_day": 0}
+    FakeWP.posts = {URL2: {"id": 12, "kind": "posts", "raw": PLAIN, "link": URL2, "title": "Other tools", "modified": ""}}
+    _audit(home, [{"url": URL2, "title": "Other tools", "issues": [{"code": "no_direct_answer"}], "question": "what is the cheapest software for agencies"}])
+    d = Drafter("Tool 1 works with Trello and costs 12 dollars a month on the basic plan. It covers 3 users and 10 projects.")
+    T.run(_ctx(home, d), home.site, apply=True)
+    assert d.calls == 1 and R.load("ex.com") == [] and FakeWP.saves == []
+    assert "ex.com/blog/other-tools" in json.dumps(store.read_json(store.data("tier_a", "ex.com-summaries.json"), {}))
+    ctx = _ctx(home, d)
+    ctx.day = DAY + timedelta(days=1)
+    T.run(ctx, home.site, apply=True)
+    assert d.calls == 1
+
+
+def test_rr_nit_a_helper_save_whose_date_moved_counts_against_the_cap(home, monkeypatch):
+    FakeWP.features = frozenset({"keep_modified"})
+    FakeWP.posts = {u: {"id": i, "kind": "posts", "raw": RAW, "link": u, "title": "Best tools", "modified": "2026-11-01T00:00:00"}
+                    for i, u in ((11, URL), (12, URL2))}
+    cap = home.cfg.daily_cap_for(home.site)
+    store.write_json(store.data("fixes", "ex.com.json"), [
+        {"id": f"f{i}", "fix": "internal_links", "date": str(DAY), "url": f"https://ex.com/x{i}/", "post_id": 100 + i,
+         "result": "live"} for i in range(cap - 1)])
+    real = FakeWP.save
+
+    def moved(self, kind, pid, content, keep_modified=False):
+        out = real(self, kind, pid, content, keep_modified)
+        self.last_modified = "2026-12-08T10:00:00"           # the helper did not keep the date
+        return out
+    monkeypatch.setattr(FakeWP, "save", moved)
+    T.run(_ctx(home), home.site, apply=True)
+    assert len(FakeWP.saves) == 1
+    [rec] = [r for r in T.history("ex.com") if r["fix"] == T.KIND]
+    assert rec["kept_modified"] is False
+    skipped = store.read_json(store.data("tier_a", "ex.com.json"), {})["skipped"]
+    assert any("did not keep the modified date" in s["reason"] for s in skipped), skipped
+
+
+@pytest.mark.parametrize("per_day, tier_b_drafts, written", [
+    (1, True, ["engine draft"]),                      # the refresh draft comes first; Tier A's waits
+    (2, True, ["engine draft", "tier a claims"]),     # Tier A's uses what is left
+    (1, False, ["tier a claims"]),                    # nothing drafted for Tier B: the room is Tier A's
+])
+def test_rr_nit_refresh_drafts_come_before_tier_a_owner_drafts(home, monkeypatch, per_day, tier_b_drafts, written):
+    home.cfg.raw["drafting"] = {"drafts_per_site_per_day": per_day}
+    raw = RAW.replace(f"<p>{CLAIM2}</p>", f"<p>{OWNER_PAR}</p>").replace(f" {CLAIM1}", "")
+    FakeWP.posts = {URL: {"id": 11, "kind": "posts", "raw": raw, "link": URL, "title": "Best tools", "modified": ""}}
+    monkeypatch.setattr(T, "enabled", lambda ctx, site: True)
+    monkeypatch.setattr(R, "draft_order", lambda site, day, items: [] if any(r["url"] == URL2 for r in items)
+                        else [{"url": URL2, "title": "Other tools"}])
+    monkeypatch.setattr(R.requests, "get", lambda *a, **k: SimpleNamespace(text="<html></html>"))
+    monkeypatch.setattr(R, "rendered", lambda url, pid: (PLAIN, ""))
+    monkeypatch.setattr(R, "draft", lambda ctx, site, cand, html_, modified, seo_current=None: {
+        "url": cand["url"], "why": "lost rankings", "ops": [{"op": "replace_paragraph", "match": "Plain text here.",
+                                                             "html": "<p>New words for this paragraph.</p>", "required": True,
+                                                             "allow_drop": []}]} if tier_b_drafts else None)
+    R.run(_ctx(home, Drafter(SUMMARY_OK)), home.site, apply=True, draft_new=True, tier_a=True)
+    assert [r["source"] for r in R.load("ex.com")] == written
+    assert FakeWP.saves == []
+
+
+def test_rr_nit_the_dashboard_shows_a_remove_sentences_edit(tmp_path, monkeypatch):
+    from test_dashboard_v4 import TODAY, _render
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    (tmp_path / "sites.yaml").write_text("repository: example/aeo\nowner: sam\nsites:\n  - domain: ex.com\n", encoding="utf-8")
+    raw = _filled(_para(f"{CLAIM1} {UNOWNED} {FREE}"))
+    ops = T.owner_ops(T.claim_plan(raw, "Tools guide")["edits"])
+    rec = R.add("ex.com", {"url": URL, "post_id": 11, "why": "claims", "ops": ops}, TODAY, "tier a claims")
+    out = dash.build(tmp_path / "dist", today=TODAY)
+    view = _render(out / "data.json", f"{TODAY}T08:00:00Z", f"refresh/{rec['id']}")["views"][f"refresh/{rec['id']}"]["main"]
+    assert "Remove sentences" in view and CLAIM1 in view and f"{UNOWNED} {FREE}" in view

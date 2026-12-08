@@ -534,16 +534,20 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   gets claim removals only, its summary becomes a refresh with `source: "tier a summary"`. Tier A owner drafts
   (`tier a summary`, `tier a claims`) count in `refresh.drafted_today` (`refresh.DRAFT_SOURCES`).
 - Dates: Tier A saves and reverts pass `keep_modified` when the helper offers it and record `kept_modified`; both
-  kinds are in `fixer.NON_SUBSTANTIVE`, so without the helper they count in `fixer.moved_today` against
-  `non_substantive_daily_cap`. `fixer.OWN_HELD` includes `saved` and `saving` (no same-day double save).
+  kinds are in `fixer.NON_SUBSTANTIVE`, so without the helper (or with `kept_modified: false`) they count in
+  `fixer.moved_today` against `non_substantive_daily_cap`. `fixer.OWN_HELD` includes `saved` and `saving` (no same-day double save).
 - `data/tier_a/<domain>-summaries.json`: `{<norm_url>: {"date", "url", "problem"}}`, summary attempts that failed their
-  checks (no new attempt for 30 days).
+  checks or found no room in today's drafts as an owner draft (no new attempt for 30 days).
 - Claims: `tier_a.claim_plan(raw, title)` → `{"edits": [{"start", "end", "replacement", "sentences", "anchors",
-  "paragraph_before", "paragraph_after", "paragraph_removed", "match", "html"}], "why", "owner": [reasons]}`. A claim
-  goes with its paragraph's cluster (own-figure companions and dependent sentences); a non-empty `owner` means nothing
-  on the page publishes on its own and the edits become a refresh with `source: "tier a claims"` (ops
-  `replace_paragraph` / `remove_paragraph`); `plan.owner[].why` is `"claims need the owner"` or `"summary needs the
-  owner"`.
+  "paragraph_before", "paragraph_after", "paragraph_removed", "match" (the whole removed text), "hrefs"}], "why",
+  "owner": [reasons]}`. A claim goes with its paragraph's cluster (own-figure companions, dependent sentences, a
+  stranded question after, a lead-in before); a non-empty `owner` means nothing on the page publishes on its own and
+  the edits become a refresh with `source: "tier a claims"` and ops `tier_a.owner_ops`: `{"op": "remove_sentences",
+  "match", "paragraph_before", "sentences", "paragraph_after", "paragraph_removed", "required": true, "allow_drop"}`,
+  applied by `tier_a.remove_sentences` (the same cut; the paragraph must still read `paragraph_before`, else `Stale`).
+  Older drafts with `replace_paragraph` / `remove_paragraph` ops still apply as before. `plan.owner[].why` is
+  `"claims need the owner"` or `"summary needs the owner"`. Tier A owner drafts are written after the refresh drafts
+  (`tier_a.run(..., reserve=, deferred=)`, `tier_a.write_owner_drafts`).
 - Previews: refresh records gain `preview_file` (`reports/<day>/previews/<id>.html`); the dashboard payload gains
   `preview_url`, `content_edits` and `drafts_issue` (docs/control-and-refresh.md "Dashboard data").
 - `data/drafts/batches.json`: `{"batches": [{"issue", "date", "updated", "title", "items": [{"n", "id", "site", "url",
