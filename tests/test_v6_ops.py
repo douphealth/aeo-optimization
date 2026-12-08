@@ -339,6 +339,9 @@ class FakeWP:
         return None
 
     def get(self, url, params=None, timeout=None):
+        if url.endswith("/revisions"):     # a post's "revisions": UTC times; none given: not readable with this login
+            revs = self.posts[int(url.rsplit("/", 2)[1])].get("revisions")
+            return Resp(403, {"code": "rest_forbidden"}) if revs is None else Resp(200, [{"id": i, "date_gmt": t} for i, t in enumerate(revs)])
         p = self.posts[int(url.rsplit("/", 1)[1])]
         meta = {self.key: p["robots"]} if self.expose else {}
         return Resp(200, {"id": 1, "status": "publish", "link": p["link"], "date_gmt": p.get("date", "2025-01-10T00:00:00"),
@@ -815,8 +818,131 @@ def test_ga4_403_is_reported_and_asked_weekly_and_thresholds_mark_incomplete(tmp
     assert m["thresholded"] == ["1"] and not m["complete"]
 
 
-def test_frenchyfab_is_not_switched_to_prune_while_its_ga4_property_answers_403():
+def test_prune_sites_list_no_ga4_property_known_to_answer_403():
+    # a site with prune on must list only GA4 properties the engine can read, or its 90-day visits are never complete
+    # (409497113 and 375653719 answered 403 on 2026-12-08 and were taken out of sites.yaml)
     from aeo.config import load
     cfg = load(Path(__file__).resolve().parents[1] / "sites.yaml")
+    unreadable = {"409497113", "375653719"}
+    for s in cfg.sites:
+        assert not unreadable & {str(p) for p in s.ga4_properties}, s.domain
     fr = next(s for s in cfg.sites if s.domain == "frenchyfab.com")
-    assert prune.KIND not in cfg.fixes_for(fr) and "unverified" not in prune.WRITTEN
+    assert prune.KIND in cfg.fixes_for(fr) and "unverified" not in prune.WRITTEN
+
+
+# ---------------- 5. prune: edits no engine explains are the owner's ----------------
+
+EDIT_DAY = DAY - timedelta(days=20)        # inside the 90-day window
+AMAZON_EDITS = "https://raw.githubusercontent.com/douphealth/amazon-optimization/main/data/edits.csv"
+
+
+def _fixes(*rows):
+    store.write_json(store.data("fixes", f"{DOM}.json"), [dict({"url": _u("dead0"), "post_id": 1, "result": "live"}, **r) for r in rows])
+
+
+def _siblings(monkeypatch, edits: str | None):
+    """This run's coordination: amazon-optimization's edits.csv (None: it does not answer), nothing else published."""
+    from aeo import coord
+
+    def fetch(url):
+        if url == AMAZON_EDITS:
+            return (200, edits) if edits is not None else (500, "")
+        return 404, ""
+    monkeypatch.setattr(coord, "_RUN", coord.Coord(fetch=fetch, today=DAY, log=lambda *a: None))
+
+
+def _edit_row(day, url=None, pid="1", change="box_added"):
+    return f"{day},{DOM},{url or _u('dead0')},{pid},{change},,{day},fixed\n"
+
+
+@pytest.mark.parametrize("fix,kw,picked", [
+    ({"fix": "faq_schema", "date": str(EDIT_DAY)}, {}, True),                              # the engine's save moved the date
+    ({"fix": "internal_links", "date": str(EDIT_DAY - timedelta(days=1))}, {}, True),      # a day either side: time zones
+    ({"fix": "internal_links", "date": str(EDIT_DAY - timedelta(days=2))}, {}, False),     # two days: someone else's edit
+    ({"fix": "faq_schema", "date": str(EDIT_DAY), "kept_modified": True}, {}, False),      # kept the date: explains nothing
+    ({"fix": "refresh", "date": str(EDIT_DAY)}, {}, False),                                # the owner approved those words
+    ({"fix": "seo_meta", "date": str(EDIT_DAY), "by": "owner"}, {}, False),                # the owner's title
+    ({"fix": "duplicate_draft", "date": str(EDIT_DAY)}, {}, False),                        # another copy
+    ({"fix": "faq_schema", "date": str(EDIT_DAY), "result": "skipped"}, {}, False),        # nothing saved
+])
+def test_prune_counts_an_edit_unless_an_engine_save_explains_it(tmp_path, monkeypatch, fix, kw, picked):
+    _home(tmp_path, monkeypatch, [_row("dead0", modified=str(EDIT_DAY))])
+    _fixes(fix)
+    p = _plan()
+    assert (_picked(p) == {"dead0"}) is picked
+    if picked:
+        assert p["picks"][0]["evidence"]["modified_by"].startswith(f"this engine {fix['fix']}")
+        assert p["engine_edits"]["explained"] == {"this engine": 1}
+    else:
+        assert p["skipped"]["edited within 90 days"] == 1
+    assert any("no run coordination" in n for n in p["engine_edits"]["not_read"])   # siblings unread: they explain nothing
+
+
+def test_a_sibling_save_explains_an_edit_only_when_its_record_is_read(tmp_path, monkeypatch):
+    head = "date,site,url,post_id,change,asins,run,detail\n"
+    _home(tmp_path, monkeypatch, [_row("dead0", modified=str(EDIT_DAY)), _row("other", modified=str(EDIT_DAY))])
+    _siblings(monkeypatch, head + _edit_row(EDIT_DAY) + _edit_row(EDIT_DAY, url=f"https://elsewhere.com/other/", pid="9"))
+    p = _plan()
+    assert _picked(p) == {"dead0"} and p["skipped"]["edited within 90 days"] == 1     # another site's row explains nothing
+    assert p["picks"][0]["evidence"]["modified_by"] == f"amazon-optimization box_added {EDIT_DAY}"
+    assert any(n.startswith("index-engine") and "count as the owner's" in n for n in p["engine_edits"]["not_read"])
+    _siblings(monkeypatch, None)                                                       # amazon-optimization does not answer
+    p = _plan()
+    assert _picked(p) == set() and any(n.startswith("amazon-optimization") for n in p["engine_edits"]["not_read"])
+
+
+def _edited_writer(tmp_path, monkeypatch, modified_gmt, revisions, fixes=(), edits=None):
+    wp = FakeWP({1: {"link": _u("dead0"), "robots": "", "modified": modified_gmt, "revisions": revisions}})
+    _writer(tmp_path, monkeypatch, wp=wp, rows=[_row("dead0", modified=modified_gmt[:10])])
+    if fixes:
+        _fixes(*fixes)
+    if edits is not None:
+        _siblings(monkeypatch, "date,site,url,post_id,change,asins,run,detail\n" + "".join(edits))
+    out = prune.run(_ctx(), Site(domain=DOM, auto_fix=[prune.KIND]), apply=True)
+    return out, wp
+
+
+SAVE = {"fix": "faq_schema", "date": str(EDIT_DAY), "at": f"{EDIT_DAY}T09:03:10Z"}
+
+
+def test_an_engine_explained_edit_with_every_recent_revision_explained_is_pruned(tmp_path, monkeypatch):
+    # the save's revision, and one from before the window; a kept-date save repeats the latest time: one revision
+    out, wp = _edited_writer(tmp_path, monkeypatch, f"{EDIT_DAY}T09:01:00", [f"{EDIT_DAY}T09:01:00", f"{EDIT_DAY}T09:01:00",
+                                                                              "2025-06-01T00:00:00"], fixes=[SAVE])
+    assert out["applied"] == 1 and len(wp.writes) == 1
+    assert prune.records(DOM)[0]["edits_by_engines"] == f"this engine faq_schema {EDIT_DAY}T09:03Z"
+
+
+@pytest.mark.parametrize("modified,revisions,detail", [
+    # the owner edited 40 days ago; the engine's later save moved the date over it
+    (f"{EDIT_DAY}T09:01:00", [f"{EDIT_DAY}T09:01:00", str(DAY - timedelta(days=40)) + "T12:00:00"], "no engine save explains"),
+    (f"{EDIT_DAY}T09:01:00", None, "could not be read"),                   # revisions unreadable: not ruled out
+    (f"{EDIT_DAY}T09:01:00", [], "keeps no revisions"),                    # revisions switched off: not ruled out
+    (f"{EDIT_DAY}T12:40:00", [f"{EDIT_DAY}T12:40:00"], "no engine save explains"),   # the owner's save hours after the engine's
+])
+def test_an_owner_edit_behind_or_beside_an_engine_save_is_never_pruned(tmp_path, monkeypatch, modified, revisions, detail):
+    out, wp = _edited_writer(tmp_path, monkeypatch, modified, revisions, fixes=[SAVE])
+    assert out["applied"] == 0 and wp.writes == [] and detail in out["results"][0]["detail"]
+
+
+def test_record_times_in_another_zone_are_compared_in_utc(tmp_path, monkeypatch):
+    # 01:05 in Athens (UTC+2) is 23:05 UTC the day before: the save that set modified_gmt 23:01
+    save = dict(SAVE, date=str(EDIT_DAY), at=f"{EDIT_DAY}T01:05:00+02:00")
+    prev = str(EDIT_DAY - timedelta(days=1))
+    out, _ = _edited_writer(tmp_path, monkeypatch, f"{prev}T23:01:00", [f"{prev}T23:01:00"], fixes=[save])
+    assert out["applied"] == 1
+    assert prune._utc("2026-11-28T01:05:00+02:00") == prune._utc("2026-11-27T23:05:00Z") == prune._utc("2026-11-27T23:05:00")
+
+
+def test_a_sibling_day_explains_one_revision_not_an_owner_edit_the_same_day(tmp_path, monkeypatch):
+    rows = [_edit_row(EDIT_DAY, change="box_added"), _edit_row(EDIT_DAY, change="disclosure_added")]   # one save, two rows
+    ok, _ = _edited_writer(tmp_path, monkeypatch, f"{EDIT_DAY}T08:00:00", [f"{EDIT_DAY}T08:00:00"], edits=rows)
+    assert ok["applied"] == 1
+    assert prune.records(DOM)[0]["edits_by_engines"] == f"amazon-optimization box_added+disclosure_added {EDIT_DAY}"
+
+
+def test_a_sibling_save_beside_an_owner_revision_the_same_day_is_left(tmp_path, monkeypatch):
+    rows = [_edit_row(EDIT_DAY), _edit_row(EDIT_DAY, change="disclosure_added")]
+    out, wp = _edited_writer(tmp_path, monkeypatch, f"{EDIT_DAY}T15:00:00", [f"{EDIT_DAY}T15:00:00", f"{EDIT_DAY}T08:00:00"],
+                             edits=rows)
+    assert out["applied"] == 0 and wp.writes == [] and "no engine save explains" in out["results"][0]["detail"]

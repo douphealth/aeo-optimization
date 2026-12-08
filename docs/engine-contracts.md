@@ -424,7 +424,16 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
 - Selection (`prune.plan`, `prune.select`), only on sites whose `data/indexation/<domain>.json` `rate` is under 0.5.
   A page is picked when every condition holds: audit status 200; not the homepage; not a trust or utility page
   (`prune.TRUST`, `prune.UTILITY_TYPES`); not already noindex (triage); published more than 180 days ago and not
-  modified within 90 days (audit dates, re-read from WordPress `date_gmt` / `modified_gmt` before the write); Google
+  edited by the owner within 90 days (audit dates, re-read from WordPress `date_gmt` / `modified_gmt` before the
+  write). A modified date within 90 days is the owner's unless `prune.engine_saves` explains it: a save within 1 day
+  (15 minutes when the record and WordPress both carry a time, in UTC) by one of this engine's automatic fixes in
+  `data/fixes` (`prune.ENGINE_FIXES`, results that may have saved, not `kept_modified`), a prune write that moved the
+  date, or a sibling's per-post save read through the run's `coord.Coord` (one save per sibling, post and day). Refresh
+  and `seo_meta` records are the owner's words and explain nothing; a sibling whose saves cannot be read (index-engine,
+  any sibling that does not answer, every sibling outside a run) explains nothing (`plan()["engine_edits"]` lists them
+  and counts the explained pages per engine; a pick's evidence names the save in `modified_by`). Before the write every
+  WordPress revision dated within 90 days (`/<kind>/<id>/revisions`, UTC, one per time) must be matched one to one
+  by an engine save of the post; unreadable or no revisions leave the page (`owner_edit`); Google
   clicks 0 in `gsc_page_weekly_16m.csv` plus the `gsc_page_daily.csv` rows dated after its end, and in each newer
   page file (`gsc_page_daily.csv`, `gsc_pages.csv`, `gsc_pages_prior.csv`, `windows/*.csv`); impressions under 20
   (largest of that 16-month-plus-daily total and each newer file's total; web search only, the evidence says so);
