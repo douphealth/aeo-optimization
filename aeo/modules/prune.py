@@ -103,7 +103,8 @@ SAVE_WINDOW = timedelta(minutes=15)   # a save stamped with its time ("at", UTC)
 # this engine's automatic fixes: markup and links, never the owner's words. A refresh (owner-approved and
 # fact-checked) and seo_meta (the owner's title or description) are owner edits; duplicate_draft changes another copy
 ENGINE_FIXES = frozenset({"faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect",
-                          "internal_404", "unlink"})
+                          "internal_404", "unlink",
+                          "content_tier_a", "content_revert"})   # Tier A: the engine's own no-new-fact edits and their undo
 FIELD_ONLY_FIXES = frozenset({"meta_trim"})   # write a field through the helper, not the post: WordPress keeps no revision
 SAVED_RESULTS = ("saved", "live", "unverified", "unconfirmed")   # fixer results whose save may have landed
 REVISIONS_PER_PAGE = 100

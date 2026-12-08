@@ -504,7 +504,7 @@ def _impact(points, demand) -> float:
 
 # ---------------- control plane (docs/control-and-refresh.md) ----------------
 
-def _refreshes() -> list[dict]:
+def _refreshes(today: date | None = None) -> list[dict]:
     """Every content refresh from data/refresh/<domain>.json, newest first."""
     folder = store.data("refresh")
     out = []
@@ -514,9 +514,60 @@ def _refreshes() -> list[dict]:
             items = doc.get("items") if isinstance(doc, dict) else doc if isinstance(doc, list) else []
             for it in items or []:
                 if isinstance(it, dict) and it.get("id"):
-                    out.append({**it, "site": it.get("site") or p.stem})
+                    row = {**it, "site": it.get("site") or p.stem}
+                    url = _preview_url(it.get("preview_file"), today)
+                    if url:
+                        row["preview_url"] = url
+                    out.append(row)
     out.sort(key=lambda r: (str(r.get("created") or ""), str(r.get("id"))), reverse=True)
     return out
+
+
+PREVIEW_FILE = re.compile(r"^reports/(\d{4}-\d{2}-\d{2})/previews/([A-Za-z0-9._-]+\.html)$")
+PREVIEW_DAYS = 14
+
+
+def _preview_url(rel, today: date | None = None) -> str:
+    """A draft's before/after preview (aeo/modules/previews.py) as the dashboard serves it: previews/<day>/<file>, copied
+    there by build() for the last PREVIEW_DAYS days. '' when the record names none, or none that build copies."""
+    m = PREVIEW_FILE.match(str(rel or ""))
+    if not m or not store.path(str(rel)).is_file():
+        return ""
+    if today and m.group(1) < str(today - timedelta(days=PREVIEW_DAYS - 1)):
+        return ""
+    return f"previews/{m.group(1)}/{m.group(2)}"
+
+
+def _content_edits(today: date) -> list[dict]:
+    """Tier A edits (aeo/modules/tier_a.py, data/fixes/<domain>.json fix content_tier_a or content_revert) of the
+    last 60 days, newest first, with the command that undoes each."""
+    from .modules import tier_a
+    out = []
+    folder = store.data("fixes")
+    for p in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        if p.stem.count(".") < 1 or "-" in p.stem.split(".")[-1]:
+            continue
+        for r in tier_a.recent_records(p.stem, today):
+            row = {k: r.get(k) for k in ("id", "fix", "date", "url", "post_id", "result", "detail", "edits", "ymyl", "backup",
+                                         "words_before", "words_after", "undone", "of", "verified")}
+            row["site"] = p.stem
+            if r.get("fix") == tier_a.KIND and r.get("result") in tier_a.DONE and not r.get("undone"):
+                row["undo"] = f"python -m aeo revert-content {r['id']} --site {p.stem}"
+            out.append(row)
+    out.sort(key=lambda r: (str(r.get("date") or ""), str(r.get("id"))), reverse=True)
+    return out[:300]
+
+
+def _drafts_issue(repo: str) -> dict | None:
+    """The newest "AEO drafts" issue the engine posted (aeo/drafts_issue.py): number, date, link, open drafts."""
+    from . import drafts_issue
+    batches = drafts_issue.load()
+    if not batches:
+        return None
+    b = max(batches, key=lambda x: (str(x.get("updated") or x.get("date") or ""), x["issue"]))
+    return {"issue": b["issue"], "date": b.get("date"), "updated": b.get("updated"),
+            "url": f"https://github.com/{repo}/issues/{b['issue']}" if repo else "",
+            "open": sum(1 for it in b.get("items") or [] if isinstance(it, dict) and it.get("state") == "open")}
 
 
 def _applied() -> list[dict]:
@@ -1656,7 +1707,7 @@ def collect(today: date | None = None) -> dict:
     connections = _json(store.data("connections.json"), {}) or {}
     if not isinstance(connections, dict):
         connections = {}
-    refreshes = _refreshes()
+    refreshes = _refreshes(today)
     known_issues = _score_issues()
     all_pages, all_alerts, opportunities, monetize_items, targets = [], [], [], [], []
     answers, comparison, entity, monetize = {}, {}, {}, {}
@@ -1823,6 +1874,7 @@ def collect(today: date | None = None) -> dict:
         "reports": _reports(repo), "runlog": list(reversed(runlog)),
         # control plane (docs/control-and-refresh.md)
         "refreshes": refreshes, "decisions": _decisions(), "control": control,
+        "content_edits": _content_edits(today), "drafts_issue": _drafts_issue(repo),
         "setup": _setup(connections, sites), "schedule": _schedule(cfg, tz, repo, now),
         "activity": _activity(sites, actions, refreshes, today), "weekly": _weekly_drafts(repo, sites, today),
         "run_history": _run_history(),
@@ -1901,6 +1953,7 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         (out / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
+    copied = _copy_previews(out, payload.get("today"))
     for m in mirror:
         target = Path(m)
         if target.resolve() == out.resolve():
@@ -1908,4 +1961,32 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         target.mkdir(parents=True, exist_ok=True)
         for name in (*ASSET_FILES, *DATA_FILES, "_headers", "robots.txt"):
             shutil.copyfile(out / name, target / name)
+        for rel in copied:
+            (target / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(out / rel, target / rel)
     return out
+
+
+def _copy_previews(out: Path, today) -> list[str]:
+    """Copy the before/after previews (reports/<day>/previews/*.html, aeo/modules/previews.py) of the last
+    PREVIEW_DAYS days to <out>/previews/<day>/: the dashboard links them. Returns the copied paths, relative to out.
+    Only names PREVIEW_FILE accepts are copied: nothing else under reports/ is published."""
+    try:
+        day0 = date.fromisoformat(str(today))
+    except ValueError:
+        return []
+    shutil.rmtree(out / "previews", ignore_errors=True)
+    copied = []
+    for back in range(PREVIEW_DAYS):
+        d = str(day0 - timedelta(days=back))
+        src = store.path("reports", d, "previews")
+        if not src.is_dir():
+            continue
+        for f in sorted(src.glob("*.html")):
+            if not PREVIEW_FILE.match(f"reports/{d}/previews/{f.name}"):
+                continue
+            rel = Path("previews") / d / f.name
+            (out / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, out / rel)
+            copied.append(rel.as_posix())
+    return copied

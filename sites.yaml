@@ -27,6 +27,7 @@ drafting:
   model: claude-opus-5-5
   effort: medium
   max_drafts_per_run: 40
+  drafts_per_site_per_day: 2     # content refresh drafts per site per morning (owner, 2026-12-08), approved in batches
 
 # Fixes the engine may apply to WordPress on its own, only on sites whose WP_AUTH_<DOMAIN> secret is
 # set. internal_links: one contextual link to a page that needs it (not indexed, page-1 push, orphan)
@@ -44,7 +45,16 @@ drafting:
 # AEO helper runs: it noindexes, reversibly, up to 10 pages a day that had no Google click, under 20 impressions over
 # the 16-month history, no GA4 visit in 90 days and no AI referral (README "Pruning"). Sites under 50% without the
 # helper (gearuptofit.com, efficientgptprompts.com) are reported as "needs helper" and left alone.
-auto_fix: [internal_links, affiliate_rel]
+auto_fix: [internal_links, affiliate_rel, content_tier_a]   # content_tier_a: WordPress sites only (tier_a.enabled)
+
+# content_tier_a (aeo/modules/tier_a.py): content edits that add no new facts publish without the owner's fact check
+# (owner decision 2026-12-08): unverifiable first-person money claims removed, and an answer-first summary built only
+# from the page's own text (AI; on YMYL pages it waits for the owner). At most daily_cap pages per site per day.
+content_tier_a:
+  daily_cap: 3
+
+# the dashboard's address: drafts-issue preview links open there (behind its Cloudflare Access login)
+dashboard_url: https://aeo-optimization.pages.dev
 
 # Markup, link and rel fixes are not content changes, so they keep a post's modified date on sites that
 # run the AEO helper (infra/install_helper.py). Without the helper each such save moves the date, which SEO
@@ -87,7 +97,7 @@ sites:
     subreddits: [houseplants, IndoorGarden, plantclinic]
     gsc_property: "sc-domain:plantastichaven.com"
     ga4_properties: [378647208]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft]   # helper keeps dates (data/runs 12-02, 12-03)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, content_tier_a]   # helper keeps dates (data/runs 12-02, 12-03)
 
   - domain: micegoneguide.com
     name: Mice Gone Guide
@@ -96,7 +106,7 @@ sites:
     subreddits: [pestcontrol, HomeImprovement]
     gsc_property: "sc-domain:micegoneguide.com"
     ga4_properties: [546636374]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft]   # helper keeps dates (data/runs 12-02, 12-03)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, content_tier_a]   # helper keeps dates (data/runs 12-02, 12-03)
 
   - domain: gearuptogrow.com
     name: Gear Up to Grow
@@ -105,7 +115,7 @@ sites:
     subreddits: [productivity, getdisciplined]
     gsc_property: "sc-domain:gearuptogrow.com"
     ga4_properties: [300847192]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex, content_tier_a]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
 
   - domain: affiliatemarketingforsuccess.com
     name: Affiliate Marketing for Success
@@ -114,7 +124,7 @@ sites:
     subreddits: [Affiliatemarketing, juststart, Blogging]
     gsc_property: "sc-domain:affiliatemarketingforsuccess.com"
     ga4_properties: [260509481]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex, content_tier_a]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
 
   - domain: frenchyfab.com
     name: Frenchy Fab
@@ -124,7 +134,7 @@ sites:
     gsc_property: "sc-domain:frenchyfab.com"
     # 409497113 removed 2026-12-08: the service account gets HTTP 403 on it; 407291494 is the readable stream property
     ga4_properties: [407291494]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex, content_tier_a]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
 
   - domain: mysticaldigits.com
     name: Mystical Digits
@@ -136,7 +146,7 @@ sites:
     concurrency: 2               # its server times out under parallel load (seen 2026-11-28)
     max_fixes_per_run: 10
     fix_pause: 8
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, prune_noindex, content_tier_a]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
 
   - domain: outdoormisting.com
     name: Outdoor Misting

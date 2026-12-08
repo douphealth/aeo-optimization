@@ -18,6 +18,13 @@ decision through aeo.control.record, exactly like `python -m aeo decide`:
     /enable plantastichaven.com:internal_links   /disable …
     /approve-panel plantastichaven.com:1,3   /approve-weekly plantastichaven.com
 
+On an "AEO drafts <date>" issue (aeo/drafts_issue.py), the numbered list of drafts the engine posted there:
+    /approve-all                      approve every open draft of that list: the owner's fact check for the batch
+                                      (recorded as "owner batch approval #<issue>"); evidence asks are waived
+    /approve 1,3   /reject 2          approve or reject drafts by their number in that list
+The issue's number comes from the workflow (ISSUE_NUMBER, GitHub's own event data), never from the comment text, and
+each number approves exactly the content it was listed with (content_hash): a draft changed since is refused.
+
 Nothing is cut and nothing is dropped quietly. An approval is checked before it is recorded: an unknown or settled
 refresh, a missing fact check or evidence, an evidence id the refresh does not ask for, a line inside the approval
 that is not understood (an unknown command such as `/aprove r-…` included: it never ends the approval early), or a
@@ -37,13 +44,16 @@ SIMPLE = {"reject": ("refresh", "reject"), "done": ("action", "done"), "dismiss"
           "pause": ("site", "pause"), "resume": ("site", "resume"), "enable": ("fix", "enable"),
           "disable": ("fix", "disable"), "approve-panel": ("panel", "approve"), "approve-weekly": ("weekly", "approve")}
 COMMAND = re.compile(r"^/([a-z-]+)\s+(\S+)\s*$")
+BATCH_ALL = re.compile(r"^/approve-all\s*$")
+BATCH_PICK = re.compile(r"^/(approve|reject)\s+(\d{1,4}(?:\s*,\s*\d{1,4})*)\s*$")   # numbers of the drafts issue's list
 LOOKS_LIKE_COMMAND = re.compile(r"^/[a-z-]+(\s+\S+)?\s*$", re.I)   # `/aprove r-1`, `/Pause x`, `/approve`
 EVIDENCE = re.compile(r"^(e\d+)\s*:\s*(.*)$", re.I)
 LINE_BREAK = re.compile(r"\r\n|\r|\n")                       # the line ends a comment box or the dashboard can make
 ODD_BREAK = re.compile("[\x0b\x0c\x1c-\x1f\x85\u2028\u2029]")   # what else str.splitlines() would break at
 WAIVE = re.compile(r"^waive\s*:\s*(.*)$", re.I)
 HELP = ("one command per line: `/approve r-…` (then a `fact-checked` line, `e1: …` evidence lines or a `waive: reason` "
-        "line), `/reject r-…`, `/done 12`, `/dismiss 12`, `/pause domain`, `/resume domain`")
+        "line), `/reject r-…`, `/done 12`, `/dismiss 12`, `/pause domain`, `/resume domain`; on an AEO drafts issue "
+        "`/approve-all`, `/approve 1,3`, `/reject 2`")
 # Who may decide: GitHub's author_association of the comment or issue. Only the repository owner, exactly as the
 # workflow's own condition; anything else (a collaborator, a member, a missing value) records nothing.
 ALLOWED = frozenset({"OWNER"})
@@ -95,6 +105,13 @@ def read(body: str) -> tuple[list[dict], list[str]]:
                 block["unread"].append(line)
             else:
                 field[-1].append(line)
+            continue
+        mb = BATCH_PICK.match(line)
+        if BATCH_ALL.match(line) or mb:    # a drafts issue's list: by number, or all of it
+            close()
+            block, fields, field = None, {}, None
+            cmds.append({"kind": "batch", "decision": mb.group(1) if mb else "approve",
+                         "target": ",".join(n.strip() for n in mb.group(2).split(",")) if mb else "all"})
             continue
         m = COMMAND.match(line)
         if m and (m.group(1).lower() == "approve" or m.group(1).lower() in SIMPLE):
@@ -154,7 +171,7 @@ def note_of(cmd: dict) -> str:
 def parse(body: str) -> list[tuple[str, str, str, str]]:
     """[(kind, target, decision, note)] from a comment body."""
     return [(c["kind"], c["target"], c["decision"], note_of(c) if c["decision"] == "approve" and c["kind"] == "refresh" else "")
-            for c in read(body)[0]]
+            for c in read(body)[0] if c["kind"] != "batch"]
 
 
 def _block(text: str) -> list[str]:
@@ -198,11 +215,74 @@ def _approval(cmd: dict, note: str) -> tuple[str, list[str]]:
     return "", show
 
 
-def run(body: str, by: str, cfg) -> str:
+def batch_note(issue: int, item: dict) -> str:
+    """The approval note one batch comment records for one listed draft (C3): the owner's fact check, the batch as
+    its evidence, the evidence asks waived, and the content the number stood for."""
+    return json.dumps({"fact_checked": True, "waived": f"owner batch approval #{issue}: no first-hand evidence given",
+                       "batch": issue, "content_hash": item.get("hash", "")}, ensure_ascii=False)
+
+
+def _batch(c: dict, by: str, cfg, issue) -> list[str]:
+    """Record one decision per listed draft a batch command names. Every one is checked first, exactly as a single
+    approval is (refresh.approve_check), and one refused never stops the others."""
+    from . import drafts_issue
+    from .modules import refresh as R
+    cmd = "/approve-all" if c["target"] == "all" else f"/{c['decision']} {c['target']}"
+    batch = drafts_issue.batch_for(issue) if issue else None
+    if batch is None:
+        return [f"- not recorded: {cmd}: this issue has no draft list. Use it on an \"AEO drafts <date>\" issue (a list "
+                "posted in the last few minutes may not be saved yet: comment again shortly)."]
+    items = {it["n"]: it for it in batch.get("items") or [] if isinstance(it, dict) and isinstance(it.get("n"), int)}
+    if c["target"] == "all":
+        picks = [n for n, it in sorted(items.items()) if it.get("state") == "open"]
+        if not picks:
+            return [f"- not recorded: {cmd}: no draft on this list is open any more"]
+    else:
+        picks = []
+        for n in (int(x) for x in c["target"].split(",")):
+            if n not in picks:
+                picks.append(n)
+    out = []
+    for n in picks:
+        it = items.get(n)
+        if it is None:
+            out.append(f"- not recorded: {n}: no draft {n} on this list")
+            continue
+        if it.get("state") != "open":
+            out.append(f"- not recorded: {n}: {it.get('state')}")
+            continue
+        target = f"{it['site']}:{it['id']}"
+        try:
+            if c["decision"] == "approve":
+                note = batch_note(batch["issue"], it)
+                _, problem = R.approve_check(target, note)
+                if problem:
+                    out.append(f"- not recorded: {n} (`{it['id']}`): {problem}")
+                    continue
+                d = control.record("refresh", target, "approve", by=by, note=note, cfg=cfg)
+            else:
+                hit = R.find(target)
+                settled = R._not_open(hit[0], it["id"], hit[2]) if hit else R._missing(it["id"])
+                if not settled and R.content_hash(hit[2]) != it.get("hash"):
+                    settled = "the draft changed after it was listed: decide on it from the newer list"
+                if settled:
+                    out.append(f"- not recorded: {n} (`{it['id']}`): {settled}")
+                    continue
+                d = control.record("refresh", target, "reject", by=by, cfg=cfg)
+            out.append(f"- recorded `{d['id']}`: {c['decision']} {n} (`{it['id']}`)")
+        except ValueError as exc:
+            out.append(f"- not recorded: {n} (`{it['id']}`): {exc}")
+    return out
+
+
+def run(body: str, by: str, cfg, issue=None) -> str:
     cmds, stray = read(body)
     lines = [] if cmds else [f"No command found. Use {HELP}."]
     for c in cmds:
         kind, target, decision = c["kind"], c["target"], c["decision"]
+        if kind == "batch":
+            lines += _batch(c, by, cfg, issue)
+            continue
         note, show = "", []
         if kind == "refresh" and decision == "approve":
             note = note_of(c)

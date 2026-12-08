@@ -16,7 +16,8 @@ time. The op format and its rules are in `aeo/modules/refresh.py` (module docstr
   "post_id": 3426,
   "status": "drafted | approved | published | failed | stale | rejected",
   "created": "2026-11-30",
-  "source": "owner request | engine draft",
+  "source": "owner request | engine draft | tier a summary",
+  "preview_file": "reports/2026-12-08/previews/r-plantastichaven-3426-20261208.html (before/after, text only)",
   "why": "evidence: what dropped and what the refresh changes",
   "target_queries": ["..."],
   "seo_title": "...", "meta_description": "...",
@@ -30,7 +31,8 @@ time. The op format and its rules are in `aeo/modules/refresh.py` (module docstr
   "growth_warning": "the page grows 2096 → 3827 words (+83%, over 60%): ...",
   "numbers_to_check": ["40", "1,000"], "screened": ["edit 4 dropped: adds 'we tested', which only the owner can state"],
   "approved": {"by": "owner", "on": "2026-11-30", "via": "chat | dashboard | cli", "note": "...",
-               "fact_checked": true, "evidence": {"e1": "owner's own words"}, "waived": ""},
+               "fact_checked": true, "evidence": {"e1": "owner's own words"}, "waived": "",
+               "batch": 41, "fact_check_evidence": "owner batch approval #41", "content_hash": "…"},
   "paced": {"date": "...", "reason": "1 refresh already published on this site today (limit 1 a day)"},
   "preview": {"date": "...", "ok": true, "applied": 7, "skipped": [{"op": 3, "reason": "..."}],
               "words_before": 2557, "words_after": 2900, "added_headings": ["..."], "removed_headings": ["..."]},
@@ -60,7 +62,8 @@ id in `requires.evidence` has text in `evidence`, or a `waived` reason is given:
 Otherwise the refresh keeps its status (`drafted`, `stale` or `failed`: still awaiting approval) and gets
 `blocked: "<reason>"`; the decision's result reads `<id> awaiting: blocked: <reason>`. The same check runs again
 before publishing, so a refresh approved another way (chat, an old record) without it goes back to `drafted`.
-There is no auto-publish: `refresh` in `auto_fix` no longer publishes engine drafts.
+There is no auto-publish of refreshes: `refresh` in `auto_fix` no longer publishes engine drafts. The one exception
+is Tier A (below): edits that add no new facts, under their own switch `content_tier_a`, never a refresh record.
 CLI: `python -m aeo decide refresh <id> approve --note '{"fact_checked": true, "evidence": {"e1": "..."}}'`.
 Approving a published, approved or rejected refresh changes nothing; a published one with an open evidence
 follow-up names it (`… is published; its evidence goes to the follow-up r-…: approve that one`).
@@ -90,7 +93,10 @@ query variation. Ops that add a first-hand claim or a price the page does not al
 (`screened`); other new numbers are listed in `numbers_to_check` for the fact check.
 
 **Pacing and holds.** At most 1 refresh is published per site per day and 3 per rolling 7 days; the rest stay
-approved with `paced`. At most 2 engine drafts per site per 7 days, and none while
+approved with `paced`. Drafting runs in every morning chain when a drafting provider is set (no key: nothing is
+drafted and nothing fails): at most `drafting.drafts_per_site_per_day` engine drafts per site per day (sites.yaml,
+default 2; a redraft of an open refresh counts), flagged pages and ranking drops in turn, a rejected page not
+redrafted for 60 days, and none while
 `aeo.modules.updates.evaluation_hold(day)` is true (a core or spam update rolling out, and after it ends until Search
 Console data reaches end + 7, C1): the run records the reason as `held`. Owner-approved publishing is not held. A
 preview that grows the page by more than 60% of its words sets `growth_warning`, shown with the refresh and in the
@@ -118,6 +124,81 @@ evidence-only follow-up refresh (no edits, 3 asks) and the site gets one owner a
 naming what to add and under which heading. Approving a follow-up (`r-plantastichaven-<post id>-<date>`, named in
 the action) with evidence inserts it; the published refreshes themselves cannot be approved again. The action
 closes when every follow-up is published or rejected.
+
+**Before/after previews.** Every engine draft whose preview applies gets `preview_file`:
+`reports/<day>/previews/<id>.html` (`aeo/modules/previews.py`), the page's visible text before and after with the
+words that go struck and the words that come underlined, plus the why, the numbers to check and the evidence asks.
+Text only, every character escaped, no script or style. The dashboard build copies the last 14 days to
+`dist/previews/<day>/` and shows a "Before/after" link on each waiting draft (`preview_url` in `data.json`).
+
+**The drafts issue and batch approval** (`aeo/drafts_issue.py`, owner decision 2026-12-08). Once per morning run
+(autopilot, morning slot, in Actions), when drafts wait (status `drafted`, edits of their own, a preview that applies),
+the engine opens that day's issue `AEO drafts <date>` (label `aeo-drafts`, the workflow's own `GITHUB_TOKEN`) or
+updates its body: one numbered line per draft with the page, the kind (Tier B new-fact refresh, or a Tier A summary on
+a YMYL page), what changes, the numbers to check, the evidence asks and the preview link. A number never changes
+within an issue; a draft redrafted after it was listed gets a new number and the old one shows `changed`. Older open
+drafts issues are closed when a new day's opens (their lists still answer a comment). `data/drafts/batches.json`
+keeps each issue's numbers, ids, sites and the `content_hash` each number stands for. The owner answers with one
+comment on that issue (owner only, `aeo/comment_control.py`; the issue number comes from GitHub's event data, never
+from the comment):
+
+- `/approve-all`: every open draft of the list. It is the owner's fact check for that batch: each approval is
+  recorded with `fact_checked: true`, `batch: <issue>`, `fact_check_evidence: "owner batch approval #<issue>"` and a
+  `waived` reason for its evidence asks (to answer them instead, approve that draft alone with `eN:` lines).
+- `/approve 1,3`: only those numbers. `/reject 2`: reject one or more.
+
+Each number approves exactly the content it was listed with: a draft whose `content_hash` changed since is refused
+(in the reply and again before publishing). Every approval still goes through `refresh.approve_check`, publishing
+pace and holds.
+
+**Tier A: edits that add no new facts** (`aeo/modules/tier_a.py`, auto_fix kind `content_tier_a`, owner decision
+2026-12-08). On WordPress sites with the switch on and a `WP_AUTH_<DOMAIN>` secret, every morning (and `aeo refresh
+--apply`), the engine publishes without the fact check:
+
+- *Claim removal* (deterministic, no AI): a sentence of running text that `aeo.quality.claims` flags as a first-person
+  money claim and that names the author's own earning or spending with an amount ("I've personally spent $12,450",
+  "my site made $847,000 in revenue") is removed: the sentence only, its paragraph when nothing else is left. Never a
+  question, a quotation, a hypothetical, a negation, a third party's figure, a disclosure, a sentence with a link,
+  image or shortcode, anything inside a quote, callout, table, list, product box or styled box, a section headed like
+  "Case study" or "Results", a page about its own results ("income report", "how I made"), or more than 4 sentences
+  on one page (then the page is built on them: the owner decides).
+- *Answer-first summary* (AI, standard tier, only with a provider): 2-3 sentences, at most 60 words, at the top of the
+  post content (right under the theme's H1) when the audit says the page does not answer its question first and the
+  post does not open with an answer. Every number, quantity, date, proper noun, brand and URL must be in the page's
+  own text; no comparative, superlative or claim word the page does not use; no first person. Otherwise rejected.
+- *Broken or contradictory sections*: detection only (an empty section, a heading repeated, a table value the text
+  contradicts), listed in `data/tier_a/<domain>.json`. The right value is not knowable without the owner, so nothing is
+  changed.
+
+YMYL pages (title, H1, address or WordPress categories name health, weight loss, diet, supplements, medical topics,
+finance, investing or earnings: `tier_a.is_ymyl`; categories that cannot be read count as YMYL) get claim removals
+only; their summary becomes a refresh draft (`source: "tier a summary"`, op `insert_at_start`) for the batch.
+
+Every Tier A write: the post read fresh (`WordPress.find`), all its edits in one save, a backup
+(`backups/<domain>/<id>-<day>-content_tier_a.html.gz`), links, images, shortcodes and non-paragraph blocks checked
+unchanged and at most 10% of the words gone, the record written as `saving` before the save, a cache-busted live
+re-check, and a restore from the backup at once when WordPress saves different content or the page stops answering
+200. These are content edits: the modified date moves as WordPress moves it (no keep-modified, never a date set).
+Holds: the switch, the site not paused, no Google update hold (`updates.evaluation_hold`), no save of the post by this
+engine or a sibling engine within 3 days, no open refresh on the page, no Tier A edit of the page in 30 days or ever
+undone, and at most `content_tier_a.daily_cap` pages per site per day (sites.yaml, default 3). One record per page in
+`data/fixes/<domain>.json`:
+
+```json
+{"id": "ta-plantastichaven-3426-20261208", "fix": "content_tier_a", "date": "2026-12-08", "url": "...", "post_id": 3426,
+ "kind": "posts", "ymyl": false, "result": "live | saved | unverified | unconfirmed | reverted | revert_failed | error | skipped",
+ "edits": [{"type": "claim_removed", "sentences": ["..."], "paragraph_before": "...", "paragraph_after": "...",
+            "paragraph_removed": false},
+           {"type": "summary_added", "after": "...", "drafted_by": {"provider": "...", "model": "...", "tier": "standard"}}],
+ "words_before": 2100, "words_after": 2080, "backup": "backups/...html.gz", "before_sha": "...", "new_sha": "...",
+ "after_sha": "...", "verified": true, "detail": "...", "undone": {"date": "...", "by": "owner", "result": "live"}}
+```
+
+`prune.ENGINE_FIXES` counts these as engine saves. Undo: `python -m aeo revert-content <ta-id> --site <domain>`
+(workflow `command: revert-content`) puts the backup back while the post is still exactly what the engine saved
+(otherwise it refuses: restore by hand from the backup or WordPress revisions), writes a `content_revert` record and
+marks the edit `undone`; an undone page is never edited by Tier A again. The dashboard lists Tier A edits with their
+undo command (`content_edits` in `data.json`).
 
 ## Acting through GitHub (the default: no Cloudflare Access, no extra secret)
 
@@ -223,4 +304,7 @@ For 28 days after a write, gsc does not reopen a CTR action for that page.
 
 Adds to the existing payload: `refreshes` (all records, newest first), `decisions` (pending and the
 last 50 applied), `control` (`{"paused": [...], "fixes": {"site": [...]}}`), `setup` (missing secrets
-and what each unlocks, from `doctor.py`), `schedule` (the cron slots and what runs in each).
+and what each unlocks, from `doctor.py`), `schedule` (the cron slots and what runs in each). Each refresh with a
+copied before/after preview carries `preview_url` (`previews/<day>/<id>.html`). `content_edits`: Tier A records of
+the last 60 days (newest first, at most 300) with `undo` (the `revert-content` command) while the edit stands;
+`drafts_issue`: `{"issue", "date", "updated", "url", "open"}` of the newest drafts issue.

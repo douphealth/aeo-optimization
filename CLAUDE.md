@@ -49,7 +49,10 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 ## Rules that carry over from the skills
 - Follow `docs/google-2026.md` (verified 2026-12-01). Never recommend FAQPage markup for Google (rich results ended
   2026-05-07), llms.txt as a Google signal, one page per query variant, or self-promotional outreach. Content work asks
-  for first-hand evidence, not volume. No refresh publishes without the owner's fact-check confirmation (C3).
+  for first-hand evidence, not volume. Tier A edits that add no new facts (removing unverifiable first-person money
+  claims, an answer-first summary built only from the page's own text; `aeo/modules/tier_a.py`, C14) publish on their
+  own; everything else, YMYL summaries included, needs the owner's fact check, which a batch approval on the "AEO
+  drafts" issue provides (C3).
 - While a core or spam update rolls out, and until the site's Search Console data covers its end + 7 days
   (`updates.evaluation_hold(day, domain)`), do not judge or act on traffic changes.
 - Never change a year on a page to make it look current: a stale year is fixed by a refresh that updates the content,

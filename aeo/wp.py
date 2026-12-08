@@ -188,6 +188,20 @@ class WordPress:
         item = self._check(resp).json()
         return self._as_post(kind, item) if item.get("status") == "publish" else None
 
+    def categories(self, kind: str, post_id: int) -> list[str]:
+        """The names of a post's categories (read-only; [] for a page, which has none). Raises when they cannot be
+        read: the caller decides what an unknown topic means."""
+        if kind != "posts":
+            return []
+        resp = self._check(self.session.get(f"{self.base}/posts/{post_id}", params={"context": "edit", "_fields": "categories"},
+                                            timeout=40))
+        ids = [i for i in resp.json().get("categories") or [] if isinstance(i, int)]
+        if not ids:
+            return []
+        resp = self._check(self.session.get(f"{self.base}/categories", params={"include": ",".join(map(str, ids[:50])),
+                                                                               "per_page": 50, "_fields": "name"}, timeout=40))
+        return [str(c.get("name") or "") for c in resp.json() or [] if isinstance(c, dict)]
+
     def post_state(self, kind: str, post_id: int) -> dict | None:
         """{"kind", "id", "status", "slug", "link", "modified"} of one post or page in any status, None when absent."""
         resp = self.session.get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,status,slug,link,modified"},

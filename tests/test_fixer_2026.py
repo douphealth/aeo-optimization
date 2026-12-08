@@ -387,7 +387,8 @@ def test_affiliate_rel_passes_the_action_plan_validator():
 
 def test_portfolio_defaults_in_sites_yaml():
     cfg = load(ROOT / "sites.yaml")
-    assert cfg.auto_fix == ["internal_links", "affiliate_rel"] and "faq_schema" not in cfg.auto_fix
+    # content_tier_a: no-new-fact content edits, owner decision 2026-12-08 (WordPress sites only: tier_a.enabled)
+    assert cfg.auto_fix == ["internal_links", "affiliate_rel", "content_tier_a"] and "faq_schema" not in cfg.auto_fix
     assert cfg.non_substantive_daily_cap == 5
     assert all(s.comparisons_used == [] and cfg.daily_cap_for(s) == 5 for s in cfg.sites)
 
