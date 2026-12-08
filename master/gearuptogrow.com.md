@@ -136,6 +136,9 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 
 ## Changelog
 
+- 2026-12-08 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-10; fixes: add Article/BlogPosting schema
+- 2026-12-08 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-10
 - 2026-12-07 GSC inspection of https://gearuptogrow.com/focus-habit-reset/: Crawled - currently not indexed
 - 2026-12-05 published https://gearuptogrow.com/focus-habit-reset/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema
 - 2026-12-03 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema

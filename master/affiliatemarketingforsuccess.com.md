@@ -142,6 +142,7 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 
 ## Changelog
 
+- 2026-12-08 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-10; fixes: add Article/BlogPosting schema
 - 2026-12-07 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-09; fixes: add Article/BlogPosting schema
 - 2026-12-07 GSC inspection of https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/: URL is unknown to Google
 - 2026-12-05 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema
@@ -221,8 +222,7 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 - 2026-11-30 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
 - 2026-11-30 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
 - 2026-11-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (8 Q&A visible)
-_… 24 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 25 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

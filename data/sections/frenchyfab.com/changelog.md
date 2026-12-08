@@ -1,3 +1,4 @@
+- 2026-12-08 published https://frenchyfab.com/french-bulldog-heat-cycle-guide/; indexing: GSC inspection queued for 2026-12-10
 - 2026-12-07 published https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/; indexing: GSC inspection queued for 2026-12-09
 - 2026-12-04 GSC inspection of https://frenchyfab.com/bite-prevention-in-french-bulldogs/: Discovered - currently not indexed
 - 2026-12-04 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Discovered - currently not indexed

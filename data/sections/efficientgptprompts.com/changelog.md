@@ -1,3 +1,27 @@
+- 2026-12-08 published https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/relationship-reflection-journal-prompts/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/self-discovery-journal-questions/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/science-fiction-writing-prompts/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/; indexing: GSC inspection queued for 2026-12-10; fixes: shorten the title (66 chars)
+- 2026-12-08 published https://efficientgptprompts.com/disability-representation-prompts/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/the-influence-of-music-on-culture/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/the-harlem-renaissance-culture-and-creativity/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/ai-future-tech-writing-prompts/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 published https://efficientgptprompts.com/climate-fiction-prompts/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/: Crawled - currently not indexed
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/flash-fiction-horror-prompts/: Crawled - currently not indexed
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/love-in-the-countryside/: Excluded by ‘noindex’ tag
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/: Crawled - currently not indexed
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/the-ancient-curse-unleashed/: Excluded by ‘noindex’ tag
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/the-canvas-of-the-sky/: Excluded by ‘noindex’ tag
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/the-celebritys-last-night/: Crawled - currently not indexed
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/the-dance-of-time/: Crawled - currently not indexed
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/: Excluded by ‘noindex’ tag
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/the-spys-last-mission/: Excluded by ‘noindex’ tag
+- 2026-12-08 GSC inspection of https://efficientgptprompts.com/urban-rhythms-and-cityscapes/: indexed
 - 2026-12-07 published https://efficientgptprompts.com/flash-fiction-horror-prompts/; indexing: GSC inspection queued for 2026-12-08
 - 2026-12-07 published https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/; indexing: GSC inspection queued for 2026-12-08; fixes: shorten the meta description (189 chars)
 - 2026-12-07 published https://efficientgptprompts.com/the-canvas-of-the-sky/; indexing: GSC inspection queued for 2026-12-08

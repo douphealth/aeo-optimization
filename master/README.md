@@ -2,7 +2,7 @@
 
 | Site | Open actions | Doc |
 |---|---|---|
-| GearUpToFit | 25 | [gearuptofit.com.md](gearuptofit.com.md) |
+| GearUpToFit | 27 | [gearuptofit.com.md](gearuptofit.com.md) |
 | PlantasticHaven | 24 | [plantastichaven.com.md](plantastichaven.com.md) |
 | Mice Gone Guide | 14 | [micegoneguide.com.md](micegoneguide.com.md) |
 | Gear Up to Grow | 23 | [gearuptogrow.com.md](gearuptogrow.com.md) |

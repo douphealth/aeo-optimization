@@ -521,3 +521,6 @@
 {"date": "2026-12-08", "module": "citation_hunt", "site": "mysticaldigits.com", "summary": "no answer engines configured; lists unchanged"}
 {"date": "2026-12-08", "module": "citation_hunt", "site": "outdoormisting.com", "summary": "no answer engines configured; lists unchanged"}
 {"date": "2026-12-08", "module": "citation_hunt", "site": "efficientgptprompts.com", "summary": "no answer engines configured; lists unchanged"}
+{"date": "2026-12-08", "module": "publish_index", "site": "micegoneguide.com", "summary": "no public URLs changed"}
+{"date": "2026-12-08", "module": "publish_index", "site": "mysticaldigits.com", "summary": "no public URLs changed"}
+{"date": "2026-12-08", "module": "publish_index", "site": "outdoormisting.com", "summary": "no public URLs changed"}
