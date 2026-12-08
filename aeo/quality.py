@@ -19,6 +19,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import html as H
 import re
 from collections import Counter
@@ -248,9 +249,13 @@ def run(ctx, site: Site, sitemap: dict, links: set[str], sd) -> dict:
 # ---------------- content checks: stale years and unverifiable first-person claims ----------------
 
 CONTENT_PAGES_MAX = 400          # findings kept per site (most severe first)
-WP_POSTS_MAX_PAGES = 10          # public REST pages read per site (100 posts each)
+WP_POSTS_MAX_PAGES = 50          # public REST pages read per site (100 posts each: at most 5,000 posts)
 YEAR = re.compile(r"(?<![\d/.-])(20\d{2})(?![\d/]|-\d{2}-)")
 # words just before a year that make it history, not a claim that the page is current
+# a statistic's baseline year ("up from 41% in 2020", "compared with 2023", "vs. 2024") is history too
+STAT_BEFORE = re.compile(r"\b(?:up|down|rising|falling|rose|fell|increased|decreased|climbed|dropped)\s+from\b[^.!?]{0,40}$"
+                         r"|\bcompared\s+(?:to|with)\b[^.!?]{0,30}$|\b(?:vs\.?|versus)\s+(?:in\s+)?$", re.I)
+QUOTES = ("\"", "“", "”", "'", "‘", "’", "«")
 HISTORY_BEFORE = re.compile(r"(?:since|from|between|until|till|before|after|back in|founded in|launched in|released in|"
                             r"published in|established in|started in|began in|introduced in|announced in|history|"
                             r"©|copyright|\(c\)|est\.?)\s*(?:in\s+)?$", re.I)
@@ -326,7 +331,8 @@ def stale_years(text: str, year: int, where: str) -> list[dict]:
             if not 2000 <= y <= year - 1:
                 continue
             before, after = sent[:m.start()], sent[m.end():]
-            if HISTORY_BEFORE.search(before) or RANGE_AFTER.match(after) or re.search(r"[-–—]\s*$", before) or MONTH_BEFORE.search(before):
+            if (HISTORY_BEFORE.search(before) or RANGE_AFTER.match(after) or re.search(r"[-–—]\s*$", before)
+                    or MONTH_BEFORE.search(before) or STAT_BEFORE.search(before)):
                 continue
             if where == "intro":
                 if PAST.search(sent) or DISCLOSURE.search(sent):   # history, or a shop box in front of the text
@@ -345,7 +351,8 @@ def claims(text: str) -> list[dict]:
     an amount "in revenue/sales/profit" with an earning verb, or a growth figure (%, x, visitors, pounds)."""
     out, seen = [], set()
     for sent in (s for seg in _segments(text) for s in SENTENCE.split(seg)):
-        if len(sent) < 12 or sent in seen or DISCLOSURE.search(sent):
+        # a question ("Can I make $5,000 a month?") or a quotation ("“I made $X,” one reader wrote") is not the author's claim
+        if len(sent) < 12 or sent in seen or DISCLOSURE.search(sent) or sent.rstrip().endswith("?") or sent.lstrip()[:1] in QUOTES:
             continue
         seen.add(sent)
         first = FIRST_PERSON.search(sent) is not None
@@ -385,9 +392,11 @@ def page_findings(url: str, title: str = "", h1: str = "", h2s=(), intro: str = 
             "stale_years": [{**y, "source": source} for y in years[:6]], "claims": [{**c, "source": source} for c in found[:6]]}
 
 
-def fetch_posts(domain: str, max_pages: int = WP_POSTS_MAX_PAGES, get=None) -> list[dict] | None:
-    """Every published post from the site's public WordPress REST listing (no login, read-only): [{url, title, html}].
-    None when the listing cannot be read (not WordPress, blocked, a network error): nothing is concluded then."""
+def fetch_posts(domain: str, max_pages: int = WP_POSTS_MAX_PAGES, get=None) -> tuple[list[dict] | None, bool]:
+    """Published posts from the site's public WordPress REST listing (no login, read-only): ([{url, title, html}],
+    complete). Pages are read until the listing ends, at most `max_pages` x 100 posts. `complete` is False when the
+    listing stopped early (an error part-way, or the cap): the caller keeps earlier findings for the posts it did not
+    read. (None, False) when nothing could be read (not WordPress, blocked, a network error)."""
     from .http import BROWSER
     get = get or requests.get
     out: list[dict] = []
@@ -396,36 +405,56 @@ def fetch_posts(domain: str, max_pages: int = WP_POSTS_MAX_PAGES, get=None) -> l
             r = get(f"https://{domain}/wp-json/wp/v2/posts", params={"per_page": 100, "page": page, "_fields": "link,title,content"},
                     headers={"User-Agent": BROWSER}, timeout=60)
         except requests.RequestException:
-            return out or None
+            return out or None, False
         if r.status_code == 400 and page > 1:          # past the last page
-            break
+            return out, True
         if r.status_code != 200:
-            return out or None
+            return out or None, False
         try:
             items = r.json()
         except ValueError:
-            return out or None
+            return out or None, False
         if not isinstance(items, list):
-            return out or None
+            return out or None, False
         for it in items:
             if isinstance(it, dict) and it.get("link"):
                 out.append({"url": it["link"], "title": ((it.get("title") or {}).get("rendered") or ""),
                             "html": ((it.get("content") or {}).get("rendered") or "")})
         total = r.headers.get("X-WP-TotalPages")
         if len(items) < 100 or (total and str(total).isdigit() and page >= int(total)):
-            break
-    return out
+            return out, True
+    return out, False                                  # the cap: more posts may follow
+
+
+def refreshable(p: dict) -> bool:
+    """A refresh can act on the page: a claim, or a stale year in an H2 or the first paragraph. A year only in the
+    post title or H1 is outside the post content a refresh edits: it is recorded as information, never drafted."""
+    return bool(p.get("claims")) or any(y.get("where") in ("h2", "intro") for y in p.get("stale_years", []))
+
+
+TITLE_ONLY_INFO = ("the past year is only in the post title or H1, which a content refresh cannot change: change it in "
+                   "WordPress together with a real update of the page")
+
+
+def findings_key(p: dict | None) -> str:
+    """A short fingerprint of a page's findings: unchanged findings, unchanged key (a rejected draft stays rejected)."""
+    p = p if isinstance(p, dict) else {}
+    parts = sorted(f"y:{y.get('where')}:{y.get('year')}" for y in p.get("stale_years", []) if isinstance(y, dict)) + \
+        sorted("c:" + re.sub(r"\W+", "", str(c.get("text", "")).lower())[:80] for c in p.get("claims", []) if isinstance(c, dict))
+    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:12] if parts else ""
 
 
 def _severity(p: dict) -> tuple:
     head = sum(1 for y in p.get("stale_years", []) if y["where"] in ("title", "h1"))
-    return (-len(p.get("claims", [])), -head, -len(p.get("stale_years", [])), p["url"])
+    return (not refreshable(p), -len(p.get("claims", [])), -head, -len(p.get("stale_years", [])), p["url"])
 
 
-def content_findings(day: date, rows: dict, posts: list[dict] | None = None, previous: dict | None = None) -> dict:
+def content_findings(day: date, rows: dict, posts: list[dict] | None = None, previous: dict | None = None,
+                     complete: bool = True) -> dict:
     """data/quality/<domain>.json "content": findings from the crawl audit rows (title, H1, intro) merged with those
     from the WordPress post listing (title, H2s, first paragraph, full text). Without a fresh listing (`posts` None)
-    the last listing's findings stand, with the day they were read."""
+    the last listing's findings stand, with the day they were read; after a partial listing (`complete` False) they
+    stand for the posts it did not reach."""
     previous = previous if isinstance(previous, dict) else {}
     year = day.year
     pages: dict[str, dict] = {}
@@ -446,26 +475,38 @@ def content_findings(day: date, rows: dict, posts: list[dict] | None = None, pre
         cur["title"] = cur["title"] or f["title"]
         cur["source"] = "+".join(sorted(set(cur["source"].split("+")) | set(f["source"].split("+"))))
 
+    # the last listing's findings as read then (audit findings are re-derived from today's rows below)
+    kept = [{"url": p["url"], "title": p.get("title", ""), "source": "wordpress",
+             "stale_years": [dict(y) for y in p.get("stale_years", []) if isinstance(y, dict) and y.get("source") == "wordpress"
+                             and isinstance(y.get("year"), int) and y["year"] <= year - 1],
+             "claims": [dict(c) for c in p.get("claims", []) if isinstance(c, dict) and c.get("source") == "wordpress"]}
+            for p in previous.get("pages", []) if isinstance(p, dict) and p.get("url") and "wordpress" in str(p.get("source", ""))]
     if posts is not None:
         wp = [page_findings(p["url"], title=p.get("title", ""), h2s=[_clean(h) for h in re.findall(r"<h2\b[^>]*>(.*?)</h2\s*>", p.get("html", ""), re.S | re.I)],
                             intro=_first_paragraph(p.get("html", "")), body=p.get("html", ""), year=year, source="wordpress")
               for p in posts]
+        if not complete:
+            read = {norm_url(p["url"]) for p in posts}
+            wp += [p for p in kept if norm_url(p["url"]) not in read]
         wp_day, wp_count = str(day), len(posts)
-    else:   # the last listing's findings as read then (audit findings are re-derived from today's rows below)
-        wp = [{"url": p["url"], "title": p.get("title", ""), "source": "wordpress",
-               "stale_years": [dict(y) for y in p.get("stale_years", []) if isinstance(y, dict) and y.get("source") == "wordpress"
-                               and isinstance(y.get("year"), int) and y["year"] <= year - 1],
-               "claims": [dict(c) for c in p.get("claims", []) if isinstance(c, dict) and c.get("source") == "wordpress"]}
-              for p in previous.get("pages", []) if isinstance(p, dict) and p.get("url") and "wordpress" in str(p.get("source", ""))]
-        wp_day, wp_count = previous.get("wordpress_day"), previous.get("wordpress_posts")
+    else:
+        wp, wp_day, wp_count = kept, previous.get("wordpress_day"), previous.get("wordpress_posts")
     for f in wp:
         merge(f)
     for r in rows.values():
         if isinstance(r, dict) and r.get("url") and r.get("status", 200) == 200:
             merge(page_findings(r["url"], title=r.get("title", ""), h1=r.get("h1", ""), intro=r.get("intro", ""), year=year))
     out = sorted((p for p in pages.values() if p["stale_years"] or p["claims"]), key=_severity)
+    for p in out:
+        p["refreshable"] = refreshable(p)
+        if p["refreshable"]:
+            p.pop("info", None)
+        else:
+            p["info"] = TITLE_ONLY_INFO
     return {"day": str(day), "year": year, "audited": len(rows), "wordpress_day": wp_day, "wordpress_posts": wp_count,
+            "wordpress_complete": complete if posts is not None else previous.get("wordpress_complete"),
             "stale_year_pages": sum(1 for p in out if p["stale_years"]), "claim_pages": sum(1 for p in out if p["claims"]),
+            "refreshable_pages": sum(1 for p in out if p["refreshable"]), "info_only_pages": sum(1 for p in out if not p["refreshable"]),
             "pages": out[:CONTENT_PAGES_MAX]}
 
 
@@ -474,14 +515,25 @@ def scan_content(site: Site, day: date, get=None) -> dict:
     qpath = store.data("quality", f"{site.domain}.json")
     data = store.read_json(qpath, {}) or {}
     rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
-    posts = fetch_posts(site.domain, get=get) if site.wordpress else None
-    data["content"] = content_findings(day, rows, posts=posts, previous=data.get("content"))
+    posts, complete = fetch_posts(site.domain, get=get) if site.wordpress else (None, False)
+    data["content"] = content_findings(day, rows, posts=posts, previous=data.get("content"), complete=complete)
     store.write_json(qpath, data)
     return data["content"]
 
 
-def refresh_targets(domain: str) -> list[dict]:
-    """Pages with content findings, most severe first (claims, then a stale year in the title or H1)."""
+def page_content(domain: str, url: str) -> dict | None:
+    """The content findings recorded for one page, None when it has none."""
     data = store.read_json(store.data("quality", f"{domain}.json"), {}) or {}
+    data = data if isinstance(data, dict) else {}
     content = data.get("content") if isinstance(data.get("content"), dict) else {}
-    return [p for p in content.get("pages", []) if isinstance(p, dict) and p.get("url")]
+    k = norm_url(url)
+    return next((p for p in content.get("pages", []) if isinstance(p, dict) and p.get("url") and norm_url(p["url"]) == k), None)
+
+
+def refresh_targets(domain: str) -> list[dict]:
+    """Pages a refresh can act on, most severe first (claims, then a stale year in an H2 or the first paragraph).
+    Pages whose only finding is in the post title or H1 are information in the file, not drafting targets."""
+    data = store.read_json(store.data("quality", f"{domain}.json"), {}) or {}
+    data = data if isinstance(data, dict) else {}
+    content = data.get("content") if isinstance(data.get("content"), dict) else {}
+    return [p for p in content.get("pages", []) if isinstance(p, dict) and p.get("url") and refreshable(p)]

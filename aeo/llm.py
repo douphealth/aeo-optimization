@@ -4,10 +4,13 @@ Drafting (answer-first intros, outlines, titles, Reddit replies, content refresh
   cheap     titles, meta descriptions, anchors, extraction and classification
   standard  intros, outlines, replies
   flagship  full refresh drafts
-Each tier goes to the first provider whose key is set, in the order of ROUTES, and falls back to the next one on a
-rate limit (429), a server error (5xx), a timeout, a missing model or a refused key. A provider that answers 429
-after the engine's own retries (engines.with_retries) is "limit reached" for the rest of the run: the Drafter stops
-asking it, and when every provider is spent it stops drafting and says so, it never fails the run.
+Each tier goes to the first provider whose key is set, in the order of ROUTES, and falls back to the next model or
+provider on a rate limit (429), a server error (5xx), a missing model, a 403 on one model (only that model is skipped),
+a refused key (401: the provider is skipped), an empty answer or unparsable JSON. A drafting call may take GEN_TIMEOUT
+(600 s); it is retried (at most twice, waits capped) only on a 429, a 5xx or a connection that never sent the request.
+A read timeout is never retried, here or at another provider: the request may still run, and be billed. A provider
+that still answers 429 after the retries is "limit reached" for the rest of the run: the Drafter stops asking it, and
+when every provider is spent it stops drafting and says so, it never fails the run.
 
   anthropic  ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN / ANTHROPIC_PROFILE)  Messages API, official SDK
   openai     OPENAI_API_KEY                                                  Responses API
@@ -32,6 +35,8 @@ import os
 import re
 import threading
 import time
+
+import requests
 
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": 3}
@@ -101,7 +106,7 @@ def client():
 
 def _create(**params):
     """beta.messages.create with refusal fallbacks; retried once without them if rejected. Transient failures
-    are retried with the engine's selective retry policy."""
+    are retried with the engine's selective retry policy (the answer tracker's web-search calls)."""
     import anthropic
 
     from .engines import with_retries
@@ -118,38 +123,150 @@ def _text_of(resp) -> str:
     return "".join(getattr(b, "text", "") for b in resp.content if getattr(b, "type", "") == "text").strip()
 
 
-# ---------------- one call per provider: (text or None for a refusal) ----------------
+# ---------------- generation calls: long timeout, never retried after the request may have been processed ----------------
+
+GEN_TIMEOUT = 600          # seconds a drafting call may take to answer (long refresh drafts on reasoning models)
+CONNECT_TIMEOUT = 15
+
+
+class EmptyAnswer(RuntimeError):
+    """The provider answered 200 with no text (truncated reasoning, a max-token stop): a failure, not a refusal."""
+
+
+def _timed_out(exc: BaseException) -> bool:
+    """A read timeout: the provider may have processed (and billed) the request."""
+    if getattr(exc, "timeout", False):
+        return True
+    names = {c.__name__ for c in type(exc).__mro__}
+    return bool(names & {"ReadTimeout", "APITimeoutError"}) or (isinstance(exc, requests.Timeout)
+                                                              and not isinstance(exc, requests.ConnectTimeout))
+
+
+def _not_sent(exc: BaseException) -> bool:
+    """A connection failure before the request reached the provider (connect timeout, refused, DNS)."""
+    if getattr(exc, "not_sent", False) or isinstance(exc, requests.ConnectTimeout):
+        return True
+    if isinstance(exc, requests.ConnectionError):
+        text = repr(exc)
+        return any(k in text for k in ("NewConnectionError", "NameResolutionError", "Failed to resolve", "Connection refused"))
+    return False
+
+
+def _generation_retryable(exc: BaseException) -> bool:
+    """Generation calls retry only a 429, a 5xx, or a connection that never sent the request. A timeout is never
+    retried: the request may still be running, and billed, at the provider."""
+    from .engines import _status_of
+    if _timed_out(exc):
+        return False
+    status = _status_of(exc)
+    if status is not None:
+        return status == 429 or status >= 500
+    return _not_sent(exc)
+
+
+def _generation_retries(fn):
+    from . import engines
+    for attempt in range(engines.MAX_RETRIES + 1):
+        try:
+            return fn()
+        except Exception as exc:
+            ra = engines.retry_after_of(exc)
+            if attempt >= engines.MAX_RETRIES or not _generation_retryable(exc) or (ra is not None and ra > engines.BACKOFF_CAP):
+                raise
+            engines._sleep(engines.backoff(attempt, ra))
+
+
+def _generate_anthropic(**params):
+    """A drafting call through the SDK: GEN_TIMEOUT, generation retry policy, refusal fallbacks as in _create."""
+    import anthropic
+    c = client()
+    try:
+        return _generation_retries(lambda: c.beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default",
+                                                                  timeout=GEN_TIMEOUT, **params))
+    except anthropic.BadRequestError as exc:
+        if "fallback" not in str(exc).lower():
+            raise
+        return _generation_retries(lambda: c.beta.messages.create(timeout=GEN_TIMEOUT, **params))
+
+
+def _generate_post(url: str, headers: dict, body: dict) -> dict:
+    """One drafting POST (OpenAI, Gemini): GEN_TIMEOUT to answer, the generation retry policy, errors classified
+    and redacted like the answer tracker's (engines.ProviderError)."""
+    from .engines import ProviderError, _parse_retry_after, classify, redact
+
+    def once():
+        try:
+            r = requests.request("POST", url, headers={"Content-Type": "application/json", **headers}, json=body,
+                                 timeout=(CONNECT_TIMEOUT, GEN_TIMEOUT))
+        except requests.Timeout as exc:
+            err = ProviderError("provider_error", redact(f"{type(exc).__name__}: {str(exc)[:200]}"), network=True)
+            err.timeout = not isinstance(exc, requests.ConnectTimeout)
+            err.not_sent = isinstance(exc, requests.ConnectTimeout)
+            raise err from None
+        except requests.ConnectionError as exc:
+            err = ProviderError("provider_error", redact(f"{type(exc).__name__}: {str(exc)[:200]}"), network=True)
+            err.not_sent = _not_sent(exc)
+            raise err from None
+        if r.status_code >= 400:
+            text = redact((r.text or "")[:300])
+            raise ProviderError(classify(r.status_code, text), f"HTTP {r.status_code}: {text}", r.status_code,
+                                _parse_retry_after(r.headers))
+        try:
+            return r.json()
+        except ValueError:
+            raise ProviderError("provider_error", f"HTTP {r.status_code}: response is not JSON", r.status_code) from None
+    return _generation_retries(once)
+
+
+# ---------------- one call per provider: text, None for a refusal, EmptyAnswer for nothing ----------------
 
 def _anthropic(model: str, system: str, prompt: str, schema: dict | None, max_tokens: int, effort: str) -> str | None:
     cfg = {"effort": effort}
     if schema is not None:
         cfg["format"] = {"type": "json_schema", "schema": schema}
-    resp = _create(model=model, max_tokens=max_tokens, system=system, output_config=cfg,
-                   messages=[{"role": "user", "content": prompt}])
-    return None if resp.stop_reason == "refusal" else _text_of(resp)
+    resp = _generate_anthropic(model=model, max_tokens=max_tokens, system=system, output_config=cfg,
+                               messages=[{"role": "user", "content": prompt}])
+    if resp.stop_reason == "refusal":
+        return None
+    text = _text_of(resp)
+    if not text:
+        raise EmptyAnswer(f"no text (stop_reason {resp.stop_reason})")
+    return text
 
 
 def _openai(model: str, system: str, prompt: str, schema: dict | None, max_tokens: int, effort: str) -> str | None:
-    from .engines import _message_parts, _post
+    from .engines import _message_parts
     body = {"model": model, "instructions": system, "input": prompt, "max_output_tokens": max_tokens}
     if schema is not None:
         body["text"] = {"format": {"type": "json_schema", "name": "draft", "schema": schema, "strict": False}}
-    data = _post(OPENAI_URL, {"Authorization": f"Bearer {_key('openai')}"}, body)
+    data = _generate_post(OPENAI_URL, {"Authorization": f"Bearer {_key('openai')}"}, body)
     text, _ = _message_parts(data.get("output", []))
-    return text or None
+    if text:
+        return text
+    refused = any(c.get("type") == "refusal" for item in data.get("output", []) or [] if isinstance(item, dict)
+                  for c in item.get("content", []) or [] if isinstance(c, dict))
+    if refused:
+        return None
+    raise EmptyAnswer(f"no text (status {data.get('status')}, {(data.get('incomplete_details') or {}).get('reason', 'no reason given')})")
+
+
+GEMINI_REFUSALS = ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "RECITATION", "IMAGE_SAFETY")
 
 
 def _gemini(model: str, system: str, prompt: str, schema: dict | None, max_tokens: int, effort: str) -> str | None:
-    from .engines import _post
     gen = {"maxOutputTokens": max_tokens}
     if schema is not None:
         gen.update(responseMimeType="application/json", responseJsonSchema=schema)
-    data = _post(GEMINI_URL.format(model=model), {"x-goog-api-key": _key("gemini")},
-                 {"systemInstruction": {"parts": [{"text": system}]},
-                  "contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": gen})
+    data = _generate_post(GEMINI_URL.format(model=model), {"x-goog-api-key": _key("gemini")},
+                          {"systemInstruction": {"parts": [{"text": system}]},
+                           "contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": gen})
     cand = (data.get("candidates") or [{}])[0]
     text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought")).strip()
-    return text or None
+    if text:
+        return text
+    if (data.get("promptFeedback") or {}).get("blockReason") or cand.get("finishReason") in GEMINI_REFUSALS:
+        return None
+    raise EmptyAnswer(f"no text (finishReason {cand.get('finishReason') or 'none'})")
 
 
 CALLS = {"anthropic": _anthropic, "openai": _openai, "gemini": _gemini}
@@ -167,6 +284,34 @@ def _parse(text: str | None) -> dict | None:
     return out if isinstance(out, dict) else None
 
 
+MODEL_LISTS = {"openai": "https://api.openai.com/v1/models",
+               "gemini": "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000"}
+
+
+def listed_models(provider: str) -> set[str] | None:
+    """The model ids the provider's model list serves to this key (one GET, read-only). None when the list cannot be
+    read: nothing is concluded then and every configured id is tried."""
+    url = MODEL_LISTS.get(provider)
+    key = _key(provider) if url else ""
+    if not key:
+        return None
+    headers = {"Authorization": f"Bearer {key}"} if provider == "openai" else {"x-goog-api-key": key}
+    try:
+        r = requests.get(url, headers=headers, timeout=(CONNECT_TIMEOUT, 30))
+        if r.status_code != 200:
+            return None
+        data = r.json()
+    except (requests.RequestException, ValueError):
+        return None
+    rows = data.get("data") if provider == "openai" else data.get("models")
+    if not isinstance(rows, list):
+        return None
+    ids = {str(m.get("id") if provider == "openai" else str(m.get("name", "")).removeprefix("models/"))
+           for m in rows if isinstance(m, dict)}
+    ids.discard("")
+    return ids or None
+
+
 class Drafter:
     """Rate- and budget-limited drafting. `budget` caps calls per run (cost control); `model` is the Anthropic
     flagship model (sites.yaml drafting.model). A call that every provider refuses or limits returns None."""
@@ -176,10 +321,17 @@ class Drafter:
         self.used = 0
         self.failures = 0
         self.limited: dict[str, str] = {}   # provider -> why it is skipped for the rest of this run
+        self.unusable: dict[str, str] = {}  # "provider:model" -> why that one model is skipped (a 403 on it)
         self.limit_reached = False          # every provider is spent: drafting stopped cleanly
         self.by: dict[str, int] = {}        # "provider:model" -> results it drafted in this run
+        self.listed: dict[str, set[str] | None] = {}   # provider -> its model list, read once per run
         self._lock = threading.Lock()
         self._local = threading.local()
+
+    @staticmethod
+    def status() -> dict:
+        """Module-level status(): which providers can draft (for `aeo status`)."""
+        return status()
 
     @property
     def last(self) -> dict | None:
@@ -199,12 +351,26 @@ class Drafter:
             models = list(MODELS[p][tier])
             if p == "anthropic" and tier == "flagship" and self.model and self.model not in models:
                 models.insert(0, self.model)
-            out += [(p, m) for m in models]
+            served = self._served(p)
+            for m in models:
+                if served is not None and m not in served and f"{p}:{m}" not in self.unusable:
+                    self.unusable[f"{p}:{m}"] = "not in the provider's model list"
+                    self.log(f"  drafting: {p} does not list {m}: skipped")
+            out += [(p, m) for m in models if f"{p}:{m}" not in self.unusable]
         return out
+
+    def _served(self, provider: str) -> set[str] | None:
+        """The provider's model list, read once per run (OpenAI, Gemini); None means unknown: every id is tried."""
+        if provider not in MODEL_LISTS:
+            return None
+        with self._lock:
+            if provider not in self.listed:
+                self.listed[provider] = listed_models(provider)
+            return self.listed[provider]
 
     def report(self) -> dict:
         return {"used": self.used, "budget": self.budget, "by": dict(self.by), "limited": dict(self.limited),
-                "limit_reached": self.limit_reached}
+                "unusable": dict(self.unusable), "limit_reached": self.limit_reached}
 
     def _take(self) -> bool:
         with self._lock:
@@ -214,24 +380,39 @@ class Drafter:
             return True
 
     def _call(self, tier: str, system: str, prompt: str, schema: dict | None, max_tokens: int):
-        from .engines import error_kind, redact
+        from .engines import _status_of, error_kind, redact
         self._local.last = None
         if not self._take():
             return None
         tier = tier if tier in TIERS else "standard"
         tried = []
         for provider, model in self.route(tier):
-            if provider in self.limited:           # another thread spent it meanwhile
+            if provider in self.limited or f"{provider}:{model}" in self.unusable:   # spent meanwhile (another thread)
                 continue
             try:
                 text = CALLS[provider](model, system, prompt, schema, max_tokens, self.effort)
+            except EmptyAnswer as exc:      # nothing came back: the next model or provider may do better
+                tried.append(f"{provider}:{model} empty")
+                self.log(f"  draft ({tier}) via {provider} {model} failed: empty answer: {str(exc)[:160]}")
+                continue
             except Exception as exc:   # every provider failure falls through to the next one; none stops the run
-                kind = error_kind(exc)
+                if _timed_out(exc):    # it may still run, and be billed: never sent again, here or elsewhere
+                    tried.append(f"{provider}:{model} timeout")
+                    self.log(f"  draft ({tier}) via {provider} {model} timed out after {GEN_TIMEOUT}s: not retried "
+                             "(the provider may have processed it)")
+                    break
+                kind, status = error_kind(exc), _status_of(exc)
                 tried.append(f"{provider}:{model} {kind}")
                 self.log(f"  draft ({tier}) via {provider} {model} failed: {kind}: {redact(str(exc))[:160]}")
-                if kind in ("rate_limited", "invalid_key"):
-                    with self._lock:
-                        self.limited[provider] = "limit reached" if kind == "rate_limited" else "key refused"
+                with self._lock:
+                    if kind == "rate_limited":
+                        self.limited[provider] = "limit reached"
+                    elif status == 403:          # this model is not open to the key; the provider's others may be
+                        self.unusable[f"{provider}:{model}"] = "refused (403)"
+                    elif kind == "invalid_key":
+                        self.limited[provider] = "key refused"
+                    elif kind == "model_unavailable":
+                        self.unusable[f"{provider}:{model}"] = "not served"
                 continue
             out = _parse(text) if schema is not None else text
             if text is None:           # a refusal: not shopped around to another provider

@@ -107,8 +107,17 @@ minus 1 or older) presented as current in the title, H1, an H2 or the first para
 money results (earnings of 100+, spending of 1,000+, "… in revenue" with an earning verb about the author's own work)
 and growth figures (%, x, visitors, pounds). The crawler's daily run re-derives the audit part (title, H1, intro) with
 no request; the refresh step re-reads the public WordPress post listing on drafting days (`scan_content`, read-only) and
-the last listing's findings stand until the next one. Pages are sorted claims first, then a stale title or H1; at most
-400 are kept. Refresh drafting takes these pages first (C3). The engine never changes a year itself.
+the last listing's findings stand until the next one (and, after a partial listing, `wordpress_complete: false`, for
+the posts it did not reach). The listing is read until it ends, at most 5,000 posts, and only when the run can draft (a
+provider is set and drafting is not held). Questions, quotations and a statistic's baseline year ("up from 41% in 2020")
+are not flagged. Each page has `refreshable`: a claim, or a stale year in an H2 or the first paragraph. A page whose only
+finding is a year in the post title or H1 is `info` (a refresh cannot change it): it is never drafted and raises no
+owner to-do. Pages are sorted refreshable first, then claims, then a stale title or H1; at most 400 are kept.
+Refresh drafting order (C3, `refresh.draft_order`): pages that both lost rankings and are flagged (biggest drop first),
+then a ranking drop and a flagged page in turn, so one of a site's 2 weekly drafts goes to a ranking drop while there
+is one. A page the owner rejected is not drafted again while its findings are the ones it was rejected with
+(`rejected.findings`, `quality.findings_key`); a failed or stale draft pauses its page for 30 days. The engine never
+changes a year itself.
 
 ## C5. WordPress helper (`aeo/wp.py`, `infra/wordpress/aeo-engine-helper.php`)
 - `WordPress.helper_features() -> frozenset` of `{"keep_modified", "seo_meta"}` from `GET /wp-json/aeo/v1/ping`
@@ -220,12 +229,18 @@ not in `currencies` or `currency_mismatch`. Owner inputs are listed in `owner_se
 `Drafter.json(system, prompt, schema, max_tokens, tier)` / `Drafter.text(system, prompt, max_tokens, tier)`, tier
 `cheap` (titles, meta, extraction), `standard` (intros, outlines, replies) or `flagship` (refresh drafts). Each tier
 goes to the first provider whose key is set, Anthropic → OpenAI → Gemini (model ids in `llm.MODELS`, verified
-2026-12-08), and falls back on 429, 5xx, timeouts, a missing model, a refused key or unparsable JSON. A provider still
+2026-12-08; OpenAI and Gemini ids missing from the provider's model list, read once per run, are skipped), and falls
+back on 429, 5xx, a missing model, a 403 on one model (only that model is skipped), a refused key, an empty answer or
+unparsable JSON. A drafting call may take 600 s and is retried only on 429, 5xx or a connection that never sent the
+request; a read timeout is never retried, here or at another provider (it may still run, and be billed). A provider still
 answering 429 after the retries is `limit reached` for the rest of the run; when every provider is, `Drafter.limit_reached`
 is true, drafting stops and the refresh step's run summary says `"drafting": "limit reached"` (never a failure). A
 refusal is not retried elsewhere. Every engine refresh draft records `drafted_by: {"provider", "model", "tier"}` and,
 when the content checks flagged its page, `quality` (the C4 findings it was drafted for); both are dropped when newer
-content replaces the draft. Screening drops any edit that only sets a year (`year_bump`) and an SEO title that does.
+content replaces the draft. Screening drops any edit that only sets a year (`year_bump`, or an inserted date stamp) and
+an SEO title that only changes the year of the live one (`seo_current`, read from the page's `<title>`); an edit
+anchored on a heading only a dropped edit would add goes too. When screening drops a required edit the refresh is
+`stale` with a `stale_reason`, never applied in part.
 Web search (`ask_with_search`) is Anthropic only (`llm.has_search()`): no other provider stands in for the AI-answer
 tracker or the citation hunt. GitHub Models is not a provider: GitHub retired it on 2026-07-30.
 

@@ -349,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if cmd == "status":
         print(json.dumps({"day": str(day), "sites": [s.domain for s in sites], "engines": [e.name for e in cfg.live_engines],
-                          "claude_drafting": has_credentials(), "delivery": notify.configured(),
+                          "drafting": Drafter.status(), "delivery": notify.configured(),
                           "open_actions": {s.domain: len(store.open_actions(s.domain)) for s in sites}}, indent=1))
         return 0
     if cmd == "done":

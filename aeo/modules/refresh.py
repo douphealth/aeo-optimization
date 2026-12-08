@@ -858,6 +858,7 @@ def add(domain: str, spec: dict, day: date, source: str, approved: dict | None =
                 r.pop("preview", None)
                 r.pop("blocked", None)
                 r.pop("growth_warning", None)
+                r.pop("stale_reason", None)
             r["manual"] = manual_steps(r)
             _event(r, day, "updated", source + ("; approval needed again" if changed and not approved else ""))
             save(domain, items)
@@ -948,6 +949,9 @@ def decide(rid: str, decision: str, day: date, by: str = "owner", via: str = "cl
         if rec["status"] == "published":
             return f"{rid} is already published (restore from its backup to undo)"
         rec["status"] = "rejected"
+        # what the content checks found at rejection: the page is not drafted again until that changes
+        from .. import quality
+        rec["rejected"] = {"on": str(day), "findings": quality.findings_key(quality.page_content(domain, rec["url"]) or rec.get("quality"))}
     else:
         return f"unknown decision {decision!r}"
     shown = "" if decision == "approve" and parse_note(note) else note    # the evidence lives in `approved`, not twice in history
@@ -1201,21 +1205,46 @@ def candidates(site: Site, day: date, items: list[dict]) -> list[dict]:
     return sorted(out, key=lambda r: -r["score"])
 
 
-def _busy(items: list[dict], day: date) -> set[str]:
-    """Pages with an open refresh, or one published within COOLDOWN_DAYS: no new draft for them."""
-    return {norm_url(r["url"]) for r in items if r.get("status") in ("drafted", "approved")
-            or (r.get("status") == "published" and str((r.get("result") or {}).get("date", "")) >= str(day - timedelta(days=COOLDOWN_DAYS)))}
+FAILED_PAUSE_DAYS = 30   # a draft that failed its checks: no new draft for that page for this long
+
+
+def _last_event(rec: dict, event: str) -> str:
+    """The date of the record's newest `event` (its created date when the history has none)."""
+    dates = [str(h.get("date", "")) for h in rec.get("history") or [] if isinstance(h, dict) and h.get("event") == event]
+    return max(dates) if dates else str(rec.get("created", ""))
+
+
+def _busy(items: list[dict], day: date, rejected: bool = True) -> set[str]:
+    """Pages that get no new draft: an open refresh, one published within COOLDOWN_DAYS, one that failed its checks
+    or went stale within FAILED_PAUSE_DAYS, and (`rejected`) one the owner rejected within COOLDOWN_DAYS. Content-check pages judge
+    a rejection by its findings instead (quality_candidates)."""
+    out = set()
+    for r in items:
+        st = r.get("status")
+        if (st in ("drafted", "approved")
+                or (st == "published" and str((r.get("result") or {}).get("date", "")) >= str(day - timedelta(days=COOLDOWN_DAYS)))
+                or (st in ("failed", "stale") and _last_event(r, st) >= str(day - timedelta(days=FAILED_PAUSE_DAYS)))
+                or (rejected and st == "rejected" and _last_event(r, "rejected") >= str(day - timedelta(days=COOLDOWN_DAYS)))):
+            out.add(norm_url(r["url"]))
+    return out
 
 
 def quality_candidates(site: Site, day: date, items: list[dict]) -> list[dict]:
-    """Pages the content checks flagged (aeo.quality: a past year presented as current, an unverifiable first-person
-    money or result claim), most severe first. They are drafted before ranking drops: the draft updates the content,
-    never just the year, and publishes only after the owner's fact check (C3)."""
+    """Pages the content checks flagged (aeo.quality: a past year presented as current in an H2 or the first
+    paragraph, an unverifiable first-person money or result claim), most severe first. A page the owner rejected is
+    not drafted again while its findings are the ones it was rejected with. The draft updates the content, never just
+    the year, and publishes only after the owner's fact check (C3)."""
     from .. import quality
-    busy = _busy(items, day)
+    busy = _busy(items, day, rejected=False)
+    turned_down: dict[str, set[str]] = {}
+    for r in items:
+        if r.get("status") == "rejected":
+            turned_down.setdefault(norm_url(r["url"]), set()).add(
+                str((r.get("rejected") or {}).get("findings") or quality.findings_key(r.get("quality"))))
     out = []
     for p in quality.refresh_targets(site.domain):
-        if norm_url(p["url"]) in busy or not site.owns(p["url"]):
+        k = norm_url(p["url"])
+        if k in busy or not site.owns(p["url"]) or quality.findings_key(p) in turned_down.get(k, ()):
             continue
         out.append({"url": p["url"], "title": p.get("title", ""),
                     "quality": {"stale_years": list(p.get("stale_years") or []), "claims": list(p.get("claims") or [])}})
@@ -1223,15 +1252,21 @@ def quality_candidates(site: Site, day: date, items: list[dict]) -> list[dict]:
 
 
 def draft_order(site: Site, day: date, items: list[dict]) -> list[dict]:
-    """Refresh candidates in drafting order: content-check pages first (with their ranking drop when they also lost
-    rankings), then the other pages that lost rankings."""
+    """Refresh candidates in drafting order. Pages that lost rankings and are flagged by the content checks come first
+    (biggest drop first), then ranking drops and content-check pages alternate, a ranking drop first: of the two
+    weekly drafts a site gets, one always goes to a ranking drop while there is one, so hundreds of flagged pages never
+    starve them."""
     lost = candidates(site, day, items)
     by_url = {norm_url(c["url"]): c for c in lost}
-    out = []
+    both, flagged = [], []
     for q in quality_candidates(site, day, items):
         c = by_url.pop(norm_url(q["url"]), None)
-        out.append({**c, **q} if c else q)
-    return out + [c for c in lost if norm_url(c["url"]) in by_url]
+        (both if c else flagged).append({**c, **q} if c else q)
+    drops = sorted(both, key=lambda r: -r["score"]) + [c for c in lost if norm_url(c["url"]) in by_url]
+    out = []
+    for i in range(max(len(drops), len(flagged))):
+        out += drops[i:i + 1] + flagged[i:i + 1]
+    return out
 
 
 SPEC_SCHEMA = {
@@ -1307,7 +1342,7 @@ def screen(ops: list[dict], text: str) -> tuple[list[dict], list[str], list[str]
         match = norm_text((o or {}).get("match", ""))
         old = next((b for b in blocks if match and match in b), "") if str((o or {}).get("op", "")).startswith("replace") else ""
         bump = year_bump(old, new) if old else []
-        if not old and str((o or {}).get("op", "")).startswith("insert") and YEARS.search(new) and len(_no_years(new).split()) < 6:
+        if not old and str((o or {}).get("op", "")).startswith("insert") and DATE_STAMP.match(new):   # "Updated December 2026"
             bump = YEARS.findall(new)
         if bump:
             dropped.append(f"edit {i} dropped: it only sets the year to {', '.join(bump)}; a page's date moves only with a "
@@ -1319,6 +1354,11 @@ def screen(ops: list[dict], text: str) -> tuple[list[dict], list[str], list[str]
 
 
 YEARS = re.compile(r"\b(?:19|20)\d{2}\b")
+# an inserted date stamp and nothing else ("Updated: December 2026", "Last reviewed 1 Dec 2026", "(2026)")
+DATE_STAMP = re.compile(r"^\W*(?:(?:last\s+)?(?:updated|reviewed|revised|refreshed|checked|fact[- ]checked|current|accurate)"
+                        r"(?:\s+(?:as\s+of|on|in|for))?\W*)?(?:\d{1,2}(?:st|nd|rd|th)?\s+)?"
+                        r"(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+)?(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?"
+                        r"(?:19|20)\d{2}\W*$", re.I)
 
 
 def _no_years(s: str) -> str:
@@ -1347,7 +1387,7 @@ def evidence_asks(asks: list[dict], headings: list[str], fallback_query: str) ->
     return out
 
 
-def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str) -> dict | None:
+def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str, seo_current: dict | None = None) -> dict | None:
     """Claude drafts a refresh from the page's own text and its Search Console queries. Needs the owner's fact check
     and evidence before it can publish."""
     import csv
@@ -1378,9 +1418,19 @@ def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str) -> dict
         return None
     from ..llm import drafted_by
     by = drafted_by(ctx.drafter)
-    ops, dropped, numbers = screen(spec.get("ops") or [], text)
-    title = cand.get("title") or ""
-    if title and spec.get("seo_title") and year_bump(title, spec["seo_title"]):
+    proposed = [o for o in spec.get("ops") or [] if isinstance(o, dict)]
+    ops, dropped, numbers = screen(proposed, text)
+    # an edit anchored on a heading that only a dropped edit would have added cannot apply: it goes too
+    on_page = {norm_text(h) for h in _headings(content)}
+    lost_heads = {norm_text(h) for o in proposed if not any(o is k for k in ops) for h in _headings(o.get("html", ""))} - on_page
+    for o in [o for o in ops if o.get("op") in HEADING_ANCHORED and norm_text(o.get("match", "")) in lost_heads]:
+        ops.remove(o)
+        dropped.append(f"edit {proposed.index(o) + 1} dropped: its heading “{o.get('match', '')}” came from a dropped edit")
+    lost_required = [i for i, o in enumerate(proposed, 1) if o.get("required") and not any(o is k for k in ops)]
+    seo_current = {k: v for k, v in (seo_current or {}).items() if v}
+    current_title = seo_current.get("title") or cand.get("title") or ""
+    if current_title and spec.get("seo_title") and (year_bump(current_title, spec["seo_title"])
+                                                    or year_bump(_brandless(current_title), _brandless(spec["seo_title"]))):
         dropped.append(f"SEO title dropped: it only sets the year ({spec['seo_title']}); the title's year changes with the content")
         spec["seo_title"] = ""
     added = [h for o in ops for h in _headings((o or {}).get("html", ""))]
@@ -1401,7 +1451,29 @@ def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str) -> dict
         out["quality"] = found
     if by:
         out["drafted_by"] = by
+    if seo_current:
+        out["seo_current"] = seo_current
+    if lost_required:      # never silently: the refresh would not be what was drafted, so it waits for a redraft
+        out["stale_reason"] = (f"screening dropped required edit{'s' if len(lost_required) > 1 else ''} "
+                               f"{', '.join(map(str, lost_required))} (see screened): redraft needed")
     return out
+
+
+HEADING_ANCHORED = ("insert_after_heading", "insert_before_heading", "replace_heading", "remove_section")
+
+
+def _brandless(title: str) -> str:
+    """A title without its trailing site-name part ("Best Traps 2025 | MiceGone" → "Best Traps 2025")."""
+    parts = re.split(r"\s+[|–—-]\s+", str(title or "").strip())
+    return parts[0] if len(parts) > 1 else str(title or "")
+
+
+def seo_of(page_html: str) -> dict:
+    """The live SEO title and meta description of a public page (what the SEO plugin rendered)."""
+    t = re.search(r"<title[^>]*>(.*?)</title\s*>", page_html or "", re.S | re.I)
+    d = re.search(r"<meta\b(?=[^>]*\bname\s*=\s*[\"']description[\"'])[^>]*\bcontent\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", page_html or "", re.I)
+    return {"title": " ".join(H.unescape(t.group(1)).split()) if t else "",
+            "meta_description": " ".join(H.unescape(d.group(1) or d.group(2) or "").split()) if d else ""}
 
 
 def _log_fix(site: Site, row: dict) -> None:
@@ -1641,11 +1713,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
     if held:
         out["held"] = why
         ctx.log(f"[{site.domain}] refresh drafting held: {why}")
-    if draft_new and site.wordpress:   # the content checks read every post (public listing): their pages are drafted first
+    # the content checks read every post (public listing) only when this run can draft from them
+    if draft_new and site.wordpress and not held and ctx.drafter.available:
         try:
             from .. import quality
             content = quality.scan_content(site, ctx.day)
-            out["content_flagged"] = len(content.get("pages") or [])
+            out["content_flagged"] = sum(1 for p in content.get("pages") or [] if quality.refreshable(p))
         except Exception as exc:   # a failed scan leaves the last findings in place; drafting goes on without it
             ctx.log(f"[{site.domain}] content checks failed: {type(exc).__name__}: {str(exc)[:160]}")
     budget = MAX_DRAFTS_PER_SITE - drafted_this_week(items, ctx.day)
@@ -1663,7 +1736,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
                 continue
             if not post_html:
                 continue
-            spec = draft(ctx, site, cand, post_html, modified)
+            spec = draft(ctx, site, cand, post_html, modified, seo_current=seo_of(page.text))
             if not spec:
                 continue
             spec["post_id"] = post_id
@@ -1671,7 +1744,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False) -> d
             items = load(site.domain)
             rec = next(r for r in items if r["id"] == rec["id"])
             preview(rec, post_html, allowed, ctx.day, "public rendered page")
-            if not rec["preview"]["ok"]:
+            if spec.get("stale_reason"):     # screening removed a required edit: shown, never applied half
+                rec.update(status="stale", stale_reason=spec["stale_reason"])
+                _event(rec, ctx.day, "stale", spec["stale_reason"])
+            elif not rec["preview"]["ok"]:
                 rec["status"] = "failed"
                 _event(rec, ctx.day, "failed", "draft failed the checks: " + rec["preview"]["error"])
             save(site.domain, items)
