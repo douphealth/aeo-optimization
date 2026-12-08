@@ -1,6 +1,6 @@
 {
  "domain": "gearuptogrow.com",
- "day": "2026-12-07",
+ "day": "2026-12-08",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -34,7 +34,7 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 8 internal-link suggestions for the owner (autopilot.json of 2026-12-07)"
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 3 internal-link suggestions for the owner (autopilot.json of 2026-12-07)"
   }
  },
  "overlaps": {

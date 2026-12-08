@@ -1,14 +1,14 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 154 articles
+- AEO page score: 88/100 over 144 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
-- Open actions: 14
+- Crawlers: 150 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
+- Open actions: 15
 - Google index: 30/161 sitemap URLs indexed (19%) · 32 crawled-not-indexed · 71 discovered · 28 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 0 clicks · 65 impressions · position 15.1 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,6 +18,7 @@ _Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 157 | Stop bulk date changes: 58 of 146 posts (40%) on frenchyfab.com changed their sitemap date on 2026-11-30, 24 of them engine saves. Change a page's date only wit | quality | owner | open | 2026-12-01 |  |
+| 284 | put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy | crawler monitor | owner | open | 2026-12-08 |  |
 | 231 | robots.txt on frenchyfab.com opts Google-Extended (161 of 161 sitemap paths), Applebot-Extended (161 of 161 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
 | 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-dog-food-for-french-bulldogs-with-sensitive-stomach/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 222 | set an og:image on 2 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
@@ -78,6 +79,21 @@ Non-overlapping estimate: **+0 organic clicks a month** across 32 pages after co
 - #217 owner: set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-dog-food-for-french-bulldogs-with-sensitive-stomach/ · P4 · est. 2 pages, None conf.
 - #222 owner: set an og:image on 2 new/updated page(s), e.g. /french-bulldog-product-hub/ · P4 · est. 2 pages, None conf.
 - #149 owner: shorten the title on 1 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ · P4 · est. 1 pages, None conf.
+
+## Crawler change history
+
+- 2026-12-08 · 11 regressions · 0 fixes
+  - REGRESSION https://frenchyfab.com/cookie-policy ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-names-2025-guide ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-therapy-dogs ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/frenchie-asmr ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/privacy-policy ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/terms-and-conditions ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/travel-essentials-for-french-bulldog-owners ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/what-can-french-bulldogs-not-eat ·  · dropped from the sitemap
 
 ## Changelog
 
@@ -187,6 +203,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -201,7 +218,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-07_
+_Week to 2026-12-08_
 
 ## Docs answerability
 

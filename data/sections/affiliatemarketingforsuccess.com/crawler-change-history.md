@@ -1,3 +1,29 @@
+- 2026-12-08 · 25 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-growth-checklist ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-funnels ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/blogging/blog-monetization-strategies ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/content-strategy-guide ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/inkforall-review-2024 ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/katteb-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/seowriting-ai-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/skool-affiliate-program-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/surfer-ai ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/writesonic-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/seo/programmatic-seo ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/tools/commission-calculator ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/tools/script-timer-tool ·  · dropped from the sitemap
 - 2026-12-01 · 6 regressions · 0 fixes
   - REGRESSION https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/.” ·  · dropped from llms.txt
   - REGRESSION https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · dropped from llms.txt

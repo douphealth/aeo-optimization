@@ -1545,5 +1545,136 @@
   "fix": "internal_redirect",
   "result": "skipped",
   "detail": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/: the final address is not a published post or page"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "4f886a10eb"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/skool-affiliate-program-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "71e6d982cf"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "f53ea641e1"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/tools/commission-calculator/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "c967767636"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://affiliatemarketingforsuccess.com/ai/how-chat-gpt-is-different-from-google/",
+  "target": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Claude AI\" → https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "cc9a2bf2e0",
+  "anchor": "Claude AI",
+  "post_id": 207939909,
+  "kept_modified": true,
+  "at": "2026-12-08T03:33:52Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "e56c190178"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "d2248b883d"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "d64b33bf8a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "322180d20f"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again)",
+  "anchors_sig": "74b7bed077"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://affiliatemarketingforsuccess.com/start-here/": 1
+  },
+  "redirects": {
+   "https://affiliatemarketingforsuccess.com/blogging/the-imposter-syndrome/": "https://affiliatemarketingforsuccess.com/start-here/"
+  },
+  "post_id": 207936001,
+  "kept_modified": true,
+  "at": "2026-12-08T03:34:07Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://affiliatemarketingforsuccess.com/seo/website-architecture-that-drives-conversions/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "links": 1,
+  "hrefs": {
+   "https://affiliatemarketingforsuccess.com/start-here/": 1
+  },
+  "redirects": {
+   "https://affiliatemarketingforsuccess.com/blogging/the-imposter-syndrome/": "https://affiliatemarketingforsuccess.com/start-here/"
+  },
+  "post_id": 35379,
+  "kept_modified": true,
+  "at": "2026-12-08T03:34:18Z",
+  "live_status": 200
  }
 ]

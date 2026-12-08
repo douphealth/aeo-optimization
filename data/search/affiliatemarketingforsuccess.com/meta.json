@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:affiliatemarketingforsuccess.com",
-  "start": "2026-11-07",
-  "end": "2026-12-04",
-  "prior_start": "2026-10-10",
-  "prior_end": "2026-11-06",
+  "start": "2026-11-08",
+  "end": "2026-12-05",
+  "prior_start": "2026-10-11",
+  "prior_end": "2026-11-07",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "260509481"
   ],
   "streams": "primary",
-  "start": "2026-11-02",
-  "end": "2026-12-06",
+  "start": "2026-11-03",
+  "end": "2026-12-07",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,7 +26,7 @@
  "bing": {
   "source": "api",
   "site_url": "https://affiliatemarketingforsuccess.com/",
-  "pulled": "2026-12-07",
+  "pulled": "2026-12-08",
   "weeks": 4,
   "start": "2026-11-06",
   "end": "2026-12-03",
@@ -40,44 +40,44 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-07"
+  "pulled": "2026-12-08"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-07",
+  "pulled": "2026-12-08",
   "crawl_end": "2026-12-06"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:affiliatemarketingforsuccess.com",
-  "start": "2026-08-07",
-  "end": "2026-12-04",
-  "pulled": "2026-12-07",
-  "settled_through": "2026-12-02",
+  "start": "2026-08-08",
+  "end": "2026-12-05",
+  "pulled": "2026-12-08",
+  "settled_through": "2026-12-03",
   "days_fetched": 3,
   "rows": 65
  },
  "brand": {
   "status": "unsupported",
   "property": "sc-domain:affiliatemarketingforsuccess.com",
-  "checked": "2026-12-01",
+  "checked": "2026-12-08",
   "reason": "no rows: Google returns none for properties it does not classify"
  },
  "ga4_affiliate": {
   "source": "api",
   "property": "260509481",
-  "start": "2026-11-09",
-  "end": "2026-12-06",
-  "pulled": "2026-12-07",
+  "start": "2026-11-10",
+  "end": "2026-12-07",
+  "pulled": "2026-12-08",
   "outbound_clicks": 0,
   "affiliate_clicks": 0
  },
  "ga4_revenue": {
   "source": "api",
   "property": "260509481",
-  "start": "2026-11-07",
-  "end": "2026-12-04",
-  "pulled": "2026-12-07",
+  "start": "2026-11-08",
+  "end": "2026-12-05",
+  "pulled": "2026-12-08",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -85,14 +85,14 @@
   "260509481": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-06"
+    "end": "2026-12-07"
    },
    "fetched": {
-    "start": "2026-12-03",
-    "end": "2026-12-06"
+    "start": "2026-12-04",
+    "end": "2026-12-07"
    },
    "sessions_fetched": 1,
    "role": "stream"
@@ -103,7 +103,7 @@
   "properties": [
    "260509481"
   ],
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
  },
  "history_16m": {
   "source": "api",

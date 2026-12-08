@@ -928,5 +928,95 @@
   "kept_modified": true,
   "at": "2026-12-05T03:54:39Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-potty-training/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); /french-bulldog-apartment-living/: no anchor phrase in its text",
+  "anchors_sig": "6ad7f94eb9"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-colors-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "a05534fdbd"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "e07a90b39a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/stop-french-bulldog-barking/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "6edcca0296"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "909b3b975a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-boundary-training/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "493420cdbc"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "c9c2f2f4cb"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/stopping-french-bulldog-destruction/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "58c2469a35"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
+  "anchors_sig": "e4282e52a2"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); /senior-french-bulldog-care-guide/: no anchor phrase in its text",
+  "anchors_sig": "f3470b26f1"
  }
 ]

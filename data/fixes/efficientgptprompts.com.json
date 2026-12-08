@@ -821,5 +821,95 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
   "anchors_sig": "742220be3b"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "02b879faa1"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/post-apocalyptic-horror-scenarios/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /post-apocalyptic-ya-survival-prompts/: no linkable paragraph with an anchor phrase",
+  "anchors_sig": "5e5855ab56"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/feudal-japan-samurai-and-shoguns/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "99ff7f1be9"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/exploring-idioms-and-phrases-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "1ff51a962a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /nature-and-environment-journal-prompts/: no anchor phrase in its text; /current-events-journaling-prompts/: no anchor phrase in its text; /letting-go-journal-prompts/: no anchor phrase in its text; /childhood-memories-journal-prompts/: no anchor phrase in its text; /overcoming-challenges-journal-prompts/: no anchor phrase in its text; /daily-successes-journal-prompts/: no anchor phrase in its text; /legacy-and-life-impact-journal-prompts/: no anchor phrase in its text; /daily-reflection-prompts/: no anchor phrase in its text",
+  "anchors_sig": "2126c5ddba"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /alien-encounter-ya-story-prompts/: no anchor phrase in its text; /cosmic-wonder-and-space-exploration/: no anchor phrase in its text; /sci-fi-horror-and-cosmic-fear/: no anchor phrase in its text",
+  "anchors_sig": "d84008aa35"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/seasons-of-life/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /cultivating-resilience-journal-prompts/: no anchor phrase in its text",
+  "anchors_sig": "a4bc63d383"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "46b613857b"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "e5df54d5f2"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://efficientgptprompts.com/virtual-reality-and-simulated-worlds/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again)",
+  "anchors_sig": "ead9b031f1"
  }
 ]

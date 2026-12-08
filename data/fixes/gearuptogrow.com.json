@@ -686,5 +686,100 @@
   "fix": "internal_redirect",
   "result": "skipped",
   "detail": "no link to a redirecting address in the post's running text (callouts, quotes, tables, product boxes and reference lists are left alone; a link the theme or a widget adds is not in the post)"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "758aca4569"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+  "target": "https://gearuptogrow.com/productivity/context-switching/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"context switching\" → https://gearuptogrow.com/productivity/context-switching/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "892660de61",
+  "anchor": "context switching",
+  "post_id": 2098,
+  "kept_modified": true,
+  "at": "2026-12-08T03:32:21Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "0b12cf6a5a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/mini-habits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "ba88e3fe4a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/comfort-zone/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "85df317ac1"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again); /personal-development/self-improvement/: no anchor phrase in its text; /personal-development/self-improvement-steps/: no anchor phrase in its text",
+  "anchors_sig": "ca165db43a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/stress-relief/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "b156b957f0"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "4edd1c9df5"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/health/cognitive-function/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "8da9211d0f"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/reward-yourself/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "33b216dfe5"
  }
 ]

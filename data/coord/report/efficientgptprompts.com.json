@@ -1,6 +1,6 @@
 {
  "domain": "efficientgptprompts.com",
- "day": "2026-12-07",
+ "day": "2026-12-08",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -53,10 +53,8 @@
   }
  },
  "inspect_today": {
-  "left": 1949,
-  "used": {
-   "douphealth/aeo-optimization": 1
-  },
+  "left": 1950,
+  "used": {},
   "unknown": [
    "douphealth/index-engine"
   ]

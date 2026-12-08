@@ -1,5 +1,4 @@
 date,crawled_pages,in_index,code_2xx,code_301,code_302,code_4xx,code_5xx,crawl_errors,blocked_by_robots,in_links
-2026-06-07,4,29,30,104,0,0,0,0,0,95
 2026-06-08,9,29,30,105,0,2,0,2,0,95
 2026-06-09,17,29,30,105,0,2,0,3,0,95
 2026-06-10,9,29,30,105,0,2,0,2,0,95

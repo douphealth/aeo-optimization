@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-07T03:39:06Z",
+ "fetched": "2026-12-08T03:27:16Z",
  "updates": [
   {
    "id": "AXrqxXXdtSjj3672ux7X",
@@ -103,6 +103,13 @@
   }
  ],
  "docs": [
+  {
+   "date": "2026-12-07",
+   "title": "Ported still-relevant guidance from 2006 blog posts",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors#not_crawled_should_be",
+   "source": "docs",
+   "first_seen": "2026-12-08"
+  },
   {
    "date": "2026-12-04",
    "title": "Added button label options and a new button attribute to the favorites documentation",
@@ -515,13 +522,6 @@
    "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting",
    "source": "docs",
    "first_seen": "2026-07-10"
-  },
-  {
-   "date": "2026-07-07",
-   "title": "Added category to merchant listing structured data",
-   "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
-   "source": "docs",
-   "first_seen": "2026-07-07"
   }
  ]
 }

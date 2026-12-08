@@ -1,14 +1,14 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 119 articles
+- AEO page score: 87/100 over 94 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 120 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 20
+- Crawlers: 95 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 21
 - Google index: 1/120 sitemap URLs indexed (1%) · 23 crawled-not-indexed · 0 discovered · 96 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 3 clicks · 27 impressions · position 2.8 · 0 findings (period-over-period (api))
 - 90-day plan: +5 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,6 +18,7 @@ _Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 155 | Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-11-30, 25 of them engine saves. Change a pa | quality | owner | open | 2026-12-01 |  |
+| 285 | put the URLs back in the sitemap on 25 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-growth-checklist | crawler monitor | owner | open | 2026-12-08 |  |
 | 59 | shorten the title on 6 new/updated page(s), e.g. /review/marketmuse-review/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
@@ -92,6 +93,32 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 
 ## Crawler change history
 
+- 2026-12-08 · 25 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-growth-checklist ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-funnels ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/blogging/blog-monetization-strategies ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/content-strategy-guide ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/inkforall-review-2024 ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/katteb-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/seowriting-ai-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/skool-affiliate-program-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/surfer-ai ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/writesonic-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/seo/programmatic-seo ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/tools/commission-calculator ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/tools/script-timer-tool ·  · dropped from the sitemap
 - 2026-12-01 · 6 regressions · 0 fixes
   - REGRESSION https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/.” ·  · dropped from llms.txt
   - REGRESSION https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/” ·  · dropped from llms.txt
@@ -221,6 +248,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -235,7 +263,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-07_
+_Week to 2026-12-08_
 
 ## Docs answerability
 

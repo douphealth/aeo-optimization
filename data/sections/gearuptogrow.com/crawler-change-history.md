@@ -1,3 +1,29 @@
+- 2026-12-08 · 25 regressions · 0 fixes
+  - REGRESSION https://gearuptogrow.com/health/brain-foods ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/health/mental-health-sleep ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/health/quick-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/health/sleep-better ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/health/sleep-productivity ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/learning-development/assertiveness-training ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/learning-development/conscious-practice ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/learning-development/rapid-skill-learning ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/learning-development/self-expression ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/gratitude-depression ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/mental-wellness-guide ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/positive-affirmations ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/quick-meditation ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/boost-motivation ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/comfort-zone ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/find-passion ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/stop-excuses ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/visualization ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/privacy-policy ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/deep-work ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/ditch-todo-lists ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/focus-at-work-when-interrupted ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/productivity-secrets ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/review-methodology ·  · dropped from the sitemap
 - 2026-12-02 · 3 regressions · 0 fixes
   - REGRESSION https://amazon.com/dp/B077K8JVW4 ·  · dropped from llms.txt
   - REGRESSION https://m.media-amazon.com/images/I/41UR6cSuB6L._SL160_.jpg ·  · dropped from llms.txt

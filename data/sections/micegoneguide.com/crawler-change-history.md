@@ -1,0 +1,3 @@
+- 2026-12-08 · 2 regressions · 0 fixes
+  - REGRESSION https://micegoneguide.com/safety-disclaimer-micegoneguide/ · Googlebot · now serves noindex
+  - REGRESSION https://micegoneguide.com/safety-disclaimer-micegoneguide/ · GPTBot · now serves noindex

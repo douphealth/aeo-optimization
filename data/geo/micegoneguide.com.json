@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "version": 1,
  "site": "micegoneguide.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-07",
-   "end": "2026-12-04",
+   "start": "2026-11-08",
+   "end": "2026-12-05",
    "age_days": 3,
-   "queries": 510,
+   "queries": 525,
    "pages": 33,
    "stale": false
   },
@@ -17,24 +17,24 @@
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 4,
+   "age_days": 5,
    "page_queries": 267,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-02",
-   "end": "2026-12-06",
+   "start": "2026-11-03",
+   "end": "2026-12-07",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
    "pages": 46,
-   "important": 24,
-   "checked_oldest": "2026-12-07",
-   "checked_newest": "2026-12-07",
+   "important": 23,
+   "checked_oldest": "2026-12-08",
+   "checked_newest": "2026-12-08",
    "age_days": 0,
    "v2_rows": 46,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 6,
+   "age_days": 7,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-07"
+   "updated": "2026-12-08"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-02",
-   "end": "2026-12-06"
+   "start": "2026-11-03",
+   "end": "2026-12-07"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 2,
@@ -124,12 +124,12 @@
     {
      "url": "https://micegoneguide.com/mouse-droppings/",
      "clicks": 45,
-     "impressions": 2070
+     "impressions": 2071
     },
     {
      "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
      "clicks": 29,
-     "impressions": 2511
+     "impressions": 2514
     },
     {
      "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
@@ -139,12 +139,12 @@
     {
      "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
      "clicks": 20,
-     "impressions": 941
+     "impressions": 945
     },
     {
      "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
      "clicks": 23,
-     "impressions": 728
+     "impressions": 730
     },
     {
      "url": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
@@ -183,13 +183,13 @@
   "pages": [
    {
     "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-    "impressions": 2511,
+    "impressions": 2514,
     "clicks": 29,
-    "queries": 51,
+    "queries": 53,
     "intents": {
      "core": {
-      "queries": 29,
-      "impressions": 119
+      "queries": 31,
+      "impressions": 121
      },
      "how": {
       "queries": 18,
@@ -248,21 +248,17 @@
    },
    {
     "url": "https://micegoneguide.com/mouse-droppings/",
-    "impressions": 2070,
+    "impressions": 2071,
     "clicks": 45,
-    "queries": 26,
+    "queries": 27,
     "intents": {
      "core": {
-      "queries": 16,
-      "impressions": 361
+      "queries": 19,
+      "impressions": 364
      },
      "what": {
-      "queries": 8,
-      "impressions": 207
-     },
-     "yes_no": {
-      "queries": 1,
-      "impressions": 1
+      "queries": 7,
+      "impressions": 206
      },
      "tool": {
       "queries": 1,
@@ -271,7 +267,7 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 5,
+    "seen": 4,
     "not_seen": [
      {
       "q": "what does mouse poop look like",
@@ -288,22 +284,22 @@
       "seen": false
      },
      {
-      "q": "can you attach photos",
-      "intent": "yes_no",
-      "impressions": 1,
-      "position": 1.0,
-      "seen": false
-     },
-     {
       "q": "pest droppings identification chart",
       "intent": "tool",
       "impressions": 1,
       "position": 95.0,
       "seen": false
+     },
+     {
+      "q": "what does mouse pee look like",
+      "intent": "what",
+      "impressions": 1,
+      "position": 72.0,
+      "seen": false
      }
     ],
-    "not_seen_total": 5,
-    "not_seen_impressions": 124,
+    "not_seen_total": 4,
+    "not_seen_impressions": 123,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -366,19 +362,19 @@
    },
    {
     "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
-    "impressions": 941,
+    "impressions": 945,
     "clicks": 20,
-    "queries": 21,
+    "queries": 23,
     "intents": {
      "troubleshoot": {
       "queries": 7,
       "impressions": 15
      },
-     "yes_no": {
-      "queries": 6,
-      "impressions": 12
-     },
      "core": {
+      "queries": 8,
+      "impressions": 14
+     },
+     "yes_no": {
       "queries": 6,
       "impressions": 12
      },
@@ -553,21 +549,21 @@
    },
    {
     "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
-    "impressions": 728,
+    "impressions": 730,
     "clicks": 23,
-    "queries": 26,
+    "queries": 27,
     "intents": {
      "how": {
       "queries": 17,
-      "impressions": 80
+      "impressions": 81
      },
      "what": {
       "queries": 4,
       "impressions": 25
      },
      "core": {
-      "queries": 4,
-      "impressions": 9
+      "queries": 5,
+      "impressions": 10
      },
      "yes_no": {
       "queries": 1,
@@ -789,7 +785,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 4,
+  "age_days": 5,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -803,10 +799,10 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 24,
+  "checked": 23,
   "listed": 0,
   "unknown_rows": 0,
-  "known": 24,
+  "known": 23,
   "listed_known": 0,
   "first_hand_unknown": 0,
   "no_byline": 0,
@@ -815,9 +811,9 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 24,
+  "checked": 23,
   "lead": {
-   "yes": 19,
+   "yes": 18,
    "partly": 3,
    "no": 2,
    "unknown": 0
@@ -929,24 +925,24 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 24,
-  "ok": 24,
+  "checked": 23,
+  "ok": 23,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-07",
+  "crawled": "2026-12-08",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-09",
-   "end": "2026-12-06"
+   "start": "2026-11-10",
+   "end": "2026-12-07"
   },
   "prior": {
-   "start": "2026-10-12",
-   "end": "2026-11-08"
+   "start": "2026-10-13",
+   "end": "2026-11-09"
   },
   "sessions": 2,
   "prior_sessions": 4,
@@ -984,8 +980,8 @@
    }
   ],
   "eligible": {
-   "checked": 24,
-   "eligible": 10
+   "checked": 23,
+   "eligible": 9
   },
   "bing_ai": {
    "status": "missing",
@@ -997,7 +993,7 @@
   "losses": [],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
  },
  "actions": [
   {
@@ -1039,10 +1035,10 @@
    "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 534 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 536 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 534,
-   "est": "est. 534 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 536,
+   "est": "est. 536 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1071,10 +1067,10 @@
    "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words cover 1/3 terms of \"mice nesting in car\"); 0 of 3 FAQ answers do not answer first; 103 impressions, 0 clicks",
+   "evidence": "lead: partly (first 70 words cover 1/3 terms of \"mice nesting in car\"); 0 of 3 FAQ answers do not answer first; 109 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 103,
-   "est": "est. 103 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 109,
+   "est": "est. 109 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1087,7 +1083,7 @@
    "page": "https://micegoneguide.com/snap-traps-for-mice",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-09..2026-12-06: 1 AI-assistant session (perplexity); URL Inspection: Discovered - currently not indexed",
+   "evidence": "GA4 2026-11-10..2026-12-07: 1 AI-assistant session (perplexity); URL Inspection: Discovered - currently not indexed",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",

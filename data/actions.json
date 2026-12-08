@@ -2820,20 +2820,20 @@
  {
   "id": 151,
   "site": "gearuptofit.com",
-  "action": "Stop bulk date changes: 175 of 501 posts (35%) on gearuptofit.com changed their sitemap date on 2026-12-04 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+  "action": "Stop bulk date changes: 72 of 501 posts (14%) on gearuptofit.com changed their sitemap date on 2026-12-07 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
   "source": "quality",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-01",
   "done": "",
   "link": "https://gearuptofit.com/",
-  "evidence": "2026-12-01: 22 posts by hand + 2 engine saves; 2026-12-02: 15 posts by hand; 2026-12-03: 12 posts by hand; 2026-12-04: 175 posts by hand; 2026-12-05: 10 posts by hand",
+  "evidence": "2026-12-03: 12 posts by hand; 2026-12-04: 175 posts by hand; 2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand",
   "impact": 100.0,
   "key": "edit velocity gearuptofit.com",
-  "last_seen": "2026-12-06",
+  "last_seen": "2026-12-08",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 167 of the 175 posts redated by hand on 2026-12-04 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 72 of the 72 posts redated by hand on 2026-12-07 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -2890,7 +2890,7 @@
   "last_seen": "2026-12-02",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 35 of the 35 posts redated by hand on 2026-11-28 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 25 of the 35 posts redated by hand on 2026-11-28 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -2911,7 +2911,7 @@
   "last_seen": "2026-12-02",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 18 of the 23 posts redated by hand on 2026-11-30 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 8 of the 9 posts redated by hand on 2026-12-02 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -2947,7 +2947,7 @@
   "last_seen": "2026-12-02",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 32 of the 34 posts redated by hand on 2026-11-30 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 27 of the 34 posts redated by hand on 2026-11-30 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -2968,7 +2968,7 @@
   "last_seen": "2026-12-02",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 239 of the 245 posts redated by hand on 2026-11-30 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 226 of the 245 posts redated by hand on 2026-11-30 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -3001,7 +3001,7 @@
   "evidence": "refresh r-3426-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3426-20261130",
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-08",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
@@ -3022,7 +3022,7 @@
   "evidence": "refresh r-3442-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3442-20261130",
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-08",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
@@ -3043,7 +3043,7 @@
   "evidence": "2 published refreshes with no first-hand material",
   "impact": 0.0,
   "key": "refresh-evidence:plantastichaven.com",
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-08",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
@@ -4180,7 +4180,7 @@
   "evidence": "2026-12-04: e.g. /",
   "impact": 20.0,
   "key": "robots policy frenchyfab.com",
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-08",
   "value": null,
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
@@ -4328,9 +4328,9 @@
   "impact": 6.0,
   "key": "ai landing loss affiliatemarketingforsuccess.com/affiliate-marketing/the-ultimate-guide-to-affiliate-marketing 2026-11-21",
   "last_seen": "2026-12-06",
-  "value": 6.0,
+  "value": 4.0,
   "unit": "ai_sessions/28d",
-  "basis": "GA4 28d: 6 AI-assistant sessions on 1 page(s)",
+  "basis": "GA4 28d: 4 AI-assistant sessions on 1 page(s)",
   "confidence": "medium",
   "executor": "owner",
   "priority": "P3"
@@ -5234,6 +5234,173 @@
   "value": null,
   "unit": null,
   "basis": "monetization: not valued in clicks",
+  "confidence": "low",
+  "executor": "owner",
+  "priority": "P3"
+ },
+ {
+  "id": 282,
+  "site": "micegoneguide.com",
+  "action": "remove the robots noindex/nofollow/noarchive on 1 page(s), e.g. https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+  "source": "crawler monitor",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-08",
+  "done": "",
+  "link": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+  "evidence": "2026-12-08: now serves noindex · 0 Google clicks (28 days) on the affected pages",
+  "impact": 0.0,
+  "key": "crawler robots_meta micegoneguide.com",
+  "last_seen": "2026-12-08",
+  "examples": [
+   {
+    "url": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+    "ua": "Googlebot"
+   }
+  ],
+  "value": 0.0,
+  "unit": "clicks/28d",
+  "basis": "crawler robots_meta: GSC 28d clicks at risk on 1 URL(s)",
+  "confidence": "high",
+  "executor": "owner",
+  "priority": "P3"
+ },
+ {
+  "id": 283,
+  "site": "gearuptogrow.com",
+  "action": "put the URLs back in the sitemap on 25 page(s), e.g. https://gearuptogrow.com/health/brain-foods",
+  "source": "crawler monitor",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-08",
+  "done": "",
+  "link": "https://gearuptogrow.com/health/brain-foods",
+  "evidence": "2026-12-08: dropped from the sitemap",
+  "impact": 50.0,
+  "key": "crawler sitemap_drop gearuptogrow.com",
+  "last_seen": "2026-12-08",
+  "examples": [
+   {
+    "url": "https://gearuptogrow.com/health/brain-foods",
+    "ua": ""
+   },
+   {
+    "url": "https://gearuptogrow.com/health/mental-health-sleep",
+    "ua": ""
+   },
+   {
+    "url": "https://gearuptogrow.com/health/quick-workouts",
+    "ua": ""
+   }
+  ],
+  "value": 0.0,
+  "unit": "clicks/28d",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 25 URLs listed)",
+  "confidence": "low",
+  "executor": "owner",
+  "priority": "P3"
+ },
+ {
+  "id": 284,
+  "site": "frenchyfab.com",
+  "action": "put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy",
+  "source": "crawler monitor",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-08",
+  "done": "",
+  "link": "https://frenchyfab.com/cookie-policy",
+  "evidence": "2026-12-08: dropped from the sitemap",
+  "impact": 50.0,
+  "key": "crawler sitemap_drop frenchyfab.com",
+  "last_seen": "2026-12-08",
+  "examples": [
+   {
+    "url": "https://frenchyfab.com/cookie-policy",
+    "ua": ""
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-names-2025-guide",
+    "ua": ""
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection",
+    "ua": ""
+   }
+  ],
+  "value": 0.0,
+  "unit": "clicks/28d",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 11 URLs listed)",
+  "confidence": "low",
+  "executor": "owner",
+  "priority": "P3"
+ },
+ {
+  "id": 285,
+  "site": "affiliatemarketingforsuccess.com",
+  "action": "put the URLs back in the sitemap on 25 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-growth-checklist",
+  "source": "crawler monitor",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-08",
+  "done": "",
+  "link": "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist",
+  "evidence": "2026-12-08: dropped from the sitemap",
+  "impact": 50.0,
+  "key": "crawler sitemap_drop affiliatemarketingforsuccess.com",
+  "last_seen": "2026-12-08",
+  "examples": [
+   {
+    "url": "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist",
+    "ua": ""
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics",
+    "ua": ""
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes",
+    "ua": ""
+   }
+  ],
+  "value": 0.0,
+  "unit": "clicks/28d",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 25 URLs listed)",
+  "confidence": "low",
+  "executor": "owner",
+  "priority": "P3"
+ },
+ {
+  "id": 286,
+  "site": "mysticaldigits.com",
+  "action": "put the URLs back in the sitemap on 25 page(s), e.g. https://mysticaldigits.com/about-us",
+  "source": "crawler monitor",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-08",
+  "done": "",
+  "link": "https://mysticaldigits.com/about-us",
+  "evidence": "2026-12-08: dropped from the sitemap",
+  "impact": 50.0,
+  "key": "crawler sitemap_drop mysticaldigits.com",
+  "last_seen": "2026-12-08",
+  "examples": [
+   {
+    "url": "https://mysticaldigits.com/about-us",
+    "ua": ""
+   },
+   {
+    "url": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money",
+    "ua": ""
+   },
+   {
+    "url": "https://mysticaldigits.com/astrology-and-dream-interpretation",
+    "ua": ""
+   }
+  ],
+  "value": 0.0,
+  "unit": "clicks/28d",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 25 URLs listed)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"

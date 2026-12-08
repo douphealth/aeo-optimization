@@ -1,14 +1,14 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 465 articles
+- AEO page score: 88/100 over 442 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 474 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 22
+- Crawlers: 449 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 23
 - Google index: 48/474 sitemap URLs indexed (10%) · 261 crawled-not-indexed · 118 discovered · 45 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 1 clicks · 501 impressions · position 54.0 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -19,6 +19,7 @@ _Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 158 | Stop bulk date changes: 255 of 450 posts (57%) on mysticaldigits.com changed their sitemap date on 2026-11-30, 10 of them engine saves. Change a page's date onl | quality | owner | open | 2026-12-01 |  |
 | 47 | add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 286 | put the URLs back in the sitemap on 25 page(s), e.g. https://mysticaldigits.com/about-us | crawler monitor | owner | open | 2026-12-08 |  |
 | 49 | shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 224 | shorten the meta description on 3 new/updated page(s), e.g. /the-zodiac-signs-and-their-compatibility/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 55 | set name on homepage schema to "Mystical Digits" | entity audit | owner | open | 2026-11-28 |  |
@@ -91,6 +92,35 @@ Non-overlapping estimate: **+0 organic clicks a month** across 20 pages after co
 - #225 owner: restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ · P3 · est. +0 clicks/28d, None conf.
 - #49 owner: shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/ · P3 · est. 17 pages, None conf.
 - #224 owner: shorten the meta description on 3 new/updated page(s), e.g. /the-zodiac-signs-and-their-compatibility/ · P4 · est. 3 pages, None conf.
+
+## Crawler change history
+
+- 2026-12-08 · 25 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/about-us ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-and-dream-interpretation ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-and-yoga-benefits ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/bible-meaning-of-888-angel-number ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/biblical-meaning-of-number-10-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/calculate-your-karmic-number-with-our-calculator ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/corrections-policy ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/decode-the-alphabet-with-numerological-numbers ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/how-to-find-numerology-name-for-new-born-baby ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/insights-into-18-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/life-path-number-9-marriage ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/lilith-in-astrology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-in-literature ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/personal-year-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/terms-and-conditions ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-your-pet-what-does-your-animals-number-reveal ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-lucky-numbers ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/uncover-the-energies-within-your-home-with-number-six ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/uncover-the-power-of-number-8-in-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/understanding-the-essence-decoding-numerology-6 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/wisdom-and-guidance-from-29-numerology ·  · dropped from the sitemap
 
 ## Changelog
 
@@ -201,6 +231,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -215,7 +246,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-07_
+_Week to 2026-12-08_
 
 ## Docs answerability
 

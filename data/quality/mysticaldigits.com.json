@@ -1,5 +1,5 @@
 {
- "day": "2026-12-07",
+ "day": "2026-12-08",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,12 +9,6 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-11-24",
-    "modified": 1,
-    "share": 0.002,
-    "engine": 0
-   },
-   {
     "date": "2026-11-26",
     "modified": 1,
     "share": 0.002,
@@ -23,31 +17,31 @@
    {
     "date": "2026-11-27",
     "modified": 9,
-    "share": 0.02,
+    "share": 0.021,
     "engine": 0
    },
    {
     "date": "2026-11-28",
     "modified": 138,
-    "share": 0.307,
+    "share": 0.322,
     "engine": 0
    },
    {
     "date": "2026-11-30",
     "modified": 255,
-    "share": 0.567,
+    "share": 0.596,
     "engine": 10
    },
    {
     "date": "2026-12-01",
     "modified": 6,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-02",
     "modified": 8,
-    "share": 0.018,
+    "share": 0.019,
     "engine": 0
    },
    {
@@ -59,7 +53,7 @@
    {
     "date": "2026-12-04",
     "modified": 2,
-    "share": 0.004,
+    "share": 0.005,
     "engine": 0
    },
    {
@@ -69,15 +63,15 @@
     "engine": 0
    }
   ],
-  "max_share": 0.567,
+  "max_share": 0.596,
   "alert": true,
-  "posts": 450,
+  "posts": 428,
   "bulk": {
    "date": "2026-11-30",
    "owner_modified": 245,
    "engine": 10,
-   "posts": 450,
-   "visible": 239,
+   "posts": 428,
+   "visible": 226,
    "clicks_28d": 0,
    "urls": [
     "https://mysticaldigits.com/life-transition-numbers/",
@@ -91,7 +85,6 @@
     "https://mysticaldigits.com/the-numerology-of-colors-how-can-colors-enhance-our-lives/",
     "https://mysticaldigits.com/the-zodiac-signs-and-their-elements/",
     "https://mysticaldigits.com/decode-the-magic-of-numerology-with-27-date-of-birth/",
-    "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
     "https://mysticaldigits.com/karmic-debt-number-13-in-past-lives/",
     "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
     "https://mysticaldigits.com/free-personal-numerology-reading-calculator/",
@@ -100,7 +93,6 @@
     "https://mysticaldigits.com/numerology-love-compatibility/",
     "https://mysticaldigits.com/personality-number-impact/",
     "https://mysticaldigits.com/what-are-my-astrology-houses/",
-    "https://mysticaldigits.com/uncover-the-energies-within-your-home-with-number-six/",
     "https://mysticaldigits.com/how-to-learn-numerology-free/",
     "https://mysticaldigits.com/karmic-lessons-profiles/",
     "https://mysticaldigits.com/scorpio-and-aquarius-compatibility/",
@@ -127,9 +119,11 @@
     "https://mysticaldigits.com/weekly-horoscopes-navigating-lifes-challenges-with-astrology/",
     "https://mysticaldigits.com/cultural-numerology/",
     "https://mysticaldigits.com/karmic-relationships-and-numerology/",
-    "https://mysticaldigits.com/insights-into-18-numerology/",
     "https://mysticaldigits.com/numerology-marriage-compatibility/",
-    "https://mysticaldigits.com/numerology-stress-management/"
+    "https://mysticaldigits.com/numerology-stress-management/",
+    "https://mysticaldigits.com/what-are-master-numbers-exploring-numerological-mastery/",
+    "https://mysticaldigits.com/dive-into-meaning-and-symbolism-behind-numerology-number-six/",
+    "https://mysticaldigits.com/numerology-in-architecture-and-design/"
    ]
   }
  },
@@ -165,17 +159,6 @@
     "first_hand",
     "methodology",
     "citations"
-   ],
-   "affiliate_links": 2,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://mysticaldigits.com/astrology-and-yoga-benefits/",
-   "title": "9 Powerful Astrology Yoga Benefits That Transform Your Practice in 2026",
-   "intent": "list",
-   "missing": [
-    "first_hand",
-    "methodology"
    ],
    "affiliate_links": 2,
    "clicks_28d": 0

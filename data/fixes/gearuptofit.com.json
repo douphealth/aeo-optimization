@@ -693,5 +693,32 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (1383 posts searched, 0 read again); /nutrition/nutrition-plan-for-half-marathon/: no linkable paragraph with an anchor phrase",
   "anchors_sig": "8118599b70"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1381 posts searched, 0 read again); /fitness/how-long-does-it-take-for-hiit-results/: no anchor phrase in its text",
+  "anchors_sig": "94786cd3dc"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1381 posts searched, 0 read again); /fitness/how-effective-is-20-minutes-of-hiit/: no anchor phrase in its text",
+  "anchors_sig": "e55362ff3a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (1381 posts searched, 0 read again); /running/running-and-strength-training-schedule-for-weight-loss/: no anchor phrase in its text",
+  "anchors_sig": "9684ebc7e0"
  }
 ]

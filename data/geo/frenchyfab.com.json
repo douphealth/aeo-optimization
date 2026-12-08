@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "version": 1,
  "site": "frenchyfab.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-07",
-   "end": "2026-12-04",
+   "start": "2026-11-08",
+   "end": "2026-12-05",
    "age_days": 3,
-   "queries": 25,
+   "queries": 27,
    "pages": 37,
    "stale": false
   },
@@ -17,39 +17,39 @@
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 4,
+   "age_days": 5,
    "page_queries": 282,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-02",
-   "end": "2026-12-06",
+   "start": "2026-11-03",
+   "end": "2026-12-07",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 161,
+   "pages": 150,
    "important": 25,
-   "checked_oldest": "2026-12-07",
-   "checked_newest": "2026-12-07",
+   "checked_oldest": "2026-12-08",
+   "checked_newest": "2026-12-08",
    "age_days": 0,
-   "v2_rows": 161,
+   "v2_rows": 150,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 6,
+   "age_days": 7,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-07"
+   "updated": "2026-12-08"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-02",
-   "end": "2026-12-06"
+   "start": "2026-11-03",
+   "end": "2026-12-07"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -613,7 +613,7 @@
     "id": "q9",
     "q": "What do french bulldogs eat",
     "monitor": "buyer",
-    "page": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+    "page": "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
     "lead": "yes"
    },
    {
@@ -641,7 +641,7 @@
     "id": "q13",
     "q": "Safe food for french bulldogs",
     "monitor": "buyer",
-    "page": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+    "page": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
     "lead": "yes"
    },
    {
@@ -677,7 +677,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 4,
+  "age_days": 5,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -979,18 +979,18 @@
    "Google-Extended",
    "Applebot-Extended"
   ],
-  "crawled": "2026-12-07",
+  "crawled": "2026-12-08",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-09",
-   "end": "2026-12-06"
+   "start": "2026-11-10",
+   "end": "2026-12-07"
   },
   "prior": {
-   "start": "2026-10-12",
-   "end": "2026-11-08"
+   "start": "2026-10-13",
+   "end": "2026-11-09"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -1029,7 +1029,7 @@
   "losses": [],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
  },
  "actions": [
   {

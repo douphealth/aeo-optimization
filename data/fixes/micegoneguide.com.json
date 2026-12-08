@@ -271,5 +271,95 @@
   "fix": "meta_trim",
   "result": "skipped",
   "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "9aa2302ed0"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/snap-traps-for-mice/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "180556ed8a"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/prevent-mice-in-kitchen/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "f3014df28d"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/mouse-cleanup-safety/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "a842be1d46"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/natural-mouse-repellents/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "4a6a0f58e2"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "2f573d20e0"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/mice-allergy-risks/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "cc4b30dd7b"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/safely-remove-mice/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "0c79f4c151"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/diy-mouse-traps/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "0965a32a90"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "",
+  "target": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
+  "anchors_sig": "087174850c"
  }
 ]

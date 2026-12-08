@@ -1,0 +1,26 @@
+- 2026-12-08 · 25 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/about-us ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-and-dream-interpretation ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-and-yoga-benefits ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/bible-meaning-of-888-angel-number ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/biblical-meaning-of-number-10-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/calculate-your-karmic-number-with-our-calculator ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/corrections-policy ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/decode-the-alphabet-with-numerological-numbers ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/how-to-find-numerology-name-for-new-born-baby ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/insights-into-18-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/life-path-number-9-marriage ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/lilith-in-astrology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-in-literature ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/personal-year-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/terms-and-conditions ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-your-pet-what-does-your-animals-number-reveal ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-lucky-numbers ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/uncover-the-energies-within-your-home-with-number-six ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/uncover-the-power-of-number-8-in-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/understanding-the-essence-decoding-numerology-6 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/wisdom-and-guidance-from-29-numerology ·  · dropped from the sitemap

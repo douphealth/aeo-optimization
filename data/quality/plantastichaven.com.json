@@ -1,5 +1,5 @@
 {
- "day": "2026-12-07",
+ "day": "2026-12-08",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -29,13 +29,13 @@
    {
     "date": "2026-11-28",
     "modified": 78,
-    "share": 0.582,
+    "share": 0.578,
     "engine": 0
    },
    {
     "date": "2026-11-30",
     "modified": 48,
-    "share": 0.358,
+    "share": 0.356,
     "engine": 24
    },
    {
@@ -61,16 +61,22 @@
     "modified": 1,
     "share": 0.007,
     "engine": 0
+   },
+   {
+    "date": "2026-12-07",
+    "modified": 7,
+    "share": 0.052,
+    "engine": 0
    }
   ],
-  "max_share": 0.582,
+  "max_share": 0.578,
   "alert": true,
-  "posts": 134,
+  "posts": 135,
   "bulk": {
    "date": "2026-11-30",
    "owner_modified": 24,
    "engine": 24,
-   "posts": 134,
+   "posts": 135,
    "visible": 24,
    "clicks_28d": 2,
    "urls": [

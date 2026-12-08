@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "version": 1,
  "site": "gearuptogrow.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-07",
-   "end": "2026-12-04",
+   "start": "2026-11-08",
+   "end": "2026-12-05",
    "age_days": 3,
-   "queries": 219,
+   "queries": 220,
    "pages": 43,
    "stale": false
   },
@@ -17,39 +17,39 @@
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 4,
+   "age_days": 5,
    "page_queries": 60,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-02",
-   "end": "2026-12-06",
+   "start": "2026-11-03",
+   "end": "2026-12-07",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 109,
+   "pages": 84,
    "important": 22,
-   "checked_oldest": "2026-12-07",
-   "checked_newest": "2026-12-07",
+   "checked_oldest": "2026-12-08",
+   "checked_newest": "2026-12-08",
    "age_days": 0,
-   "v2_rows": 109,
+   "v2_rows": 84,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 6,
+   "age_days": 7,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-07"
+   "updated": "2026-12-08"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-02",
-   "end": "2026-12-06"
+   "start": "2026-11-03",
+   "end": "2026-12-07"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -112,32 +112,32 @@
     {
      "url": "https://gearuptogrow.com/productivity/time-blocking-guide/",
      "clicks": 0,
-     "impressions": 548
+     "impressions": 551
     },
     {
      "url": "https://gearuptogrow.com/productivity/context-switching/",
      "clicks": 0,
-     "impressions": 363
+     "impressions": 365
     },
     {
      "url": "https://gearuptogrow.com/productivity/weekly-review-checklist/",
      "clicks": 1,
-     "impressions": 303
+     "impressions": 310
     },
     {
      "url": "https://gearuptogrow.com/learning/active-recall/",
      "clicks": 0,
-     "impressions": 162
+     "impressions": 166
     },
     {
      "url": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
      "clicks": 0,
-     "impressions": 130
+     "impressions": 140
     },
     {
      "url": "https://gearuptogrow.com/learning/spaced-repetition/",
      "clicks": 0,
-     "impressions": 84
+     "impressions": 91
     },
     {
      "url": "https://gearuptogrow.com/personal-development/development-plan/",
@@ -171,13 +171,13 @@
   "pages": [
    {
     "url": "https://gearuptogrow.com/productivity/time-blocking-guide/",
-    "impressions": 548,
+    "impressions": 551,
     "clicks": 0,
-    "queries": 18,
+    "queries": 19,
     "intents": {
      "core": {
-      "queries": 14,
-      "impressions": 499
+      "queries": 15,
+      "impressions": 501
      },
      "tool": {
       "queries": 3,
@@ -207,13 +207,13 @@
    },
    {
     "url": "https://gearuptogrow.com/productivity/context-switching/",
-    "impressions": 363,
+    "impressions": 365,
     "clicks": 0,
-    "queries": 27,
+    "queries": 28,
     "intents": {
      "core": {
-      "queries": 24,
-      "impressions": 318
+      "queries": 25,
+      "impressions": 321
      },
      "how": {
       "queries": 2,
@@ -250,13 +250,13 @@
    },
    {
     "url": "https://gearuptogrow.com/productivity/weekly-review-checklist/",
-    "impressions": 303,
+    "impressions": 310,
     "clicks": 1,
     "queries": 36,
     "intents": {
      "best": {
       "queries": 34,
-      "impressions": 184
+      "impressions": 183
      },
      "core": {
       "queries": 1,
@@ -274,16 +274,18 @@
      {
       "q": "weekly review template",
       "intent": "best",
-      "impressions": 21,
-      "position": 63.4,
-      "seen": false
+      "impressions": 20,
+      "position": 62.1,
+      "seen": false,
+      "existing_action": 249
      },
      {
       "q": "weekly review productivity",
       "intent": "best",
       "impressions": 12,
       "position": 68.6,
-      "seen": false
+      "seen": false,
+      "existing_action": 249
      },
      {
       "q": "weekly review document",
@@ -293,27 +295,27 @@
       "seen": false
      },
      {
-      "q": "weekly review checklist template",
+      "q": "weekly mission review framework",
       "intent": "best",
       "impressions": 6,
-      "position": 37.7,
+      "position": 14.7,
       "seen": false
      }
     ],
     "not_seen_total": 20,
-    "not_seen_impressions": 72,
+    "not_seen_impressions": 71,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://gearuptogrow.com/productivity/best-todo-list-apps/",
-    "impressions": 165,
-    "clicks": 2,
-    "queries": 36,
+    "impressions": 180,
+    "clicks": 1,
+    "queries": 35,
     "intents": {
      "best": {
-      "queries": 33,
-      "impressions": 96
+      "queries": 32,
+      "impressions": 102
      },
      "core": {
       "queries": 1,
@@ -330,14 +332,15 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 18,
+    "seen": 17,
     "not_seen": [
      {
       "q": "best online to do list",
       "intent": "best",
       "impressions": 7,
       "position": 20.9,
-      "seen": false
+      "seen": false,
+      "existing_action": 250
      },
      {
       "q": "best todo app",
@@ -349,8 +352,8 @@
      {
       "q": "best todo list app",
       "intent": "best",
-      "impressions": 4,
-      "position": 34.5,
+      "impressions": 5,
+      "position": 32.0,
       "seen": false
      },
      {
@@ -362,19 +365,19 @@
      }
     ],
     "not_seen_total": 17,
-    "not_seen_impressions": 36,
+    "not_seen_impressions": 37,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://gearuptogrow.com/learning/active-recall/",
-    "impressions": 162,
+    "impressions": 166,
     "clicks": 0,
     "queries": 24,
     "intents": {
      "core": {
       "queries": 13,
-      "impressions": 100
+      "impressions": 101
      },
      "what": {
       "queries": 7,
@@ -412,17 +415,17 @@
    },
    {
     "url": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
-    "impressions": 130,
+    "impressions": 140,
     "clicks": 0,
-    "queries": 42,
+    "queries": 41,
     "intents": {
      "best": {
       "queries": 19,
-      "impressions": 73
+      "impressions": 76
      },
      "tool": {
-      "queries": 4,
-      "impressions": 43
+      "queries": 3,
+      "impressions": 39
      },
      "core": {
       "queries": 8,
@@ -452,8 +455,8 @@
      {
       "q": "us habit tracker app market",
       "intent": "tool",
-      "impressions": 26,
-      "position": 78.4,
+      "impressions": 23,
+      "position": 76.5,
       "seen": false
      },
      {
@@ -468,7 +471,8 @@
       "intent": "for_audience",
       "impressions": 6,
       "position": 5.5,
-      "seen": false
+      "seen": false,
+      "existing_action": 248
      },
      {
       "q": "where can i purchase a subscription for a phone-based reflection and habit tracker?",
@@ -478,20 +482,20 @@
       "seen": false
      }
     ],
-    "not_seen_total": 17,
-    "not_seen_impressions": 69,
+    "not_seen_total": 16,
+    "not_seen_impressions": 65,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://gearuptogrow.com/learning/spaced-repetition/",
-    "impressions": 84,
+    "impressions": 91,
     "clicks": 0,
     "queries": 8,
     "intents": {
      "core": {
       "queries": 5,
-      "impressions": 23
+      "impressions": 27
      },
      "how": {
       "queries": 2,
@@ -583,7 +587,7 @@
     "id": "q11",
     "q": "Weekly review productivity",
     "monitor": "buyer",
-    "page": "https://gearuptogrow.com/productivity/productivity-secrets/",
+    "page": "https://gearuptogrow.com/productivity/weekly-review-checklist/",
     "lead": "yes"
    },
    {
@@ -638,8 +642,8 @@
     {
      "q": "stress vs burnout",
      "page": "https://gearuptogrow.com/mental-wellness/burnout-vs-stress/",
-     "impressions": 10,
-     "position": 80.7
+     "impressions": 9,
+     "position": 78.9
     },
     {
      "q": "pomodoro vs deep work",
@@ -671,7 +675,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 4,
+  "age_days": 5,
   "surfaces": 4,
   "conflicts": 0,
   "by_owner": {},
@@ -698,7 +702,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 548,
+    "impressions": 551,
     "missing": [
      "first_hand",
      "own_images"
@@ -712,7 +716,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 162,
+    "impressions": 166,
     "missing": [
      "first_hand",
      "author"
@@ -756,7 +760,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 34,
+    "impressions": 39,
     "missing": [
      "first_hand",
      "own_images",
@@ -808,7 +812,7 @@
    "unknown": 0
   },
   "lead_measured": {
-   "yes": 8,
+   "yes": 10,
    "partly": 0,
    "no": 1
   },
@@ -907,18 +911,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-07",
+  "crawled": "2026-12-08",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-09",
-   "end": "2026-12-06"
+   "start": "2026-11-10",
+   "end": "2026-12-07"
   },
   "prior": {
-   "start": "2026-10-12",
-   "end": "2026-11-08"
+   "start": "2026-10-13",
+   "end": "2026-11-09"
   },
   "sessions": 1,
   "prior_sessions": 4,
@@ -957,7 +961,7 @@
   "losses": [],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
  },
  "actions": [
   {
@@ -967,10 +971,10 @@
    "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 548 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 551 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 548,
-   "est": "est. 548 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 551,
+   "est": "est. 551 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -983,10 +987,10 @@
    "page": "https://gearuptogrow.com/learning/active-recall/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, author; 162 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, author; 166 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 162,
-   "est": "est. 162 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 166,
+   "est": "est. 166 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1015,10 +1019,10 @@
    "page": "https://gearuptogrow.com/habits/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, author; 34 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, author; 39 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 34,
-   "est": "est. 34 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 39,
+   "est": "est. 39 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,

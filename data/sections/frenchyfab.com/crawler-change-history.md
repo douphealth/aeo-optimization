@@ -1,0 +1,12 @@
+- 2026-12-08 · 11 regressions · 0 fixes
+  - REGRESSION https://frenchyfab.com/cookie-policy ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-names-2025-guide ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-therapy-dogs ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/frenchie-asmr ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/privacy-policy ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/terms-and-conditions ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/travel-essentials-for-french-bulldog-owners ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/what-can-french-bulldogs-not-eat ·  · dropped from the sitemap

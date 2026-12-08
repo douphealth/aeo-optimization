@@ -1,14 +1,14 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 102 articles
+- AEO page score: 87/100 over 79 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 109 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 22
+- Crawlers: 84 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 23
 - Google index: 40/109 sitemap URLs indexed (37%) · 23 crawled-not-indexed · 30 discovered · 15 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 5 clicks · 2248 impressions · position 33.5 · 5 findings (period-over-period (api))
 - 90-day plan: +12 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,6 +18,7 @@ _Generated 2026-12-07 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 154 | Stop bulk date changes: 9 of 85 posts (11%) on gearuptogrow.com changed their sitemap date on 2026-11-30, 5 of them engine saves. Change a page's date only with | quality | owner | open | 2026-12-01 |  |
+| 283 | put the URLs back in the sitemap on 25 page(s), e.g. https://gearuptogrow.com/health/brain-foods | crawler monitor | owner | open | 2026-12-08 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | open | 2026-11-30 |  |
 | 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | owner | open | 2026-12-01 |  |
@@ -100,6 +101,32 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 
 ## Crawler change history
 
+- 2026-12-08 · 25 regressions · 0 fixes
+  - REGRESSION https://gearuptogrow.com/health/brain-foods ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/health/mental-health-sleep ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/health/quick-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/health/sleep-better ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/health/sleep-productivity ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/learning-development/assertiveness-training ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/learning-development/conscious-practice ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/learning-development/rapid-skill-learning ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/learning-development/self-expression ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/gratitude-depression ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/mental-wellness-guide ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/positive-affirmations ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/quick-meditation ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/boost-motivation ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/comfort-zone ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/find-passion ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/stop-excuses ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/visualization ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/privacy-policy ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/deep-work ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/ditch-todo-lists ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/focus-at-work-when-interrupted ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/productivity-secrets ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/review-methodology ·  · dropped from the sitemap
 - 2026-12-02 · 3 regressions · 0 fixes
   - REGRESSION https://amazon.com/dp/B077K8JVW4 ·  · dropped from llms.txt
   - REGRESSION https://m.media-amazon.com/images/I/41UR6cSuB6L._SL160_.jpg ·  · dropped from llms.txt
@@ -195,6 +222,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-03 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -209,7 +237,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-07_
+_Week to 2026-12-08_
 
 ## Docs answerability
 

@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "version": 1,
  "site": "efficientgptprompts.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-07",
-   "end": "2026-12-04",
+   "start": "2026-11-08",
+   "end": "2026-12-05",
    "age_days": 3,
-   "queries": 132,
-   "pages": 53,
+   "queries": 135,
+   "pages": 56,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 4,
+   "age_days": 5,
    "page_queries": 232,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-02",
-   "end": "2026-12-06",
+   "start": "2026-11-03",
+   "end": "2026-12-07",
    "age_days": 1,
    "stale": false
   },
@@ -33,8 +33,8 @@
    "status": "ok",
    "pages": 492,
    "important": 24,
-   "checked_oldest": "2026-12-06",
-   "checked_newest": "2026-12-07",
+   "checked_oldest": "2026-12-07",
+   "checked_newest": "2026-12-08",
    "age_days": 1,
    "v2_rows": 492,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 6,
+   "age_days": 7,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-07"
+   "updated": "2026-12-08"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-02",
-   "end": "2026-12-06"
+   "start": "2026-11-03",
+   "end": "2026-12-07"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -107,22 +107,22 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 127,
+   "count": 130,
    "pages": [
     {
      "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
      "clicks": 1,
-     "impressions": 218
+     "impressions": 220
     },
     {
      "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
      "clicks": 2,
-     "impressions": 138
+     "impressions": 140
     },
     {
      "url": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
      "clicks": 0,
-     "impressions": 175
+     "impressions": 179
     },
     {
      "url": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
@@ -132,17 +132,17 @@
     {
      "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
      "clicks": 2,
-     "impressions": 73
+     "impressions": 75
+    },
+    {
+     "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
+     "clicks": 3,
+     "impressions": 33
     },
     {
      "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
      "clicks": 1,
      "impressions": 112
-    },
-    {
-     "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
-     "clicks": 3,
-     "impressions": 31
     },
     {
      "url": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
@@ -171,7 +171,7 @@
   "pages": [
    {
     "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
-    "impressions": 218,
+    "impressions": 220,
     "clicks": 1,
     "queries": 11,
     "intents": {
@@ -228,9 +228,9 @@
    },
    {
     "url": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
-    "impressions": 175,
+    "impressions": 179,
     "clicks": 0,
-    "queries": 7,
+    "queries": 8,
     "intents": {
      "core": {
       "queries": 4,
@@ -238,11 +238,11 @@
      },
      "what": {
       "queries": 2,
-      "impressions": 7
+      "impressions": 8
      },
      "examples": {
-      "queries": 1,
-      "impressions": 2
+      "queries": 2,
+      "impressions": 5
      }
     },
     "coverage": "lead+faq",
@@ -252,19 +252,26 @@
      {
       "q": "examples of morals in stories",
       "intent": "examples",
-      "impressions": 2,
-      "position": 75.0,
+      "impressions": 4,
+      "position": 56.8,
+      "seen": false
+     },
+     {
+      "q": "moral stories part 3 and 4 ideas",
+      "intent": "examples",
+      "impressions": 1,
+      "position": 11.0,
       "seen": false
      }
     ],
-    "not_seen_total": 1,
-    "not_seen_impressions": 2,
+    "not_seen_total": 2,
+    "not_seen_impressions": 5,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
-    "impressions": 138,
+    "impressions": 140,
     "clicks": 2,
     "queries": 14,
     "intents": {
@@ -314,13 +321,13 @@
    },
    {
     "url": "https://promptgrade.efficientgptprompts.com/",
-    "impressions": 118,
+    "impressions": 119,
     "clicks": 0,
     "queries": 5,
     "intents": {
      "core": {
       "queries": 5,
-      "impressions": 96
+      "impressions": 91
      }
     },
     "coverage": "unknown",
@@ -354,7 +361,7 @@
    },
    {
     "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
-    "impressions": 73,
+    "impressions": 75,
     "clicks": 2,
     "queries": 9,
     "intents": {
@@ -450,45 +457,38 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
-    "impressions": 41,
-    "clicks": 1,
-    "queries": 10,
+    "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
+    "impressions": 43,
+    "clicks": 2,
+    "queries": 7,
     "intents": {
      "core": {
       "queries": 5,
-      "impressions": 8
+      "impressions": 10
+     },
+     "best": {
+      "queries": 1,
+      "impressions": 3
      },
      "examples": {
-      "queries": 4,
-      "impressions": 5
-     },
-     "for_audience": {
       "queries": 1,
-      "impressions": 2
+      "impressions": 1
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 3,
+    "seen": 1,
     "not_seen": [
      {
-      "q": "creative writing prompts for war poetry",
-      "intent": "for_audience",
-      "impressions": 2,
-      "position": 6.0,
-      "seen": false
-     },
-     {
-      "q": "war narrative ideas",
+      "q": "story ideas about an all girls boarding school where a group of students start an underground dance bracket",
       "intent": "examples",
       "impressions": 1,
-      "position": 6.0,
+      "position": 7.0,
       "seen": false
      }
     ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 3,
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -597,7 +597,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 4,
+  "age_days": 5,
   "surfaces": 4,
   "conflicts": 2,
   "by_owner": {
@@ -661,7 +661,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 138,
+    "impressions": 140,
     "missing": [
      "first_hand",
      "own_images"
@@ -675,7 +675,7 @@
     "intent": "list",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 175,
+    "impressions": 179,
     "missing": [
      "first_hand",
      "own_images",
@@ -702,11 +702,11 @@
     "in_quality_exposed": false
    },
    {
-    "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
+    "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
     "intent": "",
     "ai_sessions": 0,
-    "clicks": 1,
-    "impressions": 112,
+    "clicks": 3,
+    "impressions": 33,
     "missing": [
      "first_hand",
      "own_images",
@@ -717,11 +717,11 @@
     "in_quality_exposed": false
    },
    {
-    "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
+    "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
     "intent": "",
     "ai_sessions": 0,
-    "clicks": 3,
-    "impressions": 31,
+    "clicks": 1,
+    "impressions": 112,
     "missing": [
      "first_hand",
      "own_images",
@@ -751,7 +751,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 40,
+    "impressions": 43,
     "missing": [
      "first_hand",
      "own_images",
@@ -934,18 +934,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-07",
+  "crawled": "2026-12-08",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-09",
-   "end": "2026-12-06"
+   "start": "2026-11-10",
+   "end": "2026-12-07"
   },
   "prior": {
-   "start": "2026-10-12",
-   "end": "2026-11-08"
+   "start": "2026-10-13",
+   "end": "2026-11-09"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -984,7 +984,7 @@
   "losses": [],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
  },
  "actions": [
   {
@@ -994,10 +994,10 @@
    "page": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, methodology; 175 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, methodology; 179 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 175,
-   "est": "est. 175 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 179,
+   "est": "est. 179 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1010,10 +1010,10 @@
    "page": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 138 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 140 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 138,
-   "est": "est. 138 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 140,
+   "est": "est. 140 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1058,10 +1058,10 @@
    "page": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 40 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 43 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 40,
-   "est": "est. 40 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 43,
+   "est": "est. 43 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1074,10 +1074,10 @@
    "page": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 31 impressions, 3 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 33 impressions, 3 clicks",
    "metric": "impressions",
-   "value": 31,
-   "est": "est. 31 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 33,
+   "est": "est. 33 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1090,10 +1090,10 @@
    "page": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 31 impressions, 3 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 33 impressions, 3 clicks",
    "metric": "impressions",
-   "value": 31,
-   "est": "est. 31 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 33,
+   "est": "est. 33 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
