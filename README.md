@@ -8,6 +8,45 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## SEO titles and descriptions from the page's own words: 2026-12-08
+
+- **`seo_title` / `seo_description`** ([`aeo/modules/seo_auto.py`](aeo/modules/seo_auto.py), every morning after the
+  fixer, `python -m aeo seo-auto [--apply]`), the owner's decision that edits adding no new facts publish on their
+  own. Pages come from Search Console (positions 1-20, 50+ non-branded impressions, a CTR verdict only when the
+  clicks are under half of the industry curve scaled by the site's own click rate, with a Poisson test, and never on
+  a site with almost no non-branded clicks) and the crawler's audit (title or description missing, cut off, or
+  without the page's main query); never a page about the site, a utility or listing page, or one being pruned or
+  merged. The title leads with the query as a heading or a plain page sentence words it (never from a negation, a
+  myth or a question turned into a statement; never on a YMYL or product page), keeping the current title and the
+  site's brand pattern (60 characters); a too-long title only loses a brand suffix the site does not use
+  consistently; the description is the page's own first answer-like sentence about its topic (155 characters), never
+  a disclaimer, disclosure, author line or breadcrumb. With an AI key the model may propose, but each sentence or
+  title part must restate a page sentence or heading with the same polarity and pass Tier A's no-new-facts checks.
+  No two pages get the same or nearly the same text. Written only through the WordPress helper with the modified
+  date kept, 5 pages a site a day per kind, backup and live re-check, never over a title or description the owner
+  set (`aeo decide seo_meta`), undone with `aeo decide seo_meta_revert <url>` (only fields still holding the
+  engine's text; never written again), measured and switched off by "What works" like every fix. Defaults after the
+  review of 2026-12-09: `seo_title` off (the owner switches it on), `seo_description` on for missing descriptions
+  only. Dry run on 2026-12-09: 0 changes with these defaults (no indexable topic page with 50+ impressions lacks a
+  description); with `seo_title` on too, 1 change (a plantastichaven title loses " - PlantasticHaven").
+- **Not built**: alt text (47 images without alt on the six helper sites, all with only a file name to go on) and
+  structured data (every sampled page already has Article, author Person, BreadcrumbList, WebSite, Organization).
+
+## Engine v8 gates: 2026-12-08
+
+- **Owner edits judged by what they did** ([`aeo/revisions.py`](aeo/revisions.py)): pruning and merging no longer
+  treat every recent save as yours. With the site's WordPress login the engine reads the post's revisions and counts
+  one as your edit only when it changed 25+ words you can see (anywhere: callouts, tables, quotes, a changed price or number counts as 3 words) that
+  no engine or sibling save that writes text explains; links, product boxes, shortcodes, markup and date refreshes
+  never count. Revisions it cannot read, or a trimmed revision history, still count as yours.
+- **Removed GA4 properties no longer block**: only the properties sites.yaml lists now count (gearuptofit.com
+  375653719 and frenchyfab.com 409497113 were removed on 2026-12-08); the pull drops their old errors.
+- **A shorter to-do list**: the same ask from the same source is one row; an ask about the same third-party page on
+  several sites (e.g. Amazon Content Partners on 8 sites) is one row that one Done closes everywhere (asks about each
+  site's own pages stay per site); publish-to-index, entity and lost-citation asks not raised again for 7 days over 3
+  clean runs close as expired (never a blocker such as an error page or a noindex). The dashboard and the Monday post
+  show P1/P2 and valued items; the rest is behind "Show all".
+
 ## Pages from real demand, and keep only what works: 2026-12-08
 
 - **Demand briefs** ([`aeo/modules/demand.py`](aeo/modules/demand.py), Thursday after the entity audit,
@@ -30,10 +69,16 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 - **What works** ([`aeo/modules/impact.py`](aeo/modules/impact.py), Monday): every engine change kind (internal
   links, redirect and 404 link fixes, description trims, affiliate rel, FAQ markup, duplicate drafts, refreshes,
   consolidation, Tier A edits, demand drafts, pruning) is measured per site on the changed pages against unchanged
-  pages with the same level and trend, 28 days before and after (Google clicks, impressions, GA4 AI referrals and
-  AI-answer citations where there are data). Verdict per kind: helps, no effect, hurts, or not enough data (under 20
+  pages with the same level and trend, 28 days before and after (Google clicks, impressions, Bing clicks and
+  impressions, GA4 AI referrals and AI-answer citations where there are data; the verdict is on Google clicks, else
+  Bing clicks, else Google impressions, each only with 20 pages in 3 change weeks). A faster read, 14 days after the
+  change, asks whether Google crawled and indexed the changed pages more often than matched unchanged ones (URL
+  Inspection, logged after every daily pull in `data/impact/inspections/`; pages with another kind of change in the
+  span are left out, and a page the log cannot tell is counted as unreadable, not waiting). More indexing can keep a
+  kind on; more crawling never does (any edit invites a crawl); neither switches one off. Verdict per kind: helps, no effect, hurts, or not enough data (under 20
   pages or under 3 distinct change weeks; the interval treats pages changed the same week as one draw). A fixer kind
-  that hurts with 99% confidence (a loss of 5% or more), confirmed by a measurement 6+ days later with new evidence
+  that hurts with 99% confidence (a loss of 5% or more, with that search engine's impressions not up), confirmed by a
+  measurement on the same metric 6+ days later with new evidence
   (more pages, or the earlier and the later change weeks each losing on their own), outside every Google update hold,
   is switched off for that site by an engine decision (`by: engine:impact`), which shows on the dashboard and goes to
   the owner inbox; switching it back on is final; a paused site or a `--no-fix` run is never written. Hygiene
@@ -255,6 +300,7 @@ What each new module does:
   - When most URLs are out, it recommends concentrating quality: merge or noindex the weakest pages. Pruning is never automatic.
   - With the API secret, it re-inspects up to 300 URLs per site per day.
 - **Internal links** ([`links.py`](aeo/modules/links.py), Monday; fixer `internal_links`, daily): targets pages that are not indexed, page-1 pushes and orphans. Anchors are the target's own Google and Bing queries that point at it alone, its title, and shorter names that keep what sets it apart ("Pink Princess", never "House Plants" for a fish-tank page). The fixer reads every published post once per run and links from any post whose paragraph already uses that wording. A dry run on the sites' public text on Dec 1 found 19 such links across 213 targets; the old plan found 1 in 20.
+  - Since v8 the plan is checked against the fixer's cached post text first: a target goes in only when some post already holds one of its anchors (and can take another engine link), or else a post on its topic can take a Related line; the rest wait (production had 297 of 326 attempts skipped). Anchor targets come first. On sites Google indexes under 50%, every indexable sitemap article it has not indexed is a candidate, the plan holds up to 150 targets and the fixer runs 20 link jobs and 10 Related lines a day (10 and 3 elsewhere); one Related line per post ever and 3 engine links per post stay; a Related-only job past the day's Related lines waits for the next run instead of being parked for a week. Pages prune would noindex or has noindexed, and the weak post of a merge, are never targets.
   - The planner's sources (pages on the same subject, strongest by Google and Bing demand) are tried first, then every other published post.
   - The fixer links a phrase only where it already appears in one of the source's paragraphs. It writes no new copy and puts at most 3 engine links in a post.
 - **90-day plan** ([`plan.py`](aeo/modules/plan.py), Monday): the pitch builder's method, applied to your own sites.
@@ -505,7 +551,7 @@ The rules from the skills, enforced in code:
   - keeps a backup and a WordPress revision;
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
-- `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click and under 20 impressions over the stored 16-month history, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, unedited for 90, outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
+- `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click and under 20 impressions over the stored 16-month history, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, not edited by the owner for 90 (a WordPress revision counts when it changed 25+ visible words that no engine save writing text explains; links, product boxes, markup and date refreshes never do), outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
 - `demand_draft` creates WordPress posts with status draft only (checked after the save, set back to draft if
   WordPress reports anything else and read again; a post still not a draft is recorded and goes to the owner as an
   action and a DM at once), at most one a site a week; it never edits or publishes a live post.

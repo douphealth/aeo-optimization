@@ -209,7 +209,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines = ["Do next: nothing this week.", head]
         if canon_note:
             lines.append(f"{ctx.owner}: add entity.description to sites.yaml — {canon_note}")
-        return {"conflicts": 0, "post": publish(ctx, "entity", site, lines)}
+        return {"conflicts": 0, "unchecked": len(unchecked), "post": publish(ctx, "entity", site, lines)}
     lines = ["Do next"]
     for i, c in enumerate(sorted(conflicts, key=lambda c: c["owner"] != "Eng")[:3], 1):
         if c["owner"] == "Eng":
@@ -226,7 +226,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         ex = list(variants)[:2]
         lines.append(f"• Bare-name variants: {sum(variants.values())} · {' · '.join(ex)}")
     lines.append(f"Details → {ctx.master_link(site, 'Entity audit')}")
-    res = {"conflicts": len(conflicts), "post": publish(ctx, "entity", site, lines)}
+    # `unchecked`: surfaces blocked or down this run; the owner queue's expiry counts only runs that read all (C17.C)
+    res = {"conflicts": len(conflicts), "unchecked": len(unchecked), "post": publish(ctx, "entity", site, lines)}
     login = [c for c in conflicts if c["owner"] == ctx.owner and c["surface"].startswith("profile")]
     if login:
         c = login[0]

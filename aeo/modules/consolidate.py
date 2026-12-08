@@ -23,9 +23,11 @@ A weak page is merged only when every one of these holds (`select`):
   - a WordPress post (not a page), not the homepage, not a trust or utility page (prune.TRUST, prune.UTILITY_TYPES),
     not noindex (triage) and not noindexed by prune, not in the homepage's navigation, header, footer or sidebar, no
     open refresh or pending owner decision, not the keeper of an earlier merge;
-  - published more than 180 days ago and not edited by the owner in 90 days (prune's engine-save explanation, re-read
-    from WordPress with its revisions before the write); the keeper must not be edited by the owner in 90 days either
-    (this module's own merges explain a keeper's dates);
+  - published more than 180 days ago and not edited by the owner in 90 days (prune's rule: an engine save or a stored
+    revision review explains a recent date in planning; before the write prune.judge reads the revisions and counts
+    only unexplained prose edits); the keeper must not be edited by the owner in 90 days either (this module's own
+    merges explain a keeper's dates). With a WP_AUTH login the run reviews the revisions of the posts this rule leaves
+    (prune.review_posts) and plans again;
   - traffic: none (prune's rule: 0 Google clicks and under 20 impressions over the stored history, 0 Bing clicks,
     0 GA4 visits, 0 AI referrals), or small (at most SMALL Google clicks, Bing clicks and GA4 visits, at most
     SMALL_IMPRESSIONS impressions, 0 AI referrals) when the keeper has at least KEEPER_RATIO times its clicks and GA4
@@ -254,7 +256,7 @@ def own_saves(domain: str) -> dict[str, set]:
             t, d = prune._utc(at), prune._day(at) or prune._day(day_)
             if d is None:
                 continue
-            s = prune.Save(t.date() if t else d, "this engine", KIND, t, moves=moved, revision=moved)
+            s = prune.Save(t.date() if t else d, "this engine", KIND, t, moves=moved, revision=moved, content=True)
             if k.get("url"):
                 out[norm_url(k["url"])].add(s)
             if k.get("post_id"):
@@ -550,6 +552,7 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
     tri, blocked, indexed = prune.triage_rows(site.domain), prune.blocked_urls(site.domain), _indexed(site.domain)
     queries = page_queries(site.domain)
     saves, notes = all_saves(site.domain)
+    rev = prune.reviews(site.domain)
     out["engine_edits"] = {"not_read": notes}
     links_in = Counter()
     for e in posts.values():
@@ -586,14 +589,14 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
             out["blockers"].append("homepage did not answer: navigation links not read")
     for g in groups:
         kp = pages[g["keeper"]]
-        kwhy = keeper_problem(kp, day, saves, blocked, pruned)
+        kwhy = keeper_problem(kp, day, saves, blocked, pruned, rev=rev)
         cl = {"keeper": kp["url"], "keeper_evidence": _ev_out(kp), "keeper_ok": not kwhy, "keeper_why": kwhy, "weak": []}
         for wk in g["weak"]:
             wp_ = pages[wk]
             sim = pair_of(pairs, g["keeper"], wk)
             qa, qk = queries.get(wk) or set(), queries.get(g["keeper"]) or set()
             qshare = (len(qa & qk) / len(qa)) if qa else None
-            w_why = weak_problem(wp_, kp, day, saves, blocked, pruned, keepers_of, nav, qshare)
+            w_why = weak_problem(wp_, kp, day, saves, blocked, pruned, keepers_of, nav, qshare, rev=rev)
             rule = ""
             if not w_why:
                 rule, w_why = traffic_rule(wp_["evidence"], kp["evidence"], qshare)
@@ -617,6 +620,10 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
         out["clusters"].append(cl)
     out["skipped"] = dict(why)
     out["pairs"] = len(pairs)
+    # posts left by the owner-edit rule: a revision review (prune.review_posts) may clear them
+    out["edit_review"] = list(dict.fromkeys([c["keeper"] for c in out["clusters"] if c["keeper_why"].startswith("owner edit")]
+                                            + [w["url"] for c in out["clusters"] for w in c["weak"]
+                                               if str(w.get("why", "")).startswith("owner edit")]))
     return out
 
 
@@ -642,11 +649,14 @@ def _ev_out(p: dict) -> dict:
             "backlinks": BACKLINKS}
 
 
-def _owner_edited(p: dict, day: date, saves: dict) -> str:
+def _owner_edited(p: dict, day: date, saves: dict, rev: dict | None = None) -> str:
+    """prune's rule: a recent modified date counts as the owner's unless an engine save explains it, or a stored
+    revision review of that very date (prune.review_clears) found no owner edit."""
     t = prune._utc(p.get("modified_gmt"))
     if t is None or (day - t.date()).days > EDIT_DAYS:
         return ""
-    if prune.explained_by(prune.page_saves(saves, p["url"], p.get("post_id")), t=t) is None:
+    if prune.explained_by(prune.page_saves(saves, p["url"], p.get("post_id")), t=t) is None \
+            and prune.review_clears(rev or {}, p["url"], t=t) is None:
         return f"edited {t.date()} and no engine save explains it"
     return ""
 
@@ -655,7 +665,7 @@ def _noindex(p: dict) -> bool:
     return str((p.get("triage") or {}).get("noindex", "")).lower() in ("yes", "true", "1")
 
 
-def keeper_problem(p: dict, day: date, saves: dict, blocked: set, pruned: set) -> str:
+def keeper_problem(p: dict, day: date, saves: dict, blocked: set, pruned: set, rev: dict | None = None) -> str:
     a = p.get("audit") or {}
     k = norm_url(p["url"])
     if a and _num(a.get("status")) not in (None, 200):
@@ -666,13 +676,13 @@ def keeper_problem(p: dict, day: date, saves: dict, blocked: set, pruned: set) -
         return "noindex"
     if k in blocked:
         return "open refresh or decision"
-    if why := _owner_edited(p, day, saves):
+    if why := _owner_edited(p, day, saves, rev):
         return f"owner edit: {why}"
     return ""
 
 
 def weak_problem(p: dict, kp: dict, day: date, saves: dict, blocked: set, pruned: set, keepers_of: set,
-                 nav: set | None, qshare) -> str:
+                 nav: set | None, qshare, rev: dict | None = None) -> str:
     a = p.get("audit") or {}
     k = norm_url(p["url"])
     if a and _num(a.get("status")) not in (None, 200):
@@ -686,7 +696,7 @@ def weak_problem(p: dict, kp: dict, day: date, saves: dict, blocked: set, pruned
     pub = prune._day(p.get("published"))
     if pub is not None and (day - pub).days <= MIN_AGE_DAYS:
         return f"published within {MIN_AGE_DAYS} days"
-    if why := _owner_edited(p, day, saves):
+    if why := _owner_edited(p, day, saves, rev):
         return f"owner edit: {why}"
     if k in blocked:
         return "open refresh or decision"
@@ -1287,6 +1297,7 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     saves, _ = all_saves(site.domain)
     for st, url, who in ((kstate, m["keeper"], "keeper"), (wstate, m["weak"], "weak post")):
         edited, engine = prune.owner_edit(wp, "posts", st["id"], st, prune.page_saves(saves, url, st["id"]), day)
+        prune.record_review(site.domain, url, "posts", st["id"], st, edited, engine, day)
         if edited:
             return {**rec, "detail": f"{who}: {edited}"}
         if engine:
@@ -1656,6 +1667,13 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         wp = wp or WordPress(site.domain)
         restored = watch(ctx, site, wp)
     p = plan(site, day)
+    if p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
+        # read-only: the revisions of the posts the owner-edit rule leaves; a cleared one is planned again
+        wp = wp or WordPress(site.domain)
+        rv_out = prune.review_posts(site, wp, p["edit_review"], day, log=ctx.log)
+        if rv_out["cleared"]:
+            p = plan(site, day)
+        p["revision_review"] = rv_out
     merges = p["merges"]
     out = {"share": p["share"], "clusters": len(p["clusters"]), "planned": len(merges), "applied": 0,
            "blockers": p["blockers"], "skipped": p["skipped"]}
@@ -1663,6 +1681,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         out["settled"], out["unsettled"] = settle["settled"], settle["open"]
     if restored:
         out["owner_restored"] = restored
+    if p.get("revision_review"):
+        out["revision_review"] = p["revision_review"]
     recs = records(site.domain)
     done = {norm_url(r["url"]) for r in recs if r.get("result") in HOLDS_SECTIONS + ("unmerged",)}
     recent = {norm_url(r["url"]) for r in recs if r.get("result") in WRITTEN

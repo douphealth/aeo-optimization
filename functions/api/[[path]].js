@@ -23,6 +23,8 @@ const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "m
   "content_tier_a"];
 FIXES.push("demand_draft");   // WordPress drafts from Search Console demand, never published (aeo/modules/demand.py)
 FIXES.push("consolidate");   // merge thin, overlapping posts into the strongest one (aeo/modules/consolidate.py)
+FIXES.push("seo_title");   // SEO titles from the page's own words (aeo/modules/seo_auto.py)
+FIXES.push("seo_description");   // meta descriptions from the page's own sentences (aeo/modules/seo_auto.py)
 // the owner's SEO title and meta description (aeo/modules/seo_meta.py refuses the same)
 const SEO_MAX = { title: 60, description: 155 };
 const URL_MAX = 300;

@@ -164,16 +164,27 @@ def set_meta(ctx: Ctx, site: Site, url: str, title: str | None, description: str
     return rec
 
 
+ENGINE_KINDS = ("seo_title", "seo_description")   # aeo/modules/seo_auto.py: one record per field, one write per page
+
+
 def revert(ctx: Ctx, site: Site, url: str, by: str = "owner") -> dict:
-    """Restore the values the newest seo_meta write for `url` replaced (only the fields it wrote)."""
+    """Restore the values the newest seo_meta write for `url` replaced (only the fields it wrote). The engine's own
+    writes (seo_title / seo_description, seo_auto.py) revert the same way: every field of that one write (its records
+    share an id and a time) goes back, and seo_auto never writes the page's fields again."""
     rec = {"date": str(ctx.day), "url": url, "fix": "seo_meta_revert", "result": "failed", "detail": "", "by": by}
     history = _history(site)
-    last = next((r for r in reversed(history) if isinstance(r, dict) and r.get("fix") == "seo_meta" and not r.get("reverted")
-                 and r.get("result") in fixer.COUNTED and norm_url(r.get("url") or "") == norm_url(url)
+    last = next((r for r in reversed(history) if isinstance(r, dict) and r.get("fix") in ("seo_meta",) + ENGINE_KINDS
+                 and not r.get("reverted") and r.get("result") in fixer.COUNTED and norm_url(r.get("url") or "") == norm_url(url)
                  and isinstance(r.get("before"), dict) and isinstance(r.get("after"), dict)), None)
     if last is None:
         rec["detail"] = "no seo_meta write on record for this URL to revert"
         return rec
+    if last.get("fix") in ENGINE_KINDS:     # the other field of the same engine write goes back with it
+        group = [r for r in history if isinstance(r, dict) and r.get("fix") in ENGINE_KINDS and r.get("id") == last.get("id")
+                 and r.get("at") == last.get("at") and not r.get("reverted") and r.get("result") in fixer.COUNTED
+                 and isinstance(r.get("before"), dict) and isinstance(r.get("after"), dict)]
+        last = {**last, "before": {k: v for g in group for k, v in g["before"].items()},
+                "after": {k: v for g in group for k, v in g["after"].items()}, "_group": group}
     if not fixer.auth_for(site.domain):
         rec["detail"] = f"no WordPress login for {site.domain}"
         return rec
@@ -187,11 +198,24 @@ def revert(ctx: Ctx, site: Site, url: str, by: str = "owner") -> dict:
         rec["detail"] = "the SEO fields cannot be read here (the AEO helper with seo_meta is needed)"
         return rec
     restore = {k: str(last["before"].get(k) or "") for k in last["after"] if k in FIELDS}
+    if last.get("fix") in ENGINE_KINDS:
+        # only a field that still holds the engine's text goes back: one someone changed since is theirs now
+        changed = [k for k in restore if " ".join(str(now.get(k) or "").split()) != " ".join(str(last["after"].get(k) or "").split())]
+        restore = {k: v for k, v in restore.items() if k not in changed}
+        if not restore:
+            for r in last.pop("_group", None) or [last]:
+                r["reverted"] = str(ctx.day)     # the engine never writes these fields again
+            rec.update(result="skipped", detail=f"the {' and '.join(changed)} changed since the engine wrote it: left as it is")
+            _append(site, rec, history)
+            return rec
+        if changed:
+            rec["kept"] = changed
     rec.update(before={k: str(now.get(k) or "") for k in FIELDS}, after=restore, reverts=last.get("date"))
     rec["backup"] = fixer._backup_json(site, post, ctx.day, "seo_meta_revert", {"before": rec["before"], "after": restore})
     _write(ctx, site, wp, post, rec, restore)
     if rec["result"] in fixer.APPLIED:
-        last["reverted"] = str(ctx.day)
+        for r in last.pop("_group", None) or [last]:
+            r["reverted"] = str(ctx.day)
     _append(site, rec, history)
     store.log_run("seo_meta", site.domain, f"revert {rec['result']}: {url}; {rec['detail']}", ctx.day)
     return rec

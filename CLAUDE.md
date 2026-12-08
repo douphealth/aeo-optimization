@@ -45,7 +45,8 @@ noindex fields). `prune.py` (pruning: noindex pages with no traffic over the sto
 `aeo/housekeeping.py` (per-run artefacts nobody reads). Engine v4: `aeo/priority.py` (P1–P4,
 value/unit/basis/confidence and executor on every open action; archive of old done actions), `aeo/aivis.py` and
 `aeo/bing_ai.py` (AI visibility without LLM keys: GA4 AI referrals, index and crawler eligibility, Bing AI Performance
-CSV drop-ins), `aeo/modules/seo_meta.py` (owner-typed titles and descriptions), `aeo/wake.py` with
+CSV drop-ins), `aeo/modules/seo_meta.py` (owner-typed titles and descriptions), `aeo/modules/seo_auto.py` (engine
+titles and descriptions from the page's own words, `aeo seo-auto`), `aeo/wake.py` with
 `.github/workflows/aeo-tick.yml` (the engine's own hourly clock). Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
@@ -67,18 +68,36 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   current finding (`current_keys`, C6) and the action's key is not among them. Opt in only a module that recomputes
   all its findings (today gsc, bing, monetize, links, opportunities, triage, and the crawler's robots.txt actions
   `crawler monitor:robots`, only on runs that read robots.txt and the whole sitemap), never an event-style one.
+  Event-style owner asks expire only through `priority.expire_events` (C17.C): sources in `EXPIRE_SOURCES`, never
+  P1/P2, valued or a blocker (`EXPIRE_NEVER`), not raised for 7+ days and over 3 clean runs of their step (a skipped,
+  capped or bot-walled run is not clean). Never add a C6 source to it.
+- The owner queue (C17.C): same source + same words is one row; a cross-site template is one row (`group`) that one
+  decision closes everywhere (`store.close_group`) only when it points at one third-party link (`store.site_free`);
+  asks that depend on each site's data stay per site. Rows closed with another site's decision say "closed with
+  #id", never a change of their own. The default dashboard view and the Monday post show only P1/P2 and valued rows
+  (`priority.in_focus`), the rest behind "show all"; a template is led by its best row (`priority.group_lead`).
 - Read-only on every third party. Never post, comment, vote, email, submit forms or sign up anywhere.
   Drafts (Reddit replies, outreach) are for the owner to review and send by hand.
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
   weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
+- Engine SEO titles and descriptions (`seo_title`, `seo_description`; `aeo/modules/seo_auto.py`, C19) use only the
+  page's own words and pass Tier A's no-new-facts checks (no number, claim, superlative, first person or year the page
+  or field lacks; never a year to look fresh). Each description sentence and title part restates a page sentence,
+  heading or part of the current title with the same polarity: never a negation dropped, a myth or a question stated
+  as fact, a disclaimer, disclosure or author line. No query-led title on YMYL or product pages; the current title
+  always stays. Never on pages about the site, utility pages or pages being pruned or merged; no two pages with the
+  same text. Only through the helper with keep_modified, at most 5 pages a site a day per kind, never over a title or
+  description the owner set (`aeo decide seo_meta`, pending or done), never again on a page whose engine write was
+  reverted; a revert restores only fields still holding the engine's text. `seo_title` stays off unless the owner
+  switches it on. A written description is replaced only by an AI proposal that passes the checks.
 - Merges (`consolidate`): thin weak posts only, prose and lists only, never images, boxes, shortcodes or affiliate links;
   the weak post goes to draft, never trash; the redirect serves only while its address 404s; any failed live check
   undoes all, keeper first and by the merge's own class (never by matching text); a keeper that cannot be cleaned
   keeps the post drafted and the redirect. Never auto-undo a post the owner published again (`owner_restored`).
 - The only writes to live sites are the fixes named in `auto_fix` (consolidate and prune_noindex included), on sites whose
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus owner `seo_meta` decisions (text the owner
-  typed; the engine never composes titles or descriptions), plus the helper install (`aeo helper`,
+  typed), plus the helper install (`aeo helper`,
   dispatched by the owner, never scheduled; one site first, switched off again if the site stops answering).
   Switching Code Snippets on starts every snippet stored there as active: the installer switches those off at once
   and lists them in `data/helper/` (`aeo helper reactivate=ID,…` restores them). Never re-enable them unasked.
@@ -115,6 +134,15 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   site (Bing API pull with every weekly bucket, daily Search Console rows joining the 16-month file, GA4 not 403 or
   thresholded). A run stopped mid-save leaves `saving`: the next run settles it before any new write; `unprune` never
   overwrites a value someone else set and never frees a slot of the day's cap.
+- Owner edits (prune, consolidate) are judged by what a WordPress revision did (`aeo/revisions.py`, C17.A): every
+  visible word counts wherever it stands (callouts, tables, quotes, a changed number counts 3 words); only product boxes
+  (BOX_MARK), shortcodes, short affiliate CTA lines, links, markup and written dates do not. Saves and revisions match
+  one to one, quiet revisions first; only a save that writes words (or one stamped at the revision's time) explains
+  a revision that changed words; 25+ unexplained words is an owner edit. Unreadable, unkept, trimmed (oldest kept
+  revision inside the window) or unmeasurable revisions, and a moved date with no revision whose text differs from
+  the newest, stay owner edits (fail closed); every write judges the post again; stored reviews only steer planning.
+- Only the GA4 properties sites.yaml configures now count: read GA4 fields of meta.json through
+  `searchdata.read_meta` / `current_meta`, never the raw file (C17.B); a removed property never blocks or asks.
 - Parallel steps (`cli.PARALLEL_STEPS`, 4 sites at a time, pull too): a module may join only if it touches its own
   site's files and remote properties and writes shared files only through `store` helpers (store.LOCK). Never `fix`,
   `refresh`, `prune`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,

@@ -7,7 +7,7 @@
 
   let DATA = null;
   const state = {
-    site: "", view: "today", param: "",
+    site: "", view: "today", param: "", ownerAll: false,
     pages: { q: "", kind: "", code: "", sort: "demand", dir: -1, page: 0 },
     actions: { q: "", owner: "", source: "", auto: false, sort: "priority", dir: 1, page: 0, qsort: "impact", qdir: -1, qpage: 0 },
     opps: { sort: "impact", dir: -1, page: 0, msort: "impact", mdir: -1, mpage: 0 },
@@ -42,6 +42,8 @@
   FIX_LABEL.content_tier_a = "No-new-fact content edits (Tier A)";
   FIXES.push("demand_draft"); FIX_LABEL.demand_draft = "Draft pages from search demand (drafts only)";
   FIX_LABEL.consolidate = "Merge overlapping posts";
+  FIXES.push("seo_title"); FIX_LABEL.seo_title = "SEO titles from the page's words";
+  FIXES.push("seo_description"); FIX_LABEL.seo_description = "Meta descriptions from the page's sentences";
   const STEP = {
     control: "Apply your decisions", pull: "Search data pull", doctor: "Data freshness check", crawl: "Crawler check + page audit",
     answers: "AI answers", alert: "Lost-citation alert", "bing-submit": "Bing URL submission", fix: "WordPress fixes", standup: "Daily standup",
@@ -949,9 +951,28 @@
   function heldActions(only) {
     return DATA.actions.filter((a) => a.status !== "done" && a.held && (!only || a.site === only)).sort(actionOrder);
   }
+  // the owner queue (docs/engine-contracts.md C17.C, aeo/priority.py in_focus): by default only P1/P2 rows and rows
+  // with an estimated gain of 1+ clicks or AI-assistant sessions per 28 days; "show all" (state.ownerAll) lists the
+  // rest. A cross-site template ask (`group`, written by priority.apply) is one row naming its sites; its Done or
+  // Dismiss closes it on every site (control.apply, store.close_group).
+  const FOCUS_UNITS = { "clicks/28d": 1, "ai_sessions/28d": 1 };
+  const inFocus = (a) => /^P[12]$/.test(String(a.priority || "")) || (isNum(a.value) && !!FOCUS_UNITS[a.unit] && a.value >= 1);
+  function collapseGroups(rows) {
+    const seen = new Set();
+    return rows.filter((a) => { if (!a.group) return true; if (seen.has(a.group)) return false; seen.add(a.group); return true; });
+  }
+  function ownerQueue(only, all) { const rows = collapseGroups(openActions("owner", only)); return all ? rows : rows.filter(inFocus); }
   // the owner's own open actions, by priority (P1 first), then estimated value, impact, oldest first; never an info row
-  function ownerActions(only, n) { return openActions("owner", only).slice(0, n); }
-  function ownerTotal(only) { return openActions("owner", only).length; }
+  function ownerActions(only, n) { return ownerQueue(only, state.ownerAll).slice(0, n); }
+  function ownerTotal(only) { return ownerQueue(only, state.ownerAll).length; }
+  function ownerHidden(only) { return ownerQueue(only, true).length - ownerQueue(only, false).length; }
+  function ownerToggle(only) {
+    const hidden = ownerHidden(only);
+    if (!hidden && !state.ownerAll) return null;
+    return h("button", { type: "button", class: "btn small ghost", "aria-pressed": state.ownerAll ? "true" : "false",
+      onclick: () => { state.ownerAll = !state.ownerAll; render(); } },
+      state.ownerAll ? "Only P1/P2 and valued" : `Show all (${num(hidden)} more)`);
+  }
   const PRIO_TONE = { P1: "bad", P2: "warn", P3: "info", P4: "muted" };
   const UNIT = { "clicks/28d": "clicks/28d", "ai_sessions/28d": "AI-assistant sessions/28d", pages: "pages" };
   function prioBadge(a) {
@@ -967,9 +988,12 @@
   const EXEC_BADGE = { auto: ["engine will do", "good"], owner: ["your action", "accent"], info: ["watching", "muted"] };
   function actionItem(a) {
     const ex = execOf(a), eb = EXEC_BADGE[ex];
+    const many = (a.group_sites || []).length > 1 ? a.group_sites : null;
     return { group: ex === "owner" ? "owner" : "action", tone: "muted", icon: ex === "auto" ? "play" : ex === "info" ? "clock" : "check",
       title: a.action, detail: [a.held, a.evidence].filter(Boolean).join(" · "), basis: a.basis ? `Basis: ${a.basis}` : "",
-      meta: [...prioMeta(a), eb ? badge(eb[0], eb[1]) : null, badge(siteName(a.site), "muted"),
+      meta: [...prioMeta(a), eb ? badge(eb[0], eb[1]) : null,
+        many ? h("span", { class: "badge b-accent", title: "The same ask on these sites; Done or Dismiss closes it on all of them: " + many.map(siteName).join(", ") }, `${many.length} sites`)
+          : badge(siteName(a.site), "muted"),
         a.priority ? null : badge(`impact ${num(a.impact)}`, "muted"), a.added ? badge(`since ${fmtDay(a.added)}`, "muted") : null,
         a.link ? link(a.link, "open page", "small-link") : null],
       acts: [actionButtons(a)] };
@@ -1587,8 +1611,9 @@
     return [
       block({ title: "Waiting for you", sub: "Refreshes to approve, question-panel proposals and weekly report drafts. Nothing changes on a site until you decide." },
         card(inboxList(decisions, "Nothing waits for your decision."))),
-      block({ title: "You decide or do", sub: `${num(owned.length)} of ${num(ownedAll)} open actions that need you, by priority (P1 first), then estimated value. Values are est., in their own unit, never added across units.`,
-        actions: ownedAll > owned.length ? h("a", { class: "btn small", href: "#/actions" }, "All actions") : null },
+      block({ title: "You decide or do", sub: `${num(owned.length)} of ${num(ownedAll)} open actions that need you, by priority (P1 first), then estimated value. Values are est., in their own unit, never added across units. ` +
+          (state.ownerAll ? "Showing every open action." : `Showing P1/P2 and actions with an estimated gain of 1+ per 28 days${ownerHidden(state.site) ? `; ${num(ownerHidden(state.site))} more behind "Show all"` : ""}.`) + " An ask that is the same on several sites is one row.",
+        actions: h("span", { class: "pill-list" }, ownerToggle(state.site), ownedAll > owned.length ? h("a", { class: "btn small", href: "#/actions" }, "All actions") : null) },
         card(inboxList(owned, "No open action needs you."))),
       engineBlock(state.site),
       block({ title: "Watching", sub: "Monitor-only findings: nothing to do until they change. Never in Today's list." },
@@ -1857,6 +1882,8 @@
         title: `${on ? "Turn off" : "Turn on"} ${FIX_LABEL[f]} on ${s.name}`,
         what: f === "content_tier_a" ? (on ? "The engine stops removing unverifiable first-person money claims and adding answer-first summaries built from the page's own text. Drafts with new facts still wait for you as before."
             : "The engine removes unverifiable first-person money claims and adds answer-first summaries built only from the page's own text, without asking you (at most 3 pages a site a day, each with a backup and an undo). New facts, health or money advice and product claims still wait for you.")
+          : (f === "seo_title" || f === "seo_description") ? (on ? `The engine stops writing ${f === "seo_title" ? "SEO titles" : "meta descriptions"}; what it wrote stays (undo one with "revert" on the page's SEO meta).`
+            : `The engine writes ${f === "seo_title" ? "SEO titles" : "meta descriptions"} built only from the page's own words where Search Console shows a missing, cut-off or off-query one or a CTR well below its positions (at most 5 pages a site a day, never over a title or description you set, with a backup, an undo and the modified date kept).`)
           : f === "refresh" ? (on ? "Engine-drafted refreshes will wait for your approval again." : "Engine-drafted refreshes publish without asking you first. Owner requests still follow the same checks.")
           : `${on ? "Stops" : "Starts"} the ${FIX_LABEL[f]} fixer on this site from the next run${on ? "" : " (it needs the site's WP_AUTH secret)"}. This overrides sites.yaml.` }) },
     h("span", { class: "track", "aria-hidden": "true" }), h("span", null, FIX_LABEL[f]), p ? badge("sent", "info") : null);
@@ -1873,8 +1900,9 @@
   function actionButtons(a) {
     const p = pendingMap().get("action|" + a.id);
     if (p) return sentBadge(p);
+    const also = (a.group_sites || []).length > 1 ? ` (and the same ask on ${a.group_sites.length - 1} other site${a.group_sites.length === 2 ? "" : "s"})` : "";
     const mk = (d, label) => h("button", { type: "button", class: "btn small" + (d === "done" ? "" : " ghost"), onclick: (e) => { e.stopPropagation(); decide({ kind: "action", target: String(a.id), decision: d,
-      title: `${d === "done" ? "Mark done" : "Dismiss"}: action #${a.id}`, cta: label, what: a.action }); } }, label);
+      title: `${d === "done" ? "Mark done" : "Dismiss"}: action #${a.id}${also}`, cta: label, what: a.action }); } }, label);
     return h("span", { class: "pill-list" }, mk("done", "Done"), mk("dismiss", "Dismiss"));
   }
   function siteView(domain) {
@@ -2325,15 +2353,19 @@
     const works = bySite(Object.entries(DATA.impact || {}).flatMap(([d, x]) => Object.entries((x && x.works) || {})
       .filter(([, v]) => v && v.units).map(([k, v]) => ({ ...v, kind: k, site: d }))));
     const pctTxt = (x) => (x === null || x === undefined ? "—" : (x >= 0 ? "+" : "") + Math.round(x * 100) + "%");
-    if (works.length) out.push(section("What works", "Each kind of engine change, measured on the changed pages against unchanged pages of the same site with the same trend, 28 days before and after (est., correlation not proof). A kind that hurts with confidence is switched off by the engine; switch it back on in Controls.",
+    // impact.LABELS: the verdict's metric in words
+    const METRIC_LABEL = { clicks: "Google clicks", impressions: "Google impressions", bing_clicks: "Bing clicks", bing_impressions: "Bing impressions", ai_referrals: "AI-assistant visits", ai_citations: "AI-answer citations" };
+    if (works.length) out.push(section("What works", "Each kind of engine change, measured on the changed pages against unchanged pages of the same site with the same trend, 28 days before and after (est., correlation not proof). Crawl / index: whether Google crawled or indexed the changed pages within 14 days, against matched unchanged pages (est., percentage points); more indexing holds a switch-off, more crawling does not. A kind that hurts clicks with confidence is switched off by the engine; switch it back on in Controls.",
       table([
         { key: "site", label: "Site", render: (r) => siteName(r.site) },
         { key: "kind", label: "Change", render: (r) => badge(FIX_LABEL[r.kind] || r.kind, "info") },
         { key: "units", label: "Pages changed", num: true },
         { key: "n", label: "Measured", render: (r) => num(((r[r.primary || "clicks"] || {}).n) || 0), sort: (r) => ((r[r.primary || "clicks"] || {}).n) || 0 },
-        { key: "effect", label: "Est. effect", render: (r) => { const p = r[r.primary || "clicks"] || {}; return p.effect_pct === undefined ? "—" : `${pctTxt(p.effect_pct)} ${r.primary}`; } },
+        { key: "effect", label: "Est. effect", render: (r) => { const p = r[r.primary || "clicks"] || {}; return p.effect_pct === undefined ? "—" : `${pctTxt(p.effect_pct)} ${METRIC_LABEL[r.primary] || r.primary || ""}`; } },
         { key: "ci", label: "95% interval", render: (r) => { const c = (r[r.primary || "clicks"] || {}).ci95_pct; return c ? `${pctTxt(c[0])} to ${pctTxt(c[1])}` : "—"; } },
         { key: "verdict", label: "Verdict", render: (r) => badge(r.switched_off ? "hurts: switched off" : r.verdict, r.verdict === "helps" ? "good" : r.verdict === "hurts" ? "bad" : "muted") },
+        // index and crawl reads 14 days after the change, against matched unchanged pages (percentage points; never a switch-off)
+        { key: "index", label: "Crawl / index (14 d)", render: (r) => ["crawl", "index"].map((m) => { const x = (r.index || {})[m] || {}; return x.effect_pp === undefined ? `${m}: ${x.verdict || "—"}` : `${m} est. ${x.effect_pp >= 0 ? "+" : ""}${x.effect_pp} pts (n=${x.n}, ${x.verdict})`; }).join(" · ") },
         { key: "why", label: "Why", cls: "title-cell", render: (r) => [r.why || "", r.note ? ` ${r.note}` : "", r.switch ? ` ${r.switch}` : ""].join("") },
       ], works, state.plan, ["wsort", "wdir", "wpage"], null, { pageSize: 30, id: "t-works" })));
     const imp = bySite(DATA.impact_rows || []);

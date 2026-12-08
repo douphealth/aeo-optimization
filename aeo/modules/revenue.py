@@ -215,7 +215,7 @@ def value_per_visit(site: Site) -> dict | None:
 def _currencies(cfg) -> dict[str, str]:
     out = {}
     for s in getattr(cfg, "sites", []) or []:
-        c = ((store.read_json(searchdata.folder(s.domain) / "meta.json", {}) or {}).get("ga4_revenue") or {}).get("currency")
+        c = (searchdata.read_meta(s.domain).get("ga4_revenue") or {}).get("currency")
         if c:
             out[s.domain] = c
     return out
@@ -249,7 +249,10 @@ def markdown(res: dict) -> str:
 def run(ctx: Ctx, site: Site) -> dict:
     d = site.domain
     rec = store.read_json(searchdata.folder(d) / "ga4_revenue.json", None)
-    aff = (store.read_json(searchdata.folder(d) / "meta.json", {}) or {}).get("ga4_affiliate")
+    configured = searchdata.configured_ga4(d)
+    if isinstance(rec, dict) and rec.get("property") and configured is not None and str(rec["property"]) not in configured:
+        rec = None       # pulled from a property sites.yaml no longer configures: not this site's revenue now
+    aff = searchdata.read_meta(d).get("ga4_affiliate")
     res = {"updated": str(ctx.day), **assess(site, rec, _gsc_window(d), _monetize(d), _currencies(ctx.cfg), ctx.owner, aff)}
     store.write_json(store.data("revenue", f"{d}.json"), res)
     store.set_section(d, "Revenue per organic visit", markdown(res))

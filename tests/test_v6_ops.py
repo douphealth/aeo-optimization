@@ -903,6 +903,7 @@ def _edited_writer(tmp_path, monkeypatch, modified_gmt, revisions, fixes=(), edi
 
 
 SAVE = {"fix": "faq_schema", "date": str(EDIT_DAY), "at": f"{EDIT_DAY}T09:03:10Z"}
+OLD_REV = "2025-06-01T00:00:00"     # a revision from before the window: the history inside it is complete
 
 
 def test_an_engine_explained_edit_with_every_recent_revision_explained_is_pruned(tmp_path, monkeypatch):
@@ -915,10 +916,11 @@ def test_an_engine_explained_edit_with_every_recent_revision_explained_is_pruned
 
 @pytest.mark.parametrize("modified,revisions,detail", [
     # the owner edited 40 days ago; the engine's later save moved the date over it
-    (f"{EDIT_DAY}T09:01:00", [f"{EDIT_DAY}T09:01:00", str(DAY - timedelta(days=40)) + "T12:00:00"], "no engine save explains"),
+    (f"{EDIT_DAY}T09:01:00", [f"{EDIT_DAY}T09:01:00", str(DAY - timedelta(days=40)) + "T12:00:00", OLD_REV], "no engine save explains"),
     (f"{EDIT_DAY}T09:01:00", None, "could not be read"),                   # revisions unreadable: not ruled out
     (f"{EDIT_DAY}T09:01:00", [], "keeps no revisions"),                    # revisions switched off: not ruled out
-    (f"{EDIT_DAY}T12:40:00", [f"{EDIT_DAY}T12:40:00"], "no engine save explains"),   # the owner's save hours after the engine's
+    (f"{EDIT_DAY}T12:40:00", [f"{EDIT_DAY}T12:40:00", OLD_REV], "no engine save explains"),   # the owner's save hours after the engine's
+    (f"{EDIT_DAY}T09:01:00", [f"{EDIT_DAY}T09:01:00"], "not kept"),        # only revisions inside the window kept: trimmed
 ])
 def test_an_owner_edit_behind_or_beside_an_engine_save_is_never_pruned(tmp_path, monkeypatch, modified, revisions, detail):
     out, wp = _edited_writer(tmp_path, monkeypatch, modified, revisions, fixes=[SAVE])
@@ -929,20 +931,20 @@ def test_record_times_in_another_zone_are_compared_in_utc(tmp_path, monkeypatch)
     # 01:05 in Athens (UTC+2) is 23:05 UTC the day before: the save that set modified_gmt 23:01
     save = dict(SAVE, date=str(EDIT_DAY), at=f"{EDIT_DAY}T01:05:00+02:00")
     prev = str(EDIT_DAY - timedelta(days=1))
-    out, _ = _edited_writer(tmp_path, monkeypatch, f"{prev}T23:01:00", [f"{prev}T23:01:00"], fixes=[save])
+    out, _ = _edited_writer(tmp_path, monkeypatch, f"{prev}T23:01:00", [f"{prev}T23:01:00", OLD_REV], fixes=[save])
     assert out["applied"] == 1
     assert prune._utc("2026-11-28T01:05:00+02:00") == prune._utc("2026-11-27T23:05:00Z") == prune._utc("2026-11-27T23:05:00")
 
 
 def test_a_sibling_day_explains_one_revision_not_an_owner_edit_the_same_day(tmp_path, monkeypatch):
     rows = [_edit_row(EDIT_DAY, change="box_added"), _edit_row(EDIT_DAY, change="disclosure_added")]   # one save, two rows
-    ok, _ = _edited_writer(tmp_path, monkeypatch, f"{EDIT_DAY}T08:00:00", [f"{EDIT_DAY}T08:00:00"], edits=rows)
+    ok, _ = _edited_writer(tmp_path, monkeypatch, f"{EDIT_DAY}T08:00:00", [f"{EDIT_DAY}T08:00:00", OLD_REV], edits=rows)
     assert ok["applied"] == 1
     assert prune.records(DOM)[0]["edits_by_engines"] == f"amazon-optimization box_added+disclosure_added {EDIT_DAY}"
 
 
 def test_a_sibling_save_beside_an_owner_revision_the_same_day_is_left(tmp_path, monkeypatch):
     rows = [_edit_row(EDIT_DAY), _edit_row(EDIT_DAY, change="disclosure_added")]
-    out, wp = _edited_writer(tmp_path, monkeypatch, f"{EDIT_DAY}T15:00:00", [f"{EDIT_DAY}T15:00:00", f"{EDIT_DAY}T08:00:00"],
+    out, wp = _edited_writer(tmp_path, monkeypatch, f"{EDIT_DAY}T15:00:00", [f"{EDIT_DAY}T15:00:00", f"{EDIT_DAY}T08:00:00", OLD_REV],
                              edits=rows)
     assert out["applied"] == 0 and wp.writes == [] and "no engine save explains" in out["results"][0]["detail"]

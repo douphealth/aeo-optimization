@@ -426,7 +426,8 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   `ga4_pages_90d: {"source", "properties": [read], "failed": [unread or thresholded], "forbidden": [HTTP 403],
   "thresholded": [metadata.subjectToThresholding], "start", "end", "pulled", "complete"}`; `complete` is false when
   any configured property could not be read or answered thresholded. A pull whose only missing properties are
-  forbidden or thresholded is not repeated for 7 days (other failures are asked again the next day). Only reader:
+  forbidden or thresholded is not repeated for 7 days (other failures are asked again the next day), unless the
+  configured properties changed since. Only properties sites.yaml configures now count (C17.B). Only reader:
   `aeo/modules/prune.py`.
 - Bing (`aeo/bingapi.py`): `bing_pages_all.csv` `page,clicks,impressions` over every weekly bucket GetPageStats
   answers (about 6 months); meta `bing` gains `pages_all_start`, `pages_all_end`, `pages_all_weeks`. Only reader:
@@ -447,9 +448,9 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   date, or a sibling's per-post save read through the run's `coord.Coord` (one save per sibling, post and day). Refresh
   and `seo_meta` records are the owner's words and explain nothing; a sibling whose saves cannot be read (index-engine,
   any sibling that does not answer, every sibling outside a run) explains nothing (`plan()["engine_edits"]` lists them
-  and counts the explained pages per engine; a pick's evidence names the save in `modified_by`). Before the write every
-  WordPress revision dated within 90 days (`/<kind>/<id>/revisions`, UTC, one per time) must be matched one to one
-  by an engine save of the post; unreadable or no revisions leave the page (`owner_edit`); Google
+  and counts the explained pages per engine; a pick's evidence names the save in `modified_by`), or a stored revision
+  review of that date (C17.A). Before the write `prune.judge` reads the post's revisions and counts only prose edits
+  no engine save explains (C17.A; unreadable, none kept or unmeasurable revisions leave the page); Google
   clicks 0 in `gsc_page_weekly_16m.csv` plus the `gsc_page_daily.csv` rows dated after its end, and in each newer
   page file (`gsc_page_daily.csv`, `gsc_pages.csv`, `gsc_pages_prior.csv`, `windows/*.csv`); impressions under 20
   (largest of that 16-month-plus-daily total and each newer file's total; web search only, the evidence says so);
@@ -778,3 +779,234 @@ into the strongest one on the topic, then redirect the old addresses; reversible
 - `consolidate.unmerge` (`aeo unmerge`) takes the latest record `merged`, `saving`, `restore_failed`, `unmerge_partial`
   or `owner_restored` for the address and runs the same undo (an `owner_restored` post is left as the owner published
   it): `unmerged`, or `unmerge_partial` with an owner action.
+
+## C19 Engine SEO titles and descriptions (`aeo/modules/seo_auto.py`, auto_fix kinds `seo_title`, `seo_description`; owner decision 2026-12-08)
+
+- Step `seo-auto` (`python -m aeo seo-auto [--apply]`), in the morning chain after the fixer, prune and consolidate
+  where a site has either kind switched on; writes only from the autopilot or `--apply`, never with `--no-fix`. Each
+  kind is a fix switch of its own (control.FIXES, the control API, the dashboard's toggles) with a daily cap per site
+  (`seo_title.daily_cap` / `seo_description.daily_cap` in sites.yaml, default 5 pages) and the reasons it acts on
+  (`<kind>.reasons`, default all). Defaults since the review of 2026-12-09: `seo_title` off (the owner switches it on
+  per site); `seo_description` on with `reasons: [missing]`.
+- Candidates: Search Console page x query rows (data/search, 28 days, positions 1-20, branded queries left out: the
+  brand written as one word or an owner brand term anywhere as a whole word, a brand written as ordinary words only as
+  the whole query or with navigational words) and the crawler's audit. Every reason needs 50+ non-branded
+  impressions at measured positions behind it, a missing field too. Reasons per field: `ctr` (100+ such impressions,
+  fewer than half the expected clicks, 2+ short and Poisson P(X <= clicks | expected) < 0.05; expected = gsc's
+  industry curve at the exact position times the site's own non-branded clicks / curve-expected clicks, shrunk toward
+  1 by 20 clicks, at most 1, without the page itself; a site with under 5 such clicks gets no verdict: suppression,
+  not a snippet problem), `missing`, `truncated` (a title over 60 characters only by its brand suffix; a description
+  ending in an ellipsis; a long hand-set one is meta_trim's), `no_query` (the field lacks a word of the page's top
+  non-branded query with 10+ impressions; a title never for a query that is the top query of two pages). Never: a
+  page about the site or a utility or listing page (prune.TRUST, prune.UTILITY_TYPES, faq, blog, methodology,
+  category, tag, archive), a page in any prune or consolidate record or plan that is not undone, skipped or failed, a
+  page with an open or recent refresh, a page the owner gave a title or description (any `seo_meta` /
+  `seo_meta_revert` record or a pending `seo_meta` decision), a field this module wrote within 90 days or that was
+  ever reverted, a post the engine or a sibling saved within fixer.EDIT_HOLD_DAYS, a site that is paused or under an
+  update hold, a page whose SEO plugin field differs from what it serves, a page the live re-read finds noindex.
+- Text: deterministic first. `compose_title`: with `no_query` the query's words as a heading (H1-H3) or a page
+  sentence with no negation, myth, claim or hearsay writes them, a question only whole with its "?", capitals not
+  kept, leading the current title or its leading part (the current title always stays; never the query alone), never
+  on a YMYL or product page (tier_a.is_ymyl / is_product); `truncated`: only the brand suffix goes, and not when it is
+  the site's consistent pattern; `missing`: the H1. `compose_description`: the page's first answer-like running-text
+  sentence(s) about the page's topic (a content word of the H1, title or main query), 70-155 characters, never a
+  disclaimer, disclosure (tier_a.disclosure), author line, breadcrumb, a sentence reporting or refuting a claim, a
+  paragraph with a shortcode or "[", or the engine's own answer or summary block; a 156+ character sentence is cut
+  at a clause end that drops no qualifier (but, only, unless, if...); a written description is never swapped for a
+  page sentence. With a drafting provider (C3a), on pages that are neither YMYL nor product pages, a model proposal
+  is used only when it passes `grounding_problem`. Every text, AI or not: no markup or ellipsis, no year or first
+  person the current field lacks, tier_a.fact_problem (address, number, quantity with its unit, name, claim word,
+  superlative, comparative all on the page), tier_a._new_facts; a description's every sentence restates one page
+  sentence or two adjacent ones (tier_a._span_problem: same words in the page's order, the same negations on the same
+  words), never one that reports, refutes or asks; a title's every part (the brand suffix aside) restates a heading,
+  a part of the current title or a plain page sentence, a question only as the page asks it. No title or description
+  equal or nearly equal (difflib 0.9) to another page's on the site, and no two titles led by the same phrase. The
+  page's punctuation (dashes, quotes) is written as the page has it.
+- Write: helper `seo_meta` with keep_modified only (no helper, no write), validate_plan first, a JSON backup
+  `backups/<domain>/<id>-<day>-seo_auto.json` (`{"before", "after"}`), records `saving` before the write, a
+  cache-busted live re-check; a page that stops answering 200 gets its fields back (`reverted`). A moved modified
+  date stops the site for the day.
+- Records in `data/fixes/<domain>.json`, one per field: `{"id" (shared by the fields of one write), "date", "at",
+  "url", "fix": "seo_title" | "seo_description", "post_id", "kind", "result": saving | live | saved | unverified |
+  unconfirmed | reverted | revert_failed | error, "detail", "before": {field}, "after": {field}, "served_before",
+  "reasons", "how", "query", "impressions", "clicks", "expected_clicks", "drafted_by"?, "backup", "kept_modified",
+  "reverted"?}`. impact.py measures them like any fixer kind and may switch a kind off (C14.W). `gsc.recent_seo_meta`
+  counts them, so search-console-seo does not ask the owner to rewrite a field the engine just wrote.
+- Undo: `aeo decide seo_meta_revert <url>` (seo_meta.revert) restores the fields of the newest engine write (records
+  sharing its id and time) that still hold the engine's text (one changed since is left as it is; none left:
+  result `skipped`) and marks them `reverted`; the module never writes that page's field again.
+- Dry run without the WordPress login: nothing is listed for a site whose public REST index lacks the helper's
+  `aeo/v1` route or whose home page has no Yoast or Rank Math mark (`waiting`). Record writes hold store.LOCK.
+- The run's picks and skips with reasons: `data/seo_auto/<domain>.json` `{"day", "kinds", "picked": [{"url",
+  "query", "gap", "changes": [{"kind", "before", "after", "reasons", "how"}], "result"?}], "skipped": [{"url",
+  "kind"?, "reason"}], "stats", "counts", "stopped"?}`.
+- Not built (measured 2026-12-08): alt text (47 images without alt over 16 posts on the six helper sites, every one
+  with no caption or title attribute: only a file name, mostly hashes or Amazon/stock ids) and structured data (every
+  sampled page already carries Article with author Person, WebPage, BreadcrumbList, WebSite and Organization from
+  Yoast or the theme; micegoneguide's own markup has the same).
+
+## C17. Engine v8 gates (December 2026)
+
+### C17.A Owner edits judged by what a revision did (`aeo/revisions.py`, `prune.judge`, `prune.review_posts`)
+- `revisions.prose_change(old_html, new_html) -> int`: visible words changed between two versions (inserted + deleted,
+  a replaced run counting its longer side). Every visible word counts wherever it stands (paragraphs, headings, lists,
+  tables, quotes, callouts, `<details>`, "Notes" sections, roundup items, classic text without `<p>`): who wrote a
+  word cannot be told from where it stands, so the fixer's no-link zones are not used. Not counted: words inside an
+  element whose start tag carries `fixer.BOX_MARK` (product boxes), shortcodes, a `<p>` of at most `CTA_MAX_WORDS`
+  (12) words that is at least half affiliate-link text, and a written date (month + year, day month year, ISO,
+  slashed: one token `#date`; a month name alone, "may", "march", is a word). Tokens: lower case, one apostrophe,
+  outer punctuation off; numbers, prices and ratings stay as written and a changed one counts `NUMBER_WEIGHT` (3) words (9 changed numbers are an edit on their own); CJK text one token per
+  character. So markup, links put on or taken off words, boxes, shortcodes, CTA lines, date refreshes, whitespace and
+  entity spelling change nothing. `PROSE_MIN_WORDS = 25` (more than one average sentence).
+- `prune.judge(wp, kind, id, state, saves, day) -> revisions.Verdict {"owner", "explained", "quiet", "words",
+  "revisions"}`; `prune.owner_edit` returns `(owner, explanation)` from it. Reads `/<kind>/<id>/revisions` (context
+  edit, `id,date_gmt`, 100) and, for each revision time within 90 days (one change per time, read from the newest
+  revision of that time) and the one before it, `/<kind>/<id>/revisions/<rid>` (`content.rendered`, else `raw`).
+  Every in-window revision enters a one-to-one matching with the engine saves that saved the post (`Save.revision`)
+  near it (`_near`: 15 minutes with both times, else 1 day), the smallest change first, so a save that could explain
+  either is spent on the quiet revision (a revision with 0 changed words prefers a save that writes no words). A
+  revision that changed words (or whose change cannot be measured) is explained only by a save that writes words
+  (`Save.content`: `CONTENT_FIXES` content_tier_a and content_revert, a merge's keeper save, a sibling save whose
+  change is in `SIBLING_CONTENT` claims_rewritten, content_refreshed, restored, disclosure_added) or by a save stamped
+  within 15 minutes of it (that revision is the save's own). The words of the unexplained ones add up: 25+ is an owner
+  edit. Fail closed (an owner edit): the list unreadable, no revisions kept, 100+ revisions all within 90 days, the
+  oldest kept revision inside the window (history trimmed), more than `MAX_TEXT_READS` (30) times to read, an
+  unexplained revision whose text is unreadable, and a modified date with no revision within `SAME_TIME_S` (60 s) of
+  it, unless a field-only engine save (`Save.revision` false) explains the date or the post's current `content.raw`
+  equals the newest revision's (read with context edit; unreadable: an owner edit).
+- Reviews `data/prune/revisions/<domain>.json`: `{norm url: {"url", "post_id", "kind", "modified_gmt", "checked",
+  "owner_edit" (why, or ""), "explained"}}`, written by every write-time check (prune and consolidate) and by
+  `prune.review_posts`. Planning (`prune.select`, `consolidate._owner_edited`) lets a recent modified date pass when a
+  review of the same post found no owner edit at the same date (exact `modified_gmt` in consolidate; the same
+  crawled day in prune, never a neighbouring day's); its pick says `modified_by: "revision check ..."` and `engine_edits.explained` counts
+  `"revision check"`. Every write still judges the post again from WordPress.
+- `prune.plan()["edit_review"]` (pages every other check but GA4 passes, the navigation included; empty when the
+  navigation was not read or the site is blocked for another reason than GA4) and
+  `consolidate.plan()["edit_review"]` (keepers and weak posts left by "owner edit"): with the site's WP_AUTH login, not
+  paused, `prune.run` / `consolidate.run` call `prune.review_posts` (read-only; `REVIEW_CAP` 25 pages looked up a site
+  and run, failed lookups and kept verdicts included, pages never judged first; a stored verdict for the post's
+  current `modified_gmt` is not judged again) and plan again when one cleared.
+  Results `revision_review: {"read", "cleared", "owner", "kept", "failed"}` and `edit_review` (count).
+
+### C17.B Only GA4 properties sites.yaml configures (`aeo/searchdata.py`)
+- `searchdata.configured_ga4(domain) -> [id] | None` (None: sites.yaml unreadable or the site not in it: nothing is
+  filtered). `searchdata.current_meta(domain, meta, props=None)` returns meta.json as the configured properties see
+  it: `ga4_properties` and `ga4_stream` keep configured ids (dropped when empty); an API (`source: api`) `ga4`,
+  `ga4_affiliate` or `ga4_revenue` entry of a property no longer configured is dropped; `ga4_pages_90d` keeps configured
+  ids in `properties`, `failed`, `forbidden`, `thresholded`, adds `not_asked` (configured, never asked: also in
+  `failed`) and `complete` = every configured property read, none failed; with none configured it is dropped. Sibling
+  copies (`source: github:...`) are left as they are. `searchdata.read_meta(domain)` = current_meta of the file.
+- Readers: `searchdata.load` (doctor, geo, monetize, revenue through it; `ga4_affiliate.csv` is not read when its meta
+  entry was dropped; `ai_referrals.csv` rows of other properties are left out), `searchdata.ai_stream`,
+  `prune.load_evidence` (consolidate through it; a `not_asked` property blocks as "not asked yet"), `revenue.run`
+  (a `ga4_revenue.json` of another property is treated as not pulled), the dashboard (`site._meta`, `site._ai_csv`).
+- The pull: `pull_ga4` first rewrites meta.json through `drop_stale_ga4` (logged), even for a site with no property
+  configured; `pull_ga4_pages_90d` is "fresh" only when its stored `properties` + `failed` equal the configured ids.
+
+### C17.C The owner queue (`aeo/priority.py`, `aeo/store.py`, `aeo/control.py`, dashboard, `standup.py`)
+- Duplicates. `store.add_action` also matches an open row of the same site and `source` whose words are the same
+  (`store._key` of the text) under another key: one row, its `key` set to the newest key (the sweep, C6, checks this
+  run's keys) and `last_seen` stamped. `priority.merge_duplicates(domain, day)` (in `priority.apply`) closes the
+  younger of two such open rows: "duplicate of #<id> (same source, same words)"; the oldest takes the most recently
+  seen twin's `last_seen` and `key` (the key its source reports now, so the sweep still finds it).
+- Cross-site templates. `priority.group_key(r)` = `store.template_key(r)` = `"<source>|<text key>"`. Same words on
+  several sites are one ask only when `store.site_free(rows)`: every row has the same non-empty `link` and that link
+  is on none of their sites (a third party's page, as Amazon's Content Partners); asks without a link or with links
+  on the sites (a sitemap's URLs, a page) depend on each site's own data and stay per site.
+  `priority.mark_groups(rows, order)` (each `priority.apply`) writes `group` and `group_sites` (domains in sites.yaml
+  order) on every open row of such a group open on 2+ sites, and clears both elsewhere and on closed rows. The
+  dashboard shows one row per group (badge "N sites"); the Monday post names it once, in the post of the site whose
+  row leads (`priority.group_lead`: the best-sorted in-focus row, else the best-sorted: a P1 on any site reaches a
+  post), with "same ask on N more sites (...)". `store.close_group(id, day, evidence) -> int` closes the row and, for
+  a site-free group, every open row of it on other sites: those carry `closed_with: <id>` and the evidence "done:
+  closed with #<id> on <site> (<evidence>)", which `impact.CHANGE_CLOSE` does not read as a change to their pages and
+  the Monday "done" count leaves out; `priority._keep_forever` keeps them as owner decisions. Used by `control.apply`
+  (dashboard Done/Dismiss, issue-comment /done, /dismiss) and `aeo done <id>`.
+- Expiry (separate from `store.sweep`, never a C6 source). `priority.EXPIRE_SOURCES` = {"publish-to-index":
+  "publish-index", "entity audit": "entity", "lost-citation alert": "alert"} (source -> run step). These modules raise
+  an ask when they see something and stamp `last_seen` when they see it again, but do not recompute all their
+  findings, so the sweep may not close them. `priority.expire_events(domain, day)` (end of `priority.apply`) closes an
+  open owner row (executor not auto or info) of such a source when it is not in the default view (`in_focus` false:
+  never P1/P2, never valued), its action is not a blocker (`EXPIRE_NEVER`: restore HTTP, HTTP 4xx/5xx, noindex,
+  canonical, robots; publish-index re-checks a page only when its lastmod changes, so its silence proves nothing
+  there), its `last_seen` is `EXPIRE_DAYS` (7) or more days old, and the step finished `EXPIRE_RUNS` (3) clean runs on
+  that site after that day (`data/runs/*.json` `steps.<step>.<domain>`, `priority.clean_run`): not failed, not
+  skipped; publish-index with no `unverifiable` (bot wall), `pending_checks` or `recovery_pending` (its cap);
+  entity with `unchecked` 0 (the run reports it since v8; a record without it is not clean); alert not skipped,
+  except that a run skipped for "no engines" still judged the GA4 AI landing pages and is clean for those asks (key
+  "ai landing loss ...") when `ai_losses` is not null, never for answer-engine asks (with no engines configured
+  they do not expire). Evidence "expired: <source> has not raised it since <day>, over N clean runs of `<step>` ...".
+  A daily step needs 7 days, a weekly one 3 weeks. Not expiring:
+  C6 sources (the sweep closes them), quality (closes its own ask), refresh (the owner's obligations, C3), updates,
+  indexation, crawler regressions, fix:*. Raised again later, the ask opens a new row.
+  `priority.apply` returns `expired` and `groups` counts too.
+- Default view. `priority.in_focus(r)`: doable (C11) and P1/P2, or `value` >= `FOCUS_MIN_VALUE` (1) in clicks/28d or
+  ai_sessions/28d (a page count sizes the work, not its worth). The dashboard's "You decide or do" and Today's inbox
+  list only those by default; "Show all (N more)" (`state.ownerAll`) lists the rest. The Monday post's "This week's
+  priorities" lists only in-focus rows (up to 6) and ends with "+N more open, P3/P4 without a value: dashboard Inbox,
+  "show all"". The daily "Do today" is unchanged (`priority.do_next`).
+
+## C18. Engine v8 (December 2026): link throughput, index-aware impact, where redirecting addresses come from
+
+### C18.A Link plan checked against the corpus (`aeo/modules/links.py`, `aeo/modules/fixer.py`)
+- `fixer.post_summary` (the corpus cache entry, `aeo/corpus.py`) gains `"related": bool`: a Related line could go
+  in the post now (a top-level paragraph of running text, no Related line yet). Entries cached before v8 lack it
+  (unknown: treated as possible); no cache version bump.
+- `links.site_corpus(domain, exclude, today)` reads that cache, read only (None without one or when older than
+  14 days); `links.CorpusCheck` runs the fixer's cheap check (`fixer._may_hold`: an anchor as written, another word
+  form, a two-word name in a post with relevance >= `fixer.STRONG`) per target, then the Related fallback (best post
+  with relevance >= `fixer.RELATED_MIN`, `related` not False, no Related line in data/fixes). Room per post: 3 engine
+  links minus the ones it has and the ones the plan gave it. On a suppressed site only posts with value count. The
+  cheap filters (room, already linked, may_source, the phrases in the cached text) run first; only the posts left are
+  scored, the Related fallback only for posts that can still reach `RELATED_MIN` (`CorpusCheck._above`: exact scores,
+  max-score pruning). Synthetic 1,350 posts / 530 low-share targets: 35.7 s before, 14.8 s after.
+- `data/links/<domain>.json` suggestions gain `"how": "anchor" | "related"` (anchor ones first) and, when the cache
+  was read, the plan gains `"corpus"` (posts), `"checked"`, `"no_anchor"` (left out), `"anchor"`, `"related"`, `"cap"`.
+  Sources of a corpus plan are the posts holding an anchor, best relevance first (or the one Related post).
+- Index share under `links.LOW_SHARE` (0.5, data/indexation `rate`): `"low_share": true`, `"expanded"` (indexable
+  sitemap articles of 300+ words Google has not indexed, added as `not indexed (in the sitemap)`, est_clicks 0), cap
+  `MAX_TARGETS_LOW_SHARE` (150) with the cache (40 otherwise). `fixer.link_budget(site)` -> (20 link jobs per run,
+  10 Related lines per day) there, (10, 3) elsewhere. One engine edit per post per run, 3 engine links per post and
+  one Related line per post, ever, are unchanged. A Related-only job past the day's Related lines, or stopped by
+  `non_substantive_daily_cap`, ends `"deferred"` ("waiting: today's Related lines are used up ...") and is tried again
+  next run, never parked as skipped.
+- Never a target (`links.held_back`, `"held_back"`: how many audit pages it holds): pages prune would noindex today
+  (`prune.plan` picks and `waiting_for_ga4`, homepage navigation not read), pages whose newest prune record leaves
+  them noindexed or mid-write (`links.prune_held`), and the weak post of a merge that is active (`consolidate.ACTIVE`)
+  or in the day's merge plan (`links.merge_held`). The plan is weekly, prune and merges daily: `fixer.plan` drops a
+  link job whose target `prune_held` or `merge_held` holds.
+
+### C18.B Index and crawl reads, Bing weeks (`aeo/modules/impact.py`, `aeo/bingapi.py`)
+- `data/impact/inspections/<domain>.json`: `{norm url: [[first_inspected, last_inspected, bucket, last_crawl], ...]}`
+  from gsc_index.csv after every daily pull (`searchdata.pull`, so each 6-12 day inspection is kept, not only the
+  newest row on a Monday) and each impact run; a new entry only when the bucket (indexation.bucket) or last_crawl
+  changed; 12 kept per URL. `state_at(rows, d)` (None when a crawl may have happened between the log's inspections),
+  `logged_after(rows, d)` and `seen_before(rows, d)` (pre-change information only).
+- Each change in `data/impact/<domain>.json` gains `"index": {"before", "before_crawl", "after", "after_crawl",
+  "crawled_since", "unreadable"}` (after = 14 days later; None until then or when the log cannot tell; `unreadable`
+  true when the log has passed that day but cannot tell, because Google crawled again before the next inspection).
+- `works[kind]["index"] = {"days": 14, "waiting", "unreadable", "no_control", "confounded", "mixed", "crawl": {...},
+  "index": {...}}`, each
+  `{"n", "clusters", "effect_pp", "ci95_pp", "verdict"}`: unit outcome (crawled in the 14 days; indexed by then, for
+  pages not indexed before) minus the mean of 5+ matched unchanged pages (same before group and last-crawl age band),
+  clustered by change week, the same 20 pages / 3 weeks minimum, update and mixed rules as the clicks read (a unit
+  whose page had another kind of change in d - 28 .. d + 14 is `mixed`, left out). `waiting`: no logged inspection
+  after d + 14 yet; `unreadable`: the log has passed it and cannot tell. Only an index "helps" keeps a hurting kind
+  on (`switch`: "kept on: Google indexes the changed pages ... (est. +X pts, n=N)"); a crawl read never does (more
+  crawling is what any edit does); nothing here switches a kind off.
+- `bing_page_weekly.csv` (bingapi.pull_site): `page, week_start, clicks, impressions`, every GetPageStats bucket with
+  a click or an impression (week_start = bucket date - 7). impact keys a bucket by the Monday of its last day.
+  Metrics `bing_clicks`, `bing_impressions`; the verdict's metric (`primary`, `impact.pick_primary`) is the first of
+  `PRIMARY_ORDER` (clicks, bing_clicks) with 20+ measured pages in 3+ change weeks, else impressions; the switch-off
+  rules are the same for either, with that engine's impressions as the "impressions helped" check
+  (`IMPRESSIONS_OF`: bing_clicks -> bing_impressions). `why` and the dashboard name the metric (`impact.LABELS`:
+  "Google clicks", "Bing clicks", ...).
+- `works_history` entries gain `"primary"`; a switch-off is confirmed only by an earlier "hurts" on the same metric
+  (an entry without `primary`, from before v8, never confirms).
+
+### C18.C Redirecting addresses (`aeo/modules/triage.py`)
+- `data/triage/<domain>.json` gains `"redirects": {"total", "in_sitemap" (exact addresses of the crawl's sitemap
+  list; None without it), "bing_last_crawl_only"}` and the post one line with them. On 2026-12-08 the triage
+  "redirect" class held 542 (gearuptofit.com) and 717 (affiliatemarketingforsuccess.com) addresses, all from Bing's
+  crawl issues: 0 were in the live sitemaps (every listed URL answered 200), and 23 of 24 sampled now answer 404
+  (gearuptofit) or 410 (affiliatemarketingforsuccess): legacy product and old-slug pages Bing still remembers.

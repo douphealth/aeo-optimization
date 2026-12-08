@@ -503,11 +503,15 @@ def current_keys(items: list[dict], current_only: bool, drop: str | None) -> dic
     return out
 
 
+WRITTEN_META = ("seo_meta", "seo_title", "seo_description")
+
+
 def recent_seo_meta(domain: str, day, days: int = 28) -> set[str]:
-    """Pages (norm_url) whose SEO title or description an owner seo_meta decision wrote within `days` of `day`."""
+    """Pages (norm_url) whose SEO title or description an owner seo_meta decision, or the engine (seo_title /
+    seo_description, aeo/modules/seo_auto.py), wrote within `days` of `day`."""
     out: set[str] = set()
     for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
-        if not isinstance(r, dict) or r.get("fix") != "seo_meta" or r.get("reverted") or r.get("result") not in fixer.APPLIED:
+        if not isinstance(r, dict) or r.get("fix") not in WRITTEN_META or r.get("reverted") or r.get("result") not in fixer.APPLIED:
             continue
         try:
             when = date.fromisoformat(str(r.get("date", ""))[:10])

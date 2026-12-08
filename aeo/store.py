@@ -217,6 +217,12 @@ def add_action(site: str, action: str, source: str, owner: str = "unassigned", l
         match = next((r for r in rows if r["site"] == site and r.get("key") == text_key and r["status"] != "done"), None)
         if match is not None:
             match["key"], changed = k, True
+    if match is None:
+        # the same source asking the same thing in the same words under another key: one row, not a twin (C17.C)
+        match = next((r for r in rows if r["site"] == site and r.get("source") == source and r["status"] != "done"
+                      and _key(str(r.get("action", ""))) == text_key), None)
+        if match is not None and match.get("key") != k:
+            match["key"], changed = k, True      # the latest key: the sweep (C6) checks the keys reported this run
     if match is not None:
         if str(match.get("last_seen") or "") < day:     # never moves back on a replayed day
             match["last_seen"], changed = day, True
@@ -316,6 +322,54 @@ def close_action(action_id: int, when: date | None = None, evidence: str = "") -
             save_actions(rows)
             return True
     return False
+
+
+def template_key(r: dict) -> str:
+    """The identity of a cross-site template ask: the same source and the same words."""
+    return f"{r.get('source', '')}|{_key(str(r.get('action', '')))}"
+
+
+def site_free(rows: list[dict]) -> bool:
+    """Whether same-worded asks on several sites are one ask (C17.C): every row points at the same non-empty link,
+    and that link is on none of their sites (a third party's page, as Amazon's Content Partners). Asks without a link
+    or with links on the sites (a sitemap's URLs, a page) depend on each site's own data: one site's Done says
+    nothing about another's."""
+    from urllib.parse import urlsplit
+    links = {str(r.get("link") or "").strip() for r in rows}
+    if len(links) != 1 or not next(iter(links)):
+        return False
+    host = (urlsplit(next(iter(links))).hostname or "").lower().removeprefix("www.")
+    return bool(host) and not any(host == d or host.endswith("." + d)
+                                  for d in {str(r.get("site") or "").lower().removeprefix("www.") for r in rows})
+
+
+@_locked
+def close_group(action_id: int, when: date | None = None, evidence: str = "") -> int:
+    """Close an open action and, when it is a cross-site template ask (site_free), every open action on other sites
+    that asks the same thing from the same source in the same words: the owner's views show them as one row. The
+    others carry `closed_with` (the id decided on) and say "closed with #id on <site>", never a change made on
+    their own pages (aeo/modules/impact.py CHANGE_CLOSE does not read it). Returns how many closed (0 when the action
+    is not open)."""
+    rows = actions()
+    first = next((r for r in rows if r.get("id") == action_id and r.get("status") != "done"), None)
+    if first is None:
+        return 0
+    same = [r for r in rows if r.get("status") != "done" and template_key(r) == template_key(first)]
+    if not site_free(same):
+        same = [first]
+    day, n = str(when or date.today()), 0
+    for r in same:
+        r["status"], r["done"] = "done", day
+        if r is first:
+            note = evidence
+        else:
+            r["closed_with"] = action_id
+            note = f"closed with #{action_id} on {first.get('site')}" + (f" ({evidence})" if evidence else "")
+        if note:
+            r["evidence"] = (r.get("evidence", "") + f" · done: {note}").strip(" ·")
+        n += 1
+    save_actions(rows)
+    return n
 
 
 @_locked

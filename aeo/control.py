@@ -26,7 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from . import store
@@ -39,6 +39,8 @@ FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_tr
          "content_tier_a")
 FIXES += ("demand_draft",)   # WordPress drafts from Search Console demand (aeo/modules/demand.py), never published
 FIXES += ("consolidate",)   # merge thin, overlapping posts into the strongest one (aeo/modules/consolidate.py)
+FIXES += ("seo_title",)   # SEO titles from the page's own words (aeo/modules/seo_auto.py)
+FIXES += ("seo_description",)   # meta descriptions from the page's own sentences (aeo/modules/seo_auto.py)
 URL = re.compile(r"^https?://[^\s/]+\.[^\s/]+(/\S*)?$", re.I)
 NOTE_MAX = 4000
 
@@ -154,6 +156,9 @@ def check_note(note: str) -> str | None:
     return None if ok else "note must be a JSON object"
 
 
+_LAST_AT: datetime | None = None   # last `at` this process recorded (record keeps them strictly increasing)
+
+
 def record(kind: str, target: str, decision: str, by: str = "owner", note: str = "", cfg: Config | None = None) -> dict:
     err = validate(kind, target, decision) or check_note(note)
     if err:
@@ -161,7 +166,12 @@ def record(kind: str, target: str, decision: str, by: str = "owner", note: str =
     if kind == "seo_meta":
         from .modules import seo_meta
         note = seo_meta.note_for(*seo_meta.parse_note(note)) if decision == "set" else ""
-    at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    global _LAST_AT
+    now = datetime.now(timezone.utc)
+    if _LAST_AT is not None and now <= _LAST_AT:      # decisions sort by `at`: two in one millisecond must keep their order
+        now = _LAST_AT + timedelta(milliseconds=1)
+    _LAST_AT = now
+    at = now.isoformat(timespec="milliseconds").replace("+00:00", "Z")
     rec = {"id": "d-" + hashlib.sha1(f"{at}|{kind}|{target}|{decision}".encode()).hexdigest()[:10], "at": at, "by": by,
            "kind": kind, "target": str(target), "decision": decision, "note": str(note or "")[:NOTE_MAX]}
     store.write_json(_dir() / f"{rec['id']}.json", rec)
@@ -219,8 +229,9 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
             elif kind == "refresh":
                 result = refresh.decide(target, decision, ctx.day, by=d.get("by", "owner"), via="dashboard", note=d.get("note", ""))
             elif kind == "action":
-                ok = store.close_action(int(target), ctx.day, f"{'dismissed' if decision == 'dismiss' else 'done'} by {d.get('by', 'owner')} via dashboard")
-                result = f"action {target} closed" if ok else f"no open action {target}"
+                # one decision for a cross-site template ask closes it on every site (the owner saw it as one row)
+                n = store.close_group(int(target), ctx.day, f"{'dismissed' if decision == 'dismiss' else 'done'} by {d.get('by', 'owner')} via dashboard")
+                result = (f"action {target} closed" + (f" with {n - 1} same ask(s) on other sites" if n > 1 else "")) if n else f"no open action {target}"
             elif kind == "panel":
                 domain, _, picks = target.partition(":")
                 site = by_domain.get(domain)

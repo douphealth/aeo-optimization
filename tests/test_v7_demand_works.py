@@ -7,7 +7,7 @@ import csv
 import json
 import math
 import random
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -351,7 +351,9 @@ def test_the_owner_switching_it_back_on_is_final(tmp_path, monkeypatch):
     control.record("fix", f"{DOM}:internal_links", "enable", by="owner", cfg=ctx.cfg)
     control.apply_settings(ctx.cfg)
     works = impact.what_works(ctx, site, changes)
-    assert impact.switch_off(ctx, site, works, history=_earlier(works)) == [] and "owner switched it back on" in works["internal_links"]["switch"]
+    seen = [(d.get("at"), d.get("by"), d.get("decision"), d.get("target")) for d in control.decisions()]
+    done = impact.switch_off(ctx, site, works, history=_earlier(works))
+    assert done == [] and "owner switched it back on" in works["internal_links"]["switch"], (seen, works["internal_links"].get("switch"))
 
 
 def test_no_effect_hygiene_holds_and_small_samples_never_switch_anything(tmp_path, monkeypatch):
@@ -416,7 +418,7 @@ def test_a_rerun_the_same_day_never_confirms_a_switch_off_and_a_week_later_needs
 
 def test_the_same_units_measured_again_are_no_new_evidence():
     row = {"verdict": "hurts", "primary": "clicks", "clicks": {"n": 25, "clusters": 5}, "halves": [-0.3, 0.01]}
-    past = [{"day": str(DAY - timedelta(days=7)), "verdict": "hurts", "n": 25}]
+    past = [{"day": str(DAY - timedelta(days=7)), "verdict": "hurts", "primary": "clicks", "n": 25}]
     assert "no new evidence" in impact.confirmed(row, past, DAY)
     assert impact.confirmed({**row, "clicks": {"n": 30, "clusters": 6}}, past, DAY) == ""        # more units
     assert impact.confirmed({**row, "halves": [-0.3, -0.2]}, past, DAY) == ""                    # both halves lose
@@ -591,3 +593,21 @@ def test_no_new_asks_and_no_drafts_during_an_update_hold(tmp_path, monkeypatch):
     res = demand.run(ctx, ctx.cfg.sites[0], apply=True, read_h2=_h2, wp_factory=wpf)
     assert res["briefs"] == 3 and res["asked"] == 0 and not FakeWP.created and "Google update" in res["draft"]
     assert not [r for r in store.open_actions(DOM) if r["source"] == "demand"]
+
+
+def test_two_decisions_in_one_millisecond_keep_their_order(tmp_path, monkeypatch):
+    """CI flake on PR #11: an engine disable and an owner enable written in the same millisecond sorted by hash id."""
+    _works_home(tmp_path, monkeypatch, effect=0.6)
+    ctx = _ctx(auto=["internal_links"])
+    fixed = datetime(2026, 12, 9, 8, 0, 0, 123000, tzinfo=timezone.utc)
+
+    class Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fixed
+    monkeypatch.setattr(control, "datetime", Frozen)
+    a = control.record("fix", f"{DOM}:internal_links", "disable", by=impact.ENGINE_BY, cfg=ctx.cfg)
+    b = control.record("fix", f"{DOM}:internal_links", "enable", by="owner", cfg=ctx.cfg)
+    assert a["at"] < b["at"]
+    mine = [d for d in control.decisions() if d.get("target") == f"{DOM}:internal_links"]
+    assert [d["decision"] for d in mine][-2:] == ["disable", "enable"]
