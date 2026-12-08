@@ -14,7 +14,8 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
   2026-12-08: on sites under 50% indexed, thin posts that overlap a stronger post on the same topic are folded into it
   and their old address answers 301 to it. Same topic means similar text (TF-IDF over titles, headings and prose),
   mostly the same title words once a site's title templates are discounted, and either shared Search Console queries or
-  prose that itself says the same things (cosine 0.55). Never merged: two reviews of different products; titles whose
+  prose that itself says the same things (cosine 0.55; 0.40 for a weak page without any traffic whose title, templates
+  discounted, scores 0.7: "7 / 10 Healthy Ground Turkey Recipes"). List counts in titles are not items. Never merged: two reviews of different products; titles whose
   model or item numbers differ, or a general page and a page on one item ("Angel Numbers" / "Angel Number 1212"); an
   "X vs Y" page into a keeper that does not name every side; a money or health page into a keeper whose title does not
   cover all its words. The keeper is the post with the most Google and Bing clicks, then GA4 visits, indexed status,
@@ -47,6 +48,10 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
   mysticaldigits.com 2), 0 merges qualifying: the two mysticaldigits.com weak posts are not thin (3,712 and 4,510
   words), the gearuptofit.com one is an owner edit. Of the 116 pairs the first rules found, the prose rule (cosine 0.55
   without shared queries) alone drops 20, title templates alone 7, the subject rules alone 3; most fail several.
+  With 0.40 allowed for a weak page without any traffic whose title scores 0.7 (owner decision, same day): 7 clusters
+  (gearuptofit.com 4, mysticaldigits.com 2, efficientgptprompts.com 1), 1 merge qualifying (efficientgptprompts.com
+  "Time Travel YA Writing Ideas" into "Time Travel Adventure Ideas", redirect only; no helper there, so not written);
+  the 4 gearuptofit.com pairs (ground turkey recipes among them) are owner edits.
 
 ## Faster mornings, pruning and repository size: 2026-12-08
 

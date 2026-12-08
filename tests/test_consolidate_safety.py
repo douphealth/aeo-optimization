@@ -72,6 +72,64 @@ def test_without_shared_queries_the_prose_must_agree():
     assert ("a", "c") in got and got[("a", "c")]["prose"] < C.PROSE_MIN
 
 
+TURKEY = ("7 Healthy Ground Turkey Recipes for Weight Loss (2026)", "10 Healthy Ground Turkey Recipes for Weight Loss (2026)")
+TIME = ("Time Travel Adventure Ideas", "Time Travel YA Writing Ideas")
+_A = "ground turkey lean protein skillet garlic onion spinach ground turkey "
+_T = "time travel paradox machine future past timeline "
+PROSE = {TURKEY: (_A + "taco lettuce wraps zucchini noodles chili beans tomato peppers",
+                  _A + "oven baked meatballs sheet pan breakfast hash stuffed squash curry coconut"),
+         TIME: (_T + "pirates treasure jungle expedition map", _T + "teen school diary friendship crush prom")}
+FILLER = [("Snake plant propagation", "snake plant propagation cuttings water rooting"),
+          ("Budget smartwatch battery test", "budget smartwatch battery gps heart rate strap"),
+          ("Angel number meaning", "angel number spiritual meaning numerology")]
+
+
+def test_listicle_counts_are_not_items():
+    assert not C.different_items(*TURKEY) and C.subject_problem(TURKEY[1], TURKEY[0]) == ""
+    assert not C.different_items("Epic Quests: 25 Adventure Writing Prompts", "Fantasy Quest Prompts: 30 Epic Journey Ideas")
+
+
+def _quiet_site(tmp_path, monkeypatch, titles, weekly=(), ga4=()):
+    posts = [_post(1, "keeper", titles[0]), _post(2, "weak", titles[1])] + \
+        [_post(3 + i, f"f{i}", t) for i, (t, _) in enumerate(FILLER)]
+    posts[0]["paras"], posts[1]["paras"] = [PROSE[titles][0]], [PROSE[titles][1]]
+    for i, (_, para) in enumerate(FILLER):
+        posts[2 + i]["paras"] = [para * 3]
+    _home(tmp_path, monkeypatch, posts, weekly=list(weekly), ga4=list(ga4))
+    return C.plan(Site(domain=DOM), DAY, nav_html="<nav></nav>")
+
+
+def test_no_traffic_near_duplicates_merge_on_weaker_prose(tmp_path, monkeypatch):
+    for i, titles in enumerate((TURKEY, TIME)):
+        p = _quiet_site(tmp_path / str(i), monkeypatch, titles, weekly=[T._clicks("keeper", 30)])
+        assert [m["weak"] for m in p["merges"]] == [_u("weak")], p["clusters"]
+        sim = p["merges"][0]["similarity"]
+        assert sim["relaxed"] and C.PROSE_QUIET <= sim["prose"] < C.PROSE_MIN and sim["title"] >= C.TITLE_QUIET
+
+
+def test_the_weaker_prose_rule_needs_a_weak_page_without_traffic(tmp_path, monkeypatch):
+    p = _quiet_site(tmp_path, monkeypatch, TURKEY, weekly=[T._clicks("keeper", 60), T._clicks("weak", 1)])
+    assert p["merges"] == [] and p["clusters"] == []            # both pages have clicks: the prose must reach 0.55
+    # neither page quiet: no pair at all
+    posts = {k: {"title": t, "heads": [], "paras": [PROSE[TURKEY][i]]} for i, (k, t) in enumerate(zip("ab", TURKEY))}
+    posts.update({f"f{i}": {"title": t, "heads": [], "paras": [x * 3]} for i, (t, x) in enumerate(FILLER)})
+    assert C.similar_pairs(posts, {}) == {} and ("a", "b") in C.similar_pairs(posts, {}, {"b"})
+
+
+def test_the_weaker_prose_rule_lets_no_wrong_pair_through():
+    quiet = lambda posts: set(posts)          # every page without traffic: the most permissive case
+    for a, b in (("Angel Number 1212: Spiritual Meaning & 2026 Guide", "The Numerology Of Angel Numbers What Do Angel Numbers Mean"),
+                 ("2026 DASH Diet Guide: Heart Health & Weight Loss Plan", "DASH vs Mediterranean Diet: 2025 Weight Loss Comparison")):
+        para = "the same words on both pages about the topic and its meaning " * 3
+        posts = {"a": {"title": a, "heads": [], "paras": [para]}, "b": {"title": b, "heads": [], "paras": [para]}}
+        assert C.similar_pairs(posts, {}, quiet(posts)) == {}
+    titles = [f"Numerology and {x}: What the Comparison Means and Where It Stops"
+              for x in ("biohacking", "neurofeedback", "quantum computing", "quantum healing", "astrology")]
+    para = "numerology compared with a science field, the claims, the evidence, the limits, what to read next " * 3
+    posts = {norm_url(_u(f"p{i}")): {"title": t, "heads": [], "paras": [para]} for i, t in enumerate(titles)}
+    assert C.similar_pairs(posts, {}, quiet(posts)) == {}
+
+
 # ---------------- only thin pages ----------------
 
 def test_a_long_weak_page_is_left_in_the_plan_and_at_the_write(tmp_path, monkeypatch):

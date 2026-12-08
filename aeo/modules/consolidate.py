@@ -10,7 +10,8 @@ fixer's WordPress corpus cache (aeo/corpus.py: titles, H2/H3 texts and prose of 
 the same topic when the TF-IDF cosine of their text (title x3, headings x2, prose) is at least SIM_MIN and their titles
 share TITLE_MIN of their words (weighted by rarity among the site's titles), or TITLE_QUERY_MIN when their Search
 Console / Bing queries overlap by QUERY_MIN. A site's title templates weigh nothing (template_stems). Without that
-query overlap the prose alone must have cosine PROSE_MIN. Text similarity alone never makes a cluster: posts built on
+query overlap the prose alone must have cosine PROSE_MIN (PROSE_QUIET when the weak page has no
+traffic at all and the titles score TITLE_QUIET). Text similarity alone never makes a cluster: posts built on
 one template share most of their prose (measured 2026-12-08: running shoes and smartwatches at cosine 0.71; "Numerology
 and quantum computing / quantum healing: What the Comparison Means" at 0.80). Posts are taken strongest first; each one
 gathers the posts directly similar to it that no stronger post took
@@ -119,6 +120,8 @@ HOLDS_SECTIONS = ACTIVE + ("owner_restored",)   # the keeper may hold moved sect
 THIN_WORDS = prune.MAX_WORDS  # a weak page is thin under this many words (or a thin triage class), as for pruning
 MOVED_SHARE = 0.7             # ...or at least this share of its words move into the keeper
 PROSE_MIN = 0.55              # without shared queries, two posts' prose alone must have this TF-IDF cosine
+PROSE_QUIET = 0.40            # ...or this, when the weak page has no traffic at all and the titles score TITLE_QUIET
+TITLE_QUIET = 0.7             # (template words out): "7 / 10 Healthy Ground Turkey Recipes" (owner decision 2026-12-08)
 TEMPLATE_TITLES = 3           # a run of 3 title stems found in this many titles is a template: its words weigh nothing
 TEMPLATE_SHARE = 0.10         # nor does a stem in this share of the site's titles (and at least TEMPLATE_MIN of them)
 TEMPLATE_MIN = 5
@@ -312,8 +315,10 @@ def title_overlap(a: set, b: set, weight: dict[str, float]) -> float:
     return sum(weight.get(s, 0.0) for s in a & b) / high if high > 0 else 0.0
 
 
-def similar_pairs(posts: dict[str, dict], queries: dict[str, set]) -> dict[tuple[str, str], dict]:
-    """(a, b) -> {"cosine", "title", "queries"} for every pair of posts on one topic (see the module docstring)."""
+def similar_pairs(posts: dict[str, dict], queries: dict[str, set], quiet=frozenset()) -> dict[tuple[str, str], dict]:
+    """(a, b) -> {"cosine", "prose", "title", "queries", "relaxed"?} for every pair of posts on one topic (see the module
+    docstring). `quiet`: keys of pages without any traffic (no_traffic); a pair with one of them may pass on
+    PROSE_QUIET prose when the titles score TITLE_QUIET ("relaxed": only that page may be the weak one)."""
     from .links import TfIdf
     keys = sorted(posts)
     tf = TfIdf({k: doc_text(posts[k]) for k in keys})
@@ -346,11 +351,13 @@ def similar_pairs(posts: dict[str, dict], queries: dict[str, set]) -> dict[tuple
                 continue          # both pages are found, never for the same query: two topics
             shared = q is not None and q >= QUERY_MIN
             pcos = TfIdf.cosine(prose.vectors.get(a) or {}, prose.vectors.get(b) or {})
-            if not shared and pcos < PROSE_MIN:
+            # a page without any traffic whose title is the other's (template words out) needs less prose agreement
+            relaxed = not shared and PROSE_MIN > pcos >= PROSE_QUIET and t >= TITLE_QUIET and bool({a, b} & quiet)
+            if not shared and pcos < PROSE_MIN and not relaxed:
                 continue          # no shared queries: the prose itself must say the same things
             if t >= TITLE_MIN or (shared and t >= TITLE_QUERY_MIN):
                 out[(a, b)] = {"cosine": round(cos, 3), "prose": round(pcos, 3), "title": round(t, 2),
-                               "queries": None if q is None else round(q, 2)}
+                               "queries": None if q is None else round(q, 2), **({"relaxed": True} if relaxed else {})}
     return out
 
 
@@ -396,6 +403,11 @@ def clusters(pages: dict[str, dict], pairs: dict) -> list[dict]:
 
 def pair_of(pairs: dict, a: str, b: str) -> dict:
     return pairs.get((a, b)) or pairs.get((b, a)) or {}
+
+
+def no_traffic(e: dict) -> bool:
+    """0 Google clicks (stored history and recent), 0 Bing clicks, 0 GA4 visits, 0 AI referrals."""
+    return not (e["google_clicks"] or e["google_clicks_16m"] or e["bing_clicks"] or e["ga4_visits_90d"] or e["ai_referrals"])
 
 
 def traffic_rule(w: dict, k: dict, qshare: float | None) -> tuple[str, str]:
@@ -563,7 +575,7 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
                     "inlinks": max(links_in.get(k, 0), audit_in.get(k, 0), _num(a.get("inlinks")) or 0), "words": words,
                     "published": str(a.get("published") or "")[:10], "modified_gmt": e.get("modified_gmt") or "",
                     "affiliate_links": _num(a.get("affiliate_links")), "audit": a, "triage": tri.get(k) or {}}
-    pairs = similar_pairs({k: posts[k] for k in pages}, queries)
+    pairs = similar_pairs({k: posts[k] for k in pages}, queries, {k for k, v in pages.items() if no_traffic(v["evidence"])})
     groups = clusters(pages, pairs)
     why: Counter = Counter()
     nav: set | None = set()
@@ -585,6 +597,8 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
             rule = ""
             if not w_why:
                 rule, w_why = traffic_rule(wp_["evidence"], kp["evidence"], qshare)
+            if not w_why and sim.get("relaxed") and not no_traffic(wp_["evidence"]):
+                w_why = f"prose similarity {sim['prose']} under {PROSE_MIN} and the page has traffic"
             if not w_why and kwhy:
                 w_why = f"keeper: {kwhy}"
             item = {"url": wp_["url"], "merge": not w_why, "evidence": _ev_out(wp_), "similarity": sim,

@@ -517,7 +517,11 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   found in 3+ titles ("... What the Comparison Means and Where It Stops") and every stem in 10% of the titles (at least
   5); a site name after " | " is left out), or 0.4 when the pages' query sets (Search Console 28 days and the 28 before,
   Bing page queries; an old address redirecting to a page counts as the page) overlap 0.5 or more. Without that query
-  overlap the prose alone (corpus paragraphs) must have TF-IDF cosine 0.55 or more. Never one topic
+  overlap the prose alone (corpus paragraphs) must have TF-IDF cosine 0.55 or more, or 0.40 when one of the two pages
+  has no traffic at all (0 Google clicks, 0 Bing clicks, 0 GA4 visits, 0 AI referrals: `no_traffic`) and the
+  template-discounted title score is 0.7 or more (owner decision 2026-12-08); such a pair is marked `relaxed` and
+  only its page without traffic may be the weak one. A list count ("7 ... Recipes" / "10 ... Recipes") is no item.
+  Never one topic
   (`subject_problem`, in neither direction): titles whose model or item numbers differ, or only one of which names one
   (a general page never goes into a page on one item: "Angel Numbers" / "Angel Number 1212"); numbers right after a word
   ("Race 2", "Life Path 1 & 11"), model codes ("S23", "GPT-4") and years naming a model ("Ultraboost 2020") count,
