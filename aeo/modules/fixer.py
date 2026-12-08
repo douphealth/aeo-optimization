@@ -640,10 +640,14 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
         # only the same wording waits: a new plan with other anchors is tried at once
         waiting = {(f.get("target"), f.get("anchors_sig")) for f in history
                    if f.get("result") in ("skipped", "error") and f.get("date", "") > recent}
+        # the plan is weekly; prune and merges run daily: a target noindexed or folded away since is dropped
+        from .links import merge_held, prune_held
+        gone = prune_held(site.domain) | merge_held(site.domain)
         jobs = [{"url": s["target"], "fix": "internal_links", "row": {}, "target": s["target"], "anchors": s.get("anchors", []),
                  "context": s.get("context") or {}, "sources": [c["url"] for c in s.get("sources", [])]}
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
-                if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting]
+                if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting
+                and norm_url(s["target"]) not in gone]
         out += jobs[:link_budget(site)[0]]
     if "meta_trim" in allowed:
         out += meta_jobs(ctx, rows, fixes)[: site.max_fixes_per_run]

@@ -398,6 +398,41 @@ def site_corpus(domain: str, exclude: set[str] | frozenset = frozenset(), today:
     return {k: v for k, v in out.items() if seen[k] == 1}
 
 
+def held_back(site: Site, day: date) -> set[str]:
+    """Pages a link must not go to (norm urls): what prune would noindex today (its picks and the pages waiting only
+    for GA4 data, the homepage navigation not read, so a wider set), pages it noindexed or is writing, and the weak
+    posts of a merge that is active or planned (consolidate). Prune and merges run daily, the plan weekly."""
+    from . import prune
+    out: set[str] = set()
+    try:
+        p = prune.plan(site, day, nav_html="<html></html>")
+        out |= {norm_url(x["url"]) for x in (p.get("picks") or []) + (p.get("waiting_for_ga4") or []) if x.get("url")}
+    except Exception:          # a prune plan that cannot be made holds nothing back here; its records still do
+        pass
+    out |= prune_held(site.domain) | merge_held(site.domain)
+    return out
+
+
+def prune_held(domain: str) -> set[str]:
+    """Pages whose newest prune record leaves them noindexed or in a write (not reverted or unpruned)."""
+    from . import prune
+    last: dict[str, str] = {}
+    for r in prune.records(domain):
+        if isinstance(r, dict) and r.get("url"):
+            last[norm_url(r["url"])] = str(r.get("result") or "")
+    return {k for k, res in last.items() if res in ("saving", "interrupted", "noindexed", "revert_failed", "already")}
+
+
+def merge_held(domain: str) -> set[str]:
+    """Weak posts of an active merge (consolidate.ACTIVE) or of one in the day's merge plan."""
+    from . import consolidate
+    out = {norm_url(r["url"]) for r in consolidate.records(domain)
+           if isinstance(r, dict) and r.get("url") and r.get("result") in consolidate.ACTIVE}
+    plan_doc = store.read_json(store.data("consolidate", "plans", f"{domain}.json"), {}) or {}
+    out |= {norm_url(m["weak"]) for m in plan_doc.get("merges") or [] if isinstance(m, dict) and m.get("weak")}
+    return out
+
+
 def related_used(domain: str) -> set[str]:
     """Posts (norm url) that already carry an engine Related line (the fixer's log): one per post, ever."""
     from .fixer import COUNTED
@@ -419,6 +454,19 @@ class CorpusCheck:
         self.used_related = set(used_related)
         self.may_source = may_source
         self.titles = {k: html.unescape(e["post"].get("title") or "") for k, e in corpus.items()}
+        # postings (stem -> [(post, weight)]): one pass per target scores every post (same sums as Relevance.source)
+        self.postings: dict[str, list[tuple[str, float]]] = {}
+        for k, v in self.rel.tf.vectors.items():
+            for st, x in v.items():
+                self.postings.setdefault(st, []).append((k, x))
+        self.linked = {k: {norm_url(str(l.get("href") or "")) for l in e.get("links") or []} for k, e in corpus.items()}
+
+    def _scores(self, tvec: dict[str, float]) -> Counter:
+        sc: Counter = Counter()
+        for st, x in tvec.items():
+            for k, y in self.postings.get(st, ()):
+                sc[k] += x * y
+        return sc
 
     def check(self, target: str, title: str, anchors: list[str]) -> tuple[str, list[tuple[str, float]]]:
         """("anchor", [(source key, relevance)...] best first) or ("related", [(key, relevance)]) or ("", [])."""
@@ -431,15 +479,16 @@ class CorpusCheck:
         stem_phrases = [" ".join(stems(a)) for a in anchors if len(a.split()) >= 2]
         pairs = bigrams(anchors + [title], title, [t for k, t in self.titles.items() if k != tk])
         pair_stems = [" ".join(stems(p)) for p in pairs]
-        scores = {k: self.rel.source(k, tvec) for k in self.corpus if k != tk}
+        scores = self._scores(tvec)
         hits, best = [], None
-        for k, sc in scores.items():
-            e = self.corpus[k]
-            if self.room.get(k, 0) <= 0 or not self.may_source(k) or fx._links_target(e, target):
+        for k, e in self.corpus.items():   # cheap filters first
+            if k == tk or self.room.get(k, 0) <= 0 or tk in self.linked[k] or not self.may_source(k):
                 continue
+            sc = scores.get(k, 0.0)
             if fx._may_hold(e, phrases, stem_phrases, pair_stems if sc >= fx.STRONG else []):
                 hits.append((k, sc))
-            elif sc >= fx.RELATED_MIN and k not in self.used_related and e.get("related", True)                     and (best is None or sc > best[1]):
+            elif sc >= fx.RELATED_MIN and k not in self.used_related and e.get("related", True) \
+                    and (best is None or sc > best[1]):
                 best = (k, sc)
         if hits:
             hits.sort(key=lambda h: -h[1])
@@ -459,14 +508,14 @@ def _clean_space(s: str) -> str:
 def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, opp_state: dict,
          inventory: dict | None = None, stale_keys: set[str] | frozenset = frozenset(),
          corpus: dict[str, dict] | None = None, used_related: set[str] | frozenset = frozenset(),
-         share: float | None = None, sitemap: set[str] | None = None) -> dict:
+         share: float | None = None, sitemap: set[str] | None = None, held: set[str] | frozenset = frozenset()) -> dict:
     """`stale_keys`: inspection rows for URLs out of the sitemap (searchdata.stale_index_keys), left out. On a site
     the indexation check found suppressed, a link counts only from a source that already has value (indexed in
     Google, or Google or Bing clicks or impressions): links between unindexed pages do nothing there.
     `corpus` (site_corpus): plan only targets some post can carry (CorpusCheck); `used_related`: posts with a Related
     line already. `share`: the site's Google index share; under LOW_SHARE every indexable article of `sitemap` (norm
     urls; all audit rows when None) that Google has not indexed is a candidate, and the corpus plan holds up to
-    MAX_TARGETS_LOW_SHARE targets."""
+    MAX_TARGETS_LOW_SHARE targets. `held` (held_back): never a target."""
     pages = {k: r for k, r in audit_rows.items() if r.get("status") == 200 and not is_utility(r.get("url", ""))}
     if not pages:
         return {}
@@ -508,7 +557,7 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
     targets: dict[str, dict] = {}
 
     def add(k: str, reason: str, value: float) -> None:
-        if k in pages and k not in targets and k not in rejected:
+        if k in pages and k not in targets and k not in rejected and k not in held:
             targets[k] = {"reason": reason, "value": value}
 
     for p in (index_state or {}).get("pages", []):
@@ -633,6 +682,8 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         res.update(corpus=len(corpus), checked=checked, no_anchor=no_anchor, anchor=len(out), related=len(later), cap=cap)
     if low:
         res.update(low_share=True, expanded=expanded)
+    if held:
+        res["held_back"] = len(set(held) & set(pages))
     return res
 
 
@@ -653,7 +704,7 @@ def run(ctx: Ctx, site: Site) -> dict:
                store.read_json(store.data("opportunities", f"{site.domain}.json"), {}) or {},
                inventory=store.read_json(store.data("indexation", "inventory", f"{site.domain}.json"), None),
                stale_keys=stale_index_keys(site.domain), corpus=corpus, used_related=related_used(site.domain),
-               share=index_share(site.domain), sitemap={norm_url(u) for u in sm} if sm else None)
+               share=index_share(site.domain), sitemap={norm_url(u) for u in sm} if sm else None, held=held_back(site, day))
     if not res:
         return {"suggestions": 0}
     sug = res["suggestions"]

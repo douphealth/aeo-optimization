@@ -146,6 +146,26 @@ def test_link_budget_and_the_fixer_plan_follow_the_index_share(tmp_path, monkeyp
     assert len(fixer.plan(ctx, site, ["internal_links"])) == fixer.MAX_LINKS_PER_RUN
 
 
+def test_pages_prune_noindexes_or_a_merge_folds_away_are_never_link_targets(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    store.write_json(store.data("prune", f"{D}.json"), [
+        {"id": 1, "url": _u("f1"), "result": "noindexed"}, {"id": 2, "url": _u("f2"), "result": "noindexed"},
+        {"id": 3, "url": _u("f2"), "result": "reverted"}])
+    store.write_json(store.data("consolidate", f"{D}.json"), [{"id": 1, "url": _u("f3"), "result": "merged"},
+                                                               {"id": 2, "url": _u("f4"), "result": "unmerged"}])
+    store.write_json(store.data("consolidate", "plans", f"{D}.json"), {"merges": [{"weak": _u("f5"), "strong": _u("f6")}]})
+    held = links.prune_held(D) | links.merge_held(D)
+    assert held == {norm_url(_u(p)) for p in ("f1", "f3", "f5")}
+    pages, sd, state = _site_rows({"glycogen-runners": "Glycogen Storage for Runners"})
+    res = links.plan(Site(domain=D), pages, sd, state, {}, {}, share=0.3, held=held)
+    got = {norm_url(t["target"]) for t in res["suggestions"]} if res.get("suggestions") else set()
+    assert not got & held and res["held_back"] == 3
+    store.write_json(store.data("links", f"{D}.json"),
+                     {"suggestions": [{"target": _u(p), "anchors": [f"a {p}"], "sources": []} for p in ("f1", "f2", "f3")]})
+    jobs = fixer.plan(SimpleNamespace(day=DAY), Site(domain=D), ["internal_links"])
+    assert [j["target"] for j in jobs] == [_u("f2")]
+
+
 # ---------------- impact: inspection log, index and crawl reads, Bing weeks ----------------
 
 def _csv(p, fields, rows):

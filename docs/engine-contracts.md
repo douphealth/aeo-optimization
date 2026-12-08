@@ -798,6 +798,11 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   `MAX_TARGETS_LOW_SHARE` (150) with the cache (40 otherwise). `fixer.link_budget(site)` -> (20 link jobs per run,
   10 Related lines per day) there, (10, 3) elsewhere. One engine edit per post per run, 3 engine links per post and
   one Related line per post, ever, are unchanged.
+- Never a target (`links.held_back`, `"held_back"`: how many audit pages it holds): pages prune would noindex today
+  (`prune.plan` picks and `waiting_for_ga4`, homepage navigation not read), pages whose newest prune record leaves
+  them noindexed or mid-write (`links.prune_held`), and the weak post of a merge that is active (`consolidate.ACTIVE`)
+  or in the day's merge plan (`links.merge_held`). The plan is weekly, prune and merges daily: `fixer.plan` drops a
+  link job whose target `prune_held` or `merge_held` holds.
 
 ### C17.B Index and crawl reads, Bing weeks (`aeo/modules/impact.py`, `aeo/bingapi.py`)
 - `data/impact/inspections/<domain>.json`: `{norm url: [[first_inspected, last_inspected, bucket, last_crawl], ...]}`
