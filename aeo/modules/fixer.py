@@ -217,6 +217,8 @@ def _prose(raw: str, masked: str, pm: re.Match) -> bool:
     attrs, inner = raw[pm.start(1):pm.end(1)], raw[pm.start(2):pm.end(2)]
     if AFFILIATE_BOX.search(inner) or REFERENCE_CLASS.search(attrs) or "doi.org/" in inner:
         return False
+    if "aeo-merged" in attrs:      # moved in by a merge (consolidate.py): unmerge takes it out whole, nothing is added
+        return False
     text = html.unescape(TAG.sub(" ", masked[pm.start(2):pm.end(2)]))
     if REFERENCE_TEXT.match(text):
         return False
@@ -1118,10 +1120,12 @@ def own_edits(site: Site, day, history: list | None = None) -> list[dict]:
         res = r.get("result") if isinstance(r, dict) and isinstance(r.get("result"), dict) else {}
         if r.get("status") == "published" and res.get("saved") is not False and str(res.get("date") or "")[:10] >= since:
             out.append({"date": str(res["date"])[:10], "fix": "refresh", "url": r.get("url") or "", "post_id": r.get("post_id")})
+    from .consolidate import keeper_save_days
     for r in store.read_json(store.data("consolidate", f"{site.domain}.json"), []) or []:   # a merge saved the keeper
         k = r.get("keeper") if isinstance(r, dict) and isinstance(r.get("keeper"), dict) else {}
-        if "keeper_saved" in (r.get("steps") or []) and str(r.get("date") or "") >= since and k.get("url"):
-            out.append({"date": str(r["date"]), "fix": "consolidate", "url": k["url"], "post_id": k.get("post_id")})
+        days = keeper_save_days(r) if k.get("url") else []
+        if days and days[-1] >= since:           # its latest save: the merge, its undo or an unmerge
+            out.append({"date": days[-1], "fix": "consolidate", "url": k["url"], "post_id": k.get("post_id")})
     return out
 
 
@@ -1906,7 +1910,8 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                          "detail": f"the link to {l['href']} is in the post again after this engine changed it on "
                                    f"{before[pid][k]}; it is {kw}: change its address where it is set (the plugin's "
                                    "keyword settings), the engine leaves this link alone"})
-        m = {k: mapping[k] for k in hrefs if k in mapping and k not in came_back}
+        m = {k: mapping[k] for k in hrefs if k in mapping and k not in came_back
+             and exact_key(mapping[k]) != exact_key(p["link"])}       # never a link from a post to itself
         if m and "internal_redirect" in allowed and key not in waiting["internal_redirect"]:
             jobs.append({"url": p["link"], "fix": "internal_redirect", "row": {}, "mapping": m, "post": p,
                          "redirects": [hrefs[k]["href"] for k in m]})
@@ -1942,6 +1947,8 @@ def rewrite_links(raw: str, base: str, mapping: dict[str, str], unlink=frozenset
         absu, _, frag = urljoin(base, h).partition("#")
         k = exact_key(absu)
         final = mapping.get(k)
+        if final and exact_key(final.split("#")[0]) == exact_key(base):
+            continue                  # it would link the post to itself (an address merged into this post): left
         if final:
             value = html.escape(final + (f"#{frag}" if frag else ""), quote=True)
             edits.append((href[1], href[2], value if href[3] else f'"{value}"'))

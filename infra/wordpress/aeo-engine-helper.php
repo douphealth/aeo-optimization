@@ -31,9 +31,10 @@
  *   301 to the post it was merged into. The map (old path => post id) is one option, aeo_engine_redirects, not
  *   autoloaded. A visitor is redirected only when WordPress itself answers 404 for that path (so a post published
  *   there again, by the owner or by `aeo unmerge`, is always served, never redirected), only to a post that is
- *   published, and never to the same path. GET/POST/DELETE /wp-json/aeo/v1/redirects list, add and remove
- *   entries: listing needs a logged-in user who can edit posts; adding or removing one who can edit others' posts
- *   (an editor or administrator) and may edit the target post; WordPress's
+ *   published, and never to the same path. The old post's /feed/, /amp/, /page/N/ and /comment-page-N/ addresses
+ *   go to the same post, and the query string goes along. GET/POST/DELETE /wp-json/aeo/v1/redirects list, add and
+ *   remove entries: each needs a logged-in user who can edit others' posts (an editor or administrator); adding
+ *   one also needs the right to edit the target post, removing one too while that post exists; WordPress's
  *   REST authentication decides who is logged in (an application password, or a cookie with a valid REST
  *   nonce), as for the other routes. An entry for an address that still has a published post stays dormant: the
  *   engine adds it just before it sets the post to draft, so the address never answers 404 in between.
@@ -201,6 +202,10 @@ if (!defined('AEO_ENGINE_HELPER_VERSION')) {
         }
         $uri = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '';
         $key = strtolower(rtrim((string) wp_parse_url($uri, PHP_URL_PATH), '/'));
+        // the old post's feed, AMP copy and paged or comment-paged addresses go to the same post
+        if ($key !== '' && !isset($map[$key])) {
+            $key = (string) preg_replace('#/(feed(/[a-z0-9_-]+)?|amp|page/\d+|comment-page-\d+)$#', '', $key);
+        }
         if ($key === '' || !isset($map[$key])) {
             return;
         }
@@ -211,6 +216,11 @@ if (!defined('AEO_ENGINE_HELPER_VERSION')) {
         $to = get_permalink($target);
         if (!$to || strtolower(rtrim((string) wp_parse_url($to, PHP_URL_PATH), '/')) === $key) {
             return;
+        }
+        // the query string goes along (campaign tags); wp_safe_redirect sanitizes it and keeps the visitor on this site
+        $query = (string) wp_parse_url($uri, PHP_URL_QUERY);
+        if ($query !== '') {
+            $to .= (strpos($to, '?') === false ? '?' : '&') . $query;
         }
         wp_safe_redirect($to, 301, 'AEO engine');
         exit;
@@ -223,7 +233,7 @@ if (!defined('AEO_ENGINE_HELPER_VERSION')) {
             array(
                 'methods'             => 'GET',
                 'permission_callback' => function () {
-                    return current_user_can('edit_posts');
+                    return current_user_can('edit_others_posts');
                 },
                 'callback'            => function () use ($aeo_engine_redirect_map) {
                     $out = array();
@@ -273,7 +283,8 @@ if (!defined('AEO_ENGINE_HELPER_VERSION')) {
                     if ($key === '' || !isset($map[$key])) {
                         return rest_ensure_response(array('path' => $key, 'removed' => false));
                     }
-                    if (!current_user_can('edit_post', (int) $map[$key])) {
+                    // a target that no longer exists (deleted) can still be taken out of the map
+                    if (get_post((int) $map[$key]) && !current_user_can('edit_post', (int) $map[$key])) {
                         return new WP_Error('aeo_forbidden', 'this user may not edit the target post', array('status' => 403));
                     }
                     unset($map[$key]);

@@ -382,6 +382,9 @@ def engine_saves(domain: str) -> tuple[dict[str, set[Save]], list[str]]:
         d = _day(r.get("date"))
         if d and r.get("date_moved") and (r.get("url") or r.get("post_id")):
             add(r.get("url") or "", r.get("post_id"), Save(d, "this engine", KIND, _utc(r.get("modified_after")), revision=False))
+    from .consolidate import own_saves        # merges saved keepers (aeo/modules/consolidate.py)
+    for k, v in own_saves(domain).items():
+        out[k] |= v
     notes: list[str] = []
     co = coord.active()
     if co is None:
@@ -485,9 +488,11 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
     many pages wait for that data; never used for a write). `saves` (engine_saves) explain modified dates that are
     not the owner's; without it every edit counts. `explained` counts, by engine, the pages whose recent modified
     date an engine save explained."""
+    from .consolidate import active_keepers
     links_in = inlinks(audit_rows)
     picked, why = [], Counter()
     saves = saves or {}
+    keepers = active_keepers(site.domain)     # a merge's keeper holds the merged posts' words: never noindexed
     for k, r in audit_rows.items():
         url = (r or {}).get("url") or ""
         if not url:
@@ -510,6 +515,8 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
             why["homepage"] += 1
         elif TRUST.search(urlsplit(url).path or "/") or UTILITY_TYPES.search(urlsplit(url).path or "/"):
             why["trust or utility page"] += 1
+        elif nk in keepers:
+            why["keeper of a merge"] += 1
         elif str(t.get("noindex", "")).lower() in ("yes", "true", "1"):
             why["already noindex"] += 1
         elif pub is None:

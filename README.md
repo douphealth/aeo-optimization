@@ -12,27 +12,41 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 
 - **Merging** (`consolidate`, [`aeo/modules/consolidate.py`](aeo/modules/consolidate.py)), the owner's decision of
   2026-12-08: on sites under 50% indexed, thin posts that overlap a stronger post on the same topic are folded into it
-  and their old address answers 301 to it. Same topic means similar text (TF-IDF over titles, headings and prose) and
-  mostly the same title words (or shared Search Console queries); two reviews of different products, or titles naming
-  different model numbers, never are. The keeper is the post with the most Google and Bing clicks, then GA4 visits,
-  indexed status, impressions, internal links and words. A weak post merges only with no traffic (prune's rule), or
+  and their old address answers 301 to it. Same topic means similar text (TF-IDF over titles, headings and prose),
+  mostly the same title words once a site's title templates are discounted, and either shared Search Console queries or
+  prose that itself says the same things (cosine 0.55). Never merged: two reviews of different products; titles whose
+  model or item numbers differ, or a general page and a page on one item ("Angel Numbers" / "Angel Number 1212"); an
+  "X vs Y" page into a keeper that does not name every side; a money or health page into a keeper whose title does not
+  cover all its words. The keeper is the post with the most Google and Bing clicks, then GA4 visits, indexed status,
+  impressions, internal links and words. A weak post must be thin (prune's rule: under 600 words or a thin class), or
+  have 70% of its words move; it merges only with no traffic (prune's rule), or
   small traffic (up to 10 Google clicks, 30 GA4 visits) when the keeper has 5x as much and half its queries also bring
   up the keeper; never the homepage, trust or utility pages, navigation links, posts under 180 days old or edited by
   the owner in 90, and an affiliate page only into a keeper with its own affiliate links (the weak page's are dropped,
   never moved). Sections the keeper lacks (by heading and text) move in as plain prose and lists, before its
-  conclusion or FAQ, up to 600 words; never images, tables, shortcodes, boxes, plugin blocks or affiliate links, and
-  first-person money claims are dropped. Then the weak post becomes a draft (never trashed) and the helper (version 4,
-  `redirects`) answers 301 for its address, only while that address has no published post. Both pages are re-checked
-  live; anything wrong undoes everything in reverse. 2 merges a site a day; paused sites, update holds, sibling and own
-  3-day holds respected. `python -m aeo unmerge <old url> --site <domain>` puts the post back, removes the redirect and
-  takes the moved sections out. On for gearuptogrow.com, affiliatemarketingforsuccess.com, frenchyfab.com and
-  mysticaldigits.com; it waits for `aeo helper` to upgrade them to version 4.
+  conclusion or FAQ, up to 600 words, each element marked with the merge's own class; never images, tables, shortcodes,
+  boxes, plugin blocks or affiliate links, and first-person money claims are dropped. The keeper's own links to the weak
+  post are unwrapped (they would point at itself). Then the weak post becomes a draft (never trashed) and the helper
+  (version 4, `redirects`) answers 301 for its address (and its feed, AMP and paged addresses), only while that address
+  has no published post. Both pages are re-checked live; anything wrong undoes everything. 2 merges a site a day; a
+  pair undone twice is left to the owner; paused sites, update holds, sibling and own 3-day holds respected; pruning
+  never noindexes a keeper. `python -m aeo unmerge <old url> --site <domain>` first takes exactly that merge's sections
+  out of the keeper (whatever was edited inside them since) and puts its links back, then publishes the post again and
+  removes the redirect; if the keeper cannot be cleaned, nothing else is touched. A post someone publishes again by
+  hand is recorded and never touched again. Publishing a post again fires WordPress's publish hooks, and browsers or
+  CDNs may keep a 301 they saw, so an unmerge is best-effort for them. On for gearuptogrow.com,
+  affiliatemarketingforsuccess.com, frenchyfab.com and mysticaldigits.com; it waits for `aeo helper` to upgrade them
+  to version 4.
 - Measured on a copy of the data (2026-12-08, public post listings, nothing written): 7 sites under 50% indexed, 47 clusters (52 weak posts)
   (gearuptofit.com 25, mysticaldigits.com 15, efficientgptprompts.com 6, frenchyfab.com 1, affiliatemarketingforsuccess.com
   0, gearuptogrow.com 0; outdoormisting.com's post listing answers 404), 2 merges qualifying today (both
   efficientgptprompts.com, which has no helper, so neither is written). 49 of the 52 weak posts (and 48 keepers) were
   edited within 90 days without an engine save on record, so they are left alone as owner edits; 30 weak posts have
   sections the keeper lacks (12,693 words in all, within the cap of 600 a merge).
+- After the review of the same day (stricter rules, sibling saves read): 3 clusters (gearuptofit.com 1,
+  mysticaldigits.com 2), 0 merges qualifying: the two mysticaldigits.com weak posts are not thin (3,712 and 4,510
+  words), the gearuptofit.com one is an owner edit. Of the 116 pairs the first rules found, the prose rule (cosine 0.55
+  without shared queries) alone drops 20, title templates alone 7, the subject rules alone 3; most fail several.
 
 ## Faster mornings, pruning and repository size: 2026-12-08
 

@@ -174,7 +174,7 @@ def _home(tmp_path, monkeypatch, posts: list[dict], share=0.2, weekly=(), ga4=()
     store.write_json(store.data("indexation", f"{DOM}.json"), {"rate": share, "total": 100, "pages": []})
     audit = {}
     for p in posts:
-        audit[norm_url(p["link"])] = {"url": p["link"], "status": 200, "words": 900, "published": "2025-01-10",
+        audit[norm_url(p["link"])] = {"url": p["link"], "status": 200, "words": 400, "published": "2025-01-10",
                                       "modified": "2025-06-01", "inlinks": 1, "links": [], "affiliate_links": 0,
                                       **((audit_extra or {}).get(p["slug"]) or {})}
     store.write_rows(store.data("audit", f"{DOM}.json"), audit)
@@ -436,7 +436,7 @@ def test_a_merge_moves_the_sections_redirects_and_drafts_then_unmerge_puts_every
     assert back["result"] == "unmerged", back
     assert site.posts[2]["status"] == "publish" and site.posts[2]["slug"] == "monstera-care-tips"
     assert site.map == {} and site.posts[1]["raw"] == KEEPER_RAW
-    assert [c[0] for c in site.calls[3:]] == ["status", "redirect-", "save"]    # post first, then redirect, then keeper
+    assert [c[0] for c in site.calls[3:]] == ["save", "status", "redirect-"]    # keeper first, then post, then redirect
     assert _rec()["result"] == "unmerged" and C.unmerge(_ctx(), Site(domain=DOM), _u("monstera-care-tips"))["result"] == "absent"
 
 
@@ -597,9 +597,13 @@ def test_the_helper_serves_merged_addresses_only_on_a_404_and_only_to_a_publishe
     assert "if (!is_404()) {" in front and "$target->post_status !== 'publish'" in front and "=== $key" in front
     assert "wp_safe_redirect($to, 301, 'AEO engine');" in front and "exit;" in front
     rest = php[php.index("register_rest_route('aeo/v1', '/redirects'"):]
-    assert rest.count("'permission_callback'") == 3 and rest.count("current_user_can('edit_posts')") == 1
-    assert rest.count("current_user_can('edit_others_posts')") == 2      # adding and removing: editors and administrators
-    assert "current_user_can('edit_post', $id)" in rest and "current_user_can('edit_post', (int) $map[$key])" in rest
+    assert rest.count("'permission_callback'") == 3 and rest.count("current_user_can('edit_posts')") == 0
+    assert rest.count("current_user_can('edit_others_posts')") == 3      # listing, adding, removing: editors and administrators
+    assert "current_user_can('edit_post', $id)" in rest
+    # an entry whose target post was deleted can still be removed
+    assert "get_post((int) $map[$key]) && !current_user_can('edit_post', (int) $map[$key])" in rest
+    # the old post's feed, AMP, paged and comment-paged addresses; the query string goes along
+    assert "feed(/[a-z0-9_-]+)?|amp|page/\\d+|comment-page-\\d+" in front and "PHP_URL_QUERY" in front
     assert "'aeo_loop'" in rest and "count($map) >= 2000" in rest and "update_option('aeo_engine_redirects', $map, false)" in rest
     # paths only: no query, fragment, admin or API addresses
     key_fn = php[php.index("$aeo_engine_redirect_key = function"):php.index("$aeo_engine_redirect_map = function")]

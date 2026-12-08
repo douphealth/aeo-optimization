@@ -49,7 +49,7 @@ INSPECT_MARGIN = 50            # (https://developers.google.com/webmaster-tools/
 KINDS = ("bing", "indexnow", "inspect", "edit")
 BING_FAMILY = ("bing", "indexnow")   # an IndexNow submission reaches Bing: either one covers the other
 OWN_EDIT_RESULTS = ("saved", "live", "unverified", "unconfirmed")   # fixer results that (may have) changed a post
-CONSOLIDATE_EDITS = ("merged", "reverted", "restore_failed", "saving", "unmerged", "unmerge_partial")   # aeo/modules/consolidate.py
+CONSOLIDATE_EDITS = ("merged", "reverted", "restore_failed", "saving", "unmerged", "unmerge_partial", "owner_restored")   # aeo/modules/consolidate.py
 DERIVED_COVERS = {"bing", "edit"}    # kinds this engine's own records always hold (see _derived)
 
 AMAZON = "douphealth/amazon-optimization"
@@ -270,11 +270,13 @@ def _derived(domain: str) -> list[dict]:
         if r.get("status") == "published" and res.get("saved") is not False and _day(res.get("date")) and (r.get("url") or r.get("post_id")):
             out.append({"kind": "edit", "url": r.get("url") or "", "day": _day(res["date"]), "post_id": str(r.get("post_id") or ""),
                         "detail": "refresh"})
-    for r in store.read_json(store.data("consolidate", f"{domain}.json"), []) or []:   # merges: the keeper's save
+    from .modules.consolidate import keeper_save_days
+    for r in store.read_json(store.data("consolidate", f"{domain}.json"), []) or []:   # merges: each keeper save
         k = r.get("keeper") if isinstance(r, dict) and isinstance(r.get("keeper"), dict) else {}
-        if r.get("result") in CONSOLIDATE_EDITS and (r.get("steps") or []) and k.get("url") and _day(r.get("date")):
-            out.append({"kind": "edit", "url": k["url"], "day": _day(r["date"]), "post_id": str(k.get("post_id") or ""),
-                        "detail": "consolidate"})
+        if r.get("result") in CONSOLIDATE_EDITS and k.get("url"):
+            for d in keeper_save_days(r):     # the merge, its undo, a later unmerge: each on its own day
+                out.append({"kind": "edit", "url": k["url"], "day": _day(d), "post_id": str(k.get("post_id") or ""),
+                            "detail": "consolidate"})
     return out
 
 

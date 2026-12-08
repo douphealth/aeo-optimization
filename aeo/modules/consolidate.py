@@ -9,8 +9,11 @@ Clusters (plan): only on sites whose Google index share (data/indexation/<domain
 fixer's WordPress corpus cache (aeo/corpus.py: titles, H2/H3 texts and prose of every published post). Two posts are on
 the same topic when the TF-IDF cosine of their text (title x3, headings x2, prose) is at least SIM_MIN and their titles
 share TITLE_MIN of their words (weighted by rarity among the site's titles), or TITLE_QUERY_MIN when their Search
-Console / Bing queries overlap by QUERY_MIN. Text similarity alone never makes a cluster: posts built on one template
-share most of their prose (measured 2026-12-08: running shoes and smartwatches at cosine 0.71). Posts are taken strongest first; each one gathers the posts directly similar to it that no stronger post took
+Console / Bing queries overlap by QUERY_MIN. A site's title templates weigh nothing (template_stems). Without that
+query overlap the prose alone must have cosine PROSE_MIN. Text similarity alone never makes a cluster: posts built on
+one template share most of their prose (measured 2026-12-08: running shoes and smartwatches at cosine 0.71; "Numerology
+and quantum computing / quantum healing: What the Comparison Means" at 0.80). Posts are taken strongest first; each one
+gathers the posts directly similar to it that no stronger post took
 (at most CLUSTER_MAX - 1), so every weak page is on its keeper's topic (no chains). Strength, in this order: Google +
 Bing clicks over the stored history, GA4 visits (90 days) + AI referrals, indexed (triage / URL Inspection), Google
 impressions, internal inlinks, words.
@@ -26,10 +29,13 @@ A weak page is merged only when every one of these holds (`select`):
     0 GA4 visits, 0 AI referrals), or small (at most SMALL Google clicks, Bing clicks and GA4 visits, at most
     SMALL_IMPRESSIONS impressions, 0 AI referrals) when the keeper has at least KEEPER_RATIO times its clicks and GA4
     visits and at least QUERY_SMALL of the weak page's queries also bring up the keeper;
-  - a product review (a title with "review", or a roundup on a money or health (YMYL) topic) only when the keeper
+  - thin: under THIN_WORDS words or a thin triage class (prune's rule), or MOVED_SHARE of its words move in;
+  - subject_problem clear: the same model or item numbers in both titles, or none in either (never a general page into
+    a page on one item: "Angel Numbers" / "Angel Number 1212"); an "X vs Y" page only into a keeper naming every side;
+    a product review (a title with "review", or a roundup on a money or health (YMYL) topic) only when the keeper
     covers the same product (its title holds YMYL_SAME of the review's own title words): two reviews of
     different products are never one topic, however alike their text (measured: Amazfit Balance 2 / Suunto Race 2);
-  - two titles naming different model or item numbers ("Race 2" / "Path 6") are never one topic;
+    a YMYL page only into a keeper whose title holds all its own words;
   - affiliate links are never moved: a weak page with affiliate links is merged only into a keeper that has its own.
 Data that is missing blocks the site's writes (prune.load_evidence; nothing is assumed 0).
 
@@ -41,7 +47,9 @@ shortcodes, product or callout boxes, plugin blocks, disclosures or affiliate li
 out). A sentence that aeo/quality.py flags as an unverifiable first-person money or result claim is dropped (the
 element, when it carries markup). Author bios, methodology, top picks and numbered list items ("2. Oatmeal") stay.
 At most MAX_SECTIONS sections and WORDS_CAP words per merge; nothing worth moving makes the merge a redirect.
-The words already lived on the owner's site, so this is no new fact (owner decision); nothing is rewritten.
+Every moved element carries the classes MARK and MARK_ID + the merge's id: an undo cuts exactly them. The keeper's own
+links to the weak post are unwrapped in the same save (after the redirect they would point at itself) and put back by
+an undo. The words already lived on the owner's site, so this is no new fact (owner decision); nothing is rewritten.
 
 Writes (`merge_one`), only with the switch, a WP_AUTH secret, the site not paused, no Google update evaluation hold,
 the helper version 4 with `redirects`, the portfolio-growth validator passing a redirect plan, no sibling save of
@@ -50,9 +58,11 @@ JSON backups of both (the keeper's content, the weak post's status and slug); th
 real edit: its date moves) and re-checked live (200, self-canonical, no noindex, every moved heading on the page);
 the redirect added (old path -> keeper id; the helper serves it only while the old path answers 404); the weak post
 set to draft (never trash, never delete); the old address re-checked live (301 to the keeper) and the keeper again
-(200). Any failure undoes everything in reverse order (weak post published again with its slug, redirect removed,
-moved sections taken out of the keeper); an undo that fails raises an owner action. The record is written as
-"saving" before the first write; a run stopped there is settled by the next run before anything new.
+(200). Any failure undoes everything, keeper first (this merge's elements cut by their class, its links put back; when
+that cannot be done safely nothing else is touched), then the weak post published again with its slug, then the
+redirect removed; an undo that fails raises an owner action. The record is written as "saving" before the first
+write; a run stopped there is settled by the next run before anything new. A weak post someone publishes again by hand
+is recorded owner_restored and never touched again; a pair undone MAX_REVERTS times is left to the owner.
 
 `python -m aeo unmerge <old url> --site <domain>` undoes one merge the same way.
 """
@@ -100,15 +110,27 @@ HELPER_MIN_VERSION = 4        # the helper version that serves the redirects
 RETRY_DAYS = 7                # a merge undone by its live check waits this long before another try
 HOLD_DAYS = 3                 # any engine's save of either post holds the merge this long (docs/coordination.md)
 MAX_TRIES = 10                # merges looked at per site per run (each reads both posts, their revisions, both pages)
-MARK = "aeo-merged"           # class on every element the engine moved (unmerge takes them out again)
-WRITTEN = ("merged", "reverted", "restore_failed", "saving", "interrupted")
+MARK = "aeo-merged"           # class on every element the engine moved; plus MARK_ID with the merge's own id
+MARK_ID = "aeo-merge-"        # + 8 hex digits of the record id: unmerge takes out exactly that merge's elements
+WRITTEN = ("merged", "reverted", "restore_failed", "saving")
 COUNTED = WRITTEN + ("unmerged", "unmerge_partial")
 ACTIVE = ("merged", "saving", "restore_failed", "unmerge_partial")   # the weak post may be drafted / redirected
+HOLDS_SECTIONS = ACTIVE + ("owner_restored",)   # the keeper may hold moved sections: prune leaves it, no new merge into it
+THIN_WORDS = prune.MAX_WORDS  # a weak page is thin under this many words (or a thin triage class), as for pruning
+MOVED_SHARE = 0.7             # ...or at least this share of its words move into the keeper
+PROSE_MIN = 0.55              # without shared queries, two posts' prose alone must have this TF-IDF cosine
+TEMPLATE_TITLES = 3           # a run of 3 title stems found in this many titles is a template: its words weigh nothing
+TEMPLATE_SHARE = 0.10         # nor does a stem in this share of the site's titles (and at least TEMPLATE_MIN of them)
+TEMPLATE_MIN = 5
+MAX_PATH = 300                # the helper takes paths up to this length: longer ones are never merged
+MAX_REVERTS = 2               # a pair undone this often by its live checks is left to the owner
+FRESH_BACK = 3                # a year this recent (or next year) in a title is freshness, not a model number
 RECHECK_WAITS = (2, 10)
 BACKLINKS = prune.BACKLINKS
 
 REVIEW = re.compile(r"\b(reviews?|best|vs\.?|versus|top\s+\d+|compared|comparisons?|alternatives?|buying guide|buyer'?s guide)\b", re.I)
-YMYL = re.compile(r"\b(health|healthy|medical|medicines?|supplements?|vitamins?|diets?|weight loss|symptoms?|treatments?|"
+YMYL = re.compile(r"\b(health|healthy|medical|medicines?|supplements?|vitamins?|diets?|weight loss|fat loss|belly fat|"
+                  r"calori\w*|nutrition\w*|heart|blood|cholesterol|diabet\w*|anxiety|depression|keto|fasting|symptoms?|treatments?|"
                   r"diseases?|drugs?|dosage|pain|injur(?:y|ies)|pregnan\w*|vets?|veterinary|loans?|credit|debts?|invest\w*|"
                   r"insurance|mortgages?|tax(?:es)?|crypto\w*|banks?|banking|retirement|financ\w*|money|income|earn\w*)\b", re.I)
 # sections that close an article: new sections go before them, and none of them is moved
@@ -219,12 +241,17 @@ def own_saves(domain: str) -> dict[str, set]:
     explain a keeper's modified date and revisions, so a keeper takes another merge after its hold."""
     out: dict[str, set] = defaultdict(set)
     for r in records(domain):
+        if not isinstance(r, dict):
+            continue
         k = r.get("keeper") or {}
-        for at in r.get("keeper_saves") or []:
-            t, d = prune._utc(at), prune._day(at)
+        for e in r.get("keeper_saves") or []:
+            # {"day", "at" (the modified time read back), "moved"}; a save that kept the date explains no date and no
+            # revision (WordPress's revision of it carries the kept date), like the fixer's kept-date saves
+            at, day_, moved = (e.get("at"), e.get("day"), e.get("moved", True) is not False) if isinstance(e, dict) else (e, e, True)
+            t, d = prune._utc(at), prune._day(at) or prune._day(day_)
             if d is None:
                 continue
-            s = prune.Save(t.date() if t else d, "this engine", KIND, t)
+            s = prune.Save(t.date() if t else d, "this engine", KIND, t, moves=moved, revision=moved)
             if k.get("url"):
                 out[norm_url(k["url"])].add(s)
             if k.get("post_id"):
@@ -233,12 +260,27 @@ def own_saves(domain: str) -> dict[str, set]:
 
 
 def all_saves(domain: str) -> tuple[dict, list[str]]:
-    saves, notes = prune.engine_saves(domain)
-    merged: dict[str, set] = defaultdict(set)
-    for src in (saves, own_saves(domain)):
-        for k, v in src.items():
-            merged[k] |= set(v)
-    return merged, notes
+    """Every engine save (prune.engine_saves reads this module's keeper saves too, own_saves)."""
+    return prune.engine_saves(domain)
+
+
+def keeper_save_days(rec: dict) -> list[str]:
+    """The days this merge saved its keeper (the merge, its undo, an unmerge), oldest first; the merge's day when a save
+    was sent and its outcome is unknown. The 3-day holds and the siblings read the latest."""
+    days = []
+    for e in rec.get("keeper_saves") or []:
+        d = e.get("day") if isinstance(e, dict) else str(e)[:10]
+        if prune._day(d):
+            days.append(str(prune._day(d)))
+    if not days and "keeper_save_sent" in (rec.get("steps") or []) and prune._day(rec.get("date")):
+        days.append(str(rec["date"])[:10])
+    return sorted(set(days))
+
+
+def active_keepers(domain: str, recs: list | None = None) -> set[str]:
+    """norm URLs of keepers that may hold moved sections: pruning never noindexes them, no merge folds them away."""
+    return {norm_url((r.get("keeper") or {}).get("url") or "") for r in (records(domain) if recs is None else recs)
+            if isinstance(r, dict) and r.get("result") in HOLDS_SECTIONS and (r.get("keeper") or {}).get("url")}
 
 
 # ---------------- clusters ----------------
@@ -282,10 +324,12 @@ def similar_pairs(posts: dict[str, dict], queries: dict[str, set]) -> dict[tuple
         top[k] = {s for s, _ in sorted(v.items(), key=lambda x: (-x[1], x[0]))[:CANDIDATE_TERMS]}
         for s in top[k]:
             index[s].add(k)
-    titles = {k: _stems(posts[k].get("title") or "") for k in keys}
+    titles = {k: _title_stems(posts[k].get("title") or "") for k in keys}
+    template = template_stems([_title_seq(posts[k].get("title") or "") for k in keys])
     df = Counter(s for t in titles.values() for s in t)
     size = max(len(keys), TITLE_SITE_MIN)      # a small site's few titles all share its topic words: not rare-weighted to 0
-    weight = {s: math.log(1 + size / n) for s, n in df.items()}
+    weight = {s: 0.0 if s in template else math.log(1 + size / n) for s, n in df.items()}
+    prose = TfIdf({k: " ".join(posts[k].get("paras") or []) for k in keys})
     out = {}
     for a in keys:
         cands = set().union(*(index[s] for s in top[a])) if top[a] else set()
@@ -300,9 +344,34 @@ def similar_pairs(posts: dict[str, dict], queries: dict[str, set]) -> dict[tuple
             q = _overlap(qa, qb) if qa and qb else None
             if q is not None and q == 0 and min(len(qa), len(qb)) >= QUERY_VETO:
                 continue          # both pages are found, never for the same query: two topics
-            if t >= TITLE_MIN or (q is not None and q >= QUERY_MIN and t >= TITLE_QUERY_MIN):
-                out[(a, b)] = {"cosine": round(cos, 3), "title": round(t, 2), "queries": None if q is None else round(q, 2)}
+            shared = q is not None and q >= QUERY_MIN
+            pcos = TfIdf.cosine(prose.vectors.get(a) or {}, prose.vectors.get(b) or {})
+            if not shared and pcos < PROSE_MIN:
+                continue          # no shared queries: the prose itself must say the same things
+            if t >= TITLE_MIN or (shared and t >= TITLE_QUERY_MIN):
+                out[(a, b)] = {"cosine": round(cos, 3), "prose": round(pcos, 3), "title": round(t, 2),
+                               "queries": None if q is None else round(q, 2)}
     return out
+
+
+def _title_seq(title: str) -> list[str]:
+    from .links import content_stems
+    return list(content_stems(re.split(r"\s+\|\s+", title or "")[0]))
+
+
+def _title_stems(title: str) -> set[str]:
+    return set(_title_seq(title))
+
+
+def template_stems(seqs: list[list[str]]) -> set[str]:
+    """The stems of a site's title templates: every stem of a run of 3 stems found in TEMPLATE_TITLES titles or more
+    ("... What the Comparison Means and Where It Stops", "...: Calculation, Meaning and Limits"), and every stem in
+    TEMPLATE_SHARE of the titles (at least TEMPLATE_MIN). Two titles that share only their template share no topic."""
+    runs = Counter(r for s in seqs for r in {tuple(s[i:i + 3]) for i in range(len(s) - 2)})
+    out = {w for r, n in runs.items() if n >= TEMPLATE_TITLES for w in r}
+    df = Counter(w for s in seqs for w in set(s))
+    least = max(TEMPLATE_MIN, TEMPLATE_SHARE * len(seqs))
+    return out | {w for w, n in df.items() if n >= least}
 
 
 def clusters(pages: dict[str, dict], pairs: dict) -> list[dict]:
@@ -358,35 +427,82 @@ def product_review(title: str) -> bool:
     return bool(re.search(r"\breview\b", title or "", re.I)) or ymyl_review(title)
 
 
+NOT_ITEM = ("top", "best", "of", "for", "in", "and", "with", "over", "under", "than", "the", "to", "at", "by", "from",
+            "only", "just", "all", "every", "these", "our", "my", "since", "after", "before", "until", "about", "around")
+ITEM = re.compile(r"\b([A-Za-z][A-Za-z'’-]*)\s+(\d{1,4}[A-Za-z]?)\b((?:\s*(?:,|&|\+|/|\band\b|\bor\b|\bvs\.?)\s*\d{1,4}[A-Za-z]?\b)*)")
+MODEL = re.compile(r"\b(?!(?:top|best)\d)([A-Za-z]{1,3}\d{1,4}[A-Za-z]{0,2}|[A-Za-z]{2,10}-\d{1,3}[A-Za-z]?)\b", re.I)
+VERSUS = re.compile(r"\s+(?:vs\.?|versus|compared (?:to|with))\s+", re.I)
+
+
+def _fresh_year(n: str) -> bool:
+    """A year that dates the article ("2026 Guide", "Feng Shui 2026"), not a model ("Ultraboost 2020")."""
+    y = date.today().year
+    return bool(re.fullmatch(r"(?:19|20)\d\d", n)) and y - FRESH_BACK <= int(n) <= y + 1
+
+
 def identifiers(title: str) -> set[str]:
-    """Model or item numbers in a title: a number right after a word ("Race 2", "Path 6", "Series 9"), not a year, not
-    a list count ("Top 10", "50 Prompts")."""
+    """Model or item numbers in a title: a number right after a word ("Race 2", "Path 6", "Life Path 1 & 11"), a model
+    code ("S23", "GPT-4"), a year that names a model ("Ultraboost 2020"); never a recent year, never a list count
+    ("Top 10", "50 Prompts")."""
+    t = title or ""
     out = set()
-    for m in re.finditer(r"\b([A-Za-z][A-Za-z'’-]*)\s+(\d{1,4}[A-Za-z]?)\b", title or ""):
-        if re.fullmatch(r"(?:19|20)\d\d", m.group(2)):
+    for m in ITEM.finditer(t):
+        if m.group(1).lower() in NOT_ITEM:
             continue
-        if m.group(1).lower() not in ("top", "best", "of", "for", "in", "and", "with", "over", "under", "than", "the",
-                                      "to", "at", "by", "from", "only", "just", "all", "every", "these", "our", "my"):
-            out.add(m.group(2).lower())
+        for n in [m.group(2), *re.findall(r"\d{1,4}[A-Za-z]?", m.group(3) or "")]:
+            if not _fresh_year(n):
+                out.add(n.lower())
+    out |= {x.lower() for x in MODEL.findall(t)}
     return out
 
 
+def _generic() -> set[str]:
+    return _stems("best top guide review reviews expert tips ultimate complete compared comparison versus vs which better "
+                  "pick picks ranked rated insights meaning meanings explained updated new")
+
+
+def _subject(title: str) -> set[str]:
+    """A title's own words: no review or guide words, no numbers, no site name after a pipe."""
+    t = re.split(r"\s+\|\s+", title or "")[0]
+    return {s for s in _stems(t) - _generic() if not s.isdigit()}
+
+
+def compared(title: str) -> list[set[str]]:
+    """The sides of an "X vs Y" (or "X compared to Y") title, as their own words; [] when it compares nothing."""
+    for seg in re.split(r"\s*[:|(\[–—]\s*|\s+-\s+", title or ""):
+        if VERSUS.search(seg):
+            sides = [_subject(x) for x in VERSUS.split(seg)]
+            return [x for x in sides if x]
+    return []
+
+
+def subject_problem(weak_title: str, keeper_title: str) -> str:
+    """Why the weak post cannot be folded into the keeper whatever their text, or "": different or one-sided model or
+    item numbers (a general page never goes into a page on one item, nor the other way); a comparison whose every side
+    the keeper's title does not name; a product review of another product; a money or health (YMYL) page whose own
+    title words are not all in the keeper's title."""
+    ia, ib = identifiers(weak_title), identifiers(keeper_title)
+    if ia != ib:
+        return "the titles name different models or items" if ia and ib else "only one title names a specific item or number"
+    ks = _stems(keeper_title or "")
+    sides = compared(weak_title)
+    if sides and not all(side <= ks for side in sides):
+        return "a comparison: the keeper's title does not name every side"
+    if product_review(weak_title) and same_product(weak_title, keeper_title) < YMYL_SAME:
+        return ("YMYL product review" if ymyl_review(weak_title) else "product review") + " the keeper does not cover"
+    if YMYL.search(weak_title or "") and not _subject(weak_title) <= ks:
+        return "a money or health (YMYL) page the keeper's title does not fully cover"
+    return ""
+
+
 def same_subject(a: dict, b: dict) -> bool:
-    """False when two posts cannot be one topic whatever their text: different model or item numbers, or a product
-    review whose product the other post's title does not name."""
+    """Can the two posts be one topic, one folded into the other in either direction (subject_problem)?"""
     ta, tb = a.get("title") or "", b.get("title") or ""
-    if different_items(ta, tb):
-        return False
-    if product_review(ta) or product_review(tb):
-        best = max(same_product(ta, tb, b.get("heads")) if product_review(ta) else 0.0,
-                   same_product(tb, ta, a.get("heads")) if product_review(tb) else 0.0)
-        return best >= YMYL_SAME
-    return True
+    return not subject_problem(ta, tb) or not subject_problem(tb, ta)
 
 
 def different_items(a: str, b: str) -> bool:
-    ia, ib = identifiers(a), identifiers(b)
-    return bool(ia and ib and not ia & ib)
+    return identifiers(a) != identifiers(b)
 
 
 def same_product(weak_title: str, keeper_title: str, keeper_heads=None) -> float:
@@ -431,7 +547,7 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
     audit_in = prune.inlinks({k: {"links": _list(r.get("links"))} for k, r in audit.items()})
     pruned = {norm_url(r["url"]) for r in prune.records(site.domain) if r.get("result") in ("noindexed", "already", "saving", "revert_failed")}
     recs = records(site.domain)
-    keepers_of = {norm_url((r.get("keeper") or {}).get("url") or "") for r in recs if r.get("result") in ACTIVE}
+    keepers_of = active_keepers(site.domain, recs)
     pages = {}
     for k, e in posts.items():
         url = e["link"]
@@ -480,7 +596,8 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
             else:
                 out["merges"].append({"keeper": kp["url"], "keeper_id": kp["post_id"], "weak": wp_["url"],
                                       "cluster": [kp["url"], *(pages[x]["url"] for x in g["weak"])],
-                                      "weak_id": wp_["post_id"], "rule": rule, "similarity": sim,
+                                      "weak_id": wp_["post_id"], "rule": rule, "similarity": sim, "thin": thin(wp_),
+                                      "thin_class": (wp_["triage"] or {}).get("triage_classification", "") in prune.THIN_CLASSES,
                                       "query_share": item["query_share"],
                                       "evidence": {"keeper": cl["keeper_evidence"], "weak": item["evidence"]}})
         out["clusters"].append(cl)
@@ -563,13 +680,20 @@ def weak_problem(p: dict, kp: dict, day: date, saves: dict, blocked: set, pruned
         return "navigation not read"
     if k in nav:
         return "in the navigation"
-    if product_review(p["title"]) and same_product(p["title"], kp["title"], kp.get("heads")) < YMYL_SAME:
-        return ("YMYL product review" if ymyl_review(p["title"]) else "product review") + " the keeper does not cover"
-    if different_items(p["title"], kp["title"]):
-        return "the titles name different models or items"
+    if why := subject_problem(p["title"], kp["title"]):
+        return why
     if (p.get("affiliate_links") or 0) > 0 and kp.get("affiliate_links") == 0:
         return "affiliate links would be lost (the keeper has none)"
+    if not thin(p) and (p.get("words") or 0) * MOVED_SHARE > WORDS_CAP:
+        return f"not thin ({p.get('words')} words): at most {WORDS_CAP} words move, under {MOVED_SHARE:.0%} of it"
     return ""
+
+
+def thin(p: dict) -> bool:
+    """prune's thin rule: under THIN_WORDS words, or a thin triage class."""
+    w = p.get("words")
+    return (isinstance(w, int) and 0 < w < THIN_WORDS) or \
+        (p.get("triage") or {}).get("triage_classification", "") in prune.THIN_CLASSES
 
 
 # ---------------- content: which sections move, and where ----------------
@@ -741,30 +865,121 @@ def _keep_text(el, inner: str) -> tuple[str | None, int]:
     return (html.escape(t, quote=False) or None), n
 
 
-def render(heading: str, elements: list[tuple[str, str]], gutenberg: bool) -> str:
-    """The moved section as the keeper's editor stores it, every element marked with class MARK."""
+def merge_id(rec_id: str) -> str:
+    import hashlib
+    return hashlib.sha1(rec_id.encode("utf-8")).hexdigest()[:8]
+
+
+def render(heading: str, elements: list[tuple[str, str]], gutenberg: bool, mid: str = "") -> str:
+    """The moved section as the keeper's editor stores it, every element marked with class MARK and MARK_ID + mid (a
+    class, not a data attribute: Gutenberg keeps a block's className and would call a core block with an unknown
+    attribute invalid)."""
     h = html.escape(heading, quote=False)
+    cls = f"{MARK} {MARK_ID}{mid}" if mid else MARK
     if not gutenberg:
-        parts = [f'<h2 class="{MARK}">{h}</h2>']
+        parts = [f'<h2 class="{cls}">{h}</h2>']
         for tag, inner in elements:
-            parts.append(f'<{tag} class="{MARK}">{inner}</{tag}>')
+            parts.append(f'<{tag} class="{cls}">{inner}</{tag}>')
         return "\n\n".join(parts)
-    parts = [f'<!-- wp:heading {{"className":"{MARK}"}} -->\n<h2 class="wp-block-heading {MARK}">{h}</h2>\n<!-- /wp:heading -->']
+    parts = [f'<!-- wp:heading {{"className":"{cls}"}} -->\n<h2 class="wp-block-heading {cls}">{h}</h2>\n<!-- /wp:heading -->']
     for tag, inner in elements:
         if tag == "p":
-            parts.append(f'<!-- wp:paragraph {{"className":"{MARK}"}} -->\n<p class="{MARK}">{inner}</p>\n<!-- /wp:paragraph -->')
+            parts.append(f'<!-- wp:paragraph {{"className":"{cls}"}} -->\n<p class="{cls}">{inner}</p>\n<!-- /wp:paragraph -->')
         elif tag == "h3":
-            parts.append(f'<!-- wp:heading {{"level":3,"className":"{MARK}"}} -->\n<h3 class="wp-block-heading {MARK}">{inner}</h3>\n'
+            parts.append(f'<!-- wp:heading {{"level":3,"className":"{cls}"}} -->\n<h3 class="wp-block-heading {cls}">{inner}</h3>\n'
                          f'<!-- /wp:heading -->')
         else:
             items = re.findall(r"<li>(.*?)</li>", inner, re.S)
             lis = "".join(f"<!-- wp:list-item -->\n<li>{i}</li>\n<!-- /wp:list-item -->" for i in items)
-            attrs = '{"ordered":true,"className":"%s"}' % MARK if tag == "ol" else '{"className":"%s"}' % MARK
-            parts.append(f'<!-- wp:list {attrs} -->\n<{tag} class="wp-block-list {MARK}">{lis}</{tag}>\n<!-- /wp:list -->')
+            attrs = '{"ordered":true,"className":"%s"}' % cls if tag == "ol" else '{"className":"%s"}' % cls
+            parts.append(f'<!-- wp:list {attrs} -->\n<{tag} class="wp-block-list {cls}">{lis}</{tag}>\n<!-- /wp:list -->')
     return "\n\n".join(parts)
 
 
-def prepare(keeper_raw: str, weak_raw: str, keeper_url: str, weak_url: str, unwrap=()) -> dict:
+MARKED = re.compile(r"<(h2|h3|h4|p|ul|ol)\b[^>]*>", re.I)
+
+
+def strip_merge(raw: str, mid: str) -> tuple[str, int]:
+    """The keeper without the elements of merge `mid` (found by their MARK_ID class, whatever was edited inside them
+    since), each with its Gutenberg block comments and the blank line after it; and how many were taken out."""
+    from .fixer import _element_end, mask
+    cls = f"{MARK_ID}{mid}"
+    if not mid or cls not in raw:
+        return raw, 0
+    masked = mask(raw)
+    spans: list[tuple[int, int]] = []
+    for m in MARKED.finditer(raw):
+        if masked[m.start()] != "<" or (spans and m.start() < spans[-1][1]):
+            continue          # inside a comment or an attribute, or inside an element already taken
+        c = re.search(r'\bclass\s*=\s*"([^"]*)"', m.group(0))
+        if not c or cls not in c.group(1).split():
+            continue
+        tag = m.group(1).lower()
+        start, end = m.start(), _element_end(masked, tag, m.start())
+        if end >= len(raw) and not re.search(rf"</{tag}\s*>\s*$", raw[:end], re.I):
+            continue          # no end tag: left, and reported (the class stays in the content)
+        lead = re.search(r"<!--\s+wp:[a-z0-9/-]+\s+(\{(?:(?!-->).)*\})\s*-->\s*$", raw[max(0, start - 600):start], re.S)
+        if lead and cls in lead.group(1):
+            start = max(0, start - 600) + lead.start()
+            close = re.match(r"\s*<!--\s+/wp:[a-z0-9/-]+\s+-->", raw[end:])
+            if close:
+                end += close.end()
+        if raw[end:end + 2] == "\n\n":
+            end += 2
+        spans.append((start, end))
+    for s, e in reversed(spans):
+        raw = raw[:s] + raw[e:]
+    return raw, len(spans)
+
+
+def unlink(raw: str, base: str, target: str) -> tuple[str, list[dict]]:
+    """The keeper with its own links to `target` (the weak post) unwrapped, the anchor text kept (an engine Related line
+    to it goes whole): after the redirect, internal_redirect would point them at the keeper itself. Returns the new
+    raw and what changed, as {"before", "old", "new", "after"} (40 characters each side, in the new content), which
+    relink puts back."""
+    from .fixer import A_START, anchor_tags, mask, prose_paragraphs, related_para_at
+    masked = mask(raw)
+    spans = [(pm.start(), pm.end()) for pm, _ in prose_paragraphs(raw, masked)]
+    want = exact_key(target)
+    edits = []
+    for start, attrs in anchor_tags(raw):
+        href = attrs.get("href")
+        if not href or href[0] is None or not any(s <= start < e for s, e in spans):
+            continue
+        if exact_key(urljoin(base, html.unescape(href[0]).strip()).split("#")[0]) != want:
+            continue
+        if span := related_para_at(raw, start):
+            edits.append((span[0], span[1], ""))
+            continue
+        tag_end = masked.index(">", start) + 1
+        close = re.compile(r"</a\s*>", re.I).search(masked, tag_end)
+        nxt = A_START.search(masked, tag_end)
+        if not close or (nxt and nxt.start() < close.start()):
+            continue
+        edits.append((start, close.end(), raw[tag_end:close.start()]))
+    out = []
+    for s, e, new in sorted(set(edits), reverse=True):
+        old = raw[s:e]
+        raw = raw[:s] + new + raw[e:]
+        out.append({"before": raw[max(0, s - 40):s], "old": old, "new": new, "after": raw[s + len(new):s + len(new) + 40]})
+    return raw, out
+
+
+def relink(raw: str, changes: list[dict]) -> tuple[str, int]:
+    """Put back what unlink changed, each where its text and context are found exactly once; how many were not."""
+    missed = 0
+    for c in changes:
+        needle, back = c["before"] + c["new"] + c["after"], c["before"] + c["old"] + c["after"]
+        if raw.count(back) == 1:
+            continue          # already there (the save that took it out never landed)
+        if needle and raw.count(needle) == 1:
+            raw = raw.replace(needle, back, 1)
+        else:
+            missed += 1
+    return raw, missed
+
+
+def prepare(keeper_raw: str, weak_raw: str, keeper_url: str, weak_url: str, unwrap=(), mid: str = "") -> dict:
     """Which sections of the weak post move into the keeper, and the keeper's new content: {"moved": [{"heading",
     "words", "left_out", "claims_dropped"}], "skipped": [{"heading", "why"}], "words", "insert_before" (the keeper
     heading), "position", "inserted" (the exact text added), "content" (the keeper's new raw content, or None when
@@ -815,7 +1030,7 @@ def prepare(keeper_raw: str, weak_raw: str, keeper_url: str, weak_url: str, unwr
             continue
         out["words"] += words
         out["moved"].append({"heading": head, "words": words, "left_out": sorted(set(left)), "claims_dropped": dropped})
-        blocks.append(render(head, elements, "<!-- wp:" in keeper_raw))
+        blocks.append(render(head, elements, "<!-- wp:" in keeper_raw, mid))
     if not blocks:
         out["why"] = "no section of the weak post covers something the keeper lacks: redirect only"
         return out
@@ -1032,8 +1247,11 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     rec = {"id": f"{KIND}-{norm_url(m['weak'])}-{day}", "date": str(day), "fix": KIND, "url": m["weak"],
            "keeper": {"url": m["keeper"]}, "weak": {"url": m["weak"]}, "rule": m["rule"], "similarity": m["similarity"],
            "query_share": m.get("query_share"), "evidence": m["evidence"], "backlinks": BACKLINKS, "result": "skipped"}
+    rec["merge_id"] = mid = merge_id(rec["id"])
     if norm_url(m["weak"]) == norm_url(m["keeper"]) or not path_of(m["weak"]).strip("/"):
         return {**rec, "detail": "the keeper itself or the homepage: never redirected"}
+    if len(path_of(m["weak"])) > MAX_PATH:
+        return {**rec, "detail": f"the old path is over {MAX_PATH} characters: the helper's map does not take it"}
     kpost, wpost = wp.find(m["keeper"]), wp.find(m["weak"])
     if not kpost or not wpost:
         return {**rec, "detail": "keeper or weak post not published at its address"}
@@ -1063,12 +1281,8 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     rec["affiliate_links"] = {"weak": weak_aff, "keeper": keeper_aff, "moved": 0}
     if weak_aff and not keeper_aff:
         return {**rec, "detail": f"the weak post has {weak_aff} affiliate link(s) and the keeper none: they would be lost"}
-    if product_review(wpost["title"]):
-        heads = [_text(x.group(2)) for x in ANY_HEAD.finditer(kpost["raw"])]
-        if same_product(wpost["title"], kpost["title"], heads) < YMYL_SAME:
-            return {**rec, "detail": "a product review the keeper does not cover"}
-    if different_items(wpost["title"], kpost["title"]):
-        return {**rec, "detail": "the titles name different models or items"}
+    if why := subject_problem(_text(wpost["title"]), _text(kpost["title"])):
+        return {**rec, "detail": why}
     # both live before anything is written: the weak address serves the weak post, the keeper is fine
     pre, how = _twice(keeper_live, m["keeper"], [])
     if not pre:
@@ -1077,12 +1291,21 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     wl = _fetch(m["weak"])
     if wl.status != 200 or wpost["id"] not in {i for _, i in post_ids(wl.text)}:
         return {**rec, "result": "deferred", "detail": f"the weak address does not answer 200 naming post {wpost['id']} (HTTP {wl.status or wl.error})"}
-    prep = prepare(kpost["raw"], wpost["raw"], m["keeper"], m["weak"], unwrap=m.get("cluster") or ())
+    # the keeper's own links to the weak post go (their text stays): after the redirect they would point at itself
+    kraw, unlinked = unlink(kpost["raw"], m["keeper"], m["weak"])
+    prep = prepare(kraw, wpost["raw"], m["keeper"], m["weak"], unwrap=m.get("cluster") or (), mid=mid)
+    content = prep["content"] if prep["content"] is not None else (kraw if unlinked else None)
     rec["moved"] = prep["moved"]
     rec["skipped_sections"] = prep["skipped"]
     rec["words_added"] = prep["words"]
+    rec["unlinked"] = unlinked
     if prep.get("why"):
         rec["content_note"] = prep["why"]
+    weak_words = _words(_text(wpost["raw"]))
+    rec["weak_words"] = weak_words
+    if not (m.get("thin_class") or 0 < weak_words < THIN_WORDS) and prep["words"] < MOVED_SHARE * weak_words:
+        return {**rec, "detail": f"not thin ({weak_words} words) and {prep['words']} of them would move "
+                                 f"(under {MOVED_SHARE:.0%}): its content would be lost"}
     path = path_of(m["weak"])
     rec["redirect"] = {"via": red.via, "path": path, "key": redirect_key(path), "post_id": kpost["id"]}
     rec["keeper_backup"] = _backup(site, kpost["id"], day, {"post_id": kpost["id"], "kind": "posts", "url": m["keeper"],
@@ -1095,24 +1318,26 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     rec["steps"] = []
     rec["result"] = "saving"
     rec["inserted"] = prep["inserted"]     # before the save: a save that raised or a stopped run may still have landed
-    if prep["content"] is not None:
+    if content is not None:
         rec["steps"].append("keeper_save_sent")
     _save_record(site.domain, rec)          # on file before the first write: a crash still counts and is settled
     try:
         fail = ""
-        if prep["content"] is not None:
+        if content is not None:
             try:
-                saved = wp.save("posts", kpost["id"], prep["content"])
+                saved = wp.save("posts", kpost["id"], content)
             except Exception as exc:
                 saved, fail = None, f"keeper save failed: {type(exc).__name__}: {str(exc)[:120]}"
                 rec["steps"].append("keeper_save_raised")
             if saved is not None:
                 rec["steps"].append("keeper_saved")
-                rec["keeper_saves"].append(_gmt_of(wp, kpost["id"]))
-                if saved != prep["content"]:
+                rec["keeper_saves"].append(_save_entry(wp, kpost["id"], day, True))
+                rec["keeper_saved_sha"] = _sha(saved)
+                if saved != content:
                     # WordPress stored something else than what was sent: only the inserted part may differ
-                    pre_, post_ = prep["content"][:prep["position"]], prep["content"][prep["position"] + len(prep["inserted"]):]
-                    if saved.startswith(pre_) and saved.endswith(post_) and len(saved) > len(pre_) + len(post_):
+                    at = prep["position"]
+                    pre_, post_ = (content[:at], content[at + len(prep["inserted"]):]) if at is not None else ("", "")
+                    if at is not None and saved.startswith(pre_) and saved.endswith(post_) and len(saved) > len(pre_) + len(post_):
                         rec["inserted"] = saved[len(pre_):len(saved) - len(post_)]
                     else:
                         fail = "WordPress stored the keeper with other changes than the moved sections"
@@ -1158,7 +1383,7 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
                                                 f"{path} answers 301 to the keeper; post {wpost['id']} is a draft")
             return rec
         rec["detail"] = fail
-        undo = _undo(wp, red, rec)
+        undo = _undo(wp, red, rec, day)
         rec["undo"] = undo
         rec["result"] = "reverted" if undo["ok"] else "restore_failed"
     finally:
@@ -1170,83 +1395,126 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     return rec
 
 
-def _gmt_of(wp, pid: int) -> str:
-    """The keeper's modified time (UTC) after a save, read back from WordPress; the day (UTC) when it cannot be read,
-    which explains the save a day either side (prune.EXPLAIN_DAYS)."""
-    from datetime import datetime, timezone
-    try:
-        st = _state(wp, "posts", pid) or {}
-        if prune._utc(st.get("modified_gmt")):
-            return str(st["modified_gmt"])
-    except Exception:
-        pass
-    return str(datetime.now(timezone.utc).date())
+def _sha(text: str) -> str:
+    import hashlib
+    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()
 
 
-def _undo(wp, red: Redirects, rec: dict) -> dict:
-    """Put the weak post back, take the redirect out, take the moved sections out of the keeper. In that order: the
-    old address is never left answering 404 (the helper's redirect serves only while the post is unpublished).
-    Returns {"ok", "weak", "redirect", "keeper"} (each "restored", "nothing to do" or why it failed)."""
-    out = {"weak": "", "redirect": "", "keeper": ""}
-    w, before = rec.get("weak") or {}, rec.get("weak_before") or {}
-    # 1. the weak post published again with its slug, read back
-    try:
-        st = wp.post_state("posts", w["post_id"])
-        if st is None:
-            out["weak"] = f"post {w['post_id']} not found"
-        elif st.get("status") == before.get("status") and st.get("slug") == before.get("slug"):
-            out["weak"] = "nothing to do"
-        else:
-            got = wp.set_status("posts", w["post_id"], before.get("status") or "publish", slug=before.get("slug"))
-            back = wp.post_state("posts", w["post_id"]) or {}
-            off = [k for k in ("status", "slug", "link") if before.get(k) and back.get(k) != before.get(k)]
-            out["weak"] = "restored" if got == before.get("status") and not off else \
-                f"reads back {', '.join(f'{k} {back.get(k)!r}' for k in off) or got}"
-    except Exception as exc:
-        out["weak"] = f"{type(exc).__name__}"
-    weak_ok = out["weak"] in ("restored", "nothing to do")
-    # 2. the redirect, only once the post answers at its address again (else the address would 404)
-    r = rec.get("redirect") or {}
-    if not weak_ok:
-        out["redirect"] = "kept: the weak post is not published again, the old address keeps its 301"
-    elif r.get("path"):
-        listing = red.listing()
-        if listing is not None and r.get("key", redirect_key(r["path"])) not in listing:
-            out["redirect"] = "nothing to do"
-        else:
-            why = red.remove(r["path"])
-            out["redirect"] = "restored" if not why else why
-    else:
-        out["redirect"] = "nothing to do"
-    # 3. the moved sections out of the keeper (exactly what was inserted, found once)
-    k, ins = rec.get("keeper") or {}, rec.get("inserted") or ""
-    steps = rec.get("steps") or []
-    if not ins or not ({"keeper_saved", "keeper_save_raised", "keeper_save_sent"} & set(steps)):
+def _save_entry(wp, pid: int, day: date, moved: bool) -> dict:
+    """One keeper save for the record: {"day" (the run's day: the holds count from it), "at" (the modified time read
+    back from WordPress, when the save moved it), "moved"}."""
+    at = None
+    if moved:
+        try:
+            st = _state(wp, "posts", pid) or {}
+            at = str(st["modified_gmt"]) if prune._utc(st.get("modified_gmt")) else None
+        except Exception:
+            at = None
+    return {"day": str(day), "at": at, "moved": moved}
+
+
+def clean_keeper(raw: str, rec: dict) -> tuple[str | None, str]:
+    """The keeper without this merge: its marked elements out (by their merge id, whatever was edited inside them), its
+    links to the weak post back where their context is found. (None, why) when that cannot be done safely: marks of
+    this merge left after the cut, or a moved heading still on the page without its mark."""
+    mid = rec.get("merge_id") or ""
+    if not mid:
+        return None, "no merge id on record: the moved sections are taken out by hand"
+    new, n = strip_merge(raw, mid)
+    if f"{MARK_ID}{mid}" in new:
+        return None, "the keeper changed since the merge: elements of this merge are left after the cut"
+    if not n and rec.get("moved"):
+        page = _plain(_text(new))
+        still = [x["heading"] for x in rec["moved"] if _plain(x["heading"]) in page]
+        if still and "keeper_saved" in (rec.get("steps") or []):
+            return None, f"the keeper changed since the merge: {still[0]!r} is there without this merge's mark"
+    new, missed = relink(new, rec.get("unlinked") or [])
+    return new, (f"{missed} link(s) to the weak post not put back (their text changed)" if missed else "")
+
+
+def _undo(wp, red: Redirects, rec: dict, day: date | None = None) -> dict:
+    """Take this merge out of the keeper first (only what carries its merge id), then publish the weak post again with
+    its slug, then take the redirect out. The keeper goes first so the moved words are never on two live pages; when
+    the keeper cannot be cleaned, nothing else is touched (the old address keeps its 301 to the keeper that holds the
+    words). The redirect goes last: the old address is never left answering 404 (the helper serves it only while the
+    post is unpublished). Returns {"ok", "keeper", "weak", "redirect", "note"} (each "restored", "nothing to do" or why
+    not). Saves keep the keeper's modified date where the helper offers it (taking the merge out adds nothing).
+    WordPress fires its publish hooks when the post is published again (docs/engine-contracts.md C14)."""
+    day = day or date.today()
+    out = {"keeper": "", "weak": "", "redirect": "", "note": ""}
+    k, w, before = rec.get("keeper") or {}, rec.get("weak") or {}, rec.get("weak_before") or {}
+    # 1. the keeper: this merge's elements out, its links back
+    steps = set(rec.get("steps") or [])
+    if not ({"keeper_saved", "keeper_save_raised", "keeper_save_sent"} & steps):
         out["keeper"] = "nothing to do"
     else:
         try:
             post = wp.get("posts", k["post_id"])
             raw = (post or {}).get("raw")
-            backup = _backup_content(rec) if rec.get("keeper_restore") == "whole backup" else None
             if raw is None:
                 out["keeper"] = "the keeper could not be read"
-            elif backup is not None:
-                # WordPress changed more than the inserted part on the merge's own save: the whole backup goes back
-                saved = wp.save("posts", k["post_id"], backup)
-                rec.setdefault("keeper_saves", []).append(_gmt_of(wp, k["post_id"]))
-                out["keeper"] = "restored" if saved == backup else "the backup save did not read back equal"
-            elif raw.count(ins) == 1:
-                new = raw.replace(ins, "", 1)
-                saved = wp.save("posts", k["post_id"], new)
-                rec.setdefault("keeper_saves", []).append(_gmt_of(wp, k["post_id"]))
-                out["keeper"] = "restored" if ins not in saved else "the save did not take the sections out"
-            elif raw.count(ins) == 0 and "keeper_saved" not in steps and MARK not in raw:
-                out["keeper"] = "nothing to do"     # the save that raised (or was cut off) never landed
+            elif rec.get("keeper_restore") == "whole backup":
+                backup = _backup_content(rec)
+                if backup is None:
+                    out["keeper"] = "the backup could not be read"
+                elif raw == backup:
+                    out["keeper"] = "nothing to do"
+                elif _sha(raw) != rec.get("keeper_saved_sha"):
+                    out["keeper"] = "the keeper changed since the merge: the whole backup is not put back over it"
+                else:
+                    saved = wp.save("posts", k["post_id"], backup, keep_modified=True)
+                    rec.setdefault("keeper_saves", []).append(_save_entry(wp, k["post_id"], day, False))
+                    out["keeper"] = "restored" if saved == backup else "the backup save did not read back equal"
             else:
-                out["keeper"] = "the keeper changed since the merge: the moved sections are not found exactly once"
+                new, why = clean_keeper(raw, rec)
+                if new is None:
+                    out["keeper"] = why
+                else:
+                    out["note"] = why
+                    if new == raw:
+                        out["keeper"] = "nothing to do"    # the save that raised (or was cut off) never landed
+                    else:
+                        saved = wp.save("posts", k["post_id"], new, keep_modified=True)
+                        rec.setdefault("keeper_saves", []).append(_save_entry(wp, k["post_id"], day, False))
+                        out["keeper"] = "restored" if f"{MARK_ID}{rec['merge_id']}" not in saved else \
+                            "the save did not take the sections out"
         except Exception as exc:
             out["keeper"] = f"{type(exc).__name__}"
-    out["ok"] = all(v in ("restored", "nothing to do") for v in (out["weak"], out["redirect"], out["keeper"]))
+    keeper_ok = out["keeper"] in ("restored", "nothing to do")
+    # 2. the weak post published again with its slug, read back (only once the keeper no longer holds its words)
+    try:
+        st = wp.post_state("posts", w["post_id"])
+        if st is None:
+            out["weak"] = f"post {w['post_id']} not found"
+        elif rec.get("result") == "owner_restored" and st.get("status") == "publish":
+            out["weak"] = "nothing to do"         # the owner published it again: never touched
+        elif st.get("status") == before.get("status") and st.get("slug") == before.get("slug"):
+            out["weak"] = "nothing to do"
+        elif not keeper_ok:
+            out["weak"] = "kept as a draft: the keeper still holds its words"
+        else:
+            got = wp.set_status("posts", w["post_id"], before.get("status") or "publish", slug=before.get("slug"))
+            back = wp.post_state("posts", w["post_id"]) or {}
+            off = [x for x in ("status", "slug", "link") if before.get(x) and back.get(x) != before.get(x)]
+            out["weak"] = "restored" if got == before.get("status") and not off else \
+                f"reads back {', '.join(f'{x} {back.get(x)!r}' for x in off) or got}"
+    except Exception as exc:
+        out["weak"] = f"{type(exc).__name__}"
+    weak_ok = out["weak"] in ("restored", "nothing to do")
+    # 3. the redirect, only once the post answers at its address again (else the address would 404)
+    r = rec.get("redirect") or {}
+    if not r.get("path"):
+        out["redirect"] = "nothing to do"
+    else:
+        listing = red.listing()
+        if listing is not None and r.get("key", redirect_key(r["path"])) not in listing:
+            out["redirect"] = "nothing to do"
+        elif not weak_ok:
+            out["redirect"] = "kept: the weak post is not published again, the old address keeps its 301"
+        else:
+            why = red.remove(r["path"])
+            out["redirect"] = "restored" if not why else why
+    out["ok"] = all(v in ("restored", "nothing to do") for v in (out["keeper"], out["weak"], out["redirect"]))
     return out
 
 
@@ -1275,9 +1543,9 @@ def verify(wp, red: Redirects, rec: dict) -> bool | None:
     listing = red.listing()
     if w is None or listing is None:
         return None
-    ins = rec.get("inserted") or ""
+    marked = f"{MARK_ID}{rec.get('merge_id')}" in (k or {}).get("raw", "")
     if w.get("status") != "draft" or (rec.get("redirect") or {}).get("key") not in listing or not k \
-            or (ins and k["raw"].count(ins) != 1):
+            or (bool(rec.get("moved")) and not marked):
         return False
     ok, _ = _twice(old_live, rec["url"], rec["keeper"]["url"])
     if not ok:
@@ -1302,7 +1570,7 @@ def reconcile(ctx: Ctx, site: Site, wp, red: Redirects | None, apply: bool = Tru
         if ok:
             rec.update(result="merged", detail="settled after a stopped run: in place and live")
         else:
-            rec["undo"] = _undo(wp, red, rec)
+            rec["undo"] = _undo(wp, red, rec, ctx.day)
             rec["result"] = "reverted" if rec["undo"]["ok"] else "restore_failed"
             rec["detail"] = "after a stopped run the merge was not fully in place: undone"
             if rec["result"] == "restore_failed":
@@ -1328,6 +1596,32 @@ def forget_old(site: Site, urls: list[str]) -> None:
             pass
 
 
+def watch(ctx: Ctx, site: Site, wp) -> int:
+    """Merges whose weak post someone published again by hand: recorded `owner_restored`, never touched again by the
+    engine (no new merge of that post, no automatic undo). The keeper still holds the moved sections, so the owner is
+    told; `aeo unmerge` takes them out. Returns how many were found."""
+    n = 0
+    for rec in [r for r in records(site.domain) if r.get("result") == "merged"]:
+        try:
+            st = wp.post_state("posts", rec["weak"]["post_id"])
+        except Exception:
+            continue
+        if not st or st.get("status") != "publish":
+            continue
+        moved = len(rec.get("moved") or [])
+        rec = {**rec, "result": "owner_restored", "owner_restored": str(ctx.day),
+               "detail": f"the weak post is published again, not by the engine: left as it is; the keeper still holds "
+                         f"{moved} moved section(s)"}
+        _save_record(site.domain, rec)
+        store.add_action(site.domain, f"{path_of(rec['url'])} is published again after its merge into "
+                         f"{path_of(rec['keeper']['url'])}" + (f": the keeper still holds its {moved} moved section(s); "
+                         f"`python -m aeo unmerge {rec['url']} --site {site.domain}` takes them out" if moved else ""),
+                         f"fix:{KIND}", ctx.owner, link=rec["url"], evidence=f"data/consolidate/{site.domain}.json",
+                         when=ctx.day, key=f"consolidate-owner-{site.domain}-{rec['weak'].get('post_id')}")
+        n += 1
+    return n
+
+
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     day = ctx.day
     enabled = KIND in ctx.cfg.fixes_for(site)
@@ -1343,17 +1637,31 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             settle = reconcile(ctx, site, wp, red, apply=site.domain not in control.settings()["paused"])
         else:
             settle["open"] = sum(1 for r in records(site.domain) if r.get("result") == "saving")
+    restored = 0
+    if apply and any(r.get("result") == "merged" for r in records(site.domain)) and auth_for(site.domain):
+        wp = wp or WordPress(site.domain)
+        restored = watch(ctx, site, wp)
     p = plan(site, day)
     merges = p["merges"]
     out = {"share": p["share"], "clusters": len(p["clusters"]), "planned": len(merges), "applied": 0,
            "blockers": p["blockers"], "skipped": p["skipped"]}
     if settle["settled"] or settle["open"]:
         out["settled"], out["unsettled"] = settle["settled"], settle["open"]
+    if restored:
+        out["owner_restored"] = restored
     recs = records(site.domain)
-    done = {norm_url(r["url"]) for r in recs if r.get("result") in ACTIVE + ("unmerged",)}
+    done = {norm_url(r["url"]) for r in recs if r.get("result") in HOLDS_SECTIONS + ("unmerged",)}
     recent = {norm_url(r["url"]) for r in recs if r.get("result") in WRITTEN
               and str(r.get("date", "")) >= str(day - timedelta(days=RETRY_DAYS))}
-    merges = [m for m in merges if norm_url(m["weak"]) not in done | recent]
+    undone = Counter(norm_url(r["url"]) for r in recs if r.get("result") in ("reverted", "restore_failed"))
+    for m in merges:
+        if undone[norm_url(m["weak"])] >= MAX_REVERTS and norm_url(m["weak"]) not in done | recent:
+            store.add_action(site.domain, f"merging {path_of(m['weak'])} into {path_of(m['keeper'])} was undone "
+                             f"{undone[norm_url(m['weak'])]} times by its live checks: the engine stops trying; merge it by "
+                             "hand or leave it", f"fix:{KIND}", ctx.owner, link=m["weak"],
+                             evidence=f"data/consolidate/{site.domain}.json", when=day,
+                             key=f"consolidate-gaveup-{site.domain}-{m.get('weak_id')}")
+    merges = [m for m in merges if norm_url(m["weak"]) not in done | recent and undone[norm_url(m["weak"])] < MAX_REVERTS]
     store.write_json(store.data("consolidate", "plans", f"{site.domain}.json"), {"date": str(day), **p})
     if not merges:
         return out
@@ -1439,7 +1747,7 @@ def unmerge(ctx: Ctx, site: Site, url: str, apply: bool = True) -> dict:
     slug, the redirect removed, the moved sections taken out of the keeper."""
     from ..wp import WordPress
     rec = next((r for r in reversed(records(site.domain)) if norm_url(r.get("url", "")) == norm_url(url)
-                and r.get("result") in ACTIVE), None)
+                and r.get("result") in HOLDS_SECTIONS), None)
     if rec is None:
         return {"url": url, "result": "absent", "detail": "no merge by the engine on record for this address"}
     if not apply:
@@ -1448,7 +1756,7 @@ def unmerge(ctx: Ctx, site: Site, url: str, apply: bool = True) -> dict:
     red, why = redirect_tool(wp)
     if red is None:
         return {"url": url, "result": "refused", "detail": why}
-    undo = _undo(wp, red, rec)
+    undo = _undo(wp, red, rec, ctx.day)
     rec = {**rec, "undo": undo, "unmerged": str(ctx.day),
            "result": "unmerged" if undo["ok"] else "unmerge_partial"}
     _save_record(site.domain, rec)

@@ -66,8 +66,10 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Posts lead with "Do next", use numbers not adjectives, and respect the line caps (12; DM 4;
   weekly report under 40). DMs go only to the configured owner. Never @-mention anyone.
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
-- Merges (`consolidate`): prose and lists only, never images, boxes, shortcodes or affiliate links; the weak post goes to
-  draft, never trash; the redirect serves only while its address 404s; any failed live check undoes all in reverse.
+- Merges (`consolidate`): thin weak posts only, prose and lists only, never images, boxes, shortcodes or affiliate links;
+  the weak post goes to draft, never trash; the redirect serves only while its address 404s; any failed live check
+  undoes all, keeper first and by the merge's own class (never by matching text); a keeper that cannot be cleaned
+  keeps the post drafted and the redirect. Never auto-undo a post the owner published again (`owner_restored`).
 - The only writes to live sites are the fixes named in `auto_fix` (consolidate and prune_noindex included), on sites whose
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus owner `seo_meta` decisions (text the owner
   typed; the engine never composes titles or descriptions), plus the helper install (`aeo helper`,
