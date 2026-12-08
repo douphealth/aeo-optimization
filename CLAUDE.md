@@ -114,9 +114,13 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Demand briefs cluster query variants into one topic: one page or one section per topic, never per variant; a new
   page is asked at most once per site per 30 days, and an engine draft (`demand_draft`) is a WordPress draft only,
   with first-hand placeholders, never published by the engine.
-- "What works" switches a kind off only on a 99% loss of 5%+ over 20+ pages against a matched control in two weekly
-  runs in a row, outside update holds, never a hygiene kind or consolidation, and never again after the owner switched
-  it back on.
+- "What works" switches a fixer kind off only on a 99% loss of 5%+ over 20+ pages in 3+ change weeks (interval
+  clustered by change week) against a matched control, confirmed 6+ days later with new evidence, outside update holds,
+  not on a paused site or a `--no-fix` run, never a hygiene kind, consolidation or refresh, and never again after the
+  owner switched it back on.
+- Demand folds misspelt searches onto the site's spelling and never titles a page or H2 with a typo; a topic Google
+  already maps to one page is an expand brief for that page. A demand draft that WordPress does not keep as a draft
+  is recorded and goes to the owner at once.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
   checks their hashes against `aeo/vendor/MANIFEST.json`.
 

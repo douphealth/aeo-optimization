@@ -215,7 +215,8 @@ def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
     return changes
 
 
-def run(ctx: Ctx, site: Site) -> dict:
+def run(ctx: Ctx, site: Site, write: bool = True) -> dict:
+    """`write` False (--no-fix): measured and reported, no switch-off recorded."""
     day = ctx.day
     state = store.read_json(store.data("impact", f"{site.domain}.json"), {}) or {}
     changes = state.get("changes", [])
@@ -268,9 +269,11 @@ def run(ctx: Ctx, site: Site) -> dict:
                    "lifts": [round(x, 3) for x in v["lifts"]], "early": v["early"]}
                for t, v in by_type.items()}
     works = what_works(ctx, site, measured)
-    switched = switch_off(ctx, site, works, prev=state.get("works") if isinstance(state.get("works"), dict) else None)
+    hist = state.get("works_history") if isinstance(state.get("works_history"), dict) else {}
+    switched = switch_off(ctx, site, works, history=hist, write=write)
     store.write_json(store.data("impact", f"{site.domain}.json"), {"updated": str(day), "changes": measured, "by_type": summary,
-                                                                    "works": works})
+                                                                    "works": works,
+                                                                    "works_history": record_history(hist, works, day)})
     done = [m for m in measured if m.get("status") == "measured"]
     mixed = [m for m in done if m.get("confounded")]
     clean = [m for m in done if not m.get("confounded")]
@@ -327,20 +330,28 @@ def run(ctx: Ctx, site: Site) -> dict:
 # site with no tracked change inside the unit's span whose PRE level and PRE-vs-TREND trend (log1p) are closest.
 # Effect per unit = (log1p POST - log1p PRE) of the page minus the same for its controls' mean (difference in
 # differences, so a sitewide swing and the page's own pre-trend are not credited to the change). Per kind: the mean
-# effect over units whose page had any data in the metric, with a t interval (normal approximation with a small-sample
-# correction). Units share controls and dates, so the interval is approximate; that is why a switch-off asks for more
-# than a "hurts" verdict.
+# effect over units whose page had any data in the metric, with a t interval clustered by change week (CR1, G - 1
+# degrees of freedom): units changed in the same week share their dates, controls and any shock that week, so a week
+# counts as one draw. A control is never a page changed in the span, a page changed earlier by the same kind, or the
+# source post of a link fix.
 #
 # Verdict per kind and site, on clicks (impressions when fewer than WORK_MIN_PAGES pages have clicks): not enough data
-# (fewer than WORK_MIN_PAGES units with a full POST window), helps / hurts (95% interval above / below 0), no effect.
-# Automatic switch-off (control.record, by "engine:impact", shown on the dashboard and undone there): "hurts" with the
-# 99% interval wholly below a SWITCH_MIN_LOSS loss in this and the previous weekly run, impressions not helped, outside
-# every update hold, only for a kind the site has switched on and that control.FIXES knows, never for a hygiene kind or
-# consolidation (OWNER_ONLY), and never again after the owner switched it back on. "No effect" only reports.
+# (fewer than WORK_MIN_PAGES units with a full POST window, or fewer than WORK_MIN_WEEKS distinct change weeks), helps /
+# hurts (95% interval above / below 0), no effect.
+# Automatic switch-off (control.record, by "engine:impact", shown on the dashboard and undone there), all of: "hurts"
+# with the 99% interval wholly below a SWITCH_MIN_LOSS loss and impressions not helped; a "hurts" verdict recorded
+# CONFIRM_DAYS+ days earlier (works_history, one entry per day) AND new evidence since (more units than then, or the
+# earlier and later change weeks each showing the loss on their own: a rerun of the same units adds nothing); outside
+# every update hold; the site not paused and the run allowed to write (not --no-fix); only a kind in SWITCHABLE that the
+# site has switched on; never a hygiene kind, consolidation or refresh (OWNER_ONLY); never again after the owner
+# switched it back on. "No effect" only reports.
 
 WORK_KINDS = ("internal_links", "internal_redirect", "internal_404", "meta_trim", "affiliate_rel", "faq_schema",
               "duplicate_draft", "prune_noindex", "content_tier_a", "consolidate", "refresh", "demand_draft")
 WORK_MIN_PAGES = 20
+WORK_MIN_WEEKS = 3            # distinct change weeks (clusters) behind any verdict: one week's shock is one draw
+CONFIRM_DAYS = 6              # a switch-off needs a "hurts" verdict recorded at least this many days before
+HISTORY_KEEP = 12             # verdicts kept per kind (one per day, the latest of the day)
 WORK_WEEKS = 4
 CONTROLS_PER_PAGE = 5
 SWITCH_MIN_LOSS = 0.05        # a switch-off needs the 99% interval below a 5% loss
@@ -349,7 +360,11 @@ ENGINE_BY = "engine:impact"
 HYGIENE = {"affiliate_rel": 'Google asks for rel="sponsored" on affiliate links: required hygiene, reported, never switched off'}
 # measured and reported, but a switch-off is the owner's call: consolidation retires pages by design, so the pages a
 # record names may lose clicks while the site gains
-OWNER_ONLY = {"consolidate": "consolidation retires pages by design: reported for the owner, never switched off by the engine"}
+OWNER_ONLY = {"consolidate": "consolidation retires pages by design: reported for the owner, never switched off by the engine",
+              "refresh": "content refreshes are approved one by one by the owner: reported, never switched off by the engine"}
+# the auto_fix kinds a writer actually reads per page (fixer.py) and that a per-page measurement can judge: only
+# these are ever switched off by the engine. A kind named here only once a writer reads it.
+SWITCHABLE = ("internal_links", "internal_redirect", "internal_404", "meta_trim", "faq_schema", "duplicate_draft")
 NOT_PER_PAGE = {
     "prune_noindex": "a noindexed page leaves the index by design, so its own clicks fall to zero: a per-page effect says "
                      "nothing about the site; counted, not judged",
@@ -442,27 +457,66 @@ def ai_weeks(site: Site) -> dict[str, tuple[dict[str, dict[date, float]], set[da
     return out
 
 
+# Student t quantiles, two-sided 95% and 99% (df 1..30); past 30 the Cornish-Fisher expansion is within 0.1%
+T975 = (12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131,
+        2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042)
+T995 = (63.657, 9.925, 5.841, 4.604, 4.032, 3.707, 3.499, 3.355, 3.250, 3.169, 3.106, 3.055, 3.012, 2.977, 2.947,
+        2.921, 2.898, 2.878, 2.861, 2.845, 2.831, 2.819, 2.807, 2.797, 2.787, 2.779, 2.771, 2.763, 2.756, 2.750)
+
+
 def _t(z: float, df: int) -> float:
-    """Student t quantile from the normal one (Cornish-Fisher, first two terms): within 1% for df >= 10."""
+    """Student t quantile for the normal quantile z (Z95 or Z99) and df degrees of freedom."""
     df = max(df, 1)
+    if df <= 30 and z in (Z95, Z99):
+        return (T975 if z == Z95 else T995)[df - 1]
     return z + (z ** 3 + z) / (4 * df) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df ** 2)
 
 
-def summarize(effects: list[float]) -> dict:
-    """Mean log effect with 95% and 99% intervals, also as % change (exp - 1)."""
+def summarize(effects: list[float], clusters: list | None = None) -> dict:
+    """Mean log effect with 95% and 99% intervals, also as % change (exp - 1). With `clusters` (one label per effect:
+    the change week), the standard error is cluster-robust (CR1) with G - 1 degrees of freedom: units changed in the
+    same week share their dates, their controls and any shock that week, so they count as one draw, not many. Without
+    labels every unit is its own cluster (the plain t interval)."""
     import math
     n = len(effects)
     if not n:
-        return {"n": 0}
+        return {"n": 0, "clusters": 0}
+    labels = list(clusters) if clusters is not None else list(range(n))
     m = sum(effects) / n
-    sd = math.sqrt(sum((e - m) ** 2 for e in effects) / (n - 1)) if n > 1 else 0.0
-    se = sd / math.sqrt(n) if n > 1 else float("inf")
-    lo95, hi95 = m - _t(Z95, n - 1) * se, m + _t(Z95, n - 1) * se
-    lo99, hi99 = m - _t(Z99, n - 1) * se, m + _t(Z99, n - 1) * se
+    sums: dict = {}
+    for e, g in zip(effects, labels):
+        sums[g] = sums.get(g, 0.0) + (e - m)
+    g_n = len(sums)
+    if g_n > 1:
+        var = g_n / (g_n - 1) * sum(s * s for s in sums.values()) / (n * n)
+        se = math.sqrt(var)
+    else:
+        se = float("inf")
+    lo95, hi95 = m - _t(Z95, g_n - 1) * se, m + _t(Z95, g_n - 1) * se
+    lo99, hi99 = m - _t(Z99, g_n - 1) * se, m + _t(Z99, g_n - 1) * se
     pct = lambda x: round(math.exp(x) - 1, 3) if math.isfinite(x) else None
-    return {"n": n, "effect": round(m, 4), "ci95": [round(lo95, 4), round(hi95, 4)] if n > 1 else None,
-            "ci99": [round(lo99, 4), round(hi99, 4)] if n > 1 else None,
-            "effect_pct": pct(m), "ci95_pct": [pct(lo95), pct(hi95)] if n > 1 else None}
+    ok = g_n > 1
+    return {"n": n, "clusters": g_n, "effect": round(m, 4), "ci95": [round(lo95, 4), round(hi95, 4)] if ok else None,
+            "ci99": [round(lo99, 4), round(hi99, 4)] if ok else None,
+            "effect_pct": pct(m), "ci95_pct": [pct(lo95), pct(hi95)] if ok else None}
+
+
+def split_halves(effects: list[float], clusters: list) -> list[float] | None:
+    """The mean effect of the earlier and of the later change weeks (two disjoint groups of weeks, as even in units as
+    the weeks allow), or None with fewer than 2 weeks."""
+    weeks = sorted(set(clusters))
+    if len(weeks) < 2:
+        return None
+    count = {w: sum(1 for c in clusters if c == w) for w in weeks}
+    half, run, cut = sum(count.values()) / 2, 0, weeks[0]
+    for w in weeks[:-1]:
+        run += count[w]
+        cut = w
+        if run >= half:
+            break
+    early = [e for e, c in zip(effects, clusters) if c <= cut]
+    late = [e for e, c in zip(effects, clusters) if c > cut]
+    return [sum(early) / len(early), sum(late) / len(late)] if early and late else None
 
 
 def _windows(d: date) -> dict[str, list[date]]:
@@ -493,6 +547,14 @@ def kind_units(measured: list[dict], site: Site) -> tuple[list[dict], dict[str, 
                  and r.get("result") in ("noindexed", "revert_failed", "interrupted")]
     except Exception:
         pass
+    # a link fix is measured on its target, but it edits its source post too: that page was changed, so it is never a
+    # control for the span, and a unit on it of another kind is mixed
+    for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []:
+        if isinstance(f, dict) and f.get("result") in ("live", "saved", "unverified") and f.get("url") and f.get("target") \
+                and norm_url(str(f["url"])) != norm_url(str(f["target"])):
+            d = _day(f.get("date"))
+            if d:
+                touched.setdefault(norm_url(str(f["url"])), []).append((d, str(f.get("fix") or "")))
     for c in rows:
         d = _day(c.get("date"))
         url = str(c.get("url") or "")
@@ -510,7 +572,9 @@ def kind_units(measured: list[dict], site: Site) -> tuple[list[dict], dict[str, 
 
 
 def unit_effect(u: dict, series: dict, covered: set[date], touched: dict, metric_i: int | None, pool: list[str]) -> float | str:
-    """One unit's difference-in-differences effect on one metric, or why it has none."""
+    """One unit's difference-in-differences effect on one metric, or why it has none. A control is a page with no
+    tracked change inside the unit's span and no change of the unit's kind before it (that page is treated: its
+    effect may still be running)."""
     import math
     w = _windows(u["date"])
     need = w["trend"] + w["pre"] + w["post"]
@@ -525,7 +589,7 @@ def unit_effect(u: dict, series: dict, covered: set[date], touched: dict, metric
     lvl, tr = math.log1p(pre_t), math.log1p(pre_t) - math.log1p(trend_t)
     cands = []
     for c in pool:
-        if c == u["key"] or any(span0 <= d <= span1 for d, _ in touched.get(c, ())):
+        if c == u["key"] or any(span0 <= d <= span1 or (k == u["kind"] and d < span0) for d, k in touched.get(c, ())):
             continue
         pre, trend = _sum(series, c, w["pre"], metric_i), _sum(series, c, w["trend"], metric_i)
         cl, ctr = math.log1p(pre), math.log1p(pre) - math.log1p(trend)
@@ -556,6 +620,7 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict]) -> dict:
             out[kind] = row
             continue
         effects: dict[str, list[float]] = {m: [] for m in sources}
+        weeks: dict[str, list[date]] = {m: [] for m in sources}
         for u in mine:
             w = _windows(u["date"])
             span0, span1 = w["trend"][0], w["post"][-1] + timedelta(days=6)
@@ -572,16 +637,22 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict]) -> dict:
                 e = unit_effect(u, s, wk, touched, i, pools[m])
                 if isinstance(e, float):
                     effects[m].append(e)
+                    weeks[m].append(_monday(u["date"]))
         for m in sources:
-            row[m] = summarize(effects[m])
+            row[m] = summarize(effects[m], weeks[m])
         for m in METRICS:
-            row.setdefault(m, {"n": 0, "why": "no data source"})
+            row.setdefault(m, {"n": 0, "clusters": 0, "why": "no data source"})
         primary = "clicks" if row["clicks"].get("n", 0) >= WORK_MIN_PAGES else "impressions"
         row["primary"] = primary
         p = row[primary]
-        if p.get("n", 0) < WORK_MIN_PAGES:
+        if primary in weeks:
+            row["weeks"] = sorted({str(w) for w in weeks[primary]})
+            halves = split_halves(effects[primary], weeks[primary])
+            row["halves"] = [round(h, 4) for h in halves] if halves else None
+        if p.get("n", 0) < WORK_MIN_PAGES or p.get("clusters", 0) < WORK_MIN_WEEKS:
             row.update(verdict="not enough data",
-                       why=f"{p.get('n', 0)} of {WORK_MIN_PAGES} pages measured over 28 days before and after "
+                       why=f"{p.get('n', 0)} of {WORK_MIN_PAGES} pages, changed in {p.get('clusters', 0)} of "
+                           f"{WORK_MIN_WEEKS} distinct weeks, measured over 28 days before and after "
                            f"({row['waiting']} still in their window, {row['mixed']} mixed with other changes, "
                            f"{row['confounded']} overlap a Google update)")
         elif hold:
@@ -590,17 +661,53 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict]) -> dict:
             lo, hi = p["ci95"]
             row["verdict"] = "helps" if lo > 0 else "hurts" if hi < 0 else "no effect"
             row["why"] = (f"{primary} est. {p['effect_pct']:+.0%} vs matched unchanged pages "
-                          f"(95% CI {p['ci95_pct'][0]:+.0%} to {p['ci95_pct'][1]:+.0%}, n={p['n']})")
+                          f"(95% CI {p['ci95_pct'][0]:+.0%} to {p['ci95_pct'][1]:+.0%}, n={p['n']} pages in "
+                          f"{p['clusters']} change weeks)")
         if kind in HYGIENE:
             row["note"] = HYGIENE[kind]
         out[kind] = row
     return out
 
 
-def switch_off(ctx: Ctx, site: Site, works: dict, prev: dict | None = None) -> list[dict]:
-    """Record an engine decision switching a kind off where it hurts with confidence (see the notes above) and the
-    previous weekly run (`prev`, its works) found it hurting too: one week's noise never switches anything. Each
-    switch-off also goes to the owner inbox. Returns the decisions recorded."""
+def history_entry(row: dict, day: date) -> dict:
+    """What a later run needs to know of this verdict: its day, verdict, units and change weeks."""
+    p = row.get(row.get("primary") or "clicks") or {}
+    return {"day": str(day), "verdict": row.get("verdict"), "n": p.get("n", 0), "clusters": p.get("clusters", 0),
+            "effect": p.get("effect")}
+
+
+def record_history(hist: dict, works: dict, day: date) -> dict:
+    """works_history: kind -> verdicts, one per day (a rerun the same day replaces that day's), newest last."""
+    out = {}
+    for kind in set(hist) | set(works):
+        rows = [h for h in hist.get(kind) or [] if isinstance(h, dict) and h.get("day") != str(day)]
+        if kind in works:
+            rows.append(history_entry(works[kind], day))
+        out[kind] = sorted(rows, key=lambda h: str(h.get("day")))[-HISTORY_KEEP:]
+    return out
+
+
+def confirmed(row: dict, past: list[dict], day: date) -> str:
+    """Why this "hurts" is not yet confirmed ("" when it is): a "hurts" CONFIRM_DAYS+ days before, and new evidence
+    since (more units, or the earlier and the later change weeks each showing the loss on their own)."""
+    import math
+    cut = str(day - timedelta(days=CONFIRM_DAYS))
+    before = [h for h in past if h.get("verdict") == "hurts" and str(h.get("day") or "") <= cut]
+    if not before:
+        return f"kept on: switched off only when a measurement {CONFIRM_DAYS}+ days later agrees"
+    p = row.get(row.get("primary") or "clicks") or {}
+    more = p.get("n", 0) > max(int(h.get("n") or 0) for h in before)
+    halves = row.get("halves") or []
+    split = len(halves) == 2 and all(h <= math.log(1 - SWITCH_MIN_LOSS) for h in halves)
+    if not (more or split):
+        return "kept on: no new evidence since the earlier measurement (the same pages measured again)"
+    return ""
+
+
+def switch_off(ctx: Ctx, site: Site, works: dict, history: dict | None = None, write: bool = True) -> list[dict]:
+    """Record an engine decision switching a kind off where it hurts with confidence and the verdict is confirmed
+    (see the notes above; `history` is works_history before this run). Each switch-off also goes to the owner inbox.
+    Nothing is written when `write` is False (--no-fix) or the site is paused. Returns the decisions recorded."""
     import json
     import math
     from .. import control
@@ -609,27 +716,37 @@ def switch_off(ctx: Ctx, site: Site, works: dict, prev: dict | None = None) -> l
     if getattr(ctx, "cfg", None) is None:     # no configuration to switch (a bare report run)
         return done
     enabled = set(ctx.cfg.fixes_for(site))
-    history = [d for d in control.decisions() if d.get("kind") == "fix"]
+    decisions = [d for d in control.decisions() if d.get("kind") == "fix"]
+    paused = site.domain in (control.settings().get("paused") or [])
     for kind, row in works.items():
         p = row.get(row.get("primary") or "clicks") or {}
         imp = row.get("impressions") or {}
-        if row.get("verdict") != "hurts" or kind in HYGIENE or kind in NOT_PER_PAGE or kind not in control.FIXES \
-                or kind not in enabled or not p.get("ci99"):
+        if row.get("verdict") != "hurts" or kind in HYGIENE or kind in NOT_PER_PAGE or kind not in enabled or not p.get("ci99"):
             continue
         if kind in OWNER_ONLY:
             row["switch"] = OWNER_ONLY[kind]
             continue
-        if ((prev or {}).get(kind) or {}).get("verdict") != "hurts":
-            row["switch"] = "kept on this week: switched off only when the next weekly measurement agrees"
+        if kind not in SWITCHABLE or kind not in control.FIXES:
+            row["switch"] = "reported: the engine switches off only the fixer's own per-page kinds"
+            continue
+        if p.get("clusters", 0) < WORK_MIN_WEEKS:
+            row["switch"] = f"kept on: fewer than {WORK_MIN_WEEKS} distinct change weeks"
             continue
         if p["ci99"][1] >= math.log(1 - SWITCH_MIN_LOSS) or (imp.get("ci95") and imp["ci95"][0] > 0):
             row["switch"] = "kept on: the loss is not certain enough for an automatic switch-off"
             continue
+        why = confirmed(row, list((history or {}).get(kind) or []), ctx.day)
+        if why:
+            row["switch"] = why
+            continue
         target = f"{site.domain}:{kind}"
-        mine = [d for d in history if d.get("target") == target]
-        if any(d.get("by") == ENGINE_BY and d.get("decision") == "disable" for d in mine) and \
-                mine and mine[-1].get("decision") == "enable":
+        mine = [d for d in decisions if d.get("target") == target]
+        first_off = next((i for i, d in enumerate(mine) if d.get("by") == ENGINE_BY and d.get("decision") == "disable"), None)
+        if first_off is not None and any(d.get("decision") == "enable" for d in mine[first_off + 1:]):
             row["switch"] = "kept on: the owner switched it back on after the engine's switch-off"
+            continue
+        if paused or not write:
+            row["switch"] = "would switch off: not written (" + ("site paused" if paused else "--no-fix") + ")"
             continue
         note = json.dumps({"why": row["why"], "primary": row.get("primary"), "n": p.get("n"), "ci99": p.get("ci99"),
                            "day": str(ctx.day)})

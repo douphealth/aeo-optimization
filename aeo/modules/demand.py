@@ -1,9 +1,12 @@
 """Demand (weekly, Thursday): what people search for on Google that no page of the site answers yet, as briefs.
 
-From the stored Search Console page x query windows (the current 28 days, the prior 28 and the archived windows,
-newest first and never overlapping, up to COVERAGE_DAYS), queries are clustered into topics: close variants (word
-order, plurals, "why is my X Y" and "X Y") fall into one group, so a topic gets one page or one section, never one
-page per variant (Google treats pages made per query variation as scaled content abuse, docs/google-2026.md).
+From the stored Search Console page x query windows (the current 28 days, the prior window as search-console-seo
+finds it (gsc.find_prior: the API's, else the archived one), then the other archived windows, newest first and never
+overlapping, up to COVERAGE_DAYS; the brief states the days actually covered), branded queries left out as gsc.py
+does (whole words), misspelt searches folded onto the site's spelling (spell_fold), queries are clustered into topics:
+close variants (word order, plurals, typos, "why is my X Y" and "X Y") fall into one group, so a topic gets one page
+or one section, never one page per variant (Google treats pages made per query variation as scaled content abuse,
+docs/google-2026.md). Titles and H2s use the spelled form; the brief keeps what was searched.
 
 A group is an opportunity when it has MIN_IMPRESSIONS+ impressions over the covered days, no page ranks top 10 for it,
 and no page answers it: the pages Google shows rank beyond 20, or their title, H1 and H2s do not hold the query's
@@ -12,9 +15,12 @@ whose text is close to it (TF-IDF over the audit's page text and, when the fixer
 aeo/corpus.py). Covered and striking-distance groups (11-20 on a page that covers them) are left to refresh and
 search-console-seo.
 
-When a page covers the topic in part (it ranks for the queries with some of their words, or shares half of them), the
-brief says "expand page X with section Y" (preferred: Google asks for the page that already gets a question to answer
-it). Otherwise it is a new-page brief, at most one raised to the owner per site per NEW_PAGE_EVERY_DAYS.
+When a page covers the topic in part (it ranks for the queries with some of their words, gets MAPPED_SHARE of their
+impressions with any of their words, or shares half of them), the brief says "expand page X with section Y" (preferred:
+Google asks for the page that already gets a question to answer it). Otherwise it is a new-page brief, at most one
+raised to the owner per site per NEW_PAGE_EVERY_DAYS. A new-page topic asked before keeps its key when its head query
+shifts (prior_topic). While a Google update holds evaluation (updates.evaluation_hold) briefs are written but nothing
+new is asked and nothing drafted.
 
 Each brief (data/demand/<domain>.json, reports/<day>/demand-<domain>.md): the query group with impressions, clicks
 and position, the nearest existing page, a suggested title, H2s phrased from the real queries (an H2 the page already
@@ -31,8 +37,11 @@ current finding is reported (`current_keys`, C6).
 Drafts (auto_fix kind `demand_draft`, only with an AI provider, on WordPress sites with a WP_AUTH_<DOMAIN> secret and
 only from the autopilot or `--apply`): at most one WordPress post per site per DRAFT_EVERY_DAYS, created with status
 "draft" and checked to be a draft after the save, never published or scheduled by the engine; a new-page draft at most
-once per NEW_PAGE_EVERY_DAYS. The draft carries [ADD YOUR EXPERIENCE: ...] placeholders; a model text that claims
-experience (first person) is refused, and every sentence with a number becomes a [CHECK THIS NUMBER: ...] placeholder.
+once per NEW_PAGE_EVERY_DAYS. The draft carries [ADD YOUR EXPERIENCE: ...] placeholders; a model text or heading that
+claims experience (first person) is refused, every sentence with a number becomes a [CHECK THIS NUMBER: ...]
+placeholder, and every bracket outside those placeholders is an entity, so no shortcode runs. A save WordPress reports
+as anything but a draft is set back and read again; if it still is not a draft, the post id is recorded (it counts
+toward the week) and the owner gets an action and a DM at once.
 A section draft for an existing page is its own draft post: the live post is never touched. The owner adds the
 first-hand input, fact-checks and publishes by hand. Without a provider: briefs only.
 """
@@ -77,27 +86,37 @@ SAME_TOPIC = 0.33              # a new-page topic this close (unweighted) to one
 DRAFT_EVERY_DAYS = 7
 CTR_AT_10 = 0.018             # opportunities.CTR[10]: est. clicks if the answer reached position 10
 SOURCE = "demand"
-FIRST_PERSON = re.compile(r"\b(I|I'm|I've|I'd|I'll)\b|\b(?:we|we've|we're|our|ours|my|mine|me|us)\b", re.I)
-PLACEHOLDER = re.compile(r"\[(?:ADD YOUR [A-Z ]+|CHECK THIS NUMBER):[^\]]*\]")
+MAPPED_SHARE = 0.8             # a topic with this share of its impressions on one page that holds any of its words: expand it
+# first person, case-sensitive where case decides: "us" is the reader and writer, "US" the country; "ME" a state
+FIRST_PERSON = re.compile(r"\b(?:I|I['’]m|I['’]ve|I['’]d|I['’]ll|[Ww]e|[Ww]e['’]ve|[Ww]e['’]re|[Ww]e['’]d|[Oo]ur|[Oo]urs|"
+                          r"[Mm]y|[Mm]ine|[Mm]e|[Mm]yself|[Oo]urselves|us)\b")
+PLACEHOLDER = re.compile(r"\[(?:ADD YOUR [A-Z ]+|CHECK THIS NUMBER):[^\[\]]*\]")
+WORD = re.compile(r"[a-z][a-z0-9']*")
+WORD_SPLIT = re.compile(r"([a-z][a-z0-9']*)")
 
 
 # ---------------- Search Console windows ----------------
 
 def query_windows(domain: str) -> list[tuple[date, date, object]]:
     """The page x query windows to read, newest first and never overlapping, until COVERAGE_DAYS are covered."""
+    from .gsc import find_prior
     f = folder(domain)
     meta = (store.read_json(f / "meta.json", {}) or {}).get("gsc") or {}
-    cands = []
-    for s, e, name in (("start", "end", "gsc_queries.csv"), ("prior_start", "prior_end", "gsc_queries_prior.csv")):
-        try:
-            a, b = date.fromisoformat(str(meta.get(s))), date.fromisoformat(str(meta.get(e)))
-        except ValueError:
-            continue
-        if (f / name).exists():
-            cands.append((a, b, f / name))
-    cands += windows_archived(domain)
+    first = []
+    try:
+        start, end = date.fromisoformat(str(meta.get("start"))), date.fromisoformat(str(meta.get("end")))
+    except ValueError:
+        start = end = None
+    if start and (f / "gsc_queries.csv").exists():
+        first.append((start, end, f / "gsc_queries.csv"))
+        # the prior window as search-console-seo reads it: the API's, else the archived window of the same length
+        # that ends just before the current one (find_prior's fallback)
+        p, a, b, _ = find_prior(domain, start, end, meta)
+        if p is not None:
+            first.append((a, b, p))
+    rest = sorted(windows_archived(domain), key=lambda w: (w[1], w[0]), reverse=True)
     out, days = [], 0
-    for a, b, p in sorted(cands, key=lambda w: (w[1], w[0]), reverse=True):
+    for a, b, p in first + rest:
         if days >= COVERAGE_DAYS:
             break
         if any(a <= y and b >= x for x, y, _ in out):
@@ -114,17 +133,30 @@ def _num(v) -> float:
         return 0.0
 
 
-def load_queries(domain: str, brands: list[str]) -> tuple[dict[str, dict], dict]:
+def brand_terms(site: Site) -> list[str]:
+    """The brand spellings search-console-seo leaves out (gsc.settings_for): the joined form of every brand name, a
+    spaced name only when the site's topics do not use it as a generic phrase ("outdoor misting" on a misting site),
+    and the owner's explicit brand_terms."""
+    from .gsc import settings_for
+    return list(settings_for(site, "", 28).get("brand_terms") or [])
+
+
+def brand_rx(terms: list[str]) -> re.Pattern | None:
+    """Whole words only: "outdoormisting" never matches "outdoor misting system"."""
+    terms = sorted({" ".join(str(t).lower().split()) for t in terms if len(str(t).strip()) >= 3}, key=len, reverse=True)
+    return re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(t) for t in terms) + r")(?![a-z0-9])") if terms else None
+
+
+def load_queries(site: Site) -> tuple[dict[str, dict], dict]:
     """query -> {"impressions", "clicks", "pages": {url: [impressions, clicks, impressions x position]}} over the
-    windows, branded queries left out; and the coverage {"days", "start", "end", "windows"}."""
-    wins = query_windows(domain)
-    compact = [re.sub(r"[^a-z0-9]", "", b.lower()) for b in brands if b]
-    compact = [c for c in compact if len(c) >= 4]
+    windows, branded queries (brand_terms) left out; and the coverage {"days", "start", "end", "windows"}."""
+    wins = query_windows(site.domain)
+    rx = brand_rx(brand_terms(site))
     out: dict[str, dict] = {}
     for _, _, p in wins:
         for r in _read_csv(p):
             q = " ".join(str(r.get("query") or "").lower().split())
-            if not q or any(c in re.sub(r"[^a-z0-9]", "", q) for c in compact):
+            if not q or (rx is not None and rx.search(q)):
                 continue
             imp, clicks, pos = _num(r.get("impressions")), _num(r.get("clicks")), _num(r.get("position"))
             a = out.setdefault(q, {"impressions": 0.0, "clicks": 0.0, "pages": {}})
@@ -283,6 +315,117 @@ def fetch_h2s(url: str) -> list[str] | None:
     return [t for lvl, t in parse(url, got.text, got.status, got.headers).headings if lvl == 2][:40]
 
 
+# ---------------- misspelt searches ----------------
+#
+# A misspelt search ("sustainble cooling", "content switching" for a page on context switching) is the same topic as
+# the spelled one: never a page of its own, and never a title or H2 with the typo. Words of 5+ letters one edit apart
+# inside the word (close_spelling) fold onto the better-attested spelling: the ranking page's title, H1 or slug when
+# they hold half the search's other words; else the site's own headings and text, then the spelling more queries use,
+# only when that spelling appears with another word of the search in a query or a page heading. A word the site
+# itself uses is never folded by the second rule.
+
+def _lev(a: str, b: str, cap: int) -> int:
+    """Edit distance, giving up past `cap`."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        if min(cur) > cap:
+            return cap + 1
+        prev = cur
+    return prev[-1]
+
+
+def close_spelling(a: str, b: str) -> bool:
+    """One edit apart, inside the word: 5+ letters, the same first letter, not the same stem, and not differing only at
+    the end ("planted"/"planter", "grade"/"grader", "plane"/"plant" are other words, not typos). Measured on the
+    portfolio's queries, two edits joined different words ("companion"/"comparison", "standing"/"stacking")."""
+    if a == b or not a or not b or a[0] != b[0] or min(len(a), len(b)) < 5 or abs(len(a) - len(b)) > 1:
+        return False
+    if a.startswith(b) or b.startswith(a) or (len(a) == len(b) and a[:-1] == b[:-1]):
+        return False
+    sa, sb = _stems(a), _stems(b)
+    if not sa or not sb or sa == sb:          # a stop word, or an inflection of the same word: nothing to fold
+        return False
+    return _lev(a, b, 1) <= 1
+
+
+def spell_fold(queries: dict[str, dict], docs: dict[str, dict]) -> dict[str, str]:
+    """raw query -> the query with misspelt words replaced by the site's spelling (the same text when nothing folds)."""
+    heads: set[str] = set()
+    text: set[str] = set()
+    page_heads: dict[str, set[str]] = {}
+    # where each word appears with others: every query and every page's title, H1 and slug (not body text, where any
+    # two common words meet)
+    where: dict[str, set[str]] = {}
+    for k, d in docs.items():
+        h = set(WORD.findall(d["heads"].lower()))
+        page_heads[k] = h
+        heads |= h
+        text |= set(WORD.findall(d["text"].lower()))
+        for w in h:
+            where.setdefault(w, set()).add("d:" + k)
+    nq: dict[str, int] = {}
+    for q in queries:
+        for w in set(WORD.findall(q)):
+            nq[w] = nq.get(w, 0) + 1
+            where.setdefault(w, set()).add("q:" + q)
+    score = lambda w: (w in heads, w in text, nq.get(w, 0), len(w))
+    pool: dict[tuple[str, int], list[str]] = {}
+    for w in heads | text | set(nq):
+        if len(w) >= 5:
+            pool.setdefault((w[0], len(w)), []).append(w)
+    near: dict[str, list[str]] = {}
+
+    def spelled(w: str, others: list[str], q: str) -> str:
+        """The better-attested close spelling that appears with another word of this search (in another query or a
+        page heading): "sustainble cooling" -> "sustainable" (seen in "sustainable cooling ..."), never "prompt
+        rater" -> "rather" or "dry beans" -> "beats", which no query or heading pairs with those words."""
+        if len(w) < 5 or w in heads or w in text:
+            return w
+        if w not in near:
+            near[w] = [c for dl in (-2, -1, 0, 1, 2) for c in pool.get((w[0], len(w) + dl), ()) if close_spelling(w, c)]
+        seen = set().union(*(where.get(y, set()) for y in others)) - {"q:" + q} if others else set()
+        cands = [c for c in near[w] if where.get(c, set()) & seen]
+        best = max(cands, key=lambda c: (score(c), c), default=None)
+        return best if best is not None and score(best) > score(w) else w
+
+    out = {}
+    for q, a in queries.items():
+        pages = a.get("pages") or {}
+        rk = max(pages, key=lambda u: pages[u][0], default="") if pages else ""
+        hs = page_heads.get(norm_url(rk), set()) if rk else set()
+        parts = WORD_SPLIT.split(q)          # odd items are words; the rest (digits, spaces) stays as searched
+        ws = parts[1::2]
+        for i, w in enumerate(ws):
+            others = [y for j, y in enumerate(ws) if j != i and _stems(y)]
+            x = spelled(w, others, q)
+            # the page Google shows for it spells it otherwise, and its title, H1 or slug hold at least half the
+            # search's other key words: the page's spelling
+            if hs and x not in hs and len(x) >= 5 and others and 2 * sum(1 for y in others if y in hs) >= len(others):
+                x = next((h for h in sorted(hs) if close_spelling(x, h)), x)
+            parts[2 * i + 1] = x
+        out[q] = "".join(parts)
+    return out
+
+
+def fold_queries(queries: dict[str, dict], spelled: dict[str, str]) -> dict[str, dict]:
+    """The query table keyed by spelling: variants that fold to one text add up, and keep what was searched."""
+    out: dict[str, dict] = {}
+    for q, a in queries.items():
+        k = spelled.get(q, q)
+        b = out.setdefault(k, {"impressions": 0.0, "clicks": 0.0, "pages": {}, "searched": []})
+        b["impressions"] += a["impressions"]
+        b["clicks"] += a["clicks"]
+        for u, v in a["pages"].items():
+            p = b["pages"].setdefault(u, [0.0, 0.0, 0.0])
+            p[0], p[1], p[2] = p[0] + v[0], p[1] + v[1], p[2] + v[2]
+        if q != k:
+            b["searched"].append(q)
+    return out
+
+
 # ---------------- first-hand input ----------------
 
 FIRST_HAND = [
@@ -347,11 +490,15 @@ def evaluate(g: dict, docs: dict[str, dict], tf: TfIdf | None, h2s: dict[str, li
     # the nearest page whose title, H1 or H2s hold half of them
     if rank_doc is not None:
         rc = coverage(stems, rank_doc["heads"] + " " + " ".join(h2s.get(rk) or []), w)
-        if rc >= PARTIAL or (rc > 0 and g["ranking_position"] is not None and g["ranking_position"] <= FAR):
+        share = (g["pages"].get(g["ranking_page"]) or {}).get("impressions", 0) / g["impressions"] if g["impressions"] else 0
+        near_rank = g["ranking_position"] is not None and g["ranking_position"] <= FAR
+        # Google already maps the searches to this page (most of their impressions) and it shares a key word with
+        # them: that page answers it better, never a new one beside it
+        if rc >= PARTIAL or (rc > 0 and (near_rank or share >= MAPPED_SHARE)):
             return {"verdict": "expand", "target": rank_doc["url"], "key": rk, "cover": round(rc, 2),
                     "sim": round(next((s for c, s, k in scored if k == rk), 0.0), 2),
-                    "why": f"Google shows {rank_doc['url']} for it at {g['ranking_position']}; its headings hold "
-                           f"{rc:.0%} of the topic's key words"}
+                    "why": f"Google shows {rank_doc['url']} for it at {g['ranking_position']} ({share:.0%} of its "
+                           f"impressions); its headings hold {rc:.0%} of the topic's key words"}
     cov, sim, k = near
     if k and cov >= PARTIAL:
         return {"verdict": "expand", "target": docs[k]["url"], "key": k, "cover": round(cov, 2), "sim": round(sim, 2),
@@ -391,7 +538,8 @@ def brief(g: dict, ev: dict, queries: dict, docs: dict, tf: TfIdf | None, h2s: d
          "best_position": g["best_position"], "best_page": g["best_page"],
          "ranking_page": g["ranking_page"], "ranking_position": g["ranking_position"],
          "queries": [{"query": q, "impressions": round(queries[q]["impressions"]), "clicks": round(queries[q]["clicks"]),
-                      "position": _best_pos(queries[q])} for q in rows],
+                      "position": _best_pos(queries[q]),
+                      **({"searched_as": queries[q]["searched"][:5]} if queries[q].get("searched") else {})} for q in rows],
          "outline": outline or [heading_for(head)], "first_hand": first_hand(g["queries"]),
          "est_clicks": round(g["impressions"] * 28 / days * CTR_AT_10, 1)}
     if ev["verdict"] == "expand":
@@ -410,14 +558,17 @@ def _best_pos(q: dict):
 
 def find(site: Site, audit_rows: dict, cache_doc: dict | None, read_h2=fetch_h2s, log=print) -> tuple[list[dict], dict]:
     """(briefs most impressions first, stats). Deterministic: no AI."""
-    queries, cov = load_queries(site.domain, list(site.brand_names or []) + [site.domain.split(".")[0]])
-    stats = {"queries": len(queries), "coverage": cov, "topics": 0, "candidates": 0, "skipped": {}, "fetched": 0}
-    if not queries:
+    raw, cov = load_queries(site)
+    stats = {"queries": len(raw), "coverage": cov, "topics": 0, "candidates": 0, "skipped": {}, "fetched": 0}
+    if not raw:
         return [], stats
+    docs = site_docs(site, audit_rows, cache_doc)
+    spelled = spell_fold(raw, docs)
+    stats["respelled"] = sum(1 for q, s in spelled.items() if q != s)
+    queries = fold_queries(raw, spelled)
     w = weights(queries)
     groups = cluster(queries, w)
     stats["topics"] = len(groups)
-    docs = site_docs(site, audit_rows, cache_doc)
     tf = TfIdf({k: d["text"] for k, d in docs.items()}) if docs else None
     cands = sorted((g for g in groups if g["impressions"] >= MIN_IMPRESSIONS), key=lambda g: (-g["impressions"], g["head"]))
     stats["candidates"] = len(cands)
@@ -472,7 +623,7 @@ def merge(gs: list[dict]) -> dict:
 def overlaps(b: dict, open_rows: list[dict]) -> dict | None:
     """An open search-console ask that already covers this topic: opportunities' "questions" on the same page, or a
     "gap" naming one of the topic's queries."""
-    qs = {q["query"] for q in b["queries"]}
+    qs = {q["query"] for q in b["queries"]} | {s for q in b["queries"] for s in q.get("searched_as") or []}
     for r in open_rows:
         src, text = str(r.get("source") or ""), str(r.get("action") or "").lower()
         if src == "seo:questions" and b.get("target") and norm_url(str(r.get("link") or "")) == norm_url(b["target"]):
@@ -496,22 +647,42 @@ def action_text(b: dict) -> str:
             f'({_n(len(b["queries"]), "search")}, {b["impressions"]} impressions in {days} days, no page answers it; brief in data/demand)')
 
 
-def raise_asks(ctx: Ctx, site: Site, briefs: list[dict], state: dict) -> tuple[list[dict], set[str]]:
-    """Owner asks for the top briefs; new pages at most once per NEW_PAGE_EVERY_DAYS. Returns (asked, every key)."""
+def prior_topic(stems: set, topics: list[dict]) -> dict | None:
+    """The new-page topic asked before that this one is (another wording, or the head query changed)."""
+    best = max(((_jaccard(stems, set(t.get("stems") or [])), t) for t in topics
+                if isinstance(t, dict) and t.get("key") and stems & set(t.get("stems") or [])), key=lambda x: x[0], default=None)
+    return best[1] if best and best[0] >= SAME_TOPIC else None
+
+
+def raise_asks(ctx: Ctx, site: Site, briefs: list[dict], state: dict, hold: str = "") -> tuple[list[dict], set[str]]:
+    """Owner asks for the top briefs; new pages at most once per NEW_PAGE_EVERY_DAYS; none new while `hold` (a Google
+    update: impressions and positions then say little). Returns (asked, every key)."""
     from ..priority import history
     open_rows = store.open_actions(site.domain)
     # the owner closed it (done, dismissed, by hand) within RECLOSE_DAYS: not asked again, whatever Search Console says
     since = str(ctx.day - timedelta(days=RECLOSE_DAYS))
     closed = {str(r.get("key")): r for r in history(site.domain) if r.get("source") == SOURCE and r.get("status") == "done"
               and str(r.get("done") or "") >= since and "not re-detected" not in str(r.get("evidence") or "")}
-    raised = [set(t.get("stems") or []) for t in state.get("new_topics") or [] if isinstance(t, dict)]
+    topics = [t for t in state.get("new_topics") or [] if isinstance(t, dict)]
+    raised = [set(t.get("stems") or []) for t in topics]
     keys: set[str] = set()
+    used: set[str] = set()
     asked = []
     last_new = str(state.get("last_new_page") or "")
     new_ok = not last_new or last_new <= str(ctx.day - timedelta(days=NEW_PAGE_EVERY_DAYS))
     for b in briefs:
+        if b["type"] == "new":
+            # the topic asked before keeps its key when the head query (and so the key words) shifts: the owner's
+            # open ask is that row, never swept as "not re-detected" and raised again under a new key
+            prev = prior_topic(set(b.get("stems") or []), topics)
+            if prev is not None:
+                b["key"] = prev["key"]
         text = action_text(b)
         keys.update(store.action_keys(text, b["key"]))
+        if b["key"] in used:
+            b.update(status="covered", covered_by="another wording in this run", est_clicks=0)
+            continue
+        used.add(b["key"])
         mine = next((r for r in open_rows if r.get("source") == SOURCE and r.get("key") == b["key"]), None)
         other = overlaps(b, open_rows)
         if other is not None and mine is None:
@@ -524,6 +695,9 @@ def raise_asks(ctx: Ctx, site: Site, briefs: list[dict], state: dict) -> tuple[l
         if mine is None and b["type"] == "new" and any(_jaccard(stems, r) >= SAME_TOPIC and stems & r for r in raised):
             # a variant of a new page already asked for (another month, another wording): never a second page
             b.update(status="covered", covered_by="a new page already asked for on this topic", est_clicks=0)
+            continue
+        if mine is None and hold:
+            b.update(status="held", held=f"no new asks during a Google update: {hold}")
             continue
         if mine is None and len(asked) >= MAX_BRIEFS:
             b["status"] = "held"
@@ -579,60 +753,81 @@ def guard(text: str) -> tuple[str, bool]:
     out, first = [], False
     for s in _sentences(text):
         bare = PLACEHOLDER.sub("", s)
-        if FIRST_PERSON.search(bare):
+        if FIRST_PERSON.search(s):        # inside a placeholder too: "[CHECK THIS NUMBER: I tested 5]" is a claim
             first = True
         out.append(f"[CHECK THIS NUMBER: {s}]" if re.search(r"\d", bare) else s)
     return " ".join(out), first
 
 
+def esc(text: str) -> str:
+    """HTML-escaped, and every square bracket outside the engine's own placeholders written as an entity: model text
+    can neither carry markup nor a WordPress shortcode ([gallery], [contact-form-7 ...]) that would run on preview."""
+    out, last = [], 0
+    for m in PLACEHOLDER.finditer(text):
+        out.append(_esc_plain(text[last:m.start()]))
+        label, _, inner = m.group(0)[1:-1].partition(":")
+        out.append("[" + html.escape(label) + ":" + _esc_plain(inner) + "]")
+        last = m.end()
+    out.append(_esc_plain(text[last:]))
+    return "".join(out)
+
+
+def _esc_plain(text: str) -> str:
+    return html.escape(text).replace("[", "&#91;").replace("]", "&#93;")
+
+
 def render(b: dict, d: dict, day: date) -> tuple[str, str, str | None]:
-    """(title, HTML, refusal). Every text is escaped: the model writes no markup. Each section ends with at least one
-    first-hand placeholder from the brief."""
+    """(title, HTML, refusal). Every text is escaped (esc): the model writes no markup and no shortcode. Headings are
+    guarded like the text. Each section ends with at least one first-hand placeholder from the brief."""
     note = ("Engine draft from Search Console demand (" + str(day) + "). Not for publishing as is: replace every [ADD YOUR ...] "
             "with your own words, photos and measurements, check every [CHECK THIS NUMBER], fact-check every sentence, then "
             "delete this note and publish by hand.")
     if b["type"] == "expand":
         note += f" Section draft for {b['target']}: copy what you keep into that post, then delete this draft."
-    parts = [f"<p><strong>{html.escape(note)}</strong></p>",
-             "<p>" + html.escape("Searches this answers: " + "; ".join(q["query"] for q in b["queries"][:8])) + "</p>"]
+    parts = [f"<p><strong>{esc(note)}</strong></p>",
+             "<p>" + esc("Searches this answers: " + "; ".join(q["query"] for q in b["queries"][:8])) + "</p>"]
     asks = list(b["first_hand"]) or ALWAYS
     intro, first = guard(str(d.get("intro") or ""))
     if intro:
-        parts.append(f"<p>{html.escape(intro)}</p>")
+        parts.append(f"<p>{esc(intro)}</p>")
     sections = [s for s in d.get("sections") or [] if isinstance(s, dict) and str(s.get("h2") or "").strip()][:MAX_H2 + 2]
     if not sections:
         return "", "", "no sections"
     for i, s in enumerate(sections):
-        parts.append(f"<h2>{html.escape(str(s['h2']).strip()[:120])}</h2>")
+        h2, f = guard(str(s["h2"]).strip()[:120])
+        first = first or f
+        parts.append(f"<h2>{esc(h2)}</h2>")
         body = []
         for p in s.get("paragraphs") or []:
             t, f = guard(str(p))
             first = first or f
             if t:
-                body.append(f"<p>{html.escape(t)}</p>")
+                body.append(f"<p>{esc(t)}</p>")
         items = []
         for x in s.get("bullets") or []:
             t, f = guard(str(x))
             first = first or f
             if t:
-                items.append(f"<li>{html.escape(t)}</li>")
+                items.append(f"<li>{esc(t)}</li>")
         if items:
             body.append("<ul>" + "".join(items) + "</ul>")
         if not any(PLACEHOLDER.search(x) for x in body):
-            body.append(f"<p>{html.escape('[ADD YOUR EXPERIENCE: ' + asks[i % len(asks)] + ']')}</p>")
+            body.append(f"<p>{esc('[ADD YOUR EXPERIENCE: ' + asks[i % len(asks)] + ']')}</p>")
         parts += body
-    parts.append("<p>" + html.escape("First-hand input needed: " + "; ".join(asks)) + "</p>")
+    parts.append("<p>" + esc("First-hand input needed: " + "; ".join(asks)) + "</p>")
     if first:
         return "", "", "the draft claims experience in the first person"
-    title, f = guard(re.sub(r"[<>]", "", str(d.get("title") or b.get("title") or b["head"])).strip()[:120])
+    title, f = guard(re.sub(r"[<>\[\]]", "", str(d.get("title") or b.get("title") or b["head"])).strip()[:120])
     if f or "[CHECK THIS NUMBER" in title:
-        title = b.get("title") or heading_for(b["head"])
+        title = re.sub(r"[<>\[\]]", "", b.get("title") or heading_for(b["head"]))
     return title, "\n".join(parts), None
 
 
 def create_draft(wp, title: str, content: str) -> dict:
     """A new WordPress post with status "draft" (never anything else). After the save the status WordPress reports is
-    checked: anything but a draft is set back to draft at once and reported."""
+    checked: anything but a draft is set back to draft at once, and the status is read again. Once WordPress has
+    returned a post id, nothing raises: the id is always recorded (it counts toward the week), and "status" is what
+    WordPress last said ("unknown" when it could not be read)."""
     resp = wp._check(wp.session.post(f"{wp.base}/posts", params={"context": "edit", "_fields": "id,status,link"},
                                       json={"title": title, "content": content, "status": "draft",
                                             "comment_status": "closed", "ping_status": "closed"}, timeout=60))
@@ -640,10 +835,40 @@ def create_draft(wp, title: str, content: str) -> dict:
     pid, status = item.get("id"), str(item.get("status") or "")
     if not isinstance(pid, int):
         raise RuntimeError("WordPress returned no post id")
-    if status != "draft":
-        status = wp.set_status("posts", pid, "draft")
-        return {"post_id": pid, "status": status, "warning": f"WordPress saved it as {item.get('status')!r}; set back to draft"}
-    return {"post_id": pid, "status": status}
+    if status == "draft":
+        return {"post_id": pid, "status": status}
+    out = {"post_id": pid, "saved_as": status}
+    try:
+        wp.set_status("posts", pid, "draft")
+    except Exception as exc:
+        out["revert_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+    try:
+        st = wp.post_state("posts", pid)
+        status = str((st or {}).get("status") or "missing")
+    except Exception as exc:
+        status = "unknown"
+        out["read_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+    out["status"] = status
+    out["warning"] = (f"WordPress saved it as {item.get('status')!r}; "
+                      + ("set back to draft" if status == "draft" else f"setting it back failed, now {status!r}"))
+    return out
+
+
+def status_alert_key(pid) -> str:
+    return f"demand draft status {pid}"
+
+
+def alert_not_draft(ctx: Ctx, site: Site, rec: dict) -> None:
+    """A post the engine made that WordPress does not report as a draft: an owner action and a DM, at once."""
+    from . import owner_dm
+    pid, status = rec["post_id"], rec.get("status")
+    edit = f"https://{site.domain}/wp-admin/post.php?post={pid}&action=edit"
+    store.add_action(site.domain, f"set WordPress post {pid} to draft (or delete it): the engine created it as a draft "
+                                  f"for \"{rec.get('head', '')}\" and WordPress reports {status!r}", SOURCE, owner=ctx.owner,
+                     link=edit, evidence=rec.get("warning", ""), when=ctx.day, key=status_alert_key(pid))
+    owner_dm(ctx, "demand", site, [f"Check WordPress post {pid} on {site.domain} now: the engine created it as a draft and "
+                                   f"WordPress reports {status!r}; setting it back to draft failed.",
+                                   f"Set it to draft or delete it: {edit}"])
 
 
 def draft_one(ctx: Ctx, site: Site, briefs: list[dict], state: dict, wp_factory=None) -> dict | None:
@@ -655,7 +880,7 @@ def draft_one(ctx: Ctx, site: Site, briefs: list[dict], state: dict, wp_factory=
         return {"skipped": f"one draft per {DRAFT_EVERY_DAYS} days"}
     if not (site.wordpress and auth_for(site.domain)):
         return {"skipped": "not WordPress or no WP_AUTH secret"}
-    done = {d.get("key") for d in drafts if d.get("post_id")}
+    done = {d.get("key") for d in drafts if d.get("post_id")} | set(state.get("drafted_keys") or [])
     last_new = max((str(d.get("date") or "") for d in drafts if d.get("post_id") and d.get("type") == "new"), default="")
     pool = [b for b in briefs if b.get("status") == "asked" and b["key"] not in done]
     if last_new and last_new > str(ctx.day - timedelta(days=NEW_PAGE_EVERY_DAYS)):
@@ -683,7 +908,8 @@ def draft_one(ctx: Ctx, site: Site, briefs: list[dict], state: dict, wp_factory=
     made = create_draft(wp, title, content)
     from ..llm import drafted_by
     pick["draft"] = made["post_id"]
-    return {**rec, **made, "title": title, "result": "draft", "drafted_by": drafted_by(ctx.drafter),
+    return {**rec, **made, "title": title, "result": "draft" if made["status"] == "draft" else "not a draft",
+            "drafted_by": drafted_by(ctx.drafter),
             "edit": f"https://{site.domain}/wp-admin/post.php?post={made['post_id']}&action=edit"}
 
 
@@ -716,6 +942,17 @@ def brief_md(b: dict) -> list[str]:
     return lines + [""]
 
 
+def update_hold(day: date, domain: str) -> tuple[bool, str]:
+    """updates.evaluation_hold, as refresh reads it: while a core or spam update rolls out and until Search Console
+    covers its end + 7 days, no new asks and no drafts (briefs are still written). An unreadable feed holds."""
+    try:
+        from .updates import evaluation_hold
+        held, reason = evaluation_hold(day, domain)
+    except Exception as exc:
+        return True, f"update check failed ({type(exc).__name__})"
+    return bool(held), str(reason or "")
+
+
 def run(ctx: Ctx, site: Site, apply: bool = False, read_h2=fetch_h2s, wp_factory=None) -> dict:
     day = ctx.day
     path = store.data("demand", f"{site.domain}.json")
@@ -726,10 +963,13 @@ def run(ctx: Ctx, site: Site, apply: bool = False, read_h2=fetch_h2s, wp_factory
     if not stats["queries"]:
         store.log_run("demand", site.domain, "no Search Console page x query data", day)
         return {"briefs": 0, "reason": "no Search Console page x query data"}
-    asked, keys = raise_asks(ctx, site, briefs, state)
+    held, why_held = update_hold(day, site.domain)
+    asked, keys = raise_asks(ctx, site, briefs, state, hold=why_held if held else "")
     draft = None
     can_draft = apply and KIND in ctx.cfg.fixes_for(site)
-    if can_draft and ctx.drafter is not None and ctx.drafter.available:
+    if can_draft and held:
+        draft = {"skipped": f"no drafts during a Google update: {why_held}"}
+    elif can_draft and ctx.drafter is not None and ctx.drafter.available:
         try:
             draft = draft_one(ctx, site, briefs, state, wp_factory=wp_factory)
         except Exception as exc:          # a failed draft never stops the briefs
@@ -737,12 +977,19 @@ def run(ctx: Ctx, site: Site, apply: bool = False, read_h2=fetch_h2s, wp_factory
     elif can_draft:
         draft = {"skipped": "Drafter unavailable (no AI provider key): briefs only"}
     drafts = [d for d in state.get("drafts") or [] if isinstance(d, dict)]
+    drafted = [k for k in state.get("drafted_keys") or [] if isinstance(k, str)]
     if draft and draft.get("result"):
         drafts.append(draft)
+        if draft.get("post_id") and draft.get("key") and draft["key"] not in drafted:
+            drafted.append(draft["key"])          # kept apart from the capped draft list: a topic is drafted once
+        if draft.get("post_id") and draft.get("status") != "draft":
+            alert_not_draft(ctx, site, draft)
+    # a post the engine made that is not a draft stays an owner action until the owner closes it
+    keys.update(status_alert_key(d["post_id"]) for d in drafts if d.get("post_id") and d.get("status") != "draft")
     n_new = sum(1 for b in briefs if b["type"] == "new")
     doc = {"updated": str(day), "coverage": stats["coverage"], "stats": {k: v for k, v in stats.items() if k != "coverage"},
            "counts": {"new": n_new, "expand": len(briefs) - n_new, "asked": len(asked)},
-           "briefs": briefs, "drafts": drafts[-50:], "last_new_page": state.get("last_new_page", ""),
+           "briefs": briefs, "drafts": drafts[-50:], "drafted_keys": drafted[-2000:], "last_new_page": state.get("last_new_page", ""),
            "new_topics": (state.get("new_topics") or [])[-100:],
            "draft_status": draft or {"skipped": "demand_draft is off or this run does not write"}}
     store.write_json(path, doc)
@@ -762,6 +1009,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False, read_h2=fetch_h2s, wp_factory
                  f"{n_new} new page) · {stats['coverage']['days']} days of Search Console")
     if draft and draft.get("result") == "draft":
         lines.append(f"WordPress draft {draft['post_id']} for \"{draft['head']}\": draft only, add your own experience and publish by hand")
+    elif draft and draft.get("post_id"):
+        lines.append(f"WordPress post {draft['post_id']} is not a draft ({draft.get('status')!r}): set it to draft or delete it")
     elif draft and draft.get("skipped"):
         lines.append(f"Drafts: {draft['skipped']}")
     lines.append(f"Briefs with first-hand asks: reports/{day}/demand-{site.domain}.md")

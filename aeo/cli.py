@@ -281,6 +281,8 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             elif step == "demand":    # briefs always; WordPress drafts only from the autopilot or --apply, never with --no-fix
                 res = demand.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
                                  and not getattr(args, "no_fix", False))
+            elif step == "impact":    # measured always; an automatic switch-off is a write: never with --no-fix
+                res = impact.run(ctx, site, write=not getattr(args, "no_fix", False))
             elif step == "refresh":
                 auto = getattr(args, "autopilot", False)
                 res = refresh.run(ctx, site, apply=(getattr(args, "apply", False) or auto) and not getattr(args, "no_fix", False),

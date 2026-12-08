@@ -506,10 +506,19 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
 - Step `demand`: Thursday, right after `entity` (cli `_weekday_steps`, caught up like the other weekday steps);
   `python -m aeo demand [--apply]`. In `cli.WRITES` (it may create drafts), so pending decisions apply first and a
   paused site is skipped. Drafts only from the autopilot or `--apply`, never with `--no-fix`.
-- Input: the page x query windows `data/search/<domain>/gsc_queries.csv`, `gsc_queries_prior.csv` and
-  `windows/*.csv`, newest first, never overlapping, up to 90 days (56 today: the archive is kept 150 days but its
-  windows overlap the current and prior ones); branded queries (sites.yaml `brand_names`, the domain's first label)
-  are left out. Pages: `data/audit/<domain>.json` (title, H1, slug, intro, FAQ questions) and, when the fixer has
+- Input: the page x query windows: `data/search/<domain>/gsc_queries.csv`, then the prior window as gsc.find_prior
+  reads it (`gsc_queries_prior.csv` when meta.json has `prior_start`, else the archived window of the same length
+  ending just before), then the other `windows/*.csv`, newest first, never overlapping, up to 90 days. `coverage.days`
+  is what was actually read: on 2026-12-08 it was 56 days on every site (current + prior; every archived window
+  overlaps them). Branded queries are left out with gsc.settings_for's `brand_terms` (the joined form of each brand
+  name, a spaced name only when the site's topics do not use it as a generic phrase, the owner's `brand_terms`),
+  matched as whole words: "outdoormisting" never drops "outdoor misting system for patio".
+- Spelling: a misspelt word folds onto the site's spelling before clustering (`spell_fold`): one edit apart inside
+  the word (5+ letters, same first letter, not the same stem, not differing only at the end), onto the ranking page's
+  title/H1/slug word when those hold half the search's other words, else onto a better-attested spelling (site
+  headings, site text, more queries) that appears with another word of the search in a query or a page heading. A
+  word the site itself uses is not folded by the second rule. Briefs show the spelled form; `queries[].searched_as`
+  keeps what was searched. Pages: `data/audit/<domain>.json` (title, H1, slug, intro, FAQ questions) and, when the fixer has
   cached it, `.cache/wp/<domain>.json.gz` (aeo/corpus.py: every post's prose); H2s of the pages a brief targets are
   read live (at most 15 pages a site a run; a failed read is "not read", never "none").
 - Topics: queries cluster on IDF-weighted key words (weights over the site's own queries, so "plant" on a plant site
@@ -519,13 +528,18 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   heading holds is not a section); an H2 the target already has is left out; at most 6 (new) or 3 (expand).
 - Opportunity: 50+ impressions; no page with 10%+ of the topic's impressions in the top 10; no page whose title, H1,
   slug or H2s hold 80% of the topic's weighted key words; no post whose text (50+ words) has TF-IDF similarity 0.45+.
-  Expand: the page Google shows most for it, when it is in the top 20 with any key word or holds half of them; else
-  the nearest page holding half of them. Otherwise new page.
+  Expand: the page Google shows most for it, when it holds half the key words, or any of them and it is in the top
+  20 or gets 80%+ of the topic's impressions (Google already maps the searches to it); else the nearest page holding
+  half of them. Otherwise new page.
+- Update hold (`updates.evaluation_hold`, as refresh reads it; an unreadable feed holds): briefs are still written,
+  but no new owner ask (`status` held, `held` names the update) and no draft.
 - `data/demand/<domain>.json`: `{"updated", "coverage": {"days", "start", "end", "windows"}, "stats", "counts": {"new",
-  "expand", "asked"}, "briefs": [...], "drafts": [...], "last_new_page", "draft_status"}`. A brief: `key` ("demand expand
-  <norm url>" or "demand new <stems>", stable across runs), `type` new|expand, `head`, `why`, `impressions`, `clicks`,
+  "expand", "asked"}, "briefs": [...], "drafts": [...] (last 50), "drafted_keys" (every key ever drafted, kept apart
+  from the capped list), "last_new_page", "new_topics", "draft_status"}`. A brief: `key` ("demand expand <norm url>"
+  or "demand new <stems>"; a new-page topic that matches one in `new_topics` (a third of its key words) keeps that
+  topic's key, so a shifted head query never sweeps the owner's open ask), `type` new|expand, `head`, `why`, `impressions`, `clicks`,
   `days`, `best_position`, `best_page`, `ranking_page`, `ranking_position`, `queries` [{query, impressions, clicks,
-  position}] (top 15), `outline`, `first_hand`, `est_clicks` (impressions per 28 days x 1.8%, the CTR at position 10;
+  position, searched_as?}] (top 15), `outline`, `first_hand`, `est_clicks` (impressions per 28 days x 1.8%, the CTR at position 10;
   0 when counted in another ask), `target`/`existing_h2`/`h2_read`/`section` (expand) or `title`/`nearest` (new),
   `links_from`, `links_to`, `status` asked|held|covered, `action`, `held`, `covered_by`, `draft`.
   `reports/<day>/demand-<domain>.md` holds every brief in full; the channel post is `reports/<day>/demand.md`.
@@ -539,15 +553,22 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
 - Drafts (`demand_draft` in the site's fixes, an AI provider available, WordPress with WP_AUTH): one a site per 7
   days, a new page one per 30 days; the top asked brief, an expand brief before a new page with under twice its
   impressions. The model returns JSON (title, intro, sections of paragraphs and bullets); the engine escapes all of it
-  (no model markup), turns every sentence with a digit into `[CHECK THIS NUMBER: ...]`, ends each section without one
-  with an `[ADD YOUR EXPERIENCE: ...]` from the brief, and refuses a text with a first-person claim. `POST
-  /wp/v2/posts` with `status: draft` (comments and pings closed); a reported status other than draft is set back to
-  draft at once and recorded with a warning. A draft record: `{date, key, type, head, target, post_id, status, title,
-  result, drafted_by, edit}`; failed or refused attempts are recorded without `post_id` and do not use the week.
+  (no model markup) and writes every square bracket outside its own placeholders as `&#91;`/`&#93;` (no shortcode
+  runs), turns every sentence with a digit into `[CHECK THIS NUMBER: ...]`, ends each section without one with an
+  `[ADD YOUR EXPERIENCE: ...]` from the brief, and refuses a text or heading with a first-person claim (I, we, our,
+  my, me, lower-case "us"; "US" the country is not one). `POST /wp/v2/posts` with `status: draft` (comments and pings
+  closed); a reported status other than draft is set back to draft and read again (`post_state`). Once WordPress
+  returned a post id it is always recorded and uses the week; if the post is still not a draft (or its status cannot
+  be read), `result` "not a draft", an owner action (key `demand draft status <id>`, kept in `current_keys` until the
+  owner closes it) and a DM go out at once. A draft record: `{date, key, type, head, target, post_id, status, title,
+  result, drafted_by, edit, saved_as?, revert_error?, read_error?, warning?}`; attempts with no post id (refused, no
+  model output, the POST failed) are recorded without `post_id` and do not use the week.
 
 ## C14.W What works (`aeo/modules/impact.py` `what_works`, `switch_off`; owner decision 2026-12-08)
-- Runs inside `impact` (Monday). `data/impact/<domain>.json` gains `"works": {kind: row}`; the dashboard payload
-  carries it as `impact[<domain>].works` (Results → "What works").
+- Runs inside `impact` (Monday; `impact.run(ctx, site, write)`, `write` False with `--no-fix`).
+  `data/impact/<domain>.json` gains `"works": {kind: row}` and `"works_history": {kind: [{"day", "verdict", "n",
+  "clusters", "effect"}]}` (one entry per day, a rerun the same day replaces it, last 12); the dashboard payload
+  carries `works` as `impact[<domain>].works` (Results → "What works").
 - Kinds: internal_links, internal_redirect, internal_404, meta_trim, affiliate_rel, faq_schema, duplicate_draft,
   prune_noindex, content_tier_a, consolidate, refresh, demand_draft, plus any other `fix:<kind>` change. A kind's
   units come from the impact change list (`fix:<kind>` records from data/fixes and published refreshes) and
@@ -557,13 +578,25 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   whole, else gsc_page_weekly_16m.csv up to its last whole week); GA4 AI referrals per landing page
   (ai_referrals_history.csv); AI-answer citations per page (data/answers/<domain>/*.jsonl, whole weeks only). A
   source without data is "n 0, no data source", never zeros.
+- Unit and control: one page per kind at its first change of that kind; PRE 4 weeks before the change week, POST 4
+  weeks from the first Monday 7+ days after, TREND 4 weeks before PRE. Mixed (another kind on the page in the span)
+  and confounded (the span overlaps a core or spam rollout) units are left out. Controls: the 5 pages closest in PRE
+  level and PRE-vs-TREND trend, never a page changed in the span, a page changed earlier by the same kind, or the
+  source post of a link fix (data/fixes `url` when it differs from `target`).
+- Interval: clustered by change week (CR1 standard error, Student t with G - 1 degrees of freedom; exact quantiles
+  up to 30): units changed the same week share dates, controls and that week's shocks. Verdict "not enough data"
+  under 20 pages or under 3 distinct change weeks.
 - Row: `{"units", "mixed", "confounded", "waiting", "clicks"|"impressions"|"ai_referrals"|"ai_citations": {"n",
-  "effect" (mean log1p difference in differences), "ci95", "ci99", "effect_pct", "ci95_pct"}, "primary", "verdict"
-  (helps | no effect | hurts | not enough data | held | not judged), "why", "note" (hygiene), "switch" (why a hurting
-  kind stayed on), "switched_off" (decision id)}`.
+  "clusters", "effect" (mean log1p difference in differences), "ci95", "ci99", "effect_pct", "ci95_pct"}, "primary",
+  "weeks" (change weeks of the primary metric), "halves" (mean effect of the earlier and the later change weeks),
+  "verdict" (helps | no effect | hurts | not enough data | held | not judged), "why", "note" (hygiene), "switch" (why a
+  hurting kind stayed on), "switched_off" (decision id)}`.
 - Switch-off: `control.record("fix", "<domain>:<kind>", "disable", by="engine:impact", note=<JSON evidence>)`, then
-  `control.apply_settings`; one owner-inbox message (owner_dm, module "impact"). Conditions: verdict hurts, the 99%
-  interval's upper end below log(0.95), the previous weekly run's verdict for the kind also hurts (the stored `works`),
-  impressions not helped (95%), no evaluation hold, kind in `control.FIXES` and switched on for the site, not hygiene
-  (affiliate_rel), not prune_noindex/demand_draft (not judged) and not consolidate (owner's call: it retires pages by
-  design), and no owner `enable` after an engine `disable` of the same switch.
+  `control.apply_settings`; one owner-inbox message (owner_dm, module "impact"). Conditions, all: verdict hurts with
+  3+ change weeks; the 99% interval's upper end below log(0.95); impressions not helped (95%); a "hurts" in
+  `works_history` 6+ days earlier AND new evidence since (more units than then, or both `halves` at a 5%+ loss: the
+  same units measured again add nothing); no evaluation hold; the site not paused and the run writing (not
+  `--no-fix`); the kind in `impact.SWITCHABLE` (internal_links, internal_redirect, internal_404, meta_trim,
+  faq_schema, duplicate_draft: the fixer's own per-page kinds), in `control.FIXES` and switched on for the site;
+  never affiliate_rel (hygiene), prune_noindex/demand_draft (not judged), consolidate or refresh (owner's call); and
+  no owner `enable` after an engine `disable` of the same switch.

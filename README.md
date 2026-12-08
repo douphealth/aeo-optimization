@@ -11,27 +11,34 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 ## Pages from real demand, and keep only what works: 2026-12-08
 
 - **Demand briefs** ([`aeo/modules/demand.py`](aeo/modules/demand.py), Thursday after the entity audit,
-  `python -m aeo demand`): Search Console queries with 50+ impressions (over up to 90 stored days) that no page
+  `python -m aeo demand`): Search Console queries with 50+ impressions (over the stored windows, up to 90 days; 56
+  days on every site as of 2026-12-08, the current and prior 28; brand searches left out as search-console-seo does) that no page
   answers (no page in the top 10, the pages Google shows rank beyond 20 or their title, H1 and H2s miss the query's
   key words, and no post's text covers it) are clustered into topics, so variants of one question make one page or
-  one section, never one page each. A page that covers part of the topic gets an "expand it with section Y" brief
-  (preferred); otherwise a new-page brief, raised to the owner at most once per site per 30 days. Each brief: the
+  one section, never one page each; misspelt searches ("sustainble", "content switching" for a page on context
+  switching) fold onto the site's spelling first. A page that covers part of the topic, or that gets most of the
+  topic's impressions already, gets an "expand it with section Y" brief (preferred); otherwise a new-page brief, raised to the owner at most once per site per 30 days. Each brief: the
   queries with impressions, clicks and position, the nearest page, a suggested title, H2s from the real queries, links
   to add from and to, and a "First-hand input needed" list (photos, measurements, what happened to you). One owner
-  ask per brief (top 3 per site), never a second one when search-console-seo already asks for the same page.
+  ask per brief (top 3 per site), never a second one when search-console-seo already asks for the same page; none
+  new and no drafts while a Google update holds evaluation.
 - **Drafts** (`demand_draft` in `auto_fix` or the dashboard switch, with an AI provider): at most one WordPress
   *draft* per site per week (a new page at most once a month), with `[ADD YOUR EXPERIENCE: …]` placeholders and every
-  number turned into `[CHECK THIS NUMBER: …]`; a model text that claims experience is refused. The engine never
+  number turned into `[CHECK THIS NUMBER: …]`; a model text or heading that claims experience is refused, and model
+  text cannot carry markup or a shortcode. The engine never
   publishes it. Without a provider key: briefs only.
 - **What works** ([`aeo/modules/impact.py`](aeo/modules/impact.py), Monday): every engine change kind (internal
   links, redirect and 404 link fixes, description trims, affiliate rel, FAQ markup, duplicate drafts, refreshes,
   consolidation, Tier A edits, demand drafts, pruning) is measured per site on the changed pages against unchanged
   pages with the same level and trend, 28 days before and after (Google clicks, impressions, GA4 AI referrals and
   AI-answer citations where there are data). Verdict per kind: helps, no effect, hurts, or not enough data (under 20
-  pages). A kind that hurts with 99% confidence (a loss of 5% or more) in two weekly runs in a row, outside every
-  Google update hold, is switched off for that site by an engine decision (`by: engine:impact`), which shows on the dashboard and goes to the owner
-  inbox; switching it back on is final. Hygiene (affiliate `rel`) and consolidation are never switched off by the
-  engine; pruning and drafts are counted, not judged per page. Dashboard: Results → "What works".
+  pages or under 3 distinct change weeks; the interval treats pages changed the same week as one draw). A fixer kind
+  that hurts with 99% confidence (a loss of 5% or more), confirmed by a measurement 6+ days later with new evidence
+  (more pages, or the earlier and the later change weeks each losing on their own), outside every Google update hold,
+  is switched off for that site by an engine decision (`by: engine:impact`), which shows on the dashboard and goes to
+  the owner inbox; switching it back on is final; a paused site or a `--no-fix` run is never written. Hygiene
+  (affiliate `rel`), consolidation and refreshes are never switched off by the engine; pruning and drafts are
+  counted, not judged per page. Dashboard: Results → "What works".
 
 ## Faster mornings, pruning and repository size: 2026-12-08
 
@@ -452,7 +459,8 @@ The rules from the skills, enforced in code:
   - is checked on the live page afterwards.
 - `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click and under 20 impressions over the stored 16-month history, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, unedited for 90, outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
 - `demand_draft` creates WordPress posts with status draft only (checked after the save, set back to draft if
-  WordPress reports anything else), at most one a site a week; it never edits or publishes a live post.
+  WordPress reports anything else and read again; a post still not a draft is recorded and goes to the owner as an
+  action and a DM at once), at most one a site a week; it never edits or publishes a live post.
 - `duplicate_draft` (on for the sites with their own `auto_fix` list) handles two published posts at one address: when a page-cache-bypassing fetch shows the live page serving the recorded post, the other copy is set to draft (never trash, never delete), one per site per run, within the daily cap. A JSON backup of its id, status, slug, link and modified date comes first; if the address then stops answering 200 with the kept post, the copy is restored at once and read back against the backup (a mismatch becomes an owner action).
 - Search Console checks only the owner can read (manual actions, security issues, removals, crawl stats) are recorded in `data/google/search-console-checks.json` with the day they were read. With no manual action or security issue on record from the last 90 days, a suppressed site is a watch item, not an ask.
 - Content refreshes publish only after the owner approves them (unless `refresh` is in a site's `auto_fix`). Each one is a list of exact edits found by visible text. Required edits all apply or nothing is saved. Every image, affiliate link and product box survives, and so does every other link unless an edit names it. New text may link only to the site's own live pages. The post may not shrink by more than 10%. A refresh whose anchors no longer match the live post is marked stale, never forced.
