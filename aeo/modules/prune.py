@@ -12,10 +12,15 @@ only when ALL of these hold, each from stored data (a source that is missing blo
   - published more than 180 days ago, and not edited in the last 90 days (WordPress's own dates, re-read before the
     write; the helper keeps the engine's own edits from moving the modified date);
   - 0 Google clicks and under 20 impressions over the full stored Search Console history: the 16-month weekly page
-    file (gsc_page_weekly_16m.csv) plus every newer page file (gsc_page_daily.csv, the 28-day windows), so a page
-    that had clicks before the 2026 suppression is never picked; 0 Bing clicks as well;
-  - 0 GA4 sessions and page views in 90 days (ga4_pages_90d.csv, every configured property read);
-  - 0 AI referrals in the stored AI-referral history (up to 400 days);
+    file (gsc_page_weekly_16m.csv) plus the daily page rows after it (gsc_page_daily.csv, which must reach back to
+    the 16-month file's end and forward to within GSC_MAX_AGE_DAYS) and the 28-day windows, so a page that had clicks
+    before the 2026 suppression is never picked. The engine stores web search only (no image, Discover or News
+    rows): the evidence says so;
+  - 0 Bing clicks in every weekly bucket Bing's GetPageStats answers (bing_pages_all.csv, about 6 months, from an
+    API pull at most BING_MAX_AGE_DAYS old; the window is in the evidence);
+  - 0 GA4 sessions and page views in 90 days (ga4_pages_90d.csv: every configured property read, none thresholded);
+  - 0 AI referrals in the stored AI-referral history (ai_referrals_history.csv: from 63 days before each GA4
+    property's first pull, at most 400 days; the window is in the evidence);
   - under 600 words, or triage class thin / missing-no-known-value;
   - not the homepage, not linked from the homepage's navigation, header, footer or sidebar, no open refresh or
     pending owner decision, linked from at most 5 internal pages.
@@ -27,8 +32,10 @@ URLs are never touched.
 
 Writes: only with `prune_noindex` in the site's auto_fix, a WP_AUTH_<DOMAIN> secret, the helper answering version 3
 or later with the robots field exposed, the site not paused, no Google update evaluation hold, the portfolio-growth
-action-plan validator passing; at most CAP_PER_DAY writes per site per day (reverted ones count), one at a time, each
-with a backup, a live re-check that the page now serves a noindex robots meta, and a revert when it does not.
+action-plan validator passing; at most CAP_PER_DAY writes per site per day (reverted and unpruned ones count), one at
+a time, each with a backup, a live re-check that the page now serves a noindex robots meta, and a revert when it does
+not. A run stopped between the save and the check (a cancelled job) leaves its record "saving"; the next run settles
+it first from the live field and page (noindexed, or put back), and writes nothing new until every one is settled.
 """
 from __future__ import annotations
 
@@ -56,11 +63,18 @@ THIN_CLASSES = frozenset({"thin", "missing-no-known-value"})
 MAX_INLINKS = 5               # linked from at most this many internal pages
 HISTORY_MIN_DAYS = 365        # the 16-month page history must reach back at least this far
 GA4_MAX_AGE_DAYS = 10         # the 90-day page file must end at most this many days ago
+GSC_MAX_AGE_DAYS = 10         # the daily page rows must end at most this many days ago
+BING_MAX_AGE_DAYS = 10        # the Bing API pull must be at most this old
+GOOGLE_TYPES = "web search only (the engine stores no image, Discover or News rows)"
 CAP_PER_DAY = 10              # noindex writes per site per day, reverted ones included
 HELPER_MIN_VERSION = 3        # the helper version that exposes the robots fields
 YOAST_KEY = "_yoast_wpseo_meta-robots-noindex"
 RANKMATH_KEY = "rank_math_robots"
 ROBOTS_KEYS = {"yoast": YOAST_KEY, "rankmath": RANKMATH_KEY}
+YOAST_DEFAULT = ("", "0")      # Yoast deletes a value equal to its default "0": unset and "0" are the same setting
+# the directives the helper's Rank Math sanitizer keeps ($known in infra/wordpress/aeo-engine-helper.php): a field with
+# any other directive is left alone, so a save or a revert can never drop one
+RANKMATH_KNOWN = frozenset({"index", "noindex", "follow", "nofollow", "noarchive", "noimageindex", "nosnippet"})
 # utility pages that have no business in an index (narrower than indexation.UTILITY: legal, contact and archives stay)
 # pages that tell readers and Google who runs the site: never pruned, whatever their traffic
 TRUST = re.compile(r"/(about|about-us|about-me|our-story|team|editorial|editorial-policy|editorial-guidelines|author|authors|"
@@ -68,7 +82,8 @@ TRUST = re.compile(r"/(about|about-us|about-me|our-story|team|editorial|editoria
                    r"disclaimer|disclosure|affiliate-disclosure|cookie|cookie-policy|accessibility|fact-check|sitemap)(/|$)", re.I)
 UTILITY_TYPES = re.compile(r"/(thank-?you|thanks|order-received|order-confirmation|cart|basket|checkout|my-account|account|"
                            r"login|log-in|sign-in|signin|register|search|search-results)(/|$)", re.I)
-WRITTEN = ("noindexed", "reverted", "revert_failed", "saving", "unverified")
+WRITTEN = ("noindexed", "reverted", "revert_failed", "saving", "interrupted")
+COUNTED = WRITTEN + ("unpruned",)   # today's cap: an owner's unprune of today's write never frees a slot
 VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "validate_action_plan.py"
 BACKLINKS = "not checked (no backlink data in the engine)"
 RECHECK_WAIT_S = 5
@@ -147,17 +162,28 @@ def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
     blockers: list[str] = []
     ev = {"g16": {}, "grecent": {}, "bing": {}, "ga4": {}, "ai": {}, "coverage": {}}
     h16 = meta.get("history_16m") or {}
-    start16 = _day(h16.get("start"))
+    pd = meta.get("page_daily") or {}
+    start16, end16 = _day(h16.get("start")), _day(h16.get("end"))
+    pd_start, pd_end = _day(pd.get("start")), _day(pd.get("end"))
     if not h16.get("page_weeks"):
         blockers.append("no 16-month Search Console page history (gsc_page_weekly_16m.csv)")
-    elif not start16 or (day - start16).days < HISTORY_MIN_DAYS:
+    elif not start16 or not end16 or (day - start16).days < HISTORY_MIN_DAYS:
         blockers.append(f"Search Console page history starts {h16.get('start')}: under {HISTORY_MIN_DAYS} days")
+    elif not pd_start or not pd_end or (day - pd_end).days > GSC_MAX_AGE_DAYS:
+        blockers.append(f"Search Console daily page rows end {pd.get('end')}: older than {GSC_MAX_AGE_DAYS} days")
+    elif pd_start > end16 + timedelta(days=1):
+        blockers.append(f"gap in the Search Console page history: 16-month file ends {end16}, daily rows start {pd_start}")
     else:
         for r in _csv(domain, "gsc_page_weekly_16m.csv"):
             c = ev["g16"].setdefault(key(r.get("page", "")), [0.0, 0.0])
             c[0] += _num(r.get("clicks"))
             c[1] += _num(r.get("impressions"))
-        ev["coverage"]["google"] = f"{h16.get('start')}..{h16.get('end')} (weekly pages) + newer page files"
+        for r in _csv(domain, "gsc_page_daily.csv"):   # the days after the 16-month file: added, so nothing falls between
+            if str(r.get("date", "")) > str(end16):
+                c = ev["g16"].setdefault(key(r.get("page", "")), [0.0, 0.0])
+                c[0] += _num(r.get("clicks"))
+                c[1] += _num(r.get("impressions"))
+        ev["coverage"]["google"] = f"{h16.get('start')}..{max(pd_end, end16)} {GOOGLE_TYPES}"
     # newer files: each one's own total, the largest counts (they overlap in time; any click anywhere excludes)
     recent: dict[str, list[float]] = {}
 
@@ -176,15 +202,28 @@ def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
     for p in sorted(wdir.glob("*.csv")) if wdir.exists() else []:
         take(_csv(domain, f"windows/{p.name}"))
     ev["grecent"] = recent
-    for r in _csv(domain, "bing_pages.csv"):
-        k = key(r.get("page", ""))
-        ev["bing"][k] = ev["bing"].get(k, 0.0) + _num(r.get("clicks"))
+    bm = meta.get("bing") or {}
+    if not bm:
+        blockers.append("no Bing pull (Bing clicks cannot be ruled out)")
+    elif bm.get("source") != "api" or not bm.get("pages_all_end") or not (folder(domain) / "bing_pages_all.csv").exists():
+        blockers.append("no Bing page history from the API (bing_pages_all.csv: needs the Bing API pull)")
+    elif not _day(bm.get("pulled")) or (day - _day(bm.get("pulled"))).days > BING_MAX_AGE_DAYS:
+        blockers.append(f"Bing pull of {bm.get('pulled')}: older than {BING_MAX_AGE_DAYS} days")
+    else:
+        for r in _csv(domain, "bing_pages_all.csv"):
+            k = key(r.get("page", ""))
+            ev["bing"][k] = ev["bing"].get(k, 0.0) + _num(r.get("clicks"))
+        ev["coverage"]["bing"] = f"{bm.get('pages_all_start')}..{bm.get('pages_all_end')} ({bm.get('pages_all_weeks')} weekly buckets)"
     g = meta.get("ga4_pages_90d") or {}
     end = _day(g.get("end"))
     if not g:
         blockers.append("no GA4 90-day page visits yet (ga4_pages_90d.csv: needs the GA4 API pull)")
     elif not g.get("complete"):
-        blockers.append(f"GA4 90-day page visits incomplete (properties not read: {', '.join(g.get('failed') or []) or '?'})")
+        why = [f"{p} answers HTTP 403 (the engine's login cannot read it: grant access or remove it from ga4_properties)"
+               for p in g.get("forbidden") or []]
+        why += [f"{p} thresholded (GA4 withholds small counts)" for p in g.get("thresholded") or []]
+        why += [p for p in g.get("failed") or [] if p not in (g.get("forbidden") or []) + (g.get("thresholded") or [])]
+        blockers.append(f"GA4 90-day page visits incomplete: {'; '.join(why) or '?'}")
     elif not end or (day - end).days > GA4_MAX_AGE_DAYS:
         blockers.append(f"GA4 90-day page visits end {g.get('end')}: older than {GA4_MAX_AGE_DAYS} days")
     else:
@@ -215,7 +254,8 @@ def page_evidence(url: str, ev: dict) -> dict:
     return {"google_clicks": int(max(c16, cr)),
             "google_clicks_16m": int(c16), "google_impressions": int(max(i16, ir)), "google_impressions_16m": int(i16),
             "bing_clicks": int(ev["bing"].get(k, 0)), "ga4_visits_90d": int(ev["ga4"].get(pk, 0)),
-            "ai_referrals": int(ev["ai"].get(pk, 0))}
+            "ai_referrals": int(ev["ai"].get(pk, 0)), "google_search_types": "web only",
+            "windows": dict(ev.get("coverage") or {})}
 
 
 def blocked_urls(domain: str) -> set[str]:
@@ -408,7 +448,7 @@ def _save_record(domain: str, rec: dict) -> None:
 
 
 def written_today(domain: str, day: date) -> int:
-    return sum(1 for r in records(domain) if r.get("date") == str(day) and r.get("result") in WRITTEN)
+    return sum(1 for r in records(domain) if r.get("date") == str(day) and r.get("result") in COUNTED)
 
 
 def action_plan(site: Site, day: date, items: list[dict]) -> list[dict]:
@@ -445,10 +485,38 @@ def _noindex_value(plugin: str, prior):
     return [d for d in cur if d not in ("index", "noindex")] + ["noindex"], "noindex" in cur
 
 
-def _same(plugin: str, got, want) -> bool:
+def _norm(plugin: str, v):
     if plugin == "yoast":
-        return str(got or "") == str(want or "")
-    return sorted(str(x) for x in (got or [])) == sorted(str(x) for x in (want or []))
+        s = str(v if v is not None else "")
+        return "" if s in YOAST_DEFAULT else s
+    return sorted(str(x) for x in (v or [])) if isinstance(v, list) or not v else [str(v)]
+
+
+def _same(plugin: str, got, want) -> bool:
+    """Equal settings: Yoast's unset and "0" are one (it deletes a value equal to its default); Rank Math's lists in
+    any order."""
+    return _norm(plugin, got) == _norm(plugin, want)
+
+
+def _unknown_directives(plugin: str, v) -> list[str]:
+    """Rank Math directives the helper's sanitizer would drop on a save (and so on a revert): such a field is left alone."""
+    if plugin != "rankmath":
+        return []
+    return [x for x in _norm(plugin, v) if x not in RANKMATH_KNOWN]
+
+
+def _engine_origin(domain: str, url: str, plugin: str) -> dict | None:
+    """The latest engine record for this address whose `before` is not itself a noindex: when the field says noindex
+    today because of the engine's own earlier save (a run stopped mid-way, a failed revert), that `before` is the
+    owner's value to carry forward."""
+    for r in reversed(records(domain)):
+        if norm_url(r.get("url", "")) == norm_url(url) and "before" in r and r.get("seo_plugin") == plugin \
+                and r.get("result") in ("saving", "interrupted", "noindexed", "revert_failed", "already") \
+                and not _noindex_value(plugin, r.get("before"))[1]:
+            return r
+        if norm_url(r.get("url", "")) == norm_url(url) and r.get("result") in ("reverted", "unpruned"):
+            return None   # put back since: a noindex now is not the engine's
+    return None
 
 
 def _robots_helper(wp) -> tuple[str, str]:
@@ -536,9 +604,19 @@ def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> 
     rec.update(post_id=pid, kind=kind, seo_plugin=plugin, key=key, before=prior, after=new,
                published=str(state.get("date_gmt"))[:10], modified_before=state.get("modified_gmt"))
     if already:
-        rec.update(result="already", detail="the field already says noindex")
+        origin = _engine_origin(site.domain, url, plugin)
+        if origin is not None and _same(plugin, prior, origin.get("after")):
+            # the noindex is the engine's own earlier save: keep the owner's value from before it, so unprune restores that
+            rec.update(before=origin.get("before"), engine_noindex=True, backup=origin.get("backup"),
+                       detail=f"the field says noindex from the engine's save of {origin.get('date')} (before: {origin.get('before')!r})")
+        else:
+            rec["detail"] = "the field already says noindex"
+        rec["result"] = "already"
         _save_record(site.domain, rec)
         return rec
+    unknown = _unknown_directives(plugin, prior)
+    if unknown:
+        return {**rec, "result": "skipped", "detail": f"the robots field holds {unknown}: the helper would drop them; left alone"}
     backup = store.path("backups", site.domain, f"{pid}-{day}-{KIND}.json")
     if not backup.exists():
         store.write_json(backup, {"post_id": pid, "kind": kind, "url": url, "key": key, "value": prior, "seo_plugin": plugin})
@@ -546,35 +624,42 @@ def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> 
     rec["result"] = "saving"
     _save_record(site.domain, rec)          # on file before the write: a crash still counts against the cap
     try:
-        got = _write_meta(wp, kind, pid, key, new)
-    except Exception as exc:
-        got = {"error": f"{type(exc).__name__}: {str(exc)[:120]}"}
-    ok_write = not got.get("error") and _same(plugin, (got.get("meta") or {}).get(key), new)
-    rec["modified_after"] = got.get("modified_gmt")
-    if ok_write and rec["modified_after"] and rec["modified_before"] and rec["modified_after"] != rec["modified_before"]:
-        rec["date_moved"] = True
-    live, how = _live(url) if ok_write else (None, got.get("error") or "the answer did not show the value")
-    if ok_write and not live:   # a page cache may still hold the old copy for a moment: one more look
-        _sleep(RECHECK_WAIT_S)
-        live, how = _live(url)
-    rec["recheck"] = how
-    if ok_write and live:
-        rec["result"] = "noindexed"
+        try:
+            got = _write_meta(wp, kind, pid, key, new)
+        except Exception as exc:
+            got = {"error": f"{type(exc).__name__}: {str(exc)[:120]}"}
+        ok_write = not got.get("error") and _same(plugin, (got.get("meta") or {}).get(key), new)
+        rec["modified_after"] = got.get("modified_gmt")
+        if ok_write and rec["modified_after"] and rec["modified_before"] and rec["modified_after"] != rec["modified_before"]:
+            rec["date_moved"] = True
+        live, how = _live(url) if ok_write else (None, got.get("error") or "the answer did not show the value")
+        if ok_write and not live:   # a page cache may still hold the old copy for a moment: one more look
+            _sleep(RECHECK_WAIT_S)
+            live, how = _live(url)
+        rec["recheck"] = how
+        if ok_write and live:
+            rec["result"] = "noindexed"
+            return rec
+        # anything but a confirmed noindex: put the old value back
+        rec["revert"] = _revert(wp, plugin, kind, pid, key, prior)
+        rec["result"] = "reverted" if rec["revert"] == "restored" else "revert_failed"
+        rec["detail"] = "the live page did not serve noindex after the save" if ok_write else f"the save failed ({how})"
+    finally:
+        if rec["result"] == "saving":   # stopped between the save and its check (a cancelled job): the next run settles it
+            rec["detail"] = "stopped between the save and the live check: the next run checks the field and the page"
         _save_record(site.domain, rec)
-        return rec
-    # anything but a confirmed noindex: put the old value back
-    rec["revert"] = _revert(wp, plugin, kind, pid, key, prior)
-    rec["result"] = "reverted" if rec["revert"] == "restored" else "revert_failed"
-    rec["detail"] = "the live page did not serve noindex after the save" if ok_write else f"the save failed ({how})"
-    _save_record(site.domain, rec)
     if rec["result"] == "revert_failed":
-        store.add_action(site.domain, f"put the robots field of {urlsplit(url).path} back to {prior!r}: the engine's revert failed",
-                         f"fix:{KIND}", "owner", link=url, evidence=f"backup {rec['backup']}", when=day)
+        _revert_failed_action(site, url, prior, rec, day)
     return rec
 
 
+def _revert_failed_action(site: Site, url: str, prior, rec: dict, day: date) -> None:
+    store.add_action(site.domain, f"put the robots field of {urlsplit(url).path} back to {prior!r}: the engine's revert failed",
+                     f"fix:{KIND}", "owner", link=url, evidence=f"backup {rec.get('backup')}", when=day)
+
+
 def _revert(wp, plugin: str, kind: str, pid: int, key: str, prior) -> str:
-    empty = prior in (None, "", [])
+    empty = _same(plugin, prior, None)
     try:
         got = _write_meta(wp, kind, pid, key, None if empty else prior)
     except Exception as exc:
@@ -582,7 +667,65 @@ def _revert(wp, plugin: str, kind: str, pid: int, key: str, prior) -> str:
     if got.get("error"):
         return f"failed: {got['error']}"
     now = (got.get("meta") or {}).get(key)
-    return "restored" if (_same(plugin, now, prior) or (empty and now in (None, "", [], "0"))) else f"failed: field now {now!r}"
+    return "restored" if _same(plugin, now, prior) else f"failed: field now {now!r}"
+
+
+def _prior_value(domain: str, rec: dict):
+    """The value before the engine's save: the record's, else its backup's (KeyError when neither holds it)."""
+    if "before" in rec:
+        return rec["before"]
+    b = store.read_json(store.path(*str(rec.get("backup") or "").split("/")), None) if rec.get("backup") else None
+    if isinstance(b, dict) and "value" in b:
+        return b["value"]
+    raise KeyError("no prior value on record or in a backup")
+
+
+def reconcile(ctx: Ctx, site: Site, wp, apply: bool = True) -> dict:
+    """Settle every record a stopped run left "saving": read the live field; the engine's value with a live noindex
+    is "noindexed", the engine's value without one is put back, the old value means the save never landed
+    ("interrupted"), anything else was changed by someone else and is left alone ("interrupted", owner action).
+    Returns {"settled": n, "open": n}: open ones (field or page unreadable) stop new writes this run."""
+    out = {"settled": 0, "open": 0}
+    for rec in [r for r in records(site.domain) if r.get("result") == "saving"]:
+        url, plugin, key = rec["url"], rec.get("seo_plugin"), rec.get("key")
+        try:
+            state = _read_state(wp, rec["kind"], rec["post_id"])
+            prior = _prior_value(site.domain, rec)
+        except Exception as exc:
+            ctx.log(f"[{site.domain}] prune: could not settle {url}: {type(exc).__name__}")
+            out["open"] += 1
+            continue
+        field = (state or {}).get("meta") if state else None
+        if not isinstance(field, dict) or key not in field:
+            out["open"] += 1
+            continue
+        now = field.get(key)
+        rec = {**rec, "settled": str(ctx.day)}
+        if _same(plugin, now, rec.get("after")):
+            live, how = _live(url)
+            if live:
+                rec.update(result="noindexed", recheck=f"{how} (settled after a stopped run)")
+            elif not apply:
+                out["open"] += 1
+                continue
+            else:
+                rec["recheck"] = how
+                rec["revert"] = _revert(wp, plugin, rec["kind"], rec["post_id"], key, prior)
+                rec["result"] = "reverted" if rec["revert"] == "restored" else "revert_failed"
+                rec["detail"] = "after a stopped run the live page did not serve noindex: put back"
+                if rec["result"] == "revert_failed":
+                    _revert_failed_action(site, url, prior, rec, ctx.day)
+        elif _same(plugin, now, prior):
+            rec.update(result="interrupted", detail="the run stopped before the save landed: nothing changed")
+        else:
+            rec.update(result="interrupted", detail=f"after a stopped run the field holds {now!r}, neither the old nor the "
+                                                    f"engine's value: left alone")
+            store.add_action(site.domain, f"check the robots field of {urlsplit(url).path}: it holds {now!r} after a stopped "
+                             f"prune run (before: {prior!r})", f"fix:{KIND}", "owner", link=url,
+                             evidence=f"backup {rec.get('backup')}", when=ctx.day)
+        _save_record(site.domain, rec)
+        out["settled"] += 1
+    return out
 
 
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
@@ -590,10 +733,22 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     enabled = KIND in ctx.cfg.fixes_for(site)
     if not site.wordpress:
         return {"planned": 0, "reason": "not WordPress"}
+    from ..wp import auth_for, WordPress
+    wp = None
+    settle = {"settled": 0, "open": 0}
+    if apply and any(r.get("result") == "saving" for r in records(site.domain)):
+        # a stopped run's save first, before anything new (and whether or not the switch is still on)
+        if auth_for(site.domain):
+            wp = WordPress(site.domain)
+            settle = reconcile(ctx, site, wp, apply=site.domain not in control.settings()["paused"])
+        else:
+            settle["open"] = sum(1 for r in records(site.domain) if r.get("result") == "saving")
     p = plan(site, day, read_nav=True)
     picks = p["picks"]
     out = {"share": p["share"], "planned": len(picks), "utility": len(p["utility"]), "applied": 0,
            "blockers": p["blockers"], "skipped": p["skipped"]}
+    if settle["settled"] or settle["open"]:
+        out["settled"], out["unsettled"] = settle["settled"], settle["open"]
     if p.get("waiting_for_ga4"):
         out["waiting_for_ga4"] = len(p["waiting_for_ga4"])
     store.write_json(store.data("prune", "plans", f"{site.domain}.json"),
@@ -602,9 +757,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                                                     for u in p["utility"]]
     if not items:
         return out
-    from ..wp import auth_for, WordPress
     reason = ""
-    if not enabled:
+    if settle["open"]:
+        reason = f"{settle['open']} save(s) of a stopped run not settled yet (field or page unreadable): no new writes"
+    elif not enabled:
         reason = f"{KIND} is not switched on for this site (report only)"
     elif not apply:
         reason = "dry run"
@@ -630,7 +786,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if left <= 0:
         out["reason"] = f"daily cap of {CAP_PER_DAY} reached"
         return out
-    wp = WordPress(site.domain)
+    wp = wp or WordPress(site.domain)
     plugin, why = _robots_helper(wp)
     if not plugin:
         out["reason"] = why
@@ -696,13 +852,34 @@ def revert_page(ctx: Ctx, site: Site, url: str, apply: bool = True) -> dict:
     """Put the robots field of a pruned page back to the value its record holds (owner-dispatched: `aeo unprune`)."""
     from ..wp import WordPress
     rec = next((r for r in reversed(records(site.domain)) if norm_url(r.get("url", "")) == norm_url(url)
-                and r.get("result") in ("noindexed", "revert_failed")), None)
+                and (r.get("result") in ("noindexed", "revert_failed", "saving")
+                     or (r.get("result") == "already" and r.get("engine_noindex")))), None)
     if rec is None:
         return {"url": url, "result": "absent", "detail": "no noindex by the engine on record for this address"}
+    try:
+        prior = _prior_value(site.domain, rec)
+    except KeyError as exc:
+        return {"url": url, "result": "refused", "detail": str(exc)}
     if not apply:
-        return {"url": url, "result": "planned", "before": rec.get("before")}
+        return {"url": url, "result": "planned", "before": prior}
     wp = WordPress(site.domain)
-    res = _revert(wp, rec["seo_plugin"], rec["kind"], rec["post_id"], rec["key"], rec.get("before"))
+    plugin, key = rec["seo_plugin"], rec["key"]
+    try:
+        state = _read_state(wp, rec["kind"], rec["post_id"])
+    except Exception as exc:
+        return {"url": url, "result": "refused", "detail": f"the field could not be read ({type(exc).__name__}): nothing changed"}
+    field = (state or {}).get("meta")
+    if not isinstance(field, dict) or key not in field:
+        return {"url": url, "result": "refused", "detail": f"{key} could not be read for post {rec['post_id']}: nothing changed"}
+    now = field.get(key)
+    if _same(plugin, now, prior):
+        res = "restored"   # the save never landed, or it was put back already: nothing to write
+    elif not _same(plugin, now, rec.get("after")):
+        return {"url": url, "result": "refused",
+                "detail": f"the field now holds {now!r}, not the engine's {rec.get('after')!r}: changed by someone else, left as is"}
+    else:
+        res = _revert(wp, plugin, rec["kind"], rec["post_id"], key, prior)
+    # same record and date: the cap count of the day of the save stays as it was (COUNTED includes "unpruned")
     rec = {**rec, "result": "unpruned" if res == "restored" else "revert_failed", "unpruned": str(ctx.day), "revert": res}
     _save_record(site.domain, rec)
     return {"url": url, "result": rec["result"], "detail": res}

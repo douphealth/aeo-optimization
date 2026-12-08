@@ -122,7 +122,9 @@ sites:
     subreddits: [Frenchbulldogs, dogs]
     gsc_property: "sc-domain:frenchyfab.com"
     ga4_properties: [409497113, 407291494]
-    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, duplicate_draft, prune_noindex]   # helper keeps dates (data/runs 12-02, 12-03); prune: under 50% indexed (data/indexation 12-07)
+    # no prune_noindex: GA4 property 409497113 answers HTTP 403 (data/search/frenchyfab.com/meta.json), so the 90-day
+    # page visits are never complete and prune could never write here; add it back once that property is readable
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, duplicate_draft]   # helper keeps dates (data/runs 12-02, 12-03)
 
   - domain: mysticaldigits.com
     name: Mystical Digits

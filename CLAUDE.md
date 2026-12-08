@@ -95,7 +95,10 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   under 50% indexed; utility pages (cart, checkout, account, login, thank-you, search) of the open
   `index-utility_in_sitemap` ask too, never legal, contact or archive pages. A missing source blocks the site, never
   reads as 0. Backup + record before the write, live re-check, revert on failure, 10 writes a site a day, pause and
-  update holds respected, validator-gated. Backlinks are not checked (no data).
+  update holds respected, validator-gated. Backlinks are not checked (no data). A stale or missing source blocks the
+  site (Bing API pull with every weekly bucket, daily Search Console rows joining the 16-month file, GA4 not 403 or
+  thresholded). A run stopped mid-save leaves `saving`: the next run settles it before any new write; `unprune` never
+  overwrites a value someone else set and never frees a slot of the day's cap.
 - Parallel steps (`cli.PARALLEL_STEPS`, 4 sites at a time, pull too): a module may join only if it touches its own
   site's files and remote properties and writes shared files only through `store` helpers (store.LOCK). Never `fix`,
   `refresh`, `prune`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,

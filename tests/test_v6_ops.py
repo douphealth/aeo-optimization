@@ -9,6 +9,7 @@ import re
 import threading
 import time
 from datetime import date, timedelta
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -216,13 +217,18 @@ def _csv_write(name: str, fields: list[str], rows: list[dict]) -> None:
 
 
 def _home(tmp_path, monkeypatch, rows: list[dict], share=0.2, ga4=True, h16=True, weekly=(), daily=(), ga4_rows=(),
-          ai=(), triage=()):
+          ai=(), triage=(), bing=True, bing_rows=()):
     monkeypatch.setattr(store, "ROOT", tmp_path)
     store.write_json(store.data("indexation", f"{DOM}.json"), {"rate": share, "total": 100, "indexed": int(share * 100), "pages": []})
     store.write_rows(store.data("audit", f"{DOM}.json"), {norm_url(r["url"]): r for r in rows})
-    meta = {"ga4_properties": {"1": {"status": "ok", "history": {"start": "2025-11-10", "end": str(DAY - timedelta(days=1))}}}}
+    meta = {"ga4_properties": {"1": {"status": "ok", "history": {"start": "2025-11-10", "end": str(DAY - timedelta(days=1))}}},
+            "page_daily": {"source": "api", "start": "2026-08-08", "end": str(DAY)}}   # runs move up to 8 days on
     if h16:
         meta["history_16m"] = {"source": "api", "start": "2025-08-04", "end": "2026-12-02", "page_weeks": True}
+    if bing:
+        meta["bing"] = {"source": "api", "pulled": str(DAY), "pages_all_start": "2026-06-01", "pages_all_end": "2026-12-03",
+                        "pages_all_weeks": 27}
+        _csv_write("bing_pages_all.csv", ["page", "clicks", "impressions"], list(bing_rows))
     if ga4:
         meta["ga4_pages_90d"] = {"complete": True, "start": str(DAY - timedelta(days=90)), "end": str(DAY - timedelta(days=1)),
                                  "properties": ["1"], "failed": []}
@@ -264,8 +270,8 @@ def test_prune_picks_only_pages_without_any_traffic_in_the_whole_history(tmp_pat
           ga4_rows=[{"page": "/ga4", "sessions": 0, "views": 1}],
           ai=[{"date": "2026-02-01", "property": "1", "source": "chatgpt.com", "landing": "/AI/", "channel": "AI Assistant",
                "sessions": 1, "new_users": 1, "key_events": 0}],
-          triage=[{"url": _u("long-thin"), "noindex": "", "triage_classification": "missing-no-known-value"}])
-    _csv_write("bing_pages.csv", ["page", "clicks", "impressions", "position"], [{"page": _u("bing"), "clicks": 1, "impressions": 3, "position": 5}])
+          triage=[{"url": _u("long-thin"), "noindex": "", "triage_classification": "missing-no-known-value"}],
+          bing_rows=[{"page": _u("bing"), "clicks": 1, "impressions": 3}])   # an old bucket: not in the 4-week bing_pages.csv
     store.write_json(store.data("refresh", f"{DOM}.json"), {"items": [{"url": _u("refresh"), "status": "drafted"}]})
     p = _plan(nav={_u("in-nav")})
     assert _picked(p) == {"dead", "imp19", "long-thin"}
@@ -284,7 +290,7 @@ def test_prune_counts_internal_links_from_the_crawl_graph(tmp_path, monkeypatch)
 
 
 @pytest.mark.parametrize("kw,blocker", [({"share": 0.5}, "50% or more"), ({"ga4": False}, "no GA4"),
-                                        ({"h16": False}, "16-month")])
+                                        ({"h16": False}, "16-month"), ({"bing": False}, "no Bing pull")])
 def test_prune_never_picks_when_the_site_or_a_source_does_not_allow_it(tmp_path, monkeypatch, kw, blocker):
     _home(tmp_path, monkeypatch, [_row("dead")], **kw)
     p = _plan()
@@ -601,3 +607,216 @@ def test_two_sites_on_one_search_console_property_never_inspect_at_once(tmp_path
     sites = [Site(domain=f"s{n}.com", gsc_property="sc-domain:shared.com") for n in range(4)]
     searchdata.pull(Config(sites=sites), sites, DAY, log=lambda *a: None, workers=4)
     assert top[0] == 1
+
+
+# ---------------- review fixes: stopped runs, Bing history, GA4 403/thresholds, reverts ----------------
+
+def _later(days=8) -> Ctx:
+    return Ctx(cfg=_ctx().cfg, day=DAY + timedelta(days=days), drafter=None, log=lambda *a: None, deliver=False)
+
+
+def _killed(url):
+    raise KeyboardInterrupt   # a cancelled job: not an Exception, never caught by the step
+
+
+def test_a_run_stopped_between_save_and_check_is_settled_by_the_next_run(tmp_path, monkeypatch):
+    wp, _ = _writer(tmp_path, monkeypatch)
+    site = Site(domain=DOM, auto_fix=[prune.KIND])
+    monkeypatch.setattr(prune, "live_noindex", _killed)
+    with pytest.raises(KeyboardInterrupt):
+        prune.run(_ctx(), site, apply=True)
+    rec = prune.records(DOM)[0]
+    assert rec["result"] == "saving" and rec["before"] == "" and "stopped" in rec["detail"] and wp.posts[1]["robots"] == "1"
+    assert prune.written_today(DOM, DAY) == 1
+    monkeypatch.setattr(prune, "live_noindex", lambda url: (True, "HTTP 200"))
+    out = prune.run(_later(1), site, apply=True)          # settled first: the live page serves noindex
+    rec = prune.records(DOM)[0]
+    assert out["settled"] == 1 and rec["result"] == "noindexed" and "settled" in rec["recheck"]
+    assert len(prune.records(DOM)) == 1 and len(wp.writes) == 1      # never picked again, no 'already' with before='1'
+    assert prune.revert_page(_later(2), site, _u("dead0"))["result"] == "unpruned" and wp.posts[1]["robots"] == ""
+
+
+def test_a_stopped_save_without_a_live_noindex_is_put_back_and_blocks_while_unreadable(tmp_path, monkeypatch):
+    wp, _ = _writer(tmp_path, monkeypatch)
+    site = Site(domain=DOM, auto_fix=[prune.KIND])
+    monkeypatch.setattr(prune, "live_noindex", _killed)
+    with pytest.raises(KeyboardInterrupt):
+        prune.run(_ctx(), site, apply=True)
+    orig = wp.session.get
+    wp.session.get = lambda url, params=None, timeout=None: Resp(403, {})
+    out = prune.run(_later(1), site, apply=True)            # field unreadable: nothing settled, nothing new
+    assert out.get("unsettled") == 1 and "not settled" in out["reason"] and len(wp.writes) == 1
+    wp.session.get = orig
+    monkeypatch.setattr(prune, "live_noindex", lambda url: (False, "HTTP 200"))
+    prune.run(_later(2), site, apply=True)
+    rec = prune.records(DOM)[0]
+    assert rec["result"] == "reverted" and wp.posts[1]["robots"] == ""
+
+
+def test_a_stopped_save_that_never_landed_is_interrupted_and_unprune_of_saving_works(tmp_path, monkeypatch):
+    wp, _ = _writer(tmp_path, monkeypatch)
+    site = Site(domain=DOM, auto_fix=[prune.KIND])
+    monkeypatch.setattr(prune, "live_noindex", _killed)
+    with pytest.raises(KeyboardInterrupt):
+        prune.run(_ctx(), site, apply=True)
+    # the owner unprunes before any run settles it: the prior value comes from the record (backup as fallback)
+    res = prune.revert_page(_ctx(), site, _u("dead0"))
+    assert res["result"] == "unpruned" and wp.posts[1]["robots"] == ""
+    assert prune.written_today(DOM, DAY) == 1               # unprune never frees a slot of today's cap
+    rec = dict(prune.records(DOM)[0], result="saving")
+    rec.pop("before")
+    prune._save_record(DOM, rec)                            # an older record without `before`: the backup has it
+    assert prune._prior_value(DOM, rec) == ""
+    out = prune.run(_later(1), site, apply=True)
+    assert prune.records(DOM)[0]["result"] == "interrupted" and out["settled"] == 1
+
+
+def test_already_noindex_from_the_engine_carries_the_owners_value_forward(tmp_path, monkeypatch):
+    wp, _ = _writer(tmp_path, monkeypatch)
+    site = Site(domain=DOM, auto_fix=[prune.KIND])
+    wp.posts[1]["robots"] = "1"     # the engine's earlier save is live; its record failed to revert
+    prune._save_record(DOM, {"id": "old", "date": str(DAY - timedelta(days=30)), "url": _u("dead0"), "result": "revert_failed",
+                             "seo_plugin": "yoast", "key": prune.YOAST_KEY, "post_id": 1, "kind": "posts",
+                             "before": "2", "after": "1", "backup": "backups/x.com/1-old.json"})
+    prune.noindex_one(_ctx(), site, wp, "yoast", {"url": _u("dead0"), "evidence": {}}, "prune")
+    rec = prune.records(DOM)[-1]
+    assert rec["result"] == "already" and rec["before"] == "2" and rec["engine_noindex"]
+    assert prune.revert_page(_ctx(), site, _u("dead0"))["result"] == "unpruned" and wp.posts[1]["robots"] == "2"
+
+
+def test_unprune_refuses_when_someone_else_changed_the_field(tmp_path, monkeypatch):
+    wp, _ = _writer(tmp_path, monkeypatch)
+    site = Site(domain=DOM, auto_fix=[prune.KIND])
+    prune.run(_ctx(), site, apply=True)
+    wp.posts[1]["robots"] = "2"                              # the owner set "index" by hand since
+    res = prune.revert_page(_ctx(), site, _u("dead0"))
+    assert res["result"] == "refused" and wp.posts[1]["robots"] == "2" and len(wp.writes) == 1
+    assert prune.records(DOM)[0]["result"] == "noindexed"
+
+
+def test_unprune_never_frees_todays_cap(tmp_path, monkeypatch):
+    wp, _ = _writer(tmp_path, monkeypatch, n=12)
+    site = Site(domain=DOM, auto_fix=[prune.KIND])
+    prune.run(_ctx(), site, apply=True)
+    assert prune.revert_page(_ctx(), site, _u("dead0"))["result"] == "unpruned"
+    again = prune.run(_ctx(), site, apply=True)
+    assert "daily cap" in again["reason"] and sum(1 for _, j in wp.writes if j["meta"][prune.YOAST_KEY] == "1") == 10
+
+
+def test_yoast_default_zero_is_the_same_setting_as_unset_on_revert(tmp_path, monkeypatch):
+    wp, _ = _writer(tmp_path, monkeypatch, live=False)
+    wp.posts[1]["robots"] = "0"
+    orig = wp.post
+
+    def post(url, params=None, json=None, timeout=None):   # Yoast deletes a value equal to its default "0"
+        r = orig(url, params, json, timeout)
+        if json["meta"][wp.key] in ("0", None):
+            wp.posts[1]["robots"] = ""
+            r._data["meta"][wp.key] = ""
+        return r
+    wp.session.post = post
+    out = prune.run(_ctx(), Site(domain=DOM, auto_fix=[prune.KIND]), apply=True)
+    assert out["results"][0]["result"] == "reverted" and not any("revert failed" in a["action"] for a in store.open_actions(DOM))
+
+
+def test_rank_math_directives_the_helper_would_drop_are_left_alone(tmp_path, monkeypatch):
+    wp = FakeWP({1: {"link": _u("dead0"), "robots": ["index", "max-snippet"]}}, plugin="rankmath", key=prune.RANKMATH_KEY)
+    _writer(tmp_path, monkeypatch, wp=wp)
+    out = prune.run(_ctx(), Site(domain=DOM, auto_fix=[prune.KIND]), apply=True)
+    assert wp.writes == [] and "max-snippet" in out["results"][0]["detail"]
+    php = (Path(__file__).resolve().parents[1] / "infra" / "wordpress" / "aeo-engine-helper.php").read_text(encoding="utf-8")
+    known = re.search(r"\$known = array\(([^)]*)\)", php).group(1)
+    assert set(re.findall(r"'([a-z]+)'", known)) == set(prune.RANKMATH_KNOWN)
+
+
+@pytest.mark.parametrize("meta,blocker", [
+    ({"bing": {"source": "api", "pulled": "2026-11-20", "pages_all_end": "2026-11-15", "pages_all_start": "2026-05-01"}}, "older than"),
+    ({"bing": {"source": "github:x/y", "pulled": "2026-12-08", "end": "2026-12-03"}}, "API"),
+    ({"page_daily": {"start": "2026-08-08", "end": "2026-11-20"}}, "daily page rows end"),
+    ({"page_daily": {"start": "2026-12-05", "end": "2026-12-08"}}, "gap"),
+    ({"ga4_pages_90d": {"complete": False, "failed": ["9"], "forbidden": ["9"]}}, "HTTP 403"),
+    ({"ga4_pages_90d": {"complete": False, "failed": ["9"], "thresholded": ["9"]}}, "thresholded"),
+])
+def test_prune_blocks_on_stale_or_incomplete_bing_google_or_ga4(tmp_path, monkeypatch, meta, blocker):
+    _home(tmp_path, monkeypatch, [_row("dead")])
+    m = store.read_json(searchdata.folder(DOM) / "meta.json")
+    store.write_json(searchdata.folder(DOM) / "meta.json", {**m, **meta})
+    p = _plan()
+    assert p["picks"] == [] and any(blocker in b for b in p["blockers"]), p["blockers"]
+
+
+def test_google_rows_after_the_16_month_file_add_up_and_the_evidence_names_its_windows(tmp_path, monkeypatch):
+    weekly = [{"page": _u("late"), "week_start": "2025-09-01", "clicks": 0, "impressions": 12, "position": 30}]
+    daily = [{"date": "2026-12-04", "page": _u("late"), "clicks": 0, "impressions": 8, "position": 30},
+             {"date": "2026-12-01", "page": _u("dead"), "clicks": 0, "impressions": 15, "position": 30}]   # inside the 16m file
+    _home(tmp_path, monkeypatch, [_row("late"), _row("dead")], weekly=weekly, daily=daily)
+    p = _plan()
+    assert _picked(p) == {"dead"} and p["skipped"]["20+ Google impressions"] == 1          # 12 + 8 after the file's end
+    ev = p["picks"][0]["evidence"]
+    assert ev["google_search_types"] == "web only" and "Discover" in ev["windows"]["google"]
+    assert ev["windows"]["bing"].startswith("2026-06-01..2026-12-03") and "ga4" in ev["windows"] and "ai" in ev["windows"]
+
+
+def test_bing_pull_keeps_every_weekly_bucket_for_prune(tmp_path, monkeypatch):
+    from aeo import bingapi
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+
+    def ms(d):
+        return f"/Date({int(time.mktime(d.timetuple()) * 1000) + 12 * 3600 * 1000})/"
+    weeks = [DAY - timedelta(days=7 * i + 2) for i in range(26)]
+    pages = [{"Date": ms(w), "Query": _u("old" if i == 25 else "new"), "Clicks": 1 if i == 25 else 0, "Impressions": 2}
+             for i, w in enumerate(weeks)]
+
+    class C:
+        def get(self, method, patient=True, **kw):
+            return {"GetPageStats": pages}.get(method, [])
+    f = searchdata.folder(DOM)
+    meta = bingapi.pull_site(C(), Site(domain=DOM), "https://x.com/", f, DAY, log=lambda *a: None)
+    four = {r["page"] for r in searchdata._read_csv(f / "bing_pages.csv")}
+    every = {r["page"]: r for r in searchdata._read_csv(f / "bing_pages_all.csv")}
+    assert _u("old") not in four and every[_u("old")]["clicks"] == "1" and meta["pages_all_weeks"] == 26
+    assert meta["pages_all_start"] < meta["start"] and meta["pages_all_end"] == meta["end"]
+
+
+class _HTTPErr(Exception):
+    def __init__(self, status):
+        super().__init__(f"HTTP {status}")
+        self.response = SimpleNamespace(status_code=status)
+
+
+def test_ga4_403_is_reported_and_asked_weekly_and_thresholds_mark_incomplete(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    site, asked, logs = Site(domain=DOM), [], []
+
+    class G:
+        def __init__(self, thresholded=False):
+            self.thresholded = thresholded
+
+        def post(self, url, json=None, timeout=None):
+            prop = url.split("/properties/")[1].split(":")[0]
+            asked.append(prop)
+
+            def boom():
+                raise _HTTPErr(403)
+            if prop == "9":
+                return SimpleNamespace(raise_for_status=boom)
+            rows = [{"dimensionValues": [{"value": "/a/"}], "metricValues": [{"value": "1"}, {"value": "1"}]}]
+            return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {
+                "rows": rows, "rowCount": 1, "metadata": {"subjectToThresholding": True} if self.thresholded else {}})
+    assert searchdata.pull_ga4_pages_90d(site, G(), ["1", "9"], DAY, log=logs.append) == "partial"
+    m = store.read_json(searchdata.folder(DOM) / "meta.json")["ga4_pages_90d"]
+    assert m["forbidden"] == ["9"] and not m["complete"] and any("HTTP 403" in x for x in logs)
+    n = len(asked)
+    assert searchdata.pull_ga4_pages_90d(site, G(), ["1", "9"], DAY + timedelta(days=3)) == "fresh" and len(asked) == n
+    assert searchdata.pull_ga4_pages_90d(site, G(), ["1", "9"], DAY + timedelta(days=7), log=logs.append) == "partial"
+    assert len(asked) > n                                                       # weekly, not never
+    assert searchdata.pull_ga4_pages_90d(site, G(thresholded=True), ["1"], DAY + timedelta(days=14), log=logs.append) == "partial"
+    m = store.read_json(searchdata.folder(DOM) / "meta.json")["ga4_pages_90d"]
+    assert m["thresholded"] == ["1"] and not m["complete"]
+
+
+def test_frenchyfab_is_not_switched_to_prune_while_its_ga4_property_answers_403():
+    from aeo.config import load
+    cfg = load(Path(__file__).resolve().parents[1] / "sites.yaml")
+    fr = next(s for s in cfg.sites if s.domain == "frenchyfab.com")
+    assert prune.KIND not in cfg.fixes_for(fr) and "unverified" not in prune.WRITTEN

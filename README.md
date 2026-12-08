@@ -20,13 +20,16 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
   that never earned anything are taken out of Google's index, reversibly, through the WordPress helper (version 3:
   Yoast or Rank Math noindex field). All of these must hold: older than 180 days and unedited for 90; 0 Google clicks
   and under 20 impressions over the whole stored Search Console history (16 months, so clicks from before the 2026
-  suppression count, and an old address that redirects to the page counts as the page); 0 Bing clicks; 0 GA4 visits in
-  90 days (new file `ga4_pages_90d.csv`); 0 AI referrals; under 600 words or a thin triage class; not the homepage, a
+  suppression count, and an old address that redirects to the page counts as the page; web search only, as stored); 0 Bing
+  clicks in every weekly bucket Bing keeps (about 6 months, new file `bing_pages_all.csv`); 0 GA4 visits in 90 days (new
+  file `ga4_pages_90d.csv`; a property answering 403 or thresholded blocks the site); 0 AI referrals; under 600 words or a thin triage class; not the homepage, a
   trust page (about, contact, legal) or a navigation link; no open refresh or decision; linked from at most 5 internal
   pages. A missing data source stops the site instead of counting as 0. Each write: backup, live re-check of the robots
   meta, revert when it is not there; 10 a site a day; paused sites, Google update holds and the skill's validator are
-  respected. `python -m aeo unprune <url> --site <domain>` puts a page back. Backlinks are not checked (no data). On for
-  gearuptogrow.com, affiliatemarketingforsuccess.com, frenchyfab.com and mysticaldigits.com (helper sites under 50%);
+  respected. A run stopped between a save and its check is settled by the next run before anything new.
+  `python -m aeo unprune <url> --site <domain>` puts a page back (refused if someone else changed the field since). Backlinks are not checked (no data). On for
+  gearuptogrow.com, affiliatemarketingforsuccess.com and mysticaldigits.com (helper sites under 50%; not frenchyfab.com,
+  whose GA4 property 409497113 answers HTTP 403, so its 90-day visits are never complete);
   it waits for `aeo helper` to upgrade them to helper version 3 and for the first GA4 90-day pull. Utility pages of
   the open "utility URLs in the sitemap" asks (cart, checkout, account, login, thank-you, search) are noindexed the
   same way; legal, contact and archive pages never.
@@ -341,7 +344,7 @@ python -m aeo pitch-seo --site plantastichaven.com   # seo_pages.csv for the pit
 python -m aeo panel --approve 1,3         # or all | skip
 python -m aeo fix [--apply]               # dry run without --apply
 python -m aeo prune [--apply]             # pages with no traffic on sites under 50% indexed (auto_fix prune_noindex)
-python -m aeo unprune <url> --site frenchyfab.com   # put a pruned page's robots field back
+python -m aeo unprune <url> --site gearuptogrow.com  # put a pruned page's robots field back
 python -m aeo refresh [--apply] [--draft]  # check open refreshes; publish approved ones; draft new ones
 python -m aeo decide refresh r-plantastichaven-3426-<date> approve --note '{"fact_checked": true, "evidence": {"e1": "..."}}'   # or reject; action 12 done; site frenchyfab.com pause; fix plantastichaven.com:refresh enable
 python -m aeo control                     # apply pending decisions, then publish approved refreshes

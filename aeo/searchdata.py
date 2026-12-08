@@ -814,25 +814,34 @@ def pull_ga4_pages_90d(site: Site, sess, props: list[str], today: date, log=prin
     """ga4_pages_90d.csv: sessions and page views per page path over the last 90 days, summed over every readable
     GA4 property of the site (the pruning step asks "did anybody visit this page at all", so a second property can
     only add visits, never hide one). meta ga4_pages_90d records the window and which properties answered; a
-    property that fails leaves the file's coverage `complete: false`, which the pruning step treats as no data.
-    Returns "fresh" (younger than PAGES_90D_EVERY days), "ok" or "partial"."""
+    property that fails leaves the file's coverage `complete: false`, which the pruning step treats as no data; so does
+    a thresholded answer (metadata.subjectToThresholding: GA4 withheld small counts, and a page's few visits may be
+    among them). A property that answers HTTP 403 (the engine's login has no access) or a thresholded one is asked
+    again weekly, not daily: neither changes without the owner. Returns "fresh" (younger than PAGES_90D_EVERY days,
+    or only refused/thresholded properties missing), "ok" or "partial"."""
     f = folder(site.domain)
     meta = (store.read_json(f / "meta.json", {}) or {}).get("ga4_pages_90d") or {}
-    if not force and meta.get("complete") and (f / PAGES_90D).exists() and \
-            str(meta.get("pulled") or "") > str(today - timedelta(days=PAGES_90D_EVERY)):
+    recent = str(meta.get("pulled") or "") > str(today - timedelta(days=PAGES_90D_EVERY))
+    settled = set(meta.get("failed") or []) <= set(meta.get("forbidden") or []) | set(meta.get("thresholded") or [])
+    if not force and recent and settled and ((f / PAGES_90D).exists() or not meta.get("properties")):
         return "fresh"
     end = today - timedelta(days=1)
     start = end - timedelta(days=PAGES_90D_DAYS - 1)
     body = {"dateRanges": [{"startDate": str(start), "endDate": str(end)}], "dimensions": [{"name": "pagePath"}],
             "metrics": [{"name": "sessions"}, {"name": "screenPageViews"}]}
     per: dict[str, list[int]] = defaultdict(lambda: [0, 0])
-    read, failed = [], []
+    read, failed, forbidden, thresholded = [], [], [], []
     for prop in props:
         try:
-            rows = _ga4_report(sess, prop, body)
+            rows, rmeta = _ga4_report_meta(sess, prop, body)
         except Exception as exc:
             failed.append(prop)
-            log(f"[{site.domain}] GA4 {prop}: 90-day page sessions failed: {type(exc).__name__}: {str(exc)[:120]}")
+            if getattr(getattr(exc, "response", None), "status_code", None) == 403:
+                forbidden.append(prop)
+                log(f"[{site.domain}] GA4 {prop}: HTTP 403, the engine's login cannot read this property: 90-day page "
+                    f"visits incomplete (pruning waits); asked again in {PAGES_90D_EVERY} days")
+            else:
+                log(f"[{site.domain}] GA4 {prop}: 90-day page sessions failed: {type(exc).__name__}: {str(exc)[:120]}")
             continue
         for row in rows:
             page = row["dimensionValues"][0]["value"]
@@ -840,15 +849,20 @@ def pull_ga4_pages_90d(site: Site, sess, props: list[str], today: date, log=prin
                 s, v = (int(float(m["value"])) for m in row["metricValues"])
                 per[page][0] += s
                 per[page][1] += v
-        read.append(prop)
-    if not read:
-        return "partial"
-    _write_csv(f / PAGES_90D, PAGES_90D_FIELDS,
-               [{"page": p, "sessions": s, "views": v} for p, (s, v) in sorted(per.items())])
-    _meta(site.domain, "ga4_pages_90d", {"source": "api", "properties": read, "failed": failed, "start": str(start),
-                                         "end": str(end), "pulled": str(today), "complete": not failed})
-    log(f"[{site.domain}] GA4: {len(per)} pages with visits in {PAGES_90D_DAYS} days ({'+'.join(read)})")
-    return "partial" if failed else "ok"
+        if (rmeta or {}).get("subjectToThresholding"):
+            failed.append(prop)
+            thresholded.append(prop)
+            log(f"[{site.domain}] GA4 {prop}: 90-day page visits thresholded (small counts withheld): incomplete")
+        else:
+            read.append(prop)
+    if read or thresholded:
+        _write_csv(f / PAGES_90D, PAGES_90D_FIELDS,
+                   [{"page": p, "sessions": s, "views": v} for p, (s, v) in sorted(per.items())])
+    _meta(site.domain, "ga4_pages_90d", {"source": "api", "properties": read, "failed": failed, "forbidden": forbidden,
+                                         "thresholded": thresholded, "start": str(start), "end": str(end),
+                                         "pulled": str(today), "complete": bool(read) and not failed})
+    log(f"[{site.domain}] GA4: {len(per)} pages with visits in {PAGES_90D_DAYS} days ({'+'.join(read) or 'no property read'})")
+    return "partial" if failed or not read else "ok"
 
 
 # ---------------- Bing Webmaster ----------------
