@@ -168,6 +168,7 @@ def record(kind: str, target: str, decision: str, by: str = "owner", note: str =
         note = seo_meta.note_for(*seo_meta.parse_note(note)) if decision == "set" else ""
     global _LAST_AT
     now = datetime.now(timezone.utc)
+    now = now.replace(microsecond=now.microsecond // 1000 * 1000)   # `at` keeps milliseconds: compare at that grain
     if _LAST_AT is not None and now <= _LAST_AT:      # decisions sort by `at`: two in one millisecond must keep their order
         now = _LAST_AT + timedelta(milliseconds=1)
     _LAST_AT = now

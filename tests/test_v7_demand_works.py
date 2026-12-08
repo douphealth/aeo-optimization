@@ -599,12 +599,13 @@ def test_two_decisions_in_one_millisecond_keep_their_order(tmp_path, monkeypatch
     """CI flake on PR #11: an engine disable and an owner enable written in the same millisecond sorted by hash id."""
     _works_home(tmp_path, monkeypatch, effect=0.6)
     ctx = _ctx(auto=["internal_links"])
-    fixed = datetime(2026, 12, 9, 8, 0, 0, 123000, tzinfo=timezone.utc)
+    times = iter([datetime(2026, 12, 9, 8, 0, 0, 123100, tzinfo=timezone.utc),
+                  datetime(2026, 12, 9, 8, 0, 0, 123900, tzinfo=timezone.utc)])   # 0.8 ms apart, the same millisecond
 
     class Frozen(datetime):
         @classmethod
         def now(cls, tz=None):
-            return fixed
+            return next(times)
     monkeypatch.setattr(control, "datetime", Frozen)
     a = control.record("fix", f"{DOM}:internal_links", "disable", by=impact.ENGINE_BY, cfg=ctx.cfg)
     b = control.record("fix", f"{DOM}:internal_links", "enable", by="owner", cfg=ctx.cfg)
