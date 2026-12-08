@@ -614,6 +614,10 @@ def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
             pull_ga4_revenue(site, sess, primary, today, log=log)
         except Exception as exc:   # optional: never undoes the files above
             log(f"[{site.domain}] GA4 revenue skipped: {type(exc).__name__}: {exc}")
+    try:   # every configured property: one that cannot be read leaves the 90-day file incomplete (prune then waits)
+        pull_ga4_pages_90d(site, sess, props, today, log=log)
+    except Exception as exc:   # optional: never undoes the files above
+        log(f"[{site.domain}] GA4 90-day page sessions skipped: {type(exc).__name__}: {exc}")
     return True
 
 
@@ -800,6 +804,67 @@ def pull_ga4_affiliate(site: Site, sess, prop: str, today: date, log=print) -> i
     return total
 
 
+PAGES_90D = "ga4_pages_90d.csv"
+PAGES_90D_FIELDS = ["page", "sessions", "views"]
+PAGES_90D_DAYS = 90
+PAGES_90D_EVERY = 7          # re-read weekly: the pruning step (aeo/modules/prune.py) is its only reader
+
+
+def pull_ga4_pages_90d(site: Site, sess, props: list[str], today: date, log=print, force: bool = False) -> str:
+    """ga4_pages_90d.csv: sessions and page views per page path over the last 90 days, summed over every readable
+    GA4 property of the site (the pruning step asks "did anybody visit this page at all", so a second property can
+    only add visits, never hide one). meta ga4_pages_90d records the window and which properties answered; a
+    property that fails leaves the file's coverage `complete: false`, which the pruning step treats as no data; so does
+    a thresholded answer (metadata.subjectToThresholding: GA4 withheld small counts, and a page's few visits may be
+    among them). A property that answers HTTP 403 (the engine's login has no access) or a thresholded one is asked
+    again weekly, not daily: neither changes without the owner. Returns "fresh" (younger than PAGES_90D_EVERY days,
+    or only refused/thresholded properties missing), "ok" or "partial"."""
+    f = folder(site.domain)
+    meta = (store.read_json(f / "meta.json", {}) or {}).get("ga4_pages_90d") or {}
+    recent = str(meta.get("pulled") or "") > str(today - timedelta(days=PAGES_90D_EVERY))
+    settled = set(meta.get("failed") or []) <= set(meta.get("forbidden") or []) | set(meta.get("thresholded") or [])
+    if not force and recent and settled and ((f / PAGES_90D).exists() or not meta.get("properties")):
+        return "fresh"
+    end = today - timedelta(days=1)
+    start = end - timedelta(days=PAGES_90D_DAYS - 1)
+    body = {"dateRanges": [{"startDate": str(start), "endDate": str(end)}], "dimensions": [{"name": "pagePath"}],
+            "metrics": [{"name": "sessions"}, {"name": "screenPageViews"}]}
+    per: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    read, failed, forbidden, thresholded = [], [], [], []
+    for prop in props:
+        try:
+            rows, rmeta = _ga4_report_meta(sess, prop, body)
+        except Exception as exc:
+            failed.append(prop)
+            if getattr(getattr(exc, "response", None), "status_code", None) == 403:
+                forbidden.append(prop)
+                log(f"[{site.domain}] GA4 {prop}: HTTP 403, the engine's login cannot read this property: 90-day page "
+                    f"visits incomplete (pruning waits); asked again in {PAGES_90D_EVERY} days")
+            else:
+                log(f"[{site.domain}] GA4 {prop}: 90-day page sessions failed: {type(exc).__name__}: {str(exc)[:120]}")
+            continue
+        for row in rows:
+            page = row["dimensionValues"][0]["value"]
+            if page and page != "(not set)":
+                s, v = (int(float(m["value"])) for m in row["metricValues"])
+                per[page][0] += s
+                per[page][1] += v
+        if (rmeta or {}).get("subjectToThresholding"):
+            failed.append(prop)
+            thresholded.append(prop)
+            log(f"[{site.domain}] GA4 {prop}: 90-day page visits thresholded (small counts withheld): incomplete")
+        else:
+            read.append(prop)
+    if read or thresholded:
+        _write_csv(f / PAGES_90D, PAGES_90D_FIELDS,
+                   [{"page": p, "sessions": s, "views": v} for p, (s, v) in sorted(per.items())])
+    _meta(site.domain, "ga4_pages_90d", {"source": "api", "properties": read, "failed": failed, "forbidden": forbidden,
+                                         "thresholded": thresholded, "start": str(start), "end": str(end),
+                                         "pulled": str(today), "complete": bool(read) and not failed})
+    log(f"[{site.domain}] GA4: {len(per)} pages with visits in {PAGES_90D_DAYS} days ({'+'.join(read) or 'no property read'})")
+    return "partial" if failed or not read else "ok"
+
+
 # ---------------- Bing Webmaster ----------------
 
 def pull_bing(site: Site, client, user_sites: list[str], today: date, log=print, full: bool = False) -> bool:
@@ -903,14 +968,47 @@ def _meta(domain: str, kind: str, value: dict) -> None:
     store.write_json(p, meta)
 
 
+class _InspectBudget:
+    """URL Inspection time shared by the sites of one pull, safe to use from several threads: a site starting its
+    inspections takes an equal part of what is left for the sites that have not started, and gives back what it
+    did not use (or owes what it overran), so time a small site does not use goes to the ones after it."""
+
+    def __init__(self, total: float, sites: int):
+        self.left, self.waiting = float(total), max(1, sites)
+        self._lock = threading.Lock()
+
+    def take(self) -> float:
+        with self._lock:
+            share = max(0.0, self.left) / max(1, self.waiting)
+            self.waiting -= 1
+            self.left -= share
+            return share
+
+    def settle(self, share: float, used: float) -> None:
+        with self._lock:
+            self.left += share - used
+
+
+# Bing's API throttles per key: the sites' Bing pulls stay one at a time even when the rest of pull runs in parallel,
+# so the key sees the same request pace as a serial run.
+_BING_LOCK = threading.Lock()
+# URL Inspection's 2,000 calls a day are per Search Console property: two sites on one property never inspect at once,
+# so each sees the other's calls in the coordination ledger before it spends the quota.
+_PROPERTY_LOCKS: defaultdict[str, threading.Lock] = defaultdict(threading.Lock)
+
+
 def pull(cfg: Config, sites: list[Site], today: date, log=print, full: bool = False,
-         inspect_budget_s: float = INSPECT_BUDGET_S) -> dict[str, str]:
-    """Refresh search data for `sites`. Returns {domain: what was used}.
+         inspect_budget_s: float = INSPECT_BUDGET_S, workers: int = 1) -> dict[str, str]:
+    """Refresh search data for `sites`. Returns {domain: what was used}, in the order of `sites`.
 
     URL Inspection shares `inspect_budget_s` of inspecting time across the sites: each site gets an equal part
-    of what is left when its turn comes, so time a small site does not use goes to the next ones."""
-    status = {}
-    inspect_left = float(inspect_budget_s)
+    of what is left when its turn comes, so time a small site does not use goes to the next ones.
+
+    `workers` > 1 pulls that many sites at once. Each site writes only its own data/search/<domain>/ files and asks
+    only its own Search Console / GA4 properties; the shared pieces are guarded: the inspection time budget
+    (_InspectBudget), the Bing key (_BING_LOCK), the coordination ledger (coord's own lock) and actions/runlog
+    (store.LOCK). The URL Inspection quota (2,000/day) is per property, so per site."""
+    budget = _InspectBudget(inspect_budget_s, len(sites))
     sess_sc = sess_ga = None
     if google_info():
         try:
@@ -927,15 +1025,17 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print, full: bool = Fa
         except Exception as exc:
             log(f"Bing auth failed: {exc}")
             bing_client = None
-    for n, site in enumerate(sites):
+    def one(site: Site) -> str:
         used = []
         try:
             if sess_sc and pull_gsc(site, sess_sc, today, log=log):
                 used.append("gsc-api")
             if sess_ga and pull_ga4(site, sess_ga, today, log=log):
                 used.append("ga4-api")
-            if bing_client and pull_bing(site, bing_client, bing_sites, today, log=log, full=full):
-                used.append("bing-api")
+            if bing_client:
+                with _BING_LOCK:
+                    if pull_bing(site, bing_client, bing_sites, today, log=log, full=full):
+                        used.append("bing-api")
         except Exception as exc:  # one site failing must not stop the rest
             log(f"[{site.domain}] API pull failed: {exc}")
         if cfg.search_data_repo:
@@ -943,18 +1043,32 @@ def pull(cfg: Config, sites: list[Site], today: date, log=print, full: bool = Fa
             if pull_sibling(site, cfg.search_data_repo, log=log, skip=api):
                 used.append(f"repo:{cfg.search_data_repo}")
         if sess_sc:
-            began = time.monotonic()
-            deadline = began + max(0.0, inspect_left) / (len(sites) - n)
-            try:
-                if refresh_index(site, sess_sc, today, limit=site.inspect_per_day, log=log, deadline=deadline):
-                    used.append("url-inspection")
-            except Exception as exc:
-                log(f"[{site.domain}] URL Inspection failed: {exc}")
-            inspect_left -= time.monotonic() - began
+            with _PROPERTY_LOCKS[site.gsc_property or site.domain]:
+                share = budget.take()
+                began = time.monotonic()
+                try:
+                    if refresh_index(site, sess_sc, today, limit=site.inspect_per_day, log=log, deadline=began + share):
+                        used.append("url-inspection")
+                except Exception as exc:
+                    log(f"[{site.domain}] URL Inspection failed: {exc}")
+                budget.settle(share, time.monotonic() - began)
             backfill_history(site, sess_sc, today, log=log)   # after inspection, outside its timed window
         archive_window(site.domain)
-        status[site.domain] = ", ".join(used) or "none"
-    return status
+        return ", ".join(used) or "none"
+
+    if workers > 1 and len(sites) > 1:
+        def guarded(site: Site):
+            try:
+                return one(site), None
+            except Exception as exc:   # re-raised below, after every other site finished its own pull
+                return None, exc
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            done = list(pool.map(guarded, sites))
+        for _, exc in done:
+            if exc is not None:
+                raise exc
+        return {site.domain: used for site, (used, _) in zip(sites, done)}
+    return {site.domain: one(site) for site in sites}
 
 
 # ---------------- reading ----------------

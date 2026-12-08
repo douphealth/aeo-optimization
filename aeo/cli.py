@@ -13,6 +13,8 @@
   gsc | indexation | links | plan | impact          search-console-seo, index coverage, internal links, 90-day plan, results
   bing | bing-submit | triage | doctor           Bing index and crawl health, Bing URL submission, URL triage, data freshness
   opportunities | monetize | generate | fix [--apply]
+  prune [--apply]                               noindex pages with no traffic on sites under 50% indexed (auto_fix prune_noindex)
+  unprune <url> --site D                        put a pruned page's robots field back
   refresh [--apply] [--draft]                   content refreshes: check, publish the approved ones, draft new ones
   decide <kind> <target> <decision> [--note ..] record an owner decision (refresh r-… approve, action 12 done, site x pause;
                                          seo_meta <url> title=… description=…; seo_meta_revert <url>)
@@ -42,7 +44,7 @@ from .llm import Drafter, has_credentials
 from .modules import Ctx
 from .modules import (answerability, answers, bing, citation_hunt, comparison, crawler, doctor, entity, fixer, generate, geo, gsc,
                       impact, indexation, links, lost_citation, monetize, opportunities, panel, pitch, plan, publish_index, reddit,
-                      refresh, revenue, standup, triage, updates, weekly)
+                      prune, refresh, revenue, standup, triage, updates, weekly)
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -50,11 +52,12 @@ PER_SITE = {
     "answerability": answerability.run, "opportunities": opportunities.run, "monetize": monetize.run, "generate": generate.run,
     "gsc": gsc.run, "indexation": indexation.run, "links": links.run, "plan": plan.run, "impact": impact.run,
     "bing": bing.run, "bing-submit": bing.submit_run, "triage": triage.run,
-    "coord": coord.run, "revenue": revenue.run, "geo": geo.run,
+    "coord": coord.run, "revenue": revenue.run, "geo": geo.run, "prune": prune.run,
 }
 
 
-WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper"}
+WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper", "prune",
+          "unprune"}
 CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
@@ -147,6 +150,8 @@ def due(day, slot: str, cfg) -> list[str]:
     # search-console-seo first: opportunities skips what it covers, links targets its page-1 finds,
     # the plan values everything, and the weekly report picks its three actions from the result
     steps += [s for s in MONDAY_STEPS if s in weekly]
+    if any(prune.KIND in cfg.fixes_for(s) for s in cfg.sites):
+        steps.append("prune")   # after triage (Mondays) and the indexation check it reads; its own cap of 10 a site a day
     steps.append("refresh")   # publishes approved refreshes daily; on Mondays (after gsc) it also drafts new ones
     steps += [s for s in ("hunt", "answerability", "panel", "compare", "entity", "generate") if s in weekly]
     return steps
@@ -215,8 +220,13 @@ def failures(steps: dict) -> list[dict]:
     return out
 
 
-PARALLEL_STEPS = {"crawl", "publish-index"}   # sites run in parallel threads (store.LOCK guards the shared files)
-SITE_WORKERS = 3
+# Sites of these steps run in parallel threads. Each touches only its own site's files and remote properties; the
+# shared files (actions.json, runlog, posts) are written under store.LOCK, results are merged in config order.
+# Measured (data/runs, 2026-11-28..12-08, serial seconds summed over 9 sites): indexation 414, triage 92, bing 35.
+# Not here: fix and refresh (live writes, own caps), entity and answerability (read-modify-write of actions.json and a
+# shared retired-pages file outside store.LOCK), bing-submit (one Bing key, its quota and throttle state).
+PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing"}
+SITE_WORKERS = 4
 
 
 def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> dict:
@@ -225,7 +235,7 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
     out = {}
     if step == "pull":
         from .searchdata import pull
-        return pull(ctx.cfg, sites, ctx.day, log=ctx.log, full=getattr(args, "full", False))
+        return pull(ctx.cfg, sites, ctx.day, log=ctx.log, full=getattr(args, "full", False), workers=SITE_WORKERS)
     if step == "answers":
         return answers.run(ctx, sites)
     if step == "control":
@@ -262,6 +272,8 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                 res = weekly.run(ctx, site, publish_now=getattr(args, "publish", False))
             elif step == "fix":
                 res = fixer.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
+            elif step == "prune":
+                res = prune.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "refresh":
                 auto = getattr(args, "autopilot", False)
                 res = refresh.run(ctx, site, apply=(getattr(args, "apply", False) or auto) and not getattr(args, "no_fix", False),
@@ -349,7 +361,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if cmd == "status":
         print(json.dumps({"day": str(day), "sites": [s.domain for s in sites], "engines": [e.name for e in cfg.live_engines],
-                          "claude_drafting": has_credentials(), "delivery": notify.configured(),
+                          "drafting": Drafter.status(), "delivery": notify.configured(),
                           "open_actions": {s.domain: len(store.open_actions(s.domain)) for s in sites}}, indent=1))
         return 0
     if cmd == "done":
@@ -410,6 +422,13 @@ def main(argv: list[str] | None = None) -> int:
         rec = fixer.unlink(ctx, sites[0], args.rest[0], args.rest[1], apply=not args.no_fix)
         print(json.dumps(rec, indent=1))
         return 0 if rec["result"] in ("saved", "planned", "absent") else 1
+    if cmd == "unprune":   # owner-dispatched: put a pruned page's robots field back (python -m aeo unprune <url> --site D)
+        if len(sites) != 1 or len(args.rest) != 1:
+            print("usage: python -m aeo unprune <page URL> --site <domain>")
+            return 1
+        rec = prune.revert_page(ctx, sites[0], args.rest[0], apply=not args.no_fix)
+        print(json.dumps(rec, indent=1))
+        return 0 if rec["result"] in ("unpruned", "planned") else 1
     if cmd == "panel" and args.approve:
         for s in sites:
             print(f"[{s.domain}] " + "; ".join(panel.approve(s, args.approve, day)))
@@ -458,7 +477,7 @@ def _autopilot(slot: str, auto: bool, ctx: Ctx, sites, args, cfg, day, ap) -> in
         args.autopilot, args.slot = True, slot
         if not args.site:      # only a portfolio-wide run counts as the slot's attempt (resolve_slot)
             _attempt(day, slot)
-        steps = [s for s in due(day, slot, cfg) if not (args.no_fix and s == "fix")]
+        steps = [s for s in due(day, slot, cfg) if not (args.no_fix and s in ("fix", "prune"))]
         code = max(code, _execute("autopilot", steps, ctx, sites, args, cfg, day, ap))
         if not auto:
             break
@@ -495,6 +514,7 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap) ->
         ctx.log(f"== {step} ==")
         t = time.monotonic()
         summary["steps"][step] = run_step(step, ctx, sites, args, current)
+        summary.setdefault("step_seconds", {})[step] = round(time.monotonic() - t, 1)   # wall time (parallel steps overlap sites)
         ctx.log(f"== {step} done in {time.monotonic() - t:.0f}s")
     summary["errors"] = failures(summary["steps"])
     summary["seconds"] = round(time.monotonic() - started)
@@ -503,6 +523,14 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap) ->
         # close what a module re-evaluated and no longer finds: only the (source, site) pairs it reported (C6)
         summary["swept"] = store.sweep(current, day)
     masterdoc.render_all(cfg, cfg.sites, day)
+    if cmd in WRITES or any(s in WRITES for s in steps):
+        try:   # per-run artefacts nothing reads, past their window (C13.D); never a reason to fail the run
+            from . import housekeeping
+            gone = housekeeping.run(day, log=ctx.log)
+            if any(gone.values()):
+                summary["housekeeping"] = gone
+        except Exception as exc:
+            ctx.log(f"housekeeping skipped: {type(exc).__name__}: {exc}")
     # owner DMs held this slot (no DM channel set, in Actions): one comment on the "AEO inbox" issue
     inbox = notify.flush_inbox(summary["slot"], day)
     if inbox:

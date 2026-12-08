@@ -21,6 +21,7 @@ target without such a source is dropped. Links from indexable pages to posts sam
 """
 from __future__ import annotations
 
+import functools
 import math
 import re
 from collections import Counter
@@ -55,6 +56,114 @@ one two three you your yours me my we us our they them it this these those there
 # a title turns to a new part at these words, so the words before them can stand alone ("Snap Traps | for Mice");
 # pairing words ("&", "and", "vs") join two subjects, so cutting there leaves half of the subject
 BOUNDARY = {"for", "with", "in", "on", "-", "–", "—"}
+
+
+# ---------------- word forms and relevance (the fixer's matching inside paragraphs) ----------------
+
+# one word of running text as the fixer's anchor match sees it: a hyphenated compound or a possessive is one word,
+# the same boundaries insert_link's exact match keeps ((?<![\w-]) … (?![\w-]))
+WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*(?:-[^\W_]+(?:['’][^\W_]+)*)*")
+
+
+@functools.lru_cache(maxsize=200_000)
+def stem(word: str) -> str:
+    """A light, deterministic stem: plural, possessive, -ing and -ed forms of an English word fall together
+    ("plants", "plant's", "planting" -> "plant"; "watering", "watered" -> "water"; "care", "caring" -> "car"). Short
+    words and numbers stay as they are. Used only to compare words, never written anywhere."""
+    w = word.lower().replace("’", "'")
+    if w.endswith("'s"):
+        w = w[:-2]
+    elif w.endswith("s'"):
+        w = w[:-1]
+    if len(w) <= 3 or not w.isalpha():
+        return w
+    if w.endswith("sses"):
+        w = w[:-2]
+    elif w.endswith("ies") and len(w) > 4:
+        w = w[:-3] + "y"
+    elif w.endswith(("ches", "shes", "xes", "zes")):
+        w = w[:-2]
+    elif w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        w = w[:-1]
+    if w.endswith("ied") and len(w) > 4:
+        w = w[:-3] + "y"
+    elif w.endswith("ing") and len(w) > 5:
+        w = w[:-3]
+        if len(w) > 2 and w[-1] == w[-2] and w[-1] not in "lsz":
+            w = w[:-1]
+    elif w.endswith("ed") and len(w) > 4:
+        w = w[:-2]
+        if len(w) > 2 and w[-1] == w[-2] and w[-1] not in "lsz":
+            w = w[:-1]
+    if len(w) > 3 and w.endswith("e"):
+        w = w[:-1]
+    return w
+
+
+def stems(text: str) -> list[str]:
+    return [stem(m.group(0)) for m in WORD.finditer(text or "")]
+
+
+def content_stems(text: str) -> list[str]:
+    """Stems of the words that can carry a topic (not function or weak words, not bare numbers)."""
+    return [stem(w) for w in (m.group(0).lower() for m in WORD.finditer(text or ""))
+            if w not in WEAK and len(w) > 2 and not w.isdigit()]
+
+
+class TfIdf:
+    """TF-IDF over the cached corpus (one document per post: its linkable paragraphs), so a source and a paragraph are
+    scored by how much of the target's own vocabulary they share, rare words counting most."""
+
+    def __init__(self, docs: dict[str, str]):
+        self.vectors: dict[str, dict[str, float]] = {}
+        counts = {k: Counter(content_stems(t)) for k, t in docs.items()}
+        self.df = Counter(s for c in counts.values() for s in c)
+        self.n = max(len(docs), 1)
+        for k, c in counts.items():
+            self.vectors[k] = self._norm(c)
+
+    def idf(self, s: str) -> float:
+        return math.log((self.n + 1) / (self.df.get(s, 0) + 1)) + 1.0
+
+    def _norm(self, counts: Counter) -> dict[str, float]:
+        v = {s: (1 + math.log(n)) * self.idf(s) for s, n in counts.items() if n}
+        norm = math.sqrt(sum(x * x for x in v.values())) or 1.0
+        return {s: x / norm for s, x in v.items()}
+
+    def vector(self, text: str, extra: Counter | None = None) -> dict[str, float]:
+        c = Counter(content_stems(text))
+        if extra:
+            c.update(extra)
+        return self._norm(c)
+
+    @staticmethod
+    def cosine(a: dict[str, float], b: dict[str, float]) -> float:
+        if len(a) > len(b):
+            a, b = b, a
+        return sum(x * b.get(s, 0.0) for s, x in a.items())
+
+
+def bigrams(phrases, own_title: str, other_titles, max_owners: int = 1) -> list[str]:
+    """Two-word anchors cut from the target's anchors and title: both words name something (no weak word, no bare
+    number), and no other post's title holds both stems (`other_titles`: the rest of the site's titles), so the pair
+    names only this target. Both words come from the target's title. Longest words first, at most 6."""
+    if not (own_title or "").strip():
+        return []
+    owned = [set(stems(t)) for t in other_titles]
+    title = set(stems(own_title))
+    out: dict[str, None] = {}
+    for ph in phrases:
+        words = [m.group(0) for m in WORD.finditer(ph or "")]
+        for a, b in zip(words, words[1:]):
+            if a.lower() in WEAK or b.lower() in WEAK or a.isdigit() or b.isdigit() or len(a) < 3 or len(b) < 3:
+                continue
+            pair = {stem(a), stem(b)}
+            if not pair <= title:                 # the pair is part of the target's own title
+                continue
+            if sum(1 for o in owned if pair <= o) >= max_owners:
+                continue
+            out.setdefault(f"{a} {b}".lower(), None)
+    return sorted(out, key=lambda p: -len(p))[:6]
 
 
 def _fragment_ok(frag: str, next_word: str) -> bool:

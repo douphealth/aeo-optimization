@@ -153,7 +153,8 @@ def test_run_saves_into_the_found_post_with_a_backup(tmp_path, monkeypatch):
     out = fixer.run(ctx, SITE, apply=True)
     assert out["applied"] == 1 and wp.saved[0][0] == 3
     assert 'The <a class="aeo-link" href="https://example.com/silver-sword/">Philodendron Silver Sword</a> turns' in wp.saved[0][1]
-    assert store.path("backups", "example.com", f"3-{DAY}-internal_links.html").read_text(encoding="utf-8") == POSTS[2]["raw"]
+    assert fixer.read_backup(store.path("backups", "example.com", f"3-{DAY}-internal_links.html.gz")) == POSTS[2]["raw"]
+    assert out["log"][0]["backup"] == f"backups/example.com/3-{DAY}-internal_links.html.gz"
 
 
 def test_run_falls_back_to_the_planned_sources_when_posts_cannot_be_listed(tmp_path, monkeypatch):

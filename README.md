@@ -8,6 +8,34 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Faster mornings, pruning and repository size: 2026-12-08
+
+- **Parallel sites.** The slow per-site steps measured in `data/runs` (2026-11-28..12-08: indexation up to 414 s,
+  triage 92 s, bing 35 s, all serial over 9 sites) now run 4 sites at a time, like crawl and publish-index; so does the
+  morning `pull` (Search Console, GA4, Bing, URL Inspection). Shared files are written only through the store's lock
+  and results come back in sites.yaml order. Bing API calls stay one at a time (one key), and URL Inspection keeps its
+  20-minute budget shared across the sites. `fix`, `refresh`, `prune`, `entity` and `answerability` stay serial. Run
+  records gain `step_seconds` (wall time per step).
+- **Pruning** (`prune_noindex`, [`aeo/modules/prune.py`](aeo/modules/prune.py)): on sites under 50% indexed, pages
+  that never earned anything are taken out of Google's index, reversibly, through the WordPress helper (version 3:
+  Yoast or Rank Math noindex field). All of these must hold: older than 180 days and unedited for 90; 0 Google clicks
+  and under 20 impressions over the whole stored Search Console history (16 months, so clicks from before the 2026
+  suppression count, and an old address that redirects to the page counts as the page; web search only, as stored); 0 Bing
+  clicks in every weekly bucket Bing keeps (about 6 months, new file `bing_pages_all.csv`); 0 GA4 visits in 90 days (new
+  file `ga4_pages_90d.csv`; a property answering 403 or thresholded blocks the site); 0 AI referrals; under 600 words or a thin triage class; not the homepage, a
+  trust page (about, contact, legal) or a navigation link; no open refresh or decision; linked from at most 5 internal
+  pages. A missing data source stops the site instead of counting as 0. Each write: backup, live re-check of the robots
+  meta, revert when it is not there; 10 a site a day; paused sites, Google update holds and the skill's validator are
+  respected. A run stopped between a save and its check is settled by the next run before anything new.
+  `python -m aeo unprune <url> --site <domain>` puts a page back (refused if someone else changed the field since). Backlinks are not checked (no data). On for
+  gearuptogrow.com, affiliatemarketingforsuccess.com and mysticaldigits.com (helper sites under 50%; not frenchyfab.com,
+  whose GA4 property 409497113 answers HTTP 403, so its 90-day visits are never complete);
+  it waits for `aeo helper` to upgrade them to helper version 3 and for the first GA4 90-day pull. Utility pages of
+  the open "utility URLs in the sitemap" asks (cart, checkout, account, login, thank-you, search) are noindexed the
+  same way; legal, contact and archive pages never.
+- **Repository size** (measured; see below): history grows about 1.1 MB a day packed, not the 6 MB a day the local
+  folder suggests. `aeo/housekeeping.py` deletes per-run artefacts nothing reads after their window.
+
 ## Google's 2026 rules, update awareness and a self-correcting scheduler: 2026-12-01
 
 The engine now follows Google's rules as published on 2026-12-01; [docs/google-2026.md](docs/google-2026.md) maps
@@ -60,7 +88,7 @@ each rule, with its source, to what the engine does.
 - **Status:** they publish on the first run after the `WP_AUTH_PLANTASTICHAVEN_COM` secret is set (`.venv\Scripts\python.exe infra\setup_secrets.py --wordpress`, or `--wordpress-file <path>` to read every site's user name and application password from a table with Website, Username and Rest API columns; a wp-admin password column is never read). The new SEO titles and meta descriptions go into Yoast by hand; the dashboard shows them with copy buttons.
 
 **The refresh engine** ([`refresh.py`](aeo/modules/refresh.py)) does this for any page from now on.
-- **Weekly drafting:** every Monday Claude drafts refreshes for pages that lost 3+ positions on real impressions (`ANTHROPIC_API_KEY`).
+- **Weekly drafting:** every Monday the engine drafts refreshes (at most 2 per site per 7 days), for pages that lost 3+ positions on real impressions and pages the content checks flag (a past year presented as current in an H2 or the first paragraph, an unverifiable first-person money or result claim; `data/quality/<domain>.json` → `content`), in turn: pages with both come first, and one of the 2 weekly drafts always goes to a ranking drop while there is one. A year only in the post title or H1 is recorded as information, not drafted. A rejected draft is not redrafted until the page's findings change. Drafting needs one AI key: `ANTHROPIC_API_KEY`, else `OPENAI_API_KEY`, else `GEMINI_API_KEY` (aeo/llm.py routes cheap, standard and flagship work to the first one set and falls back on rate limits and outages; each draft records the provider and model). The engine never changes a year itself; a draft that only sets a year is dropped, and every draft still waits for your fact check.
 - **What a refresh is:** a list of exact edits, each found by its visible text, so it can be checked against the public page and applied to the raw WordPress post (blocks or classic).
 - **Publishing:** after approval it publishes with a backup and a live re-check, and `impact.py` measures it.
 - **Safety rules:** see Safety below.
@@ -266,7 +294,7 @@ You can also add them by hand under Settings > Secrets and variables > Actions. 
 
 | Secret | Unlocks |
 |---|---|
-| `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | The AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY` also enables drafting: intros, FAQs, outlines, titles and Reddit replies |
+| `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | The AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY` also enables drafting (refreshes, intros, outlines, titles, Reddit replies), in that order of preference. Web search for the tracker's Claude engine and the citation hunt needs `ANTHROPIC_API_KEY`. GitHub Models cannot stand in: GitHub retired it on 2026-07-30 |
 | `GSC_SERVICE_ACCOUNT_JSON`, `BING_API_KEY` | Live Search Console, GA4 and Bing data (traffic, crawl stats, crawl issues), the same secrets as the Amazon engine. With the Google secret, the Search Console analysis compares the two windows page by page and URL Inspection runs daily. With the Bing key, URLs are submitted to Bing daily. Without them, data is read from `douphealth/amazon-optimization` |
 | `WP_AUTH_<DOMAIN>` (e.g. `WP_AUTH_PLANTASTICHAVEN_COM` = `user:application password`) | The WordPress fixer for that site |
 | `INDEXNOW_KEY` | Optional, not needed: Bing URL Submission already covers Bing. If set, same-day IndexNow submission when `submit_to_index: true`; without it run records say IndexNow "not used" |
@@ -315,6 +343,8 @@ python -m aeo pitch --paid p.csv --seo s.csv --funnel f.csv --benchmarks b.csv -
 python -m aeo pitch-seo --site plantastichaven.com   # seo_pages.csv for the pitch builder
 python -m aeo panel --approve 1,3         # or all | skip
 python -m aeo fix [--apply]               # dry run without --apply
+python -m aeo prune [--apply]             # pages with no traffic on sites under 50% indexed (auto_fix prune_noindex)
+python -m aeo unprune <url> --site gearuptogrow.com  # put a pruned page's robots field back
 python -m aeo refresh [--apply] [--draft]  # check open refreshes; publish approved ones; draft new ones
 python -m aeo decide refresh r-plantastichaven-3426-<date> approve --note '{"fact_checked": true, "evidence": {"e1": "..."}}'   # or reject; action 12 done; site frenchyfab.com pause; fix plantastichaven.com:refresh enable
 python -m aeo control                     # apply pending decisions, then publish approved refreshes
@@ -339,7 +369,8 @@ Add `--no-post` to write reports without delivering them.
 | `data/bing/<domain>.json`, `data/bing/submitted/` | Bing index and crawl findings; every URL submitted to Bing and when |
 | `data/triage/<domain>.csv` and `.json` | Every known URL with the skill's classification, risk and the source of its status |
 | `data/connections.json` | Source and age of each site's search data, checked daily |
-| `data/fixes/plans/` | Each fixer run's action plan and the safety check's verdict |
+| `data/fixes/plans/` | Each fixer run's action plan and the safety check's verdict (deleted after 30 days: nothing reads them) |
+| `data/prune/<domain>.json`, `data/prune/plans/<domain>.json` | Every page the pruning step noindexed, reverted or put back, with its evidence numbers; the day's picks, blockers and skip reasons |
 | `data/search/<domain>/windows/` | 28-day query x page windows (one every 3+ days, kept 150 days), for period-over-period comparisons and impact |
 | `reports/<date>/search-console/<domain>.md`, `reports/pitches/` | The skill's full Search Console report (with a prior window) and pitches |
 | `generated/<domain>/` | llms.txt, llms-full.txt and JSON-LD drafts |
@@ -355,6 +386,30 @@ Add `--no-post` to write reports without delivering them.
 - **Buttons:** without a control API session (the default) they act through GitHub: a decision opens a prefilled issue that the owner submits, Run now opens the autopilot workflow (see `docs/control-and-refresh.md`). With the optional control API behind Cloudflare Access (`infra/setup_remote.py`) they act directly.
 - **Privacy:** `infra/setup_remote.py` also puts the dashboard behind a Cloudflare Access login. The data in this repository is public while the repository is public.
 
+## Repository size
+
+Measured on 2026-12-08 (scripts replay each path's files at each of the last 10 autopilot commits, 2026-12-04 08:55
+to 2026-12-08, 3.8 days, into a scratch repository and measure the thin pack git would send):
+
+| | |
+|---|---|
+| Fresh clone of the whole history (2026-11-28..12-08) | 13.8 MB packed |
+| Growth, last 10 autopilot commits | 4.28 MB packed, **1.13 MB/day** |
+| of which `data/search` | 1.13 MB (16-month weekly page file 0.24, 120-day page x day file 0.15, 28-day query, country and device windows 0.3) |
+| of which `backups/` | 1.06 MB (being gzip-compressed separately) |
+| of which `data/audit` + `data/crawl` | 0.47 + 0.24 MB (rows rewrite `checked`, `links`, `offsite_links` every crawl) |
+| `reports/`, `master/`, `generated/` | 0.06, 0.04, 0.00 MB |
+| Working tree | data 32 MB (audit 12, search 7.8, crawl 4.5), backups 13 MB, reports 1.6 MB |
+
+The ~63 MB on disk is the working tree plus a local `.git` that was never repacked (16 packs and 14 MB of loose
+objects; `git gc` brings it to the clone's 14 MB). Git stores each version of a file delta-compressed, so a history
+file that gains a few rows a day costs only those rows. Gzip inside the repository defeats that: measured on the five
+largest history CSVs, gzip would cut their working-tree size from 4.5 to 0.5 MB but raise their packed growth from
+0.13 to 0.28 MB/day, so they stay plain text. Re-sorting them gains nothing. What the engine can drop safely is
+per-run output nobody reads: `aeo/housekeeping.py` deletes the fixer's per-run action plans after 30 days and opportunity
+snapshots after 63 days (keeping the one `opportunities` reads). Every file a module reads for a baseline or history
+stays.
+
 ## Safety
 
 The rules from the skills, enforced in code:
@@ -367,6 +422,7 @@ The rules from the skills, enforced in code:
   - keeps a backup and a WordPress revision;
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
+- `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click and under 20 impressions over the stored 16-month history, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, unedited for 90, outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
 - `duplicate_draft` (on for the sites with their own `auto_fix` list) handles two published posts at one address: when a page-cache-bypassing fetch shows the live page serving the recorded post, the other copy is set to draft (never trash, never delete), one per site per run, within the daily cap. A JSON backup of its id, status, slug, link and modified date comes first; if the address then stops answering 200 with the kept post, the copy is restored at once and read back against the backup (a mismatch becomes an owner action).
 - Search Console checks only the owner can read (manual actions, security issues, removals, crawl stats) are recorded in `data/google/search-console-checks.json` with the day they were read. With no manual action or security issue on record from the last 90 days, a suppressed site is a watch item, not an ask.
 - Content refreshes publish only after the owner approves them (unless `refresh` is in a site's `auto_fix`). Each one is a list of exact edits found by visible text. Required edits all apply or nothing is saved. Every image, affiliate link and product box survives, and so does every other link unless an edit names it. New text may link only to the site's own live pages. The post may not shrink by more than 10%. A refresh whose anchors no longer match the live post is marked stale, never forced.

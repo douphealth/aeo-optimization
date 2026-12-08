@@ -51,9 +51,12 @@ def numbers_grounded(text: str, source: str) -> bool:
 def draft_for(ctx: Ctx, site: Site, url: str, question: str, main_text: str) -> dict | None:
     out = ctx.drafter.json(SYSTEM, f"Page: {url}\nQuestion readers type: {question}\nBrand (write exactly): {site.brand_names[0]}\n\n"
                                    f"Page text:\n{main_text[:9000]}\n\nWrite an answer-first intro of 2-4 sentences (40-70 words) that answers the "
-                                   "question in its first sentence.", DRAFT_SCHEMA, max_tokens=3000)
+                                   "question in its first sentence.", DRAFT_SCHEMA, max_tokens=3000, tier="standard")
     if not out:
         return None
+    from ..llm import drafted_by
+    if drafted_by(ctx.drafter):
+        out["drafted_by"] = drafted_by(ctx.drafter)
     if not numbers_grounded(out.get("intro", ""), main_text):
         out["intro_rejected"] = out.pop("intro", "")
     return out

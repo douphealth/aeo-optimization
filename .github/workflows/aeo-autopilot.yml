@@ -160,6 +160,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      # the fixer's WordPress corpus cache (aeo/corpus.py, gitignored): restored from the newest run, so a sync reads
+      # only what changed; without it the fixer reads every post once and rebuilds it
+      - name: Restore the WordPress corpus cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: .cache/wp
+          key: wp-corpus-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: wp-corpus-
 
       - name: Run
         id: run
@@ -186,6 +194,15 @@ jobs:
           [ "$FULL" = "true" ] && args+=(--full)
           [ "$POST" != "true" ] && args+=(--no-post)
           python -m aeo "${args[@]}"
+
+      # kept even when the run failed after a sync (the cache is written as each site's fixer goes); a run that wrote
+      # none has nothing to save
+      - name: Save the WordPress corpus cache
+        if: ${{ always() && hashFiles('.cache/wp/*.json.gz') != '' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: .cache/wp
+          key: wp-corpus-${{ github.run_id }}-${{ github.run_attempt }}
 
       # A scheduled wake-up commits only when the CLI said what it ran: a crash before that (bad sites.yaml, failed
       # install) must not push last-run.json every hour. Owner-dispatched commands never set `due` and always commit; Worker wake-ups follow the scheduled rule.

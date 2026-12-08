@@ -237,7 +237,7 @@ def test_the_helper_never_replaces_the_seo_plugins_sanitizer():
     sanitizer = code[code.index("$aeo_engine_seo_text = function"):code.index("};", code.index("$aeo_engine_seo_text = function"))]
     assert "wp_strip_all_tags" in sanitizer and "%" not in sanitizer.replace("'/[\\r\\n\\t ]+/'", "")
     assert "}, 99);" in code                         # after the SEO plugins registered theirs
-    assert "define('AEO_ENGINE_HELPER_VERSION', 2)" in code and HELPER_V == _installer().HELPER_VERSION == 2
+    assert "define('AEO_ENGINE_HELPER_VERSION', 3)" in code and HELPER_V == _installer().HELPER_VERSION == 3
 
 
 # ---------------- 7: Code Snippets answers an activation with {} ----------------
@@ -292,7 +292,7 @@ def test_an_older_helper_is_upgraded_or_named_for_replacement():
     assert ih.install_site("example.com", s, "new code", say=lambda m: None) == "installed" and old["code"] == "new code"
     mu, said = SiteSession(present=True, version=1), []                  # an old mu-plugin copy loads before any snippet
     assert ih.install_site("example.com", mu, "new code", say=said.append) == "manual" and mu.posts == []
-    assert "version 1, older than this file's 2" in said[0] and "mu-plugins" in said[0]
+    assert "version 1, older than this file's 3" in said[0] and "mu-plugins" in said[0]
 
 
 # ---------------- 32: never write an SEO field WordPress would store differently ----------------

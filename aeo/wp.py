@@ -74,7 +74,8 @@ def sanitizer_changes(value: str, seo_plugin: str, keeps_vars: bool = True) -> b
 
 
 class WordPress:
-    FIELDS = "id,link,modified,content,status"
+    FIELDS = "id,link,modified,modified_gmt,title,content,status"
+    INDEX_FIELDS = "id,link,modified,modified_gmt,status"
 
     def __init__(self, domain: str, session: requests.Session | None = None):
         self.root = f"https://{domain}/wp-json"
@@ -94,7 +95,10 @@ class WordPress:
 
     @staticmethod
     def _as_post(kind: str, item: dict) -> dict:
-        return {"kind": kind, "id": item["id"], "link": item["link"], "modified": item["modified"], "raw": item["content"]["raw"]}
+        title = item.get("title")
+        title = (title.get("raw") or title.get("rendered") or "") if isinstance(title, dict) else str(title or "")
+        return {"kind": kind, "id": item["id"], "link": item["link"], "modified": item["modified"],
+                "modified_gmt": item.get("modified_gmt") or "", "title": title, "raw": item["content"]["raw"]}
 
     def find(self, url: str, html: str | None = None) -> dict | None:
         """The published post or page at `url`. Tries the URL's last path segment as the slug first; sites
@@ -133,21 +137,49 @@ class WordPress:
                 return got
         return None
 
+    def _pages(self, kind: str, params: dict, per_page: int = 100, max_pages: int = 50, timeout: int = 120):
+        """Every item of one REST listing, `per_page` per request (published only)."""
+        for page in range(1, max_pages + 1):
+            resp = self.session.get(f"{self.base}/{kind}", timeout=timeout, params={
+                **params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"})
+            if resp.status_code == 400 and page > 1:     # WordPress: page number past the last page
+                break
+            items = self._check(resp).json()
+            yield from (i for i in items if i.get("status") == "publish")
+            total = resp.headers.get("X-WP-TotalPages")
+            if len(items) < per_page or (total and str(total).isdigit() and page >= int(total)):
+                break
+
     def all_posts(self, per_page: int = 100, max_pages: int = 50):
         """Every published post and page with its raw content, `per_page` per request."""
         for kind in ("posts", "pages"):
-            for page in range(1, max_pages + 1):
-                resp = self.session.get(f"{self.base}/{kind}", timeout=120, params={
-                    "per_page": per_page, "page": page, "status": "publish", "context": "edit", "_fields": self.FIELDS})
-                if resp.status_code == 400 and page > 1:     # WordPress: page number past the last page
-                    break
-                items = self._check(resp).json()
-                for item in items:
-                    if item.get("status") == "publish":
-                        yield self._as_post(kind, item)
-                total = resp.headers.get("X-WP-TotalPages")
-                if len(items) < per_page or (total and str(total).isdigit() and page >= int(total)):
-                    break
+            for item in self._pages(kind, {"_fields": self.FIELDS}, per_page, max_pages):
+                yield self._as_post(kind, item)
+
+    def post_index(self, per_page: int = 100, max_pages: int = 100):
+        """The cheap listing: {"kind", "id", "link", "modified", "modified_gmt"} of every published post and page, no
+        content (a few KB a page of 100). The corpus cache compares it with what it holds to find new, changed,
+        unpublished and deleted posts."""
+        for kind in ("posts", "pages"):
+            for item in self._pages(kind, {"_fields": self.INDEX_FIELDS}, per_page, max_pages, timeout=60):
+                yield {"kind": kind, "id": item["id"], "link": item["link"], "modified": item.get("modified") or "",
+                       "modified_gmt": item.get("modified_gmt") or ""}
+
+    def posts_modified_after(self, after: str, per_page: int = 100, max_pages: int = 50):
+        """Published posts and pages whose modified date (the site's time, as WordPress compares it) is after `after`
+        (ISO 8601), with raw content (WordPress 5.7+ modified_after)."""
+        for kind in ("posts", "pages"):
+            for item in self._pages(kind, {"_fields": self.FIELDS, "modified_after": after, "orderby": "modified"},
+                                    per_page, max_pages):
+                yield self._as_post(kind, item)
+
+    def posts_by_ids(self, kind: str, ids, per_page: int = 100):
+        """Published items of `kind` with these ids, with raw content, `per_page` ids per request."""
+        ids = sorted({int(i) for i in ids})
+        for at in range(0, len(ids), per_page):
+            chunk = ids[at:at + per_page]
+            for item in self._pages(kind, {"_fields": self.FIELDS, "include": ",".join(map(str, chunk))}, per_page, 1):
+                yield self._as_post(kind, item)
 
     def get(self, kind: str, post_id: int) -> dict | None:
         resp = self.session.get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": self.FIELDS}, timeout=40)

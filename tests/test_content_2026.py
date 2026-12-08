@@ -30,11 +30,11 @@ class Drafter:
     def __init__(self, json_out=None, text_out=None, available=True):
         self.json_out, self.text_out, self.available, self.calls = json_out, text_out, available, []
 
-    def json(self, system, prompt, schema, max_tokens=8000):
+    def json(self, system, prompt, schema, max_tokens=8000, tier=None):
         self.calls.append((system, prompt, schema))
         return self.json_out
 
-    def text(self, system, prompt, max_tokens=4000):
+    def text(self, system, prompt, max_tokens=4000, tier=None):
         self.calls.append((system, prompt, None))
         return self.text_out
 

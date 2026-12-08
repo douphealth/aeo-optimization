@@ -543,8 +543,11 @@ def run(ctx: Ctx, site: Site) -> dict:
             f"Current meta description: {row.get('meta_description', '')}\nPage intro: {row.get('intro', '')[:600]}\n\n"
             "Write a title (max 60 characters, the query's words early) and a meta description (120-155 characters) that answers the query directly.",
             {"type": "object", "properties": {"title": {"type": "string"}, "meta_description": {"type": "string"}},
-             "required": ["title", "meta_description"], "additionalProperties": False}, max_tokens=2000)
+             "required": ["title", "meta_description"], "additionalProperties": False}, max_tokens=2000, tier="cheap")
         if d:
+            from ..llm import drafted_by
+            if drafted_by(ctx.drafter):
+                d["drafted_by"] = drafted_by(ctx.drafter)
             it["draft"], drafted = d, drafted + 1
     s = res.get("summary", {})
     store.write_json(store.data("gsc", f"{site.domain}.json"), {

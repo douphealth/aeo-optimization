@@ -123,8 +123,8 @@ def priority(feasibility: str, s: float) -> str:
 
 def _fresh_articles(ctx: Ctx, site: Site) -> list[dict]:
     """Up to 2 Claude web searches for best-of articles from the last 30 days (needs ANTHROPIC_API_KEY)."""
-    from ..llm import ask_with_search, has_credentials
-    if not has_credentials() or not site.topics:
+    from ..llm import ask_with_search, has_search
+    if not has_search() or not site.topics:   # web search is Anthropic only: another provider cannot stand in
         return []
     out = []
     for topic in site.topics[:2]:
