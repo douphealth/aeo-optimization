@@ -1,0 +1,23 @@
+{
+ "day": "2026-12-08",
+ "slot": "pull",
+ "steps": {
+  "pull": {
+   "gearuptofit.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "plantastichaven.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "micegoneguide.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "gearuptogrow.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "affiliatemarketingforsuccess.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "frenchyfab.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "mysticaldigits.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "outdoormisting.com": "gsc-api, bing-api, repo:douphealth/amazon-optimization",
+   "efficientgptprompts.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization"
+  }
+ },
+ "step_seconds": {
+  "pull": 197.1
+ },
+ "errors": [],
+ "seconds": 197,
+ "finished": "2026-12-08T10:03:01+00:00"
+}

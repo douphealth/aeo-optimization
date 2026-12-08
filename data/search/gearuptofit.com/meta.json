@@ -30,8 +30,11 @@
   "weeks": 4,
   "start": "2026-11-06",
   "end": "2026-12-03",
-  "daily_end": "2026-12-05",
-  "crawl_end": "2026-12-06",
+  "pages_all_start": "2025-08-15",
+  "pages_all_end": "2026-12-03",
+  "pages_all_weeks": 68,
+  "daily_end": "2026-12-06",
+  "crawl_end": "2026-12-07",
   "crawl_ok": true,
   "site_clicks_in_window": 557,
   "page_clicks_in_window": 388,
@@ -45,7 +48,7 @@
  "bingcrawl": {
   "source": "api",
   "pulled": "2026-12-08",
-  "crawl_end": "2026-12-06"
+  "crawl_end": "2026-12-07"
  },
  "page_daily": {
   "source": "api",
@@ -91,7 +94,7 @@
     "end": "2026-12-07"
    },
    "fetched": {
-    "start": "2026-12-04",
+    "start": "2026-12-05",
     "end": "2026-12-07"
    },
    "sessions_fetched": 7,
@@ -126,5 +129,22 @@
   "pulled": "2026-12-05",
   "days": 486,
   "page_weeks": true
+ },
+ "ga4_pages_90d": {
+  "source": "api",
+  "properties": [
+   "250003756"
+  ],
+  "failed": [
+   "375653719"
+  ],
+  "forbidden": [
+   "375653719"
+  ],
+  "thresholded": [],
+  "start": "2026-09-09",
+  "end": "2026-12-07",
+  "pulled": "2026-12-08",
+  "complete": false
  }
 }

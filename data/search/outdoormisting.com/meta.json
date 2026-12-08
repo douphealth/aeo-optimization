@@ -15,8 +15,11 @@
   "weeks": 4,
   "start": "2026-11-06",
   "end": "2026-12-03",
-  "daily_end": "2026-12-05",
-  "crawl_end": "2026-12-06",
+  "pages_all_start": "2026-02-27",
+  "pages_all_end": "2026-12-03",
+  "pages_all_weeks": 40,
+  "daily_end": "2026-12-06",
+  "crawl_end": "2026-12-07",
   "crawl_ok": true,
   "site_clicks_in_window": 1,
   "page_clicks_in_window": 1,
@@ -30,7 +33,7 @@
  "bingcrawl": {
   "source": "api",
   "pulled": "2026-12-08",
-  "crawl_end": "2026-12-06"
+  "crawl_end": "2026-12-07"
  },
  "page_daily": {
   "source": "api",
