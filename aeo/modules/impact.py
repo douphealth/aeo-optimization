@@ -17,6 +17,9 @@ marked confounded with the update's name: still listed, never counted as a win, 
 Until the full windows exist, an early read compares the page's Search Console clicks in the 14 days after the change
 with the 14 days before (gsc_page_daily.csv), against the rest of the site: labelled "early", never a win or a loss.
 by_type keeps the unconfounded lifts (`lifts`), which the 90-day plan blends into its confidence once there are 5.
+Each change also carries its page's URL Inspection state before it and INDEX_DAYS after (`index`, from the inspection
+log this module keeps), and what_works adds per kind an index and crawl read against matched unchanged pages and Bing
+clicks and impressions per week (see the notes above `index_read` and `what_works`).
 """
 from __future__ import annotations
 
@@ -268,7 +271,16 @@ def run(ctx: Ctx, site: Site, write: bool = True) -> dict:
                    "median_lift": round(median(v["lifts"]), 3) if v["lifts"] else None, "click_gain": round(v["gain"], 1),
                    "lifts": [round(x, 3) for x in v["lifts"]], "early": v["early"]}
                for t, v in by_type.items()}
-    works = what_works(ctx, site, measured)
+    log = inspection_log(site.domain)
+    for m in measured:      # each change's own index and crawl state, BEFORE and INDEX_DAYS after (listed, not judged)
+        m.pop("index", None)
+        d, rows = _day(m.get("date")), log.get(norm_url(str(m.get("url") or "")))
+        if d and rows:
+            b, a = seen_before(rows, d), (state_at(rows, d + timedelta(days=INDEX_DAYS)) if d + timedelta(days=INDEX_DAYS) <= day else None)
+            m["index"] = {"before": b[0] if b else None, "before_crawl": b[1] if b else None,
+                          "after": a[0] if a else None, "after_crawl": a[1] if a else None,
+                          "crawled_since": None if a is None else bool(a[1] and a[1] > str(d))}
+    works = what_works(ctx, site, measured, log)
     hist = state.get("works_history") if isinstance(state.get("works_history"), dict) else {}
     switched = switch_off(ctx, site, works, history=hist, write=write)
     store.write_json(store.data("impact", f"{site.domain}.json"), {"updated": str(day), "changes": measured, "by_type": summary,
@@ -311,6 +323,11 @@ def run(ctx: Ctx, site: Site, write: bool = True) -> dict:
     if mixed:
         names = sorted({n.strip() for m in mixed for n in m["confounded"].split(",")})
         lines.append(f"{len(mixed)} measurements overlap {', '.join(names[:2])}: listed in the data, not counted as wins or losses.")
+    reads = [m for m in measured if (m.get("index") or {}).get("crawled_since") is not None]
+    if reads:
+        lines.append(f"Index and crawl ({INDEX_DAYS} days after): {len(reads)} changed pages read · "
+                     f"{sum(1 for m in reads if m['index']['crawled_since'])} crawled since the change · "
+                     f"{sum(1 for m in reads if m['index']['after'] == 'indexed' and m['index']['before'] != 'indexed')} newly indexed")
     verdicts = Counter(v.get("verdict") for v in works.values() if v.get("units"))
     if verdicts:
         lines.append("What works (28 days vs matched unchanged pages): " + " · ".join(f"{n} {v}" for v, n in sorted(verdicts.items()))
@@ -371,11 +388,201 @@ NOT_PER_PAGE = {
     "demand_draft": "an engine draft is not live; the owner publishes it by hand as a new page or section, with no "
                     "before period to compare; counted, not judged",
 }
-METRICS = ("clicks", "impressions", "ai_referrals", "ai_citations")
+METRICS = ("clicks", "impressions", "bing_clicks", "bing_impressions", "ai_referrals", "ai_citations")
+# the verdict's metric, first with WORK_MIN_PAGES measured pages: Google clicks, then Bing clicks (on sites Google barely
+# indexes, Bing sends most clicks), then Google impressions. Bing clicks get the same rules as Google clicks.
+PRIMARY_ORDER = ("clicks", "bing_clicks")
+
+# ---------------- index and crawl reads (engine v8) ----------------
+#
+# On a site Google barely indexes, clicks cannot move for weeks, but crawling and indexing can. Per unit (as above):
+# BEFORE is the page's URL Inspection state as last seen on or before the change day (the inspection log below; a state
+# seen only later is never used, so the outcome cannot pick its own units), AFTER its state on day d + INDEX_DAYS: the
+# log entry that covers that day, or the next one when its last_crawl is on or before that day (no crawl in between, so
+# no new verdict). Outcomes: "crawl" = Google crawled the page in (d, d + INDEX_DAYS]; "index" = indexed by then, for
+# pages not indexed BEFORE. Controls: pages with no tracked change in d - 28 .. d + INDEX_DAYS and no earlier change of
+# the kind, with the same BEFORE group (indexed / not indexed / not seen) and last-crawl age band, at least
+# INDEX_CONTROLS of them with a known outcome (the group alone when the band has too few). Effect per unit = its outcome
+# (0/1) minus its controls' mean, so per kind a difference in rates (percentage points), clustered by change week like
+# the clicks read. Units whose span overlaps a Google update are left out. These reads inform the owner and can keep a
+# kind on ("helps": the switch-off waits), never switch one off: that still takes the clicks rule above.
+INDEX_DAYS = 14
+INDEX_CONTROLS = 5
+INDEX_SPAN_BEFORE = 28        # days before the change in which a control must have no tracked change
+LOG_KEEP = 12                 # inspection-log entries kept per URL (a new entry only when the state changed)
+AGE_BANDS = (30, 120)         # last-crawl age bands, days: 0-30, 31-120, older or never
 
 
 def _monday(d: date) -> date:
     return d - timedelta(days=d.weekday())
+
+
+def inspection_log(domain: str, write: bool = True) -> dict[str, list[list[str]]]:
+    """norm url -> [[first_inspected, last_inspected, bucket, last_crawl], ...] oldest first: every URL Inspection
+    state seen in gsc_index.csv (newest row per address), a new entry only when the bucket or last_crawl changed, at
+    most LOG_KEEP per URL. Kept in data/impact/inspections/<domain>.json (gsc_index.csv holds only the newest row)."""
+    from ..searchdata import _read_csv, folder
+    from .indexation import bucket
+    p = store.data("impact", "inspections", f"{domain}.json")
+    log = store.read_json(p, {}) or {}
+    log = log if isinstance(log, dict) else {}
+    newest: dict[str, dict] = {}
+    for r in _read_csv(folder(domain) / "gsc_index.csv"):
+        ins = str(r.get("inspected") or "")[:10]
+        if r.get("url") and _day(ins):
+            k = norm_url(r["url"])
+            if k not in newest or ins > str(newest[k].get("inspected") or "")[:10]:
+                newest[k] = r
+    for k, r in newest.items():
+        ins, b, lc = str(r["inspected"])[:10], bucket(r), str(r.get("last_crawl") or "")[:10]
+        rows = log.setdefault(k, [])
+        if rows and rows[-1][2] == b and rows[-1][3] == lc:
+            rows[-1][1] = max(rows[-1][1], ins)
+        elif not rows or ins > rows[-1][1]:
+            rows.append([ins, ins, b, lc])
+        del rows[:-LOG_KEEP]
+    if write and newest:
+        store.write_json(p, log, indent=None)
+    return log
+
+
+def state_at(rows: list[list[str]], d: date) -> tuple[str, str] | None:
+    """(bucket, last_crawl) on day `d`, or None when the log cannot tell: the entry inspected around it, or the next
+    entry when Google had not crawled the page again between `d` and that inspection (last_crawl on or before `d`)."""
+    s = str(d)
+    for i, (first, last, b, lc) in enumerate(rows):
+        if first <= s <= last:
+            return b, lc
+        if first > s:
+            return (b, lc) if lc <= s else None      # "" (never crawled) sorts first: no crawl in between either
+    return None
+
+
+def seen_before(rows: list[list[str]], d: date) -> tuple[str, str] | None:
+    """The state as last seen on or before `d` (pre-change information only), or None."""
+    s = str(d)
+    prior = [r for r in rows if r[0] <= s]
+    if not prior:
+        return None
+    _, _, b, lc = prior[-1]      # observed at its first inspection, on or before `d`
+    return b, lc
+
+
+def _group(st: tuple[str, str] | None, d: date) -> tuple[str, int]:
+    """(BEFORE group, last-crawl age band) of a page's pre-change state."""
+    if st is None:
+        return "unseen", 2
+    b, lc = st
+    lcd = _day(lc)
+    age = (d - lcd).days if lcd else None
+    band = 2 if age is None else 0 if age <= AGE_BANDS[0] else 1 if age <= AGE_BANDS[1] else 2
+    return ("indexed" if b == "indexed" else "not indexed"), band
+
+
+def _outcomes(rows: list[list[str]], d: date) -> dict[str, int] | None:
+    """{"crawl": 0/1, "index": 0/1} INDEX_DAYS after `d`, or None when the log does not cover that day."""
+    st = state_at(rows, d + timedelta(days=INDEX_DAYS))
+    if st is None:
+        return None
+    b, lc = st
+    return {"crawl": int(bool(lc) and lc > str(d)), "index": int(b == "indexed")}
+
+
+def index_read(u: dict, log: dict, touched: dict, pool: list[str]) -> dict | str:
+    """One unit's index and crawl read: {"before", "after", "crawl": effect, "index": effect or None, "controls"}, or
+    why it has none ("window": the log does not cover d + INDEX_DAYS yet, "control": too few matched pages)."""
+    d = u["date"]
+    rows = log.get(u["key"]) or []
+    out = _outcomes(rows, d)
+    if out is None:
+        return "window"
+    g, band = _group(seen_before(rows, d), d)
+    span0, span1 = d - timedelta(days=INDEX_SPAN_BEFORE), d + timedelta(days=INDEX_DAYS)
+    exact, loose = [], []
+    for c in pool:
+        if c == u["key"] or any(span0 <= dd <= span1 or (k == u["kind"] and dd < span0) for dd, k in touched.get(c, ())):
+            continue
+        crows = log.get(c) or []
+        cg, cb = _group(seen_before(crows, d), d)
+        if cg != g:
+            continue
+        co = _outcomes(crows, d)
+        if co is None:
+            continue
+        (exact if cb == band else loose).append(co)
+    ctrl = exact if len(exact) >= INDEX_CONTROLS else exact + loose
+    if len(ctrl) < INDEX_CONTROLS:
+        return "control"
+    rate = lambda m: sum(c[m] for c in ctrl) / len(ctrl)   # noqa: E731
+    return {"before": g, "after": "crawled" if out["crawl"] else "not crawled", "indexed_after": bool(out["index"]),
+            "crawl": out["crawl"] - rate("crawl"), "index": out["index"] - rate("index") if g == "not indexed" else None,
+            "controls": len(ctrl), "control_crawl_rate": round(rate("crawl"), 3), "control_index_rate": round(rate("index"), 3)}
+
+
+def _pp(effects: list[float], weeks: list[date]) -> dict:
+    """summarize() for differences in rates: the effect and intervals in percentage points (no % change)."""
+    s = summarize(effects, weeks)
+    out = {"n": s["n"], "clusters": s["clusters"]}
+    if s["n"]:
+        out["effect_pp"] = round(100 * s["effect"], 1)
+        out["ci95_pp"] = [round(100 * x, 1) for x in s["ci95"]] if s.get("ci95") else None
+    return out
+
+
+def index_verdicts(mine: list[dict], log: dict, touched: dict, hold: bool, day: date) -> dict:
+    """Per kind: {"crawl": _pp + "verdict", "index": ..., "read", "waiting", "control"} over the kind's units."""
+    pool = sorted(log)
+    eff = {"crawl": [], "index": []}
+    wk = {"crawl": [], "index": []}
+    waiting = control = confounded = 0
+    for u in mine:
+        if u["date"] + timedelta(days=INDEX_DAYS) > day:
+            waiting += 1
+            continue
+        if updates.overlaps(u["date"] - timedelta(days=INDEX_SPAN_BEFORE), u["date"] + timedelta(days=INDEX_DAYS)):
+            confounded += 1
+            continue
+        r = index_read(u, log, touched, pool)
+        if r == "window":
+            waiting += 1
+            continue
+        if r == "control":
+            control += 1
+            continue
+        for m in ("crawl", "index"):
+            if r[m] is not None:
+                eff[m].append(r[m])
+                wk[m].append(_monday(u["date"]))
+    out: dict = {"days": INDEX_DAYS, "waiting": waiting, "no_control": control, "confounded": confounded}
+    for m in ("crawl", "index"):
+        p = _pp(eff[m], wk[m])
+        if p["n"] < WORK_MIN_PAGES or p["clusters"] < WORK_MIN_WEEKS:
+            p["verdict"] = "not enough data"
+        elif hold:
+            p["verdict"] = "held"
+        else:
+            lo, hi = p["ci95_pp"]
+            p["verdict"] = "helps" if lo > 0 else "hurts" if hi < 0 else "no effect"
+        out[m] = p
+    return out
+
+
+def bing_weeks(domain: str) -> tuple[dict[str, dict[date, list[float]]], set[date]]:
+    """norm url -> Monday -> [Bing clicks, impressions] from bing_page_weekly.csv (Bing's weekly buckets), and the weeks
+    covered. A bucket is keyed by the Monday of its last day, so a bucket counted before a change ended before it."""
+    from ..searchdata import _read_csv, folder
+    series: dict[str, dict[date, list[float]]] = {}
+    covered: set[date] = set()
+    for r in _read_csv(folder(domain) / "bing_page_weekly.csv"):
+        start = _day(r.get("week_start"))
+        if not start or not r.get("page"):
+            continue
+        w = _monday(start + timedelta(days=6))
+        covered.add(w)
+        a = series.setdefault(norm_url(r["page"]), {}).setdefault(w, [0.0, 0.0])
+        a[0] += float(r.get("clicks") or 0)
+        a[1] += float(r.get("impressions") or 0)
+    return series, covered
 
 
 def _complete_weeks(start: date, end: date) -> set[date]:
@@ -601,11 +808,15 @@ def unit_effect(u: dict, series: dict, covered: set[date], touched: dict, metric
     return (math.log1p(post_t) - math.log1p(pre_t)) - sum(ctrl) / len(ctrl)
 
 
-def what_works(ctx: Ctx, site: Site, measured: list[dict]) -> dict:
-    """kind -> {"units", "mixed", "confounded", "waiting", metric -> summarize(), "verdict", "why", "switched_off"}."""
+def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = None) -> dict:
+    """kind -> {"units", "mixed", "confounded", "waiting", metric -> summarize(), "verdict", "why", "switched_off",
+    "index": index_verdicts()}. `log`: the inspection log (inspection_log), for the index and crawl reads."""
     units, touched = kind_units(measured, site)
     series, covered = search_weeks(site.domain)
     sources = {"clicks": (series, covered, 0), "impressions": (series, covered, 1)}
+    bseries, bcovered = bing_weeks(site.domain)
+    if bcovered:
+        sources["bing_clicks"], sources["bing_impressions"] = (bseries, bcovered, 0), (bseries, bcovered, 1)
     for name, (s, wk) in ai_weeks(site).items():
         sources[name] = (s, wk, None)
     hold, why_hold = updates.evaluation_hold(ctx.day, site.domain)
@@ -619,6 +830,8 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict]) -> dict:
             row.update(verdict="not judged", why=NOT_PER_PAGE[kind])
             out[kind] = row
             continue
+        if log:
+            row["index"] = index_verdicts(mine, log, touched, hold, ctx.day)
         effects: dict[str, list[float]] = {m: [] for m in sources}
         weeks: dict[str, list[date]] = {m: [] for m in sources}
         for u in mine:
@@ -642,7 +855,7 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict]) -> dict:
             row[m] = summarize(effects[m], weeks[m])
         for m in METRICS:
             row.setdefault(m, {"n": 0, "clusters": 0, "why": "no data source"})
-        primary = "clicks" if row["clicks"].get("n", 0) >= WORK_MIN_PAGES else "impressions"
+        primary = next((m for m in PRIMARY_ORDER if row[m].get("n", 0) >= WORK_MIN_PAGES), "impressions")
         row["primary"] = primary
         p = row[primary]
         if primary in weeks:
@@ -738,6 +951,11 @@ def switch_off(ctx: Ctx, site: Site, works: dict, history: dict | None = None, w
         why = confirmed(row, list((history or {}).get(kind) or []), ctx.day)
         if why:
             row["switch"] = why
+            continue
+        helped = [m for m in ("crawl", "index") if ((row.get("index") or {}).get(m) or {}).get("verdict") == "helps"]
+        if helped:   # evidence for the kind keeps it on; index and crawl reads never switch one off
+            row["switch"] = (f"kept on: Google {' and '.join({'crawl': 'crawls', 'index': 'indexes'}[m] for m in helped)} "
+                             f"the changed pages more than matched unchanged ones within {INDEX_DAYS} days")
             continue
         target = f"{site.domain}:{kind}"
         mine = [d for d in decisions if d.get("target") == target]

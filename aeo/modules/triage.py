@@ -355,6 +355,12 @@ def run(ctx: Ctx, site: Site) -> dict:
     noindex = noindex_groups(sd, audit_rows, store.read_json(store.data("indexation", "inventory", f"{site.domain}.json"), None),
                              set(crawl_state.get("sitemap_urls") or []))
     res["noindex_review"] = noindex
+    # where the redirecting addresses come from: the sitemap, or only Bing's record of old links (its last crawl, not
+    # the current state; 2026-12-08: 0 of 542 and 0 of 717 were in the live sitemaps)
+    red = [r for r in rows if r["triage_classification"] == "redirect"]
+    sm = {exact_key(u) for u in crawl_state.get("sitemap_urls") or []}
+    res["redirects"] = {"total": len(red), "in_sitemap": sum(1 for r in red if exact_key(r["url"]) in sm) if sm else None,
+                        "bing_last_crawl_only": sum(1 for r in red if r["status_source"] == "bing-last-crawl")}
     p = store.data("triage", f"{site.domain}.csv")
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("w", newline="", encoding="utf-8") as f:
@@ -406,6 +412,10 @@ def run(ctx: Ctx, site: Site) -> dict:
         gr = noindex["groups"]
         lines.append(f"Live posts outside the sitemap: {noindex['outside']} of {noindex['posts']} · lift noindex "
                      f"{gr['lift_noindex']['count']} · 301-merge {gr['merge_301']['count']} · 410 or keep noindexed {gr['gone_410']['count']}")
+    rd = res["redirects"]
+    if rd["total"]:
+        lines.append(f"Redirecting addresses: {rd['total']} · " + (f"{rd['in_sitemap']} in the sitemap · " if rd["in_sitemap"] is not None else "")
+                     + f"{rd['bing_last_crawl_only']} known only from Bing's last crawl (old links Bing still follows)")
     lines.append("Provisional (portfolio-growth-command-center): never an automatic redirect, delete or noindex decision")
     lines.append(f"Details → {ctx.link(f'data/triage/{site.domain}.csv')}")
     return {"urls": res["urls"], "queued": min(len(todo), 5), "confirmed_5xx": n5, "current_keys": current_keys(rows, n5, noindex),

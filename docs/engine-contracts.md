@@ -778,3 +778,47 @@ into the strongest one on the topic, then redirect the old addresses; reversible
 - `consolidate.unmerge` (`aeo unmerge`) takes the latest record `merged`, `saving`, `restore_failed`, `unmerge_partial`
   or `owner_restored` for the address and runs the same undo (an `owner_restored` post is left as the owner published
   it): `unmerged`, or `unmerge_partial` with an owner action.
+
+## C17. Engine v8 (December 2026): link throughput, index-aware impact, where redirecting addresses come from
+
+### C17.A Link plan checked against the corpus (`aeo/modules/links.py`, `aeo/modules/fixer.py`)
+- `fixer.post_summary` (the corpus cache entry, `aeo/corpus.py`) gains `"related": bool`: a Related line could go
+  in the post now (a top-level paragraph of running text, no Related line yet). Entries cached before v8 lack it
+  (unknown: treated as possible); no cache version bump.
+- `links.site_corpus(domain, exclude, today)` reads that cache, read only (None without one or when older than
+  14 days); `links.CorpusCheck` runs the fixer's cheap check (`fixer._may_hold`: an anchor as written, another word
+  form, a two-word name in a post with relevance >= `fixer.STRONG`) per target, then the Related fallback (best post
+  with relevance >= `fixer.RELATED_MIN`, `related` not False, no Related line in data/fixes). Room per post: 3 engine
+  links minus the ones it has and the ones the plan gave it. On a suppressed site only posts with value count.
+- `data/links/<domain>.json` suggestions gain `"how": "anchor" | "related"` (anchor ones first) and, when the cache
+  was read, the plan gains `"corpus"` (posts), `"checked"`, `"no_anchor"` (left out), `"anchor"`, `"related"`, `"cap"`.
+  Sources of a corpus plan are the posts holding an anchor, best relevance first (or the one Related post).
+- Index share under `links.LOW_SHARE` (0.5, data/indexation `rate`): `"low_share": true`, `"expanded"` (indexable
+  sitemap articles of 300+ words Google has not indexed, added as `not indexed (in the sitemap)`, est_clicks 0), cap
+  `MAX_TARGETS_LOW_SHARE` (150) with the cache (40 otherwise). `fixer.link_budget(site)` -> (20 link jobs per run,
+  10 Related lines per day) there, (10, 3) elsewhere. One engine edit per post per run, 3 engine links per post and
+  one Related line per post, ever, are unchanged.
+
+### C17.B Index and crawl reads, Bing weeks (`aeo/modules/impact.py`, `aeo/bingapi.py`)
+- `data/impact/inspections/<domain>.json`: `{norm url: [[first_inspected, last_inspected, bucket, last_crawl], ...]}`
+  from gsc_index.csv each impact run; a new entry only when the bucket (indexation.bucket) or last_crawl changed;
+  12 kept per URL. `state_at(rows, d)` (None when a crawl may have happened between the log's inspections) and
+  `seen_before(rows, d)` (pre-change information only).
+- Each change in `data/impact/<domain>.json` gains `"index": {"before", "before_crawl", "after", "after_crawl",
+  "crawled_since"}` (after = 14 days later; None until then or when the log cannot tell).
+- `works[kind]["index"] = {"days": 14, "waiting", "no_control", "confounded", "crawl": {...}, "index": {...}}`, each
+  `{"n", "clusters", "effect_pp", "ci95_pp", "verdict"}`: unit outcome (crawled in the 14 days; indexed by then, for
+  pages not indexed before) minus the mean of 5+ matched unchanged pages (same before group and last-crawl age band),
+  clustered by change week, the same 20 pages / 3 weeks minimum and update rules as the clicks read. "helps" on
+  either keeps a hurting kind on (`switch`: "kept on: Google crawls ..."); nothing here switches a kind off.
+- `bing_page_weekly.csv` (bingapi.pull_site): `page, week_start, clicks, impressions`, every GetPageStats bucket with
+  a click or an impression (week_start = bucket date - 7). impact keys a bucket by the Monday of its last day.
+  Metrics `bing_clicks`, `bing_impressions`; the verdict's metric is the first of `PRIMARY_ORDER` (clicks,
+  bing_clicks) with 20+ measured pages, else impressions; the switch-off rules are the same for either.
+
+### C17.C Redirecting addresses (`aeo/modules/triage.py`)
+- `data/triage/<domain>.json` gains `"redirects": {"total", "in_sitemap" (exact addresses of the crawl's sitemap
+  list; None without it), "bing_last_crawl_only"}` and the post one line with them. On 2026-12-08 the triage
+  "redirect" class held 542 (gearuptofit.com) and 717 (affiliatemarketingforsuccess.com) addresses, all from Bing's
+  crawl issues: 0 were in the live sitemaps (every listed URL answered 200), and 23 of 24 sampled now answer 404
+  (gearuptofit) or 410 (affiliatemarketingforsuccess): legacy product and old-slug pages Bing still remembers.
