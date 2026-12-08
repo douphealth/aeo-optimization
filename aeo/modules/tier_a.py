@@ -90,49 +90,46 @@ YMYL = re.compile(
     r"diets?|dieting|keto|fasting|calories?|nutrition\w*|supplements?|vitamins?|creatine|collagen|probiotics?|"
     r"protein powders?|detox|pills?|drugs?|dosage|cbd|financ\w*|invest\w*|stocks?|crypto\w*|bitcoin|trading|"
     r"retirement|401k|ira|loans?|mortgages?|credit cards?|credit scores?|debt|tax|taxes|insurance|make money|"
-    r"making money|earn money|earning money|earnings|income|passive income|side hustles?|salary|budget\w*|"
+    r"making money|earn money|earning money|earnings|income|passive income|side hustles?|salary|"
     # review 2026-12-08: safety, toxicity, side effects, remedies, hormones, sleep and every money word
     r"toxic\w*|poison\w*|venom\w*|safe|safety|unsafe|hazard\w*|dangers?|dangerous|side[- ]effects?|remed(?:y|ies)|"
     r"hormon\w*|testosterone|estrogen|sleep\w*|insomnia|dos(?:e|es|ing)|disease\w*|viral|virus\w*|hantavirus|"
-    r"bacteri\w*|salmonella|parasit\w*|ticks?|fleas?|bites?|stings?|rabies|lyme|pre[- ]?workout|steroids?|"
-    r"supplement\w*|boosters?|fertility|menopause|pregnancy|infant|baby|babies|toddlers?|child safety|kids|"
-    r"pets? safety|money|wealth|rich|earn\w*|profit\w*|revenue|commissions?|cash|paid|payouts?|wages?|"
-    r"jobs?|careers?|legal|lawyers?|lawsuits?)\b", re.I)
-# the body of a page is guarded by its strong topic words only (a passing "safe" or "money" is not the page's topic)
-YMYL_BODY = re.compile(
-    r"\b(?:medical|medicine|medications?|disease\w*|illness|symptoms?|diagnos\w*|treatments?|doctors?|veterinar\w*|"
-    r"pregnan\w*|diabet\w*|cancer|blood pressure|cholesterol|anxiety|depression|allerg\w*|infections?|weight[- ]loss|"
-    r"lose weight|fat[- ]loss|keto|fasting|calories|nutrition\w*|supplement\w*|vitamins?|creatine|dosage|dos(?:e|es|ing)|"
-    r"toxic\w*|poison\w*|side[- ]effects?|hormon\w*|testosterone|insomnia|virus\w*|hantavirus|bacteri\w*|salmonella|"
-    r"rabies|steroids?|invest\w*|stocks?|crypto\w*|bitcoin|loans?|mortgages?|credit scores?|debt|taxes|insurance|"
-    r"retirement|income|earnings|revenue|commissions?|salary|profit\w*)\b", re.I)
-YMYL_BODY_HITS = 3
+    r"bacteri\w*|salmonella|parasit\w*|ticks?|fleas?|rabies|lyme|pre[- ]?workout|steroids?|"
+    r"supplement\w*|boosters?|fertility|menopause|pregnancy|infant|child safety|whelping|vaccin\w*|surger\w*|"
+    r"spay\w*|neuter\w*|seizures?|emergenc\w*|breathing problems?|"
+    r"pets? safety|money|wealth|earn\w*|profit\w*|revenue|commissions?|payouts?|wages?|"
+    r"legal|lawyers?|lawsuits?)\b", re.I)
+# H2s guard a page only through these strongest topic words (a passing "safe" or "budget" heading is not the topic)
+YMYL_HEADING = re.compile(
+    r"\b(?:dosage|dos(?:e|es|ing)|side[- ]effects?|toxic\w*|poison\w*|medications?|drug interactions?|"
+    r"investment returns?|rodenticides?)\b", re.I)
 
 
 def is_ymyl(title: str = "", h1: str = "", url: str = "", categories=(), headings=(), body: str = "",
             summary: str = "") -> tuple[bool, str]:
-    """(True, the matched term) when the page's title, H1, address path, category names, H2s or the summary drafted
-    for it name a health, safety, toxicity, weight loss, supplement, medical, legal, finance, investing or earnings
-    topic, or its body text names one of the strong topic words (YMYL_BODY) YMYL_BODY_HITS times or more.
-    Deterministic and deliberately wide: a page it guards only waits for the owner's fact check, never loses an edit
-    it should not get."""
+    """(True, the matched term) when the page's topic is a health, safety, toxicity, weight loss, supplement, medical,
+    legal, finance, investing or earnings one: named in its title, H1, address path or category names, or by one of
+    the strongest terms (YMYL_HEADING) in an H2; or when the summary drafted for it names such a topic. Body text is
+    not read (owner decision 2026-12-08: the guard is about the page's topic and what the summary says, because every
+    summary word must already be on the page). `body` is accepted for callers and ignored."""
     from urllib.parse import urlsplit
     path = urlsplit(url or "").path.replace("-", " ").replace("_", " ").replace("/", " ")
-    hay = " | ".join([str(title or ""), str(h1 or ""), path, *[str(c) for c in categories or ()],
-                      *[str(h) for h in headings or ()], str(summary or "")])
+    hay = " | ".join([str(title or ""), str(h1 or ""), path, *[str(c) for c in categories or ()], str(summary or "")])
     m = YMYL.search(hay)
     if m:
         return True, m.group(0).lower()
-    hits = YMYL_BODY.findall(body or "")
-    if len(hits) >= YMYL_BODY_HITS:
-        return True, f"{hits[0].lower()} (body, {len(hits)} mentions)"
+    for h in headings or ():
+        m = YMYL_HEADING.search(str(h))
+        if m:
+            return True, f"{m.group(0).lower()} (heading)"
     return False, ""
 
 
 # product, review and price pages: a summary there would state product facts, so the owner checks it
 PRODUCT_PAGE = re.compile(r"\b(?:reviews?|reviewed|best|top \d+|vs\.?|versus|compar\w*|alternatives?|prices?|pricing|"
-                          r"costs?|cheap\w*|deals?|coupons?|discounts?|buy|buying|specs?|specifications?|ratings?|rated|"
-                          r"brands?|models?|products?|picks?|recommend\w*)\b", re.I)
+                          r"cheap\w*|deals?|coupons?|discounts?|buy|buying|specs?|specifications?|ratings?)\b", re.I)
+# a summary that recommends, not just describes, is a product claim on any page
+RECOMMEND = re.compile(r"\b(?:best|should buy|must[- ]have|recommend\w*|top pick|worth (?:it|buying|the money))\b", re.I)
 RATING = re.compile(r"\b\d(?:\.\d)?\s*(?:/|out of)\s*(?:5|10)\b|\bstars?\b|\brat(?:ed|ing|ings)\b|\bscore[sd]?\b", re.I)
 SPEC = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mah|w|watts?|v|volts?|gb|tb|mb|ghz|mhz|hz|psi|mph|rpm|oz|ounces?|lbs?|"
                   r"pounds?|kg|g|grams?|mm|cm|inch(?:es)?|in|ft|feet|gallons?|liters?|litres?|ml|l|hours?|hrs?|"
@@ -140,18 +137,16 @@ SPEC = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mah|w|watts?|v|volts?|gb|tb|mb|ghz|mh
 
 
 def is_product(title: str = "", h1: str = "", url: str = "", raw: str = "", summary: str = "") -> tuple[bool, str]:
-    """(True, why) for a review, comparison, best-of, price or spec page (title, H1, address), a page with affiliate
-    links, or a summary that states a price, a rating or a spec: product claims wait for the owner."""
+    """(True, why) for a review, comparison, best-of, price or spec page (title, H1, address), or a summary that states a
+    price, a rating, a spec or a recommendation: product claims wait for the owner. Affiliate links elsewhere on a page do
+    not make it a product page (owner decision 2026-12-08); `raw` is accepted for callers and ignored."""
     from urllib.parse import urlsplit
-    from . import refresh as R
     path = urlsplit(url or "").path.replace("-", " ").replace("_", " ").replace("/", " ")
     m = PRODUCT_PAGE.search(" | ".join([str(title or ""), str(h1 or ""), path]))
     if m:
         return True, f"a product page ({m.group(0).lower()!r})"
-    if raw and R.has_affiliate(raw):
-        return True, "a page with affiliate links"
     s = summary or ""
-    for rx, what in ((MONEY_RE, "a price"), (RATING, "a rating"), (SPEC, "a spec")):
+    for rx, what in ((MONEY_RE, "a price"), (RATING, "a rating"), (SPEC, "a spec"), (RECOMMEND, "a recommendation")):
         hit = rx.search(s)
         if hit:
             return True, f"the summary states {what} ({hit.group(0)!r})"
@@ -557,7 +552,7 @@ QUANTITY = re.compile(r"(\d+(?:[.,]\d+)*)\s*(%|(?:percent|dollars?|euros?|pounds
                       r"years?|hours?|hrs?|minutes?|mins?|seconds?|secs?|mg|mcg|g|grams?|kg|kilograms?|lbs?|oz|ounces?|"
                       r"calories|kcal|cal|miles?|mi|km|kilometers?|m|meters?|cm|mm|inches|inch|in|feet|foot|ft|steps|reps|"
                       r"sets|servings?|cups?|tbsp|tsp|ml|l|liters?|litres?|gallons?|watts?|w|mah|gb|tb|mb|psi|mph|x|times|"
-                      r"users?|seats?|people|members?|pages?|posts?|words?|links?|visitors?|clicks?))", re.I)
+                      r"users?|seats?|people|members?|pages?|posts?|words?|links?|visitors?|clicks?)\b)", re.I)
 URLISH = re.compile(r"https?://\S+|\bwww\.\S+|\b[\w-]+\.(?:com|org|net|io|co|gov|edu|uk|de|fr)\b", re.I)
 # ordinary words that start a sentence with a capital: never a name
 STARTERS = {"it", "its", "the", "this", "that", "these", "those", "there", "they", "their", "a", "an", "each", "both",

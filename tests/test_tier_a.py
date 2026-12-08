@@ -740,11 +740,24 @@ def test_review_1_ymyl_guard_misses(title, url):
     assert T.is_ymyl(title, "", url)[0]
 
 
-def test_review_1_ymyl_reads_h2s_the_body_and_the_summary():
+def test_review_1_ymyl_reads_strong_h2s_and_the_summary_not_the_body():
+    # owner decision 2026-12-08: the guard is the page's topic and what the summary says, never incidental body words
     assert T.is_ymyl("Garage tips", headings=["Is rat poison safe for dogs?"])[0]
     assert T.is_ymyl("Garage tips", summary="Mice carry hantavirus, so wear gloves.")[0]
-    assert T.is_ymyl("Plant care", body="The sap is toxic. Symptoms include drooling. Toxicity varies by plant.")[0]
-    assert T.is_ymyl("Plant care", body="Water weekly and keep it toxic-free.") == (False, "")   # one passing mention
+    assert T.is_ymyl("Plant care", body="The sap is toxic. Symptoms include drooling. Toxicity varies by plant.") == (False, "")
+    assert T.is_ymyl("How to repot a snake plant", headings=["Is it safe to repot in winter?", "Budget pots"]) == (False, "")
+
+
+@pytest.mark.parametrize("title, url, summary, ymyl", [
+    ("How to Propagate Pothos in Water", "https://plantastichaven.com/propagate-pothos-in-water/", "", False),
+    ("Pothos Toxic to Cats and Dogs", "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/", "", True),
+    ("How to Seal Gaps Mice Use", "https://micegoneguide.com/seal-gaps-mice-use/", "", False),
+    ("Is Rat Poison Safe Around Dogs and Kids?", "https://micegoneguide.com/rat-poison-safety/", "", True),
+    ("Life Path Number 7 Meaning", "https://mysticaldigits.com/life-path-7/", "", False),
+    ("Life Path Number 7 Meaning", "https://mysticaldigits.com/life-path-7/", "Sevens attract money through careful study.", True),
+])
+def test_guard_is_the_page_topic(title, url, summary, ymyl):
+    assert T.is_ymyl(title, "", url, summary=summary)[0] is ymyl
 
 
 def test_review_1_the_pothos_page_in_data_is_guarded():
@@ -759,7 +772,10 @@ def test_review_1_the_pothos_page_in_data_is_guarded():
 @pytest.mark.parametrize("title, url, raw, summary, product", [
     ("Garmin Instinct 3 Review", "https://ex.com/review/garmin/", "", "", True),
     ("Best Snap Traps", "https://ex.com/best-snap-traps/", "", "", True),
-    ("Garage tips", "https://ex.com/garage/", '<p><a href="https://amzn.to/x" rel="sponsored">Buy</a></p>', "", True),
+    # affiliate links elsewhere on a page do not make it a product page (owner decision 2026-12-08)
+    ("Garage tips", "https://ex.com/garage/", '<p><a href="https://amzn.to/x" rel="sponsored">Buy</a></p>', "", False),
+    ("Best Running Shoes for Flat Feet", "https://ex.com/best-running-shoes/", "", "", True),
+    ("Garage tips", "https://ex.com/garage/", "", "This is the best trap for garages.", True),
     ("Garage tips", "https://ex.com/garage/", "", "It costs $29 a month. It works with Trello.", True),
     ("Garage tips", "https://ex.com/garage/", "", "It is rated 4.5 out of 5. It works well.", True),
     ("Garage tips", "https://ex.com/garage/", "", "It holds a 5000 mAh battery. It works well.", True),
