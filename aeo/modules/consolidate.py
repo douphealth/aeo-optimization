@@ -256,7 +256,7 @@ def own_saves(domain: str) -> dict[str, set]:
             t, d = prune._utc(at), prune._day(at) or prune._day(day_)
             if d is None:
                 continue
-            s = prune.Save(t.date() if t else d, "this engine", KIND, t, moves=moved, revision=moved)
+            s = prune.Save(t.date() if t else d, "this engine", KIND, t, moves=moved, revision=moved, content=True)
             if k.get("url"):
                 out[norm_url(k["url"])].add(s)
             if k.get("post_id"):
@@ -655,7 +655,8 @@ def _owner_edited(p: dict, day: date, saves: dict, rev: dict | None = None) -> s
     t = prune._utc(p.get("modified_gmt"))
     if t is None or (day - t.date()).days > EDIT_DAYS:
         return ""
-    if prune.explained_by(prune.page_saves(saves, p["url"], p.get("post_id")), t=t) is None             and prune.review_clears(rev or {}, p["url"], t=t) is None:
+    if prune.explained_by(prune.page_saves(saves, p["url"], p.get("post_id")), t=t) is None \
+            and prune.review_clears(rev or {}, p["url"], t=t) is None:
         return f"edited {t.date()} and no engine save explains it"
     return ""
 

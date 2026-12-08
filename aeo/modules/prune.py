@@ -16,10 +16,12 @@ only when ALL of these hold, each from stored data (a source that is missing blo
     that date found no owner edit (reviews, data/prune/revisions/<domain>.json). Refreshes and seo_meta writes are the
     owner's words and never explain an edit; a sibling whose saves cannot be read per post explains nothing.
     Before the write the post's WordPress revisions of the last 90 days are judged by what they did (judge, with
-    aeo/revisions.py): a revision that changed no prose (markup, links, boxes, shortcodes, dates or numbers only)
-    needs no explanation; the others must each be matched by an engine save, and the prose words the unmatched ones
-    change add up: PROSE_MIN_WORDS of them is an owner edit. Revisions that cannot be read, none kept, too many to
-    read, or a change that cannot be measured: an owner edit (the post is left). With a WP_AUTH login the run reads
+    aeo/revisions.py): every revision is matched one to one with the engine saves near it, the smallest change first;
+    a revision that changed words (anything a reader sees but product boxes, call-to-action lines, shortcodes, links,
+    markup and written dates) is explained only by a save that writes words or one stamped at its time, and the words
+    the unmatched ones change add up: PROSE_MIN_WORDS of them is an owner edit. Revisions that cannot be read, none
+    kept, too many to read, history trimmed inside the window, a change that cannot be measured, or a modified date
+    with no revision whose text differs from the newest one: an owner edit (the post is left). With a WP_AUTH login the run reads
     the revisions of the pages only this rule leaves (review_posts, REVIEW_CAP a run) and stores the verdicts;
   - 0 Google clicks and under 20 impressions over the full stored Search Console history: the 16-month weekly page
     file (gsc_page_weekly_16m.csv) plus the daily page rows after it (gsc_page_daily.csv, which must reach back to
@@ -110,6 +112,11 @@ SAVE_WINDOW = timedelta(minutes=15)   # a save stamped with its time ("at", UTC)
 ENGINE_FIXES = frozenset({"faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect",
                           "internal_404", "unlink",
                           "content_tier_a", "content_revert"})   # Tier A: the engine's own no-new-fact edits and their undo
+# the fixes among them that write the post's words: only these (and an exact-time save, judge) explain a revision
+# that changed the text; the others change links and markup only
+CONTENT_FIXES = frozenset({"content_tier_a", "content_revert"})
+# amazon-optimization's data/edits.csv `change` values that write a post's words (the others: boxes, links, fields)
+SIBLING_CONTENT = frozenset({"claims_rewritten", "content_refreshed", "restored", "disclosure_added"})
 FIELD_ONLY_FIXES = frozenset({"meta_trim"})   # write a field through the helper, not the post: WordPress keeps no revision
 SAVED_RESULTS = ("saved", "live", "unverified", "unconfirmed")   # fixer results whose save may have landed
 REVISIONS_PER_PAGE = 100
@@ -341,13 +348,15 @@ def nav_urls(site: Site, html: str | None = None) -> set[str] | None:
 @dataclass(frozen=True)
 class Save:
     """One engine save of a post. `at`: its UTC time when the record has one; `moves`: it may have moved the modified
-    date (a save that kept it cannot explain one); `revision`: it saved the post itself, so WordPress kept a revision."""
+    date (a save that kept it cannot explain one); `revision`: it saved the post itself, so WordPress kept a revision;
+    `content`: it writes words, so it may explain a revision that changed the text (judge)."""
     day: date
     who: str
     what: str
     at: datetime | None = None
     moves: bool = True
     revision: bool = True
+    content: bool = False   # it writes the post's words (CONTENT_FIXES, a merge, a sibling's content kinds)
 
     def label(self) -> str:
         return f"{self.who} {self.what} {self.at.isoformat(timespec='minutes') if self.at else self.day}".replace("+00:00", "Z")
@@ -387,7 +396,8 @@ def engine_saves(domain: str) -> tuple[dict[str, set[Save]], list[str]]:
             # date, a copy of an earlier revision's: it explains neither the modified date nor a revision
             moves = r.get("kept_modified") is not True
             add(r.get("url") or "", r.get("post_id"), Save(d, "this engine", str(r["fix"]), _utc(r.get("at")), moves=moves,
-                                                           revision=moves and r["fix"] not in FIELD_ONLY_FIXES))
+                                                           revision=moves and r["fix"] not in FIELD_ONLY_FIXES,
+                                                           content=r["fix"] in CONTENT_FIXES))
     for r in records(domain):
         d = _day(r.get("date"))
         if d and r.get("date_moved") and (r.get("url") or r.get("post_id")):
@@ -409,7 +419,8 @@ def engine_saves(domain: str) -> tuple[dict[str, set[Save]], list[str]]:
         for (repo, pid, url, d), what in rows.items():
             # an SEO-copy change may write only a field (no revision): on its own it explains no revision
             add(url, pid, Save(d, repo.rsplit("/", 1)[-1], "+".join(sorted(what)),
-                               revision=any(not w.lower().startswith("seo") for w in what)))
+                               revision=any(not w.lower().startswith("seo") for w in what),
+                               content=any(w.strip().lower() in SIBLING_CONTENT for w in what)))
         for repo in co.unknown(domain, {"edit"}):
             notes.append(f"{repo.rsplit('/', 1)[-1]} saves posts but publishes no per-post record this run "
                          f"({co.status(domain).get(repo, {}).get('note') or 'unreadable'}): its edits count as the owner's")
@@ -440,14 +451,25 @@ def explained_by(saves, d: date | None = None, t: datetime | None = None) -> Sav
     return min(best, key=lambda s: (abs((s.day - ref).days), s.label())) if best else None
 
 
+def _exact(s: Save, t: datetime) -> bool:
+    return s.at is not None and abs(t - s.at) <= SAVE_WINDOW
+
+
 def judge(wp, kind: str, pid: int, state: dict, saves: set[Save], day: date):
     """What the post's recent revisions did (aeo/revisions.py Verdict). A revision within EDIT_DAYS counts as an edit
-    by the owner when it changes the post's prose (revisions.prose_change: running text, not markup, links, boxes,
-    shortcodes, dates or numbers) and no engine save that saved the post explains it, one save per revision; the
-    changes of every unexplained revision add up, and PROSE_MIN_WORDS of them is an owner edit. Fail closed: no
-    readable revision list, none kept, too many to read, or a revision whose change cannot be measured (its text or
-    its predecessor's unreadable or not kept) is an owner edit. The modified date needs no save of its own: a date
-    with no revision at its time is a save that changed no revisioned field (title, text, excerpt)."""
+    by the owner when it changes the post's words (revisions.prose_change: every visible word but product boxes,
+    call-to-action lines, shortcodes, markup, links and written dates) and no engine save explains it.
+
+    Saves and revisions are matched one to one, every revision of the window included, the smallest change first:
+    a revision that changed no words takes a save near it before one that did (a links-only save, preferably), so a
+    save that could explain either is spent on the quiet one and the change stays counted. A revision that changed
+    words is explained only by a save that writes words (Save.content: Tier A, its undo, a merge, a sibling's content
+    kinds) or by a save stamped within SAVE_WINDOW of it (the revision is that save's own). The changes of every
+    unexplained revision add up, and PROSE_MIN_WORDS of them is an owner edit.
+
+    Fail closed: no readable revision list, none kept, too many to read, an oldest kept revision inside the window
+    (the ones before it trimmed), a revision whose change cannot be measured, or a modified date with no revision at
+    its time that no field-only engine save explains and whose current text is not the newest revision's."""
     from .. import revisions as rv
     v = rv.Verdict()
     mod = _utc(state.get("modified_gmt"))
@@ -478,24 +500,36 @@ def judge(wp, kind: str, pid: int, state: dict, saves: set[Save], day: date):
             groups.append([r])
     recent = [i for i, g in enumerate(groups) if (day - g[0].at.date()).days <= EDIT_DAYS]
     v.revisions = len(recent)
+    if recent and recent[0] == 0:
+        v.owner = (f"the oldest WordPress revision kept ({groups[0][0].at:%Y-%m-%d}) is within {EDIT_DAYS} days: the "
+                   f"revisions before it are not kept (trimmed), so an owner edit is not ruled out")
+        return v
     if len(recent) > rv.MAX_TEXT_READS:
         v.owner = f"{len(recent)} WordPress revisions within {EDIT_DAYS} days: more than {rv.MAX_TEXT_READS} to read"
+        return v
+    # a modified date with no revision at its time: a save of a field WordPress keeps no revision of, or a text save
+    # with revisions off. Only a field-only engine save, or the current text being the newest revision's, rules out
+    # the second
+    if not (by is not None and not by.revision) and not any(abs((g[0].at - mod).total_seconds()) <= rv.SAME_TIME_S for g in groups) \
+            and not rv.same_as_newest(wp, kind, pid, groups[-1][-1]):
+        v.owner = (f"edited {mod:%Y-%m-%d %H:%M} UTC with no WordPress revision at that time{who}, and the current text "
+                   f"is not the newest revision's (or cannot be compared): edited by the owner?")
         return v
     change: dict[int, int | None] = {}
     for i in recent:
         new = rv.read_text(wp, kind, pid, groups[i][-1])
-        old = rv.read_text(wp, kind, pid, groups[i - 1][-1]) if i else None
+        old = rv.read_text(wp, kind, pid, groups[i - 1][-1])
         change[i] = rv.prose_change(old, new) if old is not None and new is not None else None
-    # a revision with no prose change needs no save; a save explains one revision, the smallest change first, so the
-    # largest one is what is left when a save could explain either (an owner's rewrite never hides behind a box)
     pool, used, left = [s for s in saves if s.revision], [], []
-    for i in sorted((i for i in recent if change[i] != 0), key=lambda i: (change[i] is None, change[i] or 0, -groups[i][0].at.timestamp())):
-        t = groups[i][0].at
-        cands = [s for s in pool if _near(s, t=t)]
+    for i in sorted(recent, key=lambda i: (change[i] is None, change[i] or 0, -groups[i][0].at.timestamp())):
+        t, words = groups[i][0].at, change[i] != 0
+        cands = [s for s in pool if _near(s, t=t) and (not words or s.content or _exact(s, t))]
         if not cands:
-            left.append(i)
+            if words:
+                left.append(i)
             continue
-        m = min(cands, key=lambda s: (s.at is None, abs((s.day - t.date()).days), s.label()))
+        m = min(cands, key=lambda s: (s.content and not words, s.at is None,
+                                      abs((t - s.at).total_seconds()) if s.at else abs((s.day - t.date()).days), s.label()))
         pool.remove(m)
         used.append(m)
     v.explained = list(dict.fromkeys(([by.label()] if by else []) + [s.label() for s in used]))
@@ -503,9 +537,8 @@ def judge(wp, kind: str, pid: int, state: dict, saves: set[Save], day: date):
     unknown = [i for i in left if change[i] is None]
     if unknown:
         t = groups[unknown[-1]][0].at
-        what = "the revision before it is not kept" if unknown[-1] == 0 else "its text could not be read"
         v.owner = (f"a WordPress revision of {t:%Y-%m-%d %H:%M} UTC that no engine save explains, and its change to the "
-                   f"prose cannot be measured ({what}): edited by the owner?")
+                   f"text cannot be measured (its text could not be read): edited by the owner?")
         v.words = None
         return v
     v.words = sum(change[i] for i in left)
@@ -553,7 +586,8 @@ def record_review(domain: str, url: str, kind: str, pid, state: dict, why: str, 
 
 def review_clears(rev: dict, url: str, d: date | None = None, t: datetime | None = None) -> Save | None:
     """The stored review that lets a recent modified date past planning: one of this post, of the same modified date
-    (the exact UTC time when known, else the crawled day within EXPLAIN_DAYS), that found no owner edit."""
+    (the exact UTC time when known, else the same day: never a neighbouring day's, which may be another save), that
+    found no owner edit."""
     e = rev.get(norm_url(url)) if rev else None
     if not isinstance(e, dict) or e.get("owner_edit"):
         return None
@@ -563,21 +597,21 @@ def review_clears(rev: dict, url: str, d: date | None = None, t: datetime | None
     if t is not None:
         if m != t:
             return None
-    elif d is None or abs((m.date() - d).days) > EXPLAIN_DAYS:
+    elif d is None or m.date() != d:
         return None
     return Save(m.date(), "revision check", f"no owner edit {e.get('checked')}", m)
 
 
 def review_posts(site: Site, wp, urls: list[str], day: date, log=print, cap: int | None = None) -> dict:
     """Judge the revisions of these pages (each blocked only by the edit rule) and store the verdicts, at most `cap`
-    (REVIEW_CAP) WordPress reads of new verdicts per run; a page whose stored verdict is for its current modified date
-    is not read again. Read-only. Returns {"read", "cleared", "owner", "kept", "failed"}."""
+    (REVIEW_CAP) pages looked up per run (each a find and a state read; a page whose stored verdict is for its current
+    modified date is not judged again, but counts). Read-only. Returns {"read", "cleared", "owner", "kept", "failed"}."""
     cap = REVIEW_CAP if cap is None else cap
     saves, _ = engine_saves(site.domain)
     have = reviews(site.domain)
     out = {"read": 0, "cleared": 0, "owner": 0, "kept": 0, "failed": 0}
-    for url in urls:
-        if out["read"] >= cap:
+    for url in sorted(urls, key=lambda u: norm_url(u) in have):     # pages never judged first
+        if out["read"] + out["kept"] + out["failed"] >= cap:
             break
         try:
             post = wp.find(url)
@@ -710,7 +744,7 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
     """What prune would do on this site today, without writing: {"share", "blockers", "picks", "skipped", "utility",
     "engine_edits" ({"explained": {engine: pages whose recent modified date its save explained}, "not_read": [engines
     whose saves could not be read, so their edits counted as the owner's]}), "edit_review" (pages left only by the
-    edit rule, every other check passed but GA4 and the navigation: a revision review may clear them, review_posts),
+    edit rule, every other check passed but GA4, the navigation included: a revision review may clear them, review_posts),
     and "waiting_for_ga4" (pages meeting every criterion but the GA4 one, when only GA4 data is missing)}."""
     share = index_share(site.domain)
     out = {"share": share, "blockers": [], "picks": [], "skipped": {}, "utility": utility_pages(site.domain)}
@@ -732,16 +766,20 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
                         explained=(explained := Counter()), rev=rev)
     out["engine_edits"]["explained"] = dict(explained)
     unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False, saves=saves, rev=rev, edit_rule=False)
-    have = {norm_url(p["url"]) for p in loose}
-    out["edit_review"] = [p["url"] for p in unruled if norm_url(p["url"]) not in have]
     nav: set | None = set()
-    if loose and (not blockers or ga4_only):
+    if (loose or unruled) and (not blockers or ga4_only):
         nav = nav_urls(site, nav_html) if read_nav else None
         if nav is None:
             blockers.append("homepage did not answer: navigation links not read")
             ga4_only = False
         else:
             loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves, rev=rev)
+            unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves, rev=rev, edit_rule=False)
+    # pages only the edit rule leaves, the navigation checked too: none when the navigation was not read or the site
+    # is blocked for another reason than GA4 (nothing could be pruned there)
+    have = {norm_url(p["url"]) for p in loose}
+    out["edit_review"] = [p["url"] for p in unruled if norm_url(p["url"]) not in have] \
+        if nav is not None and (not blockers or ga4_only) else []
     out["blockers"] = blockers
     if ga4_only:
         out["waiting_for_ga4"] = loose

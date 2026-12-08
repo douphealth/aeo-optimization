@@ -52,14 +52,46 @@ def test_a_rewritten_paragraph_is_a_prose_edit_and_text_without_paragraphs_count
     assert revisions.prose_change("plain words " * 10, "other words " * 10) == 10     # nothing tells prose apart: all count
 
 
+# what the owner writes counts wherever it stands (review 2026-12-09): callouts, styled groups, <details>, tables,
+# quotes, "Notes" sections, roundup items, classic text without <p>, numbers and prices, CJK text
+_CALLOUT = ('<div class="wp-block-group has-background" style="background-color:#eef"><h3>Key takeaways from my test</h3><p>'
+            + "After testing nine pots over two winters I keep coming back to glazed ceramic for drainage. " * 3 + "</p></div>")
+_LI = lambda d: "<ul>" + f'<li><a href="https://amzn.to/x" rel="sponsored">Acme Glazed Ceramic Pot Large Size</a> {d}</li>' * 6 + "</ul>"
+
+
+@pytest.mark.parametrize("old,new", [
+    (PROSE, PROSE + _CALLOUT),
+    (PROSE, PROSE + "<details><summary>How often?</summary><p>" + "Every ten days in winter unless the top stays damp. " * 3 + "</p></details>"),
+    (PROSE, PROSE + "<table><tr><td>" + "</td><td>".join(["glazed ceramic drains well and resists cracking"] * 6) + "</td></tr></table>"),
+    (PROSE, PROSE + "<blockquote><p>" + "A grower at the nursery told me to stop misting entirely and water less. " * 3 + "</p></blockquote>"),
+    (PROSE + "<h2>Notes on watering</h2><p>short</p>", PROSE + "<h2>Notes on watering</h2><p>" + "I water from below for twenty minutes. " * 4 + "</p>"),
+    (PROSE + '<div class="has-multiple-items"><p>short</p></div>',
+     PROSE + '<div class="has-multiple-items"><p>' + "I repotted mine in spring and the roots filled the pot. " * 3 + "</p></div>"),
+    ("<h2>Watering</h2>\n\nWater when dry.", "<h2>Watering</h2>\n\n" + "I now water from below and let the pot drain fully. " * 3),
+    (PROSE + _LI("good"), PROSE + _LI("drains well, my pick for winter")),
+    ("<p>" + "龟背竹冬天生长缓慢，所以护理方法要改变。" * 3 + "</p>", "<p>" + "我三年的笔记显示，土壤潮湿一周叶子就会变黄。" * 3 + "</p>"),
+])
+def test_owner_words_count_wherever_they_stand(old, new):
+    assert revisions.prose_change(old, new) >= revisions.PROSE_MIN_WORDS
+
+
+def test_a_date_is_one_token_but_may_and_march_are_words_and_prices_count():
+    assert revisions.prose_change("<p>Updated Dec 5, 2025 by me</p>", "<p>Updated January 12, 2026 by me</p>") == 0
+    assert revisions.prose_change("<p>you may water it</p>", "<p>you should water it</p>") == 1
+    assert revisions.prose_change("<p>it costs $29 today</p>", "<p>it costs $49 today</p>") == 1
+    facts = "The pump runs {} hours on {} batteries and weighs {} pounds at ${}. "
+    assert revisions.prose_change("<p>" + facts.format(12, 2, 3, 40) * 3 + "</p>", "<p>" + facts.format(4, 6, 9, 90) * 3 + "</p>") == 12
+
+
 # ---------------- judging a post's revisions ----------------
 
 class RevWP:
     """WordPress revisions: [(date_gmt, html or None)] oldest first; html None = the revision's text cannot be read.
     `listing` False: the revision list itself cannot be read."""
 
-    def __init__(self, revs, listing=True):
+    def __init__(self, revs, listing=True, current=None):
         self.revs, self.listing, self.base, self.reads = revs, listing, "https://x.com/wp-json/wp/v2", 0
+        self.current = current          # the post's own content.raw; None: not readable
         from types import SimpleNamespace
         self.session = SimpleNamespace(get=self.get)
 
@@ -68,10 +100,12 @@ class RevWP:
             if not self.listing:
                 return Resp(403, {"code": "rest_forbidden"})
             return Resp(200, [{"id": i + 1, "date_gmt": t, "author": 1} for i, (t, _) in enumerate(self.revs)][::-1])
+        if "/revisions/" not in url:
+            return Resp(200, {"id": 1, "content": {"raw": self.current}}) if self.current is not None else Resp(404, {})
         rid = int(url.rsplit("/", 1)[1])
         self.reads += 1
         text = self.revs[rid - 1][1]
-        return Resp(200, {"id": rid, "content": {"rendered": text}}) if text is not None else Resp(500, {})
+        return Resp(200, {"id": rid, "content": {"rendered": text, "raw": text}}) if text is not None else Resp(500, {})
 
 
 T_OLD = "2025-05-01T10:00:00"
@@ -79,8 +113,8 @@ T1 = f"{EDIT_DAY}T08:00:00"
 T2 = f"{EDIT_DAY}T15:00:00"
 
 
-def _judge(revs, mod=T2, saves=(), listing=True):
-    return prune.owner_edit(RevWP(revs, listing), "posts", 1, {"modified_gmt": mod}, set(saves), DAY)
+def _judge(revs, mod=T2, saves=(), listing=True, current=None):
+    return prune.owner_edit(RevWP(revs, listing, current), "posts", 1, {"modified_gmt": mod}, set(saves), DAY)
 
 
 def test_an_unexplained_revision_that_only_added_a_box_or_links_is_no_owner_edit():
@@ -103,7 +137,8 @@ def test_an_unexplained_prose_rewrite_is_an_owner_edit_and_small_ones_add_up():
 
 @pytest.mark.parametrize("revs,listing,detail", [
     ([(T_OLD, PROSE), (T2, None)], True, "cannot be measured"),                 # the revision's text unreadable
-    ([(T2, PROSE)], True, "revision before it is not kept"),                   # no predecessor kept
+    ([(T2, PROSE)], True, "revisions before it are not kept"),                 # no predecessor kept
+    ([(T1, PROSE), (T2, PROSE + "<p>x</p>")], True, "not kept"),               # history trimmed inside the window
     ([(T_OLD, PROSE), (T2, PROSE)], False, "could not be read"),               # the listing unreadable
     ([], True, "keeps no revisions"),
 ])
@@ -112,19 +147,35 @@ def test_unreadable_or_unmeasurable_revisions_fail_closed(revs, listing, detail)
     assert detail in why
 
 
-def test_a_modified_date_without_a_revision_is_a_field_save_not_an_owner_edit():
-    why, note = _judge([(T_OLD, PROSE)], mod=T2)
+def test_a_modified_date_without_a_revision_is_an_owner_edit_unless_the_text_is_the_newest_revisions():
+    why, note = _judge([(T_OLD, PROSE)], mod=T2, current=PROSE)                # a field save: the text is unchanged
     assert why == "" and note == ""
+    why, _ = _judge([(T_OLD, PROSE)], mod=T2, current=PROSE + REWRITE)         # revisions off, text rewritten
+    assert "no WordPress revision at that time" in why
+    why, _ = _judge([(T_OLD, PROSE)], mod=T2)                                  # the current text unreadable
+    assert "no WordPress revision at that time" in why
+    meta = prune.Save(EDIT_DAY, "this engine", "meta_trim", revision=False)    # a field-only engine save sets the date
+    assert _judge([(T_OLD, PROSE)], mod=T2, saves=[meta])[0] == ""
 
 
-def test_one_day_save_explains_the_smaller_revision_so_an_owner_rewrite_never_hides_behind_a_box():
+def test_a_save_that_writes_no_words_never_explains_a_rewrite_and_quiet_revisions_spend_saves_first():
     sib = prune.Save(EDIT_DAY, "amazon-optimization", "box_added")       # one save that day, no time
     small = PROSE.replace("</p>", " See the pot below.</p>", 1)
     why, _ = _judge([(T_OLD, PROSE), (T1, small), (T2, small + REWRITE)], saves=[sib])
     assert "no engine save explains" in why and T2[:10] in why
-    why, note = _judge([(T_OLD, PROSE), (T1, PROSE + REWRITE), (T2, PROSE + REWRITE + '<div class="aawp">box</div>')],
-                       saves=[sib])
-    assert why == "" and "amazon-optimization box_added" in note      # the rewrite is the sibling's save, the box no edit
+    # the box revision takes the box save; the rewrite earlier that day stays the owner's (it was A in the review)
+    box = [(T_OLD, PROSE), (T1, PROSE + REWRITE), (T2, PROSE + REWRITE + '<div class="aawp">box</div>')]
+    assert "no engine save explains" in _judge(box, saves=[sib])[0]
+    fix = prune.Save(EDIT_DAY, "this engine", "internal_links")          # a fixes record without "at"
+    assert "no engine save explains" in _judge(box, saves=[fix])[0]
+    # a save that writes words explains one rewrite, but not when a quiet revision near it could be its own
+    claims = prune.Save(EDIT_DAY, "amazon-optimization", "claims_rewritten", content=True)
+    assert _judge([(T_OLD, PROSE), (T2, PROSE + REWRITE)], saves=[claims]) == ("", f"amazon-optimization claims_rewritten {EDIT_DAY}")
+    assert "no engine save explains" in _judge(box, saves=[claims])[0]
+    assert _judge(box, saves=[claims, sib])[0] == ""
+    # a save stamped at the revision's time is that revision's own, whatever it writes
+    at = prune.Save(EDIT_DAY, "this engine", "internal_links", at=prune._utc(T2))
+    assert _judge([(T_OLD, PROSE), (T2, PROSE + REWRITE)], saves=[at])[0] == ""
 
 
 def test_too_many_revisions_in_the_window_are_not_all_checked():
@@ -148,6 +199,21 @@ def test_a_stored_review_of_the_same_date_lets_planning_past_the_edit_rule(tmp_p
     assert _picked(_plan()) == set()
     prune.record_review(DOM, _u("dead0"), "posts", 1, {"modified_gmt": "2026-08-01T00:00:00"}, "", "", DAY)
     assert _picked(_plan()) == set()
+
+
+def test_a_stored_review_clears_only_its_own_day_and_the_review_pass_caps_lookups(tmp_path, monkeypatch):
+    rev = {norm_url(_u("dead0")): {"modified_gmt": T2, "owner_edit": "", "checked": str(DAY)}}
+    assert prune.review_clears(rev, _u("dead0"), d=EDIT_DAY) is not None
+    assert prune.review_clears(rev, _u("dead0"), d=EDIT_DAY + timedelta(days=1)) is None      # a neighbouring day's save
+    looked = []
+
+    class Finder:
+        def find(self, url):
+            looked.append(url)
+            return None
+    _home(tmp_path, monkeypatch, [_row("dead0")])
+    out = prune.review_posts(Site(domain=DOM), Finder(), [_u(f"p{i}") for i in range(9)], DAY, log=lambda *a: None, cap=4)
+    assert len(looked) == 4 and out["failed"] == 4                               # failed lookups count against the cap
 
 
 class ReviewWP(RevWP):
@@ -300,17 +366,20 @@ def qhome(tmp_path, monkeypatch):
     return tmp_path
 
 
-def _ask(site, action, source, key=None, when=QDAY, **fields):
-    row = store.add_action(site, action, source, "owner", when=when, key=key)[0]
+AMZ = "https://developer.amazon.com/amazonbot"       # a third party's page: the same ask on every site
+
+
+def _ask(site, action, source, key=None, when=QDAY, link="", **fields):
+    row = store.add_action(site, action, source, "owner", when=when, key=key, link=link)[0]
     if fields:
         row = store.update_action(row["id"], **fields)
     return row
 
 
-def _runs(step, site, days, failed=()):
+def _runs(step, site, days, failed=(), res=None):
     for d in days:
-        res = {"failed": True} if d in failed else {"checked": 3}
-        store.write_json(store.data("runs", f"{d}-morning.json"), {"day": str(d), "steps": {step: {site: res}}})
+        res_d = {"failed": True} if d in failed else (res or {"checked": 3, "unchecked": 0})
+        store.write_json(store.data("runs", f"{d}-morning.json"), {"day": str(d), "steps": {step: {site: res_d}}})
 
 
 def test_same_words_new_key_is_one_row_and_carries_the_latest_key(qhome):
@@ -330,14 +399,17 @@ def test_merge_duplicates_keeps_the_oldest_and_its_latest_sighting(qhome):
     store.save_actions(rows)
     assert priority.merge_duplicates("a.com", QDAY) == 1
     by = {r["id"]: r for r in store.actions()}
-    assert by[1]["status"] == "open" and by[1]["last_seen"] == "2026-12-07"
+    assert by[1]["status"] == "open" and by[1]["last_seen"] == "2026-12-07" and by[1]["key"] == "k2"   # the key its source reports now
     assert by[2]["status"] == "done" and "duplicate of #1" in by[2]["evidence"]
     assert by[3]["status"] == "open"
 
 
 def test_cross_site_template_is_one_group_and_one_decision_closes_it_everywhere(qhome):
-    ids = [_ask(d, "Check Amazon content partners", "monetization")["id"] for d in ("b.com", "a.com", "c.com")]
+    ids = [_ask(d, "Check Amazon content partners", "monetization", link=AMZ)["id"] for d in ("b.com", "a.com", "c.com")]
     _ask("a.com", "Something only a.com needs", "monetization")
+    for d in ("a.com", "b.com"):                         # same words, each site's own data (no shared third-party link)
+        _ask(d, "drop 3 utility URLs from the sitemap", "index:utility_in_sitemap")
+        _ask(d, "fix the page", "monetization", link=f"https://{d}/page/")
     rows = store.actions()
     assert priority.mark_groups(rows, ["a.com", "b.com", "c.com"]) == 1
     store.save_actions(rows)
@@ -346,14 +418,21 @@ def test_cross_site_template_is_one_group_and_one_decision_closes_it_everywhere(
     assert store.close_group(ids[1], QDAY, "done by owner via dashboard") == 3
     done = {r["id"]: r for r in store.actions() if r["status"] == "done"}
     assert set(done) == set(ids) and done[ids[0]]["closed_with"] == ids[1] and "closed_with" not in done[ids[1]]
-    assert [r["action"] for r in store.open_actions()] == ["Something only a.com needs"]
+    assert done[ids[0]]["evidence"].endswith(f"done: closed with #{ids[1]} on a.com (done by owner via dashboard)")
+    from aeo.modules import impact                       # a change measured only where the owner decided
+    assert not impact.CHANGE_CLOSE.search(done[ids[0]]["evidence"]) and impact.CHANGE_CLOSE.search(done[ids[1]]["evidence"])
+    assert priority._keep_forever(done[ids[0]])          # an owner decision, kept like one
+    assert sorted(r["action"] for r in store.open_actions()) == ["Something only a.com needs", "drop 3 utility URLs from the sitemap",
+                                                                "drop 3 utility URLs from the sitemap", "fix the page", "fix the page"]
+    util = [r["id"] for r in store.open_actions() if r["source"] == "index:utility_in_sitemap"]
+    assert store.close_group(util[0], QDAY, "done by owner via dashboard") == 1       # the other site's sitemap is its own
     rows = store.actions()
     assert priority.mark_groups(rows, ["a.com"]) == 0 and not any(r.get("group") for r in rows)
     assert store.close_group(ids[0], QDAY) == 0                                    # already closed
 
 
 def test_a_dashboard_decision_on_a_template_closes_every_site(qhome, monkeypatch):
-    ids = [_ask(d, "Check Amazon content partners", "monetization")["id"] for d in ("a.com", "b.com")]
+    ids = [_ask(d, "Check Amazon content partners", "monetization", link=AMZ)["id"] for d in ("a.com", "b.com")]
     n = store.close_group(ids[0], QDAY, "dismissed by owner via dashboard")
     assert n == 2 and not store.open_actions()
     src = (control.__file__ and open(control.__file__, encoding="utf-8").read())
@@ -370,13 +449,25 @@ def test_a_dashboard_decision_on_a_template_closes_every_site(qhome, monkeypatch
     ({}, "monetization", 5, (), False),                                            # a C6 source: only store.sweep closes it
     ({}, "refresh", 5, (), False),                                                 # the owner's own obligations (C3)
     ({}, "entity audit", 3, (), True),
+    ({"res": {"conflicts": 1}}, "entity audit", 3, (), False),                    # profiles read? not said: not clean
+    ({"res": {"conflicts": 1, "unchecked": 2}}, "entity audit", 3, (), False),    # profiles blocked or down
+    ({"res": {"urls": 4, "unverifiable": 2}}, "publish-to-index", 5, (), False),  # bot wall: pages not checked
+    ({"res": {"urls": 4, "pending_checks": 9}}, "publish-to-index", 5, (), False),  # its cap left pages queued
+    ({"res": {"urls": 4, "unverifiable": 0, "pending_checks": 0}}, "publish-to-index", 3, (), True),
+    ({"action": "restore HTTP 200 on the page"}, "publish-to-index", 5, (), False),  # a blocker never expires
+    ({"action": "remove the noindex"}, "publish-to-index", 5, (), False),
+    ({"res": {"flags": 0, "skipped": "no engines"}}, "lost-citation alert", 5, (), False),   # answer engines not asked
+    ({"res": {"flags": 0, "skipped": "no engines", "ai_losses": 0}, "key": "ai landing loss a.com/x 2026-11-21"},
+     "lost-citation alert", 3, (), True),                                          # the GA4 landing-page check ran
 ])
 def test_event_style_asks_expire_only_after_clean_runs_and_days(qhome, fields, source, runs, failed, closed):
     step = priority.EXPIRE_SOURCES.get(source, "publish-index")
     seen = QDAY - timedelta(days=priority.EXPIRE_DAYS + 3)
-    row = _ask("a.com", "Add the new page to the sitemap", source, when=seen, **{"priority": "P3", "executor": "owner", **fields})
+    fields = dict(fields)
+    res, action, key = fields.pop("res", None), fields.pop("action", "Add the new page to the sitemap"), fields.pop("key", None)
+    row = _ask("a.com", action, source, key=key, when=seen, **{"priority": "P3", "executor": "owner", **fields})
     days = [seen + timedelta(days=i + 1) for i in range(runs)]
-    _runs(step, "a.com", days, failed=[days[i] for i in failed])
+    _runs(step, "a.com", days, failed=[days[i] for i in failed], res=res)
     assert priority.expire_events("a.com", QDAY) == int(closed)
     r = next(x for x in store.actions() if x["id"] == row["id"])
     assert (r["status"] == "done") is closed
@@ -409,7 +500,7 @@ def test_the_monday_post_lists_only_focus_rows_and_a_template_once(qhome):
     _ask("a.com", "LOW ROW", "publish-to-index", priority="P3", executor="owner", value=None)
     _ask("a.com", "VALUED ROW", "gsc:striking", priority="P3", executor="owner", value=3, unit="clicks/28d")
     for d in ("a.com", "b.com"):
-        _ask(d, "TEMPLATE ROW", "monetization", priority="P2", executor="owner")
+        _ask(d, "TEMPLATE ROW", "monetization", priority="P2", executor="owner", link=AMZ)
     rows = store.actions()
     priority.mark_groups(rows, ["a.com", "b.com"])
     store.save_actions(rows)
@@ -418,6 +509,17 @@ def test_the_monday_post_lists_only_focus_rows_and_a_template_once(qhome):
     assert "same ask on 1 more site (b.com)" in standup._focus_line(2, week[1])
     week_b, rest_b = standup._week_focus(b, 6)
     assert week_b == [] and rest_b == 0                                            # named in a.com's post, not again
+
+
+def test_a_template_is_led_by_its_best_row_so_a_p1_on_another_site_reaches_a_post(qhome):
+    a, b = Site(domain="a.com", name="A", brand_names=["A"]), Site(domain="b.com", name="B", brand_names=["B"])
+    _ask("a.com", "TEMPLATE ROW", "monetization", link=AMZ, priority="P3", executor="owner", value=None)
+    _ask("b.com", "TEMPLATE ROW", "monetization", link=AMZ, priority="P1", executor="owner")
+    rows = store.actions()
+    priority.mark_groups(rows, ["a.com", "b.com"])
+    store.save_actions(rows)
+    assert standup._week_focus(a, 6)[0] == []
+    assert [r["site"] for r in standup._week_focus(b, 6)[0]] == ["b.com"]
 
 
 def test_dashboard_default_owner_view_shows_focus_rows_and_one_template_row(tmp_path, monkeypatch):

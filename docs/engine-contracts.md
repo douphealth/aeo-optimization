@@ -783,33 +783,44 @@ into the strongest one on the topic, then redirect the old addresses; reversible
 ## C17. Engine v8 gates (December 2026)
 
 ### C17.A Owner edits judged by what a revision did (`aeo/revisions.py`, `prune.judge`, `prune.review_posts`)
-- `revisions.prose_change(old_html, new_html) -> int`: words of running text changed between two versions (inserted +
-  deleted, a replaced run counting its longer side). Running text: `<p>`, `<li>`, `<h1-6>` outside product or
-  affiliate boxes, callouts, tables, figures, quotes and reference lists (the fixer's prose rules), and not a
-  call-to-action paragraph whose words are mostly affiliate-link text. Words are tokens: lower case, one apostrophe,
-  any word with a digit is `#`, month names `#m`. So markup, links put on or taken off words, shortcodes, boxes, CTA
-  lines, dates, numbers, whitespace and entity spelling change nothing. Text with no paragraph, list item or heading
-  counts every changed word. `PROSE_MIN_WORDS = 25` (more than one average sentence).
+- `revisions.prose_change(old_html, new_html) -> int`: visible words changed between two versions (inserted + deleted,
+  a replaced run counting its longer side). Every visible word counts wherever it stands (paragraphs, headings, lists,
+  tables, quotes, callouts, `<details>`, "Notes" sections, roundup items, classic text without `<p>`): who wrote a
+  word cannot be told from where it stands, so the fixer's no-link zones are not used. Not counted: words inside an
+  element whose start tag carries `fixer.BOX_MARK` (product boxes), shortcodes, a `<p>` of at most `CTA_MAX_WORDS`
+  (12) words that is at least half affiliate-link text, and a written date (month + year, day month year, ISO,
+  slashed: one token `#date`; a month name alone, "may", "march", is a word). Tokens: lower case, one apostrophe,
+  outer punctuation off; numbers, prices and ratings stay as written (a changed fact counts); CJK text one token per
+  character. So markup, links put on or taken off words, boxes, shortcodes, CTA lines, date refreshes, whitespace and
+  entity spelling change nothing. `PROSE_MIN_WORDS = 25` (more than one average sentence).
 - `prune.judge(wp, kind, id, state, saves, day) -> revisions.Verdict {"owner", "explained", "quiet", "words",
   "revisions"}`; `prune.owner_edit` returns `(owner, explanation)` from it. Reads `/<kind>/<id>/revisions` (context
-  edit, `id,date_gmt,author`, 100) and, for each revision time within 90 days (one change per time, read from the
-  newest revision of that time) and the one before it, `/<kind>/<id>/revisions/<rid>` (`content.rendered`, else
-  `raw`). A revision with 0 prose change needs no save; the others are matched one to one with engine saves that
-  saved the post (`Save.revision`), the smallest change first, so the largest stays unexplained when one save could
-  explain either. The prose words of the unmatched ones add up: 25+ is an owner edit. Fail closed (an owner edit):
-  the list unreadable, no revisions kept, 100+ revisions all within 90 days, more than `MAX_TEXT_READS` (30) times to
-  read, a text unreadable, or the first in-window revision without a kept predecessor. A modified date with no
-  revision at its time is a save that changed no revisioned field: no owner edit by itself.
+  edit, `id,date_gmt`, 100) and, for each revision time within 90 days (one change per time, read from the newest
+  revision of that time) and the one before it, `/<kind>/<id>/revisions/<rid>` (`content.rendered`, else `raw`).
+  Every in-window revision enters a one-to-one matching with the engine saves that saved the post (`Save.revision`)
+  near it (`_near`: 15 minutes with both times, else 1 day), the smallest change first, so a save that could explain
+  either is spent on the quiet revision (a revision with 0 changed words prefers a save that writes no words). A
+  revision that changed words (or whose change cannot be measured) is explained only by a save that writes words
+  (`Save.content`: `CONTENT_FIXES` content_tier_a and content_revert, a merge's keeper save, a sibling save whose
+  change is in `SIBLING_CONTENT` claims_rewritten, content_refreshed, restored, disclosure_added) or by a save stamped
+  within 15 minutes of it (that revision is the save's own). The words of the unexplained ones add up: 25+ is an owner
+  edit. Fail closed (an owner edit): the list unreadable, no revisions kept, 100+ revisions all within 90 days, the
+  oldest kept revision inside the window (history trimmed), more than `MAX_TEXT_READS` (30) times to read, an
+  unexplained revision whose text is unreadable, and a modified date with no revision within `SAME_TIME_S` (60 s) of
+  it, unless a field-only engine save (`Save.revision` false) explains the date or the post's current `content.raw`
+  equals the newest revision's (read with context edit; unreadable: an owner edit).
 - Reviews `data/prune/revisions/<domain>.json`: `{norm url: {"url", "post_id", "kind", "modified_gmt", "checked",
   "owner_edit" (why, or ""), "explained"}}`, written by every write-time check (prune and consolidate) and by
   `prune.review_posts`. Planning (`prune.select`, `consolidate._owner_edited`) lets a recent modified date pass when a
-  review of the same post found no owner edit at the same date (exact `modified_gmt` in consolidate; the crawled day
-  within 1 day in prune); its pick says `modified_by: "revision check ..."` and `engine_edits.explained` counts
+  review of the same post found no owner edit at the same date (exact `modified_gmt` in consolidate; the same
+  crawled day in prune, never a neighbouring day's); its pick says `modified_by: "revision check ..."` and `engine_edits.explained` counts
   `"revision check"`. Every write still judges the post again from WordPress.
-- `prune.plan()["edit_review"]` (pages every other check but GA4 and the navigation passes) and
+- `prune.plan()["edit_review"]` (pages every other check but GA4 passes, the navigation included; empty when the
+  navigation was not read or the site is blocked for another reason than GA4) and
   `consolidate.plan()["edit_review"]` (keepers and weak posts left by "owner edit"): with the site's WP_AUTH login, not
-  paused, `prune.run` / `consolidate.run` call `prune.review_posts` (read-only; `REVIEW_CAP` 25 new verdicts a site and
-  run; a stored verdict for the post's current `modified_gmt` is not read again) and plan again when one cleared.
+  paused, `prune.run` / `consolidate.run` call `prune.review_posts` (read-only; `REVIEW_CAP` 25 pages looked up a site
+  and run, failed lookups and kept verdicts included, pages never judged first; a stored verdict for the post's
+  current `modified_gmt` is not judged again) and plan again when one cleared.
   Results `revision_review: {"read", "cleared", "owner", "kept", "failed"}` and `edit_review` (count).
 
 ### C17.B Only GA4 properties sites.yaml configures (`aeo/searchdata.py`)
@@ -831,24 +842,36 @@ into the strongest one on the topic, then redirect the old addresses; reversible
 - Duplicates. `store.add_action` also matches an open row of the same site and `source` whose words are the same
   (`store._key` of the text) under another key: one row, its `key` set to the newest key (the sweep, C6, checks this
   run's keys) and `last_seen` stamped. `priority.merge_duplicates(domain, day)` (in `priority.apply`) closes the
-  younger of two such open rows: "duplicate of #<id> (same source, same words)"; the oldest keeps the later
-  `last_seen`.
-- Cross-site templates. `priority.group_key(r)` = `"<source>|<text key>"`. `priority.mark_groups(rows, order)` (each
-  `priority.apply`) writes `group` and `group_sites` (domains in sites.yaml order) on every open row whose group key is
-  open on 2+ sites, and clears both elsewhere and on closed rows. The dashboard shows one row per group (badge "N
-  sites"); the Monday post names it once, in the first site's post, with "same ask on N more sites (...)".
-  `store.close_group(id, day, evidence) -> int` closes the row and every open row with the same source and words on
-  any site (others carry `closed_with: <id>`); used by `control.apply` (dashboard Done/Dismiss, issue-comment
-  /done, /dismiss) and `aeo done <id>`.
+  younger of two such open rows: "duplicate of #<id> (same source, same words)"; the oldest takes the most recently
+  seen twin's `last_seen` and `key` (the key its source reports now, so the sweep still finds it).
+- Cross-site templates. `priority.group_key(r)` = `store.template_key(r)` = `"<source>|<text key>"`. Same words on
+  several sites are one ask only when `store.site_free(rows)`: every row has the same non-empty `link` and that link
+  is on none of their sites (a third party's page, as Amazon's Content Partners); asks without a link or with links
+  on the sites (a sitemap's URLs, a page) depend on each site's own data and stay per site.
+  `priority.mark_groups(rows, order)` (each `priority.apply`) writes `group` and `group_sites` (domains in sites.yaml
+  order) on every open row of such a group open on 2+ sites, and clears both elsewhere and on closed rows. The
+  dashboard shows one row per group (badge "N sites"); the Monday post names it once, in the post of the site whose
+  row leads (`priority.group_lead`: the best-sorted in-focus row, else the best-sorted: a P1 on any site reaches a
+  post), with "same ask on N more sites (...)". `store.close_group(id, day, evidence) -> int` closes the row and, for
+  a site-free group, every open row of it on other sites: those carry `closed_with: <id>` and the evidence "done:
+  closed with #<id> on <site> (<evidence>)", which `impact.CHANGE_CLOSE` does not read as a change to their pages and
+  the Monday "done" count leaves out; `priority._keep_forever` keeps them as owner decisions. Used by `control.apply`
+  (dashboard Done/Dismiss, issue-comment /done, /dismiss) and `aeo done <id>`.
 - Expiry (separate from `store.sweep`, never a C6 source). `priority.EXPIRE_SOURCES` = {"publish-to-index":
   "publish-index", "entity audit": "entity", "lost-citation alert": "alert"} (source -> run step). These modules raise
   an ask when they see something and stamp `last_seen` when they see it again, but do not recompute all their
   findings, so the sweep may not close them. `priority.expire_events(domain, day)` (end of `priority.apply`) closes an
   open owner row (executor not auto or info) of such a source when it is not in the default view (`in_focus` false:
-  never P1/P2, never valued), its `last_seen` is `EXPIRE_DAYS` (7) or more days old, and the step finished
-  `EXPIRE_RUNS` (3) times on that site after that day (`data/runs/*.json` `steps.<step>.<domain>` a dict, not
-  `failed`, not `skipped`). Evidence "expired: <source> has not raised it since <day>, over N runs of `<step>` ...".
-  A daily step needs 7 days, a weekly one 3 weeks; one failed or capped run never counts as "gone". Not expiring:
+  never P1/P2, never valued), its action is not a blocker (`EXPIRE_NEVER`: restore HTTP, HTTP 4xx/5xx, noindex,
+  canonical, robots; publish-index re-checks a page only when its lastmod changes, so its silence proves nothing
+  there), its `last_seen` is `EXPIRE_DAYS` (7) or more days old, and the step finished `EXPIRE_RUNS` (3) clean runs on
+  that site after that day (`data/runs/*.json` `steps.<step>.<domain>`, `priority.clean_run`): not failed, not
+  skipped; publish-index with no `unverifiable` (bot wall), `pending_checks` or `recovery_pending` (its cap);
+  entity with `unchecked` 0 (the run reports it since v8; a record without it is not clean); alert not skipped,
+  except that a run skipped for "no engines" still judged the GA4 AI landing pages and is clean for those asks (key
+  "ai landing loss ...") when `ai_losses` is not null, never for answer-engine asks (with no engines configured
+  they do not expire). Evidence "expired: <source> has not raised it since <day>, over N clean runs of `<step>` ...".
+  A daily step needs 7 days, a weekly one 3 weeks. Not expiring:
   C6 sources (the sweep closes them), quality (closes its own ask), refresh (the owner's obligations, C3), updates,
   indexation, crawler regressions, fix:*. Raised again later, the ask opens a new row.
   `priority.apply` returns `expired` and `groups` counts too.

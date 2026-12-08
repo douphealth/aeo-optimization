@@ -148,10 +148,16 @@ def _choose(site: Site, limit: int) -> list[dict]:
 
 def _week_focus(site: Site, limit: int) -> tuple[list[dict], int]:
     """The Monday post's priorities (C17.C): only P1/P2 rows and rows with an estimated gain (priority.in_focus); a
-    cross-site template ask only in the post of the first site that has it (it names the others). Returns (rows,
-    how many open rows to do are left out: the dashboard's "show all")."""
-    rows = [r for r in store.open_actions(site.domain) if priority.doable(r)]
-    lead = [r for r in rows if not r.get("group_sites") or r["group_sites"][0] == site.domain]
+    cross-site template ask only in the post of the site whose row leads the group (priority.group_lead: the
+    best-sorted in-focus one, so a P1 on any site reaches a post), naming the others. Returns (rows, how many open
+    rows to do are left out: the dashboard's "show all")."""
+    every = [r for r in store.open_actions() if priority.doable(r)]
+    groups: dict[str, list[dict]] = {}
+    for r in every:
+        if r.get("group"):
+            groups.setdefault(r["group"], []).append(r)
+    rows = [r for r in every if r.get("site") == site.domain]
+    lead = [r for r in rows if not r.get("group") or priority.group_lead(groups[r["group"]]) is r]
     focus = sorted([r for r in lead if priority.in_focus(r)], key=priority.sort_key)
     return focus[:limit], len(lead) - len(focus[:limit])
 
@@ -186,7 +192,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         rows = store.actions()
         site_rows = [r for r in rows if r["site"] == site.domain]
         added = [r for r in site_rows if str(start) <= r["added"] <= str(end)]
-        done = [r for r in site_rows if r.get("done") and str(start) <= r["done"] <= str(end)]
+        # a row closed with another site's row of the same ask (store.close_group) is counted there, once
+        done = [r for r in site_rows if r.get("done") and str(start) <= r["done"] <= str(end) and not r.get("closed_with")]
         old = [r for r in site_rows if r["status"] != "done" and r["added"] <= str(day - timedelta(days=14))]
         alerts = [a for a in store.alerts(site.domain) if str(start) <= a["date"] <= str(end)]
         c = Counter(a["type"] for a in alerts)
