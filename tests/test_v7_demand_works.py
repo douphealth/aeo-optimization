@@ -351,7 +351,9 @@ def test_the_owner_switching_it_back_on_is_final(tmp_path, monkeypatch):
     control.record("fix", f"{DOM}:internal_links", "enable", by="owner", cfg=ctx.cfg)
     control.apply_settings(ctx.cfg)
     works = impact.what_works(ctx, site, changes)
-    assert impact.switch_off(ctx, site, works, history=_earlier(works)) == [] and "owner switched it back on" in works["internal_links"]["switch"]
+    seen = [(d.get("at"), d.get("by"), d.get("decision"), d.get("target")) for d in control.decisions()]
+    done = impact.switch_off(ctx, site, works, history=_earlier(works))
+    assert done == [] and "owner switched it back on" in works["internal_links"]["switch"], (seen, works["internal_links"].get("switch"))
 
 
 def test_no_effect_hygiene_holds_and_small_samples_never_switch_anything(tmp_path, monkeypatch):
