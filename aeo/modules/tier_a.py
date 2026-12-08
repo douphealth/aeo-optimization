@@ -7,8 +7,16 @@ step (aeo/modules/refresh.py) in the morning chain and by `aeo refresh --apply`.
 
   claims    deterministic, no AI. A sentence of running text that aeo.quality.claims flags as a first-person money
             claim and that also matches OWN_MONEY (a first-person subject, an earning or spending verb and the
-            author's own amount: "I've personally spent $12,450", "my site made $847,000 in revenue") is removed:
-            the sentence only, its paragraph when nothing else is left. Never a question, a quotation, a hypothetical
+            author's own amount: "I've personally spent $12,450", "my site made $847,000 in revenue") is an anchor.
+            It goes with its cluster (claim_plan): the other sentences of the same paragraph that state the author's
+            own money, income, traffic or growth figure (companion: "Generated $47 in commissions.", "The site was
+            making $2,300/month when I got the letter", "charged me $450") and every sentence that leans on a
+            removed one (dependent: starts "That", "It", "Then", "Same"..., "The consultant" after "consultations",
+            "that expense", or a verbless scrap like "Different domain."). A paragraph left under MIN_PARAGRAPH_WORDS
+            words or made only of verbless scraps goes whole. The page goes to the owner's drafts batch instead (refresh draft,
+            source "tier a claims", the proposed removals shown) when the cluster is not clean: an unattributed
+            money sentence stays behind ("The .net was making $47K/month"), the story runs on into a neighbouring
+            paragraph, a cluster sentence holds markup, or a paragraph to drop holds a link. Never a question, a quotation, a hypothetical
             ("if", "could", "you"), a negation, a third-party figure ("according to", "a survey") or a sentence with a
             link, an image, a shortcode or markup other than inline emphasis; never in a callout, quote, table, list,
             product box or reference list (fixer.prose_paragraphs and the refresh block guards), never under a
@@ -53,7 +61,8 @@ KIND = "content_tier_a"
 REVERT_KIND = "content_revert"
 SUMMARY_MARK = "aeo-summary"
 DAILY_CAP = 3
-MAX_REMOVALS = 4                 # claim sentences removed from one page at most; more and the page is built on them
+MAX_REMOVALS = 4                 # claim (anchor) sentences on one page at most; more and the page is built on them
+MIN_PARAGRAPH_WORDS = 12         # a paragraph left shorter than this after its cluster goes is removed whole
 MAX_SHRINK = 0.10                # a page never loses more than this share of its words
 SUMMARY_MAX_WORDS = 60
 SUMMARY_TRIES = 6                # answer-first summaries asked of the drafting provider per site per run, at most
@@ -209,47 +218,184 @@ def _wrapped(raw: str, masked: str, pos: int) -> str:
     return ""
 
 
-def claim_removals(raw: str, title: str = "") -> tuple[list[dict], str]:
-    """The claim sentences that may go from this post's raw content: ([{"start", "end", "sentence", "paragraph_before",
-    "paragraph_after", "paragraph_removed"}] as raw edits (start, end, "" replacement), skip reason or ""). The
-    edits never overlap; apply them from the end."""
+_N = lambda s: " ".join(str(s or "").replace("’", "'").replace("‘", "'").split())
+AUTHOR = re.compile(r"\bI(?:'m|'ve|'d|'ll)?\b|\b(?:[Mm]e|[Mm]y|[Mm]ine|[Mm]yself|[Ww]e|[Ww]e're|[Ww]e've|[Ww]e'd|[Oo]ur|"
+                    r"[Oo]urs|us)\b")
+THIRD_PERSON = re.compile(r"\b(?:[Hh]e|[Ss]he|[Hh]is|[Hh]er|[Hh]im|[Hh]ers|[Tt]hey|[Tt]heir|[Tt]hem)\b"
+                          r"|\b(?!(?:It|That|Here|There|What|Let|He|She|Who|This|Where|How|Today|Everyone|Nobody|"
+                          r"Everything|Nothing|Now)'s\b)[A-Z][\w.-]+'s\b")
+MONEY_RE = re.compile(_MONEY, re.I)
+_COUNT_NOUN = (r"(?:visitors?|visits|pageviews?|page views|sessions|subscribers?|followers?|sales|clicks|leads|orders|"
+               r"downloads|sign-?ups?|backlinks)")
+COUNT_RE = re.compile(rf"\b\d[\d,]*(?:\.\d+)?\s?(?:k|m)?\+?\s+(?:[a-z-]+\s+)?{_COUNT_NOUN}\b", re.I)
+PERCENT = re.compile(r"\d\s?(?:%|percent\b)", re.I)
+GROWTH = re.compile(r"\b(?:revenue|income|traffic|growth|grew|grow|increased?|jumped|boosted|conversions?|profits?|sales|"
+                    r"roi|margin|earnings|commissions?)\b", re.I)
+INCOME_WORD = re.compile(r"\b(?:revenue|income|commissions?|profits?|earnings|sales|salary|payouts?|paychecks?)\b", re.I)
+SUBJECTLESS = re.compile(r"^(?:Generated|Made|Earned|Grossed|Netted|Banked|Cleared|Profited|Pocketed|Spent|Invested|Paid|"
+                         r"Lost|Wasted|Blew|Grew|Doubled|Tripled|Hit|Reached)\b")
+LABEL_FIGURE = re.compile(r"^[A-Z][\w ]{0,24}:\s*[$€£]?\d")
+RESULT_VERB = re.compile(r"\b(?:mak(?:e|es|ing)|made|earn(?:s|ed|ing)?|generat\w*|gross\w*|nett?ed|lost|spent|paid|pulled|"
+                         r"brought|revenue|income|profits?|commissions?|worth|sold|cost me|bank(?:ed)?)\b", re.I)
+BACKREF = re.compile(r"^(?:That|This|These|Those|It|It's|Its|Which|Such|Same|Then|So|And|But|Both|Hence|Thus|"
+                     r"After that|Afterwards)\b")
+DEMONSTRATIVE = re.compile(r"\b(?:that|this|those|these)\s+(?:expense|money|mistake|costs?|amount|lesson|investment|loss(?:es)?|"
+                           r"experience|journey|tests?|experiment|figure|number|results?|spend|budget)\b", re.I)
+VERBISH = re.compile(r"\b(?:is|are|was|were|be|been|being|am|has|have|had|do|does|did|can|could|will|would|shall|should|may|"
+                     r"might|must|get|gets|got|go|goes|went|make|makes|made|need|needs|want|wants|use|uses|try|take|took|"
+                     r"see|saw|know|knew|feel|felt|start|stop|keep|let|give|gave|find|found|work|works|learn|"
+                     r"skip|pick|buy|read|check|look)\b|n't\b|'(?:s|re|ve|ll|m|d)\b|\b[a-z]{3,}(?:ed|ing)\b", re.I)
+WORD = re.compile(r"[A-Za-z0-9][\w'-]*")
+
+
+def _figure(s: str) -> bool:
+    """The sentence states a money amount, a count of visitors, subscribers, sales and the like, or a percentage of
+    growth, income or traffic."""
+    return bool(MONEY_RE.search(s) or COUNT_RE.search(s) or (PERCENT.search(s) and GROWTH.search(s)))
+
+
+def _not_own(s: str) -> bool:
+    """Someone else's figure, the reader's, a hypothetical, a disclosure or a quotation."""
+    from .. import quality
+    return bool(s[:1] in QUOTE_CHARS or s[:1] == "'" or THIRD_PARTY.search(s) or THIRD_PERSON.search(s)
+                or HYPOTHETICAL.search(s) or quality.DISCLOSURE.search(s))
+
+
+def companion(sentence: str) -> bool:
+    """A sentence beside a claim that states the author's own money, income, traffic or growth figure: first person
+    ("I had 347 subscribers", "charged me $450", "That's 17% of my revenue"), no subject ("Generated $47 in
+    commissions.") or a label ("First month: $8,400 in commissions.")."""
+    s = _N(sentence)
+    if not _figure(s) or _not_own(s):
+        return False
+    return bool(AUTHOR.search(s) or SUBJECTLESS.match(s) or (LABEL_FIGURE.match(s) and (INCOME_WORD.search(s) or COUNT_RE.search(s))))
+
+
+def unattributed(sentence: str) -> bool:
+    """A money result whose owner the text does not say ("The .net was making $47K/month"): maybe the author's, so
+    the cluster is not clean without the owner."""
+    s = _N(sentence)
+    return bool(MONEY_RE.search(s) and RESULT_VERB.search(s) and not companion(s) and not _not_own(s))
+
+
+def dependent(sentence: str, removed: str) -> bool:
+    """The sentence leans on the removed one before it: a back reference at its start ("That", "It", "Then",
+    "Same"...), "that expense", "The consultant" after "consultations", or a verbless scrap ("Different domain.")."""
+    s = _N(sentence)
+    if BACKREF.match(s) or DEMONSTRATIVE.search(s):
+        return True
+    m = re.match(r"The\s+([A-Za-z]{4,})", s)
+    if m:
+        stem = m.group(1).lower()[:6]
+        if any(w.lower()[:len(stem)] == stem for w in re.findall(r"[A-Za-z]{4,}", _N(removed))):
+            return True
+    return len(WORD.findall(s)) <= 4 and not VERBISH.search(s)
+
+
+def _paragraphs(raw: str, masked: str, tree, heads) -> list[dict]:
+    """Every paragraph of running text in order: {"pm", "s", "e", "b", "text", "pos", "sents", "eligible"}.
+    Eligible: Tier A may cut inside it (no callout, image, affiliate link, shortcode, box, quote, list, table or
+    results section)."""
     from . import refresh as R
-    from .fixer import CALLOUT_CLASS, CALLOUT_STYLE, SHORTCODE, mask, prose_paragraphs
+    from .fixer import CALLOUT_CLASS, CALLOUT_STYLE, SHORTCODE, prose_paragraphs
+    out = []
+    for pm, ok in prose_paragraphs(raw, masked):
+        attrs, (s, e) = raw[pm.start(1):pm.end(1)], pm.span(2)
+        inner = raw[s:e]
+        eligible = ok and not (CALLOUT_CLASS.search(attrs) or CALLOUT_STYLE.search(attrs) or SUMMARY_MARK in attrs
+                               or R.IMAGE.search(inner) or R.has_affiliate(inner) or SHORTCODE.search(masked[s:e])
+                               or _wrapped(raw, masked, pm.start()))
+        b = R.block_at(tree, pm.start())
+        if eligible and b is not None:
+            if b.name != "paragraph":
+                eligible = False
+            else:
+                try:
+                    R._check_block_ancestors(raw, b, "paragraph", "")
+                except R.RefreshError:
+                    eligible = False
+        above = [t for at, t in heads if at < pm.start()]
+        if above and RESULTS_HEADING.search(above[-1]):
+            eligible = False
+        text, pos = R.visible(raw, s, e, masked)
+        out.append({"pm": pm, "s": s, "e": e, "b": b, "text": text, "pos": pos, "sents": sentences(text),
+                    "eligible": eligible})
+    return out
+
+
+def _owner_html(new_inner: str, after: str) -> str:
+    """The kept paragraph as a refresh op's html: the raw inner when it holds only strong, em, br and plain links,
+    else the visible text (escaped)."""
+    tags = re.findall(r"<[^>]*>", new_inner)
+    if all(re.fullmatch(r"</?(?:strong|em)>|<br\s*/?>|<a href=\"[^\"<>]*\">|</a>", t) for t in tags):
+        return f"<p>{new_inner.strip()}</p>"
+    return f"<p>{H.escape(after, quote=False)}</p>"
+
+
+def claim_plan(raw: str, title: str = "") -> dict:
+    """The claim clusters on this post (module docstring): {"edits": raw edits [{"start", "end", "replacement",
+    "sentences", "anchors", "paragraph_before", "paragraph_after", "paragraph_removed", "match", "html"}] that never
+    overlap, "why": why nothing may go ('' when something may), "owner": reasons the page needs the owner instead
+    (the edits are then only a proposal)}."""
+    from . import refresh as R
+    from .fixer import SHORTCODE, mask
     if OWN_RESULTS_PAGE.search(title or ""):
-        return [], "the page is about its own results (its title): the owner decides about its claims"
+        return {"edits": [], "why": "the page is about its own results (its title): the owner decides about its claims", "owner": []}
     masked = mask(raw)
     tree = R.blocks(raw)
     heads = [(m.start(), R.visible(raw, m.start(), m.end(), masked)[0].strip()) for m in R.HEADING.finditer(masked)]
+    paras = _paragraphs(raw, masked, tree, heads)
+    for p in paras:
+        p["anchors"] = {i for i, (a, z) in enumerate(p["sents"]) if p["eligible"] and high_confidence(p["text"][a:z])}
     out: list[dict] = []
-    for pm, ok in prose_paragraphs(raw, masked):
-        if not ok:
+    owner: list[str] = []
+
+    def adjacent(i: int, j: int) -> bool:
+        if not (0 <= j < len(paras)):
+            return False
+        lo, hi = sorted((paras[i]["pm"].end(), paras[j]["pm"].start()))
+        return not R.HEADING.search(masked, lo, hi) if lo <= hi else False
+
+    def says(p: dict, k: int) -> str:
+        a, z = p["sents"][k]
+        return p["text"][a:z]
+
+    anchors_total = 0
+    for i, p in enumerate(paras):
+        if not p["anchors"]:
             continue
-        attrs, (s, e) = raw[pm.start(1):pm.end(1)], pm.span(2)
-        inner = raw[s:e]
-        if (CALLOUT_CLASS.search(attrs) or CALLOUT_STYLE.search(attrs) or SUMMARY_MARK in attrs or R.IMAGE.search(inner)
-                or R.has_affiliate(inner) or SHORTCODE.search(masked[s:e]) or _wrapped(raw, masked, pm.start())):
-            continue
-        b = R.block_at(tree, pm.start())
-        if b is not None:
-            if b.name != "paragraph":
-                continue
-            try:
-                R._check_block_ancestors(raw, b, "paragraph", "")
-            except R.RefreshError:
-                continue
-        above = [t for at, t in heads if at < pm.start()]
-        if above and RESULTS_HEADING.search(above[-1]):
-            continue
-        text, pos = R.visible(raw, s, e, masked)
+        anchors_total += len(p["anchors"])
+        n = len(p["sents"])
+        gone = set(p["anchors"]) | {k for k in range(n) if companion(says(p, k))}
+        for k in range(1, n):
+            if k not in gone and k - 1 in gone and dependent(says(p, k), says(p, k - 1)):
+                gone.add(k)
+        left = [k for k in range(n) if k not in gone]
+        for k in left:
+            if unattributed(says(p, k)):
+                owner.append(f"a money figure with no clear owner stays beside the claim: \"{says(p, k)[:100]}\"")
+        s, e, text, pos = p["s"], p["e"], p["text"], p["pos"]
         cuts = []
-        for a, z in sentences(text):
-            sent = text[a:z]
-            if not high_confidence(sent):
-                continue
+        for k in sorted(gone):
+            a, z = p["sents"][k]
             ra, rb = pos[a], _raw_end(raw, pos[z - 1])
             if not (s <= ra < rb <= e) or not _inline_balanced(masked[ra:rb]) or SHORTCODE.search(masked[ra:rb]):
+                owner.append(f"a sentence of the claim holds a link or other markup: \"{text[a:z][:100]}\"")
                 continue
-            cuts.append((ra, rb, sent))
+            cuts.append((ra, rb, text[a:z]))
+        # the story runs on into a neighbouring paragraph
+        for j in (i - 1, i + 1):
+            if adjacent(i, j) and not paras[j]["anchors"]:
+                q = paras[j]
+                hit = next((q["text"][a:z] for a, z in q["sents"] if companion(q["text"][a:z])), "")
+                if hit:
+                    owner.append(f"the claim continues in the {'previous' if j < i else 'next'} paragraph: \"{hit[:100]}\"")
+        if (n - 1) in gone and adjacent(i, i + 1) and paras[i + 1]["sents"]:
+            a, z = paras[i + 1]["sents"][0]
+            if dependent(paras[i + 1]["text"][a:z], says(p, n - 1)):
+                owner.append(f"the next paragraph leans on a removed sentence: \"{paras[i + 1]['text'][a:z][:100]}\"")
+        if 0 in gone and adjacent(i, i - 1) and paras[i - 1]["text"].rstrip().endswith(":"):
+            owner.append("the previous paragraph introduces a removed sentence")
         if not cuts:
             continue
         spans = []
@@ -271,6 +417,7 @@ def claim_removals(raw: str, title: str = "") -> tuple[list[dict], str]:
                 merged[-1][1] = max(merged[-1][1], z)
             else:
                 merged.append([a, z])
+        inner, pm, b = raw[s:e], p["pm"], p["b"]
         new_inner = inner
         for a, z in reversed(merged):
             new_inner = new_inner[:a - s] + new_inner[z - s:]
@@ -279,7 +426,12 @@ def claim_removals(raw: str, title: str = "") -> tuple[list[dict], str]:
             prev, new_inner = new_inner, EMPTY_INLINE.sub("", new_inner)
         before = text.strip()
         after = R.visible(new_inner)[0].strip()
-        drop = not re.search(r"[A-Za-z0-9]", after)
+        empty = not re.search(r"[A-Za-z0-9]", after)
+        scraps = all(len(WORD.findall(after[a:z])) <= 4 and not VERBISH.search(after[a:z]) for a, z in sentences(after))
+        drop = empty or len(WORD.findall(after)) < MIN_PARAGRAPH_WORDS or scraps
+        if drop and not empty and any(m.group(2).lower() not in INLINE_OK
+                                      for m in R.TAGS.finditer(mask(new_inner))):
+            owner.append(f"the paragraph left would be too short to keep but holds a link or other markup: \"{after[:100]}\"")
         if drop:
             if b is not None:
                 lo, hi = b.start, b.end
@@ -287,17 +439,26 @@ def claim_removals(raw: str, title: str = "") -> tuple[list[dict], str]:
                 lo, hi = pm.start(), pm.end()
             while hi < len(raw) and raw[hi] in " \t\r\n":
                 hi += 1
-            edits = [(lo, hi, "")]
+            edit = (lo, hi, "")
         else:
-            edits = [(s, e, new_inner)]
-        for lo, hi, rep in edits:
-            out.append({"start": lo, "end": hi, "replacement": rep, "sentences": [c[2] for c in cuts],
-                        "paragraph_before": before[:1200], "paragraph_after": "" if drop else after[:1200],
-                        "paragraph_removed": drop})
-    n = sum(len(o["sentences"]) for o in out)
-    if n > MAX_REMOVALS:
-        return [], f"{n} claim sentences: the page is built on them, the owner decides"
-    return out, ""
+            edit = (s, e, new_inner)
+        out.append({"start": edit[0], "end": edit[1], "replacement": edit[2], "sentences": [c[2] for c in cuts],
+                    "anchors": len(p["anchors"]), "paragraph_before": before[:1200],
+                    "paragraph_after": "" if drop else after[:1200], "paragraph_removed": drop,
+                    "match": cuts[0][2], "html": "" if drop else _owner_html(new_inner, after)})
+    if anchors_total > MAX_REMOVALS:
+        return {"edits": [], "why": f"{anchors_total} claim sentences: the page is built on them, the owner decides",
+                "owner": []}
+    return {"edits": out, "why": "", "owner": list(dict.fromkeys(owner))}
+
+
+def claim_removals(raw: str, title: str = "") -> tuple[list[dict], str]:
+    """The claim clusters Tier A may remove on its own: (raw edits, why none). A page that needs the owner
+    (claim_plan "owner") gets none here."""
+    plan = claim_plan(raw, title)
+    if plan["owner"]:
+        return [], "the owner decides: " + "; ".join(plan["owner"])[:300]
+    return plan["edits"], plan["why"]
 
 
 def apply_edits(raw: str, edits: list[dict]) -> str:
@@ -787,7 +948,23 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
     drafting provider) for one fresh post. `summary_ok` False: claims only, no AI call."""
     from . import refresh as R
     raw = post["raw"]
-    removals, why = claim_removals(raw, post.get("title") or cand.get("title", ""))
+    cp = claim_plan(raw, post.get("title") or cand.get("title", ""))
+    if cp["owner"] and cp["edits"]:
+        # the cluster is not clean: nothing on this page publishes on its own; the proposed removals go to the owner
+        ops = [{"op": "remove_paragraph", "match": r["match"], "required": True, "allow_drop": []} if r["paragraph_removed"]
+               else {"op": "replace_paragraph", "match": r["match"], "html": r["html"], "required": True, "allow_drop": []}
+               for r in cp["edits"]]
+        lines = "; ".join(f"remove \"{' '.join(r['sentences'])[:160]}\"" + (" (and the rest of its paragraph)" if r["paragraph_removed"] else "")
+                          for r in cp["edits"])
+        spec = {"url": cand["url"], "post_id": post["id"], "label": "tier a claims", "why": (
+            "Unverifiable first-person money claims, proposed for removal (no new facts). Tier A did not publish them on "
+            f"its own because {'; '.join(cp['owner'])[:400]}. Proposed: {lines}"[:1500]),
+            "target_queries": [], "ops": ops, "evidence_needed": [], "sources": [], "seo_title": "",
+            "meta_description": "", "based_on_modified": post.get("modified", "")}
+        return raw, [], spec, "claims need the owner: " + "; ".join(cp["owner"])[:300], False
+    removals, why = cp["edits"], cp["why"]
+    if cp["owner"]:
+        removals, why = [], "the owner decides: " + "; ".join(cp["owner"])[:300]
     edits = [{"type": "claim_removed", "sentences": r["sentences"], "paragraph_before": r["paragraph_before"],
               "paragraph_after": r["paragraph_after"], "paragraph_removed": r["paragraph_removed"]} for r in removals]
     new = apply_edits(raw, removals) if removals else raw
@@ -799,7 +976,7 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
         page = R.page_text(new)
         text, problem, by = draft_summary(ctx, cand["url"], post.get("title", ""), cand.get("question", ""), page)
         if text and cand.get("ymyl"):
-            owner_spec = {"url": cand["url"], "post_id": post["id"], "why": (
+            owner_spec = {"url": cand["url"], "post_id": post["id"], "label": "tier a summary", "why": (
                 f"Answer-first summary built only from the page's own text. The page's topic is YMYL "
                 f"(\"{cand.get('ymyl_term')}\"), so it waits for your fact check (Tier A publishes it only on other pages)."),
                 "target_queries": [cand["question"]] if cand.get("question") else [],
@@ -883,8 +1060,9 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None) -> d
             summary_ok = summary_ok and not (cand["ymyl"] and drafted >= cap)
             new, edits, owner_spec, note, tried = plan_page(ctx, site, cand, post, summary_ok)
             tries += tried
+            label = owner_spec.pop("label", "tier a summary") if owner_spec else ""
             if owner_spec and drafted < cap:
-                rec = R.add(site.domain, owner_spec, ctx.day, "tier a summary")
+                rec = R.add(site.domain, owner_spec, ctx.day, label)
                 items = R.load(site.domain)
                 rec = next(r for r in items if r["id"] == rec["id"])
                 pv = R.preview(rec, post["raw"], R.live_urls(site.domain) | {norm_url(cand["url"])}, ctx.day, "raw post")
@@ -895,7 +1073,8 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None) -> d
                     rec["status"] = "failed"
                 R.save(site.domain, items)
                 drafted += 1
-                plan["owner"].append({"url": cand["url"], "refresh": rec["id"], "why": "YMYL summary"})
+                plan["owner"].append({"url": cand["url"], "refresh": rec["id"],
+                                      "why": "claims need the owner" if label == "tier a claims" else "YMYL summary"})
             if not edits:
                 plan["skipped"].append({"url": cand["url"], "reason": note or "nothing to change on the post"})
                 continue

@@ -27,6 +27,7 @@ LABEL = "aeo-drafts"
 BODY_MAX = 60000
 KINDS = {"engine draft": "Tier B: new-fact refresh (needs your fact check)",
          "tier a summary": "Tier A summary on a YMYL page (needs your fact check)",
+         "tier a claims": "Claim removals the engine could not make safely on its own (needs your check)",
          "owner request": "Owner-requested refresh"}
 
 

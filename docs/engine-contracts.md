@@ -531,6 +531,11 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   [{"type": "empty_section | duplicate_heading | contradiction", …}]}], "held"?, "counts"}`.
 - YMYL (`tier_a.is_ymyl(title, h1, url, categories)` → `(bool, term)`): a deterministic keyword match; a guarded page
   gets claim removals only, its summary becomes a refresh with `source: "tier a summary"`.
+- Claims: `tier_a.claim_plan(raw, title)` → `{"edits": [{"start", "end", "replacement", "sentences", "anchors",
+  "paragraph_before", "paragraph_after", "paragraph_removed", "match", "html"}], "why", "owner": [reasons]}`. A claim
+  goes with its paragraph's cluster (own-figure companions and dependent sentences); a non-empty `owner` means nothing
+  on the page publishes on its own and the edits become a refresh with `source: "tier a claims"` (ops
+  `replace_paragraph` / `remove_paragraph`); `plan.owner[].why` is `"claims need the owner"` or `"YMYL summary"`.
 - Previews: refresh records gain `preview_file` (`reports/<day>/previews/<id>.html`); the dashboard payload gains
   `preview_url`, `content_edits` and `drafts_issue` (docs/control-and-refresh.md "Dashboard data").
 - `data/drafts/batches.json`: `{"batches": [{"issue", "date", "updated", "title", "items": [{"n", "id", "site", "url",

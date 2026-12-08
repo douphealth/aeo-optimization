@@ -86,6 +86,145 @@ def test_a_page_about_its_own_results_or_built_on_claims_is_left_to_the_owner():
     assert edits == [] and "claim sentences" in why
 
 
+# ---------------- claim clusters (real paragraphs from the scratch measurement, 2026-12-08) ----------------
+
+LEAD = "<p>Picking a name is the first real decision you make, and it shapes how readers and search engines see the site.</p>\n"
+TAIL = "".join(f"<p>Step {i}: compare registrars on renewal price, privacy and transfer rules before you pay for "
+               f"anything at all.</p>\n" for i in range(1, 17))
+
+
+def _plan(par, before=LEAD, after=TAIL):
+    raw = before + f"<p>{par}</p>\n" + after
+    return raw, T.claim_plan(raw, "How to register a domain name")
+
+
+@pytest.mark.parametrize("par, gone, kept", [
+    # "Generated $47" and "First month: $8,400" are the same story as "I spent $3,000": they go with it, and so do the
+    # scraps that lean on them ("Same content." ... "Different domain.")
+    ("I learned this the hard way with a site called BestGadgetReviews2021.com. I spent $3,000 on content. "
+     "Generated $47 in commissions. The name screamed amateur blogger. Three months later, I bought GearLabPro.com "
+     "for $12,900 from a squatter. First month: $8,400 in commissions. Same content. Same affiliate links. Different domain.",
+     ["I spent $3,000", "Generated $47", "I bought GearLabPro.com", "First month: $8,400", "Same content.", "Different domain."],
+     "I learned this the hard way with a site called BestGadgetReviews2021.com. The name screamed amateur blogger."),
+    # "My income plummeted from $15,000/month" is the author's own income figure beside "I lost $127,000"
+    ("I panicked. I frantically published more posts, believing volume was the solution. It wasn't. "
+     "My income plummeted from $15,000/month to $1,200. I lost $127,000 over the next year.",
+     ["$15,000/month", "$127,000"],
+     "I panicked. I frantically published more posts, believing volume was the solution. It wasn't."),
+    # "That's 17% of my revenue", "I had 347 subscribers" and the plan price are the same story as "made $347"
+    ("I screwed this up too. My first online business made $347 in month three. I was on Creator Pro at $59/month. "
+     "That's 17% of my revenue going to email features I wasn't even using. I had 347 subscribers. I didn't need "
+     "advanced deliverability tracking. I needed to send more emails and stop worrying about shiny features.",
+     ["made $347", "$59/month", "17% of my revenue", "347 subscribers"],
+     "I screwed this up too. I didn't need advanced deliverability tracking. I needed to send more emails and stop "
+     "worrying about shiny features."),
+    # "You can skip that expense." leans on the removed sentence
+    ("I spent $1,247 on courses before creating this system. You can skip that expense. The free resources are "
+     "better than most paid ones because they don't overcomplicate.",
+     ["$1,247", "skip that expense"], "The free resources are better than most paid ones because they don't overcomplicate."),
+])
+def test_a_claim_goes_with_its_cluster(par, gone, kept):
+    raw, plan = _plan(par)
+    assert plan["owner"] == [] and plan["why"] == ""
+    [e] = plan["edits"]
+    assert e["paragraph_removed"] is False and e["paragraph_after"] == kept
+    new = T.apply_edits(raw, plan["edits"])
+    for g in gone:
+        assert g not in new
+    assert kept in new and LEAD in new and TAIL in new
+    assert T._guard(raw, new) == ""
+
+
+@pytest.mark.parametrize("par", [
+    # "The consultant" leans on "consultations", "Then I found" on the story: nothing of the paragraph is left
+    "Look, I spent $12,450 on numerology consultations over 18 months before I discovered the gift number calculator "
+    "that revealed my true talents in 47 seconds. The consultant charged me $450 per session, gave me vague advice "
+    "like trust your path, and I walked away more confused than when I started. Then I found the calculator that "
+    "actually works-and it's free.",
+    # what is left is under MIN_PARAGRAPH_WORDS words
+    "Let's compare. I've spent $12,450 testing these tools. Here's the real breakdown.",
+    "I've spent $127,453.21 testing numerology services over the past 5 years. Here's what you're actually paying for.",
+    # "It's the same one" leans on the removed sentence
+    "I spent 3 years and $47,291 testing different systems before landing on this formula. It's the same one Jasmin "
+    "Prasad used to predict her 2024 career shift from the numbers in her water dreams.",
+])
+def test_a_paragraph_left_as_a_fragment_or_too_short_goes_whole(par):
+    raw, plan = _plan(par)
+    assert plan["owner"] == []
+    [e] = plan["edits"]
+    assert e["paragraph_removed"] is True
+    new = T.apply_edits(raw, plan["edits"])
+    assert new == LEAD + TAIL
+
+
+def test_the_consultant_sentence_never_stays_without_its_lead_in():
+    par = ("Look, I spent $12,450 on numerology consultations over 18 months before I discovered the calculator. "
+           "The consultant gave me vague advice and I walked away more confused than when I started, every single time "
+           "for well over a year of sessions.")
+    raw, plan = _plan(par)
+    assert "The consultant" not in T.apply_edits(raw, plan["edits"])
+
+
+@pytest.mark.parametrize("par, before, after, reason", [
+    # whose $47K/month is it? the owner says
+    ("Don't buy from squatters unless the site is already making money. I paid $8,500 for a .com once. "
+     "The .net was making $47K/month, so it made sense. Don't overpay early.", LEAD, TAIL, "no clear owner"),
+    # the story runs on into the next paragraph
+    ("I spent $4,200 in legal fees on my 3rd site because I ignored this step.", LEAD,
+     "<p>Generated $47 in commissions that month, and the letter arrived a week later by registered mail.</p>\n",
+     "next paragraph"),
+    ("I spent $4,200 in legal fees on my 3rd site because I ignored this step.", LEAD,
+     "<p>That money would have paid for a year of hosting, two themes and a proper logo for the brand.</p>\n",
+     "leans on a removed sentence"),
+    ("I spent $4,200 in legal fees on my 3rd site because I ignored this step. Check trademarks first.",
+     "<p>Here is what happened to me when I skipped the trademark search on a new domain:</p>\n", TAIL,
+     "introduces a removed sentence"),
+    # a short remainder that holds a link cannot be dropped without the owner
+    ("I spent $4,200 in legal fees on my 3rd site. Read <a href=\"https://ex.com/tm/\">the trademark guide</a>.",
+     LEAD, TAIL, "holds a link"),
+])
+def test_an_unclean_cluster_goes_to_the_owner_with_the_removals_proposed(par, before, after, reason):
+    raw, plan = _plan(par, before, after)
+    assert any(reason in o for o in plan["owner"]), plan["owner"]
+    assert plan["edits"]                                             # the proposal the owner sees
+    edits, why = T.claim_removals(raw, "How to register a domain name")
+    assert edits == [] and why.startswith("the owner decides")
+
+
+def test_an_owner_cluster_page_becomes_a_draft_and_nothing_is_saved(home):
+    par = ("Don't buy from squatters unless the site is already making money. I spent $8,500 for a .com once. "
+           "The .net was making $47K/month, so it made sense. Don't overpay early.")
+    raw = RAW.replace(f"<p>{CLAIM2}</p>", f"<p>{par}</p>").replace(f" {CLAIM1}", "")
+    FakeWP.posts = {URL: {"id": 11, "kind": "posts", "raw": raw, "link": URL, "title": "Best tools", "modified": "2026-11-01T00:00:00"}}
+    out = T.run(_ctx(home), home.site, apply=True)
+    assert FakeWP.saves == [] and out.get("tier_a_owner_drafts") == 1
+    [draft] = R.load("ex.com")
+    assert draft["source"] == "tier a claims" and draft["status"] == "drafted" and draft["url"] == URL
+    assert draft["ops"] == [{"op": "replace_paragraph", "match": "I spent $8,500 for a .com once.",
+                             "html": "<p>Don't buy from squatters unless the site is already making money. The .net was "
+                                     "making $47K/month, so it made sense. Don't overpay early.</p>",
+                             "required": True, "allow_drop": []}]
+    assert "no clear owner" in draft["why"] and draft["preview"]["ok"] is True
+    assert drafts_issue.KINDS["tier a claims"]
+    plan = store.read_json(store.data("tier_a", "ex.com.json"), {})
+    assert plan["owner"][0]["why"] == "claims need the owner"
+
+
+@pytest.mark.parametrize("s, ok", [
+    ("Generated $47 in commissions.", True),
+    ("First month: $8,400 in commissions.", True),
+    ("The site was making $2,300/month when I got the letter.", True),
+    ("The consultant charged me $450 per session.", True),
+    ("I had 347 subscribers.", True),
+    ("I'm 100% sure about this.", False),                            # a percentage that is no figure of growth
+    ("Shah Rukh Khan's $870M empire?", False),                       # someone else's money
+    ("They charge $500 for information you could find on Google.", False),
+    ("The basic plan costs $29 a month.", False),
+])
+def test_companion_sentences(s, ok):
+    assert T.companion(s) is ok
+
+
 # ---------------- YMYL ----------------
 
 @pytest.mark.parametrize("title, url, ymyl", [

@@ -157,11 +157,21 @@ pace and holds.
 
 - *Claim removal* (deterministic, no AI): a sentence of running text that `aeo.quality.claims` flags as a first-person
   money claim and that names the author's own earning or spending with an amount ("I've personally spent $12,450",
-  "my site made $847,000 in revenue") is removed: the sentence only, its paragraph when nothing else is left. Never a
-  question, a quotation, a hypothetical, a negation, a third party's figure, a disclosure, a sentence with a link,
-  image or shortcode, anything inside a quote, callout, table, list, product box or styled box, a section headed like
-  "Case study" or "Results", a page about its own results ("income report", "how I made"), or more than 4 sentences
-  on one page (then the page is built on them: the owner decides).
+  "my site made $847,000 in revenue") is removed with its cluster (`tier_a.claim_plan`): the other sentences of the
+  same paragraph that state the author's own money, income, traffic or growth figure ("Generated $47 in
+  commissions.", "The site was making $2,300/month when I got the letter", "charged me $450") and every sentence that
+  leans on a removed one ("That's…", "It…", "Then…", "Same content.", "You can skip that expense.", "The consultant…"
+  after "consultations"), all in one edit. A paragraph left under 12 words, or left with only verbless scraps, goes
+  whole. Never a question, a quotation, a hypothetical, a negation, a third party's figure, a disclosure, anything
+  inside a quote, callout, table, list, product box or styled box, a section headed like "Case study" or "Results", a
+  page about its own results ("income report", "how I made"), or more than 4 claim sentences on one page (then the
+  page is built on them: the owner decides).
+- *Claims for the owner*: when a cluster is not clean, nothing on the page publishes on its own and the proposed
+  removals become a refresh draft (`source: "tier a claims"`, ops `replace_paragraph` / `remove_paragraph`, the reasons
+  in `why`) for the drafts batch: a money result with no clear owner stays beside the claim ("The .net was making
+  $47K/month"), the story runs on into the paragraph before or after (an own-figure sentence there, the next paragraph
+  opening with a back reference, the previous one ending with a colon), a cluster sentence holds a link or other
+  markup, or a paragraph to drop holds a link.
 - *Answer-first summary* (AI, standard tier, only with a provider): 2-3 sentences, at most 60 words, at the top of the
   post content (right under the theme's H1) when the audit says the page does not answer its question first and the
   post does not open with an answer. Every number, quantity, date, proper noun, brand and URL must be in the page's
