@@ -1,0 +1,708 @@
+"""Pruning executor (auto_fix kind `prune_noindex`): noindex the pages that never earned anything, on sites Google keeps
+mostly out of its index, so its crawl and quality signals go to the pages that do.
+
+Google's helpful-content guidance asks site owners to look at content that does not help people and improve, merge
+or remove it (docs/google-2026.md, "Pruning"). This step removes from the index only, reversibly: the page stays
+published and linked, its SEO plugin's noindex field (Yoast `_yoast_wpseo_meta-robots-noindex` = "1", Rank Math
+`rank_math_robots` with "noindex") is set through the AEO helper (version 3, `robots`), the old value is kept in a JSON
+backup and in data/prune/<domain>.json, and `python -m aeo unprune <url> --site <domain>` puts it back.
+
+A page is picked only on a site whose Google index share (data/indexation/<domain>.json `rate`) is under 50%, and
+only when ALL of these hold, each from stored data (a source that is missing blocks the site; nothing is assumed 0):
+  - published more than 180 days ago, and not edited in the last 90 days (WordPress's own dates, re-read before the
+    write; the helper keeps the engine's own edits from moving the modified date);
+  - 0 Google clicks and under 20 impressions over the full stored Search Console history: the 16-month weekly page
+    file (gsc_page_weekly_16m.csv) plus every newer page file (gsc_page_daily.csv, the 28-day windows), so a page
+    that had clicks before the 2026 suppression is never picked; 0 Bing clicks as well;
+  - 0 GA4 sessions and page views in 90 days (ga4_pages_90d.csv, every configured property read);
+  - 0 AI referrals in the stored AI-referral history (up to 400 days);
+  - under 600 words, or triage class thin / missing-no-known-value;
+  - not the homepage, not linked from the homepage's navigation, header, footer or sidebar, no open refresh or
+    pending owner decision, linked from at most 5 internal pages.
+Backlink data is not available to the engine: every record says "backlinks: not checked".
+
+The same safety applies to the open index:utility_in_sitemap asks: a URL there that is a WordPress page of a utility
+type (thank-you, cart, checkout, account, login, search results) is noindexed the same way. Legal, contact and archive
+URLs are never touched.
+
+Writes: only with `prune_noindex` in the site's auto_fix, a WP_AUTH_<DOMAIN> secret, the helper answering version 3
+or later with the robots field exposed, the site not paused, no Google update evaluation hold, the portfolio-growth
+action-plan validator passing; at most CAP_PER_DAY writes per site per day (reverted ones count), one at a time, each
+with a backup, a live re-check that the page now serves a noindex robots meta, and a revert when it does not.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from .. import control, store
+from ..config import Site, norm_url
+from . import Ctx, publish
+
+KIND = "prune_noindex"
+SHARE_MAX = 0.5               # sites whose indexed share of the sitemap is below this
+MIN_AGE_DAYS = 180            # published at least this long ago
+EDIT_DAYS = 90                # not edited within this many days
+MAX_IMPRESSIONS = 20          # fewer Google impressions than this over the stored history
+MAX_WORDS = 600               # fewer words than this, or a thin triage class
+THIN_CLASSES = frozenset({"thin", "missing-no-known-value"})
+MAX_INLINKS = 5               # linked from at most this many internal pages
+HISTORY_MIN_DAYS = 365        # the 16-month page history must reach back at least this far
+GA4_MAX_AGE_DAYS = 10         # the 90-day page file must end at most this many days ago
+CAP_PER_DAY = 10              # noindex writes per site per day, reverted ones included
+HELPER_MIN_VERSION = 3        # the helper version that exposes the robots fields
+YOAST_KEY = "_yoast_wpseo_meta-robots-noindex"
+RANKMATH_KEY = "rank_math_robots"
+ROBOTS_KEYS = {"yoast": YOAST_KEY, "rankmath": RANKMATH_KEY}
+# utility pages that have no business in an index (narrower than indexation.UTILITY: legal, contact and archives stay)
+# pages that tell readers and Google who runs the site: never pruned, whatever their traffic
+TRUST = re.compile(r"/(about|about-us|about-me|our-story|team|editorial|editorial-policy|editorial-guidelines|author|authors|"
+                   r"contact|contact-us|privacy|privacy-policy|terms|terms-of-service|terms-of-use|terms-and-conditions|"
+                   r"disclaimer|disclosure|affiliate-disclosure|cookie|cookie-policy|accessibility|fact-check|sitemap)(/|$)", re.I)
+UTILITY_TYPES = re.compile(r"/(thank-?you|thanks|order-received|order-confirmation|cart|basket|checkout|my-account|account|"
+                           r"login|log-in|sign-in|signin|register|search|search-results)(/|$)", re.I)
+WRITTEN = ("noindexed", "reverted", "revert_failed", "saving", "unverified")
+VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "validate_action_plan.py"
+BACKLINKS = "not checked (no backlink data in the engine)"
+RECHECK_WAIT_S = 5
+RETRY_DAYS = 7                # a reverted page waits this long before another try
+_sleep = __import__("time").sleep
+
+
+# ---------------- evidence ----------------
+
+def _num(v) -> float:
+    try:
+        return float(v or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _day(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def path_key(url: str) -> str:
+    """A page's path for GA4 and AI-referral rows: lower case, no trailing slash, no query. Merging variants can only
+    add visits to a page, never hide one."""
+    p = (urlsplit(url).path if "//" in url else url.split("?")[0]) or "/"
+    return p.lower().rstrip("/") or "/"
+
+
+def _csv(domain: str, name: str) -> list[dict]:
+    from ..searchdata import _read_csv, folder
+    return _read_csv(folder(domain) / name)
+
+
+def index_share(domain: str) -> float | None:
+    rec = store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}
+    rate = rec.get("rate")
+    return float(rate) if isinstance(rate, (int, float)) and rec.get("total") else None
+
+
+def redirect_aliases(domain: str) -> dict[str, str]:
+    """Older addresses the crawl saw redirect (3xx) to a page, followed to the end: {old norm_url: final norm_url}. A
+    page's Google and Bing numbers include those of its older addresses, so a renamed page keeps its history."""
+    hops: dict[str, str] = {}
+    for r in (store.read_json(store.data("crawl", f"{domain}-redirects.json"), {}) or {}).get("links") or []:
+        if isinstance(r, dict) and str(r.get("status", ""))[:1] == "3" and r.get("href") and r.get("location"):
+            a, b = norm_url(r["href"]), norm_url(r["location"])
+            if a != b:
+                hops[a] = b
+    for k, r in (store.read_json(store.data("audit", f"{domain}.json"), {}) or {}).items():
+        if isinstance(r, dict) and r.get("final_url") and norm_url(r["final_url"]) != norm_url(r.get("url") or ""):
+            hops[norm_url(r["url"])] = norm_url(r["final_url"])
+    out = {}
+    for a in hops:
+        b, seen = hops[a], {a}
+        while b in hops and b not in seen and len(seen) < 10:
+            seen.add(b)
+            b = hops[b]
+        out[a] = b
+    return out
+
+
+def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
+    """Per page: Google clicks and impressions (16-month history and the newer files), Bing clicks, GA4 visits in 90
+    days, AI referrals; an older address that redirects to the page counts as the page. Returns (evidence, blockers):
+    a blocker is a source that is missing or too short, which stops every pick on the site (missing data is never
+    read as 0)."""
+    from ..searchdata import folder
+    alias = redirect_aliases(domain)
+
+    def key(page: str) -> str:
+        k = norm_url(page)
+        return alias.get(k, k)
+    meta = store.read_json(folder(domain) / "meta.json", {}) or {}
+    blockers: list[str] = []
+    ev = {"g16": {}, "grecent": {}, "bing": {}, "ga4": {}, "ai": {}, "coverage": {}}
+    h16 = meta.get("history_16m") or {}
+    start16 = _day(h16.get("start"))
+    if not h16.get("page_weeks"):
+        blockers.append("no 16-month Search Console page history (gsc_page_weekly_16m.csv)")
+    elif not start16 or (day - start16).days < HISTORY_MIN_DAYS:
+        blockers.append(f"Search Console page history starts {h16.get('start')}: under {HISTORY_MIN_DAYS} days")
+    else:
+        for r in _csv(domain, "gsc_page_weekly_16m.csv"):
+            c = ev["g16"].setdefault(key(r.get("page", "")), [0.0, 0.0])
+            c[0] += _num(r.get("clicks"))
+            c[1] += _num(r.get("impressions"))
+        ev["coverage"]["google"] = f"{h16.get('start')}..{h16.get('end')} (weekly pages) + newer page files"
+    # newer files: each one's own total, the largest counts (they overlap in time; any click anywhere excludes)
+    recent: dict[str, list[float]] = {}
+
+    def take(rows: list[dict]) -> None:
+        tot: dict[str, list[float]] = {}
+        for r in rows:
+            c = tot.setdefault(key(r.get("page", "")), [0.0, 0.0])
+            c[0] += _num(r.get("clicks"))
+            c[1] += _num(r.get("impressions"))
+        for k, (cl, im) in tot.items():
+            cur = recent.setdefault(k, [0.0, 0.0])
+            cur[0], cur[1] = max(cur[0], cl), max(cur[1], im)
+    for name in ("gsc_page_daily.csv", "gsc_pages.csv", "gsc_pages_prior.csv"):
+        take(_csv(domain, name))
+    wdir = folder(domain) / "windows"
+    for p in sorted(wdir.glob("*.csv")) if wdir.exists() else []:
+        take(_csv(domain, f"windows/{p.name}"))
+    ev["grecent"] = recent
+    for r in _csv(domain, "bing_pages.csv"):
+        k = key(r.get("page", ""))
+        ev["bing"][k] = ev["bing"].get(k, 0.0) + _num(r.get("clicks"))
+    g = meta.get("ga4_pages_90d") or {}
+    end = _day(g.get("end"))
+    if not g:
+        blockers.append("no GA4 90-day page visits yet (ga4_pages_90d.csv: needs the GA4 API pull)")
+    elif not g.get("complete"):
+        blockers.append(f"GA4 90-day page visits incomplete (properties not read: {', '.join(g.get('failed') or []) or '?'})")
+    elif not end or (day - end).days > GA4_MAX_AGE_DAYS:
+        blockers.append(f"GA4 90-day page visits end {g.get('end')}: older than {GA4_MAX_AGE_DAYS} days")
+    else:
+        for r in _csv(domain, "ga4_pages_90d.csv"):
+            k = path_key(r.get("page", ""))
+            ev["ga4"][k] = ev["ga4"].get(k, 0.0) + _num(r.get("sessions")) + _num(r.get("views"))
+        ev["coverage"]["ga4"] = f"{g.get('start')}..{g.get('end')} ({'+'.join(g.get('properties') or [])})"
+    props = meta.get("ga4_properties") if isinstance(meta.get("ga4_properties"), dict) else {}
+    hist = [h for h in ((p or {}).get("history") for p in props.values() if isinstance(p, dict)) if h]
+    if not hist:
+        blockers.append("AI referrals not measured (no readable GA4 property)")
+    else:
+        for name in ("ai_referrals_history.csv", "ai_referrals.csv"):   # overlapping files: the larger total counts
+            tot: dict[str, float] = {}
+            for r in _csv(domain, name):
+                k = path_key(r.get("landing", ""))
+                tot[k] = tot.get(k, 0.0) + _num(r.get("sessions"))
+            for k, v in tot.items():
+                ev["ai"][k] = max(ev["ai"].get(k, 0.0), v)
+        ev["coverage"]["ai"] = f"since {min(h['start'] for h in hist)}"
+    return ev, blockers
+
+
+def page_evidence(url: str, ev: dict) -> dict:
+    k, pk = norm_url(url), path_key(url)
+    c16, i16 = ev["g16"].get(k, [0.0, 0.0])
+    cr, ir = ev["grecent"].get(k, [0.0, 0.0])
+    return {"google_clicks": int(max(c16, cr)),
+            "google_clicks_16m": int(c16), "google_impressions": int(max(i16, ir)), "google_impressions_16m": int(i16),
+            "bing_clicks": int(ev["bing"].get(k, 0)), "ga4_visits_90d": int(ev["ga4"].get(pk, 0)),
+            "ai_referrals": int(ev["ai"].get(pk, 0))}
+
+
+def blocked_urls(domain: str) -> set[str]:
+    """Pages with work in flight: a refresh in any state but rejected, a pending owner decision naming the page, an
+    open refresh or SEO-meta ask."""
+    out = set()
+    for r in (store.read_json(store.data("refresh", f"{domain}.json"), {}) or {}).get("items") or []:
+        if isinstance(r, dict) and r.get("url") and r.get("status") != "rejected":
+            out.add(norm_url(r["url"]))
+    for d in control.pending():
+        t = str(d.get("target") or "")
+        if t.startswith("http"):
+            out.add(norm_url(t))
+    for a in store.open_actions(domain):
+        if a.get("link") and str(a.get("source", "")).startswith(("refresh", "seo_meta", "docs pass")):
+            out.add(norm_url(a["link"]))
+    return out
+
+
+def inlinks(audit_rows: dict) -> Counter:
+    """Internal pages linking to each page, from the crawl's per-page out-links (audit `links`)."""
+    c: Counter = Counter()
+    for k, r in audit_rows.items():
+        for t in set((r or {}).get("links") or []):
+            if t != k:
+                c[t] += 1
+    return c
+
+
+def nav_urls(site: Site, html: str | None = None) -> set[str] | None:
+    """Pages the homepage links to from its navigation, header, footer, sidebar or a menu; None when the homepage did
+    not answer (then nothing is picked: being in the navigation cannot be ruled out)."""
+    from bs4 import BeautifulSoup
+    from ..page import _is_chrome
+    if html is None:
+        from ..http import fetch, is_challenge
+        f = fetch(site.home, tries=2, timeout=30)
+        if f.status != 200 or is_challenge(f.status, f.headers, f.text) or not f.text:
+            return None
+        html = f.text
+    soup = BeautifulSoup(html, "html.parser")
+    out = set()
+    for a in soup.find_all("a", href=True):
+        if any(_is_chrome(p) for p in a.parents if getattr(p, "name", None) not in (None, "[document]", "html", "body")):
+            href = a["href"]
+            href = href if href.startswith("http") else site.abs(href) if href.startswith("/") else ""
+            if href and site.owns(href):
+                out.add(norm_url(href))
+    return out
+
+
+def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, blocked: set, nav: set | None,
+           ga4: bool = True) -> tuple[list[dict], Counter]:
+    """The pages that meet every criterion, weakest first, and a count of why the others were left. `nav` None means
+    the navigation was not read: every page is then left. `ga4` False leaves the GA4 check out (only to report how
+    many pages wait for that data; never used for a write)."""
+    links_in = inlinks(audit_rows)
+    picked, why = [], Counter()
+    for k, r in audit_rows.items():
+        url = (r or {}).get("url") or ""
+        if not url:
+            continue
+        nk = norm_url(url)
+        e = page_evidence(url, ev)
+        t = triage.get(nk) or {}
+        words = r.get("words") if isinstance(r.get("words"), int) else None
+        cls = t.get("triage_classification", "")
+        pub, mod = _day(r.get("published")), _day(r.get("modified"))
+        inl = max(int(r.get("inlinks") or 0), links_in.get(nk, 0))
+        if r.get("status") != 200:
+            why["not answering 200"] += 1
+        elif r.get("final_url") and norm_url(r["final_url"]) != nk:
+            why["redirects elsewhere"] += 1
+        elif r.get("kind") == "home" or path_key(url) == "/":
+            why["homepage"] += 1
+        elif TRUST.search(urlsplit(url).path or "/") or UTILITY_TYPES.search(urlsplit(url).path or "/"):
+            why["trust or utility page"] += 1
+        elif str(t.get("noindex", "")).lower() in ("yes", "true", "1"):
+            why["already noindex"] += 1
+        elif pub is None:
+            why["published date unknown"] += 1
+        elif (day - pub).days <= MIN_AGE_DAYS:
+            why[f"published within {MIN_AGE_DAYS} days"] += 1
+        elif mod is not None and (day - mod).days <= EDIT_DAYS:
+            why[f"edited within {EDIT_DAYS} days"] += 1
+        elif e["google_clicks"] > 0 or e["google_clicks_16m"] > 0:
+            why["Google clicks in the stored history"] += 1
+        elif e["google_impressions"] >= MAX_IMPRESSIONS:
+            why[f"{MAX_IMPRESSIONS}+ Google impressions"] += 1
+        elif e["bing_clicks"] > 0:
+            why["Bing clicks"] += 1
+        elif ga4 and e["ga4_visits_90d"] > 0:
+            why["GA4 visits in 90 days"] += 1
+        elif e["ai_referrals"] > 0:
+            why["AI referrals"] += 1
+        elif not ((words is not None and 0 < words < MAX_WORDS) or cls in THIN_CLASSES):
+            why["not thin"] += 1
+        elif inl > MAX_INLINKS:
+            why[f"linked from {MAX_INLINKS}+ internal pages"] += 1
+        elif nk in blocked:
+            why["open refresh or decision"] += 1
+        elif nav is None:
+            why["navigation not read"] += 1
+        elif nk in nav:
+            why["in the navigation"] += 1
+        else:
+            if not ga4:
+                e["ga4_visits_90d"] = "not available"
+            picked.append({"url": url, "evidence": {**e, "words": words, "triage_class": cls or "", "published": str(pub),
+                                                    "modified": str(mod) if mod else "", "internal_inlinks": inl,
+                                                    "backlinks": BACKLINKS}})
+    picked.sort(key=lambda p: (p["evidence"]["google_impressions"], p["evidence"]["internal_inlinks"],
+                               p["evidence"]["words"] or 0, p["url"]))
+    return picked, why
+
+
+def utility_pages(domain: str) -> list[str]:
+    """URLs of the open index:utility_in_sitemap ask that are of a noindexable utility type."""
+    if not any(a.get("key") == "index-utility_in_sitemap" for a in store.open_actions(domain)):
+        return []
+    rec = store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}
+    return [p["url"] for p in rec.get("pages") or [] if p.get("bucket") == "utility" and UTILITY_TYPES.search(urlsplit(p["url"]).path or "/")]
+
+
+def triage_rows(domain: str) -> dict:
+    import csv
+    p = store.data("triage", f"{domain}.csv")
+    if not p.exists():
+        return {}
+    with p.open(newline="", encoding="utf-8") as f:
+        return {norm_url(r.get("url", "")): r for r in csv.DictReader(f)}
+
+
+def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = True) -> dict:
+    """What prune would do on this site today, without writing: {"share", "blockers", "picks", "skipped", "utility",
+    and "waiting_for_ga4" (pages meeting every criterion but the GA4 one, when only GA4 data is missing)}."""
+    share = index_share(site.domain)
+    out = {"share": share, "blockers": [], "picks": [], "skipped": {}, "utility": utility_pages(site.domain)}
+    if share is None:
+        out["blockers"].append("no index share (data/indexation)")
+        return out
+    if share >= SHARE_MAX:
+        out["blockers"].append(f"index share {share:.0%} is {SHARE_MAX:.0%} or more")
+        return out
+    audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
+    ev, blockers = load_evidence(site.domain, day)
+    tri, blocked = triage_rows(site.domain), blocked_urls(site.domain)
+    ga4_only = bool(blockers) and all(b.startswith(("no GA4", "GA4")) for b in blockers)
+    # the homepage is read only when a page is left after every other check (and the data allows a pick or a report)
+    loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False)
+    nav: set | None = set()
+    if loose and (not blockers or ga4_only):
+        nav = nav_urls(site, nav_html) if read_nav else None
+        if nav is None:
+            blockers.append("homepage did not answer: navigation links not read")
+            ga4_only = False
+        else:
+            loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False)
+    out["blockers"] = blockers
+    if ga4_only:
+        out["waiting_for_ga4"] = loose
+    if blockers:   # why each page would be left, every check but GA4 (for the report; nothing is picked)
+        out["skipped"] = {"site blocked": len(audit_rows), **{f"without GA4: {k}": v for k, v in why.items()}}
+        return out
+    out["picks"], why = select(site, day, audit_rows, tri, ev, blocked, nav=nav)
+    out["skipped"] = dict(why)
+    return out
+
+
+# ---------------- writing ----------------
+
+def _records_path(domain: str) -> Path:
+    return store.data("prune", f"{domain}.json")
+
+
+def records(domain: str) -> list[dict]:
+    return store.read_json(_records_path(domain), []) or []
+
+
+def _save_record(domain: str, rec: dict) -> None:
+    with store.LOCK:
+        rows = records(domain)
+        for i, r in enumerate(rows):
+            if r.get("id") == rec["id"]:
+                rows[i] = rec
+                break
+        else:
+            rows.append(rec)
+        store.write_json(_records_path(domain), rows)
+
+
+def written_today(domain: str, day: date) -> int:
+    return sum(1 for r in records(domain) if r.get("date") == str(day) and r.get("result") in WRITTEN)
+
+
+def action_plan(site: Site, day: date, items: list[dict]) -> list[dict]:
+    """The writes in the portfolio-growth-command-center action-plan format: noindex is destructive there, so each
+    carries the owner's standing approval (the per-site auto_fix switch), P4, backup, rollback and the history review."""
+    return [{"title": f"{KIND} on {i['url']}", "target": i["url"], "action_type": "noindex",
+             "evidence": json.dumps(i["evidence"], sort_keys=True), "historical_review": True,
+             "approval_required": True, "approval": f"owner: auto_fix {KIND} switched on for {site.domain}",
+             "permission_level": "P4", "risk": "medium",
+             "validation": "the live page serves a noindex robots meta after the save; otherwise the old value is put back",
+             "backup": f"backups/{site.domain}/<post id>-{day}-{KIND}.json (the SEO plugin's robots field before the save)",
+             "rollback": f"python -m aeo unprune {i['url']} --site {site.domain} (restores the backup's value)",
+             "success_metric": "the site's indexed share and clicks per indexed page (indexation, impact)",
+             "observation_window": "28 days"} for i in items]
+
+
+def validate(actions: list[dict]) -> dict:
+    """The skill's validator; anything but a clean answer blocks the writes (fail closed)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "plan.json"
+        f.write_text(json.dumps({"actions": actions}), encoding="utf-8")
+        try:
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(VALIDATOR), str(f), "--json"],
+                               capture_output=True, text=True, encoding="utf-8", timeout=120)
+            return json.loads(r.stdout)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            return {"status": "blocked", "errors": [f"validator did not run: {type(exc).__name__}"], "warnings": []}
+
+
+def _noindex_value(plugin: str, prior):
+    if plugin == "yoast":
+        return "1", str(prior or "") == "1"
+    cur = [str(x) for x in (prior or [])] if isinstance(prior, list) else []
+    return [d for d in cur if d not in ("index", "noindex")] + ["noindex"], "noindex" in cur
+
+
+def _same(plugin: str, got, want) -> bool:
+    if plugin == "yoast":
+        return str(got or "") == str(want or "")
+    return sorted(str(x) for x in (got or [])) == sorted(str(x) for x in (want or []))
+
+
+def _robots_helper(wp) -> tuple[str, str]:
+    """(seo plugin, "") when the helper can write the robots field here, else ("", why)."""
+    h = wp.helper() if hasattr(wp, "helper") else {}
+    if not h:
+        return "", "needs helper (not installed or not answering)"
+    if int(h.get("version") or 0) < HELPER_MIN_VERSION:
+        return "", f"needs helper version {HELPER_MIN_VERSION} (answers {h.get('version')}): run `aeo helper`"
+    plugin = h.get("seo_plugin")
+    if plugin not in ROBOTS_KEYS:
+        return "", "needs Yoast or Rank Math (the helper reports none)"
+    return plugin, ""
+
+
+def _read_state(wp, kind: str, pid: int) -> dict | None:
+    resp = wp.session.get(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,date_gmt,modified_gmt,status,link,meta"},
+                          timeout=40)
+    if resp.status_code in (401, 403, 404):
+        return None
+    resp.raise_for_status()
+    return resp.json() or None
+
+
+def _write_meta(wp, kind: str, pid: int, key: str, value) -> dict:
+    resp = wp.session.post(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta,modified_gmt"},
+                           json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60)
+    if resp.status_code in (400, 401, 403, 404):
+        return {"error": f"HTTP {resp.status_code}"}
+    resp.raise_for_status()
+    return resp.json() or {}
+
+
+def _live(url: str) -> tuple[bool | None, str]:
+    """live_noindex that never raises: an error is "could not be read", which reverts."""
+    try:
+        return live_noindex(url)
+    except Exception as exc:
+        return None, f"re-check failed: {type(exc).__name__}"
+
+
+def live_noindex(url: str) -> tuple[bool | None, str]:
+    """Does the live page serve a noindex robots meta (or X-Robots-Tag)? None when it could not be read."""
+    import secrets
+    from ..http import fetch, is_challenge
+    from ..page import parse
+    sep = "&" if "?" in url else "?"
+    f = fetch(f"{url}{sep}aeo_nc={secrets.token_hex(6)}", tries=2, timeout=30)
+    if f.status != 200 or is_challenge(f.status, f.headers, f.text):
+        return None, f"HTTP {f.status or f.error}"
+    return parse(url, f.text, f.status, f.headers).noindex, "HTTP 200"
+
+
+def _when_old(v, days: int, day: date) -> bool:
+    d = _day((v or "")[:10])
+    return d is not None and (day - d).days > days
+
+
+def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> dict:
+    """Set noindex on one page: re-read WordPress's dates and field, back up, write, re-check live, revert on failure."""
+    url, day = item["url"], ctx.day
+    rec = {"id": f"{KIND}-{norm_url(url)}-{day}", "date": str(day), "url": url, "why": why, "fix": KIND,
+           "evidence": item.get("evidence") or {}, "backlinks": BACKLINKS, "result": "planned"}
+    post = wp.find(url)
+    if not post:
+        return {**rec, "result": "skipped", "detail": "no published post or page at this address"}
+    kind, pid = post["kind"], post["id"]
+    if why == "utility" and kind != "pages":
+        return {**rec, "result": "skipped", "detail": "not a WordPress page"}
+    state = _read_state(wp, kind, pid)
+    key = ROBOTS_KEYS[plugin]
+    if not state or state.get("status") != "publish":
+        return {**rec, "result": "skipped", "detail": "not published, or not readable with this login"}
+    if norm_url(state.get("link") or "") != norm_url(url):
+        return {**rec, "result": "skipped", "detail": f"WordPress serves this post at {state.get('link')}"}
+    if why == "prune" and not _when_old(state.get("date_gmt"), MIN_AGE_DAYS, day):
+        return {**rec, "result": "skipped", "detail": f"WordPress says published {str(state.get('date_gmt'))[:10]}"}
+    if why == "prune" and not _when_old(state.get("modified_gmt"), EDIT_DAYS, day):
+        return {**rec, "result": "skipped", "detail": f"WordPress says edited {str(state.get('modified_gmt'))[:10]}"}
+    meta = state.get("meta")
+    if not isinstance(meta, dict) or key not in meta:
+        return {**rec, "result": "skipped", "detail": f"the helper does not expose {key} here (needs helper)"}
+    prior = meta.get(key)
+    new, already = _noindex_value(plugin, prior)
+    rec.update(post_id=pid, kind=kind, seo_plugin=plugin, key=key, before=prior, after=new,
+               published=str(state.get("date_gmt"))[:10], modified_before=state.get("modified_gmt"))
+    if already:
+        rec.update(result="already", detail="the field already says noindex")
+        _save_record(site.domain, rec)
+        return rec
+    backup = store.path("backups", site.domain, f"{pid}-{day}-{KIND}.json")
+    if not backup.exists():
+        store.write_json(backup, {"post_id": pid, "kind": kind, "url": url, "key": key, "value": prior, "seo_plugin": plugin})
+    rec["backup"] = str(backup.relative_to(store.path())).replace("\\", "/")
+    rec["result"] = "saving"
+    _save_record(site.domain, rec)          # on file before the write: a crash still counts against the cap
+    try:
+        got = _write_meta(wp, kind, pid, key, new)
+    except Exception as exc:
+        got = {"error": f"{type(exc).__name__}: {str(exc)[:120]}"}
+    ok_write = not got.get("error") and _same(plugin, (got.get("meta") or {}).get(key), new)
+    rec["modified_after"] = got.get("modified_gmt")
+    if ok_write and rec["modified_after"] and rec["modified_before"] and rec["modified_after"] != rec["modified_before"]:
+        rec["date_moved"] = True
+    live, how = _live(url) if ok_write else (None, got.get("error") or "the answer did not show the value")
+    if ok_write and not live:   # a page cache may still hold the old copy for a moment: one more look
+        _sleep(RECHECK_WAIT_S)
+        live, how = _live(url)
+    rec["recheck"] = how
+    if ok_write and live:
+        rec["result"] = "noindexed"
+        _save_record(site.domain, rec)
+        return rec
+    # anything but a confirmed noindex: put the old value back
+    rec["revert"] = _revert(wp, plugin, kind, pid, key, prior)
+    rec["result"] = "reverted" if rec["revert"] == "restored" else "revert_failed"
+    rec["detail"] = "the live page did not serve noindex after the save" if ok_write else f"the save failed ({how})"
+    _save_record(site.domain, rec)
+    if rec["result"] == "revert_failed":
+        store.add_action(site.domain, f"put the robots field of {urlsplit(url).path} back to {prior!r}: the engine's revert failed",
+                         f"fix:{KIND}", "owner", link=url, evidence=f"backup {rec['backup']}", when=day)
+    return rec
+
+
+def _revert(wp, plugin: str, kind: str, pid: int, key: str, prior) -> str:
+    empty = prior in (None, "", [])
+    try:
+        got = _write_meta(wp, kind, pid, key, None if empty else prior)
+    except Exception as exc:
+        return f"failed: {type(exc).__name__}"
+    if got.get("error"):
+        return f"failed: {got['error']}"
+    now = (got.get("meta") or {}).get(key)
+    return "restored" if (_same(plugin, now, prior) or (empty and now in (None, "", [], "0"))) else f"failed: field now {now!r}"
+
+
+def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
+    day = ctx.day
+    enabled = KIND in ctx.cfg.fixes_for(site)
+    if not site.wordpress:
+        return {"planned": 0, "reason": "not WordPress"}
+    p = plan(site, day, read_nav=True)
+    picks = p["picks"]
+    out = {"share": p["share"], "planned": len(picks), "utility": len(p["utility"]), "applied": 0,
+           "blockers": p["blockers"], "skipped": p["skipped"]}
+    if p.get("waiting_for_ga4"):
+        out["waiting_for_ga4"] = len(p["waiting_for_ga4"])
+    store.write_json(store.data("prune", "plans", f"{site.domain}.json"),
+                     {"date": str(day), **{k: v for k, v in p.items() if k != "picks"}, "picks": picks})
+    items = [dict(i, why="prune") for i in picks] + [{"url": u, "why": "utility", "evidence": {"utility_page": True}}
+                                                    for u in p["utility"]]
+    if not items:
+        return out
+    from ..wp import auth_for, WordPress
+    reason = ""
+    if not enabled:
+        reason = f"{KIND} is not switched on for this site (report only)"
+    elif not apply:
+        reason = "dry run"
+    elif not auth_for(site.domain):
+        reason = f"no WP_AUTH_{re.sub(r'[^A-Za-z0-9]', '_', site.domain).upper()} secret"
+    elif site.domain in control.settings()["paused"]:
+        reason = "site paused"
+    else:
+        from . import updates
+        held, why = updates.evaluation_hold(day, site.domain)
+        if held:
+            reason = f"Google update hold: {why}"
+    if reason:
+        out["reason"] = reason
+        return out
+    recs = records(site.domain)
+    done_before = {norm_url(r["url"]) for r in recs if r.get("result") in ("noindexed", "already", "unpruned")}
+    # a page written today, reverted in the last RETRY_DAYS, or put back by the owner is not tried again
+    recent = {norm_url(r["url"]) for r in recs if r.get("result") in WRITTEN
+              and str(r.get("date", "")) >= str(day - timedelta(days=RETRY_DAYS))}
+    items = [i for i in items if norm_url(i["url"]) not in done_before | recent]
+    left = CAP_PER_DAY - written_today(site.domain, day)
+    if left <= 0:
+        out["reason"] = f"daily cap of {CAP_PER_DAY} reached"
+        return out
+    wp = WordPress(site.domain)
+    plugin, why = _robots_helper(wp)
+    if not plugin:
+        out["reason"] = why
+        ctx.log(f"[{site.domain}] prune: {len(items)} pages qualify; {why}")
+        return out
+    check = validate(action_plan(site, day, items))
+    if check.get("status") == "blocked":
+        out["reason"] = "blocked by the action-plan safety check: " + "; ".join(check.get("errors", []))[:300]
+        return out
+    results = []
+    for item in items:
+        if left <= 0:
+            break
+        if site.domain in control.settings()["paused"]:
+            break
+        try:
+            rec = noindex_one(ctx, site, wp, plugin, item, item["why"])
+        except Exception as exc:   # one page failing never stops the rest; a write that may have landed counts
+            rec = {"url": item["url"], "result": "failed", "detail": f"{type(exc).__name__}: {str(exc)[:160]}"}
+            ctx.log(f"[{site.domain}] prune {item['url']}: {rec['detail']}")
+        results.append(rec)
+        if rec.get("result") in WRITTEN or rec.get("result") == "failed":
+            left -= 1
+        if rec.get("date_moved"):
+            ctx.log(f"[{site.domain}] prune: the save moved {item['url']}'s modified date; no more prune writes this run")
+            break
+    out["applied"] = sum(1 for r in results if r.get("result") == "noindexed")
+    out["reverted"] = sum(1 for r in results if r.get("result") in ("reverted", "revert_failed"))
+    out["results"] = [{k: r.get(k) for k in ("url", "result", "detail")} for r in results]
+    _resolve_utility(site, day, p["utility"])
+    lines = ["*Do next*", f"1. owner: glance at the {out['applied']} noindexed pages in data/prune/{site.domain}.json; "
+             f"`python -m aeo unprune <url> --site {site.domain}` puts one back" if out["applied"] else
+             "1. nothing to do", f"*Prune — {store.fmt_short(day)}* · index share {p['share']:.0%} · "
+             f"{out['applied']} noindexed, {out['reverted']} reverted, {len(picks)} qualified"]
+    lines += [f"{r['result']}: {urlsplit(r['url']).path}" for r in results[:8]]
+    publish(ctx, "prune", site, lines)
+    store.log_run("prune", site.domain, f"{out['applied']} noindexed, {out['reverted']} reverted of {len(items)}", day)
+    return out
+
+
+def _resolve_utility(site: Site, day: date, urls: list[str]) -> None:
+    """The utility ask: note what the engine noindexed; close it once every utility URL it lists is handled."""
+    if not urls:
+        return
+    done = {norm_url(r["url"]) for r in records(site.domain) if r.get("why") == "utility" and r.get("result") in ("noindexed", "already")}
+    handled = [u for u in urls if norm_url(u) in done]
+    rec = store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}
+    rest = [p["url"] for p in rec.get("pages") or [] if p.get("bucket") == "utility" and norm_url(p["url"]) not in done]
+    for a in store.open_actions(site.domain):
+        if a.get("key") != "index-utility_in_sitemap" or not handled:
+            continue
+        note = f"prune noindexed {len(handled)} utility pages ({', '.join(urlsplit(u).path for u in handled[:4])})"
+        if not rest:
+            store.close_action(a["id"], day, note)
+            continue
+        head = str(a.get("evidence", "")).split(" · prune noindexed")[0]
+        text = f"{head} · {note}; left for the owner: {', '.join(urlsplit(u).path for u in rest[:4])}".strip(" ·")
+        if text != a.get("evidence"):
+            store.update_action(a["id"], evidence=text)
+
+
+def revert_page(ctx: Ctx, site: Site, url: str, apply: bool = True) -> dict:
+    """Put the robots field of a pruned page back to the value its record holds (owner-dispatched: `aeo unprune`)."""
+    from ..wp import WordPress
+    rec = next((r for r in reversed(records(site.domain)) if norm_url(r.get("url", "")) == norm_url(url)
+                and r.get("result") in ("noindexed", "revert_failed")), None)
+    if rec is None:
+        return {"url": url, "result": "absent", "detail": "no noindex by the engine on record for this address"}
+    if not apply:
+        return {"url": url, "result": "planned", "before": rec.get("before")}
+    wp = WordPress(site.domain)
+    res = _revert(wp, rec["seo_plugin"], rec["kind"], rec["post_id"], rec["key"], rec.get("before"))
+    rec = {**rec, "result": "unpruned" if res == "restored" else "revert_failed", "unpruned": str(ctx.day), "revert": res}
+    _save_record(site.domain, rec)
+    return {"url": url, "result": rec["result"], "detail": res}

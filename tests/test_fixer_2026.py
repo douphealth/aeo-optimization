@@ -420,11 +420,12 @@ def test_the_helper_plugin_does_what_the_contract_says_and_nothing_else():
     php = (ROOT / "infra" / "wordpress" / "aeo-engine-helper.php").read_text(encoding="utf-8")
     assert php.startswith("<?php") and "defined('ABSPATH') || exit;" in php
     assert "register_rest_route('aeo/v1', '/ping'" in php and "current_user_can('edit_posts')" in php
-    assert "'features'   => array('keep_modified', 'seo_meta')" in php and "'yoast'" in php and "'rankmath'" in php
+    assert "'features'   => array('keep_modified', 'seo_meta', 'robots')" in php and "'yoast'" in php and "'rankmath'" in php
     assert "rest_pre_insert_{$aeo_engine_type}" in php and "get_param('aeo_keep_modified')" in php
     assert "current_user_can('edit_post', $prepared->ID)" in php and "add_filter('wp_insert_post_data'" in php
     assert "post_modified_gmt" in php
-    for key in ("_yoast_wpseo_title", "_yoast_wpseo_metadesc", "rank_math_title", "rank_math_description"):
+    for key in ("_yoast_wpseo_title", "_yoast_wpseo_metadesc", "rank_math_title", "rank_math_description",
+                "_yoast_wpseo_meta-robots-noindex", "rank_math_robots"):
         assert f"'{key}'" in php
     # the SEO plugin's own sanitizer stays in charge; otherwise one that keeps %%template%% variables (no octet step)
     uncommented = re.sub(r"//[^\n]*", "", re.sub(r"/\*.*?\*/", "", php, flags=re.S))

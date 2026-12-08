@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: AEO engine helper
- * Description: Lets the AEO engine (douphealth/aeo-optimization) save markup and link fixes without moving a post's modified date, and write the Yoast or Rank Math SEO title and description over the REST API. Nothing else.
- * Version: 2
+ * Description: Lets the AEO engine (douphealth/aeo-optimization) save markup and link fixes without moving a post's modified date, and write the Yoast or Rank Math SEO title, description and noindex setting over the REST API. Nothing else.
+ * Version: 3
  *
  * Install: copy this file to wp-content/mu-plugins/ (must-use plugins load by themselves), or run
  * infra/install_helper.py, which adds it as a Code Snippets snippet where that plugin is installed.
@@ -19,6 +19,13 @@
  *   so an approved title or description can be saved without pasting it into wp-admin. Only users who may edit
  *   the post can change them. The values are the ones the page already shows in its <head>. The SEO plugin's own
  *   sanitizer stays in charge of its fields, so template variables such as %%date%% are kept.
+ * - robots (version 3): registers the SEO plugin's per-post noindex field for posts and pages in the REST API, the
+ *   same way and under the same rule (only users who may edit the post): Yoast's _yoast_wpseo_meta-robots-noindex
+ *   ("1" noindex, "2" index, "0" or unset the site default) and Rank Math's rank_math_robots (a list such as
+ *   ["noindex"]). The engine's pruning step (aeo/modules/prune.py) sets noindex on pages with no search, analytics
+ *   or AI traffic over the stored history, keeps a backup of the old value and puts it back when the live page does
+ *   not then serve a noindex robots meta. Writing the same value twice changes nothing. The SEO plugin's own
+ *   sanitizer stays in charge where it registers one; otherwise only the plugin's documented values are stored.
  *
  * It adds no settings, tables, options, cron jobs or front-end output.
  */
@@ -27,7 +34,7 @@ defined('ABSPATH') || exit;   // never run when the file is requested directly
 
 // The guard lets the file and a Code Snippets copy coexist: the second one to load does nothing.
 if (!defined('AEO_ENGINE_HELPER_VERSION')) {
-    define('AEO_ENGINE_HELPER_VERSION', 2);   // 2: SEO fields keep their template variables (%%date%%, %category%)
+    define('AEO_ENGINE_HELPER_VERSION', 3);   // 2: SEO fields keep their template variables (%%date%%, %category%); 3: robots (noindex)
 
     add_action('rest_api_init', function () {
         register_rest_route('aeo/v1', '/ping', array(
@@ -44,7 +51,7 @@ if (!defined('AEO_ENGINE_HELPER_VERSION')) {
                 }
                 return rest_ensure_response(array(
                     'version'    => AEO_ENGINE_HELPER_VERSION,
-                    'features'   => array('keep_modified', 'seo_meta'),
+                    'features'   => array('keep_modified', 'seo_meta', 'robots'),
                     'seo_plugin' => $seo,
                 ));
             },
@@ -115,6 +122,39 @@ if (!defined('AEO_ENGINE_HELPER_VERSION')) {
                 }
                 register_post_meta($type, $key, $args);
             }
+            // robots: Yoast's noindex switch, a string of its documented values only
+            $args = array(
+                'type'          => 'string',
+                'single'        => true,
+                'show_in_rest'  => true,
+                'auth_callback' => function ($allowed, $meta_key, $post_id) {
+                    return current_user_can('edit_post', $post_id);
+                },
+            );
+            if (!has_filter('sanitize_post_meta__yoast_wpseo_meta-robots-noindex')) {
+                $args['sanitize_callback'] = function ($value) {
+                    $value = is_scalar($value) ? trim((string) $value) : '';
+                    return in_array($value, array('0', '1', '2'), true) ? $value : '';
+                };
+            }
+            register_post_meta($type, '_yoast_wpseo_meta-robots-noindex', $args);
+            // robots: Rank Math's directive list (stored as an array), its documented directives only
+            $args = array(
+                'type'          => 'array',
+                'single'        => true,
+                'show_in_rest'  => array('schema' => array('type' => 'array', 'items' => array('type' => 'string'))),
+                'auth_callback' => function ($allowed, $meta_key, $post_id) {
+                    return current_user_can('edit_post', $post_id);
+                },
+            );
+            if (!has_filter('sanitize_post_meta_rank_math_robots')) {
+                $args['sanitize_callback'] = function ($value) {
+                    $known = array('index', 'noindex', 'follow', 'nofollow', 'noarchive', 'noimageindex', 'nosnippet');
+                    $value = is_array($value) ? array_filter($value, 'is_scalar') : array();
+                    return array_values(array_unique(array_intersect(array_map('strval', $value), $known)));
+                };
+            }
+            register_post_meta($type, 'rank_math_robots', $args);
         }
     }, 99);
     unset($aeo_engine_seo_text);
