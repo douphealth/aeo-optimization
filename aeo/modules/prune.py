@@ -9,8 +9,14 @@ backup and in data/prune/<domain>.json, and `python -m aeo unprune <url> --site 
 
 A page is picked only on a site whose Google index share (data/indexation/<domain>.json `rate`) is under 50%, and
 only when ALL of these hold, each from stored data (a source that is missing blocks the site; nothing is assumed 0):
-  - published more than 180 days ago, and not edited in the last 90 days (WordPress's own dates, re-read before the
-    write; the helper keeps the engine's own edits from moving the modified date);
+  - published more than 180 days ago, and not edited by the owner in the last 90 days (WordPress's own dates, re-read
+    before the write). A modified date within 90 days counts as the owner's unless an engine save explains it
+    (engine_saves): one of this engine's automatic fixes (data/fixes) or date-moving prune writes, or a sibling's save
+    read through the run's coordination (aeo/coord.py), within EXPLAIN_DAYS of it. Refreshes and seo_meta writes are
+    the owner's words and never explain an edit; a sibling whose saves cannot be read per post explains nothing.
+    Before the write, every WordPress revision of the last 90 days must be matched one to one by an engine save
+    too (the modified date shows only the newest edit: an owner edit before an engine save would hide behind it),
+    and a post whose revisions cannot be read, or that keeps none, is left;
   - 0 Google clicks and under 20 impressions over the full stored Search Console history: the 16-month weekly page
     file (gsc_page_weekly_16m.csv) plus the daily page rows after it (gsc_page_daily.csv, which must reach back to
     the 16-month file's end and forward to within GSC_MAX_AGE_DAYS) and the 28-day windows, so a page that had clicks
@@ -44,8 +50,9 @@ import re
 import subprocess
 import sys
 import tempfile
-from collections import Counter
-from datetime import date, datetime, timedelta
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -88,6 +95,18 @@ VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" 
 BACKLINKS = "not checked (no backlink data in the engine)"
 RECHECK_WAIT_S = 5
 RETRY_DAYS = 7                # a reverted page waits this long before another try
+# An engine save explains a modified date this many days either side of it, when either side is only a day: the
+# crawled date is the site's local day (article:modified_time), this engine's records date the run in sites.yaml's
+# time zone, a sibling's in its own, WordPress's revisions and modified_gmt are UTC.
+EXPLAIN_DAYS = 1
+SAVE_WINDOW = timedelta(minutes=15)   # a save stamped with its time ("at", UTC) and the date it set (as publish_index)
+# this engine's automatic fixes: markup and links, never the owner's words. A refresh (owner-approved and
+# fact-checked) and seo_meta (the owner's title or description) are owner edits; duplicate_draft changes another copy
+ENGINE_FIXES = frozenset({"faq_schema", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect",
+                          "internal_404", "unlink"})
+FIELD_ONLY_FIXES = frozenset({"meta_trim"})   # write a field through the helper, not the post: WordPress keeps no revision
+SAVED_RESULTS = ("saved", "live", "unverified", "unconfirmed")   # fixer results whose save may have landed
+REVISIONS_PER_PAGE = 100
 _sleep = __import__("time").sleep
 
 
@@ -307,13 +326,168 @@ def nav_urls(site: Site, html: str | None = None) -> set[str] | None:
     return out
 
 
+# ---------------- engine saves: which edits are not the owner's ----------------
+
+@dataclass(frozen=True)
+class Save:
+    """One engine save of a post. `at`: its UTC time when the record has one; `moves`: it may have moved the modified
+    date (a save that kept it cannot explain one); `revision`: it saved the post itself, so WordPress kept a revision."""
+    day: date
+    who: str
+    what: str
+    at: datetime | None = None
+    moves: bool = True
+    revision: bool = True
+
+    def label(self) -> str:
+        return f"{self.who} {self.what} {self.at.isoformat(timespec='minutes') if self.at else self.day}".replace("+00:00", "Z")
+
+
+def _utc(v) -> datetime | None:
+    """An ISO date-time as UTC: a trailing Z or offset is honoured, none means UTC (WordPress's *_gmt fields)."""
+    s = str(v or "")
+    if s[10:11] != "T":
+        return None
+    try:
+        t = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t.astimezone(timezone.utc) if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def engine_saves(domain: str) -> tuple[dict[str, set[Save]], list[str]]:
+    """Every engine save on record for the site, by norm URL and by "post:<id>", and notes on the saves that could
+    not be read (those edits keep counting as the owner's). Read: this engine's automatic fixes (data/fixes, results
+    whose save may have landed), its prune writes that moved the date, and the siblings' saves through this run's
+    coordination (coord.active(); none outside a run). A sibling's rows are one save per post and day: two changes
+    it logs for one save must never explain two revisions."""
+    from .. import coord
+    out: dict[str, set[Save]] = defaultdict(set)
+
+    def add(url: str, pid, s: Save) -> None:
+        if url:
+            out[norm_url(url)].add(s)
+        if str(pid or "").strip():
+            out[f"post:{str(pid).strip()}"].add(s)
+
+    for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
+        d = _day(r.get("date")) if isinstance(r, dict) else None
+        if d and r.get("fix") in ENGINE_FIXES and r.get("result") in SAVED_RESULTS and (r.get("url") or r.get("post_id")):
+            # a save that kept the date set nothing, and the revision WordPress made of it carries the kept (older)
+            # date, a copy of an earlier revision's: it explains neither the modified date nor a revision
+            moves = r.get("kept_modified") is not True
+            add(r.get("url") or "", r.get("post_id"), Save(d, "this engine", str(r["fix"]), _utc(r.get("at")), moves=moves,
+                                                           revision=moves and r["fix"] not in FIELD_ONLY_FIXES))
+    for r in records(domain):
+        d = _day(r.get("date"))
+        if d and r.get("date_moved") and (r.get("url") or r.get("post_id")):
+            add(r.get("url") or "", r.get("post_id"), Save(d, "this engine", KIND, _utc(r.get("modified_after")), revision=False))
+    notes: list[str] = []
+    co = coord.active()
+    if co is None:
+        notes.append("sibling engines' saves not read (no run coordination): their edits count as the owner's")
+        return out, notes
+    try:
+        rows: dict[tuple, set[str]] = defaultdict(set)
+        for c in co.siblings(domain):
+            d = _day(c.day)
+            if c.kind == "edit" and c.repo != co.repo and c.exact and d and (c.url or c.post_id):
+                rows[(c.repo, c.post_id or "", norm_url(c.url) if c.url else "", d)].add(c.detail or "save")
+        for (repo, pid, url, d), what in rows.items():
+            # an SEO-copy change may write only a field (no revision): on its own it explains no revision
+            add(url, pid, Save(d, repo.rsplit("/", 1)[-1], "+".join(sorted(what)),
+                               revision=any(not w.lower().startswith("seo") for w in what)))
+        for repo in co.unknown(domain, {"edit"}):
+            notes.append(f"{repo.rsplit('/', 1)[-1]} saves posts but publishes no per-post record this run "
+                         f"({co.status(domain).get(repo, {}).get('note') or 'unreadable'}): its edits count as the owner's")
+    except Exception as exc:   # coordination never stops a run: unread saves explain nothing
+        notes.append(f"sibling saves unreadable ({type(exc).__name__}): their edits count as the owner's")
+    return out, notes
+
+
+def page_saves(saves: dict[str, set[Save]], url: str, post_id=None) -> set[Save]:
+    got = set(saves.get(norm_url(url), ()))
+    if post_id:
+        got |= saves.get(f"post:{post_id}", set())
+    return got
+
+
+def _near(s: Save, d: date | None = None, t: datetime | None = None) -> bool:
+    """Could save `s` have set this date? With both times known, within SAVE_WINDOW; else within EXPLAIN_DAYS days."""
+    if t is not None and s.at is not None:
+        return abs(t - s.at) <= SAVE_WINDOW
+    d = d or (t.date() if t else None)
+    return d is not None and abs((s.day - d).days) <= EXPLAIN_DAYS
+
+
+def explained_by(saves, d: date | None = None, t: datetime | None = None) -> Save | None:
+    """The engine save, among those that may have moved the date, nearest to the modified date `d` (a day) or `t` (UTC)."""
+    best = [s for s in saves if s.moves and _near(s, d, t)]
+    ref = t.date() if t else d
+    return min(best, key=lambda s: (abs((s.day - ref).days), s.label())) if best else None
+
+
+def _revisions(wp, kind: str, pid: int) -> list[datetime] | None:
+    """The UTC times of the post's revisions (newest REVISIONS_PER_PAGE), None when they cannot be read."""
+    try:
+        resp = wp.session.get(f"{wp.base}/{kind}/{pid}/revisions", params={"context": "edit", "per_page": REVISIONS_PER_PAGE,
+                                                                           "_fields": "id,date_gmt"}, timeout=40)
+        if resp.status_code != 200 or not isinstance(resp.json(), list):
+            return None
+        times = [_utc(r.get("date_gmt")) for r in resp.json() if isinstance(r, dict)]
+    except Exception:
+        return None
+    return None if any(t is None for t in times) else times
+
+
+def owner_edit(wp, kind: str, pid: int, state: dict, saves: set[Save], day: date) -> tuple[str, str]:
+    """(why the post counts as edited by the owner within EDIT_DAYS or '', the engine saves that explain its dates).
+    The modified date must be old, or explained by an engine save; then every revision WordPress kept within
+    EDIT_DAYS must be matched one to one by an engine save that saved the post (a revision no save explains is an
+    edit by someone else, maybe hidden behind a later engine save). No revisions at all, or none readable: left."""
+    mod = _utc(state.get("modified_gmt"))
+    if mod is None:
+        return f"WordPress says edited {str(state.get('modified_gmt'))[:10] or '(no date)'}", ""
+    if (day - mod.date()).days > EDIT_DAYS:
+        return "", ""
+    by = explained_by(saves, t=mod)
+    if by is None:
+        return f"WordPress says edited {mod.date()} and no engine save explains it", ""
+    revs = _revisions(wp, kind, pid)
+    if revs is None:
+        return f"edited {mod.date()} by {by.label()}, but WordPress's revisions could not be read: an earlier owner edit is not ruled out", ""
+    if not revs:
+        return f"edited {mod.date()} by {by.label()}, but WordPress keeps no revisions of this post: an earlier owner edit is not ruled out", ""
+    # a save that kept the modified date leaves a revision dated like the one before it: one revision per time
+    recent = sorted({t for t in revs if (day - t.date()).days <= EDIT_DAYS}, reverse=True)
+    if len(revs) >= REVISIONS_PER_PAGE and all((day - t.date()).days <= EDIT_DAYS for t in revs):
+        return f"{len(revs)}+ WordPress revisions within {EDIT_DAYS} days: not all checked", ""
+    pool, used = [s for s in saves if s.revision], []
+    for t in recent:
+        cands = [s for s in pool if _near(s, t=t)]
+        if not cands:
+            return f"a WordPress revision of {t:%Y-%m-%d %H:%M} UTC that no engine save explains (edited by the owner?)", ""
+        m = min(cands, key=lambda s: (s.at is None, abs((s.day - t.date()).days), s.label()))
+        pool.remove(m)
+        used.append(m)
+    return "", "; ".join(dict.fromkeys([by.label()] + [s.label() for s in used]))
+
+
+def _tally(c: Counter, key: str) -> bool:
+    c[key] += 1
+    return False
+
+
 def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, blocked: set, nav: set | None,
-           ga4: bool = True) -> tuple[list[dict], Counter]:
+           ga4: bool = True, saves: dict | None = None, explained: Counter | None = None) -> tuple[list[dict], Counter]:
     """The pages that meet every criterion, weakest first, and a count of why the others were left. `nav` None means
     the navigation was not read: every page is then left. `ga4` False leaves the GA4 check out (only to report how
-    many pages wait for that data; never used for a write)."""
+    many pages wait for that data; never used for a write). `saves` (engine_saves) explain modified dates that are
+    not the owner's; without it every edit counts. `explained` counts, by engine, the pages whose recent modified
+    date an engine save explained."""
     links_in = inlinks(audit_rows)
     picked, why = [], Counter()
+    saves = saves or {}
     for k, r in audit_rows.items():
         url = (r or {}).get("url") or ""
         if not url:
@@ -325,6 +499,9 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
         cls = t.get("triage_classification", "")
         pub, mod = _day(r.get("published")), _day(r.get("modified"))
         inl = max(int(r.get("inlinks") or 0), links_in.get(nk, 0))
+        by = None
+        if mod is not None and (day - mod).days <= EDIT_DAYS:
+            by = explained_by(page_saves(saves, url, r.get("post_id")), d=mod)
         if r.get("status") != 200:
             why["not answering 200"] += 1
         elif r.get("final_url") and norm_url(r["final_url"]) != nk:
@@ -339,8 +516,10 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
             why["published date unknown"] += 1
         elif (day - pub).days <= MIN_AGE_DAYS:
             why[f"published within {MIN_AGE_DAYS} days"] += 1
-        elif mod is not None and (day - mod).days <= EDIT_DAYS:
+        elif mod is not None and (day - mod).days <= EDIT_DAYS and by is None:
             why[f"edited within {EDIT_DAYS} days"] += 1
+        elif by is not None and explained is not None and _tally(explained, by.who):
+            pass   # never taken: counts the pages an engine save let past the edit check
         elif e["google_clicks"] > 0 or e["google_clicks_16m"] > 0:
             why["Google clicks in the stored history"] += 1
         elif e["google_impressions"] >= MAX_IMPRESSIONS:
@@ -365,7 +544,8 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
             if not ga4:
                 e["ga4_visits_90d"] = "not available"
             picked.append({"url": url, "evidence": {**e, "words": words, "triage_class": cls or "", "published": str(pub),
-                                                    "modified": str(mod) if mod else "", "internal_inlinks": inl,
+                                                    "modified": str(mod) if mod else "",
+                                                    "modified_by": by.label() if by else "", "internal_inlinks": inl,
                                                     "backlinks": BACKLINKS}})
     picked.sort(key=lambda p: (p["evidence"]["google_impressions"], p["evidence"]["internal_inlinks"],
                                p["evidence"]["words"] or 0, p["url"]))
@@ -391,7 +571,9 @@ def triage_rows(domain: str) -> dict:
 
 def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = True) -> dict:
     """What prune would do on this site today, without writing: {"share", "blockers", "picks", "skipped", "utility",
-    and "waiting_for_ga4" (pages meeting every criterion but the GA4 one, when only GA4 data is missing)}."""
+    "engine_edits" ({"explained": {engine: pages whose recent modified date its save explained}, "not_read": [engines
+    whose saves could not be read, so their edits counted as the owner's]}), and "waiting_for_ga4" (pages meeting
+    every criterion but the GA4 one, when only GA4 data is missing)}."""
     share = index_share(site.domain)
     out = {"share": share, "blockers": [], "picks": [], "skipped": {}, "utility": utility_pages(site.domain)}
     if share is None:
@@ -403,9 +585,13 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     ev, blockers = load_evidence(site.domain, day)
     tri, blocked = triage_rows(site.domain), blocked_urls(site.domain)
+    saves, notes = engine_saves(site.domain)
+    out["engine_edits"] = {"explained": {}, "not_read": notes}
     ga4_only = bool(blockers) and all(b.startswith(("no GA4", "GA4")) for b in blockers)
     # the homepage is read only when a page is left after every other check (and the data allows a pick or a report)
-    loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False)
+    loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False, saves=saves,
+                        explained=(explained := Counter()))
+    out["engine_edits"]["explained"] = dict(explained)
     nav: set | None = set()
     if loose and (not blockers or ga4_only):
         nav = nav_urls(site, nav_html) if read_nav else None
@@ -413,14 +599,14 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
             blockers.append("homepage did not answer: navigation links not read")
             ga4_only = False
         else:
-            loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False)
+            loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves)
     out["blockers"] = blockers
     if ga4_only:
         out["waiting_for_ga4"] = loose
     if blockers:   # why each page would be left, every check but GA4 (for the report; nothing is picked)
         out["skipped"] = {"site blocked": len(audit_rows), **{f"without GA4: {k}": v for k, v in why.items()}}
         return out
-    out["picks"], why = select(site, day, audit_rows, tri, ev, blocked, nav=nav)
+    out["picks"], why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, saves=saves)
     out["skipped"] = dict(why)
     return out
 
@@ -594,8 +780,13 @@ def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> 
         return {**rec, "result": "skipped", "detail": f"WordPress serves this post at {state.get('link')}"}
     if why == "prune" and not _when_old(state.get("date_gmt"), MIN_AGE_DAYS, day):
         return {**rec, "result": "skipped", "detail": f"WordPress says published {str(state.get('date_gmt'))[:10]}"}
-    if why == "prune" and not _when_old(state.get("modified_gmt"), EDIT_DAYS, day):
-        return {**rec, "result": "skipped", "detail": f"WordPress says edited {str(state.get('modified_gmt'))[:10]}"}
+    if why == "prune":
+        saves, _ = engine_saves(site.domain)
+        edited, engine = owner_edit(wp, kind, pid, state, page_saves(saves, url, pid), day)
+        if edited:
+            return {**rec, "result": "skipped", "detail": edited}
+        if engine:
+            rec["edits_by_engines"] = engine
     meta = state.get("meta")
     if not isinstance(meta, dict) or key not in meta:
         return {**rec, "result": "skipped", "detail": f"the helper does not expose {key} here (needs helper)"}
