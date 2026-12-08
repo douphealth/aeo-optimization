@@ -784,23 +784,42 @@ into the strongest one on the topic, then redirect the old addresses; reversible
 - Step `seo-auto` (`python -m aeo seo-auto [--apply]`), in the morning chain after the fixer, prune and consolidate
   where a site has either kind switched on; writes only from the autopilot or `--apply`, never with `--no-fix`. Each
   kind is a fix switch of its own (control.FIXES, the control API, the dashboard's toggles) with a daily cap per site
-  (`seo_title.daily_cap` / `seo_description.daily_cap` in sites.yaml, default 5 pages).
-- Candidates: Search Console page x query rows (data/search, 28 days, positions 1-20, branded queries left out) and
-  the crawler's audit. Reasons per field: `ctr` (100+ impressions, CTR under half what the positions earn, 2+ clicks
-  short; what a position earns is the lower of the site's own non-branded CTR there, from 300+ impressions over 5+
-  pages, and gsc's industry curve), `missing`, `truncated` (title over 60 characters or ending in an ellipsis;
-  description ending in one or over fixer.DESC_MAX), `no_query` (the field lacks a word of the page's top
-  non-branded query with 10+ impressions). Never: a page with an open or recent refresh, a page the owner gave a
-  title or description (any `seo_meta` / `seo_meta_revert` record or a pending `seo_meta` decision), a field this
-  module wrote within 90 days or that was ever reverted, a post the engine or a sibling saved within
-  fixer.EDIT_HOLD_DAYS, a site that is paused or under an update hold, or a page whose SEO plugin field differs from
-  what it serves.
-- Text: deterministic first (`compose_title`: the query's words as the page phrases them leading the current title,
-  the site's brand suffix kept; truncated: only the brand suffix goes; missing: the H1. `compose_description`: the
-  page's first answer-like running-text sentence(s), whole, 70-155 characters; a written description is never
-  swapped for a page sentence). With a drafting provider (C3a), on pages that are neither YMYL nor product pages, a
-  model proposal is used only when it passes the same `grounding_problem` (tier_a._new_facts plus: no claim word,
-  superlative or comparative, number, address, first person or year that the page or the current field lacks). The
+  (`seo_title.daily_cap` / `seo_description.daily_cap` in sites.yaml, default 5 pages) and the reasons it acts on
+  (`<kind>.reasons`, default all). Defaults since the review of 2026-12-09: `seo_title` off (the owner switches it on
+  per site); `seo_description` on with `reasons: [missing]`.
+- Candidates: Search Console page x query rows (data/search, 28 days, positions 1-20, branded queries left out: the
+  brand written as one word or an owner brand term anywhere as a whole word, a brand written as ordinary words only as
+  the whole query or with navigational words) and the crawler's audit. Every reason needs 50+ non-branded
+  impressions at measured positions behind it, a missing field too. Reasons per field: `ctr` (100+ such impressions,
+  fewer than half the expected clicks, 2+ short and Poisson P(X <= clicks | expected) < 0.05; expected = gsc's
+  industry curve at the exact position times the site's own non-branded clicks / curve-expected clicks, shrunk toward
+  1 by 20 clicks, at most 1, without the page itself; a site with under 5 such clicks gets no verdict: suppression,
+  not a snippet problem), `missing`, `truncated` (a title over 60 characters only by its brand suffix; a description
+  ending in an ellipsis; a long hand-set one is meta_trim's), `no_query` (the field lacks a word of the page's top
+  non-branded query with 10+ impressions; a title never for a query that is the top query of two pages). Never: a
+  page about the site or a utility or listing page (prune.TRUST, prune.UTILITY_TYPES, faq, blog, methodology,
+  category, tag, archive), a page in any prune or consolidate record or plan that is not undone, skipped or failed, a
+  page with an open or recent refresh, a page the owner gave a title or description (any `seo_meta` /
+  `seo_meta_revert` record or a pending `seo_meta` decision), a field this module wrote within 90 days or that was
+  ever reverted, a post the engine or a sibling saved within fixer.EDIT_HOLD_DAYS, a site that is paused or under an
+  update hold, a page whose SEO plugin field differs from what it serves, a page the live re-read finds noindex.
+- Text: deterministic first. `compose_title`: with `no_query` the query's words as a heading (H1-H3) or a page
+  sentence with no negation, myth, claim or hearsay writes them, a question only whole with its "?", capitals not
+  kept, leading the current title or its leading part (the current title always stays; never the query alone), never
+  on a YMYL or product page (tier_a.is_ymyl / is_product); `truncated`: only the brand suffix goes, and not when it is
+  the site's consistent pattern; `missing`: the H1. `compose_description`: the page's first answer-like running-text
+  sentence(s) about the page's topic (a content word of the H1, title or main query), 70-155 characters, never a
+  disclaimer, disclosure (tier_a.disclosure), author line, breadcrumb, a sentence reporting or refuting a claim, a
+  paragraph with a shortcode or "[", or the engine's own answer or summary block; a 156+ character sentence is cut
+  at a clause end that drops no qualifier (but, only, unless, if...); a written description is never swapped for a
+  page sentence. With a drafting provider (C3a), on pages that are neither YMYL nor product pages, a model proposal
+  is used only when it passes `grounding_problem`. Every text, AI or not: no markup or ellipsis, no year or first
+  person the current field lacks, tier_a.fact_problem (address, number, quantity with its unit, name, claim word,
+  superlative, comparative all on the page), tier_a._new_facts; a description's every sentence restates one page
+  sentence or two adjacent ones (tier_a._span_problem: same words in the page's order, the same negations on the same
+  words), never one that reports, refutes or asks; a title's every part (the brand suffix aside) restates a heading,
+  a part of the current title or a plain page sentence, a question only as the page asks it. No title or description
+  equal or nearly equal (difflib 0.9) to another page's on the site, and no two titles led by the same phrase. The
   page's punctuation (dashes, quotes) is written as the page has it.
 - Write: helper `seo_meta` with keep_modified only (no helper, no write), validate_plan first, a JSON backup
   `backups/<domain>/<id>-<day>-seo_auto.json` (`{"before", "after"}`), records `saving` before the write, a
@@ -812,8 +831,11 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   "reasons", "how", "query", "impressions", "clicks", "expected_clicks", "drafted_by"?, "backup", "kept_modified",
   "reverted"?}`. impact.py measures them like any fixer kind and may switch a kind off (C14.W). `gsc.recent_seo_meta`
   counts them, so search-console-seo does not ask the owner to rewrite a field the engine just wrote.
-- Undo: `aeo decide seo_meta_revert <url>` (seo_meta.revert) restores every field of the newest engine write (records
-  sharing its id and time) and marks them `reverted`; the module never writes that page's field again.
+- Undo: `aeo decide seo_meta_revert <url>` (seo_meta.revert) restores the fields of the newest engine write (records
+  sharing its id and time) that still hold the engine's text (one changed since is left as it is; none left:
+  result `skipped`) and marks them `reverted`; the module never writes that page's field again.
+- Dry run without the WordPress login: nothing is listed for a site whose public REST index lacks the helper's
+  `aeo/v1` route or whose home page has no Yoast or Rank Math mark (`waiting`). Record writes hold store.LOCK.
 - The run's picks and skips with reasons: `data/seo_auto/<domain>.json` `{"day", "kinds", "picked": [{"url",
   "query", "gap", "changes": [{"kind", "before", "after", "reasons", "how"}], "result"?}], "skipped": [{"url",
   "kind"?, "reason"}], "stats", "counts", "stopped"?}`.

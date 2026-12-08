@@ -966,6 +966,18 @@ def grounding_problem(summary: str, page: str, title: str = "") -> str:
     if FIRST_PERSON_ANY.search(s):
         return f"first person ({FIRST_PERSON_ANY.search(s).group(0)!r})"
     hay = _plain(f"{title}\n{page}")
+    problem = fact_problem(s, hay)
+    if problem:
+        return problem
+    page_sents = [hay[a:z] for a, z in sentences(hay)] or [hay]
+    return _new_facts(s, page_sents) or _aligned(s, [_plain(page)[a:z] for a, z in sentences(_plain(page))] or [_plain(page)],
+                                                 _plain(title))
+
+
+def fact_problem(s: str, hay: str) -> str:
+    """grounding_problem's fact checks of text `s` against the page text `hay` (its title and text): every address,
+    number, quantity (number with its unit), proper noun and brand on the page, and no comparative, superlative or
+    claim word the page does not use. '' when none is broken (seo_auto uses it too)."""
     low = hay.lower()
     page_words = set(re.findall(r"[\w'#+-]+", low))
     for u in URLISH.findall(s):
@@ -1000,9 +1012,7 @@ def grounding_problem(summary: str, page: str, title: str = "") -> str:
         for m in re.finditer(r"\b(\w+er) than\b", s, re.I):
             if m.group(1).lower() not in page_words:
                 return f"comparison {m.group(0)!r} is not in the page"
-    page_sents = [hay[a:z] for a, z in sentences(hay)] or [hay]
-    return _new_facts(s, page_sents) or _aligned(s, [_plain(page)[a:z] for a, z in sentences(_plain(page))] or [_plain(page)],
-                                                 _plain(title))
+    return ""
 
 
 ANSWERED_TOP = re.compile(r"quick answer|short answer|tl;?\s?dr|in short\b|in a nutshell|key takeaways?|bottom line|"

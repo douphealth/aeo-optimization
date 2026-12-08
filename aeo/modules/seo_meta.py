@@ -198,6 +198,18 @@ def revert(ctx: Ctx, site: Site, url: str, by: str = "owner") -> dict:
         rec["detail"] = "the SEO fields cannot be read here (the AEO helper with seo_meta is needed)"
         return rec
     restore = {k: str(last["before"].get(k) or "") for k in last["after"] if k in FIELDS}
+    if last.get("fix") in ENGINE_KINDS:
+        # only a field that still holds the engine's text goes back: one someone changed since is theirs now
+        changed = [k for k in restore if " ".join(str(now.get(k) or "").split()) != " ".join(str(last["after"].get(k) or "").split())]
+        restore = {k: v for k, v in restore.items() if k not in changed}
+        if not restore:
+            for r in last.pop("_group", None) or [last]:
+                r["reverted"] = str(ctx.day)     # the engine never writes these fields again
+            rec.update(result="skipped", detail=f"the {' and '.join(changed)} changed since the engine wrote it: left as it is")
+            _append(site, rec, history)
+            return rec
+        if changed:
+            rec["kept"] = changed
     rec.update(before={k: str(now.get(k) or "") for k in FIELDS}, after=restore, reverts=last.get("date"))
     rec["backup"] = fixer._backup_json(site, post, ctx.day, "seo_meta_revert", {"before": rec["before"], "after": restore})
     _write(ctx, site, wp, post, rec, restore)

@@ -49,17 +49,23 @@ def test_brand_suffix_is_the_pattern_most_titles_use():
 
 def test_title_leads_with_the_query_as_the_page_writes_it():
     sources = ["Philodendron Propagation", "How to propagate philodendron in water", R.page_text(RAW)]
-    new, how = S.compose_title("Philodendron Propagation Guide | Example Garden", "Philodendron Propagation",
-                               sources, "propagate philodendron in water", " | Example Garden", ["no_query", "ctr"])
+    cur = "Philodendron Guide | Example Garden"
+    new, how = S.compose_title(cur, "Philodendron Propagation", sources, "propagate philodendron in water", "",
+                               ["no_query", "ctr"], " | Example Garden")
     assert how == "query phrase leads the title"
-    assert new.startswith("Propagate Philodendron in Water") and len(new) <= 60
-    assert S.grounding_problem(new, R.page_text(RAW), "Philodendron Propagation Guide | Example Garden\nPhilodendron Propagation") == ""
+    assert new == "Propagate Philodendron in Water: Philodendron Guide"     # the current title stays, the brand goes
+    assert S.grounding_problem(new, R.page_text(RAW), f"{cur}\nPhilodendron Propagation", old=cur,
+                               heads=["Philodendron Propagation", "How to propagate philodendron in water"],
+                               brands=["Example Garden"]) == ""
+    # the site's consistent brand suffix is kept: then nothing fits
+    assert S.compose_title(cur, "Philodendron Propagation", sources, "propagate philodendron in water", " | Example Garden",
+                           ["no_query"], " | Example Garden")[0] == ""
 
 
 def test_title_never_words_a_query_the_page_does_not_write():
     new, why = S.compose_title("Philodendron Propagation Guide", "Philodendron Propagation", [R.page_text(RAW)],
                                "best philodendron fertilizer", "", ["no_query"])
-    assert new == "" and "never writes" in why
+    assert new == "" and "writes the query's words together" in why
 
 
 def test_a_long_title_only_loses_its_brand_never_its_own_words():
@@ -88,7 +94,7 @@ def test_description_is_the_pages_own_first_answer_sentence_skipping_boxes_and_f
 def test_the_pages_own_dashes_and_quotes_are_written_as_the_page_has_them():
     raw = ("<p>Estimate race pace, set training zones and plan calories&mdash;without wading through jargon "
            "or long tables.</p>")
-    assert S.compose_description("", S.answer_sentences(raw), "", ["missing"])[0] == \
+    assert S.compose_description("", S.answer_sentences(raw), "", ["missing"], topic="Race Pace and Training Zones")[0] == \
         "Estimate race pace, set training zones and plan calories—without wading through jargon or long tables."
     cur = "Pothos Care — Light, Water &amp; Soil for “Beginners” | Example Garden"
     new, _ = S.compose_title(cur, "", [], "", "", ["truncated"], S.trailing_brand(cur, _site()))
@@ -115,16 +121,35 @@ def test_a_year_already_in_the_field_may_stay():
     assert "year" in S.grounding_problem("Philodendron propagation 2026", R.page_text(RAW), old, old="Philodendron Propagation")
 
 
-def test_ctr_curve_is_the_lower_of_the_site_and_the_industry_curve():
+def test_ctr_bar_is_the_industry_curve_scaled_by_the_sites_own_ratio_without_the_page_itself():
     site = _site()
-    rows = [{"page": f"https://ex.com/{i}/", "query": f"q{i}", "position": 3, "clicks": 1, "impressions": 100}
-            for i in range(5)]                                                                    # 1% at position 3
-    expected, own = S.ctr_curve(rows, site)
-    assert own == {3: 0.01} and expected(3) == 0.01
-    assert expected(1) == gsc.curve()(1)                         # no own data at position 1: the industry curve
-    assert S.ctr_curve(rows[:4], site)[1] == {}                  # fewer than 5 pages: no own figure
-    rows = [{**r, "clicks": 30} for r in rows]                                                 # 30%: capped
-    assert S.ctr_curve(rows, site)[0](3) == gsc.curve()(3)
+    rows = [{"page": f"https://ex.com/{i}/", "query": f"plant question {i}", "position": 3, "clicks": 5, "impressions": 400}
+            for i in range(10)]
+    m = S.ctr_model(rows, site)
+    assert not m["suppressed"] and m["ratio"] < 1
+    v = S.ctr_verdict(m, "https://ex.com/0/")
+    c = gsc.curve()(3)
+    exp = 400 * c * min(1.0, (45 + S.SITE_PRIOR_CLICKS) / (9 * 400 * c + S.SITE_PRIOR_CLICKS))
+    assert v["expected"] == pytest.approx(exp) and not v["gap"]    # 5 clicks is this site's normal: no verdict
+    assert S.poisson_cdf(0, 3.0) == pytest.approx(0.0498, abs=1e-4) and S.poisson_cdf(2, 0) == 1.0
+    # a page with no clicks where the rest of the site earns its curve: a verdict
+    rows2 = [{**r, "clicks": round(400 * c)} for r in rows[1:]] + [{**rows[0], "clicks": 0}]
+    assert S.ctr_verdict(S.ctr_model(rows2, site), "https://ex.com/0/")["gap"]
+
+
+def test_D4_no_ctr_verdict_on_a_site_with_almost_no_non_branded_clicks_nor_on_a_tiny_sample():
+    site = _site()
+    rows = [{"page": "https://ex.com/a/", "query": "philodendron care", "position": 6, "clicks": 0, "impressions": 455},
+            {"page": "https://ex.com/b/", "query": "example garden", "position": 1, "clicks": 40, "impressions": 60}]
+    m = S.ctr_model(rows, site)
+    assert m["suppressed"] and not S.ctr_verdict(m, "https://ex.com/a/")["gap"]     # branded clicks do not count
+    rows = [{"page": f"https://ex.com/{i}/", "query": f"plant question {i}", "position": 2.5, "clicks": 30, "impressions": 300}
+            for i in range(5)] + [{"page": "https://ex.com/a/", "query": "philodendron care", "position": 8, "clicks": 0,
+                                   "impressions": 120}]
+    v = S.ctr_verdict(S.ctr_model(rows, site), "https://ex.com/a/")
+    assert v["p"] >= S.CTR_P and not v["gap"]       # under 3 expected clicks: 0 clicks is no evidence
+    # exact positions, no banker's rounding: 2.5 is read as 2.5 (gsc.curve interpolates), not rounded to 2
+    assert S.ctr_model(rows, site)["site_expected"] == pytest.approx(5 * 300 * gsc.curve()(2.5) + 120 * gsc.curve()(8))
 
 
 # ---------------- the run ----------------
@@ -170,7 +195,7 @@ class FakeWP:
         return True
 
 
-SERVED = {URL: ("Philodendron Propagation Guide | Example Garden", "Grow new plants."),
+SERVED = {URL: ("Philodendron Guide | Example Garden", "Grow new plants."),
           URL2: ("Mouse Traps | Example Garden", "")}
 
 
@@ -222,7 +247,10 @@ def home(tmp_path, monkeypatch):
     _csv(store.data("search", "ex.com", "gsc_queries.csv"), ["page", "query", "clicks", "impressions", "position"], [
         {"page": URL, "query": "propagate philodendron in water", "clicks": 0, "impressions": 400, "position": 4},
         {"page": URL, "query": "example garden philodendron", "clicks": 5, "impressions": 20, "position": 1},
-        {"page": URL2, "query": "snap traps", "clicks": 0, "impressions": 30, "position": 9}])
+        {"page": URL2, "query": "snap traps", "clicks": 0, "impressions": 80, "position": 9},
+        # the rest of the site earns clicks for its positions (a CTR verdict needs a site that gets clicks at all)
+        {"page": "https://ex.com/watering/", "query": "philodendron watering schedule", "clicks": 30, "impressions": 400,
+         "position": 3}])
     _csv(store.data("search", "ex.com", "gsc_pages.csv"), ["page", "clicks", "impressions", "position"], [
         {"page": URL, "clicks": 5, "impressions": 420, "position": 4}])
     cfg = load(tmp_path / "sites.yaml")
@@ -254,7 +282,7 @@ def test_candidates_from_search_console_with_reasons_branded_queries_left_out(ho
     by = {c["url"]: c for c in cands}
     assert by[URL]["query"] == "propagate philodendron in water"     # the branded query never leads
     assert "no_query" in by[URL]["reasons"]["seo_title"] and "ctr" in by[URL]["reasons"]["seo_title"]
-    assert by[URL2]["reasons"] == {"seo_description": ["missing"]}
+    assert by[URL2]["reasons"]["seo_description"] == ["missing"]
     assert cands[0]["url"] == URL                                    # most clicks short first
 
 
@@ -358,10 +386,10 @@ def test_owner_revert_restores_every_field_of_the_write_and_the_page_is_never_wr
 
 
 def test_ai_proposal_used_only_when_grounded(home):
-    d = Drafter("Propagate Philodendron in Water: Roots in 3 Weeks")
+    d = Drafter("Propagate Philodendron in Water: Cut Just Below a Node")
     S.run(_ctx(home, d), home.site, apply=True)
     t = next(r for r in _recs() if r["fix"] == "seo_title")
-    assert t["after"]["title"] == "Propagate Philodendron in Water: Roots in 3 Weeks" and t["drafted_by"]["provider"] == "anthropic"
+    assert t["after"]["title"] == "Propagate Philodendron in Water: Cut Just Below a Node" and t["drafted_by"]["provider"] == "anthropic"
 
 
 def test_ungrounded_ai_proposal_falls_back_to_the_deterministic_text(home):
@@ -400,3 +428,212 @@ def test_morning_chain_runs_the_step_only_where_switched_on(home):
     assert cli.due(DAY, "morning", home.cfg).index("seo-auto") > cli.due(DAY, "morning", home.cfg).index("fix")
     home.cfg.auto_fix = ["internal_links"]
     assert "seo-auto" not in cli.due(DAY, "morning", home.cfg)
+
+
+# ---------------- review of 384ec80: one regression test per defect ----------------
+
+def _P(*paras):
+    return "".join(f"<!-- wp:paragraph -->\n<p>{p}</p>\n<!-- /wp:paragraph -->\n" for p in paras)
+
+
+MYTH_PAGE = ("Does peppermint oil repel mice? Not for long. The claim that peppermint oil repels mice is mostly a myth: "
+             "the smell fades within days and mice return. Snap traps placed along walls catch mice within days.")
+
+
+@pytest.mark.parametrize("text", [
+    "Peppermint oil repels mice within days, and mice return to snap traps placed along walls.",   # drops the "not"
+    "Peppermint oil repels mice. Snap traps placed along walls catch mice within days.",          # states the myth
+    "Snap traps catch mice within days along walls placed.",                                     # words reordered
+])
+def test_D1_an_ai_description_must_restate_page_sentences_with_their_polarity(text):
+    assert S.grounding_problem(text, MYTH_PAGE, "Does Peppermint Oil Repel Mice?", "", S.DESC_CAP, field="description")
+    ok = "Snap traps placed along walls catch mice within days."
+    assert S.grounding_problem(ok, MYTH_PAGE, "Does Peppermint Oil Repel Mice?", "", S.DESC_CAP, field="description") == ""
+
+
+@pytest.mark.parametrize("title", [
+    "Peppermint Oil Repels Mice: Snap Traps Catch Mice",          # a question and a myth turned into a statement
+    "Peppermint Oil Repels Mice | Mice Gone Guide",
+    "Mouse Poison Safe for Dogs | Mice Gone Guide",               # from "Some sellers say ...; none is."
+])
+def test_D1_each_title_part_restates_a_heading_the_current_title_or_a_plain_sentence(title):
+    page = MYTH_PAGE + " Some sellers say mouse poison safe for dogs exists; none is."
+    got = S.grounding_problem(title, page, "Peppermint Oil and Mice", "Peppermint Oil and Mice | Mice Gone Guide",
+                              heads=["Does Peppermint Oil Repel Mice?", "Snap Traps"], brands=["Mice Gone Guide"])
+    assert got
+    assert S.grounding_problem("Snap Traps: Peppermint Oil and Mice | Mice Gone Guide", page, "", "Peppermint Oil and Mice",
+                               heads=["Snap Traps"], brands=["Mice Gone Guide"]) == ""
+    # a question as the page asks it, with its "?"
+    assert S.grounding_problem("Does Peppermint Oil Repel Mice? Peppermint Oil and Mice", page, "", "Peppermint Oil and Mice",
+                               heads=["Does Peppermint Oil Repel Mice?"]) == ""
+
+
+@pytest.mark.parametrize("src, query", [
+    ("It is a myth that peppermint oil kills mice.", "peppermint oil kills mice"),
+    ("Many people believe glue traps humane, but they are not.", "glue traps humane"),
+    ("Peppermint oil does not repel mice for long.", "peppermint oil repel mice"),
+    ("Some sellers say mouse poison safe for dogs exists; none is.", "mouse poison safe for dogs"),
+])
+def test_D2_the_query_phrase_never_comes_from_a_negated_reported_or_refuted_sentence(src, query):
+    assert S.supported_phrase(query, ["Mice Guide", src]) == ""
+
+
+def test_D2_question_keeps_its_mark_caps_are_not_kept_core_always_kept_and_ymyl_guarded():
+    assert S.supported_phrase("do snap traps kill mice", ["Snap Traps", "Do snap traps kill mice instantly? Usually yes."]) \
+        == "Do snap traps kill mice instantly?"
+    assert S.supported_phrase("what do mouse droppings look like", ["WHAT DO MOUSE DROPPINGS LOOK LIKE"]) \
+        == "what do mouse droppings look like"
+    new, _ = S.compose_title("Mouse Trap Guide", "Mouse Trap Guide", ["Mouse Trap Guide", "Do snap traps kill mice? Usually."],
+                             "do snap traps kill mice", "", ["no_query"])
+    assert new == "Do Snap Traps Kill Mice? Mouse Trap Guide"
+    # the query never replaces the title: "query phrase as the title" is gone
+    new, why = S.compose_title("Mice in the Attic Under Insulation Removal Guide Steps", "Mice",
+                               ["How to get rid of mice in attic insulation fast"], "get rid of mice in attic insulation", "",
+                               ["no_query"])
+    assert new == "" and "fits" in why
+    new, why = S.compose_title("Mouse Poison Dangers", "Mouse Poison Dangers", ["Is mouse poison dangerous for dogs"],
+                               "mouse poison dangerous for dogs", "", ["no_query", "ctr"], guarded=True)
+    assert new == "" and "YMYL" in why
+
+
+@pytest.mark.parametrize("bad", [
+    "Individual fit varies; a product page cannot replace fitting guidance or veterinary advice from your vet.",
+    "We may earn a commission when you buy snap traps through links on this page at no extra cost to you.",
+    "This site earns a small commission from qualifying snap trap purchases made through the links on the page.",
+    "Jane Smith is a certified pest control technician who has caught mice with snap traps for fifteen years.",
+    "Peppermint oil keeps mice away from your home for good, according to many online forums about snap traps.",
+    "Home » Pest Control » Mice » How to use snap traps for mice in the garage without poison fast today.",
+    "Many people believe snap traps are cruel to mice, but they kill quickly when set and baited correctly.",
+])
+def test_D3_description_never_a_disclaimer_disclosure_bio_breadcrumb_or_myth(bad):
+    good = "Snap traps kill mice quickly when they are baited with peanut butter and set along walls."
+    new, _ = S.compose_description("", S.answer_sentences(_P(bad, good)), "", ["missing"], topic="Snap Traps for Mice")
+    assert new == good
+
+
+def test_D3_description_must_be_about_the_page_and_about_pages_are_left_out(home):
+    raw = _P("French bulldogs need harnesses that fit the chest and leave the shoulders free to move.")
+    assert S.compose_description("", S.answer_sentences(raw), "", ["missing"], topic="Review Methodology")[0] == ""
+    assert S.compose_description("", S.answer_sentences(raw), "", ["missing"], topic="Best Harness for French Bulldogs")[0]
+    for path in ("editorial-policy", "review-methodology", "faq", "blog", "privacy-policy", "about"):
+        assert S._about_site(f"https://ex.com/{path}/")
+    assert not S._about_site(URL)
+    # a missing description needs impressions behind it too
+    store.write_json(store.data("audit", "ex.com.json"), {
+        **store.read_json(store.data("audit", "ex.com.json")),
+        "https://ex.com/quiet/": {"url": "https://ex.com/quiet/", "kind": "article", "status": 200, "title": "Quiet Page",
+                                  "meta_description": "", "h1": "Quiet Page"},
+        "https://ex.com/review-methodology/": {"url": "https://ex.com/review-methodology/", "kind": "article", "status": 200,
+                                               "title": "How We Review", "meta_description": "", "h1": "How We Review"}})
+    urls = {c["url"] for c in S.candidates(home.site, DAY, list(S.KINDS))[0]}
+    assert "https://ex.com/quiet/" not in urls and "https://ex.com/review-methodology/" not in urls
+
+
+def test_D3_a_cut_never_drops_a_qualifier_and_156_to_160_characters_are_cut():
+    s = ("Ultrasonic repellers drive mice out of a house within days in most garages, attics and garden sheds, but only "
+         "in empty rooms with no furniture or boxes to block the sound waves.")
+    assert len(s) > 155
+    assert S.compose_description("", [[s]], "", ["missing"], topic="Ultrasonic Repellers for Mice")[0] == ""
+    s2 = ("Snap traps catch mice in garages, attics and basements within a few nights when placed along walls, "
+          "with the trigger side facing the wall and nut butter bait.")
+    assert 155 < len(s2) <= 160
+    new, how = S.compose_description("", [[s2]], "", ["missing"], topic="Snap Traps for Mice")
+    assert new and len(new) <= 155 and "clause" in how
+
+
+def test_D5_no_shortcode_engine_answer_or_bracket_paragraph_is_a_source():
+    raw = ('<!-- wp:paragraph -->\n<p>Snap traps such as the [amazon link="B0001" title="Victor"] kill mice within seconds '
+           'when they are baited with peanut butter.</p>\n<!-- /wp:paragraph -->\n'
+           f'<!-- wp:paragraph {{"className":"{fixer.ANSWER_MARK}"}} -->\n<p class="{fixer.ANSWER_MARK}">Snap traps baited '
+           'with peanut butter work best against mice in most homes and garages.</p>\n<!-- /wp:paragraph -->\n'
+           '<!-- wp:paragraph {"className":"aeo-summary"} -->\n<p class="aeo-summary">Snap traps baited with peanut butter '
+           'catch mice in most homes within a few nights.</p>\n<!-- /wp:paragraph -->\n'
+           '<!-- wp:paragraph -->\n<p>Mice droppings [caption] found near the pantry shelf in a typical kitchen.</p>\n'
+           '<!-- /wp:paragraph -->\n')
+    assert S.answer_sentences(raw) == []
+
+
+def test_D6_revert_restores_only_fields_that_still_hold_the_engines_text(home, monkeypatch):
+    S.run(_ctx(home), home.site, apply=True)
+    FakeWP.fields[11]["title"] = "The Owner's Own Title"          # changed by hand after the engine's write
+    monkeypatch.setattr(seo_meta, "fetch_as", lambda url, ua: _live(url))
+    monkeypatch.setattr(fixer, "auth_for", lambda d: ("u", "p"))
+    monkeypatch.setattr(fixer, "WordPress", FakeWP)
+    rec = seo_meta.revert(_ctx(home), home.site, URL)
+    assert FakeWP.fields[11]["title"] == "The Owner's Own Title" and rec["result"] == "skipped"
+    assert all(r.get("reverted") for r in _recs() if r["url"] == URL)       # and the engine never writes it again
+
+
+def test_D7_no_two_pages_share_a_title_description_or_lead_phrase():
+    site = _site()
+    taken = {"title": {"https://ex.com/a/": S._key("Snap Traps for Mice | Example Garden", site)},
+             "description": {"https://ex.com/a/": S._key("Snap traps kill mice quickly when baited with peanut butter.")},
+             "lead": {}}
+    assert "same" in S._clash("title", "Snap Traps for Mice", "https://ex.com/b/", taken, site)
+    assert "nearly" in S._clash("description", "Snap traps kill mice quickly when baited with peanut butter!!",
+                                "https://ex.com/b/", taken, site) or \
+        "same" in S._clash("description", "Snap traps kill mice quickly when baited with peanut butter!!", "https://ex.com/b/", taken, site)
+    assert "leads with" in S._clash("title", "Snap Traps for Mice: A Garage Guide", "https://ex.com/b/", taken, site)
+    S._claim("title", "Glue Traps: Garage Mice", "https://ex.com/c/", taken, site, "query phrase leads the title")
+    assert "leads with" in S._clash("title", "Glue Traps: Attic Mice", "https://ex.com/d/", taken, site)
+    assert S._clash("title", "Glue Traps: Garage Mice", "https://ex.com/c/", taken, site) == ""     # its own
+
+
+def test_D7_a_query_that_leads_two_pages_never_goes_into_either_title(home):
+    rows = list(csv.DictReader(store.data("search", "ex.com", "gsc_queries.csv").open(encoding="utf-8")))
+    rows.append({"page": URL2, "query": "propagate philodendron in water", "clicks": 0, "impressions": 900, "position": 5})
+    _csv(store.data("search", "ex.com", "gsc_queries.csv"), ["page", "query", "clicks", "impressions", "position"], rows)
+    by = {c["url"]: c for c in S.candidates(home.site, DAY, list(S.KINDS))[0]}
+    assert "no_query" not in by[URL]["reasons"].get("seo_title", [])
+
+
+def test_D8_pages_being_pruned_or_merged_and_live_noindex_pages_are_left_alone(home):
+    store.write_json(store.data("prune", "ex.com.json"), [{"url": URL, "result": "noindexed", "date": "2026-12-01"}])
+    store.write_json(store.data("consolidate", "plans", "ex.com.json"), {"merges": [{"keeper": "https://ex.com/k/", "weak": URL2}]})
+    assert S.candidates(home.site, DAY, list(S.KINDS))[0] == []
+    store.write_json(store.data("prune", "ex.com.json"), [])
+    store.write_json(store.data("consolidate", "plans", "ex.com.json"), {})
+    noindex = lambda url: SimpleNamespace(**{**vars(_live(url)), "headers": {"X-Robots-Tag": "noindex"}})
+    import aeo.modules.seo_auto as mod
+    mod_live = mod._live
+    try:
+        mod._live = noindex
+        S.run(_ctx(home), home.site, apply=True)
+    finally:
+        mod._live = mod_live
+    assert FakeWP.writes == []
+
+
+def test_branded_matches_the_brand_as_a_word_never_a_generic_phrase():
+    om = SimpleNamespace(domain="outdoormisting.com", name="Outdoor Misting", brand_names=["Outdoor Misting", "OutdoorMisting"],
+                         brand_terms=[])
+    assert not S._branded("outdoor misting system", om) and not S._branded("best outdoor misting fans", om)
+    assert S._branded("outdoormisting", om) and S._branded("outdoor misting com", om) and S._branded("outdoor misting", om)
+    eg = SimpleNamespace(domain="efficientgptprompts.com", name="EfficientGPTPrompts",
+                         brand_names=["EfficientGPTPrompts", "Efficient GPT Prompts"], brand_terms=[])
+    assert not S._branded("efficient gpt prompts for marketing", eg) and S._branded("efficientgptprompts review", eg)
+
+
+def test_record_writes_hold_the_store_lock(home, monkeypatch):
+    held = []
+    real = store.write_json
+    monkeypatch.setattr(store, "write_json", lambda p, v: (held.append(store.LOCK._is_owned()), real(p, v)))
+    S._put("ex.com", {"id": "x", "fix": "seo_title", "url": URL})
+    assert held == [True]
+
+
+def test_dry_run_lists_nothing_for_a_site_that_cannot_apply(home, monkeypatch):
+    monkeypatch.setattr(wpmod, "auth_for", lambda d: None)
+    monkeypatch.setattr(S, "public_ready", lambda site: False)
+    out = S.run(_ctx(home), home.site, apply=False)
+    plan = store.read_json(store.data("seo_auto", "ex.com.json"))
+    assert out.get("waiting") and plan.get("picked", []) == []
+
+
+def test_kind_reasons_limit_what_a_kind_acts_on(home):
+    (home.path / "sites.yaml").write_text((home.path / "sites.yaml").read_text(encoding="utf-8").replace(
+        "seo_title:\n  daily_cap: 5\n", "seo_title:\n  daily_cap: 5\n  reasons: [missing]\n"), encoding="utf-8")
+    cfg = load(home.path / "sites.yaml")
+    assert S.kind_reasons(cfg, "seo_title") == ("missing",) and S.kind_reasons(cfg, "seo_description") == S.REASONS
+    S.run(Ctx(cfg=cfg, day=DAY, drafter=Drafter(), log=lambda *a: None), cfg.sites[0], apply=True)
+    assert all(w[1] is None for w in FakeWP.writes)           # no title is missing: none is written

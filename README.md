@@ -12,18 +12,23 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 
 - **`seo_title` / `seo_description`** ([`aeo/modules/seo_auto.py`](aeo/modules/seo_auto.py), every morning after the
   fixer, `python -m aeo seo-auto [--apply]`), the owner's decision that edits adding no new facts publish on their
-  own. Pages come from Search Console (positions 1-20 with a CTR under half what those positions earn on the site
-  itself, never more than the industry curve) and the crawler's audit (title or description missing, cut off, or
-  without the page's main query). The title leads with the query as the page itself words it and keeps the site's
-  brand suffix (60 characters); a too-long title only loses its brand suffix; the description is the page's own
-  first answer-like sentence (155 characters). With an AI key the model may propose, but every word must pass Tier
-  A's no-new-facts checks (no number, claim, superlative, first person or year the page lacks). Written only through
-  the WordPress helper with the modified date kept, 5 pages a site a day per kind, backup and live re-check, never
-  over a title or description the owner set (`aeo decide seo_meta`), undone with `aeo decide seo_meta_revert <url>`
-  (never written again), measured and switched off by "What works" like every fix. Dry run on 2026-12-08: 23
-  candidate pages over 8 sites, 6 texts that pass every check (4 on helper sites): missing descriptions and titles
-  that only lose their brand suffix; most candidates already hold a written description, which only a grounded AI
-  proposal may replace.
+  own. Pages come from Search Console (positions 1-20, 50+ non-branded impressions, a CTR verdict only when the
+  clicks are under half of the industry curve scaled by the site's own click rate, with a Poisson test, and never on
+  a site with almost no non-branded clicks) and the crawler's audit (title or description missing, cut off, or
+  without the page's main query); never a page about the site, a utility or listing page, or one being pruned or
+  merged. The title leads with the query as a heading or a plain page sentence words it (never from a negation, a
+  myth or a question turned into a statement; never on a YMYL or product page), keeping the current title and the
+  site's brand pattern (60 characters); a too-long title only loses a brand suffix the site does not use
+  consistently; the description is the page's own first answer-like sentence about its topic (155 characters), never
+  a disclaimer, disclosure, author line or breadcrumb. With an AI key the model may propose, but each sentence or
+  title part must restate a page sentence or heading with the same polarity and pass Tier A's no-new-facts checks.
+  No two pages get the same or nearly the same text. Written only through the WordPress helper with the modified
+  date kept, 5 pages a site a day per kind, backup and live re-check, never over a title or description the owner
+  set (`aeo decide seo_meta`), undone with `aeo decide seo_meta_revert <url>` (only fields still holding the
+  engine's text; never written again), measured and switched off by "What works" like every fix. Defaults after the
+  review of 2026-12-09: `seo_title` off (the owner switches it on), `seo_description` on for missing descriptions
+  only. Dry run on 2026-12-09: 0 changes with these defaults (no indexable topic page with 50+ impressions lacks a
+  description); with `seo_title` on too, 1 change (a plantastichaven title loses " - PlantasticHaven").
 - **Not built**: alt text (47 images without alt on the six helper sites, all with only a file name to go on) and
   structured data (every sampled page already has Article, author Person, BreadcrumbList, WebSite, Organization).
 

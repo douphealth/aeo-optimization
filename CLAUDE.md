@@ -75,9 +75,14 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Never invent baselines, history or canonical facts. Missing data is reported as missing.
 - Engine SEO titles and descriptions (`seo_title`, `seo_description`; `aeo/modules/seo_auto.py`, C17.S) use only the
   page's own words and pass Tier A's no-new-facts checks (no number, claim, superlative, first person or year the page
-  or field lacks; never a year to look fresh). Only through the helper with keep_modified, at most 5 pages a site a day
-  per kind, never over a title or description the owner set (`aeo decide seo_meta`, pending or done), never again on a
-  page whose engine write was reverted. A written description is replaced only by an AI proposal that passes the checks.
+  or field lacks; never a year to look fresh). Each description sentence and title part restates a page sentence,
+  heading or part of the current title with the same polarity: never a negation dropped, a myth or a question stated
+  as fact, a disclaimer, disclosure or author line. No query-led title on YMYL or product pages; the current title
+  always stays. Never on pages about the site, utility pages or pages being pruned or merged; no two pages with the
+  same text. Only through the helper with keep_modified, at most 5 pages a site a day per kind, never over a title or
+  description the owner set (`aeo decide seo_meta`, pending or done), never again on a page whose engine write was
+  reverted; a revert restores only fields still holding the engine's text. `seo_title` stays off unless the owner
+  switches it on. A written description is replaced only by an AI proposal that passes the checks.
 - Merges (`consolidate`): thin weak posts only, prose and lists only, never images, boxes, shortcodes or affiliate links;
   the weak post goes to draft, never trash; the redirect serves only while its address 404s; any failed live check
   undoes all, keeper first and by the merge's own class (never by matching text); a keeper that cannot be cleaned

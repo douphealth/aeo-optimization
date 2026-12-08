@@ -701,12 +701,12 @@ CLAUSE_END = re.compile(r"(?:[;:]|(?<!\d)\s[-–—](?!\s*\d)|,(?=\s+(and|or|nor
 LIST_JOIN = ("and", "or", "nor", "when", "where", "who", "whose", "whether")
 
 
-def trim_description(text: str) -> str | None:
+def trim_description(text: str, over: int = DESC_MAX) -> str | None:
     """The description cut at its last sentence or clause end (CLAUSE_END) at DESC_CUT characters or less, keeping at
     least DESC_FLOOR; a clause cut drops its comma, semicolon, colon or dash and ends with a full stop. No word is
-    added. None when the text is not over DESC_MAX characters or has no such end (left to the owner)."""
+    added. None when the text is not over `over` (DESC_MAX) characters or has no such end (left to the owner)."""
     t = _plain(text)
-    if len(t) <= DESC_MAX:
+    if len(t) <= over:
         return None
     best = None
     for m in SENTENCE_END.finditer(t):
