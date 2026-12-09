@@ -50,7 +50,10 @@ def slot_due(hour: int, done, tries, ran=()) -> str | None:
     the morning ran or used up its attempts). `done(slot)` (a record without failures, record_done) and `tries(slot)`
     read today's records. A slot whose record has failures is due again until MAX_TRIES attempts were made. `ran`:
     slots this job already ran (cli._autopilot), never offered twice in one job; a morning that ran in this job and
-    failed lets the afternoon follow, and the next wake-up retries the morning."""
+    failed lets the afternoon follow, and the next wake-up retries the morning. Deliberate: the afternoon is
+    publish-to-index, which needs the morning to have run, not to have succeeded; GitHub fires few wake-ups, so
+    waiting for the morning's retry could cost the afternoon for the whole day. A morning that failed in an earlier
+    job, with an attempt left, goes first at the next wake-up and the afternoon follows it."""
     if hour >= 5 and "morning" not in ran and not done("morning") and tries("morning") < MAX_TRIES:
         return "morning"
     if hour >= 15 and "afternoon" not in ran and not done("afternoon") and tries("afternoon") < MAX_TRIES and (

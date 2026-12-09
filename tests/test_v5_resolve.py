@@ -129,7 +129,8 @@ def test_doctor_index_loss_text_watches_a_checked_site_and_still_asks_for_an_unc
     assert ("lost.com: no manual action or security issue as of 2026-12-04; cause: most likely an algorithmic quality "
             "assessment, not proven") in text and "content-triage queue" in text and "is limiting crawling" not in text
     assert "lost.com 1 of 530 inspected sitemap URLs indexed" in text and "Google crawled 9 of 530 within 30 days" in text
-    assert "Do next: Owner (open.com: site-level suppression" in text and "lost.com:" not in text.split("Do next")[1].split(". lost.com")[0]
+    assert "Do next: Owner (open.com: Google has almost stopped crawling (observed); a site-level cause is likely" in text
+    assert "site-level suppression" not in text and "lost.com:" not in text.split("Do next")[1].split(". lost.com")[0]
     only = doctor.index_loss_text([("lost.com", {"pages": 1, "inspection": ev})], date(2026, 12, 4))
     assert "Manual actions" not in only and "Crawl stats" not in only and "Do next: Owner" not in only
     # the standup line

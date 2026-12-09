@@ -83,7 +83,24 @@ WRITES.add("seo-auto")   # SEO title / description fields through the helper (au
 # impact still measures, but records no automatic switch-off (a control write). Everything else only reads the sites
 # and APIs or writes this repository (reports, data/, generated/), and runs.
 LIVE_WRITES = ("fix", "prune", "consolidate", "seo-auto", "refresh", "demand", "bing-submit", "publish-index")
+# of those, these still run their read-only part (briefs, previews and drafts, checks and the report) with writes off
+READ_ONLY_WHEN_FAILED = ("demand", "publish-index", "refresh")
 CONTROL_FAILED = "skipped: control failed"
+# owner rollbacks: they still run while control/settings.json is unreadable (that is when the owner needs them); only
+# forward writes are blocked (`helper` installs are forward; its inspect/probe/isolate/reactivate are not)
+UNDO_COMMANDS = ("unlink", "revert-content", "unprune", "unmerge")
+
+
+def control_fix(reason: str) -> str:
+    """What the owner repairs after control failed for `reason`."""
+    if "settings" in reason or "SettingsUnreadable" in reason:
+        return control.REPAIR
+    return f"control failed ({reason[:200]}); repair the decision files in control/ in git"
+
+
+def control_note(reason: str) -> str:
+    """The skip note for a write step after control failed, naming the fix."""
+    return f"{CONTROL_FAILED}: {control_fix(reason)}"
 CATCHUP_BUDGET_S = 60 * 60   # a late wake-up starts a further due slot only this long after its first one started
 
 
@@ -223,10 +240,15 @@ def _attempt(day, slot: str) -> int:
     return n
 
 
+CHECKPOINTS = ("runs", "checkpoints")
+
+
 def _checkpoint_path(day, slot: str):
     """The slot's run so far, written after every step (v13): a run the job timeout stops leaves no record, and the
-    next attempt reads this to skip the steps that already completed. Removed once the run record is written."""
-    return store.data("runs", "attempts", f"{day}-{slot}-checkpoint.json")
+    next attempt reads this to skip the steps that already completed. Removed once the run record is written; a
+    leftover is swept by housekeeping once its slot's attempts are used up or its day has passed. Its own folder: the
+    dashboard reads data/runs/attempts/ as attempt counters."""
+    return store.data(*CHECKPOINTS, f"{day}-{slot}.json")
 
 
 def _resume_base(day, slot: str) -> dict | None:
@@ -328,8 +350,11 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
         # fail closed (v13): a pause or switch-off that failed to apply must not be ignored by this run's writes
         args.control_failed = "; ".join(errors)
         if errors:
-            ctx.log(f"control failed: {', '.join(LIVE_WRITES)} are skipped this run; read-only steps run")
-            res.update(error=args.control_failed[:500], failed=True)
+            ctx.log(f"control failed: {control_fix(args.control_failed)}; no live-site write this run "
+                    f"({', '.join(LIVE_WRITES)}); read-only steps run")
+            fix = control_fix(args.control_failed)
+            res.update(error=f"control failed: {fix}" + ("" if fix == control.REPAIR else f" [{args.control_failed[:300]}]"),
+                       failed=True)
         return res
     if step == "updates":  # Google's update status: read-only, never a reason to stop the run
         try:
@@ -356,9 +381,13 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                 res = prune.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "demand":    # briefs always; WordPress drafts only from the autopilot or --apply, never with --no-fix
                 res = demand.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
-                                 and not getattr(args, "no_fix", False))
+                                 and not getattr(args, "no_fix", False) and not getattr(args, "control_failed", ""))
+            elif step == "publish-index" and getattr(args, "control_failed", ""):   # checks and report; no IndexNow
+                res = publish_index.run(ctx, site, submit=False)
             elif step == "impact":    # measured always; an automatic switch-off is a write: never with --no-fix
-                res = impact.run(ctx, site, write=not getattr(args, "no_fix", False) and not getattr(args, "control_failed", ""))
+                failed_control = getattr(args, "control_failed", "")
+                res = impact.run(ctx, site, write=not getattr(args, "no_fix", False) and not failed_control,
+                                 why_not=control_note(failed_control) if failed_control else "--no-fix")
             elif step == "seo-auto":   # titles / descriptions written from the autopilot or --apply, never with --no-fix
                 res = seo_auto.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
                                    and not getattr(args, "no_fix", False))
@@ -369,7 +398,8 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                 morning = auto and getattr(args, "slot", "") == "morning"
                 # drafting and Tier A run in the morning chain (and `aeo refresh`), not in the control runs a comment starts
                 tier = morning or getattr(args, "command", "") == "refresh"
-                res = refresh.run(ctx, site, apply=(getattr(args, "apply", False) or auto) and not getattr(args, "no_fix", False),
+                res = refresh.run(ctx, site, apply=(getattr(args, "apply", False) or auto) and not getattr(args, "no_fix", False)
+                                  and not getattr(args, "control_failed", ""),
                                   draft_new=getattr(args, "draft", False) or morning, **({"tier_a": True} if tier else {}))
             else:
                 res = PER_SITE[step](ctx, site)
@@ -437,7 +467,7 @@ def main(argv: list[str] | None = None) -> int:
         args.control_failed = ""
     except Exception as exc:   # unreadable control/settings.json: fail closed (no live-site write this run)
         paused, args.control_failed = set(), f"settings: {type(exc).__name__}: {exc}"
-        print(f"control settings unreadable ({args.control_failed}): live-site writes are skipped", file=sys.stderr)
+        print(f"{control.REPAIR}: live-site writes are skipped this run; owner undo commands still run", file=sys.stderr)
     sites = cfg.select(args.site)
     if paused and (not args.site or args.command in WRITES):   # a paused site gets no writes, even when named
         sites = [s for s in sites if s.domain not in paused]
@@ -483,10 +513,18 @@ def main(argv: list[str] | None = None) -> int:
         try:   # <kind> <target> <decision>, or seo_meta <url> title=… description=…, or seo_meta_revert <url>
             kind, target, decision, note = control.parse_cli(args.rest, args.note)
             d = control.record(kind, target, decision, by=args.by or cfg.owner, note=note, cfg=cfg)
+        except control.SettingsUnreadable:
+            print(f"{control.RECORDED_WAITING}: {kind} {target} {decision}")
+            return 1
         except ValueError as exc:
             ap.error(str(exc))
         print(f"recorded {d['id']}: {d['kind']} {d['target']} {d['decision']}")
-        for row in control.apply(ctx, cfg):
+        try:
+            rows = control.apply(ctx, cfg)
+        except control.SettingsUnreadable as exc:
+            print(f"not applied: {exc}")
+            return 1
+        for row in rows:
             print(f"  {row['result']}")
         return 0
     if cmd == "comment":   # decisions from a GitHub issue comment or new issue (aeo-comment-control.yml; owner only)
@@ -502,8 +540,9 @@ def main(argv: list[str] | None = None) -> int:
             Path(os.environ["REPLY_FILE"]).write_text(reply, encoding="utf-8")
         print(reply)
         return 0
-    if args.control_failed and cmd in ("helper", "unlink", "revert-content", "unprune", "unmerge"):
-        print(f"{cmd}: refused, {CONTROL_FAILED} ({args.control_failed}); repair control/settings.json first")
+    if args.control_failed and cmd == "helper" and not {"inspect", "probe", "isolate"} & set(args.rest) \
+            and not any(a.startswith("reactivate=") for a in args.rest):
+        print(f"helper install: refused, {control_note(args.control_failed)}")   # a forward write; rollbacks still run
         return 1
     if cmd == "helper":   # install or check the WordPress helper with the saved WP_AUTH logins; owner-dispatched, never scheduled
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "infra"))
@@ -603,7 +642,11 @@ def _autopilot(slot: str, auto: bool, ctx: Ctx, sites, args, cfg, day, ap) -> in
         n, resume = 0, None
         if not args.site:      # only a portfolio-wide run counts as the slot's attempt (resolve_slot)
             n = _attempt(day, slot)
-            resume = _resume_base(day, slot)   # a retry re-runs only what failed (or never ran) in today's earlier attempt
+            if n > wake.MAX_TRIES:
+                # an owner's explicit dispatch after the day's attempts were used: a fresh run of the whole slot
+                ctx.log(f"autopilot: {slot} dispatched by the owner after today's {wake.MAX_TRIES} attempts: it runs in full")
+            else:
+                resume = _resume_base(day, slot)   # a retry re-runs only what failed (or never ran) earlier today
             if resume is not None:
                 ctx.log(f"autopilot: {slot} attempt {n} of {wake.MAX_TRIES}: continuing from the earlier "
                         f"{resume.get('resumed_from', 'record')}; only failed or unfinished steps run")
@@ -663,33 +706,48 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
         only = plan_ or None
         if resume is not None:
             summary["retried"].append({"step": step, "sites": only or []})
-        if step in LIVE_WRITES and getattr(args, "control_failed", ""):
+        failed_control = getattr(args, "control_failed", "")
+        if step in LIVE_WRITES and failed_control and step not in READ_ONLY_WHEN_FAILED:
             # fail closed: never a live write after control failed; marked failed so the next attempt runs it
-            skip = {"skipped": "control failed", "error": CONTROL_FAILED, "failed": True}
+            skip = {"skipped": "control failed", "error": control_note(failed_control), "failed": True}
             summary["steps"][step] = ({**prev, **{d: dict(skip) for d in only}} if only else skip)
-            ctx.log(f"== {step}: {CONTROL_FAILED} ==")
+            ctx.log(f"== {step}: {control_note(failed_control)} ==")
         else:
             ctx.log(f"== {step} ==" + (f" (again for {', '.join(only)})" if only else ""))
             t = time.monotonic()
             run_sites = [s for s in sites if s.domain in only] if only else sites
             res = run_step(step, ctx, run_sites, args, current)
             if only and isinstance(res, dict):
-                gone = {d: {"skipped": "site paused"} for d in only if d not in {s.domain for s in sites}}
+                # a failed site the control step paused since is relabelled; any other missing site keeps its failure
+                paused = set(((summary["steps"].get("control") or {}).get("paused")) or [])
+                gone = {d: {"skipped": "site paused"} for d in only if d in paused}
                 res = {**prev, **gone, **res}
+            if step in LIVE_WRITES and failed_control and isinstance(res, dict):
+                # its read-only part ran with writes off: still failed, so the next attempt runs it with writes on
+                res = {**res, "error": control_note(failed_control) + " (writes only; the read-only part ran)", "failed": True}
             summary["steps"][step] = res
             key = "retry_step_seconds" if step in summary.get("step_seconds", {}) else "step_seconds"
             summary.setdefault(key, {})[step] = round(time.monotonic() - t, 1)   # wall time (parallel steps overlap sites)
             ctx.log(f"== {step} done in {time.monotonic() - t:.0f}s")
         if slot_run:
             store.write_json(_checkpoint_path(day, summary["slot"]), summary)
+    # a step an earlier attempt ran that this attempt's list leaves out (--no-fix, a fix switched off since) keeps its
+    # earlier result, failures included: a shorter list never makes a failed slot look done (v13 review)
+    carried = [k for k in before if k not in summary["steps"]]
+    for k in carried:
+        summary["steps"][k] = before[k]
+    if carried:
+        summary["carried"] = carried
     summary["errors"] = failures(summary["steps"])
     if slot_run and summary["errors"]:
         what = "; ".join(f"{e['step']}" + (f" ({e['site']})" if e["site"] else "") for e in summary["errors"])[:600]
         if attempt >= wake.MAX_TRIES:
             # the last attempt: the slot is over for today (no endless retries); the run log says what stayed failed
             summary["stayed_failed"] = summary["errors"]
-            store.log_run("autopilot", "portfolio", f"{summary['slot']}: still failed after attempt {attempt} of "
-                          f"{wake.MAX_TRIES}, not retried today: {what}", day)
+            which = (f"attempt {attempt} of {wake.MAX_TRIES}" if attempt <= wake.MAX_TRIES
+                     else "the owner's run after the day's attempts")
+            store.log_run("autopilot", "portfolio", f"{summary['slot']}: still failed after {which}, not retried "
+                          f"today: {what}", day)
         else:
             store.log_run("autopilot", "portfolio", f"{summary['slot']}: failed in attempt {attempt or 1} of "
                           f"{wake.MAX_TRIES}, the next wake-up re-runs only these: {what}", day)

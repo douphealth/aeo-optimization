@@ -892,7 +892,8 @@ def _activity(sites: list[dict], actions: list[dict], refreshes: list[dict], tod
         published = saved = 0
         for r in refreshes:
             res = r.get("result") if isinstance(r.get("result"), dict) else {}
-            if r.get("status") == "published" and res.get("saved") is not False                     and (_day(res.get("date")) or _day(r.get("created")) or date.min) >= since:
+            if r.get("status") == "published" and res.get("saved") is not False and (
+                    (_day(res.get("date")) or _day(r.get("created")) or date.min) >= since):
                 # v13: published = seen on the live page; a save the re-check did not see or could not read is "saved"
                 if res.get("status") == "live":
                     published += 1

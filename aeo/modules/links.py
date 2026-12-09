@@ -15,8 +15,8 @@ links a phrase that already sits in a paragraph of a source, so it never writes 
 phrasings and up to SOURCES_PER_TARGET sources is what lets it find one. A query is an anchor only if every word in
 it that sets a topic apart is in the target's title, H1 or slug ("how often to water rhododendrons" never links a
 philodendron page).
-On a site the indexation check found suppressed (Google has almost stopped crawling it), links between unindexed
-pages do nothing: a source must already have value (indexed in Google, or Google or Bing clicks or impressions), and a
+On a site the indexation check flags (observed: Google has almost stopped crawling it; a site-level cause is likely,
+not proven), links between unindexed pages are not expected to help: a source must already have value (indexed in Google, or Google or Bing clicks or impressions), and a
 target without such a source is dropped. Links from indexable pages to posts sampled as noindexed are flagged.
 With the fixer's corpus cache (aeo/corpus.py, read only here), a target is planned only when some published post
 already holds one of its anchors (the fixer's own cheap check, `fixer._may_hold`, on the cached linkable paragraphs) in

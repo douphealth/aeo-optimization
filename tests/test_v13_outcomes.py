@@ -46,6 +46,6 @@ def test_a_refresh_already_in_the_post_is_no_change_to_measure(tmp_path, monkeyp
 
 def test_the_dashboard_labels_a_saved_refresh_as_saved_not_published():
     js = (Path(__file__).resolve().parents[1] / "aeo/dashboard/app.js").read_text(encoding="utf-8")
-    assert 'tile("Refreshes live", a.refreshes_published' in js
+    assert '"Refreshes live"' in js and "a.refreshes_published" in js and "saved, not seen live)" in js
     assert 'saved: "saved, not seen live"' in js and 'unverified: "saved, unverified"' in js
     assert 'res.status === "live" ? "good" : res.status === "saved"' in js       # a save not seen live is never green

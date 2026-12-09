@@ -94,6 +94,10 @@ class SettingsUnreadable(RuntimeError):
     unknown, so nothing may write to a live site (and nothing may write the file over) until it is repaired."""
 
 
+REPAIR = "control/settings.json is unreadable, repair it in git (a JSON object with \"paused\" and \"fixes\")"
+RECORDED_WAITING = "recorded; applies once control/settings.json is repaired (edit it in git)"
+
+
 def settings() -> dict:
     """The owner's pauses and fix switches. A missing file is "no decisions"; an unreadable one raises
     SettingsUnreadable (v13: fail closed), never reads as "nothing paused"."""
@@ -103,11 +107,11 @@ def settings() -> dict:
     except FileNotFoundError:
         s = {}
     except (OSError, ValueError) as exc:
-        raise SettingsUnreadable(f"control/settings.json unreadable ({type(exc).__name__}): pauses and fix switches unknown") from exc
+        raise SettingsUnreadable(f"{REPAIR} ({type(exc).__name__}); pauses and fix switches unknown") from exc
     if s is None:
         s = {}
     if not isinstance(s, dict):
-        raise SettingsUnreadable(f"control/settings.json is a {type(s).__name__}, not an object: pauses and fix switches unknown")
+        raise SettingsUnreadable(f"{REPAIR} (it holds a {type(s).__name__}, not an object); pauses and fix switches unknown")
     return {"paused": [p for p in s.get("paused") or [] if isinstance(p, str)],
             "fixes": {k: [f for f in v if f in FIXES] for k, v in (s.get("fixes") or {}).items() if isinstance(v, list)}}
 
@@ -234,6 +238,9 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
     from .modules import panel, refresh, weekly
     out = []
     by_domain = {s.domain: s for s in cfg.sites}
+    # v13: with unreadable settings nothing is applied and nothing is marked: every decision stays pending until the
+    # file is repaired (a pause marked "failed" here would be lost, and the site written again after the repair)
+    settings()
     for d in pending():
         kind, target, decision = d.get("kind"), str(d.get("target", "")), d.get("decision")
         try:
@@ -288,6 +295,8 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
                 _switch(d, cfg)
                 result = f"{target} {decision}d" if decision.endswith("e") else f"{target} {decision}ed"
             log(f"decision {d['id']}: {kind} {target} {decision} -> {result}")
+        except SettingsUnreadable:   # the file broke mid-run: stop, leave this and the rest pending
+            raise
         except Exception as exc:   # one bad decision must not stop the rest
             result = f"failed: {type(exc).__name__}: {str(exc)[:200]}"
             log(f"decision {d.get('id')}: {result}")

@@ -68,6 +68,9 @@ TRIAGE_REMEDY = ("the engine's content-triage queue (URL triage, `aeo triage`: i
 # crawls a site so little is a hypothesis, never stated as fact (CAUSE_SHORT for one-line posts)
 CAUSE_SHORT = "most likely an algorithmic quality assessment, not proven"
 CAUSE_HYPOTHESIS = (f"cause: {CAUSE_SHORT} (Search Console rules out only a manual action and security issues)")
+# before the owner's checks are on file: what is observed, and the hypothesis (a manual action is still possible)
+SITEWIDE_HYPOTHESIS = ("a site-level cause is likely (a manual action, which only the owner can see, or an algorithmic "
+                       "quality assessment), not proven")
 WATCH_KEYS = ("site_suppression", "crawl_dropped", "crawl_resumed")   # their open row takes today's text
 INVENTORY_DAYS = 7            # the WordPress post list is re-read weekly
 INVENTORY_MAX_PAGES = 60      # 6,000 posts
@@ -495,7 +498,8 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
     else:
         per_page, basis = 0.0, f"not valued: {indexed} indexed pages, too few to measure"
     if sup["suppressed"]:   # one more indexed page is worth nothing measurable while Google has stopped crawling the site
-        per_page, basis = 0.0, "not valued: site-level suppression (Google has almost stopped crawling the site)"
+        per_page, basis = 0.0, ("not valued: Google indexes under 5% of the sitemap and crawled under 10% of it within 30 "
+                                f"days (observed); {SITEWIDE_HYPOTHESIS}")
     pages = []
     for k, r in rows.items():
         b = bucket(r)
@@ -583,7 +587,7 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
     nl = noindex_finding(inventory)
     if nl:
         findings.append(nl)
-    # the site-level suppression comes first: nothing per page moves while it holds
+    # the near-stop of crawling comes first (observed; its cause a hypothesis): per-page work is not expected to move it
     findings.sort(key=lambda f: (f["key"] != "site_suppression", -f["est_clicks"]))
     return {"updated": str(day), "inspected": max((r.get("inspected", "") for r in rows.values()), default=""),
             "source": (sd.meta.get("index") or {}).get("source") or (sd.meta.get("gsc") or {}).get("source", ""),
@@ -629,10 +633,11 @@ def suppression_finding(sup: dict, sd, domain: str, day: date | None = None) -> 
                            f"{CAUSE_HYPOTHESIS[0].upper() + CAUSE_HYPOTHESIS[1:]}. Watch: {TRIAGE_REMEDY}. Per-page links and "
                            "recrawl requests are not expected to move this")}
     return {"key": "site_suppression", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "evidence": evidence,
-            "action": ("site-level suppression, not a discovery problem: Google has almost stopped crawling the site. "
-                       "Check Search Console > Security & Manual actions (manual actions and security issues), "
+            "action": (f"Google indexes {sup['indexed']} of {sup['total']} sitemap URLs and crawled {sup['crawled_30d']} of "
+                       f"them within 30 days (observed): not a discovery problem. {SITEWIDE_HYPOTHESIS[0].upper()}"
+                       f"{SITEWIDE_HYPOTHESIS[1:]}. Check Search Console > Security & Manual actions (manual actions and security issues), "
                        "Indexing > Removals, and Settings > Crawl stats. If there is a manual action, fix the stated issue "
-                       "and file a reconsideration request. Per-page links and recrawl requests will not move this")}
+                       "and file a reconsideration request. Per-page links and recrawl requests are not expected to move this")}
 
 
 def run(ctx: Ctx, site: Site) -> dict:
@@ -677,9 +682,9 @@ def run(ctx: Ctx, site: Site) -> dict:
         for a in store.open_actions(site.domain):
             k, src = a.get("key") or "", str(a.get("source", ""))
             if suppressed and k in ("index-discovery", "index-concentrate"):
-                store.close_action(a["id"], day, f"dropped on {day}: Google has almost stopped crawling the site (site-level "
-                                                 "suppression), so per-page discovery and concentration do not move it; "
-                                                 "see the site_suppression ask")
+                store.close_action(a["id"], day, f"dropped on {day}: Google has almost stopped crawling the site (observed; "
+                                                 f"{SITEWIDE_HYPOTHESIS}), so per-page discovery and concentration are not "
+                                                 "expected to move it; see the site_suppression ask")
             elif src.startswith("index:") and k.startswith("index-") and k not in live and "/" not in k:
                 store.close_action(a["id"], day, f"no longer found by the indexation check on {day}")
             elif src == "index:technical" and a.get("link") and norm_url(a["link"]) in fine:

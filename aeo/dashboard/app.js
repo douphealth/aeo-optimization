@@ -1410,7 +1410,8 @@
     return h("div", { class: "tiles" },
       tile("Fixes saved to WordPress", a.fixes_saved, fixesMissing()),
       tile("URLs submitted to Bing", a.bing_submitted, "no submission log"),
-      tile("Refreshes live", a.refreshes_published, "none drafted yet"),
+      tile(isNum(a.refreshes_saved) && a.refreshes_saved > 0 ? `Refreshes live (${num(a.refreshes_saved)} saved, not seen live)` : "Refreshes live",
+        a.refreshes_published, "none drafted yet"),
       tile("Actions closed", a.actions_closed));
   }
   function runNowButton(cls) {

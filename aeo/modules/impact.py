@@ -161,7 +161,8 @@ def other_changes(site: Site) -> list[dict]:
     for rec in (store.read_json(store.data("refresh", f"{site.domain}.json"), {}) or {}).get("items", []) or []:
         res = rec.get("result") or {}
         # a record "already in the post" (saved False) changed nothing that day (v13)
-        if isinstance(rec, dict) and rec.get("status") == "published" and rec.get("url") and res.get("date")                 and res.get("saved") is not False:
+        if isinstance(rec, dict) and rec.get("status") == "published" and rec.get("url") and res.get("date") and (
+                res.get("saved") is not False):
             out.append({"date": str(res["date"])[:10], "url": rec["url"], "type": "fix:refresh", "from": "",
                         "to": f"refresh {rec.get('id', '')}"[:160], "source": "refresh"})
     for r in priority.history(site.domain):
@@ -219,8 +220,8 @@ def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
     return changes
 
 
-def run(ctx: Ctx, site: Site, write: bool = True) -> dict:
-    """`write` False (--no-fix): measured and reported, no switch-off recorded."""
+def run(ctx: Ctx, site: Site, write: bool = True, why_not: str = "--no-fix") -> dict:
+    """`write` False (--no-fix, or control failed: `why_not`): measured and reported, no switch-off recorded."""
     day = ctx.day
     state = store.read_json(store.data("impact", f"{site.domain}.json"), {}) or {}
     changes = state.get("changes", [])
@@ -285,7 +286,7 @@ def run(ctx: Ctx, site: Site, write: bool = True) -> dict:
                           "unreadable": a is None and end <= day and logged_after(rows, end)}
     works = what_works(ctx, site, measured, log)
     hist = state.get("works_history") if isinstance(state.get("works_history"), dict) else {}
-    switched = switch_off(ctx, site, works, history=hist, write=write)
+    switched = switch_off(ctx, site, works, history=hist, write=write, why_not=why_not)
     store.write_json(store.data("impact", f"{site.domain}.json"), {"updated": str(day), "changes": measured, "by_type": summary,
                                                                     "works": works,
                                                                     "works_history": record_history(hist, works, day)})
@@ -960,10 +961,13 @@ def confirmed(row: dict, past: list[dict], day: date) -> str:
     return ""
 
 
-def switch_off(ctx: Ctx, site: Site, works: dict, history: dict | None = None, write: bool = True) -> list[dict]:
+def switch_off(ctx: Ctx, site: Site, works: dict, history: dict | None = None, write: bool = True,
+               why_not: str = "--no-fix") -> list[dict]:
     """Record an engine decision switching a kind off where it hurts with confidence and the verdict is confirmed
     (see the notes above; `history` is works_history before this run). Each switch-off also goes to the owner inbox.
-    Nothing is written when `write` is False (--no-fix) or the site is paused. Returns the decisions recorded."""
+    Nothing is written when `write` is False (`why_not`: --no-fix, or control failed) or the site is paused; with
+    control/settings.json unreadable nothing is written either (v13: the measurement still stands). Returns the
+    decisions recorded."""
     import json
     import math
     from .. import control
@@ -973,7 +977,12 @@ def switch_off(ctx: Ctx, site: Site, works: dict, history: dict | None = None, w
         return done
     enabled = set(ctx.cfg.fixes_for(site))
     decisions = [d for d in control.decisions() if d.get("kind") == "fix"]
-    paused = site.domain in (control.settings().get("paused") or [])
+    paused = False
+    if write:
+        try:
+            paused = site.domain in (control.settings().get("paused") or [])
+        except control.SettingsUnreadable:
+            write, why_not = False, "control failed: control/settings.json is unreadable, repair it in git"
     for kind, row in works.items():
         p = row.get(row.get("primary") or "clicks") or {}
         imp = row.get(IMPRESSIONS_OF.get(row.get("primary") or "clicks", "impressions")) or {}   # the same search engine
@@ -1007,7 +1016,7 @@ def switch_off(ctx: Ctx, site: Site, works: dict, history: dict | None = None, w
             row["switch"] = "kept on: the owner switched it back on after the engine's switch-off"
             continue
         if paused or not write:
-            row["switch"] = "would switch off: not written (" + ("site paused" if paused else "--no-fix") + ")"
+            row["switch"] = "would switch off: not written (" + ("site paused" if paused else why_not) + ")"
             continue
         note = json.dumps({"why": row["why"], "primary": row.get("primary"), "n": p.get("n"), "ci99": p.get("ci99"),
                            "day": str(ctx.day)})

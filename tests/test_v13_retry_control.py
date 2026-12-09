@@ -95,7 +95,7 @@ def test_a_retry_runs_only_the_failed_steps_and_sites_and_merges_the_record(home
     first = _record()
     assert {(e["step"], e["site"]) for e in first["errors"]} == {("crawl", "a.com"), ("fix", "")}
     steps_first = list(first["steps"])
-    assert not store.data("runs", "attempts", f"{DAY}-morning-checkpoint.json").exists()   # the record replaced it
+    assert not store.data("runs", "checkpoints", f"{DAY}-morning.json").exists()   # the record replaced it
     log = store.read_jsonl(store.data("runlog.jsonl"))
     assert "the next wake-up re-runs only these: crawl (a.com); fix" in log[-1]["summary"]
 
@@ -139,7 +139,7 @@ def test_a_run_the_timeout_stops_is_continued_from_its_checkpoint(home, monkeypa
     with pytest.raises(Killed):
         cli.main(["autopilot", "--slot", "auto", "--no-post"])
     assert not store.data("runs", f"{DAY}-morning.json").exists()
-    cp = store.read_json(store.data("runs", "attempts", f"{DAY}-morning-checkpoint.json"))
+    cp = store.read_json(store.data("runs", "checkpoints", f"{DAY}-morning.json"))
     done_before = [s for _, s, _ in calls if s != "standup"]
     assert list(cp["steps"]) == done_before
     assert _wake(home, 9) == "morning"                   # no record: attempt 2 of 2 is due
@@ -155,7 +155,7 @@ def test_a_run_the_timeout_stops_is_continued_from_its_checkpoint(home, monkeypa
 # ---------------- 2. control fails closed ----------------
 
 def _writes_skipped(rec):
-    return {k for k, v in rec["steps"].items() if isinstance(v, dict) and v.get("error") == cli.CONTROL_FAILED}
+    return {k for k, v in rec["steps"].items() if isinstance(v, dict) and str(v.get("error", "")).startswith(cli.CONTROL_FAILED)}
 
 
 def test_a_control_failure_skips_every_live_write_and_read_only_steps_still_run(home, monkeypatch):
@@ -168,7 +168,9 @@ def test_a_control_failure_skips_every_live_write_and_read_only_steps_still_run(
     rec = _record()
     writes = {s for s in rec["steps"] if s in cli.LIVE_WRITES}
     assert writes >= {"fix", "refresh", "demand"}                 # Thursday's chain with a fix switched on
-    assert not writes & ran and _writes_skipped(rec) == writes
+    skipped = writes - set(cli.READ_ONLY_WHEN_FAILED)
+    assert not skipped & ran and _writes_skipped(rec) == writes   # every write is skipped or ran read-only, all marked
+    assert writes & set(cli.READ_ONLY_WHEN_FAILED) <= ran         # demand and refresh ran their read-only part
     assert {"pull", "crawl", "standup", "doctor"} <= ran          # read-only steps ran
     assert rec["steps"]["control"]["failed"] is True
     assert {e["step"] for e in rec["errors"]} == writes | {"control"}
@@ -189,13 +191,14 @@ def test_unreadable_settings_fail_closed_in_the_control_step_and_at_start(home, 
     calls = _fake_steps(monkeypatch)
     assert cli.main(["autopilot", "--slot", "auto", "--no-post"]) == 1
     rec = _record()
-    assert "settings" in rec["steps"]["control"]["error"] and not {s for _, s, _ in calls} & set(cli.LIVE_WRITES)
+    assert "control/settings.json is unreadable, repair it in git" in rec["steps"]["control"]["error"]
+    assert not {s for _, s, _ in calls} & (set(cli.LIVE_WRITES) - set(cli.READ_ONLY_WHEN_FAILED))
     assert _writes_skipped(rec) == {s for s in rec["steps"] if s in cli.LIVE_WRITES}
+    assert all("repair it in git" in rec["steps"][s]["error"] for s in _writes_skipped(rec))
     # a single write command (no control step in it): skipped from the start-up read of the settings
     calls.clear()
     assert cli.main(["fix", "--no-post"]) == 1
-    assert calls == [] and store.read_json(store.data("runs", f"{DAY}-fix.json"))["steps"]["fix"]["error"] == cli.CONTROL_FAILED
-    assert cli.main(["unprune", "https://a.com/x/", "--site", "a.com", "--no-post"]) == 1       # owner undo commands refuse too
+    assert calls == [] and store.read_json(store.data("runs", f"{DAY}-fix.json"))["steps"]["fix"]["error"].startswith(cli.CONTROL_FAILED)
     # a decision cannot write the file over and lose the pauses in it
     with pytest.raises(control.SettingsUnreadable):
         control._switch({"kind": "site", "target": "b.com", "decision": "pause"})
@@ -204,7 +207,7 @@ def test_unreadable_settings_fail_closed_in_the_control_step_and_at_start(home, 
 
 def test_impact_measures_but_records_no_switch_off_when_control_failed(home, monkeypatch):
     seen = []
-    monkeypatch.setattr(cli.impact, "run", lambda ctx, site, write=True: seen.append(write) or {})
+    monkeypatch.setattr(cli.impact, "run", lambda ctx, site, write=True, **k: seen.append(write) or {})
     args = type("A", (), {"no_fix": False, "control_failed": "settings: boom"})()
     ctx = type("C", (), {"cfg": type("G", (), {"ai_off": False})(), "log": lambda *a: None})()
     cli.run_step("impact", ctx, [type("S", (), {"domain": "a.com"})()], args)
