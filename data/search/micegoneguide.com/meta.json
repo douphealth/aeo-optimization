@@ -39,7 +39,11 @@
   "site_clicks_in_window": 209,
   "page_clicks_in_window": 192,
   "page_queries_pulled": "2026-12-07",
-  "page_queries_complete": true
+  "page_queries_complete": true,
+  "links_day": "2026-12-09",
+  "links_complete": true,
+  "links_pages": 1,
+  "links_total_pages": 0
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
@@ -94,7 +98,7 @@
     "end": "2026-12-08"
    },
    "fetched": {
-    "start": "2026-12-05",
+    "start": "2026-12-06",
     "end": "2026-12-08"
    },
    "sessions_fetched": 0,
