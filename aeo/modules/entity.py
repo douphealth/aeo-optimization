@@ -122,11 +122,21 @@ def no_canon(ctx: Ctx, site: Site, facts: list[dict]) -> dict:
             "post": publish(ctx, "entity", site, lines)}
 
 
-def run(ctx: Ctx, site: Site) -> dict:
-    day = ctx.day
+def canonical(site: Site) -> dict:
+    """The canonical facts the audit compares with: sites.yaml `entity:` (FIELDS only), the name and url defaulting to
+    the first brand name and the home page. {} when the site has no entity block (nothing is canonical then). The
+    AI-answer accuracy check (answer_intel) reads the same record."""
+    if not site.entity:
+        return {}
     canon = {k: str(v) for k, v in (site.entity or {}).items() if k in FIELDS and v}
     canon.setdefault("name", site.brand_names[0])
     canon.setdefault("url", site.home)
+    return canon
+
+
+def run(ctx: Ctx, site: Site) -> dict:
+    day = ctx.day
+    canon = canonical(site) or {"name": site.brand_names[0], "url": site.home}
     surfaces = [(site.home, "homepage")]
     home = fetch(site.home, timeout=20)
     if home.status == 200:

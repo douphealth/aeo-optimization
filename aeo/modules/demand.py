@@ -935,6 +935,9 @@ def brief_md(b: dict) -> list[str]:
     if b.get("links_to"):
         lines.append(f"- Link from it to: {'; '.join(b['links_to'])}")
     lines.append("- Searches: " + "; ".join(f"\"{q['query']}\" {q['impressions']}" for q in b["queries"][:10]))
+    if b.get("ai_fanout"):
+        lines.append("- AI engines search it too (their own web searches, API observations): " + "; ".join(
+            f"\"{r['search']}\" in {r['answers']} answers ({', '.join(r['engines'])})" for r in b["ai_fanout"]))
     lines.append("- First-hand input needed (the engine never writes this for you):")
     lines += [f"  - {a}" for a in b["first_hand"]]
     if b.get("draft"):
@@ -960,6 +963,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False, read_h2=fetch_h2s, wp_factory
     state = state if isinstance(state, dict) else {}
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     briefs, stats = find(site, audit_rows, wpcorpus.load(site.domain), read_h2=read_h2, log=ctx.log)
+    from .answer_intel import annotate_briefs        # here: answer_intel uses this module's page and query helpers
+    stats["ai_fanout"] = annotate_briefs(site, briefs)
     if not stats["queries"]:
         store.log_run("demand", site.domain, "no Search Console page x query data", day)
         return {"briefs": 0, "reason": "no Search Console page x query data"}

@@ -46,7 +46,7 @@
   FIXES.push("seo_description"); FIX_LABEL.seo_description = "Meta descriptions from the page's sentences";
   const STEP = {
     control: "Apply your decisions", pull: "Search data pull", doctor: "Data freshness check", crawl: "Crawler check + page audit",
-    answers: "AI answers", alert: "Lost-citation alert", "bing-submit": "Bing URL submission", fix: "WordPress fixes", standup: "Daily standup",
+    answers: "AI answers", alert: "Lost-citation alert", "answer-intel": "AI share of voice + answer accuracy", "bing-submit": "Bing URL submission", fix: "WordPress fixes", standup: "Daily standup",
     reddit: "Reddit threads", gsc: "Search Console analysis", opportunities: "SEO opportunities", indexation: "Indexation", bing: "Bing index check",
     triage: "URL triage", links: "Internal-link plan", monetize: "Monetization", plan: "90-day plan", impact: "Impact", weekly: "Weekly report draft",
     refresh: "Content refreshes", hunt: "Citation hunt", answerability: "Answerability pass", panel: "Question panel refresh",
@@ -2047,6 +2047,9 @@
     ], rows, st, null, pagePanel, { pageSize: 50, id: "t-pages", caption: "Audited pages" })];
   }
 
+  // every answer is an API observation: the providers' developer APIs with web search, not the consumer apps
+  const API_NOTE = "API observations: each engine's developer API with web search, not the ChatGPT, Claude, Gemini or Perplexity apps or Google AI Overviews.";
+  const avgPos = (v) => (isNum(v) ? "#" + num(v) : "—");
   function answersView() {
     const sites = (state.site ? [state.site] : Object.keys(DATA.answers));
     if (!sites.length || !sites.some((d) => DATA.answers[d])) {
@@ -2058,14 +2061,18 @@
       const rates = table([
         { key: "engine", label: "Engine" },
         { key: "a7", label: "Answers 7d", num: true },
-        { key: "n7", label: "Named 7d", render: (r) => h("div", null, pct(r.n7), bar(r.n7)), sort: (r) => r.n7 },
+        { key: "n7", label: "Mentioned 7d", render: (r) => h("div", null, pct(r.n7), bar(r.n7)), sort: (r) => r.n7 },
         { key: "c7", label: "Cited 7d", render: (r) => h("div", null, pct(r.c7), bar(r.c7)), sort: (r) => r.c7 },
-        { key: "n28", label: "Named 28d", render: (r) => pct(r.n28), sort: (r) => r.n28 },
+        { key: "r7", label: "Recommended 7d", render: (r) => h("div", null, pct(r.r7), bar(r.r7)), sort: (r) => r.r7 },
+        { key: "p7", label: "Avg position 7d", render: (r) => avgPos(r.p7), sort: (r) => r.p7 },
+        { key: "n28", label: "Mentioned 28d", render: (r) => pct(r.n28), sort: (r) => r.n28 },
         { key: "c28", label: "Cited 28d", render: (r) => pct(r.c28), sort: (r) => r.c28 },
+        { key: "r28", label: "Recommended 28d", render: (r) => pct(r.r28), sort: (r) => r.r28 },
         { key: "err", label: "Errors 7d", num: true },
       ], engines.map((e) => {
         const x = a.engines[e], d7 = x.d7 || {}, d28 = x.d28 || {};
-        return { engine: e, a7: d7.answers || 0, n7: d7.named_rate, c7: d7.cited_rate, n28: d28.named_rate, c28: d28.cited_rate, err: d7.errors || 0 };
+        return { engine: e, a7: d7.answers || 0, n7: d7.named_rate, c7: d7.cited_rate, r7: d7.recommended_rate, p7: d7.avg_rank,
+          n28: d28.named_rate, c28: d28.cited_rate, r28: d28.recommended_rate, err: d7.errors || 0 };
       }), { sort: "engine", dir: 1 });
       const head = h("tr", null, h("th", { scope: "col" }, "Question"), engines.map((e) => h("th", { scope: "col", class: "cell" }, e)));
       const rows = a.matrix.map((q) => h("tr", null,
@@ -2074,21 +2081,95 @@
           const c = q.cells[e];
           if (!c) return h("td", { class: "cell" }, h("span", { class: "note" }, "—"));
           const marks = c.error ? h("span", { class: "dot err", title: c.error }, "!") :
-            h("span", { class: "mark" }, h("span", { class: "dot " + (c.named ? "on-n" : "off") }, "N"), h("span", { class: "dot " + (c.cited ? "on-c" : "off") }, "C"));
-          return h("td", { class: "cell" }, h("button", { type: "button", class: "btn ghost small", "aria-label": `${e}: ${c.error ? "error" : (c.named ? "named" : "not named") + ", " + (c.cited ? "cited" : "not cited")}`, onclick: () => answerPanel(q, e, c) }, marks));
+            h("span", { class: "mark" }, h("span", { class: "dot " + (c.named ? "on-n" : "off") }, "N"), h("span", { class: "dot " + (c.cited ? "on-c" : "off") }, "C"),
+              h("span", { class: "dot " + (c.recommended ? "on-r" : "off") }, "R"));
+          const said = c.error ? "error" : `${c.named ? "named" : "not named"}, ${c.cited ? "cited" : "not cited"}, ${c.recommended ? "recommended" : "not recommended"}`;
+          return h("td", { class: "cell" }, h("button", { type: "button", class: "btn ghost small", "aria-label": `${e}: ${said}`, onclick: () => answerPanel(q, e, c) }, marks));
         })));
       const matrix = h("div", { class: "table-wrap matrix" }, h("table", null, h("thead", null, head), h("tbody", null, rows)));
       const doms = h("div", { class: "pill-list" }, (a.top_domains || []).map((t) => badge(`${t.domain} · ${t.count}`, t.domain.endsWith(d) ? "good" : "muted")));
-      return section(siteName(d), "Latest answer per question and engine. N = brand named, C = our page cited.",
-        rates, h("div", { class: "legend" }, h("span", null, h("span", { class: "dot on-n" }, "N"), " named"), h("span", null, h("span", { class: "dot on-c" }, "C"), " cited"), h("span", null, h("span", { class: "dot err" }, "!"), " engine error")),
-        matrix, h("h3", { class: "mini-h" }, "Most cited domains (28 days)"), doms);
+      return section(siteName(d), "Latest answer per question and engine. N = brand mentioned, C = our page cited, R = recommended (put forward as an answer). " + API_NOTE,
+        rates, h("div", { class: "legend" }, h("span", null, h("span", { class: "dot on-n" }, "N"), " mentioned"), h("span", null, h("span", { class: "dot on-c" }, "C"), " cited"),
+          h("span", null, h("span", { class: "dot on-r" }, "R"), " recommended"), h("span", null, h("span", { class: "dot err" }, "!"), " engine error")),
+        matrix, h("h3", { class: "mini-h" }, "Most cited domains (28 days, all questions)"), doms, intelBlock(d, a.intel));
     });
   }
+  // answer_intel (data/answer-intel/<domain>.json): discovery questions only; brand questions feed the accuracy check
+  function intelBlock(d, x) {
+    if (!x) return h("p", { class: "note" }, "Share of voice, open questions, fan-out gaps and brand accuracy appear after the answer-intel step reads fresh answers.");
+    const scope = x.scope || "discovery questions only (category + buyer); brand questions are never in a discovery rate";
+    const vis = x.visibility || {}, ve = vis.engines || {};
+    const visRows = Object.keys(ve).sort().map((e) => ({ engine: e, ...ve[e] }));
+    if (vis.overall && visRows.length > 1) visRows.push({ engine: "all engines", ...vis.overall });
+    const rate = (r, k) => (r.answers ? pct(r[k] / r.answers) : "—");
+    const visTable = visRows.length ? table([
+      { key: "engine", label: "Engine" },
+      { key: "answers", label: "Answers", num: true },
+      { key: "mentioned", label: "Mentioned", render: (r) => `${num(r.mentioned)} (${rate(r, "mentioned")})`, sort: (r) => r.mentioned },
+      { key: "cited", label: "Cited", render: (r) => `${num(r.cited)} (${rate(r, "cited")})`, sort: (r) => r.cited },
+      { key: "recommended", label: "Recommended", render: (r) => `${num(r.recommended)} (${rate(r, "recommended")})`, sort: (r) => r.recommended },
+      { key: "avg_rank", label: "Avg list position", render: (r) => avgPos(r.avg_rank), sort: (r) => r.avg_rank },
+      { key: "avg_citation", label: "Avg first citation", render: (r) => avgPos(r.avg_citation), sort: (r) => r.avg_citation },
+    ], visRows, { sort: "engine", dir: 1 }) : h("p", { class: "note" }, "No discovery answers in the window.");
+    const sov = (x.sov || {}).overall || {};
+    const sovTable = (sov.domains || []).length ? table([
+      { key: "domain", label: "Cited domain", render: (r) => badge(r.domain, r.kind === "own" ? "good" : r.kind === "competitor" ? "warn" : "muted") },
+      { key: "kind", label: "Kind" },
+      { key: "citations", label: "Citations", num: true },
+      { key: "share", label: "Share of voice", render: (r) => h("div", null, pct(r.share), bar(r.share)), sort: (r) => r.share },
+      { key: "answers", label: "Answers citing it", num: true },
+    ], sov.domains, { sort: "citations", dir: -1 }) : h("p", { class: "note" }, "No citations in discovery answers.");
+    const plats = Object.entries(sov.platforms || {}).filter(([, v]) => v && v.citations);
+    const platPills = h("div", { class: "pill-list" }, plats.map(([k, v]) => badge(`${k} · ${v.citations} (${pct(v.share)})`, k === "own" ? "good" : "muted")));
+    const byEngine = Object.entries((x.sov || {}).engines || {}).map(([e, v]) => {
+      const own = (v.platforms || {}).own || {};
+      return badge(`${e}: own ${pct(own.share)} of ${num(v.citations)}`, "muted");
+    });
+    const opens = x.open_questions || [];
+    const openTable = opens.length ? table([
+      { key: "question", label: "Question", cls: "title-cell" },
+      { key: "why", label: "Why open", cls: "title-cell" },
+      { key: "engines", label: "Engines", render: (r) => (r.engines || []).join(", "), sort: (r) => (r.engines || []).length },
+      { key: "impressions", label: "Demand (impr.)", render: (r) => (isNum(r.impressions) ? "est. " + num(r.impressions) : "unknown"), sort: (r) => r.impressions },
+    ], opens, { sort: "impressions", dir: -1 }) : h("p", { class: "note" }, "None: every discovery question has a site recommended by at least one engine.");
+    const fan = x.fanout || {};
+    const gaps = fan.gaps || [];
+    const fanTable = gaps.length ? table([
+      { key: "search", label: "Search the engine ran", cls: "title-cell", render: (r) => `“${r.search}”` },
+      { key: "answers", label: "Answers", num: true },
+      { key: "engines", label: "Engines", render: (r) => (r.engines || []).join(", "), sort: (r) => (r.engines || []).length },
+      { key: "impressions", label: "Search Console impr.", render: (r) => (isNum(r.impressions) ? num(r.impressions) : "—"), sort: (r) => r.impressions },
+      { key: "page", label: "Nearest page", render: (r) => (r.page ? link(r.page, pagePath(r.page), "url") : "—") },
+    ], gaps, { sort: "answers", dir: -1 }) : h("p", { class: "note" }, `No recurring fan-out search without a page (${num(fan.recurring || 0)} recurring, ${num(fan.answers_with_searches || 0)} answers reported their searches` +
+      ((fan.engines_not_reporting || []).length ? `; not reported by ${fan.engines_not_reporting.join(", ")}` : "") + ").");
+    const acc = x.accuracy || {};
+    const flags = acc.flags || [];
+    const accBody = !acc.compared ? h("p", { class: "note" }, acc.note || "Not compared.") : flags.length ? table([
+      { key: "field", label: "Fact" },
+      { key: "said", label: "Answers say", cls: "title-cell" },
+      { key: "canonical", label: "Canonical", cls: "title-cell" },
+      { key: "engines", label: "Engines", render: (r) => (r.engines || []).join(", "), sort: (r) => (r.engines || []).length },
+      { key: "sources", label: "Likely source", nosort: true, render: (r) => [(r.sources || []).length ? h("ul", { class: "plain" }, r.sources.slice(0, 3).map((u) => h("li", null, link(u, short(u))))) : "none cited",
+        h("div", { class: "note" }, r.basis || "")] },
+    ], flags, { sort: "field", dir: 1 }) : h("p", { class: "note" }, "No brand answer contradicts the canonical record.");
+    const w = x.window || {};
+    return h("div", { class: "sub-block" },
+      h("p", { class: "note" }, `${fmtDay(w.start)}–${fmtDay(w.end)} · ${scope}. ${x.observation || API_NOTE}`),
+      h("h3", { class: "mini-h" }, "Discovery visibility (28 days)"), visTable,
+      h("h3", { class: "mini-h" }, "Share of voice (discovery questions, 28 days)"), sovTable, platPills, h("div", { class: "pill-list" }, byEngine),
+      h("h3", { class: "mini-h" }, "Open questions (no site recommended, or only forums/aggregators)"), openTable,
+      h("h3", { class: "mini-h" }, "Fan-out searches no page answers"), fanTable,
+      h("h3", { class: "mini-h" }, "Brand-answer accuracy (brand questions): trace and correct the source"), accBody);
+  }
   function answerPanel(q, engine, c) {
+    const rec = c.recommended === null || c.recommended === undefined ? badge("recommendation not read", "muted") : badge(c.recommended ? "recommended" : "not recommended", c.recommended ? "good" : "muted");
     openPanel(`${engine}: ${q.question}`, h("div", { class: "panel-body" },
-      h("p", null, badge(c.named ? "brand named" : "not named", c.named ? "good" : "muted"), " ", badge(c.cited ? "our page cited" : "not cited", c.cited ? "info" : "muted"), " ", h("span", { class: "note" }, `${c.date} · ${c.model || ""}`)),
+      h("p", null, badge(c.named ? "brand mentioned" : "not mentioned", c.named ? "good" : "muted"), " ", badge(c.cited ? "our page cited" : "not cited", c.cited ? "info" : "muted"), " ", rec,
+        isNum(c.rank) ? [" ", badge(`list position ${c.rank} of ${c.of}`, "info")] : null, " ", h("span", { class: "note" }, `${c.date} · ${c.model || ""}`)),
+      h("p", { class: "note" }, (c.via ? c.via + " · " : "") + API_NOTE + (c.country ? ` Country ${c.country}: ${c.location || "not recorded"}.` : "")),
       c.error ? h("p", { class: "msg" }, c.error) : h("blockquote", null, c.snippet + (c.snippet && c.snippet.length >= 300 ? "…" : "")),
-      h("h3", null, "Cited pages"), c.citations && c.citations.length ? h("ul", { class: "plain" }, c.citations.map((u) => h("li", null, link(u, short(u))))) : h("p", { class: "note" }, "None.")));
+      h("h3", null, "Cited pages"), c.citations && c.citations.length ? h("ul", { class: "plain" }, c.citations.map((u) => h("li", null, link(u, short(u))))) : h("p", { class: "note" }, "None."),
+      h("h3", null, "Searches the engine ran"), c.searches && c.searches.length ? h("ul", { class: "plain" }, c.searches.map((s) => h("li", null, s))) : h("p", { class: "note" }, "None reported by this engine's API.")));
   }
 
   function gscSection() {

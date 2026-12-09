@@ -53,6 +53,7 @@ from .modules import (answerability, answers, bing, citation_hunt, comparison, c
 from .modules import demand
 from .modules import consolidate
 from .modules import seo_auto
+from .modules import answer_intel
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -65,6 +66,7 @@ PER_SITE = {
 PER_SITE["demand"] = demand.run
 PER_SITE["consolidate"] = consolidate.run
 PER_SITE["seo-auto"] = seo_auto.run   # engine SEO titles / descriptions from the page's own words
+PER_SITE["answer-intel"] = answer_intel.run   # share of voice, fan-out gaps, open questions, brand accuracy (no network)
 
 
 WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper", "prune",
@@ -154,7 +156,8 @@ def due(day, slot: str, cfg) -> list[str]:
     steps = ["control", "pull", "coord"]
     if afternoon_missed:
         steps.append("publish-index")   # before the doctor, so its freshness check sees the caught-up run
-    steps += ["doctor", "updates", "crawl", "answers", "alert", "revenue", "geo"]
+    # answer-intel only reads the stored answers: without fresh ones (no engine key) it writes nothing
+    steps += ["doctor", "updates", "crawl", "answers", "alert", "answer-intel", "revenue", "geo"]
     if any(cfg.submit_for(s) for s in cfg.sites):
         steps.append("bing-submit")
     if any(cfg.fixes_for(s) for s in cfg.sites):
@@ -495,7 +498,7 @@ def main(argv: list[str] | None = None) -> int:
     aliases = {"alert": "alert", "lost-citation": "alert", "comparison": "compare", "citation-hunt": "hunt", "llms": "generate", "schema": "generate",
                "publish": "publish-index"}
     if cmd == "daily":
-        steps = ["pull", "doctor", "updates", "crawl", "answers", "alert", "standup"]
+        steps = ["pull", "doctor", "updates", "crawl", "answers", "alert", "answer-intel", "standup"]
     elif cmd == "control":
         steps = ["control", "refresh"]
         args.apply = not args.no_fix

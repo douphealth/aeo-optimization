@@ -4,6 +4,10 @@ language, with quota math, as a private owner DM. Nothing changes until the owne
 
 Buyer language comes from Search Console and Bing queries (what people actually type) and, when
 present, phrases pasted into data/panel/<domain>-buyer-language.txt (sales calls, emails, comments).
+Up to two recurring AI fan-out searches no page of the site answers (answer_intel.panel_candidates: the web searches
+the engines' APIs ran for the discovery questions) are candidates too, after the buyer notes and before the search
+queries, labelled as such. A panel question may carry an optional `country` (ISO 3166-1 alpha-2, set by hand): the
+tracker passes it to engines whose web search takes a location (answers.country_of).
 Approve with:  python -m aeo panel --approve 1,3 --site <domain>
 """
 from __future__ import annotations
@@ -166,7 +170,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     extra = store.data("panel", f"{site.domain}-buyer-language.txt")
     if extra.exists():
         buyer_phrases = [l.strip() for l in extra.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    from .answer_intel import panel_candidates      # here: answer_intel reads this module's registry
     candidates = [{"query": p, "impressions": 0, "source": "buyer notes"} for p in buyer_phrases] + \
+                 panel_candidates(site) + \
                  [{**c, "source": f"search {int(c['impressions'])} impr."} for c in candidate_queries(site)]
     candidates = usable([c for c in candidates if not any(_similar(c["query"], q["text"]) >= 0.5 for q in active)], active)
 

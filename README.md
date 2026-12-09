@@ -8,6 +8,34 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## AI answers: recommendations, share of voice, fan-out and accuracy: 2026-12-09
+
+Every AI-answer number is an **API observation**: what each provider's developer API answered with web search on, never
+a measurement of the consumer ChatGPT, Claude, Gemini or Perplexity apps or of Google AI Overviews. Reports and the
+dashboard say so on every line. No engine key is set today, so all of this stays silent until one is (contract C20).
+
+- **Per answer** ([`aeo/answer_text.py`](aeo/answer_text.py), stored by the tracker): *mentioned* (brand named),
+  *cited* with the site's exact cited URLs, *recommended* (the site is a top-level list item, or one sentence puts it
+  forward with no negation: deterministic, conservative rules in the module docstring) and *position* (its place among
+  the list items, and its first citation's place among the cited URLs). `named`/`cited` stay for older readers.
+- **Fan-out**: the web searches the engine itself ran (OpenAI `web_search_call` queries, Gemini `webSearchQueries`,
+  Anthropic `web_search` tool queries; Perplexity reports none), stored on the answer.
+- **Country**: a panel question may carry `country: GR` (ISO code, set by hand; no existing panel has one). OpenAI and
+  Anthropic get it as the web search location; Gemini and Perplexity take none and the answer records "ignored".
+- **`python -m aeo answer-intel`** ([`aeo/modules/answer_intel.py`](aeo/modules/answer_intel.py), every morning after
+  the alert, no network): over the last 28 days of fresh answers, **discovery questions only** (category + buyer;
+  brand questions are never in a discovery number): share of voice per cited domain, per engine and overall, with a
+  platform breakdown (own site, competitors, Reddit, YouTube, forums, review/directory sites, marketplaces); recurring
+  fan-out searches no page answers (checked against Search Console and the site's pages; up to two go to the
+  Wednesday panel refresh as proposals, and matching demand briefs say the engines search it too); open questions
+  where no site, or only forums and aggregators, is recommended, ranked by Search Console demand where known. For
+  brand questions it flags clear contradictions of the canonical facts in `sites.yaml` `entity:` (founder, founding
+  year, owner, HQ, name, category) with the cited URLs the claim most likely came from, as an owner action "trace and
+  correct the source". Writes `data/answer-intel/<domain>.json` and `reports/<day>/answer-intel-<domain>.md`.
+- **Dashboard** (AI answers): mentioned, cited, recommended and average position per engine, an R mark in the matrix,
+  the engine's searches in each answer, and per site the share-of-voice table, open questions, fan-out gaps and
+  brand-accuracy flags.
+
 ## SEO titles and descriptions from the page's own words: 2026-12-08
 
 - **`seo_title` / `seo_description`** ([`aeo/modules/seo_auto.py`](aeo/modules/seo_auto.py), every morning after the
@@ -360,6 +388,7 @@ What it found:
 | Daily, morning | crawler monitor + page audit | aeo-crawler-visibility-monitor | Fetches the page set as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot and Bingbot, then compares with the baseline. Posts only regressions (all-clear on Mondays) and scores every page |
 | Daily, morning | AI answers | (the tracker) | Asks each site's question panel to every engine, within the daily budget |
 | Daily, morning | lost-citation alert | aeo-lost-citation-alert | Posts LOST NAME, LOST CITE, TAKEOVER, WIN and NEW SOURCE, each with one concrete fix |
+| Daily, morning | answer intel | — | From stored answers only (API observations): share of voice on discovery questions, fan-out gaps, open questions, brand-answer accuracy flags. Nothing without fresh answers |
 | Daily, morning | Bing submission | — | New, changed and recovered sitemap URLs submitted to Bing within its quota (`BING_API_KEY`, `submit_to_index: true`) |
 | Daily, morning | fixer | — | Internal links and `rel="sponsored"` on affiliate links saved to WordPress after the action-plan safety check (FAQ markup and answer boxes are opt-in) |
 | Daily, morning | content refresh | — | Checks every open refresh against the live post; publishes the approved ones with a backup and a live re-check. On Mondays, after the Search Console analysis, Claude drafts refreshes for pages that lost 3+ positions (approval needed) |
@@ -464,6 +493,7 @@ On Cloudflare's Free plan, Bot Fight Mode cannot be skipped by any rule, and the
 python -m aeo autopilot [--slot morning|afternoon] [--no-fix]
 python -m aeo crawl [--full] [--site plantastichaven.com]
 python -m aeo answers | alert | standup | publish-index | reddit
+python -m aeo answer-intel                 # share of voice, fan-out gaps, open questions, brand accuracy (no network)
 python -m aeo weekly [--publish]          # --publish only after the owner approved the draft
 python -m aeo hunt | compare | entity | answerability | opportunities | monetize | generate
 python -m aeo gsc | indexation | links | plan | impact
@@ -493,7 +523,8 @@ Add `--no-post` to write reports without delivering them.
 | `reports/<date>/*.md` | Every post exactly as delivered ("Do next" first), plus `fix-log.csv` |
 | `data/audit/<domain>.json` | The latest score, issues and facts for every page |
 | `data/crawl/` | The crawler baseline per URL and crawler |
-| `data/answers/<domain>/<date>.jsonl` | Every AI answer with its citations, kept for 100 days |
+| `data/answers/<domain>/<date>.jsonl` | Every AI answer (an API observation) with its citations, recommendation, position and the engine's own searches, kept for 100 days |
+| `data/answer-intel/<domain>.json` | Share of voice (discovery questions only), fan-out gaps, open questions and brand-accuracy flags over 28 days |
 | `data/panel/<domain>.yaml` | The tracking registry: questions, changes (baseline breaks) and proposals |
 | `data/actions.json`, `data/alerts/` | The Action tracker and the Alert log |
 | `data/opportunities/`, `data/monetize/`, `data/targets/`, `data/comparison/`, `data/entity/` | Each weekly module's full results |

@@ -49,6 +49,23 @@ def engine_table(site: Site, last: list[dict], prior: list[dict], breaks: list[s
 SEARCH_DAYS = 28
 
 
+API_LABEL = "API observations, not the consumer apps or AI Overviews"
+
+
+def share_line(domain: str, end: date) -> str:
+    """The own site's AI share of voice from answer_intel's latest file, when it covers the week's end: discovery
+    questions only (brand questions are never in it), an API observation."""
+    from .answer_intel import load
+    doc = load(domain)
+    o = ((doc.get("share_of_voice") or {}).get("overall") or {})
+    if not o.get("citations") or str(doc.get("updated", "")) < str(end):
+        return ""
+    own = (o.get("platforms") or {}).get("own") or {}
+    top = next((d["domain"] for d in o.get("domains") or [] if d.get("kind") != "own"), "")
+    return (f"AI share of voice, discovery questions only (28 days, {API_LABEL}): own site {(own.get('share') or 0):.0%} of "
+            f"{o['citations']} citations" + (f", most cited other: {top}" if top else ""))
+
+
 def search_windows(sd) -> tuple[date, date, date, date] | None:
     """The newest SEARCH_DAYS days of Search Console data and the SEARCH_DAYS before them (whole windows: the data lags
     by days, so a calendar week would compare a part-week with a full one). None without daily data."""
@@ -165,9 +182,14 @@ def build(ctx: Ctx, site: Site) -> tuple[list[str], dict]:
     lines += notes[:2]
     lines += ai_lines
     if table or reused:     # tracked answers only when some exist: no empty table
-        lines.append(f"Tracked AI answers: named {total_named}/{total}, cited {sum(a['cited'] for a in last)}"
+        rec = [a for a in last if "recommended" in a]       # answers stored before the field: not counted either way
+        lines.append(f"Tracked AI answers ({API_LABEL}): named {total_named}/{total}, cited {sum(a['cited'] for a in last)}"
+                     + (f", recommended {sum(bool(a['recommended']) for a in rec)}/{len(rec)}" if rec else "")
                      + (f", buyer questions named {sum(a['named'] for a in buyer)}/{len(buyer)}" if buyer else "")
-                     + (f" ({copies})" if reused else "") if total else f"Tracked AI answers: no fresh answers ({copies})")
+                     + (f" ({copies})" if reused else "") if total else f"Tracked AI answers ({API_LABEL}): no fresh answers ({copies})")
+        sov = share_line(site.domain, end)
+        if sov:
+            lines.append(sov)
         if hist and total:
             rate = f"{hist['named']}/{hist['answers']}" if hist.get("answers") else "n/a"
             lines.append(f"Progress: {rate} on {hist['date']} → {total_named}/{total} = {total_named / total:.0%} now")

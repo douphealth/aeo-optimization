@@ -9,6 +9,20 @@ Each engine runs only when its key is set:
 
 API shapes verified against the providers' documentation on 2026-11-28.
 
+Every answer is an API observation: the provider's developer API with web search on, never the consumer ChatGPT,
+Claude, Gemini or Perplexity apps or Google AI Overviews (VIA names the route; reports say so, OBSERVATION).
+
+Per answer, besides the text and the pages cited (with their character `spans` in the text where the API says which
+part of the answer a page supports) and retrieved:
+  searches  the web searches the engine itself ran for the answer (its fan-out), where the API returns them:
+            OpenAI web_search_call action.query / action.queries, Gemini groundingMetadata.webSearchQueries,
+            Anthropic server_tool_use web_search input.query. Perplexity documents none: read from its Agent output
+            only when an item carries queries; the Sonar fallback has none. None = the API did not report searches;
+            [] = it reported that none ran.
+  country   the panel question's optional ISO 3166-1 alpha-2 code. OpenAI and Anthropic take it as the web search
+            tool's approximate user_location ("applied"); Gemini's google_search and Perplexity take no location, so
+            the answer records "ignored" and was asked without one.
+
 Provider health (used by aeo/modules/answers.py):
   probe()   one free, authenticated metadata request per engine and day: is the key accepted and the configured
             model served? (OpenAI GET /v1/models/{model}, Gemini GET /v1beta/models/{model}, Anthropic
@@ -56,6 +70,13 @@ PROBED = ("openai", "gemini", "anthropic")   # providers with a free authenticat
 KEY_ONLY = ("perplexity",)                          # probes that check the key, not the model
 KEY_ONLY_KINDS = ("invalid_key", "rate_limited", "provider_error")   # what a key-only probe can tell
 KEY_ENVS = ("OPENAI_API_KEY", "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY")
+# What an answer is an observation of: the developer API, never the consumer app or Google AI Overviews
+VIA = {"openai": "OpenAI Responses API with web_search", "perplexity": "Perplexity Agent API (Sonar fallback)",
+       "gemini": "Gemini API with google_search grounding", "anthropic": "Anthropic Messages API with web search"}
+OBSERVATION = ("API observation: the provider's developer API with web search, not the consumer ChatGPT, Claude, Gemini "
+               "or Perplexity apps or Google AI Overviews")
+LOCATED = ("openai", "anthropic")      # providers whose web search takes an approximate user location
+COUNTRY = re.compile(r"^[A-Z]{2}$")
 
 
 class ProviderError(RuntimeError):
@@ -233,6 +254,10 @@ class Answer:
     error_kind: str = ""     # one of KINDS (besides ok) when the call failed; "empty" for an empty answer
     cached: bool = False     # True: reused from an earlier call, never a fresh observation
     fetched: str = ""        # when the engine produced this answer (== created unless cached)
+    searches: list[str] | None = None   # the engine's own web searches (fan-out); None: the API did not report them
+    country: str = ""        # the question's ISO country code, if it has one
+    location: str = ""       # "applied" | "ignored" (the engine takes no location) when `country` is set
+    via: str = ""            # the API this observation came from (VIA): never the consumer app
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -242,34 +267,81 @@ def _post(url: str, headers: dict, body: dict) -> dict:
     return _request("POST", url, {"Content-Type": "application/json", **headers}, body)
 
 
+def _int(v) -> int | None:
+    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else None
+
+
+def _shift(cites: list[dict], lead: int) -> list[dict]:
+    """Spans counted in the unstripped text, moved to the stripped one (`lead` characters of leading space)."""
+    for c in cites:
+        if c.get("spans"):
+            c["spans"] = [[max(a - lead, 0), max(b - lead, 0)] for a, b in c["spans"]]
+    return cites
+
+
 def _message_parts(output: list) -> tuple[str, list[dict]]:
-    """Text and url_citation annotations from Responses-style `output` arrays (OpenAI, Perplexity Agent)."""
-    text, cites = [], []
+    """Text and url_citation annotations from Responses-style `output` arrays (OpenAI, Perplexity Agent). An
+    annotation's start_index/end_index (characters of its content part) becomes `spans` in the joined text."""
+    text, cites, pos = [], [], 0
     for item in output or []:
         if item.get("type") != "message":
             continue
         for c in item.get("content", []) or []:
             if c.get("type") in ("output_text", "text"):
-                text.append(c.get("text", ""))
+                part = c.get("text", "") or ""
                 for a in c.get("annotations", []) or []:
                     if a.get("type") == "url_citation" and a.get("url"):
-                        cites.append({"url": a["url"], "title": a.get("title", "")})
-    return "".join(text).strip(), cites
+                        row = {"url": a["url"], "title": a.get("title", "")}
+                        start, end = _int(a.get("start_index")), _int(a.get("end_index"))
+                        if start is not None and end is not None and end >= start:
+                            row["spans"] = [[pos + start, pos + end]]
+                        cites.append(row)
+                text.append(part)
+                pos += len(part)
+    joined = "".join(text)
+    return joined.strip(), _shift(cites, len(joined) - len(joined.lstrip()))
 
 
-def ask_openai(question: str, model: str) -> dict:
+def _queries(*values) -> list[str]:
+    """Search strings, in order, each once (blank and non-string values left out)."""
+    out: list[str] = []
+    for v in values:
+        for q in (v if isinstance(v, list) else [v]):
+            q = " ".join(q.split()) if isinstance(q, str) else ""
+            if q and q not in out:
+                out.append(q)
+    return out
+
+
+def _marker_spans(text: str, cites: list[dict], ids: dict | None = None) -> None:
+    """Perplexity's inline [n] markers: the n-th cited page (or the search result with id n) supports the text there."""
+    for m in re.finditer(r"\[(\d{1,2})\]", text):
+        n = int(m.group(1))
+        row = (ids or {}).get(n) if ids else (cites[n - 1] if 1 <= n <= len(cites) else None)
+        if row is not None:
+            row.setdefault("spans", []).append([m.start(), m.end()])
+
+
+def ask_openai(question: str, model: str, country: str = "") -> dict:
+    tool = {"type": "web_search"}
+    if country:
+        tool["user_location"] = {"type": "approximate", "country": country}
     data = _post("https://api.openai.com/v1/responses",
                  {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
-                 {"model": model, "input": question, "tools": [{"type": "web_search"}],
+                 {"model": model, "input": question, "tools": [tool],
                   "tool_choice": "auto", "include": ["web_search_call.action.sources"]})
     text, cites = _message_parts(data.get("output", []))
-    sources = []
+    sources, searches = [], []
     for item in data.get("output", []) or []:
         if item.get("type") == "web_search_call":
-            for s in ((item.get("action") or {}).get("sources") or []):
+            action = item.get("action") or {}
+            if action.get("type") in (None, "search"):        # open_page / find_in_page actions run no search
+                searches = _queries(searches, action.get("query"), action.get("queries") or [])
+            for s in (action.get("sources") or []):
                 if s.get("url"):
                     sources.append({"url": s["url"], "title": s.get("title", "")})
-    return {"text": text, "citations": cites, "sources": sources}
+    return {"text": text, "citations": cites, "sources": sources, "searches": searches,
+            "location": "applied" if country else ""}
 
 
 def ask_perplexity(question: str, model: str) -> dict:
@@ -283,15 +355,28 @@ def ask_perplexity(question: str, model: str) -> dict:
             body["model"] = model if "/" in model else f"perplexity/{model}"
         data = _post("https://api.perplexity.ai/v1/agent", auth, body)
         text, cites = _message_parts(data.get("output", []))
-        results = []
+        results, searches, reported = [], [], False
         for item in data.get("output", []) or []:
             if item.get("type") == "search_results":
                 results += [{"url": r["url"], "title": r.get("title", ""), "id": r.get("id")} for r in item.get("results", []) if r.get("url")]
+            # not in the documented shape as parsed on 2026-11-28: read only when an item carries its queries
+            q = item.get("queries") if "queries" in item else item.get("query")
+            if item.get("type") == "web_search_call":
+                q = (item.get("action") or {}).get("queries") or (item.get("action") or {}).get("query")
+            if item.get("type") in ("search_results", "web_search_call") and q is not None:
+                reported = True
+                searches = _queries(searches, q)
         if not cites:  # inline [n] markers map to search result ids
             used = {int(n) for n in re.findall(r"\[(\d{1,2})\]", text)}
-            cites = [{"url": r["url"], "title": r["title"]} for r in results if r.get("id") in used] or \
-                    [{"url": r["url"], "title": r["title"]} for i, r in enumerate(results, 1) if i in used]
-        return {"text": text, "citations": cites, "sources": [{"url": r["url"], "title": r["title"]} for r in results]}
+            by_id = [r for r in results if r.get("id") in used]
+            picked = by_id or [r for i, r in enumerate(results, 1) if i in used]
+            cites = [{"url": r["url"], "title": r["title"]} for r in picked]
+            if by_id:
+                _marker_spans(text, cites, {r["id"]: c for r, c in zip(picked, cites)})
+            else:
+                _marker_spans(text, cites, {i: c for i, c in zip([i for i, r in enumerate(results, 1) if i in used], cites)})
+        return {"text": text, "citations": cites, "sources": [{"url": r["url"], "title": r["title"]} for r in results],
+                "searches": searches if reported else None}
     except RuntimeError as exc:
         # only a request the Agent endpoint does not accept (400/404/405/410/422) goes to Sonar; a bad key (401/403)
         # or a rate limit (429) would fail there too and cost a second call
@@ -304,7 +389,9 @@ def ask_perplexity(question: str, model: str) -> dict:
     results = [{"url": r["url"], "title": r.get("title", "")} for r in data.get("search_results", []) or [] if r.get("url")]
     if not results:
         results = [{"url": u, "title": ""} for u in data.get("citations", []) or [] if isinstance(u, str)]
-    return {"text": text, "citations": results, "sources": results}
+    cites = [dict(r) for r in results]
+    _marker_spans(text, cites)
+    return {"text": text, "citations": cites, "sources": results, "searches": None}
 
 
 _redirects: dict[str, str] = {}
@@ -335,7 +422,16 @@ def ask_gemini(question: str, model: str) -> dict:
     text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought")).strip()
     meta = cand.get("groundingMetadata") or {}
     chunks = meta.get("groundingChunks") or []
-    cited_idx = {i for s in meta.get("groundingSupports") or [] for i in s.get("groundingChunkIndices") or []}
+    supports = meta.get("groundingSupports") or []
+    cited_idx = {i for s in supports for i in s.get("groundingChunkIndices") or []}
+    # a support's segment indices count bytes of one part: the segment's own text is found in the answer instead
+    spans: dict[int, list[list[int]]] = {}
+    for s in supports:
+        seg = (s.get("segment") or {}).get("text") or ""
+        at = text.find(seg) if seg else -1
+        for i in s.get("groundingChunkIndices") or []:
+            if at >= 0:
+                spans.setdefault(i, []).append([at, at + len(seg)])
     all_sources, cites = [], []
     for i, ch in enumerate(chunks):
         web = ch.get("web") or {}
@@ -344,8 +440,9 @@ def ask_gemini(question: str, model: str) -> dict:
         row = {"url": _resolve(web["uri"]), "title": web.get("title", "")}
         all_sources.append(row)
         if not cited_idx or i in cited_idx:
-            cites.append(row)
-    return {"text": text, "citations": cites, "sources": all_sources}
+            cites.append({**row, **({"spans": spans[i]} if i in spans else {})})
+    return {"text": text, "citations": cites, "sources": all_sources,
+            "searches": _queries(meta.get("webSearchQueries") or [])}
 
 
 # ---------------- probe: is the key accepted and the model served? ----------------
@@ -532,24 +629,32 @@ class Health:
 
 # ---------------- one question ----------------
 
-def ask(engine: Engine, question: str, site: str = "", qid: str = "", monitor: str = "") -> Answer:
+def ask(engine: Engine, question: str, site: str = "", qid: str = "", monitor: str = "", country: str = "") -> Answer:
+    """One question to one engine. `country` (ISO 3166-1 alpha-2) goes to engines whose web search takes a location
+    (LOCATED); the others are asked without it and the answer says "ignored"."""
     started = time.monotonic()
     created = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    country = str(country or "").strip().upper()
+    country = country if COUNTRY.match(country) else ""
     ans = Answer(site=site, engine=engine.name, model=engine.model, qid=qid, question=question, monitor=monitor,
-                 created=created, fetched=created)
+                 created=created, fetched=created, country=country, via=VIA.get(engine.provider, f"{engine.provider} API"))
+    if country:
+        ans.location = "applied" if engine.provider in LOCATED else "ignored"
+    located = country if engine.provider in LOCATED else ""
     try:
         if engine.provider == "openai":
-            out = ask_openai(question, engine.model)
+            out = ask_openai(question, engine.model, **({"country": located} if located else {}))
         elif engine.provider == "perplexity":
             out = ask_perplexity(question, engine.model)
         elif engine.provider == "gemini":
             out = ask_gemini(question, engine.model)
         elif engine.provider == "anthropic":
             from .llm import ask_with_search
-            out = ask_with_search(question, engine.model)
+            out = ask_with_search(question, engine.model, **({"country": located} if located else {}))
         else:
             raise ValueError(f"unknown provider {engine.provider}")
         ans.text, ans.citations, ans.sources = out["text"], out["citations"], out.get("sources", [])
+        ans.searches = out.get("searches")
         if not ans.text:
             ans.error, ans.error_kind = "empty answer", "empty"
     except Exception as exc:  # one engine failing must never stop the run
