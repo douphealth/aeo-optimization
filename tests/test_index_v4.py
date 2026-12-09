@@ -99,7 +99,7 @@ def test_suppression_closes_the_per_page_asks_once_with_the_reason(tmp_path, mon
     out = indexation.run(_ctx(), Site(domain=DOM, wordpress=False))
     acts = {a["key"]: a for a in store.actions()}
     for k in ("index-discovery", "index-concentrate"):
-        assert acts[k]["status"] == "done" and "site-level suppression" in acts[k]["evidence"]
+        assert acts[k]["status"] == "done" and "a site-level cause is likely" in acts[k]["evidence"] and "(observed;" in acts[k]["evidence"]
     assert acts["index-site_suppression"]["status"] == "open" and acts["index-site_suppression"]["owner"] == "owner"
     lines = out["post"]["lines"]
     assert lines[0] == "*Do next*" and "Security & Manual actions" in lines[1]

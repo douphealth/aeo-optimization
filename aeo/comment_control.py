@@ -340,6 +340,9 @@ def run(body: str, by: str, cfg, issue=None) -> str:
             d = control.record(kind, target, decision, by=by, note=note, cfg=cfg)
             lines.append(f"- recorded `{d['id']}`: {kind} {target} {decision}")
             lines += show
+        except control.SettingsUnreadable:   # the decision file is written: it waits, pending, for the repair
+            lines.append(f"- {control.RECORDED_WAITING}: {kind} {target} {decision}")
+            lines += show
         except ValueError as exc:
             lines.append(f"- not recorded: {kind} {target} {decision}: {exc}")
     if stray:

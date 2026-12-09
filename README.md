@@ -8,6 +8,15 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Retries, fail-closed control and honest outcomes: 2026-12-09
+
+- **A failed step is retried the same day.** A slot counts as done only when no step or site in its run record failed. The next wake-up re-runs only what failed (a step for the failed sites only), merges the results into the same record and stops after two attempts; the run log then names what stayed failed. A checkpoint written after every step lets a run the job timeout stopped continue where it was. The fixer records each save the moment it is sent, so a retry never saves the same post twice.
+- **Control fails closed.** If the owner's decisions cannot be applied or `control/settings.json` cannot be read, no step writes to a live site or a third party that run (fix, prune, consolidate, SEO titles, refresh publishing and Tier A, demand drafts, Bing and IndexNow submissions); read-only steps still run (refresh, demand and publish-to-index run their checks and drafts with writes off) and the retry picks the writes up after control. Decisions made meanwhile are recorded and wait for the repair; the owner's undo commands (unlink, revert-content, unprune, unmerge) still run.
+- **Saved is not published.** A refresh or edit counts as published or live only when a cache-bypassing fetch of the live page shows it. The dashboard tile reads "Refreshes live"; a save the re-check did not see is labelled "saved, not seen live".
+- **Next 5** on the dashboard's Today view: the five highest-ranked open actions the engine or you can do now, with evidence, est. value and confidence, who does it and its state.
+- Suppression texts give the observation (indexed share, crawl count, no manual action as of a date) apart from the hypothesis (most likely an algorithmic quality assessment, not proven).
+- `docs/public-data-inventory.md`: what the public repository holds, who reads it, and what a private-storage move would break.
+
 ## AI answers: recommendations, share of voice, fan-out and accuracy: 2026-12-09
 
 Every AI-answer number is an **API observation**: what each provider's developer API answered with web search on, never
@@ -378,7 +387,7 @@ What it found:
 
 ## What runs when
 
-`python -m aeo autopilot --slot auto` works out what is due in `Europe/Athens` time from today's run records. [`.github/workflows/aeo-autopilot.yml`](.github/workflows/aeo-autopilot.yml) wakes it every hour: the morning chain runs once from 05:00, publish-to-index once from 15:00, at most two attempts each. A wake-up with nothing due still applies pending owner decisions. Only portfolio-wide runs count for a slot; a `--site` run is saved as `data/runs/<day>-<slot>-site-<domain>.json`.
+`python -m aeo autopilot --slot auto` works out what is due in `Europe/Athens` time from today's run records. [`.github/workflows/aeo-autopilot.yml`](.github/workflows/aeo-autopilot.yml) wakes it every hour: the morning chain runs from 05:00, publish-to-index from 15:00, each until its run record has no failed step, at most two attempts each; a second attempt re-runs only the failed steps and sites (or, after a run the job timeout stopped, the steps it never finished) and merges them into the same record. A wake-up with nothing due still applies pending owner decisions. Only portfolio-wide runs count for a slot; a `--site` run is saved as `data/runs/<day>-<slot>-site-<domain>.json`.
 
 | When | Step | Skill | Output |
 |---|---|---|---|

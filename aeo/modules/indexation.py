@@ -17,12 +17,14 @@ noindex the weakest pages so crawl and quality signals go to the best ones). Pru
 Site suppression: per-URL diagnosis assumes Google is still crawling the site. When Google indexes under 5% of 40+
 sitemap URLs, has crawled under 10% of them within 30 days of their inspection (`crawl_recency`), and 5+ URLs it has
 never seen are linked from pages it crawled after the link was there (`linked_unknown`), discovery is not the
-problem: Google has stopped coming. That is a site-level demotion (possibly a manual action, which only the owner can
-see), so the per-page discovery and concentrate asks are dropped (closed once, with the reason) and the owner gets the
+problem: Google has stopped coming. That is consistent with a site-level demotion (possibly a manual action, which only
+the owner can see), so the per-page discovery and concentrate asks are dropped (closed once, with the reason) and the owner gets the
 Search Console checks instead. Once the owner has recorded those checks (data/google/search-console-checks.json, aeo/
 scchecks.py) with no manual action or security issue within 90 days, nothing is asked again: the ask becomes a watch
-item (executor info) saying Google's algorithmic quality judgement limits crawling, with the content-triage queue as
-the remedy. URL Inspection refreshes (searchdata.refresh_index, daily) append a history row each
+item (executor info) that states the observation (N of M sitemap URLs indexed, K crawled in 30 days, no manual action
+or security issue as of <date>) apart from the hypothesis (CAUSE_HYPOTHESIS: most likely an algorithmic quality
+assessment, not proven; Search Console only rules out a manual action and security issues), with the content-triage
+queue as the remedy. URL Inspection refreshes (searchdata.refresh_index, daily) append a history row each
 time (`record_history`), with crawl_recency: Google crawling again is the recovery signal, raised when it moves.
 
 noindex_live (WordPress sites): published posts from the public REST API (read-only, ~1 request a second, cached
@@ -62,6 +64,13 @@ SIGNAL_RATIO = 1.5
 # the remedy a suppressed site gets once the owner's Search Console checks found no manual action (scchecks)
 TRIAGE_REMEDY = ("the engine's content-triage queue (URL triage, `aeo triage`: improve, merge or noindex the weakest "
                  "pages, so crawl and quality signals go to the best ones)")
+# v13: what the owner's Search Console checks rule out is a manual action and security issues, nothing more; why Google
+# crawls a site so little is a hypothesis, never stated as fact (CAUSE_SHORT for one-line posts)
+CAUSE_SHORT = "most likely an algorithmic quality assessment, not proven"
+CAUSE_HYPOTHESIS = (f"cause: {CAUSE_SHORT} (Search Console rules out only a manual action and security issues)")
+# before the owner's checks are on file: what is observed, and the hypothesis (a manual action is still possible)
+SITEWIDE_HYPOTHESIS = ("a site-level cause is likely (a manual action, which only the owner can see, or an algorithmic "
+                       "quality assessment), not proven")
 WATCH_KEYS = ("site_suppression", "crawl_dropped", "crawl_resumed")   # their open row takes today's text
 INVENTORY_DAYS = 7            # the WordPress post list is re-read weekly
 INVENTORY_MAX_PAGES = 60      # 6,000 posts
@@ -309,8 +318,8 @@ def signal_finding(sig: dict, checked: str | None = None) -> dict:
                    if checked else ": watch Search Console > Pages and Crawl stats; judge indexing again once it holds for two weeks"))
     elif checked:
         what = (f"Google's crawl of the sitemap fell: {sig['to']:.0%} of its URLs crawled within 30 days of inspection on "
-                f"{sig['on']}, against {sig['from']:.0%} on {sig['since']}. No manual action or security issue (checked "
-                f"{checked}): Google's algorithmic quality judgement is limiting crawling. Watch: {TRIAGE_REMEDY}")
+                f"{sig['on']}, against {sig['from']:.0%} on {sig['since']}; no manual action or security issue as of "
+                f"{checked}. {CAUSE_HYPOTHESIS[0].upper() + CAUSE_HYPOTHESIS[1:]}. Watch: {TRIAGE_REMEDY}")
     else:
         what = (f"Google's crawl of the sitemap fell: {sig['to']:.0%} of its URLs crawled within 30 days of inspection on "
                 f"{sig['on']}, against {sig['from']:.0%} on {sig['since']}: check Search Console > Settings > Crawl stats "
@@ -489,7 +498,8 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
     else:
         per_page, basis = 0.0, f"not valued: {indexed} indexed pages, too few to measure"
     if sup["suppressed"]:   # one more indexed page is worth nothing measurable while Google has stopped crawling the site
-        per_page, basis = 0.0, "not valued: site-level suppression (Google has almost stopped crawling the site)"
+        per_page, basis = 0.0, ("not valued: Google indexes under 5% of the sitemap and crawled under 10% of it within 30 "
+                                f"days (observed); {SITEWIDE_HYPOTHESIS}")
     pages = []
     for k, r in rows.items():
         b = bucket(r)
@@ -577,7 +587,7 @@ def analyze(site: Site, sd, audit_rows: dict, crawl_state: dict, day: date, fall
     nl = noindex_finding(inventory)
     if nl:
         findings.append(nl)
-    # the site-level suppression comes first: nothing per page moves while it holds
+    # the near-stop of crawling comes first (observed; its cause a hypothesis): per-page work is not expected to move it
     findings.sort(key=lambda f: (f["key"] != "site_suppression", -f["est_clicks"]))
     return {"updated": str(day), "inspected": max((r.get("inspected", "") for r in rows.values()), default=""),
             "source": (sd.meta.get("index") or {}).get("source") or (sd.meta.get("gsc") or {}).get("source", ""),
@@ -618,13 +628,16 @@ def suppression_finding(sup: dict, sd, domain: str, day: date | None = None) -> 
         read = scchecks.evidence(domain)
         return {"key": "site_suppression", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "executor": "info",
                 "checked": checked, "evidence": evidence + (f"; {read}" if read else ""),
-                "action": (f"No manual action or security issue (checked {checked}): Google's algorithmic quality judgement "
-                           f"is limiting crawling. Watch: {TRIAGE_REMEDY}. Per-page links and recrawl requests will not move this")}
+                "action": (f"{sup['indexed']} of {sup['total']} sitemap URLs indexed; Google crawled {sup['crawled_30d']} of them "
+                           f"within 30 days; no manual action or security issue as of {checked}. "
+                           f"{CAUSE_HYPOTHESIS[0].upper() + CAUSE_HYPOTHESIS[1:]}. Watch: {TRIAGE_REMEDY}. Per-page links and "
+                           "recrawl requests are not expected to move this")}
     return {"key": "site_suppression", "owner": "owner", "est_clicks": 0.0, "unvalued": True, "evidence": evidence,
-            "action": ("site-level suppression, not a discovery problem: Google has almost stopped crawling the site. "
-                       "Check Search Console > Security & Manual actions (manual actions and security issues), "
+            "action": (f"Google indexes {sup['indexed']} of {sup['total']} sitemap URLs and crawled {sup['crawled_30d']} of "
+                       f"them within 30 days (observed): not a discovery problem. {SITEWIDE_HYPOTHESIS[0].upper()}"
+                       f"{SITEWIDE_HYPOTHESIS[1:]}. Check Search Console > Security & Manual actions (manual actions and security issues), "
                        "Indexing > Removals, and Settings > Crawl stats. If there is a manual action, fix the stated issue "
-                       "and file a reconsideration request. Per-page links and recrawl requests will not move this")}
+                       "and file a reconsideration request. Per-page links and recrawl requests are not expected to move this")}
 
 
 def run(ctx: Ctx, site: Site) -> dict:
@@ -669,9 +682,9 @@ def run(ctx: Ctx, site: Site) -> dict:
         for a in store.open_actions(site.domain):
             k, src = a.get("key") or "", str(a.get("source", ""))
             if suppressed and k in ("index-discovery", "index-concentrate"):
-                store.close_action(a["id"], day, f"dropped on {day}: Google has almost stopped crawling the site (site-level "
-                                                 "suppression), so per-page discovery and concentration do not move it; "
-                                                 "see the site_suppression ask")
+                store.close_action(a["id"], day, f"dropped on {day}: Google has almost stopped crawling the site (observed; "
+                                                 f"{SITEWIDE_HYPOTHESIS}), so per-page discovery and concentration are not "
+                                                 "expected to move it; see the site_suppression ask")
             elif src.startswith("index:") and k.startswith("index-") and k not in live and "/" not in k:
                 store.close_action(a["id"], day, f"no longer found by the indexation check on {day}")
             elif src == "index:technical" and a.get("link") and norm_url(a["link"]) in fine:
@@ -700,7 +713,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     if sup["crawl_recency"] is not None:
         lines.append(f"Google crawled {sup['crawled_30d']} of {sup['total']} ({sup['crawl_recency']:.0%}) within 30 days · "
                      f"{sup['linked_unknown']} never-seen URLs linked from crawled pages"
-                     + ((f" · SUPPRESSED: no manual action (checked {checked}), algorithmic"
+                     + ((f" · SUPPRESSED: no manual action as of {checked}; algorithmic cause likely, not proven"
                          if (checked := scchecks.manual_clear(site.domain, day)) else " · SUPPRESSED: owner checks first")
                         if sup["suppressed"] else ""))
     for p in res["pages"][:3 if not sup["suppressed"] else 1]:

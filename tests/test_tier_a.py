@@ -1287,3 +1287,14 @@ def test_rr_nit_the_dashboard_shows_a_remove_sentences_edit(tmp_path, monkeypatc
     out = dash.build(tmp_path / "dist", today=TODAY)
     view = _render(out / "data.json", f"{TODAY}T08:00:00Z", f"refresh/{rec['id']}")["views"][f"refresh/{rec['id']}"]["main"]
     assert "Remove sentences" in view and CLAIM1 in view and f"{UNOWNED} {FREE}" in view
+
+
+def test_v13_an_undo_is_live_only_when_the_page_shows_it(home, monkeypatch):
+    """A 200 alone is not "live": the removed sentences must be back on the cache-bypassing fetch."""
+    T.run(_ctx(home), home.site, apply=True)
+    rid = T.history("ex.com")[0]["id"]
+    edited = FakeWP.posts[URL]["raw"]
+    monkeypatch.setattr(T, "fetch_as", lambda url, ua=None: SimpleNamespace(status=200, headers={}, error="",
+                                                                            text=f"<html><body>{edited}</body></html>"))
+    out = T.revert(_ctx(home), home.site, rid)       # the page cache still serves the edited copy
+    assert out["result"] == "saved" and "not visible yet" in out["detail"] and FakeWP.posts[URL]["raw"] == RAW

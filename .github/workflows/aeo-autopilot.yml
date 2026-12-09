@@ -170,8 +170,12 @@ jobs:
           key: wp-corpus-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: wp-corpus-
 
+      # the step's own timeout, under the job's 120 minutes: a run that hits it fails this step only, so the always()
+      # steps below still save the corpus cache and commit the run's checkpoint (data/runs/checkpoints/) and the
+      # fixer's save journal (data/fixes/) for the next attempt
       - name: Run
         id: run
+        timeout-minutes: 110
         env:
           CMD: ${{ github.event_name == 'workflow_dispatch' && inputs.command || 'autopilot' }}
           SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || 'auto' }}

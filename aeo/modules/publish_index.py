@@ -286,7 +286,8 @@ def lost_to_cap(site: Site, sitemap: dict, known: dict[str, str], queued: set[st
     return out, capped[0]
 
 
-def run(ctx: Ctx, site: Site) -> dict:
+def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
+    """`submit` False (v13: control failed this run): every check and the report run, nothing goes to IndexNow."""
     day = ctx.day
     spath = store.data("publish", f"{site.domain}.json")
     state = store.read_json(spath, {}) or {}
@@ -381,9 +382,11 @@ def run(ctx: Ctx, site: Site) -> dict:
     checked = [r for r in results if not r["unverifiable"]]
     unverifiable = [r for r in results if r["unverifiable"]]
     passing = [r["url"] for r in checked if not r["fixes"] or all(f.startswith(("shorten", "set an og", "write the brand")) for f in r["fixes"])]
-    submit = "report-only"
+    may_submit, submit = submit, "report-only"
     if ctx.cfg.submit_for(site) and not os.environ.get("INDEXNOW_KEY", "").strip():
         submit = NOT_USED      # no key: IndexNow is not part of the pipeline, whatever a sibling engine sent
+    elif ctx.cfg.submit_for(site) and not may_submit:
+        submit = "not sent: control failed this run"
     elif ctx.cfg.submit_for(site):
         co = coord.active()
         to_send = passing

@@ -29,7 +29,7 @@ from datetime import date
 from .. import llm, notify, scchecks, store
 from ..config import Config
 from ..searchdata import load as load_search
-from .indexation import TRIAGE_REMEDY, bucket
+from .indexation import CAUSE_HYPOTHESIS, CAUSE_SHORT, SITEWIDE_HYPOTHESIS, TRIAGE_REMEDY, bucket
 
 STALE_DAYS = 10            # Search Console data lags 2-3 days; a weekly copy is up to 10 days old
 SECRETS = ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY", "INDEXNOW_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
@@ -192,10 +192,12 @@ def coverage_text(low: list[tuple[str, dict]]) -> str:
 
 def index_loss_text(lost: list[tuple[str, dict]], today: date | None = None) -> str:
     """URL Inspection says Google has not indexed most of the sitemap: the low Search Analytics coverage is real.
-    Where the indexation check found a site-level suppression (Google has almost stopped crawling the site), the Do
+    Where the indexation check found Google has almost stopped crawling the site (observed; a site-level cause is
+    likely, not proven), the Do
     next is the owner's Search Console checks instead of links and recrawls; where the owner has already read no
     manual action and no security issue (scchecks.manual_clear), nothing is asked: the site is watched and the
-    content-triage queue is the remedy."""
+    content-triage queue is the remedy. The cause of the low crawl is stated as a hypothesis (CAUSE_HYPOTHESIS), never
+    as a fact: the owner's checks rule out only a manual action and security issues."""
     parts, suppressed, checked = [], [], {}
     for d, v in lost:
         ev = v["inspection"]
@@ -213,14 +215,15 @@ def index_loss_text(lost: list[tuple[str, dict]], today: date | None = None) -> 
         parts.append(f"{d} {ev['indexed']} of {ev['inspected']} inspected sitemap URLs indexed ({states}; inspected {when}), "
                      f"Search Analytics sees {v['pages']} page(s){crawl}")
     head = "Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: " + "; ".join(parts)
-    watch = "".join(f". {d}: No manual action or security issue (checked {c}): Google's algorithmic quality judgement is "
-                    f"limiting crawling; watch, the remedy is {TRIAGE_REMEDY}" for d, c in checked.items())
+    watch = "".join(f". {d}: no manual action or security issue as of {c}; {CAUSE_HYPOTHESIS}; watch, the remedy is "
+                    f"{TRIAGE_REMEDY}" for d, c in checked.items())
     if suppressed or checked:
         rest = [d for d, _ in lost if d not in suppressed and d not in checked]
-        ask = (f". Do next: Owner ({', '.join(suppressed)}: site-level suppression, Google has almost stopped crawling): "
+        ask = (f". Do next: Owner ({', '.join(suppressed)}: Google has almost stopped crawling (observed); "
+               f"{SITEWIDE_HYPOTHESIS}): "
                "Search Console > Security & Manual actions (manual actions and security issues), Indexing > Removals, "
                "Settings > Crawl stats; if there is a manual action, fix the stated issue and file a reconsideration "
-               "request. Links and recrawl requests will not move a suppressed site") if suppressed else ""
+               "request. Links and recrawl requests are not expected to move such a site") if suppressed else ""
         return (head + ask + watch
                 + (f". {', '.join(rest)}: agent: link the unindexed URLs from indexed pages (internal-link plan); Eng: keep "
                    "the sitemap to indexable, canonical, 200 URLs" if rest else ""))
@@ -344,9 +347,12 @@ def freshness_line(domain: str, today: date | None = None) -> str:
     if coverage and gsc.get("coverage_cause") == "index_loss" and _d(ev.get("date")):
         sup = ((store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}).get("suppression") or {})
         clear = scchecks.manual_clear(domain, today) if sup.get("suppressed") else None
-        todo = (f"no manual action or security issue (checked {clear}): Google's algorithmic quality judgement is "
-                "limiting crawling; watch, remedy: the content-triage queue" if clear else
-                "site-level suppression: check Search Console → Security & Manual actions, Removals and Crawl stats"
+        crawled = (f"Google crawled {sup['crawled_30d']} of {sup['total']} in 30 days; "
+                   if clear and sup.get("crawled_30d") is not None and sup.get("total") else "")
+        todo = (f"{crawled}no manual action or security issue as of {clear}; {CAUSE_SHORT}; watch, remedy: the "
+                "content-triage queue" if clear else
+                "Google has almost stopped crawling (observed; a site-level cause is likely, not proven): check Search "
+                "Console → Security & Manual actions, Removals and Crawl stats"
                 if sup.get("suppressed") else "internal links, sitemap hygiene, recrawl")
         coverage = (f"Google indexes {ev.get('indexed', 0)} of {ev.get('inspected', 0)} inspected sitemap URLs "
                     f"(URL Inspection {store.fmt_short(_d(ev['date']))}) → index loss, not the property: {todo}")

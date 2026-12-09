@@ -72,7 +72,7 @@ from ..http import BROWSER, fetch, fetch_as, is_challenge
 from ..page import AFFILIATE_HOST, AFFILIATE_PATH, parse
 from ..wp import NoAccess, WordPress, auth_for
 from . import Ctx
-from .fixer import BLOCK, OPAQUE, SHORTCODE, mask
+from .fixer import BLOCK, OPAQUE, SHORTCODE, busted, mask
 
 OPS = ("replace_paragraph", "insert_after_paragraph", "insert_before_heading", "insert_after_heading", "replace_heading",
        "remove_section", "remove_paragraph", "remove_jsonld",
@@ -1171,14 +1171,16 @@ def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -
     time.sleep(3)
     live, via = recheck(rec["url"])
     base = {"post_id": post["id"], "kind": post["kind"], "backup": str(backup.relative_to(store.path())).replace("\\", "/")}
+    show, cut = _snippets(spec, pv["result"].applied)
+    gone = [norm_text(h) for h in pv["result"].removed_headings if h] + cut
+    # what recheck_saved looks for on a later day when this check could not confirm the edits (v13)
+    base["expect"] = {"show": show[:30], "cut": cut[:30], "gone": list(dict.fromkeys(gone))[:30]}
     if live.status != 200 or is_challenge(live.status, live.headers, live.text):
         # a 403 or a bot challenge shows nothing about the edits: saved, but unverified, never "visible"
         what = "a bot challenge" if is_challenge(live.status, live.headers, live.text) else ("no response" if not live.status else "an error page")
         return {**base, "status": "unverified", "http_status": live.status,
                 "detail": f"saved to WordPress; the live re-check got HTTP {live.status} ({what}), so no edit is verified on the live page"}
     text = visible(live.text)[0]
-    show, cut = _snippets(spec, pv["result"].applied)
-    gone = [norm_text(h) for h in pv["result"].removed_headings if h] + cut
     missing = [s for s in show if s not in text] + [s for s in cut if s in text]
     ok = not missing and not any(h in text for h in gone)
     seen = "" if via == "Googlebot" else " (read as a browser: Googlebot's user agent was refused)"
@@ -1189,14 +1191,52 @@ def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -
 
 def recheck(url: str):
     """The live page as Googlebot's user agent gets it, else as a browser (bot protection often challenges a spoofed
-    crawler user agent from a datacenter, and the edits can still be read)."""
-    live = fetch_as(url, "Googlebot")
+    crawler user agent from a datacenter, and the edits can still be read). Both past page caches (fixer.busted, v13):
+    a cached copy can neither confirm nor deny the save, so "live" means the edits are on the page WordPress serves now."""
+    live = fetch_as(busted(url), "Googlebot")
     if live.status == 200 and not is_challenge(live.status, live.headers, live.text):
         return live, "Googlebot"
-    alt = fetch(url)
+    alt = fetch(busted(url))
     if alt.status == 200 and not is_challenge(alt.status, alt.headers, alt.text):
         return alt, "browser"
     return live, "Googlebot"
+
+
+RECHECK_SAVED_DAYS = 14     # a refresh saved but not seen live is looked at again once a day for this long
+RECHECK_SAVED_LIMIT = 5     # fetches per site per run
+
+
+def recheck_saved(site: Site, day: date, items: list[dict] | None = None, limit: int = RECHECK_SAVED_LIMIT) -> dict:
+    """Published refreshes whose save the re-check did not see ("saved") or could not read ("unverified") get one look
+    a day past page caches on later days (v13, as fixer.recheck_stored does for the fixer's saves): when every edit
+    shows, the record and its data/fixes row become live. Only records that kept what to look for (`expect`)."""
+    items = load(site.domain) if items is None else items
+    since = str(day - timedelta(days=RECHECK_SAVED_DAYS))
+    todo = [r for r in items if r.get("status") == "published" and isinstance(r.get("result"), dict)
+            and r["result"].get("status") in ("saved", "unverified") and isinstance(r["result"].get("expect"), dict)
+            and since <= str(r["result"].get("date") or "") < str(day) and r["result"].get("rechecked") != str(day)][:limit]
+    up = 0
+    for r in todo:
+        res, exp = r["result"], r["result"]["expect"]
+        res["rechecked"] = str(day)
+        live, via = recheck(r["url"])
+        if live.status != 200 or is_challenge(live.status, live.headers, live.text):
+            continue
+        text = visible(live.text)[0]
+        ok = (all(x in text for x in exp.get("show") or []) and not any(x in text for x in exp.get("cut") or [])
+              and not any(x in text for x in exp.get("gone") or []))
+        if ok and (exp.get("show") or exp.get("cut") or exp.get("gone")):
+            res.update(status="live", http_status=200, detail=f"{res.get('detail', '')}; every edit confirmed on a cache-bypassing fetch on {day}")
+            _event(r, day, "live", "confirmed on a cache-bypassing fetch")
+            up += 1
+            fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+            for f in fixes:
+                if isinstance(f, dict) and f.get("fix") == "refresh" and str(f.get("detail", "")).startswith(f"{r['id']}:"):
+                    f.update(result="live", verified=True, rechecked=str(day))
+            store.write_json(store.data("fixes", f"{site.domain}.json"), fixes)
+    if todo:
+        save(site.domain, items)
+    return {"rechecked": len(todo), "live": up}
 
 
 def pace(items: list[dict], day: date) -> str:
@@ -1665,7 +1705,7 @@ def evidence_followups(ctx: Ctx, site: Site) -> int:
     pend = [(r, f) for r, f in pend if f is None or f.get("status") not in ("published", "rejected")]
     key = f"refresh-evidence:{site.domain}"
     if not pend:
-        _close(site.domain, key, ctx.day, "evidence published or declined")
+        _close(site.domain, key, ctx.day, "evidence saved to WordPress or declined")
         return 0
     if not _closed_by_owner(site.domain, key):
         parts = []
@@ -1805,11 +1845,15 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
                 save(site.domain, items)
                 ctx.log(f"[{site.domain}] refresh {rec['id']}: {res['status']} {res.get('detail', '')}")
                 if res["status"] in ("live", "saved", "unverified") and res.get("saved") is not False:
-                    out["published"] += 1
-                    if res["status"] == "unverified":
+                    # v13: "published" counts only refreshes seen on the live page; a save the re-check did not see
+                    # ("saved") or could not read ("unverified") is counted as saved, never as published
+                    _bump(out, "saved")
+                    if res["status"] == "live":
+                        out["published"] += 1
+                    elif res["status"] == "unverified":
                         _bump(out, "unverified")
                     _log_fix(site, {"date": str(ctx.day), "url": rec["url"], "fix": "refresh",
-                                    "result": "saved" if res["status"] == "unverified" else res["status"],   # saved either way: impact measures it
+                                    "result": res["status"],   # live, saved or unverified as found (impact measures all three)
                                     "verified": res["status"] == "live", "http_status": res.get("http_status"),
                                     "detail": f"{rec['id']}: {len(with_evidence(rec)['ops'])} edits", "post_id": res.get("post_id")})
                 continue
@@ -1918,6 +1962,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
         out["drafting"] = "not used (owner decision)"
     if draft_new and getattr(ctx.drafter, "limit_reached", False) is True:
         out["drafting"] = "limit reached"
+    try:     # earlier saves the re-check did not see: one more look past page caches (never stops the step)
+        again = recheck_saved(site, ctx.day)
+        if again["rechecked"]:
+            out["rechecked"], out["rechecked_live"] = again["rechecked"], again["live"]
+    except requests.RequestException as exc:
+        ctx.log(f"[{site.domain}] refresh re-check of earlier saves: {type(exc).__name__}")
     pending = evidence_followups(ctx, site)
     if pending:
         out["evidence_pending"] = pending
