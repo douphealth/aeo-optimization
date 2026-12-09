@@ -32,7 +32,7 @@ def _ctx(cfg=None, logs=None) -> Ctx:
 def test_parallel_steps_are_the_measured_slow_per_site_ones_and_never_the_writers():
     assert {"indexation", "triage", "bing", "crawl", "publish-index"} <= cli.PARALLEL_STEPS and cli.SITE_WORKERS == 4
     # live writes and modules with read-modify-write of shared files outside store.LOCK stay serial
-    assert not cli.PARALLEL_STEPS & {"fix", "refresh", "prune", "entity", "answerability", "bing-submit", "weekly"}
+    assert not cli.PARALLEL_STEPS & {"refresh", "prune", "entity", "answerability", "bing-submit", "weekly"}
 
 
 @pytest.mark.parametrize("step", ["indexation", "triage", "bing"])

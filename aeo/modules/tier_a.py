@@ -1553,6 +1553,13 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
     return new, edits, owner_spec, "; ".join(notes), tried
 
 
+def held(ctx: Ctx, site: Site) -> bool:
+    """True when run() would write nothing for the site today: a Google update hold or the site paused."""
+    from . import refresh as R
+    from .. import control
+    return bool(R.hold(ctx.day, site.domain)[0]) or site.domain in control.settings()["paused"]
+
+
 def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, reserve: int = 0,
         deferred: list[dict] | None = None) -> dict:
     """Tier A for one site (see the module docstring). Returns counts for the refresh step's run summary.

@@ -1747,6 +1747,20 @@ def seo_meta(ctx: Ctx, site: Site, rec: dict, wp: WordPress | None, apply: bool)
     return "action"
 
 
+SCAN_EVERY_DAYS = 7   # how often the post listing is read only to refresh the content report (see run)
+
+
+def _scan_stale(domain: str, day) -> bool:
+    """True when the last WordPress listing behind data/quality/<domain>.json "content" is missing or SCAN_EVERY_DAYS
+    old or more."""
+    data = store.read_json(store.data("quality", f"{domain}.json"), {}) or {}
+    content = data.get("content") if isinstance(data, dict) and isinstance(data.get("content"), dict) else {}
+    try:
+        return (day - date.fromisoformat(str(content.get("wordpress_day")))).days >= SCAN_EVERY_DAYS
+    except ValueError:
+        return True
+
+
 def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier_a: bool = False) -> dict:
     """Check every open refresh against the live post, publish the approved ones (paced), run Tier A (`tier_a`, the
     auto_fix kind content_tier_a: edits that add no new facts, aeo/modules/tier_a.py) and, with `draft_new` (every
@@ -1827,9 +1841,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
     from . import tier_a as TA
     tier_on = tier_a and TA.enabled(ctx, site)
     ai_start, share = ai_used(ctx), ai_share(ctx)
-    # the content checks read every post (public listing) when this run can draft from them or Tier A acts on them
+    # the content checks read every post (public listing) when this run can draft from them or Tier A acts on them.
+    # While Tier A is held (Google update, pause) and nothing is drafted, the listing only refreshes the report: it is
+    # read again once a week (gearuptofit's listing alone took 183 s of a held morning on 2026-12-09)
     posts: list[dict] | None = None
-    if site.wordpress and ((draft_new and not held and ctx.drafter.available) or (tier_on and apply)):
+    tier_acts = tier_on and apply and (not TA.held(ctx, site) or _scan_stale(site.domain, ctx.day))
+    if site.wordpress and ((draft_new and not held and ctx.drafter.available) or tier_acts):
         try:
             from .. import quality
             posts = []
