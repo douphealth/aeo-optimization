@@ -590,3 +590,12 @@
 {"date": "2026-12-09", "module": "demand", "site": "mysticaldigits.com", "summary": "0 briefs (0 new, 0 expand), 0 asked"}
 {"date": "2026-12-09", "module": "demand", "site": "outdoormisting.com", "summary": "1 briefs (0 new, 1 expand), 0 asked"}
 {"date": "2026-12-09", "module": "demand", "site": "efficientgptprompts.com", "summary": "2 briefs (2 new, 0 expand), 0 asked"}
+{"date": "2026-12-09", "module": "refresh", "site": "mysticaldigits.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-09", "module": "refresh", "site": "outdoormisting.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-09", "module": "refresh", "site": "efficientgptprompts.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-09", "module": "refresh", "site": "gearuptofit.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-09", "module": "refresh", "site": "plantastichaven.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0, \"evidence_pending\": 2}"}
+{"date": "2026-12-09", "module": "refresh", "site": "micegoneguide.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-09", "module": "refresh", "site": "gearuptogrow.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-09", "module": "refresh", "site": "affiliatemarketingforsuccess.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}
+{"date": "2026-12-09", "module": "refresh", "site": "frenchyfab.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0}"}

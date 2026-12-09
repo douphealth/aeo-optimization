@@ -3,65 +3,7 @@
  "picked": [],
  "skipped": [],
  "owner": [],
- "sections": [
-  {
-   "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "Implementation: bait, placement and cleanup"
-    },
-    {
-     "type": "empty_section",
-     "heading": "Product verification and shopping limits"
-    }
-   ]
-  },
-  {
-   "url": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related guides",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://micegoneguide.com/mice-allergy-risks/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related guides",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related guides",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://micegoneguide.com/diy-mouse-traps/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related guides",
-     "count": 2
-    }
-   ]
-  }
- ],
- "candidates": 0,
- "ymyl_pages": 0,
- "held": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
- "counts": {
-  "sections_flagged": 5
- }
+ "candidates": 8,
+ "ymyl_pages": 3,
+ "counts": {}
 }
