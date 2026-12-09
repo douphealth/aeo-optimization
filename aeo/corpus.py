@@ -106,6 +106,7 @@ class Cache:
         self.posts: dict[str, dict] = {}
         self.raw: dict[str, str] = {}
         self.stats: dict = {}
+        self._finals_seen: set[str] = set()     # addresses whose final page answer was noted this run
 
     def full(self, wp, summarize) -> None:
         self.posts, self.raw = {}, {}
@@ -189,9 +190,25 @@ class Cache:
         return str(c["final_no"])
 
     def remember_final(self, exact: str, why: str) -> None:
+        """Note this run's answer; it stands for a request (final_kept) only once two runs gave the same one, so one
+        odd answer (a cached canonical, a page briefly elsewhere) never keeps a link for days."""
         checked = self._checked()
-        if isinstance(checked.get(exact), dict) and checked[exact].get("status") in (301, 308):
-            checked[exact] = {**checked[exact], "final_no": why}
+        c = checked.get(exact)
+        if not isinstance(c, dict) or c.get("status") not in (301, 308) or exact in self._finals_seen:
+            return
+        self._finals_seen.add(exact)
+        if c.get("final_seen") == why:
+            checked[exact] = {**c, "final_no": why}
+        else:
+            checked[exact] = {**{k: v for k, v in c.items() if k != "final_no"}, "final_seen": why}
+        self.doc["checked"] = checked
+
+    def forget_final(self, exact: str) -> None:
+        """This run found the final page can take the links: any earlier answer is dropped."""
+        checked = self._checked()
+        c = checked.get(exact)
+        if isinstance(c, dict) and ("final_seen" in c or "final_no" in c):
+            checked[exact] = {k: v for k, v in c.items() if k not in ("final_seen", "final_no")}
             self.doc["checked"] = checked
 
     def remember(self, exact: str, result: dict) -> None:

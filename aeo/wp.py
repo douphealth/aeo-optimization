@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import re
+import threading
 from urllib.parse import urlsplit
 
 import requests
@@ -89,8 +90,41 @@ class WordPress:
         self.session.headers.update({"User-Agent": BROWSER})
         if session is None:
             self.session.auth = auth_for(domain)
+        self._owner = threading.get_ident()
+        self._local = threading.local()
         self._helper: dict | None = None
         self.last_modified: str | None = None    # the modified time WordPress reported for the last save
+
+    def _http(self):
+        """The session for this thread: `session` in the thread that made the client, a session of its own (same
+        headers, auth and cookies) in any other, since a requests.Session is not safe to share between threads (the
+        parallel listing and prefetch reads). A session a test stands in, or one with get/post replaced, is used as is."""
+        s = self.session
+        if threading.get_ident() == self._owner or type(s) is not requests.Session or {"get", "post"} & set(vars(s)):
+            return s
+        own = getattr(self._local, "session", None)
+        if own is None:
+            own = requests.Session()
+            own.headers.update(s.headers)
+            own.auth = s.auth
+            own.cookies.update(s.cookies)
+            self._local.session = own
+        return own
+
+    def _listing(self, kind: str, params: dict, timeout: int):
+        """GET one page of a REST listing, asked once more after a timeout, a lost connection or a 429/5xx (one slow page
+        no longer throws away a whole full read); any other answer is returned as it came."""
+        url = f"{self.base}/{kind}"
+        for attempt in (1, 2):
+            try:
+                resp = self._http().get(url, timeout=timeout, params=params)
+            except requests.RequestException:
+                if attempt == 2:
+                    raise
+                continue
+            if attempt == 2 or not (resp.status_code == 429 or resp.status_code >= 500):
+                return resp
+        raise AssertionError("unreachable")
 
     def _check(self, resp: requests.Response) -> requests.Response:
         if resp.status_code in (401, 403):
@@ -145,8 +179,8 @@ class WordPress:
     def _pages(self, kind: str, params: dict, per_page: int = 100, max_pages: int = 50, timeout: int = 120):
         """Every item of one REST listing, `per_page` per request (published only)."""
         for page in range(1, max_pages + 1):
-            resp = self.session.get(f"{self.base}/{kind}", timeout=timeout, params={
-                **params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"})
+            resp = self._listing(kind, {**params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"},
+                                 timeout)
             if resp.status_code == 400 and page > 1:     # WordPress: page number past the last page
                 break
             items = self._check(resp).json()
@@ -157,8 +191,8 @@ class WordPress:
 
     def _page(self, kind: str, params: dict, per_page: int, page: int, timeout: int = 120) -> tuple[list, int | None]:
         """One page of a REST listing (every status it returns) and X-WP-TotalPages; ([], None) past the last page."""
-        resp = self.session.get(f"{self.base}/{kind}", timeout=timeout, params={
-            **params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"})
+        resp = self._listing(kind, {**params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"},
+                             timeout)
         if resp.status_code == 400 and page > 1:
             return [], None
         items = self._check(resp).json()
@@ -168,9 +202,11 @@ class WordPress:
     def all_posts(self, per_page: int = 100, max_pages: int = 50):
         """Every published post and page with its raw content, `per_page` per request. With read_workers > 1 the first
         page of posts and of pages are read at once, then every further page X-WP-TotalPages names, read_workers at a
-        time (a full read of 337 posts took 119 s one page after another on 2026-12-09); the order is the same."""
+        time (a full read of 337 posts took 119 s one page after another on 2026-12-09); the order is the same. A site
+        that takes 2 requests at a time or fewer (a slow server) is read one page after another. Each page is asked
+        once more after a timeout or a 5xx before the read fails."""
         workers = max(1, int(self.read_workers or 1))
-        if workers == 1:
+        if workers <= 2:
             for kind in ("posts", "pages"):
                 for item in self._pages(kind, {"_fields": self.FIELDS}, per_page, max_pages):
                     yield self._as_post(kind, item)
@@ -224,7 +260,7 @@ class WordPress:
                 yield self._as_post(kind, item)
 
     def get(self, kind: str, post_id: int) -> dict | None:
-        resp = self.session.get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": self.FIELDS}, timeout=40)
+        resp = self._http().get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": self.FIELDS}, timeout=40)
         if resp.status_code == 404:
             return None
         item = self._check(resp).json()

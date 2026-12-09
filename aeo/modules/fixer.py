@@ -99,6 +99,8 @@ POLITE_PAUSE = 1.0        # seconds between two saves on one site, at least (fix
 RECHECK_AFTER = 5
 RECHECK_WORKERS = 2       # recheck/recheck_stored on their own; run() uses the site's link_workers
 RECHECK_STORED = 30       # earlier saves left saved/unverified, checked again per site per run (GETs)
+STORED_FLOOR = 30.0       # seconds recheck_stored may still start GETs after the site's budget is spent
+UNVERIFIED_AGE = timedelta(hours=2)   # a save today's earlier run left unverified waits this long for its second look
 # Time per site (engine v12; seconds on fixer.time.monotonic). The morning of 2026-12-09 spent 1,071 s on one site.
 FIX_BUDGET = 480.0        # the whole fix step of one site: after it, what is left waits for the next run
 RECHECK_RESERVE = 120.0   # ...of which the end is kept for the live check of the saves made: no save starts after,
@@ -1907,10 +1909,11 @@ def sitemap_norms(site: Site) -> set[str] | None:
     return {norm_url(u) for u in urls if isinstance(u, str)}
 
 
-# check_final answers that hold while the address's 301/308 is remembered (aeo.corpus, REDIRECT_DAYS): each only keeps a
-# link as it is, never makes a change; an answer that lets a link change is fetched again on every run
+# check_final answers that hold while the address's 301/308 is remembered (aeo.corpus, REDIRECT_DAYS), once two runs gave
+# the same one: each only keeps a link as it is, never makes a change; an answer that lets a link change is fetched again
+# on every run. "the final address is not a published post or page" is never remembered: it rests on this run's post list.
 FINAL_KEPT = ("redirects off the site", "the final address has a query string", "redirects to the homepage",
-              "the final page's canonical is not itself", "the final address is not a published post or page")
+              "the final page's canonical is not itself")
 
 
 def _finals(site: Site, cands: list[tuple[str, str, list[str]]], addresses: dict[str, str], published: set[str],
@@ -2013,12 +2016,17 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         cands = [(key, corpus[key]["post"]["link"],
                   [k for k in hrefs if k in redirects and k not in before.get(str(corpus[key]["post"].get("id") or ""), {})])
                  for key, hrefs in posts.items() if key not in waiting["internal_redirect"]]
-        kept = {k: why for _, _, keys in cands for k in keys if cache is not None and (why := cache.final_kept(k))}
+        kept = {k: why for _, _, keys in cands for k in keys
+                if cache is not None and (why := cache.final_kept(k)) and why.startswith(FINAL_KEPT)}
         finals, unchecked = _finals(site, [c for c in cands if c[2]], addresses, published, until, kept)
         if cache is not None:
             for k, (f, why) in finals.items():
-                if not f and k not in kept and why.startswith(FINAL_KEPT):
+                if k in kept:
+                    continue
+                if not f and why.startswith(FINAL_KEPT):
                     cache.remember_final(k, why)
+                elif f:
+                    cache.forget_final(k)
     mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
     stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known),
              "left": max(0, len(addresses) - len(known) - len(todo)) + rstats.get("skipped", 0),
@@ -2457,20 +2465,33 @@ def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS,
         judge(rec, pages[rec["url"]])
 
 
+def _old_enough(rec: dict, now: datetime) -> bool:
+    """A save made today: its `at` (UTC) is at least UNVERIFIED_AGE before `now`. No `at`: it waits for the next day."""
+    try:
+        at = datetime.fromisoformat(str(rec.get("at") or "").replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=timezone.utc)
+    return now - at >= UNVERIFIED_AGE
+
+
 def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = RECHECK_WORKERS,
-                   until: float | None = None) -> dict:
+                   until: float | None = None, now: datetime | None = None) -> dict:
     """Saves from earlier days left saved or unverified (the old re-check read a CDN copy), and today's earlier runs'
-    saves left unverified (their check got no answer), get one more look past page caches: at most `limit` GETs per
+    saves left unverified (their check got no answer) once UNVERIFIED_AGE has passed since the save (`at`, UTC; `now`
+    defaults to the clock), get one more look past page caches: at most `limit` GETs per
     site per run, newest first, `workers` at a time. A record seen once is marked
     `rechecked` and never fetched again; one that shows the change becomes live. With `until` (fixer time) none is
     started after it, and those keep their place for the next run. Returns {"rechecked", "live"}."""
+    now = now or datetime.now(timezone.utc)
     p = store.data("fixes", f"{site.domain}.json")
     history = store.read_json(p, None)
     if not isinstance(history, list):
         return {"rechecked": 0, "live": 0}
     todo = [r for r in reversed(history) if isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("url")
             and r.get("result") in ("saved", "unverified") and not r.get("rechecked")
-            and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified")][:limit]
+            and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified" and _old_enough(r, now))][:limit]
     if not todo:
         return {"rechecked": 0, "live": 0}
     if until is None:
@@ -2686,6 +2707,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     related = {"left": max(0, link_budget(site)[1] - today_related),
                "used": {x for r in history if isinstance(r, dict) and r.get("how") == "related" and r.get("result") in COUNTED
                         for x in (norm_url(r.get("url") or ""), str(r.get("post_id") or "")) if x}}
+    budget_note = (f"time budget: this site's fix step has used {FIX_BUDGET - RECHECK_RESERVE:.0f} of its {FIX_BUDGET:.0f} s "
+                   "(the rest is kept for the live check of today's saves); tried again next run")
+    late = 0
     t_plan = time.monotonic()
     for j in body:       # a crawler or audit job names only an address: the corpus knows its post (the served copy)
         if not j.get("post") and corpus is not None and (e := corpus.get(norm_url(j["url"]))):
@@ -2694,6 +2718,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     b.prefetch(pre[:room] if room is not None else pre, link_workers(site), until=save_cutoff)
     for job in body + link_jobs:
         fix = job["fix"]
+        if apply and time.monotonic() >= save_cutoff:     # no save could start: the job is not even read
+            log.append(deferred(job, budget_note))
+            late += 1
+            continue
         try:
             if fix == "internal_links":
                 rec = link_job(ctx, site, job, corpus, rank, b, rel, related)
@@ -2783,9 +2811,6 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     t_saves = lap("plan", t_plan)
     pause = max(POLITE_PAUSE, site.fix_pause)
     last_end: float | None = None
-    late = 0
-    budget_note = (f"time budget: this site's fix step has used {FIX_BUDGET - RECHECK_RESERVE:.0f} of its {FIX_BUDGET:.0f} s "
-                   "(the rest is kept for the live check of today's saves); tried again next run")
 
     def pace() -> None:
         """At least `pause` between the end of one save and the start of the next (none after the last)."""
@@ -2813,6 +2838,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         except Exception as exc:
             for c in batch.changes:
                 c["rec"].update(result="error", detail=f"{type(exc).__name__}: {str(exc)[:200]}")
+            last_end = time.monotonic()       # the request may have reached the site: the next save still waits
             continue
         recs = [c["rec"] for c in batch.changes]
         if any(r.get("post_id") for r in recs if r["result"] in COUNTED):
@@ -2869,6 +2895,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         except Exception as exc:  # one post failing must not stop the rest
             rec = {"date": str(ctx.day), "url": job["url"], "target": job.get("target"), "fix": fix, "result": "error",
                    "detail": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            if apply:
+                last_end = time.monotonic()   # as after a save: the request may have reached the site
         if apply and rec.get("post_id") and rec["result"] in COUNTED and not rec.get("at"):
             # when the save went out (UTC): publish-index tells this save's sitemap lastmod from a later real edit
             rec["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -2908,7 +2936,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     stored = pruned = None
     t_stored = lap("recheck", t_check)
     if apply:
-        stored = recheck_stored(site, ctx.day, workers=link_workers(site), until=deadline)
+        stored = recheck_stored(site, ctx.day, workers=link_workers(site),
+                                until=max(deadline, time.monotonic() + STORED_FLOOR))
         lap("stored", t_stored)
         if stored["rechecked"]:
             ctx.log(f"[{site.domain}] earlier saves checked again past page caches: {stored['rechecked']}, {stored['live']} now live")

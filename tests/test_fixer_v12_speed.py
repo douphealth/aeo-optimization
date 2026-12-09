@@ -18,7 +18,7 @@ from aeo import http, store
 from aeo.config import Config, Site, exact_key, norm_url
 from aeo.http import Fetched
 from aeo.modules import fixer
-from aeo.wp import WordPress
+from aeo.wp import NoAccess, WordPress
 
 DAY = date(2026, 12, 9)
 NOW = datetime(2026, 12, 9, 3, 0, tzinfo=timezone.utc)
@@ -326,8 +326,18 @@ def test_a_final_page_that_cannot_take_links_is_remembered_with_its_redirect_and
     ctx = _ctx(("internal_redirect",), site=site)
     jobs, _, stats = fixer.link_pass(ctx, site, corpus, cache, ("internal_redirect",), [], sitemap=None)
     x5 = exact_key("https://example.com/old-x5/")
-    assert len(fetched) == 6 and cache.final_kept(x5).startswith("the final page's canonical is not itself")
+    assert len(fetched) == 6 and cache.final_kept(x5) == ""         # one run's answer is only noted
     assert cache.final_kept(exact_key("https://example.com/old-4/")) == ""          # a fix is never remembered
+
+    def next_run():           # a new run reads the cache file again: a new Cache on the same document
+        c = wpcorpus.Cache("example.com", cache.doc, NOW)
+        c.posts = cache.posts
+        return c
+    cache = next_run()
+    fetched.clear()
+    fixer.link_pass(ctx, site, corpus, cache, ("internal_redirect",), [], sitemap=None)
+    assert len(fetched) == 6 and cache.final_kept(x5).startswith("the final page's canonical is not itself")
+    cache = next_run()
     fetched.clear()
     jobs2, _, stats2 = fixer.link_pass(ctx, site, corpus, cache, ("internal_redirect",), [], sitemap=None)
     assert len(fetched) == 5 and stats2["finals_remembered"] == 1 and stats2["finals_fetched"] == 5
@@ -404,7 +414,178 @@ def test_recheck_stored_leaves_records_it_had_no_time_for(tmp_path, monkeypatch)
     got = fixer.recheck_stored(SITE, DAY, workers=1, until=clock.now + 15)
     history = store.read_json(store.data("fixes", "example.com.json"))
     assert got == {"rechecked": 2, "live": 2} and [h.get("rechecked") for h in history] == [None, str(DAY), str(DAY)]
-    # today's saves: an earlier run's "unverified" (no answer) is looked at again; a "saved" one waits for tomorrow
-    store.write_json(store.data("fixes", "example.com.json"), [dict(recs[0], date=str(DAY), result="unverified"),
-                                                               dict(recs[1], date=str(DAY), result="saved")])
-    assert fixer.recheck_stored(SITE, DAY) == {"rechecked": 1, "live": 1}
+    # today's saves: an earlier run's "unverified" (no answer) is looked at again once 2 hours old; a younger one, one
+    # without its save time and a "saved" one wait
+    now = datetime(2026, 12, 9, 12, 0, tzinfo=timezone.utc)
+    store.write_json(store.data("fixes", "example.com.json"), [
+        dict(recs[0], date=str(DAY), result="unverified", at="2026-12-09T09:30:00Z"),
+        dict(recs[1], date=str(DAY), result="unverified", at="2026-12-09T11:00:00Z"),
+        dict(recs[2], date=str(DAY), result="unverified"),
+        dict(recs[2], date=str(DAY), result="saved", at="2026-12-09T03:00:00Z")])
+    assert fixer.recheck_stored(SITE, DAY, now=now) == {"rechecked": 1, "live": 1}
+    history = store.read_json(store.data("fixes", "example.com.json"))
+    assert [h.get("rechecked") for h in history] == [str(DAY), None, None, None]
+
+
+# ---------------- review of 72b4d96 ----------------
+
+def _slow_start(wp, clock, seconds):
+    """The step has already used `seconds` when planning starts (corpus, link checks...)."""
+    orig = wp.helper_features
+
+    def hf():
+        clock.advance(seconds)
+        return orig()
+    wp.helper_features = hf
+
+
+def test_past_the_save_cutoff_planning_reads_nothing_and_every_job_waits(tmp_path, monkeypatch):
+    clock = Clock()
+    posts = [_post(i, f"p{i}", f'<p>Pick <a href="{AMZ}&amp;n={i}">this</a>.</p>') for i in (1, 2, 3)]
+    wp = FakeWP(posts, features={"keep_modified"}, clock=clock)
+    finds = []
+    orig_find = wp.find
+    wp.find = lambda url: (finds.append(url), clock.advance(30), orig_find(url))[2]
+    _slow_start(wp, clock, 400)
+    _setup_run(tmp_path, monkeypatch, wp, clock, 3)
+    out = fixer.run(_ctx(("affiliate_rel",)), SITE, apply=True)
+    assert wp.saved == [] and finds == [] and wp.gets == []
+    assert [r["result"] for r in out["log"]] == ["deferred"] * 3 and out["budget_deferred"] == 3
+    assert all(r["detail"].startswith("time budget") for r in out["log"])
+    assert store.read_json(store.data("fixes", "example.com.json")) == []        # deferred jobs are not recorded
+
+
+def test_earlier_saves_are_still_checked_again_on_a_site_past_its_budget(tmp_path, monkeypatch):
+    clock = Clock()
+    posts = [_post(1, "p1", f'<p>Pick <a href="{AMZ}">this</a>.</p>')]
+    wp = FakeWP(posts, features={"keep_modified"}, clock=clock)
+    _slow_start(wp, clock, 600)                                   # past the whole budget
+    _setup_run(tmp_path, monkeypatch, wp, clock, 1)
+    target = "https://example.com/t/"
+    store.write_json(store.data("fixes", "example.com.json"),
+                     [{"date": "2026-12-08", "url": "https://example.com/old/", "fix": "internal_links", "target": target,
+                       "result": "saved", "detail": "d"}])
+    fetched = []
+    monkeypatch.setattr(fixer, "fetch_as", lambda url, ua: (fetched.append(url), Fetched(url=url, status=200,
+                                                                                         text=f'<a href="{target}">t</a>'))[1])
+    out = fixer.run(_ctx(("affiliate_rel",)), SITE, apply=True)
+    assert out["log"][0]["result"] == "deferred" and len(fetched) == 1          # STORED_FLOOR: it still got its look
+    history = store.read_json(store.data("fixes", "example.com.json"))
+    assert history[0]["result"] == "live" and history[0]["rechecked"] == str(DAY)
+
+
+def test_a_save_that_raised_is_still_followed_by_the_pause(tmp_path, monkeypatch):
+    clock = Clock()
+    posts = [_post(i, f"p{i}", f'<p>Pick <a href="{AMZ}&amp;n={i}">this</a>.</p>') for i in (1, 2)]
+    wp = FakeWP(posts, features={"keep_modified"}, clock=clock)
+    orig_get = wp.get
+
+    def get(kind, post_id):       # the fresh read before post 2's save times out
+        if post_id == 2:
+            raise requests.Timeout("read timed out")
+        return orig_get(kind, post_id)
+    wp.get = get
+    _setup_run(tmp_path, monkeypatch, wp, clock, 2)
+    out = fixer.run(_ctx(("affiliate_rel",)), SITE, apply=True)
+    assert [r["result"] for r in out["log"]] == ["error", "live"] and wp.saved == [1]
+    # the pause still came before the next save (then RECHECK_AFTER before the live check)
+    assert clock.slept == [2.0, fixer.RECHECK_AFTER]
+
+
+def test_not_a_published_post_is_never_remembered(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    posts = _corpus_with_redirects()
+    wp = FakeWP(posts)
+    corpus = fixer.site_posts(wp)
+    site = Site(domain="example.com", name="Example", wordpress=True, concurrency=1)
+    monkeypatch.setattr(fixer, "fetch_as", _redirect_site([]))
+    ctx = _ctx(("internal_redirect",), site=site)
+    k4 = exact_key("https://example.com/old-4/")
+    doc = None
+    for _ in range(3):        # three runs in which new-4 is missing from the post list
+        cache = wpcorpus.Cache("example.com", doc, NOW)
+        cache.posts = {f"posts:{p['id']}": {"link": p["link"]} for p in wp.posts if p["id"] != 14}
+        fixer.link_pass(ctx, site, corpus, cache, ("internal_redirect",), [], sitemap=None)
+        doc = cache.doc
+        assert cache.final_kept(k4) == ""
+    cache = wpcorpus.Cache("example.com", doc, NOW)
+    cache.posts = {f"posts:{p['id']}": {"link": p["link"]} for p in wp.posts}            # back: fixed at once
+    jobs, _, _ = fixer.link_pass(ctx, site, corpus, cache, ("internal_redirect",), [], sitemap=None)
+    assert any(k4 in j["mapping"] for j in jobs)
+
+
+def test_a_final_page_answer_two_runs_disagree_on_is_not_remembered():
+    cache = wpcorpus.Cache("example.com", None, NOW)
+    k = exact_key("https://example.com/old/")
+    cache.remember(k, {"status": 301, "location": "https://example.com/new/"})
+    cache.remember_final(k, "the final page's canonical is not itself (x)")
+    cache.remember_final(k, "the final page's canonical is not itself (x)")      # the same run again: still one run
+    assert cache.final_kept(k) == ""
+    run2 = wpcorpus.Cache("example.com", cache.doc, NOW)
+    run2.remember_final(k, "redirects off the site's https address (http://example.com/new/)")
+    assert run2.final_kept(k) == ""
+    run3 = wpcorpus.Cache("example.com", run2.doc, NOW)
+    run3.forget_final(k)                                          # a run found the page can take the links
+    run4 = wpcorpus.Cache("example.com", run3.doc, NOW)
+    run4.remember_final(k, "redirects off the site's https address (http://example.com/new/)")
+    assert run4.final_kept(k) == ""
+
+
+class _FlakySession(_WPSession):
+    """_WPSession whose listed (kind, page) answers fail `fail[(kind, page)]` times first; records the threads used."""
+
+    def __init__(self, n, fail):
+        super().__init__(n)
+        self.fail, self.threads = dict(fail), set()
+
+    def get(self, url, timeout=None, params=None):
+        key = (url.rsplit("/", 1)[-1], params["page"])
+        with self.lock:
+            self.threads.add(threading.get_ident())
+            left = self.fail.get(key, 0)
+            self.fail[key] = left - 1
+        if left > 0:
+            with self.lock:
+                self.asked.append(key)
+            if key[1] == 2:
+                raise requests.Timeout("listing page timed out")
+            return SimpleNamespace(status_code=503, headers={}, json=lambda: [], url=url,
+                                   raise_for_status=lambda: (_ for _ in ()).throw(requests.HTTPError("503")))
+        return super().get(url, timeout=timeout, params=params)
+
+
+def test_a_full_read_asks_a_failing_page_once_more_and_a_slow_site_is_read_one_page_at_a_time():
+    s = _FlakySession({"posts": 250, "pages": 30}, {("posts", 2): 1, ("pages", 1): 1})
+    wp = WordPress("example.com", session=s)
+    wp.read_workers = 2                                           # site.concurrency 2: one page after another
+    got = list(wp.all_posts())
+    assert len(got) == 280 and s.threads == {threading.get_ident()}
+    assert s.asked.count(("posts", 2)) == 2 and s.asked.count(("pages", 1)) == 2
+    s4 = _FlakySession({"posts": 250, "pages": 30}, {("posts", 3): 1})
+    wp4 = WordPress("example.com", session=s4)
+    wp4.read_workers = 4
+    assert len(list(wp4.all_posts())) == 280 and s4.asked.count(("posts", 3)) == 2
+    bad = WordPress("example.com", session=_FlakySession({"posts": 250, "pages": 30}, {("posts", 2): 2}))
+    with pytest.raises(requests.Timeout):                          # a second failure still fails the full read
+        list(bad.all_posts())
+    with pytest.raises(NoAccess):                                  # a refusal is never asked again
+        WordPress("example.com", session=SimpleNamespace(
+            headers={}, auth=None, get=lambda url, timeout=None, params=None: SimpleNamespace(
+                status_code=401, url=url, headers={}, json=lambda: []))).post_index().__next__()
+
+
+def test_reads_in_other_threads_use_a_session_of_their_own():
+    wp = WordPress("example.com", session=requests.Session())
+    wp.session.auth = ("u", "p")
+    wp.session.cookies.set("c", "1")
+    assert wp._http() is wp.session
+    got = []
+    t = [threading.Thread(target=lambda: got.append((wp._http(), wp._http()))) for _ in range(2)]
+    for x in t:
+        x.start()
+    for x in t:
+        x.join()
+    (a1, a2), (b1, _) = got
+    assert a1 is a2 and a1 is not wp.session and b1 is not a1                       # one per thread, reused in it
+    assert a1.auth == ("u", "p") and a1.headers["User-Agent"] == wp.session.headers["User-Agent"]
+    assert a1.cookies.get("c") == "1"
