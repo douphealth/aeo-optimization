@@ -54,6 +54,7 @@ import html
 import json
 import math
 import re
+import secrets
 import subprocess
 import sys
 import time
@@ -1158,6 +1159,23 @@ def _own_hold(edits: list[dict], url: str, post_id=None) -> str:
     last = max(hit, key=lambda e: e["date"])
     return (f"held: this engine saved this post on {last['date']} ({last['fix']}); one edit per post in "
             f"{EDIT_HOLD_DAYS} days unless the last one failed its live check")
+
+
+def journal(site: Site, recs: list[dict], tag: str) -> None:
+    """Record saves in data/fixes/<domain>.json the moment they are sent (v13), tagged with this run's `tag`: a run that
+    raises or is stopped after a save (a job timeout) still leaves the save on file, so own_edits holds the post and a
+    retry of the step cannot save it a second time. The run's final write replaces its tagged copies (unjournal)."""
+    recs = [dict(r, journal=tag) for r in recs if r.get("post_id") and r.get("result") in COUNTED]
+    if not recs:
+        return
+    with store.LOCK:
+        p = store.data("fixes", f"{site.domain}.json")
+        history = store.read_json(p, []) or []
+        store.write_json(p, (history if isinstance(history, list) else []) + recs)
+
+
+def unjournal(history: list, tag: str) -> list:
+    return [r for r in history if not (isinstance(r, dict) and r.get("journal") == tag)]
 
 
 # ---------------- backups ----------------
@@ -2631,6 +2649,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         ctx.log(f"[{site.domain}] no AEO helper: markup and link saves move modified dates; {max(0, cap - moved)} of {cap} left today")
     history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
     history = history if isinstance(history, list) else []
+    tag = f"{ctx.day}-{secrets.token_hex(4)}"     # marks this run's journal entries (journal)
     log: list[dict] = []
     pending: list[dict] = []
     first_save = None
@@ -2841,6 +2860,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             last_end = time.monotonic()       # the request may have reached the site: the next save still waits
             continue
         recs = [c["rec"] for c in batch.changes]
+        journal(site, recs, tag)
         if any(r.get("post_id") for r in recs if r["result"] in COUNTED):
             first_save = first_save or time.monotonic()
             pending += [r for r in recs if r["result"] == "saved"]
@@ -2901,6 +2921,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             # when the save went out (UTC): publish-index tells this save's sitemap lastmod from a later real edit
             rec["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         log.append(rec)
+        if apply:
+            journal(site, [rec], tag)
         if fix in NON_SUBSTANTIVE and not rec.get("kept_modified") and (
                 rec["result"] in ("saved", "unconfirmed", "planned")
                 or fix in ALWAYS_CAPPED and (rec["result"] in COUNTED or bool(rec.get("after")))):
@@ -2941,7 +2963,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         lap("stored", t_stored)
         if stored["rechecked"]:
             ctx.log(f"[{site.domain}] earlier saves checked again past page caches: {stored['rechecked']}, {stored['live']} now live")
-        history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+        history = unjournal(store.read_json(store.data("fixes", f"{site.domain}.json"), []) or [], tag)
         store.write_json(store.data("fixes", f"{site.domain}.json"),
                          history + [r for r in log if r["result"] not in ("planned", "deferred")] + info)
         pruned = prune_backups(site.domain, ctx.day)

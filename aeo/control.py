@@ -89,9 +89,25 @@ def pending() -> list[dict]:
     return [d for d in decisions() if d["id"] not in done]
 
 
+class SettingsUnreadable(RuntimeError):
+    """control/settings.json exists but cannot be read as a JSON object: the pauses and fix switches in it are
+    unknown, so nothing may write to a live site (and nothing may write the file over) until it is repaired."""
+
+
 def settings() -> dict:
-    s = store.read_json(_settings_path(), {}) or {}
-    s = s if isinstance(s, dict) else {}
+    """The owner's pauses and fix switches. A missing file is "no decisions"; an unreadable one raises
+    SettingsUnreadable (v13: fail closed), never reads as "nothing paused"."""
+    p = _settings_path()
+    try:
+        s = json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        s = {}
+    except (OSError, ValueError) as exc:
+        raise SettingsUnreadable(f"control/settings.json unreadable ({type(exc).__name__}): pauses and fix switches unknown") from exc
+    if s is None:
+        s = {}
+    if not isinstance(s, dict):
+        raise SettingsUnreadable(f"control/settings.json is a {type(s).__name__}, not an object: pauses and fix switches unknown")
     return {"paused": [p for p in s.get("paused") or [] if isinstance(p, str)],
             "fixes": {k: [f for f in v if f in FIXES] for k, v in (s.get("fixes") or {}).items() if isinstance(v, list)}}
 

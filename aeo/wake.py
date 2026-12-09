@@ -15,16 +15,46 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 SLOT_HOURS = (("morning", 5), ("afternoon", 15))   # local hour from which each slot is due (site.AUTO_SLOTS mirrors it)
-MAX_TRIES = 2                                      # a timed-out run leaves no record: at most two attempts a slot
+MAX_TRIES = 2                                      # at most two attempts a slot: a timed-out run, or one with failed steps
 
 
-def slot_due(hour: int, done, tries) -> str | None:
+def failures(steps) -> list[dict]:
+    """Steps or sites that raised (the CLI's run_step marks them `failed`); expected conditions are not failures.
+    [{"step", "site" ("" for the whole step), "error"}]."""
+    out = []
+    for step, res in (steps or {}).items() if isinstance(steps, dict) else ():
+        if not isinstance(res, dict):
+            continue
+        if res.get("failed"):
+            out.append({"step": step, "site": "", "error": str(res.get("error", ""))[:300]})
+        for site, r in res.items():
+            if isinstance(r, dict) and r.get("failed"):
+                out.append({"step": step, "site": site, "error": str(r.get("error", ""))[:300]})
+    return out
+
+
+def record_done(rec) -> bool:
+    """A slot's run record counts as done only when no step or site in it failed (v13). A record with failures is
+    taken up again by the next wake-up while attempts remain (slot_due), which re-runs only what failed; after the
+    last attempt the attempt counter, not this, ends the slot for the day."""
+    if not isinstance(rec, dict):
+        return False
+    errors = rec.get("errors")
+    if not isinstance(errors, list):     # a record written before "errors" existed: derive them from the steps
+        errors = failures(rec.get("steps"))
+    return not errors
+
+
+def slot_due(hour: int, done, tries, ran=()) -> str | None:
     """The slot due at local `hour`: the morning chain once from 05:00, then publish-to-index once from 15:00 (after
-    the morning ran or used up its attempts). `done(slot)` and `tries(slot)` read today's records."""
-    if hour >= 5 and not done("morning") and tries("morning") < MAX_TRIES:
+    the morning ran or used up its attempts). `done(slot)` (a record without failures, record_done) and `tries(slot)`
+    read today's records. A slot whose record has failures is due again until MAX_TRIES attempts were made. `ran`:
+    slots this job already ran (cli._autopilot), never offered twice in one job; a morning that ran in this job and
+    failed lets the afternoon follow, and the next wake-up retries the morning."""
+    if hour >= 5 and "morning" not in ran and not done("morning") and tries("morning") < MAX_TRIES:
         return "morning"
-    if hour >= 15 and not done("afternoon") and tries("afternoon") < MAX_TRIES and (
-            done("morning") or tries("morning") >= MAX_TRIES):
+    if hour >= 15 and "afternoon" not in ran and not done("afternoon") and tries("afternoon") < MAX_TRIES and (
+            done("morning") or tries("morning") >= MAX_TRIES or "morning" in ran):
         return "afternoon"
     return None
 
@@ -47,7 +77,10 @@ def due_now(home: Path, now: datetime | None = None) -> tuple[str | None, str]:
     runs = home / "data" / "runs"
 
     def done(slot):
-        return (runs / f"{day}-{slot}.json").exists()
+        try:
+            return record_done(json.loads((runs / f"{day}-{slot}.json").read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            return False
 
     def tries(slot):
         try:
