@@ -613,6 +613,45 @@ def daily_cap(cfg, kind: str) -> int:
 
 
 REASONS = ("missing", "truncated", "no_query", "ctr")
+FIELD_OF = {"seo_title": "title", "seo_description": "description"}
+
+
+def used_today(rows: list[dict], kind: str, day) -> int:
+    """Today's attempts against a kind's daily cap: this module's own records, and the engine's grounded writes of an
+    approved refresh's field (fix "seo_meta" by "engine", refresh.grounded_seo_meta, C24.G): one cap for both."""
+    return sum(1 for r in rows if isinstance(r, dict) and str(r.get("date")) == str(day) and r.get("result") in ATTEMPTS
+               and (r.get("fix") == kind or r.get("fix") == "seo_meta" and r.get("by") == "engine"
+                    and FIELD_OF[kind] in (r.get("after") or {})))
+
+
+def hold_safe(kind: str, current: str, site: Site) -> str:
+    """The HOLD_SAFE reason ("missing" or "truncated") a field's current text gives, or "": what may be written during
+    a Google update hold (the same judgement candidates makes)."""
+    cur = _plain(current)
+    names = {_plain(x).lower() for x in [*site.brand_names, site.name] if x}
+    if kind == "seo_title":
+        if not cur or cur.lower() in names:
+            return "missing"
+        bsfx = trailing_brand(cur, site) if len(cur) > TITLE_MAX else ""
+        return "truncated" if bsfx and len(cur) - len(bsfx) <= TITLE_MAX else ""
+    if not cur:
+        return "missing"
+    return "truncated" if ELLIPSIS.search(cur) or len(cur) > SERVED_MAX else ""
+# reasons that judge no traffic change (a field missing or cut off): they run during a Google update hold (C24.E)
+HOLD_SAFE = ("missing", "truncated")
+SERVED_MAX = 160                 # a served description over this is cut off in results (publish-index asks over 165)
+# meta_trim's verdicts that leave a long description to a fresh one written from the page (routing.HANDED_TO_SEO)
+TRIM_LEFT = re.compile(r"no hand-set description|no sentence or clause end", re.I)
+
+
+def meta_trim_left(domain: str) -> set[str]:
+    """Pages whose last meta_trim record left the description: no hand-set text (the plugin's template or the excerpt)
+    or no clause end to cut at. seo_description may write them a description from the page's own words."""
+    last: dict[str, dict] = {}
+    for r in _history(domain):
+        if r.get("fix") == "meta_trim" and r.get("url"):
+            last[norm_url(r["url"])] = r
+    return {k for k, r in last.items() if r.get("result") == "skipped" and TRIM_LEFT.search(str(r.get("detail") or ""))}
 
 
 def kind_reasons(cfg, kind: str) -> tuple[str, ...]:
@@ -759,6 +798,7 @@ def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = N
     model = ctr_model(sd.queries, site)
     suffix = brand_suffix([r.get("title") or "" for r in audit.values() if r.get("kind") in ("article", "home")], site)
     busy = R._busy(R.load(site.domain), day, rejected=True)
+    trim_left = meta_trim_left(site.domain)
     owner = _owner_set(site)
     elsewhere = _active_elsewhere(site.domain)
     since = str(day - timedelta(days=REEDIT_DAYS))
@@ -810,6 +850,8 @@ def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = N
             reasons["seo_description"].append("missing")
         elif ELLIPSIS.search(desc):
             reasons["seo_description"].append("truncated")   # an excerpt cut off; a long hand-set one is meta_trim's
+        elif len(desc) > SERVED_MAX and k in trim_left:
+            reasons["seo_description"].append("truncated")   # over the cut-off and meta_trim could not shorten it (C24.E)
         if query:
             if title and not has_query(title, query) and query not in shared:
                 reasons["seo_title"].append("no_query")
@@ -1178,9 +1220,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     held, why = R.hold(ctx.day, site.domain)
     reasons = {k: kind_reasons(ctx.cfg, k) for k in kinds}
     if held and site.domain not in control.settings()["paused"]:
-        # a Google update hold stops what judges clicks (CTR titles); a description where none exists judges no
-        # traffic change and still runs (2026-12-09)
-        reasons = {k: tuple(r for r in v if r == "missing") for k, v in reasons.items() if k == "seo_description"}
+        # a Google update hold stops what judges clicks (no_query, ctr); a field that is missing or cut off judges no
+        # traffic change and still runs (2026-12-09 descriptions; v14 titles and cut-off fields too, C24.E)
+        reasons = {k: tuple(r for r in v if r in HOLD_SAFE) for k, v in reasons.items()}
         reasons = {k: v for k, v in reasons.items() if v}
         if reasons:
             kinds, held = list(reasons), False
@@ -1215,8 +1257,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         except Exception as exc:
             ctx.log(f"[{site.domain}] seo_auto reconcile: {type(exc).__name__}: {str(exc)[:120]}")
     rows = _history(site.domain)
-    used = {k: sum(1 for r in rows if r.get("fix") == k and str(r.get("date")) == str(ctx.day) and r.get("result") in ATTEMPTS)
-            for k in kinds}
+    used = {k: used_today(rows, k, ctx.day) for k in kinds}
     caps = {k: daily_cap(ctx.cfg, k) for k in kinds}
     mine = own_edits(site, ctx.day, rows)
     ai_left = [AI_TRIES]

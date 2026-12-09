@@ -100,6 +100,11 @@ POLITE_PAUSE = 1.0        # seconds between two saves on one site, at least (fix
 RECHECK_AFTER = 5
 RECHECK_WORKERS = 2       # recheck/recheck_stored on their own; run() uses the site's link_workers
 RECHECK_STORED = 30       # earlier saves left saved/unverified, checked again per site per run (GETs)
+RECHECK_SAVED_DAYS = 14   # ...once a day, for this many days after the save (v14: not once and never again)
+# fixes whose change is in the post body: when the public page is walled for this runner, WordPress's own rendered
+# content (authenticated REST, never a cached copy) shows whether the change is there (C24.K)
+WALL_STATUS = (401, 403, 429)    # answers that mean "not for this runner", never the page's own state
+BODY_FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "internal_redirect", "internal_404")
 STORED_FLOOR = 30.0       # seconds recheck_stored may still start GETs after the site's budget is spent
 UNVERIFIED_AGE = timedelta(hours=2)   # a save today's earlier run left unverified waits this long for its second look
 # Time per site (engine v12; seconds on fixer.time.monotonic). The morning of 2026-12-09 spent 1,071 s on one site.
@@ -1607,16 +1612,21 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                    done=f'"{hit[1]}" → {target}')
         return rec
     wait = ""     # a Related line fits a post, but the day's budget for it is spent: a wait, not a verdict
+    # why no Related line went in (v14, C24.K): the evidence for or against RELATED_MIN, never a reason to lower it
+    refused: Counter = Counter()
     if related is not None and rel and corpus is not None and title:
         for key in sorted((k for k in corpus if k != tk and scores.get(k, 0.0) >= RELATED_MIN), key=lambda k: -scores[k]):
             entry = corpus[key]
             p = entry["post"]
             if key in related["used"] or str(p.get("id")) in related["used"] or key in b.closed \
                     or b.has(p["link"], "internal_links", p):
+                refused["taken this run"] += 1
                 continue
             if _links_target(entry, target) or _engine_count(entry) >= MAX_ENGINE_LINKS_PER_POST:
+                refused["links it already or is full"] += 1
                 continue
             if b.hold(p["link"], p.get("id")):
+                refused["held"] += 1
                 continue
             if related.get("left", 0) <= 0:
                 wait = f"today's Related lines are used up ({urlsplit(p['link']).path} could take one)"
@@ -1627,10 +1637,12 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                 break
             post = b.read(p["link"], p.get("kind"), p.get("id"), copy=p)
             if not post or RELATED_MARK in b.working(post):
+                refused["unreadable or has a Related line"] += 1
                 continue
             score = rel.paragraph(tvec)
             apply, check = link_change(target, anchors, None, (), score, "related", title)
             if not b.add(post, "internal_links", rec, apply, check):
+                refused["no top-level paragraph to follow"] += 1
                 continue
             rec.update(url=post["link"], how="related")
             related["left"] -= 1
@@ -1640,6 +1652,8 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                        done=f'"Related: {rec["anchor"]}" → {target} (no anchor phrase in any post)')
             return rec
     if corpus is not None:
+        if related is not None and rel and not wait:
+            why.append(related_note(refused, max((scores.get(k, 0.0) for k in corpus if k != tk), default=0.0), title))
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
                       f"({len(corpus)} posts searched, {looked} read again)")
     if wait:
@@ -1649,6 +1663,14 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
     if busy:
         rec["result"] = "deferred"   # a source was busy, not unusable: try again next run, do not park the target
     return rec
+
+
+def related_note(refused: Counter, best: float, title: str) -> str:
+    """Why a skipped link job got no Related line (v14, C24.K): how many posts reached RELATED_MIN and what refused
+    each, and the best relevance any post had. The evidence for tuning RELATED_MIN, which stays as it is."""
+    return (f"Related line: {sum(refused.values())} post(s) at relevance {RELATED_MIN:.2f}+"
+            + (f" ({', '.join(f'{k} {v}' for k, v in refused.most_common())})" if refused else "")
+            + f"; best relevance {best:.2f}" + ("" if title else "; the target has no title"))
 
 
 def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str],
@@ -2514,21 +2536,31 @@ def _old_enough(rec: dict, now: datetime) -> bool:
 
 
 def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = RECHECK_WORKERS,
-                   until: float | None = None, now: datetime | None = None) -> dict:
+                   until: float | None = None, now: datetime | None = None, wp=None) -> dict:
     """Saves from earlier days left saved or unverified (the old re-check read a CDN copy), and today's earlier runs'
     saves left unverified (their check got no answer) once UNVERIFIED_AGE has passed since the save (`at`, UTC; `now`
-    defaults to the clock), get one more look past page caches: at most `limit` GETs per
-    site per run, newest first, `workers` at a time. A record seen once is marked
-    `rechecked` and never fetched again; one that shows the change becomes live. With `until` (fixer time) none is
-    started after it, and those keep their place for the next run. Returns {"rechecked", "live"}."""
+    defaults to the clock), get another look past page caches: at most `limit` GETs per site per run, least recently
+    re-checked first, `workers` at a time, once a day (`rechecked`: the day, `rechecks`: how many) for
+    RECHECK_SAVED_DAYS days after the save (v14; it was once and never again). One that shows the change becomes live.
+    When the public page cannot be judged from this runner (a bot wall: plantastichaven's Cloudflare answers 403) and
+    `wp` (the logged-in WordPress) is given, a body fix is judged on WordPress's rendered content of the post
+    (authenticated REST, `verified_by` "rest_rendered"); SEO fields are judged on the public page only. With `until`
+    (fixer time) none is started after it, and those keep their place for the next run. Returns {"rechecked", "live",
+    "rest"}."""
     now = now or datetime.now(timezone.utc)
     p = store.data("fixes", f"{site.domain}.json")
     history = store.read_json(p, None)
     if not isinstance(history, list):
         return {"rechecked": 0, "live": 0}
-    todo = [r for r in reversed(history) if isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("url")
-            and r.get("result") in ("saved", "unverified") and not r.get("rechecked")
-            and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified" and _old_enough(r, now))][:limit]
+    since = str(day - timedelta(days=RECHECK_SAVED_DAYS)) if hasattr(day, "isoformat") else ""
+    todo = [r for r in history if isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("url")
+            and r.get("result") in ("saved", "unverified") and str(r.get("rechecked") or "") != str(day)
+            and (str(r.get("date", "")) >= since or not r.get("rechecked"))     # an older save never looked at: once
+            and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified" and _old_enough(r, now))]
+    # never re-checked first (newest save first), then the least recently re-checked
+    fresh = sorted([r for r in todo if not r.get("rechecked")][::-1], key=lambda r: str(r.get("date") or ""), reverse=True)
+    again = sorted([r for r in todo if r.get("rechecked")], key=lambda r: str(r.get("rechecked")))
+    todo = (fresh + again)[:limit]
     if not todo:
         return {"rechecked": 0, "live": 0}
     if until is None:
@@ -2542,16 +2574,56 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     done = [(rec, live) for rec, live in zip(todo, pages) if live is not None]
     if not done:
         return {"rechecked": 0, "live": 0}
-    up = 0
+    up = rest = 0
     for rec, live in done:
-        rec["rechecked"] = str(day)
-        if not _live_ok(live) and visible(rec, live.text):
+        rec["rechecked"], rec["rechecks"] = str(day), int(rec.get("rechecks") or 0) + 1
+        why = _live_ok(live)
+        if not why and visible(rec, live.text):
             rec.update(result="live", live_status=live.status, detail=f"{rec.get('detail', '')}; confirmed on a cache-bypassing fetch on {day}")
             up += 1
-        else:
-            rec["detail"] = f"{rec.get('detail', '')}; not confirmed on a cache-bypassing fetch on {day} ({_live_ok(live) or 'change not on the page'})"
+            continue
+        walled = is_challenge(live.status, live.headers or {}, live.text or "") or live.status in WALL_STATUS
+        # only a bot wall sends the check to WordPress's own copy: a real error (500, 404, no answer) is the page's state
+        if why and walled and wp is not None and rec.get("fix") in BODY_FIXES and rec.get("post_id"):
+            html_ = rendered_content(wp, rec)
+            if html_ and visible(rec, html_):
+                rec.update(result="live", verified_by="rest_rendered",
+                           detail=f"{rec.get('detail', '')}; the public page is walled for this runner ({why}); confirmed in "
+                                  f"WordPress's rendered content of the post (authenticated REST) on {day}")
+                up += 1
+                rest += 1
+                continue
+        note = f"not confirmed on a cache-bypassing fetch on {day} ({why or 'change not on the page'})"
+        # one note per record, the latest: a daily re-check must not grow the detail without end
+        base = re.sub(r"; not confirmed on (?:a cache-bypassing fetch on )?\d{4}-\d{2}-\d{2} \([^)]*\)$", "", str(rec.get("detail", "")))
+        rec["detail"] = f"{base}; {note}"
     store.write_json(p, history)
-    return {"rechecked": len(done), "live": up}
+    return {"rechecked": len(done), "live": up, **({"rest": rest} if rest else {})}
+
+
+def rendered_content(wp, rec: dict) -> str:
+    """WordPress's rendered content of the record's post (authenticated REST, context view): what the_content
+    outputs now, never a cached page. "" when it cannot be read."""
+    get = getattr(wp, "rendered", None)
+    if get is None:
+        return ""
+    try:
+        return get(rec.get("kind") or "posts", int(rec["post_id"])) or ""
+    except Exception:
+        return ""
+
+
+def run_notes(log: list[dict], info: list[dict], apply: bool) -> dict:
+    """What a run record must say for "planned N, applied 0" to read right (v14, C24.K): `plan_only` for a run without
+    --apply (it saves nothing by design: the 2026-12-09 14:45 dispatch), `held` for posts this engine or a sibling saved
+    within EDIT_HOLD_DAYS (deferred, tried again on a later run)."""
+    out: dict = {}
+    held = sum(1 for r in log + info if r.get("result") == "deferred" and str(r.get("detail") or "").startswith("held"))
+    if held:
+        out["held"] = held
+    if not apply:
+        out["plan_only"] = True
+    return out
 
 
 BACKUP_DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})(?:-[A-Za-z0-9_+]+)?\.(?:html|json)(?:\.gz)?$")
@@ -2981,7 +3053,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     t_stored = lap("recheck", t_check)
     if apply:
         stored = recheck_stored(site, ctx.day, workers=link_workers(site),
-                                until=max(deadline, time.monotonic() + STORED_FLOOR))
+                                until=max(deadline, time.monotonic() + STORED_FLOOR), wp=wp)
         lap("stored", t_stored)
         if stored["rechecked"]:
             ctx.log(f"[{site.domain}] earlier saves checked again past page caches: {stored['rechecked']}, {stored['live']} now live")
@@ -2999,6 +3071,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     write_fix_log(ctx.day, site.domain, log + info)
     out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log,
            **out_extra, "timing": {**timing, "plan_reads": b.reads}}
+    out.update(run_notes(log, info, apply))
     if late:
         out["budget_deferred"] = late
         ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")

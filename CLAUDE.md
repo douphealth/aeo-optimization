@@ -50,8 +50,16 @@ value/unit/basis/confidence and executor on every open action; archive of old do
 `aeo/bing_ai.py` (AI visibility without LLM keys: GA4 AI referrals, index and crawler eligibility, Bing AI Performance
 CSV drop-ins), `aeo/modules/seo_meta.py` (owner-typed titles and descriptions), `aeo/modules/seo_auto.py` (engine
 titles and descriptions from the page's own words, `aeo seo-auto`), `aeo/wake.py` with
-`.github/workflows/aeo-tick.yml` (the engine's own hourly clock). Data shapes between modules and the
+`.github/workflows/aeo-tick.yml` (the engine's own hourly clock). Engine v14: `aeo/routing.py` (who does each open
+row: fix kinds, watch rows, per-site group rows, stale closes; contract C24). Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
+
+## The owner queue (engine v14, C24)
+- An open row the owner must read is a failure of automation unless only a person can do it. Route new kinds of rows
+  in `routing.py` (auto where an `auto_fix` kind does it, info where the engine already did what it may or there is
+  no action, else owner) and give the reason in `route`. Never loosen prune/consolidate gates to empty the queue.
+- Group rows (`group:<name>`) never delete members: members stay open with `grouped_into`; a group under two open
+  members dissolves with the reason. Where the engine can look something up read-only, it does, instead of asking.
 
 ## No-AI mode (owner decision 2026-12-09)
 - `sites.yaml` `ai: {provider: none}`: no AI provider is used, whatever keys are set, until the owner sets `auto`.

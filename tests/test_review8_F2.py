@@ -155,7 +155,8 @@ def test_opportunities_keep_one_row_per_finding_and_close_what_is_gone(home, mon
     assert len([a for a in store.open_actions(DOMAIN)]) == 4                       # no second template or questions row
     for src in ("seo:template", "seo:questions", "seo:gap", "seo:video"):
         assert now[src]["id"] == first[src]["id"]
-    assert "fixes 12 titles" in now["seo:template"]["action"]                     # the row keeps its first wording
+    assert "fixes 11 titles" in now["seo:template"]["action"]                     # v14 (C24.J): the row takes the current wording
+    assert "fixes 12 titles" in now["seo:template"]["history"][-1]["action"]     # ...and keeps the old one in its history
     gone = _seo("done")["seo:striking"]
     assert gone["id"] == first["seo:striking"]["id"] and swept == 1
     assert gone["evidence"].endswith(f"done: not re-detected on {MON + timedelta(days=7)}")

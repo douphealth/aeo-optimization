@@ -444,7 +444,7 @@ def test_a_dashboard_decision_on_a_template_closes_every_site(qhome, monkeypatch
 
 
 @pytest.mark.parametrize("fields,source,runs,failed,closed", [
-    ({}, "publish-to-index", 3, (), True),                                         # 3 clean runs, 7+ days: gone
+    ({}, "publish-to-index", 3, (), False),                                        # v14: judged by its own pages, never by clean runs
     ({}, "publish-to-index", 2, (), False),                                        # too few runs
     ({}, "publish-to-index", 3, (1,), False),                                      # a failed run is not "gone"
     ({"priority": "P2"}, "publish-to-index", 5, (), False),                        # never a P1/P2 ask
@@ -457,7 +457,7 @@ def test_a_dashboard_decision_on_a_template_closes_every_site(qhome, monkeypatch
     ({"res": {"conflicts": 1, "unchecked": 2}}, "entity audit", 3, (), False),    # profiles blocked or down
     ({"res": {"urls": 4, "unverifiable": 2}}, "publish-to-index", 5, (), False),  # bot wall: pages not checked
     ({"res": {"urls": 4, "pending_checks": 9}}, "publish-to-index", 5, (), False),  # its cap left pages queued
-    ({"res": {"urls": 4, "unverifiable": 0, "pending_checks": 0}}, "publish-to-index", 3, (), True),
+    ({"res": {"urls": 4, "unverifiable": 0, "pending_checks": 0}}, "publish-to-index", 3, (), False),   # v14: see above
     ({"action": "restore HTTP 200 on the page"}, "publish-to-index", 5, (), False),  # a blocker never expires
     ({"action": "remove the noindex"}, "publish-to-index", 5, (), False),
     ({"res": {"flags": 0, "skipped": "no engines"}}, "lost-citation alert", 5, (), False),   # answer engines not asked

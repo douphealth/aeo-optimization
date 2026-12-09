@@ -30,7 +30,8 @@ def test_every_call_stamps_last_seen(home):
 def test_an_explicit_key_wins_over_the_text(home):
     row, _ = store.add_action("a.com", "shorten 3 meta descriptions", "publish-to-index", "Eng", key="publish-meta", when=D1)
     same, created = store.add_action("a.com", "shorten 5 meta descriptions", "publish-to-index", "Eng", key="publish-meta", when=D2)
-    assert not created and same["id"] == row["id"] and same["action"] == "shorten 3 meta descriptions"
+    assert not created and same["id"] == row["id"] and same["action"] == "shorten 5 meta descriptions"   # v14: current words
+    assert same["history"] == [{"day": row["added"], "action": "shorten 3 meta descriptions"}]
     other, created = store.add_action("b.com", "shorten 5 meta descriptions", "publish-to-index", "Eng", key="publish-meta", when=D2)
     assert created                                                                 # keys are per site
 

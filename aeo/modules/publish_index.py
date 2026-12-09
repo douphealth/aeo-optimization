@@ -50,6 +50,26 @@ RECOVER_MARGIN_DAYS = 2     # a change that cap dropped has a lastmod no older t
 RECOVER_PER_RUN = 80        # recovered URLs checked per run on top of fresh changes (about 4 s each: a backlog of
                             # hundreds clears in a few runs even when GitHub starts one run a day)
 _CHECKED = re.compile(r"- (\d{4}-\d{2}-\d{2}) (?:published|recovered) (\S+?);")   # publish-index's Changelog line per check
+# every check of a page, a re-check of an open row's page included (v14): the day, the URL and the fixes it listed
+_ANY_CHECK = re.compile(r"- (\d{4}-\d{2}-\d{2}) (?:published|recovered|rechecked) (\S+?); (.*)$")
+RECHECK_DAYS = 3            # an open row's page whose latest check is this many days old is checked again
+RECHECK_PER_RUN = 20        # ...at most this many a run, oldest check first
+# Pages about the site rather than a topic (v14, C24.B): the home page, listings, tools, trust and utility pages. They
+# are not articles, so Article schema, og:image, a meta description, one H1 and the brand in the title are not asked
+# there (as seo_auto._about_site and prune.TRUST / UTILITY_TYPES); indexability, the title length, broken links and
+# GPTBot access still are. A trust or utility page may be noindex on purpose, so noindex is not asked there either.
+LISTING = re.compile(r"/(blog|blog-articles|articles|posts|news|categor(?:y|ies)|tags?|archives?|page/\d+|resources|"
+                     r"start-here|faqs?)/?$", re.I)
+# a tool's address ends in the tool word: "/bmi-calculator/" (not "/house-numerology-calculator-guide/")
+TOOL_END = re.compile(r"(calculator|checker|generator|grader|promptgrade|quiz|converter|finder|tools?)$", re.I)
+# pages about how the site works (seo_auto.NOT_TOPIC's methodology pages): trust pages too
+ABOUT = re.compile(r"/(methodology|review-methodology|how-we-test|how-we-review|editorial-standards|testing-log)(/|$)", re.I)
+# (a meta description is asked everywhere: the home page and tools need one too)
+ARTICLE_ONLY = ("add Article/BlogPosting schema", "set an og:image", "set an og:image from the page, not the site logo",
+                "fix og:image", "use exactly one H1", "write the brand as")
+ARTICLE_TYPES = {"Article", "BlogPosting", "NewsArticle", "Review", "HowTo"}
+# checks publish-index no longer makes: their open rows close (llms.txt is not a Google signal, docs/google-2026.md)
+RETIRED_KINDS = ("add to llms.txt", "add FAQPage schema", "add FAQ schema")
 
 
 def _lastmod_day(lastmod: str) -> date | None:
@@ -89,8 +109,44 @@ def engine_saved(lastmod: str, records: list[dict]) -> bool:
     return False
 
 
+def page_type(url: str, types=None) -> str:
+    """"home", "trust", "utility", "listing", "tool" or "" (an article or other topic page), from the address. A tool
+    needs the tool word in the last path segment and the page's structured data (`types`, JSON-LD @types) known and
+    without an article type: "/best-whole-house-generator/" is an article, "/promptgrade/" serving WebApplication a
+    tool. Unknown types: never a tool."""
+    from .prune import TRUST, UTILITY_TYPES
+    path = urlsplit(url).path or "/"
+    if path in ("", "/"):
+        return "home"
+    if TRUST.search(path) or ABOUT.search(path):
+        return "trust"
+    if UTILITY_TYPES.search(path):
+        return "utility"
+    if LISTING.search(path):
+        return "listing"
+    last = path.rstrip("/").rsplit("/", 1)[-1]
+    if types is not None and TOOL_END.search(last) and not (ARTICLE_TYPES & set(types)):
+        return "tool"
+    # a hub the structured data calls a collection ("/guides/" CollectionPage, "/health/" ItemList at the top level)
+    if types is not None and not (ARTICLE_TYPES & set(types)) and (
+            "CollectionPage" in types or "ItemList" in types and path.strip("/").count("/") == 0):
+        return "listing"
+    return ""
+
+
+def applies(kind: str, url: str, types=None) -> bool:
+    """Whether a fix kind is asked of this page (C24.B): article-only asks never on a page about the site, noindex
+    never on a trust or utility page. `types`: the page's JSON-LD @types when known (page_type)."""
+    t = page_type(url, types)
+    if t and kind.startswith(ARTICLE_ONLY):
+        return False
+    # a contact, legal or account page has no search snippet worth writing (seo_auto skips them too)
+    return not (t in ("trust", "utility") and kind in ("remove noindex", "add a meta description"))
+
+
 def check_url(site: Site, url: str, in_sitemap: bool = True, in_llms: bool | None = None) -> dict:
-    """Fixes a new or updated page needs. `in_llms` is accepted for old callers and not checked."""
+    """Fixes a new or updated page needs. `in_llms` is accepted for old callers and not checked. A page about the
+    site (page_type) is not asked for what only an article needs (applies)."""
     g = fetch_as(url, "Googlebot")
     res = {"url": url, "googlebot": "fail", "gptbot": "fail", "schema": [], "sitemap": in_sitemap, "fixes": [], "unverifiable": ""}
     if is_challenge(g.status, g.headers, g.text):
@@ -155,8 +211,9 @@ def check_url(site: Site, url: str, in_sitemap: bool = True, in_llms: bool | Non
         fx.append(f"fix {len(dead)} broken internal link(s), e.g. {dead[0]}")
     if not in_sitemap:
         fx.append("add to the sitemap")
+    res["fixes"] = [f for f in fx if applies(fix_kind(f), url, p.jsonld_types)]
     res.update({"googlebot": "pass" if not p.noindex else "fail", "gptbot": "unverifiable" if gpt_walled else ("pass" if gpt_ok else "fail"),
-                "schema": p.jsonld_types[:4], "title": p.title})
+                "schema": p.jsonld_types[:4], "title": p.title, "page_type": page_type(url, p.jsonld_types)})
     return res
 
 
@@ -248,6 +305,124 @@ def migrate_kind_keys(domain: str) -> int:
         if n:
             store.save_actions(rows)
     return n
+
+
+def latest_checks(domain: str) -> dict[str, tuple[str, str, list[str]]]:
+    """norm_url -> (day, URL as written, the fix kinds) of each page's most recent verifiable check (published,
+    recovered or rechecked) in the Changelog. An unverifiable check says nothing and is skipped."""
+    out: dict[str, tuple[str, str, list[str]]] = {}
+    for line in store.get_section(domain, "Changelog").splitlines():      # newest first
+        m = _ANY_CHECK.match(line)
+        if not m or "unverifiable from this runner" in m.group(3):
+            continue
+        k = norm_url(m.group(2))
+        if k in out:
+            continue
+        fixes = m.group(3).split("; fixes: ", 1)[1].split("; ") if "; fixes: " in m.group(3) else []
+        out[k] = (m.group(1), m.group(2), [fix_kind(f) for f in fixes if f.strip()])
+    return out
+
+
+def crawl_answers(domain: str) -> dict[str, tuple[str, dict]]:
+    """norm_url -> (day the crawler last checked it, its Googlebot row) from data/crawl (C24.F): a newer crawl that
+    saw HTTP 200 overrules an older publish check's "restore HTTP 200"."""
+    rows = store.read_json(store.data("crawl", f"{domain}-rows.json"), {}) or {}
+    state = store.read_json(store.data("crawl", f"{domain}.json"), {}) or {}
+    checked = state.get("last_checked") if isinstance(state.get("last_checked"), dict) else {}
+    out = {}
+    for k, v in rows.items() if isinstance(rows, dict) else ():
+        if isinstance(v, dict) and str(k).endswith("|Googlebot"):
+            key = norm_url(k.split("|")[0])
+            out[key] = (str(checked.get(key) or state.get("updated") or ""), v)
+    return out
+
+
+def types_of(key: str, crawl: dict):
+    """The JSON-LD @types the crawler last saw on a page (crawl_answers), or None when no crawl row has them."""
+    row = (crawl.get(key) or ("", {}))[1]
+    return row.get("types") if isinstance(row, dict) and isinstance(row.get("types"), list) else None
+
+
+def _still_failing(kind: str, url: str, day: str, crawl: dict) -> bool:
+    """A page's latest publish check listed `kind`: does it still, given a newer crawl of the page?"""
+    seen = crawl.get(norm_url(url))
+    if not seen or seen[0] <= day:
+        return True
+    row = seen[1]
+    if kind == "restore HTTP 200":
+        return row.get("status") != 200
+    if kind == "remove noindex":
+        return row.get("status") != 200 or "noindex" in str(row.get("robots") or "").lower()
+    return True
+
+
+def row_kind(r: dict) -> str:
+    return str(r.get("key") or "").removeprefix("publish ").strip()
+
+
+def reconcile_rows(site: Site, day, log=print) -> dict:
+    """Judge every open publish-to-index row by its own pages (C24.J, replaces the 3-clean-runs expiry): the pages
+    whose latest check (latest_checks, or a newer crawl: crawl_answers) still lists the row's kind and still applies
+    to them (applies). None left, and the row's own pages were checked: closed with the evidence. Some left: the row
+    takes their list (`urls`) and count. A kind publish-index no longer checks (RETIRED_KINDS) closes. No network.
+    Returns {"closed", "updated"}."""
+    latest = latest_checks(site.domain)
+    crawl = crawl_answers(site.domain)
+    out = {"closed": 0, "updated": 0}
+    for r in store.open_actions(site.domain):
+        if r.get("source") != "publish-to-index" or str(r.get("key") or "").startswith("crawler vantage"):
+            continue
+        kind = row_kind(r)
+        if not kind:
+            continue
+        if kind.startswith(RETIRED_KINDS):
+            out["closed"] += store.close_action(r["id"], day, f"publish-index no longer makes the check \"{kind}\" "
+                                                              "(docs/google-2026.md); nothing to do")
+            continue
+        now = [(u, d) for k, (d, u, kinds) in latest.items()
+               if kind in kinds and applies(kind, u, types_of(k, crawl)) and _still_failing(kind, u, d, crawl)]
+        own = [str(u) for u in r.get("urls") or []] or [r.get("link") or ""]
+        own_checked = [u for u in own if u and norm_url(u) in latest]
+        if not now:
+            own_ = [u for u in own if u]
+            if own_ and not own_checked and not any(applies(kind, u, types_of(norm_url(u), crawl)) for u in own_):
+                out["closed"] += store.close_action(r["id"], day, f"re-checked {day}: every page of the row is about the "
+                                                                  "site (home, listing, trust or utility), so it is not asked (v14)")
+                continue
+            if not own_checked:
+                continue          # its pages were never checked in the window kept: nothing to judge by
+            why = ("the page is about the site, so it is not asked (v14)"
+                   if not any(applies(kind, u, types_of(norm_url(u), crawl)) for u in own_checked)
+                   else f"no page's latest publish check or newer crawl lists it ({len(latest)} pages on file)")
+            out["closed"] += store.close_action(r["id"], day, f"re-checked {day}: {why} ({len(own_checked)} of its page(s) checked)")
+            continue
+        urls = [u for u, _ in sorted(now, key=lambda x: (x[1], x[0]), reverse=True)]
+        text = f"{kind} on {len(urls)} new/updated page(s), e.g. {urlsplit(urls[0]).path}"
+        with store.LOCK:
+            rows = store.actions()
+            row = next((x for x in rows if x.get("id") == r["id"]), None)
+            if row is not None and store.refresh_row(row, str(day), action=text, link=urls[0], urls=urls):
+                store.save_actions(rows)
+                out["updated"] += 1
+    if out["closed"]:
+        log(f"[{site.domain}] publish-index: closed {out['closed']} row(s) its pages no longer need")
+    return out
+
+
+def recheck_due(domain: str, day) -> list[str]:
+    """The pages of open publish-to-index rows whose latest check is RECHECK_DAYS or more old, oldest first, at most
+    RECHECK_PER_RUN: publish-index checks a page again only when its lastmod moves, and an engine fix keeps the date."""
+    latest = latest_checks(domain)
+    cutoff = str(day - timedelta(days=RECHECK_DAYS))
+    due: dict[str, str] = {}
+    for r in store.open_actions(domain):
+        if r.get("source") != "publish-to-index" or str(r.get("key") or "").startswith("crawler vantage"):
+            continue
+        for u in [str(x) for x in r.get("urls") or []] or [r.get("link") or ""]:
+            seen = latest.get(norm_url(u))
+            if u and seen and seen[0] <= cutoff:
+                due.setdefault(u, seen[0])
+    return [u for u, _ in sorted(due.items(), key=lambda kv: (kv[1], kv[0]))][:RECHECK_PER_RUN]
 
 
 def checked_history(domain: str) -> tuple[set[str], dict[str, int]]:
@@ -365,6 +540,8 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
     if engine_only:
         ctx.log(f"[{site.domain}] publish-index: {len(engine_only)} lastmod change(s) were the engine's own saves; not re-checked")
     if not changed:
+        rechecked = recheck_pages(site, day, set(), sitemap)
+        rows = raise_rows(site, day, []) if rechecked else {}
         gsc = inspect_due()
         if gsc:
             store.prepend_section(site.domain, "Changelog", [f"- {day} GSC inspection of {u}: {v}" for u, v in gsc.items()], keep=1500)
@@ -372,8 +549,10 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
         store.log_run("publish_index", site.domain, "no public URLs changed" + (f" ({len(engine_only)} engine saves skipped)" if engine_only else "")
                       + (f"; GSC inspected {len(gsc)}, {indexed} indexed" if gsc else ""), day)
         # nothing queued means nothing recovered or recovering either: the result keeps its old shape
-        return {"urls": 0, "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "indexed": indexed}
+        return {"urls": 0, "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "indexed": indexed,
+                **({"rechecked": len(rechecked), **rows} if rechecked else {})}
     results = pmap(lambda u: check_url(site, u, True), changed, workers=min(site.concurrency, 3))
+    rechecked = recheck_pages(site, day, set(changed), sitemap)
     completed = {r["url"] for r in results}
     pending = [u for u in pending if u not in completed]
     recovering = [u for u in recovering if u not in completed]
@@ -456,16 +635,36 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
                          f"were not checked: add a WAF rule that skips challenges when header {BYPASS_HEADER} equals the AEO_BYPASS_TOKEN secret",
                          "publish-to-index", "Owner", link=unverifiable[0]["url"], evidence=unverifiable[0]["unverifiable"],
                          impact=150.0, when=day, key=f"crawler vantage {site.domain}")
-    # one tracker row per kind of fix, not per URL
+    rows = raise_rows(site, day, need_fix)
+    return {"urls": len(results), "need_fix": len(need_fix), "indexed": indexed, "submit": submit, "unverifiable": len(unverifiable),
+            "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "pending_checks": len(pending),
+            "recovered": len(recovered), "recovery_pending": len(recovering), "rechecked": len(rechecked), **rows,
+            "post": publish(ctx, "publish-index", site, lines)}
+
+
+def recheck_pages(site: Site, day, skip: set[str], sitemap: dict) -> list[dict]:
+    """Check again the pages of open rows that are due (recheck_due), except those checked this run; each check is a
+    "rechecked" Changelog line (never counted as published). Returns the verifiable results."""
+    due = [u for u in recheck_due(site.domain, day) if u not in skip]
+    if not due:
+        return []
+    done = pmap(lambda u: check_url(site, u, u in sitemap), due, workers=min(site.concurrency, 3))
+    store.prepend_section(site.domain, "Changelog", [f"- {day} rechecked {r['url']}; " + (
+        f"unverifiable from this runner: {r['unverifiable']}" if r["unverifiable"] else "re-check of an open row")
+        + (f"; fixes: {'; '.join(r['fixes'])}" if r["fixes"] else "") for r in done], keep=1500)
+    return [r for r in done if not r["unverifiable"]]
+
+
+def raise_rows(site: Site, day, need_fix: list[dict]) -> dict:
+    """One tracker row per kind of fix, every kind (v14: not the top 4), each with its pages (`urls`); then every open
+    row is judged by its own pages (reconcile_rows), which also merges today's checks with the older ones still failing."""
     groups: dict[str, list[str]] = {}
     for r in need_fix:
         for fx in r["fixes"]:
-            kind = fix_kind(fx)
-            groups.setdefault(kind, []).append(r["url"])
-    for kind, urls in sorted(groups.items(), key=lambda kv: -len(kv[1]))[:4]:
+            groups.setdefault(fix_kind(fx), []).append(r["url"])
+    for kind, urls in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         store.add_action(site.domain, f"{kind} on {len(urls)} new/updated page(s), e.g. {urlsplit(urls[0]).path}", "publish-to-index", "Eng",
-                         link=urls[0], evidence=f"{day}: {len(urls)} pages", impact=10.0 + 2 * len(urls), when=day, key=f"publish {kind}")
-    return {"urls": len(results), "need_fix": len(need_fix), "indexed": indexed, "submit": submit, "unverifiable": len(unverifiable),
-            "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "pending_checks": len(pending),
-            "recovered": len(recovered), "recovery_pending": len(recovering),
-            "post": publish(ctx, "publish-index", site, lines)}
+                         link=urls[0], evidence=f"{day}: {len(urls)} pages", impact=10.0 + 2 * len(urls), when=day,
+                         key=f"publish {kind}", urls=urls)
+    rec = reconcile_rows(site, day)
+    return {"kinds": len(groups), "rows_closed": rec["closed"], "rows_updated": rec["updated"]}

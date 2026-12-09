@@ -334,7 +334,8 @@ def test_an_update_hold_stops_titles_but_a_missing_description_is_still_filled(h
     assert [w[0] for w in FakeWP.writes] == [12] and FakeWP.writes[0][1] is None      # the description only, no title
     assert {r["fix"] for r in _recs()} == {"seo_description"} and out.get("seo_description_live") == 1
     plan = store.read_json(store.data("seo_auto", "ex.com.json"), {})
-    assert plan["kinds"] == ["seo_description"] and plan["update_hold"] == "core update rolling out"
+    # v14 (C24.E): titles run too, for missing or cut-off ones only; this page's title is off-query, so it waits
+    assert plan["kinds"] == ["seo_title", "seo_description"] and plan["update_hold"] == "core update rolling out"
 
 
 def test_an_update_hold_with_only_titles_switched_on_writes_nothing(home, monkeypatch):
@@ -343,7 +344,9 @@ def test_an_update_hold_with_only_titles_switched_on_writes_nothing(home, monkey
     cfg = load(home.path / "sites.yaml")
     monkeypatch.setattr(R, "hold", lambda day, domain=None: (True, "core update rolling out"))
     out = S.run(Ctx(cfg=cfg, day=DAY, drafter=Drafter(), log=lambda *a: None), cfg.sites[0], apply=True)
-    assert out.get("held") == "core update rolling out" and FakeWP.writes == []
+    # v14: a hold leaves titles only their missing / cut-off reasons; none here, so nothing is written
+    assert FakeWP.writes == [] and not out.get("written")
+    assert store.read_json(store.data("seo_auto", "ex.com.json"), {})["update_hold"] == "core update rolling out"
 
 
 def test_owner_decided_pages_are_never_overwritten(home):

@@ -254,7 +254,8 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
                 result = refresh.decide(target, decision, ctx.day, by=d.get("by", "owner"), via="dashboard", note=d.get("note", ""))
             elif kind == "action":
                 # one decision for a cross-site template ask closes it on every site (the owner saw it as one row)
-                n = store.close_group(int(target), ctx.day, f"{'dismissed' if decision == 'dismiss' else 'done'} by {d.get('by', 'owner')} via dashboard")
+                n = store.close_group(int(target), ctx.day, f"{'dismissed' if decision == 'dismiss' else 'done'} by {d.get('by', 'owner')} via dashboard",
+                                     decided_at=str(d.get("at") or ""))
                 result = (f"action {target} closed" + (f" with {n - 1} same ask(s) on other sites" if n > 1 else "")) if n else f"no open action {target}"
             elif kind == "panel":
                 domain, _, picks = target.partition(":")

@@ -34,7 +34,7 @@ def _status(site: Site, day) -> list[str]:
              f"- Alerts (7 days): {c['LOST NAME'] + c['LOST CITE']} lost · {c['TAKEOVER']} takeovers · {c['WIN']} wins · {c['NEW SOURCE']} new sources",
              f"- Crawlers: {len(base.get('sitemap_urls', []))} sitemap URLs · AI tokens blocked in robots.txt: {', '.join(base.get('blocked_ai', [])) or 'none'} · "
              f"llms.txt {base.get('llms_status', 'n/a')}",
-             f"- Open actions: {len(store.open_actions(site.domain))}"]
+             f"- Open actions: {len(store.countable(store.open_actions(site.domain)))}"]
     idx = store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}
     if idx.get("total"):
         c = idx.get("counts", {})
@@ -85,5 +85,5 @@ def render_all(cfg: Config, sites: list[Site], day) -> None:
     for s in sites:
         store.write_text(store.path("master", f"{s.domain}.md"), render(cfg, s, day))
     index = ["# AEO master docs", "", "| Site | Open actions | Doc |", "|---|---|---|"]
-    index += [f"| {s.name} | {len(store.open_actions(s.domain))} | [{s.domain}.md]({s.domain}.md) |" for s in cfg.sites]
+    index += [f"| {s.name} | {len(store.countable(store.open_actions(s.domain)))} | [{s.domain}.md]({s.domain}.md) |" for s in cfg.sites]
     store.write_text(store.path("master", "README.md"), "\n".join(index) + "\n")

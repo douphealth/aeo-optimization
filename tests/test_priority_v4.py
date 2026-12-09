@@ -96,8 +96,8 @@ def test_ai_work_is_valued_in_ai_sessions_when_measured(home):
     store.write_json(store.data("geo", f"{D}.json"), {"ai_visibility": {
         "status": "measured", "sessions": 40, "prior_sessions": 30,
         "pages": [{"url": f"{P}/a/", "sessions": 25, "sources": ["chatgpt.com"]}]}})
-    page = _add("add to llms.txt on 1 new/updated page(s), e.g. /a/", "publish-to-index", link=f"{P}/a/", key="publish add to llms.txt")
-    other = _add("add to llms.txt on 1 new/updated page(s), e.g. /z/", "publish-to-index", link=f"{P}/z/", key="publish x")
+    page = _add("serve GPTBot the full page on 1 new/updated page(s), e.g. /a/", "publish-to-index", link=f"{P}/a/", key="publish serve GPTBot the full page")   # v14: llms.txt rows close (a retired check)
+    other = _add("serve GPTBot the full page on 1 new/updated page(s), e.g. /z/", "publish-to-index", link=f"{P}/z/", key="publish x")
     ent = _add('set name on homepage schema to "A"', "entity audit", link=f"{P}/")
     priority.apply(cfg(), DAY)
     r = _rows()
@@ -118,10 +118,10 @@ def test_a_title_hygiene_row_counts_pages_and_a_grouped_blocker_says_it_is_a_flo
 
 def test_seo_meta_rows_are_auto_only_where_the_fixer_does_them(home):
     row = _add("shorten the meta description on 1 new/updated page(s), e.g. /a/", "publish-to-index", link=f"{P}/a/")
-    store.write_json(store.data("fixes", f"{D}.json"), [{"date": "2026-12-03", "url": f"{P}/a/", "fix": "seo_meta", "result": "live"}])
+    store.write_json(store.data("fixes", f"{D}.json"), [{"date": "2026-12-03", "url": f"{P}/a/", "fix": "meta_trim", "result": "live"}])
     priority.apply(cfg(), DAY)
     assert _rows()[row["id"]]["executor"] == "owner"
-    priority.apply(cfg(auto=("seo_meta",)), DAY)
+    priority.apply(cfg(auto=("meta_trim",)), DAY)          # v14: the real kind (no site ever had "seo_meta")
     assert _rows()[row["id"]]["executor"] == "auto" and _rows()[row["id"]]["owner"] == "agent"
 
 

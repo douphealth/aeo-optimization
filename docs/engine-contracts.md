@@ -1282,3 +1282,112 @@ mysticaldigits.com 480 s (32 saves 326 of which 256 s is its `fix_pause: 8`). Wh
   the owner for `owner`) and its state (open since, or a decision sent).
 - **Wording**: the suppression watch items state the observation and the hypothesis apart
   (`indexation.CAUSE_HYPOTHESIS`; the Search Console checks paragraph of C12).
+
+## C24. Engine v14 (December 2026): the owner queue routed to the engine
+
+The owner does not work through to-do lists: an open row the owner must read is a failure of automation unless only
+a person can do it. `aeo/routing.py` decides, every standup (`priority.apply`), who does each open row and which rows
+are one; every decision is written to the row's `route` with its reason. Nothing here touches the network.
+
+- **A. Fix kinds** (`routing.kind_of`; `priority.fix_kind` calls it): publish-to-index "shorten the title" →
+  `seo_title`, "add a meta description" → `seo_description`, "shorten the meta description" → `meta_trim`, "fix N
+  broken internal link(s)" → `internal_404` (before v14 all four were "seo_meta", a kind no site has, so every row
+  was the owner's); `index:discovery` and `index:stale_verdicts` → `internal_links`; `index:concentrate` →
+  `prune_noindex` (or `consolidate`); triage's "301-merge" → `consolidate`; `seo:template` → `seo_title`. A row is
+  `auto` where the kind is in the site's `auto_fix` and the fixer reached the site (`priority.fixer_ready`). It is
+  `info` (owner `watch`) when the engine already did what it may: prune and consolidate both ran and their gates
+  passed 0 pages (`routing.gate_watch`: the route names the gate counts, e.g. "edited within 90 days 30"; the gates
+  are never loosened), or the fixer judged every page of the row and left it (`routing.fixer_verdict`: a meta
+  description that already fits; one meta_trim could not cut goes to `seo_description`). A kind that needs the AEO
+  helper on a site whose last fix run did not keep dates routes `owner` with route "helper: …" (see H).
+- **B. Pages about the site** (`publish_index.page_type`, `applies`): the home page, listings (`/blog/`,
+  `/blog-articles/`, …, and top-level hubs whose structured data is a CollectionPage or an ItemList without an article
+  type), tools (the tool word ends the last segment and the structured data has no article type: `/promptgrade/`,
+  calculators), trust and utility pages (`prune.TRUST`, `prune.UTILITY_TYPES`, methodology pages) are never asked
+  Article schema, og:image, one H1 or the brand in the title; trust and utility pages are not asked for a meta
+  description or to drop noindex (the home page and listings are asked for a description). Indexability, title length,
+  broken links and GPTBot access are asked everywhere. An open row whose every page is about the site closes even
+  when no check of its pages is on file (`reconcile_rows`).
+- **C. Entity names** (`entity.brand_key`, `same_brand`): names compare without case, spaces and punctuation against
+  `brand_names`, `name`, the domain and the domain without its suffix ("Gear Up to Fit" = "GearUpToFit",
+  "MysticalDigits.com" = "Mystical Digits"). A Person publisher is a valid choice: reported with status `info`, never
+  an ask. Open name/publisher rows of those kinds close (`routing.close_brand_spellings`). The entity run reports
+  `unchecked` (so `priority.clean_run` judges it) and opts into the C6 sweep: `current_keys["entity audit"]` lists
+  every current ask, and an open row about a surface the run could not read is reported as current (kept), so the
+  sweep closes per surface.
+- **D. The noindexed-post population** (`index:noindex_live`, `triage:noindex` "lift noindex",
+  `bing:bing_outside_sitemap`) is one `group:noindex` row per site (H). "410 them, or keep them noindexed" on posts
+  already noindexed is `info` (keeping them costs nothing; triage is report-only). Where triage found none worth
+  lifting, `index:noindex_live` is `info` with triage's counts. Triage's `merge_301` pairs
+  (`consolidate.triage_twins`) are scored by consolidate as candidates even when they share no top term; they pass or
+  fail by exactly the same gates (`similar_pairs(extra=…)`; the run result reports `triage_twins`).
+- **E. seo_title on** for the helper sites with `reasons: [missing, truncated]` (`seo_description` the same). It was
+  off only by the review default of f49fe35; the owner's 2026-12-08 decision (no-new-facts edits publish without a
+  fact check) covers it. Both reasons judge no traffic change, so they run during Google update holds
+  (`seo_auto.HOLD_SAFE`); `no_query` and `ctr` stay off and held. A description over 160 characters that meta_trim
+  left ("no hand-set description", "no sentence or clause end": `seo_auto.meta_trim_left`) counts as `truncated`.
+  Caps (5 a site a day per kind), backup, live re-check and `seo_meta_revert` are unchanged.
+- **F. Stale rows** (`routing.close_stale`, run by every standup): the WP_AUTH ask closes once the fixer writes to the
+  site and the latest refresh run had nothing waiting; publish-to-index rows are judged by their own pages
+  (`publish_index.reconcile_rows`, J); a kind publish-index no longer checks (`RETIRED_KINDS`: llms.txt, FAQ schema)
+  closes; a crawler `sitemap_drop` row closes once every stored example is back in the sitemap or out of it on
+  purpose (`crawler.drop_desired`: a trust or utility page, a page the engine noindexed or merged, or a stored crawl
+  of it answering 404/410, a redirect or noindex). A utility URL leaving the sitemap is what
+  `index:utility_in_sitemap` asks for, so the crawler no longer raises it as a regression. A dropped page with no
+  stored crawl row is re-tested by the crawler's next run (`retest_open` fetches it); a live indexable page out of
+  the sitemap stays a regression.
+- **G. Approved SEO fields without a fact check** (`refresh.grounded_seo_meta`, in the refresh step with `--apply`,
+  never at import): each field must pass `seo_meta.check` and `seo_auto.grounding_problem` against the published
+  post (WordPress's rendered content read logged in, else the public REST copy), the field must still hold what it
+  held when the refresh was drafted (never over a hand-set value), and it is written through the helper's seo_meta
+  with the date kept, a backup (`<id>-<day>-seo_meta.json`) and a live re-check, recorded in `data/fixes` as fix
+  `seo_meta` by `engine`. It waits (both fields or neither; evidence "waits: …", the row stays `auto`) while the post
+  is in another engine's or its own `EDIT_HOLD_DAYS`, while a Google update hold is on for a field that is not missing
+  or cut off (`seo_auto.hold_safe`), and once the day's `seo_title`/`seo_description` cap is used (the write counts
+  against it). A refused field keeps the paste row, with "not written by the engine: <why>" in its evidence; a re-raise
+  with nothing tried keeps the last note. Routing makes a refused row the owner's, and a paste row `auto` only when
+  the latest applying refresh run found the helper's seo_meta (`helper_seo_meta: true` in its run record).
+- **H. Watch rows and groups** (`routing.INFO_SOURCES`, `routing.regroup`): `bing:bing_bloat` (running totals),
+  `index:utility_in_sitemap` (est. 0 clicks, protected pages), `index:sitemap_stale` and `index:sitemap_errors` are
+  `info`. Groups: `monetization` (page ideas), `content` (seo:questions, striking, video, gsc:*, and refresh/update
+  rows asking for first-hand evidence or a self-assessment; held members count and stay held, and the group is held
+  only when all are), `helper` (rows whose kind needs the AEO helper on a site without it, `seo:template` included),
+  `noindex` (D), one row per site; `bulk-dates` (quality's "stop bulk date changes") is one watch row for all sites.
+  A group row has `source` "group:<name>", `members` (ids), `member_rows` (id, action, link, priority, value, …) and
+  the members' list in its evidence; it takes the best member's priority and value. Each member stays open with
+  `grouped_into` (the group's id) and owner `grouped`, and leaves every to-do view (`priority.doable`); nothing is
+  deleted. A group with fewer than two open members dissolves: its row closes with the reason and the members return
+  to the owner. The dashboard (`app.js` `membersList`, text nodes only, CSP unchanged) lists the members under the
+  group row in Next 5 and the Actions table and never lists a member as its own to-do. `member_since` records the
+  day each member joined: an owner decision on the group row closes the members it showed at the decision's time
+  (`store.close_group(decided_at=)`), never one that joined later. Counts of open actions (dashboard summary, master
+  docs) count a group once (`store.countable`). A `seo_title`/`seo_description` row is `auto` only when seo_auto's own
+  gates take every page of it (`routing.seo_takes`), otherwise the owner's with the count it takes. A lost AI landing
+  page the engine could not judge (bot wall, no answer) keeps the owner's row with that note, once.
+- **I. The engine's own read-only checks** instead of asks: affiliate-link liveness on zero-click pages
+  (`monetize.link_liveness`: GET the page, HEAD — GET when HEAD is refused — each affiliate link, at most 8 a page and
+  5 pages a run, one at a time with a 1 s pause; a dead link becomes "replace the N dead affiliate link(s)"); the GA4
+  Outbound clicks setting through the Admin API with the read-only service account (`outbound_clicks_setting`; when it
+  cannot be read the row is a watch item with impact 0, never an ask); a lost AI landing page with nothing known wrong
+  (`lost_citation.page_check`: as Googlebot and GPTBot, status, noindex, readable text; fine → watched in
+  `data/alerts/<domain>-ai-landing-watch.json` and the row closes, a problem → an `Eng` fix); the update before/after
+  page list (`updates.site_impact` measures it; `routing.reword_update_rows` gives older rows the engine's list and
+  leaves only the self-assessment); `index:stale_verdicts` pages are link-plan targets whatever their length
+  (`links.plan`), never a date change.
+- **J. Rows take their source's current words** (`store.add_action`, `store.refresh_row`): a row raised again on or
+  after its `last_seen` day takes the new action text, evidence, link and `urls`; the old values go to `history`
+  (newest last, 10 kept). publish-index raises one row per kind (every kind, not the top 4) with its pages in `urls`,
+  re-checks the pages of open rows every `RECHECK_DAYS` (3; at most 20 a run, Changelog "rechecked"), and
+  `reconcile_rows` keeps on each row the pages whose latest check (or a newer crawl row) still lists its kind; none
+  left → closed with the evidence. publish-to-index is no longer in `priority.EXPIRE_SOURCES`.
+- **K. Fixer outcomes**: `recheck_stored` re-checks a save left `saved`/`unverified` once a day for
+  `RECHECK_SAVED_DAYS` (14) days, least recently checked first (it was once, ever); when the public page is walled
+  for the runner (a bot challenge or 401/403/429, `WALL_STATUS`: plantastichaven's Cloudflare answers 403), a body
+  fix (`BODY_FIXES`) is confirmed in WordPress's rendered content of the post read logged in (`WordPress.rendered`,
+  published posts only; `verified_by: rest_rendered`); a real error (5xx, 404, no answer) is the page's state and is
+  never sent there. SEO fields are judged on the public page only. A save older than 14 days that was never
+  re-checked gets one look. The run result says `plan_only` for a run without `--apply` and `held` for posts
+  waiting out `EDIT_HOLD_DAYS` (`fixer.run_notes`): the 2026-12-09 14:45 "planned 133, applied 0" was a plan-only
+  dispatch (no data/fixes write, no backup in its commit), not holds. A skipped internal link says why no Related line
+  went in (`fixer.related_note`: posts at `RELATED_MIN` and what refused each, the best relevance); `RELATED_MIN` is
+  unchanged until those numbers show a safe lower bound.

@@ -676,8 +676,9 @@ def site_impact(ctx, site, day: date) -> dict:
         pre_rate, post_rate = extra["pre"]["clicks"] / extra["pre"]["days"], extra["post"]["clicks"] / extra["post"]["days"]
         if rec["pre"]["clicks"] >= MIN_PRE_CLICKS and rec["change_pct"] is not None and rec["change_pct"] <= DROP_PCT:
             what = ("Check the pages that dropped against Google's spam policies" if u.get("kind") == "spam" else
-                    "Compare the week after with the week before, list the pages and queries that dropped, "
-                    "self-assess them with Google's helpful-content questions")
+                    "Self-assess the pages that dropped with Google's helpful-content questions (the engine already "
+                    "compared the week after with the week before and lists the pages that lost clicks in the report)")
+            from ..routing import update_pages_note    # the same page list reword_update_rows gives older rows
             action = f"{u.get('name')}: clicks per day fell {-rec['change_pct']:.0f}% ({pre_rate:.1f}→{post_rate:.1f}). {what}"
             top = ", ".join(f"{x['url']} {x['pre_clicks']}→{x['post_clicks']}" for x in rec["pages"][:3])
             store.add_action(site.domain, action, "updates", ctx.owner, link=ctx.link(rel),
@@ -685,6 +686,7 @@ def site_impact(ctx, site, day: date) -> dict:
                                        f"{rec['post']['start']}..{rec['post']['end']} {rec['post']['clicks']} clicks"
                                        + (f" · includes the {', '.join(rec['includes'])}" if rec.get("includes") else "")
                                        + (f" · top losses: {top}" if top else "")
+                                       + (f" · {update_pages_note(rec['pages'])}" if rec.get("pages") else "")
                                        + f" · small position drops need no drastic action ({GUIDE['core']}) · unfair? Search Console "
                                        f"Submit feedback with {hashtag(u.get('name', ''))} ({GUIDE['feedback']}) · coincides with "
                                        "the update, not proof of cause"),
