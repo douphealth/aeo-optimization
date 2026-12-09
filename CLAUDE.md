@@ -174,6 +174,11 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
 - Demand folds misspelt searches onto the site's spelling and never titles a page or H2 with a typo; a topic Google
   already maps to one page is an expand brief for that page. A demand draft that WordPress does not keep as a draft
   is recorded and goes to the owner at once.
+- A slot is done only when its run record has no failed step; a retry re-runs only failed steps and sites (C23). Write
+  steps stay idempotent across retries: record a save before or as it is sent, never only at the end of the step.
+- Control fails closed: when control or `control/settings.json` cannot be applied, no step in `cli.LIVE_WRITES` runs.
+- Saved is not published: count a write as live or published only when a cache-bypassing fetch showed it. State causes
+  you cannot see (e.g. why Google crawls a site little) as hypotheses, apart from the observation.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
   checks their hashes against `aeo/vendor/MANIFEST.json`.
 

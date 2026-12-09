@@ -1225,3 +1225,48 @@ mysticaldigits.com 480 s (32 saves 326 of which 256 s is its `fix_pause: 8`). Wh
 - `http.pmap(…, until, clock, missing)` starts no item after `until` (those come back `missing`); every call runs in a
   copy of the caller's context.
 
+
+## C23. Engine v13 (December 2026): slot retries, control fails closed, write outcomes, Next 5
+
+- **Slot completion** (`aeo/wake.py` `record_done`, `slot_due`; `cli.resolve_slot` shares them): a slot is done only
+  when `data/runs/<day>-<slot>.json` exists and lists no failure (`errors`, or for an older record the `failed` marks
+  in `steps`, `wake.failures`). A record with failures is due again at the next wake-up while
+  `data/runs/attempts/<day>-<slot>.json` `n` < `MAX_TRIES` (2); after the last attempt the slot is over for the day.
+  `slot_due(…, ran)` never offers a slot twice in one job; a morning that ran (and failed) in this job lets the
+  afternoon follow, and the next wake-up retries the morning. Explicit `--slot` and `--site` runs never chain.
+- **Retry** (`cli._resume_base`, `_retry_plan`, `_execute(resume=…)`): the next attempt continues from the record (or,
+  when a stopped run left none, from the checkpoint `data/runs/attempts/<day>-<slot>-checkpoint.json`, written after
+  every step and removed once the record is written). `control` always runs first; a step that completed is not
+  repeated (its result is kept); a step that failed as a whole runs again; a step that failed on some sites runs again
+  for those sites only and the new site results replace theirs. The record gains `attempt`, `resumed_from`
+  (`record` | `checkpoint`), `retried` (`[{step, sites}]`, `sites` empty = the whole step) and `retry_step_seconds`
+  (`step_seconds` keeps the first attempt's wall times). After the last attempt with failures the record carries
+  `stayed_failed` and `data/runlog.jsonl` gets a `module: "autopilot"`, `site: "portfolio"` line naming them; an
+  earlier failed attempt logs what the next wake-up re-runs.
+- **Idempotent writes on retry**: the fixer records each save in `data/fixes/<domain>.json` the moment it is sent
+  (`fixer.journal`, tagged `journal: <day>-<hex>`; the run's final write replaces its tagged copies), so a step that
+  raises or is stopped after a save holds the post (`OWN_HELD`) and plans nothing for it again. prune, consolidate,
+  Tier A and seo_auto already write a `saving` record before their save.
+- **Control fails closed** (`cli.LIVE_WRITES`): when `control.apply` or `control.apply_settings` raises, or
+  `control/settings.json` exists but is not a JSON object (`control.SettingsUnreadable`; it never reads as "nothing
+  paused" and is never written over), every step that writes to a live site or a third party is skipped for the run
+  with `{"skipped": "control failed", "error": "skipped: control failed", "failed": true}`: `fix`, `prune`,
+  `consolidate`, `seo-auto`, `refresh` (publishing and Tier A), `demand` (WordPress drafts), `bing-submit` (Bing URL
+  Submission) and `publish-index` (IndexNow). `impact` measures but records no switch-off. Read-only steps run. The
+  run is failed, so the retry runs control and then the skipped writes. Owner undo commands (`helper`, `unlink`,
+  `revert-content`, `unprune`, `unmerge`) refuse while the settings cannot be read.
+- **Write outcomes**: saved (sent, not seen live), live (seen on a cache-bypassing fetch: `fixer.busted`, also for the
+  refresh re-check since v13), failed/error, unverified/unknown (`unverified`, `unconfirmed`, `saving`,
+  `interrupted`), deferred, skipped. A refresh record's `status: "published"` means saved to WordPress; only
+  `result.status == "live"` is published. The refresh run summary's `published` counts live ones (`saved` counts every
+  save, `unverified` those the re-check could not read); `data/fixes` keeps `unverified` as found. The dashboard's
+  activity has `refreshes_published` (live) and `refreshes_saved` (saved or unverified; the tile reads "Refreshes
+  live"); refresh badges say "saved, not seen live" / "saved, unverified". seo_auto's `written` counts saves that went
+  through (`fixer.APPLIED`) and `live` the ones seen live. A Tier A undo is `live` only when the restored text shows on
+  the page, else `saved`. A refresh "already in the post" (`saved: false`) is no change for impact.
+- **Next 5** (dashboard Today): `openActions` minus info rows (held and done rows are never open actions), one row per
+  template group, P1/P2 and valued rows (`in_focus`) first, then `priority.sort_key` order; each row shows evidence
+  (`evidence`, else `basis`), est. value with confidence or "unvalued", who executes it (engine for `executor: auto`,
+  the owner for `owner`) and its state (open since, or a decision sent).
+- **Wording**: the suppression watch items state the observation and the hypothesis apart
+  (`indexation.CAUSE_HYPOTHESIS`; the Search Console checks paragraph of C12).
