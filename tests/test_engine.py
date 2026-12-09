@@ -301,6 +301,7 @@ def test_answer_rotation_prefers_unasked_and_respects_budget(tmp_path, monkeypat
     monkeypatch.setenv("OPENAI_API_KEY", "k")
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     cfg = load("sites.yaml")
+    cfg.ai_provider = "auto"    # the rotation itself; the repo's sites.yaml says none (owner decision 2026-12-09)
     site = cfg.site("plantastichaven.com")
     reg = {"questions": [{"id": f"q{i}", "text": f"question {i}", "monitor": "brand" if i == 3 else "buyer"} for i in range(1, 5)]}
     day = date(2026, 11, 28)

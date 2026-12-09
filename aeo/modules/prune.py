@@ -1174,7 +1174,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         else:
             settle["open"] = sum(1 for r in records(site.domain) if r.get("result") == "saving")
     p = plan(site, day, read_nav=True)
-    if p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
+    # a report-only site (prune_noindex off) writes nothing, so its revisions are not read: two WordPress reads a page
+    # (efficientgptprompts' 12 pages took 64 s of the 2026-12-09 morning) would only refine a count
+    if enabled and p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
         # read-only: the revisions of the pages only the edit rule leaves; a cleared one is planned again
         wp = wp or WordPress(site.domain)
         rv_out = review_posts(site, wp, p["edit_review"], day, log=ctx.log)

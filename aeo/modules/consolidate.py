@@ -1687,7 +1687,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         wp = wp or WordPress(site.domain)
         restored = watch(ctx, site, wp)
     p = plan(site, day)
-    if p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
+    # a report-only site (consolidate off) merges nothing, so its revisions are not read (gearuptofit's 3 posts took
+    # 26 s of the 2026-12-09 morning)
+    if enabled and p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
         # read-only: the revisions of the posts the owner-edit rule leaves; a cleared one is planned again
         wp = wp or WordPress(site.domain)
         rv_out = prune.review_posts(site, wp, p["edit_review"], day, log=ctx.log)

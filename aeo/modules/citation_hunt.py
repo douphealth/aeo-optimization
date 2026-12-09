@@ -148,6 +148,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     end = day - timedelta(days=1)
     if (end - start).days > 91:
         start = end - timedelta(days=91)
+    if getattr(ctx.cfg, "ai_off", False):   # the owner's no-AI decision: nothing is asked, nothing raised
+        store.log_run("citation_hunt", site.domain, "not used (owner decision: no AI provider)", day)
+        return {"targets": 0, "not_used": "owner decision"}
     if not ctx.cfg.live_engines:      # nothing measures citations: log the run, post nothing
         store.log_run("citation_hunt", site.domain, "no answer engines configured; lists unchanged", day)
         return {"targets": 0, "skipped": "no engines"}

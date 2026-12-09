@@ -134,7 +134,8 @@ def _config():
         cfg = load(store.path("sites.yaml"))
         sites = [{"domain": s.domain, "name": s.name, "topics": list(s.topics), "auto_fix": cfg.fixes_for(s),
                   "wordpress": bool(s.wordpress), "submit": cfg.submit_for(s), "value_per_visit": s.value_per_visit} for s in cfg.sites]
-        engines = [{"name": e.name, "provider": e.provider, "model": e.model, "live": e.available} for e in cfg.engines]
+        engines = [{"name": e.name, "provider": e.provider, "model": e.model, "live": e.available and not cfg.ai_off}
+                   for e in cfg.engines]
         return sites, cfg.repository, cfg.owner, cfg.timezone, engines, cfg
     except Exception:
         found = set()
@@ -666,14 +667,26 @@ def _control() -> dict:
     return {**raw, "paused": paused, "fixes": {str(k): [str(f) for f in v] for k, v in fixes.items() if isinstance(v, list)}}
 
 
-def _setup(conn: dict, sites: list[dict]) -> dict:
-    """Engine secrets the last run did not have and what each unlocks, from the doctor's record."""
+def _ai(conn: dict, ai: dict | None = None) -> dict:
+    """The portfolio's AI setting: sites.yaml (Config.ai_record) when readable, else the doctor's last record."""
+    rec = ai if isinstance(ai, dict) and ai else conn.get("ai") if isinstance(conn.get("ai"), dict) else {}
+    return {"provider": str(rec.get("provider") or "auto"), "off": rec.get("off") is True,
+            "decision": str(rec.get("decision") or ""), "label": "not used (owner decision)" if rec.get("off") is True else ""}
+
+
+def _setup(conn: dict, sites: list[dict], ai: dict | None = None) -> dict:
+    """Engine secrets the last run did not have and what each unlocks, from the doctor's record. Under the owner's
+    no-AI decision (sites.yaml ai.provider none) the AI keys are "not used (owner decision)": never missing, never a
+    step, whether or not one is set."""
     env = conn.get("secrets_in_this_run") if isinstance(conn.get("secrets_in_this_run"), dict) else {}
+    ai = _ai(conn, ai)
     items = []
     for name, group, unlocks, flag in SECRET_INFO:
         state = env.get(name) if name in env else None
-        items.append({"secret": name, "group": group, "unlocks": unlocks, "set": state,
-                      "command": f"{SETUP_CMD} {flag}"})
+        item = {"secret": name, "group": group, "unlocks": unlocks, "set": state, "command": f"{SETUP_CMD} {flag}"}
+        if ai["off"] and name in AI_KEYS:
+            item.update(not_used=ai["label"], command="")
+        items.append(item)
     wp = []
     per_site = conn.get("sites") if isinstance(conn.get("sites"), dict) else {}
     for s in sites:
@@ -682,12 +695,16 @@ def _setup(conn: dict, sites: list[dict]) -> dict:
             wp.append({"site": s["domain"], "secret": w["secret"], "set": bool(w.get("set_in_this_run")),
                        "unlocks": f"The WordPress fixer and refresh publishing on {s.get('name') or s['domain']}",
                        "command": f"{SETUP_CMD} --only {w['secret']}"})
-    missing = [i["secret"] for i in items if i["set"] is False] + [w["secret"] for w in wp if not w["set"]]
+    missing = [i["secret"] for i in items if i["set"] is False and not i.get("not_used")] + [w["secret"] for w in wp if not w["set"]]
+    drafting = conn.get("drafting") if isinstance(conn.get("drafting"), dict) else None
+    if ai["off"]:
+        drafting = {"available": False, "providers": [], "mode": "none", "not_used": "owner decision"}
     return {"checked": conn.get("checked") or None, "known": bool(env), "command": SETUP_CMD, "items": items, "wordpress": wp,
-            "missing": missing, "ai_connected": any(env.get(k) for k in AI_KEYS) if env else None,
+            "missing": missing, "ai_connected": False if ai["off"] else any(env.get(k) for k in AI_KEYS) if env else None,
+            "ai": ai,
             "problems": [p for p in conn.get("problems") or [] if isinstance(p, dict)],
             # which AI provider drafts (doctor's llm.status() record): names and model ids only
-            "drafting": conn.get("drafting") if isinstance(conn.get("drafting"), dict) else None}
+            "drafting": drafting}
 
 
 def _expand(field: str, lo: int, hi: int) -> set[int]:
@@ -1165,9 +1182,11 @@ def _quality(sites: list[dict]) -> dict:
     return out
 
 
-def _unlock(conn: dict, sites: list[dict]) -> list[dict]:
+def _unlock(conn: dict, sites: list[dict], ai: dict | None = None) -> list[dict]:
     """The setup steps still open, most valuable first, each with what it unlocks and its command. A step is
-    "missing" when the engine's last data check saw it unset and "unknown" when that check did not look."""
+    "missing" when the engine's last data check saw it unset and "unknown" when that check did not look. The Claude
+    key is never a step under the owner's no-AI decision (sites.yaml ai.provider none)."""
+    off = _ai(conn, ai)["off"]
     env = conn.get("secrets_in_this_run") if isinstance(conn.get("secrets_in_this_run"), dict) else {}
     per_site = conn.get("sites") if isinstance(conn.get("sites"), dict) else {}
 
@@ -1235,6 +1254,8 @@ def _unlock(conn: dict, sites: list[dict]) -> list[dict]:
     }
     out = []
     for key, title, unlocks, commands in UNLOCKS:
+        if off and key == "anthropic":
+            continue
         ok, detail = states[key]
         if ok is True:
             continue
@@ -1799,8 +1820,10 @@ def collect(today: date | None = None) -> dict:
         if isinstance(tg, dict):
             targets += [{**r, "site": d} for r in tg.get("rows", []) if isinstance(r, dict)]
         cmp_ = _json(store.data("comparison", f"{d}.json"), {}) or {}
-        if isinstance(cmp_, dict) and cmp_.get("competitors"):
-            comparison[d] = {"updated": cmp_.get("updated", ""), "competitors": cmp_.get("competitors", [])}
+        if isinstance(cmp_, dict) and (cmp_.get("competitors") or cmp_.get("pages")):
+            comparison[d] = {"updated": cmp_.get("updated", ""), "competitors": cmp_.get("competitors", []),
+                             "pages": cmp_.get("pages", []) if isinstance(cmp_.get("pages"), list) else [],
+                             "mode": cmp_.get("mode", "")}
         ent = _json(store.data("entity", f"{d}.json"), {}) or {}
         if isinstance(ent, dict) and ent:
             entity[d] = {"updated": ent.get("updated", ""), "surfaces": ent.get("surfaces", 0), "conflicts": ent.get("conflicts", [])}
@@ -1928,14 +1951,15 @@ def collect(today: date | None = None) -> dict:
         # control plane (docs/control-and-refresh.md)
         "refreshes": refreshes, "decisions": _decisions(), "control": control,
         "content_edits": _content_edits(today), "drafts_issue": _drafts_issue(repo),
-        "setup": _setup(connections, sites), "schedule": _schedule(cfg, tz, repo, now),
+        "ai": _ai(connections, cfg.ai_record() if cfg is not None else None),
+        "setup": _setup(connections, sites, cfg.ai_record() if cfg is not None else None), "schedule": _schedule(cfg, tz, repo, now),
         "activity": _activity(sites, actions, refreshes, today), "weekly": _weekly_drafts(repo, sites, today),
         "run_history": _run_history(),
         "last_summary": _last_summary({s["domain"]: {"fixes": control["fixes"].get(s["domain"], s.get("auto_fix") or []),
                                                      "submit": bool(s.get("submit"))} for s in sites} if cfg is not None else None,
                                       set(control["paused"])),
         # docs/engine-contracts.md C1 and C4, and the setup steps still open
-        "google": _google(today), "quality": _quality(sites), "unlock": _unlock(connections, sites),
+        "google": _google(today), "quality": _quality(sites), "unlock": _unlock(connections, sites, cfg.ai_record() if cfg is not None else None),
         # Growth intelligence view: revenue, channels, freshness, tracking gaps, GEO (missing stays missing)
         "intel": _intel(sites, today, connections, plan_pf, revenue_top),
         # AI visibility from GA4, Google and Bing data (contract B): GA4 AI-assistant sessions, eligibility, Bing AI citations

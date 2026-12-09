@@ -20,6 +20,8 @@ GitHub retired it on 2026-07-30 (https://docs.github.com/en/github-models); mode
 inference included, with a plain-text "OK" and no model output.
 
 Without any key every drafting call returns None and modules fall back to deterministic output, so nothing breaks.
+The owner's no-AI decision (sites.yaml `ai: {provider: none}`, set for the run by `set_off`, which modules.Ctx calls) wins
+over any key in the environment: no provider, no search, no answer engine, and status() says "not used (owner decision)".
 `Drafter.last` says which provider and model wrote the last result (per thread), for the record of each draft.
 
 Web search (`ask_with_search`, the "claude" answer engine and the citation hunt) is Anthropic only: a model without
@@ -54,6 +56,18 @@ OPENAI_URL = "https://api.openai.com/v1/responses"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
+_OFF = {"off": False, "decision": ""}
+
+
+def set_off(off: bool, decision: str = "") -> None:
+    """The run's AI setting (sites.yaml ai.provider): True = no provider is used, whatever keys are set."""
+    _OFF["off"], _OFF["decision"] = bool(off), str(decision or "")
+
+
+def ai_off() -> bool:
+    return _OFF["off"]
+
+
 def has_anthropic() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN") or os.environ.get("ANTHROPIC_PROFILE"))
 
@@ -67,7 +81,9 @@ def _key(provider: str) -> str:
 
 
 def providers() -> list[str]:
-    """Drafting providers whose credentials are set, in routing order."""
+    """Drafting providers whose credentials are set, in routing order (none while the owner's no-AI setting holds)."""
+    if ai_off():
+        return []
     return [p for p in ROUTES if _key(p)]
 
 
@@ -77,16 +93,19 @@ def has_credentials() -> bool:
 
 
 def has_search() -> bool:
-    """Web-search answers (ask_with_search) are possible: Anthropic only."""
-    return has_anthropic()
+    """Web-search answers (ask_with_search) are possible: Anthropic only, and not under the no-AI setting."""
+    return has_anthropic() and not ai_off()
 
 
 def status() -> dict:
     """What drafting can use, for the doctor's record and the dashboard (no secret values, only names)."""
     have = providers()
-    return {"available": bool(have), "providers": have,
-            "tiers": {t: next((f"{p}:{MODELS[p][t][0]}" for p in have), None) for t in TIERS},
-            "search": has_search(), "verified": VERIFIED}
+    out = {"available": bool(have), "providers": have,
+           "tiers": {t: next((f"{p}:{MODELS[p][t][0]}" for p in have), None) for t in TIERS},
+           "search": has_search(), "verified": VERIFIED}
+    if ai_off():
+        out.update(mode="none", not_used="owner decision", decision=_OFF["decision"])
+    return out
 
 
 _client = None
@@ -455,7 +474,10 @@ def ask_with_search(question: str, model: str = "claude-opus-5-5", effort: str =
     claude.ai app). `country` (ISO 3166-1 alpha-2) is the web search tool's approximate user_location.
 
     Returns {text, citations: [{url, title, spans}], sources: [{url, title}], searches: [the web_search queries the
-    model ran]}; a citation's spans are where in the text the cited block sits. Raises on API errors."""
+    model ran]}; a citation's spans are where in the text the cited block sits. Raises on API errors, and at once
+    under the owner's no-AI setting (no request is made)."""
+    if ai_off():
+        raise RuntimeError("AI not used (owner decision: sites.yaml ai.provider none)")
     messages = [{"role": "user", "content": question}]
     tool = dict(WEB_SEARCH_TOOL, user_location={"type": "approximate", "country": country}) if country else WEB_SEARCH_TOOL
     citations, sources, text_parts, searches = [], [], [], []

@@ -2,9 +2,16 @@
 
 1. Which Reddit threads AI engines cite for the site's questions (from the tracker; no sampling).
 2. Up to 3 fresh threads (last 24 hours) worth a helpful reply, through Reddit's official API
-   (REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET / REDDIT_USER_AGENT; Reddit requires approved API access).
-   Without access, fresh-target research is skipped with one line.
-3. Drafts for the owner to finish. Every draft carries a required "[your own experience: ...]" paragraph that
+   (REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET / REDDIT_USER_AGENT; Reddit requires approved API access). Without it,
+   Reddit's public JSON listing of the site's subreddits (read-only, no login): one request per site (the subreddits
+   joined, newest 100 posts), at least PUBLIC_GAP_S apart (Reddit allows unauthenticated clients about 10 a minute), at
+   most PUBLIC_MAX per run, a generic descriptive User-Agent with no personal data; a 429 or a block (403) stops it for
+   the run, and after a block it is tried again only PUBLIC_RETRY_DAYS later. Threads are matched to what the site's
+   buyers ask (terms: the panel's buyer questions, the top Search Console queries, the topics) and ranked: asks for a
+   recommendation, matches a buyer question or query, matches a topic, a question title. Neither path needs AI.
+   Without either, fresh-target research is skipped with one line.
+3. Drafts for the owner to finish (only with an AI provider; under the owner's no-AI decision the threads are listed
+   and the owner writes the reply). Every draft carries a required "[your own experience: ...]" paragraph that
    only the owner can write, and is never presented as ready to post while it is there. Nothing is ever posted,
    voted or sent to Reddit; the owner posts by hand and records it in data/reddit/<domain>-commented.csv
    (date,permalink,subreddit).
@@ -75,16 +82,146 @@ def search(token: str, subreddit: str, query: str) -> list[dict]:
         return []
 
 
-def rank(post: dict, site: Site, cited_subs: Counter) -> int:
+PUBLIC = "https://www.reddit.com"
+PUBLIC_UA = "python:aeo-engine:1.0 (read-only research of public threads; never posts)"
+PUBLIC_GAP_S = 6.5          # seconds between unauthenticated requests: Reddit allows about 10 a minute
+PUBLIC_MAX = 12             # unauthenticated requests per run, all sites together
+PUBLIC_RETRY_DAYS = 7       # after Reddit blocked the unauthenticated reads, try again this many days later
+FRESH_HOURS = 24
+_PUBLIC = {"last": 0.0, "used": 0, "stopped": ""}      # this run's pacing (one process = one run)
+QUESTION_TITLE = re.compile(r"\?|^(how|what|why|when|where|which|who|can|should|is|are|does|do|will|any)\b", re.I)
+STOPWORDS = set("""a an the and or but of in on at to for with from by about into over under is are was were be been
+do does did how what why when where which who can should will would could my your our their it its this that these
+those i me you we they he she them his her best good get vs""".split())
+
+
+def _words(text: str) -> set[str]:
+    return {w.rstrip("s") if len(w) > 4 else w for w in re.findall(r"[a-z0-9']+", (text or "").lower())
+            if len(w) > 2 and w not in STOPWORDS}
+
+
+def terms(site: Site, limit: int = 20) -> list[dict]:
+    """What the site's buyers ask, without AI: the panel's buyer questions, the top Search Console queries (panel's
+    candidate_queries: question-like first, by impressions) and the configured topics, as {"text", "kind", "words"}."""
+    from .panel import candidate_queries, load_registry
+    out, seen = [], set()
+
+    def add(text: str, kind: str) -> None:
+        w = _words(text)
+        k = " ".join(sorted(w))
+        if w and k not in seen:
+            seen.add(k)
+            out.append({"text": text, "kind": kind, "words": w})
+    for q in (load_registry(site) or {}).get("questions") or []:
+        if isinstance(q, dict) and q.get("monitor") == "buyer" and q.get("text"):
+            add(str(q["text"]), "buyer question")
+    try:
+        for c in candidate_queries(site, limit=limit):
+            add(c["query"], "search query")
+    except Exception:          # no search data: the questions and topics still match
+        pass
+    for t in site.topics:
+        add(t, "topic")
+    return out
+
+
+def match(post: dict, site_terms: list[dict]) -> dict | None:
+    """The term a post matches best: every word of a 1-2 word term, or 2+ words (at least half) of a longer one, in
+    the post's title and text. None when it matches none."""
+    have = _words(f"{post.get('title', '')} {post.get('selftext', '')}")
+    best = None
+    for t in site_terms:
+        hit = len(t["words"] & have)
+        need = len(t["words"]) if len(t["words"]) <= 2 else max(2, (len(t["words"]) + 1) // 2)
+        if hit >= need and (best is None or hit > best[0]):
+            best = (hit, t)
+    return best[1] if best else None
+
+
+def rank(post: dict, site: Site, cited_subs: Counter, site_terms: list[dict] | None = None) -> int:
+    """The skill's order: (1) asks for a recommendation, (2) matches a buyer question or search query, (3) a
+    subreddit engines cite or a topic match; a question title breaks ties."""
     text = f"{post.get('title', '')} {post.get('selftext', '')}"
     score = 0
     if ASKS_TOOLS.search(post.get("title", "")):
+        score += 4
+    m = match(post, site_terms) if site_terms is not None else None
+    if m is not None and m["kind"] != "topic":
         score += 3
-    if any(t.lower().split()[0] in text.lower() for t in site.topics):
+    elif (m is not None and m["kind"] == "topic") or (site_terms is None and any(t.lower().split()[0] in text.lower() for t in site.topics)):
         score += 2
     if cited_subs.get(post.get("subreddit", "").lower()):
         score += 1
+    if QUESTION_TITLE.search(post.get("title", "").strip()):
+        score += 1
     return score
+
+
+def _public_state() -> dict:
+    return store.read_json(store.data("reddit", "public.json"), {}) or {}
+
+
+def public_new(subs: list[str], day) -> tuple[list[dict], str]:
+    """The newest posts of these subreddits from Reddit's public JSON listing (read-only, no login): (posts, why
+    none). Paced and capped per run (module docstring); a block is remembered for PUBLIC_RETRY_DAYS."""
+    if _PUBLIC["stopped"]:
+        return [], _PUBLIC["stopped"]
+    st = _public_state()
+    blocked = str(st.get("blocked") or "")
+    if blocked and blocked > str(day - timedelta(days=PUBLIC_RETRY_DAYS)):
+        _PUBLIC["stopped"] = f"Reddit blocked unauthenticated reads on {blocked} ({st.get('why', 'HTTP 403')}); next try after {PUBLIC_RETRY_DAYS} days"
+        return [], _PUBLIC["stopped"]
+    if _PUBLIC["used"] >= PUBLIC_MAX:
+        return [], f"this run's {PUBLIC_MAX} unauthenticated Reddit requests are used"
+    wait = PUBLIC_GAP_S - (time.monotonic() - _PUBLIC["last"])
+    if _PUBLIC["used"] and wait > 0:
+        time.sleep(wait)
+    _PUBLIC["used"] += 1
+    try:
+        r = requests.get(f"{PUBLIC}/r/{'+'.join(subs)}/new.json", params={"limit": 100, "raw_json": 1},
+                         headers={"User-Agent": PUBLIC_UA, "Accept": "application/json"}, timeout=30, allow_redirects=False)
+    except requests.RequestException as exc:
+        return [], f"Reddit public listing failed ({type(exc).__name__})"
+    finally:
+        _PUBLIC["last"] = time.monotonic()
+    if r.status_code == 429:
+        _PUBLIC["stopped"] = "Reddit rate limit (HTTP 429): no more unauthenticated reads this run"
+        return [], _PUBLIC["stopped"]
+    if r.status_code in (401, 403):
+        why = f"HTTP {r.status_code}" + (" blocked by network security" if "blocked" in (r.text or "")[:200000].lower() else "")
+        store.write_json(store.data("reddit", "public.json"), {"blocked": str(day), "why": why})
+        _PUBLIC["stopped"] = f"Reddit refused unauthenticated reads ({why}); next try after {PUBLIC_RETRY_DAYS} days"
+        return [], _PUBLIC["stopped"]
+    if not r.ok:
+        return [], f"Reddit public listing answered HTTP {r.status_code}"
+    try:
+        rem = r.headers.get("x-ratelimit-remaining")
+        if rem is not None and float(rem) < 1:
+            _PUBLIC["stopped"] = "Reddit's rate-limit allowance is used up for this run"
+        posts = [c["data"] for c in r.json().get("data", {}).get("children", []) if isinstance(c, dict) and c.get("data")]
+    except (ValueError, AttributeError, TypeError):
+        return [], "Reddit public listing was not JSON"
+    if st.get("blocked"):
+        store.write_json(store.data("reddit", "public.json"), {"blocked": "", "ok": str(day)})
+    return posts, ""
+
+
+def fresh_target(post: dict, site: Site, cited_subs: Counter, site_terms: list[dict], seen: set) -> dict | None:
+    """A thread worth listing: from the last FRESH_HOURS, not NSFW, stickied, locked or a megathread, in the site's
+    subreddits, and either asking for a recommendation or matching one of the site's terms (what its buyers ask)."""
+    link = "https://www.reddit.com" + post.get("permalink", "")
+    age_h = (time.time() - float(post.get("created_utc") or 0)) / 3600
+    if (link in seen or age_h > FRESH_HOURS or post.get("over_18") or post.get("stickied") or post.get("locked")
+            or SKIP.search(post.get("title", "") + " " + (post.get("link_flair_text") or ""))):
+        return None
+    m = match(post, site_terms)
+    if m is None and not ASKS_TOOLS.search(post.get("title", "")):
+        return None
+    seen.add(link)
+    return {"subreddit": post.get("subreddit", ""), "title": post.get("title", ""), "permalink": link,
+            "score": post.get("score", 0), "comments": post.get("num_comments", 0), "age": f"{age_h:.0f}h",
+            "selftext": (post.get("selftext") or "")[:1500], "rank": rank(post, site, cited_subs, site_terms),
+            "matches": f"{m['kind']}: {m['text'][:80]}" if m else "asks for a recommendation"}
 
 
 def run(ctx: Ctx, site: Site) -> dict:
@@ -113,28 +250,38 @@ def run(ctx: Ctx, site: Site) -> dict:
     now_cited = [c for c in commented if clean_url(c.get("permalink", "")) in cites]
 
     targets, skipped = [], ""
+    no_ai = bool(getattr(ctx.cfg, "ai_off", False))
+    site_terms = terms(site)
+    subs = [s for s, _ in cited_subs.most_common(4)] + [s.lower() for s in site.subreddits]
+    subs = list(dict.fromkeys(subs))[:6]
+    seen: set = set()
     token = _token()
     if not token:
-        skipped = "fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)"
+        if not subs:
+            skipped = "fresh-target research skipped: no subreddits in sites.yaml and no approved Reddit API access"
+        else:
+            posts, why = public_new(subs, day)
+            targets = [t for t in (fresh_target(p, site, cited_subs, site_terms, seen) for p in posts) if t]
+            if why and not posts:
+                skipped = f"fresh-target research skipped: {why} (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)"
     else:
-        subs = [s for s, _ in cited_subs.most_common(4)] + [s.lower() for s in site.subreddits]
-        subs = list(dict.fromkeys(subs))[:6] or [""]
+        subs = subs or [""]
         lost = next((al["question"] for al in reversed(store.alerts(site.domain)) if al.get("type") in ("LOST NAME", "LOST CITE")), "")
-        queries = [f"{t} recommend OR best OR help" for t in site.topics[:2]] + ([lost] if lost else [])
-        seen = set()
+        # the buyers' own words first (panel buyer questions, top Search Console queries), then the topics
+        asked = [t["text"] for t in site_terms if t["kind"] != "topic"][:2]
+        queries = asked + [f"{t} recommend OR best OR help" for t in site.topics[:2]] + ([lost] if lost else [])
         for sub in subs:
             for q in queries[:3]:
                 for post in search(token, sub, q):
-                    link = "https://www.reddit.com" + post.get("permalink", "")
-                    age_h = (time.time() - post.get("created_utc", 0)) / 3600
-                    if link in seen or age_h > 24 or post.get("over_18") or SKIP.search(post.get("title", "") + " " + post.get("link_flair_text", "") or ""):
-                        continue
-                    seen.add(link)
-                    targets.append({"subreddit": post.get("subreddit", ""), "title": post.get("title", ""), "permalink": link,
-                                    "score": post.get("score", 0), "comments": post.get("num_comments", 0), "age": f"{age_h:.0f}h",
-                                    "selftext": (post.get("selftext") or "")[:1500], "rank": rank(post, site, cited_subs)})
+                    t = fresh_target(post, site, cited_subs, site_terms, seen)
+                    if t:
+                        targets.append(t)
                 time.sleep(0.7)  # stay far under 100 requests/minute
-        targets = sorted(targets, key=lambda t: -t["rank"])[:3]
+    targets = sorted(targets, key=lambda t: -t["rank"])[:3]
+    if targets and no_ai:
+        for t in targets:
+            t["draft"] = ""            # no AI provider (owner decision): the owner writes the reply
+    elif targets:
         log_state = store.read_json(store.data("reddit", f"{site.domain}.json"), {}) or {}
         branded_so_far = log_state.get("branded", 0)
         drafted_so_far = log_state.get("drafted", 0)
@@ -167,9 +314,11 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines = [f"Do next ({ctx.owner})"]
     for i, t in enumerate(targets, 1):
         step = ("write your own experience where marked, then review and post by hand" if needs_owner(t["draft"])
-                else "no draft yet: write the reply yourself")
-        lines.append(f"{i}. {ctx.owner}: {step} in r/{t['subreddit']} · \"{t['title'][:80]}\" · {t['permalink']} · {t['score']}/{t['comments']}/{t['age']}")
-        lines.append("> " + t["draft"].replace("\n", " "))
+                else "write the reply yourself, if you have something first-hand to add")
+        lines.append(f"{i}. {ctx.owner}: {step} in r/{t['subreddit']} · \"{t['title'][:80]}\" · {t['permalink']} · {t['score']}/{t['comments']}/{t['age']}"
+                     + (f" · {t['matches']}" if t.get("matches") else ""))
+        if t["draft"]:
+            lines.append("> " + t["draft"].replace("\n", " "))
     if not targets:
         lines.append(skipped or "No fresh thread worth a reply today.")
     top_sub = cited_subs.most_common(1)[0][0] if cited_subs else "none"
@@ -182,4 +331,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines.append(f"• commented threads now cited: {len(now_cited)}")
     if day.weekday() == 0:
         lines.append(f"Commented on something? Add it to the log → {ctx.link(f'data/reddit/{site.domain}-commented.csv')}")
-    return {"targets": len(targets), "cited_threads": len(cites), "post": publish(ctx, "reddit", site, lines, limit=15)}
+    out = {"targets": len(targets), "cited_threads": len(cites), "post": publish(ctx, "reddit", site, lines, limit=15)}
+    if skipped:
+        out["skipped"] = skipped
+    return out

@@ -250,6 +250,15 @@ def failures(steps: dict) -> list[dict]:
 # the 2,725 s morning run on 2026-12-09 (affiliatemarketingforsuccess 1,071 s, mysticaldigits 480 s).
 # Not here: refresh (the run's AI budget is shared in site order), entity and answerability (read-modify-write of
 # actions.json and a shared retired-pages file outside store.LOCK), bing-submit (one Bing key, its quota and throttle).
+# Steps that only exist to ask AI providers (the answer tracker, its read-out, the citation hunt). Under the owner's no-AI
+# setting (sites.yaml ai.provider: none) each is one "not used" line and no work; every other step keeps its keyless part.
+AI_ONLY_STEPS = ("answers", "answer-intel", "hunt")
+NOT_USED = "not used (owner decision: sites.yaml ai.provider none)"
+# Steps with an AI part: under the no-AI setting that part is one "not used" line for the run, and the rest runs
+PARTLY_AI = {"alert": "AI answer comparison", "panel": "answer-engine quota checks", "compare": "competitors named in AI answers",
+             "reddit": "AI reply drafts", "refresh": "AI refresh drafts", "demand": "AI article drafts",
+             "gsc": "AI title and description drafts", "seo-auto": "AI titles and descriptions",
+             "answerability": "AI answer-first intros"}
 PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing", "fix"}
 SITE_WORKERS = 4
 
@@ -258,6 +267,11 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
     """Run one step for `sites`. A site result's `current_keys` (C6) goes into `current` as {(source, site): keys},
     never into the run summary."""
     out = {}
+    if step in AI_ONLY_STEPS and getattr(ctx.cfg, "ai_off", False):
+        ctx.log(f"{step}: {NOT_USED}")
+        return {"not_used": "owner decision"}
+    if step in PARTLY_AI and getattr(ctx.cfg, "ai_off", False):
+        ctx.log(f"{step}: {PARTLY_AI[step]} {NOT_USED}; the rest runs")
     if step == "pull":
         from .searchdata import pull
         return pull(ctx.cfg, sites, ctx.day, log=ctx.log, full=getattr(args, "full", False), workers=SITE_WORKERS)
@@ -405,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if cmd == "status":
         print(json.dumps({"day": str(day), "sites": [s.domain for s in sites], "engines": [e.name for e in cfg.live_engines],
-                          "drafting": Drafter.status(), "delivery": notify.configured(),
+                          "ai": cfg.ai_record(), "drafting": Drafter.status(), "delivery": notify.configured(),
                           "open_actions": {s.domain: len(store.open_actions(s.domain)) for s in sites}}, indent=1))
         return 0
     if cmd == "done":

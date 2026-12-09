@@ -332,7 +332,7 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   outside git (the autopilot workflow keeps `.cache/wp` with actions/cache, key `wp-corpus-<run id>-<attempt>`,
   restore key `wp-corpus-`); deleting it costs one full read. Its `checked` map (exact key -> day, status, location)
   orders link resolution (never checked, then longest ago, 400 a run) and stands in for a request: a 200 for 7 days,
-  a 301/308 for 3 (`corpus.REDIRECT_DAYS`; the fixer re-checks a final page that allows a fix every run, C21), any other answer (a 404,
+  a 301/308 for 3 (`corpus.REDIRECT_DAYS`; the fixer re-checks a final page that allows a fix every run, C22), any other answer (a 404,
   an error) the same day, since a 404 unlinks a link. A dead link is pointed at a same-slug page only when that page is in the sitemap
   (data/crawl) and can carry links; an engine Related line whose link goes is removed whole.
 - `data/search/<domain>/ai_referrals_history.csv` (date, property, source, landing, channel, sessions, new_users,
@@ -1121,7 +1121,68 @@ every discovery block. Keys:
 - `observation` (OBSERVATION) and `intel`: the C20.B file capped (domains 20, open questions 20, fan-out gaps 20,
   accuracy flags 20) or null before the module has written one. app.js builds it with text nodes only.
 
-### C21 Fix step time (engine v12, `aeo/modules/fixer.py`, `aeo/http.py`, `aeo/wp.py`, `aeo/corpus.py`)
+## C21. No-AI mode (owner decision 2026-12-09: no Anthropic, OpenAI, Gemini or Perplexity key)
+
+### C21.A The setting (`sites.yaml` `ai:`, `aeo/config.py`, `aeo/llm.py`)
+`ai: {provider: none|auto, decision: "<who, when>"}`. Missing block = `auto` (use whichever keys are set); any other
+value is a load error. `Config.ai_off` is `provider == "none"`; `Config.ai_record()` is `{"provider", "off", "decision",
+"label"}` with label `"not used (owner decision)"` when off. Every `Ctx` calls `llm.set_off(...)`, so for the run:
+`llm.providers() == []`, `has_search()` False, `Drafter.available` False, `ask_with_search` raises before any request,
+`Engine.available` False and `Config.live_engines == []`, whatever keys the environment carries. A key added later
+changes nothing until the owner sets `provider: auto`.
+
+### C21.B Steps (`aeo/cli.py` `AI_ONLY_STEPS`, `PARTLY_AI`)
+`answers`, `answer-intel` and `hunt` return `{"not_used": "owner decision"}` after one log line
+`<step>: not used (owner decision: sites.yaml ai.provider none)` and do no work. `alert`, `panel`, `compare`, `reddit`,
+`refresh`, `demand`, `gsc`, `seo-auto` and `answerability` log one line `<step>: <AI part> not used (...); the rest runs`
+and run their keyless part: alert keeps GA4 AI referrals (`skipped: "not used (owner decision)"`); panel proposes buyer
+questions from Search Console (no quota line, `engines` 0); compare writes `data/comparison/<domain>.json`
+`{"mode": "no_ai", "competitors": [], "pages": [{"url", "title", "modified", "stale", "impressions", "clicks",
+"competitors"}]}` (the site's comparison/alternatives/review pages from the audit, stale after 90 days) and no action;
+reddit lists threads with `draft: ""` (C21.E); refresh records `drafting: "not used (owner decision)"`; demand writes
+briefs with `draft.skipped: "AI drafts not used (owner decision): briefs only"`; gsc makes no title/description
+drafts. None of them raises an action.
+
+### C21.C Doctor, dashboard, setup (`aeo/modules/doctor.py`, `aeo/site.py`, `infra/setup_secrets.py`)
+`data/connections.json` gains `ai` (C21.A record); `drafting` gets `{"available": false, "providers": [], "mode": "none",
+"not_used": "owner decision"}`. The doctor closes every open action whose text asks for an AI provider key
+(`AI_KEY_ASK`), evidence `done: AI not used (owner decision, …)`. Dashboard payload: top-level `ai` (C21.A);
+`setup.ai`; each AI key in `setup.items` carries `not_used: "not used (owner decision)"` and no command, and is never in
+`setup.missing`; `setup.ai_connected` false; `unlock` has no `anthropic` step; `engines[].live` false. The app hides the
+AI answers and Citation targets views, leads the AI group with AI visibility (GA4 AI-assistant sessions, Bing AI
+Performance, AI-eligible pages and crawler access), and shows the comparison pages table. `setup_secrets.py` never asks
+for an AI key (unless named with `--only`) and `--check` lists them as not used.
+
+### C21.D Tier A quick answer (`aeo/modules/tier_a.py` `quick_answer`, auto_fix kind `content_tier_a`)
+Under the setting the answer-first summary is extractive: 1-2 consecutive sentences copied verbatim from one eligible
+paragraph of the post (Tier A's `_paragraphs`: no callout, box, quote, list, table, image, affiliate link, shortcode,
+results section; never under a myth, disclaimer, author, product, review, price or sources heading), 6-45 words each,
+at most `QUICK_MAX_WORDS` together, no first person, question, negation, myth, disclaimer, bio, aside about the page,
+address, quotation, link or markup, the first not pointing back. The title/H1 must ask or imply a question
+(`asks_question`). Chosen by the share of the question's content words (at least half, and 2 when it has 2+), the
+page's top Search Console queries (`page_queries`), and place: it must stand early (the intro's first 3 paragraphs or
+the first 2 of a section that asks the title's question or announces the answer, `QUICK_ANSWER_HEAD`) unless it
+carries every word of the question. It is checked verbatim against its paragraph and with `grounding_problem(...,
+min_sentences=1)` against that paragraph (a failure is a bug: nothing is written). The checks run on the
+normalized text; what is placed is the same span in the page's own characters (curly quotes, dashes; inline tags
+dropped), which normalizes back to the checked text. Placement, page-builder skips,
+YMYL/product owner batch, daily cap, holds, backups, live re-check, keep_modified and revert are Tier A's. The edit is
+`{"type": "summary_added", "after", "method": "extractive", "copied_from": {"paragraph", "section", "score",
+"overlap", "sentences", "tested"}}`; no `drafted_by`. At most `QUICK_TRIES` (12) posts are read for it per site per run;
+a page that already opens with an answer, or has no safe place, is recorded in the summary failures and not read again
+for `SUMMARY_RETRY_DAYS`.
+
+### C21.E Reddit without API access or AI (`aeo/modules/reddit.py`)
+With no `REDDIT_CLIENT_ID/SECRET`, one read of `https://www.reddit.com/r/<sub+sub>/new.json?limit=100` per site (the
+site's subreddits plus cited ones, at most 6), `PUBLIC_GAP_S` 6.5 s apart, `PUBLIC_MAX` 12 per run, User-Agent
+`python:aeo-engine:1.0 (read-only research of public threads; never posts)`, no redirects. 429 stops it for the run;
+401/403 writes `data/reddit/public.json` `{"blocked": "<day>", "why"}` and it is tried again after
+`PUBLIC_RETRY_DAYS` (7). Threads from the last 24 h (not NSFW, stickied, locked or a megathread) that ask for a
+recommendation or match the site's terms (`terms`: the panel's buyer questions, top Search Console queries, topics)
+are ranked (recommendation 4, buyer question/query 3 or topic 2, cited subreddit 1, question title 1); the top 3 are
+listed with `matches`. Under the no-AI setting `draft` is `""` and the post says "write the reply yourself".
+
+## C22. Fix step time (engine v12, `aeo/modules/fixer.py`, `aeo/http.py`, `aeo/wp.py`, `aeo/corpus.py`)
 Measured on 2026-12-09 (sites one after another): affiliatemarketingforsuccess.com 1,071 s (corpus full read 119, link
 checks 195, planning reads 88, 28 saves 286 of which 56 s pauses, live check 377 with 3 pages timing out 3 times),
 mysticaldigits.com 480 s (32 saves 326 of which 256 s is its `fix_pause: 8`). What changed, no safety rule relaxed:

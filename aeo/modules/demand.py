@@ -979,6 +979,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False, read_h2=fetch_h2s, wp_factory
             draft = draft_one(ctx, site, briefs, state, wp_factory=wp_factory)
         except Exception as exc:          # a failed draft never stops the briefs
             draft = {"date": str(day), "result": f"failed: {type(exc).__name__}: {str(exc)[:200]}"}
+    elif can_draft and getattr(ctx.cfg, "ai_off", False):
+        draft = {"skipped": "AI drafts not used (owner decision): briefs only"}
     elif can_draft:
         draft = {"skipped": "Drafter unavailable (no AI provider key): briefs only"}
     drafts = [d for d in state.get("drafts") or [] if isinstance(d, dict)]

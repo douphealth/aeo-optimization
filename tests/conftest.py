@@ -32,3 +32,12 @@ def _no_ai_keys(monkeypatch):
     for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     yield
+
+
+@pytest.fixture(autouse=True)
+def _ai_setting_reset():
+    """The run-wide no-AI switch (llm.set_off, set from sites.yaml ai.provider by every Ctx) never carries over."""
+    from aeo import llm
+    llm.set_off(False)
+    yield
+    llm.set_off(False)
