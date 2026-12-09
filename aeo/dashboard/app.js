@@ -1571,6 +1571,30 @@
       h("div", { class: "foot" }, h("span", { class: "meta" }, `${num(s.open_actions)} open actions · AEO score ${s.score ?? "—"}`),
         h("a", { href, class: "btn small" }, "Open site", icon("arrow"))));
   }
+  // "Next 5" (v13): the five highest-ranked open actions the engine or the owner can execute now. priority.sort_key
+  // order (actionOrder), P1/P2 and valued rows first (in_focus), one row per cross-site template ask; never a
+  // watch-only (info) row nor one held for a Google update (openActions leaves those out). Text nodes only.
+  function nextFive(only) {
+    const rows = collapseGroups(openActions("", only).filter((a) => execOf(a) === "auto" || execOf(a) === "owner"));
+    return rows.map((a, i) => [a, i]).sort((x, y) => (inFocus(x[0]) === inFocus(y[0]) ? x[1] - y[1] : inFocus(x[0]) ? -1 : 1))
+      .slice(0, 5).map((x) => x[0]);
+  }
+  function nextFiveCard(only) {
+    const rows = nextFive(only), pm = pendingMap();
+    const who = { auto: "Engine (automatic fix)", owner: "You" };
+    return h("section", { class: "card", id: "next5", "aria-labelledby": "next5-h" },
+      h("div", { class: "card-head" }, h("div", null, h("h2", { id: "next5-h" }, "Next 5"),
+        h("p", { class: "meta" }, "The highest-ranked open actions that can be done now, by priority then est. value (P1/P2 and valued first). Watch-only rows and rows held for a Google update are left out."))),
+      rows.length ? h("ol", { class: "plain next5" }, rows.map((a) => {
+        const sent = pm.get("action|" + a.id);
+        const value = isNum(a.value) ? `est. ${num(a.value)} ${UNIT[a.unit] || a.unit || ""}`.trim() + `, ${a.confidence || "low"} confidence` : "unvalued (no data supports an estimate)";
+        const state_ = sent ? `${sent.decision} sent, applies on the next run` : `${a.status || "open"}${a.added ? " since " + fmtDay(a.added) : ""}`;
+        return h("li", { class: "next5-row" },
+          h("div", { class: "title" }, prioBadge(a), " ", a.action),
+          h("div", { class: "note" }, `Evidence: ${a.evidence || a.basis || "none recorded"}`),
+          h("div", { class: "meta" }, `Value: ${value} · Who: ${who[execOf(a)]} · State: ${state_} · ${siteName(a.site)}`));
+      })) : h("p", { class: "note" }, "No open action can be done now."));
+  }
   function todayView() {
     if (!DATA.sites.length) return [empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
     const one = state.site ? siteRow(state.site) : null;
@@ -1585,6 +1609,7 @@
     return [
       failureBanner(),
       hero(one),
+      nextFiveCard(state.site),
       h("div", { class: "grid-2" },
         h("section", { class: "card", "aria-labelledby": "inbox-h" },
           h("div", { class: "card-head" }, h("div", null, h("h2", { id: "inbox-h" }, "Inbox"),
