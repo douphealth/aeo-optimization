@@ -1554,10 +1554,12 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
 
 
 def held(ctx: Ctx, site: Site) -> bool:
-    """True when run() would write nothing for the site today: a Google update hold or the site paused."""
-    from . import refresh as R
+    """True when run() writes nothing for the site today: the site is paused. A Google update hold does not stop
+    Tier A (2026-12-09): its edits add no fact and judge no traffic change (removing fabricated money claims, an
+    answer-first summary in the page's own words); the update hold is for judging changes, and impact leaves edits
+    made during a rollout out of its verdicts (confounded)."""
     from .. import control
-    return bool(R.hold(ctx.day, site.domain)[0]) or site.domain in control.settings()["paused"]
+    return site.domain in control.settings()["paused"]
 
 
 def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, reserve: int = 0,
@@ -1574,7 +1576,7 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
     if posts:
         plan["sections"] = [{"url": p["url"], "findings": f} for p in posts if (f := section_findings(p.get("html", "")))][:100]
         out["sections_flagged"] = len(plan["sections"])
-    held, why = R.hold(ctx.day, site.domain)
+    held, why = False, ""          # no Google update hold for Tier A: see held()
     from .. import control
     if site.domain in control.settings()["paused"]:
         held, why = True, "site paused"

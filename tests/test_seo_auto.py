@@ -321,14 +321,29 @@ def test_daily_cap_per_kind(home):
     assert [r["fix"] for r in _recs()] == ["seo_description"]
 
 
-@pytest.mark.parametrize("hold", ["paused", "update"])
-def test_paused_site_and_update_hold_write_nothing(home, monkeypatch, hold):
-    if hold == "paused":
-        monkeypatch.setattr(control, "settings", lambda: {"paused": ["ex.com"], "fixes": {}})
-    else:
-        monkeypatch.setattr(R, "hold", lambda day, domain=None: (True, "core update rolling out"))
+def test_paused_site_writes_nothing(home, monkeypatch):
+    monkeypatch.setattr(control, "settings", lambda: {"paused": ["ex.com"], "fixes": {}})
+    monkeypatch.setattr(R, "hold", lambda day, domain=None: (True, "core update rolling out"))
     out = S.run(_ctx(home), home.site, apply=True)
-    assert out.get("held") and FakeWP.writes == []
+    assert out.get("held") == "site paused" and FakeWP.writes == []
+
+
+def test_an_update_hold_stops_titles_but_a_missing_description_is_still_filled(home, monkeypatch):
+    monkeypatch.setattr(R, "hold", lambda day, domain=None: (True, "core update rolling out"))
+    out = S.run(_ctx(home), home.site, apply=True)
+    assert [w[0] for w in FakeWP.writes] == [12] and FakeWP.writes[0][1] is None      # the description only, no title
+    assert {r["fix"] for r in _recs()} == {"seo_description"} and out.get("seo_description_live") == 1
+    plan = store.read_json(store.data("seo_auto", "ex.com.json"), {})
+    assert plan["kinds"] == ["seo_description"] and plan["update_hold"] == "core update rolling out"
+
+
+def test_an_update_hold_with_only_titles_switched_on_writes_nothing(home, monkeypatch):
+    (home.path / "sites.yaml").write_text((home.path / "sites.yaml").read_text(encoding="utf-8").replace(
+        "auto_fix: [seo_title, seo_description]", "auto_fix: [seo_title]"), encoding="utf-8")
+    cfg = load(home.path / "sites.yaml")
+    monkeypatch.setattr(R, "hold", lambda day, domain=None: (True, "core update rolling out"))
+    out = S.run(Ctx(cfg=cfg, day=DAY, drafter=Drafter(), log=lambda *a: None), cfg.sites[0], apply=True)
+    assert out.get("held") == "core update rolling out" and FakeWP.writes == []
 
 
 def test_owner_decided_pages_are_never_overwritten(home):

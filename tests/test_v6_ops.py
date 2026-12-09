@@ -255,17 +255,19 @@ def _picked(p) -> set[str]:
 
 
 def test_prune_picks_only_pages_without_any_traffic_in_the_whole_history(tmp_path, monkeypatch):
-    rows = [_row("dead"), _row("old-clicks"), _row("recent-clicks"), _row("imp19"), _row("imp20"), _row("ga4"), _row("ai"),
+    rows = [_row("dead"), _row("old-clicks"), _row("recent-clicks"), _row("imp19"), _row("imp20"), _row("imp-old"), _row("ga4"), _row("ai"),
             _row("long"), _row("long-thin", words=900), _row("young", published=str(DAY - timedelta(days=100))),
             _row("edited", modified=str(DAY - timedelta(days=30))), _row("linked", inlinks=6), _row("in-nav"),
             _row("refresh"), _row("about"), _row("cart"), _row("home", kind="home", url=f"https://{DOM}/"),
             _row("gone", status=404), _row("nodate", published=""), _row("bing")]
-    rows[7]["words"] = 900
+    rows[8]["words"] = 900
     weekly = [{"page": _u("old-clicks"), "week_start": "2025-09-01", "clicks": 3, "impressions": 40, "position": 9},   # before 2026
               {"page": _u("imp19"), "week_start": "2025-09-01", "clicks": 0, "impressions": 19, "position": 30},
               {"page": _u("imp20"), "week_start": "2025-09-01", "clicks": 0, "impressions": 12, "position": 30},
-              {"page": _u("imp20"), "week_start": "2026-03-02", "clicks": 0, "impressions": 8, "position": 30}]
-    daily = [{"date": "2026-11-20", "page": _u("recent-clicks"), "clicks": 1, "impressions": 2, "position": 4}]
+              {"page": _u("imp20"), "week_start": "2026-03-02", "clicks": 0, "impressions": 8, "position": 30},
+              {"page": _u("imp-old"), "week_start": "2025-09-01", "clicks": 0, "impressions": 25, "position": 30}]   # old only
+    daily = [{"date": "2026-11-20", "page": _u("recent-clicks"), "clicks": 1, "impressions": 2, "position": 4},
+             {"date": "2026-11-25", "page": _u("imp20"), "clicks": 0, "impressions": 20, "position": 30}]   # 20 in 90 days
     _home(tmp_path, monkeypatch, rows, weekly=weekly, daily=daily,
           ga4_rows=[{"page": "/ga4", "sessions": 0, "views": 1}],
           ai=[{"date": "2026-02-01", "property": "1", "source": "chatgpt.com", "landing": "/AI/", "channel": "AI Assistant",
@@ -274,7 +276,7 @@ def test_prune_picks_only_pages_without_any_traffic_in_the_whole_history(tmp_pat
           bing_rows=[{"page": _u("bing"), "clicks": 1, "impressions": 3}])   # an old bucket: not in the 4-week bing_pages.csv
     store.write_json(store.data("refresh", f"{DOM}.json"), {"items": [{"url": _u("refresh"), "status": "drafted"}]})
     p = _plan(nav={_u("in-nav")})
-    assert _picked(p) == {"dead", "imp19", "long-thin"}
+    assert _picked(p) == {"dead", "imp19", "long-thin", "imp-old"}   # imp-old: 25 impressions, none in 90 days
     s = p["skipped"]
     assert s["Google clicks in the stored history"] == 2 and s["20+ Google impressions"] == 1
     assert s["GA4 visits in 90 days"] == 1 and s["AI referrals"] == 1 and s["Bing clicks"] == 1 and s["not thin"] == 1
@@ -751,12 +753,14 @@ def test_prune_blocks_on_stale_or_incomplete_bing_google_or_ga4(tmp_path, monkey
 def test_google_rows_after_the_16_month_file_add_up_and_the_evidence_names_its_windows(tmp_path, monkeypatch):
     weekly = [{"page": _u("late"), "week_start": "2025-09-01", "clicks": 0, "impressions": 12, "position": 30}]
     daily = [{"date": "2026-12-04", "page": _u("late"), "clicks": 0, "impressions": 8, "position": 30},
+             {"date": "2026-11-10", "page": _u("late"), "clicks": 0, "impressions": 12, "position": 30},
              {"date": "2026-12-01", "page": _u("dead"), "clicks": 0, "impressions": 15, "position": 30}]   # inside the 16m file
     _home(tmp_path, monkeypatch, [_row("late"), _row("dead")], weekly=weekly, daily=daily)
     p = _plan()
-    assert _picked(p) == {"dead"} and p["skipped"]["20+ Google impressions"] == 1          # 12 + 8 after the file's end
+    assert _picked(p) == {"dead"} and p["skipped"]["20+ Google impressions"] == 1          # 12 + 8 in the last 90 days
     ev = p["picks"][0]["evidence"]
     assert ev["google_search_types"] == "web only" and "Discover" in ev["windows"]["google"]
+    assert ev["windows"]["google_impressions"].startswith(str(DAY - timedelta(days=90))) and ev["google_impressions_window"] == 15
     assert ev["windows"]["bing"].startswith("2026-06-01..2026-12-03") and "ga4" in ev["windows"] and "ai" in ev["windows"]
 
 

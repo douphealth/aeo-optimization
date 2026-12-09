@@ -529,19 +529,19 @@ def test_resolution_rotates_by_last_check_and_remembers_every_answer(tmp_path, m
     corpus = fixer.site_posts(wp)
     cache = wpcorpus.Cache("example.com", {"checked": {
         exact_key(t[0]): {"day": "2026-11-30", "status": 200},     # a 200 older than 7 days: asked again
-        exact_key(t[2]): {"day": "2026-12-07", "status": 301},     # yesterday's redirect: asked again
+        exact_key(t[2]): {"day": "2026-12-07", "status": 301},     # yesterday's redirect: remembered 3 days
         exact_key(t[3]): {"day": "2026-12-08", "status": 404}}}, NOW)    # today's 404: remembered
     calls = []
     monkeypatch.setattr(fixer, "fetch_as", _recorder({t[1]: {"status": 404}}, calls))
     _, _, stats = fixer.link_pass(_ctx(()), SITE, corpus, cache, (), [])
     asked = list(dict.fromkeys(c[0].split("?")[0] for c in calls))
-    assert asked == [t[1], t[0]]                      # never checked first, then the longest ago; t2 waits, t3 known
-    assert stats["resolved"] == 2 and stats["known"] == 1 and stats["left"] == 1
+    assert asked == [t[1], t[0]]                      # never checked first, then the longest ago; t2 and t3 known
+    assert stats["resolved"] == 2 and stats["known"] == 2 and stats["left"] == 0
     assert cache.known(exact_key(t[1])) == {"status": 404, "location": None}      # a non-200 is remembered (today)
     assert [c for c in calls if not c[1] and c[0].startswith(t[1])][0][0].startswith(t[1] + "?aeo_nc=")   # 404 confirmed past caches
     calls.clear()
     fixer.link_pass(_ctx(()), SITE, corpus, cache, (), [])
-    assert list(dict.fromkeys(c[0].split("?")[0] for c in calls)) == [t[2]]      # the next run takes the one left
+    assert list(dict.fromkeys(c[0].split("?")[0] for c in calls)) == []      # nothing left: t2's redirect is remembered
     later = wpcorpus.Cache("example.com", cache.doc, NOW + timedelta(days=1))
     assert later.known(exact_key(t[1])) is None and later.known(exact_key(t[0])) == {"status": 200, "location": None}
     old = wpcorpus.Cache("example.com", {"resolved": {exact_key(t[0]): "2026-12-07"}}, NOW)    # the first cache format

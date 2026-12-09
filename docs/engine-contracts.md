@@ -332,7 +332,8 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   outside git (the autopilot workflow keeps `.cache/wp` with actions/cache, key `wp-corpus-<run id>-<attempt>`,
   restore key `wp-corpus-`); deleting it costs one full read. Its `checked` map (exact key -> day, status, location)
   orders link resolution (never checked, then longest ago, 400 a run) and stands in for a request: a 200 for 7 days,
-  any other answer the same day. A dead link is pointed at a same-slug page only when that page is in the sitemap
+  a 301/308 for 3 (`corpus.REDIRECT_DAYS`; the fixer re-checks the final page every run), any other answer (a 404,
+  an error) the same day, since a 404 unlinks a link. A dead link is pointed at a same-slug page only when that page is in the sitemap
   (data/crawl) and can carry links; an engine Related line whose link goes is removed whole.
 - `data/search/<domain>/ai_referrals_history.csv` (date, property, source, landing, channel, sessions, new_users,
   key_events): append-only; each pull re-fetches the last 3 covered days and replaces only those rows. Two GA4 properties
@@ -453,7 +454,10 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   no engine save explains (C17.A; unreadable, none kept or unmeasurable revisions leave the page); Google
   clicks 0 in `gsc_page_weekly_16m.csv` plus the `gsc_page_daily.csv` rows dated after its end, and in each newer
   page file (`gsc_page_daily.csv`, `gsc_pages.csv`, `gsc_pages_prior.csv`, `windows/*.csv`); impressions under 20
-  (largest of that 16-month-plus-daily total and each newer file's total; web search only, the evidence says so);
+  in the last `IMPRESSION_DAYS` (90) days of `gsc_page_daily.csv` (`google_impressions_window`, window in
+  `windows.google_impressions`; 2026-12-09: impressions Google stopped giving months ago no longer shield a page),
+  or, when the daily rows do not reach back 90 days, over the stored history (largest of that 16-month-plus-daily
+  total and each newer file's total); web search only, the evidence says so;
   Bing clicks 0 over every stored weekly bucket (`bing_pages_all.csv`); GA4 sessions + views 0 in `ga4_pages_90d.csv`; AI referrals 0
   (`ai_referrals_history.csv`, `ai_referrals.csv`; landing path, case and trailing slash ignored); under 600 words or
   triage class `thin` / `missing-no-known-value`; linked from at most 5 internal pages (the larger of the audit's
@@ -628,7 +632,11 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   3-day own-edit hold (`fixer.own_edits`).
 - `data/tier_a/<domain>.json` (overwritten each run): `{"day", "candidates", "ymyl_pages", "picked": [{"url", "id",
   "result"}], "skipped": [{"url", "reason"}], "owner": [{"url", "refresh", "why"}], "sections": [{"url", "findings":
-  [{"type": "empty_section | duplicate_heading | contradiction", …}]}], "held"?, "counts"}`.
+  [{"type": "empty_section | duplicate_heading | contradiction", …}]}], "held"?, "counts"}`. `held` is "site paused"
+  only: a Google update hold (`updates.evaluation_hold`) does not stop Tier A (2026-12-09), whose edits add no fact
+  and judge no traffic change; impact leaves edits made during a rollout out of its verdicts. The content listing
+  (`quality.scan_content`) is read for Tier A once a week (`refresh._scan_stale`); Tier A re-reads each post before
+  it writes.
 - YMYL (`tier_a.is_ymyl(title, h1, url, categories, headings=, body=, summary=)` → `(bool, term)`) and product
   (`tier_a.is_product(title, h1, url, raw, summary)` → `(bool, why)`): deterministic keyword matches; a guarded page
   gets claim removals only, its summary becomes a refresh with `source: "tier a summary"`. Tier A owner drafts
@@ -802,8 +810,9 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   category, tag, archive), a page in any prune or consolidate record or plan that is not undone, skipped or failed, a
   page with an open or recent refresh, a page the owner gave a title or description (any `seo_meta` /
   `seo_meta_revert` record or a pending `seo_meta` decision), a field this module wrote within 90 days or that was
-  ever reverted, a post the engine or a sibling saved within fixer.EDIT_HOLD_DAYS, a site that is paused or under an
-  update hold, a page whose SEO plugin field differs from what it serves, a page the live re-read finds noindex.
+  ever reverted, a post the engine or a sibling saved within fixer.EDIT_HOLD_DAYS, a site that is paused, a title
+  or a CTR/no-query description under an update hold (a description where none exists still runs then: it judges no
+  traffic change; the plan says `update_hold`), a page whose SEO plugin field differs from what it serves, a page the live re-read finds noindex.
 - Text: deterministic first. `compose_title`: with `no_query` the query's words as a heading (H1-H3) or a page
   sentence with no negation, myth, claim or hearsay writes them, a question only whole with its "?", capitals not
   kept, leading the current title or its leading part (the current title always stays; never the query alone), never

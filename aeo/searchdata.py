@@ -69,10 +69,11 @@ _CONFIGURED: dict = {}
 
 def configured_ga4(domain: str) -> list[str] | None:
     """The GA4 property ids sites.yaml configures for the site now, as strings; None when sites.yaml cannot be read
-    or does not list the site (nothing is filtered then). Read once per change of the file."""
+    or does not list the site (nothing is filtered then). Parsed once per change of the file's contents (the
+    contents, not the modified time: two writes within the clock's resolution share a time)."""
     p = store.path("sites.yaml")
     try:
-        key = (str(p.resolve()), p.stat().st_mtime_ns)
+        key = (str(p.resolve()), p.read_bytes())
     except OSError:
         return None
     if _CONFIGURED.get("key") != key:

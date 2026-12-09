@@ -23,10 +23,12 @@ only when ALL of these hold, each from stored data (a source that is missing blo
     kept, too many to read, history trimmed inside the window, a change that cannot be measured, or a modified date
     with no revision whose text differs from the newest one: an owner edit (the post is left). With a WP_AUTH login the run reads
     the revisions of the pages only this rule leaves (review_posts, REVIEW_CAP a run) and stores the verdicts;
-  - 0 Google clicks and under 20 impressions over the full stored Search Console history: the 16-month weekly page
-    file (gsc_page_weekly_16m.csv) plus the daily page rows after it (gsc_page_daily.csv, which must reach back to
-    the 16-month file's end and forward to within GSC_MAX_AGE_DAYS) and the 28-day windows, so a page that had clicks
-    before the 2026 suppression is never picked. The engine stores web search only (no image, Discover or News
+  - 0 Google clicks over the full stored Search Console history: the 16-month weekly page file
+    (gsc_page_weekly_16m.csv) plus the daily page rows after it (gsc_page_daily.csv, which must reach back to the
+    16-month file's end and forward to within GSC_MAX_AGE_DAYS) and the 28-day windows, so a page that had clicks
+    before the 2026 suppression is never picked; and under 20 impressions in the last IMPRESSION_DAYS days of the
+    daily rows (2026-12-09: impressions Google stopped giving a page months ago no longer shield it; when the daily
+    rows do not reach back IMPRESSION_DAYS, the whole stored history counts, as before). The engine stores web search only (no image, Discover or News
     rows): the evidence says so;
   - 0 Bing clicks in every weekly bucket Bing's GetPageStats answers (bing_pages_all.csv, about 6 months, from an
     API pull at most BING_MAX_AGE_DAYS old; the window is in the evidence);
@@ -71,7 +73,8 @@ KIND = "prune_noindex"
 SHARE_MAX = 0.5               # sites whose indexed share of the sitemap is below this
 MIN_AGE_DAYS = 180            # published at least this long ago
 EDIT_DAYS = 90                # not edited within this many days
-MAX_IMPRESSIONS = 20          # fewer Google impressions than this over the stored history
+MAX_IMPRESSIONS = 20          # fewer Google impressions than this in the last IMPRESSION_DAYS days
+IMPRESSION_DAYS = 90          # the impressions window (clicks still count over the whole stored history)
 MAX_WORDS = 600               # fewer words than this, or a thin triage class
 THIN_CLASSES = frozenset({"thin", "missing-no-known-value"})
 MAX_INLINKS = 5               # linked from at most this many internal pages
@@ -194,7 +197,7 @@ def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
         return alias.get(k, k)
     meta = read_meta(domain)      # GA4 entries of properties sites.yaml no longer configures are left out
     blockers: list[str] = []
-    ev = {"g16": {}, "grecent": {}, "bing": {}, "ga4": {}, "ai": {}, "coverage": {}}
+    ev = {"g16": {}, "grecent": {}, "g90": None, "bing": {}, "ga4": {}, "ai": {}, "coverage": {}}
     h16 = meta.get("history_16m") or {}
     pd = meta.get("page_daily") or {}
     start16, end16 = _day(h16.get("start")), _day(h16.get("end"))
@@ -218,6 +221,15 @@ def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
                 c[0] += _num(r.get("clicks"))
                 c[1] += _num(r.get("impressions"))
         ev["coverage"]["google"] = f"{h16.get('start')}..{max(pd_end, end16)} {GOOGLE_TYPES}"
+        since = day - timedelta(days=IMPRESSION_DAYS)
+        if pd_start <= since:   # the daily rows cover the impressions window: impressions count only inside it
+            g90: dict[str, float] = {}
+            for r in _csv(domain, "gsc_page_daily.csv"):
+                if str(r.get("date", "")) >= str(since):
+                    k = key(r.get("page", ""))
+                    g90[k] = g90.get(k, 0.0) + _num(r.get("impressions"))
+            ev["g90"] = g90
+            ev["coverage"]["google_impressions"] = f"{since}..{pd_end}"
     # newer files: each one's own total, the largest counts (they overlap in time; any click anywhere excludes)
     recent: dict[str, list[float]] = {}
 
@@ -289,6 +301,8 @@ def page_evidence(url: str, ev: dict) -> dict:
     cr, ir = ev["grecent"].get(k, [0.0, 0.0])
     return {"google_clicks": int(max(c16, cr)),
             "google_clicks_16m": int(c16), "google_impressions": int(max(i16, ir)), "google_impressions_16m": int(i16),
+            "google_impressions_window": (int(ev["g90"].get(k, 0)) if ev.get("g90") is not None
+                                          else int(max(i16, ir))),
             "bing_clicks": int(ev["bing"].get(k, 0)), "ga4_visits_90d": int(ev["ga4"].get(pk, 0)),
             "ai_referrals": int(ev["ai"].get(pk, 0)), "google_search_types": "web only",
             "windows": dict(ev.get("coverage") or {})}
@@ -693,7 +707,7 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
             pass   # never taken: counts the pages an engine save let past the edit check
         elif e["google_clicks"] > 0 or e["google_clicks_16m"] > 0:
             why["Google clicks in the stored history"] += 1
-        elif e["google_impressions"] >= MAX_IMPRESSIONS:
+        elif e.get("google_impressions_window", e["google_impressions"]) >= MAX_IMPRESSIONS:
             why[f"{MAX_IMPRESSIONS}+ Google impressions"] += 1
         elif e["bing_clicks"] > 0:
             why["Bing clicks"] += 1

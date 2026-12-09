@@ -1872,7 +1872,7 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
 
     Addresses are resolved never-checked first, then by the day each was last resolved (any answer), at most
     MAX_RESOLVE per run, so a site with more addresses is covered over several runs; a remembered answer (aeo.corpus:
-    a 200 for 7 days, anything else the same day) stands in for a request."""
+    a 200 for 7 days, a 301/308 for 3, anything else the same day) stands in for a request."""
     published = {exact_key(e["link"]) for e in cache.posts.values()} if cache is not None else \
         {exact_key(e["post"]["link"]) for e in corpus.values()}
     addresses = link_addresses(site, corpus, published)
