@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "links": [
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
@@ -18,12 +18,36 @@
    "final_canonical_self": null
   },
   {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
+   "href": "https://affiliatemarketingforsuccess.com/review-methodology/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
    "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/getresponse-vs-tinyemail/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-vs-tinyemail/",
    "final_status": 200,
    "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+   "href": "https://affiliatemarketingforsuccess.com/review/getresponse-review/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
+   "final_status": 200,
+   "final_canonical_self": true
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
@@ -99,19 +123,11 @@
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
-   "href": "/blogging/the-imposter-syndrome/",
+   "href": "/email-marketing/getresponse-review-2026/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/start-here/",
+   "location": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
-   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
@@ -130,7 +146,15 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/",
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
+   "href": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
    "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
@@ -234,6 +258,22 @@
    "final_canonical_self": null
   },
   {
+   "source": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+   "href": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2026/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/blogging/update-old-blog-content/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
    "href": "/affiliate-marketing-strategies/",
    "status": 410,
@@ -250,10 +290,34 @@
    "final_canonical_self": null
   },
   {
+   "source": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+   "href": "/how-to-create-evergreen-content/",
+   "status": 410,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+   "href": "/how-to-quickly-generate-leads/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/blogging/how-to-quickly-generate-leads/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
    "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/repurpose-long-form-content-into-short-form-videos/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
+   "href": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2023/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
    "final_status": 200,
    "final_canonical_self": true
   }

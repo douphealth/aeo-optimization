@@ -1,0 +1,1394 @@
+{
+ "day": "2026-12-09",
+ "picked": [],
+ "skipped": [],
+ "owner": [],
+ "sections": [
+  {
+   "url": "https://gearuptofit.com/nutrition/is-nutella-healthy/",
+   "findings": [
+    {
+     "type": "contradiction",
+     "label": "Sugars",
+     "table": "56.3 g",
+     "text": "The WHO advises keeping free sugars under 10% of daily energy, ideally under 5% (about 25 g).",
+     "found": "25 g"
+    },
+    {
+     "type": "contradiction",
+     "label": "Fat",
+     "table": "30.9 g",
+     "text": "FoodScan's closest match: a grade D spread with 48 g less sugar and 2.8 g less saturated fat per 100 g. 👉 See Nutella's better choices in FoodScan About 10 g, roughly two and a half sugar cubes, in a tablespoon of about 18.5 g. It's not a g",
+     "found": "48 g, 2.8 g, 100 g"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "buy it if",
+     "count": 7
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "skip it if",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "buy it if",
+     "count": 7
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "skip it if",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "buy it if",
+     "count": 7
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "skip it if",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "brooks glycerin max",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "buy it if",
+     "count": 7
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "skip it if",
+     "count": 7
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "hoka bondi 9",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "asics gel-kayano 32",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick verdict",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick verdict",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/hoka-clifton-pro/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick verdict",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-70/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick verdict",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-compression-boots/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quinear air compression recovery system",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-walking-pads-for-weight-loss/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "pros",
+     "count": 9
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "cons",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-smart-rings-for-runners/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "can a smart ring replace my gps running watch?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-cheetah-2-pro/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "is the amazfit cheetah 2 pro good for marathon training?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/hoka-skyward-x/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "is the hoka skyward x good for heavy runners?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/running/creatine-for-runners/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Runner Fit Assessment"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/saucony-ride-19/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick verdict",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-manuka-honey/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "manukora raw manuka new zealand honey mgo 850+, non-gmo, monofloral, 3rd-party tested, glyphosate residue free certified, 2000+ natural compounds, traceable hiv",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/puma-deviate-elite-4/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "puma deviate elite 4",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-venu-x1/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "apple watch ultra 3",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "garmin forerunner 970",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": ""
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/smartwatch-awards/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "apple watch series 11",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "garmin fēnix 8 pro",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "apple watch se 3",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "amazfit active 2 premium",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "oneplus watch 3",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "whoop peak 5.0/mg",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/brooks-ghost-17/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "brooks women's ghost 17 neutral running shoe",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "new balance men's fresh foam x 1080 v14 shoes",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "expert technical q&a",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/coros-pace-4/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/brooks-glycerin-max-2/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-evo-sl-atr/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "adidas mens adizero evo sl m",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-women-in-2024/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "[object object]",
+     "count": 7
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "[object object] series x [2026 upgrade] - high performance",
+     "count": 4
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-sonicblast/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/jabra-elite-sport-true-wireless-earbuds-review/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "jabra elite 8 active gen 2",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-gtr-3-pro-review/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-gts-2e-smartwatch-review/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/samsung-galaxy-watch-3-review/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/low-carb-diet-or-cutting-calories-is-the-most-effective-weight-loss-solution/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "maximizing weight loss in 2026",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/headphones/powerbeats-pro-totally-wireless-earphones/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "openfit 2 open-ear headphones,true wireless bluetoot...",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "powerbeats fit - wireless noise cancelling workout e...",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/sports-watch/samsung-galaxy-watch-smartwatch-42mm-lte-sm/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/headphones/beoplay-h8i/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/sports-watch/imoo-watch-phone-z6-kids-smart-watch/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions: imoo kids smartwatches",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "enhancing safety with tech",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/headphones/jbl-club-one/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/xiaomi-amazfit-pace-review/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "active 2 sport smart watch fitness tracker for andro...",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "active 2 sport smart watch fitness tracker for android and iphone, 44mm, 10 day battery, water resistant, gps maps, sleep monitor, 160+ workout modes, 400 face ",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "maximize your training performance",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/huawei-band-2-pro-review/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Common Questions"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/sports-watch/fitbit-charge-3-fitness-activity-tracker/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "is the fitbit charge 6 better than the charge 3?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/huawei-watch-gt-review/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "is the huawei watch gt 5 pro good for fitness tracking?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-9-baro-review/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-megablast/",
+   "findings": [
+    {
+     "type": "contradiction",
+     "label": "Drop",
+     "table": "10 mm",
+     "text": "The heel-to-toe drop (8mm) helps stability on loose descents.",
+     "found": "8 mm"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/apple-watch-ultra-3-vs-apple-watch-series-11/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": ""
+    },
+    {
+     "type": "empty_section",
+     "heading": ""
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "apple watch ultra 3 vs. series 11: core specifications at a glance",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "part 3: eliminate the fluff, double down on what works",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "the 'optimal user match' matrix",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "what the 'gurus' get wrong about smartwatch upgrades",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-race-2/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick verdict",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-venu-4/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "expert technical q&a",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "expert technical q&a",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/oneplus-watch-3/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-970/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "garmin forerunner 970",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/health/best-supplements/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions about daily supplements",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "can supplements help with weight loss?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/low-light-running-headlamps/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "expert technical q&a",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": ""
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/polar-vantage-m3/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "expert technical q&a",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/coros-pace-pro/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "expert technical q&a",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-3/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "expert technical q&a",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/vo2-max-for-endurance-performance/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions about vo2 max",
+     "count": 4
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "what is a good vo2 max for my age?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "how long does it take to increase vo2 max?",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/healthy-eating-for-weight-loss/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "action item",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "pro tip",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "did you know?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "critical warning",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "expert insight",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaway",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Who Should Consider This Shoe?"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/apple-watch-series-10-vs-ultra-2/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways: series 10 vs. ultra 2 - the tl;dr",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-lead-a-healthier-life/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "what are the 6 pillars of lifestyle medicine?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/how-much-vitamin-d-is-enough/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions: vitamin d dosage",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/chronobiology-fitness-guide/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "optimizing your performance gear",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/running/extreme-weather-running/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "extreme weather running faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-much-cardio-should-i-do-a-day/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "getting started with daily cardio",
+     "count": 5
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "day-by-day plan",
+     "count": 5
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "day 1: getting started",
+     "count": 5
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "day 2: increasing intensity",
+     "count": 5
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "day 3: adding variety",
+     "count": 5
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "common mistakes to avoid",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/the-health-benefits-of-the-paleo-diet/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "optimizing your results",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "optimizing your paleo results",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/top-fitness-tips-and-advice-for-getting-in-shape-fast/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions: getting fit fast",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": ""
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Macronutrient Distribution"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Body Mass Index (BMI)"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Handy Tip: Use a calorie calculator app or website to simplify this process."
+    },
+    {
+     "type": "empty_section",
+     "heading": "Want to delve deeper into macronutrients? Check out our guide on Counting Macros."
+    },
+    {
+     "type": "empty_section",
+     "heading": "Discover delicious High Protein Meal Prep for Weight Loss."
+    },
+    {
+     "type": "empty_section",
+     "heading": "Learn more about The Importance of Hydration."
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/best-diet-plan-for-high-cholesterol/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-by-replacing-meals-with-smoothies/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "what makes a smoothie a real meal?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "how many smoothies a day?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/hiit-for-weight-loss-training/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Week 1: Foundation Phase - \"Learning to Fly Before You Soar\""
+    },
+    {
+     "type": "empty_section",
+     "heading": "Week 2: Intensity Progression - \"Finding Your Edge\""
+    },
+    {
+     "type": "empty_section",
+     "heading": "Week 3-4: Mastery Phase - \"The HIIT Breakthrough\""
+    },
+    {
+     "type": "empty_section",
+     "heading": "Equipment-Free HIIT: Your Anywhere, Anytime Solution"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Troubleshooting Guide: Overcoming Common Obstacles"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Advanced Strategies: Taking Your Results to the Next Level"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/is-crossfit-bad-for-you/",
+   "findings": [
+    {
+     "type": "contradiction",
+     "label": "Other",
+     "table": "12 %",
+     "text": "Explore 2025 data, expert insights, and injury risks to make informed fitness decisions.\", \"image\": [ { \"@type\": \"ImageObject\", \"url\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QBKUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAABEcAm4ADEFJIEdlb",
+     "found": "3 %"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/weight-management-through-healthy-eating/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "weight management faq",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "how do i calculate my daily calorie needs for weight loss?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/what-are-people-looking-for-in-online-fitness-classes/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions about online fitness",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/weight-loss-results-with-ozempic/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "optimizing your weight loss journey",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/best-foods-to-lose-belly-fat/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/can-food-affect-our-mood/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "optimizing your diet for mental and physical performance",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/healthy-recipes-for-weight-loss/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "ingredients",
+     "count": 12
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "instructions",
+     "count": 12
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "nutritional benefits",
+     "count": 12
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions: weight loss recipes",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/running/the-runners-high/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "optimizing your run for euphoria",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "office worker",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/do-proteins-help-you-lose-weight/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Calculate Your Body Fat"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/the-ultimate-guide-to-hiit-workout/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "The Real Scoop on High-Intensity Interval Training"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/benefits-in-wearable-technology/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "maximize your wearable data",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/oneplus-watch-2r/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/what-causes-type-2-diabetes/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "1. lifestyle factors",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "2. genetic and biological factors",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/health/what-is-your-metabolic-age/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Metabolic Health Score Calculator: How Healthy Is Your Metabolism?"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/body-mass-index-calculation-tool/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Calculate Your Body Mass Index"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Your BMI Result:"
+    },
+    {
+     "type": "empty_section",
+     "heading": "BMI Chart"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Customize Theme"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "understanding your bmi result",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/running/runners-strength-exercises/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "how often should runners lift weights?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-lower-belly-fat/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions: losing lower belly fat",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/the-best-smartwatches/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "which smartwatch is best for fitness tracking?",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-for-weight-loss/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Practical Framework & Complete Analysis"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-distance-calculator/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Calculate Your Running Pace"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Average Pace/KM"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Average Pace/Mile"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "maximize your training efficiency",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-t-rex-3/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "battery life",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "voice control capabilities",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-stay-motivated-to-work-out-when-you-dont-feel-like-it/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "The Complete Motivation to Workout Framework (That Actually F*cking Works)"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "workout motivation faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/health/overcome-binge-eating-disorder/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "can exercise help with binge eating recovery?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/review/samsung-galaxy-watch-7/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "pros",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "cons",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions about blister prevention",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-hydration-packs-belts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "expert technical q&a",
+     "count": 10
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "salomon unisex advance skin 12 | 12 liter hydration trail running vest",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "candidates": 0,
+ "ymyl_pages": 0,
+ "held": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
+ "counts": {
+  "sections_flagged": 100
+ }
+}

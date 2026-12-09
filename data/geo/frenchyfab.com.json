@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "version": 1,
  "site": "frenchyfab.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-08",
-   "end": "2026-12-05",
+   "start": "2026-11-09",
+   "end": "2026-12-06",
    "age_days": 3,
-   "queries": 27,
+   "queries": 28,
    "pages": 37,
    "stale": false
   },
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 282,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-03",
-   "end": "2026-12-07",
+   "start": "2026-11-04",
+   "end": "2026-12-08",
    "age_days": 1,
    "stale": false
   },
@@ -33,8 +33,8 @@
    "status": "ok",
    "pages": 150,
    "important": 25,
-   "checked_oldest": "2026-12-08",
-   "checked_newest": "2026-12-08",
+   "checked_oldest": "2026-12-09",
+   "checked_newest": "2026-12-09",
    "age_days": 0,
    "v2_rows": 150,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 7,
+   "age_days": 8,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-08"
+   "updated": "2026-12-09"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-03",
-   "end": "2026-12-07"
+   "start": "2026-11-04",
+   "end": "2026-12-08"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -127,7 +127,7 @@
     {
      "url": "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
      "clicks": 2,
-     "impressions": 208
+     "impressions": 207
     },
     {
      "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
@@ -236,7 +236,7 @@
    },
    {
     "url": "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
-    "impressions": 208,
+    "impressions": 207,
     "clicks": 2,
     "queries": 10,
     "intents": {
@@ -677,7 +677,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -979,18 +979,18 @@
    "Google-Extended",
    "Applebot-Extended"
   ],
-  "crawled": "2026-12-08",
+  "crawled": "2026-12-09",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-10",
-   "end": "2026-12-07"
+   "start": "2026-11-11",
+   "end": "2026-12-08"
   },
   "prior": {
-   "start": "2026-10-13",
-   "end": "2026-11-09"
+   "start": "2026-10-14",
+   "end": "2026-11-10"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -1027,9 +1027,9 @@
    "queries": []
   },
   "losses": [],
-  "losses_status": "evaluated",
-  "losses_reason": null,
-  "updated": "2026-12-08"
+  "losses_status": "held",
+  "losses_reason": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
+  "updated": "2026-12-09"
  },
  "actions": [
   {

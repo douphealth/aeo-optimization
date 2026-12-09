@@ -1,6 +1,6 @@
 # PlantasticHaven — AEO master doc
 
-_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 162 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 24
+- Open actions: 21
 - Google index: 151/161 sitemap URLs indexed (94%) · 10 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 103 clicks · 18162 impressions · position 24.7 · 21 findings (period-over-period (api))
 - 90-day plan: +133 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -25,12 +25,9 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | 124 | Push "string of pearls indoor care" from position 8.83 onto page 1: expand /string-of-pearls-plant-care/ and add internal links. | gsc:page1_opportunity | owner | open | 2026-11-30 |  |
 | 13 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /blue-house-plants/ | monetization | owner | open | 2026-11-28 |  |
 | 64 | Consolidate "how to grow philodendron" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
-| 32 | shorten the title on 7 new/updated page(s), e.g. /string-of-pearls-plant-care/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 33 | fix og:image on 7 new/updated page(s), e.g. /african-house-plants/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 125 | Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for "plant that looks like a spider plant but isn t | gsc:declining_page | owner | open | 2026-11-30 |  |
 | 111 | Push "when to plant philodendron" from position 8.15 onto page 1: expand /how-to-start-a-philodendron/ and add internal links. | gsc:page1_opportunity | owner | open | 2026-11-30 |  |
 | 54 | set name on homepage schema to "PlantasticHaven" | entity audit | owner | open | 2026-11-28 |  |
-| 34 | add to llms.txt on 2 new/updated page(s), e.g. /string-of-pearls-plant-care/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 112 | answer "quiet houseplant ideas" in its own H2 with a 40-60 word direct answer, and use the query in the title on /houseplants-for-mental-health/ | seo:striking | owner | open | 2026-11-30 |  |
 | 242 | answer "how to care for string of pearls" directly in the section that covers it (its first one or two sentences) on /string-of-pearls-plant-care/ | seo:striking | owner | open | 2026-12-07 |  |
 | 14 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /california-house-plants/ | monetization | owner | open | 2026-11-28 |  |
@@ -41,6 +38,9 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | 161 | Paste the approved SEO fields for https://plantastichaven.com/houseplants-for-air-conditioning/ in the SEO plugin: Yoast SEO title → Best Indoor Plants for Airc | refresh | owner | open | 2026-12-01 |  |
 | 162 | Add your own first-hand evidence to the 2 Claude-written refreshes published without any (no revert needed). /philodendron-light-requirements/ (r-plantastichave | refresh | owner | open | 2026-12-01 |  |
 | 244 | record a short video answering "plants that look like spider plants" and embed it on /plants-that-look-like-spider-plants/ | seo:video | owner | open | 2026-12-07 |  |
+| 32 | shorten the title on 7 new/updated page(s), e.g. /string-of-pearls-plant-care/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
+| 33 | fix og:image on 7 new/updated page(s), e.g. /african-house-plants/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
+| 34 | add to llms.txt on 2 new/updated page(s), e.g. /string-of-pearls-plant-care/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 2 | answer "how often to water philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /watering-needs-of-philodendrons/ | seo:striking | owner | done | 2026-11-28 | 2026-12-07 |
 | 3 | answer "string of pearls indoor care" in its own H2 with a 40-60 word direct answer, and use the query in the title on /string-of-pearls-plant-care/ | seo:striking | owner | done | 2026-11-28 | 2026-12-07 |
 | 4 | answer "how to grow philodendron" in its own H2 with a 40-60 word direct answer, and use the query in the title on /how-to-start-a-philodendron/ | seo:striking | owner | done | 2026-11-28 | 2026-12-07 |
@@ -216,6 +216,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -231,7 +232,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-08_
+_Week to 2026-12-09_
 
 ## Docs answerability
 

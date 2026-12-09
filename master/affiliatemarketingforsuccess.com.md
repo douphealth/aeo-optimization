@@ -1,14 +1,14 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 94 articles
+- AEO page score: 86/100 over 94 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 95 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 21
+- Open actions: 20
 - Google index: 1/120 sitemap URLs indexed (1%) · 23 crawled-not-indexed · 0 discovered · 96 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 3 clicks · 27 impressions · position 2.8 · 0 findings (period-over-period (api))
 - 90-day plan: +5 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -24,7 +24,6 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | 81 | concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 216 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /disclaimer/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 43 | fix broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | owner | open | 2026-11-28 |  |
 | 18 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 275 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ | monetization | owner | open | 2026-12-07 |  |
@@ -38,6 +37,7 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | 265 | lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | owner | open | 2026-12-07 |  |
 | 266 | 301-merge 1 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | owner | open | 2026-12-07 |  |
 | 267 | decide on 188 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | owner | open | 2026-12-07 |  |
+| 43 | fix broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 156 | put the URLs back in llms.txt on 6 page(s), e.g. https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/.” | crawler monitor | Eng | done | 2026-12-01 | 2026-12-05 |
 | 183 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/ with the drafted answer to "YouTub | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 215 | shorten the meta description on 4 new/updated page(s), e.g. /ai/surfer-seo-alternatives/ | publish-to-index | Eng | done | 2026-12-03 | 2026-12-03 |
@@ -248,6 +248,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -263,7 +264,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-08_
+_Week to 2026-12-09_
 
 ## Docs answerability
 

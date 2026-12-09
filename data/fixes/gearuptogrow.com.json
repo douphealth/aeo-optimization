@@ -781,5 +781,221 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
   "anchors_sig": "33b216dfe5"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://gearuptogrow.com/mental-wellness/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptogrow.com/mental-wellness/mental-clarity/": "https://gearuptogrow.com/productivity/mental-clarity-guide/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptogrow.com/productivity/mental-clarity-guide/": 3
+  },
+  "changed": [
+   "https://gearuptogrow.com/mental-wellness/mental-clarity/"
+  ],
+  "post_id": 5971,
+  "backup": "backups/gearuptogrow.com/5971-2026-12-09-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-09T03:14:04Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/time-blocking-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "9cf40adbe9"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://gearuptogrow.com/mental-wellness/quick-meditation/",
+  "target": "https://gearuptogrow.com/productivity/context-switching/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"context switch\" → https://gearuptogrow.com/productivity/context-switching/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "2f5b4e4432",
+  "anchor": "context switch",
+  "how": "stem",
+  "post_id": 1098,
+  "backup": "backups/gearuptogrow.com/1098-2026-12-09-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-09T03:14:08Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "2c1c98e9f5"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/mini-habits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "419d2c95b0"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/comfort-zone/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "15c5498918"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again); /personal-development/self-improvement/: no anchor phrase in its text; /personal-development/self-improvement-steps/: no anchor phrase in its text",
+  "anchors_sig": "0afdd6ad7a"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/learn-faster/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "c49ac482ff"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/stress-relief/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "f42900be5c"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "8e092f1694"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/health/cognitive-function/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "b887a4bb47"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/reward-yourself/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "0307463345"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/stress-response/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "31443f4f26"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
+  "target": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Growth Mindset: Practical Guide\" → https://gearuptogrow.com/mental-wellness/growth-mindset/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "7b6a3d4066",
+  "anchor": "Growth Mindset: Practical Guide",
+  "how": "related",
+  "post_id": 1147,
+  "backup": "backups/gearuptogrow.com/1147-2026-12-09-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-09T03:14:12Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/employee-empowerment/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "b4f0af74b6"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/rapid-skill-learning/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "f2d9dd58e9"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/development-plan/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "47314f6471"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/assertiveness-training/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "21626ea663"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/health/sleep-productivity/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "7e23eb6689"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/health/brain-foods/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "fb684e39e7"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/goal-achievement/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (110 posts searched, 0 read again)",
+  "anchors_sig": "05b9bc62dd"
  }
 ]

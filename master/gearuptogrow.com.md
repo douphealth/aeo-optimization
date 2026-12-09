@@ -1,14 +1,14 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 79 articles
+- AEO page score: 87/100 over 74 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 84 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 23
+- Crawlers: 79 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 22
 - Google index: 40/109 sitemap URLs indexed (37%) · 23 crawled-not-indexed · 30 discovered · 15 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 5 clicks · 2248 impressions · position 33.5 · 5 findings (period-over-period (api))
 - 90-day plan: +12 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,10 +18,9 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 154 | Stop bulk date changes: 9 of 85 posts (11%) on gearuptogrow.com changed their sitemap date on 2026-11-30, 5 of them engine saves. Change a page's date only with | quality | owner | open | 2026-12-01 |  |
-| 283 | put the URLs back in the sitemap on 25 page(s), e.g. https://gearuptogrow.com/health/brain-foods | crawler monitor | owner | open | 2026-12-08 |  |
+| 283 | put the URLs back in the sitemap on 5 page(s), e.g. https://gearuptogrow.com/mental-wellness/chronic-stress | crawler monitor | owner | open | 2026-12-08 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | open | 2026-11-30 |  |
 | 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | owner | open | 2026-12-01 |  |
 | 236 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/ | publish-to-index | owner | open | 2026-12-05 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | owner | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | owner | open | 2026-11-28 |  |
@@ -40,6 +39,7 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | 256 | fix the errors Search Console reports in /feed/ | index:sitemap_errors | owner | open | 2026-12-07 |  |
 | 257 | 10 of 94 published posts (11%) are live outside the sitemap; 10 of 10 sampled answer noindex (est. 10 noindexed, medium confidence); 30 sampled indexable pages  | index:noindex_live | owner | open | 2026-12-07 |  |
 | 264 | decide on 10 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | owner | open | 2026-12-07 |  |
+| 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | owner | done | 2026-12-01 | 2026-12-09 |
 | 136 | put the URLs back in llms.txt on 1 page(s), e.g. https://m.media-amazon.com/images/I/41Jl5tcGkNL._SL160_.jpg | crawler monitor | Eng | done | 2026-11-30 | 2026-12-05 |
 | 178 | replace the intro on https://gearuptogrow.com/personal-development/self-improvement/ with the drafted answer to "Self-Improvement That Feels Useful, Not Overwhe | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 179 | replace the intro on https://gearuptogrow.com/learning/ with the drafted answer to "Learning Hub: The Complete Practical System" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
@@ -101,6 +101,12 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 
 ## Crawler change history
 
+- 2026-12-09 · 5 regressions · 0 fixes
+  - REGRESSION https://gearuptogrow.com/mental-wellness/chronic-stress ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/gratitude-power ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/self-improvement ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/virtual-body-doubling-adhd ·  · dropped from the sitemap
 - 2026-12-08 · 25 regressions · 0 fixes
   - REGRESSION https://gearuptogrow.com/health/brain-foods ·  · dropped from the sitemap
   - REGRESSION https://gearuptogrow.com/health/mental-health-sleep ·  · dropped from the sitemap
@@ -225,6 +231,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -240,7 +247,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-08_
+_Week to 2026-12-09_
 
 ## Docs answerability
 

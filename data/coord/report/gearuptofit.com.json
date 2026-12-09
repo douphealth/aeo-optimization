@@ -1,10 +1,10 @@
 {
  "domain": "gearuptofit.com",
- "day": "2026-12-08",
+ "day": "2026-12-09",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
-   "claims": 3228,
+   "claims": 3243,
    "covers": [
     "edit",
     "indexnow",
@@ -34,28 +34,28 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 36 internal-link suggestions for the owner (autopilot.json of 2026-12-07)"
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 31 internal-link suggestions for the owner (autopilot.json of 2026-12-09)"
   }
  },
  "overlaps": {
   "window_days": 30,
-  "submitted_by_both": 451,
-  "inspected_by_both_7d": 101,
+  "submitted_by_both": 460,
+  "inspected_by_both_7d": 290,
   "posts_edited_by_both": 15,
   "posts_edited_by_both_3d": 15,
   "by_repo": {
    "douphealth/amazon-optimization": {
-    "submitted_by_both": 451,
-    "inspected_by_both_7d": 101,
+    "submitted_by_both": 460,
+    "inspected_by_both_7d": 290,
     "posts_edited_by_both": 15,
     "posts_edited_by_both_3d": 15
    }
   }
  },
  "inspect_today": {
-  "left": 1862,
+  "left": 1822,
   "used": {
-   "douphealth/aeo-optimization": 88
+   "douphealth/aeo-optimization": 128
   },
   "unknown": [
    "douphealth/index-engine"

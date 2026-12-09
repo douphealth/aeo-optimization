@@ -1,0 +1,798 @@
+{
+ "day": "2026-12-09",
+ "picked": [],
+ "skipped": [],
+ "owner": [],
+ "sections": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-citation-readiness-checklist/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Evidence Ledger Standard Template (Copy & Paste)"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-program-application-template/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Template 1: Standard Application Box (network forms)"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Template 2: Proactive manager outreach (after you apply)"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Template 3: New site / niche angle (limited content)"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Template 4: Video / social channel promotion"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/common-affiliate-program-gaps/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/niche-specific-affiliate-gap-analysis/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/high-value-affiliate-keywords/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/competitive-affiliate-gap-analysis-us-market/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/voice-search-affiliate-content/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/multimodal-prompting/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/detect-ai-writing/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key features for affiliate marketers",
+     "count": 4
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "pricing and plans",
+     "count": 5
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "pros and cons",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-api/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "⚡ Platform Evolution (2026 → 2026)"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/how-chatbot-can-make-you-money/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/proven-ways-to-grow-your-email-list/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": ""
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/learn-prompt-engineering/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "🎯 key takeaways",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-increase-your-online-sales-at-christmas/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick answer",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-use-cases/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Where Marketers Still Dominate"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/craft-irresistible-email-newsletters/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How To Execute The Split"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "know your target audience",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/launch-affiliate-business-ai-tools/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "⚙️ Core Features"
+    },
+    {
+     "type": "empty_section",
+     "heading": "📊 Key Metrics AI Tools Monitor"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-analyze-your-blogs-user-behavior-metrics/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "🎯 key metric",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-with-personalized-recommendations/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "The Three-Layer Hunt"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Workflow that keeps you safe"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Real-World Score Combos You Will Meet"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "quick answer",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-setup-the-basic-seo-technical-foundations-for-your-blog/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "📚 References & Further Reading"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "20mins or less, simple steps!",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/info/influencer-marketing-sales/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-detected-by-safeassign/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "what safeassign checks",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/a-guide-to-copyediting-vs-copywriting/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/improve-your-ranking-in-seo/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-position-your-blog/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-ai-detection-free/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/keywords-research/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/the-blogging-lifestyle/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "how to start a lifestyle blog | step-by-step tutorial for ...",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/build-an-effective-seo-strategy/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "📋 Key Steps in Modern Keyword Research:"
+    },
+    {
+     "type": "empty_section",
+     "heading": "⚡ Critical Technical Factors for 2026:"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/reduce-bounce-rate/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "how do you reduce bounce rate?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "does bounce rate affect seo?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/understanding-email-marketing/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How to Build an Email List in 2026"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Tips for Growing a Quality List"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Segmentation"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Popular Email Marketing Tools for 2026"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Common Issues & Solutions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Strategy 5: Negotiate Higher Commissions & Exclusive Deals (When & How)"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "🚀 pro tip",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "limitations",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/frase-io-vs-quillbot/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "What this means for speed:"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/quillbot-bypass-ai-detection/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "📋 Step-by-Step Paste Strategy"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "🚀 critical success factors",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/web-positioning-in-google/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/criteria-for-profitable-affiliate-niches/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "📚 References & Further Reading"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "the 70/30 sweet spot",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "❓ frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-plagiarize/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/understanding-what-is-pay-per-call-affiliate-marketing/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "🚀 critical success factors",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "🎯 key metric",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-use-new-methods-to-capture-leads/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "what is the best lead capture method for affiliate marketers in 2026?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Core Features & Capabilities"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Pricing & Value Proposition (2026)"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Core Features & Capabilities"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Pricing & Value Proposition (2026)"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "core features & capabilities",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "pricing & value proposition (2026)",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/storytelling-in-content-marketing/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/content-marketing-must-educate-and-convert-the-customer/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-create-evergreen-content/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "📚 references & further reading 2026",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/undetectable-ai-review/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/info/paraphrase-text-using-nlp/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "SEO Paraphrasing Rules (2026 Update)"
+    },
+    {
+     "type": "empty_section",
+     "heading": "📚 References & Verified Sources (2026)"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/semantic-clustering-tools/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "📊 The Numbers That Matter"
+    },
+    {
+     "type": "empty_section",
+     "heading": "✅ The quick win checklist"
+    },
+    {
+     "type": "empty_section",
+     "heading": "⏱️ Setup in Under Seven Minutes"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "❓ Critical Questions Answered"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/avoid-ai-detection/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "References & Further Reading"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "✅ Effective Role Assignment"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "human enhancement",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/optimize-your-affiliate-marketing-website-for-seo/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick answer",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/info/how-to-make-a-social-media-marketing-plan/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "⚠️ warning",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/promote-your-blog-to-increase-traffic/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Key Ingredients for Viral Traffic"
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/web-design/how-to-avoid-common-web-design-mistakes/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "pro tip",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-marketing-for-small-businesses-a-powerful-tool/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": ""
+    },
+    {
+     "type": "empty_section",
+     "heading": ""
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/doing-an-seo-audit/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "⚡ pro tip from the field",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/how-chat-gpt-will-change-education/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "💎 premium insight",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "candidates": 0,
+ "ymyl_pages": 0,
+ "held": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
+ "counts": {
+  "sections_flagged": 65
+ }
+}

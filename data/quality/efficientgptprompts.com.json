@@ -1,5 +1,5 @@
 {
- "day": "2026-12-08",
+ "day": "2026-12-09",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-25",
-    "modified": 24,
-    "share": 0.052,
-    "engine": 0
-   },
    {
     "date": "2026-11-26",
     "modified": 13,
@@ -85,11 +79,73 @@
     "modified": 10,
     "share": 0.022,
     "engine": 0
+   },
+   {
+    "date": "2026-12-08",
+    "modified": 13,
+    "share": 0.028,
+    "engine": 0
    }
   ],
   "max_share": 0.129,
   "alert": false,
   "posts": 465
  },
- "exposed": []
+ "exposed": [],
+ "content": {
+  "day": "2026-12-09",
+  "year": 2026,
+  "audited": 492,
+  "wordpress_day": "2026-12-09",
+  "wordpress_posts": 465,
+  "wordpress_complete": true,
+  "stale_year_pages": 0,
+  "claim_pages": 3,
+  "refreshable_pages": 3,
+  "info_only_pages": 0,
+  "pages": [
+   {
+    "url": "https://efficientgptprompts.com/best-ai-prompts-for-founders-2026-guide/",
+    "title": "Best AI Prompts for Founders",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "Whether you're pre-revenue or scaling past your first $1M ARR, these templates plug directly into your decision-making workflow — and when paired with our complete AI Prompt Library , they form a full-stack founder operating system.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
+    "title": "Magical Artifacts and Their Powers: The 2026 Definitive Guide for Writers, Game-Masters & World-Builders",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "From my own launch of a “Dragon-Scale Ring” PLF campaign, conversion rates jumped 29 % after I embedded a live mini-doc on how medieval blacksmiths forged fantasy metals .",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://efficientgptprompts.com/the-evolution-of-human-rights/",
+    "title": "The Evolution of Human Rights: A 2026 Expert's Guide From Hammurabi to AI Ethics",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Example: “Check here to consent (Article 12: Privacy).” A/B tests on one of my partner SaaS tools boosted leads 22 % and cut chargebacks 38 % because clarity lowers suspicion.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   }
+  ]
+ }
 }

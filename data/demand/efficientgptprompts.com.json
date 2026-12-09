@@ -1,0 +1,135 @@
+{
+ "updated": "2026-12-09",
+ "coverage": {
+  "days": 56,
+  "windows": 2,
+  "start": "2026-10-12",
+  "end": "2026-12-06"
+ },
+ "stats": {
+  "queries": 158,
+  "topics": 98,
+  "candidates": 6,
+  "skipped": {
+   "covered": 4
+  },
+  "fetched": 1,
+  "respelled": 0,
+  "merged": 0
+ },
+ "counts": {
+  "new": 2,
+  "expand": 0,
+  "asked": 0
+ },
+ "briefs": [
+  {
+   "key": "demand new prompt-rat",
+   "type": "new",
+   "head": "rate this prompt",
+   "why": "no page holds the topic (nearest https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/, 24% of its key words)",
+   "stems": [
+    "prompt",
+    "rat"
+   ],
+   "impressions": 68,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 73.5,
+   "best_page": "https://promptgrade.efficientgptprompts.com/",
+   "ranking_page": "https://promptgrade.efficientgptprompts.com/",
+   "ranking_position": 73.5,
+   "queries": [
+    {
+     "query": "rate this prompt",
+     "impressions": 62,
+     "clicks": 0,
+     "position": 74.3
+    },
+    {
+     "query": "rate my prompt",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 73.0
+    },
+    {
+     "query": "rate my prompt ai",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 61.0
+    }
+   ],
+   "outline": [
+    "Rate this prompt"
+   ],
+   "first_hand": [
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 0.6,
+   "target": "",
+   "nearest": "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
+   "title": "Rate this prompt",
+   "links_from": [
+    "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
+    "https://efficientgptprompts.com/mindful-eating-journal-prompts/",
+    "https://efficientgptprompts.com/magical-artifacts-and-their-powers/"
+   ],
+   "links_to": [
+    "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
+    "https://efficientgptprompts.com/mindful-eating-journal-prompts/"
+   ],
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+  },
+  {
+   "key": "demand new prompt-rater",
+   "type": "new",
+   "head": "prompt rater",
+   "why": "no page holds the topic (nearest https://efficientgptprompts.com/urban-fantasy-ya-prompts/, 22% of its key words)",
+   "stems": [
+    "prompt",
+    "rater"
+   ],
+   "impressions": 51,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 68.2,
+   "best_page": "https://promptgrade.efficientgptprompts.com/",
+   "ranking_page": "https://promptgrade.efficientgptprompts.com/",
+   "ranking_position": 68.2,
+   "queries": [
+    {
+     "query": "prompt rater",
+     "impressions": 51,
+     "clicks": 0,
+     "position": 68.2
+    }
+   ],
+   "outline": [
+    "Prompt rater"
+   ],
+   "first_hand": [
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 0.5,
+   "target": "",
+   "nearest": "https://efficientgptprompts.com/urban-fantasy-ya-prompts/",
+   "title": "Prompt rater",
+   "links_from": [],
+   "links_to": [],
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+  }
+ ],
+ "drafts": [],
+ "drafted_keys": [],
+ "last_new_page": "",
+ "new_topics": [],
+ "draft_status": {
+  "skipped": "no drafts during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+ }
+}

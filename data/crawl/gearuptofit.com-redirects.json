@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "links": [
   {
    "source": "https://gearuptofit.com/about-us/",
@@ -1027,6 +1027,14 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/cardio-workout-for-fat-loss/",
+   "href": "/fitness/optimize-your-recovery-protocol/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/fitness/cardio-workout-for-fat-loss/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -1052,6 +1060,14 @@
   {
    "source": "https://gearuptofit.com/fitness/crossfit-for-endurance/",
    "href": "/fitness/concurrent-training-for-athletes/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/fitness/crossfit-for-endurance/",
+   "href": "/fitness/metabolic-conditioning-guide/",
    "status": 404,
    "location": null,
    "final_status": null,
@@ -1448,6 +1464,14 @@
    "location": "https://gearuptofit.com/fitness/how-good-are-hiit-workouts/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat/",
+   "href": "https://gearuptofit.com/fitness/resting-metabolic-rate-rmr-calculation-tool",
+   "status": 301,
+   "location": "https://gearuptofit.com/fitness/resting-metabolic-rate-rmr-calculation-tool/",
+   "final_status": 200,
+   "final_canonical_self": null
   },
   {
    "source": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
@@ -2780,6 +2804,22 @@
   {
    "source": "https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout/",
    "href": "/fitness/home-workout-routine/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout/",
+   "href": "/fitness/recovery-tracking/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout/",
+   "href": "/fitness/sleep-tracking/",
    "status": 404,
    "location": null,
    "final_status": null,
@@ -6514,6 +6554,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/coros-pace-4/",
+   "href": "https://gearuptofit.com/fitness/swimming-workouts-for-runners",
+   "status": 301,
+   "location": "https://gearuptofit.com/fitness/swimming-workouts-for-runners/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/coros-pace-pro/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -8538,6 +8586,14 @@
    "final_canonical_self": null
   },
   {
+   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
+   "href": "https://gearuptofit.com/fitness/optimize-fitness-tracker-use",
+   "status": 301,
+   "location": "https://gearuptofit.com/fitness/optimize-fitness-tracker-use/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/review/suunto-vertical-titanium/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -9964,6 +10020,14 @@
   {
    "source": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
    "href": "https://gearuptofit.com/fitness/curved-treadmill-benefits/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+   "href": "https://gearuptofit.com/fitness/leg-day-workout/",
    "status": 404,
    "location": null,
    "final_status": null,

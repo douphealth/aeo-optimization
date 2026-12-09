@@ -2,7 +2,7 @@
  "schema": "portfolio-coord/1",
  "repo": "douphealth/aeo-optimization",
  "domain": "affiliatemarketingforsuccess.com",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "keep_days": 30,
  "acts": ["bing","indexnow","inspect","edit"],
  "covers": ["bing","edit","inspect"],

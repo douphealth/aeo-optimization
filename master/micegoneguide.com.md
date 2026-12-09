@@ -1,14 +1,14 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 39 articles
+- AEO page score: 86/100 over 39 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 14
+- Open actions: 13
 - Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 3 discovered · 1 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 1 clicks · 1799 impressions · position 41.8 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,7 +18,6 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 209 | Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 without an engine save. Change a page's date only with | quality | owner | open | 2026-12-03 |  |
-| 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 211 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  | publish-to-index | owner | open | 2026-12-03 |  |
@@ -30,7 +29,8 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | 273 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
 | 105 | add internal links to 1 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
-| 282 | remove the robots noindex/nofollow/noarchive on 1 page(s), e.g. https://micegoneguide.com/safety-disclaimer-micegoneguide/ | crawler monitor | owner | open | 2026-12-08 |  |
+| 282 | remove the robots noindex/nofollow/noarchive on 3 page(s), e.g. https://micegoneguide.com/review-methodology/ | crawler monitor | owner | open | 2026-12-08 |  |
+| 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | owner | done | 2026-11-28 | 2026-12-07 |
 | 153 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-11-30, 8 of them engine saves. Change a page's date only wi | quality | Owner | done | 2026-12-01 | 2026-12-05 |
 | 173 | replace the intro on https://micegoneguide.com/foods-that-attract-mice/ with the drafted answer to "what food do mice like" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
@@ -82,6 +82,13 @@ Non-overlapping estimate: **+0 organic clicks a month** across 14 pages after co
 
 ## Crawler change history
 
+- 2026-12-09 · 6 regressions · 0 fixes
+  - REGRESSION https://micegoneguide.com/review-methodology/ · Googlebot · now serves noindex
+  - REGRESSION https://micegoneguide.com/review-methodology/ · GPTBot · now serves noindex
+  - REGRESSION https://micegoneguide.com/editorial-policy-micegoneguide/ · Googlebot · now serves noindex
+  - REGRESSION https://micegoneguide.com/editorial-policy-micegoneguide/ · GPTBot · now serves noindex
+  - REGRESSION https://micegoneguide.com/about-us/ · Googlebot · now serves noindex
+  - REGRESSION https://micegoneguide.com/about-us/ · GPTBot · now serves noindex
 - 2026-12-08 · 2 regressions · 0 fixes
   - REGRESSION https://micegoneguide.com/safety-disclaimer-micegoneguide/ · Googlebot · now serves noindex
   - REGRESSION https://micegoneguide.com/safety-disclaimer-micegoneguide/ · GPTBot · now serves noindex
@@ -194,6 +201,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -209,7 +217,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-08_
+_Week to 2026-12-09_
 
 ## Docs answerability
 

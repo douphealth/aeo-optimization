@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-09",
+ "share": 0.101,
+ "blockers": [],
+ "clusters": [
+  {
+   "keeper": "https://mysticaldigits.com/astrology-and-relationships-advice/",
+   "keeper_evidence": {
+    "google_clicks_16m": 0,
+    "google_impressions": 0,
+    "bing_clicks": 0,
+    "ga4_visits_90d": 20,
+    "ai_referrals": 0,
+    "indexed": false,
+    "internal_inlinks": 4,
+    "words": 4155,
+    "published": "2024-03-31",
+    "title": "Astrology Relationship Advice: 2026 Zodiac Compatibility Guide |…",
+    "windows": {
+     "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+     "ga4": "2026-09-09..2026-12-07 (387055444)",
+     "ai": "since 2026-10-03"
+    },
+    "backlinks": "not checked (no backlink data in the engine)"
+   },
+   "keeper_ok": true,
+   "keeper_why": "",
+   "weak": [
+    {
+     "url": "https://mysticaldigits.com/zodiac-compatibility-a-comprehensive-guide-to-love-and-relationships/",
+     "merge": false,
+     "evidence": {
+      "google_clicks_16m": 0,
+      "google_impressions": 0,
+      "bing_clicks": 0,
+      "ga4_visits_90d": 12,
+      "ai_referrals": 0,
+      "indexed": false,
+      "internal_inlinks": 2,
+      "words": 4510,
+      "published": "2024-04-18",
+      "title": "Zodiac Compatibility: Ultimate 2026 Guide to Love & Relationships",
+      "windows": {
+       "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+       "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+       "ga4": "2026-09-09..2026-12-07 (387055444)",
+       "ai": "since 2026-10-03"
+      },
+      "backlinks": "not checked (no backlink data in the engine)"
+     },
+     "similarity": {
+      "cosine": 0.627,
+      "prose": 0.638,
+      "title": 0.57,
+      "queries": null
+     },
+     "query_share": null,
+     "why": "not thin (4510 words): at most 600 words move, under 70% of it"
+    }
+   ]
+  }
+ ],
+ "merges": [],
+ "skipped": {
+  "not thin (4510 words): at most 600 words move, under 70% of it": 1
+ },
+ "engine_edits": {
+  "not_read": [
+   "index-engine saves posts but publishes no per-post record this run (state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read): its edits count as the owner's"
+  ]
+ },
+ "pairs": 1,
+ "edit_review": []
+}

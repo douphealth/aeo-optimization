@@ -1,6 +1,6 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 150 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
-- Open actions: 15
+- Open actions: 14
 - Google index: 30/161 sitemap URLs indexed (19%) · 32 crawled-not-indexed · 71 discovered · 28 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 0 clicks · 65 impressions · position 15.1 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -22,7 +22,6 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | 231 | robots.txt on frenchyfab.com opts Google-Extended (161 of 161 sitemap paths), Applebot-Extended (161 of 161 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
 | 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-dog-food-for-french-bulldogs-with-sensitive-stomach/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 222 | set an og:image on 2 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 149 | shorten the title on 1 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ | publish-to-index | owner | open | 2026-12-01 |  |
 | 223 | add a meta description on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | owner | open | 2026-11-28 |  |
@@ -32,6 +31,7 @@ _Generated 2026-12-08 from data/ by the AEO engine. Do not edit by hand: change 
 | 84 | concentrate: Google indexes 32 of 161 URLs (20%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 85 | 95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 108 | add internal links to 4 pages that need them (plan: data/links/frenchyfab.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 188 | replace the intro on https://frenchyfab.com/french-bulldog-care-guide/ with the drafted answer to "French Bulldog Care Guide: Daily Health, Feeding, Grooming, T | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 189 | replace the intro on https://frenchyfab.com/blog/ with the drafted answer to "site:frenchyfab.com" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 190 | replace the intro on https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/ with the drafted answer to "French Bulldog Health Issues: Sym | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
@@ -203,6 +203,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-04 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -218,7 +219,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-08_
+_Week to 2026-12-09_
 
 ## Docs answerability
 

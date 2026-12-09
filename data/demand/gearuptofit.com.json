@@ -1,0 +1,31 @@
+{
+ "updated": "2026-12-09",
+ "coverage": {
+  "days": 56,
+  "windows": 2,
+  "start": "2026-10-12",
+  "end": "2026-12-06"
+ },
+ "stats": {
+  "queries": 4,
+  "topics": 4,
+  "candidates": 0,
+  "skipped": {},
+  "fetched": 0,
+  "respelled": 0,
+  "merged": 0
+ },
+ "counts": {
+  "new": 0,
+  "expand": 0,
+  "asked": 0
+ },
+ "briefs": [],
+ "drafts": [],
+ "drafted_keys": [],
+ "last_new_page": "",
+ "new_topics": [],
+ "draft_status": {
+  "skipped": "no drafts during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+ }
+}

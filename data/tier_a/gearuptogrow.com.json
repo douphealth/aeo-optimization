@@ -1,0 +1,180 @@
+{
+ "day": "2026-12-09",
+ "picked": [],
+ "skipped": [],
+ "owner": [],
+ "sections": [
+  {
+   "url": "https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "sources",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/health/quick-workouts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/stress-relief/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/quick-meditation/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/learning-development/assertiveness-training/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Day 8 - Assertive Buffer Phrases"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Day 12 - Assertive Delegation Wireframe"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/health/focus-supplements/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "do focus supplements work?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "are nootropics safe?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "should i take supplements for brain fog?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/learning-development/learn-faster/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/build-confidence/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/productivity-secrets/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Outcome phase template"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Block phase template"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Review phase template"
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/health/sleep-productivity/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/health/mental-health-sleep/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "3.2 Symptoms worth discussing"
+    },
+    {
+     "type": "empty_section",
+     "heading": "4.2 A comfortable sleep environment"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Week 2: Adjust only what is useful"
+    },
+    {
+     "type": "empty_section",
+     "heading": "6.1 When to ask for help now"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/beat-fomo/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "candidates": 0,
+ "ymyl_pages": 0,
+ "held": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
+ "counts": {
+  "sections_flagged": 13
+ }
+}

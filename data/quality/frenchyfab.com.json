@@ -1,5 +1,5 @@
 {
- "day": "2026-12-08",
+ "day": "2026-12-09",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-25",
-    "modified": 9,
-    "share": 0.065,
-    "engine": 0
-   },
    {
     "date": "2026-11-27",
     "modified": 2,
@@ -52,6 +46,12 @@
    },
    {
     "date": "2026-12-07",
+    "modified": 1,
+    "share": 0.007,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-08",
     "modified": 1,
     "share": 0.007,
     "engine": 0
@@ -219,5 +219,216 @@
    "affiliate_links": 8,
    "clicks_28d": 0
   }
- ]
+ ],
+ "content": {
+  "day": "2026-12-09",
+  "year": 2026,
+  "audited": 150,
+  "wordpress_day": "2026-12-09",
+  "wordpress_posts": 150,
+  "wordpress_complete": true,
+  "stale_year_pages": 11,
+  "claim_pages": 0,
+  "refreshable_pages": 9,
+  "info_only_pages": 2,
+  "pages": [
+   {
+    "url": "https://frenchyfab.com/stop-french-bulldog-barking/",
+    "title": "Stop French Bulldog Barking: Causes, Calming Steps, and Training Fixes",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Root-Cause Matrix",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 Craving-Control Toys (Vet-Curated)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 Soundscape Science: Neuro-Calm Audio",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-colors-guide/",
+    "title": "French Bulldog Coat Colors and Patterns: Recognized Colors, Rare Claims, and Health",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "Part 6: Pricing Matrix 2024—Stop Overpaying for Paint Jobs",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2024,
+      "text": "The Ultimate French Bulldog Coat Colors & Patterns Bible: Recognized, Rare & Cost-Breakers in 2024: start with a practical baseline, apply one change at a time, and monitor your French Bulldog's respo",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+    "title": "French Bulldog Hydration Tips: Vet-Informed Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Why Are French Bulldogs So Vulnerable To Dehydration And Overheating In 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Common French Bulldog Hydration Myths In 2025 Should I Stop Believing?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-instagram-stars/",
+    "title": "French Bulldog Instagram Guide: Safer Photo Ideas, Content Planning, and Account Growth",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Foundational Knowledge: Why Frenchies Beat the Algorithm in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The Unconventional Truth: Post Less, Earn More—Why 2025 Rewards “Bursts”",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",
+    "title": "Best Brushes for French Bulldogs: Shiny Coats",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Paradigm: Understanding Best Brushes for French Bulldogs at the Molecular Level",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
+    "title": "French Bulldog Food Sensitivities: The Guide to Diagnosis, Diet & Lifelong Relief",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Part 5 – Choosing the Right Hypoallergenic Diet: 2025 Product Deep-Dive",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
+    "title": "French Bulldog Social Interaction Training – Confident Happy Frenchies",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Paradigm: Understanding French Bulldog Social Interaction Training at the Molecular Level",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-training-essentials/",
+    "title": "French Bulldog Training Guide: Foundation Skills, Short Sessions, and Calm Behavior",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "This comprehensive guide, meticulously crafted for 2025, deconstructs the art and science of French Bulldog training—from French Bulldog leash training to advanced techniques—providing you with battle",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
+    "title": "Grain-Free Diet for French Bulldogs: Benefits, Risks, and Vet Guidance",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Recommended (and Not Recommended) Food Short-List (2025 Evidence)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
+    "title": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-puppy-health-check/",
+    "title": "French Bulldog Puppy Health: Essential Care Guide [2025]",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "French Bulldog Puppy Health: Essential Care Guide [2025]",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   }
+  ]
+ }
 }

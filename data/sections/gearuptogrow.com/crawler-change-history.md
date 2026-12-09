@@ -1,3 +1,9 @@
+- 2026-12-09 · 5 regressions · 0 fixes
+  - REGRESSION https://gearuptogrow.com/mental-wellness/chronic-stress ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/mental-wellness/gratitude-power ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/personal-development/self-improvement ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus ·  · dropped from the sitemap
+  - REGRESSION https://gearuptogrow.com/productivity/virtual-body-doubling-adhd ·  · dropped from the sitemap
 - 2026-12-08 · 25 regressions · 0 fixes
   - REGRESSION https://gearuptogrow.com/health/brain-foods ·  · dropped from the sitemap
   - REGRESSION https://gearuptogrow.com/health/mental-health-sleep ·  · dropped from the sitemap

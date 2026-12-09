@@ -606,11 +606,11 @@
   "action": "shorten the title on 7 new/updated page(s), e.g. /string-of-pearls-plant-care/",
   "source": "publish-to-index",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-11-28",
-  "done": "",
+  "done": "2026-12-09",
   "link": "https://plantastichaven.com/string-of-pearls-plant-care/",
-  "evidence": "2026-11-28: 7 pages",
+  "evidence": "2026-11-28: 7 pages · done: expired: publish-to-index has not raised it since 2026-11-28, over 3 clean runs of `publish-index` on this site (2026-11-29..2026-12-01)",
   "impact": 24.0,
   "key": "publish shorten the title",
   "value": 7.0,
@@ -626,11 +626,11 @@
   "action": "fix og:image on 7 new/updated page(s), e.g. /african-house-plants/",
   "source": "publish-to-index",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-11-28",
-  "done": "",
+  "done": "2026-12-09",
   "link": "https://plantastichaven.com/african-house-plants/",
-  "evidence": "2026-11-28: 7 pages",
+  "evidence": "2026-11-28: 7 pages · done: expired: publish-to-index has not raised it since 2026-11-28, over 3 clean runs of `publish-index` on this site (2026-11-29..2026-12-01)",
   "impact": 24.0,
   "key": "publish fix og:image",
   "value": 7.0,
@@ -646,11 +646,11 @@
   "action": "add to llms.txt on 2 new/updated page(s), e.g. /string-of-pearls-plant-care/",
   "source": "publish-to-index",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-11-28",
-  "done": "",
+  "done": "2026-12-09",
   "link": "https://plantastichaven.com/string-of-pearls-plant-care/",
-  "evidence": "2026-11-28: 2 pages",
+  "evidence": "2026-11-28: 2 pages · done: expired: publish-to-index has not raised it since 2026-11-28, over 3 clean runs of `publish-index` on this site (2026-11-29..2026-12-01)",
   "impact": 14.0,
   "key": "publish add to llms.txt",
   "value": null,
@@ -666,11 +666,11 @@
   "action": "add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/",
   "source": "publish-to-index",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-11-28",
-  "done": "",
+  "done": "2026-12-09",
   "link": "https://micegoneguide.com/snap-traps-for-mice/",
-  "evidence": "2026-11-28: 11 pages",
+  "evidence": "2026-11-28: 11 pages · done: expired: publish-to-index has not raised it since 2026-11-28, over 9 clean runs of `publish-index` on this site (2026-11-29..2026-12-08)",
   "impact": 32.0,
   "key": "publish add to llms.txt",
   "value": null,
@@ -805,11 +805,11 @@
   "action": "fix broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/",
   "source": "publish-to-index",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-11-28",
-  "done": "",
+  "done": "2026-12-09",
   "link": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
-  "evidence": "2026-11-28: 1 pages",
+  "evidence": "2026-11-28: 1 pages · done: expired: publish-to-index has not raised it since 2026-11-28, over 9 clean runs of `publish-index` on this site (2026-11-29..2026-12-08)",
   "impact": 12.0,
   "key": "publish fix broken internal link",
   "value": 1.0,
@@ -853,11 +853,11 @@
   "action": "add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/",
   "source": "publish-to-index",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-11-28",
-  "done": "",
+  "done": "2026-12-09",
   "link": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
-  "evidence": "2026-11-28: 1 pages",
+  "evidence": "2026-11-28: 1 pages · done: expired: publish-to-index has not raised it since 2026-11-28, over 9 clean runs of `publish-index` on this site (2026-11-29..2026-12-08)",
   "impact": 12.0,
   "key": "publish add to llms.txt",
   "value": null,
@@ -873,11 +873,11 @@
   "action": "add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/",
   "source": "publish-to-index",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-11-28",
-  "done": "",
+  "done": "2026-12-09",
   "link": "https://mysticaldigits.com/blog-articles/",
-  "evidence": "2026-11-28: 40 pages",
+  "evidence": "2026-11-28: 40 pages · done: expired: publish-to-index has not raised it since 2026-11-28, over 6 clean runs of `publish-index` on this site (2026-11-29..2026-12-08)",
   "impact": 90.0,
   "key": "publish add to llms.txt",
   "value": null,
@@ -999,12 +999,12 @@
   "impact": 15.0,
   "key": "set name on homepage schema to gearuptofit",
   "last_seen": "2026-12-03",
-  "value": 57.0,
+  "value": 59.0,
   "unit": "ai_sessions/28d",
-  "basis": "GA4 28d: 57 AI-assistant sessions on the whole site (site-wide fix)",
+  "basis": "GA4 28d: 59 AI-assistant sessions on the whole site (site-wide fix)",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P2"
+  "priority": "P1"
  },
  {
   "id": 54,
@@ -2367,7 +2367,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P1",
-  "last_seen": "2026-12-07"
+  "last_seen": "2026-12-07",
+  "held": "held: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
  },
  {
   "id": 126,
@@ -2560,7 +2561,8 @@
   "basis": "refresh follow-up; unvalued",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "held": "held: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
  },
  {
   "id": 136,
@@ -2740,11 +2742,11 @@
   "action": "use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/",
   "source": "publish-to-index",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-01",
-  "done": "",
+  "done": "2026-12-09",
   "link": "https://gearuptogrow.com/learning-development/self-expression/",
-  "evidence": "2026-12-01: 1 pages",
+  "evidence": "2026-12-01: 1 pages · done: expired: publish-to-index has not raised it since 2026-12-01, over 6 clean runs of `publish-index` on this site (2026-12-03..2026-12-08)",
   "impact": 12.0,
   "key": "publish use exactly one H1",
   "value": 1.0,
@@ -2827,13 +2829,13 @@
   "added": "2026-12-01",
   "done": "",
   "link": "https://gearuptofit.com/",
-  "evidence": "2026-12-03: 12 posts by hand; 2026-12-04: 175 posts by hand; 2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand",
+  "evidence": "2026-12-04: 175 posts by hand; 2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand",
   "impact": 100.0,
   "key": "edit velocity gearuptofit.com",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 72 of the 72 posts redated by hand on 2026-12-07 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 68 of the 72 posts redated by hand on 2026-12-07 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -2890,7 +2892,7 @@
   "last_seen": "2026-12-02",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 25 of the 35 posts redated by hand on 2026-11-28 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 22 of the 35 posts redated by hand on 2026-11-28 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -2968,7 +2970,7 @@
   "last_seen": "2026-12-02",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 226 of the 245 posts redated by hand on 2026-11-30 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 214 of the 245 posts redated by hand on 2026-11-30 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -3001,13 +3003,14 @@
   "evidence": "refresh r-3426-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3426-20261130",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "held": "held: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
  },
  {
   "id": 161,
@@ -3022,13 +3025,14 @@
   "evidence": "refresh r-3442-20261130 published without them",
   "impact": 0.0,
   "key": "refresh-seo:r-3442-20261130",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "held": "held: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
  },
  {
   "id": 162,
@@ -3043,13 +3047,14 @@
   "evidence": "2 published refreshes with no first-hand material",
   "impact": 0.0,
   "key": "refresh-evidence:plantastichaven.com",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "held": "held: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
  },
  {
   "id": 163,
@@ -4180,7 +4185,7 @@
   "evidence": "2026-12-04: e.g. /",
   "impact": 20.0,
   "key": "robots policy frenchyfab.com",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "value": null,
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
@@ -4354,7 +4359,8 @@
   "basis": "plan: est. 48 clicks/28d at 40% conf. (clicks 60→12 · Avg position 4.0→5.2; impressions −58%)",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P2"
+  "priority": "P2",
+  "held": "held: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
  },
  {
   "id": 240,
@@ -5026,7 +5032,18 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "group": "monetization|check eligibility for amazon content partners contentpartners amazon com amazon s amazonbot page says sites that allow amazonbot in robots txt may be eligible a",
+  "group_sites": [
+   "gearuptofit.com",
+   "micegoneguide.com",
+   "gearuptogrow.com",
+   "affiliatemarketingforsuccess.com",
+   "frenchyfab.com",
+   "mysticaldigits.com",
+   "outdoormisting.com",
+   "efficientgptprompts.com"
+  ]
  },
  {
   "id": 272,
@@ -5068,7 +5085,18 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "group": "monetization|check eligibility for amazon content partners contentpartners amazon com amazon s amazonbot page says sites that allow amazonbot in robots txt may be eligible a",
+  "group_sites": [
+   "gearuptofit.com",
+   "micegoneguide.com",
+   "gearuptogrow.com",
+   "affiliatemarketingforsuccess.com",
+   "frenchyfab.com",
+   "mysticaldigits.com",
+   "outdoormisting.com",
+   "efficientgptprompts.com"
+  ]
  },
  {
   "id": 274,
@@ -5089,7 +5117,18 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "group": "monetization|check eligibility for amazon content partners contentpartners amazon com amazon s amazonbot page says sites that allow amazonbot in robots txt may be eligible a",
+  "group_sites": [
+   "gearuptofit.com",
+   "micegoneguide.com",
+   "gearuptogrow.com",
+   "affiliatemarketingforsuccess.com",
+   "frenchyfab.com",
+   "mysticaldigits.com",
+   "outdoormisting.com",
+   "efficientgptprompts.com"
+  ]
  },
  {
   "id": 275,
@@ -5131,7 +5170,18 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "group": "monetization|check eligibility for amazon content partners contentpartners amazon com amazon s amazonbot page says sites that allow amazonbot in robots txt may be eligible a",
+  "group_sites": [
+   "gearuptofit.com",
+   "micegoneguide.com",
+   "gearuptogrow.com",
+   "affiliatemarketingforsuccess.com",
+   "frenchyfab.com",
+   "mysticaldigits.com",
+   "outdoormisting.com",
+   "efficientgptprompts.com"
+  ]
  },
  {
   "id": 277,
@@ -5152,7 +5202,18 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "group": "monetization|check eligibility for amazon content partners contentpartners amazon com amazon s amazonbot page says sites that allow amazonbot in robots txt may be eligible a",
+  "group_sites": [
+   "gearuptofit.com",
+   "micegoneguide.com",
+   "gearuptogrow.com",
+   "affiliatemarketingforsuccess.com",
+   "frenchyfab.com",
+   "mysticaldigits.com",
+   "outdoormisting.com",
+   "efficientgptprompts.com"
+  ]
  },
  {
   "id": 278,
@@ -5173,7 +5234,18 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "group": "monetization|check eligibility for amazon content partners contentpartners amazon com amazon s amazonbot page says sites that allow amazonbot in robots txt may be eligible a",
+  "group_sites": [
+   "gearuptofit.com",
+   "micegoneguide.com",
+   "gearuptogrow.com",
+   "affiliatemarketingforsuccess.com",
+   "frenchyfab.com",
+   "mysticaldigits.com",
+   "outdoormisting.com",
+   "efficientgptprompts.com"
+  ]
  },
  {
   "id": 279,
@@ -5194,7 +5266,18 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "group": "monetization|check eligibility for amazon content partners contentpartners amazon com amazon s amazonbot page says sites that allow amazonbot in robots txt may be eligible a",
+  "group_sites": [
+   "gearuptofit.com",
+   "micegoneguide.com",
+   "gearuptogrow.com",
+   "affiliatemarketingforsuccess.com",
+   "frenchyfab.com",
+   "mysticaldigits.com",
+   "outdoormisting.com",
+   "efficientgptprompts.com"
+  ]
  },
  {
   "id": 280,
@@ -5236,66 +5319,85 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "group": "monetization|check eligibility for amazon content partners contentpartners amazon com amazon s amazonbot page says sites that allow amazonbot in robots txt may be eligible a",
+  "group_sites": [
+   "gearuptofit.com",
+   "micegoneguide.com",
+   "gearuptogrow.com",
+   "affiliatemarketingforsuccess.com",
+   "frenchyfab.com",
+   "mysticaldigits.com",
+   "outdoormisting.com",
+   "efficientgptprompts.com"
+  ]
  },
  {
   "id": 282,
   "site": "micegoneguide.com",
-  "action": "remove the robots noindex/nofollow/noarchive on 1 page(s), e.g. https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+  "action": "remove the robots noindex/nofollow/noarchive on 3 page(s), e.g. https://micegoneguide.com/review-methodology/",
   "source": "crawler monitor",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
-  "link": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
-  "evidence": "2026-12-08: now serves noindex · 0 Google clicks (28 days) on the affected pages",
+  "link": "https://micegoneguide.com/review-methodology/",
+  "evidence": "2026-12-09: now serves noindex · 0 Google clicks (28 days) on the affected pages",
   "impact": 0.0,
   "key": "crawler robots_meta micegoneguide.com",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "examples": [
    {
-    "url": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+    "url": "https://micegoneguide.com/review-methodology/",
+    "ua": "Googlebot"
+   },
+   {
+    "url": "https://micegoneguide.com/editorial-policy-micegoneguide/",
+    "ua": "Googlebot"
+   },
+   {
+    "url": "https://micegoneguide.com/about-us/",
     "ua": "Googlebot"
    }
   ],
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "crawler robots_meta: GSC 28d clicks at risk on 1 URL(s)",
-  "confidence": "high",
+  "basis": "crawler robots_meta: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 3 URLs listed)",
+  "confidence": "medium",
   "executor": "owner",
   "priority": "P3"
  },
  {
   "id": 283,
   "site": "gearuptogrow.com",
-  "action": "put the URLs back in the sitemap on 25 page(s), e.g. https://gearuptogrow.com/health/brain-foods",
+  "action": "put the URLs back in the sitemap on 5 page(s), e.g. https://gearuptogrow.com/mental-wellness/chronic-stress",
   "source": "crawler monitor",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
-  "link": "https://gearuptogrow.com/health/brain-foods",
-  "evidence": "2026-12-08: dropped from the sitemap",
+  "link": "https://gearuptogrow.com/mental-wellness/chronic-stress",
+  "evidence": "2026-12-09: dropped from the sitemap",
   "impact": 50.0,
   "key": "crawler sitemap_drop gearuptogrow.com",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "examples": [
    {
-    "url": "https://gearuptogrow.com/health/brain-foods",
+    "url": "https://gearuptogrow.com/mental-wellness/chronic-stress",
     "ua": ""
    },
    {
-    "url": "https://gearuptogrow.com/health/mental-health-sleep",
+    "url": "https://gearuptogrow.com/mental-wellness/gratitude-power",
     "ua": ""
    },
    {
-    "url": "https://gearuptogrow.com/health/quick-workouts",
+    "url": "https://gearuptogrow.com/personal-development/self-improvement",
     "ua": ""
    }
   ],
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 25 URLs listed)",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 5 URLs listed)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3"
@@ -5373,28 +5475,28 @@
  {
   "id": 286,
   "site": "mysticaldigits.com",
-  "action": "put the URLs back in the sitemap on 25 page(s), e.g. https://mysticaldigits.com/about-us",
+  "action": "put the URLs back in the sitemap on 25 page(s), e.g. https://mysticaldigits.com/about-alexios-papaioannou",
   "source": "crawler monitor",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
-  "link": "https://mysticaldigits.com/about-us",
-  "evidence": "2026-12-08: dropped from the sitemap",
+  "link": "https://mysticaldigits.com/about-alexios-papaioannou",
+  "evidence": "2026-12-09: dropped from the sitemap",
   "impact": 50.0,
   "key": "crawler sitemap_drop mysticaldigits.com",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "examples": [
    {
-    "url": "https://mysticaldigits.com/about-us",
+    "url": "https://mysticaldigits.com/about-alexios-papaioannou",
     "ua": ""
    },
    {
-    "url": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money",
+    "url": "https://mysticaldigits.com/ancestor-attributes-calculator",
     "ua": ""
    },
    {
-    "url": "https://mysticaldigits.com/astrology-and-dream-interpretation",
+    "url": "https://mysticaldigits.com/astrology-and-chakras-alignment",
     "ua": ""
    }
   ],
@@ -5410,7 +5512,7 @@
   "site": "gearuptofit.com",
   "action": "set an og:image on 4 new/updated page(s), e.g. /review-methodology/testing-log/",
   "source": "publish-to-index",
-  "owner": "Eng",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -5418,14 +5520,20 @@
   "evidence": "2026-12-08: 4 pages",
   "impact": 18.0,
   "key": "publish set an og:image",
-  "last_seen": "2026-12-08"
+  "last_seen": "2026-12-08",
+  "value": 4.0,
+  "unit": "pages",
+  "basis": "4 page(s) fail a publish check; not valued in clicks",
+  "confidence": "low",
+  "executor": "owner",
+  "priority": "P4"
  },
  {
   "id": 288,
   "site": "gearuptofit.com",
   "action": "serve GPTBot the full page on 2 new/updated page(s), e.g. /editorial-standards/",
   "source": "publish-to-index",
-  "owner": "Eng",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -5433,6 +5541,12 @@
   "evidence": "2026-12-08: 2 pages",
   "impact": 14.0,
   "key": "publish serve GPTBot the full page",
-  "last_seen": "2026-12-08"
+  "last_seen": "2026-12-08",
+  "value": null,
+  "unit": null,
+  "basis": "not among the top AI-assistant landing pages (GA4 28d)",
+  "confidence": "low",
+  "executor": "owner",
+  "priority": "P3"
  }
 ]

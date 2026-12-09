@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:frenchyfab.com",
-  "start": "2026-11-08",
-  "end": "2026-12-05",
-  "prior_start": "2026-10-11",
-  "prior_end": "2026-11-07",
+  "start": "2026-11-09",
+  "end": "2026-12-06",
+  "prior_start": "2026-10-12",
+  "prior_end": "2026-11-08",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "407291494"
   ],
   "streams": "primary",
-  "start": "2026-11-03",
-  "end": "2026-12-07",
+  "start": "2026-11-04",
+  "end": "2026-12-08",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,15 +26,15 @@
  "bing": {
   "source": "api",
   "site_url": "https://frenchyfab.com/",
-  "pulled": "2026-12-08",
+  "pulled": "2026-12-09",
   "weeks": 4,
   "start": "2026-11-06",
   "end": "2026-12-03",
-  "pages_all_start": "2025-08-15",
+  "pages_all_start": "2025-08-22",
   "pages_all_end": "2026-12-03",
-  "pages_all_weeks": 68,
-  "daily_end": "2026-12-06",
-  "crawl_end": "2026-12-07",
+  "pages_all_weeks": 67,
+  "daily_end": "2026-12-07",
+  "crawl_end": "2026-12-08",
   "crawl_ok": true,
   "site_clicks_in_window": 98,
   "page_clicks_in_window": 86,
@@ -43,20 +43,20 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-08"
+  "pulled": "2026-12-09"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-08",
-  "crawl_end": "2026-12-07"
+  "pulled": "2026-12-09",
+  "crawl_end": "2026-12-08"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:frenchyfab.com",
-  "start": "2026-08-08",
-  "end": "2026-12-05",
-  "pulled": "2026-12-08",
-  "settled_through": "2026-12-03",
+  "start": "2026-08-09",
+  "end": "2026-12-06",
+  "pulled": "2026-12-09",
+  "settled_through": "2026-12-04",
   "days_fetched": 3,
   "rows": 741
  },
@@ -69,40 +69,33 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "407291494",
-  "start": "2026-11-10",
-  "end": "2026-12-07",
-  "pulled": "2026-12-08",
-  "outbound_clicks": 1,
-  "affiliate_clicks": 0
+  "start": "2026-11-11",
+  "end": "2026-12-08",
+  "pulled": "2026-12-09",
+  "outbound_clicks": 3,
+  "affiliate_clicks": 2
  },
  "ga4_revenue": {
   "source": "api",
   "property": "407291494",
-  "start": "2026-11-08",
-  "end": "2026-12-05",
-  "pulled": "2026-12-08",
+  "start": "2026-11-09",
+  "end": "2026-12-06",
+  "pulled": "2026-12-09",
   "currency": "EUR",
   "aligned_with": "gsc"
  },
  "ga4_properties": {
-  "409497113": {
-   "status": "no_access",
-   "http": 403,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://analyticsdata.googleapis.com/v1beta/properties/409497113:runReport",
-   "checked": "2026-12-08",
-   "role": "unreadable"
-  },
   "407291494": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-07"
+    "end": "2026-12-08"
    },
    "fetched": {
     "start": "2026-12-05",
-    "end": "2026-12-07"
+    "end": "2026-12-08"
    },
    "sessions_fetched": 1,
    "role": "stream"
@@ -113,7 +106,7 @@
   "properties": [
    "407291494"
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
  },
  "history_16m": {
   "source": "api",
@@ -129,17 +122,14 @@
   "properties": [
    "407291494"
   ],
-  "failed": [
-   "409497113"
-  ],
-  "forbidden": [
-   "409497113"
-  ],
+  "failed": [],
+  "forbidden": [],
   "thresholded": [],
   "start": "2026-09-09",
   "end": "2026-12-07",
   "pulled": "2026-12-08",
-  "complete": false
+  "complete": true,
+  "not_asked": []
  },
  "index": {
   "source": "api",

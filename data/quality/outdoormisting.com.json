@@ -1,5 +1,5 @@
 {
- "day": "2026-12-08",
+ "day": "2026-12-09",
  "site_signals": {
   "about": false,
   "editorial_policy": false,
@@ -12,5 +12,247 @@
   "alert": false,
   "posts": 18
  },
- "exposed": []
+ "exposed": [],
+ "content": {
+  "day": "2026-12-09",
+  "year": 2026,
+  "audited": 21,
+  "wordpress_day": null,
+  "wordpress_posts": null,
+  "wordpress_complete": null,
+  "stale_year_pages": 11,
+  "claim_pages": 1,
+  "refreshable_pages": 2,
+  "info_only_pages": 9,
+  "pages": [
+   {
+    "url": "https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/",
+    "title": "Outdoor Cooling: 5 Secret Solutions for Summer [2024] - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "Outdoor Cooling: 5 Secret Solutions for Summer [2024] - outdoormisting.com",
+      "source": "audit"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "Why 2025 Is the Tipping-Point Year for Backyard Comfort",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "I've spent the last decade testing every gadget that promises to chill outdoor air— from low-pressure line kits to $4,000 high-pressure stainless rigs —and I'm distilling all the bruised shins, busted knuckles, and surprise water bills into",
+      "source": "audit"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/",
+    "title": "Outdoor Cooling Benefits in 2025: Beat Heat, Save Energy & Enjoy Your Patio - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Outdoor Cooling Benefits in 2025: Beat Heat, Save Energy & Enjoy Your Patio - outdoormisting.com",
+      "source": "audit"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "Outdoor Cooling Benefits in 2025: How I Cut Summer Energy Bills by 37% and Gained a Healthier Patio",
+      "source": "audit"
+     },
+     {
+      "where": "intro",
+      "year": 2020,
+      "text": "Southwest now last 6.4 days longer than in 2020.",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/",
+    "title": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide 2024 - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide 2024 - outdoormisting.com",
+      "source": "audit"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "Outdoor Cooling Systems Case Studies: Transforming Spaces in 2025",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+    "title": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide [2024] - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide [2024] - outdoormisting.com",
+      "source": "audit"
+     },
+     {
+      "where": "h1",
+      "year": 2024,
+      "text": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide [2024]",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
+    "title": "Evaporative Coolers: How They Work & Save on Bills (2025) - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Evaporative Coolers: How They Work & Save on Bills (2025) - outdoormisting.com",
+      "source": "audit"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "How Evaporative Coolers Work: A 2025 Physics Deep-Dive",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://www.outdoormisting.com/outdoor-cooling-solutions/",
+    "title": "Outdoor Cooling Solutions 2025: Misting, Fans & More - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Outdoor Cooling Solutions 2025: Misting, Fans & More - outdoormisting.com",
+      "source": "audit"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "Ultimate Guide to Outdoor Cooling Solutions in 2025",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://www.outdoormisting.com/types-outdoor-cooling-solutions/",
+    "title": "Outdoor Cooling: 9 Surprising Solutions [2024] – Ultimate - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "Outdoor Cooling: 9 Surprising Solutions [2024] – Ultimate - outdoormisting.com",
+      "source": "audit"
+     },
+     {
+      "where": "h1",
+      "year": 2024,
+      "text": "Outdoor Cooling: 9 Surprising Solutions [2024] – Ultimate",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://www.outdoormisting.com/archive/",
+    "title": "Archive - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "How Evaporative Coolers Work: A 2025 Physics Deep-Dive",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
+    "title": "Outdoor Cooling: 9 Surprising Tech Solutions Revealed! - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "Comparing Outdoor Cooling Technologies: Your 2025 Guide",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
+    "title": "Outdoor Cooling Solutions: Misting, Shade & AC for Heat - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "h1",
+      "year": 2024,
+      "text": "Outdoor Cooling: 7 Surprising Solutions [2024] Revealed!",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://www.outdoormisting.com/search/",
+    "title": "Search - outdoormisting.com",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "How Evaporative Coolers Work: A 2025 Physics Deep-Dive",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   }
+  ]
+ }
 }

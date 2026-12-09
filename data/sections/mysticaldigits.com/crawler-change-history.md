@@ -1,3 +1,29 @@
+- 2026-12-09 · 25 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/about-alexios-papaioannou ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/ancestor-attributes-calculator ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-and-chakras-alignment ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-and-self-discovery ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-who-will-i-marry ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/cracking-the-code-unveiling-insights-into-numerology-number-28 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/demystifying-the-science-of-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/dive-into-the-enigma-of-21-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/how-to-choose-a-business-name-using-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/how-to-use-numerology-to-improve-your-relationships ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/master-numbers-exploration ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/meaning-of-name-number-55-in-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/navigating-lifes-journey-with-number-6 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-and-personal-empowerment ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-artificial-creativity ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-life-balance ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-name-numbers-reading-calculator ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/personal-year-numbers-and-relationship-planning ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-coincidences-what-do-they-mean ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-secret-meaning-of-your-zodiac-signs-symbol ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-significance-of-life-path-numbers-and-how-to-calculate-yours ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-vibrant-energy-of-life-path-twenty-one ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-colors ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/unraveling-the-insights-the-meaning-of-number-twenty-five ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/unveiling-the-secrets-of-master-number-33-in-life-paths ·  · dropped from the sitemap
 - 2026-12-08 · 25 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/about-us ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money ·  · dropped from the sitemap

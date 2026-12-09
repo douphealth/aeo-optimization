@@ -1,0 +1,1155 @@
+{
+ "day": "2026-12-09",
+ "picked": [],
+ "skipped": [],
+ "owner": [],
+ "sections": [
+  {
+   "url": "https://efficientgptprompts.com/ai-prompt-framework-youtube-script-retention-hooks/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready prompt: YouTube opening options"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready prompt: issue log against an approved playbook"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/chatgpt-system-prompt-ecommerce-product-description-bulk-generation/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready prompt: catalogue-grounded product copy"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/perplexity-prompt-competitive-landscape-mapping-swot/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready prompt: auditable competitive research brief"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/ai-workflow-saas-churn-prediction-retention-emails/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready prompt: retention-triage brief and outreach draft"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/cta-copy-prompt/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/outreach-email-prompt/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/exploring-personal-values-and-beliefs/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI reflection prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/deserted-location-horror-scenarios/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "what makes a good horror prompt?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "how do i make horror prompts effective?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "can horror prompts be age-appropriate?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "should horror prompts include monsters?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "how many horror prompts do i need?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/sci-fi-horror-crossover-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/forbidden-love-scenarios/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/war-and-conflict-storylines/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/mindful-eating-journal-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI reflection prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/disability-representation-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How do I measure success?"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/writing-for-social-impact-using-your-writing-to-make-a-difference-in-the-world/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-power-of-imagination-prompts-to-unleash-your-creativity/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-role-of-activism-in-society/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/overcoming-personal-fears-and-challenges/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/teen-adventure-and-survival-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-influence-of-music-on-culture/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How do I measure success?"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/star-crossed-lovers/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/opposites-attract-unlikely-couples/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-gilded-age-wealth-and-contrast/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/utopian-worlds-and-ideal-societies/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/post-apocalyptic-survival-stories/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related next reads",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/math-in-real-life-writing-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/daily-successes-journal-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI reflection prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/cozy-mystery-story-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 3
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "what makes a mystery prompt effective?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "can mystery prompts work for any genre?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "how do i write a satisfying mystery ending?",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "do mystery prompts need to include a crime?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/mystery-island-exploration-stories/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/talking-animals-and-their-adventures/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/letting-go-journal-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI reflection prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/teen-road-trip-story-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How many stops should a teen road trip story have?"
+    },
+    {
+     "type": "empty_section",
+     "heading": "There's no fixed number, but 4-7 meaningful stops work well for short stories and novellas. Each stop should either advance the plot, reveal character, or chang"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-cryptic-code-in-the-painting/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How do I measure success?"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "quick answer",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/dystopian-society-scenarios/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How do I measure success?"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/aging-and-love-romance-in-later-years/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Prompt 1: Write a story about an older adult who finds love for the first time."
+    },
+    {
+     "type": "empty_section",
+     "heading": "Prompt 2: Write a story about an older adult who rekindles a love from their youth."
+    },
+    {
+     "type": "empty_section",
+     "heading": "Prompt 3: Write a story about an older adult who navigates the challenges of love and relationships in later life."
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/dialogue-driven-scenes/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI expansion prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-renaissance-era-art-and-discovery/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/heist-and-conspiracy-plots/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/supernatural-ya-story-ideas/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How do I measure success?"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "quick answer",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/understanding-civics-and-government-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How do I measure success?"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/futuristic-utopia-ya-ideas/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/interstellar-exploration-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How do I measure success?"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "faq",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/virtual-reality-ya-story-ideas/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-celebritys-last-night/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-spys-last-mission/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/everyday-heroes-childrens-stories/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/haunted-house-horror-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-human-connection-relationship-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/arranged-marriage-dynamics/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/high-school-drama-ya-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/dystopian-world-ya-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/crossroads-of-life-decision-making-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/space-exploration-childrens-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/summer-romance-and-seasonal-love/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/folklore-and-myth-horror-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/love-in-the-time-of-war/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/sci-fi-universe-concepts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/environmental-conservation-efforts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/a-glimpse-into-the-future-futuristic-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Copy-ready AI planning prompt"
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-tangle-of-technology/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/ya-sci-fi-writing-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-corporate-espionage-game/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/lovecraftian-horror-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/magical-realism-in-love-stories/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-wilderness-within/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/art-and-inspiration-journal-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/silent-film-script-ideas/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/underwater-worlds-and-aquatic-civilizations/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/creative-nonfiction-blending-fact-and-imagination/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/environmental-ya-story-themes/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/love-beyond-time-time-travel-romance/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/undercover-in-a-criminal-syndicate/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/alien-civilizations-and-first-contact/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/alien-encounter-horror-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-silk-road-trade-and-adventure/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/building-vocabulary-story-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/dragons-and-mythical-beasts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/crafting-compelling-characters-creating-depth-and-relatability/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/mythos-and-lore-creation-for-fantasy-worlds/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Frequently Asked Questions"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/exploring-the-human-brain-and-its-mysteries/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/body-horror-writing-ideas/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/superhero-adventure-prompts-for-kids/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://efficientgptprompts.com/science-fiction-writing-prompts/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "candidates": 0,
+ "ymyl_pages": 0,
+ "held": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
+ "counts": {
+  "sections_flagged": 100
+ }
+}

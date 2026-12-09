@@ -856,5 +856,109 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again); /philodendron-pink-princess-care/: no anchor phrase in its text; /white-princess-philodendron-care/: no anchor phrase in its text",
   "anchors_sig": "3398c0e02e"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again)",
+  "anchors_sig": "caa75cd32b"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://plantastichaven.com/houseplants-for-low-light/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again); /houseplants-for-air-conditioning/: already links to it or has 3 engine links",
+  "anchors_sig": "ea954ac917"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://plantastichaven.com/philodendron-imperial-red-care/",
+  "target": "https://plantastichaven.com/how-to-start-a-philodendron/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"Related: How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering\" → https://plantastichaven.com/how-to-start-a-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "6435d6dddb",
+  "anchor": "How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering",
+  "how": "related",
+  "post_id": 3406,
+  "backup": "backups/plantastichaven.com/3406-2026-12-09-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-09T03:13:16Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://plantastichaven.com/house-plants-in-fish-tank/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again)",
+  "anchors_sig": "b2b2b50f24"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://plantastichaven.com/houseplants-for-mental-health/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again)",
+  "anchors_sig": "6464d13add"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://plantastichaven.com/blue-house-plants/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again)",
+  "anchors_sig": "0f5a7c6a71"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://plantastichaven.com/purple-spider-plant/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again)",
+  "anchors_sig": "23c2326fd6"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again)",
+  "anchors_sig": "07a5d5d3a3"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "",
+  "target": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again); /what-does-philodendron-look-like/: no anchor phrase in its text",
+  "anchors_sig": "bbe9ef3687"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://plantastichaven.com/philodendron-billietiae-care/",
+  "target": "https://plantastichaven.com/prince-of-orange-philodendron/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"Related: Prince of Orange Philodendron Care: Expert Tips for Success\" → https://plantastichaven.com/prince-of-orange-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "29a7497677",
+  "anchor": "Prince of Orange Philodendron Care: Expert Tips for Success",
+  "how": "related",
+  "post_id": 3326,
+  "backup": "backups/plantastichaven.com/3326-2026-12-09-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-09T03:13:20Z",
+  "live_status": 403
  }
 ]

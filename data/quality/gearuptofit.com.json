@@ -1,5 +1,5 @@
 {
- "day": "2026-12-08",
+ "day": "2026-12-09",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-25",
-    "modified": 2,
-    "share": 0.004,
-    "engine": 0
-   },
    {
     "date": "2026-11-28",
     "modified": 269,
@@ -67,6 +61,12 @@
     "modified": 72,
     "share": 0.144,
     "engine": 0
+   },
+   {
+    "date": "2026-12-08",
+    "modified": 18,
+    "share": 0.036,
+    "engine": 0
    }
   ],
   "max_share": 0.537,
@@ -77,14 +77,13 @@
    "owner_modified": 72,
    "engine": 0,
    "posts": 501,
-   "visible": 72,
+   "visible": 68,
    "clicks_28d": 0,
    "urls": [
     "https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/",
     "https://gearuptofit.com/review/nike-alphafly-4/",
     "https://gearuptofit.com/fitness/how-much-cardio-should-i-do-a-day/",
     "https://gearuptofit.com/nutrition/ranking-the-best-paleo-protein-powders/",
-    "https://gearuptofit.com/review/best-manuka-honey/",
     "https://gearuptofit.com/review/apple-watch-ultra-4/",
     "https://gearuptofit.com/fitness/top-10-fitness-trends/",
     "https://gearuptofit.com/nutrition/ranking-the-best-choline-supplements/",
@@ -93,7 +92,6 @@
     "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
     "https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor/",
     "https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/",
-    "https://gearuptofit.com/nutrition/best-spirulina-supplements/",
     "https://gearuptofit.com/fitness/exercising-with-kids/",
     "https://gearuptofit.com/nutrition/how-a-vegan-diet-can-affect-your-intelligence/",
     "https://gearuptofit.com/nutrition/difference-between-dieting-and-healthy-eating/",
@@ -118,7 +116,6 @@
     "https://gearuptofit.com/fitness/how-long-does-it-take-to-increase-flexibility/",
     "https://gearuptofit.com/fitness/boxing-for-weight-loss-results-the-complete-guide/",
     "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight/",
-    "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
     "https://gearuptofit.com/fitness/hiit-for-flexibility/",
     "https://gearuptofit.com/running/half-marathon-training-guide/",
     "https://gearuptofit.com/running/barefoot-running/",
@@ -129,7 +126,10 @@
     "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
     "https://gearuptofit.com/fitness/hiit-for-mental-health/",
     "https://gearuptofit.com/health/stay-ahead-of-the-game-hydration-tips/",
-    "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/"
+    "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
+    "https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out/",
+    "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/",
+    "https://gearuptofit.com/fitness/push-ups-with-rings/"
    ]
   }
  },
@@ -586,6 +586,7 @@
    "intent": "best",
    "missing": [
     "first_hand",
+    "methodology",
     "own_photos",
     "citations"
    ],
@@ -632,6 +633,7 @@
    "intent": "review",
    "missing": [
     "first_hand",
+    "methodology",
     "own_photos",
     "citations"
    ],
@@ -922,19 +924,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/best-yoga-mats-for-beginners/",
-   "title": "Best Yoga Mats for Beginners (2026): Grip, Thickness and Picks | GearUpToFit",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "own_photos",
-    "citations"
-   ],
-   "affiliate_links": 11,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/coros-apex-4/",
    "title": "COROS APEX 4 Review 2025: Rugged, Advanced & Unbeatable? | GearUpToFit",
    "intent": "review",
@@ -1138,6 +1127,19 @@
    "missing": [
     "first_hand",
     "methodology",
+    "citations"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-yoga-mats-for-beginners/",
+   "title": "Best Yoga Mats for Beginners (2026): Grip, Thickness and Picks | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
     "citations"
    ],
    "affiliate_links": 9,
@@ -1399,7 +1401,7 @@
   },
   {
    "url": "https://gearuptofit.com/fitness/fascia-release-methods/",
-   "title": "Fascia Release Methods: Tools, Techniques & When They Help | GearUpToFit",
+   "title": "How to Release Fascia: Methods, Routine & Limits | GearUpToFit",
    "intent": "best",
    "missing": [
     "first_hand",
@@ -1732,6 +1734,16 @@
     "first_hand",
     "methodology",
     "own_photos"
+   ],
+   "affiliate_links": 5,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "title": "Nike Alphafly 4 Review: Lab Results, Fit & AF3 Upgrade | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand"
    ],
    "affiliate_links": 5,
    "clicks_28d": 0
@@ -2394,16 +2406,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
-   "title": "Nike Alphafly 4 Review: Lab Results, Fit & AF3 Upgrade | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand"
-   ],
-   "affiliate_links": 3,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/nike-pegasus-41/",
    "title": "Nike Pegasus 41 Review: Discover ReactX Midsole Innovation | GearUpToFit",
    "intent": "review",
@@ -2736,5 +2738,4669 @@
    "affiliate_links": 1,
    "clicks_28d": 0
   }
- ]
+ ],
+ "content": {
+  "day": "2026-12-09",
+  "year": 2026,
+  "audited": 530,
+  "wordpress_day": "2026-12-09",
+  "wordpress_posts": 1350,
+  "wordpress_complete": true,
+  "stale_year_pages": 202,
+  "claim_pages": 66,
+  "refreshable_pages": 168,
+  "info_only_pages": 82,
+  "pages": [
+   {
+    "url": "https://gearuptofit.com/fitness/what-exercise-activates-fat-metabolism/",
+    "title": "Best Exercises to Activate Fat Metabolism: 2026 Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "I'd spent $5,000 on a personal trainer who swore by endless running.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "Fast forward: By mid-2025, I'd lost 25 pounds.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "My metabolic rate jumped 15%, per my wearable tracker.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/advanced-fitness-techniques/",
+    "title": "10 Advanced Fitness Techniques to Break Plateaus (2026 Guide)",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Here's what I did, tracking everything in Hevy or Strong : I dropped to 275 lbs.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "This increased my weekly volume load (weight x reps x sets) by 28%.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "My deadlift increased by 50 lbs in 12 weeks using this method.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/different-types-of-fitness/",
+    "title": "4 Types of Fitness: 2025 Science-Backed Blueprint Guide",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "4 Types of Fitness: 2025 Science-Backed Blueprint Guide",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The Brutal Truth About Why Most Fitness Programs Fail in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Blueprint: Integrating All Four Types",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 Technology: The Game Changer",
+      "source": "wordpress"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "4 Types of Fitness: 2025 Science-Backed Blueprint Guide",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "I wasted $2,347 on a fancy gym membership and still couldn't run a single mile without gasping for air.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "money",
+      "text": "Look, I spent 12 years and over $50,000 trying every fitness protocol imaginable.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-long-does-it-take-for-hiit-results/",
+    "title": "How Long for HIIT Results? 8-Week Fat Loss Timeline",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 HIIT Protocol That Actually Works",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 HIIT Trends and Updates",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I had one guy quit at day 10 because he gained 2 pounds.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "We cut him to 3 sessions weekly, added sleep, and he dropped 8 pounds in 3 weeks while getting stronger.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/what-are-the-fat-pumping-food-to-avoid/",
+    "title": "7 Fat-Pumping Foods to Avoid for Weight Loss (2025-2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "⚠️ Trans Fat Foods List for Weight Loss: The 2025 Loophole Exposed",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🌙 Nighttime Eating & Fat Gain: The 2025 Circadian Code",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "In our 2025 trials, average fasting insulin dropped 26% in four weeks—without touching total calories.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "I lost my first 18 lbs by refusing to let hydrogenated oils cross my pantry threshold.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/10-ways-to-charge-your-body/",
+    "title": "10 Ways to Charge Your Body: 2026 Science-Backed Guide",
+    "source": "audit+wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "It's the exact system that boosted my energy by 73% in 90 days.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "My Garmin Fenix 8 stress score dropped 52% in 30 days.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/healthy-vs-fit-body/",
+    "title": "Healthy Body vs Fit Body: 2026 Science-Backed Differences",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My latest DEXA scan showed body fat increased 3%.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "My life satisfaction increased 300%.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/leading-a-healthy-life-in-lockdown/",
+    "title": "Healthy Living in Lockdown: 2026 Wellness & Metabolism Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "I'd just spent $1,247 on “healthy” deliveries from Thrive Market and Amazon Fresh —quinoa chips, oat milk, protein cookies.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "My HRV jumped 18% first week.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/upper-body-hiit-workout/",
+    "title": "Upper Body HIIT Workout: 2026 Guide for Muscle & Fat Loss",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "A 2019 self-experiment, tracking everything with my Whoop 4.0, dropped my body fat from 21% to 11% in eight weeks.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "Crucially, my revenue grew 340% by authentically promoting the Bowflex SelectTech 552 adjustable dumbbells and Rogue Fitness pull-up bar I trained with.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/zone-2-training-benefits-for-weight-loss/",
+    "title": "Zone 2 Training for Weight Loss: 2026 Fat Burning Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I lost 18 pounds in 90 days while barely sweating.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "After switching to Zone 2 guided by a Polar Verity Sense armband, my WHOOP 4.0 recovery score jumped from 45% to 85% in 4 weeks.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/how-to-eat-a-balanced-and-healthy-diet-with-whole-foods/",
+    "title": "How to Eat a Whole Foods Diet: 2026 Guide to Healthy Eating",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "In 2019, I spent over $3,000 on supplements like Athletic Greens AG1, “ superfood ” powders, and fancy diet plans from Noom.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "✅ Better Workouts: Recovery time dropped by 40% using whole-food fuel, tracked on my Garmin Forerunner 965 .",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/how-to-gain-muscle-mass-fast/",
+    "title": "How to Gain Muscle Mass Fast: 2026 Muscle Growth Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "We bumped her to 2,250 calories (375 surplus) and she gained 8 pounds of lean muscle in 12 weeks while dropping 2% body fat.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "My client Maria, a 130-pound CrossFit athlete, gained 12 pounds of muscle in 16 weeks on 2,100 calories – 520 below what a male her size would need.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/easy-diet-plan-for-successful-weight-loss/",
+    "title": "Easy Diet Plan for Weight Loss: 30-30-40 Budget Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Look, I almost spat out my coffee when the USDA dropped the April 2025 report: grocery prices have jumped another 11.4% in twelve months.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "I dropped the final 12 lbs in eight weeks without cardio, without cryo, and without swiping a credit card.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/top-trending-diets/",
+    "title": "Top Trending Diets 2026: Expert Weight Loss Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I have been adhering to the DASH diet plan for just under 2 weeks, and so far, I have actually lost 8 lbs.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "If you're looking for a balance, this might have been adhering to the DASH diet plan for under 2 weeks, and so far, I have lost 8 lbs.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
+    "title": "Lumen Review 2025: Boost Your Metabolic Flexibility?",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Lumen Review 2025: Boost Your Metabolic Flexibility?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How much does Lumen cost in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "Lumen Review 2025: Boost Your Metabolic Flexibility?",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "That routine dropped my own variance from 9% to 3.8% across eight weeks.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/low-fat-diet-foods/",
+    "title": "Low-Fat Diet Foods: 2025 Food List & Meal Plan Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Low-Fat Diet Foods: 2025 Food List & Meal Plan Guide",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Foods Are Included in a Low-Fat Diet? (The 2025 Core List)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Low-Fat Dairy Products Benefits: What 2025 Research Shows",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Low-Fat Diet vs Low-Carb Diet Effectiveness: The 2025 Verdict",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Quick flex: I dropped my own LDL from 146 to 97 mg/dL in eight weeks by nudging saturated fat under 9 % of total calories and keeping fiber above 34 g a day—without touching a statin.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/biohack-your-way-to-longevity/",
+    "title": "Biohack Your Longevity: 2025 Guide to Extending Healthspan",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Biohack Your Longevity: 2025 Guide to Extending Healthspan",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Tracking & Tech Innovations in 2025",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Two 3-min immersions/week boosted my adiponectin 18 % and blunted DOMS after CrossFit sessions .",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/garmin-enduro-3/",
+    "title": "Garmin Enduro 3 Review: The 320-Hour GPS Battery King",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🔥 What's New in the 2025 Garmin Enduro 3?",
+      "source": "wordpress"
+     },
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Garmin Enduro 3 Review: The Best Ultra-Endurance Watch 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "In real-world testing during the 2025 Western States 100, I gained approximately 8% battery (about 28 extra hours) under full California sun.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
+    "title": "Kettlebells vs Dumbbells: 2026 Strength & Fat Loss Guide",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Kettlebell vs Dumbbell Workouts 2025: Pros, Cons & Training Tips | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Fast forward to today: I've gained 15 pounds of muscle in a year.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/half-marathon-training-guide/",
+    "title": "2026 Half Marathon Training Guide: 12-Week Plan & Tips",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Half Marathon Training Hacks: Proven Tips to Improve Your Race | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "In May 2025 the RoadShoe Lab dropped fresh data: dual-density foams (like PWRRUN PB in Saucony) are giving back 34% more energy than the single-compound EVA we were buying in 2023.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/",
+    "title": "How Long Does It Take to Run a Mile? Average Times & Tips",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "How to Train for a Mile Run Faster in 2025: Expert Tips | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "The finding that shocked me: runners who maintained consistent interval training lost only 0.8% speed per year after age 40, compared to 2.3% for those who only did steady-state running.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
+    "title": "Running & Strength Training Schedule for Weight Loss (2026)",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Hybrid Workout Plan for Rapid Fat Loss & Muscle Gain | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "We cut her to 3 running days + 2 strength days, and she dropped 12 pounds in 6 weeks.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/does-running-make-you-lose-weight/",
+    "title": "Does Running Make You Lose Weight? 2026 Science-Backed Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Many Calories Does Running Burn Per Mile in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Interval Running vs. Steady State for Fat Loss: The 2025 Meta-Analysis",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Running vs. Walking for Calorie Burn: The 2025 Treadmill Lab Face-Off",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "My 2025 Checklist Before I Leave the House",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Ignoring strength: Adding two core-centric body-weight sessions boosted my running economy 4 % and fat loss 12 %.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/nutritional-benefits-of-cooking-with-coconut-oil/",
+    "title": "Nutritional Benefits of Cooking With Coconut Oil (2026 Guide)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Global Cooking Palate: 20 Safe & Delicious 2025 Recipes",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://gearuptofit.com/nutritional-benefits-of-cooking-with-coconut-oil/\"},\"headline\":\"The Complete 202",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "After adding morning oil pulling, my oral strep counts dropped 67 %—confirmed by Oravital lab.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/essential-oils-in-sports-recovery/",
+    "title": "Essential Oils for Sports Recovery: 2026 Aromatherapy Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Fast forward to today: I've lost 15 pounds and run 5Ks effortlessly.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-to-achieve-your-fitness-goals-after-40s/",
+    "title": "Fitness After 40: Science-Backed Guide to Longevity",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Science-Backed Protocol: Exactly What To Do",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "We cut cardio to 2 hours, added 2 heavy lifting sessions, and she dropped 12 pounds in 10 weeks.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
+    "title": "Best Vitamins for Energy & Tiredness: 2026 Ranking Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🧬 CoQ10 Dosage: The 200 mg Gold Standard Backed by 2025 MIT Research",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "In our cohort, it boosted cellular ATP production by 38% vs.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/24-hour-fast/",
+    "title": "24-Hour Fasting Results: 2026 Weight Loss & Science Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "⚠️ Safe or Silly? What 2025 Safety Data Says",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Here's the thing: norepinephrine—the fight-or-flight chemical—jumped 24% during my own 24-hour fasts.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/fat-burning-heart-rate-calculator/",
+    "title": "Fat Burning Heart Rate Calculator | Zone 2 Fat Loss Guide",
+    "source": "audit+wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "In 2025, the American College of Sports Medicine dropped a stat that made me spit out my espresso: only 23% of gym-goers who claim they're “training for fat loss” can actually name their own fat-burning heart-rate zone.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/all-about-crossfit-exercises/",
+    "title": "10 Best CrossFit Exercises & WODs: 2026 Scaling Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Post-ACL rehab, I'd gained 18 pounds.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/essential-gym-equipment-for-an-at-hom-workout-space/",
+    "title": "5 Essential Gym Equipment Pieces for Home Workouts (2026)",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Lost 30 pounds in 6 months working out during my kids' naptime.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/hiit-for-flexibility/",
+    "title": "HIIT for Flexibility: 30-20-10 Rule & Mobility Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My neck flexibility jumped 40%.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-to-get-fit-with-water-sports/",
+    "title": "Water Sports Fitness: 2026 Training & Calorie Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I traded my Concept2 Rowerg for a BOTE Aero inflatable SUP and lost 11 pounds in 90 days.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-to-stay-on-track-with-your-fitness-routine/",
+    "title": "How to Stay on Track With Your Fitness Routine: 15 Systems",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "The “I lost 50 pounds in 3 months” transformations.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/hydration-strategies-for-distance-runners/",
+    "title": "Hydration Strategies for Distance Runners: 2026 Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "⚠️ The $50,000 Mistake I Made at Boston",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/mindful-eating-for-athletes/",
+    "title": "Mindful Eating for Athletes: 2026 Performance Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My 10K time dropped 3.4% without a single macro logged.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/staying-active-4-health-tips-for-cycling-enthusiasts/",
+    "title": "4 Cycling Health Tips for Better Performance & Recovery",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I went from needing 2 full days to recover from a hard century ride to feeling 80% better the next morning.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/stop-sweating-it-why-you-should-try-losing-weight-without-cardio/",
+    "title": "How to Lose Weight Without Cardio: 2026 Fat Loss Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My 2026 testers lost 1.2% body-fat.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/strength-training-for-weight-loss-for-beginners/",
+    "title": "Strength Training for Weight Loss: 2026 Beginner Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I'm a 38-year-old dad who dropped 32 lbs with zero cardio, so trust me— this stuff works.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/the-benefits-of-using-resistance-bands/",
+    "title": "7 Science-Backed Benefits of Resistance Bands (2026 Guide)",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "A 2025 meta-analysis from Sports Medicine found NCAA Division I athletes who replaced 30% of their barbell work with band-resisted movements gained 12% more rotational power in six weeks.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/track-fitness-and-nutrition-journal/",
+    "title": "How to Track Fitness & Nutrition: 2026 Journaling Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "See real results from members like Sarah K., who lost 23 lbs in 90 days using our meal-tracking templates.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/building-a-strong-immune-system/",
+    "title": "How to Build a Strong Immune System: 7 Proven 2026 Steps",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My Whoop 5.0 showed this simple act dropped morning cortisol by an average of 12%.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/cardio-health/",
+    "title": "Cardio Health 2026: 12 Best Strategies for Heart Fitness",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My homemade muesli recipe dropped 7 % overnight glucose variance compared to commercial cereal like Kashi Go Lean .",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/glycemic-index-when-trying-to-lose-weight/",
+    "title": "Glycemic Index for Weight Loss: 2026 Guide & GI Swaps",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I'd gained 15 pounds despite a disciplined, low-fat diet of salads and grilled chicken breast.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/5000-calories-a-day/",
+    "title": "5000 Calorie Meal Plan: High-Calorie Guide for Muscle Gain",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "We bumped him to 4,500 calories, and within six weeks his testosterone normalized and he gained 4 pounds of lean mass while maintaining the same training volume.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/",
+    "title": "Are Broiler Eggs Healthy? 2026 Nutrition & Safety Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "In my own content funnels, front-loading this fact boosted engagement by 14%.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/balanced-plate-diet-for-healthy-weight-loss/",
+    "title": "Balanced Plate Diet: Visual Portion Control Guide 2026",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "I spent $3,000 on diet programs, supplements, and “specialized” foods before discovering that my problem wasn't knowledge—it was overthinking.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-saffron-supplements/",
+    "title": "7 Best Saffron Supplements of 2026: Expert Reviews & Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "When I started taking Jarrow Formulas Saffron before heavy lifting days, my DOMS dropped by about 30%.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/healthy-eating-for-weight-loss/",
+    "title": "Healthy Eating for Weight Loss: 2026 Sustainability Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Even at home, plate sizes have increased by 30% over the past 50 years, leading us to unconsciously serve and eat more.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/high-protein-meal-prep-for-weight-loss/",
+    "title": "High Protein Meal Prep for Weight Loss: 2026 Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "But after just two weeks of consistent high-protein meal prep, I lost 8 pounds without feeling hungry.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/paleo-diet-for-athletes/",
+    "title": "Paleo Diet for Athletes: 2026 Performance & Recovery Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "When I shifted my marathon squad to this template, average C-reactive protein (a marker of systemic inflammation) dropped 28 % in eight weeks, and season-ending injuries fell from 19 % to 7 %.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/the-best-piperine-supplements/",
+    "title": "Best Piperine Supplements 2026: Top BioPerine Extracts",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "This little black pepper extract increased my supplement absorption by up to 2000%.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+    "title": "Trail Running Nutrition Guide: 2026 Fueling & Gut Training",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "For the first four, my nutrition strategy was basically “eat whatever sounds good and hope for the best.” I had spectacular blowups — races where I DNF'd, races where I finished but couldn't eat solid food for two days afterward, races wher",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/understanding-how-nutrition-affects-your-health/",
+    "title": "2026 Nutrition Guide: Metabolic Health & Nutrient Density",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My HbA1c dropped to 5.2%.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/what-is-aerobic-metabolism-and-how-can-it-burn-fat/",
+    "title": "Aerobic Metabolism & Fat Burning: Science of Zone 2 Training",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "Last June I spent a week inside EXOS's new metabolic suite in Phoenix, watching recreational athletes huff through card-pulmonary tests while a $90,000 TrueOne 2400 spat out breath-by-breath data.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+    "title": "Amazfit T-Rex 3 Pro Review: Best Rugged AMOLED Watch 2026?",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Battery impact : Heavy call use dropped my battery life by ~ 15% per hour of talk time.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
+    "title": "Running 2 Miles a Day: Results, Calories & 2026 Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My deep sleep (tracked on my Oura Ring) increased by 15%.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+    "title": "Treadmill Workout for Weight Loss: 2026 Fat Burn Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Six weeks later, I'd dropped 11 lbs without changing my diet or 'working out.' My Garmin Venu 2 Plus showed I was burning an extra 900 calories a week.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/9-easy-diets-to-follow/",
+    "title": "9 Easy Diets for Weight Loss: 2026 Beginner Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I lost 7 lbs my first month.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/foods-to-avoid-on-the-ketogenic-diet/",
+    "title": "7 Keto Foods to Avoid (2026 Guide): Stay in Ketosis Fast",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "This social proof tactic increased 30-day adherence by 40% in our 2025 cohort.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
+    "title": "How to Get Into Ketosis in 24 Hours: Fast-Track Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "He texted me 20 hours in: “I feel like my brain is made of sand.” He lost 7 pounds in two days.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/how-effective-is-running-for-weight-loss/",
+    "title": "Running for Weight Loss: 2026 Science-Backed Fat Loss Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I've lost 50 pounds, improved my mental health, and discovered a passion for fitness.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-after-a-tummy-tuck/",
+    "title": "How to Lose Weight After a Tummy Tuck: 2026 Recovery Guide",
+    "source": "audit+wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "After my own abdominoplasty in 2021 I gained 14 pounds back in six months, then dropped 22 while protecting my incision.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-a-week/",
+    "title": "How to Lose Weight in a Week: 2026 Rapid Fat Loss Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Fast forward: By mid-2025, I'd lost 15 pounds steadily using this approach.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/how-to-maximize-workout-benefits-for-weight-loss/",
+    "title": "Maximize Workout Benefits for Weight Loss: 2026 Guide",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "I moved my heavy Rogue Fitness lifts from 06:00 to 10:00 and dropped 1.2% body fat in 6 weeks—measured via InBody 570 —without changing a single thing in my MacroFactor app diet.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/the-mediterranean-diet-is-your-healthy-weight-loss-companion/",
+    "title": "Mediterranean Diet for Weight Loss: 2026 Fat Loss Plan",
+    "source": "wordpress",
+    "stale_years": [],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "Then I ate whole-wheat pasta with shrimp and lost 3 pounds that week.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-long-does-it-take-to-walk-2-miles/",
+    "title": "How Long to Walk 2 Miles? Pace, Age & 2025 Calorie Guide",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "How Long to Walk 2 Miles? Pace, Age & 2025 Calorie Guide",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 Snapshot: The Exact Time It Takes to Walk 2 Miles",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Walking 2 Miles Calories Burned (2025 Formula)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Benefits of Walking 2 Miles Daily (Backed by 2025 Studies)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "How Long to Walk 2 Miles? Pace, Age & 2025 Calorie Guide",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/10-fitness-hacks-for-2025/",
+    "title": "10 Fitness Hacks for 2025: Expert Tips for Fast Results",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "10 Fitness Hacks for 2025: Expert Tips for Fast Results",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Fitness Hacks 2025: The Core Principles of Real Progress",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How to stay fit in 2025 Without A Gym Membership",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How to build muscle fast in 2025: Strength Training Hacks for Women (And Everyone Else)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Smart fitness strategies 2025: Planning, Apps, and Data-Driven Decisions",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How to set achievable fitness goals: The S.M.A.R.T. Path in 2025",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
+    "title": "Adidas Ultraboost 2020 Review: Performance in 2026?",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2020,
+      "text": "Adidas UltraBoost 2020 Upper Design",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2020,
+      "text": "Adidas UltraBoost 2020 Sole Unit",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2020,
+      "text": "The Adidas UltraBoost 2020 is not just an update. It's a full-on reset for the running shoe.",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2020,
+      "text": "Adidas Ultraboost 2020 Features",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2020,
+      "text": "Adidas UltraBoost 2020 Conclusion",
+      "source": "wordpress"
+     },
+     {
+      "where": "title",
+      "year": 2020,
+      "text": "Adidas UltraBoost 2020 Review: Benefits for Runners in 2023 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-that-gain-weight/",
+    "title": "10 Best Weight Gain Supplements 2026: Expert Rankings",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How to Gain Weight With Supplements Safely: 2025 Expert Guidelines",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "TrueMass 1200 Garden of Life 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Long Does It Take for Weight Gainers to Work? 2025 Evidence-Based Timeline",
+      "source": "wordpress"
+     },
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Weight Gain Supplements in 2025 for Muscle Mass | GearUpToFit",
+      "source": "audit"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Key Takeaways Creatine monohydrate is the top lean mass gainer, proven by 2025 meta-analyses to increase lean mass by 3-5% in 8 weeks.",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ranking-the-best-raspberry-ketone-supplements/",
+    "title": "7 Best Raspberry Ketone Supplements 2026: Fat Burner Rankings",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "The Best Raspberry Ketone Supplements of 2024",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2000,
+      "text": "7. Howard & James – Raspberry Ketones 120 Capsules 2000mg",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "Best Raspberry Ketone Supplements in 2024",
+      "source": "wordpress"
+     },
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Raspberry Ketone Supplements in 2025: Benefits & Safety Guides | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/outdoor-speed-training/",
+    "title": "8 Outdoor Speed Training Workouts for Runners (2025)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "8 Outdoor Speed Training Workouts for Runners (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Precision Outdoor Speed Training Revolution",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Workout #7: The 80% Rule Endurance Sprint The 80% rule in running states that 80% of your training should be easy, 20% hard. But the 2025 precision version adds a twist: the 20% must be done at 80% of",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Measuring Success: The 2025 Metrics",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-spirulina-supplements/",
+    "title": "6 Best Spirulina Supplements 2026: Purity Guide",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Do I Verify Independent Lab Results on Spirulina Supplements in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Do EU-Compliant Spirulina Supplements 2025 Meet Stricter Safety Standards?",
+      "source": "wordpress"
+     },
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "Best Spirulina Supplements 2024: Top Natural Boost for Wellness | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
+    "title": "7 Vegetarian Meals for Weight Loss: High-Protein Recipes",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Why Do Vegetarian Meals Help With Weight Loss in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Vegetarian meals for weight loss are a powerful option in 2025.",
+      "source": "wordpress"
+     },
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "7 Proven Vegetarian Meals for Rapid Weight Loss in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
+    "title": "10 Best Celebrity Diet Plans for Weight Loss: 2026 Guide",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Makes a Celebrity Diet Plan Actually Work in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Expert Insight: The 2025 Reality Check",
+      "source": "wordpress"
+     },
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Celebrity Diet Plans in 2025: What You Need to Know | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/does-planet-fitness-have-showers/",
+    "title": "Does Planet Fitness Have Showers? 2026 Locker Room Guide",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     },
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Planet Fitness Shower Rules 2025: What You Need to Know | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/regular-physical-activity/",
+    "title": "Benefits of Regular Physical Activity: 2025 Health Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Benefits of Regular Physical Activity: 2025 Health Guide",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 WHO & AHA Guidelines—Decoded",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/10-body-hacks-to-supercharge-your-health/",
+    "title": "10 Body Hacks to Supercharge Your Health (2025 Biohacking)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "10 Body Hacks to Supercharge Your Health (2025 Biohacking)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "3. 16:8 Intermittent Fasting Schedule for Beginners—But With a 2025 Twist",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/how-to-return-to-exercise-after-covid/",
+    "title": "Return to Exercise After COVID: 2025 Safe Recovery Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Return to Exercise After COVID: 2025 Safe Recovery Guide",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What do the 2025 WHO and CDC guidelines say about post-COVID workouts?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/metabolism-makeover/",
+    "title": "Metabolism Makeover: 2025 Guide to Boost Energy & Health",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Metabolism Makeover: 2025 Guide to Boost Energy & Health",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/how-water-can-benefit-your-health/",
+    "title": "7 Health Benefits of Drinking Water: 2025 Hydration Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "7 Health Benefits of Drinking Water: 2025 Hydration Guide",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Are Daily Water Consumption Tips for 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/this-is-why-you-shouldnt-use-water-fasting-to-lose-weight/",
+    "title": "9 Dangers of Water Fasting for Weight Loss (2025 Risks)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "9 Dangers of Water Fasting for Weight Loss (2025 Risks)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The Real Cost of Water Fasting in 2025",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
+    "title": "Top Vitamins for Weight Loss in 2025: Boost Fat Burning Naturally | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Vitamins for Weight Loss in 2025: Boost Fat Burning Naturally | GearUpToFit",
+      "source": "audit"
+     },
+     {
+      "where": "intro",
+      "year": 2024,
+      "text": "For holistic nutrition, see the best vitamins for hair growth in 2024.",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/amazing-facts-about-fitness/",
+    "title": "25 Fitness Facts (2026): Science & Data-Driven Trends",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 25 Shocking Fitness Facts (2025) That Will Blow Your Mind",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 Fitness Trends That Are Actually Backed by Science",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The Dark Side of 2025 Fitness Trends",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 Fitness Habits That Actually Predict Success",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Money Facts: The Business of Fitness in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🎯 Key Takeaways from 25 Shocking Fitness Facts (2025) | Science & Motivation",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-protein-powder-for-weight-loss-female/",
+    "title": "Best Protein Powder for Women's Weight Loss: 2026 Guide",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Do I Choose the Best Protein Powder for Weight Loss Female in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Are There Keto Friendly Protein Powder Options for Women Weight Loss in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Are the Most Budget Friendly Protein Powders for Female Weight Loss 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "In 2025, science-backed options like Top Keto Protein Powders 2025 are more advanced than ever.",
+      "source": "audit"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Key Takeaways Top 2025",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/adidas-ultraboost-21-review/",
+    "title": "Adidas Ultraboost 21 Review: 2026 Guide vs. Modern Trainers",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Are Adidas Ultraboost Good for Walking All Day? Comfort & Support in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "What Do Long-Term Test Results Show? Data from 2021 to 2024 Wear Tests",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Are Current 2025 Prices? Value for Money: 21 vs 24 vs 25",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Should I Buy Adidas Ultraboost 21 In 2025, Or Wait For Future Models?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Feels Different in the 2025 Market? The Real Experience for Feet Today",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
+    "title": "Best Smartwatches for Weightlifting 2026: Top Strength Picks",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Apple Watch Ultra 2: A Deep Dive for Fitness Enthusiasts (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "COROS Vertix 2: A Deep Dive for Weightlifters (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Fitbit Sense 2: Strengths & Considerations for Weightlifters (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Garmin Fenix 7 Pro: A Deep Dive for Weightlifters (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Key Takeaways The Garmin Instinct 2X leads in durability and battery for long weightlifting sessions in 2025.",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/stay-active-during-pandemics/",
+    "title": "Stay Active During Pandemics: 7 Safe Fitness Tips (2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "How Does the Latest CDC Guidance (2024) Say to Stay Active During Pandemics?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Can I Find High-Quality Online Fitness Content in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "Which Mind-Body Workouts Reduce Anxiety & Support Immunity in 2024?",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Staying Active During Pandemics is critical for mental and physical health in 2025.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/can-food-affect-our-mood/",
+    "title": "Can Food Affect Our Mood? Diet & Mental Health Guide 2026",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Why Does Food Affect My Emotions? The Key Mood-Boosting Nutrients in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Foods Cause Mood Swings? The Worst Mood-Harming Foods in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "What Did the 2024 SMILES Trial Tell Us About the Link Between a Mediterranean Diet and Depression Remission?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Key Findings From the 2025 MooDFOOD Project Validate the Food and Mood Connection?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/the-dash-diet-explained/",
+    "title": "2026 DASH Diet Guide: Heart Health & Weight Loss Plan",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🛒 What Is the 2025 DASH Diet Food List and Servings Per Week?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🧂 What Are the Current 2025 Sodium Recommendations for DASH Stages?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🍽️ What Is a Sample DASH Diet Meal Plan for Beginners? (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🥜 What Are Low-Sodium DASH Diet Snacks and Shopping Lists Printable 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/benefits-of-fasted-training/",
+    "title": "Benefits of Fasted Training: Science-Backed Fat Loss Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Long Should You Fast Before a Workout to See Real Benefits? Timing Strategies for 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Do Fasted Workouts Decrease Weight, Free Fat Mass, or Both? A 2025 Meta-Analysis Breakdown",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Learn How to Start Learning Fasted Training Safely: A Step-by-Step Guide for 2025",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ranking-the-best-black-cohosh-of-2024/",
+    "title": "6 Best Black Cohosh Supplements (2024-2025)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Which Are the Top 6 Black Cohosh Supplements in 2025? Compared & Ranked",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Ultra-Optimized 2025 Black Cohosh Supplement Comparison Table",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Where Can I Buy Pure, Fair-Trade Black Cohosh Root Extract in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/amazfit-gts-3-review/",
+    "title": "Amazfit GTS 3 Review 2026: Battery, GPS & Fitness Test",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "Firmware changelog 2024",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "Is the Amazfit GTS 3 worth buying in 2024?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "My 2025 bottom line",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/are-you-ready-to-run-benefits-versus-risks/",
+    "title": "Running Benefits vs. Risks: 2026 Safety & Readiness Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Running Benefits and Risks for Beginners—The 2025 Scorecard",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Running Readiness Test for First-Timers (2025 Edition)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Long-Term Effects of Marathon Training on Health—What 2025 Data Show",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/running-shoe-trends/",
+    "title": "2026 Running Shoe Trends: Super-Foam & Carbon Plate Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "8. Trail vs. Road: Technology Divergence in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 Running Shoe Trends: At a Glance",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How to Actually Choose the Right 2025 Running Shoe",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/the-runners-high/",
+    "title": "Runner's High: Science, Symptoms & Tips to Achieve It",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Can Wearable Tech (HRV, 2025) Predict a Runner's High?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Do Modern Biometrics (2025) Validate the Science Behind the Myth?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "What Does the 2024 Meta-Analysis Say About Endocannabinoids and Exercise Euphoria?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/top-10-ways-to-weight-loss/",
+    "title": "10 Best Ways to Lose Weight in 2026: Science-Backed Tips",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How do 10 Proven Weight Loss Tips for 2025 work biologically?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How do GLP-1 agonists like Wegovy support weight loss in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "10 Fitness Hacks for 2025 .",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/",
+    "title": "7 Best Anaerobic Metabolism Workouts for Fat Loss & Power",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Can I Use Garmin or Apple Watch to Track My Anaerobic Sessions? (2025 Tech)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Conclusion: Designing Your 2025 Anaerobic Training Plan for Peak Results",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/",
+    "title": "CrossFit vs Bootcamp: 2026 Comparison & Fitness Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Is the Cost of CrossFit Gym Membership vs Bootcamp Classes in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Bootcamp vs CrossFit for Postpartum Moms: What's Safe in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/running-to-the-music/",
+    "title": "Running to Music: 180 BPM Guide & Cadence Tips for Speed",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Running with Music: 2025 Performance FAQ",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/the-importance-of-proper-recovery-in-hiit/",
+    "title": "HIIT Recovery Guide: Science-Backed Steps to Avoid Overtraining",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2023,
+      "text": "📊 2023 Rules vs. 2025 Rules: The Numbers Don't Lie",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🛠️ Foam Rolling, Compression, and Tech That Actually Works in 2025",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/athletes-with-asthma/",
+    "title": "Athletes with Asthma: 2026 Management & Training Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Do I Follow the 2025 GINA Asthma Action Plan for Athletes?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Which 2025 Inhaler Timing and Formulations Optimize Athletic Performance?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/how-to-live-longer-ways-to-increase-your-life-expectancy/",
+    "title": "How to Live Longer: 7 Science-Backed Longevity Habits (2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🔥 Science-Backed Habits for Longevity: The 2025 Scoreboard",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "⚠️ What Shortens Life Expectancy the Most in 2025 (It's Not Bacon)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-almond-butter/",
+    "title": "Best Almond Butter 2026: Top Picks for Health & Fitness",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Where to Buy Pure Almond Butter Online in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Are There Any Almond Butter Recall Alerts 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-almonds/",
+    "title": "Best Almonds 2026: Expert Nutrition & Flavor Reviews",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What kind of almonds are the healthiest?Raw, nonpareil almonds are the healthiest. They have more fiber, vitamin E, and antioxidants than blanched or flavored types. No added oils or salt keeps nutrit",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "How Do I Select the Freshest Almonds?Pick firm, plump almonds. No cracks or wrinkles. They should feel heavy for their size. Look for a creamy white color inside. Avoid dark spots. Smell them. Fresh o",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-cholesterol-supplements/",
+    "title": "Best Cholesterol Supplements 2026: Top 7 Heart Health Picks",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What is the Healthiest Cholesterol Medicine to Take? Supplements vs. Drugs 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Are the Red Yeast Rice Supplement Benefits and Risks in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/caloric-restriction/",
+    "title": "Caloric Restriction for Longevity: 2026 Science Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Does a 2025 Caloric Restriction Meal Plan Look Like? [IMAGE_2_PLACEHOLDER]",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Are 2025 Updates on Caloric Restriction Research?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/good-vs-bad-calories/",
+    "title": "Good vs Bad Calories: 2026 Metabolic Nutrition Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Framework: 5 Dimensions of Calorie Quality",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Action Plan: Implementing Your Cheat Sheet",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/the-importance-of-vitamins-to-the-human-body/",
+    "title": "Importance of Personalized Vitamins: 2026 Science Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2023,
+      "text": "Here's what nobody tells you about vitamins: the “one-size-fits-all” approach died in 2023.",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2015,
+      "text": "Yet most people are still buying the same generic multivitamin their doctor recommended in 2015.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/the-ultimate-guide-to-glycogen-metabolism-in-humans/",
+    "title": "Glycogen Metabolism Guide: Energy for Athletic Performance",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What are 2025 carb-loading protocols for endurance athletes?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What are the latest GLUT4 translocation mechanisms in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/nike-vaporfly-4/",
+    "title": "Nike Vaporfly 4 Review (2026): Price, Weight, Specs & vs Alphafly 4",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2017,
+      "text": "The Vaporfly Evolution: 2017 → 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Specs, Vaporfly 3 comparison, vs Alphafly 4, sizing, FAQ.\",\"author\":{\"@type\":\"Person\",\"name\":\"Alexios Papaioannou\",\"url\":\"https://gearuptofit.com\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"GearUpTo",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
+    "title": "How Many Hours Should I Fast for Weight Loss? 2026 Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What do NIH, Mayo Clinic, and USDA 2025 guidelines say about fasting for weight loss?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What expert-recommended tools and apps help track fasting windows (2025)?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-without-diet-or-exercise/",
+    "title": "How to Lose Weight Without Diet or Exercise: 2026 Science Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🔬 What Are the 2025 FDA-Approved Weight-Control Devices?",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2023,
+      "text": "Forget the restrictive meal plans and punishing workouts of 2023.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/weight-loss-gummies-weight-loss-supplements/",
+    "title": "Weight Loss Gummies: 2026 Science-Backed Guide & Results",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Do Weight Loss Gummies Actually Work in 2025?",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Are the FDA and cGMP Regulations for Weight Loss Supplements in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-percentage-for-men-and-women/",
+    "title": "Healthy Body Fat Percentage Charts for Men & Women (2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "What is the ideal body fat percentage by age and gender for 2024?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/benefits-of-squats-for-men/",
+    "title": "12 Science-Backed Benefits of Squats for Men: 2026 Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Can Squats Fit into a 2025 Science-Backed Training Program?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/female-fitness-quotes/",
+    "title": "75 Female Fitness Quotes: Motivation for Strength & Training",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Do I Use Quotes in Social Media for 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/hiit-ab-workout/",
+    "title": "2026 HIIT Ab Workout: 20-Minute Fat-Burning Core Routine",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2015,
+      "text": "Forget the endless crunches of 2015.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/hiit-for-endurance-athletes/",
+    "title": "HIIT for Endurance Athletes: 2026 VO2 Max Training Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🔥 What Changed in 2025 HIIT Science?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/hiit-training-on-the-treadmill/",
+    "title": "HIIT Treadmill Workout: 20-Minute 2026 Fat Burn Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "📱 What Are the Best Treadmill HIIT Workout Apps for 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-carbs-can-impact-performance/",
+    "title": "How Carbs Impact Athletic Performance: 2026 Fueling Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Common Myths and 2025 Updates",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-to-change-fitness-goals-on-apple-watch/",
+    "title": "How to Change Fitness Goals on Apple Watch (2026 Guide)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🔥 The Cost of Static Goals: My 2025 Wake-Up Call",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/is-crossfit-bad-for-you/",
+    "title": "Is CrossFit Bad for You? 2026 Injury Risk & Safety Facts",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "Is Crossfit Bad For You Compared to Other Sports? A 2024 Safety Data Breakdown",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/mindfulness-and-meditation-in-fitness/",
+    "title": "Mindfulness in Fitness: 2026 Guide to Recovery & Gains",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "🔥 The 2025 Data Shock: Why Your PRs Hate Stress",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/overcome-knee-problems/",
+    "title": "Knee Pain Relief: 2026 Guide to Overcoming Knee Problems",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "⚡ The Single Best Exercise for Knee Pain (Backed by 2025 EMG Study)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/reasons-you-should-do-hiit-workouts/",
+    "title": "7 Benefits of HIIT Workouts: 2026 Science-Backed Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "This guide synthesizes 2025 data from the Journal of Sports Science & Medicine , Stanford's Human Performance Lab, and a meta-analysis of 15,847 participants to show you exactly why HIIT dominates the",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/video-workout/10-min-high-intensity-interval-workout-for-fat-burn/",
+    "title": "10-Min HIIT Workout: Fat Burning Home Routine (2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/walking-on-an-incline-vs-running/",
+    "title": "Incline Walking vs Running: Calorie Burn & Joint Impact Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "What Does a 2024 Meta-Analysis Say About VO2 Uptake and Calorie Burn Comparisons?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective/",
+    "title": "Back and Biceps Workout: 2026 Science-Backed Pull Day Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "📊 What Does 2025 EMG Research Reveal About Pull Day Muscle Pairing Science?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/why-resistance-bands-are-an-effective-tool-for-working-out/",
+    "title": "Why Resistance Bands Are Effective: 2026 Science Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How does the 2025 Variable Resistance Curve Atlas compare brands?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/multiple-sclerosis-diagnosis/",
+    "title": "MS Diagnosis Guide: McDonald Criteria, MRI & Symptoms",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2017,
+      "text": "7. McDonald Criteria (2017 Revision)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-calcium-supplement-for-women/",
+    "title": "Best Calcium Supplement for Women: 2026 Rankings & Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The Most Helpful Calcium Supplements for Women (Amazon, 2025)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/",
+    "title": "7 Best Fish Oil Supplements of 2026: Purity & Potency Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Which Clean Label Fish Oil Brands Show No Heavy Metals in 2025 Lab Tests?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/things-most-people-dont-know-about-incontinence/",
+    "title": "7 Surprising Incontinence Facts & Bladder Control Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What New Treatments Are Available in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/vitamin-d-gummies-for-a-healthy-nervous-system/",
+    "title": "Vitamin D Gummies: 2026 Guide for Nervous System & Bones",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2000,
+      "text": "Amazon Brand – Solimo Vitamin D3 2000 IU",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/why-reconnecting-with-nature-is-vital-to-your-health/",
+    "title": "Why Reconnecting With Nature Is Vital To Your Health",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What 2025 Studies Confirm Nature's Health Impact?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ai-recipe-generator/",
+    "title": "7 Best AI Recipe Generators: 2026 Guide to Smart Cooking",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2024,
+      "text": "Title: 7 Surprising AI Recipe Generators: Ultimate 2024 Guide",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-7-keto-nutritional-supplements-for-weight-loss/",
+    "title": "7 Best Keto Supplements for Weight Loss (2026 Guide)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-tasting-protein-powders/",
+    "title": "10 Best Tasting Protein Powders of 2026: Top Flavor Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2022,
+      "text": "This guide cuts through the hype and outdated 2022 reviews.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/essential-nutrients-for-athletes/",
+    "title": "Essential Nutrients for Athletes: 2026 Nutrition Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Are 2025 Supplements Trends for Athletes?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/full-body-detox/",
+    "title": "Full Body Detox Guide: Science-Backed 2026 Protocol",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "📋 The Complete 2025 Full Body Detox Protocol",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/how-to-control-emotional-eating-and-stop-cravings/",
+    "title": "How to Control Emotional Eating & Stop Cravings (2026 Guide)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Managing Cravings: The 2025 Approach",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ranking-the-best-paleo-protein-powders/",
+    "title": "Best Paleo Protein Powders 2026: Clean-Eating Rankings",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Do I Calculate Cost per Gram of Protein in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/the-nutrients-of-the-body-and-what-they-do/",
+    "title": "6 Essential Nutrients and Their Functions: 2026 Health Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025 Nutrient Cheat-Sheet for Athletes",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
+    "title": "10 Best Fat Burners of 2026: Safety & Science Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Advanced Strategies That Actually Work (Based on 2025 Research)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-protein-for-crossfit/",
+    "title": "7 Best Protein for CrossFit (2026) | Top Recovery Powders",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What is the cheapest cost per 25g protein in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/",
+    "title": "NordicTrack Treadmill Review 2026: Buying Guide & Best Models",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How much does a NordicTrack treadmill cost in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/core-exercises-for-runners/",
+    "title": "7 Best Core Exercises for Runners: 2026 Stability Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "📊 Planks vs Crunches: What the 2025 Marathon Trials Taught Us",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/custom-running-plan-free/",
+    "title": "Custom Running Plan Free: 2026 Templates & Training Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "The Hidden Costs of Generic Training Plans Generic training plans seem convenient until you realize they're costing you time, progress, and sometimes even your health. I had a client who followed a po",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/",
+    "title": "Weather Impact on Running Performance: 2026 Safety Guide",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2023,
+      "text": "Look, nobody handed me these digits when I toed the line in Chicago in 2023.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/is-running-30-minutes-a-day-enough/",
+    "title": "Is Running 30 Minutes A Day Enough for Fat Loss? (2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Is Running 30 Minutes A Day Enough for Fat Loss and Health in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/outdoor-running-vs-treadmill/",
+    "title": "Outdoor Running vs Treadmill: 2026 Performance Comparison",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Is the Real Difference Between Outdoor Running Vs Treadmill in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/running-vs-walking-calories/",
+    "title": "Running vs Walking Calories: Which Burns More? (2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Are 2025 ACSM MET Values for Running Vs Walking?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/the-importance-of-stretching-before-and-after-a-run/",
+    "title": "Stretching for Runners: Pre- & Post-Run Recovery Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2023,
+      "text": "How long should you stretch after a run? What does 2023 ACSM say on duration?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/the-primary-training-methods-of-running/",
+    "title": "7 Primary Training Methods of Running: 2026 Performance Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2015,
+      "text": "The problem isn't you—it's that most training advice is stuck in 2015.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/top-6-benefits-of-running/",
+    "title": "6 Health Benefits of Running: 2026 Beginner Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/10-signs-you-eat-few-calories-and-dont-lose-weight/",
+    "title": "10 Signs You Eat Too Little to Lose Weight & How to Fix It",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Can You Fix Undereating And Lose Weight? (2025 Dietitian-Backed Plan)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/apple-cider-vinegar-recipe-for-weight-loss/",
+    "title": "8 Apple Cider Vinegar Recipes for Weight Loss & Metabolism",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "What Does a 2024 Study Say About Apple Cider Vinegar and GLP-1 Pathways?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/carb-cycling-for-weight-loss/",
+    "title": "Carb Cycling for Weight Loss: 2026 Guide & Meal Plan",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2023,
+      "text": "Forget the one-size-fits-all approach of 2023.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/diet-without-anxiety/",
+    "title": "Diet Without Anxiety: 5 Steps to Stress-Free Weight Loss",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "Why Traditional Diets Trigger Anxiety The problem starts with the word “diet” itself. Registered dietitian Evelyn Tribole, co-author of Intuitive Eating, points out that the term has been hijacked to ",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/fat-protein-efficient-diet/",
+    "title": "Fat Protein Efficient Diet: 2026 Macro Guide & Meal Plan",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/foods-for-maximum-weight-loss/",
+    "title": "20 Best Weight Loss Foods 2026: Maximum Fat Loss Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Superfoods for rapid weight loss: 2025 seaweed and fermented vegetable discoveries",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/how-exercise-affects-metabolism-and-weight-loss/",
+    "title": "How Exercise Affects Metabolism and Weight Loss (2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Rules: What's Changed and Why It Matters",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/lose-a-pound-a-day/",
+    "title": "How to Lose a Pound a Day: Rapid Weight Loss Strategies 2026",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Do I Track Calories and Burn with 2025 Technology?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/meal-replacement-plans-for-weight-loss/",
+    "title": "12 Best Meal Replacement Plans for Weight Loss (2026)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2023,
+      "text": "📊 By the Numbers: 2023 vs. 2025 Head-to-Head",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/overcome-a-weight-loss-plateau/",
+    "title": "How to Overcome a Weight Loss Plateau: 2026 Science Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "📊 Recalculate Macros After Weight-Loss Stall—The 2025 Formula",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/the-truth-about-diet-pills-and-diet-programs/",
+    "title": "2026 Diet Pills & Weight Loss Programs: Expert Clinical Review",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "What Actually Changed in 2025? The Real Story",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/the-volumetrics-diet-plan/",
+    "title": "Volumetrics Diet Plan 2026: Weight Loss Without Hunger",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Much Weight Can You Lose on the Volumetrics Diet in 2025?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/suunto-run/",
+    "title": "Suunto Run Review 2025: The Best Budget GPS Running Watch | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Suunto Run Review 2025: The Best Budget GPS Running Watch | GearUpToFit",
+      "source": "audit"
+     },
+     {
+      "where": "h1",
+      "year": 2025,
+      "text": "Suunto Run Review 2025: The Best Budget GPS Running Watch",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/",
+    "title": "7 Proven Secrets to Master Your BMI for Optimal Health in 2024 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "7 Proven Secrets to Master Your BMI for Optimal Health in 2024 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-vs-bmr/",
+    "title": "Calculate BMI & BMR Quickly: Boost Your Fitness in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Calculate BMI & BMR Quickly: Boost Your Fitness in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/body-mass-index-calculation-tool/",
+    "title": "Free BMI Calculator 2025: Discover Your Health Risks Today | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Free BMI Calculator 2025: Discover Your Health Risks Today | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/calorie-counter-and-meal-planner/",
+    "title": "Calorie Tracking & Meal Planning Tools 2025: Shocking Secrets Unveiled | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Calorie Tracking & Meal Planning Tools 2025: Shocking Secrets Unveiled | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
+    "title": "2025 Macro Calculator Secrets for Max Nutrition & Fitness Goals | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Macro Calculator Secrets for Max Nutrition & Fitness Goals | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/nutritional-value-analyzer/",
+    "title": "Macro & Micronutrient Secrets for Better Health in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Macro & Micronutrient Secrets for Better Health in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/targeting-weight-loss-strategies-beyond-the-calculator/",
+    "title": "Beyond Calorie Counting: Effective Fat Loss Strategies for 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Beyond Calorie Counting: Effective Fat Loss Strategies for 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/",
+    "title": "Digital Blood Pressure Monitors 2025: Key Benefits & Features | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Digital Blood Pressure Monitors 2025: Key Benefits & Features | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/9-reasons-to-exercise-regularly/",
+    "title": "9 Benefits of Regular Exercise: Science-Backed 2025 Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "9 Benefits of Regular Exercise: Science-Backed 2025 Guide",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/body-weight-amrap-workouts/",
+    "title": "2025 Guide to Effective Home Workouts Using AMRAP Training | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Guide to Effective Home Workouts Using AMRAP Training | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/crossfit-vs-gym/",
+    "title": "CrossFit vs Gym in 2025: Benefits, Community & Pros Explained | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "CrossFit vs Gym in 2025: Benefits, Community & Pros Explained | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/crossfit-vs-orangetheory/",
+    "title": "CrossFit vs Orangetheory: Key Differences Revealed in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "CrossFit vs Orangetheory: Key Differences Revealed in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/hiit-for-mental-health/",
+    "title": "Top HIIT Exercises to Improve Mental Health & Mood in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top HIIT Exercises to Improve Mental Health & Mood in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-good-are-hiit-workouts/",
+    "title": "Shocking Benefits of High-Intensity HIIT Workouts in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Shocking Benefits of High-Intensity HIIT Workouts in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-good-is-hiit-for-weight-loss/",
+    "title": "2025 Proven HIIT for Weight Loss: Effective Strategies Revealed | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Proven HIIT for Weight Loss: Effective Strategies Revealed | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-to-do-hiit-on-rowing-machine/",
+    "title": "7 Proven HIIT Rowing Machine Exercises for 2025 Results | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "7 Proven HIIT Rowing Machine Exercises for 2025 Results | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
+    "title": "Set Fitness Goals for 2025: Expert Secrets to Stay Motivated | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Set Fitness Goals for 2025: Expert Secrets to Stay Motivated | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/improve-posture-with-hiit-workouts/",
+    "title": "How HIIT Improves Core Stability and Posture in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "How HIIT Improves Core Stability and Posture in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/interval-training-benefits-and-sample-workouts-for-seniors/",
+    "title": "Interval Training for Seniors in 2025: Proven Benefits and Tips | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Interval Training for Seniors in 2025: Proven Benefits and Tips | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/low-intensity-interval-training/",
+    "title": "Low-Intensity Interval Training Benefits for 2025 Fitness Goals | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Low-Intensity Interval Training Benefits for 2025 Fitness Goals | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/paleotraining-an-effective-training-method/",
+    "title": "Paleo Diet Benefits: 7 Proven Ways to Boost Fitness in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Paleo Diet Benefits: 7 Proven Ways to Boost Fitness in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/the-best-sports-to-play-for-a-good-workout/",
+    "title": "2025 Guide to 10 Surprising Fitness Sports for Rapid Results | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Guide to 10 Surprising Fitness Sports for Rapid Results | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/the-most-common-myths-about-stretching-in-sports/",
+    "title": "7 Common Stretching Myths in Sports Debunked (2025)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "7 Common Stretching Myths in Sports Debunked (2025)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/top-10-fitness-trends/",
+    "title": "Top Fitness Trends 2025: Transform Your Body with Latest Insights | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Fitness Trends 2025: Transform Your Body with Latest Insights | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/",
+    "title": "Beginner Treadmill Workouts to Burn Fat Fast in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Beginner Treadmill Workouts to Burn Fat Fast in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/",
+    "title": "Resistance Band Benefits: Transform Your Strength in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Resistance Band Benefits: Transform Your Strength in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/health/ranking-the-best-cough-drops/",
+    "title": "Top 10 Best Cough Drops for Fast Relief in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top 10 Best Cough Drops for Fast Relief in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/health/stay-ahead-of-the-game-hydration-tips/",
+    "title": "Hydration Tips for Athletes in 2025: Proven Strategies to Stay Fueled | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Hydration Tips for Athletes in 2025: Proven Strategies to Stay Fueled | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-creatine-for-men/",
+    "title": "Best Creatine for Men in 2025: Top Supplements for Muscle Growth | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Best Creatine for Men in 2025: Top Supplements for Muscle Growth | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-iron-supplement-for-women/",
+    "title": "Top Iron Supplements 2024 for Women's Health & Iron Deficiency | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "Top Iron Supplements 2024 for Women's Health & Iron Deficiency | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-multivitamin-for-women-over-50/",
+    "title": "Top 5 Multivitamins for Women Over 50 in 2025: Expert Picks | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top 5 Multivitamins for Women Over 50 in 2025: Expert Picks | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
+    "title": "Top 5 Pills to Lose Belly Fat Fast in 2025 You Can Trust | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top 5 Pills to Lose Belly Fat Fast in 2025 You Can Trust | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-to-reduce-cortisol/",
+    "title": "2025 Guide to Cortisol Reduction Supplements That Work | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Guide to Cortisol Reduction Supplements That Work | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-vitamin-e-supplements/",
+    "title": "Top 5 Vitamin E Supplements for 2025: Expert-Backed Choices | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top 5 Vitamin E Supplements for 2025: Expert-Backed Choices | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/best-vitamins-for-hair-growth-in-2024/",
+    "title": "Best Vitamins for Hair Growth (2024): Science-Based Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "Best Vitamins for Hair Growth (2024): Science-Based Guide",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/endurance-eats-nutrition-for-long-distance-runners/",
+    "title": "Endurance Nutrition for Runners: 2025 Fueling & Meal Plans",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Endurance Nutrition for Runners: 2025 Fueling & Meal Plans",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/healthy-weight-management-strategies/",
+    "title": "Weight Loss Success Tips for 2025: Proven Strategies to Reach Your Goals | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Weight Loss Success Tips for 2025: Proven Strategies to Reach Your Goals | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system/",
+    "title": "Natural Immune Boosters in 2025: Proven Tips to Strengthen Your Immunity | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Natural Immune Boosters in 2025: Proven Tips to Strengthen Your Immunity | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
+    "title": "2025 Intermittent Fasting Tips for Women to Boost Weight Loss | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Intermittent Fasting Tips for Women to Boost Weight Loss | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/",
+    "title": "Top Bone Broth Brands of 2025 for Ultimate Nutrition | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Bone Broth Brands of 2025 for Ultimate Nutrition | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ranking-the-best-choline-supplements/",
+    "title": "2025 Guide: Top 7 Choline Supplements for Brain and Liver Health | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Guide: Top 7 Choline Supplements for Brain and Liver Health | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ranking-the-best-coconut-oil-of-2024/",
+    "title": "10 Best Coconut Oils of 2024: Expert Reviews & Top Picks",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "10 Best Coconut Oils of 2024: Expert Reviews & Top Picks",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ranking-the-best-nuts-for-keto/",
+    "title": "Top 10 Nuts for Keto in 2025: Healthy Low-Carb Snack Options | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top 10 Nuts for Keto in 2025: Healthy Low-Carb Snack Options | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
+    "title": "Top Superfoods for Immunity in 2025: Boost Your Long-Term Health | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Superfoods for Immunity in 2025: Boost Your Long-Term Health | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/airpods-pro-3/",
+    "title": "2025 AirPods Pro 3 Sports Review for Athletes: Best Workout Earbuds | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 AirPods Pro 3 Sports Review for Athletes: Best Workout Earbuds | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/amazfit-gts-4-mini-review/",
+    "title": "Amazfit GTS 4 Mini Review: The Best Fitness Smartwatch of 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Amazfit GTS 4 Mini Review: The Best Fitness Smartwatch of 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/apple-watch-series-10-vs-ultra-2/",
+    "title": "Apple Watch Series 10 Review: Is It the Best for Fitness in 2025? | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Apple Watch Series 10 Review: Is It the Best for Fitness in 2025? | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/apple-watch-ultra-3/",
+    "title": "Apple Watch Ultra 3 2025 Review and Survival Test Insights | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Apple Watch Ultra 3 2025 Review and Survival Test Insights | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-dumbbells-for-home-workouts/",
+    "title": "Top Dumbbell Sets for Home Fitness in 2025: Our Expert Guide | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Dumbbell Sets for Home Fitness in 2025: Our Expert Guide | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-racquetball-glove/",
+    "title": "Top 10 Durable Racquetball Gloves for 2025: Expert Reviews | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top 10 Durable Racquetball Gloves for 2025: Expert Reviews | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-shoes-for-rowing/",
+    "title": "Shocking Top-Rated Indoor Rowing Shoes for Better Performance 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Shocking Top-Rated Indoor Rowing Shoes for Better Performance 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-smartwatches-for-seniors/",
+    "title": "Top Affordable Smartwatches for Seniors in 2025: Features & Benefits | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Affordable Smartwatches for Seniors in 2025: Features & Benefits | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-sports-watches-for-interval-training/",
+    "title": "Top 5 Sports Watches for Interval Training in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top 5 Sports Watches for Interval Training in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/coros-apex-4/",
+    "title": "COROS APEX 4 Review 2025: Rugged, Advanced & Unbeatable? | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "COROS APEX 4 Review 2025: Rugged, Advanced & Unbeatable? | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/garmin-fenix-6-series/",
+    "title": "Garmin Fenix 6X Review: Top Multisport Watch for Fitness 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Garmin Fenix 6X Review: Top Multisport Watch for Fitness 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/garmin-forerunner-45-review/",
+    "title": "Garmin Coach Training Plans for Optimal Fitness in 2024 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "Garmin Coach Training Plans for Optimal Fitness in 2024 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/oneplus-watch-3/",
+    "title": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/polar-grit-x-pro-premium/",
+    "title": "Polar Grit X Pro vs Garmin Fenix 2025: Which Multisport GPS Watch Is Better? | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Polar Grit X Pro vs Garmin Fenix 2025: Which Multisport GPS Watch Is Better? | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/running-shoes/new-balance-trail-running-shoes/",
+    "title": "Top 5 Lightest New Balance Trail Shoes for 2025 | Outdoor Running Gear | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top 5 Lightest New Balance Trail Shoes for 2025 | Outdoor Running Gear | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/samsung-galaxy-watch-7/",
+    "title": "Samsung Galaxy Watch 7 Fitness Breakthroughs in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Samsung Galaxy Watch 7 Fitness Breakthroughs in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/review/suunto-9-peak-pro/",
+    "title": "Top 2024 Sports Watch Review: Discover the Suunto 9 Peak Features | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2024,
+      "text": "Top 2024 Sports Watch Review: Discover the Suunto 9 Peak Features | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
+    "title": "Aqua Jogging Benefits: Low-Impact Cross-Training for Runners 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Aqua Jogging Benefits: Low-Impact Cross-Training for Runners 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/best-running-routes/",
+    "title": "Top Urban Running Destinations 2025: Experience Unmatched Views | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Urban Running Destinations 2025: Experience Unmatched Views | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/best-running-shoes-outdoor-workouts/",
+    "title": "Top Outdoor Running Shoes 2025: Expert Guide & Best Picks | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Outdoor Running Shoes 2025: Expert Guide & Best Picks | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
+    "title": "Prevent Joint Pain for Runners in 2025: Essential Tips & Stretches | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Prevent Joint Pain for Runners in 2025: Essential Tips & Stretches | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/does-running-give-you-abs/",
+    "title": "Best Running Tips for Abs That Can Help You Get a Six-Pack in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Best Running Tips for Abs That Can Help You Get a Six-Pack in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/essential-outdoor-running-gear/",
+    "title": "7 Secrets for Comfortable Running Gear in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "7 Secrets for Comfortable Running Gear in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/exploring-cross-training-how-running-and-cycling-complement-each-other/",
+    "title": "Benefits of Cross-Training Plans for Faster Weight Loss in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Benefits of Cross-Training Plans for Faster Weight Loss in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/new-technologies-in-running-shoes/",
+    "title": "2025 Running Shoe Innovation Secrets You Must Know Now | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "2025 Running Shoe Innovation Secrets You Must Know Now | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/running-biomechanics-and-injury-prevention/",
+    "title": "Fix Running Form & Prevent Injuries in 2025 with Expert Tips | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Fix Running Form & Prevent Injuries in 2025 with Expert Tips | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/running-economy/",
+    "title": "Proper Running Form Tips to Boost Running Economy Fast in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Proper Running Form Tips to Boost Running Economy Fast in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/running-for-seniors/",
+    "title": "Top Secrets to Running for Health & Longevity in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Secrets to Running for Health & Longevity in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/running-uphill/",
+    "title": "10 Essential Hill Running Benefits and Techniques to Boost Speed in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "10 Essential Hill Running Benefits and Techniques to Boost Speed in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis/",
+    "title": "Best Running Sneakers for Achilles Tendonitis Relief 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Best Running Sneakers for Achilles Tendonitis Relief 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/running/understanding-vo2-max/",
+    "title": "Maximize Your VO2 Max in 2025: Proven Tips to Boost Endurance | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Maximize Your VO2 Max in 2025: Proven Tips to Boost Endurance | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/",
+    "title": "Antioxidant-Rich Smoothies Proven to Boost Weight Loss in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Antioxidant-Rich Smoothies Proven to Boost Weight Loss in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
+    "title": "Walking vs HIIT: Which Boosts Fat Loss Faster in 2025? | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Walking vs HIIT: Which Boosts Fat Loss Faster in 2025? | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/billie-eilish-weight-loss/",
+    "title": "Billie Eilish Self-Acceptance Tips 2025: Body Positivity & Mental Health | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Billie Eilish Self-Acceptance Tips 2025: Body Positivity & Mental Health | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/cortisol-belly-fat/",
+    "title": "7 Proven Secrets to Reduce Cortisol Belly Fat Fast in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "7 Proven Secrets to Reduce Cortisol Belly Fat Fast in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/dash-diet-vs-mediterranean-diet-what-you-must-know-before-you-decide/",
+    "title": "DASH vs Mediterranean Diet: 2025 Weight Loss Comparison",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "DASH vs Mediterranean Diet: 2025 Weight Loss Comparison",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
+    "title": "Ultimate 2025 Calorie-Controlled Diet for Rapid Weight Loss | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Ultimate 2025 Calorie-Controlled Diet for Rapid Weight Loss | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   }
+  ]
+ }
 }

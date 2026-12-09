@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-09",
+ "share": 0.002,
+ "blockers": [],
+ "clusters": [
+  {
+   "keeper": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "keeper_evidence": {
+    "google_clicks_16m": 0,
+    "google_impressions": 622,
+    "bing_clicks": 61,
+    "ga4_visits_90d": 255,
+    "ai_referrals": 0,
+    "indexed": false,
+    "internal_inlinks": 160,
+    "words": 3532,
+    "published": "2024-03-06",
+    "title": "Best Budget Smartwatches for Fitness Tracking (2026 Guide)",
+    "windows": {
+     "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+     "ga4": "2026-09-09..2026-12-07 (250003756)",
+     "ai": "since 2026-10-03"
+    },
+    "backlinks": "not checked (no backlink data in the engine)"
+   },
+   "keeper_ok": true,
+   "keeper_why": "",
+   "weak": [
+    {
+     "url": "https://gearuptofit.com/review/the-best-fitness-tracking-watches/",
+     "merge": false,
+     "evidence": {
+      "google_clicks_16m": 0,
+      "google_impressions": 0,
+      "bing_clicks": 0,
+      "ga4_visits_90d": 42,
+      "ai_referrals": 0,
+      "indexed": false,
+      "internal_inlinks": 277,
+      "words": 2631,
+      "published": "",
+      "title": "Best Fitness Tracking Watches 2026: Expert Reviews & Guide",
+      "windows": {
+       "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+       "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+       "ga4": "2026-09-09..2026-12-07 (250003756)",
+       "ai": "since 2026-10-03"
+      },
+      "backlinks": "not checked (no backlink data in the engine)"
+     },
+     "similarity": {
+      "cosine": 0.881,
+      "prose": 0.894,
+      "title": 0.54,
+      "queries": null
+     },
+     "query_share": null,
+     "why": "owner edit: edited 2026-09-29 and no engine save explains it"
+    }
+   ]
+  },
+  {
+   "keeper": "https://gearuptofit.com/nutrition/healthy-ground-turkey-recipes-for-weight-loss/",
+   "keeper_evidence": {
+    "google_clicks_16m": 0,
+    "google_impressions": 23,
+    "bing_clicks": 0,
+    "ga4_visits_90d": 14,
+    "ai_referrals": 0,
+    "indexed": false,
+    "internal_inlinks": 18,
+    "words": 3461,
+    "published": "",
+    "title": "7 Healthy Ground Turkey Recipes for Weight Loss (2026)",
+    "windows": {
+     "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+     "ga4": "2026-09-09..2026-12-07 (250003756)",
+     "ai": "since 2026-10-03"
+    },
+    "backlinks": "not checked (no backlink data in the engine)"
+   },
+   "keeper_ok": false,
+   "keeper_why": "owner edit: edited 2026-10-01 and no engine save explains it",
+   "weak": [
+    {
+     "url": "https://gearuptofit.com/weight-loss/healthy-ground-turkey-recipes-for-weight-loss-2/",
+     "merge": false,
+     "evidence": {
+      "google_clicks_16m": 0,
+      "google_impressions": 0,
+      "bing_clicks": 0,
+      "ga4_visits_90d": 0,
+      "ai_referrals": 0,
+      "indexed": false,
+      "internal_inlinks": 0,
+      "words": 1221,
+      "published": "",
+      "title": "10 Healthy Ground Turkey Recipes for Weight Loss (2026)",
+      "windows": {
+       "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+       "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+       "ga4": "2026-09-09..2026-12-07 (250003756)",
+       "ai": "since 2026-10-03"
+      },
+      "backlinks": "not checked (no backlink data in the engine)"
+     },
+     "similarity": {
+      "cosine": 0.463,
+      "prose": 0.458,
+      "title": 1.0,
+      "queries": null,
+      "relaxed": true
+     },
+     "query_share": null,
+     "why": "owner edit: edited 2026-09-30 and no engine save explains it"
+    }
+   ]
+  }
+ ],
+ "merges": [],
+ "skipped": {
+  "owner edit: edited 2026-09-29 and no engine save explains it": 1,
+  "owner edit: edited 2026-09-30 and no engine save explains it": 1
+ },
+ "engine_edits": {
+  "not_read": [
+   "index-engine saves posts but publishes no per-post record this run (state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read): its edits count as the owner's"
+  ]
+ },
+ "pairs": 2,
+ "edit_review": [
+  "https://gearuptofit.com/nutrition/healthy-ground-turkey-recipes-for-weight-loss/",
+  "https://gearuptofit.com/review/the-best-fitness-tracking-watches/",
+  "https://gearuptofit.com/weight-loss/healthy-ground-turkey-recipes-for-weight-loss-2/"
+ ],
+ "revision_review": {
+  "read": 3,
+  "cleared": 0,
+  "owner": 3,
+  "kept": 0,
+  "failed": 0
+ }
+}

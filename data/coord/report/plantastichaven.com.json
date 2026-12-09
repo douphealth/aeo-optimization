@@ -1,10 +1,10 @@
 {
  "domain": "plantastichaven.com",
- "day": "2026-12-08",
+ "day": "2026-12-09",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
-   "claims": 519,
+   "claims": 523,
    "covers": [
     "edit",
     "indexnow",
@@ -34,7 +34,7 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 41 internal-link suggestions for the owner (autopilot.json of 2026-12-07)"
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 41 internal-link suggestions for the owner (autopilot.json of 2026-12-09)"
   }
  },
  "overlaps": {
@@ -53,10 +53,8 @@
   }
  },
  "inspect_today": {
-  "left": 1949,
-  "used": {
-   "douphealth/aeo-optimization": 1
-  },
+  "left": 1950,
+  "used": {},
   "unknown": [
    "douphealth/index-engine"
   ]

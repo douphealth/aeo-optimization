@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "links": [
   {
    "source": "https://gearuptogrow.com/focus/",
@@ -12,14 +12,6 @@
   {
    "source": "https://gearuptogrow.com/learning-development/chunking-method/",
    "href": "https://gearuptogrow.com/productivity/improve-focus/",
-   "status": 301,
-   "location": "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptogrow.com/personal-development/self-improvement/",
-   "href": "/productivity/improve-focus/",
    "status": 301,
    "location": "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
    "final_status": 200,

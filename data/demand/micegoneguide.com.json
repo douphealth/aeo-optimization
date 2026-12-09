@@ -1,0 +1,246 @@
+{
+ "updated": "2026-12-09",
+ "coverage": {
+  "days": 56,
+  "windows": 2,
+  "start": "2026-10-12",
+  "end": "2026-12-06"
+ },
+ "stats": {
+  "queries": 599,
+  "topics": 165,
+  "candidates": 7,
+  "skipped": {
+   "covered": 5
+  },
+  "fetched": 2,
+  "respelled": 2,
+  "merged": 0
+ },
+ "counts": {
+  "new": 0,
+  "expand": 2,
+  "asked": 0
+ },
+ "briefs": [
+  {
+   "key": "demand expand micegoneguide.com/foods-that-attract-mice",
+   "type": "expand",
+   "head": "what can mice not eat?",
+   "why": "Google shows https://micegoneguide.com/foods-that-attract-mice/ for it at 16.0 (100% of its impressions); its headings hold 22% of the topic's key words",
+   "stems": [
+    "eat",
+    "mous"
+   ],
+   "impressions": 77,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 16.0,
+   "best_page": "https://micegoneguide.com/foods-that-attract-mice/",
+   "ranking_page": "https://micegoneguide.com/foods-that-attract-mice/",
+   "ranking_position": 16.0,
+   "queries": [
+    {
+     "query": "what can mice not eat?",
+     "impressions": 14,
+     "clicks": 0,
+     "position": 8.3
+    },
+    {
+     "query": "what do mice eat",
+     "impressions": 12,
+     "clicks": 0,
+     "position": 18.5
+    },
+    {
+     "query": "what do mice like to eat",
+     "impressions": 8,
+     "clicks": 0,
+     "position": 7.9
+    },
+    {
+     "query": "what do mice eat in the wild",
+     "impressions": 4,
+     "clicks": 0,
+     "position": 2.0
+    },
+    {
+     "query": "what do mouse eat",
+     "impressions": 4,
+     "clicks": 0,
+     "position": 8.5
+    },
+    {
+     "query": "what do house mice eat",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 19.3
+    },
+    {
+     "query": "what do house mice like to eat",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 50.3
+    },
+    {
+     "query": "what do mice eat?",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 3.0
+    },
+    {
+     "query": "what does mouse eat",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 8.0
+    },
+    {
+     "query": "mice in attic what do they eat",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 9.0
+    },
+    {
+     "query": "what does mice like to eat",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 48.5
+    },
+    {
+     "query": "what eat mice",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 7.5
+    },
+    {
+     "query": "will mice eat flour",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 43.0
+    },
+    {
+     "query": "do mice eat dry beans",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 5.0
+    },
+    {
+     "query": "do mice eat potatoes",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 5.0
+    }
+   ],
+   "outline": [
+    "What can mice not eat?"
+   ],
+   "first_hand": [
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 0,
+   "target": "https://micegoneguide.com/foods-that-attract-mice/",
+   "existing_h2": [
+    "What food attracts mice the most?",
+    "What attracts mice besides food?",
+    "Where mouse food sources hide",
+    "How to cut off their food in one evening",
+    "Best food to attract mice to a trap",
+    "Frequently asked questions",
+    "Sources and review notes",
+    "Safety standard for mouse cleanup and control",
+    "How this guide was produced",
+    "Related guides",
+    "Related posts:"
+   ],
+   "h2_read": true,
+   "section": "What can mice not eat?",
+   "links_from": [
+    "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
+    "https://micegoneguide.com/best-bait-for-mouse-traps/"
+   ],
+   "links_to": [],
+   "title": "",
+   "status": "covered",
+   "covered_by": "#246 seo:questions"
+  },
+  {
+   "key": "demand expand micegoneguide.com/how-to-get-rid-of-mice-in-car",
+   "type": "expand",
+   "head": "mice nesting in car",
+   "why": "Google shows https://micegoneguide.com/how-to-get-rid-of-mice-in-car/ for it at 82.2 (100% of its impressions); its headings hold 47% of the topic's key words",
+   "stems": [
+    "car",
+    "mous",
+    "nest"
+   ],
+   "impressions": 56,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 82.2,
+   "best_page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
+   "ranking_page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
+   "ranking_position": 82.2,
+   "queries": [
+    {
+     "query": "mice nesting in car",
+     "impressions": 51,
+     "clicks": 0,
+     "position": 83.3
+    },
+    {
+     "query": "mice nest in car",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 74.3
+    },
+    {
+     "query": "mouse nest in car",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 67.5
+    }
+   ],
+   "outline": [
+    "Mice nesting in car"
+   ],
+   "first_hand": [
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 0.5,
+   "target": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
+   "existing_h2": [
+    "Direct Answer: What to Do When Mice Enter Your Vehicle",
+    "Vehicle Mouse Scenarios: Cabin vs Engine Bay vs Stored Vehicle",
+    "Owner Inspection Checklist (Before Starting an Idle Car)",
+    "Safe Vehicle Cleanup Sequence",
+    "Video Guide: Keeping Mice Out of Car Engine Bays",
+    "Engine Bay, Wiring & Air Intake: When to Call a Mechanic",
+    "Stored and Idle Vehicle Prevention Strategy",
+    "How to Keep Mice Out of Your Car Long-Term",
+    "Frequently Asked Questions",
+    "Related posts:"
+   ],
+   "h2_read": true,
+   "section": "Mice nesting in car",
+   "links_from": [
+    "https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
+    "https://micegoneguide.com/mice-allergy-risks/"
+   ],
+   "links_to": [],
+   "title": "",
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+  }
+ ],
+ "drafts": [],
+ "drafted_keys": [],
+ "last_new_page": "",
+ "new_topics": [],
+ "draft_status": {
+  "skipped": "no drafts during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+ }
+}

@@ -1,3 +1,10 @@
+- 2026-12-09 · 6 regressions · 0 fixes
+  - REGRESSION https://micegoneguide.com/review-methodology/ · Googlebot · now serves noindex
+  - REGRESSION https://micegoneguide.com/review-methodology/ · GPTBot · now serves noindex
+  - REGRESSION https://micegoneguide.com/editorial-policy-micegoneguide/ · Googlebot · now serves noindex
+  - REGRESSION https://micegoneguide.com/editorial-policy-micegoneguide/ · GPTBot · now serves noindex
+  - REGRESSION https://micegoneguide.com/about-us/ · Googlebot · now serves noindex
+  - REGRESSION https://micegoneguide.com/about-us/ · GPTBot · now serves noindex
 - 2026-12-08 · 2 regressions · 0 fixes
   - REGRESSION https://micegoneguide.com/safety-disclaimer-micegoneguide/ · Googlebot · now serves noindex
   - REGRESSION https://micegoneguide.com/safety-disclaimer-micegoneguide/ · GPTBot · now serves noindex

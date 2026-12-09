@@ -1,5 +1,5 @@
 {
- "day": "2026-12-08",
+ "day": "2026-12-09",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,51 +9,50 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-11-25",
-    "modified": 9,
-    "share": 0.145,
-    "engine": 0
-   },
-   {
     "date": "2026-11-27",
     "modified": 3,
-    "share": 0.048,
+    "share": 0.053,
     "engine": 0
    },
    {
     "date": "2026-11-28",
     "modified": 35,
-    "share": 0.565,
+    "share": 0.614,
     "engine": 0
    },
    {
     "date": "2026-11-30",
     "modified": 9,
-    "share": 0.145,
+    "share": 0.158,
     "engine": 5
    },
    {
     "date": "2026-12-01",
     "modified": 2,
-    "share": 0.032,
+    "share": 0.035,
     "engine": 1
+   },
+   {
+    "date": "2026-12-08",
+    "modified": 3,
+    "share": 0.053,
+    "engine": 0
    }
   ],
-  "max_share": 0.565,
+  "max_share": 0.614,
   "alert": true,
-  "posts": 62,
+  "posts": 57,
   "bulk": {
    "date": "2026-11-28",
    "owner_modified": 35,
    "engine": 0,
-   "posts": 62,
-   "visible": 25,
+   "posts": 57,
+   "visible": 22,
    "clicks_28d": 0,
    "urls": [
     "https://gearuptogrow.com/personal-development/goal-setting/",
     "https://gearuptogrow.com/personal-development/break-habits/",
     "https://gearuptogrow.com/personal-development/mini-habits/",
-    "https://gearuptogrow.com/mental-wellness/gratitude-power/",
     "https://gearuptogrow.com/productivity/free-time-blocking-template/",
     "https://gearuptogrow.com/productivity/time-management/",
     "https://gearuptogrow.com/productivity/weekly-review-checklist/",
@@ -61,7 +60,6 @@
     "https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/",
     "https://gearuptogrow.com/productivity/time-blocking-guide/",
     "https://gearuptogrow.com/mental-wellness/daily-affirmations/",
-    "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
     "https://gearuptogrow.com/health/focus-supplements/",
     "https://gearuptogrow.com/health/cognitive-function/",
     "https://gearuptogrow.com/personal-development/life-management/",
@@ -71,7 +69,6 @@
     "https://gearuptogrow.com/productivity/context-switching/",
     "https://gearuptogrow.com/personal-development/habit-stacking/",
     "https://gearuptogrow.com/personal-development/development-plan/",
-    "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
     "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
     "https://gearuptogrow.com/productivity/task-priority/",
     "https://gearuptogrow.com/productivity/end-procrastination/"
@@ -110,5 +107,18 @@
    "affiliate_links": 4,
    "clicks_28d": 0
   }
- ]
+ ],
+ "content": {
+  "day": "2026-12-09",
+  "year": 2026,
+  "audited": 79,
+  "wordpress_day": "2026-12-09",
+  "wordpress_posts": 94,
+  "wordpress_complete": true,
+  "stale_year_pages": 0,
+  "claim_pages": 0,
+  "refreshable_pages": 0,
+  "info_only_pages": 0,
+  "pages": []
+ }
 }

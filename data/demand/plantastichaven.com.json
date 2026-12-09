@@ -1,0 +1,332 @@
+{
+ "updated": "2026-12-09",
+ "coverage": {
+  "days": 56,
+  "windows": 2,
+  "start": "2026-10-12",
+  "end": "2026-12-06"
+ },
+ "stats": {
+  "queries": 2900,
+  "topics": 693,
+  "candidates": 74,
+  "skipped": {
+   "top10": 18,
+   "covered": 53
+  },
+  "fetched": 2,
+  "respelled": 16,
+  "merged": 1
+ },
+ "counts": {
+  "new": 0,
+  "expand": 2,
+  "asked": 0
+ },
+ "briefs": [
+  {
+   "key": "demand expand plantastichaven.com/houseplants-for-low-light",
+   "type": "expand",
+   "head": "house plants for dark rooms",
+   "why": "Google shows https://plantastichaven.com/houseplants-for-low-light/ for it at 54.4 (98% of its impressions); its headings hold 74% of the topic's key words",
+   "stems": [
+    "dark",
+    "hous",
+    "plant",
+    "room"
+   ],
+   "impressions": 318,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 54.4,
+   "best_page": "https://plantastichaven.com/houseplants-for-low-light/",
+   "ranking_page": "https://plantastichaven.com/houseplants-for-low-light/",
+   "ranking_position": 54.4,
+   "queries": [
+    {
+     "query": "low light house plants",
+     "impressions": 99,
+     "clicks": 0,
+     "position": 56.9
+    },
+    {
+     "query": "house plants for dark rooms",
+     "impressions": 12,
+     "clicks": 0,
+     "position": 60.0
+    },
+    {
+     "query": "best indoor plants for dark rooms",
+     "impressions": 11,
+     "clicks": 0,
+     "position": 45.9
+    },
+    {
+     "query": "house plant for dark room",
+     "impressions": 10,
+     "clicks": 0,
+     "position": 61.0
+    },
+    {
+     "query": "dark room plants",
+     "impressions": 9,
+     "clicks": 0,
+     "position": 55.6
+    },
+    {
+     "query": "house plants dark room",
+     "impressions": 9,
+     "clicks": 0,
+     "position": 47.8
+    },
+    {
+     "query": "indoor plant for dark room",
+     "impressions": 9,
+     "clicks": 0,
+     "position": 55.4
+    },
+    {
+     "query": "indoor plants dark room",
+     "impressions": 9,
+     "clicks": 0,
+     "position": 49.9
+    },
+    {
+     "query": "indoor plants for dark rooms",
+     "impressions": 9,
+     "clicks": 0,
+     "position": 63.0
+    },
+    {
+     "query": "indoor plants that like dark rooms",
+     "impressions": 9,
+     "clicks": 0,
+     "position": 57.1
+    },
+    {
+     "query": "house plants low light",
+     "impressions": 9,
+     "clicks": 0,
+     "position": 62.2
+    },
+    {
+     "query": "house plant dark room",
+     "impressions": 8,
+     "clicks": 0,
+     "position": 47.8
+    },
+    {
+     "query": "house plants for low light areas",
+     "impressions": 7,
+     "clicks": 0,
+     "position": 72.1
+    },
+    {
+     "query": "indoor plants for a dark room",
+     "impressions": 6,
+     "clicks": 0,
+     "position": 54.7
+    },
+    {
+     "query": "what is the best indoor plant for a dark room",
+     "impressions": 6,
+     "clicks": 0,
+     "position": 52.3
+    }
+   ],
+   "outline": [
+    "Low light house plants",
+    "House plants for dark rooms",
+    "Best indoor plants for dark rooms"
+   ],
+   "first_hand": [
+    "Which of these you have used yourself, for how long, and what you measured or noticed",
+    "Your own photos of each product in use (no manufacturer images)",
+    "Why you would pick one over the other, from your own use",
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 2.9,
+   "target": "https://plantastichaven.com/houseplants-for-low-light/",
+   "existing_h2": [
+    "Survival vs. sustained growth: understanding light compensation",
+    "Measure light at the actual plant position",
+    "The 5 proven low-light candidates",
+    "Light intensity × duration: calculating Daily Light Integral",
+    "How to choose and set up supplemental grow lights",
+    "Watering in low light: slow down, do not halve by rule",
+    "Is decorative rotation a workable solution?",
+    "Best Low-Light Houseplants by Category (Quick Picks)",
+    "Frequently asked questions",
+    "Authoritative sources and next steps"
+   ],
+   "h2_read": true,
+   "section": "Low light house plants",
+   "links_from": [
+    "https://plantastichaven.com/plant-room-in-house/",
+    "https://plantastichaven.com/yellow-house-plants/"
+   ],
+   "links_to": [],
+   "title": "",
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+  },
+  {
+   "key": "demand expand plantastichaven.com/mold-on-houseplant-soil",
+   "type": "expand",
+   "head": "soil mold in house plants",
+   "why": "Google shows https://plantastichaven.com/mold-on-houseplant-soil/ for it at 50.5 (100% of its impressions); its headings hold 62% of the topic's key words",
+   "stems": [
+    "hous",
+    "mold",
+    "plant",
+    "soil"
+   ],
+   "impressions": 70,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 50.5,
+   "best_page": "https://plantastichaven.com/mold-on-houseplant-soil/",
+   "ranking_page": "https://plantastichaven.com/mold-on-houseplant-soil/",
+   "ranking_position": 50.5,
+   "queries": [
+    {
+     "query": "soil mold in house plants",
+     "impressions": 19,
+     "clicks": 0,
+     "position": 43.5
+    },
+    {
+     "query": "mold on plant soil",
+     "impressions": 12,
+     "clicks": 0,
+     "position": 56.5
+    },
+    {
+     "query": "mold on plants soil",
+     "impressions": 7,
+     "clicks": 0,
+     "position": 55.1
+    },
+    {
+     "query": "indoor plant soil mold",
+     "impressions": 4,
+     "clicks": 0,
+     "position": 52.8
+    },
+    {
+     "query": "house plant soil mold",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 54.7
+    },
+    {
+     "query": "mold on indoor plant soil",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 55.0
+    },
+    {
+     "query": "indoor plant mold on soil",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 42.5
+    },
+    {
+     "query": "indoor plant mold soil",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 41.0
+    },
+    {
+     "query": "mold in indoor plant soil",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 49.0
+    },
+    {
+     "query": "mold in soil of plant",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 47.0
+    },
+    {
+     "query": "mold on soil indoor plant",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 36.5
+    },
+    {
+     "query": "mold on top of plant soil",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 58.5
+    },
+    {
+     "query": "plant soil mold",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 60.0
+    },
+    {
+     "query": "mold in my plant soil",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 59.0
+    },
+    {
+     "query": "mold in soil plant",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 59.0
+    }
+   ],
+   "outline": [
+    "Soil mold in house plants"
+   ],
+   "first_hand": [
+    "Which of these you have used yourself, for how long, and what you measured or noticed",
+    "Your own photos of each product in use (no manufacturer images)",
+    "Why you would pick one over the other, from your own use",
+    "Photos of the symptom on your own plant, device or setup",
+    "What caused it in your case and what fixed it, with how long it took",
+    "What you tried that did not work",
+    "Your own experience with this topic in one or two sentences: what you did and what happened"
+   ],
+   "est_clicks": 0.6,
+   "target": "https://plantastichaven.com/mold-on-houseplant-soil/",
+   "existing_h2": [
+    "What that white fuzz on your soil actually is",
+    "Is mold on houseplant soil dangerous?",
+    "Why mold grows on indoor potting soil",
+    "How to remove mold from houseplant soil",
+    "How to keep mold from coming back",
+    "When to repot — and when to leave the pot alone",
+    "Common mistakes to avoid",
+    "Related PlantasticHaven guides",
+    "FAQ",
+    "Sources and useful references",
+    "Editorial note",
+    "🛒 What Actually Fixes Mouldy Soil"
+   ],
+   "h2_read": true,
+   "section": "Soil mold in house plants",
+   "links_from": [
+    "https://plantastichaven.com/plant-room-in-house/",
+    "https://plantastichaven.com/humidity-and-spider-plants/"
+   ],
+   "links_to": [],
+   "title": "",
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+  }
+ ],
+ "drafts": [],
+ "drafted_keys": [],
+ "last_new_page": "",
+ "new_topics": [],
+ "draft_status": {
+  "skipped": "demand_draft is off or this run does not write"
+ }
+}

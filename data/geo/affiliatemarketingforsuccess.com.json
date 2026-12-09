@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "version": 1,
  "site": "affiliatemarketingforsuccess.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-08",
-   "end": "2026-12-05",
+   "start": "2026-11-09",
+   "end": "2026-12-06",
    "age_days": 3,
    "queries": 1,
    "pages": 1,
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 46,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-03",
-   "end": "2026-12-07",
+   "start": "2026-11-04",
+   "end": "2026-12-08",
    "age_days": 1,
    "stale": false
   },
@@ -33,8 +33,8 @@
    "status": "ok",
    "pages": 95,
    "important": 11,
-   "checked_oldest": "2026-12-08",
-   "checked_newest": "2026-12-08",
+   "checked_oldest": "2026-12-09",
+   "checked_newest": "2026-12-09",
    "age_days": 0,
    "v2_rows": 95,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 7,
+   "age_days": 8,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-08"
+   "updated": "2026-12-09"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,12 +77,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-03",
-   "end": "2026-12-07"
+   "start": "2026-11-04",
+   "end": "2026-12-08"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 15,
-  "pages_with_sessions": 7,
+  "sessions": 16,
+  "pages_with_sessions": 8,
   "unattributed_sessions": 0,
   "pages": [
    {
@@ -168,13 +168,25 @@
      "perplexity": 1
     },
     "google_index": null
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
+    "sessions": 1,
+    "key_events": 0,
+    "assistant_channel": 0,
+    "first": "2026-12-08",
+    "last": "2026-12-08",
+    "sources": {
+     "perplexity": 1
+    },
+    "google_index": "URL is unknown to Google"
    }
   ],
   "pages_more": 0,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 4,
-   "not_indexed": 4,
+   "inspected": 5,
+   "not_indexed": 5,
    "not_inspected": 3
   },
   "top_search_pages_without": {
@@ -194,7 +206,7 @@
     {
      "url": "https://affiliatemarketingforsuccess.com/",
      "clicks": 4,
-     "impressions": 27
+     "impressions": 26
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
@@ -588,7 +600,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -700,21 +712,21 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-08",
+  "crawled": "2026-12-09",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "measured",
   "period": {
-   "start": "2026-11-10",
-   "end": "2026-12-07"
+   "start": "2026-11-11",
+   "end": "2026-12-08"
   },
   "prior": {
-   "start": "2026-10-13",
-   "end": "2026-11-09"
+   "start": "2026-10-14",
+   "end": "2026-11-10"
   },
   "sessions": 11,
-  "prior_sessions": 6,
+  "prior_sessions": 7,
   "by_source": [
    {
     "source": "chatgpt.com",
@@ -729,7 +741,7 @@
    {
     "source": "perplexity",
     "sessions": 1,
-    "prior": 2
+    "prior": 3
    }
   ],
   "pages": [
@@ -782,13 +794,13 @@
     "crawlers_ok": true
    },
    {
-    "url": "https://affiliatemarketingforsuccess.com/how-to-start/criteria-for-profitable-affiliate-niches",
+    "url": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
     "sessions": 1,
     "sources": [
      "perplexity"
     ],
-    "google_index": "unknown",
-    "google_verdict": null,
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
     "bing_ai_citations": null,
     "answer_first": null,
     "crawlers_ok": null
@@ -805,17 +817,10 @@
    "pages": [],
    "queries": []
   },
-  "losses": [
-   {
-    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-ultimate-guide-to-affiliate-marketing",
-    "prior": 6,
-    "recent": 0,
-    "note": "6 AI sessions 2026-10-27..2026-11-23, none since 2026-11-24; Google: not inspected; AI crawlers: no AI crawler fetch on record; last edit: unknown"
-   }
-  ],
-  "losses_status": "evaluated",
-  "losses_reason": null,
-  "updated": "2026-12-08"
+  "losses": [],
+  "losses_status": "held",
+  "losses_reason": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
+  "updated": "2026-12-09"
  },
  "actions": [
   {
@@ -825,7 +830,7 @@
    "page": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-10..2026-12-07: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-11..2026-12-08: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 4,
    "est": "est. 4 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -857,7 +862,7 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-10..2026-12-07: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-11..2026-12-08: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -873,7 +878,7 @@
    "page": "https://affiliatemarketingforsuccess.com/contact-us",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-10..2026-12-07: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-11..2026-12-08: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -881,6 +886,22 @@
    "status": "new",
    "existing_action": null,
    "rank": 4
+  },
+  {
+   "key": "geo:ai_index:affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
+   "kind": "ai_index",
+   "action": "find why Google does not index /review/systeme-io-affiliate-program-review (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-11..2026-12-08: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
+   "metric": "ai_sessions",
+   "value": 1,
+   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
   },
   {
    "key": "geo:original_evidence:affiliatemarketingforsuccess.com/contact-us",
@@ -896,9 +917,9 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 5
+   "rank": 6
   }
  ],
- "actions_total": 5,
- "actions_new": 5
+ "actions_total": 6,
+ "actions_new": 6
 }

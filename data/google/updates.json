@@ -1,6 +1,16 @@
 {
- "fetched": "2026-12-08T03:27:16Z",
+ "fetched": "2026-12-09T03:06:35Z",
  "updates": [
+  {
+   "id": "heo3hA3QQ3rnMjqxFW5z",
+   "name": "December 2026 spam update",
+   "kind": "spam",
+   "state": "rolling_out",
+   "start": "2026-12-08",
+   "end": null,
+   "announced": "2026-12-08",
+   "url": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z"
+  },
   {
    "id": "AXrqxXXdtSjj3672ux7X",
    "name": "December 2026 core update",

@@ -1,0 +1,94 @@
+{
+ "updated": "2026-12-09",
+ "coverage": {
+  "days": 56,
+  "windows": 2,
+  "start": "2026-10-12",
+  "end": "2026-12-06"
+ },
+ "stats": {
+  "queries": 146,
+  "topics": 72,
+  "candidates": 5,
+  "skipped": {
+   "covered": 4
+  },
+  "fetched": 2,
+  "respelled": 1,
+  "merged": 0
+ },
+ "counts": {
+  "new": 0,
+  "expand": 1,
+  "asked": 0
+ },
+ "briefs": [
+  {
+   "key": "demand expand outdoormisting.com/future-trends-outdoor-cooling-solutions",
+   "type": "expand",
+   "head": "sustainable cooling for leisure activities",
+   "why": "Google shows https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/ for it at 87.1 (100% of its impressions); its headings hold 34% of the topic's key words",
+   "stems": [
+    "activity",
+    "cool",
+    "leisur",
+    "sustainabl"
+   ],
+   "impressions": 75,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 87.1,
+   "best_page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "ranking_page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "ranking_position": 87.1,
+   "queries": [
+    {
+     "query": "sustainable cooling for leisure activities",
+     "impressions": 75,
+     "clicks": 0,
+     "position": 87.1,
+     "searched_as": [
+      "sustainble cooling for leisure activities"
+     ]
+    }
+   ],
+   "outline": [
+    "Sustainable cooling for leisure activities"
+   ],
+   "first_hand": [
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 0.7,
+   "target": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "existing_h2": [
+    "AI and IoT: The Smart Cooling Revolution",
+    "Nanotechnology: Cooling at the Molecular Level",
+    "Sustainable Cooling: Eco-Friendly Innovations",
+    "Urban Heat Island Mitigation",
+    "Personal Cooling Technologies",
+    "Atmospheric Water Generation",
+    "Quantum Cooling",
+    "Challenges and Considerations",
+    "The Role of Policy and Regulation",
+    "Conclusion: A Cooler Future Awaits",
+    "Resources"
+   ],
+   "h2_read": true,
+   "section": "Sustainable cooling for leisure activities",
+   "links_from": [],
+   "links_to": [],
+   "title": "",
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+  }
+ ],
+ "drafts": [],
+ "drafted_keys": [],
+ "last_new_page": "",
+ "new_topics": [],
+ "draft_status": {
+  "skipped": "no drafts during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+ }
+}
