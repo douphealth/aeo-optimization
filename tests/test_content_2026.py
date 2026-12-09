@@ -182,7 +182,7 @@ def _publishing(monkeypatch, wp, live_status=200, challenge=False):
     def live(url, *a, **k):
         if live_status != 200:
             return Fetched(url=url, status=live_status, text=text)
-        raw = next(r for u, r in wp.posts.values() if u == url)
+        raw = next(r for u, r in wp.posts.values() if u == url.split("?aeo_nc=")[0])   # the re-check asks past page caches (v13)
         return Fetched(url=url, status=200, text=raw, headers={"content-type": "text/html"})
     monkeypatch.setattr(R, "fetch_as", live)
     monkeypatch.setattr(R, "fetch", live)
@@ -221,12 +221,12 @@ def test_a_refused_live_recheck_is_unverified_never_visible(home, monkeypatch, s
     rec = _approved(URL, 3426)
     out = R.run(ctx(), SITE, apply=True)
     r = R.load("plantastichaven.com")[0]
-    assert out["published"] == 1 and out["unverified"] == 1 and r["status"] == "published"
+    assert out["published"] == 0 and out["saved"] == 1 and out["unverified"] == 1 and r["status"] == "published"   # v13: not live
     assert r["result"]["status"] == "unverified" and r["result"]["http_status"] == status
     assert f"HTTP {status}" in r["result"]["detail"] and "visible" not in r["result"]["detail"].replace("no edit is verified", "")
     assert ("bot challenge" in r["result"]["detail"]) == challenge
     fix = store.read_json(store.data("fixes", "plantastichaven.com.json"))[0]
-    assert fix["result"] == "saved" and fix["verified"] is False and fix["detail"].startswith(rec["id"])
+    assert fix["result"] == "unverified" and fix["verified"] is False and fix["detail"].startswith(rec["id"])   # v13: as found
 
 
 def test_a_200_recheck_confirms_the_edits(home, monkeypatch):

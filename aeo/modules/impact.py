@@ -160,7 +160,8 @@ def other_changes(site: Site) -> list[dict]:
     out = []
     for rec in (store.read_json(store.data("refresh", f"{site.domain}.json"), {}) or {}).get("items", []) or []:
         res = rec.get("result") or {}
-        if isinstance(rec, dict) and rec.get("status") == "published" and rec.get("url") and res.get("date"):
+        # a record "already in the post" (saved False) changed nothing that day (v13)
+        if isinstance(rec, dict) and rec.get("status") == "published" and rec.get("url") and res.get("date")                 and res.get("saved") is not False:
             out.append({"date": str(res["date"])[:10], "url": rec["url"], "type": "fix:refresh", "from": "",
                         "to": f"refresh {rec.get('id', '')}"[:160], "source": "refresh"})
     for r in priority.history(site.domain):

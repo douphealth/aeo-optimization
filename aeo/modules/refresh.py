@@ -72,7 +72,7 @@ from ..http import BROWSER, fetch, fetch_as, is_challenge
 from ..page import AFFILIATE_HOST, AFFILIATE_PATH, parse
 from ..wp import NoAccess, WordPress, auth_for
 from . import Ctx
-from .fixer import BLOCK, OPAQUE, SHORTCODE, mask
+from .fixer import BLOCK, OPAQUE, SHORTCODE, busted, mask
 
 OPS = ("replace_paragraph", "insert_after_paragraph", "insert_before_heading", "insert_after_heading", "replace_heading",
        "remove_section", "remove_paragraph", "remove_jsonld",
@@ -1189,11 +1189,12 @@ def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -
 
 def recheck(url: str):
     """The live page as Googlebot's user agent gets it, else as a browser (bot protection often challenges a spoofed
-    crawler user agent from a datacenter, and the edits can still be read)."""
-    live = fetch_as(url, "Googlebot")
+    crawler user agent from a datacenter, and the edits can still be read). Both past page caches (fixer.busted, v13):
+    a cached copy can neither confirm nor deny the save, so "live" means the edits are on the page WordPress serves now."""
+    live = fetch_as(busted(url), "Googlebot")
     if live.status == 200 and not is_challenge(live.status, live.headers, live.text):
         return live, "Googlebot"
-    alt = fetch(url)
+    alt = fetch(busted(url))
     if alt.status == 200 and not is_challenge(alt.status, alt.headers, alt.text):
         return alt, "browser"
     return live, "Googlebot"
@@ -1665,7 +1666,7 @@ def evidence_followups(ctx: Ctx, site: Site) -> int:
     pend = [(r, f) for r, f in pend if f is None or f.get("status") not in ("published", "rejected")]
     key = f"refresh-evidence:{site.domain}"
     if not pend:
-        _close(site.domain, key, ctx.day, "evidence published or declined")
+        _close(site.domain, key, ctx.day, "evidence saved to WordPress or declined")
         return 0
     if not _closed_by_owner(site.domain, key):
         parts = []
@@ -1805,11 +1806,15 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
                 save(site.domain, items)
                 ctx.log(f"[{site.domain}] refresh {rec['id']}: {res['status']} {res.get('detail', '')}")
                 if res["status"] in ("live", "saved", "unverified") and res.get("saved") is not False:
-                    out["published"] += 1
-                    if res["status"] == "unverified":
+                    # v13: "published" counts only refreshes seen on the live page; a save the re-check did not see
+                    # ("saved") or could not read ("unverified") is counted as saved, never as published
+                    _bump(out, "saved")
+                    if res["status"] == "live":
+                        out["published"] += 1
+                    elif res["status"] == "unverified":
                         _bump(out, "unverified")
                     _log_fix(site, {"date": str(ctx.day), "url": rec["url"], "fix": "refresh",
-                                    "result": "saved" if res["status"] == "unverified" else res["status"],   # saved either way: impact measures it
+                                    "result": res["status"],   # live, saved or unverified as found (impact measures all three)
                                     "verified": res["status"] == "live", "http_status": res.get("http_status"),
                                     "detail": f"{rec['id']}: {len(with_evidence(rec)['ops'])} edits", "post_id": res.get("post_id")})
                 continue

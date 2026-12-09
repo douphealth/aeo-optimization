@@ -1538,6 +1538,15 @@ def _visible_changes(text: str, rec: dict) -> tuple[bool, int, int]:
     return all(checks) and bool(checks), len(checks), sum(checks)
 
 
+def _undo_visible(text: str, rec: dict) -> bool:
+    """The undo shows on the live page (v13): the removed sentences are back and the added summary is gone."""
+    from . import refresh as R
+    t = R.norm_text(text)
+    checks = [R.norm_text(s) in t for e in rec.get("edits") or [] if e.get("type") == "claim_removed" for s in e.get("sentences") or []]
+    checks += [R.norm_text(e["after"]) not in t for e in rec.get("edits") or [] if e.get("type") == "summary_added" and e.get("after")]
+    return all(checks) and bool(checks)
+
+
 def _restore(wp, post: dict, raw: str, keep: bool = False) -> tuple[bool, str]:
     """Put the backed-up content back and read it again: (restored, detail)."""
     try:
@@ -2113,7 +2122,13 @@ def revert(ctx: Ctx, site: Site, record_id: str, apply: bool = True) -> dict:
            "at": store.now().isoformat(timespec="seconds"), "url": rec["url"], "post_id": post["id"], "kind": post["kind"],
            "of": record_id, "http_status": live.status,
            "kept_modified": bool(keep and not (after and post.get("modified") and after != post["modified"])),
-           "result": "live" if _state(live) == "ok" else "unverified", "detail": "restored from the backup"}
+           "result": "unverified", "detail": "restored from the backup; the live re-check could not read the page"}
+    if _state(live) == "ok":   # v13: "live" only when the undo shows on the page, not for any 200
+        from . import refresh as R
+        seen = _undo_visible(R.visible(live.text)[0], rec)
+        out.update(result="live" if seen else "saved",
+                   detail="restored from the backup; confirmed on the live page" if seen
+                   else "restored from the backup; live page 200, the undo is not visible yet (cache?)")
     _put(site.domain, out)
     rec["undone"] = {"date": str(ctx.day), "by": "owner", "result": out["result"]}
     _put(site.domain, rec)

@@ -652,3 +652,12 @@ def test_kind_reasons_limit_what_a_kind_acts_on(home):
     assert S.kind_reasons(cfg, "seo_title") == ("missing",) and S.kind_reasons(cfg, "seo_description") == S.REASONS
     S.run(Ctx(cfg=cfg, day=DAY, drafter=Drafter(), log=lambda *a: None), cfg.sites[0], apply=True)
     assert all(w[1] is None for w in FakeWP.writes)           # no title is missing: none is written
+
+
+def test_v13_written_counts_only_saves_that_went_through(home):
+    FakeWP.down_after_write = True
+    out = S.run(_ctx(home), home.site, apply=True)
+    assert {r["result"] for r in _recs()} == {"reverted"}
+    assert out["written"] == 0 and out["live"] == 0
+    log = store.read_jsonl(store.data("runlog.jsonl"))[-1]["summary"]
+    assert log.startswith("0 of ") and "not saved or unknown" in log

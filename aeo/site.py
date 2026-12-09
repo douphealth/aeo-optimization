@@ -887,15 +887,19 @@ def _activity(sites: list[dict], actions: list[dict], refreshes: list[dict], tod
         if rows:
             bing_seen = True
         bing += sum(1 for r in rows if (_day(r.get("submitted")) or date.min) >= since)
-    published = None
+    published = saved = None
     if store.data("refresh").is_dir():
-        published = 0
+        published = saved = 0
         for r in refreshes:
             res = r.get("result") if isinstance(r.get("result"), dict) else {}
-            if r.get("status") == "published" and (_day(res.get("date")) or _day(r.get("created")) or date.min) >= since:
-                published += 1
+            if r.get("status") == "published" and res.get("saved") is not False                     and (_day(res.get("date")) or _day(r.get("created")) or date.min) >= since:
+                # v13: published = seen on the live page; a save the re-check did not see or could not read is "saved"
+                if res.get("status") == "live":
+                    published += 1
+                else:
+                    saved += 1
     return {"since": str(since), "fixes_saved": fixes if fix_seen else None, "fix_types": dict(fix_types),
-            "bing_submitted": bing if bing_seen else None, "refreshes_published": published,
+            "bing_submitted": bing if bing_seen else None, "refreshes_published": published, "refreshes_saved": saved,
             "actions_closed": sum(1 for a in actions if a.get("status") == "done" and (_day(a.get("done")) or date.min) >= since),
             "actions_added": sum(1 for a in actions if (_day(a.get("added")) or date.min) >= since)}
 

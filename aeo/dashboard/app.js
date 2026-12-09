@@ -771,8 +771,14 @@
         : `The refresh is marked rejected. Nothing on ${short(r.url)} changes.`,
     };
   }
-  const refreshTone = { drafted: "warn", awaiting: "warn", approved: "info", published: "good", failed: "bad", stale: "warn", rejected: "muted" };
-  const refreshLabel = { drafted: "awaiting approval", awaiting: "awaiting approval", approved: "approved", published: "published", failed: "failed", stale: "stale", rejected: "rejected" };
+  const refreshTone = { drafted: "warn", awaiting: "warn", approved: "info", published: "good", saved: "warn", unverified: "warn", failed: "bad", stale: "warn", rejected: "muted" };
+  const refreshLabel = { drafted: "awaiting approval", awaiting: "awaiting approval", approved: "approved", published: "published", saved: "saved, not seen live", unverified: "saved, unverified", failed: "failed", stale: "stale", rejected: "rejected" };
+  // v13: a refresh saved to WordPress counts as published only when the live re-check saw it (result.status "live")
+  const refreshState = (r) => {
+    if (r.status !== "published") return r.status;
+    const st = (r.result || {}).status;
+    return st === "live" ? "published" : st === "unverified" ? "unverified" : "saved";
+  };
   // a refresh the owner still has to decide on ("awaiting" is the C3 name; older records say "drafted")
   const awaiting = (r) => r.status === "drafted" || r.status === "awaiting";
 
@@ -1404,7 +1410,7 @@
     return h("div", { class: "tiles" },
       tile("Fixes saved to WordPress", a.fixes_saved, fixesMissing()),
       tile("URLs submitted to Bing", a.bing_submitted, "no submission log"),
-      tile("Refreshes published", a.refreshes_published, "none drafted yet"),
+      tile("Refreshes live", a.refreshes_published, "none drafted yet"),
       tile("Actions closed", a.actions_closed));
   }
   function runNowButton(cls) {
@@ -1689,7 +1695,8 @@
   const REFRESH_FILTERS = [
     ["open", "Awaiting approval", (r) => awaiting(r)],
     ["approved", "Approved", (r) => r.status === "approved"],
-    ["published", "Published", (r) => r.status === "published"],
+    ["published", "Published (live)", (r) => refreshState(r) === "published"],
+    ["saved", "Saved, not seen live", (r) => refreshState(r) === "saved" || refreshState(r) === "unverified"],
     ["problem", "Failed or stale", (r) => r.status === "failed" || r.status === "stale"],
     ["rejected", "Rejected", (r) => r.status === "rejected"],
     ["all", "All", () => true],
@@ -1714,7 +1721,7 @@
       shown.length ? h("div", { class: "refresh-list" }, shown.map((r) => {
         const p = pm.get("refresh|" + r.id);
         return h("a", { class: "card refresh-item", href: "#/refresh/" + encodeURIComponent(r.id) },
-          h("div", { class: "top" }, badge(refreshLabel[r.status] || r.status, refreshTone[r.status]), p ? sentBadge(p) : null, badge(siteName(r.site), "muted"),
+          h("div", { class: "top" }, badge(refreshLabel[refreshState(r)] || r.status, refreshTone[refreshState(r)]), p ? sentBadge(p) : null, badge(siteName(r.site), "muted"),
             h("span", { class: "meta" }, `${fmtDay(r.created)} · ${r.source || ""} · ${(r.ops || []).length} edits`)),
           h("div", { class: "page" }, pagePath(r.url)),
           r.why ? h("div", { class: "why clip" }, r.why) : null);
@@ -1811,7 +1818,8 @@
     const text = r.status === "approved" ? `Approved ${ap.on ? "on " + fmtDay(ap.on) : ""}${ap.via ? " via " + ap.via : ""}. ` +
         (wpNeed ? `Waiting for WordPress access: add the ${wpNeed.secret} secret (${wpNeed.command.replace(/--only \S+/, "--wordpress")}) and it publishes on the next run.`
           : "The engine publishes it on its next run.")
-      : r.status === "published" ? `Published ${res.date ? "on " + fmtDay(res.date) : ""}${res.status ? ` (${res.status})` : ""}.`
+      : refreshState(r) === "published" ? `Published ${res.date ? "on " + fmtDay(res.date) : ""}: seen on the live page.`
+      : r.status === "published" ? `Saved to WordPress ${res.date ? "on " + fmtDay(res.date) : ""}; not seen on the live page${res.status ? ` (${res.status})` : ""}.`
       : r.status === "failed" ? `Publishing failed${res.detail ? ": " + res.detail : ""}.`
       : r.status === "stale" ? "Stale: its anchors no longer match the live post. The engine redrafts it; nothing is forced."
       : r.status === "rejected" ? "Rejected. Nothing on the page changed." : cap(r.status || "");
@@ -1824,7 +1832,7 @@
     const out = [h("a", { class: "back", href: "#/refresh" }, icon("back"), "All refreshes")];
     out.push(h("div", { class: "card" },
       h("div", { class: "card-head" }, h("div", { class: "min0" }, h("h2", null, pagePath(r.url)), h("p", { class: "meta" }, link(r.url, short(r.url)))),
-        h("div", { class: "pill-list right" }, badge(refreshLabel[r.status] || r.status || "?", refreshTone[r.status]))),
+        h("div", { class: "pill-list right" }, badge(refreshLabel[refreshState(r)] || r.status || "?", refreshTone[refreshState(r)]))),
       h("dl", { class: "kv" }, kv("Site", siteName(r.site)), kv("Created", fmtDay(r.created)), kv("Source", r.source), kv("Post ID", r.post_id), kv("Refresh ID", h("code", null, r.id)),
         r.drafted_by ? kv("Drafted by", `${r.drafted_by.provider} ${r.drafted_by.model}`) : null),
       r.why ? [h("h3", { class: "mini-h" }, "Why"), h("p", null, r.why)] : null,
@@ -1860,7 +1868,7 @@
         (pv.skipped || []).length ? h("ul", { class: "plain note" }, pv.skipped.map((s) => h("li", null, `Edit ${s.op}: ${s.reason || "skipped"}`))) : null));
     } else facts.push(h("section", { class: "card" }, h("h3", null, "Preview"), h("p", { class: "note" }, "Not previewed yet. The engine checks every draft against the live page before it asks you.")));
     facts.push(h("section", { class: "card", "aria-label": "Publish result" }, h("h3", null, "Publish result"), res ? h("div", { class: "lines" },
-      line("Status", badge(res.status || "?", res.status === "live" || res.status === "saved" ? "good" : res.status === "stale" ? "warn" : "bad")),
+      line("Status", badge(res.status || "?", res.status === "live" ? "good" : res.status === "saved" || res.status === "unverified" || res.status === "stale" ? "warn" : "bad")),
       line("Date", fmtDay(res.date)), res.detail ? line("Detail", res.detail) : null, res.backup ? line("Backup", h("code", null, res.backup)) : null)
       : h("p", { class: "note" }, r.status === "approved" ? "Waiting for the next run." : "Not published.")));
     out.push(block({ title: "Checks" }, h("div", { class: "grid-even" }, facts)));

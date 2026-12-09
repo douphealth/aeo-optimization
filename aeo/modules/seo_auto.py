@@ -1169,7 +1169,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     """seo_title / seo_description for one site (module docstring). Dry run (planned, nothing written) unless `apply`."""
     from .. import control
     from . import refresh as R
-    from .fixer import _own_hold, _sibling_hold, own_edits
+    from .fixer import APPLIED, _own_hold, _sibling_hold, own_edits
     from ..wp import NoAccess, WordPress, auth_for
     kinds = enabled_kinds(ctx, site)
     if not kinds:
@@ -1311,10 +1311,19 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             moved = True            # the helper did not keep the date: no more writes on this site today
             plan["stopped"] = "the modified date moved although the helper was asked to keep it"
             break
-    out["planned" if not apply else "written"] = len(plan["picked"])
+    # v13: "written" counts saves that went through (fixer.APPLIED), "live" those seen on a cache-bypassing fetch;
+    # an error, a revert or a save that may not have landed is neither
+    results = [e.get("result") for e in plan["picked"]]
+    if apply:
+        out["written"] = sum(1 for r in results if r in APPLIED)
+        out["live"] = sum(1 for r in results if r == "live")
+    else:
+        out["planned"] = len(plan["picked"])
     plan["counts"] = {k: v for k, v in out.items() if isinstance(v, int)}
     store.write_json(store.data("seo_auto", f"{site.domain}.json"), plan)
     if apply and plan["picked"]:
-        store.log_run("seo_auto", site.domain, f"{len(plan['picked'])} pages: titles/descriptions from the page's own words"
+        other = len(results) - out["written"]
+        store.log_run("seo_auto", site.domain, f"{out['written']} of {len(results)} pages saved ({out['live']} seen live)"
+                      + (f", {other} not saved or unknown" if other else "") + ": titles/descriptions from the page's own words"
                       + ("; stopped: a date moved" if moved else ""), ctx.day)
     return out

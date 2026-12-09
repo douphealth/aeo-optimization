@@ -538,7 +538,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         rec = tier_a.revert(ctx, sites[0], args.rest[0], apply=not args.no_fix)
         print(json.dumps(rec, indent=1))
-        return 0 if rec["result"] in ("live", "unverified", "planned") else 1
+        return 0 if rec["result"] in ("live", "saved", "unverified", "planned") else 1
     if cmd == "unprune":   # owner-dispatched: put a pruned page's robots field back (python -m aeo unprune <url> --site D)
         if len(sites) != 1 or len(args.rest) != 1:
             print("usage: python -m aeo unprune <page URL> --site <domain>")
