@@ -1,0 +1,123 @@
+{
+ "day": "2026-12-09",
+ "slot": "afternoon",
+ "steps": {
+  "control": {
+   "applied": []
+  },
+  "publish-index": {
+   "gearuptofit.com": {
+    "urls": 40,
+    "need_fix": 35,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 1,
+    "inspected": 50,
+    "pending_checks": 149,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 121.6
+   },
+   "plantastichaven.com": {
+    "urls": 9,
+    "need_fix": 0,
+    "indexed": 6,
+    "submit": "not used",
+    "unverifiable": 9,
+    "engine_saves_skipped": 0,
+    "inspected": 6,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 14.5
+   },
+   "micegoneguide.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "seconds": 0.4
+   },
+   "gearuptogrow.com": {
+    "urls": 7,
+    "need_fix": 1,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 5.1
+   },
+   "affiliatemarketingforsuccess.com": {
+    "urls": 6,
+    "need_fix": 3,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 5.6
+   },
+   "frenchyfab.com": {
+    "urls": 17,
+    "need_fix": 2,
+    "indexed": 1,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 1,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 17.2
+   },
+   "mysticaldigits.com": {
+    "urls": 40,
+    "need_fix": 9,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 95,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 22.2
+   },
+   "outdoormisting.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "seconds": 1.6
+   },
+   "efficientgptprompts.com": {
+    "urls": 1,
+    "need_fix": 0,
+    "indexed": 3,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 5,
+    "inspected": 10,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "seconds": 26.4
+   }
+  }
+ },
+ "step_seconds": {
+  "control": 0.0,
+  "publish-index": 121.6
+ },
+ "errors": [],
+ "seconds": 122,
+ "finished": "2026-12-09T13:39:54+00:00"
+}

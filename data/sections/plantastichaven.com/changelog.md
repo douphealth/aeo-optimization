@@ -1,3 +1,18 @@
+- 2026-12-09 published https://plantastichaven.com/houseplants-for-mental-health/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 published https://plantastichaven.com/philodendron-cordatum-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 published https://plantastichaven.com/heart-shaped-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 published https://plantastichaven.com/can-spider-plants-live-outside/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 published https://plantastichaven.com/philodendron-red-emerald-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 published https://plantastichaven.com/lemon-lime-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 published https://plantastichaven.com/how-to-propagate-philodendron-selloum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 published https://plantastichaven.com/houseplant-styling-tips/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 published https://plantastichaven.com/fuzzy-petiole-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-09 GSC inspection of https://plantastichaven.com/airplane-plant-vs-spider-plant/: indexed
+- 2026-12-09 GSC inspection of https://plantastichaven.com/houseplant-vs-fish-tank/: indexed
+- 2026-12-09 GSC inspection of https://plantastichaven.com/how-often-to-water-pothos/: indexed
+- 2026-12-09 GSC inspection of https://plantastichaven.com/pet-friendly-houseplants/: indexed
+- 2026-12-09 GSC inspection of https://plantastichaven.com/plant-room-in-house/: indexed
+- 2026-12-09 GSC inspection of https://plantastichaven.com/transform-your-home-with-philodendrons/: indexed
 - 2026-12-08 published https://plantastichaven.com/airplane-plant-vs-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-08 published https://plantastichaven.com/houseplant-vs-fish-tank/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-08 published https://plantastichaven.com/hydrangeas-where-to-plant-them/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner

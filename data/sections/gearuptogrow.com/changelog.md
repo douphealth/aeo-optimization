@@ -1,3 +1,10 @@
+- 2026-12-09 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-11; fixes: add Article/BlogPosting schema
+- 2026-12-09 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://gearuptogrow.com/personal-development/morning-routine/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://gearuptogrow.com/productivity/ai-cognitive-offloading/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-08 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-10; fixes: add Article/BlogPosting schema
 - 2026-12-08 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-10
 - 2026-12-08 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-10

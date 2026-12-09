@@ -1,3 +1,43 @@
+- 2026-12-09 published https://mysticaldigits.com/blog-articles/; indexing: GSC inspection queued for 2026-12-11; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image
+- 2026-12-09 published https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/; indexing: GSC inspection queued for 2026-12-10
+- 2026-12-09 published https://mysticaldigits.com/why-astrology-is-nonsense/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/astrology-and-life-path-numbers/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/; indexing: GSC inspection queued for 2026-12-11; fixes: fix 1 broken internal link(s), e.g. https://mysticaldigits.com/astronomy-basics/
+- 2026-12-09 published https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/numerology-in-relationship-counseling/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/find-your-perfect-match-with-compatibility-numbers-guide/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/numerology-life-change-age/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/the-zodiac-signs-and-their-planetary-rulers/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/numerological-analysis-of-historical-events/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/life-path-3-8-compatibility-guide/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (69 chars)
+- 2026-12-09 published https://mysticaldigits.com/demystifying-numerology-delving-into-life-path-number-35/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/life-transition-numbers/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/your-daily-horoscope-what-the-stars-have-in-store-for-you/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/numerology-for-kids/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/unlocking-hidden-meanings-the-power-of-numerology-2/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (68 chars)
+- 2026-12-09 published https://mysticaldigits.com/what-is-astrology-and-astronomy/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/numerology-sustainable-development/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/the-zodiac-signs-and-their-careers/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/numerology-and-the-fibonacci-sequence/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/advanced-techniques-in-business-numerology/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (69 chars)
+- 2026-12-09 published https://mysticaldigits.com/star-signs-numerology-impact-guide/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/astrology-what-are-my-houses/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/numerology-spiritual-gifts/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (73 chars)
+- 2026-12-09 published https://mysticaldigits.com/unlocking-the-hidden-meanings-behind-number-two/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (72 chars)
+- 2026-12-09 published https://mysticaldigits.com/how-calculate-numerology-for-name/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/how-to-use-numerology-to-choose-the-perfect-career/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (76 chars)
+- 2026-12-09 published https://mysticaldigits.com/how-is-number-13-in-numerology/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/numerology-for-creativity-2/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/astro-seeks-insights-on-numerology/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/natal-astrology-unlocking-your-inner-potential-and-purpose/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/weekly-horoscopes-navigating-lifes-challenges-with-astrology/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/the-zodiac-signs-in-history/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/the-zodiac-signs-in-pop-culture/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (75 chars)
 - 2026-12-07 GSC inspection of https://mysticaldigits.com/blog-articles/: URL is unknown to Google
 - 2026-12-06 published https://mysticaldigits.com/blog-articles/; indexing: GSC inspection queued for 2026-12-07; fixes: use exactly one H1 (found 0); add Article/BlogPosting schema; set an og:image
 - 2026-12-06 recovered https://mysticaldigits.com/soul-destiny-number/; indexing: GSC not inspected

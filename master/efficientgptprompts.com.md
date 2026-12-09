@@ -105,6 +105,17 @@ Non-overlapping estimate: **+0 organic clicks a month** across 36 pages after co
 
 ## Changelog
 
+- 2026-12-09 published https://efficientgptprompts.com/art-and-inspiration-journal-prompts/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/alien-civilizations-and-first-contact/: Excluded by ‘noindex’ tag
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/dragons-and-mythical-beasts/: Discovered - currently not indexed
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/: Excluded by ‘noindex’ tag
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/historical-drama-inspirations/: Excluded by ‘noindex’ tag
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/love-across-cultures/: Discovered - currently not indexed
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/mythical-creatures-and-legends/: Excluded by ‘noindex’ tag
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/silent-film-script-ideas/: Crawled - currently not indexed
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/sports-drama-inspirations/: indexed
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/the-silk-road-trade-and-adventure/: indexed
+- 2026-12-09 GSC inspection of https://efficientgptprompts.com/underwater-worlds-and-aquatic-civilizations/: indexed
 - 2026-12-08 published https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/; indexing: GSC inspection queued for 2026-12-10
 - 2026-12-08 published https://efficientgptprompts.com/relationship-reflection-journal-prompts/; indexing: GSC inspection queued for 2026-12-10
 - 2026-12-08 published https://efficientgptprompts.com/self-discovery-journal-questions/; indexing: GSC inspection queued for 2026-12-10
@@ -174,18 +185,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 36 pages after co
 - 2026-12-05 published https://efficientgptprompts.com/nonfiction-crafting-informative-and-captivating-narratives/; indexing: GSC inspection queued for 2026-12-07
 - 2026-12-05 published https://efficientgptprompts.com/horror-spine-tingling-scares-supernatural-phenomena-and-psychological-thrills/; indexing: GSC inspection queued for 2026-12-07
 - 2026-12-05 published https://efficientgptprompts.com/everyday-heroes-childrens-stories/; indexing: GSC inspection queued for 2026-12-07; fixes: fix og:image (403)
-- 2026-12-05 published https://efficientgptprompts.com/dystopian-world-ya-prompts/; indexing: GSC inspection queued for 2026-12-07; fixes: fix og:image (403)
-- 2026-12-05 published https://efficientgptprompts.com/alien-encounter-horror-prompts/; indexing: GSC inspection queued for 2026-12-07; fixes: fix og:image (403)
-- 2026-12-05 published https://efficientgptprompts.com/cult-and-ritual-horror-writing-ideas/; indexing: GSC inspection queued for 2026-12-07
-- 2026-12-05 published https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-05 published https://efficientgptprompts.com/ai-prompts-for-esg-reporting-and-csr-analysis/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-05 published https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-05 published https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-05 GSC inspection of https://efficientgptprompts.com/epic-quests-and-heroic-journeys/: indexed
-- 2026-12-05 GSC inspection of https://efficientgptprompts.com/long-distance-relationship-challenges/: Crawled - currently not indexed
-- 2026-12-05 GSC inspection of https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/: Crawled - currently not indexed
-- 2026-12-05 GSC inspection of https://efficientgptprompts.com/love-in-the-time-of-war/: Discovered - currently not indexed
-_… 190 older lines in data/sections/efficientgptprompts.com/_
+_… 201 older lines in data/sections/efficientgptprompts.com/_
 
 ## Entity audit
 

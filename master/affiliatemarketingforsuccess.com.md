@@ -8,7 +8,7 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 95 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 20
+- Open actions: 21
 - Google index: 1/120 sitemap URLs indexed (1%) · 23 crawled-not-indexed · 0 discovered · 96 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 3 clicks · 27 impressions · position 2.8 · 0 findings (period-over-period (api))
 - 90-day plan: +5 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -24,6 +24,7 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 | 81 | concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 216 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /disclaimer/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 289 | fix broken internal link on 1 new/updated page(s), e.g. /affiliate-marketing/how-to-make-money-with-affiliate-marketing/ | publish-to-index | Eng | open | 2026-12-09 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | owner | open | 2026-11-28 |  |
 | 18 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/ | monetization | owner | open | 2026-11-28 |  |
 | 275 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ | monetization | owner | open | 2026-12-07 |  |
@@ -142,6 +143,12 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 
 ## Changelog
 
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-11; fixes: add Article/BlogPosting schema
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (78 chars); fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-guide/
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (68 chars)
 - 2026-12-08 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-10; fixes: add Article/BlogPosting schema
 - 2026-12-07 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-09; fixes: add Article/BlogPosting schema
 - 2026-12-07 GSC inspection of https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/: URL is unknown to Google
@@ -216,13 +223,7 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (74 chars); shorten the meta description (172 chars)
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/review/neuronwriter-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: shorten the title (69 chars)
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (68 chars)
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (68 chars)
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/ai/agility-writer-review/; indexing: IndexNow skipped, GSC URL is unknown to Google; fixes: fix 2 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/advanced-seo-strategies/
-- 2026-11-30 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
-- 2026-11-30 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (9 Q&A visible)
-- 2026-11-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
-_… 25 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 31 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 
