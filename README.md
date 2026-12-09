@@ -8,6 +8,26 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## The owner queue routed to the engine: 2026-12-09 (v14)
+
+An open row you must read is a failure of automation unless only a person can do it. `aeo/routing.py` decides at every
+standup who does each row and writes the reason to its `route` (docs/engine-contracts.md C24):
+
+- **The engine's**: publish-index title, description, meta-trim and broken-link rows map to the fix kinds sites have
+  (they pointed at a kind no site had); discovery and stale-verdict pages go to the link plan; triage's merge twins go
+  to consolidate as candidates under its unchanged gates; approved refresh SEO fields are written through the helper
+  when each one is grounded in the page; affiliate links, the GA4 outbound-click setting and lost AI landing pages are
+  checked by the engine (read-only) instead of asked.
+- **Watched, never asked**: Bing's running index counts, utility pages in the sitemap, sitemap feed reports, already
+  noindexed posts, Person publishers and brand spellings, bulk date changes (one row), and prune/consolidate rows
+  where the engine ran and its safety gates passed 0 pages (the gate counts are the evidence).
+- **One row per site for real human work**: monetization ideas, content that needs first-hand facts, fixes waiting
+  for the AEO helper, the noindexed-post population. Members stay open under the group (`grouped_into`) and the
+  dashboard lists them under it; nothing is deleted.
+- Rows take their source's current words (old wording kept in `history`); publish-index rows are judged by their own
+  pages; earlier saves walled by Cloudflare are confirmed in WordPress's own rendered content, daily for 14 days.
+- On the committed data of 2026-12-09: 159 open rows owned by you before, 42 after (no network).
+
 ## Retries, fail-closed control and honest outcomes: 2026-12-09
 
 - **A failed step is retried the same day.** A slot counts as done only when no step or site in its run record failed. The next wake-up re-runs only what failed (a step for the failed sites only), merges the results into the same record and stops after two attempts; the run log then names what stayed failed. A checkpoint written after every step lets a run the job timeout stopped continue where it was. The fixer records each save the moment it is sent, so a retry never saves the same post twice.
@@ -63,10 +83,11 @@ silent while `sites.yaml` says `ai: {provider: none}` (contracts C20, C21).
   No two pages get the same or nearly the same text. Written only through the WordPress helper with the modified
   date kept, 5 pages a site a day per kind, backup and live re-check, never over a title or description the owner
   set (`aeo decide seo_meta`), undone with `aeo decide seo_meta_revert <url>` (only fields still holding the
-  engine's text; never written again), measured and switched off by "What works" like every fix. Defaults after the
-  review of 2026-12-09: `seo_title` off (the owner switches it on), `seo_description` on for missing descriptions
-  only. Dry run on 2026-12-09: 0 changes with these defaults (no indexable topic page with 50+ impressions lacks a
-  description); with `seo_title` on too, 1 change (a plantastichaven title loses " - PlantasticHaven").
+  engine's text; never written again), measured and switched off by "What works" like every fix. Since v14 both
+  kinds are on for the helper sites for missing and cut-off fields only (`reasons: [missing, truncated]`; a
+  description meta_trim could not shorten counts as cut off): seo_title was off only by the review default of
+  2026-12-09, and the owner's 2026-12-08 decision (no-new-facts edits publish without a fact check) covers it. These
+  reasons judge no traffic change, so they run during Google update holds; the CTR reasons stay off and held.
 - **Not built**: alt text (47 images without alt on the six helper sites, all with only a file name to go on) and
   structured data (every sampled page already has Article, author Person, BreadcrumbList, WebSite, Organization).
 
