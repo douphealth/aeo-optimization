@@ -17,6 +17,9 @@ the same columns the sibling repository publishes, so both sources read the same
   bing_page_queries.csv   page, query, clicks, impressions, position   top queries of the busiest pages
   bing_crawl.csv          date, crawled_pages (that day), in_index and code_* (Bing's running counts of URLs)
   bing_crawl_issues.csv   url, http_code, issues, in_links  URLs Bing had trouble with
+  bing_links.csv          url, count                     inbound links Bing knows per page of the site (GetLinkCounts,
+                          every page of the paged answer); refreshed at most every LINKS_REFRESH_DAYS, written only
+                          when every page answered (meta links_day, links_complete, links_pages, links_error)
 """
 from __future__ import annotations
 
@@ -39,6 +42,9 @@ QUERIES_PER_PAGE = 10
 MAX_PAGE_QUERY_CALLS = 40
 PAUSE = 0.3                  # a short gap between calls; the throttle retry below is what protects the key
 THROTTLE_WAITS = (30, 60, 120, 240)   # waits before retrying a call Bing refused as too frequent ("ThrottleHost"/"ThrottleUser")
+LINKS_REFRESH_DAYS = 7       # the inbound-link report is read again after this many days (or when missing / incomplete)
+LINKS_MAX_PAGES = 50         # GetLinkCounts pages read per pull; a longer report is recorded incomplete
+LINKS_FILE = "bing_links.csv"
 
 CRAWL_ISSUES = {
     1: "redirect_301", 2: "redirect_302", 4: "4xx", 8: "5xx", 16: "blocked_by_robots", 32: "malware",
@@ -244,6 +250,15 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
         log(f"[{site.domain}] Bing crawl data skipped this run: {exc}")
         crawl = issues = None
 
+    links_meta = {k: v for k, v in prev.items() if k.startswith("links_")}
+    if links_due(prev, folder, today, site_url):
+        rows, links_meta = pull_links(client, site_url, today)
+        if links_meta["links_complete"]:
+            _write(folder / LINKS_FILE, ["url", "count"], rows)
+            log(f"[{site.domain}] Bing inbound links: {len(rows)} pages with links ({links_meta['links_pages']} report pages)")
+        else:   # the old file (if any) stays on disk, but the meta says the newest read is not complete: readers block
+            log(f"[{site.domain}] Bing inbound links incomplete: {links_meta.get('links_error')}")
+
     # every traffic call succeeded: write that set together (and the crawl set when it succeeded too)
     _write(folder / "bing_daily.csv", ["date", "clicks", "impressions"], daily)
     _write(folder / "bing_pages.csv", ["page", "clicks", "impressions", "position"], page_list)
@@ -269,7 +284,7 @@ def pull_site(client: Client, site, site_url: str, folder: Path, today: date, we
             "page_queries_pulled": prev.get("page_queries_pulled") if reuse else str(today),
             # complete only when every page answered: a throttled or failed page means the next run asks again,
             # without waiting for a newer weekly bucket
-            "page_queries_complete": True if reuse else not cut_short and not failed}
+            "page_queries_complete": True if reuse else not cut_short and not failed, **links_meta}
     errors = sum(1 for i in issues or [] if set(i["issues"].split()) & CRAWL_ERRORS)
     pq_note = "page queries kept" if reuse else f"{len(pq)} page queries" + (f" ({failed} pages failed: asked again next run)" if failed else "")
     log(f"[{site.domain}] Bing: {len(page_list)} pages, {pq_note}, {len(crawl or [])} crawl days, "
@@ -289,6 +304,59 @@ def _crawl_set(client: Client, site_url: str) -> tuple[list[dict], list[dict]]:
     issues = [{"url": r["Url"], "http_code": r.get("HttpCode", ""), "issues": " ".join(decode_issues(r.get("Issues", 0) or 0)),
                "in_links": r.get("InLinks", 0)} for r in client.get("GetCrawlIssues", siteUrl=site_url) or []]
     return crawl, issues
+
+
+def links_due(prev: dict, folder: Path, today: date, site_url: str | None = None) -> bool:
+    """The inbound-link report needs reading: never read, the last read incomplete, the file gone, another Bing site,
+    or the last complete read LINKS_REFRESH_DAYS or more ago (links move slowly; the daily pull does not spend quota
+    on them)."""
+    if site_url is not None and prev.get("site_url") != site_url:
+        return True
+    try:
+        last = date.fromisoformat(str(prev.get("links_day"))[:10])
+    except ValueError:
+        return True
+    return not (prev.get("links_complete") is True and (folder / LINKS_FILE).exists()
+                and 0 <= (today - last).days < LINKS_REFRESH_DAYS)
+
+
+def pull_links(client: Client, site_url: str, today: date, max_pages: int = LINKS_MAX_PAGES) -> tuple[list[dict], dict]:
+    """Bing's inbound-link counts per page of the site (GetLinkCounts, paged from 0 to TotalPages - 1).
+    Returns (rows [{url, count}], meta {links_day, links_complete, links_pages[, links_total_pages, links_error]}).
+    Complete only when every page answered: a failed or throttled call, an answer without a Links list, or a report
+    longer than `max_pages` leaves it incomplete with the reason (readers then treat the counts as unknown)."""
+    counts: dict[str, int] = {}
+    page, total, error = 0, None, None
+    while True:
+        if page >= max_pages:
+            error = f"stopped at the {max_pages}-page cap of {total} report pages"
+            break
+        try:   # not patient: a throttled weekly read is asked again tomorrow rather than tripping the key for the run
+            got = client.get("GetLinkCounts", patient=False, siteUrl=site_url, page=page)
+        except RuntimeError as exc:
+            error = str(exc)[:300]
+            break
+        if not isinstance(got, dict) or not isinstance(got.get("Links"), list):
+            error = f"GetLinkCounts page {page}: unexpected answer {str(got)[:120]}"
+            break
+        try:
+            for link in got["Links"]:
+                url = str((link or {}).get("Url") or "").strip()
+                if url:
+                    counts[url] = max(counts.get(url, 0), int((link or {}).get("Count") or 0))
+        except (AttributeError, TypeError, ValueError) as exc:
+            error = f"GetLinkCounts page {page}: unreadable row ({type(exc).__name__}: {str(exc)[:80]})"
+            break
+        total = int(got.get("TotalPages") or 0)
+        page += 1
+        if page >= total:
+            break
+    meta = {"links_day": str(today), "links_complete": error is None, "links_pages": page}
+    if total is not None:
+        meta["links_total_pages"] = total
+    if error:
+        meta["links_error"] = error
+    return sorted(({"url": u, "count": c} for u, c in counts.items()), key=lambda r: r["url"]), meta
 
 
 # ---------------- URL submission (owned sites only, within Bing's quota) ----------------

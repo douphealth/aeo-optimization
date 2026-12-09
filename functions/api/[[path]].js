@@ -44,6 +44,7 @@ function b64url(s) {
 }
 
 let certCache = { at: 0, team: "", keys: [] };
+const SKEW_S = 60;   // clock drift allowed for a token's nbf / iat
 
 async function accessUser(request, env) {
   const team = (env.CF_ACCESS_TEAM_DOMAIN || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -70,8 +71,15 @@ async function accessUser(request, env) {
   const now = Math.floor(Date.now() / 1000);
   const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
   if (!aud.includes(env.CF_ACCESS_AUD)) return { error: "Access token is for another application" };
-  if (payload.exp && payload.exp < now) return { error: "Access login expired" };
-  if (payload.iss && payload.iss !== `https://${team}`) return { error: "Access token from another team" };
+  // exp and iss are required (a token without them is refused, never trusted); nbf and iat, when present, may not lie
+  // in the future beyond SKEW_S of clock drift
+  const num = (v) => typeof v === "number" && Number.isFinite(v);
+  if (!num(payload.exp)) return { error: "Access token without an expiry" };
+  if (payload.exp < now) return { error: "Access login expired" };
+  if (payload.nbf !== undefined && (!num(payload.nbf) || payload.nbf > now + SKEW_S)) return { error: "Access token not valid yet" };
+  if (payload.iat !== undefined && (!num(payload.iat) || payload.iat > now + SKEW_S)) return { error: "Access token issued in the future" };
+  if (typeof payload.iss !== "string" || !payload.iss) return { error: "Access token without an issuer" };
+  if (payload.iss !== `https://${team}`) return { error: "Access token from another team" };
   const email = (payload.email || "").toLowerCase();
   const allowed = (env.ALLOWED_EMAILS || "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
   if (allowed.length && !allowed.includes(email)) return { error: `${email || "this account"} may not make changes` };

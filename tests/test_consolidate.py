@@ -169,7 +169,8 @@ def _post(pid: int, slug: str, title: str, heads=(), extra="", **kw) -> dict:
             "paras": [f"{TOPIC} {extra}"] * 3, "date_gmt": "2025-01-10T00:00:00", "modified_gmt": "2025-06-01T00:00:00", **kw}
 
 
-def _home(tmp_path, monkeypatch, posts: list[dict], share=0.2, weekly=(), ga4=(), queries=(), audit_extra=None, triage=()):
+def _home(tmp_path, monkeypatch, posts: list[dict], share=0.2, weekly=(), ga4=(), queries=(), audit_extra=None, triage=(),
+          links=()):
     monkeypatch.setattr(store, "ROOT", tmp_path)
     store.write_json(store.data("indexation", f"{DOM}.json"), {"rate": share, "total": 100, "pages": []})
     audit = {}
@@ -181,11 +182,13 @@ def _home(tmp_path, monkeypatch, posts: list[dict], share=0.2, weekly=(), ga4=()
     meta = {"ga4_properties": {"1": {"status": "ok", "history": {"start": "2025-11-10", "end": str(DAY - timedelta(days=1))}}},
             "page_daily": {"source": "api", "start": "2026-08-08", "end": str(DAY)},
             "history_16m": {"source": "api", "start": "2025-08-04", "end": "2026-12-02", "page_weeks": True},
-            "bing": {"source": "api", "pulled": str(DAY), "pages_all_start": "2026-06-01", "pages_all_end": "2026-12-03", "pages_all_weeks": 27},
+            "bing": {"source": "api", "pulled": str(DAY), "pages_all_start": "2026-06-01", "pages_all_end": "2026-12-03", "pages_all_weeks": 27,
+                     "links_day": str(DAY - timedelta(days=2)), "links_complete": True, "links_pages": 1},
             "ga4_pages_90d": {"complete": True, "start": str(DAY - timedelta(days=90)), "end": str(DAY - timedelta(days=1)),
                               "properties": ["1"], "failed": []}}
     store.write_json(searchdata.folder(DOM) / "meta.json", meta)
     _csv("bing_pages_all.csv", ["page", "clicks", "impressions"], [])
+    _csv("bing_links.csv", ["url", "count"], list(links))
     _csv("gsc_page_weekly_16m.csv", ["page", "week_start", "clicks", "impressions", "position"], list(weekly))
     _csv("gsc_page_daily.csv", ["date", "page", "clicks", "impressions", "position"], [])
     _csv("ga4_pages_90d.csv", ["page", "sessions", "views"], list(ga4))
@@ -425,7 +428,7 @@ def test_a_merge_moves_the_sections_redirects_and_drafts_then_unmerge_puts_every
     for b in (rec["keeper_backup"], rec["weak_backup"]):
         assert store.path(*b.split("/")).exists()
     assert store.read_json(store.path(*rec["keeper_backup"].split("/")))["content"] == KEEPER_RAW
-    assert rec["evidence"]["keeper"]["google_clicks_16m"] == 60 and rec["backlinks"].startswith("not checked")
+    assert rec["evidence"]["keeper"]["google_clicks_16m"] == 60 and rec["backlinks"] == "weak 0 (Bing inbound links, 2026-12-06); keeper 0 (Bing inbound links, 2026-12-06)"
     # the fixer holds the keeper 3 days; prune and later merges read the keeper's save as the engine's, not the owner's
     assert any(e["fix"] == "consolidate" and e["post_id"] == 1 for e in fixer.own_edits(Site(domain=DOM), DAY))
     assert C.own_saves(DOM)[norm_url(_u("monstera-care"))]
