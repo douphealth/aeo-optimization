@@ -95,7 +95,7 @@ def test_concentrate_is_watched_with_the_gate_counts_when_prune_and_consolidate_
     (f"{P}/blog/", "set an og:image", False),
     (f"{P}/blog-articles/", "use exactly one H1", False),
     (f"{P}/disclaimer/", "set an og:image", False),
-    (f"{P}/disclaimer/", "add a meta description", True),    # review: a description is asked of every page
+    (f"{P}/disclaimer/", "add a meta description", False),   # a trust page: seo_auto skips it too
     (f"{P}/", "shorten the meta description", True),
     (f"{P}/disclaimer/", "remove noindex", False),
     (f"{P}/how-to-grow-basil/", "add Article/BlogPosting schema", True),
@@ -788,3 +788,30 @@ def test_an_update_row_keeps_one_page_list():
     assert note.startswith(routing.PAGES_NOTE) and "/spider/ 136→5" in note
     import inspect
     assert "update_pages_note(rec['pages'])" in inspect.getsource(updates.site_impact)
+
+
+def test_hubs_the_structured_data_calls_collections_are_listings():
+    assert publish_index.page_type(f"{P}/guides/", ["CollectionPage", "WebPage"]) == "listing"
+    assert publish_index.page_type(f"{P}/health/", ["ItemList", "WebPage", "WebSite"]) == "listing"
+    assert publish_index.page_type(f"{P}/health/best-sleep-tips/", ["ItemList", "WebPage"]) == ""      # a listicle post
+    assert publish_index.page_type(f"{P}/health/", ["ItemList", "Article"]) == ""
+    assert publish_index.page_type(f"{P}/health/") == ""                                               # types unknown
+
+
+def test_a_contact_page_is_not_asked_for_a_meta_description():
+    assert not publish_index.applies("add a meta description", f"{P}/contact-us/")
+    assert publish_index.applies("add a meta description", f"{P}/")                 # the home snippet matters
+    assert publish_index.applies("add a meta description", f"{P}/some-post/")
+
+
+def test_a_row_whose_pages_are_all_about_the_site_closes_without_a_check_on_file(home):
+    store.write_json(store.data("crawl", f"{D}-rows.json"), {f"{P}/health/|Googlebot": {"status": 200, "types": ["ItemList", "WebPage"]}})
+    a = _add("set an og:image on 1 new/updated page(s), e.g. /health/", "publish-to-index", link=f"{P}/health/",
+             key="publish set an og:image", urls=[f"{P}/health/"])
+    b = _add("add a meta description on 1 new/updated page(s), e.g. /contact-us/", "publish-to-index",
+             link=f"{P}/contact-us/", key="publish add a meta description", urls=[f"{P}/contact-us/"])
+    c = _add("add Article/BlogPosting schema on 1 new/updated page(s), e.g. /post/", "publish-to-index", link=f"{P}/post/",
+             key="publish add Article/BlogPosting schema", urls=[f"{P}/post/"])
+    assert publish_index.reconcile_rows(SITE, DAY, log=lambda *_: None)["closed"] == 2
+    rows = _rows()
+    assert rows[a["id"]]["status"] == rows[b["id"]]["status"] == "done" and rows[c["id"]]["status"] == "open"

@@ -1301,16 +1301,20 @@ are one; every decision is written to the row's `route` with its reason. Nothing
   description that already fits; one meta_trim could not cut goes to `seo_description`). A kind that needs the AEO
   helper on a site whose last fix run did not keep dates routes `owner` with route "helper: …" (see H).
 - **B. Pages about the site** (`publish_index.page_type`, `applies`): the home page, listings (`/blog/`,
-  `/blog-articles/`, …), tools (`/promptgrade/`, calculators), trust and utility pages (`prune.TRUST`,
-  `prune.UTILITY_TYPES`, methodology pages) are never asked Article schema, og:image, a meta description, one H1 or
-  the brand in the title; trust and utility pages are not asked to drop noindex. Indexability, title length, broken
-  links and GPTBot access are asked everywhere.
+  `/blog-articles/`, …, and top-level hubs whose structured data is a CollectionPage or an ItemList without an article
+  type), tools (the tool word ends the last segment and the structured data has no article type: `/promptgrade/`,
+  calculators), trust and utility pages (`prune.TRUST`, `prune.UTILITY_TYPES`, methodology pages) are never asked
+  Article schema, og:image, one H1 or the brand in the title; trust and utility pages are not asked for a meta
+  description or to drop noindex (the home page and listings are asked for a description). Indexability, title length,
+  broken links and GPTBot access are asked everywhere. An open row whose every page is about the site closes even
+  when no check of its pages is on file (`reconcile_rows`).
 - **C. Entity names** (`entity.brand_key`, `same_brand`): names compare without case, spaces and punctuation against
   `brand_names`, `name`, the domain and the domain without its suffix ("Gear Up to Fit" = "GearUpToFit",
   "MysticalDigits.com" = "Mystical Digits"). A Person publisher is a valid choice: reported with status `info`, never
   an ask. Open name/publisher rows of those kinds close (`routing.close_brand_spellings`). The entity run reports
   `unchecked` (so `priority.clean_run` judges it) and opts into the C6 sweep: `current_keys["entity audit"]` lists
-  every current ask, only on a run that read every surface.
+  every current ask, and an open row about a surface the run could not read is reported as current (kept), so the
+  sweep closes per surface.
 - **D. The noindexed-post population** (`index:noindex_live`, `triage:noindex` "lift noindex",
   `bing:bing_outside_sitemap`) is one `group:noindex` row per site (H). "410 them, or keep them noindexed" on posts
   already noindexed is `info` (keeping them costs nothing; triage is report-only). Where triage found none worth

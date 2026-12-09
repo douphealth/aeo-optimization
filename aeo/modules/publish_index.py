@@ -127,6 +127,10 @@ def page_type(url: str, types=None) -> str:
     last = path.rstrip("/").rsplit("/", 1)[-1]
     if types is not None and TOOL_END.search(last) and not (ARTICLE_TYPES & set(types)):
         return "tool"
+    # a hub the structured data calls a collection ("/guides/" CollectionPage, "/health/" ItemList at the top level)
+    if types is not None and not (ARTICLE_TYPES & set(types)) and (
+            "CollectionPage" in types or "ItemList" in types and path.strip("/").count("/") == 0):
+        return "listing"
     return ""
 
 
@@ -136,7 +140,8 @@ def applies(kind: str, url: str, types=None) -> bool:
     t = page_type(url, types)
     if t and kind.startswith(ARTICLE_ONLY):
         return False
-    return not (t in ("trust", "utility") and kind == "remove noindex")
+    # a contact, legal or account page has no search snippet worth writing (seo_auto skips them too)
+    return not (t in ("trust", "utility") and kind in ("remove noindex", "add a meta description"))
 
 
 def check_url(site: Site, url: str, in_sitemap: bool = True, in_llms: bool | None = None) -> dict:
@@ -379,6 +384,11 @@ def reconcile_rows(site: Site, day, log=print) -> dict:
         own = [str(u) for u in r.get("urls") or []] or [r.get("link") or ""]
         own_checked = [u for u in own if u and norm_url(u) in latest]
         if not now:
+            own_ = [u for u in own if u]
+            if own_ and not own_checked and not any(applies(kind, u, types_of(norm_url(u), crawl)) for u in own_):
+                out["closed"] += store.close_action(r["id"], day, f"re-checked {day}: every page of the row is about the "
+                                                                  "site (home, listing, trust or utility), so it is not asked (v14)")
+                continue
             if not own_checked:
                 continue          # its pages were never checked in the window kept: nothing to judge by
             why = ("the page is about the site, so it is not asked (v14)"
