@@ -66,8 +66,10 @@ def test_rows_map_to_the_auto_fix_kinds_sites_have(text, source, kind):
     assert priority.fix_kind({"source": source, "action": text}) == kind
 
 
-def test_a_meta_description_row_is_the_engines_where_seo_description_is_on(home):
+def test_a_meta_description_row_is_the_engines_where_seo_description_is_on(home, monkeypatch):
     _ready()
+    monkeypatch.setattr(seo_auto, "candidates", lambda site, day, kinds, allowed=None: (
+        [{"url": f"{P}/a/", "reasons": {"seo_description": ["missing"]}}], {}))
     row = _add("add a meta description on 1 new/updated page(s), e.g. /a/", "publish-to-index", link=f"{P}/a/",
                key="publish add a meta description")
     priority.apply(cfg(auto=("seo_description",)), DAY)
@@ -92,15 +94,23 @@ def test_concentrate_is_watched_with_the_gate_counts_when_prune_and_consolidate_
     (f"{P}/", "add Article/BlogPosting schema", False),
     (f"{P}/blog/", "set an og:image", False),
     (f"{P}/blog-articles/", "use exactly one H1", False),
-    (f"{P}/promptgrade/", "add Article/BlogPosting schema", False),
-    (f"{P}/disclaimer/", "add a meta description", False),
-    (f"{P}/contact-us/", "shorten the meta description", False),
+    (f"{P}/disclaimer/", "set an og:image", False),
+    (f"{P}/disclaimer/", "add a meta description", True),    # review: a description is asked of every page
+    (f"{P}/", "shorten the meta description", True),
     (f"{P}/disclaimer/", "remove noindex", False),
     (f"{P}/how-to-grow-basil/", "add Article/BlogPosting schema", True),
     (f"{P}/", "restore HTTP 200", True),                     # indexability is asked everywhere
 ])
 def test_article_only_fixes_are_not_asked_of_pages_about_the_site(url, kind, asked):
     assert publish_index.applies(kind, url) is asked
+
+
+def test_a_tool_is_known_by_its_last_segment_and_its_structured_data():
+    assert not publish_index.applies("add Article/BlogPosting schema", f"{P}/promptgrade/", ["WebApplication", "WebPage"])
+    assert publish_index.applies("add Article/BlogPosting schema", f"{P}/promptgrade/")          # types unknown: asked
+    assert publish_index.applies("set an og:image", f"{P}/bmi-calculator/", ["Article", "WebPage"])   # an article
+    for path in ("/house-numerology-calculator-guide/", "/fitness-and-health-calculators/bmi-reduction-tips/"):
+        assert publish_index.page_type(P + path, ["WebPage"]) == ""
 
 
 # ---------------- 3. brand spellings, a Person publisher, entity keys ----------------
@@ -114,10 +124,11 @@ def test_brand_spellings_are_one_name():
     assert entity.same_brand("Gear Up to Fit", g)
 
 
-def test_an_entity_run_reports_its_keys_only_when_every_surface_was_read():
-    assert entity.current_keys(SITE, ['set name on homepage schema to "A Site"'], unchecked=["https://x.example/"]) == {}
-    keys = entity.current_keys(SITE, ['set name on homepage schema to "A Site"'], unchecked=[])["current_keys"]["entity audit"]
-    assert store.action_keys('set name on homepage schema to "A Site"')[0] in keys
+def test_entity_keys_carry_rows_about_surfaces_the_run_could_not_read(home):
+    prof = _add('set description on profile x.com to "A Site makes things"', "entity audit", link="https://x.com/asite")
+    about = _add('set description on about to "A Site makes things"', "entity audit", link=f"{P}/about/")
+    keys = entity.current_keys(SITE, [], [{"surface": "profile x.com", "url": "https://x.com/asite"}])["current_keys"]["entity audit"]
+    assert prof["key"] in keys and about["key"] not in keys          # the blocked profile stays, the read page is swept
     assert entity.current_keys(SITE, [], [])["current_keys"]["entity audit"] == []     # nothing current: the sweep closes all
 
 
@@ -216,12 +227,26 @@ def test_sitemap_drops_close_when_every_example_left_on_purpose(home):
                            key=f"crawler sitemap_drop {D}")[0]
     with store.LOCK:
         rows = store.actions()
-        rows[-1]["examples"] = [{"url": f"{P}/cookie-policy"}, {"url": f"{P}/gone"}, {"url": f"{P}/kept"}]
+        rows[-1]["examples"] = [{"url": f"{P}/cookie-policy"}, {"url": f"{P}/pruned"}, {"url": f"{P}/kept"}]
         store.save_actions(rows)
     store.write_json(store.data("crawl", f"{D}.json"), {"sitemap_urls": ["a.com/kept"], "sitemap_complete": True})
-    store.write_json(store.data("crawl", f"{D}-rows.json"), {f"{P}/gone|Googlebot": {"status": 404}})
+    store.write_json(store.data("prune", f"{D}.json"), [{"url": f"{P}/pruned", "result": "noindexed"}])
     assert crawler.close_desired_drops(SITE, DAY) == 1 and _rows()[row["id"]]["status"] == "done"
-    assert crawler.drop_desired(f"{P}/privacy-policy/") and not crawler.drop_desired(f"{P}/live-post/", None, {"status": 200})
+    assert crawler.drop_desired(f"{P}/privacy-policy/") and not crawler.drop_desired(f"{P}/live-post/", None, {"status": 404})
+
+
+def test_a_dropped_page_answering_404_asks_the_owner_to_confirm(home):
+    row = store.add_action(D, "put the URLs back in the sitemap on 1 page(s)", crawler.CRAWLER_SOURCE, "owner", when=DAY,
+                           key=f"crawler sitemap_drop {D}")[0]
+    with store.LOCK:
+        rows = store.actions()
+        rows[-1]["examples"] = [{"url": f"{P}/best-snap-traps"}]
+        store.save_actions(rows)
+    store.write_json(store.data("crawl", f"{D}.json"), {"sitemap_urls": [], "sitemap_complete": True})
+    store.write_json(store.data("crawl", f"{D}-rows.json"), {f"{P}/best-snap-traps|Googlebot": {"status": 404}})
+    assert crawler.close_desired_drops(SITE, DAY) == 0
+    r = _rows()[row["id"]]
+    assert r["status"] == "open" and r["action"].startswith("unpublished or noindexed: confirm") and "HTTP 404" in r["action"]
 
 
 def test_a_live_indexable_page_out_of_the_sitemap_stays_a_regression(home):
@@ -293,6 +318,7 @@ def test_an_approved_field_with_a_new_fact_stays_with_the_owner_and_says_why(hom
 
 def test_a_paste_row_is_the_engines_unless_grounding_refused_it(home):
     _ready()
+    _run("refresh", {"waiting": 0, "helper_seo_meta": True})
     row = _add("Paste the approved SEO fields for https://a.com/p/ in the SEO plugin: x", "refresh")
     bad = _add("Paste the approved SEO fields for https://a.com/q/ in the SEO plugin: y", "refresh",
                evidence="refresh r-2 published without them · not written by the engine: title: a number not on the page")
@@ -371,16 +397,50 @@ def test_link_liveness_is_read_only_and_paced(monkeypatch):
     calls, slept = [], []
     page = SimpleNamespace(status=200, is_html=True, text='<a href="https://amzn.to/a">a</a><a href="https://amzn.to/b">b</a>', headers={})
 
-    def fake(url, head=False, **k):
-        calls.append(("HEAD" if head else "GET", url))
+    def fake(url, head=False, follow=True, **k):
+        if url.endswith("/robots.txt"):
+            return SimpleNamespace(status=404, text="", headers={})
+        calls.append(("HEAD" if head else "GET", url, follow))
         if url == f"{P}/a/":
             return page
-        return SimpleNamespace(status=404 if url.endswith("/b") else 200, headers={})
+        return SimpleNamespace(status=404 if url.endswith("/b") else 302, headers={})
     monkeypatch.setattr("aeo.http.fetch", fake)
     monkeypatch.setattr("time.sleep", lambda s: slept.append(s))
     out = monetize.link_liveness(SITE, f"{P}/a/", DAY)
     assert out["checked"] == 2 and out["live"] == 1 and out["dead"] == [{"url": "https://amzn.to/b", "status": 404}]
-    assert {m for m, _ in calls[1:]} == {"HEAD"} and slept == [monetize.LIVENESS_PAUSE]
+    # Amazon links: one HEAD that does not follow the redirect (no click in Associates reports), never a GET
+    assert [c for c in calls[1:]] == [("HEAD", "https://amzn.to/a", False), ("HEAD", "https://amzn.to/b", False)]
+    assert slept == [monetize.LIVENESS_PAUSE]
+
+
+@pytest.mark.parametrize("status", [403, 429])
+def test_a_refused_or_rate_limited_link_is_unknown_and_not_retried(monkeypatch, status):
+    calls = []
+    page = SimpleNamespace(status=200, is_html=True, text='<a href="https://www.shareasale.com/r.cfm?b=1">x</a>', headers={})
+
+    def fake(url, head=False, follow=True, **k):
+        if url.endswith("/robots.txt"):
+            return SimpleNamespace(status=200, text="User-agent: *\nAllow: /\n", headers={})
+        calls.append(url)
+        return page if url == f"{P}/a/" else SimpleNamespace(status=status, headers={})
+    monkeypatch.setattr("aeo.http.fetch", fake)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    out = monetize.link_liveness(SITE, f"{P}/a/", DAY)
+    assert out["dead"] == [] and out["unknown"] == 1 and len(calls) == 2
+
+
+def test_a_link_robots_txt_disallows_is_not_fetched(monkeypatch):
+    calls = []
+    page = SimpleNamespace(status=200, is_html=True, text='<a href="https://www.shareasale.com/r.cfm?b=1">x</a>', headers={})
+
+    def fake(url, head=False, follow=True, **k):
+        if url.endswith("/robots.txt"):
+            return SimpleNamespace(status=200, text="User-agent: *\nDisallow: /r.cfm\n", headers={})
+        calls.append(url)
+        return page
+    monkeypatch.setattr("aeo.http.fetch", fake)
+    out = monetize.link_liveness(SITE, f"{P}/a/", DAY)
+    assert calls == [f"{P}/a/"] and out["robots_disallowed"] == 1 and out["checked"] == 0
 
 
 def test_an_unreadable_outbound_clicks_setting_is_watched_not_asked():
@@ -399,8 +459,19 @@ def test_a_lost_ai_landing_page_is_checked_by_the_engine(home, monkeypatch):
 
 def test_stale_verdict_pages_are_link_targets_whatever_their_length():
     from aeo.modules import links
-    import inspect
-    assert 'p.get("bucket") == "stale" or' in inspect.getsource(links.plan)
+    from aeo.searchdata import SearchData
+    rows = {f"a.com/p{i}": {"url": f"{P}/p{i}/", "status": 200, "kind": "article", "inlinks": 3, "words": 900,
+                            "title": f"Basil Growing Guide Part {i}", "h1": "", "links": []} for i in range(6)}
+    rows["a.com/short"] = {"url": f"{P}/short/", "status": 200, "kind": "article", "inlinks": 0, "words": 250,
+                           "title": "Basil Seed Spacing", "h1": "", "links": []}
+    rows["a.com/thin"] = {"url": f"{P}/thin/", "status": 200, "kind": "article", "inlinks": 0, "words": 250,
+                          "title": "Basil Pot Drainage", "h1": "", "links": []}
+    idx = {"pages": [{"url": f"{P}/short/", "bucket": "stale", "words": 250},
+                     {"url": f"{P}/thin/", "bucket": "crawled", "words": 250}]}
+    res = links.plan(SITE, rows, SearchData(domain=D), idx, {}, {})
+    reasons = {s["target"]: s.get("reason", "") for s in res["suggestions"]}
+    assert "not indexed (stale)" in reasons.get(f"{P}/short/", "")       # a stale verdict is a target whatever its length
+    assert "not indexed" not in reasons.get(f"{P}/thin/", "")            # a short crawled page is not
 
 
 # ---------------- 10. rows take their source's current words ----------------
@@ -430,7 +501,8 @@ def test_a_walled_save_is_confirmed_in_wordpress_rendered_content(home, monkeypa
     store.write_json(store.data("fixes", f"{D}.json"), [
         {"date": "2026-12-07", "url": f"{P}/a/", "fix": "internal_links", "result": "saved", "post_id": 5, "kind": "posts",
          "target": f"{P}/t/", "anchor": "grow light", "detail": '"grow light" → https://a.com/t/'}])
-    monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: SimpleNamespace(status=403, text="Just a moment...", headers={"server": "cloudflare"}, error=""))
+    monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: SimpleNamespace(
+        status=403, text="<html><head><title>Just a moment...</title></head></html>", headers={"server": "cloudflare"}, error=""))
     monkeypatch.setattr(fixer, "visible", lambda rec, text: "aeo-link" in text)
     wp = SimpleNamespace(rendered=lambda kind, pid: '<p>a <a class="aeo-link" href="https://a.com/t/">grow light</a></p>')
     out = fixer.recheck_stored(SITE, DAY, wp=wp)
@@ -484,3 +556,235 @@ def test_the_owners_decision_on_a_group_row_closes_its_members(home):
     rows = _rows()
     assert rows[a["id"]]["status"] == rows[b["id"]]["status"] == "done" and rows[a["id"]]["closed_with"] == lead["id"]
     assert rows[other["id"]]["status"] == "open"
+
+
+# ================ independent review of v14 (D1-D6): reproductions, asserting the correct behaviour ================
+
+# D1: a lost AI landing page the engine could NOT judge (bot wall) is deliberately given to the owner by
+# lost_citation.ai_referrals (owner="owner", text unchanged), but routing.route makes every row with that text "auto"
+# and priority.apply relabels it "agent": hidden from the owner, and nothing ever does it.
+def test_unjudged_lost_landing_page_stays_with_the_owner(home):
+    row, _ = store.add_action(D, "check /a/ still answers the question AI assistants sent readers for (indexed, readable, last edit unknown)",
+                              "lost-citation alert", "owner", link=f"{P}/a/", when=DAY,
+                              evidence="GA4: 12 sessions; Googlebot: not judged from this runner (403)")
+    priority.apply(cfg(), DAY)
+    r = next(x for x in store.actions() if x["id"] == row["id"])
+    assert r["executor"] == "owner", (r["executor"], r.get("owner"), r.get("route"))
+
+
+# D2: publish-index asks "shorten the title" over 65 characters; routing sends it to seo_title (auto), but seo_title's
+# only hold-safe reason "truncated" fires only when the title minus a brand suffix fits 60 characters, and every
+# reason needs 50+ impressions. A 75-character title without a brand suffix on a new page is never shortened, yet
+# the row is the engine's (hidden from the owner) for as long as reconcile_rows keeps it open.
+def test_long_title_without_brand_suffix_is_not_routed_to_an_engine_that_cannot_do_it(home):
+    _ready()
+    long_title = "How to Keep Philodendrons Happy Indoors With Bright Indirect Window Light"   # 75 chars, no brand
+    assert len(long_title) > 65 and not seo_auto.trailing_brand(long_title, SITE)
+    row, _ = store.add_action(D, "shorten the title on 1 new/updated page(s), e.g. /a/", "publish-to-index", "Eng",
+                              link=f"{P}/a/", key="publish shorten the title", urls=[f"{P}/a/"], when=DAY)
+    priority.apply(cfg(auto=("seo_title",)), DAY)
+    r = next(x for x in store.actions() if x["id"] == row["id"])
+    assert r["executor"] != "auto", r.get("route")
+
+
+# D3: recheck_stored falls back to WordPress's REST content for ANY reason the public fetch cannot be judged,
+# including a real HTTP 500/404 from the live page (not a bot wall). A save that broke the page is recorded "live".
+@pytest.mark.parametrize("status", [500, 404])
+def test_a_broken_live_page_is_never_confirmed_from_rest(home, monkeypatch, status):
+    store.write_json(store.data("fixes", f"{D}.json"), [
+        {"date": "2026-12-07", "url": f"{P}/a/", "fix": "internal_links", "result": "saved", "post_id": 5, "kind": "posts",
+         "target": f"{P}/t/", "anchor": "grow light", "detail": "x"}])
+    monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: SimpleNamespace(status=status, text="<h1>Error</h1>", headers={}, error=""))
+    monkeypatch.setattr(fixer, "visible", lambda rec, text: "aeo-link" in text)
+    wp = SimpleNamespace(rendered=lambda kind, pid: '<p><a class="aeo-link" href="https://a.com/t/">grow light</a></p>')
+    fixer.recheck_stored(SITE, DAY, wp=wp)
+    rec = store.read_json(store.data("fixes", f"{D}.json"), [])[0]
+    assert rec["result"] != "live", rec
+
+
+# D4: page_type's TOOL pattern matches anywhere in the path, so ordinary articles whose slug contains "finder",
+# "checker", "generator", "quiz" or "converter" are treated as tool pages: Article schema, meta description, og:image,
+# one H1 and the brand are no longer asked there, and reconcile_rows closes open rows for them.
+@pytest.mark.parametrize("path", ["/best-stud-finder-for-plaster-walls/", "/soil-moisture-checker-review/",
+                                  "/best-whole-house-generator/", "/mouse-trap-quiz-results-explained/"])
+def test_an_article_with_a_tool_word_in_its_slug_is_still_an_article(path):
+    assert publish_index.applies("add a meta description", P + path)
+    assert publish_index.applies("add Article/BlogPosting schema", P + path)
+
+
+def test_reconcile_closes_an_article_row_because_its_slug_says_finder(home):
+    url = f"{P}/best-stud-finder-for-plaster-walls/"
+    store.prepend_section(D, "Changelog", [f"- 2026-12-08 published {url}; indexing: GSC not inspected; fixes: add a meta description"])
+    row, _ = store.add_action(D, "add a meta description on 1 new/updated page(s), e.g. /best-stud-finder-for-plaster-walls/",
+                              "publish-to-index", "Eng", link=url, key="publish add a meta description", urls=[url], when=DAY)
+    publish_index.reconcile_rows(SITE, DAY, log=lambda *a: None)
+    r = next(x for x in store.actions() if x["id"] == row["id"])
+    assert r["status"] != "done", r.get("evidence")
+
+
+# D5: grounded_seo_meta (the refresh's approved title/description written without a fact check) runs during a Google
+# update hold. The owner's own `seo_meta set` decision waits for the hold (control.py), and seo_auto keeps titles to
+# missing/truncated during holds; this path replaces an existing title during the hold.
+REVIEW_PAGE = ("<h1>Philodendron Light Requirements</h1><p>Philodendrons need bright, indirect light. Most philodendrons grow "
+        "well near an east window. Direct afternoon sun burns the leaves, and low light makes the stems leggy.</p>")
+
+
+class HoldWP:
+    def __init__(self):
+        self.live = {"title": "Old Title", "description": ""}
+        self.writes, self.last_modified = [], None
+
+    def helper_features(self):
+        return frozenset({"seo_meta", "keep_modified"})
+
+    def get_seo_meta(self, kind, pid):
+        return dict(self.live)
+
+    def set_seo_meta(self, kind, pid, title=None, description=None, keep_modified=False):
+        self.writes.append({"title": title, "description": description})
+        return True
+
+    def rendered(self, kind, pid):
+        return REVIEW_PAGE
+
+
+def test_grounded_refresh_seo_fields_wait_for_a_google_update_hold(home, monkeypatch):
+    from aeo.modules import seo_meta as SM
+    monkeypatch.setattr(updates, "evaluation_hold", lambda day, *a, **k: (True, "core update rolling out"))
+    monkeypatch.setattr(SM.fixer, "judge", lambda rec, live: rec.update(result="live"))
+    monkeypatch.setattr(SM, "fetch_as", lambda *a, **k: SimpleNamespace(status=200, text=REVIEW_PAGE, headers={}))
+    wp = HoldWP()
+    rec = {"id": "r-1", "url": f"{P}/philodendron-light-requirements/", "status": "published", "approved": {"by": "owner"},
+           "result": {"post_id": 7, "kind": "posts"}, "manual": ["title → x"], "seo_title": "Philodendron Light Requirements",
+           "meta_description": "", "seo_current": {"title": "Old Title", "meta_description": ""}, "events": []}
+    refresh.seo_meta(Ctx(cfg=cfg(), day=DAY, drafter=None, log=lambda *a: None), SITE, rec, wp, apply=True)
+    assert not wp.writes, wp.writes
+
+
+# D6: a sitemap_drop regression closes as "on purpose" when the dropped article answers 404/410 or serves noindex,
+# although nothing shows the owner or the engine meant it (only prune/consolidate records and trust/utility pages do).
+# Yoast/Rank Math drop a post from the sitemap the moment it is noindexed or trashed, so an accidental noindex or
+# deletion is exactly what this row exists to catch; once out of the sitemap the crawler no longer checks the page.
+@pytest.mark.parametrize("row", [{"status": 404}, {"status": 200, "robots": "noindex, follow"}])
+def test_an_accidentally_noindexed_or_deleted_article_stays_a_regression(home, row):
+    from aeo.modules import crawler
+    store.add_action(D, "put the URLs back in the sitemap on 1 page(s)", crawler.CRAWLER_SOURCE, "owner", when=DAY,
+                     key=f"crawler sitemap_drop {D}")
+    with store.LOCK:
+        rows = store.actions()
+        rows[-1]["examples"] = [{"url": f"{P}/best-snap-traps-tested"}]
+        store.save_actions(rows)
+    store.write_json(store.data("crawl", f"{D}.json"), {"sitemap_urls": [], "sitemap_complete": True})
+    store.write_json(store.data("crawl", f"{D}-rows.json"), {f"{P}/best-snap-traps-tested|Googlebot": row})
+    assert crawler.close_desired_drops(SITE, DAY) == 0
+
+
+# ---------------- review follow-ups ----------------
+
+def test_a_lost_landing_page_behind_a_bot_wall_gets_the_note_and_stays_the_owners(home, monkeypatch):
+    row = _add("check /a/ still answers the question AI assistants sent readers for (indexed, readable, last edit unknown)",
+               "lost-citation alert", link=f"{P}/a/", evidence="GA4: 6 sessions")
+    monkeypatch.setattr(lost_citation, "page_check", lambda u: {"ok": None, "problem": "", "note": "Googlebot: not judged from this runner (403)"})
+    assert lost_citation.recheck_asks(SITE, DAY) == 1
+    assert lost_citation.recheck_asks(SITE, DAY) == 0                       # noted once
+    priority.apply(cfg(), DAY)
+    r = _rows()[row["id"]]
+    assert r["executor"] == "owner" and r["status"] == "open" and "not judged" in r["evidence"]
+
+
+def test_a_watched_lost_landing_page_is_not_fetched_again(home, monkeypatch):
+    store.write_json(store.data("alerts", f"{D}-ai-landing-watch.json"), [{"day": "2026-12-08", "key": "ai landing loss a.com/a 2026-11-21"}])
+    src = __import__("inspect").getsource(lost_citation.ai_referrals)
+    assert "known |= {str(w.get(\"key\"))" in src and '"key": key' in src
+
+
+def test_a_paste_row_without_a_known_seo_meta_helper_stays_the_owners(home):
+    _ready()
+    row = _add("Paste the approved SEO fields for https://a.com/p/ in the SEO plugin: x", "refresh")
+    _run("refresh", {"waiting": 0})                         # no applying run saw the helper's seo_meta
+    priority.apply(cfg(), DAY)
+    assert _rows()[row["id"]]["executor"] == "owner"
+
+
+def test_a_re_raised_paste_row_keeps_the_engines_note(home):
+    rec = _approved("Philodendron Light: 37 Tested Windows", "x")
+    rec["id"] = "r-9"
+    ctx = Ctx(cfg=cfg(), day=DAY, drafter=None, log=lambda *a: None)
+    refresh.seo_meta(ctx, SITE, rec, FakeWP(), apply=True)
+    refresh.seo_meta(Ctx(cfg=cfg(), day=DAY + timedelta(days=1), drafter=None, log=lambda *a: None), SITE, rec, None, apply=False)
+    row = next(r for r in store.actions() if r["status"] == "open")
+    assert "not written by the engine: title" in row["evidence"]
+
+
+def test_grounded_fields_write_a_missing_description_during_a_hold_and_count_against_the_cap(home, monkeypatch):
+    from aeo.modules import seo_meta as SM
+    monkeypatch.setattr(updates, "evaluation_hold", lambda day, *a, **k: (True, "core update rolling out"))
+    monkeypatch.setattr(SM.fixer, "judge", lambda rec, live: rec.update(result="live"))
+    monkeypatch.setattr(SM, "fetch_as", lambda *a, **k: SimpleNamespace(status=200, text=PAGE, headers={}))
+    wp = FakeWP({"title": "Philodendron Light Requirements", "description": ""})
+    rec = _approved("Philodendron Light Requirements",
+                    "Most philodendrons grow well near an east window. Direct afternoon sun burns the leaves, and low light makes the stems leggy.")
+    rec["seo_current"] = {"title": "Philodendron Light Requirements", "meta_description": ""}
+    ctx = Ctx(cfg=cfg(), day=DAY, drafter=None, log=lambda *a: None)
+    assert refresh.seo_meta(ctx, SITE, rec, wp, apply=True) == "written" and wp.writes[0]["description"]
+    hist = store.read_json(store.data("fixes", f"{D}.json"), [])
+    assert seo_auto.used_today(hist, "seo_description", DAY) == 1 and seo_auto.used_today(hist, "seo_title", DAY) == 0
+
+
+def test_grounded_fields_wait_when_the_days_cap_is_used(home, monkeypatch):
+    store.write_json(store.data("fixes", f"{D}.json"), [
+        {"date": str(DAY), "url": f"{P}/x{i}/", "fix": "seo_description", "result": "live"} for i in range(5)])
+    wp = FakeWP()
+    rec = _approved("", "Most philodendrons grow well near an east window. Direct afternoon sun burns the leaves, and low light makes the stems leggy.")
+    assert refresh.seo_meta(Ctx(cfg=cfg(), day=DAY, drafter=None, log=lambda *a: None), SITE, rec, wp, apply=True) == "action"
+    row = next(r for r in store.actions() if r["status"] == "open")
+    assert not wp.writes and "waits: today's seo_description cap (5) is used" in row["evidence"]
+    assert "not written by the engine" not in row["evidence"]
+
+
+def test_a_save_older_than_14_days_never_looked_at_gets_one_look(home, monkeypatch):
+    store.write_json(store.data("fixes", f"{D}.json"), [
+        {"date": "2026-11-01", "url": f"{P}/old/", "fix": "internal_links", "result": "saved", "detail": "x", "target": f"{P}/t/"},
+        {"date": "2026-11-02", "url": f"{P}/seen/", "fix": "internal_links", "result": "saved", "detail": "x", "target": f"{P}/t/", "rechecked": "2026-11-03"}])
+    seen = []
+    monkeypatch.setattr(fixer, "fetch_as", lambda url, *a, **k: seen.append(url) or SimpleNamespace(status=200, text="<p>x</p>", headers={}, error=""))
+    fixer.recheck_stored(SITE, DAY)
+    assert len(seen) == 1 and "/old/" in seen[0]
+
+
+def test_a_group_decision_closes_only_the_members_it_showed(home):
+    a = _add("add products on /a/", "monetization", link=f"{P}/a/")
+    b = _add("add an opt-in on /b/", "monetization", link=f"{P}/b/")
+    priority.apply(cfg(), date(2026, 12, 8))
+    c = _add("add ads on /c/", "monetization", link=f"{P}/c/", when=DAY)
+    priority.apply(cfg(), DAY)
+    lead = next(r for r in _rows().values() if r["source"] == "group:monetization" and r["status"] == "open")
+    assert set(lead["members"]) == {a["id"], b["id"], c["id"]}
+    assert store.close_group(lead["id"], DAY, "done by owner via dashboard", decided_at="2026-12-08T20:00:00Z") == 3
+    rows = _rows()
+    assert rows[c["id"]]["status"] == "open" and rows[a["id"]]["status"] == "done"
+
+
+def test_counts_of_open_actions_count_a_group_once(home):
+    a = _add("add products on /a/", "monetization", link=f"{P}/a/")
+    _add("add an opt-in on /b/", "monetization", link=f"{P}/b/")
+    priority.apply(cfg(), DAY)
+    assert len(store.open_actions(D)) == 3 and len(store.countable(store.open_actions(D))) == 1
+    from aeo import masterdoc
+    assert "store.countable(store.open_actions(" in __import__("inspect").getsource(masterdoc)
+
+
+def test_only_first_hand_search_rows_are_content(home):
+    rows = [_add("site clicks fell 40%", "gsc:site_drop"), _add("rewrite the title for 'q'", "gsc:ctr_opportunity"),
+            _add("rising query 'x' on /b/", "gsc:rising_query"), _add("page-1 chance for 'y' on /c/", "gsc:page1_opportunity")]
+    priority.apply(cfg(), DAY)
+    got = _rows()
+    assert not got[rows[0]["id"]].get("grouped_into") and not got[rows[1]["id"]].get("grouped_into")
+    assert got[rows[2]["id"]].get("grouped_into") and got[rows[2]["id"]]["grouped_into"] == got[rows[3]["id"]]["grouped_into"]
+
+
+def test_an_update_row_keeps_one_page_list():
+    note = routing.update_pages_note([{"url": f"{P}/spider/", "pre_clicks": 136, "post_clicks": 5}])
+    assert note.startswith(routing.PAGES_NOTE) and "/spider/ 136→5" in note
+    import inspect
+    assert "update_pages_note(rec['pages'])" in inspect.getsource(updates.site_impact)

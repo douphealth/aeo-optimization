@@ -274,7 +274,9 @@ class WordPress:
             if resp.status_code == 404:
                 continue
             item = self._check(resp).json()
-            content = item.get("content") if isinstance(item, dict) else None
+            if not isinstance(item, dict) or item.get("status") != "publish":
+                return ""          # a draft, trashed or private post is not what the public page shows
+            content = item.get("content")
             return str((content or {}).get("rendered") or "") if isinstance(content, dict) else ""
         return ""
 

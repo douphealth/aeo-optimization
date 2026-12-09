@@ -380,7 +380,7 @@ def site_free(rows: list[dict]) -> bool:
 
 
 @_locked
-def close_group(action_id: int, when: date | None = None, evidence: str = "") -> int:
+def close_group(action_id: int, when: date | None = None, evidence: str = "", decided_at: str = "") -> int:
     """Close an open action and, when it is a cross-site template ask (site_free), every open action on other sites
     that asks the same thing from the same source in the same words: the owner's views show them as one row. The
     others (and the members of a v14 group row, C24.H) carry `closed_with` (the id decided on) and say "closed with
@@ -393,8 +393,11 @@ def close_group(action_id: int, when: date | None = None, evidence: str = "") ->
     same = [r for r in rows if r.get("status") != "done" and template_key(r) == template_key(first)]
     if not site_free(same):
         same = [first]
-    if first.get("members"):      # a v14 group row (C24.H): the owner's decision on it is a decision on every member
-        same += [r for r in rows if r.get("status") != "done" and r.get("grouped_into") == action_id and r not in same]
+    if first.get("members"):      # a v14 group row (C24.H): the owner's decision covers the members it showed then
+        since = first.get("member_since") if isinstance(first.get("member_since"), dict) else {}
+        cut = str(decided_at or "")[:10]
+        same += [r for r in rows if r.get("status") != "done" and r.get("grouped_into") == action_id and r not in same
+                 and (not cut or str(since.get(str(r.get("id")), "")) <= cut)]
     day, n = str(when or date.today()), 0
     for r in same:
         r["status"], r["done"] = "done", day
@@ -408,6 +411,11 @@ def close_group(action_id: int, when: date | None = None, evidence: str = "") ->
         n += 1
     save_actions(rows)
     return n
+
+
+def countable(rows: list[dict]) -> list[dict]:
+    """Rows a count of open actions shows: a v14 group row counts once, its members (grouped_into) not again."""
+    return [r for r in rows if not r.get("grouped_into")]
 
 
 @_locked

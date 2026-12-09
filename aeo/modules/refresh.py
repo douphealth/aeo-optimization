@@ -1788,9 +1788,15 @@ def seo_meta(ctx: Ctx, site: Site, rec: dict, wp: WordPress | None, apply: bool)
         if done:
             _close(site.domain, key, ctx.day, f"written by the engine through the helper: {done}")
             return "written"
+    if not why:     # nothing tried this run (helper unreachable, no apply): a re-raise keeps what the row last said
+        old = next((r for r in store.open_actions(site.domain) if r.get("key") == key), None)
+        why = str((old or {}).get("evidence") or "").partition(" · ")[2]
+        note = f" · {why}" if why else ""
+    else:
+        note = f" · {why}" if why.startswith("waits: ") else f" · not written by the engine: {why}"
     store.add_action(site.domain, f"Paste the approved SEO fields for {rec['url']} in the SEO plugin: " + "; ".join(rec["manual"]),
-                     "refresh", ctx.owner, link=rec["url"], evidence=f"refresh {rec['id']} published without them"
-                     + (f" · not written by the engine: {why}" if why else ""), when=ctx.day, key=key)
+                     "refresh", ctx.owner, link=rec["url"], evidence=f"refresh {rec['id']} published without them" + note,
+                     when=ctx.day, key=key)
     return "action"
 
 
@@ -1802,8 +1808,11 @@ def grounded_seo_meta(ctx: Ctx, site: Site, rec: dict, wp) -> tuple[str, str]:
     live re-check (seo_meta._write), recorded in data/fixes as fix "seo_meta" by "engine". Returns (what was
     written, "") or ("", why not)."""
     from . import seo_auto, seo_meta as SM
-    from .fixer import APPLIED, _backup_json
+    from .fixer import APPLIED, _backup_json, _own_hold, _sibling_hold, own_edits
     kind, pid = rec["result"].get("kind") or "posts", rec["result"]["post_id"]
+    busy = _sibling_hold(site, rec["url"], ctx.day, pid) or _own_hold(own_edits(site, ctx.day), rec["url"], pid)
+    if busy:                      # one edit per post in EDIT_HOLD_DAYS, sibling engines included: wait
+        return "", f"waits: {busy}"
     live = _live_seo(wp, kind, pid)
     if live is None:
         return "", "the SEO fields could not be read"
@@ -1823,10 +1832,20 @@ def grounded_seo_meta(ctx: Ctx, site: Site, rec: dict, wp) -> tuple[str, str]:
     cur = rec.get("seo_current") or {}
     heads = [seo_auto._plain(h) for h in re.findall(r"<h[1-3][^>]*>(.*?)</h[1-3]>", content, re.S | re.I)]
     context = f"{cur.get('title') or ''} {heads[0] if heads else ''}"
-    values, previous = {}, {}
+    values, previous, waits = {}, {}, []
+    held, held_why = hold(ctx.day, site.domain)
+    history = SM._history(site)
     for field, cur_key, new, cap in (("title", "title", rec.get("seo_title"), SM.TITLE_MAX),
                                      ("description", "meta_description", rec.get("meta_description"), SM.DESC_MAX)):
         if not new or _same(live.get(field), new):
+            continue
+        fkind = "seo_title" if field == "title" else "seo_description"
+        if held and not seo_auto.hold_safe(fkind, str(live.get(field) or ""), site):
+            waits.append(f"the {field} waits for the Google update hold ({held_why}); only a missing or cut-off field "
+                         "is written during one")
+            continue
+        if seo_auto.used_today(history, fkind, ctx.day) >= seo_auto.daily_cap(ctx.cfg, fkind):
+            waits.append(f"today's {fkind} cap ({seo_auto.daily_cap(ctx.cfg, fkind)}) is used")
             continue
         if not (_same(live.get(field), "") or _same(live.get(field), cur.get(cur_key))):
             return "", f"the {field} was changed by hand since the draft: never written over"
@@ -1836,6 +1855,8 @@ def grounded_seo_meta(ctx: Ctx, site: Site, rec: dict, wp) -> tuple[str, str]:
         if problem:
             return "", f"{field}: {problem}"
         values[field], previous[field] = SM.clean(new), str(live.get(field) or "")
+    if waits:                     # both fields or neither: a half-written refresh would close its paste row early
+        return "", "waits: " + "; ".join(waits)
     if not values:
         rec["seo_meta"], rec["manual"] = {"date": str(ctx.day), "by": "owner"}, []
         _event(rec, ctx.day, "seo meta already set", "the SEO plugin already holds the approved values")
@@ -1940,6 +1961,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
             rec.setdefault("preview", {})["error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
             ctx.log(f"[{site.domain}] refresh {rec.get('id')}: {type(exc).__name__}: {str(exc)[:160]}")
         save(site.domain, items)
+    if apply and wp is not None and any(r.get("status") == "published" and r.get("manual") and not r.get("seo_meta")
+                                        for r in items):
+        try:      # routing reads this: a paste row is the engine's only where an applying run found seo_meta on
+            out["helper_seo_meta"] = "seo_meta" in (getattr(wp, "helper_features", None) or (lambda: frozenset()))()
+        except (requests.RequestException, NoAccess, ValueError):
+            out["helper_seo_meta"] = False
     for rec in items:             # published (now or before): SEO fields still to write, or to paste by hand
         done = seo_meta(ctx, site, rec, wp, apply)
         if done == "written":

@@ -601,31 +601,41 @@ def engine_dropped(domain: str) -> dict[str, str]:
 
 
 def drop_desired(url: str, done: dict[str, str] | None = None, row: dict | None = None) -> str:
-    """Why a URL out of the sitemap is where it should be (v14, C24.F), or "": a trust or utility page (Google does
-    not index them; index:utility_in_sitemap asks for exactly this drop), a page the engine noindexed or merged
-    (`done`, engine_dropped), or, from a crawl of it (`row`, Googlebot facts), a page that answers an error, redirects
-    or is noindex. A live, indexable page dropped from the sitemap stays a regression."""
+    """Why a URL out of the sitemap is there on purpose (v14, C24.F), or "": a trust or utility page (Google does not
+    index them; index:utility_in_sitemap asks for exactly this drop), or a page the engine itself noindexed or merged
+    (`done`, engine_dropped: prune and consolidate records; a merge is the engine's own 301). A page answering
+    404/410, a redirect nobody on record made, or noindex is no proof of intent: an SEO plugin drops a post from the
+    sitemap the moment it is trashed or noindexed by mistake, which is what the row exists to catch (`row` is
+    accepted for old callers and never makes a drop desired; drop_state names it)."""
     from .prune import TRUST, UTILITY_TYPES
     path = urlsplit(url).path or "/"
     if TRUST.search(path) or UTILITY_TYPES.search(path):
         return "a trust or utility page: out of the sitemap on purpose"
     if done and norm_url(url) in done:
         return done[norm_url(url)]
-    if row and row.get("status"):
-        st = row.get("status")
-        if st in (404, 410):
-            return f"answers HTTP {st}"
-        if st in (301, 302, 303, 307, 308) or (row.get("final_url") and norm_url(row["final_url"]) != norm_url(url)):
-            return "redirects to another address"
-        if st == 200 and "noindex" in str(row.get("robots") or "").lower():
-            return "serves noindex"
+    return ""
+
+
+def drop_state(row: dict | None, url: str = "") -> str:
+    """What a crawl of a dropped page showed, when it explains the drop without proving intent: "unpublished (HTTP
+    404)", "redirects", "noindexed", or ""."""
+    if not row or not row.get("status"):
+        return ""
+    st = row.get("status")
+    if st in (404, 410):
+        return f"unpublished (HTTP {st})"
+    if st in (301, 302, 303, 307, 308) or (url and row.get("final_url") and norm_url(row["final_url"]) != norm_url(url)):
+        return "redirects"
+    if st == 200 and "noindex" in str(row.get("robots") or "").lower():
+        return "noindexed"
     return ""
 
 
 def close_desired_drops(site: Site, day) -> int:
     """Without fetching (C24.F, run by every standup): close an open sitemap_drop row once every stored example is
-    back in the last crawl's sitemap or out of it on purpose (drop_desired: trust or utility page, the engine's own
-    noindex or merge, or the last crawl saw it answer an error, redirect or noindex). Returns how many closed."""
+    back in the last crawl's sitemap or out of it on purpose (drop_desired). A row whose examples a stored crawl saw
+    unpublished, redirected or noindexed stays open, reworded "unpublished or noindexed: confirm". Returns how many
+    closed."""
     state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
     rows = store.read_json(store.data("crawl", f"{site.domain}-rows.json"), {}) or {}
     in_map = {norm_url("https://" + u) for u in state.get("sitemap_urls") or []} if state.get("sitemap_complete", True) else set()
@@ -635,20 +645,34 @@ def close_desired_drops(site: Site, day) -> int:
         if r.get("source") != CRAWLER_SOURCE or str(r.get("key") or "") != f"crawler sitemap_drop {site.domain}":
             continue
         examples = r.get("examples") or ([{"url": r["link"]}] if r.get("link") else [])
-        notes = []
+        notes, gone, open_ = [], [], False
         for ex in examples:
             u = str(ex.get("url") or "")
             if norm_url(u) in in_map:
                 notes.append(f"{u}: back in the sitemap")
                 continue
-            row = rows.get(f"{u}|Googlebot") or rows.get(f"{u.rstrip('/')}/|Googlebot") if isinstance(rows, dict) else None
-            why = drop_desired(u, done, row if isinstance(row, dict) else None)
-            if not why:
-                break
-            notes.append(f"{u}: {why}")
-        else:
+            why = drop_desired(u, done)
+            if why:
+                notes.append(f"{u}: {why}")
+                continue
+            open_ = True
+            row = (rows.get(f"{u}|Googlebot") or rows.get(f"{u.rstrip('/')}/|Googlebot")) if isinstance(rows, dict) else None
+            st = drop_state(row if isinstance(row, dict) else None, u)
+            if st:
+                gone.append(f"{u} ({st})")
+        if not open_:
             if notes:
                 n += store.close_action(r["id"], day, f"re-tested {day} from the stored crawl: " + "; ".join(notes)[:600])
+            continue
+        if gone:
+            text = (f"unpublished or noindexed: confirm the {len(gone)} page(s) that left the sitemap are meant to be "
+                    f"gone, e.g. {gone[0]}")
+            with store.LOCK:
+                allr = store.actions()
+                row_ = next((x for x in allr if x.get("id") == r["id"]), None)
+                if row_ is not None and store.refresh_row(row_, str(day), action=text,
+                                                          evidence=f"{day}: a stored crawl saw " + "; ".join(gone)[:500]):
+                    store.save_actions(allr)
     return n
 
 
@@ -698,11 +722,7 @@ def retest_open(site: Site, day, facts: dict, state: dict, log=print) -> int:
             why = drop_desired(url, done)
             if why:
                 return True, f"{url}: {why}"
-            if not site.owns(url) or not well_formed(url):
-                return None, ""
-            now = page(url, "Googlebot")
-            why = drop_desired(url, None, now) if now else ""
-            return (True, f"{url}: {why}") if why else ((False, "") if now and now.get("status") == 200 else (None, ""))
+            return False, ""      # unpublished, redirected or noindexed is no proof of intent: the owner confirms
         if code in ROBOTS_CODES:
             tokens = ex.get("tokens") or []
             if not state["robots_known"] or not tokens:

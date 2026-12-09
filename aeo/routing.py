@@ -38,7 +38,8 @@ INFO_SOURCES = {
     "index:sitemap_errors": "Search Console's report on a feed, not a page; watched",
 }
 # first-hand work: what only a person who used the product or did the thing can write (C24.H)
-CONTENT_SOURCES = ("seo:questions", "seo:striking", "seo:video", "gsc:")
+CONTENT_SOURCES = ("seo:questions", "seo:striking", "seo:video", "gsc:rising_query", "gsc:page1_opportunity",
+                   "gsc:declining_page")
 FIRST_HAND = re.compile(r"first-hand evidence|self-assess", re.I)
 # fix kinds the AEO helper must be installed for (field writes with the date kept, redirects, merges)
 HELPER_KINDS = {"seo_title", "seo_description", "meta_trim", "internal_404", "internal_redirect", "duplicate_draft",
@@ -215,18 +216,30 @@ def route(r: dict, sx) -> tuple[str, str]:
     if src == "monetization" and text.startswith("check GA4 Admin"):
         return "auto", "the engine reads the setting through the GA4 Admin API (monetize.outbound_clicks_setting, read-only)"
     if src == "lost-citation alert" and "still answers the question AI assistants sent readers for" in text:
+        if NOT_JUDGED in str(r.get("evidence") or ""):     # a bot wall: the engine could not look, a person must
+            return "owner", "the engine could not judge the page from its runner (bot wall or no answer)"
         return "auto", "the engine checks the page itself (lost_citation.page_check: status, indexability, AI crawler access)"
     if src == "refresh" and text.startswith("Paste the approved SEO fields"):
         why = str(r.get("evidence") or "").partition("not written by the engine: ")[2]
         if why:                      # grounding or the live fields refused it: a person decides (C24.G)
             return "owner", f"not written by the engine: {why[:200]}"
-        if sx.site.wordpress and sx.fixer_ready and helper_on(sx.runs, domain) is not False:
-            return "auto", ("the refresh step writes them through the helper when each field is grounded in the page "
-                            "(refresh.grounded_seo_meta: no new facts, never over a hand-set field)")
+        ref = latest(sx.runs, "refresh", domain)
+        if sx.site.wordpress and sx.fixer_ready and ref and ref[1].get("helper_seo_meta") is True:
+            return "auto", (f"the refresh step writes them through the helper (seo_meta on, refresh run of {ref[0]}) when "
+                            "each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a "
+                            "hand-set field)")
+        return "owner", "the helper's seo_meta is not known to be on for an applying refresh run"
     kind = kind_of(r)
     if not kind:
         return "owner", ""
     urls, _ = row_urls(r, sx.site)
+    if _kinds_on(kind, sx.auto) and sx.fixer_ready and kind in SEO_AUTO_KINDS:
+        taken = seo_takes(sx, kind)
+        mine = [u for u in urls if norm_url(u) in taken]
+        if urls and len(mine) == len(urls):
+            return "auto", f"auto_fix {kind}: its gates take every page of the row ({len(mine)})"
+        return "owner", (f"{kind} takes {len(mine)} of {len(urls)} page(s): it acts only on a missing or cut-off field of "
+                         f"a page with {_min_impressions()}+ impressions, so the rest is not the engine's")
     if _kinds_on(kind, sx.auto) and sx.fixer_ready:
         why = gate_watch(kind, sx.runs, domain)
         if why:
@@ -236,6 +249,32 @@ def route(r: dict, sx) -> tuple[str, str]:
     if kind in HELPER_KINDS and sx.site.wordpress and helper_on(sx.runs, domain) is False:
         return "owner", f"helper: {kind} needs the AEO helper on this site"
     return "owner", ""
+
+
+SEO_AUTO_KINDS = ("seo_title", "seo_description")
+NOT_JUDGED = "not judged from this runner"
+
+
+def _min_impressions() -> int:
+    from .modules.seo_auto import MIN_PAGE_IMPRESSIONS
+    return int(MIN_PAGE_IMPRESSIONS)
+
+
+def seo_takes(sx, kind: str) -> set[str]:
+    """norm_urls seo_auto would act on for `kind` today: its own candidate gates (seo_auto.candidates with the kind's
+    reasons; during a Google update hold only HOLD_SAFE ones), computed once per site and kind. Data only."""
+    cache = sx.__dict__.setdefault("_seo_takes", {})
+    if kind not in cache:
+        try:
+            from .modules import seo_auto
+            reasons = tuple(seo_auto.kind_reasons(sx.cfg, kind))
+            if sx.hold:
+                reasons = tuple(x for x in reasons if x in seo_auto.HOLD_SAFE)
+            cands, _ = seo_auto.candidates(sx.site, sx.day, [kind], {kind: reasons}) if reasons else ([], {})
+            cache[kind] = {norm_url(c["url"]) for c in cands if kind in (c.get("reasons") or {})}
+        except Exception:          # data missing or unreadable: nothing is known to be the engine's
+            cache[kind] = set()
+    return cache[kind]
 
 
 # ---------------- groups ----------------
@@ -323,6 +362,8 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
         store.refresh_row(lead, day_s, action=text, evidence=_evidence(members))
         lead["last_seen"] = max(str(lead.get("last_seen") or ""), day_s)
         lead["members"] = [m["id"] for m in members]
+        since = lead.get("member_since") if isinstance(lead.get("member_since"), dict) else {}
+        lead["member_since"] = {str(m["id"]): since.get(str(m["id"]), day_s) for m in members}   # what a decision saw
         lead["member_rows"] = [member_view(m) for m in members]
         watch = name in WATCH_GROUPS
         lead.update({k: best.get(k) for k in ("priority", "value", "unit", "confidence")},
@@ -377,6 +418,16 @@ NEW_UPDATE_ASK = ("Self-assess the pages that dropped with Google's helpful-cont
                   "compared the week after with the week before and lists the pages that lost clicks in the report)")
 
 
+PAGES_NOTE = "pages that lost clicks (the engine's before/after"
+
+
+def update_pages_note(pages: list[dict]) -> str:
+    """The evidence line naming the pages an update cost clicks (updates.site_impact's record), top 5."""
+    pages = [p for p in pages if isinstance(p, dict) and p.get("url")]
+    listed = ", ".join(f"{path(p['url'])} {p.get('pre_clicks')}→{p.get('post_clicks')}" for p in pages[:5])
+    return f"{PAGES_NOTE}, {len(pages)} pages): {listed}"
+
+
 def reword_update_rows(site, day: date) -> int:
     """Open update rows raised before v14 asked the owner to compare the weeks and list the pages: the engine did both
     (data/google/impact/<update>/<domain>.json). They take the v14 words and the engine's page list (C24.I). No
@@ -395,10 +446,9 @@ def reword_update_rows(site, day: date) -> int:
             pages = [p for p in (rec or {}).get("pages") or [] if isinstance(p, dict) and p.get("url")]
             if not pages:
                 continue                 # nothing measured to point at: the row keeps its words
-            listed = ", ".join(f"{path(p['url'])} {p.get('pre_clicks')}→{p.get('post_clicks')}" for p in pages[:5])
             ev = str(r.get("evidence") or "")
-            if "pages that lost clicks (the engine's before/after" not in ev:
-                ev = f"{ev} · pages that lost clicks (the engine's before/after, {len(pages)} pages): {listed}".strip(" ·")
+            if PAGES_NOTE not in ev:
+                ev = f"{ev} · {update_pages_note(pages)}".strip(" ·")
             n += store.refresh_row(r, str(day), action=text.replace(OLD_UPDATE_ASK, NEW_UPDATE_ASK), evidence=ev)
         if n:
             store.save_actions(rows)

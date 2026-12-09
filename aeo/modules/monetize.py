@@ -201,11 +201,15 @@ def run(ctx: Ctx, site: Site) -> dict:
             "current_keys": {"monetization": current}, "post": publish(ctx, "monetize", site, lines)}
 
 
-def link_liveness(site: Site, url: str, day=None) -> dict:
-    """Read-only (C24.I): GET the page, then HEAD (GET when HEAD is refused) each of its outbound affiliate links, at most
-    LIVENESS_LINKS, one at a time with LIVENESS_PAUSE between them. {"checked", "live", "dead": [{"url", "status"}],
-    "unknown", "day"}; "error" when the page itself did not answer."""
+def link_liveness(site: Site, url: str, day=None, robots: dict | None = None) -> dict:
+    """Read-only (C24.I): GET the page, then check each of its outbound affiliate links, at most LIVENESS_LINKS, one at
+    a time with LIVENESS_PAUSE between them, only where the target host's robots.txt allows it. A link on the site's
+    own host (a /go/ redirect plugin) or to Amazon gets one HEAD that does not follow the redirect, so no click is
+    counted in the plugin or in Associates reports (a 3xx answer is live); any other link a HEAD, then a GET only when
+    HEAD is not allowed (405/501). 403 and 429 are never "dead" (unknown) and 429 is not retried. {"checked", "live",
+    "dead": [{"url", "status"}], "unknown", "day", "links"}; "error" when the page itself did not answer."""
     import time
+    from ..discover import parse_robots
     from ..http import fetch
     from ..page import is_affiliate
     page = fetch(url, tries=2, timeout=20)
@@ -216,11 +220,25 @@ def link_liveness(site: Site, url: str, day=None) -> dict:
     host = (urlsplit(site.home).hostname or "").removeprefix("www.")
     hrefs = (urljoin(url, html.unescape(h)).split("#")[0] for h in HREF.findall(page.text))
     links = [u for u in dict.fromkeys(hrefs) if urlsplit(u).scheme in ("http", "https") and is_affiliate(u, host)]
-    for i, u in enumerate(links[:LIVENESS_LINKS]):
-        if i:
+    robots = {} if robots is None else robots
+    first = True
+    for u in links[:LIVENESS_LINKS]:
+        parts = urlsplit(u)
+        target = (parts.hostname or "").lower()
+        if target not in robots:
+            r = fetch(f"{parts.scheme}://{parts.netloc}/robots.txt", tries=1, timeout=10)
+            robots[target] = parse_robots(r.text if r.status == 200 else "", r.status or 0)
+        if not robots[target].allowed("*", parts.path or "/"):
+            out["unknown"] += 1
+            out.setdefault("robots_disallowed", 0)
+            out["robots_disallowed"] += 1
+            continue
+        if not first:
             time.sleep(LIVENESS_PAUSE)
-        h = fetch(u, head=True, tries=1, timeout=15)
-        if h.status in (403, 405, 429, 501) or not h.status:
+        first = False
+        no_click = target.removeprefix("www.") == host or bool(AMAZON_HOST.search(target))
+        h = fetch(u, head=True, tries=1, timeout=15, follow=not no_click)
+        if not no_click and h.status in (405, 501):
             h = fetch(u, tries=1, timeout=15)
         out["checked"] += 1
         if h.status in DEAD:
@@ -228,7 +246,7 @@ def link_liveness(site: Site, url: str, day=None) -> dict:
         elif h.status and h.status < 400:
             out["live"] += 1
         else:
-            out["unknown"] += 1
+            out["unknown"] += 1       # 403, 429, 5xx or no answer: not judged
     out["links"] = len(links)
     return out
 

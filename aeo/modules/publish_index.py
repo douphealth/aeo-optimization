@@ -60,12 +60,14 @@ RECHECK_PER_RUN = 20        # ...at most this many a run, oldest check first
 # GPTBot access still are. A trust or utility page may be noindex on purpose, so noindex is not asked there either.
 LISTING = re.compile(r"/(blog|blog-articles|articles|posts|news|categor(?:y|ies)|tags?|archives?|page/\d+|resources|"
                      r"start-here|faqs?)/?$", re.I)
-TOOL = re.compile(r"calculator|checker|generator|grader|promptgrade|quiz|converter|finder|/tools?(/|$)", re.I)
+# a tool's address ends in the tool word: "/bmi-calculator/" (not "/house-numerology-calculator-guide/")
+TOOL_END = re.compile(r"(calculator|checker|generator|grader|promptgrade|quiz|converter|finder|tools?)$", re.I)
 # pages about how the site works (seo_auto.NOT_TOPIC's methodology pages): trust pages too
 ABOUT = re.compile(r"/(methodology|review-methodology|how-we-test|how-we-review|editorial-standards|testing-log)(/|$)", re.I)
+# (a meta description is asked everywhere: the home page and tools need one too)
 ARTICLE_ONLY = ("add Article/BlogPosting schema", "set an og:image", "set an og:image from the page, not the site logo",
-                "fix og:image", "add a meta description", "shorten the meta description", "use exactly one H1",
-                "write the brand as")
+                "fix og:image", "use exactly one H1", "write the brand as")
+ARTICLE_TYPES = {"Article", "BlogPosting", "NewsArticle", "Review", "HowTo"}
 # checks publish-index no longer makes: their open rows close (llms.txt is not a Google signal, docs/google-2026.md)
 RETIRED_KINDS = ("add to llms.txt", "add FAQPage schema", "add FAQ schema")
 
@@ -107,8 +109,11 @@ def engine_saved(lastmod: str, records: list[dict]) -> bool:
     return False
 
 
-def page_type(url: str) -> str:
-    """"home", "trust", "utility", "listing", "tool" or "" (an article or other topic page), from the address."""
+def page_type(url: str, types=None) -> str:
+    """"home", "trust", "utility", "listing", "tool" or "" (an article or other topic page), from the address. A tool
+    needs the tool word in the last path segment and the page's structured data (`types`, JSON-LD @types) known and
+    without an article type: "/best-whole-house-generator/" is an article, "/promptgrade/" serving WebApplication a
+    tool. Unknown types: never a tool."""
     from .prune import TRUST, UTILITY_TYPES
     path = urlsplit(url).path or "/"
     if path in ("", "/"):
@@ -119,15 +124,16 @@ def page_type(url: str) -> str:
         return "utility"
     if LISTING.search(path):
         return "listing"
-    if TOOL.search(path):
+    last = path.rstrip("/").rsplit("/", 1)[-1]
+    if types is not None and TOOL_END.search(last) and not (ARTICLE_TYPES & set(types)):
         return "tool"
     return ""
 
 
-def applies(kind: str, url: str) -> bool:
+def applies(kind: str, url: str, types=None) -> bool:
     """Whether a fix kind is asked of this page (C24.B): article-only asks never on a page about the site, noindex
-    never on a trust or utility page."""
-    t = page_type(url)
+    never on a trust or utility page. `types`: the page's JSON-LD @types when known (page_type)."""
+    t = page_type(url, types)
     if t and kind.startswith(ARTICLE_ONLY):
         return False
     return not (t in ("trust", "utility") and kind == "remove noindex")
@@ -200,9 +206,9 @@ def check_url(site: Site, url: str, in_sitemap: bool = True, in_llms: bool | Non
         fx.append(f"fix {len(dead)} broken internal link(s), e.g. {dead[0]}")
     if not in_sitemap:
         fx.append("add to the sitemap")
-    res["fixes"] = [f for f in fx if applies(fix_kind(f), url)]
+    res["fixes"] = [f for f in fx if applies(fix_kind(f), url, p.jsonld_types)]
     res.update({"googlebot": "pass" if not p.noindex else "fail", "gptbot": "unverifiable" if gpt_walled else ("pass" if gpt_ok else "fail"),
-                "schema": p.jsonld_types[:4], "title": p.title, "page_type": page_type(url)})
+                "schema": p.jsonld_types[:4], "title": p.title, "page_type": page_type(url, p.jsonld_types)})
     return res
 
 
@@ -326,6 +332,12 @@ def crawl_answers(domain: str) -> dict[str, tuple[str, dict]]:
     return out
 
 
+def types_of(key: str, crawl: dict):
+    """The JSON-LD @types the crawler last saw on a page (crawl_answers), or None when no crawl row has them."""
+    row = (crawl.get(key) or ("", {}))[1]
+    return row.get("types") if isinstance(row, dict) and isinstance(row.get("types"), list) else None
+
+
 def _still_failing(kind: str, url: str, day: str, crawl: dict) -> bool:
     """A page's latest publish check listed `kind`: does it still, given a newer crawl of the page?"""
     seen = crawl.get(norm_url(url))
@@ -362,13 +374,15 @@ def reconcile_rows(site: Site, day, log=print) -> dict:
             out["closed"] += store.close_action(r["id"], day, f"publish-index no longer makes the check \"{kind}\" "
                                                               "(docs/google-2026.md); nothing to do")
             continue
-        now = [(u, d) for k, (d, u, kinds) in latest.items() if kind in kinds and applies(kind, u) and _still_failing(kind, u, d, crawl)]
+        now = [(u, d) for k, (d, u, kinds) in latest.items()
+               if kind in kinds and applies(kind, u, types_of(k, crawl)) and _still_failing(kind, u, d, crawl)]
         own = [str(u) for u in r.get("urls") or []] or [r.get("link") or ""]
         own_checked = [u for u in own if u and norm_url(u) in latest]
         if not now:
             if not own_checked:
                 continue          # its pages were never checked in the window kept: nothing to judge by
-            why = ("the page is about the site, so it is not asked (v14)" if not any(applies(kind, u) for u in own_checked)
+            why = ("the page is about the site, so it is not asked (v14)"
+                   if not any(applies(kind, u, types_of(norm_url(u), crawl)) for u in own_checked)
                    else f"no page's latest publish check or newer crawl lists it ({len(latest)} pages on file)")
             out["closed"] += store.close_action(r["id"], day, f"re-checked {day}: {why} ({len(own_checked)} of its page(s) checked)")
             continue

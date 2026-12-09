@@ -613,6 +613,30 @@ def daily_cap(cfg, kind: str) -> int:
 
 
 REASONS = ("missing", "truncated", "no_query", "ctr")
+FIELD_OF = {"seo_title": "title", "seo_description": "description"}
+
+
+def used_today(rows: list[dict], kind: str, day) -> int:
+    """Today's attempts against a kind's daily cap: this module's own records, and the engine's grounded writes of an
+    approved refresh's field (fix "seo_meta" by "engine", refresh.grounded_seo_meta, C24.G): one cap for both."""
+    return sum(1 for r in rows if isinstance(r, dict) and str(r.get("date")) == str(day) and r.get("result") in ATTEMPTS
+               and (r.get("fix") == kind or r.get("fix") == "seo_meta" and r.get("by") == "engine"
+                    and FIELD_OF[kind] in (r.get("after") or {})))
+
+
+def hold_safe(kind: str, current: str, site: Site) -> str:
+    """The HOLD_SAFE reason ("missing" or "truncated") a field's current text gives, or "": what may be written during
+    a Google update hold (the same judgement candidates makes)."""
+    cur = _plain(current)
+    names = {_plain(x).lower() for x in [*site.brand_names, site.name] if x}
+    if kind == "seo_title":
+        if not cur or cur.lower() in names:
+            return "missing"
+        bsfx = trailing_brand(cur, site) if len(cur) > TITLE_MAX else ""
+        return "truncated" if bsfx and len(cur) - len(bsfx) <= TITLE_MAX else ""
+    if not cur:
+        return "missing"
+    return "truncated" if ELLIPSIS.search(cur) or len(cur) > SERVED_MAX else ""
 # reasons that judge no traffic change (a field missing or cut off): they run during a Google update hold (C24.E)
 HOLD_SAFE = ("missing", "truncated")
 SERVED_MAX = 160                 # a served description over this is cut off in results (publish-index asks over 165)
@@ -1233,8 +1257,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         except Exception as exc:
             ctx.log(f"[{site.domain}] seo_auto reconcile: {type(exc).__name__}: {str(exc)[:120]}")
     rows = _history(site.domain)
-    used = {k: sum(1 for r in rows if r.get("fix") == k and str(r.get("date")) == str(ctx.day) and r.get("result") in ATTEMPTS)
-            for k in kinds}
+    used = {k: used_today(rows, k, ctx.day) for k in kinds}
     caps = {k: daily_cap(ctx.cfg, k) for k in kinds}
     mine = own_edits(site, ctx.day, rows)
     ai_left = [AI_TRIES]

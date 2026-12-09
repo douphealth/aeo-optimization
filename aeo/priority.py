@@ -156,7 +156,7 @@ class SiteData:
     def __init__(self, cfg: Config, site: Site, day: date, gaps: list[dict] | None = None, runs: dict | None = None):
         from .modules import updates
         from .searchdata import load as load_search
-        self.site, self.day = site, day
+        self.site, self.day, self.cfg = site, day, cfg
         sd = load_search(site.domain)
         self.meta = sd.meta or {}
         self.clicks = {k: float(v.get("clicks") or 0) for k, v in sd.pages.items()} if sd.pages else None

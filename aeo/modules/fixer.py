@@ -103,6 +103,7 @@ RECHECK_STORED = 30       # earlier saves left saved/unverified, checked again p
 RECHECK_SAVED_DAYS = 14   # ...once a day, for this many days after the save (v14: not once and never again)
 # fixes whose change is in the post body: when the public page is walled for this runner, WordPress's own rendered
 # content (authenticated REST, never a cached copy) shows whether the change is there (C24.K)
+WALL_STATUS = (401, 403, 429)    # answers that mean "not for this runner", never the page's own state
 BODY_FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "internal_redirect", "internal_404")
 STORED_FLOOR = 30.0       # seconds recheck_stored may still start GETs after the site's budget is spent
 UNVERIFIED_AGE = timedelta(hours=2)   # a save today's earlier run left unverified waits this long for its second look
@@ -2554,7 +2555,7 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     since = str(day - timedelta(days=RECHECK_SAVED_DAYS)) if hasattr(day, "isoformat") else ""
     todo = [r for r in history if isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("url")
             and r.get("result") in ("saved", "unverified") and str(r.get("rechecked") or "") != str(day)
-            and str(r.get("date", "")) >= since
+            and (str(r.get("date", "")) >= since or not r.get("rechecked"))     # an older save never looked at: once
             and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified" and _old_enough(r, now))]
     # never re-checked first (newest save first), then the least recently re-checked
     fresh = sorted([r for r in todo if not r.get("rechecked")][::-1], key=lambda r: str(r.get("date") or ""), reverse=True)
@@ -2581,7 +2582,9 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
             rec.update(result="live", live_status=live.status, detail=f"{rec.get('detail', '')}; confirmed on a cache-bypassing fetch on {day}")
             up += 1
             continue
-        if why and wp is not None and rec.get("fix") in BODY_FIXES and rec.get("post_id"):
+        walled = is_challenge(live.status, live.headers or {}, live.text or "") or live.status in WALL_STATUS
+        # only a bot wall sends the check to WordPress's own copy: a real error (500, 404, no answer) is the page's state
+        if why and walled and wp is not None and rec.get("fix") in BODY_FIXES and rec.get("post_id"):
             html_ = rendered_content(wp, rec)
             if html_ and visible(rec, html_):
                 rec.update(result="live", verified_by="rest_rendered",

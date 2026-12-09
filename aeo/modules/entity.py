@@ -142,11 +142,19 @@ def no_canon(ctx: Ctx, site: Site, facts: list[dict]) -> dict:
 
 
 def current_keys(site: Site, actions: list[str], unchecked: list, key: str | None = None) -> dict:
-    """C6 (v14, C24.C): the keys of every ask this run still has, so store.sweep closes the rest. Only a run that read
-    every surface reports them (a blocked surface may hide a conflict that is still there)."""
-    if unchecked:
-        return {}
+    """C6 (v14, C24.C): the keys of every ask this run still has, so store.sweep closes the rest, per surface: an open
+    row about a surface this run could not read (a profile that blocks bots, a page that did not answer; `unchecked`:
+    fact dicts with "surface" and "url", or URLs) is carried as current, since its conflict may still be there. So a
+    site whose social profiles block the runner still has its readable surfaces swept."""
     keys = [k for a in actions for k in store.action_keys(a, key if len(actions) == 1 else None)]
+    urls = {norm_url(str(u.get("url") if isinstance(u, dict) else u)) for u in unchecked}
+    labels = {str(u.get("surface")) for u in unchecked if isinstance(u, dict) and u.get("surface")}
+    for r in store.open_actions(site.domain):
+        if r.get("source") != "entity audit":
+            continue
+        text = str(r.get("action") or "")
+        if norm_url(str(r.get("link") or "")) in urls or any(f" on {lb} to " in text for lb in labels):
+            keys += [k for k in (r.get("key"), *store.action_keys(text)) if k]
     return {"current_keys": {"entity audit": sorted(set(keys))}}
 
 

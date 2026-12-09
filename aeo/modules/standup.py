@@ -233,7 +233,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     open_rows = store.open_actions(site.domain)
     mine = sum(1 for r in open_rows if r["owner"] == ctx.owner and priority.doable(r))
     n_shipped = next((int(m.group(1)) for l in shipped for m in [re.search(r"shipped: (\d+)", l)] if m), 0)
-    lines = [f"*AEO daily — {store.fmt_day(day)}* · {n_shipped} shipped yesterday · {len(open_rows)} open actions ({mine} on {ctx.owner})", "*Do today*"]
+    lines = [f"*AEO daily — {store.fmt_day(day)}* · {n_shipped} shipped yesterday · {len(store.countable(open_rows))} open actions ({mine} on {ctx.owner})", "*Do today*"]
     lines += [_action_line(i, r) for i, r in enumerate(actions, 1)] or ["Nothing open."]
     stale = doctor.freshness_line(site.domain, day)
     google, docs = google_lines(day)

@@ -185,6 +185,14 @@ def recheck_asks(site: Site, day) -> int:
                     row["owner"] = "Eng"
                     store.save_actions(rows)
                     n += 1
+        elif "not judged from this runner" not in str(r.get("evidence") or ""):
+            # the engine could not look (a bot wall, no answer): the row says so and stays the owner's (routing, C24.I)
+            with store.LOCK:
+                rows = store.actions()
+                row = next((x for x in rows if x.get("id") == r["id"]), None)
+                if row is not None and store.refresh_row(row, str(day), evidence=f"{row.get('evidence') or ''}; {pc['note']}".strip("; ")):
+                    store.save_actions(rows)
+                    n += 1
     return n
 
 
@@ -260,6 +268,9 @@ def ai_referrals(ctx: Ctx, site: Site, day) -> dict:
     facts = aivis.PageFacts(site)
     rechecked = recheck_asks(site, day)
     known = {str(r.get("key")) for r in store.actions() if r.get("site") == site.domain}
+    watch_path = store.data("alerts", f"{site.domain}-ai-landing-watch.json")
+    prev = store.read_json(watch_path, []) or []
+    known |= {str(w.get("key")) for w in prev if isinstance(w, dict) and w.get("key")}   # watched once: not fetched again
     raised, watched = [], []
     for x in lost["losses"]:
         key = f"ai landing loss {x['key']} {x['last_session']}"      # one loss = one alert, even after it is closed
@@ -271,7 +282,7 @@ def ai_referrals(ctx: Ctx, site: Site, day) -> dict:
         if owner == "check":       # nothing known wrong: the engine looks itself rather than asking (C24.I)
             pc = page_check(x["url"])
             if pc["ok"] is True:
-                watched.append({"url": x["url"], "why": f"{why_}; the engine checked it {day}: {pc['note']}"})
+                watched.append({"key": key, "url": x["url"], "why": f"{why_}; the engine checked it {day}: {pc['note']}"})
                 continue
             if pc["ok"] is False:
                 owner, fix = "Eng", f"fix {urlsplit(x['url']).path or '/'}: {pc['problem']} (AI-assistant visits stopped)"
@@ -282,8 +293,7 @@ def ai_referrals(ctx: Ctx, site: Site, day) -> dict:
                          evidence=why_, impact=float(x["prior"]), when=day, key=key)
         raised.append({"url": x["url"], "owner": ctx.owner if owner == "owner" else "Eng", "fix": fix, "why": why_})
     if watched:
-        prev = store.read_json(store.data("alerts", f"{site.domain}-ai-landing-watch.json"), []) or []
-        store.write_json(store.data("alerts", f"{site.domain}-ai-landing-watch.json"), (prev + [{"day": str(day), **w} for w in watched])[-200:])
+        store.write_json(watch_path, (prev + [{"day": str(day), **w} for w in watched])[-200:])
     return {"line": line, "raised": raised, "losses": len(lost["losses"]), "held": False, "watched": len(watched)}
 
 
