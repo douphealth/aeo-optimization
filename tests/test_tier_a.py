@@ -437,13 +437,12 @@ def test_dry_run_and_no_provider_change_nothing(home):
     assert FakeWP.saves == [] and d.calls == 0
 
 
-def test_pause_hold_and_daily_cap(home, monkeypatch):
+def test_pause_stops_tier_a_an_update_hold_does_not_and_the_daily_cap_holds(home, monkeypatch):
+    monkeypatch.setattr(R, "hold", lambda day, domain=None: (True, "core update rolling out"))
     control.record("site", "ex.com", "pause", cfg=home.cfg)
     assert T.run(_ctx(home), home.site, apply=True)["held"] == "site paused" and FakeWP.saves == []
     control.record("site", "ex.com", "resume", cfg=home.cfg)
-    monkeypatch.setattr(R, "hold", lambda day, domain=None: (True, "core update rolling out"))
-    assert "core update" in T.run(_ctx(home), home.site, apply=True)["held"] and FakeWP.saves == []
-    monkeypatch.setattr(R, "hold", lambda day, domain=None: (False, ""))
+    # 2026-12-09: no-new-fact edits judge no traffic change, so a Google update hold does not stop them
     FakeWP.posts[URL2] = {"id": 12, "kind": "posts", "raw": RAW, "link": URL2, "title": "Other tools", "modified": ""}
     home.cfg.raw["content_tier_a"] = {"daily_cap": 1}
     T.run(_ctx(home), home.site, apply=True)

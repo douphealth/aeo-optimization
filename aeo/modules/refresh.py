@@ -1841,12 +1841,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
     from . import tier_a as TA
     tier_on = tier_a and TA.enabled(ctx, site)
     ai_start, share = ai_used(ctx), ai_share(ctx)
-    # the content checks read every post (public listing) when this run can draft from them or Tier A acts on them.
-    # While Tier A is held (Google update, pause) and nothing is drafted, the listing only refreshes the report: it is
-    # read again once a week (gearuptofit's listing alone took 183 s of a held morning on 2026-12-09)
+    # the content checks read every post (public listing) when this run drafts from them. Tier A works from the stored
+    # findings and re-reads each post before it writes, so for Tier A alone the listing is read once a week
+    # (gearuptofit's listing took 183 s of the 2026-12-09 morning)
     posts: list[dict] | None = None
-    tier_acts = tier_on and apply and (not TA.held(ctx, site) or _scan_stale(site.domain, ctx.day))
-    if site.wordpress and ((draft_new and not held and ctx.drafter.available) or tier_acts):
+    tier_scan = tier_on and apply and not TA.held(ctx, site) and _scan_stale(site.domain, ctx.day)
+    if site.wordpress and ((draft_new and not held and ctx.drafter.available) or tier_scan):
         try:
             from .. import quality
             posts = []

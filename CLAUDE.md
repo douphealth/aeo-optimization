@@ -59,7 +59,9 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   check, which a batch approval on the "AEO drafts" issue provides (C3). Tier A edits are small engine edits: they
   keep the modified date (helper) or count against `non_substantive_daily_cap`.
 - While a core or spam update rolls out, and until the site's Search Console data covers its end + 7 days
-  (`updates.evaluation_hold(day, domain)`), do not judge or act on traffic changes.
+  (`updates.evaluation_hold(day, domain)`), do not judge or act on traffic changes. Edits that judge no traffic
+  change still run then (2026-12-09): Tier A (claim removal, page-grounded summaries) and a meta description where
+  none exists; CTR titles, refresh drafts and the switch-offs stay held, and impact leaves rollout edits out.
 - Never change a year on a page to make it look current: a stale year is fixed by a refresh that updates the content,
   published only after the owner's fact check (C3). `refresh.screen` drops edits that only set a year.
 - Small engine edits are non-substantive: they keep the modified date (helper) or are capped per day; never move dates
@@ -125,7 +127,7 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   clicks, AI visibility and money together. A value the data cannot support is left unvalued.
 - Engine v6 (docs/engine-contracts.md C13): `aeo/modules/prune.py` (auto_fix `prune_noindex`, cli step `prune` after
   triage; `aeo unprune <url> --site D` restores) noindexes, through the helper v3 robots field, pages with no Google
-  click and under 20 impressions over the whole stored 16-month history, no Bing click, no GA4 visit in 90 days
+  click over the whole stored 16-month history and under 20 impressions in the last 90 days (the whole history when the daily rows do not reach back 90 days), no Bing click, no GA4 visit in 90 days
   (`ga4_pages_90d.csv`), no AI referral, thin, older than 180 days and unedited for 90, outside the navigation, on sites
   under 50% indexed; utility pages (cart, checkout, account, login, thank-you, search) of the open
   `index-utility_in_sitemap` ask too, never legal, contact or archive pages. A missing source blocks the site, never

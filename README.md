@@ -141,7 +141,7 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 - **Pruning** (`prune_noindex`, [`aeo/modules/prune.py`](aeo/modules/prune.py)): on sites under 50% indexed, pages
   that never earned anything are taken out of Google's index, reversibly, through the WordPress helper (version 3:
   Yoast or Rank Math noindex field). All of these must hold: older than 180 days and unedited for 90; 0 Google clicks
-  and under 20 impressions over the whole stored Search Console history (16 months, so clicks from before the 2026
+  over the whole stored Search Console history and under 20 impressions in its last 90 days (16 months for clicks, so clicks from before the 2026
   suppression count, and an old address that redirects to the page counts as the page; web search only, as stored); 0 Bing
   clicks in every weekly bucket Bing keeps (about 6 months, new file `bing_pages_all.csv`); 0 GA4 visits in 90 days (new
   file `ga4_pages_90d.csv`; a property answering 403 or thresholded blocks the site); 0 AI referrals; under 600 words or a thin triage class; not the homepage, a
@@ -551,7 +551,7 @@ The rules from the skills, enforced in code:
   - keeps a backup and a WordPress revision;
   - is idempotent, because of the markers it adds;
   - is checked on the live page afterwards.
-- `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click and under 20 impressions over the stored 16-month history, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, not edited by the owner for 90 (a WordPress revision counts when it changed 25+ visible words that no engine save writing text explains; links, product boxes, markup and date refreshes never do), outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
+- `prune_noindex` (on per site, only under 50% indexed and with the helper v3) sets the SEO plugin's noindex field on pages with no Google click over the stored 16-month history and under 20 impressions in the last 90 days, no Bing click, no GA4 visit in 90 days and no AI referral, thin, older than 180 days, not edited by the owner for 90 (a WordPress revision counts when it changed 25+ visible words that no engine save writing text explains; links, product boxes, markup and date refreshes never do), outside the navigation and linked from at most 5 pages; never the homepage or trust pages. A JSON backup and record come first, the live page must then serve a noindex robots meta or the old value is put back; 10 writes a site a day; `aeo unprune` restores a page.
 - `demand_draft` creates WordPress posts with status draft only (checked after the save, set back to draft if
   WordPress reports anything else and read again; a post still not a draft is recorded and goes to the owner as an
   action and a DM at once), at most one a site a week; it never edits or publishes a live post.

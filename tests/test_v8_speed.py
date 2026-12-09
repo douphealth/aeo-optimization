@@ -66,12 +66,13 @@ def test_parallel_sites_write_one_fix_log_with_one_header_and_every_row(home):
 
 
 @pytest.mark.parametrize("held, last_scan, scans", [
-    (True, "2026-12-08", False),    # held, listing read yesterday: the report stands
-    (True, "2026-12-01", True),     # held, listing 8 days old: read once a week
-    (True, None, True),             # held, never read: read
-    (False, "2026-12-08", True),    # Tier A acts today: always read
+    (True, "2026-12-01", False),    # paused: Tier A writes nothing, no listing
+    (True, None, False),            # paused, never read: still none
+    (False, "2026-12-08", False),   # Tier A acts, listing read yesterday: it works from the stored findings
+    (False, "2026-12-01", True),    # listing 8 days old: read once a week
+    (False, None, True),            # never read: read
 ])
-def test_the_content_listing_waits_while_tier_a_is_held(home, monkeypatch, held, last_scan, scans):
+def test_the_content_listing_is_read_once_a_week_for_tier_a(home, monkeypatch, held, last_scan, scans):
     store.write_json(store.data("quality", f"{SITE.domain}.json"), {"content": {"wordpress_day": last_scan}})
     called = []
     monkeypatch.setattr(TA, "enabled", lambda ctx, site: True)

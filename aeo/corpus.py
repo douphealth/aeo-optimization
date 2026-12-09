@@ -28,7 +28,9 @@ VERSION = 2                        # 2: entries carry "heads" (H2/H3 texts); an 
 MAX_AGE = timedelta(days=7)        # older than this (since the last full read): read everything again
 OVERLAP = timedelta(days=1)        # modified_after looks back this far before the newest date seen at the last sync
 RESOLVED_DAYS = 7                  # a link target that answered 200 is not asked again for this long
-OTHER_DAYS = 0                     # ...any other answer (a redirect, a 404) only the same day (0: today's runs)
+REDIRECT_DAYS = 3                  # ...a 301/308 for this long: the fixer re-checks the final page every run anyway
+OTHER_DAYS = 0                     # ...any other answer (a 404, an error) only the same day (0: today's runs): a 404
+                                   # unlinks a link, so it is always asked again before that
 
 
 def cache_path(domain: str):
@@ -152,11 +154,12 @@ class Cache:
         return str((self._checked().get(exact) or {}).get("day") or "")
 
     def known(self, exact: str) -> dict | None:
-        """The remembered answer while it still counts: a 200 for RESOLVED_DAYS, any other answer for OTHER_DAYS."""
+        """The remembered answer while it still counts: a 200 for RESOLVED_DAYS, a 301/308 for REDIRECT_DAYS, any other
+        answer for OTHER_DAYS."""
         c = self._checked().get(exact)
         if not isinstance(c, dict) or not c.get("day"):
             return None
-        days = RESOLVED_DAYS if c.get("status") == 200 else OTHER_DAYS
+        days = RESOLVED_DAYS if c.get("status") == 200 else REDIRECT_DAYS if c.get("status") in (301, 308) else OTHER_DAYS
         if str(c["day"]) < str((self.now - timedelta(days=days)).date()):
             return None
         return {"status": c.get("status"), "location": c.get("location")}

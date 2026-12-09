@@ -1176,13 +1176,22 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         return {"planned": 0, "reason": "seo_title / seo_description not switched on" if site.wordpress else "not WordPress"}
     plan: dict = {"day": str(ctx.day), "kinds": kinds, "picked": [], "skipped": []}
     held, why = R.hold(ctx.day, site.domain)
+    reasons = {k: kind_reasons(ctx.cfg, k) for k in kinds}
+    if held and site.domain not in control.settings()["paused"]:
+        # a Google update hold stops what judges clicks (CTR titles); a description where none exists judges no
+        # traffic change and still runs (2026-12-09)
+        reasons = {k: tuple(r for r in v if r == "missing") for k, v in reasons.items() if k == "seo_description"}
+        reasons = {k: v for k, v in reasons.items() if v}
+        if reasons:
+            kinds, held = list(reasons), False
+            plan["kinds"], plan["update_hold"] = kinds, why
     if site.domain in control.settings()["paused"]:
         held, why = True, "site paused"
     if held:
         plan["held"] = why
         store.write_json(store.data("seo_auto", f"{site.domain}.json"), plan)
         return {"planned": 0, "held": why}
-    cands, stats = candidates(site, ctx.day, kinds, {k: kind_reasons(ctx.cfg, k) for k in kinds})
+    cands, stats = candidates(site, ctx.day, kinds, reasons)
     plan.update(candidates=len(cands), stats=stats)
     out: dict = {"candidates": len(cands)}
     wp = WordPress(site.domain) if auth_for(site.domain) else None
