@@ -65,7 +65,7 @@ from urllib.parse import urlencode, urljoin, urlsplit
 from .. import coord, store
 from .. import corpus as wpcorpus
 from ..config import Site, exact_key, norm_url
-from ..http import fetch_as, is_challenge, pmap
+from ..http import fetch_as, is_challenge, pmap, retry_budget
 from ..page import is_affiliate, parse
 from ..score import key_terms
 from .links import WORD, TfIdf, bigrams, content_stems, stem, stems
@@ -97,8 +97,13 @@ POLITE_PAUSE = 1.0        # seconds between two saves on one site, at least (fix
 # seconds after the first save before the live pages are re-fetched; the fetch bypasses page caches (busted()), so
 # this only gives WordPress a moment. 60 s was not enough for a CDN copy (s-maxage=21600 seen on 2026-12-02)
 RECHECK_AFTER = 5
-RECHECK_WORKERS = 2
+RECHECK_WORKERS = 2       # recheck/recheck_stored on their own; run() uses the site's link_workers
 RECHECK_STORED = 30       # earlier saves left saved/unverified, checked again per site per run (GETs)
+# Time per site (engine v12; seconds on fixer.time.monotonic). The morning of 2026-12-09 spent 1,071 s on one site.
+FIX_BUDGET = 480.0        # the whole fix step of one site: after it, what is left waits for the next run
+RECHECK_RESERVE = 120.0   # ...of which the end is kept for the live check of the saves made: no save starts after,
+                          # and that check always has this long from its start, even when a save ran late
+LINK_CHECK_BUDGET = 180.0  # the read-only link checks (resolution, final pages) of one site per run
 BACKUP_KEEP_DAYS = 90     # WordPress keeps revisions; older backups go unless a recent record names them
 # meta_trim: a description over DESC_MAX is cut at a sentence or clause end at DESC_CUT or less, keeping DESC_FLOOR
 DESC_MAX, DESC_CUT, DESC_FLOOR = 160, 155, 70
@@ -1222,6 +1227,8 @@ class Batcher:
         self.edits, self.closed = edits, set(closed)
         self.batches: dict[str, Batch] = {}
         self.fresh: dict[str, dict | None] = {}
+        self.got: dict[str, dict | None] = {}      # prefetched wp.get answers, used once by read()
+        self.reads = 0                             # WordPress reads made to plan (the save's own re-read not counted)
 
     @staticmethod
     def key(post: dict) -> str:
@@ -1234,22 +1241,61 @@ class Batcher:
         k = exact_key(url or (post or {}).get("link") or "")
         return next((b for b in self.batches.values() if exact_key(b.base) == k), None)
 
-    def read(self, url: str, kind: str | None = None, post_id=None) -> dict | None:
-        """The post as it is now (one read per post per run; custom permalinks through WordPress.find). A post that
-        already has a batch this run comes back as that batch's copy."""
+    def read(self, url: str, kind: str | None = None, post_id=None, copy: dict | None = None) -> dict | None:
+        """The post to plan on (one per post per run; custom permalinks through WordPress.find). `copy`: the corpus's
+        entry for it, used as it is when it carries the raw content read from WordPress this run (aeo.corpus: a full
+        read, or a post read again because it changed): planning needs no second read, since save_batch reads the post
+        again just before the save and replays every change on that copy. A post that already has a batch this run
+        comes back as that batch's copy."""
         if b := self.batch_for(url, {"kind": kind, "id": post_id} if kind and post_id else None):
             return b.post
         fk = f"{kind}:{post_id}" if kind and post_id else "url:" + exact_key(url)
         if fk not in self.fresh:
-            post = self.wp.get(kind, post_id) if kind and post_id else None
-            if post and norm_url(post.get("link") or "") != norm_url(url):
-                post = None
-            post = post or self.wp.find(url)
+            post = None
+            if copy and kind and post_id and isinstance(copy.get("raw"), str) \
+                    and norm_url(copy.get("link") or "") == norm_url(url):
+                post = {**copy, "kind": kind, "id": post_id}
+            elif kind and post_id:
+                post = self.got.pop(fk) if fk in self.got else self._get(kind, post_id)
+                if post and norm_url(post.get("link") or "") != norm_url(url):
+                    post = None
+            if post is None:
+                self.reads += 1
+                post = self.wp.find(url)
             self.fresh[fk] = {**post, "link": post.get("link") or url} if post else None
         post = self.fresh[fk]
         if post and (b := self.batches.get(self.key(post))):
             return b.post
         return post
+
+    def _get(self, kind: str, post_id):
+        self.reads += 1
+        return self.wp.get(kind, post_id)
+
+    def prefetch(self, posts: list[dict], workers: int, until: float | None = None) -> int:
+        """Read, `workers` at a time, the posts the jobs will plan on that the corpus did not read this run (read-only;
+        the planning loop is sequential). A read that fails is left to read(), which asks again and reports it as
+        before. Returns how many were read."""
+        todo = list(dict.fromkeys((p["kind"], p["id"]) for p in posts if p.get("kind") and p.get("id")
+                                  and not isinstance(p.get("raw"), str) and f"{p['kind']}:{p['id']}" not in self.fresh
+                                  and f"{p['kind']}:{p['id']}" not in self.got))
+        if not todo:
+            return 0
+
+        def one(ref):
+            try:
+                return ref, self.wp.get(*ref)
+            except Exception:      # NoAccess too: read() asks again in the job's own try, which reports it
+                return ref, ...
+        got = pmap(one, todo, workers=workers, until=until, clock=time.monotonic, missing=(None, ...)) if until is not None \
+            else pmap(one, todo, workers=workers)
+        n = 0
+        for ref, post in got:
+            self.reads += ref is not None
+            if ref is not None and post is not ...:
+                self.got[f"{ref[0]}:{ref[1]}"] = post
+                n += 1
+        return n
 
     def hold(self, url: str, post_id=None) -> str:
         return _sibling_hold(self.site, url, self.ctx.day, post_id) or _own_hold(self.edits, url, post_id)
@@ -1484,7 +1530,7 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
             why.append(f"{urlsplit(src).path}: {held}")
             continue
         p = (entry or {}).get("post") or {}
-        post = b.read(src, p.get("kind"), p.get("id"))
+        post = b.read(src, p.get("kind"), p.get("id"), copy=p)
         if not post:
             why.append(f"{urlsplit(src).path}: no WordPress post or page at this URL")
             continue
@@ -1540,7 +1586,7 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                 wait = (f"the day's date-moving saves are used up (non_substantive_daily_cap; {urlsplit(p['link']).path} "
                         f"could take a Related line)")
                 break
-            post = b.read(p["link"], p.get("kind"), p.get("id"))
+            post = b.read(p["link"], p.get("kind"), p.get("id"), copy=p)
             if not post or RELATED_MARK in b.working(post):
                 continue
             score = rel.paragraph(tvec)
@@ -1780,11 +1826,12 @@ def link_workers(site: Site) -> int:
     return max(1, min(LINK_WORKERS, int(site.concurrency or 1)))
 
 
-def resolve(hrefs: list[str], workers: int = LINK_WORKERS) -> dict[str, dict]:
+def resolve(hrefs: list[str], workers: int = LINK_WORKERS, until: float | None = None, stats: dict | None = None) -> dict[str, dict]:
     """exact key -> {"status", "location"} for each address, as Googlebot, `workers` at a time: a HEAD without
     following redirects, a GET when the HEAD is refused or fails, and a GET past page caches (busted) to confirm a
     404/410 (a HEAD or a cached copy can be wrong). A challenge or no answer leaves the address out (unknown:
-    nothing is changed for it)."""
+    nothing is changed for it). With `until` (fixer time) no address is started after it: those are left out too,
+    not remembered, so the next run asks them first; `stats["skipped"]` counts them."""
     def one(h: str):
         f = fetch_as(h, "Googlebot", head=True, follow=False, timeout=15, tries=2)
         if f.error or not f.status or f.status in (400, 403, 405, 429, 501) or is_challenge(f.status, f.headers, f.text):
@@ -1800,7 +1847,11 @@ def resolve(hrefs: list[str], workers: int = LINK_WORKERS) -> dict[str, dict]:
             if g.status not in DEAD:
                 res = {"status": g.status, "location": None, "head_said": f.status}
         return h, res
-    return {exact_key(h): r for h, r in pmap(one, hrefs, workers=workers) if r}
+    got = pmap(one, hrefs, workers=workers, until=until, clock=time.monotonic, missing=(None, None)) if until is not None \
+        else pmap(one, hrefs, workers=workers)
+    if stats is not None:
+        stats["skipped"] = sum(1 for h, _ in got if h is None)
+    return {exact_key(h): r for h, r in got if h and r}
 
 
 def check_final(site: Site, href: str, published: set[str]) -> tuple[str | None, str]:
@@ -1856,8 +1907,60 @@ def sitemap_norms(site: Site) -> set[str] | None:
     return {norm_url(u) for u in urls if isinstance(u, str)}
 
 
+# check_final answers that hold while the address's 301/308 is remembered (aeo.corpus, REDIRECT_DAYS): each only keeps a
+# link as it is, never makes a change; an answer that lets a link change is fetched again on every run
+FINAL_KEPT = ("redirects off the site", "the final address has a query string", "redirects to the homepage",
+              "the final page's canonical is not itself", "the final address is not a published post or page")
+
+
+def _finals(site: Site, cands: list[tuple[str, str, list[str]]], addresses: dict[str, str], published: set[str],
+            until: float | None = None, known: dict[str, str] | None = None) -> tuple[dict[str, tuple[str | None, str]], int]:
+    """check_final for the redirecting addresses of the posts that can take an internal_redirect job, only as far as
+    the run can use them. `cands`: (corpus key, link, redirect keys), in corpus key order; `known`: exact key -> a
+    remembered FINAL_KEPT answer (not fetched). Posts go by how many links they could fix at most (their redirect keys
+    without a known answer), a few at a time; it stops when max_fixes_per_run posts have a fix and no post left could
+    rank above the last of them (more links, or as many and earlier in corpus order: the order the cap keeps), so the
+    jobs kept are the ones fetching every address would keep; or at `until`. Returns (exact key -> (final, why),
+    redirecting addresses left unchecked). Until engine v12 every redirect was fetched every run: 230 on
+    mysticaldigits.com on 2026-12-09, for 10 jobs."""
+    cap = max(1, int(site.max_fixes_per_run or 1))
+    workers = link_workers(site)
+    known = known or {}
+    finals: dict[str, tuple[str | None, str]] = {k: (None, why) for k, why in known.items()}
+    bound = lambda c: sum(1 for k in c[1][2] if k not in known)
+    order = sorted(enumerate(cands), key=lambda c: -bound(c))          # stable: corpus key order among equals
+    ranked: list[tuple[int, int]] = []                                  # (-fixable, corpus position) of posts with a fix
+    i, stopped = 0, False
+    while i < len(order) and not stopped:
+        if len(ranked) >= cap:
+            worst = sorted(ranked)[cap - 1]
+            if (-bound(order[i]), order[i][0]) > worst:
+                break
+        wave, need = [], []
+        while i < len(order) and (not wave or len(need) < 2 * workers):
+            wave.append(order[i])
+            need += [k for k in order[i][1][2] if k not in finals and k not in need]
+            i += 1
+        if until is not None:
+            got = pmap(lambda k: check_final(site, addresses[k], published), need, workers=workers, until=until,
+                       clock=time.monotonic)
+        else:
+            got = pmap(lambda k: check_final(site, addresses[k], published), need, workers=workers)
+        for k, r in zip(need, got):
+            if r is not None:
+                finals[k] = r
+            else:
+                stopped = True
+        for pos, (_, link, keys) in wave:
+            n = sum(1 for k in keys if k in finals and finals[k][0] and exact_key(finals[k][0]) not in (k, exact_key(link)))
+            if n:
+                ranked.append((-n, pos))
+    every = {k for _, _, keys in cands for k in keys}
+    return finals, len(every - set(finals))
+
+
 def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, history: list[dict],
-              sitemap: set[str] | None = ...) -> tuple[list[dict], list[dict], dict]:
+              sitemap: set[str] | None = ..., hold=None, until: float | None = None) -> tuple[list[dict], list[dict], dict]:
     """internal_redirect and internal_404 jobs for every post, from one resolution of every distinct internal address
     the corpus links to in running text. Returns (jobs, info records, stats).
 
@@ -1872,26 +1975,60 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
 
     Addresses are resolved never-checked first, then by the day each was last resolved (any answer), at most
     MAX_RESOLVE per run, so a site with more addresses is covered over several runs; a remembered answer (aeo.corpus:
-    a 200 for 7 days, a 301/308 for 3, anything else the same day) stands in for a request."""
+    a 200 for 7 days, a 301/308 for 3, anything else the same day) stands in for a request.
+
+    `hold(url, post_id) -> str`: a post it names (saved lately by this engine or a sibling) takes no job and its links'
+    final pages are not fetched (stats "held_posts"). `until` (fixer time): no address resolved and no final page
+    fetched after it; what is left is asked first next run (stats "left", "finals_left") and a post whose final pages
+    were not all looked at takes no internal_redirect job this run."""
     published = {exact_key(e["link"]) for e in cache.posts.values()} if cache is not None else \
         {exact_key(e["post"]["link"]) for e in corpus.values()}
     addresses = link_addresses(site, corpus, published)
     known = {k: r for k in addresses if cache is not None and (r := cache.known(k))}
     order = sorted((k for k in addresses if k not in known), key=lambda k: (cache.last_checked(k) if cache is not None else "", k))
     todo = [addresses[k] for k in order[:MAX_RESOLVE]]
-    fresh = resolve(todo, workers=link_workers(site)) if todo else {}
+    rstats: dict = {}
+    fresh = resolve(todo, workers=link_workers(site), until=until, stats=rstats) if todo else {}
     if cache is not None:
         for k, r in fresh.items():
             cache.remember(k, r)
     results = {**known, **fresh}
     redirects = {k: r for k, r in results.items() if r["status"] in REDIRECT_KEPT and r.get("location") and _own_host(site, r["location"])}
-    keys = sorted(redirects)
-    finals = dict(zip(keys, pmap(lambda k: check_final(site, addresses[k], published), keys, workers=link_workers(site))))
-    mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
     dead = {k for k, r in results.items() if r["status"] in DEAD}
-    stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known), "left": max(0, len(addresses) - len(known) - len(todo)),
-             "redirects": len(redirects), "fixable_redirects": len(mapping), "dead": len(dead),
+    before = _changed_before(history)
+    reported = _reported(history)
+    waiting = {fix: _waiting_and_done(ctx, history, (fix,))[0] for fix in ("internal_redirect", "internal_404")}
+    # the posts that can take a job this run: one this engine or a sibling saved lately is held (its job would only be
+    # deferred), so neither its links' final pages are fetched nor does it take a place under max_fixes_per_run
+    posts, held = {}, 0
+    for key, e in sorted(corpus.items()):
+        p = e["post"]
+        hrefs = {exact_key(l["href"]): l for l in e.get("links") or [] if l.get("prose")}
+        if hold and any(k in redirects or k in dead for k in hrefs) and hold(p["link"], p.get("id")):
+            held += 1
+            hrefs = {}
+        posts[key] = hrefs
+    finals, unchecked, kept = {}, 0, {}
+    if "internal_redirect" in allowed:
+        cands = [(key, corpus[key]["post"]["link"],
+                  [k for k in hrefs if k in redirects and k not in before.get(str(corpus[key]["post"].get("id") or ""), {})])
+                 for key, hrefs in posts.items() if key not in waiting["internal_redirect"]]
+        kept = {k: why for _, _, keys in cands for k in keys if cache is not None and (why := cache.final_kept(k))}
+        finals, unchecked = _finals(site, [c for c in cands if c[2]], addresses, published, until, kept)
+        if cache is not None:
+            for k, (f, why) in finals.items():
+                if not f and k not in kept and why.startswith(FINAL_KEPT):
+                    cache.remember_final(k, why)
+    mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
+    stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known),
+             "left": max(0, len(addresses) - len(known) - len(todo)) + rstats.get("skipped", 0),
+             "redirects": len(redirects), "finals_fetched": len(finals) - len(kept), "finals_remembered": len(kept),
+             "fixable_redirects": len(mapping), "dead": len(dead),
              "not_fixed": {addresses[k]: why for k, (f, why) in sorted(finals.items()) if not f}}
+    if held:
+        stats["held_posts"] = held
+    if unchecked:
+        stats["finals_left"] = unchecked
     rewrite404: dict[str, str] = {}
     unlink404: set[str] = set()
     if dead and "internal_404" in allowed:
@@ -1922,17 +2059,13 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                 unlink404.add(k)      # the one same-slug page is not in the sitemap, rejected by Google or a utility page
         if held404:
             stats["dead_held"] = held404
-    before = _changed_before(history)
-    reported = _reported(history)
     jobs, info = [], []
-    waiting = {}
-    for fix in ("internal_redirect", "internal_404"):
-        waiting[fix] = _waiting_and_done(ctx, history, (fix,))[0]
     for key, e in sorted(corpus.items()):
         p = e["post"]
         pid = str(p.get("id") or "")
         hrefs = {exact_key(l["href"]): l for l in e.get("links") or [] if l.get("prose")}
         came_back = {k: l for k, l in hrefs.items() if k in before.get(pid, {})}
+        usable = posts.get(key) or {}        # empty for a held post: it takes no job this run
         for k, l in came_back.items():
             if (pid, k) in reported:
                 continue
@@ -1943,13 +2076,14 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                          "detail": f"the link to {l['href']} is in the post again after this engine changed it on "
                                    f"{before[pid][k]}; it is {kw}: change its address where it is set (the plugin's "
                                    "keyword settings), the engine leaves this link alone"})
-        m = {k: mapping[k] for k in hrefs if k in mapping and k not in came_back
+        m = {k: mapping[k] for k in usable if k in mapping and k not in came_back
              and exact_key(mapping[k]) != exact_key(p["link"])}       # never a link from a post to itself
-        if m and "internal_redirect" in allowed and key not in waiting["internal_redirect"]:
+        whole = all(k in finals for k in usable if k in redirects and k not in came_back)   # every final page looked at
+        if m and whole and "internal_redirect" in allowed and key not in waiting["internal_redirect"]:
             jobs.append({"url": p["link"], "fix": "internal_redirect", "row": {}, "mapping": m, "post": p,
                          "redirects": [hrefs[k]["href"] for k in m]})
-        r4 = {k: rewrite404[k] for k in hrefs if k in rewrite404 and k not in came_back}
-        u4 = sorted(k for k in hrefs if k in unlink404 and k not in came_back)
+        r4 = {k: rewrite404[k] for k in usable if k in rewrite404 and k not in came_back}
+        u4 = sorted(k for k in usable if k in unlink404 and k not in came_back)
         if (r4 or u4) and key not in waiting["internal_404"]:
             jobs.append({"url": p["link"], "fix": "internal_404", "row": {}, "mapping": r4, "unlink": u4, "post": p,
                          "dead": [hrefs[k]["href"] for k in [*r4, *u4]]})
@@ -2304,33 +2438,54 @@ def judge(rec: dict, live) -> None:
         rec.update(result="saved", detail=f"{rec['detail']}; not visible on the live page yet, on a cache-bypassing fetch")
 
 
-def recheck(recs: list[dict], first_save: float) -> None:
+def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS, until: float | None = None) -> None:
     """One pass over a site's saved pages after the batch: from RECHECK_AFTER seconds after the first save, re-fetch
-    each as Googlebot past page caches (busted), RECHECK_WORKERS at a time, and judge each."""
+    each as Googlebot past page caches (busted), `workers` at a time, and judge each. Every page is fetched once
+    whatever the time; with `until` (fixer time) no retry starts after it (http.retry_budget): a page that did not
+    answer is "unverified" and recheck_stored looks again on the next run."""
     wait = RECHECK_AFTER - (time.monotonic() - first_save)
     if wait > 0:
         time.sleep(wait)
     urls = list(dict.fromkeys(r["url"] for r in recs))      # one fetch per page covers every fix of its one save
-    pages = dict(zip(urls, pmap(lambda u: fetch_as(busted(u), "Googlebot"), urls, workers=RECHECK_WORKERS)))
+    if until is None:
+        got = pmap(lambda u: fetch_as(busted(u), "Googlebot"), urls, workers=workers)
+    else:
+        with retry_budget(until - time.monotonic()):
+            got = pmap(lambda u: fetch_as(busted(u), "Googlebot"), urls, workers=workers)
+    pages = dict(zip(urls, got))
     for rec in recs:
         judge(rec, pages[rec["url"]])
 
 
-def recheck_stored(site: Site, day, limit: int = RECHECK_STORED) -> dict:
-    """Saves from earlier days left saved or unverified (the old re-check read a CDN copy) get one more look past
-    page caches: at most `limit` GETs per site per run, newest first. A record seen once is marked `rechecked` and
-    never fetched again; one that shows the change becomes live. Returns {"rechecked", "live"}."""
+def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = RECHECK_WORKERS,
+                   until: float | None = None) -> dict:
+    """Saves from earlier days left saved or unverified (the old re-check read a CDN copy), and today's earlier runs'
+    saves left unverified (their check got no answer), get one more look past page caches: at most `limit` GETs per
+    site per run, newest first, `workers` at a time. A record seen once is marked
+    `rechecked` and never fetched again; one that shows the change becomes live. With `until` (fixer time) none is
+    started after it, and those keep their place for the next run. Returns {"rechecked", "live"}."""
     p = store.data("fixes", f"{site.domain}.json")
     history = store.read_json(p, None)
     if not isinstance(history, list):
         return {"rechecked": 0, "live": 0}
     todo = [r for r in reversed(history) if isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("url")
-            and r.get("result") in ("saved", "unverified") and not r.get("rechecked") and str(r.get("date", "")) < str(day)][:limit]
+            and r.get("result") in ("saved", "unverified") and not r.get("rechecked")
+            and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified")][:limit]
     if not todo:
         return {"rechecked": 0, "live": 0}
-    pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), todo, workers=RECHECK_WORKERS)
+    if until is None:
+        pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), todo, workers=workers)
+    elif time.monotonic() >= until:
+        return {"rechecked": 0, "live": 0}
+    else:
+        with retry_budget(until - time.monotonic()):
+            pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), todo, workers=workers, until=until,
+                         clock=time.monotonic)
+    done = [(rec, live) for rec, live in zip(todo, pages) if live is not None]
+    if not done:
+        return {"rechecked": 0, "live": 0}
     up = 0
-    for rec, live in zip(todo, pages):
+    for rec, live in done:
         rec["rechecked"] = str(day)
         if not _live_ok(live) and visible(rec, live.text):
             rec.update(result="live", live_status=live.status, detail=f"{rec.get('detail', '')}; confirmed on a cache-bypassing fetch on {day}")
@@ -2338,7 +2493,7 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED) -> dict:
         else:
             rec["detail"] = f"{rec.get('detail', '')}; not confirmed on a cache-bypassing fetch on {day} ({_live_ok(live) or 'change not on the page'})"
     store.write_json(p, history)
-    return {"rechecked": len(todo), "live": up}
+    return {"rechecked": len(done), "live": up}
 
 
 BACKUP_DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})(?:-[A-Za-z0-9_+]+)?\.(?:html|json)(?:\.gz)?$")
@@ -2415,6 +2570,15 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     allowed = ctx.cfg.fixes_for(site)
     if not allowed or not site.wordpress:
         return {"planned": 0, "reason": "no auto_fix enabled" if site.wordpress else "not WordPress"}
+    started = time.monotonic()
+    deadline = started + FIX_BUDGET                 # the site's whole fix step
+    save_cutoff = deadline - RECHECK_RESERVE        # no save starts after this: what is left waits for the next run
+    timing: dict[str, float] = {}
+
+    def lap(name: str, since: float) -> float:
+        now = time.monotonic()
+        timing[name] = round(timing.get(name, 0.0) + now - since, 1)
+        return now
     if apply and not auth_for(site.domain):
         return {"planned": 0, "reason": f"no WP_AUTH_{re.sub(r'[^A-Za-z0-9]', '_', site.domain).upper()} secret"}
     jobs = plan(ctx, site, allowed)
@@ -2427,6 +2591,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             store.log_run("fix", site.domain, "blocked by the action-plan safety check", ctx.day)
             return {"planned": len(jobs), "applied": 0, "reason": "blocked by the action-plan safety check"}
     wp = WordPress(site.domain)
+    try:
+        wp.read_workers = link_workers(site)        # a full corpus read takes listing pages this many at a time
+    except AttributeError:
+        pass
     if apply:   # a Tier A save a stopped run left "saving" is settled first: it holds the post only if it landed
         try:
             from .tier_a import reconcile as tier_a_reconcile
@@ -2462,7 +2630,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             stale = {norm_url(p["url"]) for p in (store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}).get("pages", [])
                      if p.get("bucket") == "stale"}
             rejected = {k for k, r in sd.index.items() if bucket(r) == "technical" and k not in stale}
+            t0 = time.monotonic()
             cache = wpcorpus.sync(wp, site.domain, post_summary, also=_recent_saves(site, history), log=ctx.log)
+            lap("corpus", t0)
             dupes: list = []
             corpus = site_posts(wp, exclude=rejected, duplicates=dupes, cache=cache)
             rank = lambda k: sd.page_value(corpus[k]["post"]["link"])
@@ -2480,8 +2650,15 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             corpus = rank = cache = None
             listing_failed = True
     info: list[dict] = []
+    edits = own_edits(site, ctx.day, history)
+
+    def holds(url, post_id=None):
+        return _sibling_hold(site, url, ctx.day, post_id) or _own_hold(edits, url, post_id)
     if corpus is not None and {"internal_redirect", "internal_404"} & set(allowed):
-        extra, info, stats = link_pass(ctx, site, corpus, cache, allowed, history)
+        t0 = time.monotonic()
+        extra, info, stats = link_pass(ctx, site, corpus, cache, allowed, history, hold=holds,
+                                       until=min(t0 + LINK_CHECK_BUDGET, save_cutoff))
+        lap("links", t0)
         out_extra["links_checked"] = stats
         ctx.log(f"[{site.domain}] links in running text: {stats['addresses']} addresses, {stats['resolved']} resolved "
                 f"({stats['known']} remembered, {stats['left']} left for later runs), {stats['fixable_redirects']} redirects to fix, {stats['dead']} dead")
@@ -2492,7 +2669,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         ctx.log(f"[{site.domain}] {len(broken)} links in posts point at a 404 (crawler; fixed from the corpus when it can be read): "
                 + "; ".join(f"{b['href']} in {b['source']}" for b in broken[:3]))
     room = None if keep else max(0, cap - moved)
-    b = Batcher(ctx, site, wp, apply, keep, room, own_edits(site, ctx.day, history))
+    b = Batcher(ctx, site, wp, apply, keep, room, edits)
     singles: list[tuple[dict, dict | None]] = []
 
     def deferred(job, detail):
@@ -2509,6 +2686,12 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     related = {"left": max(0, link_budget(site)[1] - today_related),
                "used": {x for r in history if isinstance(r, dict) and r.get("how") == "related" and r.get("result") in COUNTED
                         for x in (norm_url(r.get("url") or ""), str(r.get("post_id") or "")) if x}}
+    t_plan = time.monotonic()
+    for j in body:       # a crawler or audit job names only an address: the corpus knows its post (the served copy)
+        if not j.get("post") and corpus is not None and (e := corpus.get(norm_url(j["url"]))):
+            j["post"] = e["post"]
+    pre = [j["post"] for j in body if j.get("post") and not b.hold(j["url"], j["post"].get("id"))]
+    b.prefetch(pre[:room] if room is not None else pre, link_workers(site), until=save_cutoff)
     for job in body + link_jobs:
         fix = job["fix"]
         try:
@@ -2526,7 +2709,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             if held := b.hold(job["url"], p.get("id")):
                 log.append(deferred(job, held))
                 continue
-            post = b.read(job["url"], p.get("kind"), p.get("id"))
+            post = b.read(job["url"], p.get("kind"), p.get("id"), copy=p)
             if not post:
                 rec["detail"] = "no published post/page with this URL"
                 log.append(rec)
@@ -2597,11 +2780,29 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                         "detail": f"{type(exc).__name__}: {str(exc)[:200]}"})
     singles += [(j, None) for j in jobs if j["fix"] not in BATCH_ORDER]
     stop = any(r["result"] == "no access" for r in log)
+    t_saves = lap("plan", t_plan)
+    pause = max(POLITE_PAUSE, site.fix_pause)
+    last_end: float | None = None
+    late = 0
+    budget_note = (f"time budget: this site's fix step has used {FIX_BUDGET - RECHECK_RESERVE:.0f} of its {FIX_BUDGET:.0f} s "
+                   "(the rest is kept for the live check of today's saves); tried again next run")
+
+    def pace() -> None:
+        """At least `pause` between the end of one save and the start of the next (none after the last)."""
+        if last_end is not None and (wait := pause - (time.monotonic() - last_end)) > 0:
+            time.sleep(wait)
     for batch in b.ordered():
         if not apply or stop:
             for c in batch.changes:
                 c["rec"].pop("done", None)
             continue
+        if time.monotonic() >= save_cutoff:
+            for c in batch.changes:          # deferred records are not kept: the next run plans them again
+                c["rec"].pop("done", None)
+                c["rec"].update(result="deferred", detail=budget_note)
+            late += 1
+            continue
+        pace()
         try:
             save_batch(ctx, site, wp, batch, keep, cache)
         except NoAccess as exc:
@@ -2619,7 +2820,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             pending += [r for r in recs if r["result"] == "saved"]
             if not any(r.get("kept_modified") for r in recs if r["result"] in COUNTED):
                 moved += 1
-            time.sleep(max(POLITE_PAUSE, site.fix_pause))
+            last_end = time.monotonic()
     touched = {norm_url(batch.base) for batch in b.batches.values() if any(c["rec"]["result"] in ("saved", "unconfirmed", "planned") for c in batch.changes)}
     for job, _ in singles:
         if stop:
@@ -2637,9 +2838,16 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 rec = deferred(job, held)
             elif norm_url(job["url"]) in touched:
                 rec = deferred(job, "the post was already saved this run (this fix is not part of that save)")
+            elif apply and time.monotonic() >= save_cutoff:
+                rec = deferred(job, budget_note)
+                late += 1
             elif fix == "meta_trim":
+                if apply:
+                    pace()
                 rec = meta_one(ctx, site, wp, job, apply, keep=keep)
             elif fix == "duplicate_draft":
+                if apply:
+                    pace()
                 rec = draft_one(ctx, site, wp, job, apply)
                 if apply and (rec["result"] == "live" or rec.get("resolved")):
                     try:
@@ -2650,6 +2858,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                         rec["detail"] = (f"{rec.get('detail', '')}; updating the duplicates file and the owner ask failed "
                                          f"({type(exc).__name__}): the next post listing brings them up to date")
             else:
+                if apply:
+                    pace()
                 rec = apply_one(ctx, site, wp, job, apply, keep=keep)
             if rec.get("result") in ("saved", "unconfirmed", "planned"):
                 touched.add(norm_url(job["url"]))   # one edit per post per run
@@ -2671,13 +2881,14 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             first_save = first_save or time.monotonic()
             if rec["result"] == "saved":
                 pending.append(rec)
-            time.sleep(max(POLITE_PAUSE, site.fix_pause))
+            last_end = time.monotonic()
     for rec in log:
         rec.pop("done", None)
         if rec.get("result") != "no access":
             ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
+    t_check = lap("saves", t_saves)
     if pending:
-        recheck(pending, first_save)
+        recheck(pending, first_save, workers=link_workers(site), until=max(deadline, time.monotonic() + RECHECK_RESERVE))
         for rec in pending:
             ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} live check: HTTP {rec.get('live_status')}")
     if info:
@@ -2695,8 +2906,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                          evidence=f"{len(info)} on {ctx.day}; data/fixes/{site.domain}.json result info", when=ctx.day,
                          key=f"links-came-back-{site.domain}")
     stored = pruned = None
+    t_stored = lap("recheck", t_check)
     if apply:
-        stored = recheck_stored(site, ctx.day)
+        stored = recheck_stored(site, ctx.day, workers=link_workers(site), until=deadline)
+        lap("stored", t_stored)
         if stored["rechecked"]:
             ctx.log(f"[{site.domain}] earlier saves checked again past page caches: {stored['rechecked']}, {stored['live']} now live")
         history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
@@ -2712,7 +2925,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             ctx.log(f"[{site.domain}] corpus cache not written ({type(exc).__name__})")
     write_fix_log(ctx.day, site.domain, log + info)
     out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log,
-           **out_extra}
+           **out_extra, "timing": {**timing, "plan_reads": b.reads}}
+    if late:
+        out["budget_deferred"] = late
+        ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")
     if info:
         out["info"] = info
     if no_save:

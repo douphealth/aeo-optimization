@@ -332,7 +332,7 @@ data/connections.json "freshness" gains the source "autopilot": {"status", "end"
   outside git (the autopilot workflow keeps `.cache/wp` with actions/cache, key `wp-corpus-<run id>-<attempt>`,
   restore key `wp-corpus-`); deleting it costs one full read. Its `checked` map (exact key -> day, status, location)
   orders link resolution (never checked, then longest ago, 400 a run) and stands in for a request: a 200 for 7 days,
-  a 301/308 for 3 (`corpus.REDIRECT_DAYS`; the fixer re-checks the final page every run), any other answer (a 404,
+  a 301/308 for 3 (`corpus.REDIRECT_DAYS`; the fixer re-checks a final page that allows a fix every run, C21), any other answer (a 404,
   an error) the same day, since a 404 unlinks a link. A dead link is pointed at a same-slug page only when that page is in the sitemap
   (data/crawl) and can carry links; an engine Related line whose link goes is removed whole.
 - `data/search/<domain>/ai_referrals_history.csv` (date, property, source, landing, channel, sessions, new_users,
@@ -1120,3 +1120,36 @@ every discovery block. Keys:
   (up to 6), `country`, `location`, `via`.
 - `observation` (OBSERVATION) and `intel`: the C20.B file capped (domains 20, open questions 20, fan-out gaps 20,
   accuracy flags 20) or null before the module has written one. app.js builds it with text nodes only.
+
+### C21 Fix step time (engine v12, `aeo/modules/fixer.py`, `aeo/http.py`, `aeo/wp.py`, `aeo/corpus.py`)
+Measured on 2026-12-09 (sites one after another): affiliatemarketingforsuccess.com 1,071 s (corpus full read 119, link
+checks 195, planning reads 88, 28 saves 286 of which 56 s pauses, live check 377 with 3 pages timing out 3 times),
+mysticaldigits.com 480 s (32 saves 326 of which 256 s is its `fix_pause: 8`). What changed, no safety rule relaxed:
+- Per site `FIX_BUDGET` 480 s (fixer time). No save starts after `FIX_BUDGET - RECHECK_RESERVE` (120 s): its records
+  are `deferred`, detail "time budget: …; tried again next run", not written to data/fixes (the next run plans them
+  again), counted in the run's `budget_deferred`. Every save made is still read again just before it, backed up,
+  replayed, and live-checked; the live check always has `RECHECK_RESERVE` from its start.
+- Read-only link checks (resolution, final pages) stop starting new requests after `LINK_CHECK_BUDGET` 180 s (or the
+  save cut-off): what is left is not remembered, so the next run asks it first (`links_checked.left`, `finals_left`); a
+  post whose final pages were not all fetched takes no internal_redirect job that run.
+- Final pages: only of posts that can take a job (not waiting, not held: a post this engine or a sibling saved lately
+  takes no job and no place under `max_fixes_per_run`, `held_posts`), most fixable links first, until the cap is
+  certain (the jobs kept are the ones fetching all would keep, ties by corpus order). A definitive "cannot take links"
+  answer (`fixer.FINAL_KEPT`: canonical not itself, not a published post, off the site, query string, homepage) is
+  stored on the address's `checked` entry as `final_no` and stands in for the fetch while the 301/308 is remembered
+  (re-resolving forgets it); an answer that allows a fix is fetched every run (`finals_fetched`, `finals_remembered`).
+- `links_checked` gains `finals_fetched`, `finals_remembered`, `finals_left`, `held_posts`; the run's fix entry gains
+  `timing` {corpus, links, plan, saves, recheck, stored (s), plan_reads} and `budget_deferred`.
+- Planning reads: a job's post is taken from the corpus (also for address-only jobs) and planned on its raw content
+  when the corpus read it this run; others are read `link_workers(site)` at a time before the planning loop
+  (`Batcher.prefetch`). `save_batch` still reads every post again just before its save.
+- Saves: `max(POLITE_PAUSE, fix_pause)` between the end of one save and the start of the next; none after the last.
+- Live check (`recheck`) and `recheck_stored`: `link_workers(site)` at a time (≤ the site's `concurrency`); every
+  save is fetched once; retries stop at the deadline (`http.retry_budget`: no backoff that would end past it). Today's
+  `unverified` records of earlier runs are looked at again the same day.
+- WordPress reads ask `_fields=…,title.raw,content.raw` (WordPress then skips rendering `the_content`); a full corpus
+  read takes its listing pages `read_workers` (= link_workers) at a time. `corpus.load_checked` keeps the `checked`
+  map across a cache format change (2026-12-09 lost it and re-asked 378 addresses).
+- `http.pmap(…, until, clock, missing)` starts no item after `until` (those come back `missing`); every call runs in a
+  copy of the caller's context.
+

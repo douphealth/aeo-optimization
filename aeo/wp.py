@@ -75,8 +75,12 @@ def sanitizer_changes(value: str, seo_plugin: str, keeps_vars: bool = True) -> b
 
 
 class WordPress:
-    FIELDS = "id,link,modified,modified_gmt,title,content,status"
+    # content.raw / title.raw only (nested _fields, WordPress 5.3+; application passwords need 5.6): WordPress then skips
+    # the_content, which renders every block, shortcode and plugin filter of the post for a field the engine never
+    # reads (the rendered copy it checks is the live page). context=edit is what makes raw available.
+    FIELDS = "id,link,modified,modified_gmt,title.raw,content.raw,status"
     INDEX_FIELDS = "id,link,modified,modified_gmt,status"
+    read_workers = 1        # listing pages read at once by all_posts (the fixer sets the site's link_workers)
 
     def __init__(self, domain: str, session: requests.Session | None = None):
         self.root = f"https://{domain}/wp-json"
@@ -151,11 +155,48 @@ class WordPress:
             if len(items) < per_page or (total and str(total).isdigit() and page >= int(total)):
                 break
 
+    def _page(self, kind: str, params: dict, per_page: int, page: int, timeout: int = 120) -> tuple[list, int | None]:
+        """One page of a REST listing (every status it returns) and X-WP-TotalPages; ([], None) past the last page."""
+        resp = self.session.get(f"{self.base}/{kind}", timeout=timeout, params={
+            **params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"})
+        if resp.status_code == 400 and page > 1:
+            return [], None
+        items = self._check(resp).json()
+        total = resp.headers.get("X-WP-TotalPages")
+        return items, (int(total) if total and str(total).isdigit() else None)
+
     def all_posts(self, per_page: int = 100, max_pages: int = 50):
-        """Every published post and page with its raw content, `per_page` per request."""
-        for kind in ("posts", "pages"):
-            for item in self._pages(kind, {"_fields": self.FIELDS}, per_page, max_pages):
-                yield self._as_post(kind, item)
+        """Every published post and page with its raw content, `per_page` per request. With read_workers > 1 the first
+        page of posts and of pages are read at once, then every further page X-WP-TotalPages names, read_workers at a
+        time (a full read of 337 posts took 119 s one page after another on 2026-12-09); the order is the same."""
+        workers = max(1, int(self.read_workers or 1))
+        if workers == 1:
+            for kind in ("posts", "pages"):
+                for item in self._pages(kind, {"_fields": self.FIELDS}, per_page, max_pages):
+                    yield self._as_post(kind, item)
+            return
+        from .http import pmap
+        params = {"_fields": self.FIELDS}
+        kinds = ("posts", "pages")
+        firsts = dict(zip(kinds, pmap(lambda k: self._page(k, params, per_page, 1), kinds, workers=min(2, workers))))
+        rest = [(k, p) for k in kinds for p in range(2, min(firsts[k][1] or 1, max_pages) + 1)
+                if len(firsts[k][0]) >= per_page]
+        pages = dict(zip(rest, pmap(lambda kp: self._page(kp[0], params, per_page, kp[1])[0], rest, workers=workers)))
+        for kind in kinds:
+            items, total = firsts[kind]
+            chunks = [items] + [pages[(kind, p)] for p in range(2, min(total or 1, max_pages) + 1) if (kind, p) in pages]
+            for chunk in chunks:
+                yield from (self._as_post(kind, i) for i in chunk if i.get("status") == "publish")
+            if total is None and len(items) >= per_page:     # no page count: the rest one page after another
+                for item in self._pages_from(kind, params, per_page, max_pages, 2):
+                    yield self._as_post(kind, item)
+
+    def _pages_from(self, kind: str, params: dict, per_page: int, max_pages: int, start: int):
+        for page in range(start, max_pages + 1):
+            items, total = self._page(kind, params, per_page, page)
+            yield from (i for i in items if i.get("status") == "publish")
+            if len(items) < per_page or (total and page >= total):
+                break
 
     def post_index(self, per_page: int = 100, max_pages: int = 100):
         """The cheap listing: {"kind", "id", "link", "modified", "modified_gmt"} of every published post and page, no
@@ -256,7 +297,7 @@ class WordPress:
         body: dict = {"content": content}
         if keep_modified and "keep_modified" in self.helper_features():
             body["aeo_keep_modified"] = True
-        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content,modified"},
+        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content.raw,modified"},
                                              json=body, timeout=60))
         item = resp.json()
         self.last_modified = item.get("modified")
