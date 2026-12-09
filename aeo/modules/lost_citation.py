@@ -31,6 +31,8 @@ from ..searchdata import load as load_search
 from . import Ctx, owner_dm, publish
 from .updates import evaluation_hold
 from .answers import competitors_in, engine_note, fresh, load_answers, named
+
+API_LABEL = "API observations, not the consumer apps or AI Overviews"   # engines.OBSERVATION, short
 from .answerability import retire_wrong
 from .panel import ensure
 
@@ -299,7 +301,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     drop_why = f"ChatGPT name rate {rate_y:.0%} today vs {rate_b:.0%} last week" if rate_drop else ""
     drop_do = (rate_drop_action(chat_y, chat_b, ctx.link(f"data/answers/{site.domain}/{day}.jsonl"))
                if rate_drop and not chat_loss else "")
-    tally = f"{len(y_rows)} answers · named {sum(a['named'] for a in y_rows)} · cited {sum(a['cited'] for a in y_rows)}"
+    tally = (f"{len(y_rows)} answers · named {sum(a['named'] for a in y_rows)} · cited {sum(a['cited'] for a in y_rows)}"
+             f" · {API_LABEL}")
     # a lost AI landing page is the Do next of a day with no answer flag (its action is raised either way)
     lost_ai = [f"{r['owner']}: {r['fix']}" for r in ga["raised"][:2]]
     if not flags and not drop_do and not lost_ai:

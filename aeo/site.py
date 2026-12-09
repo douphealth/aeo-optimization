@@ -37,6 +37,7 @@ import yaml
 
 from . import store
 from .config import host_of
+from .engines import OBSERVATION
 from .modules.answers import is_reused
 from .searchdata import is_ai_row   # GA4's AI Assistant channel plus the source regex
 
@@ -324,6 +325,13 @@ def _answers(domain: str, today: date) -> dict:
             c["errors"] += 0 if ok else 1
             c["named"] += 1 if ok and a.get("named") else 0
             c["cited"] += 1 if ok and a.get("cited") else 0
+            if ok and "recommended" in a:       # answers stored before the field are not counted either way
+                c["rec_known"] += 1
+                c["recommended"] += 1 if a.get("recommended") else 0
+                rank = (a.get("position") or {}).get("rank")
+                if isinstance(rank, int) and not isinstance(rank, bool) and rank > 0:
+                    c["ranked"] += 1
+                    c["rank_sum"] += rank
         if ok and not copy:
             hosts = {host_of(c.get("url", "")) for c in a.get("citations", []) or [] if c.get("url")}
             for h in hosts:
@@ -341,7 +349,9 @@ def _answers(domain: str, today: date) -> dict:
         for win, c in wins.items():
             eng_out[eng][win] = {"answers": c["answers"], "errors": c["errors"], "named": c["named"], "cited": c["cited"],
                                  "named_rate": _rate(c["named"], c["answers"]), "cited_rate": _rate(c["cited"], c["answers"]),
-                                 "reused": c["reused"]}
+                                 "reused": c["reused"], "recommended": c["recommended"],
+                                 "recommended_rate": _rate(c["recommended"], c["rec_known"]) if c["rec_known"] else None,
+                                 "avg_rank": round(c["rank_sum"] / c["ranked"], 2) if c["ranked"] else None}
     matrix = []
     for qid, q in questions.items():
         cells = {}
@@ -350,6 +360,10 @@ def _answers(domain: str, today: date) -> dict:
                 continue
             cells[eng] = {
                 "date": a.get("_day", ""), "named": bool(a.get("named")), "cited": bool(a.get("cited")),
+                "recommended": a.get("recommended") if "recommended" in a else None,
+                "rank": (a.get("position") or {}).get("rank"), "of": (a.get("position") or {}).get("of"),
+                "searches": [str(x)[:120] for x in (a.get("searches") or [])[:6]],
+                "country": str(a.get("country") or ""), "location": str(a.get("location") or ""), "via": str(a.get("via") or "")[:80],
                 "error": (a.get("error") or "")[:120], "model": a.get("model", ""),
                 "snippet": re.sub(r"\s+", " ", a.get("text", "") or "")[:300],
                 "citations": [c.get("url", "") for c in (a.get("citations") or [])[:6] if c.get("url")],
@@ -358,8 +372,33 @@ def _answers(domain: str, today: date) -> dict:
                 cells[eng].update(cached=True, fetched=a.get("fetched", ""))
         matrix.append({**q, "cells": cells})
     matrix.sort(key=lambda q: ({"brand": 0, "category": 1}.get(q["monitor"], 2), q["question"]))
-    return {"engines": eng_out, "matrix": matrix,
+    return {"engines": eng_out, "matrix": matrix, "observation": OBSERVATION, "intel": _answer_intel(domain),
             "top_domains": [{"domain": d, "count": n, "count7": domains7.get(d, 0)} for d, n in domains28.most_common(15)]}
+
+
+def _answer_intel(domain: str) -> dict | None:
+    """answer_intel's file for the dashboard, capped: share of voice (discovery questions only), discovery visibility,
+    open questions, fan-out gaps and brand-accuracy flags. None when the module has not written one."""
+    from .modules.answer_intel import load
+    doc = load(domain)
+    if not doc.get("updated"):
+        return None
+    sov = doc.get("share_of_voice") or {}
+    fan = doc.get("fanout") or {}
+    acc = doc.get("accuracy") or {}
+
+    def side(x):
+        return {"answers": x.get("answers", 0), "citations": x.get("citations", 0), "domains": (x.get("domains") or [])[:20],
+                "platforms": x.get("platforms") or {}}
+    return {"updated": doc["updated"], "window": doc.get("window") or {}, "scope": doc.get("scope", ""),
+            "observation": doc.get("observation", OBSERVATION), "answers": doc.get("answers") or {},
+            "visibility": doc.get("visibility") or {},
+            "sov": {"overall": side(sov.get("overall") or {}), "engines": {e: side(v) for e, v in (sov.get("engines") or {}).items()}},
+            "open_questions": (doc.get("open_questions") or [])[:20],
+            "fanout": {"gaps": [r for r in fan.get("recurring") or [] if r.get("verdict") == "gap"][:20],
+                       "recurring": len(fan.get("recurring") or []), "answers_with_searches": fan.get("answers_with_searches", 0),
+                       "engines_not_reporting": fan.get("engines_not_reporting") or []},
+            "accuracy": {"compared": bool(acc.get("compared")), "note": acc.get("note", ""), "flags": (acc.get("flags") or [])[:20]}}
 
 
 def _alerts(domain: str, today: date) -> list[dict]:

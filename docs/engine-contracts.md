@@ -1041,3 +1041,82 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   "redirect" class held 542 (gearuptofit.com) and 717 (affiliatemarketingforsuccess.com) addresses, all from Bing's
   crawl issues: 0 were in the live sitemaps (every listed URL answered 200), and 23 of 24 sampled now answer 404
   (gearuptofit) or 410 (affiliatemarketingforsuccess): legacy product and old-slug pages Bing still remembers.
+
+## C20. AI-answer intelligence (`aeo/engines.py`, `aeo/answer_text.py`, `aeo/modules/answers.py`, `aeo/modules/answer_intel.py`)
+
+Every answer and every number derived from it is an **API observation**: the provider's developer API with web search
+on (`engines.VIA` names the route per provider; `engines.OBSERVATION` is the sentence reports carry), never a reading of
+the consumer ChatGPT, Claude, Gemini or Perplexity apps or of Google AI Overviews. No engine key is set in production
+(2026-12-09): the tracker logs one line and writes nothing, and `answer-intel` returns `{"skipped": "no fresh answers"}`
+without writing a file.
+
+### C20.A Answer rows (`data/answers/<domain>/<date>.jsonl`, written by answers.py)
+Fields added beside the existing ones (`named`, `cited` are kept and mean what they meant):
+
+| field | type | meaning |
+|---|---|---|
+| `mentioned` | bool | == `named` (brand name or owned domain as a whole word, `brand_exclusions` removed) |
+| `cited_urls` | [str] | the site's own cited URLs, each once, as cited |
+| `recommended` / `recommended_by` | bool / `"list"`, `"sentence"`, `""` | answer_text's LIST or SENTENCE rule (module docstring); conservative: a negation or doubt word in the sentence means no |
+| `position` | `{rank, of, citation, citations}` | rank: 1-based place of the first top-level list item naming the site (null when none), of: list items (0 when the answer has fewer than two); citation: 1-based place of the site's first URL among the distinct cited URLs (`clean_url`; null when not cited), citations: distinct cited URLs |
+| `put_forward` | [{label, host, kind}] | up to 15 top-level list items; host "" when the item names no site; kind per `answer_text.platform` (`own`, `competitor`, `reddit`, `youtube`, `forum`, `review/directory`, `marketplace`, `reference`, `social`, `other`), "competitor" with host "" for a competitor named without a domain, "" when no site |
+| `searches` | [str] or null | the engine's own web searches. OpenAI: `web_search_call.action.query` and `.queries` (search actions only); Gemini: `groundingMetadata.webSearchQueries`; Anthropic: `server_tool_use` blocks named `web_search`, `input.query`; Perplexity: none documented, read from an Agent item only when it carries `queries`/`query`, null otherwise and always on the Sonar fallback. null = not reported, [] = reported none |
+| `country` / `location` | str / `"applied"`, `"ignored"`, "" | the panel question's ISO 3166-1 alpha-2 `country`; OpenAI and Anthropic get it as the web search tool's `user_location: {type: approximate, country}`; Gemini and Perplexity take no location and record "ignored" |
+| `via` | str | `engines.VIA[provider]` |
+| `citations[].spans` | [[start, end]] | where in the stored text the API tied the citation (OpenAI annotation indices, the Claude text block holding it, the Gemini support segment found in the text, Perplexity `[n]` markers); absent when the API says nothing |
+
+Rows stored before these fields are read again by `answers.enrich` when answer_intel loads them; the dashboard counts
+`recommended` and average rank only over rows that carry the field (never as "not recommended"). A question with a
+country is its own call in the same-day dedupe (`norm_question + " @CC"`). Panel questions accept an optional
+`country`; no existing panel was given one.
+
+### C20.B `data/answer-intel/<domain>.json` (answer_intel.run, daily after the alert; step `answer-intel`)
+Window: the last 28 days; fresh rows only (`answers.fresh`: never a cached copy), errors and empty answers left out.
+`scope` = "discovery questions only (category + buyer); brand questions are never in a discovery rate", repeated on
+every discovery block. Keys:
+
+- `updated`, `window {start, end, days}`, `observation`, `scope`, `answers {fresh, discovery, brand}`.
+- `visibility {scope, overall, engines: {e: {answers, mentioned, cited, recommended, ranked, avg_rank, avg_citation}}}`
+  (discovery rows).
+- `share_of_voice {scope, observation, overall, engines: {e: ...}}`, each `{answers, citations, domains: [{domain,
+  kind, citations, share, answers, answer_rate}] (top 25), platforms: {kind: {citations, share, answers,
+  answer_rate}}}`. A citation is a distinct URL (`clean_url`) in one answer; share = citations / all citations of the
+  scope; a domain's kind is the most common kind of its citations (a review/listing path makes a URL review/directory).
+  Competitors: configured `competitors` plus the comparison monitor's named entities that are domains.
+- `fanout {scope, answers_with_searches, searches, distinct, recurring: [{search, variants, answers, engines,
+  questions, verdict, page, impressions, why}], gaps, engines_not_reporting}`. Searches are grouped by their
+  key-word stems (demand.stems_of); recurring = 2+ answers. verdict: "answered" (a matching Search Console query ranks
+  a page top 10, or a page's title/H1/slug hold the stems (demand.COVERS), or a post's text is close (demand.COVER_COS
+  with 50+ words)), "gap" (none; `page` is the nearest), "unknown" (no audit or corpus pages to judge: never a gap).
+  impressions = matching Search Console queries (both share 2+ stems and one holds the other or they share 60%),
+  null without Search Console data.
+- `open_questions [{qid, question, monitor, engines, why, impressions, demand_basis, matched_queries, cited, date}]`
+  (top 30): discovery questions whose latest fresh answer per engine recommends nothing that is a site, or only kinds
+  in `answer_text.AGGREGATORS`, and never the site itself. Ranked by impressions (Search Console match; else the
+  "search: N impressions" the question joined the panel with, `demand_basis` says which), unknown last.
+- `accuracy {compared, note | answers, canonical, flags: [{field, said, canonical, claim, engines, questions, date,
+  sources, basis, observation}]}`: brand rows only, latest per engine and question, against `entity.canonical(site)`
+  (the entity audit's record; {} without an `entity:` block: `compared` false, nothing flagged). Rules in
+  `answer_text.contradictions`; `basis` of `sources`: span | inline | marker | answer | none
+  (`answer_text.claim_sources`).
+
+### C20.C Actions, panel, demand, reports
+- One owner action per distinct flag (field + what was said), source `answer accuracy`, key
+  `answer accuracy <domain> <field> <said>`, text "trace and correct the source: ...", link = the likeliest source,
+  at most 3 new per run. Event-style: never in `current_keys`; expired by `priority.expire_events`
+  (`EXPIRE_SOURCES["answer accuracy"] = "answer-intel"`); valued as site-wide AI work (`AI_SOURCES`).
+- `answer_intel.panel_candidates(site)`: up to two fan-out gaps of 3+ words, source "AI fan-out search, N answers
+  (engines)", inserted after buyer notes and before Search Console candidates in the Wednesday panel refresh; the
+  panel changes only on the owner's approval, as before.
+- `answer_intel.annotate_briefs`: a demand brief whose stems match a recurring fan-out search gets `ai_fanout` and a
+  brief line; never a brief of its own (fan-out has no measured demand).
+- Labels: the lost-citation tally and the weekly "Tracked AI answers" line carry "API observations, not the consumer
+  apps or AI Overviews"; the weekly report adds one share-of-voice line (discovery only) when the intel file covers the
+  week's end; `reports/<day>/answer-intel-<domain>.md` opens with `OBSERVATION`.
+
+### C20.D Dashboard payload (`aeo/site.py` `_answers`, `answers[<domain>]`)
+- `engines[e][d7|d28]` adds `recommended`, `recommended_rate` (over rows carrying the field; null when none) and
+  `avg_rank` (null when never ranked). Matrix cells add `recommended` (null for older rows), `rank`, `of`, `searches`
+  (up to 6), `country`, `location`, `via`.
+- `observation` (OBSERVATION) and `intel`: the C20.B file capped (domains 20, open questions 20, fan-out gaps 20,
+  accuracy flags 20) or null before the module has written one. app.js builds it with text nodes only.

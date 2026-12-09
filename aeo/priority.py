@@ -61,7 +61,8 @@ FOCUS_MIN_VALUE = 1.0
 # source -> the run step (data/runs/<day>-<slot>.json "steps") that raises it. Not here: quality (closes its own ask
 # after 14 clean days), refresh (the owner's own obligations, C3), updates, indexation (its own close), the crawler
 # (regressions: blockers verified by the standup), fix:* (failed reverts and other safety asks).
-EXPIRE_SOURCES = {"publish-to-index": "publish-index", "entity audit": "entity", "lost-citation alert": "alert"}
+EXPIRE_SOURCES = {"publish-to-index": "publish-index", "entity audit": "entity", "lost-citation alert": "alert",
+                  "answer accuracy": "answer-intel"}
 EXPIRE_RUNS = 3
 EXPIRE_DAYS = 7
 # asks that never expire, whatever their priority: a page answering an error, noindexed, canonicalised elsewhere or
@@ -76,7 +77,8 @@ AI_CODES = {"app_shell", "ua_mismatch", "robots_txt", "robots_training", "llms_d
 PUBLISH_BLOCKER = re.compile(r"restore HTTP|noindex|canonical|robots", re.I)
 PUBLISH_AI = re.compile(r"llms\.txt|GPTBot|AI crawler", re.I)
 PUBLISH_SEO_META = re.compile(r"\b(?:shorten|lengthen) the (?:title|meta description)\b|\badd a meta description\b", re.I)
-AI_SOURCES = ("entity audit", "lost-citation alert", "comparison monitor", "citation hunt", "reddit", "docs pass", "geo")
+AI_SOURCES = ("entity audit", "lost-citation alert", "comparison monitor", "citation hunt", "reddit", "docs pass", "geo",
+              "answer accuracy")
 CLICK_SOURCES = ("gsc:", "seo:", "index:", "links", "triage:")
 # indexation findings the module marks "unvalued" (est_clicks 0.0 is a placeholder, never a value); site-level
 # suppression is a blocker whose pages are not listed, so it lands at P2
@@ -290,7 +292,7 @@ def value_of(r: dict, sx: SiteData) -> dict:
                       f"{b.get('owner_modified')} posts redated by hand on {b.get('date')} (risk, not a measured loss)", "low")}
         return _v(None, None, "quality: the redated posts' clicks are not recorded yet", "low")
     if src.startswith(AI_SOURCES):
-        return ai_value(r, sx, sitewide=src in ("entity audit",))
+        return ai_value(r, sx, sitewide=src in ("entity audit", "answer accuracy"))
     if src == "seo:template":
         return _v(None, None, "sitewide title template; no click estimate the data supports", "low")
     if src == "gsc:site_drop":

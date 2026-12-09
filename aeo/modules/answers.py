@@ -18,6 +18,13 @@ Provider health and cost control (sites.yaml `answers:`; defaults in DEFAULTS):
     question asking it the same day gets a copy marked cached=true with the original `fetched` time. A copy costs
     no call. Cached rows are never fresh observations: every reader counts answers, names, citations and spent
     calls from fresh() (or load_answers(..., fresh_only=True)) and may show copies only apart.
+
+Each stored answer is an API observation (engines.OBSERVATION), never a reading of the consumer apps or Google AI
+Overviews. Besides `named` and `cited` (kept for every older reader) a row carries what aeo/answer_text.py reads from
+it: mentioned, cited_urls, recommended (+ recommended_by), position {rank, of, citation, citations} and put_forward,
+plus the engine's own web searches (`searches`, None when the API does not report them) and, for a question with a
+`country` (ISO 3166-1 alpha-2, optional in the panel), the country and whether the engine applied or ignored it.
+A question with a country is its own call: the same words without one (or with another) are not a copy of it.
 """
 from __future__ import annotations
 
@@ -29,8 +36,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
 from .. import store
+from .. import answer_text
 from ..config import Config, Site, host_of
-from ..engines import PROBED, Health, ask, probe
+from ..engines import COUNTRY, OBSERVATION, PROBED, Health, ask, probe
 from . import Ctx
 from .panel import ensure
 
@@ -239,8 +247,14 @@ def plan(cfg: Config, site: Site, reg: dict, day: date, budget: int, engines=Non
     return pairs[:budget]
 
 
-def _dedupe_key(engine, question: str) -> tuple[str, str, str]:
-    return engine.name, engine.model, norm_question(question)
+def country_of(q: dict) -> str:
+    """The panel question's ISO 3166-1 alpha-2 country, upper case; "" when it has none (or not a valid code)."""
+    c = str(q.get("country") or "").strip().upper()
+    return c if COUNTRY.match(c) else ""
+
+
+def _dedupe_key(engine, question: str, country: str = "") -> tuple[str, str, str]:
+    return engine.name, engine.model, norm_question(question) + (f" @{country}" if country else "")
 
 
 def reusable_today(cfg, day: date) -> dict[tuple[str, str, str], dict]:
@@ -250,7 +264,8 @@ def reusable_today(cfg, day: date) -> dict[tuple[str, str, str], dict]:
         for a in store.read_jsonl(store.data("answers", s.domain, f"{day}.jsonl")):
             if a.get("error") or is_reused(a) or not a.get("text"):
                 continue
-            key = (a.get("engine", ""), a.get("model", ""), norm_question(a.get("question", "")))
+            c = str(a.get("country") or "")
+            key = (a.get("engine", ""), a.get("model", ""), norm_question(a.get("question", "")) + (f" @{c}" if c else ""))
             out.setdefault(key, a)
     return out
 
@@ -260,7 +275,7 @@ def _allocate(queues: list[list[tuple]], budget: int, stored) -> tuple[list[tupl
     its own priority order, so budget a small panel cannot use goes to the others. A pair whose engine, model and
     question was answered earlier today (`stored`) or already has a call in this pass is a free copy and takes no
     slot. Returns (the jobs, the pairs left unasked because the budget ran out)."""
-    keys = [[_dedupe_key(e, q["text"]) for _, q, e in pairs] for pairs in queues]
+    keys = [[_dedupe_key(e, q["text"], country_of(q)) for _, q, e in pairs] for pairs in queues]
     owners, pos, left = set(stored), [0] * len(queues), max(int(budget), 0)
     while left > 0:
         took = False
@@ -307,7 +322,8 @@ def _execute(calls: list, health: Health, budget: Budget, opts: dict) -> dict:
                 return "breaker", None
             if not budget.take():
                 return "budget", None
-            a = ask(e, q["text"], site.domain, q["id"], q["monitor"])
+            c = country_of(q)       # passed only when set: a question without one is asked as before
+            a = ask(e, q["text"], site.domain, q["id"], q["monitor"], **({"country": c} if c else {}))
             if a.error_kind in ("", "empty"):
                 health.success(e.name)       # the provider answered
             else:
@@ -322,9 +338,30 @@ def _execute(calls: list, health: Health, budget: Budget, opts: dict) -> dict:
     return {id(c): r for c, r in zip(ordered, results)}
 
 
-def _row(d: dict, site: Site) -> dict:
+def competitor_names(site: Site) -> list[str]:
+    """The site's competitors: configured names and domains, plus those the comparison monitor found engines naming."""
+    found = [str(c.get("name") or "") for c in (store.read_json(store.data("comparison", f"{site.domain}.json"), {}) or {})
+             .get("competitors") or [] if isinstance(c, dict)]
+    return list(dict.fromkeys(c.strip().lower() for c in site.competitors + found if c and c.strip()))
+
+
+def enrich(d: dict, site: Site, competitors: list[str] | None = None) -> dict:
+    """Add what answer_text reads from an answer (mentioned, cited_urls, recommended, position, put_forward) and keep
+    `named` / `cited` for the older readers. Read from the full text, before it is cut for storage."""
     d["named"] = named(d.get("text", ""), site)
     d["cited"] = cited(d, site)
+    if d.get("error") or not d.get("text"):
+        d.update(mentioned=False, cited_urls=[], recommended=False, recommended_by="",
+                 position={"rank": None, "of": 0, "citation": None, "citations": 0}, put_forward=[])
+        return d
+    d.update(answer_text.analyse(d, site, brand_pattern(site) if site.brand_names else None,
+                                 competitor_names(site) if competitors is None else competitors))
+    d["mentioned"] = d["named"]
+    return d
+
+
+def _row(d: dict, site: Site) -> dict:
+    enrich(d, site)
     d["text"] = d.get("text", "")[:3000]          # keep the repository small
     d["sources"] = (d.get("sources") or [])[:12]
     return d
@@ -333,7 +370,8 @@ def _row(d: dict, site: Site) -> dict:
 def _reuse(src: dict, site: Site, q: dict, now: str) -> dict:
     """A copy of an answer produced earlier today for the same engine, model and question, filed for `site`/`q`.
     Marked cached with the original fetch time: it is not a new observation."""
-    row = {k: v for k, v in src.items() if k not in ("named", "cited")}
+    row = {k: v for k, v in src.items() if k not in ("named", "cited", "mentioned", "cited_urls", "recommended",
+                                                       "recommended_by", "position", "put_forward")}
     row.update(site=site.domain, qid=q["id"], question=q["text"], monitor=q.get("monitor", ""), created=now, ms=0,
                cached=True, fetched=src.get("fetched") or src.get("created", ""),
                cache_of={"site": src.get("site", ""), "qid": src.get("qid", "")})
@@ -361,7 +399,7 @@ def _one_pass(ctx: Ctx, sites: list[Site], usable: list, health: Health, budget:
     jobs, waiting = _allocate(queues, budget.remaining, stored)
     calls, owner = [], {}
     for job in jobs:
-        key = _dedupe_key(job[2], job[1]["text"])
+        key = _dedupe_key(job[2], job[1]["text"], country_of(job[1]))
         if key not in stored and key not in owner:
             owner[key] = job
             calls.append(job)
@@ -372,7 +410,7 @@ def _one_pass(ctx: Ctx, sites: list[Site], usable: list, health: Health, budget:
     opened = False
     for job in jobs:
         site, q, e = job
-        key = _dedupe_key(e, q["text"])
+        key = _dedupe_key(e, q["text"], country_of(q))
         if owner.get(key) is job:
             status, a = results.get(id(job), ("budget", None))
             if status != "asked":
@@ -401,12 +439,13 @@ def _one_pass(ctx: Ctx, sites: list[Site], usable: list, health: Health, budget:
         new = fresh([r for r in rows if not r["error"]])
         for err in sorted({f"{r['engine']}: {r['error'][:80]}" for r in rows if r["error"]})[:4]:
             ctx.log(f"[{site.domain}]   error {err}")
-        s = summary.setdefault(site.domain, {"asked": 0, "ok": 0, "reused": 0, "named": 0, "cited": 0})
+        s = summary.setdefault(site.domain, {"asked": 0, "ok": 0, "reused": 0, "named": 0, "cited": 0, "recommended": 0})
         s["asked"] += len(rows) - n_reused
         s["ok"] += len(new)
         s["reused"] += n_reused
         s["named"] += sum(r["named"] for r in new)
         s["cited"] += sum(r["cited"] for r in new)
+        s["recommended"] += sum(bool(r.get("recommended")) for r in new)
     return opened, waiting
 
 
@@ -463,7 +502,7 @@ def run(ctx: Ctx, sites: list[Site]) -> dict:
     if report["stopped"]:
         ctx.log(f"answers: {budget.stop_note(report['waiting'])}")
     prune(sites, day)
-    return {"collected": total, "fresh": total - reused, "reused": reused, "engines": [e.name for e in live],
+    return {"collected": total, "fresh": total - reused, "reused": reused, "engines": [e.name for e in live], "observation": OBSERVATION,
             "sites": summary, "budget": report, "health": health.summary([e.name for e in live]),
             "skipped": dict(sorted(skipped.items()))}
 

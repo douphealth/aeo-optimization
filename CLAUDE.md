@@ -35,6 +35,9 @@ approval) and `aeo/control.py` (owner decisions from the dashboard's control API
 `aeo/scchecks.py` (owner-verified Search Console UI checks in `data/google/search-console-checks.json`: a
 recent "no manual action" turns the suppression ask into a watch item). `aeo/llm.py` (drafting providers: Anthropic, OpenAI, Gemini; tiers cheap/standard/flagship with fallback on 429/5xx and
 a per-run "limit reached" stop; web search stays Anthropic only; GitHub Models was retired 2026-07-30 and is not used).
+`answer_intel.py` (`python -m aeo answer-intel`: share of voice on discovery questions only, fan-out gaps, open
+questions, brand-answer accuracy against `entity.canonical`; per-answer reading in `aeo/answer_text.py`; every answer
+and report line is an API observation, not the consumer apps or AI Overviews; contract C20).
 `updates.py` (Google update awareness: Search Status Dashboard and Search Central feeds, update holds, per-site
 update impact), `aeo/quality.py` (site trust signals, edit velocity, pages exposed to the 2026 core updates, and the stale-year and
 unverifiable-claim content checks whose pages refresh drafting takes first),

@@ -450,23 +450,33 @@ def drafted_by(drafter) -> dict | None:
     return {k: str(last[k]) for k in ("provider", "model", "tier") if last.get(k)} if isinstance(last, dict) and last.get("provider") else None
 
 
-def ask_with_search(question: str, model: str = "claude-opus-5-5", effort: str = "low") -> dict:
-    """The 'claude' answer engine: answer like claude.ai would, with web search on.
+def ask_with_search(question: str, model: str = "claude-opus-5-5", effort: str = "low", country: str = "") -> dict:
+    """The 'claude' answer engine: answer like claude.ai would, with web search on (an API observation, not the
+    claude.ai app). `country` (ISO 3166-1 alpha-2) is the web search tool's approximate user_location.
 
-    Returns {text, citations: [{url, title}], sources: [{url, title}]}. Raises on API errors."""
+    Returns {text, citations: [{url, title, spans}], sources: [{url, title}], searches: [the web_search queries the
+    model ran]}; a citation's spans are where in the text the cited block sits. Raises on API errors."""
     messages = [{"role": "user", "content": question}]
-    citations, sources, text_parts = [], [], []
+    tool = dict(WEB_SEARCH_TOOL, user_location={"type": "approximate", "country": country}) if country else WEB_SEARCH_TOOL
+    citations, sources, text_parts, searches = [], [], [], []
+    pos = 0
     for _ in range(4):  # resume pause_turn up to 3 times
-        resp = _create(model=model, max_tokens=8000, tools=[WEB_SEARCH_TOOL],
+        resp = _create(model=model, max_tokens=8000, tools=[tool],
                        output_config={"effort": effort}, messages=messages)
         for block in resp.content:
             kind = getattr(block, "type", "")
             if kind == "text":
-                text_parts.append(block.text)
+                part = block.text or ""
+                text_parts.append(part)
                 for c in getattr(block, "citations", None) or []:
                     url = getattr(c, "url", None)
                     if url:
-                        citations.append({"url": url, "title": getattr(c, "title", "") or ""})
+                        citations.append({"url": url, "title": getattr(c, "title", "") or "", "spans": [[pos, pos + len(part)]]})
+                pos += len(part)
+            elif kind in ("server_tool_use", "tool_use") and getattr(block, "name", "") == "web_search":
+                q = (getattr(block, "input", None) or {}).get("query") if isinstance(getattr(block, "input", None), dict) else None
+                if isinstance(q, str) and q.strip() and " ".join(q.split()) not in searches:
+                    searches.append(" ".join(q.split()))
             elif kind == "web_search_tool_result":
                 content = getattr(block, "content", None)
                 if isinstance(content, list):
@@ -477,13 +487,22 @@ def ask_with_search(question: str, model: str = "claude-opus-5-5", effort: str =
             break
         messages = [messages[0], {"role": "assistant", "content": resp.content}]
         time.sleep(1)
-    return {"text": "".join(text_parts).strip(), "citations": _dedupe(citations), "sources": _dedupe(sources)}
+    joined = "".join(text_parts)
+    lead = len(joined) - len(joined.lstrip())
+    for c in citations:
+        c["spans"] = [[max(a - lead, 0), max(b - lead, 0)] for a, b in c["spans"]]
+    return {"text": joined.strip(), "citations": _dedupe(citations), "sources": _dedupe(sources), "searches": searches,
+            "location": "applied" if country else ""}
 
 
 def _dedupe(rows: list[dict]) -> list[dict]:
-    seen, out = set(), []
+    """Each URL once, in first-seen order; the spans of its later copies are kept on the first."""
+    seen, out = {}, []
     for r in rows:
         if r["url"] not in seen:
-            seen.add(r["url"])
-            out.append(r)
+            seen[r["url"]] = dict(r)
+            out.append(seen[r["url"]])
+        elif r.get("spans"):
+            first = seen[r["url"]]
+            first["spans"] = (first.get("spans") or []) + [s for s in r["spans"] if s not in (first.get("spans") or [])]
     return out
