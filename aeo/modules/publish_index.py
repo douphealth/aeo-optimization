@@ -369,7 +369,7 @@ def reconcile_rows(site: Site, day, log=print) -> dict:
             if not own_checked:
                 continue          # its pages were never checked in the window kept: nothing to judge by
             why = ("the page is about the site, so it is not asked (v14)" if not any(applies(kind, u) for u in own_checked)
-                   else "every page's latest check or crawl passes it")
+                   else f"no page's latest publish check or newer crawl lists it ({len(latest)} pages on file)")
             out["closed"] += store.close_action(r["id"], day, f"re-checked {day}: {why} ({len(own_checked)} of its page(s) checked)")
             continue
         urls = [u for u, _ in sorted(now, key=lambda x: (x[1], x[0]), reverse=True)]

@@ -1611,16 +1611,21 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                    done=f'"{hit[1]}" → {target}')
         return rec
     wait = ""     # a Related line fits a post, but the day's budget for it is spent: a wait, not a verdict
+    # why no Related line went in (v14, C24.K): the evidence for or against RELATED_MIN, never a reason to lower it
+    refused: Counter = Counter()
     if related is not None and rel and corpus is not None and title:
         for key in sorted((k for k in corpus if k != tk and scores.get(k, 0.0) >= RELATED_MIN), key=lambda k: -scores[k]):
             entry = corpus[key]
             p = entry["post"]
             if key in related["used"] or str(p.get("id")) in related["used"] or key in b.closed \
                     or b.has(p["link"], "internal_links", p):
+                refused["taken this run"] += 1
                 continue
             if _links_target(entry, target) or _engine_count(entry) >= MAX_ENGINE_LINKS_PER_POST:
+                refused["links it already or is full"] += 1
                 continue
             if b.hold(p["link"], p.get("id")):
+                refused["held"] += 1
                 continue
             if related.get("left", 0) <= 0:
                 wait = f"today's Related lines are used up ({urlsplit(p['link']).path} could take one)"
@@ -1631,10 +1636,12 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                 break
             post = b.read(p["link"], p.get("kind"), p.get("id"), copy=p)
             if not post or RELATED_MARK in b.working(post):
+                refused["unreadable or has a Related line"] += 1
                 continue
             score = rel.paragraph(tvec)
             apply, check = link_change(target, anchors, None, (), score, "related", title)
             if not b.add(post, "internal_links", rec, apply, check):
+                refused["no top-level paragraph to follow"] += 1
                 continue
             rec.update(url=post["link"], how="related")
             related["left"] -= 1
@@ -1644,6 +1651,8 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                        done=f'"Related: {rec["anchor"]}" → {target} (no anchor phrase in any post)')
             return rec
     if corpus is not None:
+        if related is not None and rel and not wait:
+            why.append(related_note(refused, max((scores.get(k, 0.0) for k in corpus if k != tk), default=0.0), title))
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
                       f"({len(corpus)} posts searched, {looked} read again)")
     if wait:
@@ -1653,6 +1662,14 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
     if busy:
         rec["result"] = "deferred"   # a source was busy, not unusable: try again next run, do not park the target
     return rec
+
+
+def related_note(refused: Counter, best: float, title: str) -> str:
+    """Why a skipped link job got no Related line (v14, C24.K): how many posts reached RELATED_MIN and what refused
+    each, and the best relevance any post had. The evidence for tuning RELATED_MIN, which stays as it is."""
+    return (f"Related line: {sum(refused.values())} post(s) at relevance {RELATED_MIN:.2f}+"
+            + (f" ({', '.join(f'{k} {v}' for k, v in refused.most_common())})" if refused else "")
+            + f"; best relevance {best:.2f}" + ("" if title else "; the target has no title"))
 
 
 def link_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, touched: set[str],
@@ -2593,6 +2610,19 @@ def rendered_content(wp, rec: dict) -> str:
         return ""
 
 
+def run_notes(log: list[dict], info: list[dict], apply: bool) -> dict:
+    """What a run record must say for "planned N, applied 0" to read right (v14, C24.K): `plan_only` for a run without
+    --apply (it saves nothing by design: the 2026-12-09 14:45 dispatch), `held` for posts this engine or a sibling saved
+    within EDIT_HOLD_DAYS (deferred, tried again on a later run)."""
+    out: dict = {}
+    held = sum(1 for r in log + info if r.get("result") == "deferred" and str(r.get("detail") or "").startswith("held"))
+    if held:
+        out["held"] = held
+    if not apply:
+        out["plan_only"] = True
+    return out
+
+
 BACKUP_DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})(?:-[A-Za-z0-9_+]+)?\.(?:html|json)(?:\.gz)?$")
 
 
@@ -3038,6 +3068,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     write_fix_log(ctx.day, site.domain, log + info)
     out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log,
            **out_extra, "timing": {**timing, "plan_reads": b.reads}}
+    out.update(run_notes(log, info, apply))
     if late:
         out["budget_deferred"] = late
         ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")

@@ -216,6 +216,13 @@ def route(r: dict, sx) -> tuple[str, str]:
         return "auto", "the engine reads the setting through the GA4 Admin API (monetize.outbound_clicks_setting, read-only)"
     if src == "lost-citation alert" and "still answers the question AI assistants sent readers for" in text:
         return "auto", "the engine checks the page itself (lost_citation.page_check: status, indexability, AI crawler access)"
+    if src == "refresh" and text.startswith("Paste the approved SEO fields"):
+        why = str(r.get("evidence") or "").partition("not written by the engine: ")[2]
+        if why:                      # grounding or the live fields refused it: a person decides (C24.G)
+            return "owner", f"not written by the engine: {why[:200]}"
+        if sx.site.wordpress and sx.fixer_ready and helper_on(sx.runs, domain) is not False:
+            return "auto", ("the refresh step writes them through the helper when each field is grounded in the page "
+                            "(refresh.grounded_seo_meta: no new facts, never over a hand-set field)")
     kind = kind_of(r)
     if not kind:
         return "owner", ""
@@ -238,13 +245,16 @@ def group_of(r: dict) -> str | None:
     src, text = str(r.get("source", "")), str(r.get("action", ""))
     if src == "quality" and text.lower().startswith("stop bulk date changes"):
         return "bulk-dates"
-    if r.get("executor") != "owner" or r.get("held") or src.startswith("group:"):
+    if r.get("executor") != "owner" or src.startswith("group:"):
+        return None
+    content = src.startswith(CONTENT_SOURCES) or (src in ("refresh", "updates") and bool(FIRST_HAND.search(text)))
+    if r.get("held") and not content:     # a held content row still belongs to the site's backlog (it stays held)
         return None
     if str(r.get("route") or "").startswith("helper:"):
         return "helper"
     if src.startswith("monetization"):
         return "monetization"
-    if src.startswith(CONTENT_SOURCES) or (src in ("refresh", "updates") and FIRST_HAND.search(text)):
+    if content:
         return "content"
     if src in NOINDEX_SOURCES or (src == "triage:noindex" and text.startswith("lift noindex")):
         return "noindex"
@@ -319,7 +329,11 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
                     basis=(f"best of {len(members)} members: #{best['id']} " + str(best.get("basis") or ""))[:300],
                     executor="info" if watch else "owner", owner="watch" if watch else owner,
                     route=f"group of {len(members)} rows: {', '.join('#' + str(m['id']) for m in members)}")
-        lead.pop("held", None)
+        held = [m.get("held") for m in members]
+        if all(held):                    # every member waits for a Google update: so does the group
+            lead["held"] = held[0]
+        else:
+            lead.pop("held", None)
         for m in members:
             m["grouped_into"], m["owner"] = lead["id"], "grouped"
             grouped_ids.add(id(m))
@@ -353,6 +367,41 @@ def close_stale(site, day: date, runs: dict, fixer_ready: bool) -> int:
     n += publish_index.reconcile_rows(site, day, log=lambda *_: None)["closed"]
     n += crawler.close_desired_drops(site, day)
     n += close_brand_spellings(site, day)
+    reword_update_rows(site, day)
+    return n
+
+
+# the update action's wording before v14: the comparison and the page list are the engine's work (updates.site_impact)
+OLD_UPDATE_ASK = "Compare the week after with the week before, list the pages and queries that dropped, self-assess them"
+NEW_UPDATE_ASK = ("Self-assess the pages that dropped with Google's helpful-content questions (the engine already "
+                  "compared the week after with the week before and lists the pages that lost clicks in the report)")
+
+
+def reword_update_rows(site, day: date) -> int:
+    """Open update rows raised before v14 asked the owner to compare the weeks and list the pages: the engine did both
+    (data/google/impact/<update>/<domain>.json). They take the v14 words and the engine's page list (C24.I). No
+    network. Returns how many changed."""
+    n = 0
+    with store.LOCK:
+        rows = store.actions()
+        for r in rows:
+            if r.get("site") != site.domain or r.get("status") == "done" or r.get("source") != "updates":
+                continue
+            text = str(r.get("action") or "")
+            if OLD_UPDATE_ASK not in text:
+                continue
+            uid = str(r.get("key") or "").removeprefix("google-update-")
+            rec = store.read_json(store.data("google", "impact", uid, f"{site.domain}.json"), {}) if uid else {}
+            pages = [p for p in (rec or {}).get("pages") or [] if isinstance(p, dict) and p.get("url")]
+            if not pages:
+                continue                 # nothing measured to point at: the row keeps its words
+            listed = ", ".join(f"{path(p['url'])} {p.get('pre_clicks')}→{p.get('post_clicks')}" for p in pages[:5])
+            ev = str(r.get("evidence") or "")
+            if "pages that lost clicks (the engine's before/after" not in ev:
+                ev = f"{ev} · pages that lost clicks (the engine's before/after, {len(pages)} pages): {listed}".strip(" ·")
+            n += store.refresh_row(r, str(day), action=text.replace(OLD_UPDATE_ASK, NEW_UPDATE_ASK), evidence=ev)
+        if n:
+            store.save_actions(rows)
     return n
 
 

@@ -9,10 +9,11 @@ measures affiliate clicks per page: the top pages by clicks (for the link planne
 """
 from __future__ import annotations
 
+import html
 import re
 from collections import Counter, defaultdict
 from datetime import timedelta
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from .. import store
 from ..config import Site, norm_url
@@ -33,6 +34,7 @@ LIVENESS_PAGES = 5           # zero-click pages whose affiliate links are checke
 LIVENESS_LINKS = 8           # affiliate links checked per page, one at a time
 LIVENESS_PAUSE = 1.0         # seconds between two link checks (polite to the networks)
 DEAD = (404, 410)
+HREF = re.compile(r"""<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["']""", re.I)
 ADMIN = "https://analyticsadmin.googleapis.com"
 
 
@@ -205,13 +207,15 @@ def link_liveness(site: Site, url: str, day=None) -> dict:
     "unknown", "day"}; "error" when the page itself did not answer."""
     import time
     from ..http import fetch
-    from ..page import is_affiliate, parse
+    from ..page import is_affiliate
     page = fetch(url, tries=2, timeout=20)
     out = {"url": url, "day": str(day or ""), "checked": 0, "live": 0, "dead": [], "unknown": 0}
     if page.status != 200 or not page.is_html:
         return {**out, "error": f"the page answered {page.status or page.error}"}
-    p = parse(url, page.text, page.status, page.headers)
-    links = [u for u in dict.fromkeys(p.external_links + p.internal_links) if is_affiliate(u, urlsplit(site.home).hostname or "")]
+    # page.parse counts affiliate links but keeps them out of its link lists: read the hrefs here
+    host = (urlsplit(site.home).hostname or "").removeprefix("www.")
+    hrefs = (urljoin(url, html.unescape(h)).split("#")[0] for h in HREF.findall(page.text))
+    links = [u for u in dict.fromkeys(hrefs) if urlsplit(u).scheme in ("http", "https") and is_affiliate(u, host)]
     for i, u in enumerate(links[:LIVENESS_LINKS]):
         if i:
             time.sleep(LIVENESS_PAUSE)

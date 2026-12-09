@@ -955,10 +955,19 @@
   // open actions to do: a row held for a Google update (priority.apply sets `held` with the reason) is never a to-do;
   // heldActions lists those for the collapsed "Held" group
   function openActions(exec, only) {
-    return DATA.actions.filter((a) => a.status !== "done" && !a.held && (!only || a.site === only) && (!exec || execOf(a) === exec)).sort(actionOrder);
+    return DATA.actions.filter((a) => a.status !== "done" && !a.held && !a.grouped_into && (!only || a.site === only) && (!exec || execOf(a) === exec)).sort(actionOrder);
   }
   function heldActions(only) {
-    return DATA.actions.filter((a) => a.status !== "done" && a.held && (!only || a.site === only)).sort(actionOrder);
+    return DATA.actions.filter((a) => a.status !== "done" && a.held && !a.grouped_into && (!only || a.site === only)).sort(actionOrder);
+  }
+  // a group row (v14, docs/engine-contracts.md C24.H): one to-do for several rows of the same kind of work on a site.
+  // Its members stay open (grouped_into) and are listed here, never as to-dos of their own. Text nodes only.
+  function membersList(a) {
+    const ms = Array.isArray(a.member_rows) ? a.member_rows.filter((m) => m && m.id) : [];
+    if (!ms.length) return null;
+    return h("details", { class: "members" }, h("summary", null, `${ms.length} rows in this group`),
+      h("ul", { class: "plain" }, ms.map((m) => h("li", null, `#${m.id} ${m.action || ""}`,
+        m.link ? [" ", link(m.link, "open page", "small-link")] : null))));
   }
   // the owner queue (docs/engine-contracts.md C17.C, aeo/priority.py in_focus): by default only P1/P2 rows and rows
   // with an estimated gain of 1+ clicks or AI-assistant sessions per 28 days; "show all" (state.ownerAll) lists the
@@ -999,7 +1008,8 @@
     const ex = execOf(a), eb = EXEC_BADGE[ex];
     const many = (a.group_sites || []).length > 1 ? a.group_sites : null;
     return { group: ex === "owner" ? "owner" : "action", tone: "muted", icon: ex === "auto" ? "play" : ex === "info" ? "clock" : "check",
-      title: a.action, detail: [a.held, a.evidence].filter(Boolean).join(" · "), basis: a.basis ? `Basis: ${a.basis}` : "",
+      title: a.action, detail: [a.held, Array.isArray(a.members) && a.members.length ? `${a.members.length} rows: ${a.members.map((i) => "#" + i).join(", ")}` : "",
+        a.evidence].filter(Boolean).join(" · "), basis: a.basis ? `Basis: ${a.basis}` : "",
       meta: [...prioMeta(a), eb ? badge(eb[0], eb[1]) : null,
         many ? h("span", { class: "badge b-accent", title: "The same ask on these sites; Done or Dismiss closes it on all of them: " + many.map(siteName).join(", ") }, `${many.length} sites`)
           : badge(siteName(a.site), "muted"),
@@ -1593,6 +1603,7 @@
         return h("li", { class: "next5-row" },
           h("div", { class: "title" }, prioBadge(a), " ", a.action),
           h("div", { class: "note" }, `Evidence: ${a.evidence || a.basis || "none recorded"}`),
+          membersList(a),
           h("div", { class: "meta" }, `Value: ${value} · Who: ${who[execOf(a)]} · State: ${state_} · ${siteName(a.site)}`));
       })) : h("p", { class: "note" }, "No open action can be done now."));
   }
@@ -2037,7 +2048,8 @@
         render: (a) => [valueText(a) || "—", a.confidence ? h("div", { class: "cell-sub" }, `${a.confidence} confidence`) : null] },
       { key: "impact", label: "Impact", num: true },
       { key: "action", label: "Action", cls: "title-cell", render: (a) => [h("div", null, a.action), a.evidence ? h("div", { class: "url" }, a.evidence) : null,
-        a.basis ? h("div", { class: "url" }, "Basis: " + a.basis) : null] },
+        a.basis ? h("div", { class: "url" }, "Basis: " + a.basis) : null, membersList(a),
+        a.grouped_into ? h("div", { class: "url" }, `in group #${a.grouped_into}`) : null] },
       { key: "site", label: "Site", render: (a) => siteName(a.site) },
       { key: "owner", label: "Owner", render: (a) => [badge(a.owner || "—", "muted"), EXEC_BADGE[a.executor] ? [" ", badge(EXEC_BADGE[a.executor][0], EXEC_BADGE[a.executor][1])] : null,
         a.held ? [" ", h("span", { class: "badge b-muted", title: a.held }, "held")] : null] },

@@ -1807,10 +1807,16 @@ def grounded_seo_meta(ctx: Ctx, site: Site, rec: dict, wp) -> tuple[str, str]:
     live = _live_seo(wp, kind, pid)
     if live is None:
         return "", "the SEO fields could not be read"
-    try:
-        content, _ = rendered(rec["url"], pid)
-    except (requests.RequestException, ValueError):
+    content = ""
+    try:      # WordPress's own rendered content, read logged in (a bot wall on the public page does not hide it)
+        content = wp.rendered(kind, int(pid)) if hasattr(wp, "rendered") else ""
+    except Exception:
         content = ""
+    if not content:
+        try:
+            content, _ = rendered(rec["url"], pid)
+        except (requests.RequestException, ValueError):
+            content = ""
     page = seo_auto._plain(content)
     if not page:
         return "", "the published page's text could not be read to check the fields against"
@@ -1824,7 +1830,8 @@ def grounded_seo_meta(ctx: Ctx, site: Site, rec: dict, wp) -> tuple[str, str]:
             continue
         if not (_same(live.get(field), "") or _same(live.get(field), cur.get(cur_key))):
             return "", f"the {field} was changed by hand since the draft: never written over"
-        problem = SM.check(new if field == "title" else None, new if field == "description" else None) or             seo_auto.grounding_problem(new, page, context, old=str(cur.get(cur_key) or ""), cap=cap, field=field,
+        problem = SM.check(new if field == "title" else None, new if field == "description" else None) or \
+            seo_auto.grounding_problem(new, page, context, old=str(cur.get(cur_key) or ""), cap=cap, field=field,
                                        heads=heads, brands=[*site.brand_names, site.name])
         if problem:
             return "", f"{field}: {problem}"
