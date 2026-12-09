@@ -217,7 +217,7 @@ def _csv_write(name: str, fields: list[str], rows: list[dict]) -> None:
 
 
 def _home(tmp_path, monkeypatch, rows: list[dict], share=0.2, ga4=True, h16=True, weekly=(), daily=(), ga4_rows=(),
-          ai=(), triage=(), bing=True, bing_rows=()):
+          ai=(), triage=(), bing=True, bing_rows=(), links=()):
     monkeypatch.setattr(store, "ROOT", tmp_path)
     store.write_json(store.data("indexation", f"{DOM}.json"), {"rate": share, "total": 100, "indexed": int(share * 100), "pages": []})
     store.write_rows(store.data("audit", f"{DOM}.json"), {norm_url(r["url"]): r for r in rows})
@@ -227,8 +227,10 @@ def _home(tmp_path, monkeypatch, rows: list[dict], share=0.2, ga4=True, h16=True
         meta["history_16m"] = {"source": "api", "start": "2025-08-04", "end": "2026-12-02", "page_weeks": True}
     if bing:
         meta["bing"] = {"source": "api", "pulled": str(DAY), "pages_all_start": "2026-06-01", "pages_all_end": "2026-12-03",
-                        "pages_all_weeks": 27}
+                        "pages_all_weeks": 27, "links_day": str(DAY - timedelta(days=2)), "links_complete": True,
+                        "links_pages": 1}
         _csv_write("bing_pages_all.csv", ["page", "clicks", "impressions"], list(bing_rows))
+        _csv_write("bing_links.csv", ["url", "count"], list(links))
     if ga4:
         meta["ga4_pages_90d"] = {"complete": True, "start": str(DAY - timedelta(days=90)), "end": str(DAY - timedelta(days=1)),
                                  "properties": ["1"], "failed": []}
@@ -282,7 +284,7 @@ def test_prune_picks_only_pages_without_any_traffic_in_the_whole_history(tmp_pat
     assert s["GA4 visits in 90 days"] == 1 and s["AI referrals"] == 1 and s["Bing clicks"] == 1 and s["not thin"] == 1
     assert s["in the navigation"] == 1 and s["open refresh or decision"] == 1 and s["trust or utility page"] == 2
     ev = next(x["evidence"] for x in p["picks"] if "imp19" in x["url"])
-    assert ev["google_impressions_16m"] == 19 and ev["google_clicks"] == 0 and ev["backlinks"].startswith("not checked")
+    assert ev["google_impressions_16m"] == 19 and ev["google_clicks"] == 0 and ev["backlinks"] == "0 (Bing inbound links, 2026-12-06)" and ev["inbound_links"] == 0
 
 
 def test_prune_counts_internal_links_from_the_crawl_graph(tmp_path, monkeypatch):
@@ -381,7 +383,7 @@ def test_prune_sets_noindex_with_a_backup_a_live_check_and_the_evidence(tmp_path
     assert out["applied"] == 1 and wp.writes == [(1, {"meta": {prune.YOAST_KEY: "1"}, "aeo_keep_modified": True})]
     assert checks == [_u("dead0")]
     rec = prune.records(DOM)[0]
-    assert rec["result"] == "noindexed" and rec["before"] == "" and rec["after"] == "1" and rec["backlinks"].startswith("not checked")
+    assert rec["result"] == "noindexed" and rec["before"] == "" and rec["after"] == "1" and rec["backlinks"] == "0 (Bing inbound links, 2026-12-06)"
     assert rec["evidence"]["google_clicks"] == 0 and rec["evidence"]["ga4_visits_90d"] == 0 and rec["evidence"]["words"] == 300
     backup = json.loads(store.path(rec["backup"]).read_text(encoding="utf-8"))
     assert backup == {"post_id": 1, "kind": "posts", "url": _u("dead0"), "key": prune.YOAST_KEY, "value": "", "seo_plugin": "yoast"}

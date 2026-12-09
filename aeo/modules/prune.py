@@ -35,10 +35,15 @@ only when ALL of these hold, each from stored data (a source that is missing blo
   - 0 GA4 sessions and page views in 90 days (ga4_pages_90d.csv: every configured property read, none thresholded);
   - 0 AI referrals in the stored AI-referral history (ai_referrals_history.csv: from 63 days before each GA4
     property's first pull, at most 400 days; the window is in the evidence);
+  - 0 inbound links in Bing's link report (bing_links.csv, GetLinkCounts through the Bing API pull: complete, at most
+    LINKS_MAX_AGE_DAYS old; an older address that redirects to the page and http/https/www variants count as the
+    page). Bing's link graph is partial evidence (it sees only the links Bing crawled; no other backlink source is
+    read): a page Bing knows a link to is never pruned, and a site without complete, fresh Bing link data is blocked
+    (unknown backlinks are never read as 0). The count and the report's date are in the evidence;
   - under 600 words, or triage class thin / missing-no-known-value;
   - not the homepage, not linked from the homepage's navigation, header, footer or sidebar, no open refresh or
     pending owner decision, linked from at most 5 internal pages.
-Backlink data is not available to the engine: every record says "backlinks: not checked".
+Every record says "backlinks: <count> (Bing inbound links, <report date>)".
 
 The same safety applies to the open index:utility_in_sitemap asks: a URL there that is a WordPress page of a utility
 type (thank-you, cart, checkout, account, login, search results) is noindexed the same way. Legal, contact and archive
@@ -82,6 +87,8 @@ HISTORY_MIN_DAYS = 365        # the 16-month page history must reach back at lea
 GA4_MAX_AGE_DAYS = 10         # the 90-day page file must end at most this many days ago
 GSC_MAX_AGE_DAYS = 10         # the daily page rows must end at most this many days ago
 BING_MAX_AGE_DAYS = 10        # the Bing API pull must be at most this old
+LINKS_MAX_AGE_DAYS = 14       # Bing's inbound-link report (read weekly) must be at most this old
+LINKS_SOURCE = "Bing inbound links"
 GOOGLE_TYPES = "web search only (the engine stores no image, Discover or News rows)"
 CAP_PER_DAY = 10              # noindex writes per site per day, reverted ones included
 HELPER_MIN_VERSION = 3        # the helper version that exposes the robots fields
@@ -102,7 +109,7 @@ UTILITY_TYPES = re.compile(r"/(thank-?you|thanks|order-received|order-confirmati
 WRITTEN = ("noindexed", "reverted", "revert_failed", "saving", "interrupted")
 COUNTED = WRITTEN + ("unpruned",)   # today's cap: an owner's unprune of today's write never frees a slot
 VALIDATOR = Path(__file__).resolve().parents[1] / "vendor" / "portfolio_growth" / "validate_action_plan.py"
-BACKLINKS = "not checked (no backlink data in the engine)"
+BACKLINKS_UNKNOWN = "not known (no complete, fresh Bing inbound-link report)"
 RECHECK_WAIT_S = 5
 RETRY_DAYS = 7                # a reverted page waits this long before another try
 # An engine save explains a modified date this many days either side of it, when either side is only a day: the
@@ -184,9 +191,22 @@ def redirect_aliases(domain: str) -> dict[str, str]:
     return out
 
 
+def link_url(url: str, domain: str) -> str:
+    """An address from Bing's link report as a full URL (Bing answers full URLs; a bare host or path is read on the
+    site), so norm_url joins its http/https/www variants with the page."""
+    u = str(url or "").strip()
+    if "//" in u:
+        return u
+    return f"https://{domain}/{u.lstrip('/')}" if u.startswith("/") or not u else f"https://{u}"
+
+
+def backlinks_text(n: int | None, links_day) -> str:
+    return BACKLINKS_UNKNOWN if n is None else f"{n} ({LINKS_SOURCE}, {links_day})"
+
+
 def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
     """Per page: Google clicks and impressions (16-month history and the newer files), Bing clicks, GA4 visits in 90
-    days, AI referrals; an older address that redirects to the page counts as the page. Returns (evidence, blockers):
+    days, AI referrals, Bing inbound links; an older address that redirects to the page counts as the page. Returns (evidence, blockers):
     a blocker is a source that is missing or too short, which stops every pick on the site (missing data is never
     read as 0)."""
     from ..searchdata import folder, read_meta
@@ -197,7 +217,8 @@ def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
         return alias.get(k, k)
     meta = read_meta(domain)      # GA4 entries of properties sites.yaml no longer configures are left out
     blockers: list[str] = []
-    ev = {"g16": {}, "grecent": {}, "g90": None, "bing": {}, "ga4": {}, "ai": {}, "coverage": {}}
+    ev = {"g16": {}, "grecent": {}, "g90": None, "bing": {}, "ga4": {}, "ai": {}, "links": None, "links_day": None,
+          "coverage": {}}
     h16 = meta.get("history_16m") or {}
     pd = meta.get("page_daily") or {}
     start16, end16 = _day(h16.get("start")), _day(h16.get("end"))
@@ -260,6 +281,22 @@ def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
             k = key(r.get("page", ""))
             ev["bing"][k] = ev["bing"].get(k, 0.0) + _num(r.get("clicks"))
         ev["coverage"]["bing"] = f"{bm.get('pages_all_start')}..{bm.get('pages_all_end')} ({bm.get('pages_all_weeks')} weekly buckets)"
+    # backlinks: Bing's inbound-link report. Unknown (missing, incomplete, stale) blocks the site, never counts as 0
+    links_day = _day(bm.get("links_day"))
+    have_file = (folder(domain) / "bing_links.csv").exists()
+    if bm.get("source") != "api" or "links_complete" not in bm or (bm.get("links_complete") is True and not have_file):
+        blockers.append("no Bing inbound-link report (bing_links.csv: needs the Bing API pull); backlinks unknown")
+    elif bm.get("links_complete") is not True:
+        blockers.append(f"Bing inbound-link report of {bm.get('links_day')} incomplete: {bm.get('links_error') or '?'}")
+    elif not links_day or (day - links_day).days > LINKS_MAX_AGE_DAYS:
+        blockers.append(f"Bing inbound-link report of {bm.get('links_day')}: older than {LINKS_MAX_AGE_DAYS} days")
+    else:
+        links: dict[str, int] = {}
+        for r in _csv(domain, "bing_links.csv"):
+            k = key(link_url(r.get("url", ""), domain))
+            links[k] = links.get(k, 0) + int(_num(r.get("count")))
+        ev["links"], ev["links_day"] = links, str(links_day)
+        ev["coverage"]["backlinks"] = f"{LINKS_SOURCE} {links_day} (partial: only the links Bing found)"
     g = meta.get("ga4_pages_90d") or {}
     end = _day(g.get("end"))
     if not g:
@@ -296,7 +333,9 @@ def load_evidence(domain: str, day: date) -> tuple[dict, list[str]]:
 
 
 def page_evidence(url: str, ev: dict) -> dict:
+    """One page's numbers. inbound_links is None when Bing's link report is not usable (the site is then blocked)."""
     k, pk = norm_url(url), path_key(url)
+    n_links = int(ev["links"].get(k, 0)) if ev.get("links") is not None else None
     c16, i16 = ev["g16"].get(k, [0.0, 0.0])
     cr, ir = ev["grecent"].get(k, [0.0, 0.0])
     return {"google_clicks": int(max(c16, cr)),
@@ -305,6 +344,7 @@ def page_evidence(url: str, ev: dict) -> dict:
                                           else int(max(i16, ir))),
             "bing_clicks": int(ev["bing"].get(k, 0)), "ga4_visits_90d": int(ev["ga4"].get(pk, 0)),
             "ai_referrals": int(ev["ai"].get(pk, 0)), "google_search_types": "web only",
+            "inbound_links": n_links, "backlinks": backlinks_text(n_links, ev.get("links_day")),
             "windows": dict(ev.get("coverage") or {})}
 
 
@@ -715,6 +755,10 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
             why["GA4 visits in 90 days"] += 1
         elif e["ai_referrals"] > 0:
             why["AI referrals"] += 1
+        elif e.get("inbound_links") is None:
+            why["backlinks not known"] += 1
+        elif e["inbound_links"] > 0:
+            why["inbound links (Bing)"] += 1
         elif not ((words is not None and 0 < words < MAX_WORDS) or cls in THIN_CLASSES):
             why["not thin"] += 1
         elif inl > MAX_INLINKS:
@@ -730,8 +774,7 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
                 e["ga4_visits_90d"] = "not available"
             picked.append({"url": url, "evidence": {**e, "words": words, "triage_class": cls or "", "published": str(pub),
                                                     "modified": str(mod) if mod else "",
-                                                    "modified_by": by.label() if by else "", "internal_inlinks": inl,
-                                                    "backlinks": BACKLINKS}})
+                                                    "modified_by": by.label() if by else "", "internal_inlinks": inl}})
     picked.sort(key=lambda p: (p["evidence"]["google_impressions"], p["evidence"]["internal_inlinks"],
                                p["evidence"]["words"] or 0, p["url"]))
     return picked, why
@@ -959,7 +1002,8 @@ def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> 
     """Set noindex on one page: re-read WordPress's dates and field, back up, write, re-check live, revert on failure."""
     url, day = item["url"], ctx.day
     rec = {"id": f"{KIND}-{norm_url(url)}-{day}", "date": str(day), "url": url, "why": why, "fix": KIND,
-           "evidence": item.get("evidence") or {}, "backlinks": BACKLINKS, "result": "planned"}
+           "evidence": item.get("evidence") or {}, "backlinks": (item.get("evidence") or {}).get("backlinks") or BACKLINKS_UNKNOWN,
+           "result": "planned"}
     post = wp.find(url)
     if not post:
         return {**rec, "result": "skipped", "detail": "no published post or page at this address"}

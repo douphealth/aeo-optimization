@@ -16,8 +16,8 @@ one template share most of their prose (measured 2026-12-08: running shoes and s
 and quantum computing / quantum healing: What the Comparison Means" at 0.80). Posts are taken strongest first; each one
 gathers the posts directly similar to it that no stronger post took
 (at most CLUSTER_MAX - 1), so every weak page is on its keeper's topic (no chains). Strength, in this order: Google +
-Bing clicks over the stored history, GA4 visits (90 days) + AI referrals, indexed (triage / URL Inspection), Google
-impressions, internal inlinks, words.
+Bing clicks over the stored history, inbound links (Bing's link report), GA4 visits (90 days) + AI referrals, indexed
+(triage / URL Inspection), Google impressions, internal inlinks, words.
 
 A weak page is merged only when every one of these holds (`select`):
   - a WordPress post (not a page), not the homepage, not a trust or utility page (prune.TRUST, prune.UTILITY_TYPES),
@@ -39,8 +39,12 @@ A weak page is merged only when every one of these holds (`select`):
     covers the same product (its title holds YMYL_SAME of the review's own title words): two reviews of
     different products are never one topic, however alike their text (measured: Amazfit Balance 2 / Suunto Race 2);
     a YMYL page only into a keeper whose title holds all its own words;
-  - affiliate links are never moved: a weak page with affiliate links is merged only into a keeper that has its own.
-Data that is missing blocks the site's writes (prune.load_evidence; nothing is assumed 0).
+  - affiliate links are never moved: a weak page with affiliate links is merged only into a keeper that has its own;
+  - backlinks: a weak page with inbound links may merge (the 301 carries them to the keeper), but never into a keeper
+    with fewer inbound links than it (Bing's link report, bing_links.csv; partial evidence: only the links Bing found).
+Data that is missing blocks the site's writes (prune.load_evidence; nothing is assumed 0): that includes Bing's
+inbound-link report when it is missing, incomplete or older than prune.LINKS_MAX_AGE_DAYS. The records and the plan
+carry each page's count and the report's date.
 
 Content (`prepare`): sections of the weak page (a top-level H2 and what follows it) whose heading no keeper heading
 covers (HEAD_COVERED) and whose text the keeper does not already hold (BODY_COVERED) are copied before the keeper's
@@ -131,7 +135,6 @@ MAX_PATH = 300                # the helper takes paths up to this length: longer
 MAX_REVERTS = 2               # a pair undone this often by its live checks is left to the owner
 FRESH_BACK = 3                # a year this recent (or next year) in a title is freshness, not a model number
 RECHECK_WAITS = (2, 10)
-BACKLINKS = prune.BACKLINKS
 
 REVIEW = re.compile(r"\b(reviews?|best|vs\.?|versus|top\s+\d+|compared|comparisons?|alternatives?|buying guide|buyer'?s guide)\b", re.I)
 YMYL = re.compile(r"\b(health|healthy|medical|medicines?|supplements?|vitamins?|diets?|weight loss|fat loss|belly fat|"
@@ -230,7 +233,8 @@ def page_queries(domain: str) -> dict[str, set[str]]:
 
 def strength(p: dict) -> tuple:
     e = p["evidence"]
-    return (e["google_clicks"] + e["bing_clicks"], e["ga4_visits_90d"] + e["ai_referrals"], 1 if p.get("indexed") else 0,
+    return (e["google_clicks"] + e["bing_clicks"], e.get("inbound_links") or 0, e["ga4_visits_90d"] + e["ai_referrals"],
+            1 if p.get("indexed") else 0,
             e["google_impressions"], p.get("inlinks") or 0, p.get("words") or 0, -len(p["url"]), p["url"])
 
 
@@ -646,7 +650,7 @@ def _ev_out(p: dict) -> dict:
             "bing_clicks": e["bing_clicks"], "ga4_visits_90d": e["ga4_visits_90d"], "ai_referrals": e["ai_referrals"],
             "indexed": bool(p.get("indexed")), "internal_inlinks": p.get("inlinks") or 0, "words": p.get("words"),
             "published": p.get("published") or "", "title": p.get("title") or "", "windows": e.get("windows") or {},
-            "backlinks": BACKLINKS}
+            "inbound_links": e.get("inbound_links"), "backlinks": e.get("backlinks") or prune.BACKLINKS_UNKNOWN}
 
 
 def _owner_edited(p: dict, day: date, saves: dict, rev: dict | None = None) -> str:
@@ -708,8 +712,21 @@ def weak_problem(p: dict, kp: dict, day: date, saves: dict, blocked: set, pruned
         return why
     if (p.get("affiliate_links") or 0) > 0 and kp.get("affiliate_links") == 0:
         return "affiliate links would be lost (the keeper has none)"
+    if why := link_direction(p["evidence"], kp["evidence"]):
+        return why
     if not thin(p) and (p.get("words") or 0) * MOVED_SHARE > WORDS_CAP:
         return f"not thin ({p.get('words')} words): at most {WORDS_CAP} words move, under {MOVED_SHARE:.0%} of it"
+    return ""
+
+
+def link_direction(w: dict, k: dict) -> str:
+    """A weak page with inbound links may merge (the 301 keeps them), but never into a keeper with fewer than it.
+    Unknown counts (no usable Bing link report) leave the page: never read as 0."""
+    wl, kl = w.get("inbound_links"), k.get("inbound_links")
+    if wl is None or kl is None:
+        return "backlinks not known"
+    if wl > kl:
+        return f"more inbound links than the keeper ({wl} vs {kl}, Bing)"
     return ""
 
 
@@ -1270,7 +1287,10 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     day = ctx.day
     rec = {"id": f"{KIND}-{norm_url(m['weak'])}-{day}", "date": str(day), "fix": KIND, "url": m["weak"],
            "keeper": {"url": m["keeper"]}, "weak": {"url": m["weak"]}, "rule": m["rule"], "similarity": m["similarity"],
-           "query_share": m.get("query_share"), "evidence": m["evidence"], "backlinks": BACKLINKS, "result": "skipped"}
+           "query_share": m.get("query_share"), "evidence": m["evidence"],
+           "backlinks": f"weak {(m['evidence'].get('weak') or {}).get('backlinks') or prune.BACKLINKS_UNKNOWN}; "
+                        f"keeper {(m['evidence'].get('keeper') or {}).get('backlinks') or prune.BACKLINKS_UNKNOWN}",
+           "result": "skipped"}
     rec["merge_id"] = mid = merge_id(rec["id"])
     if norm_url(m["weak"]) == norm_url(m["keeper"]) or not path_of(m["weak"]).strip("/"):
         return {**rec, "detail": "the keeper itself or the homepage: never redirected"}

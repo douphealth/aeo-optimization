@@ -433,6 +433,16 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
 - Bing (`aeo/bingapi.py`): `bing_pages_all.csv` `page,clicks,impressions` over every weekly bucket GetPageStats
   answers (about 6 months); meta `bing` gains `pages_all_start`, `pages_all_end`, `pages_all_weeks`. Only reader:
   prune.
+- Bing inbound links (`aeo/bingapi.py` `pull_links`, v10): `bing_links.csv` `url,count` from GetLinkCounts (paged:
+  pages 0..TotalPages-1, at most `LINKS_MAX_PAGES` 50), Bing's count of inbound links per page of the site, exact
+  addresses as Bing reports them. Read inside the daily Bing pull (same client, same `_BING_LOCK`, not patient on
+  throttling) only when due (`links_due`): never read, the last read incomplete, the file missing, another Bing site
+  URL, or the last complete read 7 days old (`LINKS_REFRESH_DAYS`). Meta `bing` gains `links_day` (day of the newest
+  read), `links_complete` (every page answered), `links_pages` (pages read), `links_total_pages`, `links_error` (why it
+  is incomplete: a failed or throttled call, an answer without a `Links` list or with an unreadable row, the page cap);
+  the fields carry over on the days it is not read. The file is written only by a complete read: a failed read keeps
+  the old file on disk but marks the report incomplete (readers block), and never writes an empty file. GetUrlLinks
+  (referring URLs) is not read. Readers: prune and consolidate (through `prune.load_evidence`).
 
 ### C13.C Pruning (`aeo/modules/prune.py`, auto_fix kind `prune_noindex`)
 - Switch: `prune_noindex` in a site's `auto_fix` (sites.yaml) or the dashboard switch (`control.FIXES`, the API's and
@@ -467,7 +477,13 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   answer blocks every pick). A site-level blocker stops every pick: no 16-month page history (or under 365 days),
   daily page rows ending more than 10 days ago or starting after the 16-month file's end + 1 day, no Bing API pull
   with `bing_pages_all.csv` within 10 days, no complete GA4 90-day file ending within 10 days (a 403 or thresholded
-  property is named), no readable GA4 property (AI referrals unmeasured). When GA4 is the
+  property is named), no readable GA4 property (AI referrals unmeasured), Bing's inbound-link report missing (no
+  `links_complete` in meta `bing`, or the file gone), incomplete (`links_error` named) or with `links_day` more than
+  14 days old (`LINKS_MAX_AGE_DAYS`): unknown backlinks are never read as 0. Backlinks (v10): a page with any inbound
+  link in `bing_links.csv` is left ("inbound links (Bing)"); Bing's addresses join the page by `norm_url` (http/https,
+  www, trailing slash and query merged; a bare host is read as https) and through the same redirect aliases as the
+  click data. Bing's link graph is partial evidence: it holds only the links Bing found, so 0 means "no link Bing
+  knows of", not "no backlinks"; it is the only backlink source the engine reads. When GA4 is the
   only blocker, `waiting_for_ga4` lists the pages that meet everything else (evidence `ga4_visits_90d: "not available"`),
   never written.
 - Utility pages: while the site's `index-utility_in_sitemap` action is open, its utility URLs whose path is a thank-you,
@@ -499,11 +515,12 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   original `before`, so `unprune` restores that, never the engine's value.
 - Records `data/prune/<domain>.json` (list): `{"id", "date", "url", "why": prune|utility, "fix", "evidence": {
   "google_clicks", "google_clicks_16m", "google_impressions", "google_impressions_16m", "bing_clicks", "ga4_visits_90d",
-  "ai_referrals", "words", "triage_class", "published", "modified", "internal_inlinks", "backlinks"}, "backlinks":
-  "not checked (no backlink data in the engine)", "post_id", "kind", "seo_plugin", "key", "before", "after",
+  "ai_referrals", "words", "triage_class", "published", "modified", "internal_inlinks", "inbound_links", "backlinks"},
+  "backlinks": "<count> (Bing inbound links, <links_day>)" (utility records: "not known (...)"), "post_id", "kind", "seo_plugin", "key", "before", "after",
   "published", "modified_before", "modified_after", "backup", "recheck", "result": noindexed | already | reverted |
   revert_failed | saving | interrupted | unpruned, "revert", "engine_noindex", "settled"}`; evidence also has
-  `"google_search_types": "web only"` and `"windows": {"google", "bing", "ga4", "ai"}` (the date range of each source).
+  `"google_search_types": "web only"` and `"windows": {"google", "bing", "ga4", "ai", "backlinks"}` (the date range of
+  each source; `backlinks` names the link report's day and that it is partial).
 - `prune.revert_page` (`aeo unprune`) takes records `noindexed`, `revert_failed`, `saving` or engine `already`; the old
   value comes from `before`, else the backup. It reads the field first: already the old value -> `unpruned` without a
   write; neither the old nor the engine's value -> `refused` (changed by someone else), nothing written. The day's plan (every pick with its evidence, blockers, skip reasons) is
@@ -690,7 +707,7 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   WPX" in a Kinsta review is no WPX review); a money or health (YMYL) title whose own words are not all in the keeper's
   title; two pages with 3+ queries each and none shared. Clusters are stars: pages strongest first, each takes
   up to 4 not yet taken pages directly similar to it (most similar first). Strength order: Google + Bing clicks
-  (16-month history), GA4 visits 90d + AI referrals, indexed (triage `indexed`, else URL Inspection PASS), Google
+  (16-month history), inbound links (Bing's link report, v10), GA4 visits 90d + AI referrals, indexed (triage `indexed`, else URL Inspection PASS), Google
   impressions, internal inlinks (corpus links or the audit, the larger), words.
 - A weak page merges only when every condition holds (else `why` in the plan): audit 200 and self-served; not the
   homepage, a trust or utility path (`prune.TRUST`, `prune.UTILITY_TYPES`), noindex (triage) or pruned; not the keeper
@@ -703,8 +720,12 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   with its own (the weak page's affiliate links are dropped with it, never moved); traffic none (prune's: 0 Google
   clicks, under 20 impressions over the stored history, 0 Bing clicks, 0 GA4 visits, 0 AI referrals) or small (at most
   10 Google clicks, 3 Bing clicks, 30 GA4 visits, 500 impressions, 0 AI referrals) when the keeper has 5x its clicks and
-  visits and at least half of its queries also bring up the keeper. The keeper must answer 200, self-canonical, not
-  noindex, not blocked, and not edited by the owner in 90 days. Any `prune.load_evidence` blocker stops the site's writes.
+  visits and at least half of its queries also bring up the keeper; backlinks (v10, `link_direction`): a weak page
+  with inbound links may merge (the 301 carries them to the keeper) but never into a keeper with fewer inbound links
+  than it ("more inbound links than the keeper (W vs K, Bing)"), and an unknown count on either side leaves it
+  ("backlinks not known"). The keeper must answer 200, self-canonical, not noindex, not blocked, and not edited by the
+  owner in 90 days. Any `prune.load_evidence` blocker stops the site's writes, the Bing inbound-link report included
+  (missing, incomplete or over 14 days old: C13.C).
 - Content (`consolidate.prepare`): a weak top-level H2 section (not inside a container block) moves when no keeper
   heading shares 0.6 of its words, its text has TF-IDF cosine under 0.6 with every keeper section, it is not a closing
   or boilerplate section (conclusion, FAQ, sources, table of contents, disclosure, top picks, author bio, methodology),
@@ -774,7 +795,8 @@ into the strongest one on the topic, then redirect the old addresses; reversible
 - Records `data/consolidate/<domain>.json` (list): `{"id", "date", "fix", "url" (the weak address), "keeper": {"url",
   "post_id", "kind"}, "weak": {"url", "post_id", "kind"}, "rule", "similarity": {"cosine", "title", "queries"},
   "query_share", "evidence": {"keeper": {...}, "weak": {...}} (google_clicks_16m, google_impressions, bing_clicks,
-  ga4_visits_90d, ai_referrals, indexed, internal_inlinks, words, published, title, windows, backlinks), "backlinks",
+  ga4_visits_90d, ai_referrals, indexed, internal_inlinks, words, published, title, windows, inbound_links,
+  backlinks), "backlinks": "weak <count> (Bing inbound links, <day>); keeper <count> (...)",
   "affiliate_links": {"weak", "keeper", "moved": 0}, "moved": [{"heading", "words", "left_out", "claims_dropped"}],
   "skipped_sections", "words_added", "weak_words", "content_note", "merge_id", "unlinked": [{"before", "old", "new",
   "after"}], "redirect": {"via", "path", "key", "post_id"}, "keeper_backup", "weak_backup", "weak_before": {"status",

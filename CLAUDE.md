@@ -132,8 +132,10 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   under 50% indexed; utility pages (cart, checkout, account, login, thank-you, search) of the open
   `index-utility_in_sitemap` ask too, never legal, contact or archive pages. A missing source blocks the site, never
   reads as 0. Backup + record before the write, live re-check, revert on failure, 10 writes a site a day, pause and
-  update holds respected, validator-gated. Backlinks are not checked (no data). A stale or missing source blocks the
-  site (Bing API pull with every weekly bucket, daily Search Console rows joining the 16-month file, GA4 not 403 or
+  update holds respected, validator-gated. Backlinks: Bing's inbound-link report (`bing_links.csv`, GetLinkCounts,
+  read at most weekly; partial evidence) — a page with a known inbound link is never pruned, and a merge never goes
+  into a keeper with fewer inbound links than the weak page. A stale or missing source blocks the
+  site (Bing API pull with every weekly bucket, Bing link report complete and at most 14 days old, daily Search Console rows joining the 16-month file, GA4 not 403 or
   thresholded). A run stopped mid-save leaves `saving`: the next run settles it before any new write; `unprune` never
   overwrites a value someone else set and never frees a slot of the day's cap.
 - Owner edits (prune, consolidate) are judged by what a WordPress revision did (`aeo/revisions.py`, C17.A): every

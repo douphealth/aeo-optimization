@@ -61,6 +61,25 @@ test("read-only without Access, a token, a valid signature, the right audience o
   assert.match((await call("session", { token: await good() }, { ...ENV, GITHUB_TOKEN: "" })).reason, /GITHUB_TOKEN/);
 });
 
+test("a token without exp or iss, not valid yet, or issued in the future is refused", async () => {
+  const now = Math.floor(Date.now() / 1000);
+  const base = { aud: [AUD], email: "owner@example.com", iss: `https://${TEAM}`, exp: now + 600 };
+  const reason = async (claims) => (await call("session", { token: await jwt(claims) })).reason;
+  const { exp, ...noExp } = base;
+  const { iss, ...noIss } = base;
+  assert.match(await reason(noExp), /without an expiry/);
+  assert.match(await reason({ ...base, exp: String(now + 600) }), /without an expiry/);
+  assert.match(await reason(noIss), /without an issuer/);
+  assert.match(await reason({ ...base, iss: "" }), /without an issuer/);
+  assert.match(await reason({ ...base, iss: "https://evil.cloudflareaccess.com" }), /another team/);
+  assert.match(await reason({ ...base, nbf: now + 600 }), /not valid yet/);
+  assert.match(await reason({ ...base, nbf: "0" }), /not valid yet/);
+  assert.match(await reason({ ...base, iat: now + 600 }), /issued in the future/);
+  // within the 60-second skew, and in the past: accepted
+  assert.equal((await call("session", { token: await jwt({ ...base, nbf: now + 30, iat: now + 30 }) })).write, true);
+  assert.equal((await call("session", { token: await jwt({ ...base, nbf: now - 300, iat: now - 300 }) })).write, true);
+});
+
 test("a signed-in owner can decide; the decision is committed and a control run starts", async () => {
   calls = []; stored = {};
   const s = await call("session", { token: await good() });

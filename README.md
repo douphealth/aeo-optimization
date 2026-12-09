@@ -95,8 +95,10 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
   discounted, scores 0.7: "7 / 10 Healthy Ground Turkey Recipes"). List counts in titles are not items. Never merged: two reviews of different products; titles whose
   model or item numbers differ, or a general page and a page on one item ("Angel Numbers" / "Angel Number 1212"); an
   "X vs Y" page into a keeper that does not name every side; a money or health page into a keeper whose title does not
-  cover all its words. The keeper is the post with the most Google and Bing clicks, then GA4 visits, indexed status,
-  impressions, internal links and words. A weak post must be thin (prune's rule: under 600 words or a thin class), or
+  cover all its words. The keeper is the post with the most Google and Bing clicks, then inbound links (Bing's link
+  report), GA4 visits, indexed status, impressions, internal links and words. A weak post with inbound links may merge
+  (the 301 carries them) but never into a keeper with fewer inbound links than it; without a complete, fresh Bing link
+  report the site's merges are blocked. A weak post must be thin (prune's rule: under 600 words or a thin class), or
   have 70% of its words move; it merges only with no traffic (prune's rule), or
   small traffic (up to 10 Google clicks, 30 GA4 visits) when the keeper has 5x as much and half its queries also bring
   up the keeper; never the homepage, trust or utility pages, navigation links, posts under 180 days old or edited by
@@ -149,7 +151,10 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
   pages. A missing data source stops the site instead of counting as 0. Each write: backup, live re-check of the robots
   meta, revert when it is not there; 10 a site a day; paused sites, Google update holds and the skill's validator are
   respected. A run stopped between a save and its check is settled by the next run before anything new.
-  `python -m aeo unprune <url> --site <domain>` puts a page back (refused if someone else changed the field since). Backlinks are not checked (no data). On for
+  `python -m aeo unprune <url> --site <domain>` puts a page back (refused if someone else changed the field since).
+  Backlinks: a page with any inbound link in Bing's link report (`bing_links.csv`, GetLinkCounts, read weekly by the
+  Bing pull) is never pruned; without a complete report from the last 14 days the site is blocked (unknown backlinks
+  never count as 0). Bing's link graph is partial evidence: it only holds links Bing found. On for
   gearuptogrow.com, affiliatemarketingforsuccess.com and mysticaldigits.com (helper sites under 50%; not frenchyfab.com,
   whose GA4 property 409497113 answers HTTP 403, so its 90-day visits are never complete);
   it waits for `aeo helper` to upgrade them to helper version 3 and for the first GA4 90-day pull. Utility pages of
