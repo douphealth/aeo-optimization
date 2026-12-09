@@ -1077,6 +1077,13 @@ QUICK_DISCLAIMER = re.compile(r"disclaim|affiliate|commission|as an amazon assoc
                               r"this (?:post|article|page) (?:may )?contains?|paid link|partner link|privacy policy|terms of", re.I)
 QUICK_BIO = re.compile(r"about the author|(?:is|am) a (?:writer|blogger|editor|author|founder|journalist|freelance)|"
                        r"years of experience|holds? a (?:degree|certificat)|has written|writes about|lives in", re.I)
+# a sentence that praises the topic or instructs the reader answers nothing (measured 2026-12-09 on the live posts:
+# "Understanding the basics of X is essential for anyone looking to delve...", "Describe a magical kingdom...")
+QUICK_FILLER = re.compile(
+    r"^(?:understanding|knowing|learning|mastering|exploring)\b[^.]*\b(?:is|are)\s+(?:essential|important|key|crucial|"
+    r"vital|the (?:first|key) step)|^(?:describe|write|imagine|create|compose|generate|draft|pretend)\b|"
+    r"\bstatement piece\b|\bsure to\b|\blook no further\b|\bcongratulations\b|\bin today'?s\b|\bdelve\b|\bunravel",
+    re.I)
 QUICK_ASIDE = re.compile(r"\bin this (?:article|guide|post|page|blog|review|piece)\b|\bthis (?:article|guide|post|page)\b|"
                          r"\bread on\b|keep reading|\blet'?s\b|\blet us\b|\bbelow\b|\babove\b|the following|\bclick\b|check out|"
                          r"\bscroll\b|table of contents|stay tuned|you'?ll (?:learn|find|discover)|we'?ll|\bsee (?:our|the) "
@@ -1125,6 +1132,8 @@ def _sentence_ok(sent: str, raw_span: str, first: bool) -> str:
         return "disclaimer"
     if QUICK_BIO.search(sent):
         return "bio"
+    if QUICK_FILLER.search(sent.strip()):
+        return "filler or an instruction, not an answer"
     if QUICK_ASIDE.search(sent) or URLISH.search(sent) or any(q in sent for q in QUOTE_CHARS):
         return "aside, address or quotation"
     if first and QUICK_BACKREF.search(sent.strip()):

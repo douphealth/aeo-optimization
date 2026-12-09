@@ -315,6 +315,8 @@ def test_quick_answer_keeps_the_pages_own_typography():
     _p("Should you water a pothos every 1-2 weeks when the top two inches of soil feel dry?"),
     _p("Disclaimer: water a pothos every 1-2 weeks, as an Amazon Associate we may earn from soil sales."),
     _p("It is a myth that you must water a pothos every 1-2 weeks when the soil feels dry."),
+    _p("Understanding how often to water a pothos is essential for anyone who wants the soil to feel dry."),
+    _p("Describe how often you water a pothos every 1-2 weeks when the top two inches of soil feel dry."),
 ])
 def test_quick_answer_never_copies_boxes_lists_quotes_links_or_unsafe_sentences(wrap):
     raw = H1 + INTRO + wrap.format(a=ANSWER)
