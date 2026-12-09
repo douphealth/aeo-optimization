@@ -249,8 +249,9 @@ def test_with_the_helper_fixes_keep_dates_are_not_capped_and_are_checked_once_af
     assert all(r["kept_modified"] is True and r["live_status"] == 200 for r in out["log"])
     assert fixer.read_backup(store.path("backups", "example.com", f"3-{DAY}-affiliate_rel.html.gz")) == \
         f'<p>Pick <a href="{AMZ}&amp;n=3">this</a>.</p>'
-    # the politeness pause (fix_pause 2.0) per save; the re-check bypasses page caches, so no wait for them after
-    assert clock.slept == [2.0, 2.0, 2.0]
+    # the politeness pause (fix_pause 2.0) between two saves, none after the last (engine v12); the re-check bypasses
+    # page caches and only waits out the rest of RECHECK_AFTER (5 s) after the first save
+    assert clock.slept == [2.0, 2.0, 1.0]
     history = store.read_json(store.data("fixes", "example.com.json"))
     assert [h["result"] for h in history] == ["live", "live", "live"] and history[0]["hrefs"] == {f"{AMZ}&n=3": 1}
 

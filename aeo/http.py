@@ -5,11 +5,13 @@ The crawler User-Agent strings are the ones the AEO crawler-visibility skill spe
 """
 from __future__ import annotations
 
+import contextvars
 import os
 import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from urllib.parse import urlsplit
 
@@ -165,6 +167,28 @@ def fetch(url: str, ua: str = BROWSER, timeout: float = 20, tries: int = 3, head
     return got
 
 
+# The monotonic time after which fetch starts no new attempt (no backoff wait, no retry): set for a block with
+# retry_budget, and carried into the pmap workers that block starts. A request in flight keeps its own timeout.
+_retry_end: contextvars.ContextVar[float | None] = contextvars.ContextVar("aeo_retry_end", default=None)
+
+
+@contextmanager
+def retry_budget(seconds: float):
+    """Within this block (and the pmap workers started in it), fetch makes its first attempt as always but no retry
+    whose backoff would end more than `seconds` from now: a check that cannot finish in time comes back with its error
+    instead of waiting through 3 timeouts (64.5 s for one page, seen on a slow server on 2026-12-09)."""
+    token = _retry_end.set(time.monotonic() + max(0.0, float(seconds)))
+    try:
+        yield
+    finally:
+        _retry_end.reset(token)
+
+
+def _may_retry(wait: float) -> bool:
+    end = _retry_end.get()
+    return end is None or time.monotonic() + wait < end
+
+
 def _fetch(url: str, ua: str, timeout: float, tries: int, head: bool, headers: dict | None, follow: bool = True) -> Fetched:
     started = time.monotonic()
     last_error = ""
@@ -178,7 +202,7 @@ def _fetch(url: str, ua: str, timeout: float, tries: int, head: bool, headers: d
                 r = sess.get(url, timeout=timeout, headers=extra)
             else:
                 r = sess.get(url, timeout=timeout, headers=extra, allow_redirects=False)
-            if r.status_code in RETRY and attempt < tries - 1:
+            if r.status_code in RETRY and attempt < tries - 1 and _may_retry(min(2 ** attempt * 1.5, 8)):
                 time.sleep(min(2 ** attempt * 1.5, 8))
                 continue
             if not head and "charset" not in r.headers.get("content-type", "").lower():
@@ -196,6 +220,8 @@ def _fetch(url: str, ua: str, timeout: float, tries: int, head: bool, headers: d
         except requests.RequestException as exc:
             last_error = type(exc).__name__
             if attempt < tries - 1:
+                if not _may_retry(min(2 ** attempt * 1.5, 8)):
+                    break
                 time.sleep(min(2 ** attempt * 1.5, 8))
     return Fetched(url=url, error=last_error or "fetch failed", elapsed_ms=int((time.monotonic() - started) * 1000))
 
@@ -204,10 +230,31 @@ def fetch_as(url: str, crawler: str, **kw) -> Fetched:
     return fetch(url, CRAWLERS[crawler], **kw)
 
 
-def pmap(fn, items, workers: int = 6):
-    """Ordered parallel map with bounded concurrency."""
+def pmap(fn, items, workers: int = 6, until: float | None = None, clock=None, missing=None):
+    """Ordered parallel map with bounded concurrency. Each call runs in a copy of the caller's context (retry_budget
+    carries over). With `until` (a time on `clock`, default time.monotonic) no item is started after it: those items
+    come back as `missing`, so the caller can leave them for a later run; items already started finish."""
     items = list(items)
     if not items:
         return []
-    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(items)))) as pool:
-        return list(pool.map(fn, items))
+    parent = contextvars.copy_context()
+    n = max(1, min(workers, len(items)))
+    if until is None:
+        with ThreadPoolExecutor(max_workers=n) as pool:
+            return list(pool.map(lambda i: parent.copy().run(fn, i), items))
+    clock = clock or time.monotonic
+    out = [missing] * len(items)
+    order = iter(range(len(items)))
+    lock = threading.Lock()
+
+    def worker():
+        while clock() < until:
+            with lock:
+                i = next(order, None)
+            if i is None:
+                return
+            out[i] = parent.copy().run(fn, items[i])
+    with ThreadPoolExecutor(max_workers=n) as pool:
+        for f in [pool.submit(worker) for _ in range(n)]:
+            f.result()
+    return out

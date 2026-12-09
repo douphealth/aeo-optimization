@@ -1,3 +1,9 @@
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-11; fixes: add Article/BlogPosting schema
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (78 chars); fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-guide/
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-09 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (68 chars)
 - 2026-12-08 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-10; fixes: add Article/BlogPosting schema
 - 2026-12-07 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-09; fixes: add Article/BlogPosting schema
 - 2026-12-07 GSC inspection of https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/: URL is unknown to Google

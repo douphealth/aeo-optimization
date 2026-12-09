@@ -58,6 +58,21 @@ def load(domain: str) -> dict | None:
     return doc
 
 
+def load_checked(domain: str) -> dict:
+    """The remembered link answers (`checked`) of a cache file load() refuses (an older entry format): they do not
+    depend on the entry format, so a format change re-reads the posts but not every link (it cost 378 requests on
+    2026-12-09). {} when there are none."""
+    try:
+        with gzip.open(cache_path(domain), "rt", encoding="utf-8") as f:
+            doc = json.load(f)
+    except (OSError, ValueError, EOFError):
+        return {}
+    if not isinstance(doc, dict) or doc.get("domain") != domain.lower().removeprefix("www."):
+        return {}
+    checked = doc.get("checked")
+    return {k: c for k, c in checked.items() if isinstance(c, dict)} if isinstance(checked, dict) else {}
+
+
 def save(domain: str, doc: dict) -> None:
     p = cache_path(domain)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -91,6 +106,7 @@ class Cache:
         self.posts: dict[str, dict] = {}
         self.raw: dict[str, str] = {}
         self.stats: dict = {}
+        self._finals_seen: set[str] = set()     # addresses whose final page answer was noted this run
 
     def full(self, wp, summarize) -> None:
         self.posts, self.raw = {}, {}
@@ -164,6 +180,37 @@ class Cache:
             return None
         return {"status": c.get("status"), "location": c.get("location")}
 
+    def final_kept(self, exact: str) -> str:
+        """Why this redirecting address's final page cannot take its links, as the fixer found it while the 301/308
+        is remembered ("" when not known): it only keeps links as they are, so it stands for a request until the
+        address is resolved again (REDIRECT_DAYS), which forgets it."""
+        c = self._checked().get(exact)
+        if not isinstance(c, dict) or not c.get("final_no") or self.known(exact) is None:
+            return ""
+        return str(c["final_no"])
+
+    def remember_final(self, exact: str, why: str) -> None:
+        """Note this run's answer; it stands for a request (final_kept) only once two runs gave the same one, so one
+        odd answer (a cached canonical, a page briefly elsewhere) never keeps a link for days."""
+        checked = self._checked()
+        c = checked.get(exact)
+        if not isinstance(c, dict) or c.get("status") not in (301, 308) or exact in self._finals_seen:
+            return
+        self._finals_seen.add(exact)
+        if c.get("final_seen") == why:
+            checked[exact] = {**c, "final_no": why}
+        else:
+            checked[exact] = {**{k: v for k, v in c.items() if k != "final_no"}, "final_seen": why}
+        self.doc["checked"] = checked
+
+    def forget_final(self, exact: str) -> None:
+        """This run found the final page can take the links: any earlier answer is dropped."""
+        checked = self._checked()
+        c = checked.get(exact)
+        if isinstance(c, dict) and ("final_seen" in c or "final_no" in c):
+            checked[exact] = {k: v for k, v in c.items() if k not in ("final_seen", "final_no")}
+            self.doc["checked"] = checked
+
     def remember(self, exact: str, result: dict) -> None:
         checked = self._checked()
         checked[exact] = {"day": str(self.now.date()), "status": result.get("status"),
@@ -189,6 +236,8 @@ def sync(wp, domain: str, summarize, now: datetime | None = None, also=(), log=p
     now = now or datetime.now(timezone.utc)
     began = time.monotonic()
     doc = load(domain)
+    if doc is None and (checked := load_checked(domain)):
+        doc = {"checked": checked}          # no posts: a full read below, keeping what the links answered lately
     c = Cache(domain, doc, now)
     full_at = _parse((doc or {}).get("full_sync") or "")
     if doc and full_at and now - full_at < MAX_AGE and callable(getattr(wp, "post_index", None)):

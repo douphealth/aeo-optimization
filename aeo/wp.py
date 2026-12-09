@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import re
+import threading
 from urllib.parse import urlsplit
 
 import requests
@@ -75,8 +76,12 @@ def sanitizer_changes(value: str, seo_plugin: str, keeps_vars: bool = True) -> b
 
 
 class WordPress:
-    FIELDS = "id,link,modified,modified_gmt,title,content,status"
+    # content.raw / title.raw only (nested _fields, WordPress 5.3+; application passwords need 5.6): WordPress then skips
+    # the_content, which renders every block, shortcode and plugin filter of the post for a field the engine never
+    # reads (the rendered copy it checks is the live page). context=edit is what makes raw available.
+    FIELDS = "id,link,modified,modified_gmt,title.raw,content.raw,status"
     INDEX_FIELDS = "id,link,modified,modified_gmt,status"
+    read_workers = 1        # listing pages read at once by all_posts (the fixer sets the site's link_workers)
 
     def __init__(self, domain: str, session: requests.Session | None = None):
         self.root = f"https://{domain}/wp-json"
@@ -85,8 +90,41 @@ class WordPress:
         self.session.headers.update({"User-Agent": BROWSER})
         if session is None:
             self.session.auth = auth_for(domain)
+        self._owner = threading.get_ident()
+        self._local = threading.local()
         self._helper: dict | None = None
         self.last_modified: str | None = None    # the modified time WordPress reported for the last save
+
+    def _http(self):
+        """The session for this thread: `session` in the thread that made the client, a session of its own (same
+        headers, auth and cookies) in any other, since a requests.Session is not safe to share between threads (the
+        parallel listing and prefetch reads). A session a test stands in, or one with get/post replaced, is used as is."""
+        s = self.session
+        if threading.get_ident() == self._owner or type(s) is not requests.Session or {"get", "post"} & set(vars(s)):
+            return s
+        own = getattr(self._local, "session", None)
+        if own is None:
+            own = requests.Session()
+            own.headers.update(s.headers)
+            own.auth = s.auth
+            own.cookies.update(s.cookies)
+            self._local.session = own
+        return own
+
+    def _listing(self, kind: str, params: dict, timeout: int):
+        """GET one page of a REST listing, asked once more after a timeout, a lost connection or a 429/5xx (one slow page
+        no longer throws away a whole full read); any other answer is returned as it came."""
+        url = f"{self.base}/{kind}"
+        for attempt in (1, 2):
+            try:
+                resp = self._http().get(url, timeout=timeout, params=params)
+            except requests.RequestException:
+                if attempt == 2:
+                    raise
+                continue
+            if attempt == 2 or not (resp.status_code == 429 or resp.status_code >= 500):
+                return resp
+        raise AssertionError("unreachable")
 
     def _check(self, resp: requests.Response) -> requests.Response:
         if resp.status_code in (401, 403):
@@ -141,8 +179,8 @@ class WordPress:
     def _pages(self, kind: str, params: dict, per_page: int = 100, max_pages: int = 50, timeout: int = 120):
         """Every item of one REST listing, `per_page` per request (published only)."""
         for page in range(1, max_pages + 1):
-            resp = self.session.get(f"{self.base}/{kind}", timeout=timeout, params={
-                **params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"})
+            resp = self._listing(kind, {**params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"},
+                                 timeout)
             if resp.status_code == 400 and page > 1:     # WordPress: page number past the last page
                 break
             items = self._check(resp).json()
@@ -151,11 +189,50 @@ class WordPress:
             if len(items) < per_page or (total and str(total).isdigit() and page >= int(total)):
                 break
 
+    def _page(self, kind: str, params: dict, per_page: int, page: int, timeout: int = 120) -> tuple[list, int | None]:
+        """One page of a REST listing (every status it returns) and X-WP-TotalPages; ([], None) past the last page."""
+        resp = self._listing(kind, {**params, "per_page": per_page, "page": page, "status": "publish", "context": "edit"},
+                             timeout)
+        if resp.status_code == 400 and page > 1:
+            return [], None
+        items = self._check(resp).json()
+        total = resp.headers.get("X-WP-TotalPages")
+        return items, (int(total) if total and str(total).isdigit() else None)
+
     def all_posts(self, per_page: int = 100, max_pages: int = 50):
-        """Every published post and page with its raw content, `per_page` per request."""
-        for kind in ("posts", "pages"):
-            for item in self._pages(kind, {"_fields": self.FIELDS}, per_page, max_pages):
-                yield self._as_post(kind, item)
+        """Every published post and page with its raw content, `per_page` per request. With read_workers > 1 the first
+        page of posts and of pages are read at once, then every further page X-WP-TotalPages names, read_workers at a
+        time (a full read of 337 posts took 119 s one page after another on 2026-12-09); the order is the same. A site
+        that takes 2 requests at a time or fewer (a slow server) is read one page after another. Each page is asked
+        once more after a timeout or a 5xx before the read fails."""
+        workers = max(1, int(self.read_workers or 1))
+        if workers <= 2:
+            for kind in ("posts", "pages"):
+                for item in self._pages(kind, {"_fields": self.FIELDS}, per_page, max_pages):
+                    yield self._as_post(kind, item)
+            return
+        from .http import pmap
+        params = {"_fields": self.FIELDS}
+        kinds = ("posts", "pages")
+        firsts = dict(zip(kinds, pmap(lambda k: self._page(k, params, per_page, 1), kinds, workers=min(2, workers))))
+        rest = [(k, p) for k in kinds for p in range(2, min(firsts[k][1] or 1, max_pages) + 1)
+                if len(firsts[k][0]) >= per_page]
+        pages = dict(zip(rest, pmap(lambda kp: self._page(kp[0], params, per_page, kp[1])[0], rest, workers=workers)))
+        for kind in kinds:
+            items, total = firsts[kind]
+            chunks = [items] + [pages[(kind, p)] for p in range(2, min(total or 1, max_pages) + 1) if (kind, p) in pages]
+            for chunk in chunks:
+                yield from (self._as_post(kind, i) for i in chunk if i.get("status") == "publish")
+            if total is None and len(items) >= per_page:     # no page count: the rest one page after another
+                for item in self._pages_from(kind, params, per_page, max_pages, 2):
+                    yield self._as_post(kind, item)
+
+    def _pages_from(self, kind: str, params: dict, per_page: int, max_pages: int, start: int):
+        for page in range(start, max_pages + 1):
+            items, total = self._page(kind, params, per_page, page)
+            yield from (i for i in items if i.get("status") == "publish")
+            if len(items) < per_page or (total and page >= total):
+                break
 
     def post_index(self, per_page: int = 100, max_pages: int = 100):
         """The cheap listing: {"kind", "id", "link", "modified", "modified_gmt"} of every published post and page, no
@@ -183,7 +260,7 @@ class WordPress:
                 yield self._as_post(kind, item)
 
     def get(self, kind: str, post_id: int) -> dict | None:
-        resp = self.session.get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": self.FIELDS}, timeout=40)
+        resp = self._http().get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": self.FIELDS}, timeout=40)
         if resp.status_code == 404:
             return None
         item = self._check(resp).json()
@@ -256,7 +333,7 @@ class WordPress:
         body: dict = {"content": content}
         if keep_modified and "keep_modified" in self.helper_features():
             body["aeo_keep_modified"] = True
-        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content,modified"},
+        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content.raw,modified"},
                                              json=body, timeout=60))
         item = resp.json()
         self.last_modified = item.get("modified")
