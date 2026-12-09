@@ -449,6 +449,11 @@ def main(argv=None) -> int:
     if args.wordpress or args.wordpress_file:
         only += [wp_name(s.domain) for s in cfg.sites if s.wordpress]
     items = [s for s in catalogue(cfg) if not only or s.name in only]
+    # the owner decided not to use any AI provider (sites.yaml ai.provider none): the AI keys are never asked for,
+    # unless named with --only; --check shows them as not used
+    ai_keys = {"OPENAI_API_KEY", "PERPLEXITY_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"}
+    not_used = [s for s in items if getattr(cfg, "ai_off", False) and s.name in ai_keys and not (args.only and s.name in args.only)]
+    items = [s for s in items if s not in not_used]
     if args.wordpress_file:
         try:
             from_file, notes = read_wp_file(args.wordpress_file, [s.domain for s in cfg.sites if s.wordpress])
@@ -470,6 +475,8 @@ def main(argv=None) -> int:
                 group = s.group
                 print(group)
             print(f"  {'set    ' if s.name in have else 'missing'}  {s.name:42} {s.unlocks}")
+        for s in not_used:
+            print(f"  not used  {s.name:40} AI provider: not used (owner decision, sites.yaml ai.provider none)")
         print(f"\n  {'set    ' if 'AEO_BYPASS_TOKEN' in have else 'missing'}  {'AEO_BYPASS_TOKEN':42} crawler check past Cloudflare bot challenges")
         cache: dict[str, set[str]] = {}
         for name in sorted(SHARED):

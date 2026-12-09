@@ -1914,6 +1914,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
         except Exception as exc:   # never stops the refresh step
             out["tier_a_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
             ctx.log(f"[{site.domain}] tier A owner drafts FAILED: {out['tier_a_error']}")
+    if draft_new and not held and getattr(ctx.cfg, "ai_off", False):
+        out["drafting"] = "not used (owner decision)"
     if draft_new and getattr(ctx.drafter, "limit_reached", False) is True:
         out["drafting"] = "limit reached"
     pending = evidence_followups(ctx, site)

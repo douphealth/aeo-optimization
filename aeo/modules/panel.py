@@ -141,7 +141,8 @@ def usable(candidates: list[dict], active: list[dict]) -> list[dict]:
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     reg = ensure(site, ctx.cfg.questions_per_site, day)
-    if not ctx.cfg.live_engines:      # nothing measures the panel: changing it would only move a baseline that does not exist
+    no_ai = bool(getattr(ctx.cfg, "ai_off", False))
+    if not no_ai and not ctx.cfg.live_engines:      # nothing measures the panel: changing it would only move a baseline that does not exist
         note = "no answer engines configured: no question is measured, so the panel is left as it is"
         reg.setdefault("run_notes", []).insert(0, f"{day}: {note}")
         reg["run_notes"] = reg["run_notes"][:50]
@@ -149,7 +150,9 @@ def run(ctx: Ctx, site: Site) -> dict:
         store.log_run("panel", site.domain, note, day)
         return {"proposals": 0, "skipped": note}
     active = reg.get("questions", [])
-    engines = max(len(ctx.cfg.live_engines), 1)
+    # no AI provider (owner decision): no engine asks the panel, so its questions cost nothing; they are the site's
+    # buyer language for the keyless Reddit research and the demand briefs, and proposals come from Search Console
+    engines = 0 if no_ai else max(len(ctx.cfg.live_engines), 1)
     # quota: the tracker's daily budget is shared across sites
     share = ctx.cfg.daily_answer_budget / max(len(ctx.cfg.sites), 1)
     per_day_now = min(len(active) * engines, share)
@@ -219,7 +222,9 @@ def run(ctx: Ctx, site: Site) -> dict:
     reg.setdefault("proposals", []).insert(0, block)
     save_registry(site, reg)
     lines = ['Reply "approve 1,3", "approve all" or "skip". Nothing changes until you do.',
-             f"Panel refresh — {store.fmt_short(day)} · {len(proposals)} proposals · quota after: {projected}/{quota}"]
+             f"Panel refresh — {store.fmt_short(day)} · {len(proposals)} proposals · "
+             + ("buyer questions from Search Console for Reddit research and demand briefs (AI answers not used: owner decision)"
+                if no_ai else f"quota after: {projected}/{quota}")]
     for i, p in enumerate(proposals, 1):
         quote = " ".join(p["from"].split()[:6])
         old = f'"{p["old"]}" → ' if p.get("old") else ""

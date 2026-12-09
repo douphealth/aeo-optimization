@@ -14,6 +14,9 @@ report["sites"][<domain>] (every object there but "wordpress" is a source row wi
 lists the overdue ones.
 Drafting (report["drafting"], from llm.status()): whether any AI provider is set up for drafting, which ones, the
 model each tier would use first, and whether web search (Anthropic only) is available. Names only, never values.
+AI (report["ai"], Config.ai_record): the portfolio's AI setting. With sites.yaml `ai: {provider: none}` (owner decision
+2026-12-09) AI features are "not used (owner decision)": no AI key is a problem, a step or a to-do, and an open action
+that asks for one is closed (close_ai_key_asks).
 Secrets are only ever checked for presence, never read out.
 """
 from __future__ import annotations
@@ -40,6 +43,8 @@ INSPECTION_MIN = 20        # inspected sitemap URLs needed before URL Inspection
 # the most days old each source may be before it is overdue: publish-index runs daily, URL Inspection re-asks every
 # 6-12 days per URL (newest answer within a week), Search Console lags 2-3 days, GA4 and Bing pull daily
 CADENCE_DAYS = {"publish_index": 1, "url_inspection": 7, "gsc": 5, "ga4": 3, "bing": 3}
+AI_KEY_ASK = re.compile(r"\b(?:ANTHROPIC|OPENAI|GEMINI|GOOGLE|PERPLEXITY)_API_KEY\b|\b(?:AI|Claude|OpenAI|Gemini|Perplexity|"
+                        r"answer[- ]engine|drafting)\s+(?:provider\s+|API\s+)?key\b", re.I)
 CADENCE_LABEL = {"publish_index": "publish-index state", "url_inspection": "URL Inspection", "gsc": "Search Console",
                  "ga4": "GA4", "bing": "Bing Webmaster"}
 
@@ -224,6 +229,21 @@ def index_loss_text(lost: list[tuple[str, dict]], today: date | None = None) -> 
             "a recrawl of the most valuable URLs in Search Console by hand (per-URL list: indexation report)")
 
 
+def close_ai_key_asks(today: date, decision: str = "") -> int:
+    """Close every open action that asks the owner for an AI provider key (AI_KEY_ASK): the owner decided not to add
+    one (sites.yaml ai.provider none). Returns how many were closed."""
+    rows = store.actions()
+    n = 0
+    for r in rows:
+        if r.get("status") != "done" and AI_KEY_ASK.search(str(r.get("action", ""))):
+            r["status"], r["done"] = "done", str(today)
+            r["evidence"] = (str(r.get("evidence", "")) + f" · done: AI not used (owner decision{', ' + decision if decision else ''})").strip(" ·")
+            n += 1
+    if n:
+        store.save_actions(rows)
+    return n
+
+
 def run(cfg: Config, sites, today: date, log=print) -> dict:
     env = {k: bool(os.environ.get(k, "").strip()) for k in SECRETS}
     old = store.read_json(store.data("connections.json"), {}) or {}
@@ -234,8 +254,14 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     old_fresh = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
     # inbox: owner DMs can reach the "AEO inbox" issue in this run (GitHub Actions with its token), which counts as a
     # delivery channel for "Unlock next" when no Telegram/Slack/Discord owner channel is set
+    off = bool(getattr(cfg, "ai_off", False))
     report = {"checked": str(today), "secrets_in_this_run": env, "inbox": notify.inbox_available(), "drafting": llm.status(),
-              "problems": [], "sites": {}}
+              "ai": cfg.ai_record() if hasattr(cfg, "ai_record") else {"provider": "auto", "off": False}, "problems": [], "sites": {}}
+    if off:
+        report["drafting"].update(available=False, providers=[], mode="none", not_used="owner decision")
+        closed = close_ai_key_asks(today, getattr(cfg, "ai_decision", ""))
+        if closed:
+            log(f"doctor: closed {closed} open action(s) asking for an AI key: AI not used (owner decision)")
     fresh: dict[str, dict] = {}
     for d, v in old_sites.items():
         if d not in known or not isinstance(v, dict):
@@ -297,8 +323,11 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
                 + (f", {len(rows) - len(aged)} with none" if len(aged) < len(rows) else ""))
     if not problems and not overdue:
         log(f"doctor: search data fresh on all {len(sites)} sites")
-    return {"problems": len(problems), "stale_sources": len(overdue),
-            "api": {k: v for k, v in env.items() if k in ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY")}}
+    out = {"problems": len(problems), "stale_sources": len(overdue),
+           "api": {k: v for k, v in env.items() if k in ("GSC_SERVICE_ACCOUNT_JSON", "BING_API_KEY")}}
+    if off:
+        out["ai"] = "not used (owner decision)"
+    return out
 
 
 def freshness_line(domain: str, today: date | None = None) -> str:

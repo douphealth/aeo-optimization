@@ -14,6 +14,11 @@ from urllib.parse import urlsplit
 
 import yaml
 
+# sites.yaml `ai: {provider: ...}`: "none" = the owner decided not to use any AI provider (2026-12-09): no answer
+# engine is asked, nothing is drafted, and no AI key is ever shown as a step, gap or to-do, even when one is set.
+# "auto" (the default when the block is missing) = use whichever provider keys are set.
+AI_PROVIDERS = ("auto", "none")
+
 
 @dataclass
 class Engine:
@@ -31,6 +36,9 @@ class Engine:
     @property
     def available(self) -> bool:
         if not self.enabled:
+            return False
+        from . import llm
+        if llm.ai_off():          # the portfolio's ai.provider is none: a key in the environment does not count
             return False
         if self.provider == "gemini" and os.environ.get("GOOGLE_API_KEY"):
             return True
@@ -128,6 +136,18 @@ class Config:
     non_substantive_daily_cap: int = 5
     user_agent: str = "Mozilla/5.0 (compatible; AEO-Engine/1.0; +https://github.com/douphealth/aeo-optimization)"
     raw: dict = field(default_factory=dict)
+    ai_provider: str = "auto"           # sites.yaml ai.provider (AI_PROVIDERS)
+    ai_decision: str = ""               # sites.yaml ai.decision: who decided and when, shown with "not used"
+
+    @property
+    def ai_off(self) -> bool:
+        """The owner decided not to use any AI provider (ai.provider: none): AI steps skip, nothing asks for a key."""
+        return self.ai_provider == "none"
+
+    def ai_record(self) -> dict:
+        """What the doctor's record and the dashboard show about AI: {"provider", "off", "label", "decision"}."""
+        return {"provider": self.ai_provider, "off": self.ai_off, "decision": self.ai_decision,
+                "label": "not used (owner decision)" if self.ai_off else ""}
 
     def site(self, domain: str) -> Site:
         domain = domain.lower().removeprefix("www.")
@@ -155,6 +175,8 @@ class Config:
 
     @property
     def live_engines(self) -> list[Engine]:
+        if self.ai_off:
+            return []
         return [e for e in self.engines if e.available]
 
 
@@ -174,6 +196,12 @@ def load(path: str | Path = "sites.yaml") -> Config:
     engines = [Engine(name=name, **(spec or {})) for name, spec in (raw.get("engines") or {}).items()]
     answers = raw.get("answers", {}) or {}
     drafting = raw.get("drafting", {}) or {}
+    ai = raw.get("ai") or {}
+    if not isinstance(ai, dict):
+        raise ValueError("ai in sites.yaml must be a mapping such as {provider: none}")
+    provider = str(ai.get("provider") or "auto").strip().lower()
+    if provider not in AI_PROVIDERS:
+        raise ValueError(f"ai.provider in sites.yaml must be one of {', '.join(AI_PROVIDERS)}, not {ai.get('provider')!r}")
     return Config(
         sites=sites,
         engines=engines,
@@ -190,6 +218,8 @@ def load(path: str | Path = "sites.yaml") -> Config:
         submit_to_index=bool(raw.get("submit_to_index", False)),
         non_substantive_daily_cap=_count(raw.get("non_substantive_daily_cap", 5), "non_substantive_daily_cap"),
         raw=raw,
+        ai_provider=provider,
+        ai_decision=str(ai.get("decision") or "").strip(),
     )
 
 

@@ -539,7 +539,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     # Claude drafts paste-ready titles and descriptions for the top CTR fixes
     drafted = 0
-    for it in [i for i in items if i["type"] == "ctr_opportunity"][:5]:
+    # no drafting provider (or the owner's no-AI setting): no draft, no call
+    for it in [i for i in items if i["type"] == "ctr_opportunity"][:5] if getattr(ctx.drafter, "available", False) else []:
         row = audit_rows.get(norm_url(it["page"]), {})
         d = ctx.drafter.json(
             "You write search result titles and meta descriptions for a content website. Be factual and specific; no clickbait, no claims the page does not support, no dates unless given.",

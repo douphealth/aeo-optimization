@@ -10,8 +10,19 @@ owner: owner                     # the label used for owner actions; DMs go only
 search_data_repo: douphealth/amazon-optimization
 search_country: ""               # e.g. "usa" to filter the weekly report's Google numbers; "" = all countries
 
+# AI providers. provider: none = the owner decided not to use any AI provider (no Anthropic, OpenAI, Gemini or
+# Perplexity key). The engine then runs without one and shows AI features as "not used (owner decision)", never as a
+# missing key or a to-do: the answer tracker, citation hunt, AI drafts (refresh, demand, Reddit replies, titles) and the
+# AI parts of alert, panel and compare skip with one line; AI visibility is measured from GA4 AI-assistant sessions,
+# Bing's AI Performance export and the crawler's AI-bot checks; Tier A's answer-first summary is an extractive quick
+# answer (sentences copied from the page). A key set later changes nothing until this says provider: auto (use
+# whichever keys are set). README "No-AI mode".
+ai:
+  provider: none
+  decision: "owner, 2026-12-09"
+
 # AI answer engines the tracker asks the panel questions. Each runs only while its API key secret is
-# set. Model ids verified against the providers' docs on 2026-11-28.
+# set (and ai.provider is not none). Model ids verified against the providers' docs on 2026-11-28.
 engines:
   chatgpt:    {provider: openai,     model: gpt-6-luna}        # OPENAI_API_KEY  (Responses API + web_search)
   perplexity: {provider: perplexity, model: fast}              # PERPLEXITY_API_KEY (Agent API, effort "fast")

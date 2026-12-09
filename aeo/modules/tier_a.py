@@ -942,7 +942,7 @@ def _aligned(s: str, page_sents: list[str], title: str) -> str:
     return ""
 
 
-def grounding_problem(summary: str, page: str, title: str = "") -> str:
+def grounding_problem(summary: str, page: str, title: str = "", min_sentences: int = 2) -> str:
     """Why the summary may not go on the page ('' when it may): 2-3 sentences, at most SUMMARY_MAX_WORDS words, every
     number, quantity, date, proper noun, brand and URL in the page's own text (or its title), no comparative,
     superlative or claim word the page does not use, no first person, no markup; and every sentence restates one page
@@ -959,8 +959,8 @@ def grounding_problem(summary: str, page: str, title: str = "") -> str:
     if len(words) > SUMMARY_MAX_WORDS:
         return f"{len(words)} words (at most {SUMMARY_MAX_WORDS})"
     n = len(sentences(s))
-    if not 2 <= n <= 3:
-        return f"{n} sentences (2-3)"
+    if not min_sentences <= n <= 3:
+        return f"{n} sentences ({min_sentences}-3)"
     if re.search(r"\bin this (?:article|guide|post|page)\b", s, re.I):
         return "filler ('in this article')"
     if FIRST_PERSON_ANY.search(s):
@@ -1051,6 +1051,186 @@ def draft_summary(ctx: Ctx, url: str, title: str, question: str, page: str) -> t
         return "", "no draft", by
     problem = grounding_problem(text, page, title)
     return ("" if problem else text), problem, by
+
+
+# ---------------- extractive quick answer (no AI provider: owner decision 2026-12-09) ----------------
+
+QUICK_MAX_WORDS = SUMMARY_MAX_WORDS     # the quick answer: 1-2 consecutive page sentences, at most this many words
+QUICK_SENT_WORDS = (6, 45)              # words in one sentence of it
+QUICK_TRIES = 12                        # posts read for a quick answer per site per run, at most
+# a title or H1 that asks a question, or names one by its shape ("X vs Y", "how to", "meaning", "causes", ...)
+ASKS = re.compile(r"\?|^\s*(?:how|what|why|when|where|which|who|whose|can|could|should|would|will|is|are|was|were|do|does|"
+                  r"did|has|have)\b|\b(?:how to|how much|how long|how often|how many|vs\.?|versus|difference|meaning|means|"
+                  r"explained|definition|guide|step[- ]by[- ]step|ways to|tips|reasons?|causes?|signs|symptoms|benefits|"
+                  r"cost|price|worth it|types of|best|care|troubleshoot\w*|fix(?:es|ing)?|problems?|ideas|what is|"
+                  r"why do|need to know)\b", re.I)
+QUICK_GENERIC = {"guide", "complete", "ultimate", "everything", "know", "need", "tips", "ways", "best", "top", "easy",
+                 "simple", "beginners", "beginner", "step", "steps", "explained", "full", "quick", "detailed", "smart",
+                 "expert", "proven", "essential", "update", "updated", "new", "help", "helpful", "plus", "faq", "faqs", "vs", "versus",
+                 "2023", "2024", "2025", "2026", "2027"}
+# what a quick answer never copies: a question, the author (first person), a negated or myth claim, a disclaimer or
+# affiliate note, an author bio, an aside about the page itself, a sentence that points back to one before it
+QUICK_MYTH = re.compile(r"\bmyths?\b|misconception|contrary to|people (?:often )?(?:think|believe|assume)|commonly (?:thought|believed)|"
+                        r"it'?s a common belief|rumou?r", re.I)
+QUICK_DISCLAIMER = re.compile(r"disclaim|affiliate|commission|as an amazon associate|sponsored|we may earn|may earn|"
+                              r"(?:medical|legal|financial|professional) advice|consult (?:a|an|your)|for informational purposes|"
+                              r"this (?:post|article|page) (?:may )?contains?|paid link|partner link|privacy policy|terms of", re.I)
+QUICK_BIO = re.compile(r"about the author|(?:is|am) a (?:writer|blogger|editor|author|founder|journalist|freelance)|"
+                       r"years of experience|holds? a (?:degree|certificat)|has written|writes about|lives in", re.I)
+QUICK_ASIDE = re.compile(r"\bin this (?:article|guide|post|page|blog|review|piece)\b|\bthis (?:article|guide|post|page)\b|"
+                         r"\bread on\b|keep reading|\blet'?s\b|\blet us\b|\bbelow\b|\babove\b|the following|\bclick\b|check out|"
+                         r"\bscroll\b|table of contents|stay tuned|you'?ll (?:learn|find|discover)|we'?ll|\bsee (?:our|the) "
+                         r"|\bfor more\b|\blearn more\b|\bsubscribe\b|\bnewsletter\b|\bdownload\b|\bbuy\b|\bshop\b|"
+                         r"\bdeal\b|\bdiscount\b|\bcoupon\b|\bprice(?:s|d)?\b|\$\d", re.I)
+QUICK_BACKREF = re.compile(r"^(?:this|that|these|those|it|it's|its|they|their|them|he|she|his|her|here|there|so|but|and|or|"
+                           r"also|however|then|thus|therefore|plus|additionally|moreover|furthermore|yet|still|instead|"
+                           r"otherwise|such|both|another|other|similarly|likewise|again|as a result|in addition|for example|"
+                           r"for instance|in fact|of course|first|second|third|finally|next|lastly|meanwhile|now|well|yes|no|"
+                           r"ok|okay|oh|sure|which|whose|whereas|while|although|though|because|since|unless|if|when|once|"
+                           r"after|before)\b", re.I)
+# a section whose heading only announces the answer ("Quick answer", "Short answer", "TL;DR", "In short")
+QUICK_ANSWER_HEAD = re.compile(r"^\W*(?:the\s+)?(?:quick|short|direct|simple|brief)\s+answer\b|^\W*tl;?\s*dr\b|^\W*in short\b|"
+                               r"^\W*(?:the\s+)?bottom line\b|^\W*at a glance\b|^\W*(?:summary|overview)\W*$", re.I)
+QUICK_SECTION_SKIP = re.compile(r"myth|misconception|disclaim|disclosure|about (?:the )?author|about us|\bbio\b|references|"
+                                r"sources|citations|related (?:posts|articles|reading)|further reading|comments|"
+                                r"product|reviews?\b|pros\b|cons\b|verdict|price|deal", re.I)
+
+
+def _qterms(text: str) -> set[str]:
+    """The content words of a title, H1 or query, lemmatised, without words that only frame it ("guide", "best")."""
+    return {_stem(w) for w in _content(text) if w not in QUICK_GENERIC and _stem(w) not in QUICK_GENERIC}
+
+
+def asks_question(title: str, h1: str = "", question: str = "") -> bool:
+    """The title or H1 asks a question or implies one by its shape; or the audit's question for the page is a search
+    query other than the title (the question its lead should answer)."""
+    if ASKS.search(title or "") or ASKS.search(h1 or ""):
+        return True
+    q = " ".join(str(question or "").split()).lower()
+    return bool(q) and q not in (str(title or "").lower(), str(h1 or "").lower()) and len(_qterms(q)) >= 2
+
+
+def _sentence_ok(sent: str, raw_span: str, first: bool) -> str:
+    """Why this page sentence may not be (part of) a quick answer ('' when it may)."""
+    n = len(sent.split())
+    if not QUICK_SENT_WORDS[0] <= n <= QUICK_SENT_WORDS[1]:
+        return "length"
+    if sent.rstrip().endswith("?") or sent.rstrip().endswith(":") or not sent.rstrip()[-1:] in ".!":
+        return "question or not a full sentence"
+    if FIRST_PERSON_ANY.search(sent):
+        return "first person"
+    if NEGATION_ANY.search(sent) or QUICK_MYTH.search(sent):
+        return "negated or myth claim"
+    if QUICK_DISCLAIMER.search(sent) or disclosure(sent):
+        return "disclaimer"
+    if QUICK_BIO.search(sent):
+        return "bio"
+    if QUICK_ASIDE.search(sent) or URLISH.search(sent) or any(q in sent for q in QUOTE_CHARS):
+        return "aside, address or quotation"
+    if first and QUICK_BACKREF.search(sent.strip()):
+        return "points back to a sentence before it"
+    from .refresh import TAGS
+    if "[" in raw_span or any(m.group(2).lower() not in INLINE_OK for m in TAGS.finditer(raw_span)):
+        return "link or markup"
+    return ""
+
+
+def quick_answer(raw: str, title: str, question: str = "", queries=(), h1: str = "") -> tuple[str, str, dict]:
+    """(text, why not, info): the extractive quick answer for a post (owner decision 2026-12-09: no AI provider). 1-2
+    consecutive sentences copied verbatim from one paragraph of the page's own running text (Tier A's _paragraphs:
+    no callout, box, quote, list, table, image, affiliate link, shortcode or results section; never in a section about
+    myths, disclaimers, the author, products, prices or sources) that best answer the title: the most content words
+    shared with the title/H1 and the audit's question (at least half, and 2 when there are 2 or more), then the page's
+    top Search Console queries, then an early place (the intro, or the start of a section whose heading shares the
+    title's words). Each sentence is a full statement of 6-45 words, at most QUICK_MAX_WORDS together, with no first
+    person, question, negation, myth, disclaimer, bio, aside about the page, address, quotation, link or markup, and the
+    first never points back to a sentence before it, and it stands early (the intro, or the start of a section that asks
+    the title's question or announces the answer) unless it carries every word of the question. The page's very first
+    sentence is no quick answer: it opens the page already. Because the text is copied, grounding_problem passes against
+    the paragraph it came from (checked here: a failure is a bug and the page is skipped). info: {"paragraph", "section", "score", "overlap", "tested"}."""
+    from . import refresh as R
+    from .fixer import mask
+    info: dict = {"tested": 0}
+    if not asks_question(title, h1, question):
+        return "", "the title asks no question", info
+    want = _qterms(f"{title} {h1}") | _qterms(question)
+    tq = _qterms(question) or _qterms(title)
+    if not tq:
+        return "", "the title has no content words to answer", info
+    query_terms = [t for t in (_qterms(q) for q in queries or ()) if len(t) >= 2][:5]
+    masked = mask(raw)
+    tree = R.blocks(raw)
+    heads = [(m.start(), R.visible(raw, m.start(), m.end(), masked)[0].strip(), int(m.group(1)))
+             for m in R.HEADING.finditer(masked)]
+    h1_at = next((at for at, _, lvl in heads if lvl == 1), -1)
+    paras = [p for p in _paragraphs(raw, masked, tree, [(at, t) for at, t, _ in heads]) if p["s"] > h1_at]
+    if not paras:
+        return "", "no paragraph of running text", info
+    words_before = 0
+    best = None
+    seen_in_section: dict[int, int] = {}
+    for i, p in enumerate(paras):
+        above = [(at, t) for at, t, lvl in heads if at < p["s"] and lvl > 1]
+        sec_at, sec = above[-1] if above else (-1, "")
+        nth = seen_in_section.get(sec_at, 0)
+        seen_in_section[sec_at] = nth + 1
+        start_words = words_before
+        words_before += len(p["text"].split())
+        if not p["eligible"] or (sec and QUICK_SECTION_SKIP.search(sec)):
+            continue
+        # a section that asks the title's question: it shares the title's words and adds at most one of its own
+        # ("Philodendron Red Emerald Humidity Needs" is about humidity, not the care guide the title promises)
+        sec_terms = _qterms(sec)
+        sec_match = bool(QUICK_ANSWER_HEAD.search(sec)) or (
+            len(sec_terms & tq) >= min(2, len(tq)) and len(sec_terms - want) <= 1)
+        early = (not sec and nth < 3) or (sec_match and nth < 2)
+        sents = [(a, z, p["text"][a:z].strip()) for a, z in p["sents"]]
+        offs = [len(p["text"][:a].split()) for a, _ in p["sents"]]
+        for k, (a, z, sent) in enumerate(sents):
+            info["tested"] += 1
+            raw_span = raw[p["pos"][a]:_raw_end(raw, p["pos"][z - 1])] if z > a else ""
+            if _sentence_ok(sent, raw_span, True):
+                continue
+            if start_words + offs[k] == 0:      # the page's first sentence: it opens the page already
+                continue
+            blocks = [[sent]]
+            if k + 1 < len(sents):
+                a2, z2, nxt = sents[k + 1]
+                span2 = raw[p["pos"][a2]:_raw_end(raw, p["pos"][z2 - 1])] if z2 > a2 else ""
+                if not _sentence_ok(nxt, span2, False) and len(sent.split()) + len(nxt.split()) <= QUICK_MAX_WORDS:
+                    blocks.append([sent, nxt])
+            for blk in blocks:
+                text = " ".join(blk)
+                have = _stems(text)
+                hit = {t for t in tq if t in have}
+                if len(hit) < (2 if len(tq) >= 2 else 1) or len(hit) * 2 < len(tq):
+                    continue
+                # where it stands: early (the intro, or the start of a section that asks the title's question), or it
+                # carries every word of the question; a fact from deep in a side section answers a different question
+                if not early and len(hit) < len(tq):
+                    continue
+                extra = len({t for t in want if t in have} - hit)
+                qfit = max((len(t & have) / len(t) for t in query_terms), default=0.0)
+                # a second sentence only when it adds a title or query word the first lacks
+                if len(blk) == 2 and not (({t for t in want if t in _stems(blk[1])} - _stems(blk[0]))
+                                          or any((t & _stems(blk[1])) - _stems(blk[0]) for t in query_terms)):
+                    continue
+                score = (2.0 * len(hit) / len(tq) + 0.25 * extra + qfit + (0.6 if early else 0.0) + (0.3 if sec_match else 0.0)
+                         + 0.4 / (1 + i) - (0.1 if len(blk) == 2 else 0.0))
+                if best is None or score > best[0]:
+                    best = (score, text, p["text"], {"paragraph": i, "section": sec[:120], "score": round(score, 2),
+                                          "overlap": f"{len(hit)}/{len(tq)}", "sentences": len(blk)})
+    if best is None:
+        return "", "no sentence of the page's own prose answers the title", info
+    _, text, para, where = best
+    info.update(where)
+    # copied text always passes: checked against the paragraph it was copied from (the page's own text there; the whole
+    # page's text runs a heading into the sentence after it). A failure here is a bug, and nothing is written.
+    problem = "" if text in para else "not a verbatim copy of the paragraph"
+    problem = problem or grounding_problem(text, para, title, min_sentences=1)
+    if problem:
+        return "", f"grounding check failed on copied text: {problem}", info
+    return text, "", info
 
 
 def summary_html(text: str, gutenberg: bool) -> str:
@@ -1480,11 +1660,18 @@ def _record_id(site: Site, post_id, day: date) -> str:
     return f"ta-{stem}-{post_id}-{day:%Y%m%d}"
 
 
+def extractive(ctx: Ctx) -> bool:
+    """The answer-first summary is the extractive quick answer (quick_answer), not an AI draft: the owner decided not
+    to use any AI provider (sites.yaml ai.provider none)."""
+    return bool(getattr(ctx, "ai_off", False) or getattr(getattr(ctx, "cfg", None), "ai_off", False))
+
+
 def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = True,
               owner_room: bool = True) -> tuple[str, list[dict], dict | None, str, bool]:
     """(new raw, edit records, a refresh spec for the owner or None, why nothing, whether a summary was asked of the
-    drafting provider) for one fresh post. `summary_ok` False: claims only, no AI call. `owner_room` False: today's
-    drafts are used up, so no summary is drafted for a page whose summary would go to the owner (YMYL or product)."""
+    drafting provider, or looked for in the page's text) for one fresh post. `summary_ok` False: claims only, no AI
+    call. `owner_room` False: today's drafts are used up, so no summary is drafted for a page whose summary would go to
+    the owner (YMYL or product). Under the no-AI setting the summary is the extractive quick answer (quick_answer)."""
     from . import refresh as R
     raw = post["raw"]
     cp = claim_plan(raw, post.get("title") or cand.get("title", ""))
@@ -1509,7 +1696,13 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
     notes = [why] if why else []
     tried = False
     title = post.get("title") or cand.get("title", "")
-    if summary_ok and cand.get("summary") and not opens_with_answer(new, cand.get("question") or title):
+    opens = summary_ok and cand.get("summary") and opens_with_answer(new, cand.get("question") or title)
+    if opens:
+        # the audit's finding is older than the post: nothing to add, and the page is not read again for
+        # SUMMARY_RETRY_DAYS (a morning would otherwise re-read every such page before it reached one to change)
+        notes.append("summary: the page already opens with an answer")
+        note_summary_failure(site.domain, cand["url"], ctx.day, "the page already opens with an answer")
+    elif summary_ok and cand.get("summary"):
         _, spot = place_summary(new, "x")
         page = R.page_text(new)
         h2s = [R.visible(m.group(0))[0].strip() for m in re.finditer(r"<h2\b[^>]*>.*?</h2\s*>", new, re.I | re.S)]
@@ -1517,19 +1710,27 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
                                               headings=h2s, body=page)[0] or is_product(title, cand.get("h1", ""), cand["url"], raw)[0]
         if spot:
             notes.append(f"summary: {spot}")
+            note_summary_failure(site.domain, cand["url"], ctx.day, spot)    # a layout does not change by tomorrow
         elif guarded and not owner_room:
             notes.append("summary: the page's summary would wait for the owner and today's drafts are used up")
         else:
             tried = True
-            text, problem, by = draft_summary(ctx, cand["url"], title, cand.get("question", ""), page)
+            quick = extractive(ctx)
+            if quick:
+                text, problem, qinfo = quick_answer(new, title, cand.get("question", ""), cand.get("queries", ()),
+                                                    cand.get("h1", ""))
+                by = None
+            else:
+                text, problem, by = draft_summary(ctx, cand["url"], title, cand.get("question", ""), page)
             ymyl, term = is_ymyl(title, cand.get("h1", ""), cand["url"], cand.get("categories", ()), headings=h2s,
                                  body=page, summary=text)
             product, pwhy = is_product(title, cand.get("h1", ""), cand["url"], raw, text)
             if text and (ymyl or product):
                 topic = f"its topic is YMYL (\"{term}\")" if ymyl else f"it is {pwhy}" if pwhy.startswith("a ") else pwhy
                 owner_spec = {"url": cand["url"], "post_id": post["id"], "label": "tier a summary", "why": (
-                    f"Answer-first summary built only from the page's own text. It waits for your fact check because "
-                    f"{topic} (Tier A publishes summaries on its own only on other pages)."),
+                    (f"Quick answer: {len(sentences(text))} sentence(s) copied word for word from the page's own text, "
+                     f"placed at the top. " if quick else "Answer-first summary built only from the page's own text. ")
+                    + f"It waits for your fact check because {topic} (Tier A publishes summaries on its own only on other pages)."),
                     "target_queries": [cand["question"]] if cand.get("question") else [],
                     "ops": [{"op": "insert_at_start", "match": "", "html": f"<p>{H.escape(text, quote=False)}</p>",
                              "required": True, "allow_drop": []}], "evidence_needed": [], "sources": [],
@@ -1545,12 +1746,30 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
                     e = {"type": "summary_added", "after": text}
                     if by:
                         e["drafted_by"] = by
+                    if quick:
+                        e.update(method="extractive", copied_from=qinfo)
                     edits.append(e)
             else:
                 notes.append(f"summary: {problem}")
                 if problem != "no drafting provider":
                     note_summary_failure(site.domain, cand["url"], ctx.day, problem)
     return new, edits, owner_spec, "; ".join(notes), tried
+
+
+def page_queries(domain: str, top: int = 5) -> dict[str, list[str]]:
+    """norm_url -> the page's top Search Console queries by impressions (Google, then Bing), for the quick answer."""
+    try:
+        from ..searchdata import load as load_search
+        sd = load_search(domain)
+    except Exception:
+        return {}
+    agg: dict[str, dict[str, float]] = {}
+    for q in list(getattr(sd, "queries", []) or []) + list(getattr(sd, "bing_queries", []) or []):
+        page, text = str(q.get("page") or ""), str(q.get("query") or "").strip().lower()
+        if page and text:
+            d = agg.setdefault(norm_url(page), {})
+            d[text] = d.get(text, 0.0) + float(q.get("impressions") or 0)
+    return {k: [t for t, _ in sorted(v.items(), key=lambda kv: (-kv[1], kv[0]))[:top]] for k, v in agg.items()}
 
 
 def held(ctx: Ctx, site: Site) -> bool:
@@ -1598,7 +1817,11 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
         rows = history(site.domain)
         used = attempts_today(rows, ctx.day)
         mine = own_edits(site, ctx.day, rows)
-        drafted = tries = 0
+        drafted = tries = quick_tries = 0
+        quick = extractive(ctx)
+        if quick:
+            queries = page_queries(site.domain)
+            cands = [{**c, "queries": queries.get(norm_url(c["url"]), [])} for c in cands]
         # AI: this site's share of the run's budget (the refresh drafts after this keep theirs), the run's clock
         ai_start, share = R.ai_used(ctx), R.ai_share(ctx)
         summary_cap = min(SUMMARY_TRIES, max(0, share - R.drafts_per_day(ctx.cfg)))
@@ -1628,8 +1851,11 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
                     + "today's date-moving saves are used up (non_substantive_daily_cap)"})
                 break
             room = owner_room()
-            summary_ok = (ctx.drafter.available and tries < summary_cap and R.ai_time_left()
-                          and R.ai_used(ctx) - ai_start < share and not (cand["ymyl"] and not room))
+            if quick:     # no AI provider (owner decision): the quick answer costs no AI budget, only page reads
+                summary_ok = quick_tries < QUICK_TRIES and not (cand["ymyl"] and not room)
+            else:
+                summary_ok = (ctx.drafter.available and tries < summary_cap and R.ai_time_left()
+                              and R.ai_used(ctx) - ai_start < share and not (cand["ymyl"] and not room))
             if not cand["claims"] and not summary_ok:
                 continue                  # a summary-only page needs a provider (and this run's AI budget)
             reason = _sibling_hold(site, cand["url"], ctx.day) or _own_hold(mine, cand["url"])
@@ -1655,7 +1881,13 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
                 cand = {**cand, **_topic(wp, post, cand)}   # the post's categories count too (a summary only)
             summary_ok = summary_ok and not (cand["ymyl"] and not room)
             new, edits, owner_spec, note, tried = plan_page(ctx, site, cand, post, summary_ok, owner_room=room)
-            tries += tried
+            if quick:
+                # every post read for a quick answer counts (read, judged, or found already answered): a bounded morning
+                quick_tries += bool(cand["summary"])
+                if tried:
+                    _bump(out, "tier_a_quick_answer_tried")
+            else:
+                tries += tried
             label = owner_spec.pop("label", "tier a summary") if owner_spec else ""
             kept = next((r for r in R.load(site.domain) if norm_url(r.get("url") or "") == norm_url(cand["url"])
                          and r.get("status") in ("stale", "failed")), None) if owner_spec else None

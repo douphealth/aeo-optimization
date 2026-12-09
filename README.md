@@ -12,7 +12,8 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 
 Every AI-answer number is an **API observation**: what each provider's developer API answered with web search on, never
 a measurement of the consumer ChatGPT, Claude, Gemini or Perplexity apps or of Google AI Overviews. Reports and the
-dashboard say so on every line. No engine key is set today, so all of this stays silent until one is (contract C20).
+dashboard say so on every line. The owner decided not to use any AI provider (No-AI mode below), so all of this stays
+silent while `sites.yaml` says `ai: {provider: none}` (contracts C20, C21).
 
 - **Per answer** ([`aeo/answer_text.py`](aeo/answer_text.py), stored by the tracker): *mentioned* (brand named),
   *cited* with the site's exact cited URLs, *recommended* (the site is a top-level list item, or one sentence puts it
@@ -373,7 +374,7 @@ What it found:
 4. **No site blocks an AI retrieval crawler.** Frenchy Fab disallows `Google-Extended` and `Applebot-Extended` on purpose (its robots.txt says ai-train=no, ai-input=yes). That is reported as policy, not scored.
 5. **Outdoor Misting has no llms.txt** (`www.outdoormisting.com/llms.txt` returns 404), and all 21 of its pages have a wrong number of H1s. `generated/outdoormisting.com/llms.txt` is ready to upload.
 6. **Brand names disagree in structured data on 5 sites.** EfficientGPTPrompts declares two WebSite entities ("Efficientgptprompts" and "EfficientGPTPrompts") and a Person+Organization publisher named after the founder, next to its own Organization. Answer engines read that as different entities.
-7. **No AI answers measured yet.** The tracker starts as soon as one engine key is added (see Secrets). Every site already has a 16-question panel built from its real search queries in `data/panel/`.
+7. **AI answers are not tracked: owner decision (2026-12-09, `ai: {provider: none}`, see No-AI mode).** AI visibility is measured from GA4 AI-assistant sessions, Bing's AI Performance export and the crawler's AI-bot checks. Every site still has a 16-question panel built from its real search queries in `data/panel/`; it feeds Reddit research and demand briefs.
 
 ## What runs when
 
@@ -452,7 +453,7 @@ You can also add them by hand under Settings > Secrets and variables > Actions. 
 
 | Secret | Unlocks |
 |---|---|
-| `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | The AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY` also enables drafting (refreshes, intros, outlines, titles, Reddit replies), in that order of preference. Web search for the tracker's Claude engine and the citation hunt needs `ANTHROPIC_API_KEY`. GitHub Models cannot stand in: GitHub retired it on 2026-07-30 |
+| `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | Not used (owner decision 2026-12-09, `sites.yaml` `ai: {provider: none}`): the engine ignores them until that says `auto`. With `auto`: the AI-answer tracker, one engine per key. `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY` also enables drafting (refreshes, intros, outlines, titles, Reddit replies), in that order of preference. Web search for the tracker's Claude engine and the citation hunt needs `ANTHROPIC_API_KEY`. GitHub Models cannot stand in: GitHub retired it on 2026-07-30 |
 | `GSC_SERVICE_ACCOUNT_JSON`, `BING_API_KEY` | Live Search Console, GA4 and Bing data (traffic, crawl stats, crawl issues), the same secrets as the Amazon engine. With the Google secret, the Search Console analysis compares the two windows page by page and URL Inspection runs daily. With the Bing key, URLs are submitted to Bing daily. Without them, data is read from `douphealth/amazon-optimization` |
 | `WP_AUTH_<DOMAIN>` (e.g. `WP_AUTH_PLANTASTICHAVEN_COM` = `user:application password`) | The WordPress fixer for that site |
 | `INDEXNOW_KEY` | Optional, not needed: Bing URL Submission already covers Bing. If set, same-day IndexNow submission when `submit_to_index: true`; without it run records say IndexNow "not used" |

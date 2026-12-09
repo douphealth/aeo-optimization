@@ -453,6 +453,9 @@ def run(ctx: Ctx, sites: list[Site]) -> dict:
     """Collect today's answers for `sites`, sharing the daily budget across them."""
     cfg, day = ctx.cfg, ctx.day
     live = cfg.live_engines
+    if getattr(cfg, "ai_off", False):
+        ctx.log("answers: not used (owner decision: sites.yaml ai.provider none)")
+        return {"collected": 0, "engines": [], "not_used": "owner decision"}
     if not live:
         ctx.log("answers: no answer-engine API key set (OPENAI_API_KEY, PERPLEXITY_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY); skipped")
         return {"collected": 0, "engines": []}

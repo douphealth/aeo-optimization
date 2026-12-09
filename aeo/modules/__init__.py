@@ -24,6 +24,16 @@ class Ctx:
     deliver: bool = True
     results: dict = field(default_factory=dict)
 
+    def __post_init__(self):
+        # the portfolio's AI setting (sites.yaml ai.provider) holds for everything this run does: with "none" no
+        # provider is asked, whatever keys the environment carries (llm.set_off)
+        from .. import llm
+        llm.set_off(bool(getattr(self.cfg, "ai_off", False)), getattr(self.cfg, "ai_decision", ""))
+
+    @property
+    def ai_off(self) -> bool:
+        return bool(getattr(self.cfg, "ai_off", False))
+
     @property
     def owner(self) -> str:
         return self.cfg.owner

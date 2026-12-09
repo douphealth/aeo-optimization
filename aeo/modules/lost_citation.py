@@ -245,12 +245,14 @@ def run(ctx: Ctx, site: Site) -> dict:
             note = f" ({len(y_all)} reused answers are not compared)" if y_all else ""
             res = publish(ctx, "lost-citation", site, [f"AEO alert: no fresh tracker answers collected for {day}{note}; nothing to compare",
                                                        ga["line"]])
-        store.log_run("lost_citation", site.domain, ("" if cfg.live_engines else "no answer engines configured; ") + ga["line"]
+        none = ("answer engines not used (owner decision); " if getattr(cfg, "ai_off", False)
+                else "no answer engines configured; ")
+        store.log_run("lost_citation", site.domain, ("" if cfg.live_engines else none) + ga["line"]
                       + (f"; {len(ga['raised'])} lost AI landing page(s) raised" if ga["raised"] else ""), day)
         out = {"flags": 0, "ai_referrals": ga["line"], "ai_losses": ga["losses"], "ai_raised": len(ga["raised"]),
                "cached_excluded": len(y_all)}
         if not cfg.live_engines:
-            out["skipped"] = "no engines"
+            out["skipped"] = "not used (owner decision)" if getattr(cfg, "ai_off", False) else "no engines"
         if res is not None:
             out["post"] = res
         return out

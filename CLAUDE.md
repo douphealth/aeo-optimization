@@ -53,6 +53,15 @@ titles and descriptions from the page's own words, `aeo seo-auto`), `aeo/wake.py
 `.github/workflows/aeo-tick.yml` (the engine's own hourly clock). Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
+## No-AI mode (owner decision 2026-12-09)
+- `sites.yaml` `ai: {provider: none}`: no AI provider is used, whatever keys are set, until the owner sets `auto`.
+  Never present an AI key as a step, gap or to-do (doctor, dashboard, standup, weekly, inbox, setup_secrets); AI
+  features read "not used (owner decision)". AI-only steps (answers, answer-intel, hunt) are one line; the AI part of
+  alert, panel, compare, reddit, refresh, demand, gsc, seo-auto and answerability is one line and the rest runs.
+- AI visibility is measured from GA4 AI-assistant sessions, Bing's AI Performance export and the crawler's AI-bot
+  checks. Never add a provider call. Tier A's answer-first summary is the extractive quick answer
+  (`tier_a.quick_answer`): sentences copied verbatim from the page, never rewritten. Contract C21.
+
 ## Rules that carry over from the skills
 - Follow `docs/google-2026.md` (verified 2026-12-01). Never recommend FAQPage markup for Google (rich results ended
   2026-05-07), llms.txt as a Google signal, one page per query variant, or self-promotional outreach. Content work asks

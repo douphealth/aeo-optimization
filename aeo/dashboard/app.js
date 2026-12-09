@@ -913,7 +913,10 @@
       }))));
   }
   // an answer engine is connected: the last data check saw a key, or (no check recorded) an engine is live
+  // the owner decided not to use any AI provider (sites.yaml ai.provider none): AI features read "not used (owner decision)"
+  const aiOff = () => !!((DATA.ai || {}).off || ((DATA.setup || {}).ai || {}).off);
   function enginesLive() {
+    if (aiOff()) return false;
     const su = DATA.setup || {};
     if (su.ai_connected === true || su.ai_connected === false) return su.ai_connected;
     return (DATA.engines || []).some((e) => e.live);
@@ -1034,7 +1037,8 @@
     }
     const allPanelSites = DATA.sites.filter((s) => (!only || s.domain === only) && (s.proposals || []).length);
     // proposals change which questions the answer tracker asks: moot (and not shown) while no answer engine asks any
-    const panelSites = allPanelSites.length && !enginesLive() ? [] : allPanelSites;
+    // without AI (owner decision) the panel's buyer questions feed Reddit research and demand briefs: still a decision
+    const panelSites = allPanelSites.length && !enginesLive() && !aiOff() ? [] : allPanelSites;
     for (const a of owners ? ownerActions(only, owners) : []) items.push(actionItem(a));
     if (grouped && panelSites.length > 2) {
       const open = panelSites.filter((s) => ![...pm.keys()].some((k) => k.startsWith("panel|" + s.domain + ":")));
@@ -1075,7 +1079,7 @@
     const su = DATA.setup || {};
     // the AI keys, the Claude key and the bypass token are steps in the "Unlock next" card
     const inUnlock = new Set(["AEO_BYPASS_TOKEN", "ANTHROPIC_API_KEY"]);
-    const otherMissing = (su.items || []).filter((i) => i.set === false && i.group !== "AI answers" && !inUnlock.has(i.secret));
+    const otherMissing = (su.items || []).filter((i) => i.set === false && !i.not_used && i.group !== "AI answers" && !inUnlock.has(i.secret));
     if (!only && otherMissing.length) {
       items.push({ group: "setup", tone: "muted", icon: "key", title: `${otherMissing.length} more engine secret${otherMissing.length === 1 ? "" : "s"} missing`,
         detail: otherMissing.map((i) => `${i.secret}: ${i.unlocks}`).join(" · "),
@@ -2230,8 +2234,19 @@
     const out = [];
     const comps = state.site ? (DATA.comparison[state.site] ? { [state.site]: DATA.comparison[state.site] } : {}) : DATA.comparison;
     // competitors come from AI answers: with no comparison data the section is not drawn at all
-    if (Object.keys(comps).length) out.push(section("Competitors in AI answers", "Who engines name next to you, and whether you have a page that earns the citation.",
-      Object.entries(comps).map(([d, c]) => h("div", { class: "sub-block" }, h("h3", { class: "mini-h" }, siteName(d)), table([
+    const withComps = Object.fromEntries(Object.entries(comps).filter(([, c]) => (c.competitors || []).length));
+    const cmpPages = Object.entries(comps).flatMap(([d, c]) => (c.pages || []).map((p) => ({ ...p, site: d })));
+    // without AI answers (owner decision) the comparison step still lists the site's own comparison and review pages
+    if (cmpPages.length) out.push(section("Your comparison and review pages", "From the last audit: Search Console impressions and clicks, and pages unchanged for 90+ days. Which competitors AI answers name is not measured without AI answer tracking.",
+      table([
+        { key: "url", label: "Page", cls: "title-cell", render: (r) => [link(r.url, pagePath(r.url), "url"), state.site ? null : h("div", { class: "cell-sub" }, siteName(r.site))] },
+        { key: "impressions", label: "Impressions", num: true, sort: (r) => (isNum(r.impressions) ? r.impressions : null) },
+        { key: "clicks", label: "Clicks", num: true, sort: (r) => (isNum(r.clicks) ? r.clicks : null) },
+        { key: "modified", label: "Last changed", render: (r) => [r.modified ? fmtDay(r.modified) : "—", r.stale ? [" ", badge("stale", "warn")] : null] },
+        { key: "competitors", label: "Competitors named", nosort: true, render: (r) => (r.competitors || []).join(", ") || "—" },
+      ], cmpPages, { sort: "impressions", dir: -1 })));
+    if (Object.keys(withComps).length) out.push(section("Competitors in AI answers", "Who engines name next to you, and whether you have a page that earns the citation.",
+      Object.entries(withComps).map(([d, c]) => h("div", { class: "sub-block" }, h("h3", { class: "mini-h" }, siteName(d)), table([
         { key: "name", label: "Competitor" },
         { key: "named", label: "Named", num: true },
         { key: "absent", label: "We were absent", num: true },
@@ -2239,6 +2254,7 @@
         { key: "page", label: "Our page", render: (r) => r.page ? link(r.page, pagePath(r.page), "url") : "—" },
         { key: "cited30", label: "Cited 30d", num: true },
       ], (c.competitors || []).slice(0, 15), { sort: "named", dir: -1 })))));
+
     const ents = state.site ? (DATA.entity[state.site] ? { [state.site]: DATA.entity[state.site] } : {}) : DATA.entity;
     const conflicts = Object.entries(ents).flatMap(([d, e]) => (e.conflicts || []).map((c) => ({ ...c, site: d })));
     out.push(section("Entity consistency", "How your brand is described across your pages and profiles, against the canonical facts.",
@@ -2268,7 +2284,9 @@
     const few = t.status === "too_few";
     const geo = (intel() || {}).geo || {};
     const lead = h("p", { class: "lead" }, "Measured from data the engine already has: GA4 sessions from AI assistants (28 days vs the 28 before), each page's Google index state, " +
-      "AI crawler access and answer-first intro, and Bing's own AI citations. Sessions are never added to clicks or money; under 10 sessions is too few to compare.");
+      "AI crawler access and answer-first intro, and Bing's own AI citations. Sessions are never added to clicks or money; under 10 sessions is too few to compare." +
+      (aiOff() ? " AI answer tracking (asking ChatGPT, Gemini, Perplexity or Claude): not used (owner decision). Which AI crawlers may fetch each page: " : ""),
+      aiOff() ? h("a", { href: "#/crawlers" }, "Crawlers") : null, aiOff() ? "." : null);
     const siteTable = table([
       { key: "site", label: "Site", render: (r) => siteName(r.site) },
       { key: "status", label: "Status", render: (r) => badge(...(AI_STATUS[r.status] || AI_STATUS.missing)) },
@@ -2742,7 +2760,7 @@
   }
 
   /* ---------------- Settings ---------------- */
-  const optionalKey = (r) => r.group === "AI answers" && r.set !== true;
+  const optionalKey = (r) => !!r.not_used || (r.group === "AI answers" && r.set !== true);
   function settingsView() {
     const su = DATA.setup || {};
     const conn = DATA.connections || {};
@@ -2788,12 +2806,14 @@
         (su.items || []).length ? table([
           { key: "secret", label: "Secret", render: (r) => h("code", null, r.secret) },
           // the AI-answer tracker's API keys are optional: AI visibility is measured without them, so an unset one is not a gap
-          { key: "set", label: "Status", render: (r) => (optionalKey(r) ? badge("optional, not used", "muted") : status(r.set)),
+          { key: "set", label: "Status", render: (r) => (optionalKey(r) ? badge(r.not_used || "optional, not used", "muted") : status(r.set)),
             sort: (r) => (optionalKey(r) ? 1.5 : r.set === false ? 0 : r.set === true ? 2 : 1) },
           { key: "unlocks", label: "Unlocks", cls: "title-cell" },
           { key: "command", label: "Set it (PowerShell)", nosort: true, render: (r) => (r.set === true || optionalKey(r) ? h("span", { class: "note flush" }, "—") : copyBtn(r.command, `Copy the setup command for ${r.secret}`)) },
         ], su.items, { sort: "set", dir: 1 }) : empty("No secret status recorded yet.", "python -m aeo doctor"),
-        su.drafting ? h("p", { class: "note" }, su.drafting.available
+        su.drafting ? h("p", { class: "note" }, su.drafting.not_used
+          ? "AI drafting and AI answer tracking: not used (owner decision). AI visibility is measured from GA4 AI-assistant sessions, Bing's AI Performance export and the crawler's AI-bot checks; Tier A adds quick answers copied word for word from each page's own text."
+          : su.drafting.available
           ? `Drafting: on, via ${(su.drafting.providers || []).join(", ")} (refresh drafts: ${(su.drafting.tiers || {}).flagship || "?"}).`
           : "Drafting: off in the last run (no AI provider was set up), so refreshes, intros and replies were not drafted.") : null,
         (su.wordpress || []).length ? [h("h3", { class: "mini-h" }, "WordPress logins (one per site)"), table([
@@ -3222,9 +3242,10 @@
     site: () => siteView(state.param), plan: planView, actions: actionsView, indexation: indexationView, opportunities: opportunitiesView,
     answers: answersView, citations: citationsView, brand: brandView, crawlers: crawlersView, pages: pagesView, monetization: monetizationView,
     autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView, intel: intelView, ai: aiView };
-  // views fed only by AI answers: absent from the menu (and sent to AI visibility) while no answer data exists
-  const hasAnswers = () => Object.keys(DATA.answers || {}).length > 0;
-  const AVAILABLE = { answers: hasAnswers, citations: () => DATA.targets.length > 0 };
+  // views fed only by AI answers: absent from the menu (and sent to AI visibility) while no answer data exists, and
+  // under the owner's no-AI decision (sites.yaml ai.provider none), so the AI group leads with what is measured without AI
+  const hasAnswers = () => !aiOff() && Object.keys(DATA.answers || {}).length > 0;
+  const AVAILABLE = { answers: hasAnswers, citations: () => !aiOff() && DATA.targets.length > 0 };
   const available = (view) => !DATA || !AVAILABLE[view] || AVAILABLE[view]();
   const ALIAS = { overview: "today" };
   const navLinks = [];

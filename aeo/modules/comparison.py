@@ -79,8 +79,50 @@ def extract_entities(ctx: Ctx, site: Site, answers: list[dict]) -> list[str]:
     return list(dict.fromkeys(names))[:60]
 
 
+STALE_DAYS = 90
+
+
+def keyless(ctx: Ctx, site: Site) -> dict:
+    """The comparison data that needs no answer engine (owner decision: no AI provider): the site's comparison,
+    alternatives and review pages from the audit (COMPARE_SLUG), each with its Search Console impressions and clicks
+    as the audit stored them, its last modified date (stale after STALE_DAYS) and the configured competitors its title
+    or address names. Written to data/comparison/<domain>.json (`pages`, mode "no_ai") and the master doc; no post,
+    no action: who AI answers name is not measured, so nothing is ranked as a gap."""
+    day = ctx.day
+    audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
+    comps = [c for c in site.competitors if c]
+    pages = []
+    for r in audit_rows.values() if isinstance(audit_rows, dict) else []:
+        if not isinstance(r, dict) or not r.get("url") or not COMPARE_SLUG.search(urlsplit(r["url"]).path):
+            continue
+        hay = f"{urlsplit(r['url']).path} {r.get('title') or ''}".lower()
+        changed = str(r.get("modified") or r.get("published") or "")
+        pages.append({"url": r["url"], "title": r.get("title") or "", "modified": changed[:10] or None,
+                      "stale": bool(changed) and changed[:10] < str(day - timedelta(days=STALE_DAYS)),
+                      "impressions": r.get("impressions"), "clicks": r.get("clicks"),
+                      "competitors": [c for c in comps if c.lower().split(".")[0] in hay]})
+    pages.sort(key=lambda p: (-float(p["impressions"] or 0), -float(p["clicks"] or 0), p["url"]))
+    prev = store.read_json(store.data("comparison", f"{site.domain}.json"), {}) or {}
+    stale = sum(1 for p in pages if p["stale"])
+    store.write_json(store.data("comparison", f"{site.domain}.json"), {
+        "updated": str(day), "mode": "no_ai", "competitors": [], "pages": pages[:50],
+        "outlines": prev.get("outlines", []), "last_outline": prev.get("last_outline", ""),
+        "comparisons_used": [str(u) for u in site.comparisons_used]})
+    md = ["_AI answer tracking is not used (owner decision): which competitors AI answers name is not measured. "
+          "Your comparison, alternatives and review pages:_", "", "| page | impressions | clicks | last changed | competitors named |",
+          "|---|---|---|---|---|"]
+    md += [f"| {p['url']} | {p['impressions'] if p['impressions'] is not None else '—'} | {p['clicks'] if p['clicks'] is not None else '—'} | "
+           f"{p['modified'] or '—'}{' · stale' if p['stale'] else ''} | {', '.join(p['competitors']) or '—'} |" for p in pages[:30]]
+    store.set_section(site.domain, "Comparison gaps", "\n".join(md))
+    store.log_run("comparison", site.domain, f"AI answers not used (owner decision): {len(pages)} comparison pages listed, "
+                  f"{stale} unchanged for {STALE_DAYS}+ days", day)
+    return {"competitors": 0, "comparison_pages": len(pages), "stale": stale, "mode": "no_ai"}
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
+    if getattr(ctx.cfg, "ai_off", False):
+        return keyless(ctx, site)
     if not ctx.cfg.live_engines:      # nothing measures which competitors engines name: log the run, post nothing
         store.log_run("comparison", site.domain, "no answer engines configured", day)
         return {"competitors": 0, "skipped": "no engines"}
