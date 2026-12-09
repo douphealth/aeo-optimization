@@ -1341,8 +1341,12 @@ are one; every decision is written to the row's `route` with its reason. Nothing
   post (WordPress's rendered content read logged in, else the public REST copy), the field must still hold what it
   held when the refresh was drafted (never over a hand-set value), and it is written through the helper's seo_meta
   with the date kept, a backup (`<id>-<day>-seo_meta.json`) and a live re-check, recorded in `data/fixes` as fix
-  `seo_meta` by `engine`. A refused field keeps the paste row, with "not written by the engine: <why>" in its
-  evidence; routing makes such a row the owner's and every other paste row `auto`.
+  `seo_meta` by `engine`. It waits (both fields or neither; evidence "waits: …", the row stays `auto`) while the post
+  is in another engine's or its own `EDIT_HOLD_DAYS`, while a Google update hold is on for a field that is not missing
+  or cut off (`seo_auto.hold_safe`), and once the day's `seo_title`/`seo_description` cap is used (the write counts
+  against it). A refused field keeps the paste row, with "not written by the engine: <why>" in its evidence; a re-raise
+  with nothing tried keeps the last note. Routing makes a refused row the owner's, and a paste row `auto` only when
+  the latest applying refresh run found the helper's seo_meta (`helper_seo_meta: true` in its run record).
 - **H. Watch rows and groups** (`routing.INFO_SOURCES`, `routing.regroup`): `bing:bing_bloat` (running totals),
   `index:utility_in_sitemap` (est. 0 clicks, protected pages), `index:sitemap_stale` and `index:sitemap_errors` are
   `info`. Groups: `monetization` (page ideas), `content` (seo:questions, striking, video, gsc:*, and refresh/update
@@ -1354,7 +1358,12 @@ are one; every decision is written to the row's `route` with its reason. Nothing
   `grouped_into` (the group's id) and owner `grouped`, and leaves every to-do view (`priority.doable`); nothing is
   deleted. A group with fewer than two open members dissolves: its row closes with the reason and the members return
   to the owner. The dashboard (`app.js` `membersList`, text nodes only, CSP unchanged) lists the members under the
-  group row in Next 5 and the Actions table and never lists a member as its own to-do.
+  group row in Next 5 and the Actions table and never lists a member as its own to-do. `member_since` records the
+  day each member joined: an owner decision on the group row closes the members it showed at the decision's time
+  (`store.close_group(decided_at=)`), never one that joined later. Counts of open actions (dashboard summary, master
+  docs) count a group once (`store.countable`). A `seo_title`/`seo_description` row is `auto` only when seo_auto's own
+  gates take every page of it (`routing.seo_takes`), otherwise the owner's with the count it takes. A lost AI landing
+  page the engine could not judge (bot wall, no answer) keeps the owner's row with that note, once.
 - **I. The engine's own read-only checks** instead of asks: affiliate-link liveness on zero-click pages
   (`monetize.link_liveness`: GET the page, HEAD — GET when HEAD is refused — each affiliate link, at most 8 a page and
   5 pages a run, one at a time with a 1 s pause; a dead link becomes "replace the N dead affiliate link(s)"); the GA4
@@ -1373,9 +1382,11 @@ are one; every decision is written to the row's `route` with its reason. Nothing
   left → closed with the evidence. publish-to-index is no longer in `priority.EXPIRE_SOURCES`.
 - **K. Fixer outcomes**: `recheck_stored` re-checks a save left `saved`/`unverified` once a day for
   `RECHECK_SAVED_DAYS` (14) days, least recently checked first (it was once, ever); when the public page is walled
-  for the runner (plantastichaven's Cloudflare answers 403), a body fix (`BODY_FIXES`) is confirmed in WordPress's
-  rendered content of the post read logged in (`WordPress.rendered`; `verified_by: rest_rendered`); SEO fields are
-  judged on the public page only. The run result says `plan_only` for a run without `--apply` and `held` for posts
+  for the runner (a bot challenge or 401/403/429, `WALL_STATUS`: plantastichaven's Cloudflare answers 403), a body
+  fix (`BODY_FIXES`) is confirmed in WordPress's rendered content of the post read logged in (`WordPress.rendered`,
+  published posts only; `verified_by: rest_rendered`); a real error (5xx, 404, no answer) is the page's state and is
+  never sent there. SEO fields are judged on the public page only. A save older than 14 days that was never
+  re-checked gets one look. The run result says `plan_only` for a run without `--apply` and `held` for posts
   waiting out `EDIT_HOLD_DAYS` (`fixer.run_notes`): the 2026-12-09 14:45 "planned 133, applied 0" was a plan-only
   dispatch (no data/fixes write, no backup in its commit), not holds. A skipped internal link says why no Related line
   went in (`fixer.related_note`: posts at `RELATED_MIN` and what refused each, the best relevance); `RELATED_MIN` is
