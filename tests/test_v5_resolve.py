@@ -5,6 +5,7 @@ No network: every fetch, WordPress call and API is a stand-in."""
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -70,8 +71,10 @@ def test_a_suppressed_site_with_checks_on_file_is_a_watch_item_not_an_ask(tmp_pa
     _checks(ix.DOM, "2026-11-28", notes="404s for a removed plugin's files (PhastPress): normal, no action.")
     f = ix._analyze()["findings"][0]
     assert f["key"] == "site_suppression" and f["executor"] == "info" and f["checked"] == "2026-11-28"
-    assert f["action"].startswith("No manual action or security issue (checked 2026-11-28): Google's algorithmic quality "
-                                  "judgement is limiting crawling")
+    # v13: the observation, then the hypothesis, never the cause as a fact
+    assert re.match(r"\d+ of \d+ sitemap URLs indexed; Google crawled \d+ of them within 30 days; no manual action or "
+                    r"security issue as of 2026-11-28\. Cause: most likely an algorithmic quality assessment, not proven ", f["action"])
+    assert "judgement is limiting" not in f["action"] and "rules out only a manual action and security issues" in f["action"]
     assert "content-triage queue" in f["action"]
     for ask in ("Manual actions", "Crawl stats", "Removals", "reconsideration"):
         assert ask not in f["action"]
@@ -95,19 +98,20 @@ def test_the_open_suppression_ask_takes_the_watch_text_and_the_info_executor(tmp
     _checks(ix.DOM, "2026-11-28")
     out = indexation.run(ix._ctx(), s)
     [again] = [a for a in store.open_actions(ix.DOM) if a["key"] == "index-site_suppression"]
-    assert again["id"] == row["id"] and again["action"].startswith("No manual action or security issue (checked 2026-11-28)")
+    assert again["id"] == row["id"] and "no manual action or security issue as of 2026-11-28. Cause: most likely" in again["action"]
     assert priority.executor_of(again, sx) == "info" and priority.priority_of({"value": None, "unit": None}, "info") == "P4"
     lines = out["post"]["lines"]
-    assert lines[0] == "*Do next*" and not any("No manual action" in l for l in lines if l[:1].isdigit())   # never a Do next
-    assert any(l.startswith("Watch: No manual action") for l in lines)
-    assert any("SUPPRESSED: no manual action (checked 2026-11-28)" in l for l in lines)
+    assert lines[0] == "*Do next*" and not any("no manual action or security issue as of" in l for l in lines if l[:1].isdigit())   # never a Do next
+    assert any(l.startswith("Watch: ") and "no manual action or security issue as of 2026-11-28" in l for l in lines)
+    assert any("SUPPRESSED: no manual action as of 2026-11-28; algorithmic cause likely, not proven" in l for l in lines)
 
 
 def test_a_crawl_drop_with_checks_on_file_asks_for_no_check():
     sig = {"direction": "dropped", "from": 0.3, "to": 0.05, "since": "2026-11-01", "on": "2026-11-28", "suppressed": False}
     f = indexation.signal_finding(sig, "2026-11-28")
     assert f["executor"] == "info" and "Crawl stats" not in f["action"] and "Manual actions" not in f["action"]
-    assert "No manual action or security issue (checked 2026-11-28)" in f["action"]
+    assert "no manual action or security issue as of 2026-11-28. Cause: most likely an algorithmic quality assessment, not proven" in f["action"]
+    assert "is limiting crawling" not in f["action"]
     assert "Crawl stats" in indexation.signal_finding(sig)["action"]               # nothing on record: as before
     up = indexation.signal_finding({**sig, "direction": "resumed"}, "2026-11-28")
     assert "Crawl stats" not in up["action"] and up["executor"] == "info"
@@ -122,8 +126,9 @@ def test_doctor_index_loss_text_watches_a_checked_site_and_still_asks_for_an_unc
     _checks("lost.com", "2026-12-04")
     text = doctor.index_loss_text([("lost.com", {"pages": 1, "inspection": ev}), ("open.com", {"pages": 1, "inspection": ev})],
                                   date(2026, 12, 4))
-    assert ("lost.com: No manual action or security issue (checked 2026-12-04): Google's algorithmic quality judgement "
-            "is limiting crawling") in text and "content-triage queue" in text
+    assert ("lost.com: no manual action or security issue as of 2026-12-04; cause: most likely an algorithmic quality "
+            "assessment, not proven") in text and "content-triage queue" in text and "is limiting crawling" not in text
+    assert "lost.com 1 of 530 inspected sitemap URLs indexed" in text and "Google crawled 9 of 530 within 30 days" in text
     assert "Do next: Owner (open.com: site-level suppression" in text and "lost.com:" not in text.split("Do next")[1].split(". lost.com")[0]
     only = doctor.index_loss_text([("lost.com", {"pages": 1, "inspection": ev})], date(2026, 12, 4))
     assert "Manual actions" not in only and "Crawl stats" not in only and "Do next: Owner" not in only
@@ -131,7 +136,7 @@ def test_doctor_index_loss_text_watches_a_checked_site_and_still_asks_for_an_unc
     store.write_json(store.data("connections.json"), {"sites": {"lost.com": {"gsc": {
         "status": "ok", "end": "2026-12-02", "coverage_low": True, "coverage_cause": "index_loss", "pages": 1, "sitemap_urls": 530, "inspection": ev}}}})
     line = doctor.freshness_line("lost.com", date(2026, 12, 4))
-    assert "no manual action or security issue (checked 2026-12-04)" in line and "Manual actions" not in line
+    assert "Google crawled 9 of 530 in 30 days; no manual action or security issue as of 2026-12-04; most likely an "            "algorithmic quality assessment, not proven" in line and "Manual actions" not in line
 
 
 # ---------------- 2. IndexNow without a key is "not used", never a problem ----------------

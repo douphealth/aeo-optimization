@@ -364,8 +364,10 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   "requests_shown", "by_response", "by_purpose", "host_status", "host_problems"?, "notes"?}}}}`. Values are copied from
   the UI, never estimated. `scchecks.manual_clear(domain, day)` is the check day when manual actions and security issues
   were both "none" within 90 days. Then the indexation `site_suppression` finding (and `crawl_dropped` / `crawl_resumed`)
-  reads "No manual action or security issue (checked <date>): Google's algorithmic quality judgement is limiting
-  crawling", asks for no Search Console check, names the content-triage queue (`aeo triage`) as the remedy, carries
+  states the observation apart from the hypothesis (v13): "<N> of <M> sitemap URLs indexed; Google crawled <K> of them
+  within 30 days; no manual action or security issue as of <date>. Cause: most likely an algorithmic quality
+  assessment, not proven (Search Console rules out only a manual action and security issues)" (`indexation.
+  CAUSE_HYPOTHESIS`; the cause is never stated as a fact), asks for no Search Console check, names the content-triage queue (`aeo triage`) as the remedy, carries
   `"executor": "info"` and `"checked"`, and its open row takes that text; `priority.executor_of` makes those rows `info`
   (watch, never a Do next). The doctor's `index_coverage` text and the standup data line say the same. Without a check on
   record the old asks stand. Crawl-stats notes (e.g. 404s for a removed plugin's files) appear once in the evidence.
