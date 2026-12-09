@@ -321,10 +321,13 @@ def title_overlap(a: set, b: set, weight: dict[str, float]) -> float:
     return sum(weight.get(s, 0.0) for s in a & b) / high if high > 0 else 0.0
 
 
-def similar_pairs(posts: dict[str, dict], queries: dict[str, set], quiet=frozenset()) -> dict[tuple[str, str], dict]:
+def similar_pairs(posts: dict[str, dict], queries: dict[str, set], quiet=frozenset(),
+                  extra=frozenset()) -> dict[tuple[str, str], dict]:
     """(a, b) -> {"cosine", "prose", "title", "queries", "relaxed"?} for every pair of posts on one topic (see the module
     docstring). `quiet`: keys of pages without any traffic (no_traffic); a pair with one of them may pass on
-    PROSE_QUIET prose when the titles score TITLE_QUIET ("relaxed": only that page may be the weak one)."""
+    PROSE_QUIET prose when the titles score TITLE_QUIET ("relaxed": only that page may be the weak one). `extra`:
+    pairs of keys proposed elsewhere (triage's merge_301 twins, C24.D) that are scored even when they share no top
+    term; they pass or fail by exactly the same gates."""
     from .links import TfIdf
     keys = sorted(posts)
     tf = TfIdf({k: doc_text(posts[k]) for k in keys})
@@ -342,8 +345,13 @@ def similar_pairs(posts: dict[str, dict], queries: dict[str, set], quiet=frozens
     weight = {s: 0.0 if s in template else math.log(1 + size / n) for s, n in df.items()}
     prose = TfIdf({k: " ".join(posts[k].get("paras") or []) for k in keys})
     out = {}
+    proposed: dict[str, set] = defaultdict(set)
+    for x, y in extra:
+        if x in tf.vectors and y in tf.vectors and x != y:
+            proposed[min(x, y)].add(max(x, y))
     for a in keys:
         cands = set().union(*(index[s] for s in top[a])) if top[a] else set()
+        cands |= proposed.get(a, set())
         for b in sorted(c for c in cands if c > a):
             cos = TfIdf.cosine(tf.vectors[a], tf.vectors[b])
             if not same_subject(posts[a], posts[b]):
@@ -405,6 +413,15 @@ def clusters(pages: dict[str, dict], pairs: dict) -> list[dict]:
             taken |= {k, *weak}
             out.append({"keeper": k, "weak": weak})
     return out
+
+
+def triage_twins(domain: str) -> set[tuple[str, str]]:
+    """(weak, into) key pairs of triage's merge_301 group (data/triage noindex_review, C24.D): live posts outside the
+    sitemap whose slug says the same as a sitemap page. Candidates only: each must still pass every gate here."""
+    t = store.read_json(store.data("triage", f"{domain}.json"), {}) or {}
+    g = (((t.get("noindex_review") or {}).get("groups") or {}).get("merge_301") or {}) if isinstance(t, dict) else {}
+    return {(norm_url(r["url"]), norm_url(r["into"])) for r in g.get("urls") or []
+            if isinstance(r, dict) and r.get("url") and r.get("into")}
 
 
 def pair_of(pairs: dict, a: str, b: str) -> dict:
@@ -582,7 +599,11 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
                     "inlinks": max(links_in.get(k, 0), audit_in.get(k, 0), _num(a.get("inlinks")) or 0), "words": words,
                     "published": str(a.get("published") or "")[:10], "modified_gmt": e.get("modified_gmt") or "",
                     "affiliate_links": _num(a.get("affiliate_links")), "audit": a, "triage": tri.get(k) or {}}
-    pairs = similar_pairs({k: posts[k] for k in pages}, queries, {k for k, v in pages.items() if no_traffic(v["evidence"])})
+    twins = triage_twins(site.domain)
+    pairs = similar_pairs({k: posts[k] for k in pages}, queries, {k for k, v in pages.items() if no_traffic(v["evidence"])},
+                          extra={p for p in twins if p[0] in pages and p[1] in pages})
+    out["triage_twins"] = {"proposed": len(twins), "in_corpus": sum(1 for a, b in twins if a in pages and b in pages),
+                           "paired": sum(1 for a, b in twins if pair_of(pairs, a, b))}
     groups = clusters(pages, pairs)
     why: Counter = Counter()
     nav: set | None = set()
@@ -1699,6 +1720,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     merges = p["merges"]
     out = {"share": p["share"], "clusters": len(p["clusters"]), "planned": len(merges), "applied": 0,
            "blockers": p["blockers"], "skipped": p["skipped"]}
+    if (p.get("triage_twins") or {}).get("proposed"):
+        out["triage_twins"] = p["triage_twins"]
     if settle["settled"] or settle["open"]:
         out["settled"], out["unsettled"] = settle["settled"], settle["open"]
     if restored:

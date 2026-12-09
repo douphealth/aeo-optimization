@@ -587,6 +587,71 @@ def regression_gone(code: str, ex: dict, now: dict | None, google: dict | None =
     return None
 
 
+def engine_dropped(domain: str) -> dict[str, str]:
+    """norm_url -> what the engine did to a page that takes it out of the sitemap on purpose: noindexed by prune
+    (data/prune) or merged into another post by consolidate (data/consolidate)."""
+    out: dict[str, str] = {}
+    for r in store.read_json(store.data("prune", f"{domain}.json"), []) or []:
+        if isinstance(r, dict) and r.get("url") and r.get("result") in ("noindexed", "already", "saving"):
+            out[norm_url(r["url"])] = "noindexed by the engine (prune)"
+    for r in store.read_json(store.data("consolidate", f"{domain}.json"), []) or []:
+        if isinstance(r, dict) and r.get("url") and r.get("result") in ("merged", "saving"):
+            out[norm_url(r["url"])] = "merged into another post by the engine (consolidate)"
+    return out
+
+
+def drop_desired(url: str, done: dict[str, str] | None = None, row: dict | None = None) -> str:
+    """Why a URL out of the sitemap is where it should be (v14, C24.F), or "": a trust or utility page (Google does
+    not index them; index:utility_in_sitemap asks for exactly this drop), a page the engine noindexed or merged
+    (`done`, engine_dropped), or, from a crawl of it (`row`, Googlebot facts), a page that answers an error, redirects
+    or is noindex. A live, indexable page dropped from the sitemap stays a regression."""
+    from .prune import TRUST, UTILITY_TYPES
+    path = urlsplit(url).path or "/"
+    if TRUST.search(path) or UTILITY_TYPES.search(path):
+        return "a trust or utility page: out of the sitemap on purpose"
+    if done and norm_url(url) in done:
+        return done[norm_url(url)]
+    if row and row.get("status"):
+        st = row.get("status")
+        if st in (404, 410):
+            return f"answers HTTP {st}"
+        if st in (301, 302, 303, 307, 308) or (row.get("final_url") and norm_url(row["final_url"]) != norm_url(url)):
+            return "redirects to another address"
+        if st == 200 and "noindex" in str(row.get("robots") or "").lower():
+            return "serves noindex"
+    return ""
+
+
+def close_desired_drops(site: Site, day) -> int:
+    """Without fetching (C24.F, run by every standup): close an open sitemap_drop row once every stored example is
+    back in the last crawl's sitemap or out of it on purpose (drop_desired: trust or utility page, the engine's own
+    noindex or merge, or the last crawl saw it answer an error, redirect or noindex). Returns how many closed."""
+    state = store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}
+    rows = store.read_json(store.data("crawl", f"{site.domain}-rows.json"), {}) or {}
+    in_map = {norm_url("https://" + u) for u in state.get("sitemap_urls") or []} if state.get("sitemap_complete", True) else set()
+    done = engine_dropped(site.domain)
+    n = 0
+    for r in store.open_actions(site.domain):
+        if r.get("source") != CRAWLER_SOURCE or str(r.get("key") or "") != f"crawler sitemap_drop {site.domain}":
+            continue
+        examples = r.get("examples") or ([{"url": r["link"]}] if r.get("link") else [])
+        notes = []
+        for ex in examples:
+            u = str(ex.get("url") or "")
+            if norm_url(u) in in_map:
+                notes.append(f"{u}: back in the sitemap")
+                continue
+            row = rows.get(f"{u}|Googlebot") or rows.get(f"{u.rstrip('/')}/|Googlebot") if isinstance(rows, dict) else None
+            why = drop_desired(u, done, row if isinstance(row, dict) else None)
+            if not why:
+                break
+            notes.append(f"{u}: {why}")
+        else:
+            if notes:
+                n += store.close_action(r["id"], day, f"re-tested {day} from the stored crawl: " + "; ".join(notes)[:600])
+    return n
+
+
 def retest_open(site: Site, day, facts: dict, state: dict, log=print) -> int:
     """Re-test the stored examples of this site's open crawler regression rows and close a row (with evidence) once
     every example is evaluated and the regression is gone. Pages are judged only on a 200 response that parsed;
@@ -594,6 +659,7 @@ def retest_open(site: Site, day, facts: dict, state: dict, log=print) -> int:
     current and stays. `state`: sitemap_norms, sitemap_complete, llms_ok, llms_urls, llms_links, robots_known,
     blocked_ai. Returns how many rows closed."""
     cache: dict[tuple[str, str], dict | None] = {}
+    done = engine_dropped(site.domain)
 
     def page(url: str, ua: str) -> dict | None:
         if (url, ua) not in cache:
@@ -627,7 +693,16 @@ def retest_open(site: Site, day, facts: dict, state: dict, log=print) -> int:
         if code == "sitemap_drop":
             if not state["sitemap_complete"]:
                 return None, ""
-            return (True, "back in the sitemap") if norm_url(url) in state["sitemap_norms"] else (False, "")
+            if norm_url(url) in state["sitemap_norms"]:
+                return True, "back in the sitemap"
+            why = drop_desired(url, done)
+            if why:
+                return True, f"{url}: {why}"
+            if not site.owns(url) or not well_formed(url):
+                return None, ""
+            now = page(url, "Googlebot")
+            why = drop_desired(url, None, now) if now else ""
+            return (True, f"{url}: {why}") if why else ((False, "") if now and now.get("status") == 200 else (None, ""))
         if code in ROBOTS_CODES:
             tokens = ex.get("tokens") or []
             if not state["robots_known"] or not tokens:
@@ -957,7 +1032,10 @@ def run(ctx: Ctx, site: Site) -> dict:
         if sitemap:  # an unreachable sitemap is not evidence that URLs were dropped
             dropped = sorted(set(base.get("sitemap_urls", [])) - set(now_state["sitemap_urls"]))
             if 0 < len(dropped) <= max(50, len(base.get("sitemap_urls", [])) // 2):
-                regs += [{"code": "sitemap_drop", "url": "https://" + d, "ua": "", "text": "dropped from the sitemap"} for d in dropped]
+                # a trust or utility page, or one the engine noindexed or merged, leaves the sitemap on purpose (C24.F)
+                done = engine_dropped(site.domain)
+                regs += [{"code": "sitemap_drop", "url": "https://" + d, "ua": "", "text": "dropped from the sitemap"} for d in dropped
+                         if not drop_desired("https://" + d, done)]
         if llms_main and llms_main.status == 200 and base.get("llms_urls"):
             # only the site's own pages that are still in the sitemap and answer 200: a product image, a third-party
             # link or a text artefact leaving llms.txt is no regression

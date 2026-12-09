@@ -200,12 +200,15 @@ def _key(text: str) -> str:
 
 @_locked
 def add_action(site: str, action: str, source: str, owner: str = "unassigned", link: str = "",
-               evidence: str = "", impact: float = 0.0, when: date | None = None, key: str | None = None) -> tuple[dict, bool]:
+               evidence: str = "", impact: float = 0.0, when: date | None = None, key: str | None = None,
+               urls: list[str] | None = None) -> tuple[dict, bool]:
     """Add an open action unless the same one is already open. Returns (row, created).
 
     `key` is a stable identity the caller chooses (C6); without one the key comes from the action text, so a
     reworded action counts as a new one. Every call stamps `last_seen` with the day, which sweep() reads to
-    tell an action its source raised again from one it no longer finds."""
+    tell an action its source raised again from one it no longer finds. A row raised again on its last_seen day or
+    later takes the new text, evidence, link and `urls` (the pages it covers) when they changed; what it said before
+    goes to its `history` (newest last, HISTORY_KEEP entries) (v14, C24.J)."""
     rows = actions()
     day = str(when or date.today())
     text_key = _key(action)
@@ -224,6 +227,8 @@ def add_action(site: str, action: str, source: str, owner: str = "unassigned", l
         if match is not None and match.get("key") != k:
             match["key"], changed = k, True      # the latest key: the sweep (C6) checks the keys reported this run
     if match is not None:
+        if str(match.get("last_seen") or "") <= day:     # a replayed older day never rewrites a newer row
+            changed = refresh_row(match, day, action=action, evidence=evidence, link=link, urls=urls) or changed
         if str(match.get("last_seen") or "") < day:     # never moves back on a replayed day
             match["last_seen"], changed = day, True
         if changed:
@@ -232,9 +237,40 @@ def add_action(site: str, action: str, source: str, owner: str = "unassigned", l
     row = {"id": max([r["id"] for r in rows] or [0]) + 1, "site": site, "action": action, "source": source,
            "owner": owner, "status": "open", "added": day, "done": "",
            "link": link, "evidence": evidence, "impact": round(impact, 2), "key": k, "last_seen": day}
+    if urls is not None:
+        row["urls"] = list(dict.fromkeys(str(u) for u in urls if u))
     rows.append(row)
     save_actions(rows)
     return row, True
+
+
+HISTORY_KEEP = 10
+
+
+def refresh_row(r: dict, day: str, action: str = "", evidence: str = "", link: str = "", urls: list[str] | None = None) -> bool:
+    """Give an open row raised again its source's current words (C24.J): text, evidence, link and urls, each only
+    when given and different. What changed is kept in `history` ({"day", "action", "evidence", "link"}: the old
+    values, stamped with the day they were last current). Returns whether anything changed."""
+    new: dict = {}
+    if action and _key(action) != _key(str(r.get("action") or "")):     # a case or spacing change is the same words
+        new["action"] = action
+    if evidence and evidence != r.get("evidence"):
+        new["evidence"] = evidence
+    if link and link != r.get("link"):
+        new["link"] = link
+    if urls is not None:
+        u = list(dict.fromkeys(str(x) for x in urls if x))
+        if u != r.get("urls"):
+            new["urls"] = u
+    if not new:
+        return False
+    old = {k: r.get(k) for k in ("action", "evidence", "link") if k in new}
+    if old:
+        hist = r.get("history") if isinstance(r.get("history"), list) else []
+        hist.append({"day": str(r.get("last_seen") or r.get("added") or day), **old})
+        r["history"] = hist[-HISTORY_KEEP:]
+    r.update(new)
+    return True
 
 
 def action_keys(action: str, key: str | None = None) -> list[str]:

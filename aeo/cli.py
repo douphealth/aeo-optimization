@@ -209,8 +209,10 @@ def due(day, slot: str, cfg) -> list[str]:
 # "current_keys": {"<source or source prefix>": [store.action_keys of every current finding, held, capped and not
 # promoted ones included]}, and main() sweeps exactly those (source, site) pairs. gsc, bing, monetize, links,
 # opportunities and triage opt in, and so does the crawler's robots.txt check (source "crawler monitor:robots" only,
-# and only on a run that read robots.txt). indexation closes its own asks after a reliable read; event-style sources
-# (crawler regressions, publish-to-index, the once-per-update Google action, entity) are never swept.
+# and only on a run that read robots.txt), and entity (v14: it recomputes every conflict, and reports keys only on a
+# run that read every surface). indexation closes its own asks after a reliable read; publish-to-index judges its rows
+# by their own pages (publish_index.reconcile_rows); event-style sources (crawler regressions, the once-per-update
+# Google action) are never swept.
 
 
 def _attempts_path(day, slot: str):

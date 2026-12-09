@@ -611,7 +611,9 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
             targets[k] = {"reason": reason, "value": value}
 
     for p in (index_state or {}).get("pages", []):
-        if p.get("bucket") in ("stale", "discovered", "unknown", "crawled") and (p.get("words") or 0) >= 400:
+        # a stale verdict (Google last saw noindex or an error; the page is fine now) is a target whatever its length:
+        # a link from an indexed page is how it gets recrawled, and no date is ever moved for it (C24.I)
+        if p.get("bucket") == "stale" or (p.get("bucket") in ("discovered", "unknown", "crawled") and (p.get("words") or 0) >= 400):
             add(norm_url(p["url"]), f"not indexed ({p['bucket']})", p.get("est_clicks", 1.0))
     for it in (gsc_state or {}).get("items", []):   # a finding held for a core update is not a reason to link (gsc.py)
         if it.get("type") in ("page1_opportunity", "rising_query") and it.get("page") and not it.get("held"):

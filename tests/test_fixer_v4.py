@@ -154,7 +154,11 @@ def test_older_saves_are_checked_again_once_at_most_30_per_site(tmp_path, monkey
     assert next(r for r in hist if r["fix"] == "refresh")["result"] == "saved"
     seen.clear()
     assert fixer.recheck_stored(SITE, DAY) == {"rechecked": 6, "live": 6} and len(seen) == 6
-    assert fixer.recheck_stored(SITE, DAY) == {"rechecked": 0, "live": 0}                 # one look per record
+    assert fixer.recheck_stored(SITE, DAY) == {"rechecked": 0, "live": 0}                 # one look per record a day
+    # v14 (C24.K): the next day the ones still saved are looked at again, for 14 days after the save
+    seen.clear()
+    assert fixer.recheck_stored(SITE, DAY + timedelta(days=1))["rechecked"] == 2 and len(seen) == 2   # "gone", yesterday's save
+    assert fixer.recheck_stored(SITE, date(2026, 12, 17))["rechecked"] == 0     # 15 days after the save: no more
 
 
 # ---------------- 2. no post listing when nothing can be saved ----------------

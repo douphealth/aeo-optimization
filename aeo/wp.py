@@ -266,6 +266,18 @@ class WordPress:
         item = self._check(resp).json()
         return self._as_post(kind, item) if item.get("status") == "publish" else None
 
+    def rendered(self, kind: str, post_id: int) -> str:
+        """The post's rendered content (the_content with every block, shortcode and filter), read logged in: what the
+        page shows in its body, never a CDN copy. Read-only. Tries the other kind when the id is not found."""
+        for k in dict.fromkeys([kind, "pages" if kind == "posts" else "posts"]):
+            resp = self._http().get(f"{self.base}/{k}/{post_id}", params={"_fields": "id,content.rendered,status"}, timeout=40)
+            if resp.status_code == 404:
+                continue
+            item = self._check(resp).json()
+            content = item.get("content") if isinstance(item, dict) else None
+            return str((content or {}).get("rendered") or "") if isinstance(content, dict) else ""
+        return ""
+
     def categories(self, kind: str, post_id: int) -> list[str]:
         """The names of a post's categories (read-only; [] for a page, which has none). Raises when they cannot be
         read: the caller decides what an unknown topic means."""

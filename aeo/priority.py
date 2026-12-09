@@ -42,7 +42,7 @@ CONF_WEIGHT = {"high": 1.0, "medium": 0.6, "low": 0.35}
 # P1 from / P2 from, on value x confidence weight
 THRESHOLDS = {CLICKS: (30.0, 10.0), AI: (20.0, 5.0)}
 PAGES_P3 = 10                        # a "pages" count is P3 from this many pages, else P4
-OWNER_LABELS = {"eng", "agent", "unassigned", "owner"}
+OWNER_LABELS = {"eng", "agent", "unassigned", "owner", "watch", "grouped"}
 HELD_SOURCES = ("gsc:declining_page", "gsc:site_drop")      # plus every "refresh" row
 # indexation asks that become watch items (info) once the owner's Search Console checks are on file (aeo/scchecks.py)
 WATCH_SOURCES = ("index:site_suppression", "index:crawl_dropped", "index:crawl_resumed")
@@ -61,8 +61,8 @@ FOCUS_MIN_VALUE = 1.0
 # source -> the run step (data/runs/<day>-<slot>.json "steps") that raises it. Not here: quality (closes its own ask
 # after 14 clean days), refresh (the owner's own obligations, C3), updates, indexation (its own close), the crawler
 # (regressions: blockers verified by the standup), fix:* (failed reverts and other safety asks).
-EXPIRE_SOURCES = {"publish-to-index": "publish-index", "entity audit": "entity", "lost-citation alert": "alert",
-                  "answer accuracy": "answer-intel"}
+# publish-to-index is not here since v14: its rows are judged by their own pages (publish_index.reconcile_rows, C24.J)
+EXPIRE_SOURCES = {"entity audit": "entity", "lost-citation alert": "alert", "answer accuracy": "answer-intel"}
 EXPIRE_RUNS = 3
 EXPIRE_DAYS = 7
 # asks that never expire, whatever their priority: a page answering an error, noindexed, canonicalised elsewhere or
@@ -107,8 +107,9 @@ def sort_key(r: dict) -> tuple:
 
 
 def doable(r: dict) -> bool:
-    """Whether a row may appear in a "Do next" list: open, not monitor-only, not held for a Google update."""
-    return r.get("status") != "done" and r.get("executor") != "info" and not r.get("held")
+    """Whether a row may appear in a "Do next" list: open, not monitor-only, not held for a Google update, not a member
+    of a group row (v14: the group row is the to-do, C24.H)."""
+    return r.get("status") != "done" and r.get("executor") != "info" and not r.get("held") and not r.get("grouped_into")
 
 
 def do_next(rows: list[dict], limit: int) -> list[dict]:
@@ -152,7 +153,7 @@ def label(r: dict) -> str:
 class SiteData:
     """What apply() reads once per site."""
 
-    def __init__(self, cfg: Config, site: Site, day: date, gaps: list[dict] | None = None):
+    def __init__(self, cfg: Config, site: Site, day: date, gaps: list[dict] | None = None, runs: dict | None = None):
         from .modules import updates
         from .searchdata import load as load_search
         self.site, self.day = site, day
@@ -174,6 +175,7 @@ class SiteData:
         self.hold, self.why = updates.evaluation_hold(day, site.domain)
         self.auto = set(cfg.fixes_for(site))
         self.fixer_ready = fixer_ready(site.domain, day)
+        self.runs = runs if runs is not None else {}      # (step, site) -> [(day, result)]: routing reads the gates
 
 
 def fixer_ready(domain: str, day: date) -> bool:
@@ -347,36 +349,35 @@ def priority_of(f: dict, executor: str, blocker: bool = False) -> str:
 # ---------------- executor ----------------
 
 def fix_kind(r: dict) -> str | None:
-    """The auto_fix kind that does this row's work, if one does."""
-    src, text = str(r.get("source", "")), str(r.get("action", ""))
-    if src == "links":
-        return "internal_links"
-    if src == "docs pass":
-        return "answer_box"
-    if src == "publish-to-index" and PUBLISH_SEO_META.search(text):
-        return "seo_meta"
-    if src == "fix" and str(r.get("key", "")).startswith("duplicate-permalinks-") and "names none of them" not in text:
-        return "duplicate_draft"        # every listed address has a known served copy: the fixer drafts the other one
-    return None
+    """The auto_fix kind that does this row's work, if one does (routing.kind_of, C24.A)."""
+    from .routing import kind_of
+    return kind_of(r)
 
 
 def executor_of(r: dict, sx: SiteData) -> str:
+    return route_of(r, sx)[0]
+
+
+def route_of(r: dict, sx: SiteData) -> tuple[str, str]:
+    """(executor, why): monitor-only declines and watched indexation rows are info; the rest is routing.route."""
+    from .routing import route
     if r.get("source") == "gsc:declining_page" and MONITOR.search(str(r.get("action", ""))):
-        return "info"
+        return "info", "monitor only: lower demand at a held position"
     if r.get("source") in WATCH_SOURCES and scchecks.manual_clear(str(r.get("site") or sx.site.domain), sx.day):
-        return "info"      # the owner read no manual action recently: a suppressed site's crawl is watched, not checked
-    kind = fix_kind(r)
-    return "auto" if kind and kind in sx.auto and sx.fixer_ready else "owner"
+        return "info", "no manual action on record: the crawl is watched"   # a suppressed site's crawl is watched, not checked
+    return route(r, sx)
 
 
 # ---------------- apply ----------------
 
 def _close_stale(cfg: Config, site: Site, sx: SiteData, day: date) -> int:
     """Closes that no module makes on its own schedule: monitor-only declines (gsc), the ask for a Search Console
-    secret once Search Console runs from the API, and duplicate edit-velocity rows (quality)."""
-    from . import quality
+    secret once Search Console runs from the API, duplicate edit-velocity rows (quality), and what routing.close_stale
+    finds finished (v14, C24.F)."""
+    from . import quality, routing
     from .modules import gsc
     n = gsc.close_monitor_only(site.domain, day)
+    n += routing.close_stale(site, day, sx.runs, sx.fixer_ready)
     n += 1 if quality.merge_velocity_rows(site.domain, day) else 0
     n += merge_duplicates(site.domain, day)
     api = api_window(site.domain, sx.meta)
@@ -478,7 +479,7 @@ def mark_groups(rows: list[dict], order: list[str]) -> int:
     them all); clear them elsewhere. Returns the number of groups."""
     by: dict[str, list[dict]] = {}
     for r in rows:
-        if r.get("status") != "done":
+        if r.get("status") != "done" and not r.get("grouped_into") and not r.get("members"):
             by.setdefault(group_key(r), []).append(r)
     rank = {d: i for i, d in enumerate(order)}
     n = 0
@@ -512,8 +513,10 @@ def api_window(domain: str, meta: dict) -> str:
 def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[str, list[dict]] | None = None) -> dict:
     """Write the contract-A fields onto every open action of `sites` (all by default). `gaps` (domain -> plan gaps)
     overrides the stored plan, for plan.run. Returns counts by priority and executor, and how many rows closed."""
+    from . import routing
     sites = list(sites) if sites is not None else list(cfg.sites)
-    ctx = {s.domain: SiteData(cfg, s, day, (gaps or {}).get(s.domain)) for s in sites}
+    runs0 = _runs_by_step(day)
+    ctx = {s.domain: SiteData(cfg, s, day, (gaps or {}).get(s.domain), runs0) for s in sites}
     closed = sum(_close_stale(cfg, s, ctx[s.domain], day) for s in sites)
     rows = store.actions()
     counts = {"priority": {}, "executor": {}, "held": 0, "closed": closed, "expired": 0}
@@ -523,13 +526,19 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
             continue
         f = value_of(r, sx)
         blocker = f.pop("blocker", False)
-        ex = executor_of(r, sx)
+        ex, why = route_of(r, sx)
         r.update(f, executor=ex, priority=priority_of(f, ex, blocker))
+        if why:
+            r["route"] = why
+        else:
+            r.pop("route", None)
         who = str(r.get("owner", "")).lower()
-        if ex != "auto" and who in OWNER_LABELS:
+        if ex == "auto" and who in OWNER_LABELS | {cfg.owner.lower()}:
+            r["owner"] = "agent"      # the engine does it
+        elif ex == "info" and who in OWNER_LABELS | {cfg.owner.lower()}:
+            r["owner"] = "watch"      # watched, never the owner's to-do (v14)
+        elif who in OWNER_LABELS:
             r["owner"] = cfg.owner
-        elif ex == "auto" and who in OWNER_LABELS | {cfg.owner.lower()}:
-            r["owner"] = "agent"      # the fixer does it
         src = str(r.get("source", ""))
         if sx.hold and (src in HELD_SOURCES or src == "refresh"):
             r["held"] = f"held: {sx.why}"
@@ -538,6 +547,7 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
             r.pop("held", None)
         counts["priority"][r["priority"]] = counts["priority"].get(r["priority"], 0) + 1
         counts["executor"][ex] = counts["executor"].get(ex, 0) + 1
+    counts["grouped"] = routing.regroup(rows, cfg.owner, day, scope=set(ctx))     # C24.H
     counts["groups"] = mark_groups(rows, [s.domain for s in cfg.sites])
     store.save_actions(rows)
     # expiry reads the fields just written (executor, priority, value): after the save

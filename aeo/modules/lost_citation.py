@@ -162,6 +162,32 @@ def _fix(ctx: Ctx, site: Site, flag: dict, y_rows: list[dict], history: list[dic
     return "no action: noise"
 
 
+CHECK_ASK = "still answers the question AI assistants sent readers for"
+
+
+def recheck_asks(site: Site, day) -> int:
+    """Open "check <page> still answers..." rows raised before v14: the engine checks the page itself (page_check) and
+    closes the row when the page is fine, or turns it into the fix the check found. Returns how many changed."""
+    n = 0
+    for r in store.open_actions(site.domain):
+        if r.get("source") != "lost-citation alert" or CHECK_ASK not in str(r.get("action", "")) or not r.get("link"):
+            continue
+        pc = page_check(r["link"])
+        if pc["ok"] is True:
+            n += store.close_action(r["id"], day, f"the engine checked the page {day}: {pc['note']}; the AI-referral drop "
+                                                  "is not a page problem (watched in data/alerts)")
+        elif pc["ok"] is False:
+            with store.LOCK:
+                rows = store.actions()
+                row = next((x for x in rows if x.get("id") == r["id"]), None)
+                if row is not None and store.refresh_row(row, str(day), action=f"fix {urlsplit(r['link']).path or '/'}: {pc['problem']} "
+                                                                             "(AI-assistant visits stopped)"):
+                    row["owner"] = "Eng"
+                    store.save_actions(rows)
+                    n += 1
+    return n
+
+
 def landing_fix(facts: aivis.PageFacts, loss: dict) -> tuple[str, str]:
     """(owner kind, the one thing to check) for a lost AI landing page, from what the engine knows about it: Google's
     URL Inspection verdict, AI crawler access, the post's last edit. Owner kind: "owner" or "Eng"."""
@@ -176,7 +202,29 @@ def landing_fix(facts: aivis.PageFacts, loss: dict) -> tuple[str, str]:
         return "owner", f'find why Google does not index {path} ("{cov}", inspected {when}), fix it, then request indexing'
     if edit and edit >= loss["last_session"]:      # the visits stopped once it changed
         return "owner", f"compare {path} with its version before the {edit} edit: AI-assistant visits stopped after it"
-    return "owner", f"check {path} still answers the question AI assistants sent readers for (indexed, readable, last edit {edit or 'unknown'})"
+    return "check", f"check {path} still answers the question AI assistants sent readers for (indexed, readable, last edit {edit or 'unknown'})"
+
+
+def page_check(url: str) -> dict:
+    """The engine's own read-only look at a lost AI landing page (v14, C24.I), instead of asking the owner to check it:
+    as Googlebot and as GPTBot, the status, noindex and readable text. {"ok": bool | None, "problem", "note"}; ok None
+    when the page could not be judged from this runner (a bot wall or no answer)."""
+    from ..http import fetch_as, is_challenge
+    from ..page import parse
+    notes = []
+    for ua in ("Googlebot", "GPTBot"):
+        f = fetch_as(url, ua, timeout=20, tries=2)
+        if is_challenge(f.status, f.headers, f.text) or not f.status:
+            return {"ok": None, "problem": "", "note": f"{ua}: not judged from this runner ({f.status or f.error})"}
+        if f.status != 200 or not f.is_html:
+            return {"ok": False, "problem": f"{ua} gets HTTP {f.status}", "note": ""}
+        p = parse(url, f.text, f.status, f.headers)
+        if p.noindex:
+            return {"ok": False, "problem": f"the page serves noindex to {ua}", "note": ""}
+        if p.text_chars < 1500:
+            return {"ok": False, "problem": f"{ua} reads only {p.text_chars} characters", "note": ""}
+        notes.append(f"{ua} 200, indexable, {p.text_chars} characters")
+    return {"ok": True, "problem": "", "note": "; ".join(notes)}
 
 
 def ai_referrals(ctx: Ctx, site: Site, day) -> dict:
@@ -210,8 +258,9 @@ def ai_referrals(ctx: Ctx, site: Site, day) -> dict:
     if lost["status"] != "evaluated":
         return {"line": line, "raised": [], "losses": None, "held": False, "reason": lost.get("reason")}
     facts = aivis.PageFacts(site)
+    rechecked = recheck_asks(site, day)
     known = {str(r.get("key")) for r in store.actions() if r.get("site") == site.domain}
-    raised = []
+    raised, watched = [], []
     for x in lost["losses"]:
         key = f"ai landing loss {x['key']} {x['last_session']}"      # one loss = one alert, even after it is closed
         if key in known:
@@ -219,10 +268,23 @@ def ai_referrals(ctx: Ctx, site: Site, day) -> dict:
         owner, fix = landing_fix(facts, x)
         why_ = (f"GA4: {x['prior']} AI-assistant sessions ({', '.join(x['sources'])}) {lost['prior']['start']}..{lost['prior']['end']}, "
                 f"none {lost['recent']['start']}..{lost['recent']['end']}; {facts.note(x['key'], x['url'])}")
+        if owner == "check":       # nothing known wrong: the engine looks itself rather than asking (C24.I)
+            pc = page_check(x["url"])
+            if pc["ok"] is True:
+                watched.append({"url": x["url"], "why": f"{why_}; the engine checked it {day}: {pc['note']}"})
+                continue
+            if pc["ok"] is False:
+                owner, fix = "Eng", f"fix {urlsplit(x['url']).path or '/'}: {pc['problem']} (AI-assistant visits stopped)"
+            else:
+                owner = "owner"
+                why_ += f"; {pc['note']}"
         store.add_action(site.domain, fix, "lost-citation alert", ctx.owner if owner == "owner" else "Eng", link=x["url"],
                          evidence=why_, impact=float(x["prior"]), when=day, key=key)
         raised.append({"url": x["url"], "owner": ctx.owner if owner == "owner" else "Eng", "fix": fix, "why": why_})
-    return {"line": line, "raised": raised, "losses": len(lost["losses"]), "held": False}
+    if watched:
+        prev = store.read_json(store.data("alerts", f"{site.domain}-ai-landing-watch.json"), []) or []
+        store.write_json(store.data("alerts", f"{site.domain}-ai-landing-watch.json"), (prev + [{"day": str(day), **w} for w in watched])[-200:])
+    return {"line": line, "raised": raised, "losses": len(lost["losses"]), "held": False, "watched": len(watched)}
 
 
 def run(ctx: Ctx, site: Site) -> dict:

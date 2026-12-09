@@ -37,6 +37,22 @@ def name_variants(texts: list[str], site: Site) -> dict[str, int]:
     return out
 
 
+def brand_key(text: str) -> str:
+    """A name with case, spaces and punctuation out: "Gear Up to Fit", "GearUpToFit" and "gearuptofit" are one."""
+    return re.sub(r"[^a-z0-9]+", "", str(text or "").lower())
+
+
+def brand_keys(site: Site) -> set[str]:
+    """Every accepted spelling of the site's name (C24.C): sites.yaml brand_names and name, and the domain form
+    ("mysticaldigits.com" and "mysticaldigits"), compared case-, space- and punctuation-insensitively."""
+    names = [*site.brand_names, site.name, site.domain, site.domain.rsplit(".", 1)[0]]
+    return {k for k in (brand_key(n) for n in names if n) if k}
+
+
+def same_brand(name: str, site: Site) -> bool:
+    return brand_key(name) in brand_keys(site)
+
+
 def surface_facts(url: str, label: str) -> dict:
     f = fetch(url, timeout=20, tries=2)
     if f.status != 200 or not f.is_html:
@@ -87,9 +103,10 @@ def no_canon(ctx: Ctx, site: Site, facts: list[dict]) -> dict:
                  **({k: f.get(k) for k in ("name", "description", "founder", "founding_year", "logo")} if f.get("checked") else
                     {"status": f.get("status")})} for f in facts + profiles]
     links_back = [f["url"] for f in profiles if f.get("checked") and any(site.owns(l) for l in f.get("links", []))]
+    unchecked = [f["url"] for f in facts + profiles if not f.get("checked")]
     store.write_json(store.data("entity", f"{site.domain}.json"), {
         "updated": str(day), "surfaces": len(facts) + len(profiles), "conflicts": [], "variants": {},
-        "unchecked": [f["url"] for f in facts + profiles if not f.get("checked")], "canonical": {},
+        "unchecked": unchecked, "canonical": {},
         "canonical_missing": True, "same_as": profiles_urls, "observed": observed, "profiles_linking_back": links_back,
         "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"})
     rows = store.actions()
@@ -117,9 +134,24 @@ def no_canon(ctx: Ctx, site: Site, facts: list[dict]) -> dict:
              f"Details → {ctx.master_link(site, 'Entity audit')}"]
     if not (created or closed):       # the same ask as last week: logged, not posted again
         store.log_run("entity", site.domain, f"{CANON_MISSING}: still open", day)
-        return {"conflicts": 0, "canonical_missing": True, "closed": 0, "action_new": False}
-    return {"conflicts": 0, "canonical_missing": True, "closed": closed, "action_new": created,
+        return {"conflicts": 0, "canonical_missing": True, "closed": 0, "action_new": False, "unchecked": len(unchecked),
+                **current_keys(site, [CANON_MISSING], unchecked, key=f"entity canonical missing {site.domain}")}
+    return {"conflicts": 0, "canonical_missing": True, "closed": closed, "action_new": created, "unchecked": len(unchecked),
+            **current_keys(site, [CANON_MISSING], unchecked, key=f"entity canonical missing {site.domain}"),
             "post": publish(ctx, "entity", site, lines)}
+
+
+def current_keys(site: Site, actions: list[str], unchecked: list, key: str | None = None) -> dict:
+    """C6 (v14, C24.C): the keys of every ask this run still has, so store.sweep closes the rest. Only a run that read
+    every surface reports them (a blocked surface may hide a conflict that is still there)."""
+    if unchecked:
+        return {}
+    keys = [k for a in actions for k in store.action_keys(a, key if len(actions) == 1 else None)]
+    return {"current_keys": {"entity audit": sorted(set(keys))}}
+
+
+def action_text(c: dict, site: Site) -> str:
+    return f'set {c["field"]} on {c["surface"]} to "{(c["canonical"] or site.home)[:80]}"'
 
 
 def canonical(site: Site) -> dict:
@@ -168,12 +200,13 @@ def run(ctx: Ctx, site: Site) -> dict:
     home_f = facts[0] if facts and facts[0].get("checked") else None
     if home_f:
         for n in home_f.get("names", []):
-            if n != canon["name"]:
+            if not same_brand(n, site) and brand_key(n) != brand_key(canon["name"]):   # a spelling of the brand is no conflict
                 conflict("homepage schema", "name", n, "Eng", site.home)
-        if home_f.get("person_publisher") and home_f["person_publisher"] != canon["name"]:
+        if home_f.get("person_publisher") and not same_brand(home_f["person_publisher"], site):
+            # a person publishing their own site is a valid choice: observed and reported, never an ask (C24.C)
             conflicts.append({"surface": "homepage schema", "field": "publisher", "theirs": f"Person+Organization \"{home_f['person_publisher']}\"",
-                              "canonical": f"Organization \"{canon['name']}\" (decide which entity publishes the site)", "owner": "owner",
-                              "url": site.home, "status": "open"})
+                              "canonical": f"Organization \"{canon['name']}\" (a Person publisher is valid; watched, not asked)",
+                              "owner": "info", "url": site.home, "status": "info"})
     for f in facts + profiles:
         if not f.get("checked"):
             continue
@@ -215,13 +248,15 @@ def run(ctx: Ctx, site: Site) -> dict:
          f"Unchecked (blocked or down): {', '.join(f['url'] for f in unchecked) or 'none'}"]))
 
     head = f"AEO entity audit — {store.fmt_short(day)} · {len(facts) + len(profiles) + 1} surfaces · {len(conflicts)} conflicts ({len(new)} new) · {len(fixed)} fixed since last week"
-    if not conflicts and not variants:
+    asks = [c for c in conflicts if c["owner"] != "info"]
+    if not asks and not variants:
         lines = ["Do next: nothing this week.", head]
         if canon_note:
             lines.append(f"{ctx.owner}: add entity.description to sites.yaml — {canon_note}")
-        return {"conflicts": 0, "unchecked": len(unchecked), "post": publish(ctx, "entity", site, lines)}
+        return {"conflicts": 0, "unchecked": len(unchecked), **current_keys(site, [], unchecked),
+                "post": publish(ctx, "entity", site, lines)}
     lines = ["Do next"]
-    for i, c in enumerate(sorted(conflicts, key=lambda c: c["owner"] != "Eng")[:3], 1):
+    for i, c in enumerate(sorted(asks, key=lambda c: c["owner"] != "Eng")[:3], 1):
         if c["owner"] == "Eng":
             lines.append(f'{i}. Eng: change {c["field"]} on {c["surface"]} from "{c["theirs"][:60]}" to "{c["canonical"][:80]}" — {c["url"]}')
         else:
@@ -243,6 +278,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         c = login[0]
         res["dm"] = owner_dm(ctx, "entity", site, [f'{c["surface"]} · {c["field"]} is "{c["theirs"][:80]}"; needs your login or decision.',
                                                    f"Edit → {c['url']}", f'Paste: {c["canonical"] or site.home}', f"Report → reports/{day}/entity.md"])
-    for c in conflicts[:3]:
-        store.add_action(site.domain, f'set {c["field"]} on {c["surface"]} to "{(c["canonical"] or site.home)[:80]}"', "entity audit", c["owner"], link=c["url"], impact=15.0, when=day)
+    for c in asks[:3]:
+        store.add_action(site.domain, action_text(c, site), "entity audit", c["owner"], link=c["url"], impact=15.0, when=day)
+    # every ask found (also past the three raised) is current: the sweep closes only what the run no longer finds
+    res.update(current_keys(site, [action_text(c, site) for c in asks], unchecked))
     return res

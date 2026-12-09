@@ -321,6 +321,7 @@ def test_publish_index_drains_backlog_without_losing_or_repeating_urls(tmp_path,
     foreign = "https://other.example.net/foreign/"
     sitemap = {u: SitemapEntry(u, "2026-12-01T10:00:00+00:00") for u in urls + [foreign]}
     seen, _ = _publish_env(monkeypatch, tmp_path, sitemap)
+    monkeypatch.setattr(publish_index, "RECHECK_PER_RUN", 0)   # v14 re-checks of open rows' pages are tested on their own
     path = store.data("publish", "example.com.json")
     store.write_json(path, {"last_run": "2026-11-30T15:00:00+00:00",
                             "known": {norm_url(u): "2026-11-20T10:00:00+00:00" for u in urls}})

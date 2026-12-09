@@ -28,6 +28,12 @@ AMAZON_HOST = re.compile(r"(^|\.)(amazon\.[a-z.]+|amzn\.to|amzn\.eu)$", re.I)
 AMAZONBOT_DOC = "https://developer.amazon.com/amazonbot"
 AMAZON_KEY = "monetize-amazon-content-partners"
 MIN_TRACKED_SESSIONS = 500   # GA4 sessions in 28 days before "0 outbound clicks" points at tracking, not readers
+# the engine's own read-only checks instead of owner asks (v14, C24.I)
+LIVENESS_PAGES = 5           # zero-click pages whose affiliate links are checked per run
+LIVENESS_LINKS = 8           # affiliate links checked per page, one at a time
+LIVENESS_PAUSE = 1.0         # seconds between two link checks (polite to the networks)
+DEAD = (404, 410)
+ADMIN = "https://analyticsadmin.googleapis.com"
 
 
 def affiliate_clicks(site: Site, rows: list[dict], audit_rows: dict, meta: dict) -> dict:
@@ -156,7 +162,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     items, summary = find(site, audit_rows, cited)
     sd = load_search(site.domain)
     aff = affiliate_clicks(site, sd.ga4_affiliate, audit_rows, sd.meta.get("ga4_affiliate") or {})
-    items += clicks_items(site, aff)
+    items += clicks_items(site, aff, check=lambda u: link_liveness(site, u, day), setting=lambda: outbound_clicks_setting(site), day=day)
     items.sort(key=lambda i: -i["impact"])
     path = store.data("monetize", f"{site.domain}.json")
     out = store.read_json(path, {}) or {}     # other modules may add keys here: keep them
@@ -193,24 +199,109 @@ def run(ctx: Ctx, site: Site) -> dict:
             "current_keys": {"monetization": current}, "post": publish(ctx, "monetize", site, lines)}
 
 
-def clicks_items(site: Site, aff: dict) -> list[dict]:
+def link_liveness(site: Site, url: str, day=None) -> dict:
+    """Read-only (C24.I): GET the page, then HEAD (GET when HEAD is refused) each of its outbound affiliate links, at most
+    LIVENESS_LINKS, one at a time with LIVENESS_PAUSE between them. {"checked", "live", "dead": [{"url", "status"}],
+    "unknown", "day"}; "error" when the page itself did not answer."""
+    import time
+    from ..http import fetch
+    from ..page import is_affiliate, parse
+    page = fetch(url, tries=2, timeout=20)
+    out = {"url": url, "day": str(day or ""), "checked": 0, "live": 0, "dead": [], "unknown": 0}
+    if page.status != 200 or not page.is_html:
+        return {**out, "error": f"the page answered {page.status or page.error}"}
+    p = parse(url, page.text, page.status, page.headers)
+    links = [u for u in dict.fromkeys(p.external_links + p.internal_links) if is_affiliate(u, urlsplit(site.home).hostname or "")]
+    for i, u in enumerate(links[:LIVENESS_LINKS]):
+        if i:
+            time.sleep(LIVENESS_PAUSE)
+        h = fetch(u, head=True, tries=1, timeout=15)
+        if h.status in (403, 405, 429, 501) or not h.status:
+            h = fetch(u, tries=1, timeout=15)
+        out["checked"] += 1
+        if h.status in DEAD:
+            out["dead"].append({"url": u, "status": h.status})
+        elif h.status and h.status < 400:
+            out["live"] += 1
+        else:
+            out["unknown"] += 1
+    out["links"] = len(links)
+    return out
+
+
+def outbound_clicks_setting(site: Site) -> dict:
+    """Read-only (C24.I): GA4 Enhanced measurement "Outbound clicks" of the site's web streams through the GA4 Admin
+    API with the analytics.readonly service account the pulls use. {"enabled": True|False|None, "why", "streams"}:
+    None when it cannot be read (no credentials, no access, the API refused)."""
+    from ..searchdata import GA, google_info, google_session
+    if not site.ga4_properties:
+        return {"enabled": None, "why": "no GA4 property in sites.yaml"}
+    try:
+        if not google_info():
+            return {"enabled": None, "why": "no service account in this run"}
+        sess = google_session(GA)
+    except Exception as exc:
+        return {"enabled": None, "why": f"no Google session ({type(exc).__name__})"}
+    streams = []
+    for prop in site.ga4_properties:
+        try:
+            r = sess.get(f"{ADMIN}/v1beta/properties/{prop}/dataStreams", timeout=30)
+            if r.status_code != 200:
+                return {"enabled": None, "why": f"the Admin API answered HTTP {r.status_code} for property {prop}"}
+            for st in r.json().get("dataStreams") or []:
+                if st.get("type") != "WEB_DATA_STREAM":
+                    continue
+                e = sess.get(f"{ADMIN}/v1alpha/{st['name']}/enhancedMeasurementSettings", timeout=30)
+                if e.status_code != 200:
+                    return {"enabled": None, "why": f"the Admin API answered HTTP {e.status_code} for {st['name']}"}
+                j = e.json()
+                streams.append({"stream": st["name"], "enabled": bool(j.get("streamEnabled")) and bool(j.get("outboundClicksEnabled"))})
+        except Exception as exc:
+            return {"enabled": None, "why": f"the Admin API call failed ({type(exc).__name__})"}
+    if not streams:
+        return {"enabled": None, "why": "no web data stream"}
+    return {"enabled": all(s["enabled"] for s in streams), "why": "", "streams": streams}
+
+
+def clicks_items(site: Site, aff: dict, check=None, setting=None, day=None) -> list[dict]:
     """Monetization items from measured affiliate clicks: pages readers reach but whose links nobody clicks,
-    and a site where GA4 records no outbound clicks at all."""
+    and a site where GA4 records no outbound clicks at all. `check(url)` (link_liveness) and `setting()`
+    (outbound_clicks_setting) are the engine's own read-only checks (C24.I); without them nothing is asked of the
+    owner that the engine can look up itself."""
     if not aff:
         return []
     if not aff["tracked"]:
         if aff["sessions"] < MIN_TRACKED_SESSIONS:
             return []
-        return [{"url": site.home, "issue": f"GA4 recorded 0 outbound link clicks in 28 days on pages with a combined {aff['sessions']} sessions",
-                 "action": "check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured",
-                 "impact": 3.0}]
+        got = setting() if setting else {"enabled": None, "why": "not read this run"}
+        issue = f"GA4 recorded 0 outbound link clicks in 28 days on pages with a combined {aff['sessions']} sessions"
+        if got.get("enabled") is False:
+            return [{"url": site.home, "issue": f"{issue}; the GA4 Admin API shows Outbound clicks off ({day})",
+                     "action": "switch on GA4 Admin > Data streams > Enhanced measurement > Outbound clicks (it is off), so "
+                               "affiliate clicks per page can be measured", "impact": 3.0}]
+        if got.get("enabled") is True:
+            return []         # measured on, and readers click nothing: the zero-click pages carry it, not a tracking ask
+        return [{"url": site.home, "issue": f"{issue}; the setting could not be read: {got.get('why')}",
+                 "action": "GA4 records 0 outbound clicks: watched until the Admin API can read the Outbound clicks setting",
+                 "impact": 0.0, "watch": True}]
     gaps = aff.get("redirect_unmeasured_count", 0)
     tracking = [{"url": site.home, "issue": f"{gaps} high-session page(s) use same-site affiliate redirects with incomplete outbound-click attribution",
                  "action": "instrument an explicit affiliate_click event on same-site redirects and validate it in GA4 before judging conversion",
                  "impact": 3.0}] if gaps else []
-    return tracking + [{"url": e["url"], "issue": f"{e['sessions']} sessions, {e['affiliate_links']} affiliate links, 0 affiliate clicks in 28 days",
-             "action": "check the affiliate links still work and put the top pick next to the answer",
-             "impact": round(2 + e["sessions"] / ZERO_CLICK_SESSIONS, 1)} for e in aff["zero_click"]]
+    out = list(tracking)
+    for i, e in enumerate(aff["zero_click"]):
+        issue = f"{e['sessions']} sessions, {e['affiliate_links']} affiliate links, 0 affiliate clicks in 28 days"
+        live = check(e["url"]) if check and i < LIVENESS_PAGES else None
+        if live and live.get("dead"):
+            action = f"replace the {len(live['dead'])} dead affiliate link(s) and put the top pick next to the answer"
+            issue += "; dead: " + ", ".join(f"{d['url'][:80]} ({d['status']})" for d in live["dead"][:3])
+        else:
+            action = "put the top pick next to the answer"
+            if live and not live.get("error"):
+                issue += f"; the engine checked {live['checked']} affiliate link(s) on {live.get('day')}: {live['live']} answer"
+        out.append({"url": e["url"], "issue": issue, "action": action, "impact": round(2 + e["sessions"] / ZERO_CLICK_SESSIONS, 1),
+                    **({"liveness": live} if live else {})})
+    return out
 
 
 def amazon_closed(domain: str) -> bool:

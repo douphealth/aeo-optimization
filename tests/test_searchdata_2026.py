@@ -242,6 +242,11 @@ def test_ga4_affiliate_keeps_affiliate_hosts_with_page_sessions(tmp_path, monkey
 
 def _monetize_setup(tmp_path, monkeypatch, outbound=30, robots="User-agent: Amazonbot\nDisallow: /\n"):
     monkeypatch.setattr(store, "ROOT", tmp_path)
+    from aeo.modules import monetize
+    # v14: the engine's own read-only checks would fetch; tests never touch the network
+    monkeypatch.setattr(monetize, "link_liveness", lambda site, url, day=None: {"url": url, "checked": 0, "live": 0, "dead": [],
+                                                                                "unknown": 0, "error": "not fetched in tests"})
+    monkeypatch.setattr(monetize, "outbound_clicks_setting", lambda site: {"enabled": None, "why": "not read in tests"})
     audit = {}
     for path, links, title in (("/a/", 3, "Best widgets"), ("/c/", 2, "Widget guide"), ("/e/", 0, "About widgets"),
                                ("/f/", 4, "Widget care")):
