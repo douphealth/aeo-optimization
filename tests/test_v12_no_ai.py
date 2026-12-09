@@ -291,6 +291,15 @@ def test_quick_answer_copies_page_sentences_and_passes_the_grounding_check():
     assert spot == "" and placed.index(T.SUMMARY_MARK) > placed.index("</h1>")
 
 
+def test_quick_answer_skips_a_side_section_that_adds_its_own_topic():
+    # the paragraph lacks one of the question's words, so only the section's heading can place it as the answer
+    base = POTHOS.replace("In winter the plant needs water less often because growth slows down.", "In winter growth slows down.")
+    q = ("How Often Should You Water a Pothos?", "how often to water pothos")
+    assert T.quick_answer(base, *q)[0].startswith(ANSWER)
+    side = base.replace("<h2>How often to water a pothos</h2>", "<h2>How often to water a pothos for decorating</h2>")
+    assert T.quick_answer(side, *q)[0] == ""
+
+
 def test_quick_answer_keeps_the_pages_own_typography():
     # the check runs on normalized text, but what goes on the page is the page's characters (en dash, curly quote)
     raw = POTHOS.replace(ANSWER, "Water a pothos every 1&#8211;2 weeks, when the top two inches of the plant’s soil "

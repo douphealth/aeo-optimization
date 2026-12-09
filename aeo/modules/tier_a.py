@@ -1187,11 +1187,12 @@ def quick_answer(raw: str, title: str, question: str = "", queries=(), h1: str =
         words_before += len(p["text"].split())
         if not p["eligible"] or (sec and QUICK_SECTION_SKIP.search(sec)):
             continue
-        # a section that asks the title's question: it shares the title's words and adds at most one of its own
-        # ("Philodendron Red Emerald Humidity Needs" is about humidity, not the care guide the title promises)
+        # a section that asks the title's question: it shares the title's words and adds none of its own
+        # ("Philodendron Red Emerald Humidity Needs" is about humidity and "Decorating with Philodendron Fuzzy Petiole"
+        # about decorating, not the care guide the title promises: both were picked on the live posts at "one extra")
         sec_terms = _qterms(sec)
         sec_match = bool(QUICK_ANSWER_HEAD.search(sec)) or (
-            len(sec_terms & tq) >= min(2, len(tq)) and len(sec_terms - want) <= 1)
+            len(sec_terms & tq) >= min(2, len(tq)) and not sec_terms - want)
         early = (not sec and nth < 3) or (sec_match and nth < 2)
         sents = [(a, z, p["text"][a:z].strip()) for a, z in p["sents"]]
         offs = [len(p["text"][:a].split()) for a, _ in p["sents"]]
