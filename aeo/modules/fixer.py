@@ -2212,6 +2212,20 @@ def action_plan(ctx: Ctx, site: Site, jobs: list[dict]) -> list[dict]:
     return out
 
 
+def write_fix_log(day, domain: str, rows: list[dict]) -> None:
+    """Append a site's rows to reports/<day>/fix-log.csv. Sites run in parallel (cli.PARALLEL_STEPS): store.LOCK keeps
+    one writer at a time, so rows never interleave and the header is written once."""
+    path = store.path("reports", str(day), "fix-log.csv")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with store.LOCK, path.open("a", newline="", encoding="utf-8") as f:
+        new_file = f.tell() == 0
+        w = csv.DictWriter(f, fieldnames=["date", "site", "url", "target", "fix", "result", "detail"], extrasaction="ignore")
+        if new_file:
+            w.writeheader()
+        for r in rows:
+            w.writerow({**r, "site": domain})
+
+
 def validate_plan(actions: list[dict]) -> dict:
     """Run the skill's validator; anything but a clean answer blocks the writes (fail closed)."""
     import tempfile
@@ -2696,15 +2710,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             cache.write()
         except OSError as exc:
             ctx.log(f"[{site.domain}] corpus cache not written ({type(exc).__name__})")
-    path = store.path("reports", str(ctx.day), "fix-log.csv")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    new_file = not path.exists()
-    with path.open("a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["date", "site", "url", "target", "fix", "result", "detail"], extrasaction="ignore")
-        if new_file:
-            w.writeheader()
-        for r in log + info:
-            w.writerow({**r, "site": site.domain})
+    write_fix_log(ctx.day, site.domain, log + info)
     out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log,
            **out_extra}
     if info:

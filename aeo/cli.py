@@ -242,9 +242,12 @@ def failures(steps: dict) -> list[dict]:
 # Sites of these steps run in parallel threads. Each touches only its own site's files and remote properties; the
 # shared files (actions.json, runlog, posts) are written under store.LOCK, results are merged in config order.
 # Measured (data/runs, 2026-11-28..12-08, serial seconds summed over 9 sites): indexation 414, triage 92, bing 35.
-# Not here: fix and refresh (live writes, own caps), entity and answerability (read-modify-write of actions.json and a
-# shared retired-pages file outside store.LOCK), bing-submit (one Bing key, its quota and throttle state).
-PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing"}
+# fix (added 2026-12-09): each site writes to its own WordPress host with its own caps, backups, corpus cache and
+# data/fixes file; its shared writes (actions, the day's fix-log.csv) go through store.LOCK. Serial it took 1,870 s of
+# the 2,725 s morning run on 2026-12-09 (affiliatemarketingforsuccess 1,071 s, mysticaldigits 480 s).
+# Not here: refresh (the run's AI budget is shared in site order), entity and answerability (read-modify-write of
+# actions.json and a shared retired-pages file outside store.LOCK), bing-submit (one Bing key, its quota and throttle).
+PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing", "fix"}
 SITE_WORKERS = 4
 
 
