@@ -291,6 +291,18 @@ def test_quick_answer_copies_page_sentences_and_passes_the_grounding_check():
     assert spot == "" and placed.index(T.SUMMARY_MARK) > placed.index("</h1>")
 
 
+def test_quick_answer_keeps_the_pages_own_typography():
+    # the check runs on normalized text, but what goes on the page is the page's characters (en dash, curly quote)
+    raw = POTHOS.replace(ANSWER, "Water a pothos every 1&#8211;2 weeks, when the top two inches of the plant’s soil "
+                                 "feel <em>dry</em>.")
+    text, why, _ = T.quick_answer(raw, "How Often Should You Water a Pothos?", "how often to water pothos")
+    assert why == "" and text.startswith("Water a pothos every 1–2 weeks, when the top two inches of the plant’s soil feel dry.")
+    assert "&#" not in text and "<" not in text
+    assert R.norm_text(text) in R.norm_text(R.page_text(raw))
+    placed, spot = T.place_summary(raw, text)
+    assert spot == "" and "1–2" in placed
+
+
 @pytest.mark.parametrize("wrap", [
     "<!-- wp:list -->\n<ul><li>{a}</li></ul>\n<!-- /wp:list -->\n\n",
     "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><p>{a}</p></blockquote>\n<!-- /wp:quote -->\n\n",

@@ -1193,13 +1193,13 @@ def quick_answer(raw: str, title: str, question: str = "", queries=(), h1: str =
                 continue
             if start_words + offs[k] == 0:      # the page's first sentence: it opens the page already
                 continue
-            blocks = [[sent]]
+            blocks = [([sent], z)]
             if k + 1 < len(sents):
                 a2, z2, nxt = sents[k + 1]
                 span2 = raw[p["pos"][a2]:_raw_end(raw, p["pos"][z2 - 1])] if z2 > a2 else ""
                 if not _sentence_ok(nxt, span2, False) and len(sent.split()) + len(nxt.split()) <= QUICK_MAX_WORDS:
-                    blocks.append([sent, nxt])
-            for blk in blocks:
+                    blocks.append(([sent, nxt], z2))
+            for blk, blk_end in blocks:
                 text = " ".join(blk)
                 have = _stems(text)
                 hit = {t for t in tq if t in have}
@@ -1218,11 +1218,13 @@ def quick_answer(raw: str, title: str, question: str = "", queries=(), h1: str =
                 score = (2.0 * len(hit) / len(tq) + 0.25 * extra + qfit + (0.6 if early else 0.0) + (0.3 if sec_match else 0.0)
                          + 0.4 / (1 + i) - (0.1 if len(blk) == 2 else 0.0))
                 if best is None or score > best[0]:
-                    best = (score, text, p["text"], {"paragraph": i, "section": sec[:120], "score": round(score, 2),
+                    # the page's own characters (curly quotes, dashes, entities), not the normalized text
+                    own = raw[p["pos"][a]:_raw_end(raw, p["pos"][blk_end - 1])]
+                    best = (score, text, p["text"], own, {"paragraph": i, "section": sec[:120], "score": round(score, 2),
                                           "overlap": f"{len(hit)}/{len(tq)}", "sentences": len(blk)})
     if best is None:
         return "", "no sentence of the page's own prose answers the title", info
-    _, text, para, where = best
+    _, text, para, own, where = best
     info.update(where)
     # copied text always passes: checked against the paragraph it was copied from (the page's own text there; the whole
     # page's text runs a heading into the sentence after it). A failure here is a bug, and nothing is written.
@@ -1230,7 +1232,9 @@ def quick_answer(raw: str, title: str, question: str = "", queries=(), h1: str =
     problem = problem or grounding_problem(text, para, title, min_sentences=1)
     if problem:
         return "", f"grounding check failed on copied text: {problem}", info
-    return text, "", info
+    # what goes on the page is the same words in the page's own typography; it normalizes back to the checked text
+    own = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", "", own))).strip()
+    return (own if R.norm_text(own) == text else text), "", info
 
 
 def summary_html(text: str, gutenberg: bool) -> str:

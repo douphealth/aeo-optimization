@@ -1163,7 +1163,9 @@ address, quotation, link or markup, the first not pointing back. The title/H1 mu
 page's top Search Console queries (`page_queries`), and place: it must stand early (the intro's first 3 paragraphs or
 the first 2 of a section that asks the title's question or announces the answer, `QUICK_ANSWER_HEAD`) unless it
 carries every word of the question. It is checked verbatim against its paragraph and with `grounding_problem(...,
-min_sentences=1)` against that paragraph (a failure is a bug: nothing is written). Placement, page-builder skips,
+min_sentences=1)` against that paragraph (a failure is a bug: nothing is written). The checks run on the
+normalized text; what is placed is the same span in the page's own characters (curly quotes, dashes; inline tags
+dropped), which normalizes back to the checked text. Placement, page-builder skips,
 YMYL/product owner batch, daily cap, holds, backups, live re-check, keep_modified and revert are Tier A's. The edit is
 `{"type": "summary_added", "after", "method": "extractive", "copied_from": {"paragraph", "section", "score",
 "overlap", "sentences", "tested"}}`; no `drafted_by`. At most `QUICK_TRIES` (12) posts are read for it per site per run;
