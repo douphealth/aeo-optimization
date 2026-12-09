@@ -41,3 +41,43 @@ def _ai_setting_reset():
     llm.set_off(False)
     yield
     llm.set_off(False)
+
+
+# ---------------- no network, ever ----------------
+# CLAUDE.md: tests never touch the network. A fetch a test forgot to stub used to reach the real host on CI (where
+# example.com answers 404) and pass offline, so the result depended on the machine. Any connection or name lookup
+# to a non-loopback host now fails at once, the way an unreachable host does, on every machine.
+import socket as _socket
+
+_real_connect = _socket.socket.connect
+_real_getaddrinfo = _socket.getaddrinfo
+_LOCAL = ("127.0.0.1", "::1", "localhost")
+
+
+def _host(address):
+    return address[0] if isinstance(address, tuple) else address
+
+
+def _guarded_connect(self, address):
+    if _host(address) not in _LOCAL and not isinstance(address, (str, bytes)):
+        raise OSError("network disabled in tests")
+    return _real_connect(self, address)
+
+
+def _guarded_getaddrinfo(host, *a, **kw):
+    if host not in _LOCAL and host is not None:
+        raise _socket.gaierror("network disabled in tests")
+    return _real_getaddrinfo(host, *a, **kw)
+
+
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch):
+    monkeypatch.setattr(_socket.socket, "connect", _guarded_connect)
+    monkeypatch.setattr(_socket, "getaddrinfo", _guarded_getaddrinfo)
+    monkeypatch.setattr(_socket, "create_connection",
+                        lambda address, *a, **kw: (_ for _ in ()).throw(OSError("network disabled in tests"))
+                        if _host(address) not in _LOCAL else _real_create(address, *a, **kw))
+    yield
+
+
+_real_create = _socket.create_connection
