@@ -54,6 +54,7 @@ from .modules import demand
 from .modules import consolidate
 from .modules import seo_auto
 from .modules import answer_intel
+from .modules import execute
 
 PER_SITE = {
     "crawl": crawler.run, "alert": lost_citation.run, "standup": standup.run, "publish-index": publish_index.run,
@@ -67,6 +68,7 @@ PER_SITE["demand"] = demand.run
 PER_SITE["consolidate"] = consolidate.run
 PER_SITE["seo-auto"] = seo_auto.run   # engine SEO titles / descriptions from the page's own words
 PER_SITE["answer-intel"] = answer_intel.run   # share of voice, fan-out gaps, open questions, brand accuracy (no network)
+PER_SITE["execute"] = execute.run   # v17 (C26.B-E): the engine's own research, preparation and validation (read-only)
 
 
 WRITES = {"autopilot", "daily", "control", "refresh", "fix", "unlink", "bing-submit", "publish-index", "weekly", "helper", "prune",
@@ -184,6 +186,7 @@ def due(day, slot: str, cfg) -> list[str]:
         steps.append("publish-index")   # before the doctor, so its freshness check sees the caught-up run
     # answer-intel only reads the stored answers: without fresh ones (no engine key) it writes nothing
     steps += ["doctor", "updates", "crawl", "answers", "alert", "answer-intel", "revenue", "geo"]
+    steps.append("execute")   # v17: research, prepare and validate the owner's rows (read-only), before the standup
     if any(cfg.submit_for(s) for s in cfg.sites):
         steps.append("bing-submit")
     if any(cfg.fixes_for(s) for s in cfg.sites):
@@ -314,7 +317,7 @@ PARTLY_AI = {"alert": "AI answer comparison", "panel": "answer-engine quota chec
              "reddit": "AI reply drafts", "refresh": "AI refresh drafts", "demand": "AI article drafts",
              "gsc": "AI title and description drafts", "seo-auto": "AI titles and descriptions",
              "answerability": "AI answer-first intros"}
-PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing", "fix", "links", "seo-auto"}
+PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing", "fix", "links", "seo-auto", "execute"}
 SITE_WORKERS = 4
 
 

@@ -640,6 +640,10 @@ def close_desired_drops(site: Site, day) -> int:
     rows = store.read_json(store.data("crawl", f"{site.domain}-rows.json"), {}) or {}
     in_map = {norm_url("https://" + u) for u in state.get("sitemap_urls") or []} if state.get("sitemap_complete", True) else set()
     done = engine_dropped(site.domain)
+    # what execute's research.sitemap_drops saw on each page (v17): a cause, never proof of intent
+    res = store.read_json(store.data("research", site.domain, "sitemap-drops.json"), {}) or {}
+    researched = {norm_url(x["url"]): str(x.get("cause") or "") for x in res.get("urls") or []
+                  if isinstance(x, dict) and x.get("url") and x.get("http") is not None and not str(x.get("cause", "")).startswith("200 and")}
     n = 0
     for r in store.open_actions(site.domain):
         if r.get("source") != CRAWLER_SOURCE or str(r.get("key") or "") != f"crawler sitemap_drop {site.domain}":
@@ -657,7 +661,7 @@ def close_desired_drops(site: Site, day) -> int:
                 continue
             open_ = True
             row = (rows.get(f"{u}|Googlebot") or rows.get(f"{u.rstrip('/')}/|Googlebot")) if isinstance(rows, dict) else None
-            st = drop_state(row if isinstance(row, dict) else None, u)
+            st = researched.get(norm_url(u)) or drop_state(row if isinstance(row, dict) else None, u)
             if st:
                 gone.append(f"{u} ({st})")
         if not open_:
@@ -1056,6 +1060,9 @@ def run(ctx: Ctx, site: Site) -> dict:
                 done = engine_dropped(site.domain)
                 regs += [{"code": "sitemap_drop", "url": "https://" + d, "ua": "", "text": "dropped from the sitemap"} for d in dropped
                          if not drop_desired("https://" + d, done)]
+                # the whole list (the row keeps 3 examples): execute's research.sitemap_drops fetches each (v17, C26.B)
+                from .execute import record_drops
+                record_drops(site.domain, ctx.day, ["https://" + d for d in dropped if not drop_desired("https://" + d, done)])
         if llms_main and llms_main.status == 200 and base.get("llms_urls"):
             # only the site's own pages that are still in the sitemap and answer 200: a product image, a third-party
             # link or a text artefact leaving llms.txt is no regression

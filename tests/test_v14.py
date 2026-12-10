@@ -584,7 +584,8 @@ def test_long_title_without_brand_suffix_is_not_routed_to_an_engine_that_cannot_
                               link=f"{P}/a/", key="publish shorten the title", urls=[f"{P}/a/"], when=DAY)
     priority.apply(cfg(auto=("seo_title",)), DAY)
     r = next(x for x in store.actions() if x["id"] == row["id"])
-    assert r["executor"] != "auto", r.get("route")
+    # v17 (C26.A): no engine write takes it (never AUTO_EXECUTE); the engine prepares a grounded proposal for the owner
+    assert r["execution"] != "AUTO_EXECUTE" and r["handler"] == "prepare.seo_title", r.get("route")
 
 
 # D3: recheck_stored falls back to WordPress's REST content for ANY reason the public fetch cannot be judged,

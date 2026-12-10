@@ -80,6 +80,23 @@ def org_jsonld(site: Site) -> list[dict]:
     return [org, web]
 
 
+def article_jsonld(url: str, pf, site: Site) -> dict:
+    """Article/BlogPosting JSON-LD from the page's own fields only (v17, a prepared patch: the engine writes none):
+    headline (title or H1), dates, author, image and the publisher's @id. A field the page lacks is left out."""
+    h1 = next((t for lvl, t in (pf.headings or []) if lvl == 1), "")
+    out = {"@context": "https://schema.org", "@type": "BlogPosting", "@id": f"{url}#article", "mainEntityOfPage": url,
+           "headline": _clean(h1 or pf.title)[:110], "publisher": {"@id": f"{site.home}#organization"}}
+    if pf.published:
+        out["datePublished"] = pf.published
+    if pf.modified:
+        out["dateModified"] = pf.modified
+    if pf.author:
+        out["author"] = {"@type": "Person", "name": pf.author}
+    if pf.og_image:
+        out["image"] = pf.og_image
+    return out
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     rows = list((store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}).values())
     if not rows:

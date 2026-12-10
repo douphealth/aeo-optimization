@@ -409,10 +409,12 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
 ## C13. Engine v6 (December 2026): parallel per-site steps, pruning, repository growth
 
 ### C13.A Parallel per-site steps (`aeo/cli.py`, `aeo/searchdata.py`)
-- `cli.PARALLEL_STEPS = {crawl, publish-index, indexation, triage, bing}` run their sites `cli.SITE_WORKERS` (4) at a
-  time; results are merged in sites.yaml order. Each of these touches only its own site's files and remote properties;
+- `cli.PARALLEL_STEPS = {crawl, publish-index, indexation, triage, bing, fix, links, seo-auto, execute}` (fix since
+  v12, links and seo-auto since v16, execute since v17 (C26.B): each writes only `data/links/<domain>.json` / its own site's fields and records, reads
+  the corpus cache read-only and never reads `store.actions()` to save rows itself) run their sites
+  `cli.SITE_WORKERS` (4) at a time; results are merged in sites.yaml order. Each of these touches only its own site's files and remote properties;
   shared files (`data/actions.json`, `data/runlog.jsonl`, posts, sections) are written only through the `store`
-  helpers, which hold `store.LOCK`. Serial on purpose: `fix`, `refresh`, `prune` (live writes, own caps), `entity` and
+  helpers, which hold `store.LOCK`. Serial on purpose: `refresh`, `prune`, `consolidate` (live writes, own caps; refresh shares the run's AI budget), `entity` and
   `answerability` (they read `actions.json`, change rows and save outside the lock; answerability also shares
   `data/answerability/<retired>.json`), `bing-submit` (one Bing key, its quota and throttle state).
 - `searchdata.pull(..., workers=4)` (cli passes `SITE_WORKERS`): sites pulled in parallel, status dict in site order.

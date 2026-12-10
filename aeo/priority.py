@@ -33,7 +33,7 @@ import re
 from datetime import date, timedelta
 from urllib.parse import urlsplit
 
-from . import scchecks, store
+from . import execution, scchecks, store
 from .config import Config, Site, norm_url
 
 CLICKS, AI, PAGES = "clicks/28d", "ai_sessions/28d", "pages"
@@ -520,6 +520,8 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
     closed = sum(_close_stale(cfg, s, ctx[s.domain], day) for s in sites)
     rows = store.actions()
     counts = {"priority": {}, "executor": {}, "held": 0, "closed": closed, "expired": 0}
+    docs: dict[str, dict] = {}
+    fixc: dict[str, dict] = {}
     for r in rows:
         sx = ctx.get(r.get("site"))
         if r.get("status") == "done" or sx is None:
@@ -527,6 +529,11 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
         f = value_of(r, sx)
         blocker = f.pop("blocker", False)
         ex, why = route_of(r, sx)
+        # the execution model (v17, C26.A): what the engine does with the row first; `executor` derives from it
+        d = sx.site.domain
+        fields = execution.classify(r, sx, ex, why, docs.setdefault(d, execution.results(d)), fixc.setdefault(d, {}))
+        ex, why = fields.pop("executor"), (fields.pop("why", "") or why)
+        execution.apply_row(r, fields)
         r.update(f, executor=ex, priority=priority_of(f, ex, blocker))
         if why:
             r["route"] = why
@@ -548,6 +555,16 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
         counts["priority"][r["priority"]] = counts["priority"].get(r["priority"], 0) + 1
         counts["executor"][ex] = counts["executor"].get(ex, 0) + 1
     counts["grouped"] = routing.regroup(rows, cfg.owner, day, scope=set(ctx))     # C24.H
+    for r in rows:      # group rows written by regroup take the execution model too (C26.A)
+        sx = ctx.get(r.get("site"))
+        if sx is not None and r.get("status") != "done" and str(r.get("source", "")).startswith("group:"):
+            fields = execution.classify(r, sx, str(r.get("executor") or "owner"), str(r.get("route") or ""),
+                                        docs.setdefault(sx.site.domain, execution.results(sx.site.domain)), {})
+            r["executor"] = fields.pop("executor")
+            fields.pop("why", None)
+            execution.apply_row(r, fields)
+    execution.link_dependencies(rows)
+    counts["execution"] = execution.counts(rows)
     counts["groups"] = mark_groups(rows, [s.domain for s in cfg.sites])
     store.save_actions(rows)
     # expiry reads the fields just written (executor, priority, value): after the save
