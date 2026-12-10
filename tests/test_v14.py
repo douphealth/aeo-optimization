@@ -68,7 +68,7 @@ def test_rows_map_to_the_auto_fix_kinds_sites_have(text, source, kind):
 
 def test_a_meta_description_row_is_the_engines_where_seo_description_is_on(home, monkeypatch):
     _ready()
-    monkeypatch.setattr(seo_auto, "candidates", lambda site, day, kinds, allowed=None: (
+    monkeypatch.setattr(seo_auto, "candidates", lambda site, day, kinds, allowed=None, why=None: (
         [{"url": f"{P}/a/", "reasons": {"seo_description": ["missing"]}}], {}))
     row = _add("add a meta description on 1 new/updated page(s), e.g. /a/", "publish-to-index", link=f"{P}/a/",
                key="publish add a meta description")

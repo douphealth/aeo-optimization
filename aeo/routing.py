@@ -238,8 +238,7 @@ def route(r: dict, sx) -> tuple[str, str]:
         mine = [u for u in urls if norm_url(u) in taken]
         if urls and len(mine) == len(urls):
             return "auto", f"auto_fix {kind}: its gates take every page of the row ({len(mine)})"
-        return "owner", (f"{kind} takes {len(mine)} of {len(urls)} page(s): it acts only on a missing or cut-off field of "
-                         f"a page with {_min_impressions()}+ impressions, so the rest is not the engine's")
+        return "owner", seo_left_text(sx, kind, urls, mine)
     if _kinds_on(kind, sx.auto) and sx.fixer_ready:
         why = gate_watch(kind, sx.runs, domain)
         if why:
@@ -255,26 +254,38 @@ SEO_AUTO_KINDS = ("seo_title", "seo_description")
 NOT_JUDGED = "not judged from this runner"
 
 
-def _min_impressions() -> int:
-    from .modules.seo_auto import MIN_PAGE_IMPRESSIONS
-    return int(MIN_PAGE_IMPRESSIONS)
+def seo_left_text(sx, kind: str, urls: list[str], mine: list[str]) -> str:
+    """The route of a row seo_auto does not take whole (v15, C25.3): how many pages it takes and, for the rest, the
+    real gate per page from seo_auto.candidates (counted, most first), so the row says what keeps each page the
+    owner's."""
+    from collections import Counter
+    from .modules.seo_auto import LEFT_WHY
+    left = seo_takes(sx, kind, explain=True)
+    rest = Counter(left.get(norm_url(u), "not_in_audit") for u in urls if u not in mine)
+    parts = [f"{n} {LEFT_WHY.get(g, g)}" for g, n in rest.most_common()]
+    return (f"{kind} takes {len(mine)} of {len(urls)} page(s) (a missing or cut-off field on a page Google shows or has "
+            f"indexed); the rest: " + "; ".join(parts) if parts else f"{kind} takes {len(mine)} of {len(urls)} page(s)")
 
 
-def seo_takes(sx, kind: str) -> set[str]:
+def seo_takes(sx, kind: str, explain: bool = False):
     """norm_urls seo_auto would act on for `kind` today: its own candidate gates (seo_auto.candidates with the kind's
-    reasons; during a Google update hold only HOLD_SAFE ones), computed once per site and kind. Data only."""
+    reasons; during a Google update hold only HOLD_SAFE ones), computed once per site and kind. Data only. With
+    `explain`: {norm_url: LEFT_WHY key} for the audited pages it leaves out."""
     cache = sx.__dict__.setdefault("_seo_takes", {})
+    whys = sx.__dict__.setdefault("_seo_left", {})
     if kind not in cache:
         try:
             from .modules import seo_auto
             reasons = tuple(seo_auto.kind_reasons(sx.cfg, kind))
             if sx.hold:
                 reasons = tuple(x for x in reasons if x in seo_auto.HOLD_SAFE)
-            cands, _ = seo_auto.candidates(sx.site, sx.day, [kind], {kind: reasons}) if reasons else ([], {})
+            why: dict = {}
+            cands, _ = seo_auto.candidates(sx.site, sx.day, [kind], {kind: reasons}, why=why) if reasons else ([], {})
             cache[kind] = {norm_url(c["url"]) for c in cands if kind in (c.get("reasons") or {})}
+            whys[kind] = {k: g for (kd, k), g in why.items() if kd == kind}
         except Exception:          # data missing or unreadable: nothing is known to be the engine's
-            cache[kind] = set()
-    return cache[kind]
+            cache[kind], whys[kind] = set(), {}
+    return whys.get(kind, {}) if explain else cache[kind]
 
 
 # ---------------- groups ----------------

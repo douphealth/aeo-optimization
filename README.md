@@ -70,7 +70,8 @@ silent while `sites.yaml` says `ai: {provider: none}` (contracts C20, C21).
 
 - **`seo_title` / `seo_description`** ([`aeo/modules/seo_auto.py`](aeo/modules/seo_auto.py), every morning after the
   fixer, `python -m aeo seo-auto [--apply]`), the owner's decision that edits adding no new facts publish on their
-  own. Pages come from Search Console (positions 1-20, 50+ non-branded impressions, a CTR verdict only when the
+  own. A missing or cut-off field is fixed on any page Google shows (1+ impression in 28 days) or has indexed (v15);
+  the other reasons come from Search Console (positions 1-20, 50+ non-branded impressions, a CTR verdict only when the
   clicks are under half of the industry curve scaled by the site's own click rate, with a Poisson test, and never on
   a site with almost no non-branded clicks) and the crawler's audit (title or description missing, cut off, or
   without the page's main query); never a page about the site, a utility or listing page, or one being pruned or

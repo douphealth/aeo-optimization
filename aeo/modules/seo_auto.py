@@ -6,8 +6,10 @@ the page's own words is such an edit; one that would need a new fact is never wr
 `seo_description.daily_cap`, default DAILY_CAP pages a site a day) and the reasons it acts on (`<kind>.reasons`,
 kind_reasons; default all).
 
-Which pages (candidates, Search Console page x query data in data/search, the crawler's audit in data/audit). Every
-reason needs MIN_PAGE_IMPRESSIONS+ non-branded impressions at measured positions behind it, a missing field too.
+Which pages (candidates, Search Console page x query data in data/search, the crawler's audit in data/audit).
+no_query and ctr need MIN_PAGE_IMPRESSIONS+ non-branded impressions at measured positions behind them; missing and
+truncated (a defect on any page Google shows) need MIN_SEEN_IMPRESSIONS+ page-level Search Console impressions in the
+28-day window or an indexed URL Inspection verdict (v15, C25.3).
   ctr         ctr_model / ctr_verdict: MIN_CTR_IMPRESSIONS+ such impressions, clicks under CTR_GAP_SHARE of the
               expected, MIN_GAP_CLICKS+ short and Poisson P(X <= clicks | expected) under CTR_P. Expected: the
               industry curve (gsc.curve, at the exact position) times the site's own non-branded clicks / curve-
@@ -85,7 +87,10 @@ CTR_P = 0.05                     # ...and so few clicks that P(X <= clicks | Poi
 SITE_PRIOR_CLICKS = 20.0         # shrinkage of the site's own clicks/expected ratio toward the industry curve (1.0)
 MIN_SITE_CLICKS = 5              # non-branded clicks site-wide in positions 1-20 under this: suppression, no CTR verdict
 MIN_QUERY_IMPRESSIONS = 10       # the main query's impressions over 28 days, at least
-MIN_PAGE_IMPRESSIONS = 50        # any reason, a missing field too, needs this many impressions behind it
+MIN_PAGE_IMPRESSIONS = 50        # no_query and ctr need this many measured non-branded impressions behind them
+# v15 (C25.3): a field missing or cut off is a defect on any page Google shows or keeps: at least this many page-level
+# Search Console impressions in the 28-day window (gsc_pages.csv), or an indexed URL Inspection verdict
+MIN_SEEN_IMPRESSIONS = 1
 TITLE_MAX, TITLE_MIN = 60, 20
 DESC_MIN = 70
 DESC_CAP = 155                   # fixer.DESC_CUT: what is written; a 156-160 character sentence is cut at a clause end
@@ -787,11 +792,28 @@ def _history(domain: str) -> list[dict]:
     return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
 
 
-def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = None) -> tuple[list[dict], dict]:
+LEFT_WHY = {"not_in_audit": "not in the crawler's audit as a 200, indexable article",
+            "about_site_or_utility": "a page about the site or a utility page",
+            "prune_or_consolidate": "being pruned or merged", "owner_set": "the owner set its SEO fields",
+            "no_reason": "nothing missing or cut off only by a brand suffix (shortening it would reword the title: the owner's)",
+            "no_reason_description": "no missing or cut-off description (a long hand-set one is meta_trim's)",
+            "held_by_history": "written by the engine within 90 days, or a write was reverted",
+            "not_seen_by_google": "no Search Console impression in 28 days and no indexed URL Inspection verdict",
+            "too_few_impressions": f"under {MIN_PAGE_IMPRESSIONS} non-branded impressions for a query or CTR reason"}
+
+
+def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = None,
+               why: dict | None = None) -> tuple[list[dict], dict]:
     """Pages to look at today, most clicks short first (then impressions), with each kind's reasons (only those in
-    `allowed[kind]`, kind_reasons). Returns (candidates, stats)."""
+    `allowed[kind]`, kind_reasons). Returns (candidates, stats). With `why` (a dict), each audited page left out gets
+    {(kind, norm_url): LEFT_WHY key} (v15: routing names the real gate per page)."""
+    def left(k: str, reason: str, only: list[str] | None = None) -> None:
+        if why is not None:
+            for kind in only or kinds:
+                why[(kind, k)] = reason
     from ..searchdata import load
     from . import refresh as R
+    from .indexation import bucket
     sd = load(site.domain)
     audit = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     audit = {norm_url(r["url"]): r for r in (audit.values() if isinstance(audit, dict) else []) if isinstance(r, dict) and r.get("url")}
@@ -827,18 +849,26 @@ def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = N
     for k, row in audit.items():
         if (row.get("kind", "article") != "article" or str(row.get("status", 200)) != "200" or row.get("noindex")
                 or not site.owns(row["url"]) or k in busy):
+            left(k, "not_in_audit")
             continue
         if _about_site(row["url"]):
             stats["about_site_or_utility"] += 1
+            left(k, "about_site_or_utility")
             continue
         if k in elsewhere:
             stats["prune_or_consolidate"] += 1
+            left(k, "prune_or_consolidate")
             continue
         if k in owner or "*" in owner:
             stats["owner_set"] += 1
+            left(k, "owner_set")
             continue
         query = main.get(k, "")
         v = ctr_verdict(model, k)
+        page_imp = float((sd.pages.get(k) or {}).get("impressions") or 0)
+        indexed = bucket(sd.index[k]) == "indexed" if k in sd.index else False
+        # query rows imply page impressions (a page missing from gsc_pages.csv but shown for queries is seen too)
+        seen = max(page_imp, v["impressions"]) >= MIN_SEEN_IMPRESSIONS or indexed
         title, desc = _plain(row.get("title")), _plain(row.get("meta_description"))
         names = {_plain(x).lower() for x in [*site.brand_names, site.name] if x}
         reasons = {"seo_title": [], "seo_description": []}
@@ -864,25 +894,32 @@ def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = N
         for kind in kinds:
             rs = [r for r in reasons[kind] if allowed is None or r in allowed.get(kind, REASONS)]
             if not rs:
+                left(k, "no_reason" if kind == "seo_title" else "no_reason_description", [kind])
                 continue
             if k in never[kind] or k in recent[kind]:
                 stats[f"{kind}_held_by_history"] += 1
+                left(k, "held_by_history", [kind])
                 continue
-            # a page nobody sees is no priority, a missing field included
-            if v["impressions"] < MIN_PAGE_IMPRESSIONS:
-                stats[f"{kind}_too_few_impressions"] += 1
+            # a field missing or cut off: any page Google shows (1+ page impression in 28 days) or has indexed (v15);
+            # a missing query or a CTR gap: MIN_PAGE_IMPRESSIONS measured non-branded impressions behind it
+            keep = [r for r in rs if (seen if r in HOLD_SAFE else v["impressions"] >= MIN_PAGE_IMPRESSIONS)]
+            if not keep:
+                gate = "not_seen_by_google" if all(r in HOLD_SAFE for r in rs) else "too_few_impressions"
+                stats[f"{kind}_{gate}"] += 1
+                left(k, gate, [kind])
                 continue
-            want[kind] = rs
+            want[kind] = keep
         if not want:
             continue
         for kind in want:
             stats[f"{kind}_candidates"] += 1
         out.append({"url": row["url"], "title": title, "description": desc, "h1": _plain(row.get("h1")), "query": query,
                     "impressions": int(v["impressions"]), "clicks": int(v["clicks"]),
+                    "page_impressions": int(page_imp), "indexed": indexed,
                     "expected_clicks": float(f"{v['expected']:.1f}"), "p": float(f"{v['p']:.3f}"),
                     "gap": float(f"{max(0.0, v['expected'] - v['clicks']):.1f}") if v["gap"] else 0.0,
                     "reasons": want, "suffix": suffix})
-    out.sort(key=lambda c: (-c["gap"], -c["impressions"], c["url"]))
+    out.sort(key=lambda c: (-c["gap"], -c["impressions"], -c["page_impressions"], c["url"]))
     stats["pages"] = len(out)
     return out, {**dict(stats), "suffix": suffix, "site_clicks": int(model["site_clicks"]),
                  "site_expected": float(f"{model['site_expected']:.1f}"), "ratio": float(f"{model['ratio']:.3f}"),
@@ -1207,6 +1244,29 @@ def write(ctx: Ctx, site: Site, wp, post: dict, recs: list[dict], fields_before:
 
 # ---------------- the run ----------------
 
+def waiting_reason(wp) -> str:
+    """What this site lacks for an engine SEO field write, named exactly (v15, C25.3), or "" when nothing: the AEO
+    helper answering at all, its seo_meta and keep_modified features, and Yoast or Rank Math as the helper reports it
+    (never a date move for a title)."""
+    if hasattr(wp, "helper"):
+        info = wp.helper() or {}
+    else:
+        feats = set(wp.helper_features()) if hasattr(wp, "helper_features") else set()
+        plugin = wp.seo_plugin() if hasattr(wp, "seo_plugin") else "none"
+        info = {"features": feats, "seo_plugin": plugin} if feats or plugin != "none" else {}
+    if not info:
+        return ("the AEO helper does not answer on this site (not installed, switched off, or this login may not see "
+                "/wp-json/aeo/v1/ping): install it with `aeo helper`")
+    feats = set(info.get("features") or ())
+    lacks = [f"the helper's {f} feature" for f in ("seo_meta", "keep_modified") if f not in feats]
+    plugin = str(info.get("seo_plugin") or "none")
+    if plugin not in ("yoast", "rankmath"):
+        lacks.append(f"Yoast or Rank Math (the helper reports SEO plugin: {plugin})")
+    if not lacks:
+        return ""
+    return "missing " + " and ".join(lacks) + " (never a date move for a title)"
+
+
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     """seo_title / seo_description for one site (module docstring). Dry run (planned, nothing written) unless `apply`."""
     from .. import control
@@ -1240,9 +1300,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     need = ("the AEO helper with seo_meta and keep_modified and Yoast or Rank Math are needed (never a date move for a "
             "title)")
     if wp is not None:
-        feats = wp.helper_features() if hasattr(wp, "helper_features") else frozenset()
-        if not {"seo_meta", "keep_modified"} <= set(feats) or wp.seo_plugin() not in ("yoast", "rankmath"):
-            plan["waiting"] = out["waiting"] = need
+        if why_not := waiting_reason(wp):
+            plan["waiting"] = out["waiting"] = why_not
     elif apply:
         plan["waiting"] = out["waiting"] = "no WP_AUTH secret"
     elif cands and not public_ready(site):

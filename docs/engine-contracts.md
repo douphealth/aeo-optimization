@@ -822,8 +822,9 @@ into the strongest one on the topic, then redirect the old addresses; reversible
   per site); `seo_description` on with `reasons: [missing]`.
 - Candidates: Search Console page x query rows (data/search, 28 days, positions 1-20, branded queries left out: the
   brand written as one word or an owner brand term anywhere as a whole word, a brand written as ordinary words only as
-  the whole query or with navigational words) and the crawler's audit. Every reason needs 50+ non-branded
-  impressions at measured positions behind it, a missing field too. Reasons per field: `ctr` (100+ such impressions,
+  the whole query or with navigational words) and the crawler's audit. `no_query` and `ctr` need 50+ non-branded
+  impressions at measured positions behind them; `missing` and `truncated` need 1+ page-level impression in the 28-day
+  window (gsc_pages.csv, or any query row) or an indexed URL Inspection verdict (v15, C25.3). Reasons per field: `ctr` (100+ such impressions,
   fewer than half the expected clicks, 2+ short and Poisson P(X <= clicks | expected) < 0.05; expected = gsc's
   industry curve at the exact position times the site's own non-branded clicks / curve-expected clicks, shrunk toward
   1 by 20 clicks, at most 1, without the page itself; a site with under 5 such clicks gets no verdict: suppression,

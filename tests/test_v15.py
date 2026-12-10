@@ -148,3 +148,91 @@ def test_the_dashboard_shows_the_effective_list(home):
     store.write_json(store.path("control", "settings.json"), {"paused": [], "fixes": {"a.com": {"enable": ["seo_title"], "disable": ["meta_trim"]}}})
     got = dash._control([{"domain": "a.com", "auto_fix": ["internal_links", "meta_trim"]}])
     assert got["fixes"]["a.com"] == ["internal_links", "seo_title"]
+
+
+# ---------------- C25.3: a missing or cut-off SEO field on any page Google shows or has indexed ----------------
+
+from tests.test_seo_auto import URL2, FakeWP, _csv, _ctx            # noqa: E402
+from tests.test_seo_auto import home as seo_home                     # noqa: E402,F401  (fixture)
+from aeo.modules import seo_auto as S                                # noqa: E402
+
+
+def _seo_search(h, url2_impressions: float, index_row: dict | None = None):
+    """URL2 (no meta description) gets only `url2_impressions` page-level impressions and no query rows."""
+    _csv(store.data("search", "ex.com", "gsc_queries.csv"), ["page", "query", "clicks", "impressions", "position"], [
+        {"page": "https://ex.com/watering/", "query": "philodendron watering schedule", "clicks": 30, "impressions": 400,
+         "position": 3}])
+    _csv(store.data("search", "ex.com", "gsc_pages.csv"), ["page", "clicks", "impressions", "position"],
+         [{"page": URL2, "clicks": 0, "impressions": url2_impressions, "position": 40}] if url2_impressions else [])
+    if index_row:
+        _csv(store.data("search", "ex.com", "gsc_index.csv"), list(index_row), [index_row])
+
+
+@pytest.mark.parametrize("imp,index,taken", [
+    (3, None, True),                                          # 3 page impressions in 28 days: Google shows it
+    (0, {"url": URL2, "verdict": "PASS", "coverage": "Submitted and indexed"}, True),   # indexed, no impression yet
+    (0, {"url": URL2, "verdict": "NEUTRAL", "coverage": "Discovered - currently not indexed"}, False),
+    (0, None, False),
+])
+def test_a_missing_description_needs_one_impression_or_an_indexed_verdict(seo_home, imp, index, taken):
+    _seo_search(seo_home, imp, index)
+    why: dict = {}
+    cands, stats = S.candidates(seo_home.site, DAY, ["seo_description"], {"seo_description": S.HOLD_SAFE}, why=why)
+    by = {c["url"]: c for c in cands}
+    assert (URL2 in by) == taken
+    if taken:
+        assert by[URL2]["reasons"]["seo_description"] == ["missing"]
+    else:
+        assert stats.get("seo_description_not_seen_by_google") == 1
+        assert why[("seo_description", norm_url(URL2))] == "not_seen_by_google"
+
+
+def test_no_query_and_ctr_still_need_fifty_measured_impressions(seo_home):
+    _csv(store.data("search", "ex.com", "gsc_queries.csv"), ["page", "query", "clicks", "impressions", "position"], [
+        {"page": URL2, "query": "snap traps", "clicks": 0, "impressions": 20, "position": 9}])
+    store.write_json(store.data("audit", "ex.com.json"), {URL2: {"url": URL2, "kind": "article", "status": 200,
+                     "title": "Mouse Traps | Example Garden", "meta_description": "Set traps along the walls of a kitchen.", "h1": "Mouse Traps"}})
+    cands, stats = S.candidates(seo_home.site, DAY, list(S.KINDS))
+    assert cands == [] and stats.get("seo_description_too_few_impressions") == 1     # no_query on 20 impressions: no
+
+
+def test_the_daily_cap_still_holds_with_many_newly_eligible_pages(seo_home, monkeypatch):
+    audit, pages = {}, []
+    for i in range(8):
+        u = f"https://ex.com/p{i}/"
+        audit[u] = {"url": u, "kind": "article", "status": 200, "title": f"Page {i} | Example Garden", "meta_description": "", "h1": f"Page {i}"}
+        pages.append({"page": u, "clicks": 0, "impressions": 2, "position": 30})
+    store.write_json(store.data("audit", "ex.com.json"), audit)
+    _csv(store.data("search", "ex.com", "gsc_queries.csv"), ["page", "query", "clicks", "impressions", "position"], [])
+    _csv(store.data("search", "ex.com", "gsc_pages.csv"), ["page", "clicks", "impressions", "position"], pages)
+    cands, _ = S.candidates(seo_home.site, DAY, ["seo_description"], {"seo_description": S.HOLD_SAFE})
+    assert len(cands) == 8 and S.daily_cap(seo_home.cfg, "seo_description") == S.DAILY_CAP == 5
+
+
+@pytest.mark.parametrize("helper,expect", [
+    ({}, "the AEO helper does not answer"),
+    ({"version": 3, "features": frozenset({"keep_modified"}), "seo_plugin": "yoast"}, "missing the helper's seo_meta feature ("),
+    ({"version": 3, "features": frozenset({"keep_modified", "seo_meta"}), "seo_plugin": "none"},
+     "missing Yoast or Rank Math (the helper reports SEO plugin: none)"),
+    ({"version": 3, "features": frozenset({"keep_modified", "seo_meta"}), "seo_plugin": "rankmath"}, ""),
+])
+def test_the_waiting_message_names_the_exact_missing_requirement(helper, expect):
+    wp = SimpleNamespace(helper=lambda: helper)
+    got = S.waiting_reason(wp)
+    assert (got == "") if not expect else got.startswith(expect), got
+
+
+def test_a_shorten_the_title_row_says_how_many_pages_seo_title_takes_and_why_not_the_rest(home, monkeypatch):
+    from aeo import priority
+    from aeo.modules import seo_auto
+    import aeo.routing as routing
+    monkeypatch.setattr(seo_auto, "candidates", lambda site, day, kinds, allowed=None, why=None: (
+        [{"url": f"{P}/a/", "reasons": {"seo_title": ["truncated"]}}],
+        {} if why is None else why.update({("seo_title", norm_url(f"{P}/b/")): "no_reason",
+                                           ("seo_title", norm_url(f"{P}/c/")): "not_seen_by_google"}) or {}))
+    sx = SimpleNamespace(site=SITE, day=DAY, cfg=Config(sites=[SITE]), hold=False)
+    urls = [f"{P}/a/", f"{P}/b/", f"{P}/c/", f"{P}/d/"]
+    text = routing.seo_left_text(sx, "seo_title", urls, [f"{P}/a/"])
+    assert text.startswith("seo_title takes 1 of 4 page(s)")
+    assert "1 nothing missing or cut off only by a brand suffix" in text and "1 no Search Console impression in 28 days" in text
+    assert "1 not in the crawler's audit" in text and "50+" not in text
