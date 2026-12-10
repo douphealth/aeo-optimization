@@ -18,7 +18,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 154 | Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
-| 283 | put the URLs back in the sitemap on 5 page(s), e.g. https://gearuptogrow.com/mental-wellness/chronic-stress | crawler monitor | owner | open | 2026-12-08 |  |
+| 283 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptogrow.com/mental-wellness/chronic-stress (noinde | crawler monitor | owner | open | 2026-12-08 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 236 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/ | publish-to-index | owner | open | 2026-12-05 |  |

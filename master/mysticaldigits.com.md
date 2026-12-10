@@ -8,7 +8,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 384 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 16
+- Open actions: 15
 - Google index: 48/474 sitemap URLs indexed (10%) · 261 crawled-not-indexed · 118 discovered · 45 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 1 clicks · 501 impressions · position 54.0 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,12 +18,11 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 158 | Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only  | quality | grouped | open | 2026-12-01 |  |
-| 286 | put the URLs back in the sitemap on 40 page(s), e.g. https://mysticaldigits.com/astrology-and-life-purpose | crawler monitor | owner | open | 2026-12-08 |  |
+| 286 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://mysticaldigits.com/astrology-and-life-purpose (noindex) | crawler monitor | owner | open | 2026-12-08 |  |
 | 49 | shorten the title on 116 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 224 | shorten the meta description on 7 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/ | publish-to-index | agent | open | 2026-12-03 |  |
 | 315 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 50 | use exactly one H1 on 3 new/updated page(s), e.g. /the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 225 | restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 226 | fix broken internal link on 3 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | agent | open | 2026-12-03 |  |
 | 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | grouped | open | 2026-11-28 |  |
 | 134 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/ | monetization | grouped | open | 2026-11-30 |  |
@@ -40,6 +39,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | 304 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on mysticaldigits.com | group:monetization | owner | open | 2026-12-10 |  |
 | 55 | set name on homepage schema to "Mystical Digits" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
 | 219 | set an og:image on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
+| 225 | restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ | publish-to-index | agent | done | 2026-12-03 | 2026-12-10 |
 | 235 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | done | 2026-12-04 | 2026-12-10 |
 | 47 | add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 21 | add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/ | monetization | owner | done | 2026-11-28 | 2026-12-07 |

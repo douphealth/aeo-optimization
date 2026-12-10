@@ -18,7 +18,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 155 | Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-11-30, 25 of them engine saves. Change a pa | quality | grouped | open | 2026-12-01 |  |
-| 285 | put the URLs back in the sitemap on 2 page(s), e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review | crawler monitor | owner | open | 2026-12-08 |  |
+| 285 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpres | crawler monitor | owner | open | 2026-12-08 |  |
 | 59 | shorten the title on 17 new/updated page(s), e.g. /seo/programmatic-seo/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | open | 2026-11-30 |  |
@@ -38,9 +38,10 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | 266 | 301-merge 1 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | watch | open | 2026-12-07 |  |
 | 267 | decide on 188 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
 | 301 | Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on affiliatemarketingforsuccess.com | group:monetization | owner | open | 2026-12-10 |  |
-| 302 | lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | open | 2026-12-10 |  |
+| 320 | lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | open | 2026-12-10 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-10 |
 | 216 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /disclaimer/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
+| 302 | lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | done | 2026-12-10 | 2026-12-10 |
 | 43 | fix broken internal link on 1 new/updated page(s), e.g. /make-money-online/optimize-your-sales-funnel/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 156 | put the URLs back in llms.txt on 6 page(s), e.g. https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/.” | crawler monitor | Eng | done | 2026-12-01 | 2026-12-05 |
 | 183 | replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/ with the drafted answer to "YouTub | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |

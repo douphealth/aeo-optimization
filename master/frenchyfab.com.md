@@ -18,7 +18,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 157 | Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
-| 284 | put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy | crawler monitor | owner | open | 2026-12-08 |  |
+| 284 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://frenchyfab.com/french-bulldog-names-2025-guide (noindex | crawler monitor | owner | open | 2026-12-08 |  |
 | 231 | robots.txt on frenchyfab.com opts Google-Extended (150 of 150 sitemap paths), Applebot-Extended (150 of 150 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
 | 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-wipes-for-french-bulldog-skin-folds/ | publish-to-index | owner | open | 2026-12-03 |  |
