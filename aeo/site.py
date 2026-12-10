@@ -657,14 +657,24 @@ def _decisions() -> dict:
     return {"pending": sorted(pending, key=newest, reverse=True), "applied": sorted(merged, key=newest, reverse=True)[:50]}
 
 
-def _control() -> dict:
-    """control/settings.json: pauses and per-site fix switches that override sites.yaml."""
+def _control(sites: list[dict] | None = None) -> dict:
+    """control/settings.json: pauses and per-site fix switches. "fixes" holds each switched site's effective list:
+    the owner's deltas on top of sites.yaml (`sites`' auto_fix; v15, C25.2), the way control.apply_settings reads them."""
+    from . import control as ctl
     raw = _json(store.path("control", "settings.json"), {}) or {}
     if not isinstance(raw, dict):
         raw = {}
     paused = [str(d) for d in raw.get("paused") or [] if isinstance(d, str)]
     fixes = raw.get("fixes") if isinstance(raw.get("fixes"), dict) else {}
-    return {**raw, "paused": paused, "fixes": {str(k): [str(f) for f in v] for k, v in fixes.items() if isinstance(v, list)}}
+    yaml = {str(s.get("domain")): list(s.get("auto_fix") or []) for s in sites or []}
+    out = {}
+    for k, v in fixes.items():
+        if isinstance(v, (list, dict)):
+            try:
+                out[str(k)] = ctl.effective(yaml.get(str(k), []), ctl.deltas(v, str(k), yaml.get(str(k), [])))
+            except Exception:
+                out[str(k)] = [str(f) for f in v] if isinstance(v, list) else []
+    return {**raw, "paused": paused, "fixes": out}
 
 
 def _ai(conn: dict, ai: dict | None = None) -> dict:
@@ -1782,7 +1792,7 @@ def collect(today: date | None = None) -> dict:
     now = datetime(today.year, today.month, today.day, tzinfo=timezone.utc) if today else datetime.now(timezone.utc)
     today = today or store.today(tz)
     since7 = str(today - timedelta(days=6))
-    control = _control()
+    control = _control(sites)
     connections = _json(store.data("connections.json"), {}) or {}
     if not isinstance(connections, dict):
         connections = {}

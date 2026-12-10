@@ -70,3 +70,81 @@ def test_engine_classes_are_never_chrome_but_real_chrome_still_is():
                          "html.parser")
     kinds = [_chrome_kind(t) for t in soup.find_all(True)]
     assert kinds == ["", "", "", "chrome", "related", "chrome"]
+
+
+# ---------------- C25.2: owner fix switches are deltas on top of sites.yaml ----------------
+
+def _real_yaml_list(domain: str) -> list[str]:
+    from aeo.config import load
+    cfg = load(ROOT / "sites.yaml")
+    site = next(s for s in cfg.sites if s.domain == domain)
+    return cfg.fixes_for(site)
+
+
+def test_plantastichaven_gets_every_kind_sites_yaml_added_after_the_owner_switch(home):
+    """The real case: on 2026-12-04 the owner enabled internal_links; _switch copied sites.yaml's list of that moment
+    ([internal_links, affiliate_rel, meta_trim, internal_redirect, duplicate_draft]) into settings.json, and every kind
+    sites.yaml added later (internal_404, content_tier_a, demand_draft, seo_description, seo_title) stayed off there."""
+    from aeo import control
+    from aeo.config import Config, Site
+    decision = json.loads((ROOT / "control" / "decisions" / "d-e0232587e1.json").read_text(encoding="utf-8"))
+    assert decision["target"] == "plantastichaven.com:internal_links" and decision["decision"] == "enable"
+    store.write_json(store.path("control", "decisions", "d-e0232587e1.json"), decision)
+    store.write_json(store.data("control", "applied.json"), {"applied": [{"id": "d-e0232587e1"}]})
+    legacy = ["affiliate_rel", "meta_trim", "internal_redirect", "duplicate_draft", "internal_links"]   # settings.json at 2260677
+    store.write_json(store.path("control", "settings.json"), {"paused": [], "fixes": {"plantastichaven.com": legacy}})
+    yaml_list = _real_yaml_list("plantastichaven.com")
+    assert {"internal_404", "content_tier_a", "demand_draft", "seo_description", "seo_title"} <= set(yaml_list)
+    cfg = Config(sites=[Site(domain="plantastichaven.com", name="P", auto_fix=list(yaml_list))])
+    control.apply_settings(cfg)
+    assert set(cfg.fixes_for(cfg.sites[0])) == set(yaml_list)          # nothing the owner switched is lost, nothing frozen
+    assert control.legacy_deltas("plantastichaven.com", legacy, yaml_list) == {"enable": ["internal_links"], "disable": []}
+    # a later yaml change reaches the site; the owner's enable still holds when yaml drops the kind
+    cfg2 = Config(sites=[Site(domain="plantastichaven.com", name="P", auto_fix=[f for f in yaml_list if f != "internal_links"])])
+    control.apply_settings(cfg2)
+    assert "internal_links" in cfg2.fixes_for(cfg2.sites[0])
+
+
+def test_the_committed_settings_hold_deltas_that_give_plantastichaven_its_yaml_kinds():
+    from aeo import control
+    raw = json.loads((ROOT / "control" / "settings.json").read_text(encoding="utf-8"))
+    for domain, entry in raw["fixes"].items():
+        assert isinstance(entry, dict) and set(entry) <= {"enable", "disable"}, domain
+    yaml_list = _real_yaml_list("plantastichaven.com")
+    eff = control.effective(yaml_list, control.deltas(raw["fixes"]["plantastichaven.com"], "plantastichaven.com", yaml_list))
+    assert set(eff) == set(yaml_list)
+
+
+def test_an_owner_disable_wins_over_sites_yaml_and_switches_write_deltas(home):
+    from aeo import control
+    from aeo.config import Config, Site
+    cfg = Config(sites=[Site(domain="a.com", name="A", auto_fix=["internal_links", "meta_trim"])])
+    control.apply_settings(cfg)
+    control.record("fix", "a.com:meta_trim", "disable", cfg=cfg)
+    control.record("fix", "a.com:seo_title", "enable", cfg=cfg)
+    assert control.settings()["fixes"]["a.com"] == {"enable": ["seo_title"], "disable": ["meta_trim"]}
+    control.apply_settings(cfg)
+    assert cfg.fixes_for(cfg.sites[0]) == ["internal_links", "seo_title"]
+    cfg.sites[0]._yaml_auto_fix = ["internal_links", "meta_trim", "internal_404"]     # sites.yaml gains a kind later
+    control.apply_settings(cfg)
+    assert cfg.fixes_for(cfg.sites[0]) == ["internal_links", "internal_404", "seo_title"]
+    control.record("fix", "a.com:meta_trim", "enable", cfg=cfg)
+    assert control.settings()["fixes"]["a.com"] == {"enable": ["meta_trim", "seo_title"], "disable": []}
+
+
+def test_a_legacy_list_with_a_logged_disable_keeps_the_disable(home):
+    from aeo import control
+    store.write_json(store.path("control", "decisions", "d-1.json"),
+                     {"id": "d-1", "at": "2026-12-01T00:00:00.000Z", "kind": "fix", "target": "a.com:faq_schema", "decision": "disable"})
+    store.write_json(store.data("control", "applied.json"), {"applied": [{"id": "d-1"}]})
+    # stored: yaml of that day minus faq_schema; yaml later gained meta_trim; the owner hand-added answer_box
+    got = control.legacy_deltas("a.com", ["internal_links", "answer_box"], ["internal_links", "faq_schema", "meta_trim"])
+    assert got == {"enable": ["answer_box"], "disable": ["faq_schema"]}
+    assert control.effective(["internal_links", "faq_schema", "meta_trim"], got) == ["internal_links", "meta_trim", "answer_box"]
+
+
+def test_the_dashboard_shows_the_effective_list(home):
+    from aeo import site as dash
+    store.write_json(store.path("control", "settings.json"), {"paused": [], "fixes": {"a.com": {"enable": ["seo_title"], "disable": ["meta_trim"]}}})
+    got = dash._control([{"domain": "a.com", "auto_fix": ["internal_links", "meta_trim"]}])
+    assert got["fixes"]["a.com"] == ["internal_links", "seo_title"]
