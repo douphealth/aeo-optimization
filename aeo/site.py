@@ -1802,6 +1802,16 @@ def _bloat_patterns(domain: str) -> dict:
     return bloat.summarize(domain)
 
 
+def _outcomes(sites: list[dict], actions: list[dict], today: date) -> dict:
+    """C26.H: verification rate, failures and rollbacks, autonomous completion, owner intervention, 7/28/90-day
+    windows. A source that cannot be read is reported missing, never as zero."""
+    from . import outcomes
+    try:
+        return outcomes.portfolio([s["domain"] for s in sites], actions, today)
+    except Exception as exc:   # the dashboard is built whatever one reader does
+        return {"error": f"{type(exc).__name__}: {exc}"[:200]}
+
+
 def _autonomy_stats(open_actions: list[dict], sites: list[dict]) -> dict:
     """Open actions by who handles them (v17 fix, C26.F): `executor` as routing.py and execution.py write it (auto =
     engine, info = watched, owner) and `grouped_into` (grouped); a row no standup has routed yet is "unrouted", never
@@ -2027,6 +2037,7 @@ def collect(today: date | None = None) -> dict:
         "links_hubs": links_hubs,
         "evidence_vault": evidence_vault,
         "autonomy_stats": _autonomy_stats(open_actions, sites),
+        "outcomes": _outcomes(sites, actions, today),
     }
 
 

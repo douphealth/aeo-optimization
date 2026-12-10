@@ -789,6 +789,11 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
             summary["routed"] = {**priority.apply(cfg, day, list(sites)), "seconds": round(time.monotonic() - t, 1)}
         except Exception as exc:   # never a reason to fail the run: tomorrow's standup routes again
             ctx.log(f"routing after the run skipped: {type(exc).__name__}: {exc}")
+        try:   # v17 (C26.H): the day's queue numbers, so the intervention rate has a history
+            from . import outcomes
+            summary["outcomes"] = outcomes.snapshot(day)
+        except Exception as exc:
+            ctx.log(f"outcomes snapshot skipped: {type(exc).__name__}: {exc}")
     masterdoc.render_all(cfg, cfg.sites, day)
     if cmd in WRITES or any(s in WRITES for s in steps):
         try:   # per-run artefacts nothing reads, past their window (C13.D); never a reason to fail the run

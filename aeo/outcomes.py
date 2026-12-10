@@ -1,0 +1,300 @@
+"""Engine outcomes (engine v17, docs/engine-contracts.md C26.H). Reads data/ only; writes only data/outcomes/history.json.
+
+  verification(domain)   per fix kind: writes seen live by a cache-bypassing fetch vs saved (not yet seen) vs
+                         unverified; rate = live / (live + saved + unverified). Skipped, deferred and planned rows are
+                         not writes. Saved is not published (CLAUDE.md): only "live" counts as verified.
+  failures(domain)       failed writes and rollbacks across the modules that write: fixer (failed, error, unconfirmed,
+                         reverted), prune (failed, interrupted, unpruned), consolidate (failed, unmerged,
+                         owner_restored), refresh (a saved refresh the owner rejected later is not counted: only the
+                         module's own failed / reverted results)
+  closures(rows)         who closed the rows done in a window: the engine (a module's re-check, sweep, expiry, a
+                         validation), the owner (a dashboard / comment / CLI decision, an owner-typed SEO field) or
+                         unknown (no close note: rows closed before the engine wrote one). Autonomous completion rate =
+                         engine / (engine + owner); unknown is shown, never split.
+  intervention(rows)     open rows the owner must read (executor owner, not grouped) / all open rows.
+  trends(domain, day)    7/28/90-day windows against the window before, for Google clicks and impressions
+                         (gsc_daily_16m.csv + gsc_daily.csv), Bing clicks (bing_daily.csv), indexed coverage (the
+                         indexation history: newest vs the entry at the window's start) and AI referrals (GA4,
+                         searchdata.ai_stream). A window the data does not cover is None with "missing"; a window that
+                         overlaps a Google core or spam update says so (updates.overlaps), never judged.
+
+Never adds clicks, AI visibility and money together (CLAUDE.md estimates rule); each number stands alone.
+"""
+from __future__ import annotations
+
+import csv
+import re
+from collections import Counter
+from datetime import date, timedelta
+
+from . import store
+
+WINDOWS = (7, 28, 90)
+WRITES = ("live", "saved", "unverified")
+FIX_FAILED = {"failed", "error", "unconfirmed"}
+FIX_ROLLED_BACK = {"reverted"}
+PRUNE_FAILED, PRUNE_ROLLED_BACK = {"failed", "interrupted"}, {"unpruned"}
+MERGE_FAILED, MERGE_ROLLED_BACK = {"failed"}, {"unmerged", "owner_restored"}
+OWNER_CLOSE = re.compile(r"via dashboard|closed by hand|owner set the seo|by owner\b|dismissed by|via issue comment|"
+                         r"owner decision|approved by", re.I)
+HISTORY_KEEP = 400
+
+
+def _d(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10]) if v else None
+    except ValueError:
+        return None
+
+
+def _n(v) -> float:
+    try:
+        return float(v or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _list(p) -> list[dict]:
+    doc = store.read_json(p, []) or []
+    return [r for r in doc if isinstance(r, dict)] if isinstance(doc, list) else []
+
+
+# ---------------- writes ----------------
+
+def verification(domain: str, since: date | None = None) -> dict:
+    """{"by_kind": {kind: {live, saved, unverified, writes, rate}}, "total": {...}} from data/fixes/<domain>.json.
+    rate None when there was no write."""
+    by: dict[str, Counter] = {}
+    for r in _list(store.data("fixes", f"{domain}.json")):
+        res = str(r.get("result") or "")
+        if res not in WRITES or (since and (_d(r.get("date")) or date.min) < since):
+            continue
+        by.setdefault(str(r.get("fix") or "?"), Counter())[res] += 1
+
+    def row(c: Counter) -> dict:
+        w = sum(c[k] for k in WRITES)
+        return {**{k: c[k] for k in WRITES}, "writes": w, "rate": round(c["live"] / w, 3) if w else None}
+
+    total = sum(by.values(), Counter())
+    return {"by_kind": {k: row(c) for k, c in sorted(by.items())}, "total": row(total)}
+
+
+def failures(domain: str, since: date | None = None) -> dict:
+    """{module: {"failed": n, "rolled_back": n, "writes": n}} for fixer, prune, consolidate, refresh."""
+    def tally(rows, failed, back, writes):
+        out = Counter()
+        for r in rows:
+            if since and (_d(r.get("date") or r.get("day")) or date.min) < since:
+                continue
+            res = str(r.get("result") or "")
+            out["failed"] += res in failed
+            out["rolled_back"] += res in back
+            out["writes"] += res in writes
+        return {"failed": out["failed"], "rolled_back": out["rolled_back"], "writes": out["writes"]}
+
+    out = {"fixer": tally(_list(store.data("fixes", f"{domain}.json")), FIX_FAILED, FIX_ROLLED_BACK,
+                          set(WRITES) | FIX_FAILED | FIX_ROLLED_BACK),
+           "prune": tally(_list(store.data("prune", f"{domain}.json")), PRUNE_FAILED, PRUNE_ROLLED_BACK,
+                          {"noindexed"} | PRUNE_FAILED | PRUNE_ROLLED_BACK),
+           "consolidate": tally(_list(store.data("consolidate", f"{domain}.json")), MERGE_FAILED, MERGE_ROLLED_BACK,
+                                {"merged"} | MERGE_FAILED | MERGE_ROLLED_BACK)}
+    ref = store.read_json(store.data("refresh", f"{domain}.json"), {}) or {}
+    items = ref.get("items", []) if isinstance(ref, dict) else []
+    rc = Counter()
+    for it in items if isinstance(items, list) else []:
+        res = it.get("result") if isinstance(it, dict) and isinstance(it.get("result"), dict) else {}
+        if not res or (since and (_d(res.get("date")) or date.min) < since):
+            continue
+        st = str(res.get("status") or "")
+        rc["writes"] += 1
+        rc["failed"] += st in ("failed", "error")
+        rc["rolled_back"] += st in ("reverted", "restored")
+    out["refresh"] = {"failed": rc["failed"], "rolled_back": rc["rolled_back"], "writes": rc["writes"]}
+    return out
+
+
+# ---------------- the queue ----------------
+
+def closer(r: dict) -> str:
+    """engine | owner | unknown: who closed a done row, from its close note (store._close / close_action)."""
+    ev = str(r.get("evidence") or "")
+    notes = re.findall(r"done: ([^·]*)", ev)
+    if r.get("closed_with"):
+        notes = notes or ["closed with"]
+        # a member closed with a group's decision follows the decision's closer
+        return "owner" if any(OWNER_CLOSE.search(n) for n in notes) else "engine"
+    if not notes:
+        return "unknown"
+    return "owner" if OWNER_CLOSE.search(notes[-1]) else "engine"
+
+
+def closures(rows: list[dict], since: date | None = None) -> dict:
+    c = Counter(closer(r) for r in rows if r.get("status") == "done"
+                and (since is None or (_d(r.get("done")) or date.min) >= since))
+    decided = c["engine"] + c["owner"]
+    return {"engine": c["engine"], "owner": c["owner"], "unknown": c["unknown"],
+            "autonomous_rate": round(c["engine"] / decided, 3) if decided else None}
+
+
+def intervention(rows: list[dict]) -> dict:
+    open_rows = [r for r in rows if r.get("status") != "done"]
+    owner = sum(1 for r in open_rows if r.get("executor") == "owner" and not r.get("grouped_into"))
+    unrouted = sum(1 for r in open_rows if not r.get("executor"))
+    return {"open": len(open_rows), "owner": owner, "unrouted": unrouted,
+            "rate": round(owner / len(open_rows), 3) if open_rows else None}
+
+
+def history_path():
+    return store.data("outcomes", "history.json")
+
+
+def snapshot(day: date, rows: list[dict] | None = None) -> dict:
+    """Upsert today's queue numbers into data/outcomes/history.json (one entry a day, HISTORY_KEEP kept): the
+    intervention rate over time starts the day this runs; earlier days are missing, never rebuilt."""
+    rows = rows if rows is not None else [r for r in store.actions() if isinstance(r, dict)]
+    from .execution import counts
+    entry = {"day": str(day), **intervention(rows), "by_execution": counts(rows)["by_execution"],
+             "closed_7d": closures(rows, day - timedelta(days=6))}
+    with store.LOCK:
+        hist = store.read_json(history_path(), []) or []
+        hist = [h for h in hist if isinstance(h, dict) and h.get("day") != str(day)] + [entry]
+        hist.sort(key=lambda h: h["day"])
+        store.write_json(history_path(), hist[-HISTORY_KEEP:])
+    return entry
+
+
+def history() -> list[dict]:
+    doc = store.read_json(history_path(), []) or []
+    return [h for h in doc if isinstance(h, dict)] if isinstance(doc, list) else []
+
+
+# ---------------- 7 / 28 / 90-day windows ----------------
+
+def _csv(p) -> list[dict]:
+    try:
+        with open(p, encoding="utf-8", newline="") as f:
+            return list(csv.DictReader(f))
+    except OSError:
+        return []
+
+
+def _series(domain: str) -> dict[str, dict]:
+    """metric -> {"by_day": {date: value}, "start": date | None, "end": date | None} (covered days, both ends)."""
+    from .searchdata import ai_stream, folder, is_ai_row
+    f = folder(domain)
+    out: dict[str, dict] = {}
+    g: dict[str, tuple[float, float]] = {}
+    for name in ("gsc_daily_16m.csv", "gsc_daily.csv"):         # the newer file wins a day both hold
+        for r in _csv(f / name):
+            if _d(r.get("date")):
+                g[str(r["date"])[:10]] = (_n(r.get("clicks")), _n(r.get("impressions")))
+    if g:
+        days = sorted(g)
+        for i, key in enumerate(("google_clicks", "google_impressions")):
+            out[key] = {"by_day": {d: v[i] for d, v in g.items()}, "start": _d(days[0]), "end": _d(days[-1])}
+    b = {str(r["date"])[:10]: _n(r.get("clicks")) for r in _csv(f / "bing_daily.csv") if _d(r.get("date"))}
+    if b:
+        days = sorted(b)
+        out["bing_clicks"] = {"by_day": b, "start": _d(days[0]), "end": _d(days[-1])}
+    rows, cov = ai_stream(domain)
+    if cov.get("start") and cov.get("end"):
+        a: Counter = Counter()
+        for r in rows:
+            if is_ai_row(r) and _d(r.get("date")):
+                a[str(r["date"])[:10]] += _n(r.get("sessions"))
+        out["ai_referrals"] = {"by_day": dict(a), "start": _d(cov["start"]), "end": _d(cov["end"])}
+    return out
+
+
+def _sum(s: dict, a: date, b: date) -> float:
+    lo, hi = str(a), str(b)
+    return sum(v for d, v in s["by_day"].items() if lo <= d <= hi)
+
+
+def _indexed(domain: str) -> list[tuple[date, int, int]]:
+    out = []
+    for h in _list(store.data("indexation", "history", f"{domain}.json")):
+        d = _d(h.get("inspected") or h.get("date"))
+        if d and isinstance(h.get("indexed"), (int, float)) and h.get("total"):
+            out.append((d, int(h["indexed"]), int(h["total"])))
+    return sorted(out)
+
+
+def trends(domain: str, day: date) -> dict:
+    """metric -> {str(window): {"last", "prior", "change", "span", "held" | "missing"}}."""
+    from .modules import updates
+    series = _series(domain)
+    out: dict[str, dict] = {}
+    for metric in ("google_clicks", "google_impressions", "bing_clicks", "ai_referrals"):
+        s = series.get(metric)
+        out[metric] = {}
+        for n in WINDOWS:
+            if not s or not s["end"]:
+                out[metric][str(n)] = {"missing": "no data file"}
+                continue
+            end = min(s["end"], day)
+            a, pa = end - timedelta(days=n - 1), end - timedelta(days=2 * n - 1)
+            if pa < s["start"]:
+                out[metric][str(n)] = {"missing": f"data starts {s['start']}: {2 * n} days needed to {end}"}
+                continue
+            last, prior = _sum(s, a, end), _sum(s, pa, a - timedelta(days=1))
+            rec = {"last": last, "prior": prior, "change": round((last - prior) / prior, 3) if prior else None,
+                   "span": [str(a), str(end)]}
+            ov = updates.overlaps(pa, end)
+            if ov:
+                rec["held"] = "overlaps " + ", ".join(str(u.get("name") or u.get("id")) for u in ov[:2]) + ": not judged"
+            out[metric][str(n)] = rec
+    ix = _indexed(domain)
+    out["indexed"] = {}
+    for n in WINDOWS:
+        if not ix:
+            out["indexed"][str(n)] = {"missing": "no indexation history"}
+            continue
+        newest = ix[-1]
+        cut = newest[0] - timedelta(days=n)
+        before = [e for e in ix if e[0] <= cut]
+        if not before:
+            out["indexed"][str(n)] = {"missing": f"indexation history starts {ix[0][0]}"}
+            continue
+        old = before[-1]
+        out["indexed"][str(n)] = {"last": newest[1], "prior": old[1], "total": newest[2],
+                                  "change": newest[1] - old[1], "span": [str(old[0]), str(newest[0])]}
+    return out
+
+
+def site(domain: str, rows: list[dict], day: date) -> dict:
+    mine = [r for r in rows if r.get("site") == domain]
+    return {"verification": verification(domain), "verification_28d": verification(domain, day - timedelta(days=27)),
+            "failures": failures(domain), "closures_28d": closures(mine, day - timedelta(days=27)),
+            "closures_all": closures(mine), "intervention": intervention(mine), "trends": trends(domain, day)}
+
+
+def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:
+    sites = {d: site(d, rows, day) for d in domains}
+    tot = Counter()
+    for s in sites.values():
+        for k in WRITES:
+            tot[k] += s["verification"]["total"][k]
+    w = sum(tot[k] for k in WRITES)
+    fails = Counter()
+    for s in sites.values():
+        for m in s["failures"].values():
+            fails["failed"] += m["failed"]
+            fails["rolled_back"] += m["rolled_back"]
+    return {"day": str(day), "sites": sites,
+            "verification": {**{k: tot[k] for k in WRITES}, "writes": w, "rate": round(tot["live"] / w, 3) if w else None},
+            "failures": dict(fails), "closures_28d": closures(rows, day - timedelta(days=27)),
+            "closures_all": closures(rows), "intervention": intervention(rows), "history": history()[-90:]}
+
+
+def weekly_line(domain: str, rows: list[dict], day: date) -> str:
+    """One line for the weekly report (numbers, no adjectives)."""
+    s = site(domain, rows, day)
+    v, c, i = s["verification_28d"]["total"], s["closures_28d"], s["intervention"]
+    f = s["failures"]
+    rate = "n/a" if v["rate"] is None else f"{v['rate']:.0%}"
+    auto = "n/a" if c["autonomous_rate"] is None else f"{c['autonomous_rate']:.0%}"
+    return (f"Engine, 28 days: fixes seen live {v['live']}/{v['writes']} ({rate}), {v['saved']} saved not yet seen; "
+            f"failed {sum(m['failed'] for m in f.values())}, rolled back {sum(m['rolled_back'] for m in f.values())}; "
+            f"closed by the engine {c['engine']}, by the owner {c['owner']} ({auto} autonomous); "
+            f"owner rows open {i['owner']} of {i['open']}")

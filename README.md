@@ -8,6 +8,26 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Engine v17: 2026-12-10
+
+docs/engine-contracts.md C26.
+
+- **Every open row says how it gets done.** `execution` is one of AUTO_EXECUTE, AUTO_RESEARCH, AUTO_PREPARE,
+  AUTO_VALIDATE, BLOCKED_DEPENDENCY, MONITOR or HUMAN_APPROVAL_REQUIRED, with a registered `handler`, `risk`,
+  `state`, `validation` and `rollback`. `executor` (auto / info / owner) is derived from it, so every view still works.
+- **The engine looks things up before it asks.** The `execute` step (read-only) finds why URLs left the sitemap,
+  confirms noindex per URL and who set it, prepares og:image, one-H1, Article schema, grounded title and redirect-map
+  proposals and entity facts found on the site, and re-fetches claimed fixes. The owner then decides with the
+  findings, one URL at a time.
+- **GearUpToFit's helper is blocked by Code Snippets itself** (no snippet runs there, the site's own included);
+  recorded in `data/helper/gearuptofit.com-status.json`, re-inspected weekly, never installed or probed on a schedule.
+- **v16's extras made safe:** the index-bloat analysis is report only (no `/wp-content/`, 404/410 only, exact query
+  names); the unreachable WordPress cache purge is removed; the autonomy counts read the real routing fields.
+- **Sibling engines:** canaries and sitemap leavers wait 7 days for a sibling's inspection, overlaps say who acted
+  first, a save waits when the post moved since the plan, and impact leaves sibling edits out.
+- **Outcomes:** fixes seen live vs saved vs unverified, failures and rollbacks, rows closed by the engine vs the owner,
+  owner rows open over time, and 7/28/90-day windows (missing windows say missing; update overlaps are not judged).
+
 ## Fixes from the first v12-v14 production run: 2026-12-10 (v15)
 
 The 2026-12-10 morning run took 1342 s (2725 s the day before). Its audit found seven defects, fixed in v15

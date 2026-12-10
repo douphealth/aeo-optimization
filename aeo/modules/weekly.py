@@ -176,6 +176,11 @@ def build(ctx: Ctx, site: Site) -> tuple[list[str], dict]:
         lines.append(f"{i}. {r['owner']}: {r['action'][:160]} · {worth} · "
                      f"{r.get('link') or 'tracker #' + str(r['id'])}" + (f" (open {age} days)" if age > 7 else ""))
     lines.append(f"Tracker: {added} added last week, {done} done, {stale} open >14 days")
+    try:   # v17 (C26.H): what the engine's own work came to
+        from .. import outcomes
+        lines.append(outcomes.weekly_line(site.domain, [r for r in store.actions() if isinstance(r, dict)], day))
+    except Exception as exc:
+        ctx.log(f"[{site.domain}] weekly outcomes line skipped: {type(exc).__name__}: {exc}")
     lines.append("```")
     lines.append(f"{site.brand_names[0]} AEO & SEO: {store.fmt_short(start)}–{store.fmt_short(end)} vs {store.fmt_short(pstart)}–{store.fmt_short(pend)}")
     lines.append("Notes")

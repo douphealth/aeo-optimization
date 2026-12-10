@@ -51,7 +51,11 @@ value/unit/basis/confidence and executor on every open action; archive of old do
 CSV drop-ins), `aeo/modules/seo_meta.py` (owner-typed titles and descriptions), `aeo/modules/seo_auto.py` (engine
 titles and descriptions from the page's own words, `aeo seo-auto`), `aeo/wake.py` with
 `.github/workflows/aeo-tick.yml` (the engine's own hourly clock). Engine v14: `aeo/routing.py` (who does each open
-row: fix kinds, watch rows, per-site group rows, stale closes; contract C24). Data shapes between modules and the
+row: fix kinds, watch rows, per-site group rows, stale closes; contract C24). Engine v17: `aeo/execution.py` (the
+execution model on every open row, the handler registry; `executor` derives from `execution`),
+`aeo/modules/execute.py` (`python -m aeo execute`: read-only research, prepared patches in `data/prepared/`,
+re-fetch validation), `aeo/outcomes.py` (verification, failures, autonomous and owner rates, 7/28/90-day windows),
+`aeo/bloat.py` (index-bloat report, report only); contract C26. Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
 ## The owner queue (engine v14, C24)
@@ -60,6 +64,9 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   no action, else owner) and give the reason in `route`. Never loosen prune/consolidate gates to empty the queue.
 - Group rows (`group:<name>`) never delete members: members stay open with `grouped_into`; a group under two open
   members dissolves with the reason. Where the engine can look something up read-only, it does, instead of asking.
+- Execution model (v17, C26.A): never mark a row AUTO_* without a handler in `execution.registry()`; a research,
+  prepare or validate handler is read-only (GET, capped, walls never judged) and hands the decision back to the owner
+  with its findings; a proposal (noindex lift, redirect map, title) is one decision per URL, never bulk, never live.
 
 ## No-AI mode (owner decision 2026-12-09)
 - `sites.yaml` `ai: {provider: none}`: no AI provider is used, whatever keys are set, until the owner sets `auto`.

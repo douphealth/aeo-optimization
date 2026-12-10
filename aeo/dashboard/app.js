@@ -3374,7 +3374,42 @@
           h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Queue Autonomy"), badge(`${autoPct}% non-owner`, autoPct >= 50 ? "good" : "warn")),
           h("div", { class: "lab-v" }, `${num(aut.engine)} engine · ${num(aut.owner)} owner`),
           autonomyBarEl(aut),
-          h("div", { class: "lab-sub" }, `${num(aut.watched)} watched · ${num(aut.grouped)} grouped of ${num(aut.total)} open`))));
+          h("div", { class: "lab-sub" }, `${num(aut.watched)} watched · ${num(aut.grouped)} grouped of ${num(aut.total)} open`)),
+        outcomesTile(one)));
+  }
+  // v17 (C26.H): what the engine's own work came to. Text nodes only; a window the data does not cover says missing.
+  function outcomesFor(one) {
+    const O = DATA.outcomes || {};
+    const dom = one ? one.domain : state.site;
+    if (!dom) return { v: O.verification || {}, f: O.failures || {}, c: O.closures_28d || {}, i: O.intervention || {}, t: null };
+    const S = (O.sites || {})[dom] || {};
+    const fl = Object.values(S.failures || {}).reduce((a, m) => ({ failed: a.failed + (m.failed || 0), rolled_back: a.rolled_back + (m.rolled_back || 0) }), { failed: 0, rolled_back: 0 });
+    return { v: (S.verification || {}).total || {}, f: fl, c: S.closures_28d || {}, i: S.intervention || {}, t: S.trends || null };
+  }
+  function pctText(x) { return x === null || x === undefined ? "n/a" : `${Math.round(x * 100)}%`; }
+  function windowText(rec) {
+    if (!rec) return "missing";
+    if (rec.missing) return `missing (${rec.missing})`;
+    const ch = rec.change === null || rec.change === undefined ? "" : (rec.total === undefined ? ` (${rec.change >= 0 ? "+" : ""}${Math.round(rec.change * 100)}%)` : ` (${rec.change >= 0 ? "+" : ""}${num(rec.change)})`);
+    return `${num(rec.last)} vs ${num(rec.prior)}${ch}${rec.held ? " · " + rec.held : ""}`;
+  }
+  function outcomesTile(one) {
+    const o = outcomesFor(one);
+    const v = o.v, c = o.c, i = o.i;
+    const rows = [];
+    if (o.t) {
+      for (const [k, label] of [["google_clicks", "Google clicks"], ["bing_clicks", "Bing clicks"], ["indexed", "Indexed"], ["ai_referrals", "AI referrals"]]) {
+        const w = (o.t[k] || {});
+        rows.push(h("div", { class: "lab-sub" }, `${label} 7/28/90 d: ${["7", "28", "90"].map((n) => windowText(w[n])).join(" · ")}`));
+      }
+    }
+    return h("div", { class: "lab-tile" },
+      h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Engine outcomes"), badge(`${pctText(v.rate)} seen live`, (v.rate || 0) >= 0.8 ? "good" : "warn")),
+      h("div", { class: "lab-v" }, `${num(v.live || 0)} live · ${num(v.saved || 0)} saved · ${num(v.unverified || 0)} unverified`),
+      h("div", { class: "lab-sub" }, `Failed ${num(o.f.failed || 0)} · rolled back ${num(o.f.rolled_back || 0)}`),
+      h("div", { class: "lab-sub" }, `Closed in 28 d: engine ${num(c.engine || 0)}, owner ${num(c.owner || 0)}, unknown ${num(c.unknown || 0)} (${pctText(c.autonomous_rate)} autonomous)`),
+      h("div", { class: "lab-sub" }, `Owner rows open: ${num(i.owner || 0)} of ${num(i.open || 0)} (${pctText(i.rate)})`),
+      ...rows);
   }
 
   function bloatView() {
@@ -3661,7 +3696,7 @@
   fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => {
     DATA = d;
     for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
-    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
+    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
     TYPES = DATA.issue_types;
     DATA.queue = DATA.queue.map((q) => expandIssue(q));
     // an older build put the page audit and index verdicts in data.json itself

@@ -353,3 +353,61 @@ def test_impact_leaves_sibling_title_changes_out_and_flags_sibling_confounders(h
     m = {"status": "measured", "url": f"{P}/a/", "before_window": "2026-11-01..2026-11-28", "after_window": "2026-12-05..2027-01-01"}
     out = impact.confound_sibling(m, sib)
     assert out["confounded"].startswith("sibling edit") and out["sibling_edit"]
+
+
+# ---------------- outcomes (C26.H) ----------------
+
+def test_verification_rate_counts_only_live_as_verified(home):
+    from aeo import outcomes
+    store.write_json(store.data("fixes", f"{D}.json"), [
+        {"fix": "internal_links", "result": "live", "date": "2026-12-09"},
+        {"fix": "internal_links", "result": "saved", "date": "2026-12-09"},
+        {"fix": "meta_trim", "result": "unverified", "date": "2026-12-01"},
+        {"fix": "meta_trim", "result": "skipped", "date": "2026-12-09"},
+        {"fix": "meta_trim", "result": "reverted", "date": "2026-12-09"},
+        {"fix": "answer_box", "result": "failed", "date": "2026-12-09"}])
+    v = outcomes.verification(D)
+    assert v["total"] == {"live": 1, "saved": 1, "unverified": 1, "writes": 3, "rate": 0.333}
+    assert v["by_kind"]["internal_links"]["rate"] == 0.5 and v["by_kind"]["meta_trim"]["rate"] == 0.0
+    assert outcomes.verification(D, date(2026, 12, 5))["total"]["writes"] == 2
+    f = outcomes.failures(D)
+    assert f["fixer"] == {"failed": 1, "rolled_back": 1, "writes": 5}
+    assert f["prune"] == {"failed": 0, "rolled_back": 0, "writes": 0}      # no record file: nothing, never invented
+
+
+def test_closures_split_engine_owner_unknown_and_intervention_rate():
+    from aeo import outcomes
+    rows = [{"status": "done", "done": "2026-12-09", "evidence": "x · done: not re-detected on 2026-12-09"},
+            {"status": "done", "done": "2026-12-09", "evidence": "x · done: done by owner via dashboard"},
+            {"status": "done", "done": "2026-12-09", "evidence": "no close note"},
+            {"status": "done", "done": "2026-12-09", "closed_with": 7, "evidence": "x · done: closed with #7 on a.com (dismissed by owner via dashboard)"},
+            {"status": "open", "executor": "owner"}, {"status": "open", "executor": "auto"},
+            {"status": "open", "executor": "owner", "grouped_into": 9}, {"status": "open"}]
+    c = outcomes.closures(rows)
+    assert (c["engine"], c["owner"], c["unknown"], c["autonomous_rate"]) == (1, 2, 1, 0.333)
+    assert outcomes.intervention(rows) == {"open": 4, "owner": 1, "unrouted": 1, "rate": 0.25}
+
+
+def test_trend_windows_report_missing_and_update_overlap(home, monkeypatch):
+    from aeo import outcomes, searchdata
+    monkeypatch.setattr(searchdata, "folder", lambda d: store.ROOT / "search" / d)
+    monkeypatch.setattr(updates, "overlaps", lambda a, b: [{"name": "Dec spam"}] if b >= date(2026, 12, 5) else [])
+    f = store.ROOT / "search" / D
+    f.mkdir(parents=True)
+    days = [DAY - timedelta(days=i) for i in range(1, 40)]
+    (f / "gsc_daily.csv").write_text("date,clicks,impressions,position\n" +
+                                     "".join(f"{d},{2 if d >= DAY - timedelta(days=7) else 1},10,5\n" for d in days))
+    t = outcomes.trends(D, DAY)
+    assert t["google_clicks"]["7"]["last"] == 14 and t["google_clicks"]["7"]["prior"] == 7
+    assert "held" in t["google_clicks"]["7"]
+    assert "missing" in t["google_clicks"]["28"] and "missing" in t["google_clicks"]["90"]   # 39 days < 56 needed
+    assert t["bing_clicks"]["7"] == {"missing": "no data file"} and t["indexed"]["7"] == {"missing": "no indexation history"}
+
+
+def test_snapshot_upserts_one_entry_a_day(home):
+    from aeo import outcomes
+    rows = [{"status": "open", "executor": "owner", "execution": "HUMAN_APPROVAL_REQUIRED"}]
+    outcomes.snapshot(DAY, rows)
+    outcomes.snapshot(DAY, rows + [{"status": "open", "executor": "info", "execution": "MONITOR"}])
+    h = outcomes.history()
+    assert len(h) == 1 and h[0]["open"] == 2 and h[0]["by_execution"] == {"HUMAN_APPROVAL_REQUIRED": 1, "MONITOR": 1}
