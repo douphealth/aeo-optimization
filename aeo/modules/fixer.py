@@ -2453,7 +2453,8 @@ def visible(rec: dict, text: str) -> bool:
     if fix == "answer_box":
         return ANSWER_MARK in text
     if fix == "internal_links":
-        return norm_url(rec["target"]) in {norm_url(u) for u in parse(rec["url"], text).internal_links}
+        # in the copy (an engine Related line included), never only in a menu or a related-posts box (C25.1)
+        return norm_url(rec["target"]) in {norm_url(u) for u in parse(rec["url"], text).content_links}
     if fix == "affiliate_rel":
         # as many sponsored links to each changed address as the saved post holds (a widget's copy does not count)
         have = sponsored_counts(text, rec["url"])

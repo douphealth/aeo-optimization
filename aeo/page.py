@@ -13,11 +13,15 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 NOISE_TAGS = ("script", "style", "noscript", "template", "svg", "iframe", "form", "button", "select")
 CHROME_TAGS = ("nav", "header", "footer", "aside")
+CHROME_CLASS = re.compile(r"(^|[\s_-])(toc|ez-toc|table-of-contents|breadcrumb|breadcrumbs|sidebar|widget|share|sharing|social|comments?|author-box|newsletter|cookie|menu|nav)([\s_-]|$)", re.I)
 # Related-posts plugins put other posts' thumbnails inside the copy (Related Posts Thumbnails: relpost-*, YARPP,
 # Jetpack: jp-relatedposts, Contextual Related Posts: crp_related, Related Posts for WP: rp4wp): "related" counts
-# anywhere in a class or id, not only as a whole word.
-CHROME_CLASS = re.compile(r"(^|[\s_-])(toc|ez-toc|table-of-contents|breadcrumb|breadcrumbs|sidebar|widget|share|sharing|social|comments?|author-box|newsletter|cookie|menu|nav)([\s_-]|$)|"
-                          r"related|relpost|yarpp|rp4wp", re.I)
+# anywhere in a class or id, not only as a whole word. Their words are not the page's copy, but their links are real
+# links to the site's posts: the internal-link graph keeps them (C25.1).
+RELATED_CLASS = re.compile(r"related|relpost|yarpp|rp4wp", re.I)
+# The engine's own marks (aeo-related, aeo-link, aeo-summary, aeo-faq, aeo-merged...) are copy the engine wrote into
+# the post, never chrome: "aeo-related" once matched RELATED_CLASS and hid every engine Related line (C25.1).
+ENGINE_CLASS = re.compile(r"^aeo-", re.I)
 QUESTION_START = re.compile(r"^(how|what|why|when|where|which|who|whom|whose|can|could|do|does|did|is|are|was|were|should|will|would|may|might|has|have|vs\b)", re.I)
 NUMBER = re.compile(r"(?<![\w/])(\d{1,3}(?:[,.]\d{3})+|\d+(?:\.\d+)?)\s?(%|percent|per cent|x\b|times|mg|g\b|kg|lbs?|oz|ml|l\b|cm|mm|in\b|inches|ft|feet|hours?|minutes?|days?|weeks?|months?|years?|calories|kcal|\$|usd|°[cf]?)", re.I)
 MONEY = re.compile(r"[$€£]\s?\d")
@@ -181,7 +185,8 @@ class PageFacts:
     tables: int = 0
     question_headings: int = 0
     faq: list[QA] = field(default_factory=list)
-    internal_links: list[str] = field(default_factory=list)
+    internal_links: list[str] = field(default_factory=list)   # the site's own links anywhere in the body (the link graph)
+    content_links: list[str] = field(default_factory=list)    # the site's own links in the copy (chrome and related boxes out)
     external_links: list[str] = field(default_factory=list)
     authority_links: int = 0     # external, non-affiliate, non-social links (citations)
     images: int = 0
@@ -277,11 +282,24 @@ def _meta(soup, **attrs) -> str:
     return (tag.get("content") or "").strip() if tag else ""
 
 
-def _is_chrome(tag: Tag) -> bool:
+def _chrome_kind(tag: Tag) -> str:
+    """"chrome" (navigation, sidebars, share bars, comments...), "related" (a related-posts box) or "" (copy). The
+    engine's own classes and ids (aeo-*) are never read as either."""
     if tag.name in CHROME_TAGS:
-        return True
-    cls = " ".join(tag.get("class") or []) + " " + (tag.get("id") or "")
-    return bool(cls.strip()) and bool(CHROME_CLASS.search(cls))
+        return "chrome"
+    names = [c for c in (tag.get("class") or []) if not ENGINE_CLASS.match(c)]
+    if tag.get("id") and not ENGINE_CLASS.match(str(tag.get("id"))):
+        names.append(str(tag.get("id")))
+    cls = " ".join(names)
+    if not cls.strip():
+        return ""
+    if CHROME_CLASS.search(cls):
+        return "chrome"
+    return "related" if RELATED_CLASS.search(cls) else ""
+
+
+def _is_chrome(tag: Tag) -> bool:
+    return bool(_chrome_kind(tag))
 
 
 def _main(soup: BeautifulSoup) -> Tag:
@@ -378,8 +396,11 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
     p.question_headings = sum(1 for lvl, t in p.headings if lvl > 1 and (t.endswith("?") or QUESTION_START.match(t)))
 
     main = _main(soup)
+    related_hrefs: list[str] = []      # links in related-posts boxes: not copy, but links the graph counts
     for t in [t for t in main.find_all(True) if _is_chrome(t)]:
         if not t.decomposed:
+            if _chrome_kind(t) == "related":
+                related_hrefs += [a["href"] for a in t.find_all("a", href=True)]
             t.decompose()
     main_text = _text(main)
     p.main_text = main_text[:20000]
@@ -435,9 +456,15 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
             internal.add(href)
         else:
             external.add(href)
+    in_main = {urljoin(url, a["href"]).split("#")[0] for a in main.find_all("a", href=True)}
+    p.content_links = sorted(u for u in internal if u in in_main)
+    for raw in related_hrefs:
+        href = urljoin(url, raw).split("#")[0]
+        parts = urlsplit(href)
+        if parts.scheme in ("http", "https") and parts.netloc.lower().removeprefix("www.") == host and not is_affiliate(href, host):
+            internal.add(href)
     p.internal_links = sorted(internal)
     p.external_links = sorted(external)
-    in_main = {urljoin(url, a["href"]).split("#")[0] for a in main.find_all("a", href=True)}
     p.authority_links = sum(1 for u in external if u in in_main and not _social(u))
     cited = {urlsplit(u).netloc.lower().split(":")[0].removeprefix("www.") for u in external if u in in_main and not _social(u)}
     p.citation_domains = sorted(d for d in cited if d and not d.endswith("." + host))   # the site's own subdomains cite nothing
