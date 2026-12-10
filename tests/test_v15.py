@@ -350,8 +350,11 @@ QUOTED = ("<!-- wp:paragraph -->\n<p>" + " ".join(["Plain sentences about tools 
           "$5,000 last month with this tool. It took a while to get there.</p>\n<!-- /wp:paragraph -->")
 
 
-def _corpus(modified: str, raw: str, synced: str = "2026-12-10T05:00:00"):
-    """The corpus cache, synced today by default (the fixer's link job ran); synced="" is a stale cache."""
+TODAY_SYNC = "2026-12-10T05:00:00"
+
+
+def _corpus(modified: str, raw: str, synced: str = ""):
+    """The corpus cache; synced=TODAY_SYNC when the fixer's link job ran today, "" (never synced) is a stale cache."""
     from aeo import corpus
     corpus.save("ex.com", {"version": corpus.VERSION, "domain": "ex.com", "synced": synced, "posts": {"posts:21": {
         "kind": "posts", "id": 21, "link": TA_URL, "modified": modified, "hash": corpus.content_hash(raw)}}})
@@ -372,7 +375,7 @@ def test_a_post_with_no_removable_claim_is_read_once_until_it_changes(ta_home, m
     CountingWP.reads = []
     monkeypatch.setattr(wpmod, "WordPress", CountingWP)
     monkeypatch.setattr(quality, "refresh_targets", lambda d: [{"url": TA_URL, "title": "Tools", "claims": [{"kind": "money"}]}])
-    _corpus("2026-11-01T00:00:00", QUOTED)
+    _corpus("2026-11-01T00:00:00", QUOTED, TODAY_SYNC)
     T.run(ta_ctx(ta_home), ta_home.site, apply=True)
     assert CountingWP.reads == [TA_URL] and TaWP.saves == []
     plan = store.read_json(store.data("tier_a", "ex.com.json"), {})
@@ -383,7 +386,7 @@ def test_a_post_with_no_removable_claim_is_read_once_until_it_changes(ta_home, m
     assert CountingWP.reads == [TA_URL] and out.get("tier_a_claims_remembered") == 1
     assert out["tier_a_timing"]["posts_read"] == 0
     # the owner edits the post (a new modified date in the cache): it is read again
-    _corpus("2026-12-09T08:00:00", QUOTED + "<p>new</p>")
+    _corpus("2026-12-09T08:00:00", QUOTED + "<p>new</p>", TODAY_SYNC)
     T.run(ta_ctx(ta_home), ta_home.site, apply=True)
     assert CountingWP.reads == [TA_URL, TA_URL]
 
@@ -420,7 +423,7 @@ def test_memo_follows_this_runs_wordpress_listing_over_the_cache(ta_home, monkey
     T.run(ta_ctx(ta_home), ta_home.site, apply=True, posts=listing)         # the listing shows the same version
     assert CountingWP.reads == [TA_URL]
     # a today-synced cache that still holds the old date does not overrule the listing's newer one
-    _corpus("2026-11-01T00:00:00", QUOTED)
+    _corpus("2026-11-01T00:00:00", QUOTED, TODAY_SYNC)
     T.run(ta_ctx(ta_home), ta_home.site, apply=True, posts=[{**listing[0], "modified": "2026-12-09T08:00:00"}])
     assert CountingWP.reads == [TA_URL, TA_URL]
 
