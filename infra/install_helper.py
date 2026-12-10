@@ -184,9 +184,22 @@ def status_path(domain: str) -> Path:
     return store.data("helper", f"{domain}-status.json")
 
 
+PROBE_TTL_DAYS = 14     # a probe older than this no longer names the root cause: dispatch `aeo helper probe` again
+
+
+def _days_between(a: str, b: str) -> int:
+    """Days from a to b (ISO dates); a missing or unreadable date counts as too old."""
+    from datetime import date
+    try:
+        return (date.fromisoformat(b[:10]) - date.fromisoformat(a[:10])).days
+    except ValueError:
+        return 10 ** 6
+
+
 def record_status(domain: str, fields: dict, day: str) -> dict:
     """Merge `fields` into data/helper/<domain>-status.json (v17, C26.D): names, ids and counts only, never code,
-    versions, secrets or login values. A probe result is kept across inspections (it is the root cause)."""
+    versions, secrets or login values. A probe result is kept across inspections (it is the root cause) for
+    PROBE_TTL_DAYS, and dropped at once when the helper answers: a fixed safe mode is never blamed again."""
     p = status_path(domain)
     try:
         doc = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -194,6 +207,9 @@ def record_status(domain: str, fields: dict, day: str) -> dict:
         doc = {}
     doc = doc if isinstance(doc, dict) else {}
     doc.update(fields, domain=domain, updated=day)
+    probe = doc.get("probe") if isinstance(doc.get("probe"), dict) else {}
+    if probe and (doc.get("helper_answers") or _days_between(str(probe.get("day") or ""), day) > PROBE_TTL_DAYS):
+        doc.pop("probe", None)
     doc["root_cause"] = root_cause(doc)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

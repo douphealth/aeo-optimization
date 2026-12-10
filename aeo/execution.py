@@ -258,14 +258,34 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
     since = str(r.get("execution_since") or "")
     if cls in AUTO and cls != AUTO_EXECUTE:
         rec = result_for(domain, r.get("id"), handler, day, docs)
-        if rec and rec.get("status") in ("done", "partial"):
+        st = str(rec.get("status") or "") if rec else ""
+        cut = str(day - timedelta(days=STALL_DAYS))
+        # a result past its TTL restarts the clock: the stall counts from the day it expired, not from `since`
+        raw = (docs if docs is not None else results(domain)).get(str(r.get("id")))
+        expired = (str(raw.get("day") or "") if isinstance(raw, dict) and raw.get("handler") == handler and not rec
+                   else "")
+        clock = since
+        if expired and since:
+            try:
+                clock = max(since, str(date.fromisoformat(expired[:10]) + timedelta(days=RESULT_TTL_DAYS)))
+            except ValueError:
+                pass
+        if st in ("done", "partial"):
             # the engine did its part: the decision is the owner's, with the findings (or the row closed on evidence)
             out.update(execution=HUMAN, state="proposed", prepared=str(rec.get("prepared") or ""),
                        why=f"engine {handler} {rec.get('day')}: {str(rec.get('summary') or '')[:300]}")
-        elif since and since < str(day - timedelta(days=STALL_DAYS)) and not rec:
-            out.update(execution=HUMAN, state="proposed",
-                       why=f"the engine's {handler} has produced no result since {since}: the owner's again")
-        elif rec and rec.get("status") == "failed" and since and since < str(day - timedelta(days=STALL_DAYS)):
+        elif clock and clock < cut and st in ("", "skipped"):
+            if st == "skipped":
+                # skipped (walled pages, C25.7; nothing listed; no status): the engine cannot finish it
+                why = (f"the engine's {handler} could not finish it since {since} "
+                       f"({str(rec.get('summary') or '')[:160]}): the owner's again")
+            elif expired:
+                why = (f"the engine's {handler} result of {expired} expired and has not been renewed since "
+                       f"{clock}: the owner's again")
+            else:
+                why = f"the engine's {handler} has produced no result since {since}: the owner's again"
+            out.update(execution=HUMAN, state="proposed", why=why)
+        elif st == "failed" and clock and clock < cut:
             out.update(execution=HUMAN, state="failed",
                        why=f"the engine's {handler} failed ({str(rec.get('summary') or '')[:160]}): the owner's again")
         else:

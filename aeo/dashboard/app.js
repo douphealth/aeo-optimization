@@ -3407,7 +3407,7 @@
       h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Engine outcomes"), badge(`${pctText(v.rate)} seen live`, (v.rate || 0) >= 0.8 ? "good" : "warn")),
       h("div", { class: "lab-v" }, `${num(v.live || 0)} live · ${num(v.saved || 0)} saved · ${num(v.unverified || 0)} unverified`),
       h("div", { class: "lab-sub" }, `Failed ${num(o.f.failed || 0)} · rolled back ${num(o.f.rolled_back || 0)}`),
-      h("div", { class: "lab-sub" }, `Closed in 28 d: engine ${num(c.engine || 0)}, owner ${num(c.owner || 0)}, unknown ${num(c.unknown || 0)} (${pctText(c.autonomous_rate)} autonomous)`),
+      h("div", { class: "lab-sub" }, `Closed in 28 d: engine ${num(c.engine || 0)}, owner ${num(c.owner || 0)}, unknown ${num(c.unknown || 0)}, housekeeping ${num(c.housekeeping || 0)} (${pctText(c.autonomous_rate)} autonomous)`),
       h("div", { class: "lab-sub" }, `Owner rows open: ${num(i.owner || 0)} of ${num(i.open || 0)} (${pctText(i.rate)})`),
       ...rows);
   }

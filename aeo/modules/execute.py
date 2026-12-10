@@ -529,17 +529,30 @@ def prepare_entity_facts(ctx, site: Site, rows: list[dict]) -> list[tuple]:
 
 # ---------------- validate.refetch ----------------
 
+ROBOT_FLAGS = ("noindex", "nofollow", "noarchive")
+
+
+def _row_page_count(r: dict) -> int:
+    """N in the row's "on N page(s)" (crawler and publish-to-index rows), else 0 (unknown)."""
+    m = re.search(r"\bon (\d+) (?:new/updated )?page", str(r.get("action", "")))
+    return int(m.group(1)) if m else 0
+
+
 def validate_refetch(ctx, site: Site, rows: list[dict]) -> list[tuple]:
-    """Re-fetch the row's pages; close it when every page shows the claimed state, else say what is still wrong.
-    A walled page is never judged (the row stays as it is)."""
+    """Re-fetch the row's pages, each with the user agent its example names; close the row only when the checked
+    pages cover the row's page count and every one shows the claimed state for every flag the row names. Fewer
+    checked pages than the row counts: done "checked k of N", row left open. A walled page is never judged
+    (C25.7): a row with only walled pages is skipped, and the stall rule gives it to the owner."""
     out = []
     for r in rows:
         low = str(r.get("action", "")).lower()
-        urls = _row_urls(site, r)
-        if r.get("examples"):
-            urls = list(dict.fromkeys(urls + [str(e.get("url")) for e in r["examples"] if isinstance(e, dict) and e.get("url")]))[:MAX_PAGES_PER_ROW]
+        ua_of = {str(e.get("url")): str(e.get("ua") or "") for e in (r.get("examples") or [])
+                 if isinstance(e, dict) and e.get("url")}
+        urls = list(dict.fromkeys(_row_urls(site, r) + list(ua_of)))[:MAX_PAGES_PER_ROW]
+        flags = [x for x in ROBOT_FLAGS if x in low]
         good, bad, unknown = [], [], []
         for u in urls:
+            ua = ua_of.get(u, "")
             if "gptbot" in low:
                 g, _ = facts(u, "GPTBot")
                 b, _ = facts(u, "Googlebot")
@@ -550,24 +563,31 @@ def validate_refetch(ctx, site: Site, rows: list[dict]) -> list[tuple]:
                 else:
                     bad.append(f"{_path(u)} (GPTBot {g.get('status')}, {g.get('text', 0)} of {b.get('text', 0)} text chars)")
             else:
-                live, _ = facts(u)
+                live, _ = facts(u, ua)
                 if live is None:
                     unknown.append(u)
-                elif "noindex" in low:
-                    (bad.append(f"{_path(u)} still noindex") if "noindex" in str(live.get("robots") or "")
+                elif flags:
+                    served = [x for x in flags if x in str(live.get("robots") or "")]
+                    (bad.append(f"{_path(u)} still {'/'.join(served)}" + (f" ({ua})" if ua else "")) if served
                      else good.append(u))
                 elif live.get("status") == 200:
                     good.append(u)
                 else:
                     bad.append(f"{_path(u)} HTTP {live.get('status')}")
-        rec = {"updated": str(ctx.day), "row": r["id"], "good": good, "bad": bad, "not_judged": unknown}
+        need = max(_row_page_count(r), len(urls))
+        rec = {"updated": str(ctx.day), "row": r["id"], "pages_in_row": need, "good": good, "bad": bad,
+               "not_judged": unknown}
         rel = _write(site.domain, "research", f"validate-{r['id']}.json", rec)
-        if urls and len(good) == len(urls):
+        if urls and len(good) == len(urls) and len(good) >= need:
             ev = f"re-fetched {ctx.day}: all {len(good)} page(s) show the claimed state (validate.refetch)"
             closed = bool(store.close_action(r["id"], ctx.day, ev))
             out.append((r["id"], "done", ev, rel, closed))
         elif bad:
             out.append((r["id"], "done", f"re-fetched {ctx.day}: still wrong on {len(bad)}: " + "; ".join(bad[:4]), rel, False))
+        elif good:
+            out.append((r["id"], "done", f"re-fetched {ctx.day}: checked {len(good)} of {need} page(s), all fine; "
+                        "the rest are not listed, so the row stays open" + (f"; {len(unknown)} {WALL}" if unknown else ""),
+                        rel, False))
         else:
             out.append((r["id"], "skipped", f"re-fetched {ctx.day}: {len(unknown)} page(s) {WALL}", rel, False))
     return out

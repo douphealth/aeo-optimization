@@ -377,7 +377,7 @@ def test_verification_rate_counts_only_live_as_verified(home):
 
 def test_closures_split_engine_owner_unknown_and_intervention_rate():
     from aeo import outcomes
-    rows = [{"status": "done", "done": "2026-12-09", "evidence": "x · done: not re-detected on 2026-12-09"},
+    rows = [{"status": "done", "done": "2026-12-09", "evidence": "x · done: re-tested on 2026-12-09: 200"},
             {"status": "done", "done": "2026-12-09", "evidence": "x · done: done by owner via dashboard"},
             {"status": "done", "done": "2026-12-09", "evidence": "no close note"},
             {"status": "done", "done": "2026-12-09", "closed_with": 7, "evidence": "x · done: closed with #7 on a.com (dismissed by owner via dashboard)"},

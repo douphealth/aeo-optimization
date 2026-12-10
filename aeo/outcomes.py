@@ -7,10 +7,12 @@
                          reverted), prune (failed, interrupted, unpruned), consolidate (failed, unmerged,
                          owner_restored), refresh (a saved refresh the owner rejected later is not counted: only the
                          module's own failed / reverted results)
-  closures(rows)         who closed the rows done in a window: the engine (a module's re-check, sweep, expiry, a
-                         validation), the owner (a dashboard / comment / CLI decision, an owner-typed SEO field) or
-                         unknown (no close note: rows closed before the engine wrote one). Autonomous completion rate =
-                         engine / (engine + owner); unknown is shown, never split.
+  closures(rows)         who closed the rows done in a window: the engine (only a known engine handler that did or
+                         verified the work: validate.refetch, a crawler re-test, prune, refresh/fixer writes, the page
+                         check), the owner (a dashboard / comment / CLI decision, an owner-typed SEO field),
+                         housekeeping (expiry, dedupe, a retired rule: nobody did the work) or unknown (no close note,
+                         the C6 sweep's "not re-detected", any other note). Autonomous completion rate =
+                         engine / (engine + owner); unknown and housekeeping are shown, never split.
   intervention(rows)     open rows the owner must read (executor owner, not grouped) / all open rows.
   trends(domain, day)    7/28/90-day windows against the window before, for Google clicks and impressions
                          (gsc_daily_16m.csv + gsc_daily.csv), Bing clicks (bing_daily.csv), indexed coverage (the
@@ -115,24 +117,44 @@ def failures(domain: str, since: date | None = None) -> dict:
 
 # ---------------- the queue ----------------
 
+# closes that are queue housekeeping (expiry, dedupe, a rule retired): nobody did the work, so not in the rate
+HOUSEKEEPING_CLOSE = re.compile(r"^\s*(expired:|duplicate of #|same finding as #|superseded by #|no longer an action\b|"
+                                r"publish-index no longer makes the check)", re.I)
+# closes written by a known engine handler that did or verified the work itself (C26.H); anything else, the C6
+# sweep's "not re-detected" included (nobody knows who fixed it), is unknown
+ENGINE_CLOSE = re.compile(r"\(validate\.refetch\)|^\s*re-tested (on )?\d|^\s*prune noindexed\b|"
+                          r"^\s*written by the engine\b|^\s*the engine checked the page\b|"
+                          r"^\s*the unserved copies are drafts now \(duplicate_draft|\bfixed live\b|\bmerged by the engine\b|"
+                          r"\btier a\b.*\blive\b|\bseo_auto\b.*\blive\b", re.I)
+
+
+def _who(note: str) -> str:
+    if OWNER_CLOSE.search(note):
+        return "owner"
+    if HOUSEKEEPING_CLOSE.search(note):
+        return "housekeeping"
+    return "engine" if ENGINE_CLOSE.search(note) else "unknown"
+
+
 def closer(r: dict) -> str:
-    """engine | owner | unknown: who closed a done row, from its close note (store._close / close_action)."""
+    """engine | owner | housekeeping | unknown: who closed a done row, from its close note (store._close /
+    close_action). Engine only for closes from a known engine handler; expiry and dedupe are housekeeping."""
     ev = str(r.get("evidence") or "")
     notes = re.findall(r"done: ([^·]*)", ev)
     if r.get("closed_with"):
-        notes = notes or ["closed with"]
-        # a member closed with a group's decision follows the decision's closer
-        return "owner" if any(OWNER_CLOSE.search(n) for n in notes) else "engine"
+        # a member closed with a group's decision follows the decision's closer (the note quotes it)
+        inner = [re.sub(r"^\s*closed with #\d+ on \S+\s*\(?", "", n).rstrip(") ") for n in notes]
+        return _who(inner[-1]) if inner else "unknown"
     if not notes:
         return "unknown"
-    return "owner" if OWNER_CLOSE.search(notes[-1]) else "engine"
+    return _who(notes[-1])
 
 
 def closures(rows: list[dict], since: date | None = None) -> dict:
     c = Counter(closer(r) for r in rows if r.get("status") == "done"
                 and (since is None or (_d(r.get("done")) or date.min) >= since))
     decided = c["engine"] + c["owner"]
-    return {"engine": c["engine"], "owner": c["owner"], "unknown": c["unknown"],
+    return {"engine": c["engine"], "owner": c["owner"], "unknown": c["unknown"], "housekeeping": c["housekeeping"],
             "autonomous_rate": round(c["engine"] / decided, 3) if decided else None}
 
 

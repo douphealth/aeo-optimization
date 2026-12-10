@@ -1519,8 +1519,10 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
 - A row is never AUTO_* without a registered callable handler (`target` falls back to HUMAN_APPROVAL_REQUIRED;
   `tests/test_v17.py` asserts it on the committed queue). An AUTO_RESEARCH/PREPARE/VALIDATE row whose handler produced
   a result (`data/execution/<domain>.json`, fresh for `RESULT_TTL_DAYS` 7) becomes HUMAN_APPROVAL_REQUIRED, state
-  proposed, with the findings in `route`/`prepared`; with no result `STALL_DAYS` (3) after it became the engine's, it
-  goes back to the owner saying so. The engine never hides a row behind a handler that does not run.
+  proposed, with the findings in `route`/`prepared`; with no result, or only `skipped` (walled pages, C25.7; nothing
+  listed; no helper status), `STALL_DAYS` (3) after it became the engine's, it goes back to the owner saying so. A
+  result past its TTL restarts the clock from the day it expired and the row says it expired. The engine never hides a
+  row behind a handler that does not run.
 
 ### C26.B The `execute` step and its research (`aeo/modules/execute.py`; morning, parallel, read-only)
 - GET only, at most `MAX_FETCH` (40) live fetches per handler per site per run, `SITE_BUDGET_S` per site; the rest
@@ -1548,7 +1550,8 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   namespaces, aeo/v1 present or not, snippets active/total, the engine snippet's scope, the site's own global snippets
   whose routes are missing, flagged plugins with author and description (`/wp/v2/plugins`), and whether WPCode exposes
   a REST route. `execute` runs `helper.inspect` at most weekly where the helper does not answer: never probe, never
-  install.
+  install. A probe result names the root cause for 14 days (`PROBE_TTL_DAYS`) and is dropped at once when the helper
+  answers.
 - GearUpToFit (seeded from runs 48549142799 and 48549609222): Code Snippets executes no snippets
   (`CODE_SNIPPETS_SAFE_MODE` or a `code_snippets/execute_snippets` filter), so none of its 53 active snippets runs,
   including the site's canonical redirects, prune noindex and dateModified. Upgrading the helper cannot fix it. Its
@@ -1556,12 +1559,15 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
 
 ### C26.E Validation
 - `validate.refetch`: re-fetches rows whose fix is claimed done (HTTP 200, GPTBot full page, robots noindex) and closes
-  a row only on a fetch that shows the claimed state; a wall is not evidence either way.
+  a row only when the checked pages cover the row's page count ("on N page(s)") and every one shows the claimed state
+  for every robots flag the row names, each fetched with its example's user agent; fewer pages: done "checked k of
+  N", row open. A wall is not evidence either way.
 
 ### C26.F Safety fixes to v16
 - Bloat (`aeo/bloat.py`, `infra/cloudflare_bloat.py`): report only. `/wp-content/`, `/wp-includes/`, `/wp-json/`,
   `/wp-admin/` and static extensions are never a pattern; only 404/410 rows are evidence; query patterns match exact
-  parameter names; no apply path, no Cloudflare call, no copy-command button.
+  parameter names, case-sensitive as Cloudflare does; `/feed/`, `/page/`, `/author/` and any pattern that matches a URL
+  the report saw answer 2xx are never candidates; no apply path, no Cloudflare call, no copy-command button.
 - WordPress cache purge removed (never ran; wrong capability check; a write no `auto_fix` kind names). Helper stays v4.
 - `site._autonomy_stats` reads `executor` and `grouped_into`; unrouted rows are "unrouted", never the owner's.
 - C13.A lists `cli.PARALLEL_STEPS` as the code has it.
@@ -1578,8 +1584,10 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
 ### C26.H Outcomes (`aeo/outcomes.py`; dashboard `outcomes`, weekly line, `data/outcomes/history.json`)
 - Verification rate per kind and site: live / (live + saved + unverified); skipped/deferred/planned are not writes.
 - Failures and rollbacks per writing module (fixer, prune, consolidate, refresh), from their own records.
-- Autonomous completion rate: rows closed by the engine / rows closed by the engine or the owner, from the close note;
-  rows with no close note are "unknown", shown, never split.
+- Autonomous completion rate: rows closed by the engine / rows closed by the engine or the owner, from the close note.
+  Engine only for a known engine handler that did or verified the work (validate.refetch, crawler re-test, prune,
+  refresh/fixer writes, the page check); expiry, dedupe and retired rules are "housekeeping"; the C6 sweep's "not
+  re-detected" and rows with no or another note are "unknown". Housekeeping and unknown are shown, never split.
 - Human intervention rate: open owner rows (not grouped) / open rows; a daily snapshot after each run's routing
   builds the history from 2026-12-10 on (earlier days are missing, never rebuilt).
 - 7/28/90-day windows against the window before for Google clicks and impressions, Bing clicks, indexed pages and
