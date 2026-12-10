@@ -147,10 +147,14 @@ def legacy_deltas(domain: str, stored: list[str], yaml_list: list[str]) -> dict[
     Rule (C25.2): every kind the decision log switched for this site keeps its newest decision; a kind in the stored list
     that the current sites.yaml lacks is an owner enable; a kind sites.yaml has and the stored list lacks is an owner
     disable only when the log says so, otherwise it is sites.yaml's (added after the list was copied: the list was
-    only ever written as "sites.yaml at that moment plus the decision")."""
+    only ever written as "sites.yaml at that moment plus the decision"). A list with no fix decision for the site in
+    the log was written by hand, not copied: it keeps its pre-v15 meaning, the owner's whole choice (every sites.yaml
+    kind it lacks is a disable)."""
     decided = _fix_decisions(domain)
     enable = {f for f, d in decided.items() if d == "enable"} | {f for f in stored if f not in yaml_list and f not in decided}
     disable = {f for f, d in decided.items() if d == "disable"}
+    if not decided:
+        disable |= {f for f in yaml_list if f not in stored}
     return {"enable": sorted(enable), "disable": sorted(disable)}
 
 

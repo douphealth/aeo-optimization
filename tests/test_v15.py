@@ -143,6 +143,13 @@ def test_a_legacy_list_with_a_logged_disable_keeps_the_disable(home):
     assert control.effective(["internal_links", "faq_schema", "meta_trim"], got) == ["internal_links", "meta_trim", "answer_box"]
 
 
+def test_a_hand_written_legacy_list_without_any_logged_switch_stays_the_owners_whole_choice(home):
+    from aeo import control
+    got = control.legacy_deltas("a.com", ["answer_box"], ["internal_links", "meta_trim"])
+    assert got == {"enable": ["answer_box"], "disable": ["internal_links", "meta_trim"]}
+    assert control.effective(["internal_links", "meta_trim"], control.legacy_deltas("a.com", [], ["meta_trim"])) == []
+
+
 def test_the_dashboard_shows_the_effective_list(home):
     from aeo import site as dash
     store.write_json(store.path("control", "settings.json"), {"paused": [], "fixes": {"a.com": {"enable": ["seo_title"], "disable": ["meta_trim"]}}})
@@ -330,3 +337,75 @@ def test_the_refresh_record_carries_a_timing_breakdown(ta_home, monkeypatch):
     monkeypatch.setattr(T, "enabled", lambda ctx, site: True)
     out = R.run(ta_ctx(ta_home), ta_home.site, apply=False, tier_a=True)
     assert "tier_a" in out["timing"] and out["tier_a_timing"]["posts_read"] == 0
+
+
+# ---------------- C25.5: the fix run record says why planned jobs did not apply; Related verdicts park ----------------
+
+def test_the_run_record_counts_skips_and_defers_with_their_top_reasons():
+    log = [{"result": "live"}, {"result": "saved"},
+           {"result": "skipped", "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, "
+                                           "0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.23"},
+           {"result": "skipped", "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, "
+                                           "0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.14"},
+           {"result": "deferred", "detail": "live page answered a bot challenge (HTTP 403), not checked"},
+           {"result": "deferred", "detail": "no published post has an anchor phrase (9 posts searched, 1 read again); "
+                                            "/a/: held: this engine saved this post on 2026-12-09 (internal_links)"}]
+    notes = fixer.outcome_notes(log)
+    assert notes["outcomes"] == {"skipped": 2, "deferred": 2}
+    assert 2 + sum(notes["outcomes"].values()) == len(log)                 # planned = applied + skipped + deferred
+    assert notes["reasons"]["skipped"] == [["no anchor phrase in any post; Related line: 0 post(s) at relevance 0.30+", 2]]
+    assert ["live page answered a bot challenge (HTTP 403), not checked", 1] in notes["reasons"]["deferred"]
+    assert ["<url> held: this engine saved this post on <date> (internal_links)", 1] in notes["reasons"]["deferred"]
+    assert fixer.outcome_notes([{"result": "live"}]) == {}
+
+
+def _entry(pid: int, slug: str, paras: list[str]) -> dict:
+    return {"kind": "posts", "id": pid, "link": f"https://example.com/{slug}/", "modified": "2026-11-01T00:00:00",
+            "paras": paras, "links": []}
+
+
+def test_a_related_verdict_parks_the_target_until_the_close_posts_or_the_published_set_change(home):
+    from aeo import corpus as wpcorpus
+    site = Site(domain="example.com", name="E", wordpress=True)
+    target = "https://example.com/body-horror/"
+    posts = {f"posts:{i}": _entry(i, f"p{i}", [f"Text of post {i} about gardens."]) for i in range(1, 4)}
+    wpcorpus.save("example.com", {"version": wpcorpus.VERSION, "domain": "example.com", "posts": posts})
+    near = {norm_url(posts["posts:1"]["link"]): fixer.paras_hash(posts["posts:1"])}
+    rec = {"date": str(DAY), "target": target, "fix": "internal_links", "result": "skipped", "anchors_sig": fixer.anchors_sig(["a"]),
+           "related_verdict": {"best": 0.2, "near": near, "posts": fixer.posts_sig(posts)}}
+    store.write_json(store.data("fixes", "example.com.json"), [rec])
+    store.write_json(store.data("links", "example.com.json"), {"suggestions": [{"target": target, "anchors": ["new wording"], "sources": []}]})
+    ctx = SimpleNamespace(day=DAY + timedelta(days=1))
+    notes: dict = {}
+    assert fixer.plan(ctx, site, ["internal_links"], notes) == [] and notes == {"related_parked": 1}   # new anchors: still parked
+    # the planner now finds an anchor phrase for it: tried at once
+    store.write_json(store.data("links", "example.com.json"), {"suggestions": [{"target": target, "anchors": ["x"], "sources": [], "how": "anchor"}]})
+    assert [j["target"] for j in fixer.plan(ctx, site, ["internal_links"])] == [target]
+    store.write_json(store.data("links", "example.com.json"), {"suggestions": [{"target": target, "anchors": ["x"], "sources": []}]})
+    # a close post's text changes: tried again
+    wpcorpus.save("example.com", {"version": wpcorpus.VERSION, "domain": "example.com",
+                                  "posts": {**posts, "posts:1": _entry(1, "p1", ["Text of post 1 about body horror now."])}})
+    assert [j["target"] for j in fixer.plan(ctx, site, ["internal_links"])] == [target]
+    # a new post is published: tried again
+    wpcorpus.save("example.com", {"version": wpcorpus.VERSION, "domain": "example.com", "posts": {**posts, "posts:9": _entry(9, "p9", ["New."])}})
+    assert [j["target"] for j in fixer.plan(ctx, site, ["internal_links"])] == [target]
+    # unchanged corpus but RELATED_PARK_DAYS later: tried again
+    wpcorpus.save("example.com", {"version": wpcorpus.VERSION, "domain": "example.com", "posts": posts})
+    assert fixer.plan(ctx, site, ["internal_links"]) == []
+    late = SimpleNamespace(day=DAY + timedelta(days=fixer.RELATED_PARK_DAYS + 1))
+    assert [j["target"] for j in fixer.plan(late, site, ["internal_links"])] == [target]
+
+
+def test_link_job_keeps_the_related_verdict_only_when_no_post_reached_related_min(home):
+    from aeo.modules.fixer import Batcher, Relevance, corpus_entry
+    corpus = {norm_url(f"https://example.com/p{i}/"): corpus_entry(
+        {"kind": "posts", "id": i, "link": f"https://example.com/p{i}/", "title": f"P{i}", "modified": "x"},
+        {"paras": [f"Soil and pots for houseplants number {i} indoors."], "links": []}) for i in range(1, 4)}
+    tk = "https://example.com/zebra/"
+    job = {"target": tk, "anchors": ["zebra quokka"], "sources": [], "title": "Zebra Quokka Facts"}
+    ctx = SimpleNamespace(day=DAY, log=lambda *a: None)
+    b = Batcher(ctx, Site(domain="example.com", name="E", wordpress=True), None, False, True, None, [])
+    rec = fixer.link_job(ctx, Site(domain="example.com", name="E", wordpress=True), job, corpus, lambda k: 0.0, b,
+                         rel=Relevance(corpus), related={"used": set(), "left": 3})
+    assert rec["result"] == "skipped" and "Related line: 0 post(s)" in rec["detail"]
+    assert set(rec["related_verdict"]["near"]) == set(corpus) and rec["related_verdict"]["best"] < fixer.RELATED_MIN
