@@ -1483,3 +1483,9 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   plantastichaven). Old records keep `rest_seo_meta` in `WALLED_HOW`. seo_auto's revert now follows `fixer.walled`:
   a plain 401/403/429 without challenge markers is a wall, never a reason to restore the fields. Before a write,
   `plan_page` still refuses a hand-set field the page does not serve (template output or another plugin).
+- **R4. Malformed fix switches fail closed** (`control.settings`, `_fixes`, `_kinds`, `_paused`). A string or number
+  where a list of kinds belongs (`{"disable": "meta_trim"}` was read letter by letter and the disable lost; `5` raised
+  TypeError), an unknown kind in enable or disable, a key other than enable/disable, an entry neither list nor object,
+  `fixes` not an object or `paused` not a list of domains raise `SettingsUnreadable`. The dashboard (`site._control`)
+  shows a switched site's list as unknown (`null`, `fixes_unknown`, `fix_deltas`) when sites.yaml cannot be read,
+  never the enables alone; its switches render as "unknown" and cannot be pressed.

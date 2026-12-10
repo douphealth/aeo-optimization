@@ -150,11 +150,61 @@ def test_a_hand_written_legacy_list_without_any_logged_switch_stays_the_owners_w
     assert control.effective(["internal_links", "meta_trim"], control.legacy_deltas("a.com", [], ["internal_links", "meta_trim"])) == []
 
 
+def test_a_string_disable_is_not_silently_dropped(tmp_path, monkeypatch):
+    # review R4: {"disable": "meta_trim"} was read character by character and the owner's disable was lost
+    from aeo import control
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    store.write_json(store.path("control", "settings.json"), {"paused": [], "fixes": {"a.com": {"disable": "meta_trim"}}})
+    cfg = Config(sites=[Site(domain="a.com", name="A", auto_fix=["internal_links", "meta_trim"])])
+    with pytest.raises(control.SettingsUnreadable):
+        control.apply_settings(cfg)
+
+
+@pytest.mark.parametrize("fixes,paused", [
+    ({"a.com": {"disable": 5}}, []),                          # a number: was a TypeError, not the fail-closed error
+    ({"a.com": {"disable": "meta_trim"}}, []),                # a string
+    ({"a.com": {"disable": ["meta_trimm"]}}, []),             # an unknown kind in a disable
+    ({"a.com": {"enable": ["no_such_fix"]}}, []),             # an unknown kind in an enable
+    ({"a.com": {"disabled": ["meta_trim"]}}, []),             # a misspelt key holding a disable
+    ({"a.com": "meta_trim"}, []),                             # an entry neither a list nor an object
+    ({"a.com": 3}, []),
+    ({"a.com": ["internal_links", 7]}, []),                   # a pre-v15 list with a non-kind
+    (["a.com"], []),                                          # "fixes" not an object
+    ({}, "a.com"),                                            # "paused" a string: read as characters before
+])
+def test_a_malformed_settings_entry_fails_closed(tmp_path, monkeypatch, fixes, paused):
+    from aeo import control
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    store.write_json(store.path("control", "settings.json"), {"paused": paused, "fixes": fixes})
+    with pytest.raises(control.SettingsUnreadable):
+        control.settings()
+
+
+def test_well_formed_settings_still_read(tmp_path, monkeypatch):
+    from aeo import control
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    store.write_json(store.path("control", "settings.json"), {"paused": ["b.com"], "fixes": {
+        "a.com": {"enable": ["internal_links"]}, "c.com": {"disable": ["meta_trim"], "enable": []}, "d.com": ["meta_trim"]}})
+    got = control.settings()
+    assert got["paused"] == ["b.com"] and got["fixes"]["a.com"] == {"enable": ["internal_links"], "disable": []}
+    assert got["fixes"]["d.com"] == ["meta_trim"]
+
+
 def test_the_dashboard_shows_the_effective_list(home):
     from aeo import site as dash
     store.write_json(store.path("control", "settings.json"), {"paused": [], "fixes": {"a.com": {"enable": ["seo_title"], "disable": ["meta_trim"]}}})
     got = dash._control([{"domain": "a.com", "auto_fix": ["internal_links", "meta_trim"]}])
     assert got["fixes"]["a.com"] == ["internal_links", "seo_title"]
+
+
+def test_the_dashboard_says_unknown_when_sites_yaml_cannot_be_read(home):
+    # review R4 nit: without sites.yaml the enables alone are not the effective list
+    from aeo import site as dash
+    store.write_json(store.path("control", "settings.json"), {"paused": [], "fixes": {"a.com": {"enable": ["seo_title"], "disable": []}}})
+    got = dash._control([{"domain": "a.com", "name": "a.com", "topics": []}])      # site.py's fallback: no auto_fix
+    assert got["fixes"]["a.com"] is None and got["fixes_unknown"] == ["a.com"]
+    assert got["fix_deltas"]["a.com"] == {"enable": ["seo_title"], "disable": []}
+    assert dash._control(None)["fixes"]["a.com"] is None
 
 
 # ---------------- C25.3: a missing or cut-off SEO field on any page Google shows or has indexed ----------------

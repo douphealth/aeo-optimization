@@ -116,13 +116,51 @@ def settings() -> dict:
         s = {}
     if not isinstance(s, dict):
         raise SettingsUnreadable(f"{REPAIR} (it holds a {type(s).__name__}, not an object); pauses and fix switches unknown")
-    fixes = {}
-    for k, v in (s.get("fixes") if isinstance(s.get("fixes"), dict) else {}).items():
-        if isinstance(v, list):                 # before v15: the whole list (legacy_deltas reads it)
-            fixes[k] = [f for f in v if f in FIXES]
-        elif isinstance(v, dict):
-            fixes[k] = {w: [f for f in (v.get(w) or []) if f in FIXES] for w in ("enable", "disable")}
-    return {"paused": [p for p in s.get("paused") or [] if isinstance(p, str)], "fixes": fixes}
+    return {"paused": _paused(s.get("paused")), "fixes": _fixes(s.get("fixes"))}
+
+
+def _bad(what: str) -> SettingsUnreadable:
+    return SettingsUnreadable(f"{REPAIR}: {what}; pauses and fix switches unknown")
+
+
+def _paused(v) -> list[str]:
+    if v is None:
+        return []
+    if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+        raise _bad(f'"paused" must be a list of domains, not {json.dumps(v)[:80]}')
+    return list(v)
+
+
+def _kinds(domain: str, where: str, v) -> list[str]:
+    """One list of fix kinds; anything else (a string, a number, an unknown kind) raises (review R4: fail closed, a
+    malformed disable must never read as "no disable")."""
+    if v is None:
+        return []
+    if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+        raise _bad(f'fixes["{domain}"]{where} must be a list of fix kinds, not {json.dumps(v)[:80]}')
+    unknown = [x for x in v if x not in FIXES]
+    if unknown:
+        raise _bad(f'fixes["{domain}"]{where} names unknown fix kind(s) {", ".join(unknown)} (one of {", ".join(FIXES)})')
+    return list(v)
+
+
+def _fixes(v) -> dict:
+    if v is None:
+        return {}
+    if not isinstance(v, dict):
+        raise _bad(f'"fixes" must be an object of site entries, not {json.dumps(v)[:80]}')
+    out: dict = {}
+    for k, e in v.items():
+        if isinstance(e, list):                 # before v15: the whole list (legacy_deltas reads it)
+            out[k] = _kinds(k, "", e)
+        elif isinstance(e, dict):
+            extra = sorted(set(e) - {"enable", "disable"})
+            if extra:
+                raise _bad(f'fixes["{k}"] holds {", ".join(extra)} (only "enable" and "disable")')
+            out[k] = {w: _kinds(k, f'["{w}"]', e.get(w)) for w in ("enable", "disable")}
+        else:
+            raise _bad(f'fixes["{k}"] must be {{"enable": [...], "disable": [...]}}, not {json.dumps(e)[:80]}')
+    return out
 
 
 def _fix_decisions(domain: str) -> dict[str, str]:

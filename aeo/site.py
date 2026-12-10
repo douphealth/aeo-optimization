@@ -659,22 +659,28 @@ def _decisions() -> dict:
 
 def _control(sites: list[dict] | None = None) -> dict:
     """control/settings.json: pauses and per-site fix switches. "fixes" holds each switched site's effective list:
-    the owner's deltas on top of sites.yaml (`sites`' auto_fix; v15, C25.2), the way control.apply_settings reads them."""
+    the owner's deltas on top of sites.yaml (`sites`' auto_fix; v15, C25.2), the way control.apply_settings reads them.
+    When sites.yaml could not be read (no auto_fix known for the site) the effective list is unknown: None, the site in
+    "fixes_unknown" and its deltas in "fix_deltas" (review R4), never the enables alone."""
     from . import control as ctl
     raw = _json(store.path("control", "settings.json"), {}) or {}
     if not isinstance(raw, dict):
         raw = {}
     paused = [str(d) for d in raw.get("paused") or [] if isinstance(d, str)]
     fixes = raw.get("fixes") if isinstance(raw.get("fixes"), dict) else {}
-    yaml = {str(s.get("domain")): list(s.get("auto_fix") or []) for s in sites or []}
-    out = {}
+    yaml = {str(s.get("domain")): list(s.get("auto_fix") or []) for s in sites or [] if "auto_fix" in s}
+    out, unknown, given = {}, [], {}
     for k, v in fixes.items():
-        if isinstance(v, (list, dict)):
+        if isinstance(v, (list, dict)) and str(k) not in yaml:
+            out[str(k)] = None
+            unknown.append(str(k))
+            given[str(k)] = v
+        elif isinstance(v, (list, dict)):
             try:
                 out[str(k)] = ctl.effective(yaml.get(str(k), []), ctl.deltas(v, str(k), yaml.get(str(k), [])))
             except Exception:
                 out[str(k)] = [str(f) for f in v] if isinstance(v, list) else []
-    return {**raw, "paused": paused, "fixes": out}
+    return {**raw, "paused": paused, "fixes": out, **({"fixes_unknown": sorted(unknown), "fix_deltas": given} if unknown else {})}
 
 
 def _ai(conn: dict, ai: dict | None = None) -> dict:
@@ -1897,6 +1903,7 @@ def collect(today: date | None = None) -> dict:
             "proposals": [p for p in (reg.get("proposals", []) or [])[:1] if isinstance(p, dict) and str(p.get("status", "")).startswith("awaiting")],
             "paused": d in control["paused"],
             "fixes": control["fixes"].get(d, s.get("auto_fix", [])),
+            "fixes_unknown": d in control.get("fixes_unknown", []),
             "index_history": _index_history(d),
             "data_status": {k: v.get("status") for k, v in ((connections.get("sites") or {}).get(d) or {}).items()
                             if isinstance(v, dict) and v.get("status")},

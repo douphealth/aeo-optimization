@@ -344,7 +344,10 @@ every run (and in the `control` run the API starts), records each one, with the 
 `data/control/applied.json` as soon as it is applied, and honours new pauses and fix switches in that same run.
 A weekly-report approval waits for a run that delivers posts. Applying a `site` or `fix` decision updates `control/settings.json`
 (`{"paused": [...], "fixes": {"<domain>": {"enable": [...], "disable": [...]}}}`): the owner's per-site changes on top
-of `sites.yaml`, applied on every run (a disable wins over sites.yaml; a pre-v15 whole list is read as deltas, C25.2).
+of `sites.yaml`, applied on every run (a disable wins over sites.yaml; a pre-v15 whole list is read as deltas, C25.2). Any
+malformed part (a string or number where a list belongs, an unknown fix kind, a key other than enable/disable, an
+entry neither list nor object, `paused` not a list) makes the whole file unreadable: nothing writes to a live site
+until it is repaired (fail closed, v13; review R4).
 
 ### Owner-typed SEO title and description (`seo_meta`, `aeo/modules/seo_meta.py`)
 
