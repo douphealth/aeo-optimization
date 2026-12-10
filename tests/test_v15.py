@@ -147,7 +147,7 @@ def test_a_hand_written_legacy_list_without_any_logged_switch_stays_the_owners_w
     from aeo import control
     got = control.legacy_deltas("a.com", ["answer_box"], ["internal_links", "meta_trim"])
     assert got == {"enable": ["answer_box"], "disable": ["internal_links", "meta_trim"]}
-    assert control.effective(["internal_links", "meta_trim"], control.legacy_deltas("a.com", [], ["meta_trim"])) == []
+    assert control.effective(["internal_links", "meta_trim"], control.legacy_deltas("a.com", [], ["internal_links", "meta_trim"])) == []
 
 
 def test_the_dashboard_shows_the_effective_list(home):
