@@ -1,12 +1,60 @@
 {
- "updated": "2026-12-03",
- "surfaces": 3,
+ "updated": "2026-12-10",
+ "surfaces": 5,
  "conflicts": [],
  "variants": {},
- "unchecked": [],
- "canonical": {
-  "name": "Affiliate Marketing for Success",
-  "url": "https://affiliatemarketingforsuccess.com/"
- },
- "note": "no canonical description in sites.yaml; homepage says \"AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche se\""
+ "unchecked": [
+  "https://www.facebook.com/AffiliateMarketingforSuccess",
+  "https://x.com/alexiospap",
+  "https://www.linkedin.com/in/alexios-papaioannou/"
+ ],
+ "canonical": {},
+ "canonical_missing": true,
+ "same_as": [
+  "https://www.facebook.com/AffiliateMarketingforSuccess",
+  "https://x.com/alexiospap",
+  "https://www.linkedin.com/in/alexios-papaioannou/"
+ ],
+ "observed": [
+  {
+   "surface": "homepage",
+   "url": "https://affiliatemarketingforsuccess.com/",
+   "checked": true,
+   "name": "Affiliate Marketing for Success",
+   "description": "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche selection, SEO, content strategy, email funnels, and monetization, plus tool reviews and case studies. Short, practical lessons help beginners and pros implement proven tactics fast.",
+   "founder": "",
+   "founding_year": "2018",
+   "logo": "https://affiliatemarketingforsuccess.com/wp-content/uploads/2021/04/Logo-for-Affiliate-Marketing-for-Success1.png"
+  },
+  {
+   "surface": "about-us",
+   "url": "https://affiliatemarketingforsuccess.com/about-us/",
+   "checked": true,
+   "name": "Affiliate Marketing for Success",
+   "description": "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche selection, SEO, content strategy, email funnels, and monetization, plus tool reviews and case studies. Short, practical lessons help beginners and pros implement proven tactics fast.",
+   "founder": "",
+   "founding_year": "2018",
+   "logo": "https://affiliatemarketingforsuccess.com/wp-content/uploads/2021/04/Logo-for-Affiliate-Marketing-for-Success1.png"
+  },
+  {
+   "surface": "profile facebook.com",
+   "url": "https://www.facebook.com/AffiliateMarketingforSuccess",
+   "checked": false,
+   "status": 400
+  },
+  {
+   "surface": "profile x.com",
+   "url": "https://x.com/alexiospap",
+   "checked": false,
+   "status": 403
+  },
+  {
+   "surface": "profile linkedin.com",
+   "url": "https://www.linkedin.com/in/alexios-papaioannou/",
+   "checked": false,
+   "status": 999
+  }
+ ],
+ "profiles_linking_back": [],
+ "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
 }

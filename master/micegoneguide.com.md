@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 13
+- Open actions: 10
 - Google index: 27/46 sitemap URLs indexed (59%) · 15 crawled-not-indexed · 3 discovered · 1 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 1 clicks · 1799 impressions · position 41.8 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,19 +17,21 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 209 | Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 without an engine save. Change a page's date only with | quality | owner | open | 2026-12-03 |  |
+| 209 | Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-03 |  |
+| 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 211 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  | publish-to-index | owner | open | 2026-12-03 |  |
+| 38 | add Article/BlogPosting schema on 3 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 212 | set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 272 | check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured on / | monetization | owner | open | 2026-12-07 |  |
-| 245 | add a specific answer for these 9 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "when is a | seo:questions | owner | open | 2026-12-07 |  |
-| 246 | add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them: "what attracts mice"; "what food do mice like";  | seo:questions | owner | open | 2026-12-07 |  |
-| 247 | add a specific answer for these 4 questions to /signs-of-mice-infestation/, inside the sections that cover them: "how many babies do mice have"; "how long are h | seo:questions | owner | open | 2026-12-07 |  |
+| 272 | check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured on / | monetization | agent | open | 2026-12-07 |  |
+| 245 | add a specific answer for these 9 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "when is a | seo:questions | grouped | open | 2026-12-07 |  |
+| 246 | add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them: "what attracts mice"; "what food do mice like";  | seo:questions | grouped | open | 2026-12-07 |  |
+| 247 | add a specific answer for these 4 questions to /signs-of-mice-infestation/, inside the sections that cover them: "how many babies do mice have"; "how long are h | seo:questions | grouped | open | 2026-12-07 |  |
 | 273 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
 | 105 | add internal links to 1 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
-| 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
+| 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
 | 282 | remove the robots noindex/nofollow/noarchive on 3 page(s), e.g. https://micegoneguide.com/review-methodology/ | crawler monitor | owner | open | 2026-12-08 |  |
+| 298 | Content that needs first-hand facts: 3 pages on micegoneguide.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write e | group:content | owner | open | 2026-12-10 |  |
+| 211 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
 | 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | owner | done | 2026-11-28 | 2026-12-07 |
 | 153 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-11-30, 8 of them engine saves. Change a page's date only wi | quality | Owner | done | 2026-12-01 | 2026-12-05 |
@@ -179,14 +181,10 @@ _… 50 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 
-_Checked 2026-12-03. Canonical: {'name': 'Mice Gone Guide', 'url': 'https://micegoneguide.com/'}. no canonical description in sites.yaml; homepage says "Evidence-led guides to confirm mouse signs, trap active routes safely, clean droppings wet, and seal entry gaps. Practical steps, no clearance promise"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-
-Brand-name variants: none
-All clear: homepage, about-us
-Unchecked (blocked or down): none
+Surfaces: https://micegoneguide.com/, https://micegoneguide.com/about-us/
+Organization sameAs: none
 
 ## Weekly results
 
@@ -201,6 +199,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -217,7 +216,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-09_
+_Week to 2026-12-10_
 
 ## Docs answerability
 

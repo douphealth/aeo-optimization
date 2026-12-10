@@ -1,6 +1,6 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 492 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 16
+- Open actions: 10
 - Google index: 128/492 sitemap URLs indexed (26%) · 145 crawled-not-indexed · 68 discovered · 22 unknown (inspected 2026-12-07)
 - Search Console 2026-11-07..2026-12-04: 8 clicks · 1833 impressions · position 29.4 · 1 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,22 +17,25 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
-| 51 | fix og:image on 5 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 56 | set name on homepage schema to "EfficientGPTPrompts" | entity audit | owner | open | 2026-11-28 |  |
-| 57 | set publisher on homepage schema to "Organization "EfficientGPTPrompts" (decide which entity publishes the site)" | entity audit | owner | open | 2026-11-28 |  |
-| 234 | shorten the meta description on 2 new/updated page(s), e.g. /ai-prompts-for-financial-modeling-and-saas-metrics/ | publish-to-index | owner | open | 2026-12-04 |  |
-| 52 | shorten the title on 1 new/updated page(s), e.g. /healing-and-love-overcoming-personal-traumas/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 228 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /promptgrade/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 229 | set an og:image on 1 new/updated page(s), e.g. /promptgrade/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 26 | add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/ | monetization | owner | open | 2026-11-28 |  |
-| 280 | add a relevant affiliate recommendation, display ads or an email opt-in on /horror-writing-prompts-for-teens/ | monetization | owner | open | 2026-12-07 |  |
-| 95 | 193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
-| 116 | 132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from index | index:stale_verdicts | owner | open | 2026-11-30 |  |
-| 96 | concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and point internal links at the best 20 not-indexed page | index:concentrate | owner | open | 2026-11-30 |  |
+| 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once) | seo:template | grouped | open | 2026-11-28 |  |
+| 51 | fix og:image on 33 new/updated page(s), e.g. /the-dance-of-time/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 317 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
+| 234 | shorten the meta description on 5 new/updated page(s), e.g. /the-impact-of-globalization-on-cultures/ | publish-to-index | grouped | open | 2026-12-04 |  |
+| 52 | shorten the title on 9 new/updated page(s), e.g. /twist-of-fate-unexpected-plot-twist-prompts/ | publish-to-index | grouped | open | 2026-11-28 |  |
+| 228 | add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 229 | set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 26 | add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/ | monetization | grouped | open | 2026-11-28 |  |
+| 280 | add a relevant affiliate recommendation, display ads or an email opt-in on /horror-writing-prompts-for-teens/ | monetization | grouped | open | 2026-12-07 |  |
+| 95 | 193 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 116 | 132 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from index | index:stale_verdicts | agent | open | 2026-11-30 |  |
+| 96 | concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and point internal links at the best 20 not-indexed page | index:concentrate | grouped | open | 2026-11-30 |  |
 | 110 | add internal links to 8 pages that need them (plan: data/links/efficientgptprompts.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
-| 281 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
+| 281 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
 | 130 | Consolidate "prompt score" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
+| 307 | Install the AEO helper on efficientgptprompts.com (dispatch `aeo helper`): 4 engine fixes wait for it | group:helper | owner | open | 2026-12-10 |  |
+| 308 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on efficientgptprompts.com | group:monetization | owner | open | 2026-12-10 |  |
+| 56 | set name on homepage schema to "EfficientGPTPrompts" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
+| 57 | set publisher on homepage schema to "Organization "EfficientGPTPrompts" (decide which entity publishes the site)" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
 | 25 | add a relevant affiliate recommendation, display ads or an email opt-in on /family-drama-ya-writing-prompts/ | monetization | owner | done | 2026-11-28 | 2026-12-07 |
 | 68 | Consolidate "prompt score" onto /promptgrade/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | done | 2026-11-30 | 2026-12-07 |
 | 61 | fix or remove dead llms.txt links on 1 page(s), e.g. https://efficientgptprompts.com/sitemap_index.xml\n | crawler monitor | Eng | done | 2026-11-29 | 2026-12-05 |
@@ -189,16 +192,10 @@ _… 201 older lines in data/sections/efficientgptprompts.com/_
 
 ## Entity audit
 
-_Checked 2026-12-03. Canonical: {'name': 'EfficientGPTPrompts', 'url': 'https://efficientgptprompts.com/'}. no canonical description in sites.yaml; homepage says "EfficientGPTPrompts publishes free creative writing prompt collections, organised by genre and audience, and structured AI prompt workflows for market"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-| homepage schema | name | Efficientgptprompts | EfficientGPTPrompts | Eng | open |
-| homepage schema | publisher | Person+Organization "Alexios Papaioannou" | Organization "EfficientGPTPrompts" (decide which entity publishes the site) | owner | open |
-
-Brand-name variants: {'Efficientgptprompts': 2}
-All clear: homepage, contact, about
-Unchecked (blocked or down): none
+Surfaces: https://efficientgptprompts.com/, https://efficientgptprompts.com/contact/, https://efficientgptprompts.com/about/
+Organization sameAs: none
 
 ## Weekly results
 
@@ -213,6 +210,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -229,7 +227,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-09_
+_Week to 2026-12-10_
 
 ## Docs answerability
 

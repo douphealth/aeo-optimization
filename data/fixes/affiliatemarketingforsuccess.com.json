@@ -538,14 +538,15 @@
   "target": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (change not on the page)",
+  "detail": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "cca80e57d5",
   "anchor": "Build an email list",
   "post_id": 207940015,
   "kept_modified": true,
   "at": "2026-12-02T11:58:36Z",
   "live_status": 200,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-02",
@@ -1262,7 +1263,7 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-niche-selection-mistakes/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-06 (change not on the page)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "links": 1,
   "hrefs": {
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/": 1
@@ -1275,7 +1276,8 @@
   "kept_modified": true,
   "at": "2026-12-05T03:50:25Z",
   "live_status": 200,
-  "rechecked": "2026-12-06"
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-05",
@@ -1704,7 +1706,7 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "redirects": {
    "https://affiliatemarketingforsuccess.com/ai/how-to-write-with-perplexity-ai/": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/"
   },
@@ -1724,7 +1726,9 @@
   ],
   "kept_modified": true,
   "at": "2026-12-09T03:21:10Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2062,8 +2066,8 @@
   "date": "2026-12-09",
   "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
   "fix": "internal_404",
-  "result": "unverified",
-  "detail": "2 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; live page not fetched (ReadTimeout)",
+  "result": "live",
+  "detail": "2 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; live page not fetched (ReadTimeout); confirmed on a cache-bypassing fetch on 2026-12-10",
   "dead": [
    "https://affiliatemarketingforsuccess.com/blogging/content-repurposing-framework/",
    "https://affiliatemarketingforsuccess.com/seo/international-seo-guide/"
@@ -2083,14 +2087,16 @@
   "backup": "backups/affiliatemarketingforsuccess.com/34570-2026-12-09-internal_404.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:23:03Z",
-  "live_status": 0
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
   "url": "https://affiliatemarketingforsuccess.com/blogging/best-topics-on-your-digital-marketing-blog/",
   "fix": "internal_404",
-  "result": "unverified",
-  "detail": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; live page not fetched (ReadTimeout)",
+  "result": "live",
+  "detail": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; live page not fetched (ReadTimeout); confirmed on a cache-bypassing fetch on 2026-12-10",
   "dead": [
    "https://affiliatemarketingforsuccess.com/ai/presentations/"
   ],
@@ -2107,7 +2113,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/33047-2026-12-09-internal_404.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:23:12Z",
-  "live_status": 0
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2219,8 +2227,8 @@
   "date": "2026-12-09",
   "url": "https://affiliatemarketingforsuccess.com/make-money-online/what-is-the-profile-of-a-successful-online-entrepreneur/",
   "fix": "internal_404",
-  "result": "unverified",
-  "detail": "26 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; live page not fetched (ReadTimeout)",
+  "result": "live",
+  "detail": "26 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; live page not fetched (ReadTimeout); confirmed on a cache-bypassing fetch on 2026-12-10",
   "dead": [
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-business-2026/",
    "https://affiliatemarketingforsuccess.com/ai/ai-automation-2026/",
@@ -2312,7 +2320,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/33584-2026-12-09-internal_404.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:24:00Z",
-  "live_status": 0
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2348,7 +2358,7 @@
   "target": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: How to Write High-Ranking Blog Posts (2025 SEO Guide)\" → https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: How to Write High-Ranking Blog Posts (2025 SEO Guide)\" → https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "348a21e612",
   "anchor": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
   "how": "related",
@@ -2356,7 +2366,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/33363-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:24:32Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2389,7 +2401,7 @@
   "target": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: GetResponse vs Mailchimp for Affiliate Marketing: Policy and Cost\" → https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: GetResponse vs Mailchimp for Affiliate Marketing: Policy and Cost\" → https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "489517ca26",
   "anchor": "GetResponse vs Mailchimp for Affiliate Marketing: Policy and Cost",
   "how": "related",
@@ -2397,7 +2409,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/207967510-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:24:55Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2405,7 +2419,7 @@
   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"track affiliate\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"track affiliate\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "096ca33722",
   "anchor": "track affiliate",
   "how": "pair",
@@ -2413,7 +2427,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/313-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:25:06Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2466,7 +2482,7 @@
   "target": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Claude AI\" → https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/; not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Claude AI\" → https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "371f5a74dc",
   "anchor": "Claude AI",
   "how": "exact",
@@ -2474,7 +2490,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/207943815-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:25:26Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2491,7 +2509,7 @@
   "target": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: How to Monetize Your Blog in 2026: 7 Proven Strategies\" → https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: How to Monetize Your Blog in 2026: 7 Proven Strategies\" → https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "8e1f4c95d5",
   "anchor": "How to Monetize Your Blog in 2026: 7 Proven Strategies",
   "how": "related",
@@ -2503,7 +2521,9 @@
   ],
   "kept_modified": true,
   "at": "2026-12-09T03:22:00Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2520,7 +2540,7 @@
   "target": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Sales Funnel Optimization: 2026 Conversion Guide\" → https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: Sales Funnel Optimization: 2026 Conversion Guide\" → https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "d11794620d",
   "anchor": "Sales Funnel Optimization: 2026 Conversion Guide",
   "how": "related",
@@ -2532,7 +2552,9 @@
   ],
   "kept_modified": true,
   "at": "2026-12-09T03:24:17Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2549,7 +2571,7 @@
   "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "911f58d533",
   "anchor": "How to Choose a Profitable Affiliate Niche: 2026 Strategy",
   "how": "related",
@@ -2562,7 +2584,9 @@
   ],
   "kept_modified": true,
   "at": "2026-12-09T03:21:10Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -2588,7 +2612,7 @@
   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: How to Do Affiliate Marketing on Shopify (2026 Strategy)\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: How to Do Affiliate Marketing on Shopify (2026 Strategy)\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "739b97daf5",
   "anchor": "How to Do Affiliate Marketing on Shopify (2026 Strategy)",
   "how": "related",
@@ -2596,6 +2620,278 @@
   "backup": "backups/affiliatemarketingforsuccess.com/207936005-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:25:47Z",
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/seo/keywords-research/",
+  "target": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: How to Write High-Ranking Blog Posts (2025 SEO Guide)\" → https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "348a21e612",
+  "anchor": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
+  "how": "related",
+  "post_id": 602,
+  "backup": "backups/affiliatemarketingforsuccess.com/602-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:45:49Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.29",
+  "anchors_sig": "d160592735"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.32",
+  "anchors_sig": "489517ca26"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+  "target": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: How to Monetize Your Blog in 2026: 7 Proven Strategies\" → https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "8e1f4c95d5",
+  "anchor": "How to Monetize Your Blog in 2026: 7 Proven Strategies",
+  "how": "related",
+  "post_id": 26027,
+  "backup": "backups/affiliatemarketingforsuccess.com/26027-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:45:57Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/blogging/overcoming-blog-stagnation/",
+  "target": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Related: Sales Funnel Optimization: 2026 Conversion Guide\" → https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/ (no anchor phrase in any post); confirmed on a cache-bypassing fetch",
+  "anchors_sig": "d11794620d",
+  "anchor": "Sales Funnel Optimization: 2026 Conversion Guide",
+  "how": "related",
+  "post_id": 33521,
+  "backup": "backups/affiliatemarketingforsuccess.com/33521-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:46:05Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/generative-ai/",
+  "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "911f58d533",
+  "anchor": "How to Choose a Profitable Affiliate Niche: 2026 Strategy",
+  "how": "related",
+  "post_id": 207950449,
+  "backup": "backups/affiliatemarketingforsuccess.com/207950449-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:46:14Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 2 post(s) at relevance 0.30+ (no top-level paragraph to follow 1, taken this run 1); best relevance 0.33",
+  "anchors_sig": "739b97daf5"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+  "target": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Awin (Formerly ShareASale) vs Impact.com: Which Affiliate Network Wins in 2026?\" → https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "ee70ad7f05",
+  "anchor": "Awin (Formerly ShareASale) vs Impact.com: Which Affiliate Network Wins in 2026?",
+  "how": "related",
+  "post_id": 207953651,
+  "backup": "backups/affiliatemarketingforsuccess.com/207953651-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:46:22Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.13",
+  "anchors_sig": "4f3166a61d"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"email sequence\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "dc5c6bda9f",
+  "anchor": "email sequence",
+  "how": "exact",
+  "post_id": 35495,
+  "backup": "backups/affiliatemarketingforsuccess.com/35495-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:46:29Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist/",
+  "target": "https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"review methodology\" → https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "998f139b37",
+  "anchor": "review methodology",
+  "how": "exact",
+  "post_id": 207953922,
+  "backup": "backups/affiliatemarketingforsuccess.com/207953922-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:46:37Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"writing tool\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "52ce58edfe",
+  "anchor": "writing tool",
+  "how": "pair",
+  "post_id": 207943794,
+  "backup": "backups/affiliatemarketingforsuccess.com/207943794-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:46:45Z",
+  "live_status": 200
+ },
+ {
+  "id": "ta-affiliatemarketingforsuc-207936292-20261210",
+  "fix": "content_tier_a",
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+  "post_id": 207936292,
+  "kind": "posts",
+  "edits": [
+   {
+    "type": "claim_removed",
+    "sentences": [
+     "My first online business made $347 in month three.",
+     "I was on Creator Pro at $59/month.",
+     "That's 17% of my revenue going to email features I wasn't even using.",
+     "I had 347 subscribers."
+    ],
+    "paragraph_before": "I screwed this up too. My first online business made $347 in month three. I was on Creator Pro at $59/month. That's 17% of my revenue going to email features I wasn't even using. I had 347 subscribers. I didn't need advanced deliverability tracking. I needed to send more emails and stop worrying about shiny features.",
+    "paragraph_after": "I screwed this up too. I didn't need advanced deliverability tracking. I needed to send more emails and stop worrying about shiny features.",
+    "paragraph_removed": false
+   }
+  ],
+  "ymyl": false,
+  "words_before": 3829,
+  "words_after": 3796,
+  "modified_before": "2026-12-09T08:28:30",
+  "note": "summary: the page already opens with an answer",
+  "backup": "backups/affiliatemarketingforsuccess.com/207936292-2026-12-10-content_tier_a.html.gz",
+  "result": "live",
+  "before_sha": "bf66a02b841e3361649a3226a9837665c54b318d",
+  "new_sha": "076cb93cf9ddb88390a04fe51a3fab39993c452f",
+  "at": "2026-12-10T03:52:08+00:00",
+  "kept_modified": true,
+  "after_sha": "076cb93cf9ddb88390a04fe51a3fab39993c452f",
+  "modified_after": "2026-12-09T08:28:30",
+  "http_status": 200,
+  "verified": true,
+  "detail": "every change confirmed on the live page"
+ },
+ {
+  "id": "ta-affiliatemarketingforsuc-26025-20261210",
+  "fix": "content_tier_a",
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/make-money-online/business-models-to-make-money-online/",
+  "post_id": 26025,
+  "kind": "posts",
+  "edits": [
+   {
+    "type": "claim_removed",
+    "sentences": [
+     "I've personally generated over $3.2M across these models since 2026, and the principles remain timeless even as technology evolves with GPT-5 and beyond."
+    ],
+    "paragraph_before": "You now have the complete playbook. The core principle is leverage over labor. The framework is the Asymmetric Income Blueprint: Build Your Offer Moat, Engineer Scalable Demand, and Optimize for Profit Velocity. The five proven models are Service-Based, Digital Products, E-commerce, Affiliate Marketing, and SaaS. I've personally generated over $3.2M across these models since 2026, and the principles remain timeless even as technology evolves with GPT-5 and beyond.",
+    "paragraph_after": "You now have the complete playbook. The core principle is leverage over labor. The framework is the Asymmetric Income Blueprint: Build Your Offer Moat, Engineer Scalable Demand, and Optimize for Profit Velocity. The five proven models are Service-Based, Digital Products, E-commerce, Affiliate Marketing, and SaaS.",
+    "paragraph_removed": false
+   }
+  ],
+  "ymyl": true,
+  "words_before": 2823,
+  "words_after": 2800,
+  "modified_before": "2026-10-26T15:11:54",
+  "backup": "backups/affiliatemarketingforsuccess.com/26025-2026-12-10-content_tier_a.html.gz",
+  "result": "live",
+  "before_sha": "2f58718dc64c4bffa2ec876cbbf34eb693f384c1",
+  "new_sha": "133321702994ebb187efee901b0f6f1df43375af",
+  "at": "2026-12-10T03:53:10+00:00",
+  "kept_modified": true,
+  "after_sha": "133321702994ebb187efee901b0f6f1df43375af",
+  "modified_after": "2026-10-26T15:11:54",
+  "http_status": 200,
+  "verified": true,
+  "detail": "every change confirmed on the live page"
+ },
+ {
+  "id": "ta-affiliatemarketingforsuc-35200-20261210",
+  "fix": "content_tier_a",
+  "date": "2026-12-10",
+  "url": "https://affiliatemarketingforsuccess.com/how-to-start/10-simple-steps-to-build-your-website-a-beginners-guide/",
+  "post_id": 35200,
+  "kind": "posts",
+  "edits": [
+   {
+    "type": "claim_removed",
+    "sentences": [
+     "I spent $2,300 migrating to WordPress."
+    ],
+    "paragraph_before": "I learned this the hard way. My first website in 2026 was on Wix. Six months in, I needed a custom checkout flow. Wix couldn't do it. I spent $2,300 migrating to WordPress. Don't make my mistake.",
+    "paragraph_after": "I learned this the hard way. My first website in 2026 was on Wix. Six months in, I needed a custom checkout flow. Wix couldn't do it. Don't make my mistake.",
+    "paragraph_removed": false
+   }
+  ],
+  "ymyl": false,
+  "words_before": 8230,
+  "words_after": 8224,
+  "modified_before": "2026-10-31T07:21:58",
+  "backup": "backups/affiliatemarketingforsuccess.com/35200-2026-12-10-content_tier_a.html.gz",
+  "result": "live",
+  "before_sha": "d686d98db3ecdc8b70d49dc8b31a56c0da513a78",
+  "new_sha": "ecea1e45f9dd62ffa8922afe41acf2767607852e",
+  "at": "2026-12-10T03:56:57+00:00",
+  "kept_modified": true,
+  "after_sha": "ecea1e45f9dd62ffa8922afe41acf2767607852e",
+  "modified_after": "2026-10-31T07:21:58",
+  "http_status": 200,
+  "verified": true,
+  "detail": "every change confirmed on the live page"
  }
 ]

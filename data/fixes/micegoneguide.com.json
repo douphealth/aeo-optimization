@@ -465,5 +465,64 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again)",
   "anchors_sig": "2d48127864"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://micegoneguide.com/mouse-traps-baits/",
+  "target": "https://micegoneguide.com/natural-mouse-repellents/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Natural Mouse Repellents: Evidence, Limits, and Safer Next Steps\" → https://micegoneguide.com/natural-mouse-repellents/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "6a09d94a81",
+  "anchor": "Natural Mouse Repellents: Evidence, Limits, and Safer Next Steps",
+  "how": "related",
+  "post_id": 3159,
+  "backup": "backups/micegoneguide.com/3159-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:43:45Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://micegoneguide.com/mouse-cleanup-safety/",
+  "target": "https://micegoneguide.com/safely-remove-mice/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: How to Remove Mice Safely: Step-by-Step Control Without Making the Problem Worse\" → https://micegoneguide.com/safely-remove-mice/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "b08a87b14b",
+  "anchor": "How to Remove Mice Safely: Step-by-Step Control Without Making the Problem Worse",
+  "how": "related",
+  "post_id": 3157,
+  "backup": "backups/micegoneguide.com/3157-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:43:48Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (held 1); best relevance 0.30",
+  "anchors_sig": "6cec8765ca"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.17",
+  "anchors_sig": "77b99e9bf7"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://micegoneguide.com/mouse-elimination-plan/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.12",
+  "anchors_sig": "de16062f13"
  }
 ]

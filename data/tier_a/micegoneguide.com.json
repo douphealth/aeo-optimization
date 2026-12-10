@@ -1,9 +1,38 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://micegoneguide.com/signs-of-mice-infestation/",
+   "reason": "summary: the page's H1 sits inside a layout block: no safe place for a summary"
+  },
+  {
+   "url": "https://micegoneguide.com/mice-allergy-risks/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
+   "reason": "summary: the page's H1 sits inside a layout block: no safe place for a summary"
+  },
+  {
+   "url": "https://micegoneguide.com/mouse-elimination-plan/",
+   "reason": "summary: the page already opens with an answer"
+  }
+ ],
  "owner": [],
- "candidates": 8,
- "ymyl_pages": 3,
+ "candidates": 7,
+ "ymyl_pages": 2,
  "counts": {}
 }

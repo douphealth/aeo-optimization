@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "version": 1,
  "site": "affiliatemarketingforsuccess.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-09",
-   "end": "2026-12-06",
+   "start": "2026-11-10",
+   "end": "2026-12-07",
    "age_days": 3,
    "queries": 1,
    "pages": 1,
@@ -17,39 +17,39 @@
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 6,
+   "age_days": 7,
    "page_queries": 46,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-04",
-   "end": "2026-12-08",
+   "start": "2026-11-05",
+   "end": "2026-12-09",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 95,
+   "pages": 93,
    "important": 11,
-   "checked_oldest": "2026-12-09",
-   "checked_newest": "2026-12-09",
+   "checked_oldest": "2026-12-10",
+   "checked_newest": "2026-12-10",
    "age_days": 0,
-   "v2_rows": 95,
+   "v2_rows": 93,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 8,
+   "age_days": 9,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-09"
+   "updated": "2026-12-10"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,12 +77,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-04",
-   "end": "2026-12-08"
+   "start": "2026-11-05",
+   "end": "2026-12-09"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 16,
-  "pages_with_sessions": 8,
+  "sessions": 15,
+  "pages_with_sessions": 7,
   "unattributed_sessions": 0,
   "pages": [
    {
@@ -108,18 +108,6 @@
      "l.meta.ai": 4
     },
     "google_index": "URL is unknown to Google"
-   },
-   {
-    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-rephrase-a-sentence",
-    "sessions": 1,
-    "key_events": 0,
-    "assistant_channel": 0,
-    "first": "2026-11-04",
-    "last": "2026-11-04",
-    "sources": {
-     "perplexity": 1
-    },
-    "google_index": null
    },
    {
     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
@@ -187,7 +175,7 @@
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
    "inspected": 5,
    "not_indexed": 5,
-   "not_inspected": 3
+   "not_inspected": 2
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
@@ -206,7 +194,7 @@
     {
      "url": "https://affiliatemarketingforsuccess.com/",
      "clicks": 4,
-     "impressions": 26
+     "impressions": 28
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
@@ -600,7 +588,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 6,
+  "age_days": 7,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -712,18 +700,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-09",
+  "crawled": "2026-12-10",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "measured",
   "period": {
-   "start": "2026-11-11",
-   "end": "2026-12-08"
+   "start": "2026-11-12",
+   "end": "2026-12-09"
   },
   "prior": {
-   "start": "2026-10-14",
-   "end": "2026-11-10"
+   "start": "2026-10-15",
+   "end": "2026-11-11"
   },
   "sessions": 11,
   "prior_sessions": 7,
@@ -819,8 +807,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
-  "updated": "2026-12-09"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+  "updated": "2026-12-10"
  },
  "actions": [
   {
@@ -830,7 +818,7 @@
    "page": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-11..2026-12-08: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-12..2026-12-09: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 4,
    "est": "est. 4 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -862,7 +850,7 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-11..2026-12-08: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-12..2026-12-09: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -878,7 +866,7 @@
    "page": "https://affiliatemarketingforsuccess.com/contact-us",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-11..2026-12-08: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-12..2026-12-09: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -894,7 +882,7 @@
    "page": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-11..2026-12-08: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-12..2026-12-09: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",

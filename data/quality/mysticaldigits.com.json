@@ -1,5 +1,5 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,45 +9,39 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-11-26",
-    "modified": 1,
-    "share": 0.002,
-    "engine": 0
-   },
-   {
     "date": "2026-11-27",
     "modified": 9,
-    "share": 0.022,
+    "share": 0.025,
     "engine": 0
    },
    {
     "date": "2026-11-28",
     "modified": 138,
-    "share": 0.342,
+    "share": 0.379,
     "engine": 0
    },
    {
     "date": "2026-11-30",
     "modified": 255,
-    "share": 0.631,
+    "share": 0.701,
     "engine": 10
    },
    {
     "date": "2026-12-01",
     "modified": 6,
-    "share": 0.015,
+    "share": 0.016,
     "engine": 0
    },
    {
     "date": "2026-12-02",
     "modified": 8,
-    "share": 0.02,
+    "share": 0.022,
     "engine": 0
    },
    {
     "date": "2026-12-03",
     "modified": 1,
-    "share": 0.002,
+    "share": 0.003,
     "engine": 0
    },
    {
@@ -59,7 +53,7 @@
    {
     "date": "2026-12-05",
     "modified": 1,
-    "share": 0.002,
+    "share": 0.003,
     "engine": 0
    },
    {
@@ -67,69 +61,75 @@
     "modified": 2,
     "share": 0.005,
     "engine": 0
+   },
+   {
+    "date": "2026-12-09",
+    "modified": 133,
+    "share": 0.365,
+    "engine": 0
    }
   ],
-  "max_share": 0.631,
+  "max_share": 0.701,
   "alert": true,
-  "posts": 404,
+  "posts": 364,
   "bulk": {
-   "date": "2026-11-30",
-   "owner_modified": 245,
-   "engine": 10,
-   "posts": 404,
-   "visible": 214,
+   "date": "2026-12-09",
+   "owner_modified": 133,
+   "engine": 0,
+   "posts": 364,
+   "visible": 133,
    "clicks_28d": 0,
    "urls": [
+    "https://mysticaldigits.com/blog-articles/",
+    "https://mysticaldigits.com/why-astrology-is-nonsense/",
+    "https://mysticaldigits.com/astrology-and-life-path-numbers/",
+    "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
+    "https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/",
+    "https://mysticaldigits.com/numerology-in-relationship-counseling/",
+    "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+    "https://mysticaldigits.com/find-your-perfect-match-with-compatibility-numbers-guide/",
+    "https://mysticaldigits.com/numerology-life-change-age/",
+    "https://mysticaldigits.com/the-zodiac-signs-and-their-planetary-rulers/",
+    "https://mysticaldigits.com/numerological-analysis-of-historical-events/",
+    "https://mysticaldigits.com/life-path-3-8-compatibility-guide/",
+    "https://mysticaldigits.com/demystifying-numerology-delving-into-life-path-number-35/",
     "https://mysticaldigits.com/life-transition-numbers/",
-    "https://mysticaldigits.com/mastering-the-basics-of-natal-astrology-a-comprehensive-guide/",
-    "https://mysticaldigits.com/how-to-read-astrology-houses/",
-    "https://mysticaldigits.com/birthday-number-numerology/",
-    "https://mysticaldigits.com/numerology-love-meter-calculator/",
-    "https://mysticaldigits.com/the-zodiac-signs-and-their-coincidences/",
-    "https://mysticaldigits.com/astrology-and-master-numbers-meaning/",
-    "https://mysticaldigits.com/numerology-name-correction-for-success/",
-    "https://mysticaldigits.com/the-numerology-of-colors-how-can-colors-enhance-our-lives/",
-    "https://mysticaldigits.com/the-zodiac-signs-and-their-elements/",
-    "https://mysticaldigits.com/decode-the-magic-of-numerology-with-27-date-of-birth/",
-    "https://mysticaldigits.com/karmic-debt-number-13-in-past-lives/",
-    "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
-    "https://mysticaldigits.com/free-personal-numerology-reading-calculator/",
-    "https://mysticaldigits.com/2-22-numerology/",
-    "https://mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7/",
-    "https://mysticaldigits.com/numerology-love-compatibility/",
-    "https://mysticaldigits.com/personality-number-impact/",
-    "https://mysticaldigits.com/what-are-my-astrology-houses/",
-    "https://mysticaldigits.com/how-to-learn-numerology-free/",
-    "https://mysticaldigits.com/karmic-lessons-profiles/",
-    "https://mysticaldigits.com/scorpio-and-aquarius-compatibility/",
-    "https://mysticaldigits.com/exploring-your-path-the-essence-of-number-five/",
-    "https://mysticaldigits.com/exploring-your-life-path-through-natal-astrology/",
-    "https://mysticaldigits.com/the-essence-and-significance-of-numerology-number-four-revealed/",
-    "https://mysticaldigits.com/numerology-meanings-how-to-interpret-the-meaning-of-numbers-in-your-life/",
-    "https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success/",
-    "https://mysticaldigits.com/how-to-interpret-astrology-signs/",
-    "https://mysticaldigits.com/revealing-the-significance-of-23-in-numerology/",
-    "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/",
-    "https://mysticaldigits.com/astrology-and-life-purpose/",
-    "https://mysticaldigits.com/numerology-number-meanings-1-9/",
-    "https://mysticaldigits.com/discover-your-unique-personality-with-personality-number-22/",
-    "https://mysticaldigits.com/understanding-birth-number-5-personality/",
-    "https://mysticaldigits.com/explore-the-characteristics-of-birth-number-8-personality/",
-    "https://mysticaldigits.com/understanding-birth-number-4-personality/",
-    "https://mysticaldigits.com/the-zodiac-signs-and-their-flowers/",
-    "https://mysticaldigits.com/find-your-lucky-name-with-the-ultimate-calculator/",
-    "https://mysticaldigits.com/numerology-and-engagement-timing/",
+    "https://mysticaldigits.com/your-daily-horoscope-what-the-stars-have-in-store-for-you/",
+    "https://mysticaldigits.com/numerology-for-kids/",
     "https://mysticaldigits.com/unlocking-hidden-meanings-the-power-of-numerology-2/",
-    "https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve/",
-    "https://mysticaldigits.com/numerology-compatibility-for-marriage-by-date-of-birth/",
+    "https://mysticaldigits.com/what-is-astrology-and-astronomy/",
+    "https://mysticaldigits.com/numerology-sustainable-development/",
+    "https://mysticaldigits.com/the-zodiac-signs-and-their-careers/",
+    "https://mysticaldigits.com/numerology-and-the-fibonacci-sequence/",
+    "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
+    "https://mysticaldigits.com/star-signs-numerology-impact-guide/",
+    "https://mysticaldigits.com/astrology-what-are-my-houses/",
+    "https://mysticaldigits.com/numerology-spiritual-gifts/",
+    "https://mysticaldigits.com/unlocking-the-hidden-meanings-behind-number-two/",
+    "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
+    "https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/",
+    "https://mysticaldigits.com/how-calculate-numerology-for-name/",
+    "https://mysticaldigits.com/how-to-use-numerology-to-choose-the-perfect-career/",
+    "https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/",
+    "https://mysticaldigits.com/how-is-number-13-in-numerology/",
+    "https://mysticaldigits.com/numerology-for-creativity-2/",
+    "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+    "https://mysticaldigits.com/natal-astrology-unlocking-your-inner-potential-and-purpose/",
     "https://mysticaldigits.com/weekly-horoscopes-navigating-lifes-challenges-with-astrology/",
-    "https://mysticaldigits.com/cultural-numerology/",
-    "https://mysticaldigits.com/karmic-relationships-and-numerology/",
-    "https://mysticaldigits.com/numerology-marriage-compatibility/",
-    "https://mysticaldigits.com/numerology-stress-management/",
-    "https://mysticaldigits.com/what-are-master-numbers-exploring-numerological-mastery/",
-    "https://mysticaldigits.com/dive-into-meaning-and-symbolism-behind-numerology-number-six/",
-    "https://mysticaldigits.com/numerology-in-architecture-and-design/"
+    "https://mysticaldigits.com/the-zodiac-signs-in-history/",
+    "https://mysticaldigits.com/the-zodiac-signs-in-pop-culture/",
+    "https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/",
+    "https://mysticaldigits.com/the-truth-about-zodiac-signs/",
+    "https://mysticaldigits.com/the-zodiac-signs-and-their-spiritual-journey/",
+    "https://mysticaldigits.com/numerology-in-business-choosing-successful-names/",
+    "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
+    "https://mysticaldigits.com/astrology-and-master-numbers-meaning/",
+    "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
+    "https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/",
+    "https://mysticaldigits.com/numerology-soul-purpose/",
+    "https://mysticaldigits.com/astrology-numerology-and-life-path-numbers/",
+    "https://mysticaldigits.com/life-path-number-4-compatibility/",
+    "https://mysticaldigits.com/the-numerology-of-historical-events-what-do-the-numbers-reveal/"
    ]
   }
  },
@@ -272,9 +272,9 @@
   }
  ],
  "content": {
-  "day": "2026-12-09",
+  "day": "2026-12-10",
   "year": 2026,
-  "audited": 424,
+  "audited": 384,
   "wordpress_day": "2026-12-09",
   "wordpress_posts": 560,
   "wordpress_complete": true,
@@ -693,7 +693,7 @@
    {
     "url": "https://mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7/",
     "title": "Numerology Year 7: Pathways to Growth & Insight",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "h2",
@@ -931,7 +931,7 @@
    {
     "url": "https://mysticaldigits.com/numerology-spiritual-ascension/",
     "title": "Numerology Ascension: Decode Numbers on Your Enlightenment Path",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "h2",
@@ -1015,7 +1015,7 @@
    {
     "url": "https://mysticaldigits.com/the-numerology-of-colors-how-can-colors-enhance-our-lives/",
     "title": "Color Numerology: 7 Powerful Ways Colors Enhance Your Life",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "h2",
@@ -3254,7 +3254,7 @@
    {
     "url": "https://mysticaldigits.com/numerology-and-engagement-timing/",
     "title": "Optimizing Love: How to Use Engagement Timing Numerology for a…",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "h2",

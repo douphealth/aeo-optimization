@@ -1,5 +1,5 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "share": 0.002,
  "blockers": [],
  "clusters": [
@@ -12,17 +12,20 @@
     "ga4_visits_90d": 255,
     "ai_referrals": 0,
     "indexed": false,
-    "internal_inlinks": 160,
+    "internal_inlinks": 159,
     "words": 3532,
     "published": "2024-03-06",
     "title": "Best Budget Smartwatches for Fitness Tracking (2026 Guide)",
     "windows": {
-     "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+     "google": "2025-08-04..2026-12-07 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-11..2026-12-07",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (250003756)",
      "ai": "since 2026-10-03"
     },
-    "backlinks": "not checked (no backlink data in the engine)"
+    "inbound_links": 0,
+    "backlinks": "0 (Bing inbound links, 2026-12-09)"
    },
    "keeper_ok": true,
    "keeper_why": "",
@@ -42,16 +45,19 @@
       "published": "",
       "title": "Best Fitness Tracking Watches 2026: Expert Reviews & Guide",
       "windows": {
-       "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+       "google": "2025-08-04..2026-12-07 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-11..2026-12-07",
        "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+       "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
        "ga4": "2026-09-09..2026-12-07 (250003756)",
        "ai": "since 2026-10-03"
       },
-      "backlinks": "not checked (no backlink data in the engine)"
+      "inbound_links": 0,
+      "backlinks": "0 (Bing inbound links, 2026-12-09)"
      },
      "similarity": {
       "cosine": 0.881,
-      "prose": 0.894,
+      "prose": 0.895,
       "title": 0.54,
       "queries": null
      },
@@ -69,17 +75,20 @@
     "ga4_visits_90d": 14,
     "ai_referrals": 0,
     "indexed": false,
-    "internal_inlinks": 18,
+    "internal_inlinks": 17,
     "words": 3461,
     "published": "",
     "title": "7 Healthy Ground Turkey Recipes for Weight Loss (2026)",
     "windows": {
-     "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+     "google": "2025-08-04..2026-12-07 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-11..2026-12-07",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (250003756)",
      "ai": "since 2026-10-03"
     },
-    "backlinks": "not checked (no backlink data in the engine)"
+    "inbound_links": 0,
+    "backlinks": "0 (Bing inbound links, 2026-12-09)"
    },
    "keeper_ok": false,
    "keeper_why": "owner edit: edited 2026-10-01 and no engine save explains it",
@@ -99,15 +108,18 @@
       "published": "",
       "title": "10 Healthy Ground Turkey Recipes for Weight Loss (2026)",
       "windows": {
-       "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+       "google": "2025-08-04..2026-12-07 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-11..2026-12-07",
        "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+       "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
        "ga4": "2026-09-09..2026-12-07 (250003756)",
        "ai": "since 2026-10-03"
       },
-      "backlinks": "not checked (no backlink data in the engine)"
+      "inbound_links": 0,
+      "backlinks": "0 (Bing inbound links, 2026-12-09)"
      },
      "similarity": {
-      "cosine": 0.463,
+      "cosine": 0.464,
       "prose": 0.458,
       "title": 1.0,
       "queries": null,
@@ -129,17 +141,15 @@
    "index-engine saves posts but publishes no per-post record this run (state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read): its edits count as the owner's"
   ]
  },
+ "triage_twins": {
+  "proposed": 25,
+  "in_corpus": 24,
+  "paired": 0
+ },
  "pairs": 2,
  "edit_review": [
   "https://gearuptofit.com/nutrition/healthy-ground-turkey-recipes-for-weight-loss/",
   "https://gearuptofit.com/review/the-best-fitness-tracking-watches/",
   "https://gearuptofit.com/weight-loss/healthy-ground-turkey-recipes-for-weight-loss-2/"
- ],
- "revision_review": {
-  "read": 3,
-  "cleared": 0,
-  "owner": 3,
-  "kept": 0,
-  "failed": 0
- }
+ ]
 }

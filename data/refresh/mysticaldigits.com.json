@@ -1,0 +1,60 @@
+{
+ "items": [
+  {
+   "id": "r-mysticaldigits-6529-20261210",
+   "site": "mysticaldigits.com",
+   "url": "https://mysticaldigits.com/the-numerology-of-nature-how-can-we-connect-with-the-energy-of-numbers/",
+   "post_id": 6529,
+   "status": "drafted",
+   "created": "2026-12-10",
+   "source": "tier a claims",
+   "based_on_modified": "2026-12-09T11:23:08",
+   "why": "Unverifiable first-person money claims, proposed for removal (no new facts). Tier A did not publish them on its own because the next paragraph leans on a removed sentence: \"The truth?\". Proposed: remove \"I lost $87,000 trying to fight the current.\"",
+   "target_queries": [],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [
+    {
+     "op": "remove_sentences",
+     "match": "I lost $87,000 trying to fight the current.",
+     "paragraph_before": "I learned this the hard way. In August 2024 (Water cycle), I tried to force a launch. My father passed. My relationship ended. I was emotionally wrecked. Instead of pushing through, I should have been in water mode-healing, not hustling. I lost $87,000 trying to fight the current.",
+     "sentences": [
+      "I lost $87,000 trying to fight the current."
+     ],
+     "paragraph_after": "I learned this the hard way. In August 2024 (Water cycle), I tried to force a launch. My father passed. My relationship ended. I was emotionally wrecked. Instead of pushing through, I should have been in water mode-healing, not hustling.",
+     "paragraph_removed": false,
+     "required": true,
+     "allow_drop": []
+    }
+   ],
+   "sources": [],
+   "evidence_needed": [],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "event": "drafted",
+     "detail": "tier a claims"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": []
+   },
+   "manual": [],
+   "preview": {
+    "date": "2026-12-10",
+    "ok": true,
+    "against": "raw post",
+    "applied": 1,
+    "skipped": [],
+    "words_before": 5102,
+    "words_after": 5094,
+    "added_headings": [],
+    "removed_headings": []
+   },
+   "preview_file": "reports/2026-12-10/previews/r-mysticaldigits-6529-20261210.html"
+  }
+ ]
+}

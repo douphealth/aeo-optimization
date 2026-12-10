@@ -972,7 +972,7 @@
   "target": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Cosmic Encounters: Alien Prompts\" → https://efficientgptprompts.com/cosmic-encounters-alien-prompts/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: Cosmic Encounters: Alien Prompts\" → https://efficientgptprompts.com/cosmic-encounters-alien-prompts/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "e0aa083101",
   "anchor": "Cosmic Encounters: Alien Prompts",
   "how": "related",
@@ -980,7 +980,9 @@
   "backup": "backups/efficientgptprompts.com/1764-2026-12-09-internal_links.html.gz",
   "kept_modified": false,
   "at": "2026-12-09T03:41:07Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -988,7 +990,7 @@
   "target": "https://efficientgptprompts.com/seasons-of-life/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Seasons of Life\" → https://efficientgptprompts.com/seasons-of-life/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: Seasons of Life\" → https://efficientgptprompts.com/seasons-of-life/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "73576ee1ec",
   "anchor": "Seasons of Life",
   "how": "related",
@@ -996,7 +998,9 @@
   "backup": "backups/efficientgptprompts.com/1666-2026-12-09-internal_links.html.gz",
   "kept_modified": false,
   "at": "2026-12-09T03:41:12Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -1004,7 +1008,7 @@
   "target": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Cyberpunk YA Writing Ideas\" → https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: Cyberpunk YA Writing Ideas\" → https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "2af0554ec9",
   "anchor": "Cyberpunk YA Writing Ideas",
   "how": "related",
@@ -1012,7 +1016,9 @@
   "backup": "backups/efficientgptprompts.com/1439-2026-12-09-internal_links.html.gz",
   "kept_modified": false,
   "at": "2026-12-09T03:41:17Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -1074,7 +1080,7 @@
   "target": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Exploring Different Cultures and Traditions\" → https://efficientgptprompts.com/exploring-different-cultures-and-traditions/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: Exploring Different Cultures and Traditions\" → https://efficientgptprompts.com/exploring-different-cultures-and-traditions/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "f7281e4636",
   "anchor": "Exploring Different Cultures and Traditions",
   "how": "related",
@@ -1082,7 +1088,9 @@
   "backup": "backups/efficientgptprompts.com/1492-2026-12-09-internal_links.html.gz",
   "kept_modified": false,
   "at": "2026-12-09T03:41:22Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -1116,6 +1124,221 @@
   "backup": "backups/efficientgptprompts.com/1805-2026-12-09-internal_links.html.gz",
   "kept_modified": false,
   "at": "2026-12-09T03:41:27Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://efficientgptprompts.com/alien-and-space-creature-stories/",
+  "target": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Cosmic Encounters: Alien Prompts\" → https://efficientgptprompts.com/cosmic-encounters-alien-prompts/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "e0aa083101",
+  "anchor": "Cosmic Encounters: Alien Prompts",
+  "how": "related",
+  "post_id": 1799,
+  "backup": "backups/efficientgptprompts.com/1799-2026-12-10-internal_links.html.gz",
+  "kept_modified": false,
+  "at": "2026-12-10T03:45:22Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/seasons-of-life/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /cultivating-resilience-journal-prompts/: no anchor phrase in its text; Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.31",
+  "anchors_sig": "73576ee1ec"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://efficientgptprompts.com/cyberpunk-dystopian-visions/",
+  "target": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Cyberpunk YA Writing Ideas\" → https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "2af0554ec9",
+  "anchor": "Cyberpunk YA Writing Ideas",
+  "how": "related",
+  "post_id": 1549,
+  "backup": "backups/efficientgptprompts.com/1549-2026-12-10-internal_links.html.gz",
+  "kept_modified": false,
+  "at": "2026-12-10T03:45:27Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.33",
+  "anchors_sig": "f7281e4636"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/fairy-tale-rewriting-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.23",
+  "anchors_sig": "55d3b8588b"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://efficientgptprompts.com/first-love-ya-writing-prompts/",
+  "target": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Anxiety Journal Prompts: 30 Stress Relief Writing Exercises (2026)\" → https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "067a69cffa",
+  "anchor": "Anxiety Journal Prompts: 30 Stress Relief Writing Exercises (2026)",
+  "how": "related",
+  "post_id": 1749,
+  "backup": "backups/efficientgptprompts.com/1749-2026-12-10-internal_links.html.gz",
+  "kept_modified": false,
+  "at": "2026-12-10T03:45:32Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/current-events-journaling-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.30",
+  "anchors_sig": "25cca4e291"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/cultivating-resilience-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 16 post(s) at relevance 0.30+ (no top-level paragraph to follow 10, links it already or is full 5, taken this run 1); best relevance 0.87",
+  "anchors_sig": "a4c68d5b6b"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.28",
+  "anchors_sig": "49181ed4b0"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/survival-scenario-challenges/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /post-apocalyptic-ya-survival-prompts/: no anchor phrase in its text; /survival-horror-scenario-prompts/: no anchor phrase in its text; Related line: 0 post(s) at relevance 0.30+; best relevance 0.28",
+  "anchors_sig": "4870f18cf7"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/childhood-memories-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.26",
+  "anchors_sig": "1943cbc057"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/biographical-story-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.30",
+  "anchors_sig": "3f9420f787"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/mindful-eating-journal-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.14",
+  "anchors_sig": "13ca40d257"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.22",
+  "anchors_sig": "6d88ddf213"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/horror-comedy-writing-prompts/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.19",
+  "anchors_sig": "209926c9a7"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://efficientgptprompts.com/underwater-worlds-and-aquatic-civilizations/",
+  "target": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"deep sea\" → https://efficientgptprompts.com/underwater-horror-story-ideas/; modified date moved (AEO helper not installed); confirmed on a cache-bypassing fetch",
+  "anchors_sig": "17f3811ae3",
+  "anchor": "deep sea",
+  "how": "pair",
+  "post_id": 1562,
+  "backup": "backups/efficientgptprompts.com/1562-2026-12-10-internal_links.html.gz",
+  "kept_modified": false,
+  "at": "2026-12-10T03:45:36Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/mystery-island-exploration-stories/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); /isolated-island-mystery/: already links to it or has 3 engine links; Related line: 0 post(s) at relevance 0.30+; best relevance 0.22",
+  "anchors_sig": "3f29c40c8f"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.28",
+  "anchors_sig": "0b69b27868"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://efficientgptprompts.com/body-horror-writing-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (482 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.23",
+  "anchors_sig": "cb6d6ff9a0"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://efficientgptprompts.com/space-exploration-childrens-prompts/",
+  "target": "https://efficientgptprompts.com/space-opera-drama-prompts/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Space Opera Writing Prompts: 25 Epic Space Adventure Ideas (2026)\" → https://efficientgptprompts.com/space-opera-drama-prompts/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "b88d2488ad",
+  "anchor": "Space Opera Writing Prompts: 25 Epic Space Adventure Ideas (2026)",
+  "how": "related",
+  "post_id": 1783,
+  "backup": "backups/efficientgptprompts.com/1783-2026-12-10-internal_links.html.gz",
+  "kept_modified": false,
+  "at": "2026-12-10T03:45:40Z",
   "live_status": 200
  }
 ]

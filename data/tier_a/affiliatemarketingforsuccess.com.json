@@ -1,9 +1,240 @@
 {
- "day": "2026-12-09",
- "picked": [],
- "skipped": [],
- "owner": [],
- "candidates": 75,
+ "day": "2026-12-10",
+ "picked": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+   "id": "ta-affiliatemarketingforsuc-207936292-20261210",
+   "result": "live"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/make-money-online/business-models-to-make-money-online/",
+   "id": "ta-affiliatemarketingforsuc-26025-20261210",
+   "result": "live"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/10-simple-steps-to-build-your-website-a-beginners-guide/",
+   "id": "ta-affiliatemarketingforsuc-35200-20261210",
+   "result": "live"
+  }
+ ],
+ "skipped": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-register-a-domain-name/",
+   "reason": "claims need the owner: a money figure with no clear owner stays beside the claim: \"The .net was making $47K/month, so it made sense.\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-with-personalized-recommendations/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/grow-your-affiliate-marketing-blog/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
+   "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/how-will-voice-search-impact-your-seo-strategy/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/testimonials-as-blog-content-in-2025/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
+   "reason": "claims need the owner: the claim continues in the previous paragraph: \"My traffic had fallen 89% overnight after a core update.\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/gemini-bypass-detection/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/learn-prompt-engineering/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/create-seo-friendly-blog-posts/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/the-blogging-lifestyle/",
+   "reason": "held: this engine saved this post on 2026-12-09 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/website-architecture-that-drives-conversions/",
+   "reason": "held: this engine saved this post on 2026-12-08 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
+   "reason": "held: this engine saved this post on 2026-12-09 (internal_404); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-succeed-in-email-marketing/",
+   "reason": "held: this engine saved this post on 2026-12-09 (internal_404); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/struggling-with-wordpress/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-prompt-engineering/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/semantic-clustering-tools/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/chatgpt-prompts/chatgpt-prompts-for-marketing/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-affiliate-marketing-helps-you-to-become-an-influencer/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/understanding-what-is-pay-per-call-affiliate-marketing/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/ai-content-detectors-reliability/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-create-evergreen-content/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/doing-an-seo-audit/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/link-building-strategies/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-plagiarize/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/multimodal-prompting/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/semantic-clustering-in-seo/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-networks/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/high-ticket-affiliate-marketing/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/shein-affiliate-program-usa-fashionable-earnings-await-you/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/what-are-impressions-in-advertising/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/chat-gpt-vs-gemini/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/how-chatbot-can-make-you-money/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/undetectable-ai-review/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/undetectable-ai/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/8-tips-for-successful-copywriting/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/best-topics-on-your-digital-marketing-blog/",
+   "reason": "held: this engine saved this post on 2026-12-09 (internal_404); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-brand-storytelling/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-quickly-generate-leads/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-successfully-transition-into-copywriting/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/overcoming-blog-stagnation/",
+   "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/sustainable-content/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/what-is-a-creative-copywriter/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/autoblogging-ai/",
+   "reason": "daily cap (3 pages a day)"
+  }
+ ],
+ "owner": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-register-a-domain-name/",
+   "refresh": "r-affiliatemarketingforsuc-853-20261210",
+   "why": "claims need the owner"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
+   "refresh": "r-affiliatemarketingforsuc-33404-20261210",
+   "why": "claims need the owner"
+  }
+ ],
+ "candidates": 74,
  "ymyl_pages": 8,
- "counts": {}
+ "counts": {
+  "tier_a_live": 3,
+  "tier_a_owner_drafts": 2
+ }
 }

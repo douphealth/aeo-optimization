@@ -1,3 +1,6 @@
+- 2026-12-10 · 2 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai ·  · dropped from the sitemap
 - 2026-12-08 · 25 regressions · 0 fixes
   - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-growth-checklist ·  · dropped from the sitemap
   - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics ·  · dropped from the sitemap

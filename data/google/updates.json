@@ -1,13 +1,13 @@
 {
- "fetched": "2026-12-09T03:06:35Z",
+ "fetched": "2026-12-10T03:38:50Z",
  "updates": [
   {
    "id": "heo3hA3QQ3rnMjqxFW5z",
    "name": "December 2026 spam update",
    "kind": "spam",
-   "state": "rolling_out",
+   "state": "complete",
    "start": "2026-12-08",
-   "end": null,
+   "end": "2026-12-09",
    "announced": "2026-12-08",
    "url": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z"
   },
@@ -113,6 +113,20 @@
   }
  ],
  "docs": [
+  {
+   "date": "2026-12-09",
+   "title": "Updated guidance on allowing Googlebot to fetch explicit video files",
+   "url": "https://developers.google.com/search/docs/specialty/explicit/guidelines#allow-google-to-fetch",
+   "source": "docs",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Generative AI performance data and platform properties in the Search Console API",
+   "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
+   "source": "blog",
+   "first_seen": "2026-12-10"
+  },
   {
    "date": "2026-12-07",
    "title": "Ported still-relevant guidance from 2006 blog posts",
@@ -518,20 +532,6 @@
    "url": "https://developers.google.com/search/docs/appearance/package-tracking",
    "source": "docs",
    "first_seen": "2026-07-14"
-  },
-  {
-   "date": "2026-07-14",
-   "title": "Corrected the user agent string for Google-InspectionTool user agent",
-   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers#google-inspection-tool",
-   "source": "crawling",
-   "first_seen": "2026-07-14"
-  },
-  {
-   "date": "2026-07-10",
-   "title": "Updated the canonicalization troubleshooting guide",
-   "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting",
-   "source": "docs",
-   "first_seen": "2026-07-10"
   }
  ]
 }

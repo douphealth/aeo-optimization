@@ -1,21 +1,21 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "share": 0.186,
  "blockers": [],
  "skipped": {
   "homepage": 1,
-  "Bing clicks": 78,
-  "GA4 visits in 90 days": 1,
-  "20+ Google impressions": 27,
+  "Bing clicks": 97,
+  "GA4 visits in 90 days": 2,
   "published within 180 days": 9,
-  "edited within 90 days": 30,
+  "edited within 90 days": 31,
+  "20+ Google impressions": 6,
   "trust or utility page": 4
  },
  "utility": [],
  "engine_edits": {
   "explained": {
-   "this engine": 35,
-   "amazon-optimization": 68
+   "this engine": 31,
+   "amazon-optimization": 71
   },
   "not_read": [
    "index-engine saves posts but publishes no per-post record this run (state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read): its edits count as the owner's"

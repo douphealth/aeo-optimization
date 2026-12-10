@@ -1,14 +1,14 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 79/100 over 516 articles
+- AEO page score: 79/100 over 454 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 530 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 27
+- Crawlers: 468 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 14
 - Google index: 1/530 sitemap URLs indexed (0%) · 103 crawled-not-indexed · 0 discovered · 426 unknown (inspected 2026-12-07)
 - Search Console 2026-11-07..2026-12-04: 1 clicks · 33 impressions · position 16.7 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,33 +17,38 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 151 | Stop bulk date changes: 72 of 501 posts (14%) on gearuptofit.com changed their sitemap date on 2026-12-07 without an engine save. Change a page's date only with | quality | owner | open | 2026-12-01 |  |
-| 27 | shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 1 | drop "/ GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
-| 232 | shorten the meta description on 9 new/updated page(s), e.g. /review/amazfit-balance-2/ | publish-to-index | owner | open | 2026-12-04 |  |
-| 11 | add a relevant affiliate recommendation, display ads or an email opt-in on /shoe-finder/ | monetization | owner | open | 2026-11-28 |  |
-| 287 | set an og:image on 4 new/updated page(s), e.g. /review-methodology/testing-log/ | publish-to-index | owner | open | 2026-12-08 |  |
-| 142 | add to llms.txt on 3 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/ | publish-to-index | owner | open | 2026-12-01 |  |
-| 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | owner | open | 2026-11-28 |  |
-| 53 | set name on homepage schema to "GearUpToFit" | entity audit | owner | open | 2026-11-28 |  |
-| 237 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. / | publish-to-index | owner | open | 2026-12-05 |  |
+| 151 | Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 without an engine save (1 engine saves that day are n | quality | grouped | open | 2026-12-01 |  |
+| 27 | shorten the title on 358 new/updated page(s), e.g. /weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/ | publish-to-index | grouped | open | 2026-11-28 |  |
+| 1 | drop "/ GearUpToFit" from the SEO title template (fixes 435 titles over 65 characters at once) | seo:template | grouped | open | 2026-11-28 |  |
+| 291 | put the URLs back in the sitemap on 63 page(s), e.g. https://gearuptofit.com/fitness/10-ways-to-charge-your-body | crawler monitor | owner | open | 2026-12-10 |  |
+| 232 | shorten the meta description on 19 new/updated page(s), e.g. /review/apple-watch-ultra-4/ | publish-to-index | grouped | open | 2026-12-04 |  |
+| 11 | add a relevant affiliate recommendation, display ads or an email opt-in on /shoe-finder/ | monetization | grouped | open | 2026-11-28 |  |
+| 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | grouped | open | 2026-11-28 |  |
+| 309 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
 | 288 | serve GPTBot the full page on 2 new/updated page(s), e.g. /editorial-standards/ | publish-to-index | owner | open | 2026-12-08 |  |
-| 270 | check the affiliate links still work and put the top pick next to the answer on /fitness/low-impact-workout/ | monetization | owner | open | 2026-12-07 |  |
+| 270 | check the affiliate links still work and put the top pick next to the answer on /fitness/low-impact-workout/ | monetization | agent | open | 2026-12-07 |  |
 | 138 | add internal links to 29 pages that need them (plan: data/links/gearuptofit.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-12-01 |  |
-| 30 | fix broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 220 | use exactly one H1 on 1 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 233 | add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ | publish-to-index | owner | open | 2026-12-04 |  |
-| 137 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/the-best-sports-to-play-for-a-good-workout/ | monetization | owner | open | 2026-11-30 |  |
+| 30 | fix broken internal link on 9 new/updated page(s), e.g. /fitness/12-week-crossfit-program-for-beginners/ | publish-to-index | grouped | open | 2026-11-28 |  |
+| 220 | use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 233 | add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ | publish-to-index | grouped | open | 2026-12-04 |  |
+| 137 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/the-best-sports-to-play-for-a-good-workout/ | monetization | grouped | open | 2026-11-30 |  |
 | 241 | add a specific answer for these 9 questions to /health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/, inside the sections that cover them: "b | seo:questions | owner | open | 2026-12-07 |  |
-| 75 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
-| 271 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
-| 117 | Bing indexes 99,067 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each patter | bing:bing_bloat | owner | open | 2026-11-30 |  |
-| 254 | No manual action or security issue (checked 2026-12-04): Google's algorithmic quality judgement is limiting crawling. Watch: the engine's content-triage queue ( | index:site_suppression | owner | open | 2026-12-07 |  |
-| 255 | 849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noindexed, medium confidence); 30 sampled indexable pa | index:noindex_live | owner | open | 2026-12-07 |  |
-| 260 | 7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too | bing:bing_outside_sitemap | owner | open | 2026-12-07 |  |
-| 261 | lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | owner | open | 2026-12-07 |  |
-| 262 | 301-merge 62 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | owner | open | 2026-12-07 |  |
-| 263 | decide on 779 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | owner | open | 2026-12-07 |  |
+| 75 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
+| 271 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
+| 117 | Bing indexes 99,067 URLs but the sitemap lists 530: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each patter | bing:bing_bloat | watch | open | 2026-11-30 |  |
+| 254 | No manual action or security issue (checked 2026-12-04): Google's algorithmic quality judgement is limiting crawling. Watch: the engine's content-triage queue ( | index:site_suppression | watch | open | 2026-12-07 |  |
+| 255 | 849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noindexed, medium confidence); 30 sampled indexable pa | index:noindex_live | grouped | open | 2026-12-07 |  |
+| 260 | 7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too | bing:bing_outside_sitemap | grouped | open | 2026-12-07 |  |
+| 261 | lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-07 |  |
+| 262 | 301-merge 62 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | grouped | open | 2026-12-07 |  |
+| 263 | decide on 779 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
+| 293 | Install the AEO helper on gearuptofit.com (dispatch `aeo helper`): 6 engine fixes wait for it | group:helper | owner | open | 2026-12-10 |  |
+| 294 | Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on gearuptofit.com | group:monetization | owner | open | 2026-12-10 |  |
+| 295 | lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask f | group:noindex | owner | open | 2026-12-10 |  |
+| 53 | set name on homepage schema to "GearUpToFit" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
+| 142 | add to llms.txt on 3 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/ | publish-to-index | owner | done | 2026-12-01 | 2026-12-10 |
+| 237 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. / | publish-to-index | owner | done | 2026-12-05 | 2026-12-10 |
+| 287 | set an og:image on 4 new/updated page(s), e.g. /review-methodology/testing-log/ | publish-to-index | owner | done | 2026-12-08 | 2026-12-10 |
 | 72 | 378 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | done | 2026-11-30 | 2026-12-07 |
 | 73 | concentrate: Google indexes 1 of 530 URLs (0%). Merge or noindex the weakest 25 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | done | 2026-11-30 | 2026-12-07 |
 | 123 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/fascia-release-methods/ | monetization | owner | done | 2026-11-30 | 2026-12-07 |
@@ -97,6 +102,70 @@ Non-overlapping estimate: **+0 organic clicks a month** across 6 pages after con
 - #27 owner: shorten the title on 32 new/updated page(s), e.g. /review/best-compression-boots/ · P3 · est. 32 pages, None conf.
 - #232 owner: shorten the meta description on 9 new/updated page(s), e.g. /review/amazfit-balance-2/ · P4 · est. 9 pages, None conf.
 - #30 owner: fix broken internal link on 1 new/updated page(s), e.g. /fitness-and-health-calculators/meal-calorie-calculator/ · P4 · est. 1 pages, None conf.
+
+## Crawler change history
+
+- 2026-12-10 · 63 regressions · 0 fixes
+  - REGRESSION https://gearuptofit.com/fitness/10-ways-to-charge-your-body ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/advanced-fitness-techniques ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/alternatives-to-hiit ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/beginners-guide-to-pilates ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/benefits-of-squats-for-men ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/benefits-of-stretching-before-bed ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/crossfit-for-endurance ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/crossfit-vs-pilates ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/crossfit-vs-powerlifting ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/crossfit-workouts-for-beginners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/does-calisthenics-burn-fat ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/essential-oils-in-sports-recovery ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/excuses-for-not-exercising ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/hiit-for-endurance-athletes ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-to-train-after-the-age-of-40 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/improve-posture-with-hiit-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/kettlebells-vs-dumbbells ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/maximizing-small-space-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/power-lifting-exercises ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/recovery-smoothies-post-running ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/tabata-vs-hiit ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/the-beginners-guide-to-the-gym ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/vo2-max-improving-running-performance ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/walking-on-an-incline-vs-running ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/what-are-resistance-bands-good-for ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/health/metabolism-slow-symptoms ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/health/supplements/ranking-the-best-protein-powder-for-weight-loss-female ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/best-almonds ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/best-vitamin-e-supplements ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/healthy-weight-management-strategies ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/low-carb-diet ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/meal-planning-for-athletes ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/asics-megablast ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/calisthenics-bars ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/core-exercises-for-runners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/half-marathon-training-guide ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/how-to-increase-running-cadence ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/is-running-30-minutes-a-day-enough ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-calorie-calculator ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-economy ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-for-weight-loss ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-gut-health ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-mental-training ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/treadmill-weight-loss-workout ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor ·  · dropped from the sitemap
+_… 4 older lines in data/sections/gearuptofit.com/_
 
 ## Changelog
 
@@ -184,15 +253,10 @@ _… 658 older lines in data/sections/gearuptofit.com/_
 
 ## Entity audit
 
-_Checked 2026-12-03. Canonical: {'name': 'GearUpToFit', 'url': 'https://gearuptofit.com/'}. no canonical description in sites.yaml; homepage says "Independent running shoe reviews, GPS watch guides and 16+ free fitness calculators. Find the right shoe for your foot, surface and mileage in two min"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-| homepage schema | name | Gear Up to Fit | GearUpToFit | Eng | open |
-
-Brand-name variants: {'Gear Up to Fit': 8}
-All clear: homepage, about-us, contact
-Unchecked (blocked or down): none
+Surfaces: https://gearuptofit.com/, https://gearuptofit.com/about-us/, https://gearuptofit.com/contact/
+Organization sameAs: none
 
 ## Weekly results
 
@@ -207,6 +271,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -223,7 +288,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-09_
+_Week to 2026-12-10_
 
 ## Docs answerability
 

@@ -1,3 +1,44 @@
+- 2026-12-10 · 40 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/astrology-and-life-purpose ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-and-numerology-compatibility ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/attitude-number-insights ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/compatibility-between-life-path-5-and-8 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/decode-the-secrets-of-24-number-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/decode-your-personality-birth-number-7 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/electional-astrology-for-weddings-2025-guide ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/how-to-learn-numerology-free ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerological-compatibility ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-and-engagement-timing ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-and-feng-shui ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-and-mindfulness ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-compatibility-how-to-determine-compatibility-using-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-conflict-resolution ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-house-number-92-meaning ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-in-architecture-and-design ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-personal-sovereignty ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-self-expression ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-spiritual-ascension ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-spiritual-practices ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/personal-year-forecast ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/personality-number-impact ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/planetary-transits-and-astrology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/soul-destiny-number ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-enigmatic-power-of-26-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-colors-how-can-colors-enhance-our-lives ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-colors-how-to-use-colors-to-enhance-your-life ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-power-of-20-numerology-explore-no ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-role-of-mundane-astrology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-crystals ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-elements ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-flowers ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/unlocking-the-transformational-energy-of-year-six ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/unveiling-the-personality-of-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7 ·  · dropped from the sitemap
 - 2026-12-09 · 25 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/about-alexios-papaioannou ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/ancestor-attributes-calculator ·  · dropped from the sitemap

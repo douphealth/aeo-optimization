@@ -1,6 +1,6 @@
 {
  "domain": "affiliatemarketingforsuccess.com",
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -34,20 +34,20 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 25 internal-link suggestions for the owner (autopilot.json of 2026-12-09)"
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 25 internal-link suggestions for the owner (autopilot.json of 2026-12-10)"
   }
  },
  "overlaps": {
   "window_days": 30,
   "submitted_by_both": 120,
   "inspected_by_both_7d": 25,
-  "posts_edited_by_both": 17,
+  "posts_edited_by_both": 18,
   "posts_edited_by_both_3d": 11,
   "by_repo": {
    "douphealth/amazon-optimization": {
     "submitted_by_both": 120,
     "inspected_by_both_7d": 25,
-    "posts_edited_by_both": 17,
+    "posts_edited_by_both": 18,
     "posts_edited_by_both_3d": 11
    }
   }

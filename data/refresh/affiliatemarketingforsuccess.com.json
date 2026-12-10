@@ -1,0 +1,148 @@
+{
+ "items": [
+  {
+   "id": "r-affiliatemarketingforsuc-853-20261210",
+   "site": "affiliatemarketingforsuccess.com",
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-register-a-domain-name/",
+   "post_id": 853,
+   "status": "drafted",
+   "created": "2026-12-10",
+   "source": "tier a claims",
+   "based_on_modified": "2026-09-03T10:36:21",
+   "why": "Unverifiable first-person money claims, proposed for removal (no new facts). Tier A did not publish them on its own because a money figure with no clear owner stays beside the claim: \"The .net was making $47K/month, so it made sense.\". Proposed: remove \"I spent $3,000 on content. Generated $47 in commissions. Three months later, I bought \"GearLabPro.com\" for $12,900 from a squatter. First month: $8,400 in commi\"; remove \"I spent $4,200 in legal fees on my 3rd site because I ignored this step. The site was making $2,300/month when I got the letter.\"; remove \"I paid $8,500 for a .com once.\"",
+   "target_queries": [],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [
+    {
+     "op": "remove_sentences",
+     "match": "I spent $3,000 on content. Generated $47 in commissions. Three months later, I bought \"GearLabPro.com\" for $12,900 from a squatter. First month: $8,400 in commissions. Same content. Same affiliate links. Different domain.",
+     "paragraph_before": "I learned this the hard way with a site called \"BestGadgetReviews2021.com.\" I spent $3,000 on content. Generated $47 in commissions. The name screamed \"amateur blogger.\" Three months later, I bought \"GearLabPro.com\" for $12,900 from a squatter. First month: $8,400 in commissions. Same content. Same affiliate links. Different domain.",
+     "sentences": [
+      "I spent $3,000 on content.",
+      "Generated $47 in commissions.",
+      "Three months later, I bought \"GearLabPro.com\" for $12,900 from a squatter.",
+      "First month: $8,400 in commissions.",
+      "Same content.",
+      "Same affiliate links.",
+      "Different domain."
+     ],
+     "paragraph_after": "I learned this the hard way with a site called \"BestGadgetReviews2021.com.\" The name screamed \"amateur blogger.\"",
+     "paragraph_removed": false,
+     "required": true,
+     "allow_drop": []
+    },
+    {
+     "op": "remove_sentences",
+     "match": "I spent $4,200 in legal fees on my 3rd site because I ignored this step. The site was making $2,300/month when I got the letter.",
+     "paragraph_before": "I spent $4,200 in legal fees on my 3rd site because I ignored this step. The site was making $2,300/month when I got the letter. I had to rebrand, lose all my backlinks, and start over. Don't be me.",
+     "sentences": [
+      "I spent $4,200 in legal fees on my 3rd site because I ignored this step.",
+      "The site was making $2,300/month when I got the letter."
+     ],
+     "paragraph_after": "I had to rebrand, lose all my backlinks, and start over. Don't be me.",
+     "paragraph_removed": false,
+     "required": true,
+     "allow_drop": []
+    },
+    {
+     "op": "remove_sentences",
+     "match": "I paid $8,500 for a .com once.",
+     "paragraph_before": "Try .net or .co. Add a short word: \"Pro,\" \"Hub,\" \"Lab.\" Or brainstorm new names. Don't buy from squatters unless the site is already making money. I paid $8,500 for a .com once. The .net was making $47K/month, so it made sense. Don't overpay early.",
+     "sentences": [
+      "I paid $8,500 for a .com once."
+     ],
+     "paragraph_after": "Try .net or .co. Add a short word: \"Pro,\" \"Hub,\" \"Lab.\" Or brainstorm new names. Don't buy from squatters unless the site is already making money. The .net was making $47K/month, so it made sense. Don't overpay early.",
+     "paragraph_removed": false,
+     "required": true,
+     "allow_drop": []
+    }
+   ],
+   "sources": [],
+   "evidence_needed": [],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "event": "drafted",
+     "detail": "tier a claims"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": []
+   },
+   "manual": [],
+   "preview": {
+    "date": "2026-12-10",
+    "ok": true,
+    "against": "raw post",
+    "applied": 3,
+    "skipped": [],
+    "words_before": 4637,
+    "words_after": 4573,
+    "added_headings": [],
+    "removed_headings": []
+   },
+   "preview_file": "reports/2026-12-10/previews/r-affiliatemarketingforsuc-853-20261210.html"
+  },
+  {
+   "id": "r-affiliatemarketingforsuc-33404-20261210",
+   "site": "affiliatemarketingforsuccess.com",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
+   "post_id": 33404,
+   "status": "drafted",
+   "created": "2026-12-10",
+   "source": "tier a claims",
+   "based_on_modified": "2026-09-03T11:47:36",
+   "why": "Unverifiable first-person money claims, proposed for removal (no new facts). Tier A did not publish them on its own because the claim continues in the previous paragraph: \"My traffic had fallen 89% overnight after a core update.\". Proposed: remove \"My income plummeted from $15,000/month to $1,200. I lost $127,000 over the next year.\"",
+   "target_queries": [],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [
+    {
+     "op": "remove_sentences",
+     "match": "My income plummeted from $15,000/month to $1,200. I lost $127,000 over the next year.",
+     "paragraph_before": "I panicked. I frantically published more posts, believing volume was the solution. It wasn't. My income plummeted from $15,000/month to $1,200. I lost $127,000 over the next year.",
+     "sentences": [
+      "My income plummeted from $15,000/month to $1,200.",
+      "I lost $127,000 over the next year."
+     ],
+     "paragraph_after": "I panicked. I frantically published more posts, believing volume was the solution. It wasn't.",
+     "paragraph_removed": false,
+     "required": true,
+     "allow_drop": []
+    }
+   ],
+   "sources": [],
+   "evidence_needed": [],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "event": "drafted",
+     "detail": "tier a claims"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": []
+   },
+   "manual": [],
+   "preview": {
+    "date": "2026-12-10",
+    "ok": true,
+    "against": "raw post",
+    "applied": 1,
+    "skipped": [],
+    "words_before": 1837,
+    "words_after": 1823,
+    "added_headings": [],
+    "removed_headings": []
+   },
+   "preview_file": "reports/2026-12-10/previews/r-affiliatemarketingforsuc-33404-20261210.html"
+  }
+ ]
+}

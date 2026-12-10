@@ -1,21 +1,22 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "coverage": {
   "days": 56,
   "windows": 2,
-  "start": "2026-10-12",
-  "end": "2026-12-06"
+  "start": "2026-10-13",
+  "end": "2026-12-07"
  },
  "stats": {
-  "queries": 252,
-  "topics": 86,
+  "queries": 259,
+  "topics": 88,
   "candidates": 7,
   "skipped": {
    "covered": 7
   },
   "fetched": 0,
   "respelled": 2,
-  "merged": 0
+  "merged": 0,
+  "ai_fanout": 0
  },
  "counts": {
   "new": 0,
@@ -28,6 +29,6 @@
  "last_new_page": "",
  "new_topics": [],
  "draft_status": {
-  "skipped": "no drafts during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+  "skipped": "no drafts during a Google update: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)"
  }
 }

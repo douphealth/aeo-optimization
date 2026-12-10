@@ -1,12 +1,34 @@
 {
- "updated": "2026-12-03",
- "surfaces": 3,
+ "updated": "2026-12-10",
+ "surfaces": 2,
  "conflicts": [],
  "variants": {},
  "unchecked": [],
- "canonical": {
-  "name": "Frenchy Fab",
-  "url": "https://frenchyfab.com/"
- },
- "note": "no canonical description in sites.yaml; homepage says \"Breed-specific French Bulldog care guides covering breathing and heat safety, feeding, training, puppy care and gear. Educational, not veterinary advi\""
+ "canonical": {},
+ "canonical_missing": true,
+ "same_as": [],
+ "observed": [
+  {
+   "surface": "homepage",
+   "url": "https://frenchyfab.com/",
+   "checked": true,
+   "name": "Frenchy Fab",
+   "description": "Breed-specific French Bulldog care guides covering breathing and heat safety, feeding, training, puppy care and gear. Educational, not veterinary advice.",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp"
+  },
+  {
+   "surface": "about-us",
+   "url": "https://frenchyfab.com/about-us/",
+   "checked": true,
+   "name": "Frenchy Fab",
+   "description": "Discover the ins and outs of French Bulldogs on our informative blog. From care tips to breed history, we’ve got you covered. Woof!",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp"
+  }
+ ],
+ "profiles_linking_back": [],
+ "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
 }

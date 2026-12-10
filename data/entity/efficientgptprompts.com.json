@@ -1,33 +1,44 @@
 {
- "updated": "2026-12-03",
- "surfaces": 4,
- "conflicts": [
+ "updated": "2026-12-10",
+ "surfaces": 3,
+ "conflicts": [],
+ "variants": {},
+ "unchecked": [],
+ "canonical": {},
+ "canonical_missing": true,
+ "same_as": [],
+ "observed": [
   {
-   "surface": "homepage schema",
-   "field": "name",
-   "theirs": "Efficientgptprompts",
-   "canonical": "EfficientGPTPrompts",
-   "owner": "Eng",
+   "surface": "homepage",
    "url": "https://efficientgptprompts.com/",
-   "status": "open"
+   "checked": true,
+   "name": "EfficientGPTPrompts",
+   "description": "EfficientGPTPrompts publishes free creative writing prompt collections, organised by genre and audience, and structured AI prompt workflows for marketing, research and content work.",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://efficientgptprompts.com/wp-content/uploads/2026/06/efficientgptprompts-logo.webp"
   },
   {
-   "surface": "homepage schema",
-   "field": "publisher",
-   "theirs": "Person+Organization \"Alexios Papaioannou\"",
-   "canonical": "Organization \"EfficientGPTPrompts\" (decide which entity publishes the site)",
-   "owner": "owner",
-   "url": "https://efficientgptprompts.com/",
-   "status": "open"
+   "surface": "contact",
+   "url": "https://efficientgptprompts.com/contact/",
+   "checked": true,
+   "name": "Efficientgptprompts",
+   "description": "Questions about prompt workflows, PromptGrade, the AI Revenue Operator Pack, or consulting? Contact the EfficientGPTPrompts team for support and partnerships.",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
+  },
+  {
+   "surface": "about",
+   "url": "https://efficientgptprompts.com/about/",
+   "checked": true,
+   "name": "Efficientgptprompts",
+   "description": "About Alexios Papaioannou and EfficientGPTPrompts: enterprise AI prompt engineering, revenue operations, and structured business workflows.",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
   }
  ],
- "variants": {
-  "Efficientgptprompts": 2
- },
- "unchecked": [],
- "canonical": {
-  "name": "EfficientGPTPrompts",
-  "url": "https://efficientgptprompts.com/"
- },
- "note": "no canonical description in sites.yaml; homepage says \"EfficientGPTPrompts publishes free creative writing prompt collections, organised by genre and audience, and structured AI prompt workflows for market\""
+ "profiles_linking_back": [],
+ "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
 }

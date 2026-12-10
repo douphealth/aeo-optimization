@@ -1,9 +1,4 @@
-_Checked 2026-12-03. Canonical: {'name': 'GearUpToFit', 'url': 'https://gearuptofit.com/'}. no canonical description in sites.yaml; homepage says "Independent running shoe reviews, GPS watch guides and 16+ free fitness calculators. Find the right shoe for your foot, surface and mileage in two min"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-| homepage schema | name | Gear Up to Fit | GearUpToFit | Eng | open |
-
-Brand-name variants: {'Gear Up to Fit': 8}
-All clear: homepage, about-us, contact
-Unchecked (blocked or down): none
+Surfaces: https://gearuptofit.com/, https://gearuptofit.com/about-us/, https://gearuptofit.com/contact/
+Organization sameAs: none

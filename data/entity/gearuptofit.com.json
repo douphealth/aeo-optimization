@@ -1,24 +1,44 @@
 {
- "updated": "2026-12-03",
- "surfaces": 4,
- "conflicts": [
+ "updated": "2026-12-10",
+ "surfaces": 3,
+ "conflicts": [],
+ "variants": {},
+ "unchecked": [],
+ "canonical": {},
+ "canonical_missing": true,
+ "same_as": [],
+ "observed": [
   {
-   "surface": "homepage schema",
-   "field": "name",
-   "theirs": "Gear Up to Fit",
-   "canonical": "GearUpToFit",
-   "owner": "Eng",
+   "surface": "homepage",
    "url": "https://gearuptofit.com/",
-   "status": "open"
+   "checked": true,
+   "name": "Gear Up to Fit",
+   "description": "Independent running shoe reviews, GPS watch guides and 16+ free fitness calculators. Find the right shoe for your foot, surface and mileage in two minutes.",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://gearuptofit.com/wp-content/uploads/2023/01/cropped-Gear-Up-to-Fit-new-Logo-272-×-40-px.png"
+  },
+  {
+   "surface": "about-us",
+   "url": "https://gearuptofit.com/about-us/",
+   "checked": true,
+   "name": "Gear Up to Fit",
+   "description": "Learn who runs GearUpToFit, what the site covers, and how its running gear reviews, fitness guides, and free tools are produced.",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://gearuptofit.com/wp-content/uploads/2023/01/cropped-Gear-Up-to-Fit-new-Logo-272-×-40-px.png"
+  },
+  {
+   "surface": "contact",
+   "url": "https://gearuptofit.com/contact/",
+   "checked": true,
+   "name": "",
+   "description": "Contact GearUpToFit for editorial questions, corrections, affiliate disclosures, partnership requests, and reader support.",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
   }
  ],
- "variants": {
-  "Gear Up to Fit": 8
- },
- "unchecked": [],
- "canonical": {
-  "name": "GearUpToFit",
-  "url": "https://gearuptofit.com/"
- },
- "note": "no canonical description in sites.yaml; homepage says \"Independent running shoe reviews, GPS watch guides and 16+ free fitness calculators. Find the right shoe for your foot, surface and mileage in two min\""
+ "profiles_linking_back": [],
+ "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
 }

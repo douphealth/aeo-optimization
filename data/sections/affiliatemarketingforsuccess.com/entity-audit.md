@@ -1,8 +1,4 @@
-_Checked 2026-12-03. Canonical: {'name': 'Affiliate Marketing for Success', 'url': 'https://affiliatemarketingforsuccess.com/'}. no canonical description in sites.yaml; homepage says "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche se"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-
-Brand-name variants: none
-All clear: homepage, about-us
-Unchecked (blocked or down): none
+Surfaces: https://affiliatemarketingforsuccess.com/, https://affiliatemarketingforsuccess.com/about-us/, https://www.facebook.com/AffiliateMarketingforSuccess, https://x.com/alexiospap, https://www.linkedin.com/in/alexios-papaioannou/
+Organization sameAs: https://www.facebook.com/AffiliateMarketingforSuccess, https://x.com/alexiospap, https://www.linkedin.com/in/alexios-papaioannou/

@@ -1,14 +1,14 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 417 articles
+- AEO page score: 87/100 over 377 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 424 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 22
+- Crawlers: 384 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 17
 - Google index: 48/474 sitemap URLs indexed (10%) · 261 crawled-not-indexed · 118 discovered · 45 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 1 clicks · 501 impressions · position 54.0 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,28 +17,30 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 158 | Stop bulk date changes: 255 of 450 posts (57%) on mysticaldigits.com changed their sitemap date on 2026-11-30, 10 of them engine saves. Change a page's date onl | quality | owner | open | 2026-12-01 |  |
-| 286 | put the URLs back in the sitemap on 25 page(s), e.g. https://mysticaldigits.com/about-alexios-papaioannou | crawler monitor | owner | open | 2026-12-08 |  |
-| 49 | shorten the title on 17 new/updated page(s), e.g. /numerology-spiritual-guidance/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 224 | shorten the meta description on 3 new/updated page(s), e.g. /the-zodiac-signs-and-their-compatibility/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 55 | set name on homepage schema to "Mystical Digits" | entity audit | owner | open | 2026-11-28 |  |
-| 50 | use exactly one H1 on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 219 | set an og:image on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 158 | Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only  | quality | grouped | open | 2026-12-01 |  |
+| 286 | put the URLs back in the sitemap on 40 page(s), e.g. https://mysticaldigits.com/astrology-and-life-purpose | crawler monitor | owner | open | 2026-12-08 |  |
+| 49 | shorten the title on 114 new/updated page(s), e.g. /unlocking-hidden-meanings-the-power-of-numerology-2/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 224 | shorten the meta description on 7 new/updated page(s), e.g. /the-numerology-of-your-money-how-to-attract-abundance/ | publish-to-index | agent | open | 2026-12-03 |  |
+| 315 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
+| 50 | use exactly one H1 on 3 new/updated page(s), e.g. /the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 225 | restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 226 | fix broken internal link on 1 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 235 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | open | 2026-12-04 |  |
-| 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | owner | open | 2026-11-28 |  |
-| 134 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/ | monetization | owner | open | 2026-11-30 |  |
-| 278 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
-| 87 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
-| 88 | concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed page | index:concentrate | owner | open | 2026-11-30 |  |
-| 89 | 175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
+| 226 | fix broken internal link on 3 new/updated page(s), e.g. /the-myths-and-legends-of-the-zodiac-signs/ | publish-to-index | agent | open | 2026-12-03 |  |
+| 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | grouped | open | 2026-11-28 |  |
+| 134 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/ | monetization | grouped | open | 2026-11-30 |  |
+| 278 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
+| 87 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
+| 88 | concentrate: Google indexes 47 of 474 URLs (10%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed page | index:concentrate | watch | open | 2026-11-30 |  |
+| 89 | 175 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 109 | add internal links to 14 pages that need them (plan: data/links/mysticaldigits.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
-| 115 | 2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | owner | open | 2026-11-30 |  |
-| 122 | Bing indexes 3,687 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | owner | open | 2026-11-30 |  |
-| 259 | 111 of 560 published posts (20%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 105 noindexed, medium confidence); 30 sampled indexable pag | index:noindex_live | owner | open | 2026-12-07 |  |
-| 268 | 301-merge 9 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | owner | open | 2026-12-07 |  |
-| 269 | decide on 102 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | owner | open | 2026-12-07 |  |
+| 115 | 2 pages Google last crawled with noindex or an error (2026-05-29 to 2026-06-16) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
+| 122 | Bing indexes 3,687 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
+| 259 | 111 of 560 published posts (20%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 105 noindexed, medium confidence); 30 sampled indexable pag | index:noindex_live | watch | open | 2026-12-07 |  |
+| 268 | 301-merge 9 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | agent | open | 2026-12-07 |  |
+| 269 | decide on 102 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
+| 304 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on mysticaldigits.com | group:monetization | owner | open | 2026-12-10 |  |
+| 55 | set name on homepage schema to "Mystical Digits" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
+| 219 | set an og:image on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
+| 235 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | done | 2026-12-04 | 2026-12-10 |
 | 47 | add to llms.txt on 40 new/updated page(s), e.g. /blog-articles/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 21 | add an affiliate disclosure above the first link (FTC) on /calculate-your-psychic-number-with-our-calculator/ | monetization | owner | done | 2026-11-28 | 2026-12-07 |
 | 194 | replace the intro on https://mysticaldigits.com/best-numerology-calculator/ with the drafted answer to "site:mysticaldigits.com" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
@@ -95,6 +97,47 @@ Non-overlapping estimate: **+0 organic clicks a month** across 20 pages after co
 
 ## Crawler change history
 
+- 2026-12-10 · 40 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/astrology-and-life-purpose ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/astrology-and-numerology-compatibility ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/attitude-number-insights ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/compatibility-between-life-path-5-and-8 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/decode-the-secrets-of-24-number-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/decode-your-personality-birth-number-7 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/electional-astrology-for-weddings-2025-guide ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/how-to-learn-numerology-free ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerological-compatibility ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-and-engagement-timing ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-and-feng-shui ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-and-mindfulness ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-compatibility-how-to-determine-compatibility-using-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-conflict-resolution ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-house-number-92-meaning ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-in-architecture-and-design ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-personal-sovereignty ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-self-expression ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-spiritual-ascension ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-spiritual-practices ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/personal-year-forecast ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/personality-number-impact ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/planetary-transits-and-astrology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/soul-destiny-number ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-enigmatic-power-of-26-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-colors-how-can-colors-enhance-our-lives ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-numerology-of-colors-how-to-use-colors-to-enhance-your-life ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-power-of-20-numerology-explore-no ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-role-of-mundane-astrology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-crystals ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-elements ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-flowers ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/unlocking-the-transformational-energy-of-year-six ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/unveiling-the-personality-of-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7 ·  · dropped from the sitemap
 - 2026-12-09 · 25 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/about-alexios-papaioannou ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/ancestor-attributes-calculator ·  · dropped from the sitemap
@@ -114,39 +157,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 20 pages after co
   - REGRESSION https://mysticaldigits.com/numerology-life-balance ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/numerology-name-numbers-reading-calculator ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/personal-year-numbers-and-relationship-planning ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-numerology-of-coincidences-what-do-they-mean ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-secret-meaning-of-your-zodiac-signs-symbol ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-significance-of-life-path-numbers-and-how-to-calculate-yours ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-vibrant-energy-of-life-path-twenty-one ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-colors ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/unraveling-the-insights-the-meaning-of-number-twenty-five ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/unveiling-the-secrets-of-master-number-33-in-life-paths ·  · dropped from the sitemap
-- 2026-12-08 · 25 regressions · 0 fixes
-  - REGRESSION https://mysticaldigits.com/about-us ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/astrology-and-dream-interpretation ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/astrology-and-yoga-benefits ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/bible-meaning-of-888-angel-number ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/biblical-meaning-of-number-10-numerology ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/calculate-your-karmic-number-with-our-calculator ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/corrections-policy ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/decode-the-alphabet-with-numerological-numbers ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/how-to-find-numerology-name-for-new-born-baby ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/insights-into-18-numerology ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/life-path-number-9-marriage ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/lilith-in-astrology ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/numerology-in-literature ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/personal-year-numerology ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/terms-and-conditions ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3 ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-numerology-of-your-pet-what-does-your-animals-number-reveal ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/the-zodiac-signs-and-their-lucky-numbers ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/uncover-the-energies-within-your-home-with-number-six ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/uncover-the-power-of-number-8-in-numerology ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/understanding-the-essence-decoding-numerology-6 ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/wisdom-and-guidance-from-29-numerology ·  · dropped from the sitemap
+_… 33 older lines in data/sections/mysticaldigits.com/_
 
 ## Changelog
 
@@ -234,15 +245,10 @@ _… 389 older lines in data/sections/mysticaldigits.com/_
 
 ## Entity audit
 
-_Checked 2026-12-03. Canonical: {'name': 'Mystical Digits', 'url': 'https://mysticaldigits.com/'}. no canonical description in sites.yaml; homepage says "Free numerology calculators, Life Path and angel number guides, and compatibility readings. Transparent methods, private in-browser tools, honest limi"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-| homepage schema | name | MysticalDigits.com | Mystical Digits | Eng | open |
-
-Brand-name variants: {'MysticalDigits': 1}
-All clear: homepage
-Unchecked (blocked or down): none
+Surfaces: https://mysticaldigits.com/
+Organization sameAs: none
 
 ## Weekly results
 
@@ -257,6 +263,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -273,7 +280,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-09_
+_Week to 2026-12-10_
 
 ## Docs answerability
 

@@ -1,6 +1,6 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 150 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
-- Open actions: 15
+- Open actions: 12
 - Google index: 30/161 sitemap URLs indexed (19%) · 32 crawled-not-indexed · 71 discovered · 28 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 0 clicks · 65 impressions · position 15.1 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,21 +17,23 @@ _Generated 2026-12-09 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 157 | Stop bulk date changes: 58 of 146 posts (40%) on frenchyfab.com changed their sitemap date on 2026-11-30, 24 of them engine saves. Change a page's date only wit | quality | owner | open | 2026-12-01 |  |
+| 157 | Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
 | 284 | put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy | crawler monitor | owner | open | 2026-12-08 |  |
-| 231 | robots.txt on frenchyfab.com opts Google-Extended (161 of 161 sitemap paths), Applebot-Extended (161 of 161 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
-| 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-dog-food-for-french-bulldogs-with-sensitive-stomach/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 222 | set an og:image on 2 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 149 | shorten the title on 1 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/ | publish-to-index | owner | open | 2026-12-01 |  |
-| 223 | add a meta description on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 290 | shorten the meta description on 1 new/updated page(s), e.g. /french-bulldog-instagram-stars/ | publish-to-index | Eng | open | 2026-12-09 |  |
-| 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | owner | open | 2026-11-28 |  |
-| 20 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /cost-of-owning-a-french-bulldog/ | monetization | owner | open | 2026-11-28 |  |
-| 277 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
-| 83 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | owner | open | 2026-11-30 |  |
-| 84 | concentrate: Google indexes 32 of 161 URLs (20%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
-| 85 | 95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
+| 231 | robots.txt on frenchyfab.com opts Google-Extended (150 of 150 sitemap paths), Applebot-Extended (150 of 150 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
+| 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
+| 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-wipes-for-french-bulldog-skin-folds/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 222 | set an og:image on 1 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 149 | shorten the title on 5 new/updated page(s), e.g. /french-bulldog-genetic-testing-complete-guide/ | publish-to-index | owner | open | 2026-12-01 |  |
+| 290 | shorten the meta description on 4 new/updated page(s), e.g. /french-bulldog-instagram-stars/ | publish-to-index | agent | open | 2026-12-09 |  |
+| 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | grouped | open | 2026-11-28 |  |
+| 20 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /cost-of-owning-a-french-bulldog/ | monetization | grouped | open | 2026-11-28 |  |
+| 277 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
+| 83 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
+| 84 | concentrate: Google indexes 32 of 161 URLs (20%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | open | 2026-11-30 |  |
+| 85 | 95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 108 | add internal links to 4 pages that need them (plan: data/links/frenchyfab.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 303 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on frenchyfab.com | group:monetization | owner | open | 2026-12-10 |  |
+| 223 | add a meta description on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
 | 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 188 | replace the intro on https://frenchyfab.com/french-bulldog-care-guide/ with the drafted answer to "French Bulldog Care Guide: Daily Health, Feeding, Grooming, T | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 189 | replace the intro on https://frenchyfab.com/blog/ with the drafted answer to "site:frenchyfab.com" | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
@@ -182,14 +184,10 @@ _… 83 older lines in data/sections/frenchyfab.com/_
 
 ## Entity audit
 
-_Checked 2026-12-03. Canonical: {'name': 'Frenchy Fab', 'url': 'https://frenchyfab.com/'}. no canonical description in sites.yaml; homepage says "Breed-specific French Bulldog care guides covering breathing and heat safety, feeding, training, puppy care and gear. Educational, not veterinary advi"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-
-Brand-name variants: none
-All clear: homepage, about-us
-Unchecked (blocked or down): none
+Surfaces: https://frenchyfab.com/, https://frenchyfab.com/about-us/
+Organization sameAs: none
 
 ## Weekly results
 
@@ -204,6 +202,7 @@ Unchecked (blocked or down): none
 
 ## Reddit log
 
+- 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-07 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -220,7 +219,7 @@ Unchecked (blocked or down): none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-09_
+_Week to 2026-12-10_
 
 ## Docs answerability
 

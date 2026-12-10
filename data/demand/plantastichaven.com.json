@@ -1,22 +1,23 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "coverage": {
   "days": 56,
   "windows": 2,
-  "start": "2026-10-12",
-  "end": "2026-12-06"
+  "start": "2026-10-13",
+  "end": "2026-12-07"
  },
  "stats": {
-  "queries": 2900,
-  "topics": 693,
-  "candidates": 74,
+  "queries": 2942,
+  "topics": 700,
+  "candidates": 75,
   "skipped": {
    "top10": 18,
-   "covered": 53
+   "covered": 54
   },
   "fetched": 2,
-  "respelled": 16,
-  "merged": 1
+  "respelled": 18,
+  "merged": 1,
+  "ai_fanout": 0
  },
  "counts": {
   "new": 0,
@@ -28,80 +29,86 @@
    "key": "demand expand plantastichaven.com/houseplants-for-low-light",
    "type": "expand",
    "head": "house plants for dark rooms",
-   "why": "Google shows https://plantastichaven.com/houseplants-for-low-light/ for it at 54.4 (98% of its impressions); its headings hold 74% of the topic's key words",
+   "why": "Google shows https://plantastichaven.com/houseplants-for-low-light/ for it at 54.8 (98% of its impressions); its headings hold 74% of the topic's key words",
    "stems": [
     "dark",
     "hous",
     "plant",
     "room"
    ],
-   "impressions": 318,
+   "impressions": 359,
    "clicks": 0,
    "days": 56,
-   "best_position": 54.4,
+   "best_position": 54.8,
    "best_page": "https://plantastichaven.com/houseplants-for-low-light/",
    "ranking_page": "https://plantastichaven.com/houseplants-for-low-light/",
-   "ranking_position": 54.4,
+   "ranking_position": 54.8,
    "queries": [
     {
      "query": "low light house plants",
-     "impressions": 99,
+     "impressions": 107,
      "clicks": 0,
-     "position": 56.9
+     "position": 57.3
     },
     {
      "query": "house plants for dark rooms",
-     "impressions": 12,
+     "impressions": 14,
      "clicks": 0,
-     "position": 60.0
+     "position": 60.4
     },
     {
      "query": "best indoor plants for dark rooms",
-     "impressions": 11,
+     "impressions": 13,
      "clicks": 0,
-     "position": 45.9
+     "position": 47.3
     },
     {
      "query": "house plant for dark room",
-     "impressions": 10,
+     "impressions": 13,
      "clicks": 0,
-     "position": 61.0
-    },
-    {
-     "query": "dark room plants",
-     "impressions": 9,
-     "clicks": 0,
-     "position": 55.6
-    },
-    {
-     "query": "house plants dark room",
-     "impressions": 9,
-     "clicks": 0,
-     "position": 47.8
-    },
-    {
-     "query": "indoor plant for dark room",
-     "impressions": 9,
-     "clicks": 0,
-     "position": 55.4
-    },
-    {
-     "query": "indoor plants dark room",
-     "impressions": 9,
-     "clicks": 0,
-     "position": 49.9
+     "position": 60.1
     },
     {
      "query": "indoor plants for dark rooms",
-     "impressions": 9,
+     "impressions": 12,
      "clicks": 0,
-     "position": 63.0
+     "position": 60.9
     },
     {
      "query": "indoor plants that like dark rooms",
+     "impressions": 12,
+     "clicks": 0,
+     "position": 59.2
+    },
+    {
+     "query": "dark room plants",
+     "impressions": 11,
+     "clicks": 0,
+     "position": 55.8
+    },
+    {
+     "query": "indoor plant for dark room",
+     "impressions": 11,
+     "clicks": 0,
+     "position": 56.7
+    },
+    {
+     "query": "house plants dark room",
+     "impressions": 10,
+     "clicks": 0,
+     "position": 49.3
+    },
+    {
+     "query": "indoor plants dark room",
+     "impressions": 10,
+     "clicks": 0,
+     "position": 51.4
+    },
+    {
+     "query": "house plant dark room",
      "impressions": 9,
      "clicks": 0,
-     "position": 57.1
+     "position": 47.0
     },
     {
      "query": "house plants low light",
@@ -110,28 +117,22 @@
      "position": 62.2
     },
     {
-     "query": "house plant dark room",
-     "impressions": 8,
+     "query": "indoor plant dark room",
+     "impressions": 7,
      "clicks": 0,
-     "position": 47.8
+     "position": 58.1
+    },
+    {
+     "query": "what is the best indoor plant for a dark room",
+     "impressions": 7,
+     "clicks": 0,
+     "position": 50.0
     },
     {
      "query": "house plants for low light areas",
      "impressions": 7,
      "clicks": 0,
      "position": 72.1
-    },
-    {
-     "query": "indoor plants for a dark room",
-     "impressions": 6,
-     "clicks": 0,
-     "position": 54.7
-    },
-    {
-     "query": "what is the best indoor plant for a dark room",
-     "impressions": 6,
-     "clicks": 0,
-     "position": 52.3
     }
    ],
    "outline": [
@@ -147,7 +148,7 @@
     "At least one original photo",
     "A source you trust for every fact you state; fact-check every sentence before publishing"
    ],
-   "est_clicks": 2.9,
+   "est_clicks": 3.2,
    "target": "https://plantastichaven.com/houseplants-for-low-light/",
    "existing_h2": [
     "Survival vs. sustained growth: understanding light compensation",
@@ -170,7 +171,7 @@
    "links_to": [],
    "title": "",
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+   "held": "no new asks during a Google update: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)"
   },
   {
    "key": "demand expand plantastichaven.com/mold-on-houseplant-soil",
@@ -183,7 +184,7 @@
     "plant",
     "soil"
    ],
-   "impressions": 70,
+   "impressions": 71,
    "clicks": 0,
    "days": 56,
    "best_position": 50.5,
@@ -205,9 +206,9 @@
     },
     {
      "query": "mold on plants soil",
-     "impressions": 7,
+     "impressions": 8,
      "clicks": 0,
-     "position": 55.1
+     "position": 54.6
     },
     {
      "query": "indoor plant soil mold",
@@ -319,7 +320,7 @@
    "links_to": [],
    "title": "",
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+   "held": "no new asks during a Google update: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)"
   }
  ],
  "drafts": [],

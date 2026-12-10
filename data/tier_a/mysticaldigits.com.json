@@ -1,9 +1,83 @@
 {
- "day": "2026-12-09",
- "picked": [],
- "skipped": [],
- "owner": [],
- "candidates": 194,
+ "day": "2026-12-10",
+ "picked": [
+  {
+   "url": "https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-connect-us-with-our-higher-self/",
+   "id": "ta-mysticaldigits-6514-20261210",
+   "result": "live"
+  },
+  {
+   "url": "https://mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7/",
+   "id": "ta-mysticaldigits-295-20261210",
+   "result": "live"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-zodiac-signs-in-pop-culture/",
+   "id": "ta-mysticaldigits-6815-20261210",
+   "result": "live"
+  }
+ ],
+ "skipped": [
+  {
+   "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+   "reason": "held: this engine saved this post on 2026-12-08 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-numerology-of-nature-how-can-we-connect-with-the-energy-of-numbers/",
+   "reason": "claims need the owner: the next paragraph leans on a removed sentence: \"The truth?\""
+  },
+  {
+   "url": "https://mysticaldigits.com/free-personal-numerology-reading-calculator/",
+   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://mysticaldigits.com/how-to-learn-numerology-at-home/",
+   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://mysticaldigits.com/decode-your-personality-birth-number-7/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://mysticaldigits.com/what-are-my-astrology-houses/",
+   "reason": "held: this engine saved this post on 2026-12-10 (internal_404); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://mysticaldigits.com/how-to-use-numerology-to-manifest-your-goals/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/",
+   "reason": "held: this engine saved this post on 2026-12-07 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-for-creativity-2/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://mysticaldigits.com/expression-number-insight/",
+   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-in-modern-technology/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-spiritual-ascension/",
+   "reason": "daily cap (3 pages a day)"
+  }
+ ],
+ "owner": [
+  {
+   "url": "https://mysticaldigits.com/the-numerology-of-nature-how-can-we-connect-with-the-energy-of-numbers/",
+   "refresh": "r-mysticaldigits-6529-20261210",
+   "why": "claims need the owner"
+  }
+ ],
+ "candidates": 184,
  "ymyl_pages": 7,
- "counts": {}
+ "counts": {
+  "tier_a_live": 3,
+  "tier_a_owner_drafts": 1
+ }
 }

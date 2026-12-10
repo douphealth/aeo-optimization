@@ -1077,7 +1077,7 @@
   "target": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Probiotics for French Bulldogs: What the Evidence Shows\" → https://frenchyfab.com/probiotics-french-bulldogs-guide/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: Probiotics for French Bulldogs: What the Evidence Shows\" → https://frenchyfab.com/probiotics-french-bulldogs-guide/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "2c7a3dddc0",
   "anchor": "Probiotics for French Bulldogs: What the Evidence Shows",
   "how": "related",
@@ -1085,7 +1085,9 @@
   "backup": "backups/frenchyfab.com/4311-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:32:28Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -1102,7 +1104,7 @@
   "target": "https://frenchyfab.com/french-bulldog-boundary-training/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice\" → https://frenchyfab.com/french-bulldog-boundary-training/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice\" → https://frenchyfab.com/french-bulldog-boundary-training/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "d61ba79cb6",
   "anchor": "French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice",
   "how": "related",
@@ -1110,7 +1112,9 @@
   "backup": "backups/frenchyfab.com/4134-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:32:31Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -1136,7 +1140,7 @@
   "target": "https://frenchyfab.com/french-bulldog-hydration-tips/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: French Bulldog Hydration Tips: Vet-Informed Guide\" → https://frenchyfab.com/french-bulldog-hydration-tips/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: French Bulldog Hydration Tips: Vet-Informed Guide\" → https://frenchyfab.com/french-bulldog-hydration-tips/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "066b69d130",
   "anchor": "French Bulldog Hydration Tips: Vet-Informed Guide",
   "how": "related",
@@ -1144,7 +1148,9 @@
   "backup": "backups/frenchyfab.com/4316-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:32:34Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -1152,7 +1158,7 @@
   "target": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Senior French Bulldog Nutrition: Step-by-Step Guide\" → https://frenchyfab.com/french-bulldog-diet-for-seniors/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: Senior French Bulldog Nutrition: Step-by-Step Guide\" → https://frenchyfab.com/french-bulldog-diet-for-seniors/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "d605481cd2",
   "anchor": "Senior French Bulldog Nutrition: Step-by-Step Guide",
   "how": "related",
@@ -1160,7 +1166,9 @@
   "backup": "backups/frenchyfab.com/4204-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:32:37Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -1186,7 +1194,7 @@
   "target": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Safe Human Foods for French Bulldogs: List\" → https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "detail": "\"Related: Safe Human Foods for French Bulldogs: List\" → https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
   "anchors_sig": "42598de029",
   "anchor": "Safe Human Foods for French Bulldogs: List",
   "how": "related",
@@ -1194,7 +1202,9 @@
   "backup": "backups/frenchyfab.com/187-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:32:40Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -1247,5 +1257,214 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again)",
   "anchors_sig": "7568761de1"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 1 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.29",
+  "anchors_sig": "006906dbcc"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.50",
+  "anchors_sig": "2c7a3dddc0"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
+  "target": "https://frenchyfab.com/french-bulldog-boundary-training/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice\" → https://frenchyfab.com/french-bulldog-boundary-training/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "d61ba79cb6",
+  "anchor": "French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice",
+  "how": "related",
+  "post_id": 132,
+  "backup": "backups/frenchyfab.com/132-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:44:41Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.31",
+  "anchors_sig": "066b69d130"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); /senior-french-bulldog-care-guide/: no anchor phrase in its text; Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.32",
+  "anchors_sig": "d605481cd2"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+  "target": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: French Bulldog Alone Time: Safe Duration & Tips\" → https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "845ba980a4",
+  "anchor": "French Bulldog Alone Time: Safe Duration & Tips",
+  "how": "related",
+  "post_id": 173,
+  "backup": "backups/frenchyfab.com/173-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:44:45Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-apartment-living/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.24",
+  "anchors_sig": "8e22e208f7"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://frenchyfab.com/french-bulldog-digestive-problems/",
+  "target": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Why French Bulldogs Fart So Much: Food, Fast Eating, Allergies, and Red Flags\" → https://frenchyfab.com/why-french-bulldogs-fart-so-much/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "0eda2829ba",
+  "anchor": "Why French Bulldogs Fart So Much: Food, Fast Eating, Allergies, and Red Flags",
+  "how": "related",
+  "post_id": 12750,
+  "backup": "backups/frenchyfab.com/12750-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:44:48Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/training-games-and-fun-activities-for-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.25",
+  "anchors_sig": "c081e72c01"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.21",
+  "anchors_sig": "2885ca6a1c"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
+  "target": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: French Bulldog Supplements: What the Evidence Supports and What to Skip\" → https://frenchyfab.com/french-bulldog-dietary-supplements-guide/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "f25493642f",
+  "anchor": "French Bulldog Supplements: What the Evidence Supports and What to Skip",
+  "how": "related",
+  "post_id": 7065,
+  "backup": "backups/frenchyfab.com/7065-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:44:51Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",
+  "target": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: French Bulldog Social Interaction Training - Confident Happy Frenchies\" → https://frenchyfab.com/french-bulldog-social-interaction-training/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "40d5ac683b",
+  "anchor": "French Bulldog Social Interaction Training - Confident Happy Frenchies",
+  "how": "related",
+  "post_id": 1584,
+  "backup": "backups/frenchyfab.com/1584-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:44:54Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); Related line: 3 post(s) at relevance 0.30+ (taken this run 2, links it already or is full 1); best relevance 0.38",
+  "anchors_sig": "124ab9bfc0"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://frenchyfab.com/fluffy-french-bulldog-guide/",
+  "target": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"allergy relief\" → https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "3b14b2bcf3",
+  "anchor": "allergy relief",
+  "how": "pair",
+  "post_id": 6179,
+  "backup": "backups/frenchyfab.com/6179-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:44:57Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
+  "target": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: French Bulldog Tail Pocket: Cleaning, Infection Signs & Vet Red Flags\" → https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "f53e64275f",
+  "anchor": "French Bulldog Tail Pocket: Cleaning, Infection Signs & Vet Red Flags",
+  "how": "related",
+  "post_id": 12662,
+  "backup": "backups/frenchyfab.com/12662-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:45:00Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://frenchyfab.com/french-bulldog-vaccination-guide/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (156 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.26",
+  "anchors_sig": "e110572463"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
+  "target": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: French Bulldog Resource Guarding: Signs, Safety, Training, and Professional Help\" → https://frenchyfab.com/training-against-french-bulldog-guarding/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "f6c95ff10f",
+  "anchor": "French Bulldog Resource Guarding: Signs, Safety, Training, and Professional Help",
+  "how": "related",
+  "post_id": 76,
+  "backup": "backups/frenchyfab.com/76-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:45:04Z",
+  "live_status": 200
  }
 ]

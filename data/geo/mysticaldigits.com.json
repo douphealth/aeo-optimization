@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-09",
-   "end": "2026-12-06",
+   "start": "2026-11-10",
+   "end": "2026-12-07",
    "age_days": 3,
    "queries": 233,
    "pages": 53,
@@ -17,39 +17,39 @@
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 6,
+   "age_days": 7,
    "page_queries": 68,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-04",
-   "end": "2026-12-08",
+   "start": "2026-11-05",
+   "end": "2026-12-09",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 424,
+   "pages": 384,
    "important": 27,
-   "checked_oldest": "2026-12-08",
-   "checked_newest": "2026-12-09",
+   "checked_oldest": "2026-12-09",
+   "checked_newest": "2026-12-10",
    "age_days": 1,
-   "v2_rows": 424,
+   "v2_rows": 384,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-03",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 8,
+   "age_days": 9,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-09"
+   "updated": "2026-12-10"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,12 +77,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-04",
-   "end": "2026-12-08"
+   "start": "2026-11-05",
+   "end": "2026-12-09"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 5,
-  "pages_with_sessions": 5,
+  "sessions": 4,
+  "pages_with_sessions": 4,
   "unattributed_sessions": 0,
   "pages": [
    {
@@ -94,18 +94,6 @@
     "last": "2026-11-17",
     "sources": {
      "chatgpt.com": 1
-    },
-    "google_index": "Submitted and indexed"
-   },
-   {
-    "url": "https://mysticaldigits.com/life-path-number-calculator",
-    "sessions": 1,
-    "key_events": 0,
-    "assistant_channel": 0,
-    "first": "2026-11-04",
-    "last": "2026-11-04",
-    "sources": {
-     "l.meta.ai": 1
     },
     "google_index": "Submitted and indexed"
    },
@@ -149,13 +137,13 @@
   "pages_more": 0,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 4,
+   "inspected": 3,
    "not_indexed": 1,
    "not_inspected": 1
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 72,
+   "count": 73,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
@@ -183,6 +171,11 @@
      "impressions": 70
     },
     {
+     "url": "https://mysticaldigits.com/life-path-number-calculator/",
+     "clicks": 0,
+     "impressions": 55
+    },
+    {
      "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
      "clicks": 0,
      "impressions": 54
@@ -191,11 +184,6 @@
      "url": "https://mysticaldigits.com/house-numerology-calculator-guide/",
      "clicks": 1,
      "impressions": 13
-    },
-    {
-     "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
-     "clicks": 1,
-     "impressions": 5
     }
    ]
   },
@@ -692,7 +680,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-03",
-  "age_days": 6,
+  "age_days": 7,
   "surfaces": 2,
   "conflicts": 1,
   "by_owner": {
@@ -910,18 +898,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-09",
+  "crawled": "2026-12-10",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-11",
-   "end": "2026-12-08"
+   "start": "2026-11-12",
+   "end": "2026-12-09"
   },
   "prior": {
-   "start": "2026-10-14",
-   "end": "2026-11-10"
+   "start": "2026-10-15",
+   "end": "2026-11-11"
   },
   "sessions": 2,
   "prior_sessions": 9,
@@ -971,8 +959,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends",
-  "updated": "2026-12-09"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+  "updated": "2026-12-10"
  },
  "actions": [
   {
@@ -1110,7 +1098,7 @@
    "page": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-11..2026-12-08: 1 AI-assistant session (chatgpt.com); URL Inspection: Crawled - currently not indexed",
+   "evidence": "GA4 2026-11-12..2026-12-09: 1 AI-assistant session (chatgpt.com); URL Inspection: Crawled - currently not indexed",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",

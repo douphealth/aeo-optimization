@@ -284,181 +284,221 @@
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/philodendron-birkin/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3375,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/snake-plant-mushy-leaves/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 8475,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 7043,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/spider-plant-vs-dracaena/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 6645,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/african-house-plants/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3315,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/spider-cactus-plant/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3317,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/maranta-vs-calathea/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 10717,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/monstera-light-requirements/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 8460,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/how-often-to-water-indoor-plants/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 7041,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/monstera-not-splitting/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 8463,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/lemon-lime-philodendron-care/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3335,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3400,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/philodendron-mayoi/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3427,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/monstera-care-guide/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 7072,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/snake-plant-yellow-leaves/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 8474,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/plant-care-starter/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 11795,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 6919,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/pruning-spider-plants/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3370,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/pothos-and-philodendron-differences/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3396,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/snake-plant-watering-guide/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 8473,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
@@ -471,37 +511,45 @@
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/houseplants-for-bathrooms/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3443,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/house-plant-appreciation-day/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3320,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/houseplant-subscription-boxes/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3448,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/spider-plant-leaves-curling/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "post_id": 3358,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
@@ -517,12 +565,14 @@
   "url": "https://plantastichaven.com/houseplants-for-low-light/",
   "target": "https://plantastichaven.com/string-of-pearls-plant-care/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"string of pearls\" → https://plantastichaven.com/string-of-pearls-plant-care/ (not visible yet); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "\"string of pearls\" → https://plantastichaven.com/string-of-pearls-plant-care/ (not visible yet); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "anchors_sig": "5b73abd224",
   "anchor": "string of pearls",
   "post_id": 3431,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
@@ -565,12 +615,14 @@
   "url": "https://plantastichaven.com/japanese-house-plants/",
   "target": "https://plantastichaven.com/houseplants-for-mental-health/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"mental health\" → https://plantastichaven.com/houseplants-for-mental-health/ (not visible yet); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "\"mental health\" → https://plantastichaven.com/houseplants-for-mental-health/ (not visible yet); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "anchors_sig": "5c1390e3f8",
   "anchor": "mental health",
   "post_id": 3310,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
@@ -595,30 +647,34 @@
   "url": "https://plantastichaven.com/african-house-plants/",
   "target": "https://plantastichaven.com/string-of-pearls-plant-care/",
   "fix": "internal_links",
-  "result": "unverified",
-  "detail": "\"string of pearls\" → https://plantastichaven.com/string-of-pearls-plant-care/; live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "\"string of pearls\" → https://plantastichaven.com/string-of-pearls-plant-care/; live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "anchors_sig": "5b73abd224",
   "anchor": "string of pearls",
   "post_id": 3315,
   "kept_modified": true,
   "at": "2026-12-01T18:01:01Z",
   "live_status": 403,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
   "url": "https://plantastichaven.com/lemon-lime-philodendron-care/",
   "target": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
   "fix": "internal_links",
-  "result": "unverified",
-  "detail": "\"philodendron temperature tolerance\" → https://plantastichaven.com/how-cold-can-philodendron-tolerate/; live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "\"philodendron temperature tolerance\" → https://plantastichaven.com/how-cold-can-philodendron-tolerate/; live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-10",
   "anchors_sig": "c4cde325eb",
   "anchor": "philodendron temperature tolerance",
   "post_id": 3335,
   "kept_modified": true,
   "at": "2026-12-01T18:01:05Z",
   "live_status": 403,
-  "rechecked": "2026-12-05"
+  "rechecked": "2026-12-10",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-01",
@@ -881,7 +937,7 @@
   "target": "https://plantastichaven.com/how-to-start-a-philodendron/",
   "fix": "internal_links",
   "result": "unverified",
-  "detail": "\"Related: How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering\" → https://plantastichaven.com/how-to-start-a-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked",
+  "detail": "\"Related: How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering\" → https://plantastichaven.com/how-to-start-a-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-10 (live page answered a bot challenge (HTTP 403), not checked)",
   "anchors_sig": "6435d6dddb",
   "anchor": "How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering",
   "how": "related",
@@ -889,7 +945,9 @@
   "backup": "backups/plantastichaven.com/3406-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:13:16Z",
-  "live_status": 403
+  "live_status": 403,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
  },
  {
   "date": "2026-12-09",
@@ -951,7 +1009,7 @@
   "target": "https://plantastichaven.com/prince-of-orange-philodendron/",
   "fix": "internal_links",
   "result": "unverified",
-  "detail": "\"Related: Prince of Orange Philodendron Care: Expert Tips for Success\" → https://plantastichaven.com/prince-of-orange-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked",
+  "detail": "\"Related: Prince of Orange Philodendron Care: Expert Tips for Success\" → https://plantastichaven.com/prince-of-orange-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-10 (live page answered a bot challenge (HTTP 403), not checked)",
   "anchors_sig": "29a7497677",
   "anchor": "Prince of Orange Philodendron Care: Expert Tips for Success",
   "how": "related",
@@ -959,6 +1017,131 @@
   "backup": "backups/plantastichaven.com/3326-2026-12-09-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-09T03:13:20Z",
+  "live_status": 403,
+  "rechecked": "2026-12-10",
+  "rechecks": 1
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://plantastichaven.com/philodendron-verrucosum/",
+  "target": "https://plantastichaven.com/how-to-start-a-philodendron/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"Related: How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering\" → https://plantastichaven.com/how-to-start-a-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "6435d6dddb",
+  "anchor": "How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering",
+  "how": "related",
+  "post_id": 3428,
+  "backup": "backups/plantastichaven.com/3428-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:43:46Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://plantastichaven.com/painted-lady-philodendron-care/",
+  "target": "https://plantastichaven.com/prince-of-orange-philodendron/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"Related: Prince of Orange Philodendron Care: Expert Tips for Success\" → https://plantastichaven.com/prince-of-orange-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "29a7497677",
+  "anchor": "Prince of Orange Philodendron Care: Expert Tips for Success",
+  "how": "related",
+  "post_id": 3333,
+  "backup": "backups/plantastichaven.com/3333-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:43:50Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://plantastichaven.com/silver-sword-philodendron/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.18",
+  "anchors_sig": "15dc82bc93"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://plantastichaven.com/philodendron-splendid/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.28",
+  "anchors_sig": "1f69f91ea8"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "",
+  "target": "https://plantastichaven.com/plant-house-nursery/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (155 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.25",
+  "anchors_sig": "95575e1b4f"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://plantastichaven.com/philodendron-shangri-la/",
+  "target": "https://plantastichaven.com/philodendron-melanochrysum/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"Related: Philodendron Melanochrysum Care: Expert Tips for Lush Growth\" → https://plantastichaven.com/philodendron-melanochrysum/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "d6fe47eea0",
+  "anchor": "Philodendron Melanochrysum Care: Expert Tips for Lush Growth",
+  "how": "related",
+  "post_id": 3351,
+  "backup": "backups/plantastichaven.com/3351-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:43:53Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://plantastichaven.com/philodendron-squamiferum/",
+  "target": "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"fuzzy petioles\" → https://plantastichaven.com/fuzzy-petiole-philodendron-care/; live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "1521247e05",
+  "anchor": "fuzzy petioles",
+  "how": "stem",
+  "post_id": 3349,
+  "backup": "backups/plantastichaven.com/3349-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:43:57Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://plantastichaven.com/is-your-spider-plant-dying/",
+  "target": "https://plantastichaven.com/why-is-my-philodendron-turning-brown/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"Brown tips\" → https://plantastichaven.com/why-is-my-philodendron-turning-brown/; live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "43a3adaa9b",
+  "anchor": "Brown tips",
+  "how": "pair",
+  "post_id": 3369,
+  "backup": "backups/plantastichaven.com/3369-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:44:01Z",
+  "live_status": 403
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://plantastichaven.com/philodendron-white-knight-care/",
+  "target": "https://plantastichaven.com/white-princess-philodendron-care/",
+  "fix": "internal_links",
+  "result": "unverified",
+  "detail": "\"White Princess\" → https://plantastichaven.com/white-princess-philodendron-care/; live page answered a bot challenge (HTTP 403), not checked",
+  "anchors_sig": "0b329bcf01",
+  "anchor": "White Princess",
+  "how": "pair",
+  "post_id": 12044,
+  "backup": "backups/plantastichaven.com/12044-2026-12-10-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-10T03:44:04Z",
   "live_status": 403
  }
 ]

@@ -1,8 +1,4 @@
-_Checked 2026-12-03. Canonical: {'name': 'Mice Gone Guide', 'url': 'https://micegoneguide.com/'}. no canonical description in sites.yaml; homepage says "Evidence-led guides to confirm mouse signs, trap active routes safely, clean droppings wet, and seal entry gaps. Practical steps, no clearance promise"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-
-Brand-name variants: none
-All clear: homepage, about-us
-Unchecked (blocked or down): none
+Surfaces: https://micegoneguide.com/, https://micegoneguide.com/about-us/
+Organization sameAs: none

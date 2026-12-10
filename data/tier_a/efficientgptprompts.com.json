@@ -1,7 +1,12 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://efficientgptprompts.com/best-ai-prompts-for-founders-2026-guide/",
+   "reason": "no AEO helper and today's date-moving saves are used up (non_substantive_daily_cap)"
+  }
+ ],
  "owner": [],
  "candidates": 80,
  "ymyl_pages": 6,

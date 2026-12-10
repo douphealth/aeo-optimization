@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "links": [
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
@@ -24,14 +24,6 @@
    "location": "https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
-   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
@@ -154,14 +146,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
-   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
    "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-seo/",
    "status": 404,
@@ -194,30 +178,6 @@
    "final_canonical_self": null
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
-   "href": "/ai-content-workflows/",
-   "status": 410,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
-   "href": "/ai-vs-human-writing/",
-   "status": 410,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
-   "href": "/content-automation-strategy/",
-   "status": 410,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
    "source": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
    "href": "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-examples/",
    "status": 301,
@@ -242,14 +202,6 @@
    "final_canonical_self": null
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
-   "href": "/blogging/content-repurposing-framework/",
-   "status": 404,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
    "source": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
    "href": "/affiliate-marketing/walmart-program/",
    "status": 301,
@@ -263,38 +215,6 @@
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/",
    "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/blogging/update-old-blog-content/",
-   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
-   "href": "/affiliate-marketing-strategies/",
-   "status": 410,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
-   "href": "/email-marketing-strategies/",
-   "status": 410,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
-   "href": "/how-to-create-evergreen-content/",
-   "status": 410,
-   "location": null,
-   "final_status": null,
    "final_canonical_self": null
   },
   {

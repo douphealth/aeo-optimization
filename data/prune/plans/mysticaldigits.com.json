@@ -1,13 +1,13 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "share": 0.101,
  "blockers": [],
  "skipped": {
   "homepage": 1,
-  "edited within 90 days": 64,
-  "Bing clicks": 153,
-  "GA4 visits in 90 days": 166,
-  "20+ Google impressions": 12,
+  "edited within 90 days": 130,
+  "Bing clicks": 120,
+  "GA4 visits in 90 days": 103,
+  "20+ Google impressions": 2,
   "published within 180 days": 23,
   "Google clicks in the stored history": 1,
   "trust or utility page": 4
@@ -15,7 +15,7 @@
  "utility": [],
  "engine_edits": {
   "explained": {
-   "amazon-optimization": 325,
+   "amazon-optimization": 219,
    "this engine": 3
   },
   "not_read": [

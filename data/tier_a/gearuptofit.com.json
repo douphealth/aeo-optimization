@@ -1,9 +1,328 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://gearuptofit.com/fitness/what-exercise-activates-fat-metabolism/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/advanced-fitness-techniques/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/different-types-of-fitness/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-long-does-it-take-for-hiit-results/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/what-are-the-fat-pumping-food-to-avoid/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/10-ways-to-charge-your-body/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/healthy-vs-fit-body/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/leading-a-healthy-life-in-lockdown/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/upper-body-hiit-workout/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/zone-2-training-benefits-for-weight-loss/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/how-to-eat-a-balanced-and-healthy-diet-with-whole-foods/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/how-to-gain-muscle-mass-fast/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/easy-diet-plan-for-successful-weight-loss/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/top-trending-diets/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
+   "reason": "summary: the title asks no question"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/fat-burning-heart-rate-calculator/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/5000-calories-a-day/",
+   "reason": "summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/low-fat-diet-foods/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/health/biohack-your-way-to-longevity/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/running/garmin-enduro-3/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/running/does-running-make-you-lose-weight/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/nutritional-benefits-of-cooking-with-coconut-oil/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/essential-oils-in-sports-recovery/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-achieve-your-fitness-goals-after-40s/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/24-hour-fast/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/all-about-crossfit-exercises/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/essential-gym-equipment-for-an-at-hom-workout-space/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/hiit-for-flexibility/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-get-fit-with-water-sports/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-stay-on-track-with-your-fitness-routine/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/hydration-strategies-for-distance-runners/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/mindful-eating-for-athletes/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/staying-active-4-health-tips-for-cycling-enthusiasts/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/stop-sweating-it-why-you-should-try-losing-weight-without-cardio/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/strength-training-for-weight-loss-for-beginners/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/the-benefits-of-using-resistance-bands/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/track-fitness-and-nutrition-journal/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/health/building-a-strong-immune-system/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/health/cardio-health/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/health/glycemic-index-when-trying-to-lose-weight/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/balanced-plate-diet-for-healthy-weight-loss/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/best-saffron-supplements/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/healthy-eating-for-weight-loss/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/high-protein-meal-prep-for-weight-loss/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/paleo-diet-for-athletes/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/the-best-piperine-supplements/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/understanding-how-nutrition-affects-your-health/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/what-is-aerobic-metabolism-and-how-can-it-burn-fat/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/running/half-marathon-training-guide/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/9-easy-diets-to-follow/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/foods-to-avoid-on-the-ketogenic-diet/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-effective-is-running-for-weight-loss/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-after-a-tummy-tuck/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-a-week/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-maximize-workout-benefits-for-weight-loss/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/the-mediterranean-diet-is-your-healthy-weight-loss-companion/",
+   "reason": "nothing to change on the post"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/36-hour-fasting/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-08 (seo_copy); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-yoga-mats-for-beginners/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-08 (box_updated); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/does-beer-ruin-your-workout/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-novablast-6/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/difference-between-dieting-and-healthy-eating/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-07 (claims_rewritten); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/the-best-sports-to-play-for-a-good-workout/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/crossfit-vs-gym/",
+   "reason": "summary: no sentence of the page's own prose answers the title"
+  }
+ ],
  "owner": [],
- "candidates": 211,
- "ymyl_pages": 110,
- "counts": {}
+ "candidates": 194,
+ "ymyl_pages": 102,
+ "counts": {
+  "tier_a_quick_answer_tried": 3
+ }
 }

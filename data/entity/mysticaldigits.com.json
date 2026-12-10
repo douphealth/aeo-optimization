@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-03",
- "surfaces": 2,
- "conflicts": [
+ "updated": "2026-12-10",
+ "surfaces": 1,
+ "conflicts": [],
+ "variants": {},
+ "unchecked": [],
+ "canonical": {},
+ "canonical_missing": true,
+ "same_as": [],
+ "observed": [
   {
-   "surface": "homepage schema",
-   "field": "name",
-   "theirs": "MysticalDigits.com",
-   "canonical": "Mystical Digits",
-   "owner": "Eng",
+   "surface": "homepage",
    "url": "https://mysticaldigits.com/",
-   "status": "open"
+   "checked": true,
+   "name": "MysticalDigits.com",
+   "description": "Free numerology calculators, Life Path and angel number guides, and compatibility readings. Transparent methods, private in-browser tools, honest limits.",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://mysticaldigits.com/wp-content/uploads/2023/06/Mystical-Digits-Logo1.png"
   }
  ],
- "variants": {
-  "MysticalDigits": 1
- },
- "unchecked": [],
- "canonical": {
-  "name": "Mystical Digits",
-  "url": "https://mysticaldigits.com/"
- },
- "note": "no canonical description in sites.yaml; homepage says \"Free numerology calculators, Life Path and angel number guides, and compatibility readings. Transparent methods, private in-browser tools, honest limi\""
+ "profiles_linking_back": [],
+ "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
 }

@@ -1,21 +1,22 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "coverage": {
   "days": 56,
   "windows": 2,
-  "start": "2026-10-12",
-  "end": "2026-12-06"
+  "start": "2026-10-13",
+  "end": "2026-12-07"
  },
  "stats": {
-  "queries": 158,
-  "topics": 98,
+  "queries": 164,
+  "topics": 101,
   "candidates": 6,
   "skipped": {
    "covered": 4
   },
   "fetched": 1,
   "respelled": 0,
-  "merged": 0
+  "merged": 0,
+  "ai_fanout": 0
  },
  "counts": {
   "new": 2,
@@ -32,19 +33,19 @@
     "prompt",
     "rat"
    ],
-   "impressions": 68,
+   "impressions": 69,
    "clicks": 0,
    "days": 56,
-   "best_position": 73.5,
+   "best_position": 73.3,
    "best_page": "https://promptgrade.efficientgptprompts.com/",
    "ranking_page": "https://promptgrade.efficientgptprompts.com/",
-   "ranking_position": 73.5,
+   "ranking_position": 73.3,
    "queries": [
     {
      "query": "rate this prompt",
-     "impressions": 62,
+     "impressions": 63,
      "clicks": 0,
-     "position": 74.3
+     "position": 74.1
     },
     {
      "query": "rate my prompt",
@@ -81,7 +82,7 @@
     "https://efficientgptprompts.com/mindful-eating-journal-prompts/"
    ],
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+   "held": "no new asks during a Google update: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)"
   },
   {
    "key": "demand new prompt-rater",
@@ -92,19 +93,19 @@
     "prompt",
     "rater"
    ],
-   "impressions": 51,
+   "impressions": 52,
    "clicks": 0,
    "days": 56,
-   "best_position": 68.2,
+   "best_position": 67.9,
    "best_page": "https://promptgrade.efficientgptprompts.com/",
    "ranking_page": "https://promptgrade.efficientgptprompts.com/",
-   "ranking_position": 68.2,
+   "ranking_position": 67.9,
    "queries": [
     {
      "query": "prompt rater",
-     "impressions": 51,
+     "impressions": 52,
      "clicks": 0,
-     "position": 68.2
+     "position": 67.9
     }
    ],
    "outline": [
@@ -122,7 +123,7 @@
    "links_from": [],
    "links_to": [],
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+   "held": "no new asks during a Google update: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)"
   }
  ],
  "drafts": [],
@@ -130,6 +131,6 @@
  "last_new_page": "",
  "new_topics": [],
  "draft_status": {
-  "skipped": "no drafts during a Google update: December 2026 spam update rolling out: held until Search Console has 7 days of data after it ends"
+  "skipped": "no drafts during a Google update: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)"
  }
 }

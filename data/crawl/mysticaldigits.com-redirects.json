@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "links": [
   {
    "source": "https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/",
@@ -43,17 +43,9 @@
   },
   {
    "source": "https://mysticaldigits.com/advanced-name-numerology/",
-   "href": "/comprehensive-numerology-guide/",
+   "href": "/name-correction-protocol/",
    "status": 301,
    "location": "https://mysticaldigits.com/numerology/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/advanced-name-numerology/",
-   "href": "/free-numerology-calculator-2026/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology-calculators/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -142,6 +134,14 @@
    "href": "https://mysticaldigits.com/angel-number-222-meaning/",
    "status": 301,
    "location": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
+   "href": "https://mysticaldigits.com/number-synchronicities-significance-2/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/number-synchronicities-significance-guide/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -394,6 +394,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/astrology-and-life-path-numbers/",
+   "href": "https://mysticaldigits.com/maturity-number-revelations/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/life-path-numbers/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://mysticaldigits.com/astrology-and-love-compatibility/",
    "href": "https://mysticaldigits.com/astrology-and-manifestation-techniques/",
    "status": 301,
@@ -402,36 +410,12 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/astrology-and-numerology-compatibility/",
-   "href": "https://mysticaldigits.com/how-to-find-your-numerology-number-calculator/",
+   "source": "https://mysticaldigits.com/astrology-and-master-numbers-meaning/",
+   "href": "https://mysticaldigits.com/master-numbers-11-22-33-explained/",
    "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
+   "location": "https://mysticaldigits.com/master-numbers-exploration/",
    "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/astrology-and-numerology-compatibility/",
-   "href": "https://mysticaldigits.com/how-to-get-your-numerology-number-for-your-birthday/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/astrology-and-numerology-compatibility/",
-   "href": "https://mysticaldigits.com/karmic-debt-resolution/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-numbers/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/astrology-and-numerology-compatibility/",
-   "href": "https://mysticaldigits.com/love-compatibility-profiles/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/compatibility/",
-   "final_status": 200,
-   "final_canonical_self": true
+   "final_canonical_self": null
   },
   {
    "source": "https://mysticaldigits.com/astrology-and-personal-development/",
@@ -459,14 +443,6 @@
   },
   {
    "source": "https://mysticaldigits.com/astrology-answers-full-guide-2025/",
-   "href": "https://mysticaldigits.com/birth-chart-toolkit",
-   "status": 404,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://mysticaldigits.com/astrology-answers-full-guide-2025/",
    "href": "https://mysticaldigits.com/how-to-calculate-house-numerology-full-guide/",
    "status": 301,
    "location": "https://mysticaldigits.com/house-numerology-calculator-guide/",
@@ -486,38 +462,6 @@
    "href": "https://mysticaldigits.com/house-numbers-full-guide-numerology-2026/",
    "status": 301,
    "location": "https://mysticaldigits.com/house-numbers-full-guide-numerology-2025/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/attitude-number-insights/",
-   "href": "https://mysticaldigits.com/how-to-find-my-numerology-number",
-   "status": 404,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://mysticaldigits.com/attitude-number-insights/",
-   "href": "https://mysticaldigits.com/karmic-debt-numbers-and-their-meanings/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
-   "href": "https://mysticaldigits.com/discover-your-unique-numerology-number/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
-   "href": "https://mysticaldigits.com/how-does-numerology-work-with-names/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -554,6 +498,22 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/",
+   "href": "https://mysticaldigits.com/master-numbers-in-numerology/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/master-numbers-exploration/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/",
+   "href": "https://mysticaldigits.com/money-matters-exploring-life-path-number/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/money-matters-exploring-life-path-number-2/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://mysticaldigits.com/challenge-numbers-overcome/",
    "href": "https://mysticaldigits.com/karmic-debt-resolution/",
    "status": 301,
@@ -566,30 +526,6 @@
    "href": "https://mysticaldigits.com/life-path-numbers-and-their-advanced-meanings/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-numbers/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",
-   "href": "/life-path-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",
-   "href": "https://mysticaldigits.com/compatibility-calculator",
-   "status": 301,
-   "location": "https://mysticaldigits.com/compatibility/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",
-   "href": "https://mysticaldigits.com/finding-harmony-compatibility-of-life-path-three-and-eight/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/compatibility/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -618,10 +554,26 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/",
+   "href": "https://mysticaldigits.com/marriage-compatibility-calculator/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/compatibility/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://mysticaldigits.com/compatibility-revealed-life-path-number-10/",
    "href": "/how-to-figure-out-numerology-number/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-number-calculator/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/compatibility-revealed-life-path-number-10/",
+   "href": "/master-number-11-vs-10/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/life-path-numbers/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -698,12 +650,12 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/decode-your-personality-birth-number-7/",
-   "href": "https://mysticaldigits.com/11-personality-unlocking-the-secrets-of-birth-number-11/",
+   "source": "https://mysticaldigits.com/daily-numerology-insights/",
+   "href": "https://mysticaldigits.com/master-numbers-in-numerology/",
    "status": 301,
-   "location": "https://mysticaldigits.com/life-path-numbers/",
+   "location": "https://mysticaldigits.com/master-numbers-exploration/",
    "final_status": 200,
-   "final_canonical_self": true
+   "final_canonical_self": null
   },
   {
    "source": "https://mysticaldigits.com/decoding-numerology-symbols/",
@@ -826,30 +778,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
-   "href": "https://mysticaldigits.com/beginners-guide-profiles/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
-   "href": "https://mysticaldigits.com/hidden-passions-numbers/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
-   "href": "https://mysticaldigits.com/karmic-debt-numbers-and-their-meanings/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/demystifying-numerology-3-secrets-revealed/",
    "href": "https://mysticaldigits.com/life-path-calculator/",
    "status": 301,
@@ -962,6 +890,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/discover-your-spiritual-number/",
+   "href": "https://mysticaldigits.com/name-numerology-profiles/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://mysticaldigits.com/discover-your-true-self-with-birthday-numerology-calculations/",
    "href": "https://mysticaldigits.com/how-do-you-know-what-number-you-are-in-numerology/",
    "status": 301,
@@ -1002,28 +938,20 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/electional-astrology-for-weddings-2025-guide/",
-   "href": "https://mysticaldigits.com/how-to-calculate-house-numerology-full-guide/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/electional-astrology-for-weddings-2025-guide/",
-   "href": "https://mysticaldigits.com/love-horoscopes-finding-your-perfect-zodiac-match/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/compatibility/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/",
    "href": "https://mysticaldigits.com/a-journey-to-self-transformation-exploring-life-path-number-ten/",
    "status": 301,
    "location": "https://mysticaldigits.com/the-power-of-life-path-number-1-2/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/",
+   "href": "https://mysticaldigits.com/master-numbers-in-numerology/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/master-numbers-exploration/",
+   "final_status": 200,
+   "final_canonical_self": null
   },
   {
    "source": "https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/",
@@ -1098,12 +1026,12 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date/",
-   "href": "https://mysticaldigits.com/how-to-get-your-numerology-number-for-your-birthday/",
+   "source": "https://mysticaldigits.com/explore-harmony-and-balance-with-the-power-of-five/",
+   "href": "https://mysticaldigits.com/money-matters-exploring-life-path-number/",
    "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
+   "location": "https://mysticaldigits.com/money-matters-exploring-life-path-number-2/",
    "final_status": 200,
-   "final_canonical_self": true
+   "final_canonical_self": null
   },
   {
    "source": "https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/",
@@ -1250,6 +1178,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/how-effective-is-numerology-2025/",
+   "href": "https://mysticaldigits.com/number-synchronicities-significance/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/number-synchronicities-significance-guide/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://mysticaldigits.com/how-is-14-in-numerology/",
    "href": "https://mysticaldigits.com/angel-number-14/",
    "status": 301,
@@ -1310,6 +1246,22 @@
    "href": "https://mysticaldigits.com/life-path-number-22/",
    "status": 301,
    "location": "https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/how-is-14-in-numerology/",
+   "href": "https://mysticaldigits.com/master-numbers/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/master-numbers-44-55-66-ultimate-guide/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://mysticaldigits.com/how-is-14-in-numerology/",
+   "href": "https://mysticaldigits.com/numerology-and-creativity/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/numerology/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -1434,6 +1386,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/how-to-check-numerology-for-baby-names/",
+   "href": "https://mysticaldigits.com/master-numbers-in-numerology/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/master-numbers-exploration/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://mysticaldigits.com/how-to-interpret-astrology-signs/",
    "href": "https://mysticaldigits.com/astrology-love-compatibility-a-2024-guide/",
    "status": 301,
@@ -1446,14 +1406,6 @@
    "href": "https://mysticaldigits.com/how-to-read-horoscopes-2024-guide/",
    "status": 301,
    "location": "https://mysticaldigits.com/astrology/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/how-to-learn-numerology-free/",
-   "href": "https://mysticaldigits.com/expression-number-profiles/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology-calculators/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -1490,14 +1442,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/",
-   "href": "https://mysticaldigits.com/future-predictions-profiles/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/how-to-use-numerology-to-manifest-your-goals/",
    "href": "https://mysticaldigits.com/life-path-numerology-calculator/",
    "status": 301,
@@ -1520,6 +1464,14 @@
    "location": "https://mysticaldigits.com/life-path-number-calculator/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/",
+   "href": "https://mysticaldigits.com/master-numbers-in-numerology/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/master-numbers-exploration/",
+   "final_status": 200,
+   "final_canonical_self": null
   },
   {
    "source": "https://mysticaldigits.com/how-to-use-your-zodiac-sign-to-improve-your-life/",
@@ -1578,22 +1530,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve/",
-   "href": "https://mysticaldigits.com/how-to-calculate-house-numerology/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve/",
-   "href": "https://mysticaldigits.com/life-path-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/karmic-debt-number-13-in-past-lives/",
    "href": "https://mysticaldigits.com/advanced-numerology-for-health-and-wellness/",
    "status": 301,
@@ -1606,6 +1542,14 @@
    "href": "/karmic-debt-calculator/",
    "status": 301,
    "location": "https://mysticaldigits.com/numerology-calculators/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/karmic-lessons-profiles/",
+   "href": "/numerological-compatibility-guide/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/compatibility/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -1632,14 +1576,6 @@
    "location": null,
    "final_status": null,
    "final_canonical_self": null
-  },
-  {
-   "source": "https://mysticaldigits.com/life-path-interpretation/",
-   "href": "https://mysticaldigits.com/destiny-number-significance/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology-calculators/",
-   "final_status": 200,
-   "final_canonical_self": true
   },
   {
    "source": "https://mysticaldigits.com/life-path-interpretation/",
@@ -1686,6 +1622,14 @@
    "href": "https://mysticaldigits.com/life-path-numerology-calculator-guide/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-number-calculator/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/life-path-number-4-compatibility/",
+   "href": "https://mysticaldigits.com/marriage-compatibility-calculator/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/compatibility/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -1754,6 +1698,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+   "href": "https://mysticaldigits.com/maturity-number-revelations/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/life-path-numbers/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
    "href": "https://mysticaldigits.com/how-to-calculate-house-numerology-full-guide/",
    "status": 301,
@@ -1798,6 +1750,22 @@
    "href": "https://mysticaldigits.com/life-path-calculator/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-number-calculator/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
+   "href": "https://mysticaldigits.com/master-numbers-in-numerology/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/master-numbers-exploration/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
+   "href": "https://mysticaldigits.com/number-synchronicities-and-their-significance/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/number-synchronicities-significance-guide/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -1850,30 +1818,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/numerology-and-engagement-timing/",
-   "href": "https://mysticaldigits.com/best-way-to-calculate-numerology-number/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-and-engagement-timing/",
-   "href": "https://mysticaldigits.com/exploring-the-power-of-life-path-number-6/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-and-feng-shui/",
-   "href": "https://mysticaldigits.com/how-to-calculate-house-numerology-full-guide/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/numerology-and-gemstones/",
    "href": "/life-path-number-calculator",
    "status": 301,
@@ -1883,33 +1827,17 @@
   },
   {
    "source": "https://mysticaldigits.com/numerology-and-gemstones/",
+   "href": "/master-numbers-11-22-33",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://mysticaldigits.com/numerology-and-gemstones/",
    "href": "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways-2025-guide/",
    "status": 301,
    "location": "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-and-mindfulness/",
-   "href": "https://mysticaldigits.com/chaldean-numerology",
-   "status": 301,
-   "location": "https://mysticaldigits.com/chaldean-numerology-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-and-mindfulness/",
-   "href": "https://mysticaldigits.com/expression-number-profiles/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology-calculators/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-and-mindfulness/",
-   "href": "https://mysticaldigits.com/house-address-number-82-numerology/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/unraveling-house-number-numerology-mysteries/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -1926,6 +1854,14 @@
    "href": "https://mysticaldigits.com/life-path-numerology-calculator/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-number-calculator/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/numerology-boundary-setting/",
+   "href": "https://mysticaldigits.com/number-synchronicities-significance/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/number-synchronicities-significance-guide/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -1958,38 +1894,6 @@
    "href": "/about/",
    "status": 301,
    "location": "https://mysticaldigits.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-compatibility-how-to-determine-compatibility-using-numerology/",
-   "href": "https://mysticaldigits.com/how-to-find-my-numerology-number/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-compatibility-how-to-determine-compatibility-using-numerology/",
-   "href": "https://mysticaldigits.com/life-path-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-compatibility-how-to-determine-compatibility-using-numerology/",
-   "href": "https://mysticaldigits.com/life-path-numerology-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-conflict-resolution/",
-   "href": "https://mysticaldigits.com/life-path-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -2035,57 +1939,9 @@
   },
   {
    "source": "https://mysticaldigits.com/numerology-for-kids/",
-   "href": "https://mysticaldigits.com/embarking-on-a-journey-with-life-path-number-7/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-7/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-for-kids/",
-   "href": "https://mysticaldigits.com/embrace-your-destiny-discover-numerology-9-life-path/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-9-meaning-compatibility-2025/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-for-kids/",
-   "href": "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/how-to-read-numerology-chart/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-for-kids/",
-   "href": "https://mysticaldigits.com/how-do-you-know-what-number-you-are-in-numerology/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-numbers/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-for-kids/",
    "href": "https://mysticaldigits.com/how-does-numerology-work-with-names/",
    "status": 301,
    "location": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-for-kids/",
-   "href": "https://mysticaldigits.com/how-to-get-your-numerology-number-for-your-birthday/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-for-kids/",
-   "href": "https://mysticaldigits.com/how-to-use-numerology-to-get-rich/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -2126,14 +1982,6 @@
    "href": "https://mysticaldigits.com/how-to-calculate-house-numerology-full-guide/",
    "status": 301,
    "location": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-in-architecture-and-design/",
-   "href": "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/how-to-read-numerology-chart/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -2362,22 +2210,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/numerology-spiritual-ascension/",
-   "href": "https://mysticaldigits.com/daily-numerology-practices",
-   "status": 404,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-spiritual-ascension/",
-   "href": "https://mysticaldigits.com/how-to-learn-numerology-at-home",
-   "status": 301,
-   "location": "https://mysticaldigits.com/how-to-learn-numerology-at-home/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/numerology-spiritual-awakening/",
    "href": "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways-2025-guide/",
    "status": 301,
@@ -2434,46 +2266,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/numerology-spiritual-practices/",
-   "href": "https://mysticaldigits.com/angel-numbers-guide/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/angel-numbers/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-spiritual-practices/",
-   "href": "https://mysticaldigits.com/chaldean-numerology/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/chaldean-numerology-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-spiritual-practices/",
-   "href": "https://mysticaldigits.com/expression-number-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology-calculators/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-spiritual-practices/",
-   "href": "https://mysticaldigits.com/karmic-debt-numbers-and-their-meanings",
-   "status": 404,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://mysticaldigits.com/numerology-spiritual-practices/",
-   "href": "https://mysticaldigits.com/life-path-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/numerology-spiritual-symbols/",
    "href": "https://mysticaldigits.com/how-to-calculate-house-number-in-numerology/",
    "status": 301,
@@ -2514,6 +2306,22 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/numerology-stress-management/",
+   "href": "https://mysticaldigits.com/meditation-by-life-path/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/life-path-numbers/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/numerology-stress-management/",
+   "href": "https://mysticaldigits.com/name-numerology-calculator/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/numerology-calculators/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://mysticaldigits.com/numerology-sustainable-development/",
    "href": "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways-2025-guide/",
    "status": 301,
@@ -2542,30 +2350,6 @@
    "href": "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart/",
    "status": 301,
    "location": "https://mysticaldigits.com/how-to-read-numerology-chart/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/personality-number-impact/",
-   "href": "https://mysticaldigits.com/advanced-numerology-techniques/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/personality-number-impact/",
-   "href": "https://mysticaldigits.com/comprehensive-life-path-guide/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-numbers/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/personality-number-impact/",
-   "href": "https://mysticaldigits.com/expression-number-destiny/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology-calculators/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -2634,18 +2418,18 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://mysticaldigits.com/revealing-the-mysteries-of-19-numerology/",
+   "href": "https://mysticaldigits.com/master-numbers-in-numerology/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/master-numbers-exploration/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://mysticaldigits.com/scorpio-and-aquarius-compatibility/",
    "href": "https://mysticaldigits.com/love-compatibility-profiles/",
    "status": 301,
    "location": "https://mysticaldigits.com/compatibility/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/soul-destiny-number/",
-   "href": "https://mysticaldigits.com/how-to-calculate-your-destiny-number-and-what-it-means/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -2712,14 +2496,6 @@
    "location": "https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/star-signs-numerology-impact-guide/",
-   "href": "https://mysticaldigits.com/love-compatibility-profiles",
-   "status": 404,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
   },
   {
    "source": "https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/",
@@ -2790,6 +2566,14 @@
    "href": "https://mysticaldigits.com/karmic-debt-resolution/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-numbers/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/the-essence-of-life-path-number-eighteen/",
+   "href": "https://mysticaldigits.com/number-synchronicities-and-their-significance/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/number-synchronicities-significance-guide/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -2914,42 +2698,18 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/the-numerology-of-colors-how-to-use-colors-to-enhance-your-life/",
-   "href": "https://mysticaldigits.com/discovering-my-inner-potential-with-life-path-number-8/",
+   "source": "https://mysticaldigits.com/the-numerology-of-world-religions/",
+   "href": "https://mysticaldigits.com/master-numbers-in-love/",
    "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-8-mastery/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://mysticaldigits.com/the-numerology-of-colors-how-to-use-colors-to-enhance-your-life/",
-   "href": "https://mysticaldigits.com/embarking-on-a-journey-with-life-path-number-7/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-7/",
+   "location": "https://mysticaldigits.com/compatibility/",
    "final_status": 200,
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/the-numerology-of-colors-how-to-use-colors-to-enhance-your-life/",
-   "href": "https://mysticaldigits.com/exploring-the-power-of-life-path-number-6/",
+   "source": "https://mysticaldigits.com/the-numerology-of-world-religions/",
+   "href": "https://mysticaldigits.com/numerological-traditions-within-jewish-culture/",
    "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/the-numerology-of-colors-how-to-use-colors-to-enhance-your-life/",
-   "href": "https://mysticaldigits.com/life-path-number-9/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-9-marriage/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://mysticaldigits.com/the-numerology-of-colors-how-to-use-colors-to-enhance-your-life/",
-   "href": "https://mysticaldigits.com/life-path-numerology-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
+   "location": "https://mysticaldigits.com/numerology/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -2958,14 +2718,6 @@
    "href": "/life-path-calculator-2026/",
    "status": 301,
    "location": "https://mysticaldigits.com/numerology-calculators/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/the-numerology-of-your-past-lives-what-can-you-learn-from-your-past/",
-   "href": "https://mysticaldigits.com/a-journey-to-self-transformation-exploring-life-path-number-ten/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/the-power-of-life-path-number-1-2/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -2998,30 +2750,6 @@
    "href": "https://mysticaldigits.com/how-do-you-know-what-number-you-are-in-numerology/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-numbers/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/the-numerology-of-your-past-lives-what-can-you-learn-from-your-past/",
-   "href": "https://mysticaldigits.com/how-does-numerology-work-with-names/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/the-numerology-of-your-past-lives-what-can-you-learn-from-your-past/",
-   "href": "https://mysticaldigits.com/how-to-figure-out-numerology-number/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/the-numerology-of-your-past-lives-what-can-you-learn-from-your-past/",
-   "href": "https://mysticaldigits.com/how-to-get-your-numerology-number-for-your-birthday/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -3090,14 +2818,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number/",
-   "href": "https://mysticaldigits.com/how-to-get-your-numerology-number-for-your-birthday/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/",
    "href": "https://mysticaldigits.com/explore-your-destiny-with-numerology-by-date-of-birth/",
    "status": 301,
@@ -3150,14 +2870,6 @@
    "href": "https://mysticaldigits.com/life-path-numerology-calculator/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/the-zodiac-signs-and-their-elements/",
-   "href": "/astrology-software-guide/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/astrology/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -3230,6 +2942,14 @@
    "href": "https://mysticaldigits.com/life-path-numerology-calculator/",
    "status": 301,
    "location": "https://mysticaldigits.com/life-path-number-calculator/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://mysticaldigits.com/twosday-meaning-numerology/",
+   "href": "https://mysticaldigits.com/marriage-compatibility-calculator/",
+   "status": 301,
+   "location": "https://mysticaldigits.com/compatibility/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -3322,46 +3042,6 @@
    "final_canonical_self": true
   },
   {
-   "source": "https://mysticaldigits.com/unlocking-the-transformational-energy-of-year-six/",
-   "href": "https://mysticaldigits.com/friendship-compatibility-calculator/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/compatibility/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/unlocking-the-transformational-energy-of-year-six/",
-   "href": "https://mysticaldigits.com/house-numbers-full-guide-numerology-2025/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/unlocking-the-transformational-energy-of-year-six/",
-   "href": "https://mysticaldigits.com/life-path-numerology-calculator-guide/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-number-calculator/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/unlocking-the-transformational-energy-of-year-six/",
-   "href": "https://mysticaldigits.com/life-path-ten-self-transformation-guide-2025/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/life-path-numbers/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/unlocking-the-transformational-energy-of-year-six/",
-   "href": "https://mysticaldigits.com/love-compatibility-life-path-five-and-six/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
    "source": "https://mysticaldigits.com/unraveling-the-secrets-behind-life-path-16/",
    "href": "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart/",
    "status": 301,
@@ -3390,14 +3070,6 @@
    "href": "https://mysticaldigits.com/how-to-calculate-house-numerology-full-guide/",
    "status": 301,
    "location": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7/",
-   "href": "https://mysticaldigits.com/expression-number-profiles/",
-   "status": 301,
-   "location": "https://mysticaldigits.com/numerology-calculators/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -3563,7 +3235,15 @@
   },
   {
    "source": "https://mysticaldigits.com/zodiac-12-september-sign/",
-   "href": "/birthstone-meanings/",
+   "href": "/mercury-retrograde-survival/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://mysticaldigits.com/zodiac-12-september-sign/",
+   "href": "/natal-chart-analysis/",
    "status": 404,
    "location": null,
    "final_status": null,

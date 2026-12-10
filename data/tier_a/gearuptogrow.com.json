@@ -1,9 +1,60 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/habits/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/tools/",
+   "reason": "summary: the title asks no question"
+  },
+  {
+   "url": "https://gearuptogrow.com/focus-habit-reset/",
+   "reason": "summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/goal-achievement/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/ai-cognitive-offloading/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/health/focus-supplements/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/learning-development/chunking-method/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/daily-affirmations/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/stress-relief/",
+   "reason": "summary: the page already opens with an answer"
+  }
+ ],
  "owner": [],
- "candidates": 20,
+ "candidates": 19,
  "ymyl_pages": 2,
- "counts": {}
+ "counts": {
+  "tier_a_quick_answer_tried": 2
+ }
 }

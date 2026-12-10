@@ -1,8 +1,4 @@
 date,source,landing,sessions,new_users,key_events,channel,property
-2026-11-04,chatgpt.com,(not set),1,0,0,AI Assistant,250003756
-2026-11-04,chatgpt.com,/watch-match,1,1,0,AI Assistant,250003756
-2026-11-04,claude.ai,(not set),1,0,0,AI Assistant,250003756
-2026-11-04,claude.ai,/review/best-protein-powders-for-muscle-gain,1,1,0,AI Assistant,250003756
 2026-11-07,chatgpt.com,/running/how-to-start-running-from-scratch-the-smart-guide,1,1,0,AI Assistant,250003756
 2026-11-08,chatgpt.com,/review/adidas-adizero-evo-sl-exo,2,2,0,AI Assistant,250003756
 2026-11-08,perplexity,/review/best-running-shoes-for-heavy-runners,1,1,0,Unassigned,250003756
@@ -57,3 +53,5 @@ date,source,landing,sessions,new_users,key_events,channel,property
 2026-12-07,claude.ai,/review/best-gps-running-watches-for-marathon-beginners,1,1,0,AI Assistant,250003756
 2026-12-08,chatgpt.com,/,1,0,0,AI Assistant,250003756
 2026-12-08,chatgpt.com,/watch-match/running-iphone-smartwatch-minimal,1,0,0,AI Assistant,250003756
+2026-12-09,chatgpt.com,/watch-match/running-iphone-smartwatch-minimal,1,0,0,AI Assistant,250003756
+2026-12-09,perplexity,/review/best-running-shoes-for-heavy-runners,1,1,0,Unassigned,250003756

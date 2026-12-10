@@ -1,5 +1,5 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-26",
-    "modified": 1,
-    "share": 0.007,
-    "engine": 0
-   },
    {
     "date": "2026-11-27",
     "modified": 2,
@@ -67,49 +61,47 @@
     "modified": 4,
     "share": 0.03,
     "engine": 0
+   },
+   {
+    "date": "2026-12-09",
+    "modified": 16,
+    "share": 0.119,
+    "engine": 0
    }
   ],
   "max_share": 0.578,
   "alert": true,
   "posts": 135,
   "bulk": {
-   "date": "2026-11-30",
-   "owner_modified": 24,
-   "engine": 24,
+   "date": "2026-12-09",
+   "owner_modified": 16,
+   "engine": 0,
    "posts": 135,
-   "visible": 24,
+   "visible": 16,
    "clicks_28d": 2,
    "urls": [
-    "https://plantastichaven.com/philodendron-propagation-methods-guide/",
-    "https://plantastichaven.com/philodendron-light-requirements/",
-    "https://plantastichaven.com/philodendron-birkin/",
-    "https://plantastichaven.com/snake-plant-mushy-leaves/",
-    "https://plantastichaven.com/spider-plant-vs-dracaena/",
-    "https://plantastichaven.com/african-house-plants/",
-    "https://plantastichaven.com/spider-cactus-plant/",
-    "https://plantastichaven.com/maranta-vs-calathea/",
-    "https://plantastichaven.com/monstera-light-requirements/",
-    "https://plantastichaven.com/monstera-not-splitting/",
+    "https://plantastichaven.com/philodendron-cordatum-care/",
+    "https://plantastichaven.com/heart-shaped-leaves/",
+    "https://plantastichaven.com/can-spider-plants-live-outside/",
+    "https://plantastichaven.com/philodendron-red-emerald-care/",
     "https://plantastichaven.com/lemon-lime-philodendron-care/",
-    "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
-    "https://plantastichaven.com/philodendron-mayoi/",
-    "https://plantastichaven.com/monstera-care-guide/",
+    "https://plantastichaven.com/how-to-propagate-philodendron-selloum/",
+    "https://plantastichaven.com/houseplant-styling-tips/",
+    "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
+    "https://plantastichaven.com/snake-plant-light-requirements/",
+    "https://plantastichaven.com/monstera-watering-guide/",
+    "https://plantastichaven.com/monstera-yellow-leaves/",
+    "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/",
+    "https://plantastichaven.com/monstera-not-splitting/",
     "https://plantastichaven.com/snake-plant-yellow-leaves/",
-    "https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/",
-    "https://plantastichaven.com/pruning-spider-plants/",
-    "https://plantastichaven.com/pothos-and-philodendron-differences/",
-    "https://plantastichaven.com/snake-plant-watering-guide/",
-    "https://plantastichaven.com/houseplants-for-bathrooms/",
-    "https://plantastichaven.com/house-plant-appreciation-day/",
     "https://plantastichaven.com/houseplant-subscription-boxes/",
-    "https://plantastichaven.com/spider-plant-leaves-curling/",
-    "https://plantastichaven.com/japanese-house-plants/"
+    "https://plantastichaven.com/snake-plant-watering-guide/"
    ]
   }
  },
  "exposed": [],
  "content": {
-  "day": "2026-12-09",
+  "day": "2026-12-10",
   "year": 2026,
   "audited": 161,
   "wordpress_day": null,

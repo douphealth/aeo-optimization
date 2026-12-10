@@ -1,0 +1,42 @@
+{
+ "batches": [
+  {
+   "issue": 21,
+   "date": "2026-12-10",
+   "title": "AEO drafts 2026-12-10",
+   "items": [
+    {
+     "n": 1,
+     "id": "r-affiliatemarketingforsuc-33404-20261210",
+     "site": "affiliatemarketingforsuccess.com",
+     "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
+     "hash": "0a6ead0c0d62",
+     "source": "tier a claims",
+     "listed": "2026-12-10",
+     "state": "open"
+    },
+    {
+     "n": 2,
+     "id": "r-affiliatemarketingforsuc-853-20261210",
+     "site": "affiliatemarketingforsuccess.com",
+     "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-register-a-domain-name/",
+     "hash": "64d7bf7503ac",
+     "source": "tier a claims",
+     "listed": "2026-12-10",
+     "state": "open"
+    },
+    {
+     "n": 3,
+     "id": "r-mysticaldigits-6529-20261210",
+     "site": "mysticaldigits.com",
+     "url": "https://mysticaldigits.com/the-numerology-of-nature-how-can-we-connect-with-the-energy-of-numbers/",
+     "hash": "71048373d38b",
+     "source": "tier a claims",
+     "listed": "2026-12-10",
+     "state": "open"
+    }
+   ],
+   "updated": "2026-12-10"
+  }
+ ]
+}

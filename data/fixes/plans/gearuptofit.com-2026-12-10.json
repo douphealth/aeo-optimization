@@ -1,0 +1,66 @@
+{
+ "actions": [
+  {
+   "title": "internal_links on https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
+   "target": "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit/ | any published post on gearuptofit.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptofit.com/<post id>-2026-12-10-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+   "target": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/ | any published post on gearuptofit.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptofit.com/<post id>-2026-12-10-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
+   "target": "https://gearuptofit.com/fitness/swimming-workouts-for-runners/ | any published post on gearuptofit.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptofit.com/<post id>-2026-12-10-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://gearuptofit.com/running/heart-rate-training-for-runners/",
+   "target": "https://gearuptofit.com/running/zone-2-running-calculator/ | any published post on gearuptofit.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptofit.com/running/heart-rate-training-for-runners/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptofit.com/<post id>-2026-12-10-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  }
+ ],
+ "validation": {
+  "actions_checked": 4,
+  "errors": [],
+  "warnings": [],
+  "status": "ready"
+ }
+}

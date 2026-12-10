@@ -1,9 +1,64 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-08 (seo_copy); tried again on a later run"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-mixes-guide/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-c-section-guide/",
+   "reason": "summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://frenchyfab.com/complete-guide-french-bulldog-nutrition/",
+   "reason": "summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-puppy-nutrition/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://frenchyfab.com/blog/",
+   "reason": "summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vaccination-guide/",
+   "reason": "summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://frenchyfab.com/about-us/",
+   "reason": "summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+   "reason": "summary: no sentence of the page's own prose answers the title"
+  }
+ ],
  "owner": [],
  "candidates": 40,
  "ymyl_pages": 18,
- "counts": {}
+ "counts": {
+  "tier_a_quick_answer_tried": 5
+ }
 }

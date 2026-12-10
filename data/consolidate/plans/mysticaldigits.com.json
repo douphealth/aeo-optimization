@@ -1,5 +1,5 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "share": 0.101,
  "blockers": [],
  "clusters": [
@@ -17,12 +17,15 @@
     "published": "2024-03-31",
     "title": "Astrology Relationship Advice: 2026 Zodiac Compatibility Guide |…",
     "windows": {
-     "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+     "google": "2025-08-04..2026-12-07 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-11..2026-12-07",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (387055444)",
      "ai": "since 2026-10-03"
     },
-    "backlinks": "not checked (no backlink data in the engine)"
+    "inbound_links": 0,
+    "backlinks": "0 (Bing inbound links, 2026-12-09)"
    },
    "keeper_ok": true,
    "keeper_why": "",
@@ -42,12 +45,15 @@
       "published": "2024-04-18",
       "title": "Zodiac Compatibility: Ultimate 2026 Guide to Love & Relationships",
       "windows": {
-       "google": "2025-08-04..2026-12-06 web search only (the engine stores no image, Discover or News rows)",
+       "google": "2025-08-04..2026-12-07 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-11..2026-12-07",
        "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+       "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
        "ga4": "2026-09-09..2026-12-07 (387055444)",
        "ai": "since 2026-10-03"
       },
-      "backlinks": "not checked (no backlink data in the engine)"
+      "inbound_links": 0,
+      "backlinks": "0 (Bing inbound links, 2026-12-09)"
      },
      "similarity": {
       "cosine": 0.627,
@@ -69,6 +75,11 @@
   "not_read": [
    "index-engine saves posts but publishes no per-post record this run (state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read): its edits count as the owner's"
   ]
+ },
+ "triage_twins": {
+  "proposed": 9,
+  "in_corpus": 8,
+  "paired": 0
  },
  "pairs": 1,
  "edit_review": []

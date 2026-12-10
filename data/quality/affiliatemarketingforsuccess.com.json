@@ -1,5 +1,5 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -11,31 +11,31 @@
    {
     "date": "2026-11-28",
     "modified": 8,
-    "share": 0.101,
+    "share": 0.104,
     "engine": 0
    },
    {
     "date": "2026-11-30",
     "modified": 48,
-    "share": 0.608,
+    "share": 0.623,
     "engine": 25
    },
    {
     "date": "2026-12-01",
     "modified": 2,
-    "share": 0.025,
+    "share": 0.026,
     "engine": 0
    },
    {
     "date": "2026-12-02",
     "modified": 9,
-    "share": 0.114,
+    "share": 0.117,
     "engine": 0
    },
    {
     "date": "2026-12-03",
     "modified": 2,
-    "share": 0.025,
+    "share": 0.026,
     "engine": 0
    },
    {
@@ -47,7 +47,7 @@
    {
     "date": "2026-12-05",
     "modified": 2,
-    "share": 0.025,
+    "share": 0.026,
     "engine": 0
    },
    {
@@ -61,17 +61,23 @@
     "modified": 1,
     "share": 0.013,
     "engine": 0
+   },
+   {
+    "date": "2026-12-09",
+    "modified": 6,
+    "share": 0.078,
+    "engine": 0
    }
   ],
-  "max_share": 0.608,
+  "max_share": 0.623,
   "alert": true,
-  "posts": 79,
+  "posts": 77,
   "bulk": {
    "date": "2026-12-02",
    "owner_modified": 9,
    "engine": 0,
-   "posts": 79,
-   "visible": 8,
+   "posts": 77,
+   "visible": 6,
    "clicks_28d": 0,
    "urls": [
     "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
@@ -79,9 +85,7 @@
     "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
     "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
     "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
-    "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/"
+    "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/"
    ]
   }
  },
@@ -108,9 +112,9 @@
   }
  ],
  "content": {
-  "day": "2026-12-09",
+  "day": "2026-12-10",
   "year": 2026,
-  "audited": 95,
+  "audited": 93,
   "wordpress_day": "2026-12-09",
   "wordpress_posts": 314,
   "wordpress_complete": true,

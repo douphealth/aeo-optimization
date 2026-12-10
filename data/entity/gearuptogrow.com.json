@@ -1,12 +1,65 @@
 {
- "updated": "2026-12-03",
- "surfaces": 4,
+ "updated": "2026-12-10",
+ "surfaces": 5,
  "conflicts": [],
  "variants": {},
- "unchecked": [],
- "canonical": {
-  "name": "Gear Up to Grow",
-  "url": "https://gearuptogrow.com/"
- },
- "note": "no canonical description in sites.yaml; homepage says \"Evidence-informed productivity, habit building, focus improvement, and mental wellness guidance built around practical systems that are easier to appl\""
+ "unchecked": [
+  "https://facebook.com/gearuptogrow"
+ ],
+ "canonical": {},
+ "canonical_missing": true,
+ "same_as": [
+  "https://facebook.com/gearuptogrow",
+  "https://pinterest.com/GearUpto_Grow/"
+ ],
+ "observed": [
+  {
+   "surface": "homepage",
+   "url": "https://gearuptogrow.com/",
+   "checked": true,
+   "name": "Gear Up to Grow",
+   "description": "Evidence-informed productivity, habit building, focus improvement, and mental wellness guidance built around practical systems that are easier to apply in real life.",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://gearuptogrow.com/wp-content/uploads/2026/06/gearuptogrow-logo.webp"
+  },
+  {
+   "surface": "about",
+   "url": "https://gearuptogrow.com/about/",
+   "checked": true,
+   "name": "Gear Up to Grow",
+   "description": "Learn how Gear Up to Grow develops practical, evidence-informed guides on focus, habits, productivity, learning, and everyday resilience.",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://gearuptogrow.com/wp-content/uploads/2026/06/gearuptogrow-logo.webp"
+  },
+  {
+   "surface": "contact",
+   "url": "https://gearuptogrow.com/contact/",
+   "checked": true,
+   "name": "Gear Up to Grow",
+   "description": "Send corrections, feedback, editorial questions, or partnership inquiries related to Gear Up to Growu2019s practical guides.",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://gearuptogrow.com/wp-content/uploads/2026/06/gearuptogrow-logo.webp"
+  },
+  {
+   "surface": "profile facebook.com",
+   "url": "https://facebook.com/gearuptogrow",
+   "checked": false,
+   "status": 400
+  },
+  {
+   "surface": "profile pinterest.com",
+   "url": "https://pinterest.com/GearUpto_Grow/",
+   "checked": true,
+   "name": "",
+   "description": "Gear Up to Grow | Focus & Productivity | Practical focus and productivity guides: beat procrastination, build habits that stick, plan your week and get more done in less time. Free guides at gearuptogrow.com ⏱️",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
+  }
+ ],
+ "profiles_linking_back": [],
+ "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
 }

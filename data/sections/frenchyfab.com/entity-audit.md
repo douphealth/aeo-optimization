@@ -1,8 +1,4 @@
-_Checked 2026-12-03. Canonical: {'name': 'Frenchy Fab', 'url': 'https://frenchyfab.com/'}. no canonical description in sites.yaml; homepage says "Breed-specific French Bulldog care guides covering breathing and heat safety, feeding, training, puppy care and gear. Educational, not veterinary advi"_
+_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 
-| surface | field | theirs | canonical | owner | status |
-|---|---|---|---|---|---|
-
-Brand-name variants: none
-All clear: homepage, about-us
-Unchecked (blocked or down): none
+Surfaces: https://frenchyfab.com/, https://frenchyfab.com/about-us/
+Organization sameAs: none

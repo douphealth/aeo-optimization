@@ -1,24 +1,54 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-10",
  "surfaces": 4,
- "conflicts": [
+ "conflicts": [],
+ "variants": {},
+ "unchecked": [
+  "https://www.facebook.com/people/Plantastichavencom/100095472306721/"
+ ],
+ "canonical": {},
+ "canonical_missing": true,
+ "same_as": [
+  "https://www.facebook.com/people/Plantastichavencom/100095472306721/"
+ ],
+ "observed": [
   {
-   "surface": "homepage schema",
-   "field": "name",
-   "theirs": "Plantastic Haven",
-   "canonical": "PlantasticHaven",
-   "owner": "Eng",
+   "surface": "homepage",
    "url": "https://plantastichaven.com/",
-   "status": "open"
+   "checked": true,
+   "name": "Plantastic Haven",
+   "description": "PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and quality plants along with accessories to support indoor gardening. It is designed for all experience levels, from beginners to seasoned plant parents, aiming to help users create and maintain thriving green spaces in their homes or offices",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://plantastichaven.com/wp-content/uploads/2025/09/Plantastic-Haven-logo-1000-×-1000px-1.png"
+  },
+  {
+   "surface": "about",
+   "url": "https://plantastichaven.com/about/",
+   "checked": true,
+   "name": "Plantastic Haven",
+   "description": "PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and quality plants along with accessories to support indoor gardening. It is designed for all experience levels, from beginners to seasoned plant parents, aiming to help users create and maintain thriving green spaces in their homes or offices",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://plantastichaven.com/wp-content/uploads/2025/09/Plantastic-Haven-logo-1000-×-1000px-1.png"
+  },
+  {
+   "surface": "contact",
+   "url": "https://plantastichaven.com/contact/",
+   "checked": true,
+   "name": "Plantastic Haven",
+   "description": "PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and quality plants along with accessories to support indoor gardening. It is designed for all experience levels, from beginners to seasoned plant parents, aiming to help users create and maintain thriving green spaces in their homes or offices",
+   "founder": "",
+   "founding_year": "",
+   "logo": "https://plantastichaven.com/wp-content/uploads/2025/09/Plantastic-Haven-logo-1000-×-1000px-1.png"
+  },
+  {
+   "surface": "profile facebook.com",
+   "url": "https://www.facebook.com/people/Plantastichavencom/100095472306721/",
+   "checked": false,
+   "status": 400
   }
  ],
- "variants": {
-  "Plantastic Haven": 3
- },
- "unchecked": [],
- "canonical": {
-  "name": "PlantasticHaven",
-  "url": "https://plantastichaven.com/"
- },
- "note": "no canonical description in sites.yaml; homepage says \"PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and qual\""
+ "profiles_linking_back": [],
+ "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
 }
