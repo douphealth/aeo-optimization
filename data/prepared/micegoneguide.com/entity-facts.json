@@ -1,0 +1,19 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {
+  "name": "Mice Gone Guide",
+  "url": "https://micegoneguide.com/"
+ },
+ "about_page": {
+  "url": "https://micegoneguide.com/about/",
+  "intro": "Mice Gone Guide exists to help homeowners identify, remove, clean up after, and prevent mouse activity safely. The site focuses on practical sequencing: confirm the signs, protect health during cleanup, remove food access, trap active mice, seal entry points, and monitor for return activity. Editorial role Alexios Papaioannou is the founder and lead researcher for Mice Gone Guide. The editorial process prioritizes official safety guidance, university IPM recommendations, clear homeowner instructions, and correction of outdated or unsafe pest-control claims. What we cover Mouse identification, "
+ },
+ "proposed_entity": {},
+ "missing": [
+  "description",
+  "founder",
+  "foundingDate",
+  "sameAs"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

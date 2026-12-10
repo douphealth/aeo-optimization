@@ -1,0 +1,18 @@
+{
+ "64": {
+  "handler": "prepare.cannibalization",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "different intents (title/heading overlap 11%): no redirect; sharpen each page's angle",
+  "prepared": "data/prepared/plantastichaven.com/cannibalization-64.json",
+  "closed": false
+ },
+ "310": {
+  "handler": "prepare.entity_facts",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "found on the site: description, sameAs; About page https://plantastichaven.com/about/; still missing: founder, foundingDate",
+  "prepared": "data/prepared/plantastichaven.com/entity-facts.json",
+  "closed": false
+ }
+}

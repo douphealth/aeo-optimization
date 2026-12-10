@@ -1,0 +1,139 @@
+{
+ "updated": "2026-12-10",
+ "proposals": [
+  {
+   "url": "https://gearuptofit.com/review/adidas-adizero-boston-13/",
+   "noindex_served": false,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 169.0,
+    "bing_clicks": 5.0,
+    "ga4_sessions": 157.0
+   },
+   "proposal": "no noindex is served on /review/adidas-adizero-boston-13/: list it in the sitemap only",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://gearuptofit.com/review/brooks-ghost-17/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 90.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 169.0
+   },
+   "proposal": "lift noindex on /review/brooks-ghost-17/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/crossfit-or-weight-training/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 34.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 39.0
+   },
+   "proposal": "lift noindex on /fitness/crossfit-or-weight-training/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 25.0
+   },
+   "proposal": "lift noindex on /nutrition/the-essential-guide-to-nutrition-for-fitness-training/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/fat-protein-efficient-diet/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 72.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 6.0
+   },
+   "proposal": "lift noindex on /weight-loss/fat-protein-efficient-diet/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://gearuptofit.com/review/5k-training-plan/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 5,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   },
+   "proposal": "lift noindex on /review/5k-training-plan/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://gearuptofit.com/health/metabolic-health/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 2,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 38.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   },
+   "proposal": "lift noindex on /health/metabolic-health/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-lead-a-healthier-life/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 1,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   },
+   "proposal": "lift noindex on /fitness/how-to-lead-a-healthier-life/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  }
+ ],
+ "note": "",
+ "demand_sources": {
+  "gsc_16m": true,
+  "bing": true,
+  "ga4_90d": true
+ }
+}

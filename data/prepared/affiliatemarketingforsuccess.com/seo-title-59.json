@@ -1,0 +1,202 @@
+{
+ "updated": "2026-12-10",
+ "row": 59,
+ "proposals": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/programmatic-seo/",
+   "current": "Programmatic SEO for Affiliate Sites: An Evidence-Led Quality Guide",
+   "title": "Programmatic SEO for Affiliate Sites",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/seo/programmatic-seo/",
+    "decision": "set",
+    "note": "{\"title\": \"Programmatic SEO for Affiliate Sites\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/seo/programmatic-seo/ \"title=Programmatic SEO for Affiliate Sites\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/writesonic-review/",
+   "current": "Writesonic Review: AI Writing, Chat, and Marketing Content for Busy Teams",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/",
+   "current": "SEOWriting.ai review: AI SEO content quality, limits, and best use cases",
+   "title": "SEOWriting.ai review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/",
+    "decision": "set",
+    "note": "{\"title\": \"SEOWriting.ai review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/ \"title=SEOWriting.ai review\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
+   "current": "NeuronWriter Review 2026: NLP Content Scoring, Pricing & Alternatives",
+   "title": "NeuronWriter Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
+    "decision": "set",
+    "note": "{\"title\": \"NeuronWriter Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/review/neuronwriter-review/ \"title=NeuronWriter Review 2026\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
+   "current": "MarketMuse Review: Content Strategy, Topic Authority, and Prioritization for Serious SEO Teams",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/",
+   "current": "INK Review 2026: AI Writing & SEO Content Optimization, Re-Evaluated",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
+   "current": "Copy.ai Review: AI Copywriting and Go-to-Market Workflows for Marketing Teams",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
+   "current": "Bramework Review: AI Blog Writing for Long-Form Content and SEO Workflows",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
+   "current": "Blogify AI review: quality, automation, risks, and affiliate SEO fit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/",
+   "current": "Affiliate Marketing ROI: How to Measure Profitability Without False Benchmarks",
+   "title": "Affiliate Marketing ROI",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/",
+    "decision": "set",
+    "note": "{\"title\": \"Affiliate Marketing ROI\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/ \"title=Affiliate Marketing ROI\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
+   "current": "How to Actually Make Money Online with AI in 2026 (A Realistic Guide, No Hype) | Affiliate Marketing",
+   "title": "How to Actually Make Money Online with AI in 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
+    "decision": "set",
+    "note": "{\"title\": \"How to Actually Make Money Online with AI in 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/ \"title=How to Actually Make Money Online with AI in 2026\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
+   "current": "Shopify Affiliate Marketing: How to Launch, Recruit, Track, and Improve a Store Affiliate Program",
+   "title": "Shopify Affiliate Marketing",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
+    "decision": "set",
+    "note": "{\"title\": \"Shopify Affiliate Marketing\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/ \"title=Shopify Affiliate Marketing\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/",
+   "current": "Affiliate landing page blueprint: trust, conversion, and revenue optimization",
+   "title": "Affiliate landing page blueprint",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/",
+    "decision": "set",
+    "note": "{\"title\": \"Affiliate landing page blueprint\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/ \"title=Affiliate landing page blueprint\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+   "current": "Best AI Writing Tools for Affiliate Marketers (2026): Compared by Workflow",
+   "title": "Best AI Writing Tools for Affiliate Marketers (2026)",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+    "decision": "set",
+    "note": "{\"title\": \"Best AI Writing Tools for Affiliate Marketers (2026)\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/ \"title=Best AI Writing Tools for Affiliate Marketers (2026)\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
+   "current": "AI Affiliate Marketing 2026: Strategies for SEO, AEO & Publisher Trust | Affiliate Marketing",
+   "title": "AI Affiliate Marketing 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
+    "decision": "set",
+    "note": "{\"title\": \"AI Affiliate Marketing 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/ \"title=AI Affiliate Marketing 2026\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+   "current": "How to Make Money with Affiliate Marketing 2026: Complete $10K/Month Blueprint",
+   "title": "How to Make Money with Affiliate Marketing 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+    "decision": "set",
+    "note": "{\"title\": \"How to Make Money with Affiliate Marketing 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/ \"title=How to Make Money with Affiliate Marketing 2026\""
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
+   "current": "Affiliate Marketing Strategies (2026): 9 Systems of Affiliate Growth",
+   "title": "Affiliate Marketing Strategies (2026)",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
+    "decision": "set",
+    "note": "{\"title\": \"Affiliate Marketing Strategies (2026)\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/ \"title=Affiliate Marketing Strategies (2026)\""
+  }
+ ]
+}

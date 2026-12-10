@@ -1,0 +1,50 @@
+{
+ "307": {
+  "handler": "helper.inspect",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "Code Snippets executes no snippets on efficientgptprompts.com (CODE_SNIPPETS_SAFE_MODE in wp-config.php or a code_snippets/execute_snippets filter is on): the AEO helper and the site's own 47 active snippets do not run; snippet-based noindex, redirects and dates are not served. Upgrading the helper cannot fix this: switch safe mode off or remove the filter, then dispatch `aeo helper inspect`",
+  "prepared": "data/helper/efficientgptprompts.com-status.json",
+  "closed": false
+ },
+ "228": {
+  "handler": "prepare.article_schema",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "Article JSON-LD prepared for 7 of 7 page(s)",
+  "prepared": "data/prepared/efficientgptprompts.com/article-schema-228.json",
+  "closed": false
+ },
+ "130": {
+  "handler": "prepare.cannibalization",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "different intents (title/heading overlap 3%): no redirect; sharpen each page's angle",
+  "prepared": "data/prepared/efficientgptprompts.com/cannibalization-130.json",
+  "closed": false
+ },
+ "317": {
+  "handler": "prepare.entity_facts",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "found on the site: description, sameAs; About page https://efficientgptprompts.com/about/; still missing: founder, foundingDate",
+  "prepared": "data/prepared/efficientgptprompts.com/entity-facts.json",
+  "closed": false
+ },
+ "51": {
+  "handler": "prepare.og_image",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "og:image proposed for 20 of 20 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json",
+  "closed": false
+ },
+ "229": {
+  "handler": "prepare.og_image",
+  "day": "2026-12-10",
+  "status": "partial",
+  "summary": "og:image proposed for 0 of 7 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/efficientgptprompts.com/og-image-229.json",
+  "closed": false
+ }
+}

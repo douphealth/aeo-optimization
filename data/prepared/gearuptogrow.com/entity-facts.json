@@ -1,0 +1,29 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {
+  "name": "Gear Up to Grow",
+  "description": "Evidence-informed productivity, habit building, focus improvement, and mental wellness guidance built around practical systems that are easier to apply in real life.",
+  "logo": "https://gearuptogrow.com/wp-content/uploads/2026/06/gearuptogrow-logo.webp",
+  "url": "https://gearuptogrow.com/",
+  "sameAs": [
+   "https://facebook.com/gearuptogrow",
+   "https://pinterest.com/GearUpto_Grow/"
+  ]
+ },
+ "about_page": {
+  "url": "https://gearuptogrow.com/about/",
+  "intro": "Gear Up to Grow publishes evidence-informed, field-tested guides for knowledge workers, researchers, software engineers, students, and busy adults who want clearer daily planning, deeper focus, resilient habits, and calmer day-to-day recovery. Direct Publication Purpose Our Mission: To bridge the gap between academic cognitive psychology and real-world execution. We translate peer-reviewed behavioral science into low-friction, reproducible systems that work reliably on ordinary, exhausting days — without toxic positivity, unsustainable morning rituals, or unsubstantiated biohacking fads. The C"
+ },
+ "proposed_entity": {
+  "description": "Evidence-informed productivity, habit building, focus improvement, and mental wellness guidance built around practical systems that are easier to apply in real life.",
+  "sameAs": [
+   "https://facebook.com/gearuptogrow",
+   "https://pinterest.com/GearUpto_Grow/"
+  ]
+ },
+ "missing": [
+  "founder",
+  "foundingDate"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

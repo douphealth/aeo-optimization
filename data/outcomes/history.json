@@ -2,22 +2,19 @@
  {
   "day": "2026-12-10",
   "open": 176,
-  "owner": 25,
+  "owner": 54,
   "unrouted": 0,
-  "rate": 0.142,
+  "rate": 0.307,
   "by_execution": {
-   "HUMAN_APPROVAL_REQUIRED": 72,
-   "BLOCKED_DEPENDENCY": 5,
-   "AUTO_PREPARE": 27,
+   "HUMAN_APPROVAL_REQUIRED": 116,
+   "AUTO_PREPARE": 1,
    "MONITOR": 34,
-   "AUTO_EXECUTE": 25,
-   "AUTO_VALIDATE": 3,
-   "AUTO_RESEARCH": 10
+   "AUTO_EXECUTE": 25
   },
   "closed_7d": {
-   "engine": 3,
+   "engine": 5,
    "owner": 0,
-   "unknown": 59,
+   "unknown": 60,
    "housekeeping": 14,
    "autonomous_rate": 1.0
   }

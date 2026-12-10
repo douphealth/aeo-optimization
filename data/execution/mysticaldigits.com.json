@@ -1,0 +1,42 @@
+{
+ "315": {
+  "handler": "prepare.entity_facts",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "found on the site: no canonical fact; About page https://mysticaldigits.com/about/; still missing: description, founder, foundingDate, sameAs",
+  "prepared": "data/prepared/mysticaldigits.com/entity-facts.json",
+  "closed": false
+ },
+ "50": {
+  "handler": "prepare.one_h1",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "H1->H2 diff for 2 of 3 page(s)",
+  "prepared": "data/prepared/mysticaldigits.com/one-h1-50.json",
+  "closed": false
+ },
+ "49": {
+  "handler": "prepare.seo_title",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "16 of 20 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "prepared": "data/prepared/mysticaldigits.com/seo-title-49.json",
+  "closed": false
+ },
+ "286": {
+  "handler": "research.sitemap_drops",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "3 URL(s) out of the sitemap, 3 fetched this run; causes: 3 noindex. Most demand: /astrology-and-numerology-compatibility (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 6 sessions (90 d)); /attitude-number-insights (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 4 sessions (90 d)); /astrology-and-life-purpose (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 3 sessions (90 d))",
+  "prepared": "data/research/mysticaldigits.com/sitemap-drops.json",
+  "closed": false
+ },
+ "225": {
+  "handler": "validate.refetch",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "re-fetched 2026-12-10: all 1 page(s) show the claimed state (validate.refetch)",
+  "prepared": "data/research/mysticaldigits.com/validate-225.json",
+  "closed": true
+ }
+}

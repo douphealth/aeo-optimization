@@ -1,0 +1,27 @@
+{
+ "updated": "2026-12-10",
+ "row": 37,
+ "proposals": [
+  {
+   "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+   "current": "How Fast Do Mice Reproduce? Litters, Gestation & Infestation Growth",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false
+  },
+  {
+   "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+   "current": "How to Clean Up Mouse Droppings Safely: Do Not Vacuum First | Mice Gone Guide",
+   "title": "How to Clean Up Mouse Droppings Safely: Do Not Vacuum First",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+    "decision": "set",
+    "note": "{\"title\": \"How to Clean Up Mouse Droppings Safely: Do Not Vacuum First\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://micegoneguide.com/how-to-remove-mice-droppings-safely/ \"title=How to Clean Up Mouse Droppings Safely: Do Not Vacuum First\""
+  }
+ ]
+}

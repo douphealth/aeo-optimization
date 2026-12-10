@@ -1,0 +1,68 @@
+{
+ "updated": "2026-12-10",
+ "row": 38,
+ "patches": [
+  {
+   "url": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/#article",
+    "mainEntityOfPage": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
+    "headline": "Steel Wool vs Copper Mesh for Mice: Durability, Rust & Best Use",
+    "publisher": {
+     "@id": "https://micegoneguide.com/#organization"
+    },
+    "datePublished": "2026-06-12",
+    "dateModified": "2026-11-30",
+    "author": {
+     "@type": "Person",
+     "name": "Alexios Papaioannou"
+    },
+    "image": "https://micegoneguide.com/wp-content/uploads/2026/08/eco-friendly-mouse-proofing-materials.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image"
+  },
+  {
+   "url": "https://micegoneguide.com/mouse-removal/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://micegoneguide.com/mouse-removal/#article",
+    "mainEntityOfPage": "https://micegoneguide.com/mouse-removal/",
+    "headline": "Mouse Removal: Find Your Next Step",
+    "publisher": {
+     "@id": "https://micegoneguide.com/#organization"
+    },
+    "datePublished": "2026-04-25",
+    "dateModified": "2026-11-30",
+    "author": {
+     "@type": "Person",
+     "name": "Alexios Papaioannou"
+    },
+    "image": "https://micegoneguide.com/wp-content/uploads/2026/08/mouse-removal-hero.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image"
+  },
+  {
+   "url": "https://micegoneguide.com/mouse-elimination-plan/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://micegoneguide.com/mouse-elimination-plan/#article",
+    "mainEntityOfPage": "https://micegoneguide.com/mouse-elimination-plan/",
+    "headline": "Find the source of the mouse problem — then close the path back in.",
+    "publisher": {
+     "@id": "https://micegoneguide.com/#organization"
+    },
+    "datePublished": "2026-04-25",
+    "dateModified": "2026-12-03",
+    "author": {
+     "@type": "Person",
+     "name": "Alexios Papaioannou"
+    }
+   },
+   "why": "built only from the page's own title, H1, dates, author and image"
+  }
+ ]
+}

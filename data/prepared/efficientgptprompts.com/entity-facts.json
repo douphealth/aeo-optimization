@@ -1,0 +1,27 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {
+  "name": "Alexios Papaioannou",
+  "description": "Founder and lead editor of EfficientGPTPrompts, focused on practical AI prompt templates, business workflow systems, SEO briefs, landing pages, sales emails, offer positioning, and prompt-quality standards. Editorial work prioritizes clear inputs, usable output formats, realistic constraints, and transparent limitations.",
+  "logo": "https://efficientgptprompts.com/#/schema/person/image/",
+  "sameAs": [
+   "https://efficientgptprompts.com/about/"
+  ],
+  "url": "https://efficientgptprompts.com/"
+ },
+ "about_page": {
+  "url": "https://efficientgptprompts.com/about/",
+  "intro": "About EfficientGPTPrompts Enterprise-Grade Prompt Workflows for Business Execution EfficientGPTPrompts is a founder-led, curated prompt and workflow library established in 2024. We specialize in engineering rigorous, repeatable AI instructions for founders, marketers, agencies, consultants, and ecommerce brands. Our Mission Most AI prompts are written for hobbyists and produce generic, thin outputs. EfficientGPTPrompts was built to treat AI instructions as standard operating procedures (SOPs). Every prompt in our library is engineered with strict constraints, specific business context, clear o"
+ },
+ "proposed_entity": {
+  "description": "Founder and lead editor of EfficientGPTPrompts, focused on practical AI prompt templates, business workflow systems, SEO briefs, landing pages, sales emails, offer positioning, and prompt-quality standards. Editorial work prioritizes clear inputs, usable output formats, realistic constraints, and transparent limitations.",
+  "sameAs": [
+   "https://efficientgptprompts.com/about/"
+  ]
+ },
+ "missing": [
+  "founder",
+  "foundingDate"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

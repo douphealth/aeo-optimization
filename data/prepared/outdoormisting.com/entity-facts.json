@@ -1,0 +1,13 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {},
+ "about_page": {},
+ "proposed_entity": {},
+ "missing": [
+  "description",
+  "founder",
+  "foundingDate",
+  "sameAs"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

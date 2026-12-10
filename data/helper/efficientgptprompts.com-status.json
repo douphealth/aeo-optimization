@@ -1,0 +1,129 @@
+{
+ "ping": 200,
+ "helper_answers": true,
+ "rest_namespaces": 45,
+ "aeo_v1": "loads",
+ "wpcode_rest": [],
+ "plugins_active": 26,
+ "plugins_flagged": [
+  {
+   "name": "BackWPup",
+   "author": "BackWPup – WordPress Backup &amp; Restore Plugin",
+   "description": "WordPress Backup Plugin"
+  },
+  {
+   "name": "Code Snippets",
+   "author": "Code Snippets Pro",
+   "description": "An easy, clean, and simple way to run code snippets on your site. No need to edit your theme's functions.php file again!"
+  },
+  {
+   "name": "Disable Comments",
+   "author": "WPDeveloper",
+   "description": "Allows administrators to globally disable comments on their site. Comments can be disabled according to post type. You could bulk delete comments using Tools."
+  },
+  {
+   "name": "LiteSpeed Cache",
+   "author": "LiteSpeed Technologies",
+   "description": "High-performance page caching and site optimization from LiteSpeed"
+  },
+  {
+   "name": "ShortPixel Image Optimizer",
+   "author": "ShortPixel - Convert WebP/AVIF &amp; Optimize Images",
+   "description": "ShortPixel optimizes images automatically, while guarding the quality of your images. Check your Settings &gt; ShortPixel page on how to start optimizing your image library and make your website load "
+  },
+  {
+   "name": "Speculative Loading",
+   "author": "WordPress Performance Team",
+   "description": "Enables browsers to speculatively prerender or prefetch pages to achieve near-instant loads based on user interaction."
+  },
+  {
+   "name": "UpdraftPlus - Backup/Restore",
+   "author": "TeamUpdraft, DavidAnderson",
+   "description": "Backup and restore: take backups locally, or backup to Amazon S3, Dropbox, Google Drive, Rackspace, (S)FTP, WebDAV &amp; email, on automatic schedules."
+  },
+  {
+   "name": "Vibe AI – MCP Server for WordPress, works with Claude, ChatGPT &amp; other AI MCP agents",
+   "author": "SeedProd",
+   "description": "Connect any AI assistant to your WordPress site. Manage content, edit themes, and automate site tasks with Claude, ChatGPT, Cursor &amp; more via MCP."
+  },
+  {
+   "name": "WPCode Lite",
+   "author": "WPCode",
+   "description": "Easily add code snippets in WordPress. Insert scripts to the header and footer, add PHP code snippets with conditional logic, insert ads pixel, custom content, and more."
+  }
+ ],
+ "snippets": {
+  "active": 47,
+  "total": 190
+ },
+ "front_end": "front-end check: 1 of 9 snippets that print an HTML id show on the home page or newest post",
+ "snippets_routes_missing": [
+  {
+   "id": 112,
+   "name": "PROBE v2 reader 20260822",
+   "scope": "global",
+   "routes_missing": [
+    "egp-probe/v2"
+   ]
+  },
+  {
+   "id": 117,
+   "name": "EGP Fix Robots [2026-08-23]",
+   "scope": "global",
+   "routes_missing": [
+    "egp/v1"
+   ]
+  },
+  {
+   "id": 119,
+   "name": "EGP Robots Fix Trigger [2026-08-23]",
+   "scope": "global",
+   "routes_missing": [
+    "egp/v1"
+   ]
+  },
+  {
+   "id": 123,
+   "name": "Hermes EGP capability probe 20260824",
+   "scope": "global",
+   "routes_missing": [
+    "hermes-probe/v1"
+   ]
+  },
+  {
+   "id": 131,
+   "name": "Hermes Ops: UpdraftPlus backup bridge v2 2026-08-30",
+   "scope": "global",
+   "routes_missing": [
+    "hermes-ops/v1"
+   ]
+  },
+  {
+   "id": 199,
+   "name": "Index Engine helper",
+   "scope": "global",
+   "routes_missing": [
+    "index-engine/v1"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "EfficientGPTPrompts Premium Email Capture",
+   "scope": "global",
+   "routes_missing": [
+    "egp/v1"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "EGP Live Delivery Override",
+   "scope": "global",
+   "routes_missing": [
+    "egp/v1"
+   ]
+  }
+ ],
+ "domain": "efficientgptprompts.com",
+ "updated": "2026-12-10",
+ "root_cause": "the AEO helper answers"
+}

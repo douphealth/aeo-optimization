@@ -1,0 +1,48 @@
+{
+ "updated": "2026-12-10",
+ "urls": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 22.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 15.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   }
+  }
+ ],
+ "causes": {
+  "noindex": 2
+ },
+ "demand_sources": {
+  "gsc_16m": true,
+  "bing": true,
+  "ga4_90d": true
+ },
+ "note": "read-only: live fetch and WordPress REST status; nothing was changed. Only engine records, trust and utility pages count as on purpose (C24.F); a noindex, 404 or redirect stays the owner's to confirm."
+}

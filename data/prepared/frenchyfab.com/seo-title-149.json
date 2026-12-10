@@ -1,0 +1,76 @@
+{
+ "updated": "2026-12-10",
+ "row": 149,
+ "proposals": [
+  {
+   "url": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+   "current": "Foods French Bulldogs Cannot Eat: Toxic Foods, Risky Treats, and What to Do",
+   "title": "Foods French Bulldogs Cannot Eat",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+    "decision": "set",
+    "note": "{\"title\": \"Foods French Bulldogs Cannot Eat\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/what-can-french-bulldogs-not-eat/ \"title=Foods French Bulldogs Cannot Eat\""
+  },
+  {
+   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+   "current": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",
+   "title": "Best Harness for a French Bulldog That Pulls",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Harness for a French Bulldog That Pulls\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/ \"title=Best Harness for a French Bulldog That Pulls\""
+  },
+  {
+   "url": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
+   "current": "Best Dog Food for French Bulldogs: How to Compare Diets and Ingredients",
+   "title": "Best Dog Food for French Bulldogs",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Dog Food for French Bulldogs\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/best-dog-foods-for-french-bulldogs/ \"title=Best Dog Food for French Bulldogs\""
+  },
+  {
+   "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+   "current": "Are French Bulldogs Hypoallergenic? The Honest Answer | Frenchy Fab",
+   "title": "Are French Bulldogs Hypoallergenic? The Honest Answer",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+    "decision": "set",
+    "note": "{\"title\": \"Are French Bulldogs Hypoallergenic? The Honest Answer\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/are-french-bulldogs-hypoallergenic/ \"title=Are French Bulldogs Hypoallergenic? The Honest Answer\""
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/",
+   "current": "French Bulldog Genetic Testing: DNA Tests, Health Screening, and Breeder Questions",
+   "title": "French Bulldog Genetic Testing",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/",
+    "decision": "set",
+    "note": "{\"title\": \"French Bulldog Genetic Testing\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/ \"title=French Bulldog Genetic Testing\""
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {
+  "name": "Frenchy Fab",
+  "logo": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
+  "url": "https://frenchyfab.com/",
+  "sameAs": [
+   "https://www.instagram.com/frenchyfab1/"
+  ]
+ },
+ "about_page": {
+  "url": "https://frenchyfab.com/about/",
+  "intro": "About Frenchy Fab Frenchy Fab is a founder-led publication by Alexios Papaioannou . French Bulldog care that stays practical, careful, and owner-first. Frenchy Fab helps French Bulldog owners make better everyday decisions about feeding, heat safety, breathing risk, grooming, puppy care , training, and gear. The site is educational, not a substitute for veterinary diagnosis or treatment. Trust and editorial links Editorial policy Review methodology Contact Frenchy Fab Frenchy Fab is a practical French Bulldog care resource built for owners who want calm, useful answers before small issues turn"
+ },
+ "proposed_entity": {
+  "sameAs": [
+   "https://www.instagram.com/frenchyfab1/"
+  ]
+ },
+ "missing": [
+  "description",
+  "founder",
+  "foundingDate"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

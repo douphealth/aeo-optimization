@@ -1,0 +1,42 @@
+{
+ "313": {
+  "handler": "prepare.entity_facts",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "found on the site: description, foundingDate, sameAs; About page https://affiliatemarketingforsuccess.com/about-us/; still missing: founder",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/entity-facts.json",
+  "closed": false
+ },
+ "59": {
+  "handler": "prepare.seo_title",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "11 of 17 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/seo-title-59.json",
+  "closed": false
+ },
+ "258": {
+  "handler": "research.noindex",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "24 post(s) checked: noindex served on 21, not on 3, 0 not judged; 24 per-URL proposals",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/noindex-lift.json",
+  "closed": false
+ },
+ "265": {
+  "handler": "research.noindex",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "24 post(s) checked: noindex served on 21, not on 3, 0 not judged; 24 per-URL proposals",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/noindex-lift.json",
+  "closed": false
+ },
+ "285": {
+  "handler": "research.sitemap_drops",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "2 URL(s) out of the sitemap, 2 fetched this run; causes: 2 noindex. Most demand: /review/kinsta-wordpress-hosting-review (Google 0 clicks/22 impr. (16 mo), Bing 0 clicks, GA4 20 sessions (90 d)); /review/writesonic-vs-seowriting-ai (Google 0 clicks/15 impr. (16 mo), Bing 0 clicks, GA4 17 sessions (90 d))",
+  "prepared": "data/research/affiliatemarketingforsuccess.com/sitemap-drops.json",
+  "closed": false
+ }
+}

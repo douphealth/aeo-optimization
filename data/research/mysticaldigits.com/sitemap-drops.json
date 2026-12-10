@@ -1,0 +1,65 @@
+{
+ "updated": "2026-12-10",
+ "urls": [
+  {
+   "url": "https://mysticaldigits.com/astrology-and-numerology-compatibility",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/astrology-and-numerology-compatibility/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/attitude-number-insights",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/attitude-number-insights/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/astrology-and-life-purpose",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/astrology-and-life-purpose/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  }
+ ],
+ "causes": {
+  "noindex": 3
+ },
+ "demand_sources": {
+  "gsc_16m": true,
+  "bing": true,
+  "ga4_90d": true
+ },
+ "note": "read-only: live fetch and WordPress REST status; nothing was changed. Only engine records, trust and utility pages count as on purpose (C24.F); a noindex, 404 or redirect stays the owner's to confirm."
+}

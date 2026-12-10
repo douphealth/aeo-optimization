@@ -1,0 +1,65 @@
+{
+ "updated": "2026-12-10",
+ "urls": [
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/chronic-stress",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 1.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/self-improvement",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptogrow.com/personal-development/self-improvement/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 2.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/gratitude-power",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptogrow.com/mental-wellness/gratitude-power/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  }
+ ],
+ "causes": {
+  "noindex": 3
+ },
+ "demand_sources": {
+  "gsc_16m": true,
+  "bing": true,
+  "ga4_90d": true
+ },
+ "note": "read-only: live fetch and WordPress REST status; nothing was changed. Only engine records, trust and utility pages count as on purpose (C24.F); a noindex, 404 or redirect stays the owner's to confirm."
+}

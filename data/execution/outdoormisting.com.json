@@ -1,0 +1,18 @@
+{
+ "67": {
+  "handler": "prepare.cannibalization",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "different intents (title/heading overlap 23%): no redirect; sharpen each page's angle",
+  "prepared": "data/prepared/outdoormisting.com/cannibalization-67.json",
+  "closed": false
+ },
+ "316": {
+  "handler": "prepare.entity_facts",
+  "day": "2026-12-10",
+  "status": "partial",
+  "summary": "found on the site: no canonical fact; no About page readable; still missing: description, founder, foundingDate, sameAs",
+  "prepared": "data/prepared/outdoormisting.com/entity-facts.json",
+  "closed": false
+ }
+}

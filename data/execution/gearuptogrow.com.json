@@ -1,0 +1,26 @@
+{
+ "236": {
+  "handler": "prepare.article_schema",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "Article JSON-LD prepared for 1 of 1 page(s)",
+  "prepared": "data/prepared/gearuptogrow.com/article-schema-236.json",
+  "closed": false
+ },
+ "312": {
+  "handler": "prepare.entity_facts",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "found on the site: description, sameAs; About page https://gearuptogrow.com/about/; still missing: founder, foundingDate",
+  "prepared": "data/prepared/gearuptogrow.com/entity-facts.json",
+  "closed": false
+ },
+ "283": {
+  "handler": "research.sitemap_drops",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "3 URL(s) out of the sitemap, 3 fetched this run; causes: 3 noindex. Most demand: /mental-wellness/chronic-stress (Google 0 clicks/1 impr. (16 mo), Bing 0 clicks, GA4 8 sessions (90 d)); /personal-development/self-improvement (Google 0 clicks/2 impr. (16 mo), Bing 0 clicks, GA4 5 sessions (90 d)); /mental-wellness/gratitude-power (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 5 sessions (90 d))",
+  "prepared": "data/research/gearuptogrow.com/sitemap-drops.json",
+  "closed": false
+ }
+}

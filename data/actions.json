@@ -180,7 +180,7 @@
   "site": "efficientgptprompts.com",
   "action": "drop \"| EfficientGPTPrompts\" from the SEO title template (fixes 24 titles over 65 characters at once)",
   "source": "seo:template",
-  "owner": "grouped",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -195,17 +195,12 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "helper: seo_title needs the AEO helper on this site",
-  "grouped_into": 307,
-  "execution": "BLOCKED_DEPENDENCY",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
   "state": "proposed",
-  "validation": "the dependency's row closes",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   307
-  ]
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 11,
@@ -642,7 +637,7 @@
   "site": "gearuptofit.com",
   "action": "shorten the title on 360 new/updated page(s), e.g. /weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -655,7 +650,7 @@
   "unit": "pages",
   "basis": "360 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
   "history": [
    {
@@ -1037,14 +1032,15 @@
    "https://gearuptofit.com/health/supplements/ranking-the-best-iron-supplement-for-women/",
    "https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts/"
   ],
-  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
-  "execution": "AUTO_PREPARE",
+  "route": "engine prepare.seo_title 2026-12-10: 19 of 20 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.seo_title",
   "risk": "low",
   "state": "proposed",
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "prepared": "data/prepared/gearuptofit.com/seo-title-27.json"
  },
  {
   "id": 28,
@@ -1242,7 +1238,7 @@
   "site": "micegoneguide.com",
   "action": "shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1255,13 +1251,13 @@
   "unit": "pages",
   "basis": "2 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "urls": [
    "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
    "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
   ],
-  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
+  "route": "engine prepare.seo_title 2026-12-10: 1 of 2 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "history": [
    {
     "day": "2026-12-03",
@@ -1269,20 +1265,21 @@
     "link": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
    }
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.seo_title",
   "risk": "low",
   "state": "proposed",
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "prepared": "data/prepared/micegoneguide.com/seo-title-37.json"
  },
  {
   "id": 38,
   "site": "micegoneguide.com",
   "action": "add Article/BlogPosting schema on 3 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1295,7 +1292,7 @@
   "unit": "pages",
   "basis": "3 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "history": [
    {
@@ -1314,14 +1311,15 @@
    "https://micegoneguide.com/mouse-removal/",
    "https://micegoneguide.com/mouse-elimination-plan/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.article_schema",
   "risk": "low",
   "state": "proposed",
   "validation": "Article/BlogPosting JSON-LD per page from the page's own fields",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.article_schema (prepare, read-only) before anyone decides"
+  "route": "engine prepare.article_schema 2026-12-10: Article JSON-LD prepared for 3 of 3 page(s)",
+  "prepared": "data/prepared/micegoneguide.com/article-schema-38.json"
  },
  {
   "id": 39,
@@ -1493,7 +1491,7 @@
   "site": "mysticaldigits.com",
   "action": "shorten the title on 116 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1506,7 +1504,7 @@
   "unit": "pages",
   "basis": "116 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
   "history": [
    {
@@ -1644,21 +1642,22 @@
    "https://mysticaldigits.com/the-essence-and-significance-of-numerology-number-four-revealed/",
    "https://mysticaldigits.com/numerology-number-meanings-1-9/"
   ],
-  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
-  "execution": "AUTO_PREPARE",
+  "route": "engine prepare.seo_title 2026-12-10: 16 of 20 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.seo_title",
   "risk": "low",
   "state": "proposed",
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "prepared": "data/prepared/mysticaldigits.com/seo-title-49.json"
  },
  {
   "id": 50,
   "site": "mysticaldigits.com",
   "action": "use exactly one H1 on 3 new/updated page(s), e.g. /the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1671,7 +1670,7 @@
   "unit": "pages",
   "basis": "3 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "history": [
    {
@@ -1685,21 +1684,22 @@
    "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
    "https://mysticaldigits.com/numerology-love-meter-calculator/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.one_h1",
   "risk": "low",
   "state": "proposed",
   "validation": "an H1->H2 diff per page that has more than one H1",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.one_h1 (prepare, read-only) before anyone decides"
+  "route": "engine prepare.one_h1 2026-12-10: H1->H2 diff for 2 of 3 page(s)",
+  "prepared": "data/prepared/mysticaldigits.com/one-h1-50.json"
  },
  {
   "id": 51,
   "site": "efficientgptprompts.com",
   "action": "fix og:image on 38 new/updated page(s), e.g. /ya-horror-story-ideas/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1712,7 +1712,7 @@
   "unit": "pages",
   "basis": "38 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
   "history": [
    {
@@ -1772,21 +1772,22 @@
    "https://efficientgptprompts.com/long-distance-relationship-challenges/",
    "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.og_image",
   "risk": "low",
   "state": "proposed",
   "validation": "a proposed og:image per page from its featured image (REST read)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
+  "route": "engine prepare.og_image 2026-12-10: og:image proposed for 20 of 20 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json"
  },
  {
   "id": 52,
   "site": "efficientgptprompts.com",
   "action": "shorten the title on 11 new/updated page(s), e.g. /the-future-of-work-in-the-digital-age/",
   "source": "publish-to-index",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1799,7 +1800,7 @@
   "unit": "pages",
   "basis": "11 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "history": [
    {
@@ -1832,17 +1833,14 @@
    "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
    "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/"
   ],
-  "route": "helper: seo_title needs the AEO helper on this site",
-  "grouped_into": 307,
-  "execution": "BLOCKED_DEPENDENCY",
-  "handler": "",
-  "risk": "medium",
+  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.seo_title",
+  "risk": "low",
   "state": "proposed",
-  "validation": "the dependency's row closes",
+  "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   307
-  ]
+  "execution_since": "2026-12-10"
  },
  {
   "id": 53,
@@ -1969,7 +1967,7 @@
   "site": "affiliatemarketingforsuccess.com",
   "action": "shorten the title on 17 new/updated page(s), e.g. /seo/programmatic-seo/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-29",
   "done": "",
@@ -1982,7 +1980,7 @@
   "unit": "pages",
   "basis": "17 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
   "history": [
    {
@@ -2015,14 +2013,15 @@
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/"
   ],
-  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
-  "execution": "AUTO_PREPARE",
+  "route": "engine prepare.seo_title 2026-12-10: 11 of 17 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.seo_title",
   "risk": "low",
   "state": "proposed",
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/seo-title-59.json"
  },
  {
   "id": 60,
@@ -2091,7 +2090,7 @@
   "site": "plantastichaven.com",
   "action": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check.",
   "source": "gsc:cannibalization",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -2103,16 +2102,17 @@
   "unit": "clicks/28d",
   "basis": "plan: est. 25 clicks/28d at 40% conf. (2 URLs share 621 impr.: /philodendron-propagation-methods-guide/ 23%, /how-to-st)",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.cannibalization",
   "risk": "low",
   "state": "proposed",
   "validation": "an intent check of the competing pages and a proposed redirect map (proposal only)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.cannibalization (prepare, read-only) before anyone decides"
+  "route": "engine prepare.cannibalization 2026-12-10: different intents (title/heading overlap 11%): no redirect; sharpen each page's angle",
+  "prepared": "data/prepared/plantastichaven.com/cannibalization-64.json"
  },
  {
   "id": 65,
@@ -2153,7 +2153,7 @@
   "site": "outdoormisting.com",
   "action": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
   "source": "gsc:cannibalization",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -2165,17 +2165,18 @@
   "unit": "clicks/28d",
   "basis": "plan: est. 1 clicks/28d at 40% conf. (2 URLs share 103 impr.: /popular-outdoor-cooling-brands/ 70%, /outdoor-cooling-s)",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.cannibalization",
   "risk": "low",
   "state": "proposed",
   "validation": "an intent check of the competing pages and a proposed redirect map (proposal only)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.cannibalization (prepare, read-only) before anyone decides"
+  "route": "engine prepare.cannibalization 2026-12-10: different intents (title/heading overlap 23%): no redirect; sharpen each page's angle",
+  "prepared": "data/prepared/outdoormisting.com/cannibalization-67.json"
  },
  {
   "id": 68,
@@ -2818,7 +2819,7 @@
   "site": "efficientgptprompts.com",
   "action": "concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and point internal links at the best 20 not-indexed pages",
   "source": "index:concentrate",
-  "owner": "grouped",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -2833,17 +2834,12 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "helper: prune_noindex needs the AEO helper on this site",
-  "grouped_into": 307,
-  "execution": "BLOCKED_DEPENDENCY",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "high",
   "state": "proposed",
-  "validation": "the dependency's row closes",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   307
-  ]
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 97,
@@ -3677,7 +3673,7 @@
   "site": "efficientgptprompts.com",
   "action": "Consolidate \"prompt score\" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check.",
   "source": "gsc:cannibalization",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -3689,17 +3685,18 @@
   "unit": "clicks/28d",
   "basis": "plan: est. 0 clicks/28d at 40% conf. (3 URLs share 80 impr.: /prompt-testing-methodology/ 10%, / 54%, /promptgrade/ 36)",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.cannibalization",
   "risk": "low",
   "state": "proposed",
   "validation": "an intent check of the competing pages and a proposed redirect map (proposal only)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.cannibalization (prepare, read-only) before anyone decides"
+  "route": "engine prepare.cannibalization 2026-12-10: different intents (title/heading overlap 3%): no redirect; sharpen each page's angle",
+  "prepared": "data/prepared/efficientgptprompts.com/cannibalization-130.json"
  },
  {
   "id": 131,
@@ -4044,7 +4041,7 @@
   "site": "frenchyfab.com",
   "action": "shorten the title on 5 new/updated page(s), e.g. /what-can-french-bulldogs-not-eat/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-01",
   "done": "",
@@ -4057,7 +4054,7 @@
   "unit": "pages",
   "basis": "5 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "history": [
    {
@@ -4078,14 +4075,15 @@
    "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
    "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/"
   ],
-  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
-  "execution": "AUTO_PREPARE",
+  "route": "engine prepare.seo_title 2026-12-10: 5 of 5 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.seo_title",
   "risk": "low",
   "state": "proposed",
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "prepared": "data/prepared/frenchyfab.com/seo-title-149.json"
  },
  {
   "id": 150,
@@ -5216,7 +5214,7 @@
   "site": "micegoneguide.com",
   "action": "set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5229,19 +5227,20 @@
   "unit": "pages",
   "basis": "1 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "urls": [
    "https://micegoneguide.com/mouse-elimination-plan/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.og_image",
   "risk": "low",
   "state": "proposed",
   "validation": "a proposed og:image per page from its featured image (REST read)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
+  "route": "engine prepare.og_image 2026-12-10: og:image proposed for 0 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/micegoneguide.com/og-image-212.json"
  },
  {
   "id": 213,
@@ -5320,7 +5319,7 @@
   "site": "frenchyfab.com",
   "action": "set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-wipes-for-french-bulldog-skin-folds/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5333,7 +5332,7 @@
   "unit": "pages",
   "basis": "2 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "history": [
    {
@@ -5346,14 +5345,15 @@
    "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
    "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.og_image",
   "risk": "low",
   "state": "proposed",
   "validation": "a proposed og:image per page from its featured image (REST read)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
+  "route": "engine prepare.og_image 2026-12-10: og:image proposed for 2 of 2 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/frenchyfab.com/og-image-217.json"
  },
  {
   "id": 218,
@@ -5396,7 +5396,7 @@
   "site": "gearuptofit.com",
   "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/sleep-efficiency-calculator/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5409,7 +5409,7 @@
   "unit": "pages",
   "basis": "3 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "history": [
    {
@@ -5428,14 +5428,15 @@
    "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
    "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.one_h1",
   "risk": "low",
   "state": "proposed",
   "validation": "an H1->H2 diff per page that has more than one H1",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.one_h1 (prepare, read-only) before anyone decides"
+  "route": "engine prepare.one_h1 2026-12-10: H1->H2 diff for 3 of 3 page(s)",
+  "prepared": "data/prepared/gearuptofit.com/one-h1-220.json"
  },
  {
   "id": 221,
@@ -5457,7 +5458,7 @@
   "site": "frenchyfab.com",
   "action": "set an og:image on 1 new/updated page(s), e.g. /french-bulldog-product-hub/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5470,7 +5471,7 @@
   "unit": "pages",
   "basis": "1 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "history": [
    {
@@ -5481,14 +5482,15 @@
   "urls": [
    "https://frenchyfab.com/french-bulldog-product-hub/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.og_image",
   "risk": "low",
   "state": "proposed",
   "validation": "a proposed og:image per page from its featured image (REST read)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
+  "route": "engine prepare.og_image 2026-12-10: og:image proposed for 0 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/frenchyfab.com/og-image-222.json"
  },
  {
   "id": 223,
@@ -5567,11 +5569,11 @@
   "action": "restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/",
   "source": "publish-to-index",
   "owner": "agent",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-03",
-  "done": "",
+  "done": "2026-12-10",
   "link": "https://mysticaldigits.com/how-to-find-numerology-name-for-new-born-baby/",
-  "evidence": "2026-12-03: 1 pages",
+  "evidence": "2026-12-03: 1 pages · done: re-fetched 2026-12-10: all 1 page(s) show the claimed state (validate.refetch)",
   "impact": 12.0,
   "key": "publish restore HTTP 200",
   "last_seen": "2026-12-03",
@@ -5664,7 +5666,7 @@
   "site": "efficientgptprompts.com",
   "action": "add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5677,7 +5679,7 @@
   "unit": "pages",
   "basis": "7 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "history": [
    {
@@ -5695,21 +5697,22 @@
    "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
    "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.article_schema",
   "risk": "low",
   "state": "proposed",
   "validation": "Article/BlogPosting JSON-LD per page from the page's own fields",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.article_schema (prepare, read-only) before anyone decides"
+  "route": "engine prepare.article_schema 2026-12-10: Article JSON-LD prepared for 7 of 7 page(s)",
+  "prepared": "data/prepared/efficientgptprompts.com/article-schema-228.json"
  },
  {
   "id": 229,
   "site": "efficientgptprompts.com",
   "action": "set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5722,7 +5725,7 @@
   "unit": "pages",
   "basis": "7 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "history": [
    {
@@ -5740,14 +5743,15 @@
    "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
    "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.og_image",
   "risk": "low",
   "state": "proposed",
   "validation": "a proposed og:image per page from its featured image (REST read)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
+  "route": "engine prepare.og_image 2026-12-10: og:image proposed for 0 of 7 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/efficientgptprompts.com/og-image-229.json"
  },
  {
   "id": 230,
@@ -5921,7 +5925,7 @@
   "site": "efficientgptprompts.com",
   "action": "shorten the meta description on 5 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/",
   "source": "publish-to-index",
-  "owner": "grouped",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-04",
   "done": "",
@@ -5955,17 +5959,12 @@
    "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
    "https://efficientgptprompts.com/promptgrade/"
   ],
-  "route": "helper: meta_trim needs the AEO helper on this site",
-  "grouped_into": 307,
-  "execution": "BLOCKED_DEPENDENCY",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
   "state": "proposed",
-  "validation": "the dependency's row closes",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   307
-  ]
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 235,
@@ -5993,7 +5992,7 @@
   "site": "gearuptogrow.com",
   "action": "add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-05",
   "done": "",
@@ -6006,19 +6005,20 @@
   "unit": "pages",
   "basis": "1 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P4",
   "urls": [
    "https://gearuptogrow.com/focus-habit-reset/"
   ],
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.article_schema",
   "risk": "low",
   "state": "proposed",
   "validation": "Article/BlogPosting JSON-LD per page from the page's own fields",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.article_schema (prepare, read-only) before anyone decides"
+  "route": "engine prepare.article_schema 2026-12-10: Article JSON-LD prepared for 1 of 1 page(s)",
+  "prepared": "data/prepared/gearuptogrow.com/article-schema-236.json"
  },
  {
   "id": 237,
@@ -6522,7 +6522,7 @@
   "site": "gearuptofit.com",
   "action": "849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noindexed, medium confidence); 30 sampled indexable pages link to them 103 times: decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, lift noindex on the best); most linked noindexed: /review/5k-training-plan/ (5), /health/metabolic-health/ (2), /weight-loss/5-healthy-dinners-for-weight-loss/ (2)",
   "source": "index:noindex_live",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -6535,16 +6535,18 @@
   "unit": null,
   "basis": "noindex_live: indexation finding with no click estimate the data supports",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.noindex",
   "risk": "low",
   "state": "proposed",
   "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
+  "route": "engine research.noindex 2026-12-10: 8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
+  "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
+  "grouped_into": 321
  },
  {
   "id": 256,
@@ -6607,7 +6609,7 @@
   "site": "affiliatemarketingforsuccess.com",
   "action": "213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noindexed, medium confidence); 30 sampled indexable pages link to them 214 times: decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, lift noindex on the best); most linked noindexed: /affiliate-marketing/how-to-rephrase-a-sentence/ (24), /affiliate-marketing/affiliate-publisher-tax-records-documentation/ (24), /tools/best-seo-tools-affiliate-marketers/ (11)",
   "source": "index:noindex_live",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -6620,16 +6622,18 @@
   "unit": null,
   "basis": "noindex_live: indexation finding with no click estimate the data supports",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.noindex",
   "risk": "low",
   "state": "proposed",
   "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
+  "route": "engine research.noindex 2026-12-10: 24 post(s) checked: noindex served on 21, not on 3, 0 not judged; 24 per-URL proposals",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/noindex-lift.json",
+  "grouped_into": 320
  },
  {
   "id": 259,
@@ -6664,7 +6668,7 @@
   "site": "gearuptofit.com",
   "action": "7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too",
   "source": "bing:bing_outside_sitemap",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -6677,23 +6681,25 @@
   "unit": null,
   "basis": "Bing reports URL counts, not clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.noindex",
   "risk": "low",
   "state": "proposed",
   "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
+  "route": "engine research.noindex 2026-12-10: 8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
+  "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
+  "grouped_into": 321
  },
  {
   "id": 261,
   "site": "gearuptofit.com",
   "action": "lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them",
   "source": "triage:noindex",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -6706,16 +6712,18 @@
   "unit": null,
   "basis": "noindex review: no click estimate the data supports",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.noindex",
   "risk": "low",
   "state": "proposed",
   "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
+  "route": "engine research.noindex 2026-12-10: 8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
+  "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
+  "grouped_into": 321
  },
  {
   "id": 262,
@@ -6805,7 +6813,7 @@
   "site": "affiliatemarketingforsuccess.com",
   "action": "lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them",
   "source": "triage:noindex",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -6818,16 +6826,18 @@
   "unit": null,
   "basis": "noindex review: no click estimate the data supports",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.noindex",
   "risk": "low",
   "state": "proposed",
   "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
+  "route": "engine research.noindex 2026-12-10: 24 post(s) checked: noindex served on 21, not on 3, 0 not judged; 24 per-URL proposals",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/noindex-lift.json",
+  "grouped_into": 320
  },
  {
   "id": 266,
@@ -7339,7 +7349,7 @@
   "site": "micegoneguide.com",
   "action": "remove the robots noindex/nofollow/noarchive on 3 page(s), e.g. https://micegoneguide.com/review-methodology/",
   "source": "crawler monitor",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -7366,28 +7376,29 @@
   "unit": "clicks/28d",
   "basis": "crawler robots_meta: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 3 URLs listed)",
   "confidence": "medium",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_VALIDATE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "validate.refetch",
   "risk": "low",
   "state": "proposed",
   "validation": "a re-fetch shows the claimed state (HTTP 200, full page for GPTBot, no robots noindex)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs validate.refetch (validate, read-only) before anyone decides"
+  "route": "engine validate.refetch 2026-12-10: re-fetched 2026-12-10: still wrong on 3: /review-methodology/ still noindex (Googlebot); /editorial-policy-micegoneguide/ still noindex (Googlebot); /about-us/ still noindex (Googlebot)",
+  "prepared": "data/research/micegoneguide.com/validate-282.json"
  },
  {
   "id": 283,
   "site": "gearuptogrow.com",
-  "action": "put the URLs back in the sitemap on 5 page(s), e.g. https://gearuptogrow.com/mental-wellness/chronic-stress",
+  "action": "unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptogrow.com/mental-wellness/chronic-stress (noindex)",
   "source": "crawler monitor",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
   "link": "https://gearuptogrow.com/mental-wellness/chronic-stress",
-  "evidence": "2026-12-09: dropped from the sitemap",
+  "evidence": "2026-12-10: a stored crawl saw https://gearuptogrow.com/mental-wellness/chronic-stress (noindex); https://gearuptogrow.com/mental-wellness/gratitude-power (noindex); https://gearuptogrow.com/personal-development/self-improvement (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop gearuptogrow.com",
   "last_seen": "2026-12-09",
@@ -7407,30 +7418,38 @@
   ],
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 5 URLs listed)",
-  "confidence": "low",
-  "executor": "auto",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s)",
+  "confidence": "medium",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.sitemap_drops",
   "risk": "low",
   "state": "proposed",
   "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
+  "route": "engine research.sitemap_drops 2026-12-10: 3 URL(s) out of the sitemap, 3 fetched this run; causes: 3 noindex. Most demand: /mental-wellness/chronic-stress (Google 0 clicks/1 impr. (16 mo), Bing 0 clicks, GA4 8 sessions (90 d)); /personal-development/self-improvement (Google 0 clicks/2 impr. (16 mo), Bing 0 clicks, GA4 5 sessions (90 d)); /m",
+  "history": [
+   {
+    "day": "2026-12-09",
+    "action": "put the URLs back in the sitemap on 5 page(s), e.g. https://gearuptogrow.com/mental-wellness/chronic-stress",
+    "evidence": "2026-12-09: dropped from the sitemap"
+   }
+  ],
+  "prepared": "data/research/gearuptogrow.com/sitemap-drops.json"
  },
  {
   "id": 284,
   "site": "frenchyfab.com",
-  "action": "put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy",
+  "action": "unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://frenchyfab.com/french-bulldog-names-2025-guide (noindex)",
   "source": "crawler monitor",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
   "link": "https://frenchyfab.com/cookie-policy",
-  "evidence": "2026-12-08: dropped from the sitemap",
+  "evidence": "2026-12-10: a stored crawl saw https://frenchyfab.com/french-bulldog-names-2025-guide (noindex); https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop frenchyfab.com",
   "last_seen": "2026-12-08",
@@ -7450,30 +7469,38 @@
   ],
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 11 URLs listed)",
-  "confidence": "low",
-  "executor": "auto",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 2 URL(s)",
+  "confidence": "medium",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.sitemap_drops",
   "risk": "low",
   "state": "proposed",
   "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
+  "route": "engine research.sitemap_drops 2026-12-10: 3 URL(s) out of the sitemap, 2 fetched this run; causes: 2 noindex; 1 on purpose: a trust or utility page: out of the sitemap on purpose. Most demand: /cookie-policy (Google 0 clicks/100 impr. (16 mo), Bing 0 clicks, GA4 0 sessions (90 d)); /french-bulldog-skin-fold-yeast-infection (Google 0 clicks/",
+  "history": [
+   {
+    "day": "2026-12-08",
+    "action": "put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy",
+    "evidence": "2026-12-08: dropped from the sitemap"
+   }
+  ],
+  "prepared": "data/research/frenchyfab.com/sitemap-drops.json"
  },
  {
   "id": 285,
   "site": "affiliatemarketingforsuccess.com",
-  "action": "put the URLs back in the sitemap on 2 page(s), e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review",
+  "action": "unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review (noindex)",
   "source": "crawler monitor",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
   "link": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review",
-  "evidence": "2026-12-10: dropped from the sitemap",
+  "evidence": "2026-12-10: a stored crawl saw https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review (noindex); https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop affiliatemarketingforsuccess.com",
   "last_seen": "2026-12-10",
@@ -7489,9 +7516,9 @@
   ],
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 2 URLs listed)",
-  "confidence": "low",
-  "executor": "auto",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s)",
+  "confidence": "medium",
+  "executor": "owner",
   "priority": "P3",
   "history": [
    {
@@ -7499,28 +7526,34 @@
     "action": "put the URLs back in the sitemap on 25 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-growth-checklist",
     "evidence": "2026-12-08: dropped from the sitemap",
     "link": "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "put the URLs back in the sitemap on 2 page(s), e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review",
+    "evidence": "2026-12-10: dropped from the sitemap"
    }
   ],
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.sitemap_drops",
   "risk": "low",
   "state": "proposed",
   "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
+  "route": "engine research.sitemap_drops 2026-12-10: 2 URL(s) out of the sitemap, 2 fetched this run; causes: 2 noindex. Most demand: /review/kinsta-wordpress-hosting-review (Google 0 clicks/22 impr. (16 mo), Bing 0 clicks, GA4 20 sessions (90 d)); /review/writesonic-vs-seowriting-ai (Google 0 clicks/15 impr. (16 mo), Bing 0 clicks, GA4 17 sessions (9",
+  "prepared": "data/research/affiliatemarketingforsuccess.com/sitemap-drops.json"
  },
  {
   "id": 286,
   "site": "mysticaldigits.com",
-  "action": "put the URLs back in the sitemap on 40 page(s), e.g. https://mysticaldigits.com/astrology-and-life-purpose",
+  "action": "unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://mysticaldigits.com/astrology-and-life-purpose (noindex)",
   "source": "crawler monitor",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
   "link": "https://mysticaldigits.com/astrology-and-life-purpose",
-  "evidence": "2026-12-10: dropped from the sitemap",
+  "evidence": "2026-12-10: a stored crawl saw https://mysticaldigits.com/astrology-and-life-purpose (noindex); https://mysticaldigits.com/astrology-and-numerology-compatibility (noindex); https://mysticaldigits.com/attitude-number-insights (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop mysticaldigits.com",
   "last_seen": "2026-12-10",
@@ -7540,9 +7573,9 @@
   ],
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 40 URLs listed)",
-  "confidence": "low",
-  "executor": "auto",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s)",
+  "confidence": "medium",
+  "executor": "owner",
   "priority": "P3",
   "history": [
    {
@@ -7550,16 +7583,22 @@
     "action": "put the URLs back in the sitemap on 25 page(s), e.g. https://mysticaldigits.com/about-alexios-papaioannou",
     "evidence": "2026-12-09: dropped from the sitemap",
     "link": "https://mysticaldigits.com/about-alexios-papaioannou"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "put the URLs back in the sitemap on 40 page(s), e.g. https://mysticaldigits.com/astrology-and-life-purpose",
+    "evidence": "2026-12-10: dropped from the sitemap"
    }
   ],
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.sitemap_drops",
   "risk": "low",
   "state": "proposed",
   "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
+  "route": "engine research.sitemap_drops 2026-12-10: 3 URL(s) out of the sitemap, 3 fetched this run; causes: 3 noindex. Most demand: /astrology-and-numerology-compatibility (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 6 sessions (90 d)); /attitude-number-insights (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 4 sessions (90 d)); /astrol",
+  "prepared": "data/research/mysticaldigits.com/sitemap-drops.json"
  },
  {
   "id": 287,
@@ -7588,11 +7627,11 @@
   "action": "serve GPTBot the full page on 3 new/updated page(s), e.g. /fitness/what-are-resistance-bands-good-for/",
   "source": "publish-to-index",
   "owner": "agent",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-08",
-  "done": "",
+  "done": "2026-12-10",
   "link": "https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/",
-  "evidence": "2026-12-08: 2 pages",
+  "evidence": "2026-12-08: 2 pages · done: re-fetched 2026-12-10: all 3 page(s) show the claimed state (validate.refetch)",
   "impact": 14.0,
   "key": "publish serve GPTBot the full page",
   "last_seen": "2026-12-08",
@@ -7717,14 +7756,14 @@
  {
   "id": 291,
   "site": "gearuptofit.com",
-  "action": "put the URLs back in the sitemap on 63 page(s), e.g. https://gearuptofit.com/fitness/10-ways-to-charge-your-body",
+  "action": "unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts (noindex)",
   "source": "crawler monitor",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
   "link": "https://gearuptofit.com/fitness/10-ways-to-charge-your-body",
-  "evidence": "2026-12-10: dropped from the sitemap",
+  "evidence": "2026-12-10: a stored crawl saw https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts (noindex); https://gearuptofit.com/fitness/advanced-fitness-techniques (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop gearuptofit.com",
   "last_seen": "2026-12-10",
@@ -7744,18 +7783,26 @@
   ],
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 63 URLs listed)",
-  "confidence": "low",
-  "executor": "auto",
+  "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 2 URL(s)",
+  "confidence": "medium",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_RESEARCH",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.sitemap_drops",
   "risk": "low",
   "state": "proposed",
   "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
+  "route": "engine research.sitemap_drops 2026-12-10: 63 URL(s) out of the sitemap, 40 fetched this run; causes: 39 noindex; 23 not checked yet (cap of 40 fetches a run); 1 redirects. Most demand: /health/supplements/ranking-the-best-fish-oil-supplements (Google 0 clicks/90 impr. (16 mo), Bing 0 clicks, GA4 219 sessions (90 d)); /running/is-running-30-",
+  "history": [
+   {
+    "day": "2026-12-10",
+    "action": "put the URLs back in the sitemap on 63 page(s), e.g. https://gearuptofit.com/fitness/10-ways-to-charge-your-body",
+    "evidence": "2026-12-10: dropped from the sitemap"
+   }
+  ],
+  "prepared": "data/research/gearuptofit.com/sitemap-drops.json"
  },
  {
   "id": 292,
@@ -9338,14 +9385,14 @@
  {
   "id": 307,
   "site": "efficientgptprompts.com",
-  "action": "Install the AEO helper on efficientgptprompts.com (dispatch `aeo helper`): 4 engine fixes wait for it",
+  "action": "Blocked on efficientgptprompts.com: Code Snippets executes no snippets on efficientgptprompts.com (CODE_SNIPPETS_SAFE_MODE in wp-config.php or a code_snippets/execute_snippets filter is on): the AEO helper and the site's own 47 active snippets do not run; snippet-based noindex, redirects and dates are not served. Upgrading the helper cannot fix this: switch safe mode off or remove the filter, then dispatch `aeo helper inspect`. 4 engine fixes wait for it",
   "source": "group:helper",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-10",
-  "done": "",
+  "done": "2026-12-10",
   "link": "",
-  "evidence": "#96 concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and po [66/491 indexed] | #52 shorten the title on 11 new/updated page(s), e.g. /the-future-of-work-in-the-digital-age/ [2026-12-10: 2 pages] | #10 drop \"| EfficientGPTPrompts\" from the SEO title template (fixes 24 titles over 65 characters at once) [24 of 28 long titles end with \"| EfficientGPTPrompts\"] | #234 shorten the meta description on 5 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/ [2026-12-04: 2 pages]",
+  "evidence": "#96 concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and po [66/491 indexed] | #52 shorten the title on 11 new/updated page(s), e.g. /the-future-of-work-in-the-digital-age/ [2026-12-10: 2 pages] | #10 drop \"| EfficientGPTPrompts\" from the SEO title template (fixes 24 titles over 65 characters at once) [24 of 28 long titles end with \"| EfficientGPTPrompts\"] | #234 shorten the meta description on 5 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/ [2026-12-04: 2 pages] · done: group dissolved on 2026-12-10 (fewer than 2 open members)",
   "impact": 0.0,
   "key": "group helper",
   "last_seen": "2026-12-10",
@@ -9357,6 +9404,10 @@
    {
     "day": "2026-12-10",
     "evidence": "#96 concentrate: Google indexes 66 of 491 URLs (13%). Merge or noindex the weakest 18 (thin or low-scoring) and po [66/491 indexed] | #10 drop \"| EfficientGPTPrompts\" from the SEO title template (fixes 24 titles over 65 characters at once) [24 of 28 long titles end with \"| EfficientGPTPrompts\"] | #52 shorten the title on 9 new/updated page(s), e.g. /twist-of-fate-unexpected-plot-twist-prompts/ [2026-11-28: 1 pages] | #234 shorten the meta description on 5 new/updated page(s), e.g. /the-impact-of-globalization-on-cultures/ [2026-12-04: 2 pages]"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "Install the AEO helper on efficientgptprompts.com (dispatch `aeo helper`): 4 engine fixes wait for it"
    }
   ],
   "members": [
@@ -9426,10 +9477,10 @@
    }
   ],
   "priority": "P3",
-  "value": 0.5,
-  "unit": "clicks/28d",
+  "value": null,
+  "unit": null,
   "confidence": "low",
-  "basis": "best of 4 members: #96 plan: est. 0 clicks/28d at 30% conf. (128/492 indexed · value measured: 4 clicks over 128 indexed pages in 28 days)",
+  "basis": "constant (no data)",
   "executor": "owner",
   "execution": "BLOCKED_DEPENDENCY",
   "handler": "helper.inspect",
@@ -9440,7 +9491,7 @@
   "depends_on": [
    "helper:efficientgptprompts.com"
   ],
-  "route": "group of 4 rows: #96, #52, #10, #234"
+  "prepared": "data/helper/efficientgptprompts.com-status.json"
  },
  {
   "id": 308,
@@ -9532,7 +9583,7 @@
   "site": "gearuptofit.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9545,23 +9596,25 @@
   "unit": "ai_sessions/28d",
   "basis": "GA4 28d: 59 AI-assistant sessions on the whole site (site-wide fix)",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P1",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; About page https://gearuptofit.com/about/; still missing: description, founder, foundingDate, sameAs",
+  "prepared": "data/prepared/gearuptofit.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 310,
   "site": "plantastichaven.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9574,23 +9627,25 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, sameAs; About page https://plantastichaven.com/about/; still missing: founder, foundingDate",
+  "prepared": "data/prepared/plantastichaven.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 311,
   "site": "micegoneguide.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9603,23 +9658,25 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; About page https://micegoneguide.com/about/; still missing: description, founder, foundingDate, sameAs",
+  "prepared": "data/prepared/micegoneguide.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 312,
   "site": "gearuptogrow.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9632,23 +9689,25 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, sameAs; About page https://gearuptogrow.com/about/; still missing: founder, foundingDate",
+  "prepared": "data/prepared/gearuptogrow.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 313,
   "site": "affiliatemarketingforsuccess.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9661,23 +9720,25 @@
   "unit": "ai_sessions/28d",
   "basis": "GA4 28d: 11 AI-assistant sessions on the whole site (site-wide fix)",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, foundingDate, sameAs; About page https://affiliatemarketingforsuccess.com/about-us/; still missing: founder",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 314,
   "site": "frenchyfab.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9690,23 +9751,25 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: sameAs; About page https://frenchyfab.com/about/; still missing: description, founder, foundingDate",
+  "prepared": "data/prepared/frenchyfab.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 315,
   "site": "mysticaldigits.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9719,23 +9782,25 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; About page https://mysticaldigits.com/about/; still missing: description, founder, foundingDate, sameAs",
+  "prepared": "data/prepared/mysticaldigits.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 316,
   "site": "outdoormisting.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9748,23 +9813,25 @@
   "unit": null,
   "basis": "AI visibility: not measured",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; no About page readable; still missing: description, founder, foundingDate, sameAs",
+  "prepared": "data/prepared/outdoormisting.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 317,
   "site": "efficientgptprompts.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "agent",
+  "owner": "grouped",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -9777,16 +9844,18 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
-  "execution": "AUTO_PREPARE",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
   "state": "proposed",
   "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
+  "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, sameAs; About page https://efficientgptprompts.com/about/; still missing: founder, foundingDate",
+  "prepared": "data/prepared/efficientgptprompts.com/entity-facts.json",
+  "grouped_into": 319
  },
  {
   "id": 318,
@@ -9961,5 +10030,338 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner"
+ },
+ {
+  "id": 319,
+  "site": "gearuptofit.com",
+  "action": "Canonical brand facts for 9 sites (an entity block in sites.yaml: description, founder, founding_year, sameAs): only you know them; the entity audit compares nothing until they are set",
+  "source": "group:entity-facts",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-10",
+  "done": "",
+  "link": "",
+  "evidence": "#309 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #313 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 3 profile(s); 0 link back to the site] | #310 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 1 profile(s); 0 link back to the site] | #311 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #312 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 2 profile(s); 0 link back to the site] | #314 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #315 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #316 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #317 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)]",
+  "impact": 0.0,
+  "key": "group entity-facts",
+  "last_seen": "2026-12-10",
+  "history": [
+   {
+    "day": "2026-12-10",
+    "evidence": ""
+   }
+  ],
+  "members": [
+   309,
+   313,
+   310,
+   311,
+   312,
+   314,
+   315,
+   316,
+   317
+  ],
+  "member_since": {
+   "309": "2026-12-10",
+   "313": "2026-12-10",
+   "310": "2026-12-10",
+   "311": "2026-12-10",
+   "312": "2026-12-10",
+   "314": "2026-12-10",
+   "315": "2026-12-10",
+   "316": "2026-12-10",
+   "317": "2026-12-10"
+  },
+  "member_rows": [
+   {
+    "id": 309,
+    "site": "gearuptofit.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://gearuptofit.com/",
+    "priority": "P1",
+    "value": 59.0,
+    "unit": "ai_sessions/28d",
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 0 profile(s)"
+   },
+   {
+    "id": 313,
+    "site": "affiliatemarketingforsuccess.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://affiliatemarketingforsuccess.com/",
+    "priority": "P3",
+    "value": 11.0,
+    "unit": "ai_sessions/28d",
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 3 profile(s); 0 link back to the site"
+   },
+   {
+    "id": 310,
+    "site": "plantastichaven.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://plantastichaven.com/",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 1 profile(s); 0 link back to the site"
+   },
+   {
+    "id": 311,
+    "site": "micegoneguide.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://micegoneguide.com/",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 0 profile(s)"
+   },
+   {
+    "id": 312,
+    "site": "gearuptogrow.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://gearuptogrow.com/",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 2 profile(s); 0 link back to the site"
+   },
+   {
+    "id": 314,
+    "site": "frenchyfab.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://frenchyfab.com/",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 0 profile(s)"
+   },
+   {
+    "id": 315,
+    "site": "mysticaldigits.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://mysticaldigits.com/",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 0 profile(s)"
+   },
+   {
+    "id": 316,
+    "site": "outdoormisting.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://outdoormisting.com/",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 0 profile(s)"
+   },
+   {
+    "id": 317,
+    "site": "efficientgptprompts.com",
+    "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
+    "source": "entity audit",
+    "link": "https://efficientgptprompts.com/",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "homepage Organization sameAs lists 0 profile(s)"
+   }
+  ],
+  "prepared": "data/prepared/gearuptofit.com/entity-facts.json",
+  "priority": "P1",
+  "value": 59.0,
+  "unit": "ai_sessions/28d",
+  "confidence": "low",
+  "basis": "best of 9 members: #309 GA4 28d: 59 AI-assistant sessions on the whole site (site-wide fix)",
+  "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
+  "route": "group of 9 rows: #309, #313, #310, #311, #312, #314, #315, #316, #317"
+ },
+ {
+  "id": 320,
+  "site": "affiliatemarketingforsuccess.com",
+  "action": "lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask for the noindexed-post population; 2 rows merged)",
+  "source": "group:noindex",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-10",
+  "done": "",
+  "link": "",
+  "evidence": "#258 213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noind [1/120 indexed] | #265 lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ [WordPress REST post list 2026-12-07: 213 of 314 posts outside the sitemap · e.g.]",
+  "impact": 0.0,
+  "key": "group noindex",
+  "last_seen": "2026-12-10",
+  "history": [
+   {
+    "day": "2026-12-10",
+    "evidence": ""
+   }
+  ],
+  "members": [
+   258,
+   265
+  ],
+  "member_since": {
+   "258": "2026-12-10",
+   "265": "2026-12-10"
+  },
+  "member_rows": [
+   {
+    "id": 258,
+    "site": "affiliatemarketingforsuccess.com",
+    "action": "213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noindexed, medium confidence); 30 sampled indexable pages link to them 214 times: decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, lift noindex on the best); most linked noindexed: /affiliate-marketing/how-to-rephrase-a-sentence/ (24), /affiliate-marketing/affiliate-publisher-tax-records-documentation/ (24), /tools/best-seo-tools-affiliate-marketers/ (11)",
+    "source": "index:noindex_live",
+    "link": "",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "1/120 indexed"
+   },
+   {
+    "id": 265,
+    "site": "affiliatemarketingforsuccess.com",
+    "action": "lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them",
+    "source": "triage:noindex",
+    "link": "",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "WordPress REST post list 2026-12-07: 213 of 314 posts outside the sitemap · e.g. /affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/, /affiliate-marketing/affiliate-publisher-tax-records-documentation/, /affiliate-marketing/affiliate-marketing-reviews/ · report only: never an automatic 410, redirect or noindex"
+   }
+  ],
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/noindex-lift.json",
+  "priority": "P3",
+  "value": null,
+  "unit": null,
+  "confidence": "low",
+  "basis": "best of 2 members: #258 noindex_live: indexation finding with no click estimate the data supports",
+  "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
+  "route": "group of 2 rows: #258, #265"
+ },
+ {
+  "id": 321,
+  "site": "gearuptofit.com",
+  "action": "lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask for the noindexed-post population; 3 rows merged)",
+  "source": "group:noindex",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-10",
+  "done": "",
+  "link": "",
+  "evidence": "#255 849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noin [1/530 indexed] | #260 7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers  [20 Bing clicks; e.g. /watch-match/compare/garmin-forerunner-165-vs-garmin-foreru] | #261 lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+  [WordPress REST post list 2026-12-07: 849 of 1350 posts outside the sitemap · e.g]",
+  "impact": 0.0,
+  "key": "group noindex",
+  "last_seen": "2026-12-10",
+  "history": [
+   {
+    "day": "2026-12-10",
+    "evidence": ""
+   }
+  ],
+  "members": [
+   255,
+   260,
+   261
+  ],
+  "member_since": {
+   "255": "2026-12-10",
+   "260": "2026-12-10",
+   "261": "2026-12-10"
+  },
+  "member_rows": [
+   {
+    "id": 255,
+    "site": "gearuptofit.com",
+    "action": "849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noindexed, medium confidence); 30 sampled indexable pages link to them 103 times: decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, lift noindex on the best); most linked noindexed: /review/5k-training-plan/ (5), /health/metabolic-health/ (2), /weight-loss/5-healthy-dinners-for-weight-loss/ (2)",
+    "source": "index:noindex_live",
+    "link": "",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "1/530 indexed"
+   },
+   {
+    "id": 260,
+    "site": "gearuptofit.com",
+    "action": "7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too",
+    "source": "bing:bing_outside_sitemap",
+    "link": "",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "20 Bing clicks; e.g. /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70, /shoe-finder/compare/adidas-boston-13-vs-adidas-adios-pro-4/, /weight-loss/fat-protein-efficient-diet/"
+   },
+   {
+    "id": 261,
+    "site": "gearuptofit.com",
+    "action": "lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them",
+    "source": "triage:noindex",
+    "link": "",
+    "priority": "P3",
+    "value": null,
+    "unit": null,
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "WordPress REST post list 2026-12-07: 849 of 1350 posts outside the sitemap · e.g. /weight-loss/fat-protein-efficient-diet/, /fitness/crossfit-or-weight-training/, /review/adidas-adizero-boston-13/ · report only: never an automatic 410, redirect or noindex"
+   }
+  ],
+  "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
+  "priority": "P3",
+  "value": null,
+  "unit": null,
+  "confidence": "low",
+  "basis": "best of 3 members: #255 noindex_live: indexation finding with no click estimate the data supports",
+  "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
+  "route": "group of 3 rows: #255, #260, #261"
  }
 ]

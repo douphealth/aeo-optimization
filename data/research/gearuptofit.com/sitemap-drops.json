@@ -1,0 +1,921 @@
+{
+ "updated": "2026-12-10",
+ "urls": [
+  {
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 90.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 219.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/is-running-30-minutes-a-day-enough",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/is-running-30-minutes-a-day-enough/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 11.0,
+    "ga4_sessions": 57.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/vo2-max-improving-running-performance",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/vo2-max-improving-running-performance/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 114.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-gut-health",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/running-gut-health/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 91.0,
+    "bing_clicks": 13.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-megablast",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/review/asics-megablast/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 161.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 117.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/best-vitamin-e-supplements",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/nutrition/best-vitamin-e-supplements/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 48.0,
+    "bing_clicks": 7.0,
+    "ga4_sessions": 34.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/tabata-vs-hiit",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/tabata-vs-hiit/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 96.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 81.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 239.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 70.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 82.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/treadmill-weight-loss-workout",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 88.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-increase-running-cadence",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/how-to-increase-running-cadence/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 25.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 79.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 20.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 75.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/what-does-running-do-to-your-body/",
+   "robots": "",
+   "canonical": "https://gearuptofit.com/running/what-does-running-do-to-your-body/",
+   "walled": false,
+   "wp_status": "",
+   "cause": "redirects to /running/what-does-running-do-to-your-body/",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 43.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 109.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 42.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/best-almonds",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/nutrition/best-almonds/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 67.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 44.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 20.0,
+    "bing_clicks": 5.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 37.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 27.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/walking-on-an-incline-vs-running",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/walking-on-an-incline-vs-running/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 92.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 37.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 179.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 37.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/benefits-of-squats-for-men",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/benefits-of-squats-for-men/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 33.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/core-exercises-for-runners",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/core-exercises-for-runners/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 53.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-for-weight-loss",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/running-for-weight-loss/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 32.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 5.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-train-after-the-age-of-40",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/how-to-train-after-the-age-of-40/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 39.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/power-lifting-exercises",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/power-lifting-exercises/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 29.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 12.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/low-carb-diet",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/nutrition/low-carb-diet/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/advanced-fitness-techniques",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/advanced-fitness-techniques/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 27.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-protein-powder-for-weight-loss-female",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/health/supplements/ranking-the-best-protein-powder-for-weight-loss-female/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 190.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 27.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/recovery-smoothies-post-running",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/recovery-smoothies-post-running/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/crossfit-vs-pilates",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/crossfit-vs-pilates/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 77.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 26.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/alternatives-to-hiit",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/alternatives-to-hiit/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 70.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/half-marathon-training-guide",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/half-marathon-training-guide/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 1.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 39.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/meal-planning-for-athletes",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/nutrition/meal-planning-for-athletes/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 7.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/24-hour-fast",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/weight-loss/24-hour-fast/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 37.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners",
+   "day": "2026-12-10",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
+   "walled": false,
+   "wp_status": "",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 109.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 33.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/beginners-guide-to-pilates",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 32.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-economy",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 21.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 79.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/maximizing-small-space-workouts",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 30.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/the-beginners-guide-to-the-gym",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 102.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-mental-training",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/excuses-for-not-exercising",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 4.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 11.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/review/calisthenics-bars",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/crossfit-vs-powerlifting",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 27.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/hiit-for-endurance-athletes",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 54.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/crossfit-workouts-for-beginners",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 123.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/improve-posture-with-hiit-workouts",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/healthy-weight-management-strategies",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 16.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-after-a-tummy-tuck",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/crossfit-for-endurance",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 2.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/what-are-resistance-bands-good-for",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 56.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/essential-oils-in-sports-recovery",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/10-ways-to-charge-your-body",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/health/metabolism-slow-symptoms",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-calorie-calculator",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {}
+  }
+ ],
+ "causes": {
+  "noindex": 39,
+  "redirects": 1,
+  "not checked yet (cap of 40 fetches a run)": 23
+ },
+ "demand_sources": {
+  "gsc_16m": true,
+  "bing": true,
+  "ga4_90d": true
+ },
+ "note": "read-only: live fetch and WordPress REST status; nothing was changed. Only engine records, trust and utility pages count as on purpose (C24.F); a noindex, 404 or redirect stays the owner's to confirm."
+}

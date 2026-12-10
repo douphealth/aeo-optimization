@@ -1,0 +1,66 @@
+{
+ "309": {
+  "handler": "prepare.entity_facts",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "found on the site: no canonical fact; About page https://gearuptofit.com/about/; still missing: description, founder, foundingDate, sameAs",
+  "prepared": "data/prepared/gearuptofit.com/entity-facts.json",
+  "closed": false
+ },
+ "220": {
+  "handler": "prepare.one_h1",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "H1->H2 diff for 3 of 3 page(s)",
+  "prepared": "data/prepared/gearuptofit.com/one-h1-220.json",
+  "closed": false
+ },
+ "27": {
+  "handler": "prepare.seo_title",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "19 of 20 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "prepared": "data/prepared/gearuptofit.com/seo-title-27.json",
+  "closed": false
+ },
+ "255": {
+  "handler": "research.noindex",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
+  "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
+  "closed": false
+ },
+ "260": {
+  "handler": "research.noindex",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
+  "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
+  "closed": false
+ },
+ "261": {
+  "handler": "research.noindex",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
+  "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
+  "closed": false
+ },
+ "291": {
+  "handler": "research.sitemap_drops",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "63 URL(s) out of the sitemap, 40 fetched this run; causes: 39 noindex; 23 not checked yet (cap of 40 fetches a run); 1 redirects. Most demand: /health/supplements/ranking-the-best-fish-oil-supplements (Google 0 clicks/90 impr. (16 mo), Bing 0 clicks, GA4 219 sessions (90 d)); /running/is-running-30-minutes-a-day-enough (Google 0 clicks/0 impr. (16 mo), Bing 11 clicks, GA4 57 sessions (90 d)); /fitness/vo2-max-improving-running-performance (Google 0 clicks/0 impr. (16 mo), Bing 4 clicks, GA4 114 sessions (90 d))",
+  "prepared": "data/research/gearuptofit.com/sitemap-drops.json",
+  "closed": false
+ },
+ "288": {
+  "handler": "validate.refetch",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "re-fetched 2026-12-10: all 3 page(s) show the claimed state (validate.refetch)",
+  "prepared": "data/research/gearuptofit.com/validate-288.json",
+  "closed": true
+ }
+}

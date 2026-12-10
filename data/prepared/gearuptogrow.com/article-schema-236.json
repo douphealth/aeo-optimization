@@ -1,0 +1,23 @@
+{
+ "updated": "2026-12-10",
+ "row": 236,
+ "patches": [
+  {
+   "url": "https://gearuptogrow.com/focus-habit-reset/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptogrow.com/focus-habit-reset/#article",
+    "mainEntityOfPage": "https://gearuptogrow.com/focus-habit-reset/",
+    "headline": "Focus and Habit Reset Guide",
+    "publisher": {
+     "@id": "https://gearuptogrow.com/#organization"
+    },
+    "datePublished": "2026-09-21",
+    "dateModified": "2026-12-05",
+    "image": "https://m.media-amazon.com/images/I/417nMGle9rL._SL160_.jpg"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image"
+  }
+ ]
+}

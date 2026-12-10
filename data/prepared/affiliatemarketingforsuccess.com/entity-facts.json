@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {
+  "name": "Affiliate Marketing for Success",
+  "description": "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche selection, SEO, content strategy, email funnels, and monetization, plus tool reviews and case studies. Short, practical lessons help beginners and pros implement proven tactics fast.",
+  "foundingDate": "2018",
+  "logo": "https://affiliatemarketingforsuccess.com/wp-content/uploads/2021/04/Logo-for-Affiliate-Marketing-for-Success1.png",
+  "url": "https://affiliatemarketingforsuccess.com/",
+  "sameAs": [
+   "https://www.facebook.com/AffiliateMarketingforSuccess",
+   "https://x.com/alexiospap",
+   "https://www.linkedin.com/in/alexios-papaioannou/"
+  ]
+ },
+ "about_page": {
+  "url": "https://affiliatemarketingforsuccess.com/about-us/",
+  "intro": "About the publication About Affiliate Marketing for Success Affiliate Marketing for Success is a founder-led publication focused on affiliate marketing, SEO, content systems, monetization strategy, and AI visibility for publishers. The site is operated by Alexios Papaioannou and is designed to help readers make clearer decisions with less hype and more operational substance. Who it serves Affiliate site owners, bloggers, and operators who want practical growth systems rather than generic motivation. What it covers Affiliate program reviews, SEO, content quality, topical authority, monetization"
+ },
+ "proposed_entity": {
+  "description": "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche selection, SEO, content strategy, email funnels, and monetization, plus tool reviews and case studies. Short, practical lessons help beginners and pros implement proven tactics fast.",
+  "foundingDate": "2018",
+  "sameAs": [
+   "https://www.facebook.com/AffiliateMarketingforSuccess",
+   "https://x.com/alexiospap",
+   "https://www.linkedin.com/in/alexios-papaioannou/"
+  ]
+ },
+ "missing": [
+  "founder"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

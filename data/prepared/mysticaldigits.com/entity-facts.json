@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {
+  "name": "MysticalDigits.com",
+  "logo": "https://mysticaldigits.com/wp-content/uploads/2023/06/Mystical-Digits-Logo1.png",
+  "url": "https://mysticaldigits.com/"
+ },
+ "about_page": {
+  "url": "https://mysticaldigits.com/about/",
+  "intro": "About Mystical Digits Direct answer: Mystical Digits exists to make symbolic systems easier to navigate without inflated claims. The site is centered on numerology first, uses astrology as a secondary cluster, and frames spiritual interpretation as reflection rather than certainty or professional advice. What the site covers Life Path numbers and core numerology meanings Numerology calculators and method guides Compatibility pages for Life Path and moon-sign questions House numerology and repeating-number interpretation Selected astrology and zodiac content How Mystical Digits approaches the t"
+ },
+ "proposed_entity": {},
+ "missing": [
+  "description",
+  "founder",
+  "foundingDate",
+  "sameAs"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

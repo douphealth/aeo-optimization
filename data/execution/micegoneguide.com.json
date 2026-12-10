@@ -1,0 +1,42 @@
+{
+ "38": {
+  "handler": "prepare.article_schema",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "Article JSON-LD prepared for 3 of 3 page(s)",
+  "prepared": "data/prepared/micegoneguide.com/article-schema-38.json",
+  "closed": false
+ },
+ "311": {
+  "handler": "prepare.entity_facts",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "found on the site: no canonical fact; About page https://micegoneguide.com/about/; still missing: description, founder, foundingDate, sameAs",
+  "prepared": "data/prepared/micegoneguide.com/entity-facts.json",
+  "closed": false
+ },
+ "212": {
+  "handler": "prepare.og_image",
+  "day": "2026-12-10",
+  "status": "partial",
+  "summary": "og:image proposed for 0 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/micegoneguide.com/og-image-212.json",
+  "closed": false
+ },
+ "37": {
+  "handler": "prepare.seo_title",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "1 of 2 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "prepared": "data/prepared/micegoneguide.com/seo-title-37.json",
+  "closed": false
+ },
+ "282": {
+  "handler": "validate.refetch",
+  "day": "2026-12-10",
+  "status": "done",
+  "summary": "re-fetched 2026-12-10: still wrong on 3: /review-methodology/ still noindex (Googlebot); /editorial-policy-micegoneguide/ still noindex (Googlebot); /about-us/ still noindex (Googlebot)",
+  "prepared": "data/research/micegoneguide.com/validate-282.json",
+  "closed": false
+ }
+}

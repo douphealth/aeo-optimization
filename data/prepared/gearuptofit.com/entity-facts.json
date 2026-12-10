@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {
+  "name": "Gear Up to Fit",
+  "logo": "https://gearuptofit.com/wp-content/uploads/2023/01/cropped-Gear-Up-to-Fit-new-Logo-272-×-40-px.png",
+  "url": "https://gearuptofit.com/"
+ },
+ "about_page": {
+  "url": "https://gearuptofit.com/about/",
+  "intro": "How We Build and Review Content Evidence-first: we prioritize reputable sources and practical applicability. User-first: we translate technical topics into clear action steps. Continuous updates: we revise key guides as products and evidence evolve. If you spot outdated information, contact us and we will review and update the page. Start Here If you want to understand how Gear Up to Fit evaluates products and publishes guidance, use these pages: Testing standards Review methodology Running shoe reviews Calculators and tools About Us Home About Us Helping Runners and Everyday Athletes Choose B"
+ },
+ "proposed_entity": {},
+ "missing": [
+  "description",
+  "founder",
+  "foundingDate",
+  "sameAs"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

@@ -1,0 +1,27 @@
+{
+ "updated": "2026-12-10",
+ "found_on_site": {
+  "name": "PlantasticHaven",
+  "description": "PlantasticHaven publishes practical houseplant care guides, with in-depth coverage of spider plants and philodendrons, and free plant-care tools.",
+  "logo": "https://plantastichaven.com/wp-content/uploads/2025/09/Plantastic-Haven-logo-1000-×-1000px-1.png",
+  "url": "https://plantastichaven.com/",
+  "sameAs": [
+   "https://www.facebook.com/people/Plantastichavencom/100095472306721/"
+  ]
+ },
+ "about_page": {
+  "url": "https://plantastichaven.com/about/",
+  "intro": "PlantasticHaven is an independent houseplant-care publication founded by Alexios Papaioannou. We help you understand your plants and find a routine that works for your home—not someone else’s greenhouse. Find your starting point ↗ Meet the founder ↓ For first-time plant parents and forever-curious growers. Real rooms. Room to grow. Observation before action Advice for real homes Clear about what we know 01 Our point of view Your room isn’t a greenhouse. Your advice shouldn’t assume it is. A north-facing window. A radiator that runs all winter. A pot that stays damp longer than expected. Those "
+ },
+ "proposed_entity": {
+  "description": "PlantasticHaven publishes practical houseplant care guides, with in-depth coverage of spider plants and philodendrons, and free plant-care tools.",
+  "sameAs": [
+   "https://www.facebook.com/people/Plantastichavencom/100095472306721/"
+  ]
+ },
+ "missing": [
+  "founder",
+  "foundingDate"
+ ],
+ "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; nothing is invented"
+}

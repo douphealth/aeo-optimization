@@ -1,0 +1,45 @@
+{
+ "updated": "2026-12-10",
+ "row": 220,
+ "patches": [
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
+   "h1s": 2,
+   "keep": "Sleep Efficiency Calculator | Measure Sleep Quality (2026)",
+   "demote": [
+    {
+     "h1": "Sleep Efficiency Calculator",
+     "in_post_content": true,
+     "diff": "- <h1>Sleep Efficiency Calculator</h1>\n+ <h2>Sleep Efficiency Calculator</h2>"
+    }
+   ],
+   "why": "H1s in the post content: edit them to H2; others come from the theme or a plugin"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
+   "h1s": 2,
+   "keep": "Daily Calorie Calculator: TDEE, BMR & Meal Planning Guide",
+   "demote": [
+    {
+     "h1": "NutritionPal",
+     "in_post_content": true,
+     "diff": "- <h1>NutritionPal</h1>\n+ <h2>NutritionPal</h2>"
+    }
+   ],
+   "why": "H1s in the post content: edit them to H2; others come from the theme or a plugin"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
+   "h1s": 2,
+   "keep": "Advanced Fitness Calculator 2026: BMI, BMR & Body Fat Tool",
+   "demote": [
+    {
+     "h1": "FitCalc Pro",
+     "in_post_content": false,
+     "diff": "- <h1>FitCalc Pro</h1>\n+ <h2>FitCalc Pro</h2>"
+    }
+   ],
+   "why": "H1s in the post content: edit them to H2; others come from the theme or a plugin"
+  }
+ ]
+}

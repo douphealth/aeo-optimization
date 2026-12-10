@@ -1,0 +1,395 @@
+{
+ "updated": "2026-12-10",
+ "proposals": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 1,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 68.0
+   },
+   "proposal": "lift noindex on /affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/",
+   "noindex_served": false,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 34.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 52.0
+   },
+   "proposal": "no noindex is served on /affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/: list it in the sitemap only",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/cloudways/",
+   "noindex_served": true,
+   "seo_plugin_field": "not readable",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 5,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 49.0
+   },
+   "proposal": "lift noindex on /review/cloudways/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2025/",
+   "noindex_served": false,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 48.0
+   },
+   "proposal": "no noindex is served on /ai/ai-affiliate-marketing-strategies-2025/: list it in the sitemap only",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-same-answers/",
+   "noindex_served": true,
+   "seo_plugin_field": "not readable",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 7.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 30.0
+   },
+   "proposal": "lift noindex on /ai/chatgpt-same-answers/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-read-images/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 1,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   },
+   "proposal": "lift noindex on /ai/turnitin-read-images/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 11.0
+   },
+   "proposal": "lift noindex on /blogging/why-do-blogs-fail/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-vs-grammarly/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 1,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   },
+   "proposal": "lift noindex on /ai/turnitin-vs-grammarly/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/best-topics-on-your-digital-marketing-blog/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   },
+   "proposal": "lift noindex on /blogging/best-topics-on-your-digital-marketing-blog/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/semrush/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 5,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   },
+   "proposal": "lift noindex on /review/semrush/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/enhance-your-affiliate-marketing-content/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 1,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 36.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   },
+   "proposal": "lift noindex on /affiliate-marketing/enhance-your-affiliate-marketing-content/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blogging/essential-tools-for-a-blogger/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 4,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 26.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   },
+   "proposal": "lift noindex on /blogging/essential-tools-for-a-blogger/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-an-affiliate-marketing-strategy/",
+   "noindex_served": false,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 15.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
+   },
+   "proposal": "no noindex is served on /affiliate-marketing/how-to-create-an-affiliate-marketing-strategy/: list it in the sitemap only",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-reviews/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 2,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
+   },
+   "proposal": "lift noindex on /affiliate-marketing/affiliate-marketing-reviews/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/google-ranking-factors/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   },
+   "proposal": "lift noindex on /seo/google-ranking-factors/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/grammarly/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 6,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   },
+   "proposal": "lift noindex on /review/grammarly/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
+   "noindex_served": true,
+   "seo_plugin_field": "not readable",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 3,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   },
+   "proposal": "lift noindex on /email-marketing/effective-email-marketing-strategies/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/frase/",
+   "noindex_served": true,
+   "seo_plugin_field": "not readable",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 4,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   },
+   "proposal": "lift noindex on /review/frase/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/tools/best-seo-tools-affiliate-marketers/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 11,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   },
+   "proposal": "lift noindex on /tools/best-seo-tools-affiliate-marketers/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-rephrase-a-sentence/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 24,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   },
+   "proposal": "lift noindex on /affiliate-marketing/how-to-rephrase-a-sentence/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   },
+   "proposal": "lift noindex on /affiliate-marketing/why-is-affiliate-marketing-so-hard/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/improve-your-ranking-in-seo/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 3,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 4.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   },
+   "proposal": "lift noindex on /seo/improve-your-ranking-in-seo/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-publisher-tax-records-documentation/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 24,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   },
+   "proposal": "lift noindex on /affiliate-marketing/affiliate-publisher-tax-records-documentation/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/semrush-vs-ahrefs-for-affiliate-marketing/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": true,
+   "inlinks": 3,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   },
+   "proposal": "lift noindex on /affiliate-marketing/semrush-vs-ahrefs-for-affiliate-marketing/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing"
+  }
+ ],
+ "note": "",
+ "demand_sources": {
+  "gsc_16m": true,
+  "bing": true,
+  "ga4_90d": true
+ }
+}

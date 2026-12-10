@@ -1,0 +1,39 @@
+{
+ "updated": "2026-12-10",
+ "row": 50,
+ "patches": [
+  {
+   "url": "https://mysticaldigits.com/the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/",
+   "h1s": 2,
+   "keep": "Numerology in Tarot: Meaning, Numbers & Connections",
+   "demote": [
+    {
+     "h1": "Numerology in Tarot: Meaning, Numbers & Connections",
+     "in_post_content": false,
+     "diff": "- <h1>Numerology in Tarot: Meaning, Numbers & Connections</h1>\n+ <h2>Numerology in Tarot: Meaning, Numbers & Connections</h2>"
+    }
+   ],
+   "why": "H1s in the post content: edit them to H2; others come from the theme or a plugin"
+  },
+  {
+   "url": "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
+   "h1s": 0,
+   "keep": "",
+   "demote": [],
+   "why": "one H1 already"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-love-meter-calculator/",
+   "h1s": 2,
+   "keep": "Numerology Love Meter Calculator [2026] | Mystical Digits",
+   "demote": [
+    {
+     "h1": "Numerology Love Meter Calculator",
+     "in_post_content": true,
+     "diff": "- <h1>Numerology Love Meter Calculator</h1>\n+ <h2>Numerology Love Meter Calculator</h2>"
+    }
+   ],
+   "why": "H1s in the post content: edit them to H2; others come from the theme or a plugin"
+  }
+ ]
+}
