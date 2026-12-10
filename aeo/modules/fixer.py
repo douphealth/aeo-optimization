@@ -634,7 +634,7 @@ def answer_block(text: str, gutenberg: bool) -> str:
     return f'<!-- wp:paragraph {{"className":"{ANSWER_MARK}"}} -->\n{p}\n<!-- /wp:paragraph -->\n\n' if gutenberg else f"{p}\n\n"
 
 
-def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
+def plan(ctx: Ctx, site: Site, allowed: list[str], notes: dict | None = None) -> list[dict]:
     rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
     done = {(f.get("url"), f.get("fix")) for f in fixes if f.get("result") in COUNTED}
@@ -658,11 +658,17 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
         # the plan is weekly; prune and merges run daily: a target noindexed or folded away since is dropped
         from .links import merge_held, prune_held
         gone = prune_held(site.domain) | merge_held(site.domain)
+        # v15: a target whose last skip was a Related verdict waits for the corpus, not for new anchors, unless the
+        # planner now finds an anchor phrase for it in some post ("how": "anchor")
+        parked = related_parked(history, wpcorpus.load(site.domain), ctx.day)
         jobs = [{"url": s["target"], "fix": "internal_links", "row": {}, "target": s["target"], "anchors": s.get("anchors", []),
                  "context": s.get("context") or {}, "sources": [c["url"] for c in s.get("sources", [])]}
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
                 if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting
-                and norm_url(s["target"]) not in gone]
+                and norm_url(s["target"]) not in gone
+                and not (norm_url(s["target"]) in parked and s.get("how") != "anchor")]
+        if notes is not None and parked:
+            notes["related_parked"] = len(parked)
         out += jobs[:link_budget(site)[0]]
     if "meta_trim" in allowed:
         out += meta_jobs(ctx, rows, fixes)[: site.max_fixes_per_run]
@@ -821,6 +827,47 @@ MATCHER = "m2"
 
 def anchors_sig(anchors: list[str]) -> str:
     return hashlib.sha1((MATCHER + "|" + "|".join(anchors)).encode("utf-8")).hexdigest()[:10]
+
+
+# ---------------- v15 (C25.5): a target parked on its Related verdict ----------------
+RELATED_NEAR = 10         # the posts closest to a target whose text a "no Related line" verdict depends on
+RELATED_PARK_DAYS = 30    # ...and the verdict is looked at again after this long whatever the corpus does
+
+
+def paras_hash(entry: dict) -> str:
+    """The relevance input of one corpus entry (its linkable paragraphs), hashed."""
+    return hashlib.sha1(" | ".join(entry.get("paras") or []).encode("utf-8")).hexdigest()[:10]
+
+
+def posts_sig(posts: dict) -> str:
+    """Which posts are published (the corpus cache's keys, "kind:id"): a new or removed post changes it."""
+    return hashlib.sha1("|".join(sorted(str(k) for k in posts)).encode("utf-8")).hexdigest()[:10]
+
+
+def related_parked(history: list[dict], doc: dict | None, day) -> set[str]:
+    """Targets (norm url) whose newest internal_links record is a skip with a Related verdict (no anchor phrase in any
+    post and no post at RELATED_MIN; `related_verdict`) that still holds: the corpus cache (`doc`, aeo.corpus.load)
+    has the same published posts and the RELATED_NEAR posts closest to the target hold the same paragraphs, within
+    RELATED_PARK_DAYS. Such a target does not depend on its anchors' wording (the 7-day anchors_sig back-off retried
+    them on every new plan): it waits for the corpus. Without a cache nothing is parked."""
+    if not doc or not isinstance(doc.get("posts"), dict):
+        return set()
+    newest: dict[str, dict] = {}
+    for f in history:
+        if isinstance(f, dict) and f.get("fix") == "internal_links" and f.get("target"):
+            newest[norm_url(f["target"])] = f
+    since = str(day - timedelta(days=RELATED_PARK_DAYS))
+    sig = posts_sig(doc["posts"])
+    by_url = {norm_url(str(e.get("link") or "")): e for e in doc["posts"].values() if isinstance(e, dict) and e.get("link")}
+    out = set()
+    for k, f in newest.items():
+        v = f.get("related_verdict")
+        if f.get("result") != "skipped" or not isinstance(v, dict) or str(f.get("date", "")) < since or v.get("posts") != sig:
+            continue
+        near = v.get("near") or {}
+        if all(n in by_url and paras_hash(by_url[n]) == h for n, h in near.items()):
+            out.add(k)
+    return out
 
 
 def flat_text(raw: str) -> str:
@@ -1654,6 +1701,12 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
     if corpus is not None:
         if related is not None and rel and not wait:
             why.append(related_note(refused, max((scores.get(k, 0.0) for k in corpus if k != tk), default=0.0), title))
+            if not refused and not busy:
+                # no anchor phrase anywhere and no post at RELATED_MIN: a verdict on the corpus, not on the anchors'
+                # wording. The closest posts' text is kept (and the published set, by the caller) to park the target
+                near = sorted((k for k in corpus if k != tk), key=lambda k: -scores.get(k, 0.0))[:RELATED_NEAR]
+                rec["related_verdict"] = {"best": round(max((scores.get(k, 0.0) for k in near), default=0.0), 2),
+                                          "near": {k: paras_hash(corpus[k]) for k in near}}
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
                       f"({len(corpus)} posts searched, {looked} read again)")
     if wait:
@@ -2627,6 +2680,46 @@ def run_notes(log: list[dict], info: list[dict], apply: bool) -> dict:
     return out
 
 
+OUTCOME_TOP = 3                 # reasons per outcome in the run record
+
+
+_BUSY = re.compile(r"^waiting:|\bheld\b|already takes an engine link this run|used up", re.I)
+
+
+def _reason_key(detail: str, result: str = "") -> str:
+    """A skip or defer reason without its addresses, post ids and counts, so like reasons count together: the clause
+    that decided it (a wait for a deferral, the Related verdict for a link skip), else the first clause."""
+    clauses = [c.strip() for c in str(detail or "").split(";") if c.strip()]
+    pick = next((c for c in clauses if result == "deferred" and _BUSY.search(c)), "") \
+        or next((c for c in clauses if c.startswith("Related line:")), "") or (clauses[0] if clauses else "")
+    if pick.startswith("Related line:") and clauses and clauses[0].startswith("no published post has an anchor phrase"):
+        pick = "no anchor phrase in any post; " + pick
+    text = re.sub(r"https?://\S+|/[a-z0-9][a-z0-9/_.-]*/:?", "<url>", pick)
+    text = re.sub(r"\d{4}-\d{2}-\d{2}", "<date>", text)
+    text = re.sub(r"\d{4,}", "N", text)          # post ids; counts and HTTP statuses stay
+    return " ".join(text.split())[:140] or "(no reason given)"
+
+
+def outcome_notes(log: list[dict]) -> dict:
+    """The planned jobs that were not applied, for the run record (v15, C25.5): {"outcomes": {result: count}} for every
+    result other than live/saved/unverified/unconfirmed (skipped, deferred, error, no access, planned...), and
+    {"reasons": {result: [[reason, count], ...]}}: the OUTCOME_TOP most common reasons of skips and defers, addresses and
+    numbers left out. planned = applied + the outcomes (a dry run's "planned" included)."""
+    counts: Counter = Counter()
+    reasons: dict[str, Counter] = {}
+    for r in log:
+        res = str(r.get("result") or "")
+        if res in COUNTED:
+            continue
+        counts[res] += 1
+        if res in ("skipped", "deferred", "error"):
+            reasons.setdefault(res, Counter())[_reason_key(r.get("detail") or "", res)] += 1
+    if not counts:
+        return {}
+    return {"outcomes": dict(counts),
+            "reasons": {k: [[t, n] for t, n in c.most_common(OUTCOME_TOP)] for k, c in reasons.items()}}
+
+
 BACKUP_DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})(?:-[A-Za-z0-9_+]+)?\.(?:html|json)(?:\.gz)?$")
 
 
@@ -2712,7 +2805,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         return now
     if apply and not auth_for(site.domain):
         return {"planned": 0, "reason": f"no WP_AUTH_{re.sub(r'[^A-Za-z0-9]', '_', site.domain).upper()} secret"}
-    jobs = plan(ctx, site, allowed)
+    plan_notes: dict = {}
+    jobs = plan(ctx, site, allowed, plan_notes)
     if apply and jobs:
         actions = action_plan(ctx, site, jobs)
         check = validate_plan(actions)
@@ -3027,6 +3121,11 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             if rec["result"] == "saved":
                 pending.append(rec)
             last_end = time.monotonic()
+    if cache is not None:          # the published set a Related verdict was made on (related_parked)
+        sig = posts_sig(cache.posts)
+        for rec in log:
+            if isinstance(rec.get("related_verdict"), dict):
+                rec["related_verdict"]["posts"] = sig
     for rec in log:
         rec.pop("done", None)
         if rec.get("result") != "no access":
@@ -3073,6 +3172,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log,
            **out_extra, "timing": {**timing, "plan_reads": b.reads}}
     out.update(run_notes(log, info, apply))
+    out.update(outcome_notes(log))
+    if plan_notes.get("related_parked"):
+        out["related_parked"] = plan_notes["related_parked"]
     if late:
         out["budget_deferred"] = late
         ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")

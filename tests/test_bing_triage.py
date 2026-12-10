@@ -460,7 +460,7 @@ def test_fixer_blocks_a_destructive_plan_before_any_write(tmp_path, monkeypatch)
     from aeo.modules import fixer
     monkeypatch.setattr(store, "ROOT", tmp_path)
     monkeypatch.setattr(fixer, "auth_for", lambda domain: ("u", "p"))
-    monkeypatch.setattr(fixer, "plan", lambda ctx, site, allowed: [{"url": "https://example.com/a/", "fix": "noindex", "row": {}}])
+    monkeypatch.setattr(fixer, "plan", lambda ctx, site, allowed, *a: [{"url": "https://example.com/a/", "fix": "noindex", "row": {}}])
 
     def no_wp(*a, **k):
         raise AssertionError("WordPress must not be touched")
@@ -625,7 +625,7 @@ def test_fixer_reports_faq_markup_the_live_page_never_shows(tmp_path, monkeypatc
     monkeypatch.setattr(fixer, "validate_plan", lambda actions: {"status": "ready"})
     jobs = [{"url": f"https://example.com/{p}/", "fix": "faq_schema", "row": {"faq_pairs": [["Q1?", "A1"], ["Q2?", "A2"]]}}
             for p in ("hidden", "shown")]
-    monkeypatch.setattr(fixer, "plan", lambda ctx, site, allowed: jobs)
+    monkeypatch.setattr(fixer, "plan", lambda ctx, site, allowed, *a: jobs)
     raw = '<p>Text</p><script type="application/ld+json">{"@type":"FAQPage"}</script>'
 
     class WP:
