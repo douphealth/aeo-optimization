@@ -1392,3 +1392,73 @@ are one; every decision is written to the row's `route` with its reason. Nothing
   dispatch (no data/fixes write, no backup in its commit), not holds. A skipped internal link says why no Related line
   went in (`fixer.related_note`: posts at `RELATED_MIN` and what refused each, the best relevance); `RELATED_MIN` is
   unchanged until those numbers show a safe lower bound.
+
+## C25. Engine v15 (December 2026): fixes from the first v12–v14 production run
+
+The audit of data/runs/2026-12-10-morning.json (1342 s, half of 12-09's 2725 s) found seven defects. Each part below
+is pinned by tests/test_v15.py; the numbers are measured on the committed data of 2026-12-10 without the network.
+
+- **1. The engine's own Related line is copy, never chrome** (`aeo/page.py` `_chrome_kind`, `ENGINE_CLASS`,
+  `RELATED_CLASS`; `Page.content_links`; `fixer.visible`). `RELATED_CLASS` used to sit inside `CHROME_CLASS` and
+  matched "related" anywhere in a class, so the engine's `aeo-related` paragraph was stripped before links were
+  collected and every Related-line save stayed `saved`. Classes and ids starting `aeo-` are never chrome or a
+  related box. A related-posts plugin box (`related`, `relpost`, `yarpp`, `rp4wp` anywhere in a class or id) stays
+  out of the copy (words, intro, answerability) but its links stay in `Page.links` (the crawler's internal-link graph
+  and inlinks); chrome proper (menus, sidebars, share bars, comments, `nav`/`header`/`footer`/`aside`) is unchanged.
+  `fixer.visible` for `internal_links` reads `content_links` (the copy only, the engine line included): a link only in a
+  menu or a related box is never "live". Rebuilt from their backups, all 66 stored Related-line records (59 `saved`,
+  5 `unverified`, 2 `live`) now show the link to the parse and to the link graph; the old parse showed none.
+  `recheck_stored` turns them live on its next daily pass (14-day window).
+- **2. Owner fix switches are deltas** (`aeo/control.py` `settings`, `deltas`, `legacy_deltas`, `effective`,
+  `apply_settings`, `_switch`; `aeo/site.py`). `control/settings.json` `fixes` holds
+  `{"<domain>": {"enable": [...], "disable": [...]}}`; the effective list is sites.yaml's (or the global default)
+  minus the disables plus the enables, so a kind added to sites.yaml reaches the site and an owner disable still wins
+  over sites.yaml. A switch moves its kind from the other side. A pre-v15 entry (a whole list) is read as deltas:
+  every kind the decision log switched for that site (an applied `fix` decision) keeps its newest decision; a kind
+  in the stored list that the current sites.yaml lacks is an enable; a sites.yaml kind the stored list lacks is
+  sites.yaml's (the old `_switch` wrote "sites.yaml at that moment plus the decision", so a missing kind was added to
+  sites.yaml later) unless the log disabled it. A list with no logged fix decision for the site was written by hand:
+  it keeps its pre-v15 meaning, every sites.yaml kind it lacks is a disable. The committed settings were migrated:
+  plantastichaven.com (the only entry; the owner enabled `internal_links` on 2026-12-04) is `{"enable":
+  ["internal_links"], "disable": []}` and gets back `seo_title`, `seo_description`, `content_tier_a`, `demand_draft`
+  and `internal_404`. The dashboard shows the effective list.
+- **3. seo-auto takes a missing or cut-off field on any page Google shows** (`seo_auto.candidates`, `_seen`,
+  `waiting_reason`; `routing.seo_takes`). C24 rows `missing`/`truncated` need 1+ page-level impression in the 28-day
+  window or an indexed URL Inspection verdict; `no_query`/`ctr` keep 50+ non-branded measured impressions. The
+  5-per-kind-per-day cap, the 90-day re-edit guard, the owner-set guard, holds (missing/truncated allowed during a
+  hold), backups and the live re-check are unchanged. "waiting" names exactly what the site lacks (the helper
+  answering, its `seo_meta` or `keep_modified` feature, Yoast/Rank Math). A publish-index "shorten the title" row
+  states how many pages seo_title takes and the gate that stops each of the rest. On the committed data: 32 pages
+  qualify (1 before), 16 of them on sites with the kinds on; the daily cap spreads them.
+- **4. Tier A remembers a post with no removable claim** (`tier_a.no_claim_memory`, `remember_no_claim`,
+  `current_versions`, `claim_plan`). `data/tier_a/<domain>-no-claims.json`: norm url → date, modified, content hash,
+  why, `CLAIM_RULES`. A remembered post is left out while the corpus cache shows the same modified date and hash, for
+  at most `NO_CLAIM_DAYS` (30); without the cache every post is read. `claim_plan` always says why it removes
+  nothing (no first-person money claim; claims only where Tier A never cuts; cannot be cut cleanly). A summary-only
+  page whose audit title and H1 ask no question is not read. The refresh record carries `timing` (its phases, Tier A included)
+  and `tier_a_timing` (select, reads, plan, writes, posts_read, seconds). The 78 claim reads of 2026-12-10 (gearuptofit,
+  affiliatemarketingforsuccess) happen once, not every morning.
+- **5. The fix run record says why** (`fixer.outcome_notes`, `related_parked`, `link_job`). Each site's fix result
+  has `outcomes` (count per result other than live/saved/unverified/unconfirmed; planned = applied + outcomes) and
+  `reasons` (the 3 most common per skipped/deferred/error, addresses, dates and ids replaced). An internal-link skip
+  with no anchor phrase in any post and no post at `RELATED_MIN` stores `related_verdict` (the 10 closest posts'
+  paragraph hashes and the published set); the target is parked (`related_parked`, run result `related_parked`)
+  until one of those posts changes, a post is published or removed, the link planner finds an anchor phrase for it
+  (`how: "anchor"`), or `RELATED_PARK_DAYS` (30) pass. The 7-day `anchors_sig` back-off still covers every other
+  skip. On 2026-12-10, 28 of 42 link skips were such verdicts (12 of efficientgptprompts' 15).
+- **6. Routing after every run** (`cli._execute`, `routing.group_of`, `CROSS_SITE`). `priority.apply` runs once after
+  all steps and the sweep of every run with steps (run record `routed`, with its seconds; a failure is logged and
+  never fails the run), so rows a later step raised have an executor and a priority the same day. The entity audit's
+  "canonical facts missing" rows of every site are one cross-site owner row (`group:entity-facts`, like the
+  `bulk-dates` watch group but the owner's): the facts still come from the owner; members close as each site gets
+  its `entity:` block. Committed data: 9 rows (executor None) → 1 owner row with 9 members.
+- **7. Pages walled for the runner** (`fixer.walled`, `confirm_walled`, `recheck`, `recheck_stored`, `meta_one`;
+  `seo_auto` write path). A bot challenge or 401/403/429 is never the page's state: a body fix is confirmed in
+  WordPress's rendered content (`rest_rendered`, C24.K) and now also an SEO field (`meta_trim`, `seo_meta`,
+  `seo_title`, `seo_description`) in the field the plugin stores, read through the helper (`rest_seo_meta`; every
+  field written with text of its own, never a template, must match). Both apply in the same run's re-check too, not
+  only a day later. `meta_trim` on a walled page compares the field with the crawler audit's served description when
+  that crawl is 200 and at most `SERVED_FRESH_DAYS` (14) old; otherwise it is a skip (waits 7 days), no longer a
+  deferral repeated every run (plantastichaven's 4 long descriptions were deferred 7 runs each). A real error (5xx,
+  no answer) still defers. Re-checks: the 25 `faq_schema` saves of 2026-11-30 and the 10 walled link saves are all
+  due within the next two runs, inside their 14-day window.
