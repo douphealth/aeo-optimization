@@ -239,11 +239,18 @@ def _generate_post(url: str, headers: dict, body: dict) -> dict:
 
 # ---------------- one call per provider: text, None for a refusal, EmptyAnswer for nothing ----------------
 
+def _system_param(system: str):
+    """Enable Anthropic prompt caching on large system instructions (>= 1024 chars) to cut repeated input tokens."""
+    if len(system or "") >= 1024:
+        return [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+    return system
+
+
 def _anthropic(model: str, system: str, prompt: str, schema: dict | None, max_tokens: int, effort: str) -> str | None:
     cfg = {"effort": effort}
     if schema is not None:
         cfg["format"] = {"type": "json_schema", "schema": schema}
-    resp = _generate_anthropic(model=model, max_tokens=max_tokens, system=system, output_config=cfg,
+    resp = _generate_anthropic(model=model, max_tokens=max_tokens, system=_system_param(system), output_config=cfg,
                                messages=[{"role": "user", "content": prompt}])
     if resp.stop_reason == "refusal":
         return None

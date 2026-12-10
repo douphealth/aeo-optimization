@@ -328,6 +328,7 @@ class WordPress:
                 plugin = data.get("seo_plugin")
                 self._helper = {"version": data["version"],
                                 "features": frozenset(f for f in data["features"] if f in HELPER_FEATURES),
+                                "extras": frozenset(str(e) for e in (data.get("extras") or []) if isinstance(e, str)),
                                 "seo_plugin": plugin if plugin in SEO_KEYS else "none"}
         return self._helper
 
@@ -335,9 +336,33 @@ class WordPress:
         """{"keep_modified", "seo_meta"} or part of it; empty without the helper."""
         return self.helper().get("features", frozenset())
 
+    def helper_extras(self) -> frozenset:
+        """Optional helper capabilities (e.g. purge_cache) kept separate from the v4 features contract."""
+        return self.helper().get("extras", frozenset())
+
     def seo_plugin(self) -> str:
         """"yoast", "rankmath" or "none", as the helper reports it ("none" without the helper)."""
         return self.helper().get("seo_plugin", "none")
+
+    def purge_cache(self, post_id: int | None = None, url: str = "") -> bool:
+        """Best-effort instant cache purge after a WordPress save (helper plugin + optional Cloudflare API).
+        Never raises; returns True when at least one purge call succeeded."""
+        purged = False
+        if "purge_cache" in self.helper_extras():
+            try:
+                body: dict = {}
+                if post_id is not None:
+                    body["post_id"] = int(post_id)
+                if url:
+                    body["url"] = url
+                resp = self.session.post(f"{self.root}/aeo/v1/purge-cache", json=body, timeout=20)
+                if resp.status_code == 200:
+                    purged = True
+            except (requests.RequestException, ValueError):
+                pass
+        if url and _purge_cloudflare_url(url):
+            purged = True
+        return purged
 
     def save(self, kind: str, post_id: int, content: str, keep_modified: bool = False) -> str:
         """Save the post's content. keep_modified asks the helper to leave the modified date as it was (a markup or
@@ -351,6 +376,8 @@ class WordPress:
                                              json=body, timeout=60))
         item = resp.json()
         self.last_modified = item.get("modified")
+        if "purge_cache" in self.helper_extras():
+            self.purge_cache(post_id=post_id)
         return item["content"]["raw"]
 
     def get_seo_meta(self, kind: str, post_id: int) -> dict | None:
@@ -394,4 +421,39 @@ class WordPress:
         item = resp.json()
         self.last_modified = item.get("modified")
         got = item.get("meta") or {}
+        if "purge_cache" in self.helper_extras():
+            self.purge_cache(post_id=post_id)
         return all(" ".join(str(got.get(k, "")).split()) == " ".join(v.split()) for k, v in meta.items())
+
+
+_CF_ZONES: dict[str, str] = {}
+_CF_LOCK = threading.Lock()
+
+
+def _purge_cloudflare_url(url: str) -> bool:
+    """Purge one URL at the Cloudflare edge when CLOUDFLARE_API_TOKEN is set. Best-effort; never raises."""
+    token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    if not token or not url:
+        return False
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    if not host:
+        return False
+    hdrs = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    try:
+        with _CF_LOCK:
+            zone_id = _CF_ZONES.get(host, "")
+        if not zone_id:
+            r = requests.get("https://api.cloudflare.com/client/v4/zones",
+                             params={"name": host, "status": "active"}, headers=hdrs, timeout=15)
+            zones = (r.json() or {}).get("result") or [] if r.status_code == 200 else []
+            zone_id = str(zones[0].get("id") or "") if zones else ""
+            if zone_id:
+                with _CF_LOCK:
+                    _CF_ZONES[host] = zone_id
+        if not zone_id:
+            return False
+        resp = requests.post(f"https://api.cloudflare.com/client/v4/zones/{zone_id}/purge_cache",
+                             headers=hdrs, json={"files": [url]}, timeout=15)
+        return resp.status_code == 200 and bool((resp.json() or {}).get("success"))
+    except (requests.RequestException, ValueError):
+        return False

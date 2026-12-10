@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
   {
    "target": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
@@ -16,54 +16,10 @@
      "title": "Numerology Spiritual Gifts: How People Interpret Intuition, Purpose, and…",
      "relevance": 0.31,
      "strength": 0.0,
-     "score": 0.31
+     "pagerank": 0.0129,
+     "score": 0.314
     }
    ]
-  },
-  {
-   "target": "https://mysticaldigits.com/how-to-learn-numerology-free/",
-   "title": "Learn Numerology Free: 7-Step Life Path Guide",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Learn Numerology Free"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
-     "title": "Best Books to Learn Chaldean Numerology in 2026",
-     "relevance": 0.32,
-     "strength": 2.0,
-     "score": 0.963
-    },
-    {
-     "url": "https://mysticaldigits.com/how-to-learn-numerology-in-hindi/",
-     "title": "How to Learn Numerology in Hindi: A Step-by-Step 2026 Roadmap",
-     "relevance": 0.55,
-     "strength": 0.0,
-     "score": 0.553
-    },
-    {
-     "url": "https://mysticaldigits.com/how-to-learn-numerology-at-home/",
-     "title": "How to Learn Numerology at Home in 7 Days",
-     "relevance": 0.32,
-     "strength": 0.0,
-     "score": 0.321
-    }
-   ]
-  },
-  {
-   "target": "https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/",
-   "title": "Understanding Natal Astrology in 2026: How to Read Your Birth Chart Like…",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Understanding Natal Astrology in 2026",
-    "Understanding Natal Astrology"
-   ],
-   "context": {},
-   "sources": []
   },
   {
    "target": "https://mysticaldigits.com/numerology-marriage-compatibility/",
@@ -89,18 +45,6 @@
    "sources": []
   },
   {
-   "target": "https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/",
-   "title": "How To Use Numerology To Make Better Decisions: 2026",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "How To Use Numerology To Make Better Decisions",
-    "Numerology To Make Better Decisions"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
    "target": "https://mysticaldigits.com/what-are-my-astrology-houses/",
    "title": "What Are My Astrology Houses?",
    "reason": "not indexed (discovered)",
@@ -113,58 +57,66 @@
     {
      "url": "https://mysticaldigits.com/house-numerology-calculator-guide/",
      "title": "House Numerology Calculator Guide: Home Number Meaning and Interpretation",
-     "relevance": 0.59,
-     "strength": 5.3,
-     "score": 3.69
+     "relevance": 0.58,
+     "strength": 5.4,
+     "pagerank": 0.1213,
+     "score": 3.725
     },
     {
      "url": "https://mysticaldigits.com/numerology-calculators/",
      "title": "Free Numerology Calculators: Birth Date, Name and House Number Tools | Mystical Digits",
-     "relevance": 0.59,
-     "strength": 2.2,
-     "score": 1.91
-    },
-    {
-     "url": "https://mysticaldigits.com/how-to-read-astrology-houses/",
-     "title": "How to Read Astrology Houses: Guide for 2026 | Mystical Digits",
-     "relevance": 1.0,
-     "strength": 0.0,
-     "score": 1.0
-    },
-    {
-     "url": "https://mysticaldigits.com/astrology-for-beginners-guide/",
-     "title": "Astrology for Beginners: Birth Charts, Signs, Houses, and Safe Interpretation | Mystical Digits",
-     "relevance": 1.0,
-     "strength": 0.0,
-     "score": 1.0
+     "relevance": 0.58,
+     "strength": 3.7,
+     "pagerank": 0.9895,
+     "score": 2.732
     },
     {
      "url": "https://mysticaldigits.com/astrology-what-are-my-houses/",
      "title": "Astrology: What Are My Houses? A Pro’s Guide to Reading Them",
      "relevance": 1.0,
      "strength": 0.0,
-     "score": 1.0
+     "pagerank": 0.0131,
+     "score": 1.02
+    },
+    {
+     "url": "https://mysticaldigits.com/how-to-read-astrology-houses/",
+     "title": "How to Read Astrology Houses: Guide for 2026 | Mystical Digits",
+     "relevance": 1.0,
+     "strength": 0.0,
+     "pagerank": 0.0121,
+     "score": 1.018
+    },
+    {
+     "url": "https://mysticaldigits.com/astrology-for-beginners-guide/",
+     "title": "Astrology for Beginners: Birth Charts, Signs, Houses, and Safe Interpretation | Mystical Digits",
+     "relevance": 1.0,
+     "strength": 0.0,
+     "pagerank": 0.0116,
+     "score": 1.017
     },
     {
      "url": "https://mysticaldigits.com/understanding-the-essence-of-house-three/",
      "title": "House Number 3 Numerology: Meaning & Spiritual Insights",
-     "relevance": 0.59,
+     "relevance": 0.58,
      "strength": 0.2,
-     "score": 0.684
+     "pagerank": 0.0128,
+     "score": 0.682
     },
     {
      "url": "https://mysticaldigits.com/astrological-birth-chart/",
      "title": "Astrological Birth Chart Guide: Houses, Planets, and Responsible Interpretation | Mystical Digits",
-     "relevance": 0.59,
+     "relevance": 0.58,
      "strength": 0.1,
+     "pagerank": 0.0137,
      "score": 0.625
     },
     {
-     "url": "https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/",
-     "title": "Street Address Compatibility Calculators: How House Number Numerology Is…",
-     "relevance": 0.59,
-     "strength": 0.0,
-     "score": 0.601
+     "url": "https://mysticaldigits.com/numerology-house-number-1-meaning/",
+     "title": "House Number 1 Meaning: Address Calculation and Reflection Guide",
+     "relevance": 0.58,
+     "strength": 0.1,
+     "pagerank": 0.0297,
+     "score": 0.616
     }
    ]
   },
@@ -185,25 +137,6 @@
    "sources": []
   },
   {
-   "target": "https://mysticaldigits.com/astrology-and-dream-interpretation/",
-   "title": "Astrology Dream Interpretation: 2026 Guide | Mystical Digits",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Astrology Dream Interpretation"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://mysticaldigits.com/astrology-for-beginners-guide/",
-     "title": "Astrology for Beginners: Birth Charts, Signs, Houses, and Safe Interpretation | Mystical Digits",
-     "relevance": 0.59,
-     "strength": 0.0,
-     "score": 0.588
-    }
-   ]
-  },
-  {
    "target": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/",
    "title": "The Numerology Of Angel Numbers What Do Angel Numbers Mean",
    "reason": "not indexed (discovered)",
@@ -216,23 +149,18 @@
     {
      "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
      "title": "Money Numbers in Numerology: 8, Your Money Number & How to Read It | Mystical Digits",
-     "relevance": 0.68,
-     "strength": 3.1,
-     "score": 2.784
+     "relevance": 0.7,
+     "strength": 3.2,
+     "pagerank": 0.0816,
+     "score": 2.943
     },
     {
      "url": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
      "title": "Numerology 911: Meaning, Significance & Interpretation | Mystical Digits",
-     "relevance": 0.58,
-     "strength": 0.4,
-     "score": 0.801
-    },
-    {
-     "url": "https://mysticaldigits.com/the-significance-of-life-path-numbers-and-how-to-calculate-yours/",
-     "title": "Life Path Number: How to Calculate It & What It Means",
      "relevance": 0.6,
-     "strength": 0.0,
-     "score": 0.605
+     "strength": 0.5,
+     "pagerank": 0.0505,
+     "score": 0.87
     }
    ]
   },
@@ -256,15 +184,7 @@
     "Astrological Numbers 2026"
    ],
    "context": {},
-   "sources": [
-    {
-     "url": "https://mysticaldigits.com/astrology-and-life-purpose/",
-     "title": "2026 Astrological Life Purpose Guide: Decode Your Cosmic Blueprint",
-     "relevance": 0.59,
-     "strength": 0.0,
-     "score": 0.594
-    }
-   ]
+   "sources": []
   },
   {
    "target": "https://mysticaldigits.com/numerology-in-relationship-counseling/",
@@ -291,40 +211,10 @@
     {
      "url": "https://mysticaldigits.com/angel-number-888-meaning-money-career-manifestation/",
      "title": "Angel Number 888 Meaning for Money, Career and Manifestation | Mystical Digits",
-     "relevance": 0.49,
-     "strength": 0.0,
-     "score": 0.486
-    }
-   ]
-  },
-  {
-   "target": "https://mysticaldigits.com/numerology-and-mindfulness/",
-   "title": "Mindful Numerology in 2026: How Conscious Number Work Boosted My Income…",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Mindful Numerology in 2026",
-    "Mindful Numerology"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://mysticaldigits.com/astrology-and-self-discovery/",
-   "title": "Astrology And Self Discovery Guide (2026 Insights)",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Astrology And Self Discovery Guide (2026 Insights)"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://mysticaldigits.com/numerology-number-meanings-1-9/",
-     "title": "Numerology Number Meanings 1-9: 2026 Self-Discovery Guide | Mystical Digits",
-     "relevance": 0.65,
-     "strength": 0.0,
-     "score": 0.65
+     "relevance": 0.48,
+     "strength": 0.1,
+     "pagerank": 0.0884,
+     "score": 0.54
     }
    ]
   },
@@ -341,16 +231,18 @@
     {
      "url": "https://mysticaldigits.com/soul-urge-personal-profiles/",
      "title": "Soul Urge Personal Profiles: Discover True Desires",
-     "relevance": 0.69,
-     "strength": 0.0,
-     "score": 0.692
+     "relevance": 0.68,
+     "strength": 0.1,
+     "pagerank": 0.0339,
+     "score": 0.72
     },
     {
      "url": "https://mysticaldigits.com/numerology-soul-purpose/",
      "title": "Soul Purpose Numerology 2026: Decode Your Life Path Number",
-     "relevance": 0.38,
+     "relevance": 0.39,
      "strength": 0.0,
-     "score": 0.377
+     "pagerank": 0.0102,
+     "score": 0.391
     }
    ]
   },
@@ -368,6 +260,17 @@
      "Numerology"
     ]
    },
+   "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/how-to-check-numerology-for-baby-names/",
+   "title": "Baby Names Numerology: Align Names with Destiny [2026 Guide]",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Baby Names Numerology"
+   ],
+   "context": {},
    "sources": []
   },
   {
@@ -392,10 +295,175 @@
    ],
    "context": {},
    "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
+   "title": "Number 7 Meaning: Is 7 a Lucky Number? Numerology & Symbolism",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "lucky number seven"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/",
+   "title": "Jewish Gematria: Hebrew Letter Values, Chai and Interpretive Traditions | Mystical Digits",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Jewish Gematria"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/astrology-and-master-numbers-meaning/",
+   "title": "Master Numbers Astrology: 11, 22, 33 Meanings | Mystical Digits",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Master Numbers Astrology"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/",
+     "title": "Master Numbers 11,22,33: Meanings, Power & Simple Guide 2026",
+     "relevance": 0.69,
+     "strength": 2.3,
+     "pagerank": 0.1905,
+     "score": 2.287
+    },
+    {
+     "url": "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
+     "title": "Personality Number 33/6 Numerology: Master Healer Traits | Mystical Digits",
+     "relevance": 0.52,
+     "strength": 3.1,
+     "pagerank": 0.012,
+     "score": 2.122
+    },
+    {
+     "url": "https://mysticaldigits.com/what-are-master-numbers-exploring-numerological-mastery/",
+     "title": "Master Numbers Numerology: Guide to Their Meaning",
+     "relevance": 0.69,
+     "strength": 0.2,
+     "pagerank": 0.1318,
+     "score": 0.829
+    },
+    {
+     "url": "https://mysticaldigits.com/the-meaning-and-significance-of-master-numbers-in-numerology/",
+     "title": "Master Numbers 11, 22 and 33: Calculation, Meaning and Limits | Mystical Digits",
+     "relevance": 0.69,
+     "strength": 0.1,
+     "pagerank": 0.0864,
+     "score": 0.782
+    },
+    {
+     "url": "https://mysticaldigits.com/in-numerology-what-does-11-mean/",
+     "title": "Numerology 11: 2026 Guide to Master Number 11 Meaning",
+     "relevance": 0.69,
+     "strength": 0.1,
+     "pagerank": 0.0344,
+     "score": 0.728
+    },
+    {
+     "url": "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
+     "title": "Master Numbers Love: Insider Guide to Romantic Dynamics",
+     "relevance": 0.52,
+     "strength": 0.1,
+     "pagerank": 0.0435,
+     "score": 0.557
+    },
+    {
+     "url": "https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/",
+     "title": "Life Path Number 22/4: Understanding Your Master Builder Potential",
+     "relevance": 0.52,
+     "strength": 0.0,
+     "pagerank": 0.028,
+     "score": 0.545
+    },
+    {
+     "url": "https://mysticaldigits.com/unveiling-the-secrets-of-master-numbers-11-22-and-33/",
+     "title": "Master Numbers 11, 22, 33: 2026 Guide to Spiritual Growth",
+     "relevance": 0.52,
+     "strength": 0.0,
+     "pagerank": 0.0202,
+     "score": 0.539
+    }
+   ]
+  },
+  {
+   "target": "https://mysticaldigits.com/the-zodiac-signs-and-their-careers/",
+   "title": "Zodiac Sign Career Paths: Find Your Ideal Job | Mystical Digits",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Zodiac Sign Career Paths"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/numerology-stress-management/",
+   "title": "Numerology Stress Management 2026: 7 Steps",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Numerology Stress Management 2026",
+    "Stress Management 2026"
+   ],
+   "context": {
+    "Stress Management 2026": [
+     "Numerology"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/dive-into-your-inner-dream-number/",
+   "title": "Dream Number Meaning: Uncover Your Inner Guide | Mystical Digits",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Dream Number Meaning",
+    "Dream Number"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/",
+   "title": "Discover the Power of Numerology in Personal Development",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Discover the Power of Numerology in Personal Development"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://mysticaldigits.com/numerology-for-personal-development/",
+     "title": "Numerology for Personal Development: 2026 Power Guide",
+     "relevance": 0.78,
+     "strength": 0.0,
+     "pagerank": 0.016,
+     "score": 0.797
+    },
+    {
+     "url": "https://mysticaldigits.com/astrology-and-personal-development/",
+     "title": "Astrology and Personal Development: Birth Chart Insights for Growth",
+     "relevance": 0.5,
+     "strength": 0.0,
+     "pagerank": 0.0161,
+     "score": 0.508
+    }
+   ]
   }
  ],
- "targets": 416,
- "orphans": 1,
+ "targets": 331,
+ "orphans": 2,
  "suppressed": false,
  "stopped": 0,
  "noindex_links": [
@@ -536,5 +604,59 @@
     "https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/"
    ]
   }
- ]
+ ],
+ "top_hubs": [
+  {
+   "url": "https://mysticaldigits.com/life-path-numbers/",
+   "pagerank": 1.0,
+   "inlinks": 423
+  },
+  {
+   "url": "https://mysticaldigits.com/angel-numbers/",
+   "pagerank": 0.995,
+   "inlinks": 423
+  },
+  {
+   "url": "https://mysticaldigits.com/",
+   "pagerank": 0.9938,
+   "inlinks": 423
+  },
+  {
+   "url": "https://mysticaldigits.com/compatibility/",
+   "pagerank": 0.9919,
+   "inlinks": 448
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-calculators/",
+   "pagerank": 0.9895,
+   "inlinks": 423
+  },
+  {
+   "url": "https://mysticaldigits.com/life-path-number-calculator/",
+   "pagerank": 0.9832,
+   "inlinks": 423
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology/",
+   "pagerank": 0.9784,
+   "inlinks": 422
+  },
+  {
+   "url": "https://mysticaldigits.com/free-numerology-blueprint/",
+   "pagerank": 0.9621,
+   "inlinks": 448
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-interpretation-limitations/",
+   "pagerank": 0.9621,
+   "inlinks": 423
+  },
+  {
+   "url": "https://mysticaldigits.com/editorial-policy-mystical-digits/",
+   "pagerank": 0.9621,
+   "inlinks": 448
+  }
+ ],
+ "low_share": true,
+ "expanded": 0
 }

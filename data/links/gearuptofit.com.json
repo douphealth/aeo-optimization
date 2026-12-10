@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
   {
    "target": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
@@ -17,47 +17,30 @@
      "title": "HIIT Results Timeline: When to Expect Fat Loss & Fitness Gains | GearUpToFit",
      "relevance": 0.34,
      "strength": 1.6,
-     "score": 0.864
+     "pagerank": 0.0185,
+     "score": 0.878
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
-   "title": "Calisthenics & Fat Burning: Science-Backed Benefits | GearUpToFit",
+   "target": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
+   "title": "How to Gain Weight With a Fast Metabolism: Realistic Plan | GearUpToFit",
    "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "est_clicks": 0.0,
    "anchors": [
-    "Does Calisthenics Burn Fat? 2026 Science-Backed Guide",
-    "Calisthenics & Fat Burning"
+    "how to gain weight with fast metabolism",
+    "how to gain weight with a fast metabolism",
+    "how to gain weight fast with fast metabolism"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit/",
-     "title": "20 Minute HIIT for Beginners: Burn Fat & Build Muscle Fast | GearUpToFit",
-     "relevance": 0.36,
-     "strength": 0.0,
-     "score": 0.371
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
-   "title": "High-Intensity Treadmill Workout for Rapid Fat Loss Success | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Treadmill Workout for Weight Loss",
-    "High-Intensity Treadmill Workout for Rapid Fat Loss Success"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
-     "title": "2025 Hybrid Workout Plan for Rapid Fat Loss & Muscle Gain | GearUpToFit",
-     "relevance": 0.38,
-     "strength": 3.6,
-     "score": 1.75
+     "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
+     "title": "Body Fat and Metabolism Secrets for Rapid Fitness Gains | GearUpToFit",
+     "relevance": 0.37,
+     "strength": 0.1,
+     "pagerank": 0.0366,
+     "score": 0.394
     }
    ]
   },
@@ -74,9 +57,10 @@
     {
      "url": "https://gearuptofit.com/nutrition/glycogen-metabolism/",
      "title": "Maximize Glycogen Stores & Boost Athletic Performance Today | GearUpToFit",
-     "relevance": 0.68,
+     "relevance": 0.69,
      "strength": 0.2,
-     "score": 0.792
+     "pagerank": 0.0543,
+     "score": 0.851
     }
    ]
   },
@@ -93,9 +77,10 @@
     {
      "url": "https://gearuptofit.com/fitness/swimming-workouts-for-runners/",
      "title": "Swimming Workouts for Runners: Cross-Training for Speed and Recovery | GearUpToFit",
-     "relevance": 0.34,
+     "relevance": 0.33,
      "strength": 0.3,
-     "score": 0.428
+     "pagerank": 0.0168,
+     "score": 0.423
     }
    ]
   },
@@ -112,17 +97,18 @@
     {
      "url": "https://gearuptofit.com/running/zone-2-running-calculator/",
      "title": "Zone 2 Running Calculator: Find Your Easy Heart Rate and Pace | GearUpToFit",
-     "relevance": 0.43,
-     "strength": 0.0,
-     "score": 0.449
+     "relevance": 0.42,
+     "strength": 0.2,
+     "pagerank": 0.0899,
+     "score": 0.494
     }
    ]
   }
  ],
- "targets": 511,
- "orphans": 39,
+ "targets": 449,
+ "orphans": 34,
  "suppressed": true,
- "stopped": 32,
+ "stopped": 33,
  "noindex_links": [
   {
    "target": "https://gearuptofit.com/review/5k-training-plan/",
@@ -269,5 +255,59 @@
     "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/"
    ]
   }
- ]
+ ],
+ "top_hubs": [
+  {
+   "url": "https://gearuptofit.com/",
+   "pagerank": 1.0,
+   "inlinks": 527
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "pagerank": 0.9584,
+   "inlinks": 520
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes/",
+   "pagerank": 0.9289,
+   "inlinks": 518
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+   "pagerank": 0.9205,
+   "inlinks": 518
+  },
+  {
+   "url": "https://gearuptofit.com/running/",
+   "pagerank": 0.87,
+   "inlinks": 526
+  },
+  {
+   "url": "https://gearuptofit.com/reviews/",
+   "pagerank": 0.8637,
+   "inlinks": 524
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/",
+   "pagerank": 0.8126,
+   "inlinks": 522
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/",
+   "pagerank": 0.8021,
+   "inlinks": 523
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/",
+   "pagerank": 0.8021,
+   "inlinks": 523
+  },
+  {
+   "url": "https://gearuptofit.com/calculators/",
+   "pagerank": 0.7492,
+   "inlinks": 520
+  }
+ ],
+ "low_share": true,
+ "expanded": 1
 }

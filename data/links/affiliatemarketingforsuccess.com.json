@@ -1,6 +1,37 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
+  {
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
+   "title": "Affiliate Marketing Tool Selection Guide - Affiliate Marketing",
+   "reason": "not indexed (in the sitemap)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Affiliate Marketing Tool Selection Guide",
+    "Affiliate Marketing Tool Selection",
+    "Marketing Tool Selection Guide",
+    "Marketing Tool Selection",
+    "Tool Selection Guide",
+    "Tool Selection"
+   ],
+   "context": {
+    "Marketing Tool Selection Guide": [
+     "Affiliate"
+    ],
+    "Marketing Tool Selection": [
+     "Affiliate"
+    ],
+    "Tool Selection Guide": [
+     "Affiliate",
+     "Marketing"
+    ],
+    "Tool Selection": [
+     "Affiliate",
+     "Marketing"
+    ]
+   },
+   "sources": []
+  },
   {
    "target": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
    "title": "How to Write a Blog Post That Ranks: Step-by-Step SEO Guide",
@@ -8,29 +39,6 @@
    "est_clicks": 0.2,
    "anchors": [
     "How to Write a Blog Post That Ranks"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review/",
-   "title": "Systeme.io Affiliate Review 2026: 60% Lifetime Commission",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Systeme.io Affiliate Program Review 2026",
-    "Systeme.io Affiliate Review 2026"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/skool-affiliate-program-review/",
-   "title": "Skool Affiliate Program Review 2026: 40% Recurring",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Skool Affiliate Program Review 2026"
    ],
    "context": {},
    "sources": []
@@ -78,46 +86,12 @@
    "sources": []
   },
   {
-   "target": "https://affiliatemarketingforsuccess.com/tools/commission-calculator/",
-   "title": "Affiliate Commission Calculator: Profit & Recurring Revenue",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Affiliate Commission Calculator"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
-   "title": "Writesonic vs SEOWriting.AI (2026): 100-Article Cost & Hallucination Matrix",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Writesonic vs SEOWriting.AI (2026)"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/first-10-affiliate-blog-posts/",
    "title": "First 10 Affiliate Blog Posts: Exact Launch Plan",
    "reason": "not indexed (unknown)",
    "est_clicks": 0.2,
    "anchors": [
     "First 10 Affiliate Blog Posts"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/content-strategy-guide/",
-   "title": "Affiliate Content Strategy Guide: SEO, AEO & Topic Maps",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Affiliate Content Strategy",
-    "Affiliate Content Strategy Guide"
    ],
    "context": {},
    "sources": []
@@ -212,47 +186,12 @@
    "sources": []
   },
   {
-   "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
-   "title": "How to Choose an Affiliate Marketing Niche in 7 Steps",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "How to Choose a Profitable Affiliate Niche",
-    "Choose a Profitable Affiliate Niche"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review/",
-   "title": "Kinsta Review (2026): GCP Performance Proof & TTFB Data",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Kinsta WordPress Hosting Review (2026)",
-    "Kinsta Review (2026)"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
    "target": "https://affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert/",
    "title": "How to Write Meta Descriptions That Convert (2026): CTR Playbook",
    "reason": "not indexed (unknown)",
    "est_clicks": 0.2,
    "anchors": [
     "How to Write Meta Descriptions That Convert (2026)"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
-   "title": "Shopify Affiliate Marketing: How to Launch, Recruit, Track, and Improve a Store Affiliate Program",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Shopify Affiliate Marketing"
    ],
    "context": {},
    "sources": []
@@ -267,22 +206,6 @@
     "Awin vs Impact.com"
    ],
    "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-mistakes/",
-   "title": "12 Affiliate Marketing Mistakes and How to Fix Each One",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Mistakes and How to Fix"
-   ],
-   "context": {
-    "Mistakes and How to Fix": [
-     "Affiliate",
-     "Marketing"
-    ]
-   },
    "sources": []
   },
   {
@@ -339,25 +262,28 @@
    "context": {},
    "sources": [
     {
-     "url": "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
-     "title": "Pictory Review 2026: Video Features, Pricing, Pros, Cons",
-     "relevance": 0.49,
-     "strength": 0.0,
-     "score": 0.49
+     "url": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
+     "title": "QuillBot Review: Is the Paraphraser and Grammar Tool Worth It?",
+     "relevance": 0.5,
+     "strength": 0.1,
+     "pagerank": 0.0742,
+     "score": 0.557
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
      "title": "Blogify AI review: quality, automation, risks, and affiliate SEO fit",
-     "relevance": 0.49,
-     "strength": 0.0,
-     "score": 0.49
+     "relevance": 0.5,
+     "strength": 0.1,
+     "pagerank": 0.0403,
+     "score": 0.532
     },
     {
-     "url": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
-     "title": "QuillBot Review: Is the Paraphraser and Grammar Tool Worth It?",
-     "relevance": 0.49,
-     "strength": 0.0,
-     "score": 0.49
+     "url": "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
+     "title": "Pictory Review 2026: Video Features, Pricing, Pros, Cons",
+     "relevance": 0.5,
+     "strength": 0.1,
+     "pagerank": 0.0382,
+     "score": 0.53
     }
    ]
   },
@@ -371,10 +297,80 @@
    ],
    "context": {},
    "sources": []
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+   "title": "ConvertKit Pricing 2026: The $1,440 Mistake You're Making",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "ConvertKit Pricing 2026"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/",
+   "title": "Lasso vs Pretty Links vs ThirstyAffiliates 2026",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Lasso vs Pretty Links vs ThirstyAffiliates",
+    "Lasso vs Pretty Links vs ThirstyAffiliates 2026"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/editorial-policy/",
+   "title": "Editorial Policy | Affiliate Marketing for Success",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Editorial Policy & Content Standards"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison/",
+   "title": "Web Hosting Comparison: The Practical Buyer’s Guide for WordPress and Affiliate Sites",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Web Hosting Comparison 2025",
+    "Web Hosting Comparison"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+   "title": "How to Choose and Join Affiliate Networks",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "How to Choose and Join Affiliate Networks",
+    "Choose and Join Affiliate Networks",
+    "Join Affiliate Networks"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-disclosure-examples/",
+   "title": "Affiliate Disclosure Examples That Meet FTC Rules",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Affiliate Disclosure Examples That Meet FTC Rules"
+   ],
+   "context": {},
+   "sources": []
   }
  ],
- "targets": 113,
- "orphans": 2,
+ "targets": 87,
+ "orphans": 1,
  "suppressed": false,
  "stopped": 0,
  "noindex_links": [
@@ -563,5 +559,59 @@
     "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/"
    ]
   }
- ]
+ ],
+ "top_hubs": [
+  {
+   "url": "https://affiliatemarketingforsuccess.com/",
+   "pagerank": 1.0,
+   "inlinks": 94
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/start-here/",
+   "pagerank": 0.9686,
+   "inlinks": 94
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/",
+   "pagerank": 0.9595,
+   "inlinks": 94
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/blog/",
+   "pagerank": 0.9537,
+   "inlinks": 94
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/about-us/",
+   "pagerank": 0.9537,
+   "inlinks": 94
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/seo/",
+   "pagerank": 0.9469,
+   "inlinks": 94
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/editorial-policy/",
+   "pagerank": 0.9287,
+   "inlinks": 94
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/about-alexios-lead-researcher-editor/",
+   "pagerank": 0.6674,
+   "inlinks": 82
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+   "pagerank": 0.5151,
+   "inlinks": 77
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+   "pagerank": 0.5052,
+   "inlinks": 77
+  }
+ ],
+ "low_share": true,
+ "expanded": 1
 }

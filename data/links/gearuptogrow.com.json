@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
   {
    "target": "https://gearuptogrow.com/productivity/time-blocking-guide/",
@@ -48,17 +48,6 @@
    "sources": []
   },
   {
-   "target": "https://gearuptogrow.com/personal-development/comfort-zone/",
-   "title": "How to Leave Your Comfort Zone Safely | Gear Up to Grow",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "How to Leave Your Comfort Zone Safely"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
    "target": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
    "title": "Journaling for Self-Improvement: A Practical Guide",
    "reason": "not indexed (discovered)",
@@ -69,18 +58,12 @@
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptogrow.com/personal-development/self-improvement/",
-     "title": "Self-Improvement: Useful & Practical Guide | Gear Up to Grow",
-     "relevance": 0.39,
-     "strength": 0.0,
-     "score": 0.392
-    },
-    {
      "url": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
      "title": "Self-Improvement Steps: Simple Personal Growth Plan",
      "relevance": 0.32,
-     "strength": 0.0,
-     "score": 0.316
+     "strength": 0.1,
+     "pagerank": 0.0946,
+     "score": 0.371
     }
    ]
   },
@@ -174,17 +157,6 @@
    "sources": []
   },
   {
-   "target": "https://gearuptogrow.com/learning-development/rapid-skill-learning/",
-   "title": "Rapid Skill Learning: Master New Abilities Faster",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Rapid Skill Learning"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
    "target": "https://gearuptogrow.com/personal-development/development-plan/",
    "title": "Personal Development Plan Template (12-Month Example)",
    "reason": "not indexed (discovered)",
@@ -193,41 +165,6 @@
     "personal development plan template",
     "personal development plan",
     "Personal Development Plan Template (12-Month Example)"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/learning-development/assertiveness-training/",
-   "title": "Assertiveness Training: Speak Clearly & Confidently",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Assertiveness Training"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/health/sleep-productivity/",
-   "title": "Sleep & Productivity: Boost Focus & Output with Better Rest",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Sleep and Productivity",
-    "Sleep & Productivity"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/health/brain-foods/",
-   "title": "Brain Foods for Focus: What to Eat for Concentration",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Brain Foods for Focus",
-    "Brain Foods"
    ],
    "context": {},
    "sources": []
@@ -277,45 +214,12 @@
    "sources": []
   },
   {
-   "target": "https://gearuptogrow.com/personal-development/self-improvement/",
-   "title": "Self-Improvement: Useful & Practical Guide | Gear Up to Grow",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Self-Improvement That Feels Useful, Not Overwhelming"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/health/mental-health-sleep/",
-   "title": "Sleep and Mental Health: How Rest Affects Mood & Clarity",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Sleep and Mental Health"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
    "target": "https://gearuptogrow.com/mental-wellness/stress-creativity/",
    "title": "Stress and Creativity: Use Pressure for Peak Ideas",
    "reason": "not indexed (unknown)",
    "est_clicks": 0.2,
    "anchors": [
     "Stress and Creativity"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/productivity/virtual-body-doubling-adhd/",
-   "title": "Virtual Body Doubling for ADHD: A Practical Guide",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Virtual Body Doubling for ADHD"
    ],
    "context": {},
    "sources": []
@@ -333,17 +237,6 @@
    "sources": []
   },
   {
-   "target": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
-   "title": "Chronic Stress Management: Symptoms & Solutions",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Chronic Stress Management"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
    "target": "https://gearuptogrow.com/learning-development/chunking-method/",
    "title": "Chunking Method: Learn Faster & Improve Recall",
    "reason": "not indexed (unknown)",
@@ -354,9 +247,164 @@
    ],
    "context": {},
    "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+   "title": "Burnout at Work: Signs, Support, and Next Steps",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Burnout at Work"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/daily-affirmations/",
+   "title": "Daily Affirmations That Work: Evidence-Based Guide",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Daily Affirmations That Feel Grounded and Useful",
+    "Daily Affirmations That Work"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/task-priority/",
+   "title": "Task Prioritization: A Decision Framework | Gear Up to Grow",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Task Prioritization"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+   "title": "Free Time Blocking Template: Daily, Weekly, Deep Work",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Free Time Blocking Template"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
+   "title": "Deep Work Schedule Examples: Students, Managers, Creators",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Deep Work Schedule Examples"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/life-management/",
+   "title": "Life Management Skills: Organize Time, Energy & Priorities",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "life management how do it work",
+    "Life Management",
+    "Life Management Skills"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
+   "title": "How to Prioritize Tasks When Everything Feels Urgent",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "all tasks feel urgent how to prioritize",
+    "How to Prioritize Tasks When Everything Feels Urgent"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
+   "title": "Surprising Mindfulness Exercises for Stress (10 Min a Day)",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Mindfulness for Stress"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/self-esteem/",
+   "title": "How to Improve Self-Esteem and Self-Image",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "How to Improve Self-Esteem and Self-Image",
+    "Improve Self-Esteem and Self-Image",
+    "Self-Esteem and Self-Image",
+    "Improve Self-Esteem"
+   ],
+   "context": {
+    "Self-Esteem and Self-Image": [
+     "Improve"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/productivity/productivity-mindset/",
+   "title": "Productivity Mindset: Think for Better Execution",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Productivity Mindset"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/success-habits/",
+   "title": "Success Habits That Actually Compound Over Time",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Success Habits That Actually Compound Over Time"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/personal-development/build-confidence/",
+   "title": "Build Self-Confidence: Practical Ways Through Repetition",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Build Self-Confidence"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://gearuptogrow.com/health/focus-supplements/",
+   "title": "Do Focus Supplements Work? Evidence, Risks, Safer Picks",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Focus Supplements",
+    "Do Focus Supplements Work? Evidence, Risks, Safer Picks"
+   ],
+   "context": {},
+   "sources": []
   }
  ],
- "targets": 73,
+ "targets": 45,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
@@ -420,5 +468,59 @@
     "https://gearuptogrow.com/blog/"
    ]
   }
- ]
+ ],
+ "top_hubs": [
+  {
+   "url": "https://gearuptogrow.com/guides/",
+   "pagerank": 1.0,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/",
+   "pagerank": 0.9992,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/",
+   "pagerank": 0.9965,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/",
+   "pagerank": 0.9914,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/",
+   "pagerank": 0.9855,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/about/",
+   "pagerank": 0.9814,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/blog/",
+   "pagerank": 0.9799,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/learning/",
+   "pagerank": 0.9762,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/habits/",
+   "pagerank": 0.9762,
+   "inlinks": 78
+  },
+  {
+   "url": "https://gearuptogrow.com/focus/",
+   "pagerank": 0.9741,
+   "inlinks": 78
+  }
+ ],
+ "low_share": true,
+ "expanded": 0
 }

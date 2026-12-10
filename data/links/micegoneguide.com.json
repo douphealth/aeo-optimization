@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
   {
    "target": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
@@ -67,6 +67,19 @@
    "sources": []
   },
   {
+   "target": "https://micegoneguide.com/diseases-from-mice/",
+   "title": "Diseases From Mice: Health Risks, Symptoms, and Prevention",
+   "reason": "not indexed (crawled)",
+   "est_clicks": 0.1,
+   "anchors": [
+    "disease from mice",
+    "diseases from mice",
+    "mice disease"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
    "target": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
    "title": "Rodent Infestation Cleanup Protocols for Homes and Storage Areas",
    "reason": "not indexed (crawled)",
@@ -84,16 +97,19 @@
    "est_clicks": 0.0,
    "anchors": [
     "allergic to mice",
-    "Mouse Allergy Risks",
-    "Mice Allergy Symptoms, Risks, and Relief at Home",
-    "Allergy Risks"
+    "Mice Allergy Symptoms, Risks, and Relief at Home"
    ],
-   "context": {
-    "Allergy Risks": [
-     "Mouse"
-    ]
-   },
-   "sources": []
+   "context": {},
+   "sources": [
+    {
+     "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
+     "title": "Mouse Infestation Health Risks: Disease, Allergies & More",
+     "relevance": 0.32,
+     "strength": 81.5,
+     "pagerank": 0.1402,
+     "score": 26.265
+    }
+   ]
   },
   {
    "target": "https://micegoneguide.com/safely-remove-mice/",
@@ -187,6 +203,58 @@
     "https://micegoneguide.com/humane-mouse-traps/",
     "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/"
    ]
+  }
+ ],
+ "top_hubs": [
+  {
+   "url": "https://micegoneguide.com/how-to-get-rid-of-mice/",
+   "pagerank": 1.0,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com/mouse-droppings/",
+   "pagerank": 0.9931,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com/signs-of-mice-infestation/",
+   "pagerank": 0.9914,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com/mouse-proofing/",
+   "pagerank": 0.9914,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+   "pagerank": 0.9873,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com/mouse-removal/",
+   "pagerank": 0.9873,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com",
+   "pagerank": 0.9824,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+   "pagerank": 0.9794,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com/where-to-place-mouse-traps/",
+   "pagerank": 0.9762,
+   "inlinks": 45
+  },
+  {
+   "url": "https://micegoneguide.com/best-mouse-traps-for-homes/",
+   "pagerank": 0.9156,
+   "inlinks": 44
   }
  ]
 }

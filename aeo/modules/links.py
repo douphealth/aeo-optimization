@@ -555,6 +555,42 @@ def _clean_space(s: str) -> str:
     return " ".join(re.sub(r"<[^>]+>", " ", html.unescape(s)).split())
 
 
+def internal_pagerank(pages: dict[str, dict], damping: float = 0.85, iterations: int = 15) -> dict[str, float]:
+    """Iterative Internal PageRank across the site's crawled content link graph (never `related_links` chrome).
+    Normalized so the highest-authority hub scores 1.0 (0.0 when empty)."""
+    nodes = list(pages.keys())
+    n = len(nodes)
+    if n == 0:
+        return {}
+    by_norm = {norm_url(k): k for k in nodes}
+    out_edges: dict[str, list[str]] = {}
+    for k, r in pages.items():
+        # R5: editorial body `links` only, never related-post plugin chrome
+        seen: set[str] = set()
+        targets: list[str] = []
+        for u in (r.get("links") or []):
+            if not u:
+                continue
+            tgt = by_norm.get(norm_url(u))
+            if tgt and tgt != k and tgt not in seen:
+                seen.add(tgt)
+                targets.append(tgt)
+        out_edges[k] = targets
+    rank = {k: 1.0 / n for k in nodes}
+    base = (1.0 - damping) / n
+    for _ in range(iterations):
+        dangling = sum(rank[k] for k in nodes if not out_edges[k])
+        nxt = {k: base + damping * dangling / n for k in nodes}
+        for k, targets in out_edges.items():
+            if targets:
+                share = damping * rank[k] / len(targets)
+                for t in targets:
+                    nxt[t] += share
+        rank = nxt
+    peak = max(rank.values(), default=0.0)
+    return {k: round(v / peak, 4) if peak > 0 else 0.0 for k, v in rank.items()}
+
+
 def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, opp_state: dict,
          inventory: dict | None = None, stale_keys: set[str] | frozenset = frozenset(),
          corpus: dict[str, dict] | None = None, used_related: set[str] | frozenset = frozenset(),
@@ -584,10 +620,12 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         except (TypeError, ValueError):
             return 0.0
 
+    pr = internal_pagerank(pages)
+
     def strength(k: str) -> float:
         g, b = sd.pages.get(k) or {}, sd.bing_pages.get(k) or {}
         return (3 * (num(g.get("clicks")) + num(b.get("clicks"))) + (num(g.get("impressions")) + num(b.get("impressions"))) / 50
-                + (2 if k in indexed else 0))
+                + (2 if k in indexed else 0) + 1.5 * pr.get(k, 0.0))
 
     def has_value(k: str) -> bool:
         g, b = sd.pages.get(k) or {}, sd.bing_pages.get(k) or {}
@@ -674,7 +712,8 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
                 no_anchor += 1
                 continue
             cands = [{"url": corpus[sk]["post"]["link"], "title": _clean_space(corpus[sk]["post"].get("title") or ""),
-                      "relevance": round(sc, 2), "strength": round(strength(sk), 1), "score": round(sc * (1 + strength(sk)), 3)}
+                      "relevance": round(sc, 2), "strength": round(strength(sk), 1),
+                      "pagerank": pr.get(sk, 0.0), "score": round(sc * (1 + strength(sk)), 3)}
                      for sk, sc in found]
             reason = t["reason"]
             if suppressed and reason.startswith("not indexed"):
@@ -707,7 +746,8 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
             if rel < 0.3:
                 continue
             cands.append({"url": sr["url"], "title": sr.get("title", ""), "relevance": round(rel, 2),
-                          "strength": round(strength(sk), 1), "score": round(rel * (1 + strength(sk)), 3)})
+                          "strength": round(strength(sk), 1), "pagerank": pr.get(sk, 0.0),
+                          "score": round(rel * (1 + strength(sk)), 3)})
         cands.sort(key=lambda c: -c["score"])
         cands = cands[:SOURCES_PER_TARGET]
         if suppressed and not cands:   # no source with value: nothing a link would do here
@@ -728,8 +768,10 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
                     "est_clicks": round(t["value"], 1) if not suppressed else 0.0,
                     "anchors": anchors, "context": {a: w for a, w in needs.items() if a in anchors}, "sources": cands})
     orphans = sum(1 for r in pages.values() if r.get("inlinks") == 0 and r.get("kind") == "article")
+    top_hubs = [{"url": pages[k]["url"], "pagerank": score, "inlinks": int(pages[k].get("inlinks") or 0)}
+                for k, score in sorted(pr.items(), key=lambda kv: -kv[1])[:10]]
     res = {"suggestions": out + later, "targets": len(targets), "orphans": orphans, "suppressed": suppressed,
-           "stopped": stopped, "noindex_links": noindex_links(inventory)}
+           "stopped": stopped, "noindex_links": noindex_links(inventory), "top_hubs": top_hubs}
     if check is not None:
         res.update(corpus=len(corpus), checked=checked, no_anchor=no_anchor, anchor=len(out), related=len(later), cap=cap)
     if low:

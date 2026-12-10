@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
   {
    "target": "https://www.outdoormisting.com/outdoor-cooling-solutions/",
@@ -108,5 +108,59 @@
  "orphans": 1,
  "suppressed": false,
  "stopped": 0,
- "noindex_links": []
+ "noindex_links": [],
+ "top_hubs": [
+  {
+   "url": "https://www.outdoormisting.com/upgrading-outdoor-cooling-system/",
+   "pagerank": 1.0,
+   "inlinks": 20
+  },
+  {
+   "url": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
+   "pagerank": 0.9416,
+   "inlinks": 20
+  },
+  {
+   "url": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "pagerank": 0.9416,
+   "inlinks": 20
+  },
+  {
+   "url": "https://www.outdoormisting.com/how-outdoor-cooling-solutions-work/",
+   "pagerank": 0.7221,
+   "inlinks": 10
+  },
+  {
+   "url": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
+   "pagerank": 0.593,
+   "inlinks": 9
+  },
+  {
+   "url": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
+   "pagerank": 0.5141,
+   "inlinks": 8
+  },
+  {
+   "url": "https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/",
+   "pagerank": 0.4854,
+   "inlinks": 10
+  },
+  {
+   "url": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/",
+   "pagerank": 0.3028,
+   "inlinks": 9
+  },
+  {
+   "url": "https://www.outdoormisting.com/types-outdoor-cooling-solutions/",
+   "pagerank": 0.2947,
+   "inlinks": 8
+  },
+  {
+   "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
+   "pagerank": 0.1802,
+   "inlinks": 6
+  }
+ ],
+ "low_share": true,
+ "expanded": 0
 }

@@ -43,7 +43,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 
-from . import control, coord, http, masterdoc, notify, priority, store, wake
+from . import control, coord, evidence, http, masterdoc, notify, priority, store, wake
 from .config import load
 from .llm import Drafter, has_credentials
 from .modules import Ctx
@@ -314,7 +314,7 @@ PARTLY_AI = {"alert": "AI answer comparison", "panel": "answer-engine quota chec
              "reddit": "AI reply drafts", "refresh": "AI refresh drafts", "demand": "AI article drafts",
              "gsc": "AI title and description drafts", "seo-auto": "AI titles and descriptions",
              "answerability": "AI answer-first intros"}
-PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing", "fix"}
+PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing", "fix", "links", "seo-auto"}
 SITE_WORKERS = 4
 
 
@@ -500,6 +500,26 @@ def main(argv: list[str] | None = None) -> int:
                           "ai": cfg.ai_record(), "drafting": Drafter.status(), "delivery": notify.configured(),
                           "open_actions": {s.domain: len(store.open_actions(s.domain)) for s in sites}}, indent=1))
         return 0
+    if cmd == "evidence":
+        sub = args.rest[0] if args.rest else "list"
+        if sub == "list":
+            for s in sites:
+                entries = evidence.load(s.domain)
+                print(f"[{s.domain}] {len(entries)} evidence entries")
+                for e in entries[:15]:
+                    print(f"  {e.get('id')} ({e.get('kind')} · {','.join(e.get('topics') or [])}): {str(e.get('text', ''))[:100]}")
+            return 0
+        if sub == "add":
+            if len(sites) != 1 or len(args.rest) < 3:
+                ap.error("evidence add --site <domain> <topics-comma-separated> <text> [kind]")
+            topics = [t.strip() for t in args.rest[1].split(",") if t.strip()]
+            text = args.rest[2]
+            kind = args.rest[3] if len(args.rest) > 3 else "experience"
+            item, created = evidence.add(sites[0].domain, text, topics=topics, kind=kind, day=day)
+            verb = "added" if created else "updated"
+            print(f"[{sites[0].domain}] {verb} {item['id']}: {item['text'][:80]}")
+            return 0
+        ap.error("evidence: use `list` or `add`")
     if cmd == "done":
         ok = store.close_group(int(args.rest[0]), day, "closed by hand")     # a cross-site template ask: every site (C17.C)
         print(f"closed {ok}" if ok else "no open action with that id")

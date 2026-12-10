@@ -648,6 +648,33 @@ details.watching[open] > summary { margin-bottom: var(--s3); }
 .run-warn { font-size: var(--fs-sm); font-weight: 650; margin-top: 2px; overflow-wrap: anywhere; }
 .run-warn.t-warn { color: var(--warn); }
 .run-warn.t-bad { color: var(--bad); }
+
+/* ---------------- Optimization Lab (v16) ---------------- */
+.lab-card { border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); }
+.lab-title-row { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s3); margin-top: var(--s3); }
+.lab-tile {
+  display: grid; gap: 6px; padding: var(--s3); border-radius: var(--r2);
+  border: 1px solid var(--border); background: var(--surface-2);
+  text-decoration: none; color: inherit; transition: border-color .15s ease, transform .15s ease;
+}
+.lab-tile:hover { border-color: var(--accent); transform: translateY(-1px); text-decoration: none; }
+.lab-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+.lab-k { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.lab-v { font-size: 1.25rem; font-weight: 750; letter-spacing: -.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+.lab-sub { font-size: var(--fs-xs); color: var(--muted); line-height: 1.4; }
+.autonomy-bar { display: flex; width: 100%; height: 8px; border-radius: var(--pill); overflow: hidden; background: var(--border); gap: 1px; }
+.ab-seg { display: block; height: 100%; }
+.ab-engine { background: var(--good); }
+.ab-watched { background: var(--info); }
+.ab-grouped { background: var(--accent); }
+.ab-owner { background: var(--warn); }
+.lab-aut-tiles { margin-top: var(--s3); }
+.lab-cmd-cell { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.lab-cmd-cell code { font-size: var(--fs-xs); overflow-wrap: anywhere; }
+.pr-cell { display: grid; gap: 4px; min-width: 110px; justify-items: end; }
+.vault-item { display: grid; gap: var(--s2); align-content: start; }
+.vault-text { margin: 0; font-size: var(--fs-sm); line-height: 1.5; }
 .run-status + .note, .run-status .meta { overflow-wrap: anywhere; }
 #updated .badge { vertical-align: 1px; }
 .ai-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); margin-bottom: var(--s4); }

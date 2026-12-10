@@ -66,7 +66,7 @@ from urllib.parse import urlsplit
 
 import requests
 
-from .. import coord, store
+from .. import coord, evidence, store
 from ..config import Site, norm_url
 from ..http import BROWSER, fetch, fetch_as, is_challenge
 from ..page import AFFILIATE_HOST, AFFILIATE_PATH, parse
@@ -1551,6 +1551,15 @@ def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str, seo_cur
     found = cand.get("quality") or {}
     problems = ([f"- A past year presented as current ({y['where']}): \"{y['text']}\"" for y in found.get("stale_years", [])]
                 + [f"- An unverifiable first-person {c['kind']} claim: \"{c['text']}\"" for c in found.get("claims", [])])
+    q_blob = " ".join([cand.get("title", ""), cand["url"], *(r["query"] for r in now[:8])])
+    vault_hits = evidence.match(site.domain, q_blob, limit=4)
+    vault_block = (
+        "\nVerified first-hand owner observations already in the site's evidence vault "
+        "(you may weave these exact facts in verbatim without inventing extra numbers or claims):\n"
+        + "\n".join(f"- [{e.get('kind', 'experience')}] {e.get('text', '')}" for e in vault_hits)
+        + "\n"
+        if vault_hits else ""
+    )
     spec = ctx.drafter.json(
         DRAFT_SYSTEM,
         f"Page: {cand['url']}\n"
@@ -1558,6 +1567,7 @@ def draft(ctx: Ctx, site: Site, cand: dict, content: str, modified: str, seo_cur
            f"before, now {cand['impressions']:.0f} at {cand['position']:.1f}.\n" if dropped_rank else "")
         + (f"Today is {ctx.day:%B %Y}. Content problems the engine's checks found; fix these first (see the rules on "
            "years and claims):\n" + "\n".join(problems[:10]) + "\n" if problems else "")
+        + vault_block
         + "Queries now: " + "; ".join(f"{r['query']} (pos {r['position']}, {r['impressions']} impr)" for r in now)
         + "\nQueries before: " + "; ".join(f"{r['query']} (pos {r['position']}, {r['impressions']} impr)" for r in before)
         + "\nLong, specific questions to answer inside existing sections: " + ("; ".join(long_q) or "none in the data")
@@ -1936,6 +1946,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
                 if res["status"] in ("live", "saved", "unverified") and res.get("saved") is not False:
                     # v13: "published" counts only refreshes seen on the live page; a save the re-check did not see
                     # ("saved") or could not read ("unverified") is counted as saved, never as published
+                    evidence.ingest_approval(site.domain, rec, ctx.day)
                     _bump(out, "saved")
                     if res["status"] == "live":
                         out["published"] += 1

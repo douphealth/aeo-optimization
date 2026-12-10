@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
   {
    "target": "https://frenchyfab.com/french-bulldog-potty-training/",
@@ -26,8 +26,9 @@
      "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
      "title": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
      "relevance": 0.38,
-     "strength": 0.0,
-     "score": 0.38
+     "strength": 0.1,
+     "pagerank": 0.035,
+     "score": 0.396
     }
    ]
   },
@@ -248,8 +249,9 @@
      "url": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
      "title": "Senior French Bulldog Care: Health, Diet, and Happiness Tips",
      "relevance": 0.4,
-     "strength": 3.1,
-     "score": 1.651
+     "strength": 3.2,
+     "pagerank": 0.0786,
+     "score": 1.7
     }
    ]
   },
@@ -284,33 +286,6 @@
     ]
    },
    "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
-   "title": "Safe Human Foods for French Bulldogs: List",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Safe Human Foods for French Bulldogs",
-    "Safe Human Foods"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://frenchyfab.com/french-bulldog-puppy-nutrition/",
-     "title": "French Bulldog Puppy Nutrition: Feeding Schedule, Portions",
-     "relevance": 0.36,
-     "strength": 4.0,
-     "score": 1.82
-    },
-    {
-     "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
-     "title": "Best Hypoallergenic Dog Food for French Bulldogs",
-     "relevance": 0.36,
-     "strength": 3.0,
-     "score": 1.458
-    }
-   ]
   },
   {
    "target": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
@@ -477,11 +452,16 @@
     "french bulldog cold weather",
     "French Bulldog Winter Care",
     "French Bulldog in Snow",
+    "French Bulldog Winter",
     "Bulldog Winter Care",
+    "Bulldog Winter",
     "Winter Care"
    ],
    "context": {
     "Bulldog Winter Care": [
+     "French"
+    ],
+    "Bulldog Winter": [
      "French"
     ],
     "Winter Care": [
@@ -633,10 +613,31 @@
     ]
    },
    "sources": []
+  },
+  {
+   "target": "https://frenchyfab.com/territorial-french-bulldog-fix/",
+   "title": "French Bulldog Territorial Behavior: Triggers, Management",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Territorial Behavior",
+    "Bulldog Territorial Behavior",
+    "Territorial Behavior"
+   ],
+   "context": {
+    "Bulldog Territorial Behavior": [
+     "French"
+    ],
+    "Territorial Behavior": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": []
   }
  ],
- "targets": 128,
- "orphans": 13,
+ "targets": 121,
+ "orphans": 14,
  "suppressed": false,
  "stopped": 0,
  "noindex_links": [
@@ -654,5 +655,59 @@
     "https://frenchyfab.com/french-bulldog-vaccination-guide/"
    ]
   }
- ]
+ ],
+ "top_hubs": [
+  {
+   "url": "https://frenchyfab.com/about-us/",
+   "pagerank": 1.0,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/",
+   "pagerank": 0.9957,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/blog/",
+   "pagerank": 0.9957,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-puppy-care/",
+   "pagerank": 0.9928,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
+   "pagerank": 0.9918,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-training-hub/",
+   "pagerank": 0.9906,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/complete-guide-french-bulldog-nutrition/",
+   "pagerank": 0.988,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/",
+   "pagerank": 0.9865,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+   "pagerank": 0.9865,
+   "inlinks": 149
+  },
+  {
+   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+   "pagerank": 0.9849,
+   "inlinks": 149
+  }
+ ],
+ "low_share": true,
+ "expanded": 0
 }

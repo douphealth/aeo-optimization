@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
   {
    "target": "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/",
@@ -29,20 +29,10 @@
      "title": "The Power of Survival Themes in Young Adult Post-Apocalyptic Stories",
      "relevance": 0.58,
      "strength": 2.0,
-     "score": 1.75
+     "pagerank": 0.0086,
+     "score": 1.757
     }
    ]
-  },
-  {
-   "target": "https://efficientgptprompts.com/feudal-japan-samurai-and-shoguns/",
-   "title": "Feudal Japan: Samurai and Shoguns | EfficientGPTPrompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Feudal Japan"
-   ],
-   "context": {},
-   "sources": []
   },
   {
    "target": "https://efficientgptprompts.com/exploring-idioms-and-phrases-prompts/",
@@ -84,57 +74,65 @@
      "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
      "title": "Nature Journal Prompts: Observation & Reflection Ideas",
      "relevance": 0.63,
-     "strength": 7.2,
-     "score": 5.209
+     "strength": 10.3,
+     "pagerank": 0.008,
+     "score": 7.151
     },
     {
      "url": "https://efficientgptprompts.com/current-events-journaling-prompts/",
      "title": "Current Events Journal Prompts: 100 Media Literacy Questions",
      "relevance": 0.63,
      "strength": 0.5,
-     "score": 0.936
+     "pagerank": 0.0117,
+     "score": 0.947
     },
     {
      "url": "https://efficientgptprompts.com/letting-go-journal-prompts/",
      "title": "Letting Go Journal Prompts: 50 Questions for Closure",
      "relevance": 0.63,
      "strength": 0.2,
-     "score": 0.771
+     "pagerank": 0.0087,
+     "score": 0.78
     },
     {
      "url": "https://efficientgptprompts.com/childhood-memories-journal-prompts/",
      "title": "Childhood Memory Journal Prompts: 75 Reflection Questions",
      "relevance": 0.63,
      "strength": 0.2,
-     "score": 0.733
+     "pagerank": 0.0299,
+     "score": 0.762
     },
     {
      "url": "https://efficientgptprompts.com/overcoming-challenges-journal-prompts/",
      "title": "Overcoming Challenges Journal Prompts: 50 Reflection Ideas",
      "relevance": 0.63,
      "strength": 0.0,
-     "score": 0.645
+     "pagerank": 0.0084,
+     "score": 0.653
     },
     {
      "url": "https://efficientgptprompts.com/daily-successes-journal-prompts/",
      "title": "Daily Success Journal Prompts: 50 Reflection Questions",
      "relevance": 0.63,
      "strength": 0.0,
-     "score": 0.645
+     "pagerank": 0.0084,
+     "score": 0.653
     },
     {
-     "url": "https://efficientgptprompts.com/legacy-and-life-impact-journal-prompts/",
-     "title": "Legacy Journal Prompts: Life Impact Reflection Ideas",
+     "url": "https://efficientgptprompts.com/spiritual-reflection-journal-prompts/",
+     "title": "Spiritual Reflection Journal Prompts | EfficientGPTPrompts",
      "relevance": 0.63,
      "strength": 0.0,
-     "score": 0.632
+     "pagerank": 0.0099,
+     "score": 0.642
     },
     {
-     "url": "https://efficientgptprompts.com/daily-reflection-prompts/",
-     "title": "Daily Reflection Journal Prompts | EfficientGPTPrompts",
+     "url": "https://efficientgptprompts.com/relationship-reflection-journal-prompts/",
+     "title": "Relationship Reflection Journal Prompts | EfficientGPTPrompts",
      "relevance": 0.63,
      "strength": 0.0,
-     "score": 0.632
+     "pagerank": 0.0088,
+     "score": 0.641
     }
    ]
   },
@@ -153,40 +151,24 @@
      "title": "Alien Encounter YA Story Prompts | EfficientGPTPrompts",
      "relevance": 0.67,
      "strength": 0.0,
-     "score": 0.669
+     "pagerank": 0.0078,
+     "score": 0.677
     },
     {
      "url": "https://efficientgptprompts.com/cosmic-wonder-and-space-exploration/",
      "title": "Cosmic Wonder and Space Exploration | EfficientGPTPrompts",
      "relevance": 0.33,
      "strength": 0.0,
-     "score": 0.331
+     "pagerank": 0.0083,
+     "score": 0.335
     },
     {
      "url": "https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear/",
      "title": "Sci-Fi Horror and Cosmic Fear | EfficientGPTPrompts",
      "relevance": 0.33,
      "strength": 0.0,
-     "score": 0.331
-    }
-   ]
-  },
-  {
-   "target": "https://efficientgptprompts.com/seasons-of-life/",
-   "title": "Seasons of Life | EfficientGPTPrompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Seasons of Life"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://efficientgptprompts.com/cultivating-resilience-journal-prompts/",
-     "title": "Resilience Journal Prompts: 50 Questions for Tough Seasons",
-     "relevance": 0.58,
-     "strength": 0.0,
-     "score": 0.589
+     "pagerank": 0.0081,
+     "score": 0.335
     }
    ]
   },
@@ -305,7 +287,39 @@
      "title": "Science Fiction: Futuristic Visions, Space Exploration",
      "relevance": 0.66,
      "strength": 0.0,
-     "score": 0.658
+     "pagerank": 0.0076,
+     "score": 0.666
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/teen-detective-story-ideas/",
+   "title": "Teen Detective Story Ideas: Prompts for Mystery Writers",
+   "reason": "not indexed (stale)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Teen Detective Story Prompts",
+    "Teen Detective Story Ideas",
+    "Teen Detective Story",
+    "Teen Detective"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/",
+     "title": "Mystery Writing Prompts: 100 Detective & Cold Case Ideas",
+     "relevance": 0.43,
+     "strength": 6.2,
+     "pagerank": 0.0114,
+     "score": 3.085
+    },
+    {
+     "url": "https://efficientgptprompts.com/film-noir-style-stories/",
+     "title": "Film Noir Writing Prompts | EfficientGPTPrompts",
+     "relevance": 0.36,
+     "strength": 0.3,
+     "pagerank": 0.0305,
+     "score": 0.449
     }
    ]
   },
@@ -398,6 +412,7 @@
      "title": "The Power of Survival Themes in Young Adult Post-Apocalyptic Stories",
      "relevance": 0.35,
      "strength": 2.0,
+     "pagerank": 0.0086,
      "score": 1.06
     },
     {
@@ -405,7 +420,8 @@
      "title": "Survival Horror Scenario Prompts | EfficientGPTPrompts",
      "relevance": 0.38,
      "strength": 0.0,
-     "score": 0.379
+     "pagerank": 0.0095,
+     "score": 0.386
     }
    ]
   },
@@ -517,7 +533,8 @@
      "title": "Isolated Island Mystery | EfficientGPTPrompts",
      "relevance": 0.43,
      "strength": 0.0,
-     "score": 0.428
+     "pagerank": 0.0084,
+     "score": 0.433
     }
    ]
   },
@@ -559,11 +576,95 @@
    ],
    "context": {},
    "sources": []
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-significance-of-historical-events/",
+   "title": "The Significance of Historical Events | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "est_clicks": 0.0,
+   "anchors": [
+    "The Significance of Historical Events",
+    "Significance of Historical Events"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
+     "title": "Historical Event Writing Prompts: 75 Research Questions",
+     "relevance": 0.6,
+     "strength": 9.6,
+     "pagerank": 0.0096,
+     "score": 6.344
+    },
+    {
+     "url": "https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/",
+     "title": "Historical Fiction Prompts | EfficientGPTPrompts",
+     "relevance": 0.6,
+     "strength": 2.0,
+     "pagerank": 0.0078,
+     "score": 1.807
+    }
+   ]
   }
  ],
- "targets": 360,
+ "targets": 347,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
- "noindex_links": []
+ "noindex_links": [],
+ "top_hubs": [
+  {
+   "url": "https://efficientgptprompts.com/",
+   "pagerank": 1.0,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/chatgpt-prompt-template-for-seo-content-briefs/",
+   "pagerank": 0.9926,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/best-ai-prompts-for-agencies-2026-guide/",
+   "pagerank": 0.9872,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/ai-prompt-library/",
+   "pagerank": 0.977,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/promptgrade/",
+   "pagerank": 0.977,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/blog/",
+   "pagerank": 0.9747,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/about/",
+   "pagerank": 0.9623,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/",
+   "pagerank": 0.9623,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/services/",
+   "pagerank": 0.9532,
+   "inlinks": 491
+  },
+  {
+   "url": "https://efficientgptprompts.com/ai-revenue-operator-pack/",
+   "pagerank": 0.9475,
+   "inlinks": 491
+  }
+ ],
+ "low_share": true,
+ "expanded": 0,
+ "held_back": 20
 }

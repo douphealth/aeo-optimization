@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "suggestions": [
   {
    "target": "https://plantastichaven.com/string-of-pearls-plant-care/",
@@ -23,8 +23,8 @@
    "est_clicks": 20.0,
    "anchors": [
     "philodendron cold tolerance",
-    "how cold can philodendron tolerate",
     "philodendron temperature tolerance",
+    "how cold can philodendron tolerate",
     "How Cold Can Philodendron Tolerate?",
     "How Cold Can Philodendrons Get? Temperature Limits"
    ],
@@ -37,7 +37,8 @@
    "reason": "rising query: \"indoor plants low light\"",
    "est_clicks": 19.6,
    "anchors": [
-    "low light house plants"
+    "low light house plants",
+    "dark room low light indoor plants"
    ],
    "context": {},
    "sources": [
@@ -45,8 +46,9 @@
      "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
      "title": "Best Houseplants for Air-Conditioned Rooms That Handle Dry Air",
      "relevance": 0.32,
-     "strength": 8.8,
-     "score": 3.18
+     "strength": 8.6,
+     "pagerank": 0.0656,
+     "score": 3.114
     }
    ]
   },
@@ -64,8 +66,9 @@
      "url": "https://plantastichaven.com/monstera-care-guide/",
      "title": "Monstera Care Guide: Grow Bigger, Healthier Split Leaves Indoors",
      "relevance": 0.38,
-     "strength": 2.9,
-     "score": 1.5
+     "strength": 3.4,
+     "pagerank": 0.2618,
+     "score": 1.672
     }
    ]
   },
@@ -75,10 +78,10 @@
    "reason": "page1 opportunity: \"difference between fish tank and houseplant\"",
    "est_clicks": 8.0,
    "anchors": [
-    "fish tank vs houseplant",
     "houseplant vs fish tank",
+    "fish tank vs houseplant",
     "house plants in aquarium",
-    "house plants for aquarium",
+    "house plants in fish tank",
     "House Plants in Fish Tanks"
    ],
    "context": {},
@@ -122,7 +125,7 @@
     "purple spider plant",
     "spider plant purple",
     "purple spiderwort plant",
-    "purple spider plants"
+    "purple spiderwort"
    ],
    "context": {},
    "sources": []
@@ -136,8 +139,8 @@
     "airplane plant vs spider plant",
     "airplane plant",
     "airplane plants",
-    "spider plant vs airplane plant",
-    "airplane plant spider plant"
+    "airplane plant spider plant",
+    "spider plant vs airplane plant"
    ],
    "context": {},
    "sources": []
@@ -149,8 +152,7 @@
    "est_clicks": 2.0,
    "anchors": [
     "plants that look like spider plants",
-    "plant that looks like spider plant",
-    "plants like spider plant"
+    "plant that looks like spider plant"
    ],
    "context": {},
    "sources": [
@@ -158,8 +160,9 @@
      "url": "https://plantastichaven.com/what-does-philodendron-look-like/",
      "title": "What Does a Philodendron Look Like? Identification Guide",
      "relevance": 0.57,
-     "strength": 4.1,
-     "score": 2.915
+     "strength": 4.0,
+     "pagerank": 0.0359,
+     "score": 2.821
     }
    ]
   },
@@ -179,15 +182,17 @@
      "url": "https://plantastichaven.com/philodendron-pink-princess-care/",
      "title": "Philodendron Pink Princess Care: Light, Water, Soil, Variegation & Reversion Fixes - PlantasticHaven",
      "relevance": 0.37,
-     "strength": 3.6,
-     "score": 1.688
+     "strength": 3.8,
+     "pagerank": 0.0331,
+     "score": 1.75
     },
     {
      "url": "https://plantastichaven.com/white-princess-philodendron-care/",
      "title": "White Princess Philodendron Care Guide (2026): Light, Water, Growth",
      "relevance": 0.37,
      "strength": 0.0,
-     "score": 0.367
+     "pagerank": 0.0305,
+     "score": 0.384
     }
    ]
   },
@@ -284,8 +289,9 @@
      "url": "https://plantastichaven.com/brown-spots-on-houseplant-leaves/",
      "title": "Brown Spots on Houseplant Leaves: Causes, Diagnosis, and Fixes",
      "relevance": 0.51,
-     "strength": 2.2,
-     "score": 1.633
+     "strength": 2.4,
+     "pagerank": 0.0964,
+     "score": 1.707
     }
    ]
   },
@@ -303,22 +309,25 @@
      "url": "https://plantastichaven.com/philodendron-pink-princess-care/",
      "title": "Philodendron Pink Princess Care: Light, Water, Soil, Variegation & Reversion Fixes - PlantasticHaven",
      "relevance": 0.6,
-     "strength": 3.6,
-     "score": 2.782
+     "strength": 3.8,
+     "pagerank": 0.0331,
+     "score": 2.885
     },
     {
      "url": "https://plantastichaven.com/philodendron-white-knight-care/",
      "title": "Philodendron White Knight Care: Light, Water, Soil, Variegation & Identification - PlantasticHaven",
      "relevance": 0.6,
-     "strength": 3.4,
-     "score": 2.673
+     "strength": 3.6,
+     "pagerank": 0.0275,
+     "score": 2.783
     },
     {
      "url": "https://plantastichaven.com/prince-of-orange-philodendron/",
      "title": "Prince of Orange Philodendron Care: Expert Tips for Success",
      "relevance": 0.38,
      "strength": 0.0,
-     "score": 0.376
+     "pagerank": 0.0332,
+     "score": 0.395
     }
    ]
   }
@@ -337,6 +346,58 @@
     "https://plantastichaven.com/how-to-propagate-philodendron-selloum/",
     "https://plantastichaven.com/white-princess-philodendron-care/"
    ]
+  }
+ ],
+ "top_hubs": [
+  {
+   "url": "https://plantastichaven.com/blog/",
+   "pagerank": 1.0,
+   "inlinks": 160
+  },
+  {
+   "url": "https://plantastichaven.com/",
+   "pagerank": 0.9956,
+   "inlinks": 160
+  },
+  {
+   "url": "https://plantastichaven.com/house-plants-with-variegated-leaves/",
+   "pagerank": 0.9722,
+   "inlinks": 159
+  },
+  {
+   "url": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
+   "pagerank": 0.963,
+   "inlinks": 159
+  },
+  {
+   "url": "https://plantastichaven.com/indoor-plant-care/",
+   "pagerank": 0.961,
+   "inlinks": 159
+  },
+  {
+   "url": "https://plantastichaven.com/best-indoor-plants/",
+   "pagerank": 0.9561,
+   "inlinks": 159
+  },
+  {
+   "url": "https://plantastichaven.com/about/",
+   "pagerank": 0.9519,
+   "inlinks": 160
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-mushy-leaves/",
+   "pagerank": 0.9501,
+   "inlinks": 159
+  },
+  {
+   "url": "https://plantastichaven.com/monstera-not-splitting/",
+   "pagerank": 0.9501,
+   "inlinks": 159
+  },
+  {
+   "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "pagerank": 0.9501,
+   "inlinks": 159
   }
  ]
 }

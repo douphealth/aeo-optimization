@@ -23,6 +23,8 @@
     quality: {},   // one table state per site: {sort, dir, page}
     ai: { sort: "sessions", dir: -1, page: 0, ssort: "sessions", sdir: -1, spage: 0, osort: "sessions", odir: -1, opage: 0 },
     intel: { sort: "revenue_score", dir: -1, page: 0, rsort: "site", rdir: 1, rpage: 0, csort: "site", cdir: 1, cpage: 0, fsort: "site", fdir: 1, fpage: 0, osort: "site", odir: 1, opage: 0 },
+    bloat: { sort: "count", dir: -1, page: 0, hsort: "pagerank", hdir: -1, hpage: 0 },
+    vault: { sort: "clicks", dir: -1, page: 0 },
   };
   // Google's own pages, cited wherever the dashboard states one of its rules
   const G = {
@@ -125,6 +127,8 @@
     shield: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5",
     unlock: "M6 11h12v10H6zM9 11V7a3 3 0 0 1 5.8-1",
     pulse: "M3 12h4l3-7 4 14 3-7h4",
+    merge: "M6 4v10a6 6 0 0 0 6 6h6M18 4v6a6 6 0 0 1-6 6M15 17l3 3-3 3",
+    vault: "M4 5h16v14H4zM8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM12 10v4M10 12h4",
   };
   function icon(name, cls) {
     return sv("svg", { viewBox: "0 0 24 24", class: "icon" + (cls ? " " + cls : ""), "aria-hidden": "true", focusable: "false" }, sv("path", { d: ICONS[name] || "" }));
@@ -1633,6 +1637,7 @@
             (engine || watching) && held ? " · " : "", held ? `${plural(held, "action")} held for a Google update` : "", " (", h("a", { href: "#/decisions" }, "Inbox"), ").") : null),
         h("div", { class: "stack" }, googleCard(), autopilotCard())),
       kpiGrid(one),
+      labStrip(one),
       clicksCard(one),
       intelSummaryCard(one),
       one ? null : unlockCard(3),
@@ -3271,9 +3276,200 @@
       intelGeo(domain, 3));
   }
 
+  /* ---------------- Optimization Lab (v16): Edge 410 Bloat, PageRank Hubs, Evidence Vault, Autonomy ---------------- */
+  function labDomains(one) {
+    return one ? [one.domain] : (state.site ? [state.site] : DATA.sites.map((s) => s.domain));
+  }
+  function bloatRows(domains) {
+    const out = [];
+    const B = DATA.bloat || {};
+    for (const d of domains) {
+      const doc = B[d] || {};
+      for (const p of doc.patterns || []) out.push(Object.assign({ site: d }, p));
+    }
+    return out;
+  }
+  function hubRows(domains) {
+    const out = [];
+    const H = DATA.links_hubs || {};
+    for (const d of domains) {
+      for (const row of H[d] || []) out.push(Object.assign({ site: d }, row));
+    }
+    return out;
+  }
+  function vaultRows(domains) {
+    const out = [];
+    const V = DATA.evidence_vault || {};
+    for (const d of domains) {
+      for (const e of V[d] || []) out.push(Object.assign({ site: d }, e));
+    }
+    return out;
+  }
+  function exposedRows(domains) {
+    const out = [];
+    const Q = DATA.quality || {};
+    for (const d of domains) {
+      const q = Q[d] || {};
+      for (const e of q.exposed || []) out.push(Object.assign({ site: d }, e));
+    }
+    return out;
+  }
+  function autonomyFor(one) {
+    const A = DATA.autonomy_stats || {};
+    const dom = one ? one.domain : state.site;
+    const raw = dom ? ((A.sites || {})[dom] || null) : (A.portfolio || null);
+    return raw || { total: 0, engine: 0, watched: 0, grouped: 0, owner: 0 };
+  }
+  function autonomyBarEl(a) {
+    const t = Math.max(1, a.total || 0);
+    const seg = (n, cls, label) => n > 0 ? h("span", { class: "ab-seg " + cls, css: { width: ((n / t) * 100).toFixed(1) + "%" }, title: `${label}: ${num(n)}` }) : null;
+    return h("div", { class: "autonomy-bar", role: "img", "aria-label": `Engine ${a.engine}, watched ${a.watched}, grouped ${a.grouped}, owner ${a.owner}` },
+      seg(a.engine, "ab-engine", "Engine auto"),
+      seg(a.watched, "ab-watched", "Watched"),
+      seg(a.grouped, "ab-grouped", "Grouped"),
+      seg(a.owner, "ab-owner", "Owner required"));
+  }
+  function labStrip(one) {
+    const domains = labDomains(one);
+    const patterns = bloatRows(domains);
+    const safeRules = patterns.filter((p) => p.safe_to_410);
+    const safeUrls = safeRules.reduce((s, p) => s + (p.count || 0), 0);
+    const totalBloat = domains.reduce((s, d) => s + (((DATA.bloat || {})[d] || {}).total_issues || 0), 0);
+    const hubs = hubRows(domains);
+    const topHub = hubs.slice().sort((a, b) => (b.pagerank || 0) - (a.pagerank || 0))[0];
+    const proofs = vaultRows(domains);
+    const exposed = exposedRows(domains);
+    const aut = autonomyFor(one);
+    const autoPct = aut.total ? Math.round(((aut.engine + aut.watched + aut.grouped) / aut.total) * 100) : 0;
+    return h("section", { class: "card section lab-card", "aria-labelledby": "lab-h" },
+      h("div", { class: "card-head" },
+        h("div", null,
+          h("div", { class: "lab-title-row" },
+            h("h2", { id: "lab-h" }, "Optimization Lab"),
+            badge("v16", "info")),
+          h("p", { class: "meta" }, "Cloudflare Edge 410 crawl-budget protection, Internal PageRank link equity, First-Hand Evidence Vault and queue autonomy.")),
+        h("div", { class: "head-actions" },
+          h("a", { href: "#/bloat", class: "small-link" }, "Bloat & PageRank"),
+          h("a", { href: "#/vault", class: "small-link" }, "Evidence Vault"))),
+      h("div", { class: "lab-grid" },
+        h("a", { href: "#/bloat", class: "lab-tile" },
+          h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Edge 410 Index-Bloat"), safeRules.length ? badge(`${num(safeRules.length)} safe`, "good") : badge("Audited", "muted")),
+          h("div", { class: "lab-v" }, safeUrls ? `${num(safeUrls)} URLs` : `${num(totalBloat)} issues`),
+          h("div", { class: "lab-sub" }, safeRules.length ? `${plural(safeRules.length, "zero-sitemap-overlap pattern")} ready for Cloudflare 410` : `${plural(patterns.length, "crawl-issue pattern")} clustered across Bing logs`)),
+        h("a", { href: "#/bloat", class: "lab-tile" },
+          h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Internal PageRank Hubs"), badge(`${num(hubs.length)} hubs`, "info")),
+          h("div", { class: "lab-v" }, topHub ? `PR ${Number(topHub.pagerank || 0).toFixed(2)}` : "Run links"),
+          h("div", { class: "lab-sub" }, topHub ? `Top hub: ${pagePath(topHub.url)} (${num(topHub.inlinks)} inlinks)` : "Run python -m aeo links to score internal link equity")),
+        h("a", { href: "#/vault", class: "lab-tile" },
+          h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "First-Hand Evidence Vault"), proofs.length ? badge(`${num(proofs.length)} verified`, "good") : badge(`${num(exposed.length)} exposed`, "warn")),
+          h("div", { class: "lab-v" }, proofs.length ? `${num(proofs.length)} proofs` : `${num(exposed.length)} pages`),
+          h("div", { class: "lab-sub" }, proofs.length ? "Auto-injected into matching refresh drafts" : "High-ROI pages ready for verified owner observations")),
+        h("a", { href: "#/bloat", class: "lab-tile" },
+          h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Queue Autonomy"), badge(`${autoPct}% non-owner`, autoPct >= 50 ? "good" : "warn")),
+          h("div", { class: "lab-v" }, `${num(aut.engine)} engine · ${num(aut.owner)} owner`),
+          autonomyBarEl(aut),
+          h("div", { class: "lab-sub" }, `${num(aut.watched)} watched · ${num(aut.grouped)} grouped of ${num(aut.total)} open`))));
+  }
+
+  function bloatView() {
+    if (!DATA.sites.length) return [empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
+    const domains = labDomains(null);
+    const patterns = bloatRows(domains);
+    const safeRules = patterns.filter((p) => p.safe_to_410);
+    const safeUrls = safeRules.reduce((s, p) => s + (p.count || 0), 0);
+    const totalIssues = domains.reduce((s, d) => s + (((DATA.bloat || {})[d] || {}).total_issues || 0), 0);
+    const hubs = hubRows(domains);
+    const aut = autonomyFor(null);
+    const autoPct = aut.total ? Math.round(((aut.engine + aut.watched + aut.grouped) / aut.total) * 100) : 0;
+
+    const bloatCols = [
+      { key: "site", label: "Site", render: (r) => siteName(r.site) },
+      { key: "pattern", label: "URL pattern", cls: "title-cell", render: (r) => [h("code", null, r.pattern), r.samples && r.samples.length ? h("div", { class: "cell-sub" }, pagePath(r.samples[0])) : null] },
+      { key: "count", label: "Bloat URLs", num: true },
+      { key: "safe_to_410", label: "Safety", sort: (r) => (r.safe_to_410 ? 0 : 1), render: (r) => r.safe_to_410 ? badge("SAFE 410 · 0 sitemap", "good") : badge(r.sitemap_overlap ? `${num(r.sitemap_overlap)} in sitemap` : "Review manual", "warn") },
+      { key: "expression", label: "Cloudflare expression / CLI", nosort: true, render: (r) => {
+        const cmd = `python infra/cloudflare_bloat.py --site ${r.site} --allow-pattern "${r.pattern}" --apply`;
+        return r.expression
+          ? h("div", { class: "lab-cmd-cell" }, h("code", null, r.expression), copyBtn(r.safe_to_410 ? cmd : r.expression, "Copy Cloudflare rule command"))
+          : h("span", { class: "muted-text" }, "Slug review only (never wildcard-410)");
+      } },
+    ];
+    const hubCols = [
+      { key: "site", label: "Site", render: (r) => siteName(r.site) },
+      { key: "url", label: "Authority hub page", cls: "title-cell", render: (r) => link(r.url, pagePath(r.url)) },
+      { key: "pagerank", label: "Internal PageRank", num: true, render: (r) => h("div", { class: "pr-cell" }, h("strong", null, Number(r.pagerank || 0).toFixed(3)), bar(Number(r.pagerank || 0))) },
+      { key: "inlinks", label: "Body inlinks", num: true },
+    ];
+
+    return [
+      h("p", { class: "lead" }, "Eliminate crawl-budget waste with verified zero-sitemap-overlap Cloudflare Edge 410 rules and concentrate internal link equity from your strongest Internal PageRank hubs (editorial body links only)."),
+      h("div", { class: "kpis" },
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Safe-410 bloat URLs"), h("div", { class: "k-val" }, num(safeUrls)), h("div", { class: "k-sub" }, `Of ${num(totalIssues)} Bing crawl-issue URLs`)),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Safe edge rules ready"), h("div", { class: "k-val" }, num(safeRules.length)), h("div", { class: "k-sub" }, "Verified 0 overlap with live sitemaps")),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "PageRank hubs mapped"), h("div", { class: "k-val" }, num(hubs.length)), h("div", { class: "k-sub" }, "Normalized 0–1 from body content links")),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Queue non-owner share"), h("div", { class: "k-val" }, `${autoPct}%`), h("div", { class: "k-sub" }, `${num(aut.engine)} engine · ${num(aut.watched)} watched · ${num(aut.owner)} owner`))),
+      block({ title: "Cloudflare Edge 410 Index-Bloat Analyzer", sub: "Clusters Bing crawl-issue URLs and verifies zero overlap against live sitemaps before flagging a pattern safe for an instant Cloudflare 410 rule. Nothing is applied automatically; review and run the command." },
+        patterns.length ? table(bloatCols, patterns, state.bloat, ["sort", "dir", "page"], null, { pageSize: 20, stack: true })
+          : empty("No Bing crawl-issue CSV data found for this scope yet.", "python -m aeo pull")),
+      block({ title: "Internal PageRank Top Authority Hubs", sub: "Computed iteratively across crawled editorial body links (never related-post plugin chrome) and used by the internal-link planner to prioritize high-authority link sources." },
+        hubs.length ? table(hubCols, hubs, state.bloat, ["hsort", "hdir", "hpage"], null, { pageSize: 20, stack: true })
+          : empty("No Internal PageRank hub scores built yet.", "python -m aeo links --no-post")),
+      block({ title: "Action Autonomy & Queue Routing", sub: "Open actions split by who handles them. Engine actions run automatically when enabled in Settings; watched findings wait for movement; grouped actions collapse cross-site templates." },
+        card(
+          autonomyBarEl(aut),
+          h("div", { class: "tiles intel-tiles lab-aut-tiles" },
+            tile("Engine auto", aut.engine),
+            tile("Watched (monitor)", aut.watched),
+            tile("Grouped templates", aut.grouped),
+            tile("Owner decisions", aut.owner)))),
+    ];
+  }
+
+  function vaultView() {
+    if (!DATA.sites.length) return [empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
+    const domains = labDomains(null);
+    const proofs = vaultRows(domains);
+    const exposed = exposedRows(domains);
+    const sampleSite = state.site || (DATA.sites[0] && DATA.sites[0].domain) || "example.com";
+    const starterCmd = `python -m aeo evidence add --site ${sampleSite} "topic,keyword" "Exact first-hand test result or measurement you observed." measurement`;
+
+    const exposedCols = [
+      { key: "site", label: "Site", render: (r) => siteName(r.site) },
+      { key: "url", label: "Exposed page", cls: "title-cell", render: (r) => [link(r.url, r.title || pagePath(r.url)), h("div", { class: "cell-sub" }, pagePath(r.url))] },
+      { key: "clicks", label: "28d clicks", num: true },
+      { key: "affiliate_links", label: "Affiliate links", num: true },
+      { key: "cmd", label: "Add proof to vault", nosort: true, render: (r) => {
+        const slug = pagePath(r.url).replace(/^\/|\/$/g, "").split("/").pop() || "topic";
+        const topics = slug.split("-").filter((w) => w.length > 2).slice(0, 4).join(",") || slug;
+        const cmd = `python -m aeo evidence add --site ${r.site} "${topics}" "Your verified first-hand observation for this page." experience`;
+        return copyBtn(cmd, `Copy evidence add command for ${pagePath(r.url)}`);
+      } },
+    ];
+
+    return [
+      h("p", { class: "lead" }, "Store verified first-hand owner observations, measurements and test results once. Every matching future content refresh automatically weaves them in verbatim without asking twice or inventing claims."),
+      block({ title: "Add verified first-hand evidence", sub: "Run from the repository root (or approve any refresh with owner evidence — published refreshes automatically archive their owner proofs into this vault)." },
+        card(codeBlock(starterCmd, "Copy evidence add command"))),
+      block({ title: `Stored Evidence Vault (${num(proofs.length)})`, sub: "Verified owner entries persisted in data/evidence/<domain>.json and matched by topic keywords during refresh drafting." },
+        proofs.length ? h("div", { class: "cards" }, proofs.map((e) =>
+          h("article", { class: "card vault-item" },
+            h("div", { class: "card-head" },
+              h("strong", null, siteName(e.site)),
+              badge(e.kind || "experience", "good")),
+            h("p", { class: "vault-text" }, e.text || ""),
+            h("div", { class: "pill-list" }, (e.topics || []).map((t) => badge(t, "muted"))),
+            h("div", { class: "meta" }, [e.id, e.added ? `added ${fmtDay(e.added)}` : "", e.source_url ? pagePath(e.source_url) : ""].filter(Boolean).join(" · ")))))
+          : empty("No first-hand owner evidence stored in the vault yet. Add one with the command above or approve a content refresh with owner evidence.")),
+      block({ title: `Highest-ROI Pages Missing First-Hand Evidence (${num(exposed.length)})`, sub: "Review and comparison pages carrying affiliate links without first-hand proof markers. Click Copy to generate a pre-filled evidence command for that page." },
+        exposed.length ? table(exposedCols, exposed, state.vault, ["sort", "dir", "page"], null, { pageSize: 20, stack: true })
+          : empty("No exposed pages flagged in the latest quality check for this scope.")),
+    ];
+  }
+
   /* ---------------- navigation and routing ---------------- */
   const NAV = [
     { items: [["today", "Today", "home"]] },
+    { label: "Optimization Lab", items: [["bloat", "Bloat & PageRank Hubs", "merge"], ["vault", "Evidence Vault", "vault"]] },
     { label: "Decisions", items: [["decisions", "Inbox", "inbox"], ["refresh", "Content refreshes", "edit"]] },
     { label: "Growth plan", items: [["plan", "90-day plan", "trend"], ["intel", "Growth intelligence", "pulse"], ["actions", "Actions", "check"]] },
     { label: "Search & indexation", items: [["google", "Google updates", "globe"], ["indexation", "Indexation", "layers"], ["opportunities", "Search opportunities", "search"]] },
@@ -3283,11 +3479,11 @@
     { label: "Autopilot", items: [["autopilot", "Runs & schedule", "clock"], ["reports", "Reports", "doc"]] },
     { label: "Settings", items: [["settings", "Settings & connections", "gear"]] },
   ];
-  const TITLES = { today: "Today", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
+  const TITLES = { today: "Today", bloat: "Bloat & PageRank Hubs", vault: "Evidence Vault", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
     opportunities: "Search opportunities", answers: "AI answers", citations: "Citation targets", brand: "Brand & competitors", crawlers: "Crawlers", pages: "Pages",
     monetization: "Monetization", autopilot: "Runs & schedule", reports: "Reports", settings: "Settings & connections", site: "Site",
     google: "Google updates", quality: "Quality signals", intel: "Growth intelligence", ai: "AI visibility" };
-  const VIEWS = { today: todayView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
+  const VIEWS = { today: todayView, bloat: bloatView, vault: vaultView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
     site: () => siteView(state.param), plan: planView, actions: actionsView, indexation: indexationView, opportunities: opportunitiesView,
     answers: answersView, citations: citationsView, brand: brandView, crawlers: crawlersView, pages: pagesView, monetization: monetizationView,
     autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView, intel: intelView, ai: aiView };
@@ -3310,7 +3506,9 @@
       })))));
   }
   function paintNav() {
-    const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length };
+    const safe410 = bloatRows(labDomains(null)).filter((p) => p.safe_to_410).length;
+    const vaultN = vaultRows(labDomains(null)).length;
+    const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length, bloat: safe410, vault: vaultN };
     for (const { a, view, count } of navLinks) {
       a.parentNode.hidden = !available(view);
       if (view === "brand") a.querySelector("span").textContent = Object.keys(DATA.comparison).length ? "Brand & competitors" : "Brand consistency";
@@ -3460,7 +3658,7 @@
   fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => {
     DATA = d;
     for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
-    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
+    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
     TYPES = DATA.issue_types;
     DATA.queue = DATA.queue.map((q) => expandIssue(q));
     // an older build put the page audit and index verdicts in data.json itself

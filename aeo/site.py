@@ -35,8 +35,8 @@ from pathlib import Path
 
 import yaml
 
-from . import store
-from .config import host_of
+from . import evidence, store
+from .config import host_of, norm_url
 from .engines import OBSERVATION
 from .modules.answers import is_reused
 from .searchdata import is_ai_row   # GA4's AI Assistant channel plus the source regex
@@ -1791,6 +1791,91 @@ def _intel(sites: list[dict], today: date, connections: dict | None = None, plan
             "cadence_days": dict(INTEL_CADENCE)}
 
 
+def _bloat_pattern(url: str) -> str:
+    """Cluster a Bing crawl-issue URL into its structural bloat pattern (exact match with infra/cloudflare_bloat.py)."""
+    from urllib.parse import urlsplit
+    sp = urlsplit(url if "://" in url else f"https://{url}")
+    if sp.query:
+        param = sp.query.split("=", 1)[0].strip().lower()
+        if param:
+            return f"query:{param}"
+    path = (sp.path or "/").lower()
+    for seg in ("tag", "attachment", "author", "page", "feed", "amp", "comment-page", "wp-content"):
+        if f"/{seg}/" in path or path.endswith(f"/{seg}"):
+            return f"path:/{seg}/"
+    parts = [p for p in path.split("/") if p]
+    return f"prefix:/{parts[0]}/" if len(parts) > 1 else "top-level"
+
+
+def _cf_expr(pat: str) -> str:
+    if pat.startswith("query:"):
+        return f'http.request.uri.query contains "{pat.split(":", 1)[1]}="'
+    if pat.startswith("path:"):
+        return f'starts_with(http.request.uri.path, "{pat.split(":", 1)[1]}")'
+    return ""
+
+
+def _bloat_patterns(domain: str) -> dict:
+    """Summarize Bing crawl-issue index-bloat patterns vs live sitemap (zero sitemap overlap = safe 410)."""
+    csv_path = store.data("search", domain, "bing_crawl_issues.csv")
+    if not csv_path.exists():
+        return {"total_issues": 0, "safe_count": 0, "patterns": []}
+    crawl = _json(store.data("crawl", f"{domain}.json"), {}) or {}
+    sitemap_urls = crawl.get("sitemap_urls") if isinstance(crawl, dict) else []
+    sm_norms = {norm_url(u) for u in (sitemap_urls or []) if isinstance(u, str)}
+    sm_pats = Counter(_bloat_pattern(u) for u in (sitemap_urls or []) if isinstance(u, str))
+    counts: Counter[str] = Counter()
+    samples: dict[str, list[str]] = defaultdict(list)
+    total = 0
+    try:
+        with csv_path.open(encoding="utf-8", errors="replace", newline="") as f:
+            for row in csv.DictReader(f):
+                u = (row.get("url") or row.get("Url") or "").strip()
+                if not u:
+                    continue
+                total += 1
+                if norm_url(u) in sm_norms:
+                    continue
+                pat = _bloat_pattern(u)
+                counts[pat] += 1
+                if len(samples[pat]) < 2:
+                    samples[pat].append(u)
+    except OSError:
+        return {"total_issues": 0, "safe_count": 0, "patterns": []}
+    rows = []
+    safe_urls = 0
+    for pat, cnt in counts.most_common(25):
+        overlap = sm_pats.get(pat, 0)
+        expr = _cf_expr(pat)
+        safe = overlap == 0 and bool(expr)
+        if safe:
+            safe_urls += cnt
+        rows.append({"pattern": pat, "count": cnt, "sitemap_overlap": overlap, "safe_to_410": safe,
+                     "expression": expr, "samples": samples[pat]})
+    return {"total_issues": total, "safe_count": safe_urls, "patterns": rows}
+
+
+def _autonomy_stats(open_actions: list[dict], sites: list[dict]) -> dict:
+    """Split open actions by execution autonomy: engine, watched, grouped, owner."""
+    def bucket_of(a: dict) -> str:
+        if a.get("grouped_into"):
+            return "grouped"
+        ex = a.get("execution") or ""
+        if ex == "monitor" or a.get("owner") == "info":
+            return "watched"
+        if ex == "engine" or a.get("owner") == "agent":
+            return "engine"
+        return "owner"
+
+    def tally(rows: list[dict]) -> dict:
+        c = Counter(bucket_of(a) for a in rows)
+        return {"total": len(rows), "engine": c["engine"], "watched": c["watched"],
+                "grouped": c["grouped"], "owner": c["owner"]}
+
+    return {"portfolio": tally(open_actions),
+            "sites": {s["domain"]: tally([a for a in open_actions if a.get("site") == s["domain"]]) for s in sites}}
+
+
 # ---------------- build ----------------
 
 def collect(today: date | None = None) -> dict:
@@ -1809,6 +1894,7 @@ def collect(today: date | None = None) -> dict:
     gsc, indexation, plans, impact, bing, triage = {}, {}, {}, {}, {}, {}
     gsc_items, index_pages, impact_rows = [], [], []
     site_rows, ai_visibility = [], {}
+    bloat, links_hubs, evidence_vault = {}, {}, {}
     actions = [a for a in (_json(store.data("actions.json"), []) or []) if isinstance(a, dict)]
     open_actions = [a for a in actions if a.get("status") != "done"]
     recent_done = [a for a in actions if a.get("status") == "done" and str(a.get("done", "")) >= str(today - timedelta(days=14))]
@@ -1837,6 +1923,10 @@ def collect(today: date | None = None) -> dict:
                            "tracking": {k: aff[k] for k in ("start", "end", "tracked", "redirect_unmeasured_count") if k in aff}}
             monetize_items += [{**it, "site": d} for it in mon.get("items", []) if isinstance(it, dict)]
         ai_visibility[d] = _ai_visibility(_json(store.data("geo", f"{d}.json"), None))
+        bloat[d] = _bloat_patterns(d)
+        ln_doc = _json(store.data("links", f"{d}.json"), {}) or {}
+        links_hubs[d] = [h for h in (ln_doc.get("top_hubs") or []) if isinstance(h, dict)][:10]
+        evidence_vault[d] = evidence.load(d)[:60]
         tg = _json(store.data("targets", f"{d}.json"), {}) or {}
         if isinstance(tg, dict):
             targets += [{**r, "site": d} for r in tg.get("rows", []) if isinstance(r, dict)]
@@ -1986,6 +2076,11 @@ def collect(today: date | None = None) -> dict:
         "intel": _intel(sites, today, connections, plan_pf, revenue_top),
         # AI visibility from GA4, Google and Bing data (contract B): GA4 AI-assistant sessions, eligibility, Bing AI citations
         "ai_visibility": ai_visibility,
+        # Optimization Lab (v16): Cloudflare Edge 410 index-bloat, Internal PageRank hubs, Evidence Vault, Autonomy routing
+        "bloat": bloat,
+        "links_hubs": links_hubs,
+        "evidence_vault": evidence_vault,
+        "autonomy_stats": _autonomy_stats(open_actions, sites),
     }
 
 
