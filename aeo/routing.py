@@ -323,6 +323,11 @@ def _lead_text(name: str, site: str, members: list[dict]) -> str:
         base = next((m for m in members if m.get("source") == "index:noindex_live"), None)
         first = lift or base or members[0]
         return f"{first['action']} (one ask for the noindexed-post population; {len(members)} rows merged)"
+    if name == "helper":
+        hs = store.read_json(store.data("helper", f"{site}-status.json"), {}) or {}
+        if isinstance(hs, dict) and hs.get("root_cause") and not hs.get("helper_answers"):
+            # the confirmed cause, from `aeo helper inspect/probe` (v17, C26.D): one blocked row, not an install ask
+            return f"Blocked on {site}: {hs['root_cause']}. {len(members)} engine fixes wait for it"
     sites = sorted({str(m.get("site")) for m in members})
     return GROUP_TEXT[name].format(n=len(sites) if name in CROSS_SITE else len(members), site=site)
 

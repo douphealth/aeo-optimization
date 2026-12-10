@@ -1,0 +1,92 @@
+{
+ "helper_answers": false,
+ "ping": 404,
+ "rest_namespaces": 26,
+ "aeo_v1": "missing",
+ "wpcode_rest": "not read (run 48549142799 predates the check)",
+ "snippets": {
+  "active": 53,
+  "total": 167
+ },
+ "snippets_routes_missing": [
+  {
+   "id": 565,
+   "name": "AEO engine helper",
+   "scope": "global",
+   "routes_missing": [
+    "aeo/v1"
+   ]
+  },
+  {
+   "id": 450,
+   "scope": "global",
+   "routes_missing": [
+    "hermes-ops/v1"
+   ]
+  },
+  {
+   "id": 3,
+   "scope": "global",
+   "routes_missing": [
+    "guf/v1"
+   ]
+  },
+  {
+   "id": 4,
+   "scope": "global",
+   "routes_missing": [
+    "guf/v1"
+   ]
+  }
+ ],
+ "front_end": "front-end check: 3 of 20 snippets that print an HTML id show on the home page or newest post",
+ "plugins_flagged": [
+  {
+   "name": "AAA Hermes Backuply Enterprise Tuner"
+  },
+  {
+   "name": "...Full Backup Controller"
+  },
+  {
+   "name": "...Full Backup Controller V2"
+  },
+  {
+   "name": "...STRICT Full Controller"
+  },
+  {
+   "name": "...STRICT Full Controller V2"
+  },
+  {
+   "name": "AAA Hermes Enterprise Backup Runner"
+  },
+  {
+   "name": "BackWPup"
+  },
+  {
+   "name": "Code Snippets"
+  },
+  {
+   "name": "WPCode Lite"
+  },
+  {
+   "name": "UpdraftPlus"
+  }
+ ],
+ "plugins_note": "names as quoted from run 48549142799 ('...' where the quote abbreviated them); authors and descriptions come with the next inspect",
+ "probe": {
+  "day": "2026-12-10",
+  "result": "no_snippets_run"
+ },
+ "site_snippets_not_running": [
+  "canonical redirects",
+  "prune noindex",
+  "dateModified"
+ ],
+ "sources": [
+  "aeo helper inspect: GitHub Actions run 48549142799 (2026-12-10)",
+  "aeo helper probe: GitHub Actions run 48549609222 (2026-12-10)"
+ ],
+ "domain": "gearuptofit.com",
+ "updated": "2026-12-10",
+ "root_cause": "Code Snippets executes no snippets on gearuptofit.com (CODE_SNIPPETS_SAFE_MODE in wp-config.php or a code_snippets/execute_snippets filter is on): the AEO helper and the site's own 53 active snippets do not run (including canonical redirects, prune noindex, dateModified); snippet-based noindex, redirects and dates are not served. Upgrading the helper cannot fix this: switch safe mode off or remove the filter, then dispatch `aeo helper inspect`"
+}

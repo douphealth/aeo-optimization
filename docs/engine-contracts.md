@@ -409,10 +409,12 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
 ## C13. Engine v6 (December 2026): parallel per-site steps, pruning, repository growth
 
 ### C13.A Parallel per-site steps (`aeo/cli.py`, `aeo/searchdata.py`)
-- `cli.PARALLEL_STEPS = {crawl, publish-index, indexation, triage, bing}` run their sites `cli.SITE_WORKERS` (4) at a
-  time; results are merged in sites.yaml order. Each of these touches only its own site's files and remote properties;
+- `cli.PARALLEL_STEPS = {crawl, publish-index, indexation, triage, bing, fix, links, seo-auto, execute}` (fix since
+  v12, links and seo-auto since v16, execute since v17 (C26.B): each writes only `data/links/<domain>.json` / its own site's fields and records, reads
+  the corpus cache read-only and never reads `store.actions()` to save rows itself) run their sites
+  `cli.SITE_WORKERS` (4) at a time; results are merged in sites.yaml order. Each of these touches only its own site's files and remote properties;
   shared files (`data/actions.json`, `data/runlog.jsonl`, posts, sections) are written only through the `store`
-  helpers, which hold `store.LOCK`. Serial on purpose: `fix`, `refresh`, `prune` (live writes, own caps), `entity` and
+  helpers, which hold `store.LOCK`. Serial on purpose: `refresh`, `prune`, `consolidate` (live writes, own caps; refresh shares the run's AI budget), `entity` and
   `answerability` (they read `actions.json`, change rows and save outside the lock; answerability also shares
   `data/answerability/<retired>.json`), `bing-submit` (one Bing key, its quota and throttle state).
 - `searchdata.pull(..., workers=4)` (cli passes `SITE_WORKERS`): sites pulled in parallel, status dict in site order.
@@ -1496,3 +1498,98 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   are now a separate list (at most 20 per audit row, display only): `internal_links`, `links`, `inlinks`, link sources
   and the link checker use the page's own links, as before v15. The engine's own `aeo-related` line is copy and stays
   in both.
+
+## C26. Engine v17 (December 2026): an execution model, the engine's own research, safe v16 extras, measured outcomes
+
+### C26.A Execution model (`aeo/execution.py`, written by `priority.apply` after `routing.route`)
+- Every open row carries `execution` ∈ {AUTO_EXECUTE, AUTO_RESEARCH, AUTO_PREPARE, AUTO_VALIDATE, BLOCKED_DEPENDENCY,
+  MONITOR, HUMAN_APPROVAL_REQUIRED}, `handler` (a name in `execution.registry()`, "" where nothing runs), `risk`
+  (low/medium/high), `state` (proposed, validated, approved, applied, verified, measuring, succeeded, failed,
+  rolled_back), `validation` (what proves it done), `rollback` (how it is undone; "nothing to undo: read-only" for
+  research), and where they apply `depends_on`, `prepared` (the data file with the engine's findings) and
+  `execution_since`. `priority` stays priority.py's P1–P4.
+- `executor` is derived, never set apart: AUTO_* → auto, MONITOR → info, BLOCKED_DEPENDENCY and
+  HUMAN_APPROVAL_REQUIRED → owner (`execution.EXECUTOR`). Dashboard, standup, weekly, Next 5 and site.py read
+  `executor` as before.
+- Mapping: an `auto_fix` kind (or a routing auto reason with a named function) → AUTO_EXECUTE with `fix:<kind>` /
+  that function; info/watch → MONITOR (state measuring); a helper-dependent row → BLOCKED_DEPENDENCY, depending on its
+  group row, the group on `helper:<domain>`; content, first-hand, monetization and other owner decisions →
+  HUMAN_APPROVAL_REQUIRED. AUTO_EXECUTE state comes from the fixer's records of the row's pages (all live →
+  verified; saved/unverified → applied; failed; reverted → rolled_back; none → approved by the auto_fix switch).
+- A row is never AUTO_* without a registered callable handler (`target` falls back to HUMAN_APPROVAL_REQUIRED;
+  `tests/test_v17.py` asserts it on the committed queue). An AUTO_RESEARCH/PREPARE/VALIDATE row whose handler produced
+  a result (`data/execution/<domain>.json`, fresh for `RESULT_TTL_DAYS` 7) becomes HUMAN_APPROVAL_REQUIRED, state
+  proposed, with the findings in `route`/`prepared`; with no result, or only `skipped` (walled pages, C25.7; nothing
+  listed; no helper status), `STALL_DAYS` (3) after it became the engine's, it goes back to the owner saying so. A
+  result past its TTL restarts the clock from the day it expired and the row says it expired. The engine never hides a
+  row behind a handler that does not run.
+
+### C26.B The `execute` step and its research (`aeo/modules/execute.py`; morning, parallel, read-only)
+- GET only, at most `MAX_FETCH` (40) live fetches per handler per site per run, `SITE_BUDGET_S` per site; the rest
+  waits for the next run. A walled page (bot challenge, 401/403/429) is never judged (C25.7): WordPress's own copy
+  decides where `WP_AUTH_<DOMAIN>` allows a REST read. Writes only `data/execution/`, `data/prepared/<domain>/`,
+  `data/helper/<domain>-status.json` and close notes through `store.close_action` (validate only).
+- `research.sitemap_drops`: every URL the sitemap dropped (the crawler keeps the full list in
+  `data/crawl/<domain>-drops.json`) is fetched and its WordPress status read; cause one of noindex, redirect (to
+  where), 404/410, draft/private/trash, still 200 and indexable (plugin sitemap exclusion or unknown), walled; ranked by
+  demand (Google clicks/impressions 16 months, Bing clicks, GA4 sessions 90 days; a missing source says missing). Only
+  engine records, trust and utility pages count as on purpose (C24.F/C25); an accidental noindex or 404 stays open.
+- `research.noindex` (triage `lift_noindex`, index noindex rows): noindex served or not, Yoast's robots field, who set
+  it when knowable (an engine prune record, else "not the engine"); with Code Snippets not running snippets (C26.D) a
+  snippet-based noindex is not served. One lift proposal per URL in `data/prepared/<domain>/`, never bulk, never live.
+
+### C26.C Prepared patches (`data/prepared/<domain>/`, rows point at them in `prepared`)
+- `prepare.og_image` (featured image via REST read), `prepare.one_h1` (H1→H2 diff), `prepare.article_schema`
+  (BlogPosting JSON-LD from `generate.py`), `prepare.seo_title` (seo_auto's grounding checks; offered as a
+  `seo_meta` decision the owner sends with one click), `prepare.cannibalization` (intent check of the competing
+  pages and a proposed redirect map: a proposal, never a redirect), `prepare.entity_facts` (Organization JSON-LD and
+  the About page, each fact marked "found on the site" for the owner to confirm; never invented).
+
+### C26.D Helper status (`infra/install_helper.py`, `data/helper/<domain>-status.json`)
+- `aeo helper inspect` and `probe` record names, counts and verdicts only (never snippet code, never secrets): REST
+  namespaces, aeo/v1 present or not, snippets active/total, the engine snippet's scope, the site's own global snippets
+  whose routes are missing, flagged plugins with author and description (`/wp/v2/plugins`), and whether WPCode exposes
+  a REST route. `execute` runs `helper.inspect` at most weekly where the helper does not answer: never probe, never
+  install. A probe result names the root cause for 14 days (`PROBE_TTL_DAYS`) and is dropped at once when the helper
+  answers.
+- GearUpToFit (seeded from runs 48549142799 and 48549609222): Code Snippets executes no snippets
+  (`CODE_SNIPPETS_SAFE_MODE` or a `code_snippets/execute_snippets` filter), so none of its 53 active snippets runs,
+  including the site's canonical redirects, prune noindex and dateModified. Upgrading the helper cannot fix it. Its
+  helper rows are one BLOCKED_DEPENDENCY group row stating that cause.
+
+### C26.E Validation
+- `validate.refetch`: re-fetches rows whose fix is claimed done (HTTP 200, GPTBot full page, robots noindex) and closes
+  a row only when the checked pages cover the row's page count ("on N page(s)") and every one shows the claimed state
+  for every robots flag the row names, each fetched with its example's user agent; fewer pages: done "checked k of
+  N", row open. A wall is not evidence either way.
+
+### C26.F Safety fixes to v16
+- Bloat (`aeo/bloat.py`, `infra/cloudflare_bloat.py`): report only. `/wp-content/`, `/wp-includes/`, `/wp-json/`,
+  `/wp-admin/` and static extensions are never a pattern; only 404/410 rows are evidence; query patterns match exact
+  parameter names, case-sensitive as Cloudflare does; `/feed/`, `/page/`, `/author/` and any pattern that matches a URL
+  the report saw answer 2xx are never candidates; no apply path, no Cloudflare call, no copy-command button.
+- WordPress cache purge removed (never ran; wrong capability check; a write no `auto_fix` kind names). Helper stays v4.
+- `site._autonomy_stats` reads `executor` and `grouped_into`; unrouted rows are "unrouted", never the owner's.
+- C13.A lists `cli.PARALLEL_STEPS` as the code has it.
+
+### C26.G Coordination with sibling engines (`aeo/coord.py`, `searchdata.py`, `fixer.py`, `impact.py`)
+- Canaries and sitemap leavers are not inspected when a sibling inspected them in the last 7 days.
+- The overlap report says who acted first per kind (`we_duplicated_them`, `they_duplicated_us`, `same_day`).
+- Before a save the fixer re-reads the post's modified date and the sibling feed; a post that moved since the plan,
+  or that a sibling saved today, is deferred ("held for sibling"), never judged. The existing 3-day holds stay.
+  Coord keeps no lease claims, so there is no stale claim to recover.
+- Impact never measures a title/meta/H1 change a sibling saved, and flags a measured change whose span holds a
+  sibling save as confounded (listed, never counted).
+
+### C26.H Outcomes (`aeo/outcomes.py`; dashboard `outcomes`, weekly line, `data/outcomes/history.json`)
+- Verification rate per kind and site: live / (live + saved + unverified); skipped/deferred/planned are not writes.
+- Failures and rollbacks per writing module (fixer, prune, consolidate, refresh), from their own records.
+- Autonomous completion rate: rows closed by the engine / rows closed by the engine or the owner, from the close note.
+  Engine only for a known engine handler that did or verified the work (validate.refetch, crawler re-test, prune,
+  refresh/fixer writes, the page check); expiry, dedupe and retired rules are "housekeeping"; the C6 sweep's "not
+  re-detected" and rows with no or another note are "unknown". Housekeeping and unknown are shown, never split.
+- Human intervention rate: open owner rows (not grouped) / open rows; a daily snapshot after each run's routing
+  builds the history from 2026-12-10 on (earlier days are missing, never rebuilt).
+- 7/28/90-day windows against the window before for Google clicks and impressions, Bing clicks, indexed pages and
+  AI referrals; a window the data does not reach says missing; a window that overlaps a core or spam update says
+  "not judged". Each number stands alone (never added across clicks, AI visibility and money).

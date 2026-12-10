@@ -1758,6 +1758,10 @@ def _intel_coord(doc) -> dict:
     un = doc.get("unknown") if isinstance(doc.get("unknown"), dict) else {}
     return {"status": "ok", "day": str(_day(doc.get("day"))) if _day(doc.get("day")) else None, "siblings": sib,
             "overlaps": {k: _count(o.get(k)) for k in COORD_OVERLAPS},
+            # v17 (C26.G): who acted first on each shared address; absent in reports written before v17
+            "direction": {k: {d: _count((v or {}).get(d)) for d in ("we_duplicated_them", "they_duplicated_us", "same_day")}
+                          for k, v in (o.get("direction") or {}).items() if k in COORD_OVERLAPS and isinstance(v, dict)}
+                         if isinstance(o.get("direction"), dict) else None,
             "inspect_today": {"left": _count(it.get("left")),
                               "used": {_txt(r, 80): _count(n) for r, n in list(used.items())[:8] if _txt(r, 80) and _count(n) is not None},
                               "unknown": repos(it.get("unknown"))},
@@ -1791,86 +1795,38 @@ def _intel(sites: list[dict], today: date, connections: dict | None = None, plan
             "cadence_days": dict(INTEL_CADENCE)}
 
 
-def _bloat_pattern(url: str) -> str:
-    """Cluster a Bing crawl-issue URL into its structural bloat pattern (exact match with infra/cloudflare_bloat.py)."""
-    from urllib.parse import urlsplit
-    sp = urlsplit(url if "://" in url else f"https://{url}")
-    if sp.query:
-        param = sp.query.split("=", 1)[0].strip().lower()
-        if param:
-            return f"query:{param}"
-    path = (sp.path or "/").lower()
-    for seg in ("tag", "attachment", "author", "page", "feed", "amp", "comment-page", "wp-content"):
-        if f"/{seg}/" in path or path.endswith(f"/{seg}"):
-            return f"path:/{seg}/"
-    parts = [p for p in path.split("/") if p]
-    return f"prefix:/{parts[0]}/" if len(parts) > 1 else "top-level"
-
-
-def _cf_expr(pat: str) -> str:
-    if pat.startswith("query:"):
-        return f'http.request.uri.query contains "{pat.split(":", 1)[1]}="'
-    if pat.startswith("path:"):
-        return f'starts_with(http.request.uri.path, "{pat.split(":", 1)[1]}")'
-    return ""
-
-
 def _bloat_patterns(domain: str) -> dict:
-    """Summarize Bing crawl-issue index-bloat patterns vs live sitemap (zero sitemap overlap = safe 410)."""
-    csv_path = store.data("search", domain, "bing_crawl_issues.csv")
-    if not csv_path.exists():
-        return {"total_issues": 0, "safe_count": 0, "patterns": []}
-    crawl = _json(store.data("crawl", f"{domain}.json"), {}) or {}
-    sitemap_urls = crawl.get("sitemap_urls") if isinstance(crawl, dict) else []
-    sm_norms = {norm_url(u) for u in (sitemap_urls or []) if isinstance(u, str)}
-    sm_pats = Counter(_bloat_pattern(u) for u in (sitemap_urls or []) if isinstance(u, str))
-    counts: Counter[str] = Counter()
-    samples: dict[str, list[str]] = defaultdict(list)
-    total = 0
+    """Index-bloat report from Bing's crawl issues (aeo/bloat.py, C26.F): 404/410 evidence only, static files and
+    WordPress internals never a pattern, report only."""
+    from . import bloat
+    return bloat.summarize(domain)
+
+
+def _outcomes(sites: list[dict], actions: list[dict], today: date) -> dict:
+    """C26.H: verification rate, failures and rollbacks, autonomous completion, owner intervention, 7/28/90-day
+    windows. A source that cannot be read is reported missing, never as zero."""
+    from . import outcomes
     try:
-        with csv_path.open(encoding="utf-8", errors="replace", newline="") as f:
-            for row in csv.DictReader(f):
-                u = (row.get("url") or row.get("Url") or "").strip()
-                if not u:
-                    continue
-                total += 1
-                if norm_url(u) in sm_norms:
-                    continue
-                pat = _bloat_pattern(u)
-                counts[pat] += 1
-                if len(samples[pat]) < 2:
-                    samples[pat].append(u)
-    except OSError:
-        return {"total_issues": 0, "safe_count": 0, "patterns": []}
-    rows = []
-    safe_urls = 0
-    for pat, cnt in counts.most_common(25):
-        overlap = sm_pats.get(pat, 0)
-        expr = _cf_expr(pat)
-        safe = overlap == 0 and bool(expr)
-        if safe:
-            safe_urls += cnt
-        rows.append({"pattern": pat, "count": cnt, "sitemap_overlap": overlap, "safe_to_410": safe,
-                     "expression": expr, "samples": samples[pat]})
-    return {"total_issues": total, "safe_count": safe_urls, "patterns": rows}
+        return outcomes.portfolio([s["domain"] for s in sites], actions, today)
+    except Exception as exc:   # the dashboard is built whatever one reader does
+        return {"error": f"{type(exc).__name__}: {exc}"[:200]}
 
 
 def _autonomy_stats(open_actions: list[dict], sites: list[dict]) -> dict:
-    """Split open actions by execution autonomy: engine, watched, grouped, owner."""
+    """Open actions by who handles them (v17 fix, C26.F): `executor` as routing.py and execution.py write it (auto =
+    engine, info = watched, owner) and `grouped_into` (grouped); a row no standup has routed yet is "unrouted", never
+    counted as the owner's. `by_execution` adds the C26.A classes."""
     def bucket_of(a: dict) -> str:
         if a.get("grouped_into"):
             return "grouped"
-        ex = a.get("execution") or ""
-        if ex == "monitor" or a.get("owner") == "info":
-            return "watched"
-        if ex == "engine" or a.get("owner") == "agent":
-            return "engine"
-        return "owner"
+        ex = a.get("executor")
+        return {"auto": "engine", "info": "watched", "owner": "owner"}.get(str(ex or ""), "unrouted")
 
     def tally(rows: list[dict]) -> dict:
         c = Counter(bucket_of(a) for a in rows)
-        return {"total": len(rows), "engine": c["engine"], "watched": c["watched"],
-                "grouped": c["grouped"], "owner": c["owner"]}
+        return {"total": len(rows), "engine": c["engine"], "watched": c["watched"], "grouped": c["grouped"],
+                "owner": c["owner"], "unrouted": c["unrouted"],
+                "by_execution": dict(Counter(str(a.get("execution") or "unclassified") for a in rows if not a.get("grouped_into")))}
 
     return {"portfolio": tally(open_actions),
             "sites": {s["domain"]: tally([a for a in open_actions if a.get("site") == s["domain"]]) for s in sites}}
@@ -2081,6 +2037,7 @@ def collect(today: date | None = None) -> dict:
         "links_hubs": links_hubs,
         "evidence_vault": evidence_vault,
         "autonomy_stats": _autonomy_stats(open_actions, sites),
+        "outcomes": _outcomes(sites, actions, today),
     }
 
 

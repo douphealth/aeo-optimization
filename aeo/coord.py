@@ -41,6 +41,7 @@ SCHEMA = "portfolio-coord/1"
 THIS_REPO = "douphealth/aeo-optimization"
 RAW = "https://raw.githubusercontent.com/{repo}/main/{path}"
 KEEP_DAYS = 30                 # claims and usage kept in data/coord/<domain>.json
+REFRESH_S = 600                # a save's sibling check re-reads a site's sibling files at most this often
 TIMEOUT = (5, 20)              # connect, read seconds per sibling file
 BUDGET_S = 60.0                # network seconds per run for every sibling file; past it, unread files are unknown
 MAX_BYTES = 8_000_000          # a sibling file larger than this is not parsed (unknown)
@@ -50,6 +51,7 @@ KINDS = ("bing", "indexnow", "inspect", "edit")
 BING_FAMILY = ("bing", "indexnow")   # an IndexNow submission reaches Bing: either one covers the other
 OWN_EDIT_RESULTS = ("saved", "live", "unverified", "unconfirmed")   # fixer results that (may have) changed a post
 CONSOLIDATE_EDITS = ("merged", "reverted", "restore_failed", "saving", "unmerged", "unmerge_partial", "owner_restored")   # aeo/modules/consolidate.py
+DIRECTIONS = ("we_duplicated_them", "they_duplicated_us", "same_day")   # report(): who acted first on a shared address
 DERIVED_COVERS = {"bing", "edit"}    # kinds this engine's own records always hold (see _derived)
 
 AMAZON = "douphealth/amazon-optimization"
@@ -325,6 +327,8 @@ class Coord:
         self._own: dict[str, dict] = {}
         self._dated: dict[str, set] = {}          # domain -> every dated action of this engine read or recorded this run
         self._lock = threading.RLock()
+        self._started = time.monotonic()
+        self._refreshed: dict[str, float] = {}    # domain -> when refresh() last re-read its sibling files
 
     # ---- reading the siblings ----
 
@@ -563,6 +567,53 @@ class Coord:
             match = lambda c: bool(c.url) and norm_url(c.url) == k   # noqa: E731
         return self._decide(_dom(domain), ("edit",), match, days, today, None, include_self)
 
+    def refresh(self, domain: str) -> bool:
+        """Read the siblings' files for this site again (v17, C26.G: the feed a save checks must be newer than the
+        plan), at most once every REFRESH_S seconds per site and within the run's read budget. True when re-read."""
+        domain = _dom(domain)
+        with self._lock:
+            last = self._refreshed.get(domain, self._started)
+            if time.monotonic() - last < REFRESH_S:
+                return False
+            for repo, srcs in self.sources.items():
+                for tmpl, _ in srcs:
+                    self._files.pop(RAW.format(repo=repo, path=tmpl.format(d=domain)), None)
+            self._siblings.pop(domain, None)
+            self._refreshed[domain] = time.monotonic()
+        self.siblings(domain)
+        return True
+
+    def edited_since_plan(self, domain: str, url: str, post_id, planned_modified: str, fresh_modified: str,
+                          today: date | None = None) -> str:
+        """Optimistic concurrency before a save (v17, C26.G): why the save must wait, or "". The post's modified
+        date moved between the plan and the save's own re-read (someone saved it meanwhile), or a sibling engine's
+        edit feed, read again now, records a save of it today. A wait is never a verdict: planned again next run."""
+        today = today or self.today
+        moved = bool(planned_modified and fresh_modified and str(planned_modified) != str(fresh_modified))
+        self.refresh(domain)
+        sib = ""
+        for ref in ([str(post_id)] if post_id else []) + ([url] if url else []):
+            d = self.post_recently_edited(domain, ref, days=0, today=today)
+            if not d.go:
+                sib = d.reason
+                break
+        if not (moved or sib):
+            return ""
+        parts = []
+        if moved:
+            parts.append(f"the post changed since this run planned it (modified {planned_modified} -> {fresh_modified})")
+        if sib:
+            parts.append(sib)
+        return "held for sibling: " + "; ".join(parts) + "; planned again on a later run"
+
+    def sibling_edits(self, domain: str) -> dict[str, list[tuple[str, str]]]:
+        """norm_url -> [(day, repo)] of the siblings' dated post saves on this site (for impact's confounders)."""
+        out: dict[str, list[tuple[str, str]]] = {}
+        for c in self.siblings(domain):
+            if c.kind == "edit" and c.url and c.exact:
+                out.setdefault(norm_url(c.url), []).append((c.day, c.repo))
+        return out
+
     def inspect_room(self, domain: str, today: date | None = None, limit: int = INSPECT_QUOTA,
                      margin: int = INSPECT_MARGIN) -> Room:
         """URL Inspection calls left today on this site's property: Google's 2,000 a day per property is shared by
@@ -606,12 +657,23 @@ class Coord:
 
         def near(a: dict, b: dict, k: str, within: int) -> bool:
             return any(abs((date.fromisoformat(x) - date.fromisoformat(y)).days) <= within for x in a[k] for y in b[k])
+
+        def first(a: dict, b: dict, k: str, within: int) -> str:
+            """Who acted first on `k` in its closest pair of days within `within` (ours in `a`, the sibling's in
+            `b`): "they_duplicated_us" (ours first), "we_duplicated_them", or "same_day"."""
+            pairs = sorted((abs((date.fromisoformat(x) - date.fromisoformat(y)).days), x, y) for x in a[k] for y in b[k])
+            pairs = [p for p in pairs if p[0] <= within]
+            if not pairs:
+                return ""
+            _, x, y = pairs[0]
+            return "same_day" if x == y else ("they_duplicated_us" if x < y else "we_duplicated_them")
         url_key = lambda c: exact_key(c.url) if c.url else ""          # noqa: E731
         post_key = lambda c: norm_url(c.url) if c.url else f"post:{c.post_id}"   # noqa: E731
         sub, ins, edits = days_by(mine, BING_FAMILY, url_key), days_by(mine, ("inspect",), url_key), days_by(mine, ("edit",), post_key)
         names = ("submitted_by_both", "inspected_by_both_7d", "posts_edited_by_both", "posts_edited_by_both_3d")
         union = {k: set() for k in names}
         out = {"window_days": days, **{k: 0 for k in names}, "by_repo": {}}
+        direction = {k: {d: 0 for d in DIRECTIONS} for k in ("submitted_by_both", "inspected_by_both_7d", "posts_edited_by_both_3d")}
         for repo, cs in by_repo.items():
             t_sub, t_ins, t_edit = days_by(cs, BING_FAMILY, url_key), days_by(cs, ("inspect",), url_key), days_by(cs, ("edit",), post_key)
             both = set(t_edit) & set(edits)
@@ -620,9 +682,21 @@ class Coord:
                      "posts_edited_by_both": both,
                      "posts_edited_by_both_3d": {k for k in both if near(edits, t_edit, k, 3)}}
             out["by_repo"][repo] = {k: len(v) for k, v in found.items()}
+            # direction (v17, C26.G): which engine acted first on each shared address, from the dated actions
+            mine_t = {"submitted_by_both": (sub, t_sub, KEEP_DAYS), "inspected_by_both_7d": (ins, t_ins, 6),
+                      "posts_edited_by_both_3d": (edits, t_edit, 3)}
+            dirs = {}
+            for k, (a_, b_, w) in mine_t.items():
+                cnt = Counter(first(a_, b_, x, w) for x in found[k])
+                cnt.pop("", None)
+                dirs[k] = {d: cnt.get(d, 0) for d in DIRECTIONS}
+                for d in DIRECTIONS:
+                    direction[k][d] += cnt.get(d, 0)
+            out["by_repo"][repo]["direction"] = dirs
             for k, v in found.items():
                 union[k] |= v
         out.update({k: len(v) for k, v in union.items()})
+        out["direction"] = direction
         return {"domain": domain, "day": str(today), "siblings": self.status(domain), "overlaps": out,
                 "inspect_today": asdict(self.inspect_room(domain, today)),
                 "unknown": {k: self.unknown(domain, {k}) for k in KINDS}}
@@ -700,7 +774,9 @@ def run(ctx, site) -> dict:
     unknown = sorted({_short(r) for rs in rep["unknown"].values() for r in rs})
     store.log_run("coord", site.domain, f"{len(doc['claims'])} own claims; last {o['window_days']} days, with siblings: "
                   f"{o['submitted_by_both']} URLs sent to Bing by both, {o['inspected_by_both_7d']} inspected within 7 days "
-                  f"of each other, {o['posts_edited_by_both_3d']} posts saved within 3 days of each other"
+                  f"of each other ({o['direction']['inspected_by_both_7d']['we_duplicated_them']} after a sibling), "
+                  f"{o['posts_edited_by_both_3d']} posts saved within 3 days of each other "
+                  f"({o['direction']['posts_edited_by_both_3d']['we_duplicated_them']} after a sibling)"
                   + (f"; unknown: {', '.join(unknown)}" if unknown else ""), ctx.day)
     return {"claims": len(doc["claims"]), "overlaps": {k: v for k, v in o.items() if k != "by_repo"},
             "inspect_left_today": rep["inspect_today"]["left"], "unknown": unknown}

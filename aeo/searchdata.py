@@ -44,6 +44,7 @@ GA4_AI_CHANNEL = "AI Assistant"
 SC = "https://www.googleapis.com/auth/webmasters.readonly"
 GA = "https://www.googleapis.com/auth/analytics.readonly"
 LAG = 3
+CANARY_SIBLING_DAYS = 7      # a canary or sitemap leaver a sibling inspected this recently is not inspected again (v17)
 PAGE_DAILY_DAYS = 120        # date x page rows kept (gsc_page_daily.csv)
 REFETCH_DAYS = 3             # the newest days are re-fetched until Google's numbers for them settle
 BRAND_FROM = date(2026, 2, 21)   # first day of Google's branded/non-branded classification
@@ -500,13 +501,15 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
         limit = min(limit, room.left)
         due_own = due
         due = lambda u: due_own(u) and co.should_inspect(site.domain, u, days=inspect_due_days(u), today=today, include_self=False).go  # noqa: E731
-    # canaries: every run, unless this engine or a sibling already asked about them today
+    # canaries: every run, unless this engine asked about them today or a sibling within CANARY_SIBLING_DAYS (v17)
     first = [u for u in dict.fromkeys(canary) if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today)
-             and (co is None or co.should_inspect(site.domain, u, days=1, today=today, include_self=False).go)]
+             and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)]
     taken = {norm_url(u) for u in first}
     todo = first + [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
     taken |= {norm_url(u) for u in todo}
-    todo = (todo + [u for u in leavers if norm_url(u) not in taken])[:limit]
+    # sitemap leavers too wait for a sibling's inspection of the last 7 days (v17, C26.G)
+    todo = (todo + [u for u in leavers if norm_url(u) not in taken
+                    and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)])[:limit]
     # the budget is passed only when there is one, so simple stand-ins for inspect_urls keep working
     rows = inspect_urls(sess, prop, todo, today, log=log, **({"deadline": deadline} if deadline is not None else {}))
     for r in rows:

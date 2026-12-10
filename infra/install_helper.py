@@ -179,36 +179,123 @@ def front_end_markers(s: requests.Session, domain: str, snippets: list) -> str:
     return f"front-end check: {shown} of {len(want)} snippets that print an HTML id show on the home page or newest post"
 
 
-def inspect_site(domain: str, s: requests.Session, say=print) -> str:
+def status_path(domain: str) -> Path:
+    from aeo import store
+    return store.data("helper", f"{domain}-status.json")
+
+
+PROBE_TTL_DAYS = 14     # a probe older than this no longer names the root cause: dispatch `aeo helper probe` again
+
+
+def _days_between(a: str, b: str) -> int:
+    """Days from a to b (ISO dates); a missing or unreadable date counts as too old."""
+    from datetime import date
+    try:
+        return (date.fromisoformat(b[:10]) - date.fromisoformat(a[:10])).days
+    except ValueError:
+        return 10 ** 6
+
+
+def record_status(domain: str, fields: dict, day: str) -> dict:
+    """Merge `fields` into data/helper/<domain>-status.json (v17, C26.D): names, ids and counts only, never code,
+    versions, secrets or login values. A probe result is kept across inspections (it is the root cause) for
+    PROBE_TTL_DAYS, and dropped at once when the helper answers: a fixed safe mode is never blamed again."""
+    p = status_path(domain)
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except (OSError, ValueError):
+        doc = {}
+    doc = doc if isinstance(doc, dict) else {}
+    doc.update(fields, domain=domain, updated=day)
+    probe = doc.get("probe") if isinstance(doc.get("probe"), dict) else {}
+    if probe and (doc.get("helper_answers") or _days_between(str(probe.get("day") or ""), day) > PROBE_TTL_DAYS):
+        doc.pop("probe", None)
+    doc["root_cause"] = root_cause(doc)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return doc
+
+
+def root_cause(doc: dict) -> str:
+    """The one line the owner reads about the helper on this site."""
+    if doc.get("helper_answers"):
+        return "the AEO helper answers"
+    probe = doc.get("probe") or {}
+    snips = doc.get("snippets") or {}
+    if probe.get("result") == "no_snippets_run":
+        own = doc.get("site_snippets_not_running") or []
+        return (f"Code Snippets executes no snippets on {doc.get('domain')} (CODE_SNIPPETS_SAFE_MODE in wp-config.php or "
+                f"a code_snippets/execute_snippets filter is on): the AEO helper and the site's own "
+                f"{snips.get('active', '?')} active snippets do not run"
+                + (f" (including {', '.join(own)})" if own else "")
+                + "; snippet-based noindex, redirects and dates are not served. Upgrading the helper cannot fix this: "
+                  "switch safe mode off or remove the filter, then dispatch `aeo helper inspect`")
+    if probe.get("result") == "snippets_run":
+        return "Code Snippets runs snippets here, but the helper's route does not load: something stops the helper itself"
+    if doc.get("aeo_v1") == "missing":
+        return (f"the helper's REST route aeo/v1 does not load (ping HTTP {doc.get('ping')}); "
+                "dispatch `aeo helper probe` to see whether Code Snippets runs any snippet")
+    return str(doc.get("summary") or "helper state unknown")
+
+
+def inspect_site(domain: str, s: requests.Session, say=print, record: bool = False, day: str = "") -> str:
     """Read only: why an active helper snippet may not run. Prints the ping, the REST namespaces that load for this
-    login, the plugins that can block a route (names only), and each active snippet with the REST namespaces its
-    code registers and whether those load. Never prints code, versions or login values."""
+    login, the plugins that can block a route (names, authors and descriptions only), whether WPCode exposes a REST
+    route, and each active snippet with the REST namespaces its code registers and whether those load. Never prints
+    code, versions or login values. With `record`, writes the result to data/helper/<domain>-status.json."""
     base = f"https://{domain}/wp-json"
+    st: dict = {}
     status, data = ping(s, domain)
+    st.update(ping=status, helper_answers=complete(data))
     say(f"{domain}: ping HTTP {status}" + (f", helper version {data.get('version')}" if data else ""))
     index, why = _get(s, f"{base}/")
     live = set(index.get("namespaces") or []) if isinstance(index, dict) else set()
+    st.update(rest_namespaces=len(live), aeo_v1="loads" if "aeo/v1" in live else "missing",
+              wpcode_rest=sorted(n for n in live if "wpcode" in n.lower()))
     say(f"  REST index for this login: {len(live)} namespaces" + ("" if live else f" ({why})")
         + f"; aeo/v1 {'loads' if 'aeo/v1' in live else 'missing'}")
+    say(f"  WPCode REST route: {', '.join(st['wpcode_rest']) or 'none in the index'}")
     plugins, why = _get(s, f"{base}/wp/v2/plugins", status="active", context="edit")
     if isinstance(plugins, list):
-        names = sorted({str(p.get("name") or p.get("plugin") or "?") for p in plugins if isinstance(p, dict)})
-        flagged = [n for n in names if SUSPECT.search(n)]
-        say(f"  {len(names)} active plugins; can affect REST or loading: {', '.join(flagged) or 'none'}")
+        rows = [p for p in plugins if isinstance(p, dict)]
+        names = sorted({str(p.get("name") or p.get("plugin") or "?") for p in rows})
+        flagged = [p for p in rows if SUSPECT.search(str(p.get("name") or p.get("plugin") or ""))]
+        st["plugins_active"] = len(names)
+        st["plugins_flagged"] = [{"name": str(p.get("name") or p.get("plugin") or "?"),
+                                  "author": re.sub(r"<[^>]+>", "", str(p.get("author") or ""))[:80],
+                                  "description": re.sub(r"<[^>]+>", "", str((p.get("description") or {}).get("raw")
+                                                        if isinstance(p.get("description"), dict) else p.get("description") or ""))[:200]}
+                                 for p in sorted(flagged, key=lambda x: str(x.get("name") or ""))]
+        say(f"  {len(names)} active plugins; can affect REST or loading: {', '.join(x['name'] for x in st['plugins_flagged']) or 'none'}")
+        for x in st["plugins_flagged"]:
+            say(f"    - {x['name']} (by {x['author'] or '?'}): {x['description'] or 'no description'}")
     else:
         say(f"  active plugins not readable ({why})")
     snippets, why = _get(s, f"{base}/code-snippets/v1/snippets")
     if not isinstance(snippets, list):
         say(f"  Code Snippets not readable ({why})")
+        st["snippets"] = {"readable": False}
+        if record:
+            record_status(domain, st, day)
         return "inspected"
     on = [sn for sn in snippets if isinstance(sn, dict) and sn.get("active")]
+    st["snippets"] = {"active": len(on), "total": len(snippets)}
     say(f"  {len(on)} active snippets of {len(snippets)}")
-    say("  " + front_end_markers(s, domain, on))
+    fe = front_end_markers(s, domain, on)
+    st["front_end"] = fe
+    say("  " + fe)
+    missing = []
     for sn in sorted(on, key=lambda x: (x.get("priority") or 10, x.get("id") or 0)):
         spaces = sorted(set(ROUTE_NS.findall(str(sn.get("code") or ""))))
         loads = ", ".join(f"{n} {'loads' if n in live else 'missing'}" for n in spaces)
+        if [n for n in spaces if n not in live]:
+            missing.append({"id": sn.get("id"), "name": str(sn.get("name") or "")[:80], "scope": sn.get("scope"),
+                            "routes_missing": [n for n in spaces if n not in live]})
         say(f"  - {sn.get('id')} '{sn.get('name')}' scope={sn.get('scope')} priority={sn.get('priority')}"
             + (f"; routes: {loads}" if loads else "") + (f"; error {sn.get('code_error')!r}" if sn.get("code_error") else ""))
+    st["snippets_routes_missing"] = missing
+    if record:
+        record_status(domain, st, day)
     return "inspected"
 
 
@@ -216,7 +303,7 @@ PROBE_NAME = "AEO engine probe (removed automatically)"
 PROBE_CODE = "/* AEO engine probe: does nothing; Code Snippets switches a single-use snippet off once it has run it */"
 
 
-def probe_site(domain: str, s: requests.Session, say=print) -> str:
+def probe_site(domain: str, s: requests.Session, say=print, record: bool = False, day: str = "") -> str:
     """Does Code Snippets run snippets on this site at all? Adds an empty single-use snippet, makes one request, and
     reads whether Code Snippets switched it off (it does that just before running a single-use snippet). The probe
     is always deleted again. Only for a site whose active helper does not answer."""
@@ -248,6 +335,9 @@ def probe_site(domain: str, s: requests.Session, say=print) -> str:
     if not isinstance(state, dict):
         say(f"{domain}: probe state not readable ({why}){tail}")
         return "failed"
+    if record:
+        record_status(domain, {"probe": {"day": day, "result": "no_snippets_run" if state.get("active") else "snippets_run"},
+                               "snippets": {"active": active, **{k: v for k, v in ({"total": len(listed)}).items()}}}, day)
     if state.get("active"):
         say(f"{domain}: Code Snippets runs no snippets here: an empty one-time probe was never run. Its safe mode "
             f"(CODE_SNIPPETS_SAFE_MODE in wp-config.php) or a code_snippets/execute_snippets filter is on, so none of "
@@ -516,7 +606,9 @@ def main(argv=None) -> int:
             if args.reactivate:
                 outcomes[d] = reactivate(d, s, [i.strip() for i in args.reactivate.split(",") if i.strip().isdigit()])
                 continue
-            outcomes[d] = (probe_site(d, s) if args.probe else inspect_site(d, s) if args.inspect
+            today = dt.date.today().isoformat()
+            outcomes[d] = (probe_site(d, s, record=True, day=today) if args.probe
+                           else inspect_site(d, s, record=True, day=today) if args.inspect
                            else install_site(d, s, code, args.dry_run))
         except requests.RequestException as exc:
             print(f"{d}: stopped by a network error ({type(exc).__name__}); nothing more was sent")
