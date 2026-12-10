@@ -199,8 +199,40 @@ def dedupe(changes: list[dict]) -> list[dict]:
     return out
 
 
-def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
-    """Title / H1 / meta description changes since the last run, as changes to measure."""
+def sibling_edits(domain: str) -> dict[str, list[tuple[str, str]]]:
+    """norm_url -> [(day, repo)] of the sibling engines' saves read by this run's coordination ({} outside a run)."""
+    from .. import coord
+    co = coord.active()
+    if co is None:
+        return {}
+    try:
+        return co.sibling_edits(domain)
+    except Exception:          # unreadable siblings: nothing is known (never guessed)
+        return {}
+
+
+def sibling_in(sib: dict, url: str, start: str, end: str) -> str:
+    """The sibling save of `url` dated inside start..end, as "<repo> on <day>", or ""."""
+    hits = sorted((d, r) for d, r in sib.get(norm_url(url), []) if start <= d <= end)
+    return f"{hits[-1][1].rsplit('/', 1)[-1]} on {hits[-1][0]}" if hits else ""
+
+
+def confound_sibling(m: dict, sib: dict) -> dict:
+    """Mark a measurement whose before..after span holds a sibling engine's save of the page (v17, C26.G): its lift is
+    not this engine's alone. Listed, never counted (as an update confounder)."""
+    if m.get("status") != "measured" or not (m.get("before_window") and m.get("after_window")):
+        return m
+    hit = m.get("sibling_edit") or sibling_in(sib, str(m.get("url") or ""), m["before_window"].split("..")[0],
+                                              m["after_window"].split("..")[-1])
+    if not hit:
+        return m
+    # kept on the record: the siblings' claims age out of their files, the confounder does not
+    return {**m, "sibling_edit": hit, "confounded": m.get("confounded") or f"sibling edit ({hit})"}
+
+
+def detect_edits(site: Site, audit_rows: dict, day: date, sib: dict | None = None) -> list[dict]:
+    """Title / H1 / meta description changes since the last run, as changes to measure. A change on a page a sibling
+    engine saved between the two sightings is that engine's (v17, C26.G): left out, never measured as ours."""
     p = store.data("impact", "seen", f"{site.domain}.json")
     seen = store.read_json(p, {}) or {}
     now = {k: {"title": r.get("title", ""), "h1": r.get("h1", ""), "meta": r.get("meta_description", ""), "checked": r.get("checked") or str(day)}
@@ -212,6 +244,8 @@ def detect_edits(site: Site, audit_rows: dict, day: date) -> list[dict]:
             continue
         for field in ("title", "h1", "meta"):
             if old.get(field) and cur[field] and old[field] != cur[field]:
+                if sib and sibling_in(sib, audit_rows[k]["url"], str(old.get("checked") or ""), str(cur["checked"])):
+                    continue
                 # the edit happened after the old value was last seen and by the crawl that first saw the new one
                 changes.append({"date": cur["checked"], "since": old.get("checked") or "", "url": audit_rows[k]["url"],
                                 "type": f"edit:{field}", "from": old[field][:160], "to": cur[field][:160], "source": "crawl"})
@@ -227,7 +261,8 @@ def run(ctx: Ctx, site: Site, write: bool = True, why_not: str = "--no-fix") -> 
     changes = state.get("changes", [])
     known = {(c["date"], norm_url(c["url"]), c["type"]) for c in changes}
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
-    new = detect_edits(site, audit_rows, day) if audit_rows else []
+    sib = sibling_edits(site.domain)
+    new = detect_edits(site, audit_rows, day, sib) if audit_rows else []
     for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []:
         if f.get("result") in ("live", "saved", "unverified"):
             url = f.get("target") or f.get("url")
@@ -248,6 +283,7 @@ def run(ctx: Ctx, site: Site, write: bool = True, why_not: str = "--no-fix") -> 
     others = [(c["date"], norm_url(c["url"])) for c in changes]
     # a measured change keeps its result: the windows it used are eventually pruned from the archive
     measured = [confound(c) if c.get("status") == "measured" else confound(measure(c, windows, cache, others)) for c in changes]
+    measured = [confound_sibling(m, sib) for m in measured]
     daily = None
     for i, m in enumerate(measured):   # an early read until the full windows exist: listed, never a win or a loss
         m.pop("early", None)

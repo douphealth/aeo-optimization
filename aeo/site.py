@@ -1758,6 +1758,10 @@ def _intel_coord(doc) -> dict:
     un = doc.get("unknown") if isinstance(doc.get("unknown"), dict) else {}
     return {"status": "ok", "day": str(_day(doc.get("day"))) if _day(doc.get("day")) else None, "siblings": sib,
             "overlaps": {k: _count(o.get(k)) for k in COORD_OVERLAPS},
+            # v17 (C26.G): who acted first on each shared address; absent in reports written before v17
+            "direction": {k: {d: _count((v or {}).get(d)) for d in ("we_duplicated_them", "they_duplicated_us", "same_day")}
+                          for k, v in (o.get("direction") or {}).items() if k in COORD_OVERLAPS and isinstance(v, dict)}
+                         if isinstance(o.get("direction"), dict) else None,
             "inspect_today": {"left": _count(it.get("left")),
                               "used": {_txt(r, 80): _count(n) for r, n in list(used.items())[:8] if _txt(r, 80) and _count(n) is not None},
                               "unknown": repos(it.get("unknown"))},

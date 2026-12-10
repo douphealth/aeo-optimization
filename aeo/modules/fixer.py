@@ -1434,6 +1434,16 @@ def save_batch(ctx: Ctx, site: Site, wp, b: Batch, keep: bool, cache=None) -> li
         for r in recs:
             r.update(result="skipped", detail="the post is no longer published at this address")
         return recs
+    # optimistic concurrency (v17, C26.G): the post moved since the plan, or a sibling's feed read again now records a
+    # save of it today: wait (deferred, never a verdict) and plan again on a later run
+    co = coord.active()
+    if co is not None:
+        why = co.edited_since_plan(site.domain, post.get("link") or b.base, post.get("id"), str(b.post.get("modified") or ""),
+                                   str(post.get("modified") or ""), ctx.day)
+        if why:
+            for r in recs:
+                r.update(result="deferred", detail=why)
+            return recs
     raw, applied = post["raw"], []
     base = post.get("link") or b.base
     for c in b.changes:

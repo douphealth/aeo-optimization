@@ -283,3 +283,73 @@ def test_execute_step_records_results_and_skips_fresh_ones(home, monkeypatch):
     assert out["handlers"] == {"validate.refetch": 1} and execution.results(D)[str(r["id"])]["status"] == "done"
     n = len(calls)
     assert execute.run(ctx(), SITE)["handlers"] == {} and len(calls) == n
+
+
+# ---------------- C26.G: coordination with the sibling engines ----------------
+
+from aeo import coord   # noqa: E402
+
+SIB = "x/sibling"
+
+
+def _coord(claims, today=DAY):
+    doc = {"schema": coord.SCHEMA, "repo": SIB, "domain": D, "covers": ["edit", "inspect", "bing"], "claims": claims}
+    files = {f"https://raw.githubusercontent.com/{SIB}/main/data/coord/{D}.json": json.dumps(doc)}
+    return coord.Coord(fetch=lambda u: (200, files[u]) if u in files else (404, ""), today=today, log=lambda *a: None,
+                       sources={SIB: [("data/coord/{d}.json", "coord")]})
+
+
+def test_overlap_report_says_who_acted_first(home):
+    c = _coord([{"kind": "inspect", "url": f"{P}/a/", "day": "2026-12-05"},
+                {"kind": "inspect", "url": f"{P}/b/", "day": "2026-12-08"},
+                {"kind": "edit", "url": f"{P}/c/", "day": "2026-12-09"}])
+    c.record(D, "inspect", [f"{P}/a/"], "2026-12-07")          # after the sibling: we duplicated them
+    c.record(D, "inspect", [f"{P}/b/"], "2026-12-06")          # before the sibling: they duplicated us
+    c.record(D, "edit", [{"url": f"{P}/c/", "post_id": 3}], "2026-12-09")
+    o = c.report(D, DAY)["overlaps"]
+    assert o["direction"]["inspected_by_both_7d"] == {"we_duplicated_them": 1, "they_duplicated_us": 1, "same_day": 0}
+    assert o["direction"]["posts_edited_by_both_3d"]["same_day"] == 1
+    assert o["by_repo"][SIB]["direction"]["inspected_by_both_7d"]["we_duplicated_them"] == 1
+
+
+def test_a_save_waits_when_the_post_moved_since_the_plan_or_a_sibling_saved_it_today(home):
+    c = _coord([{"kind": "edit", "url": f"{P}/sib/", "day": str(DAY)}])
+    assert c.edited_since_plan(D, f"{P}/a/", 1, "2026-12-10T08:00:00", "2026-12-10T08:00:00", DAY) == ""
+    why = c.edited_since_plan(D, f"{P}/a/", 1, "2026-12-10T08:00:00", "2026-12-10T09:30:00", DAY)
+    assert why.startswith("held for sibling: the post changed since this run planned it")
+    assert "sibling" in c.edited_since_plan(D, f"{P}/sib/", 2, "t", "t", DAY)
+
+
+def test_fixer_defers_a_batch_whose_post_moved_since_the_plan(home, monkeypatch):
+    from aeo.modules import fixer
+    c = _coord([])
+    monkeypatch.setattr(coord, "_RUN", c)
+
+    class WP:
+        def get(self, kind, pid):
+            return {"kind": kind, "id": pid, "link": f"{P}/a/", "raw": "<p>x</p>", "modified": "2026-12-10T09:30:00"}
+
+        def save(self, *a, **k):
+            raise AssertionError("must not save")
+    b = fixer.Batch({"kind": "posts", "id": 1, "link": f"{P}/a/", "raw": "<p>x</p>", "modified": "2026-12-10T08:00:00"})
+    b.changes.append({"fix": "internal_links", "rec": {"fix": "internal_links"}, "apply": lambda raw, base: (raw + "y", {}),
+                      "check": lambda raw, base: True})
+    recs = fixer.save_batch(ctx(), SITE, WP(), b, keep=True)
+    assert recs[0]["result"] == "deferred" and recs[0]["detail"].startswith("held for sibling")
+
+
+def test_impact_leaves_sibling_title_changes_out_and_flags_sibling_confounders(home, monkeypatch):
+    from aeo.modules import impact
+    c = _coord([{"kind": "edit", "url": f"{P}/a/", "day": "2026-12-08"}])
+    monkeypatch.setattr(coord, "_RUN", c)
+    sib = impact.sibling_edits(D)
+    store.write_json(store.data("impact", "seen", f"{D}.json"),
+                     {"a.com/a": {"title": "Old", "h1": "H", "meta": "M", "checked": "2026-12-07"},
+                      "a.com/b": {"title": "Old", "h1": "H", "meta": "M", "checked": "2026-12-07"}})
+    rows = {k: {"url": f"{P}/{k[-1]}/", "status": 200, "title": "New", "h1": "H", "meta_description": "M", "checked": "2026-12-09"}
+            for k in ("a.com/a", "a.com/b")}
+    got = impact.detect_edits(SITE, rows, DAY, sib)
+    assert [g["url"] for g in got] == [f"{P}/b/"]          # the sibling's title change on /a/ is not ours to measure
+    m = {"status": "measured", "url": f"{P}/a/", "before_window": "2026-11-01..2026-11-28", "after_window": "2026-12-05..2027-01-01"}
+    out = impact.confound_sibling(m, sib)
+    assert out["confounded"].startswith("sibling edit") and out["sibling_edit"]

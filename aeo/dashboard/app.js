@@ -3199,7 +3199,13 @@
         missingBox(`No sibling-engine report yet for ${sites.length === 1 ? siteName(sites[0]) : "any site"} (data/coord/report/<site>.json).`, "coord"));
     }
     const ov = (k) => (r) => (r.overlaps || {})[k];
-    const count = (key, label) => ({ key, label, num: true, sort: ov(key), render: (r) => num(ov(key)(r)) });
+    // v17: who acted first on the shared addresses ("after a sibling" = this engine duplicated the sibling's work)
+    const dir = (r, key) => ((r.direction || {})[key]) || null;
+    const dirNote = (r, key) => {
+      const d = dir(r, key);
+      return d ? h("div", { class: "cell-sub" }, `${num(d.we_duplicated_them || 0)} after a sibling · ${num(d.they_duplicated_us || 0)} before · ${num(d.same_day || 0)} same day`) : null;
+    };
+    const count = (key, label) => ({ key, label, num: true, sort: ov(key), render: (r) => [num(ov(key)(r)), dirNote(r, key)] });
     return block({ id: "intel-coord", title: "Sibling engines", sub },
       table([
         { key: "site", label: "Site", render: (r) => [siteName(r.site), h("div", { class: "cell-sub" },
