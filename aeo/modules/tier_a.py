@@ -1459,15 +1459,26 @@ def remember_no_claim(domain: str, url: str, post: dict, why: str, day: date) ->
     store.write_json(_no_claims_path(domain), d)
 
 
-def current_versions(domain: str) -> dict[str, dict]:
-    """norm_url -> {"modified", "hash"} of every post and page in the corpus cache (aeo/corpus.py; the fixer synced it
-    earlier in the same run), {} without one: then nothing is known to be unchanged and every post is read."""
+def current_versions(domain: str, day: date | None = None, posts: list[dict] | None = None) -> dict[str, dict]:
+    """norm_url -> {"modified", "hash"} of the posts whose current version is known this run (v15 review, C25.4):
+    first the content scan's WordPress listing of this run (`posts`, {url, modified}: the modified date only), then
+    the corpus cache (aeo/corpus.py) only when it was synced on `day` (the fixer syncs it only on days with a link or
+    redirect job; an older cache would hide an owner edit). {} otherwise: then nothing is known to be unchanged and
+    every remembered post is read again."""
     from .. import corpus
+    out: dict[str, dict] = {}
     doc = corpus.load(domain) or {}
-    out = {}
-    for e in (doc.get("posts") or {}).values():
-        if isinstance(e, dict) and e.get("link"):
-            out[norm_url(str(e["link"]))] = {"modified": str(e.get("modified") or ""), "hash": str(e.get("hash") or "")}
+    if day is not None and str(doc.get("synced") or "")[:10] >= str(day):
+        for e in (doc.get("posts") or {}).values():
+            if isinstance(e, dict) and e.get("link"):
+                out[norm_url(str(e["link"]))] = {"modified": str(e.get("modified") or ""), "hash": str(e.get("hash") or "")}
+    for p in posts or []:
+        if isinstance(p, dict) and p.get("url") and p.get("modified"):
+            k = norm_url(str(p["url"]))
+            cached = out.get(k) or {}
+            # the listing is this run's word on the modified date; the cache's hash counts only for the same version
+            out[k] = {"modified": str(p["modified"]),
+                      "hash": cached.get("hash", "") if cached.get("modified") == str(p["modified"]) else ""}
     return out
 
 
@@ -1485,15 +1496,15 @@ def _issue_codes(row: dict) -> set[str]:
     return {(i.get("code") if isinstance(i, dict) else str(i)) for i in row.get("issues") or []}
 
 
-def candidates(site: Site, day: date, stats: dict | None = None) -> list[dict]:
+def candidates(site: Site, day: date, stats: dict | None = None, posts: list[dict] | None = None) -> list[dict]:
     """Pages to look at today, in order: pages with first-person money claims on record (aeo.quality content
     findings), then pages whose opening does not answer their question (audit issue no_direct_answer), most Search
     Console impressions first. Left out: pages the refresh drafting leaves alone (refresh._busy: an open refresh, one
     published, failed or stale lately, one the owner rejected lately), a Tier A edit on the post within REEDIT_DAYS, or
     a Tier A edit the owner undid (never again), the homepage and anything not a 200 article. A page whose summary
     failed its checks within SUMMARY_RETRY_DAYS gets no new summary attempt. A post read for claims within NO_CLAIM_DAYS
-    that had none to remove is no claim candidate while the corpus cache shows the same modified date and content
-    (v15; `stats["claims_remembered"]` counts them)."""
+    that had none to remove is no claim candidate while this run's WordPress listing (`posts`) or a corpus cache synced
+    today shows the same modified date (and content) (v15; `stats["claims_remembered"]` counts them)."""
     from .. import quality
     from . import refresh as R
     busy = R._busy(R.load(site.domain), day, rejected=True)
@@ -1518,7 +1529,7 @@ def candidates(site: Site, day: date, stats: dict | None = None) -> list[dict]:
                 and row.get("kind", "article") == "article" and row.get("status", 200) == 200 and not row.get("noindex"))
 
     memory = no_claim_memory(site.domain, day)
-    versions = current_versions(site.domain) if memory else {}
+    versions = current_versions(site.domain, day, posts) if memory else {}
     remembered = 0
     for p in quality.refresh_targets(site.domain):
         if p.get("claims") and usable(p["url"]):
@@ -1892,7 +1903,7 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
     if site.domain in control.settings()["paused"]:
         held, why = True, "site paused"
     sel: dict = {}
-    cands = [] if held else candidates(site, ctx.day, sel)
+    cands = [] if held else candidates(site, ctx.day, sel, posts)
     plan["candidates"] = len(cands)
     if sel.get("claims_remembered"):
         plan["claims_remembered"] = out["tier_a_claims_remembered"] = sel["claims_remembered"]

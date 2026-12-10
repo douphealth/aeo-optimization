@@ -258,9 +258,10 @@ QUOTED = ("<!-- wp:paragraph -->\n<p>" + " ".join(["Plain sentences about tools 
           "$5,000 last month with this tool. It took a while to get there.</p>\n<!-- /wp:paragraph -->")
 
 
-def _corpus(modified: str, raw: str):
+def _corpus(modified: str, raw: str, synced: str = "2026-12-10T05:00:00"):
+    """The corpus cache, synced today by default (the fixer's link job ran); synced="" is a stale cache."""
     from aeo import corpus
-    corpus.save("ex.com", {"version": corpus.VERSION, "domain": "ex.com", "posts": {"posts:21": {
+    corpus.save("ex.com", {"version": corpus.VERSION, "domain": "ex.com", "synced": synced, "posts": {"posts:21": {
         "kind": "posts", "id": 21, "link": TA_URL, "modified": modified, "hash": corpus.content_hash(raw)}}})
 
 
@@ -293,6 +294,60 @@ def test_a_post_with_no_removable_claim_is_read_once_until_it_changes(ta_home, m
     _corpus("2026-12-09T08:00:00", QUOTED + "<p>new</p>")
     T.run(ta_ctx(ta_home), ta_home.site, apply=True)
     assert CountingWP.reads == [TA_URL, TA_URL]
+
+
+def test_memo_skips_a_post_the_owner_changed_when_the_corpus_cache_is_stale(ta_home, monkeypatch):
+    # review C25.4: the cache is synced only on fixer link/redirect days; a cache from an earlier day must not hide an
+    # owner edit (an added claim) for up to 30 days
+    from tests.test_tier_a import RAW
+    from aeo import quality
+    from aeo import wp as wpmod
+    TaWP.posts = {TA_URL: {"id": 21, "kind": "posts", "raw": QUOTED, "link": TA_URL, "title": "Tools",
+                           "modified": "2026-11-01T00:00:00"}}
+    CountingWP.reads = []
+    monkeypatch.setattr(wpmod, "WordPress", CountingWP)
+    monkeypatch.setattr(quality, "refresh_targets", lambda d: [{"url": TA_URL, "title": "Tools", "claims": [{"kind": "money"}]}])
+    _corpus("2026-11-01T00:00:00", QUOTED, synced="2026-12-01T05:00:00")
+    T.run(ta_ctx(ta_home), ta_home.site, apply=True)
+    assert CountingWP.reads == [TA_URL]
+    TaWP.posts[TA_URL] = {**TaWP.posts[TA_URL], "raw": RAW, "modified": "2026-12-09T08:00:00"}
+    T.run(ta_ctx(ta_home), ta_home.site, apply=True)
+    assert CountingWP.reads == [TA_URL, TA_URL], "changed post not read: memo judged it on a stale cache"
+
+
+def test_memo_follows_this_runs_wordpress_listing_over_the_cache(ta_home, monkeypatch):
+    from aeo import quality
+    from aeo import wp as wpmod
+    TaWP.posts = {TA_URL: {"id": 21, "kind": "posts", "raw": QUOTED, "link": TA_URL, "title": "Tools",
+                           "modified": "2026-11-01T00:00:00"}}
+    CountingWP.reads = []
+    monkeypatch.setattr(wpmod, "WordPress", CountingWP)
+    monkeypatch.setattr(quality, "refresh_targets", lambda d: [{"url": TA_URL, "title": "Tools", "claims": [{"kind": "money"}]}])
+    T.run(ta_ctx(ta_home), ta_home.site, apply=True)                        # no cache at all: read, remembered
+    listing = [{"url": TA_URL, "title": "Tools", "html": "", "modified": "2026-11-01T00:00:00"}]
+    T.run(ta_ctx(ta_home), ta_home.site, apply=True, posts=listing)         # the listing shows the same version
+    assert CountingWP.reads == [TA_URL]
+    # a today-synced cache that still holds the old date does not overrule the listing's newer one
+    _corpus("2026-11-01T00:00:00", QUOTED)
+    T.run(ta_ctx(ta_home), ta_home.site, apply=True, posts=[{**listing[0], "modified": "2026-12-09T08:00:00"}])
+    assert CountingWP.reads == [TA_URL, TA_URL]
+
+
+def test_the_content_scan_listing_carries_the_modified_date():
+    class R:
+        status_code, headers = 200, {}
+
+        def json(self):
+            return [{"link": TA_URL, "title": {"rendered": "Tools"}, "content": {"rendered": "<p>x</p>"},
+                     "modified": "2026-12-09T08:00:00"}]
+    seen = {}
+
+    def get(url, params=None, **kw):
+        seen.update(params or {})
+        return R()
+    from aeo import quality
+    posts, complete = quality.fetch_posts("ex.com", get=get)
+    assert complete and posts[0]["modified"] == "2026-12-09T08:00:00" and "modified" in seen["_fields"]
 
 
 def test_without_the_corpus_cache_nothing_is_known_unchanged(ta_home):

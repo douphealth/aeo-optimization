@@ -1432,8 +1432,9 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   qualify (1 before), 16 of them on sites with the kinds on; the daily cap spreads them.
 - **4. Tier A remembers a post with no removable claim** (`tier_a.no_claim_memory`, `remember_no_claim`,
   `current_versions`, `claim_plan`). `data/tier_a/<domain>-no-claims.json`: norm url → date, modified, content hash,
-  why, `CLAIM_RULES`. A remembered post is left out while the corpus cache shows the same modified date and hash, for
-  at most `NO_CLAIM_DAYS` (30); without the cache every post is read. `claim_plan` always says why it removes
+  why, `CLAIM_RULES`. A remembered post is left out while this run's content-scan listing (`quality.fetch_posts`, now
+  with `modified`) or a corpus cache synced the same day shows the same modified date (and hash), for at most
+  `NO_CLAIM_DAYS` (30); otherwise it is read (review follow-up R1). `claim_plan` always says why it removes
   nothing (no first-person money claim; claims only where Tier A never cuts; cannot be cut cleanly). A summary-only
   page whose audit title and H1 ask no question is not read. The refresh record carries `timing` (its phases, Tier A included)
   and `tier_a_timing` (select, reads, plan, writes, posts_read, seconds). The 78 claim reads of 2026-12-10 (gearuptofit,
@@ -1462,3 +1463,10 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   deferral repeated every run (plantastichaven's 4 long descriptions were deferred 7 runs each). A real error (5xx,
   no answer) still defers. Re-checks: the 25 `faq_schema` saves of 2026-11-30 and the 10 walled link saves are all
   due within the next two runs, inside their 14-day window.
+
+### C25 review follow-ups (an independent review of v15)
+
+- **R1. The no-claim memo trusts only current versions** (`tier_a.current_versions(domain, day, posts)`). The corpus
+  cache is synced only on days with a fixer link or redirect job, so an older cache could hide an owner edit that
+  added a claim for up to 30 days. Versions now come from the content scan's WordPress listing of the same run
+  (modified date), then from the cache only when its `synced` date is the run's day; anything else is read.
