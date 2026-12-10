@@ -102,3 +102,12 @@ def test_site_collect_exports_helper_status_and_prepared_items(home):
     assert payload["helper_status"][D]["plugins_flagged"] == ["AAA Hermes STRICT"]
     kinds = {x["kind"] for x in payload["prepared_items"]}
     assert {"seo-title", "sitemap-drops"} <= kinds
+
+
+def test_helper_on_honors_fresh_helper_answers_status(home):
+    runs = {("fix", D): [("2026-12-10", {"keep_modified": False})]}
+    assert routing.helper_on(runs, D) is False
+    store.write_json(store.data("helper", f"{D}-status.json"), {
+        "domain": D, "updated": "2026-12-10", "helper_answers": True,
+    })
+    assert routing.helper_on(runs, D) is True

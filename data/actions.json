@@ -4,7 +4,7 @@
   "site": "gearuptofit.com",
   "action": "drop \"| GearUpToFit\" from the SEO title template (fixes 435 titles over 65 characters at once)",
   "source": "seo:template",
-  "owner": "grouped",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -19,18 +19,12 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "helper: seo_title needs the AEO helper on this site",
-  "grouped_into": 293,
-  "execution": "BLOCKED_DEPENDENCY",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
   "state": "proposed",
-  "validation": "the dependency's row closes",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   293
-  ],
-  "prepared": "data/helper/gearuptofit.com-status.json"
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 2,
@@ -648,7 +642,7 @@
   "site": "gearuptofit.com",
   "action": "shorten the title on 360 new/updated page(s), e.g. /weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/",
   "source": "publish-to-index",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -661,7 +655,7 @@
   "unit": "pages",
   "basis": "360 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "history": [
    {
@@ -1043,18 +1037,14 @@
    "https://gearuptofit.com/health/supplements/ranking-the-best-iron-supplement-for-women/",
    "https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts/"
   ],
-  "route": "helper: seo_title needs the AEO helper on this site",
-  "grouped_into": 293,
-  "execution": "BLOCKED_DEPENDENCY",
-  "handler": "",
-  "risk": "medium",
+  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.seo_title",
+  "risk": "low",
   "state": "proposed",
-  "validation": "the dependency's row closes",
+  "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   293
-  ],
-  "prepared": "data/helper/gearuptofit.com-status.json"
+  "execution_since": "2026-12-10"
  },
  {
   "id": 28,
@@ -1089,7 +1079,7 @@
   "site": "gearuptofit.com",
   "action": "fix broken internal link on 9 new/updated page(s), e.g. /review/new-balance-1080-v14/",
   "source": "publish-to-index",
-  "owner": "grouped",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1132,18 +1122,12 @@
    "https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise/",
    "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/"
   ],
-  "route": "helper: internal_404 needs the AEO helper on this site",
-  "grouped_into": 293,
-  "execution": "BLOCKED_DEPENDENCY",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
   "state": "proposed",
-  "validation": "the dependency's row closes",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   293
-  ],
-  "prepared": "data/helper/gearuptofit.com-status.json"
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 31,
@@ -5839,7 +5823,7 @@
   "site": "gearuptofit.com",
   "action": "shorten the meta description on 21 new/updated page(s), e.g. /review/asics-gel-nimbus-28/",
   "source": "publish-to-index",
-  "owner": "grouped",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-04",
   "done": "",
@@ -5895,25 +5879,19 @@
    "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
    "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/"
   ],
-  "route": "helper: meta_trim needs the AEO helper on this site",
-  "grouped_into": 293,
-  "execution": "BLOCKED_DEPENDENCY",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
   "state": "proposed",
-  "validation": "the dependency's row closes",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   293
-  ],
-  "prepared": "data/helper/gearuptofit.com-status.json"
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 233,
   "site": "gearuptofit.com",
   "action": "add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/",
   "source": "publish-to-index",
-  "owner": "grouped",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-04",
   "done": "",
@@ -5931,18 +5909,12 @@
   "urls": [
    "https://gearuptofit.com/running/running-pace-calculator/"
   ],
-  "route": "helper: seo_description needs the AEO helper on this site",
-  "grouped_into": 293,
-  "execution": "BLOCKED_DEPENDENCY",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
   "state": "proposed",
-  "validation": "the dependency's row closes",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   293
-  ],
-  "prepared": "data/helper/gearuptofit.com-status.json"
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 234,
@@ -6750,7 +6722,7 @@
   "site": "gearuptofit.com",
   "action": "301-merge 62 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair",
   "source": "triage:noindex",
-  "owner": "grouped",
+  "owner": "owner",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -6765,18 +6737,12 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "route": "helper: consolidate needs the AEO helper on this site",
-  "grouped_into": 293,
-  "execution": "BLOCKED_DEPENDENCY",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "high",
   "state": "proposed",
-  "validation": "the dependency's row closes",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "depends_on": [
-   293
-  ],
-  "prepared": "data/helper/gearuptofit.com-status.json"
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 263,
@@ -7966,11 +7932,11 @@
   "action": "Blocked on gearuptofit.com: Code Snippets executes no snippets on gearuptofit.com (CODE_SNIPPETS_SAFE_MODE in wp-config.php or a code_snippets/execute_snippets filter is on): the AEO helper and the site's own 53 active snippets do not run (including canonical redirects, prune noindex, dateModified); snippet-based noindex, redirects and dates are not served. Upgrading the helper cannot fix this: switch safe mode off or remove the filter, then dispatch `aeo helper inspect`. 6 engine fixes wait for it",
   "source": "group:helper",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-10",
-  "done": "",
+  "done": "2026-12-10",
   "link": "",
-  "evidence": "#27 shorten the title on 360 new/updated page(s), e.g. /weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weig [2026-12-10: 33 pages] | #232 shorten the meta description on 21 new/updated page(s), e.g. /review/asics-gel-nimbus-28/ [2026-12-10: 4 pages] | #1 drop \"| GearUpToFit\" from the SEO title template (fixes 435 titles over 65 characters at once) [435 of 446 long titles end with \"| GearUpToFit\"] | #262 301-merge 62 live posts outside the sitemap into the sitemap page with the same slug topic, after checking eac [WordPress REST post list 2026-12-07: 849 of 1350 posts outside the sitemap · e.g] | #30 fix broken internal link on 9 new/updated page(s), e.g. /review/new-balance-1080-v14/ [2026-12-10: 3 pages] | #233 add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ [2026-12-04: 1 pages]",
+  "evidence": "#27 shorten the title on 360 new/updated page(s), e.g. /weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weig [2026-12-10: 33 pages] | #232 shorten the meta description on 21 new/updated page(s), e.g. /review/asics-gel-nimbus-28/ [2026-12-10: 4 pages] | #1 drop \"| GearUpToFit\" from the SEO title template (fixes 435 titles over 65 characters at once) [435 of 446 long titles end with \"| GearUpToFit\"] | #262 301-merge 62 live posts outside the sitemap into the sitemap page with the same slug topic, after checking eac [WordPress REST post list 2026-12-07: 849 of 1350 posts outside the sitemap · e.g] | #30 fix broken internal link on 9 new/updated page(s), e.g. /review/new-balance-1080-v14/ [2026-12-10: 3 pages] | #233 add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ [2026-12-04: 1 pages] · done: group dissolved on 2026-12-10 (fewer than 2 open members)",
   "impact": 0.0,
   "key": "group helper",
   "last_seen": "2026-12-10",
@@ -8085,10 +8051,10 @@
    }
   ],
   "priority": "P3",
-  "value": 360.0,
-  "unit": "pages",
+  "value": null,
+  "unit": null,
   "confidence": "low",
-  "basis": "best of 6 members: #27 360 page(s) fail a publish check; not valued in clicks",
+  "basis": "constant (no data)",
   "executor": "owner",
   "execution": "BLOCKED_DEPENDENCY",
   "handler": "helper.inspect",
@@ -8099,8 +8065,7 @@
   "depends_on": [
    "helper:gearuptofit.com"
   ],
-  "prepared": "data/helper/gearuptofit.com-status.json",
-  "route": "group of 6 rows: #27, #232, #1, #262, #30, #233"
+  "prepared": "data/helper/gearuptofit.com-status.json"
  },
  {
   "id": 294,

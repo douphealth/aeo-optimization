@@ -232,11 +232,21 @@ def test_entity_facts_quote_only_what_the_site_publishes(home, monkeypatch):
 # ---------------- C26.D: helper status ----------------
 
 def test_seeded_gearuptofit_status_states_the_confirmed_root_cause():
+    import sys
+    sys.path.insert(0, str(ROOT / "infra"))
+    import install_helper as ih
+
     doc = json.loads((ROOT / "data" / "helper" / "gearuptofit.com-status.json").read_text(encoding="utf-8"))
     rc = doc["root_cause"]
-    assert "CODE_SNIPPETS_SAFE_MODE" in rc and "53 active snippets" in rc and "Upgrading the helper cannot fix" in rc
-    assert doc["probe"]["result"] == "no_snippets_run"
+    if doc.get("helper_answers"):
+        assert rc == "the AEO helper answers" and doc.get("ping") == 200 and doc.get("aeo_v1") == "loads"
+    else:
+        assert "CODE_SNIPPETS_SAFE_MODE" in rc and "53 active snippets" in rc and "Upgrading the helper cannot fix" in rc
+        assert doc["probe"]["result"] == "no_snippets_run"
     assert '"code"' not in json.dumps(doc) and "register_rest_route" not in json.dumps(doc) and "<?php" not in json.dumps(doc)
+    blocked_rc = ih.root_cause({"domain": "gearuptofit.com", "helper_answers": False,
+                                "snippets": {"active": 53}, "probe": {"result": "no_snippets_run"}})
+    assert "CODE_SNIPPETS_SAFE_MODE" in blocked_rc and "53 active snippets" in blocked_rc and "Upgrading the helper cannot fix" in blocked_rc
 
 
 def test_inspect_records_names_and_counts_never_code(home, monkeypatch):

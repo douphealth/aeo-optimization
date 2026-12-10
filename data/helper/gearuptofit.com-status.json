@@ -1,24 +1,17 @@
 {
- "helper_answers": false,
- "ping": 404,
- "rest_namespaces": 26,
- "aeo_v1": "missing",
- "wpcode_rest": "not read (run 48549142799 predates the check)",
+ "helper_answers": true,
+ "ping": 200,
+ "rest_namespaces": 27,
+ "aeo_v1": "loads",
+ "wpcode_rest": [],
  "snippets": {
   "active": 53,
   "total": 167
  },
  "snippets_routes_missing": [
   {
-   "id": 565,
-   "name": "AEO engine helper",
-   "scope": "global",
-   "routes_missing": [
-    "aeo/v1"
-   ]
-  },
-  {
    "id": 450,
+   "name": "Hermes Ops: UpdraftPlus backup bridge v2 2026-08-30",
    "scope": "global",
    "routes_missing": [
     "hermes-ops/v1"
@@ -26,6 +19,7 @@
   },
   {
    "id": 3,
+   "name": "GUF Enterprise Dedicated Route Override",
    "scope": "global",
    "routes_missing": [
     "guf/v1"
@@ -33,6 +27,7 @@
   },
   {
    "id": 4,
+   "name": "GUF Enterprise Lifecycle Override v3",
    "scope": "global",
    "routes_missing": [
     "guf/v1"
@@ -42,41 +37,67 @@
  "front_end": "front-end check: 3 of 20 snippets that print an HTML id show on the home page or newest post",
  "plugins_flagged": [
   {
-   "name": "AAA Hermes Backuply Enterprise Tuner"
+   "name": "AAA Hermes Backuply Enterprise Tuner",
+   "author": "Hermes Agent",
+   "description": "Backuply hardening, controlled executor, artifact verification, enterprise prep."
   },
   {
-   "name": "...Full Backup Controller"
+   "name": "AAA Hermes Backuply Full Backup Controller",
+   "author": "Hermes Agent",
+   "description": "Controlled full Backuply runner endpoints for Hermes. Removes media/uploads exclusion for full backups, keeps generated-cache exclusions, and verifies Backuply artifacts."
   },
   {
-   "name": "...Full Backup Controller V2"
+   "name": "AAA Hermes Backuply Full Backup Controller V2",
+   "author": "Hermes Agent",
+   "description": "Controlled full Backuply runner endpoints for Hermes. Includes media/uploads, excludes generated caches/old backup artifacts, verifies Backuply artifacts."
   },
   {
-   "name": "...STRICT Full Controller"
+   "name": "AAA Hermes Backuply STRICT Full Controller",
+   "author": "Hermes Agent",
+   "description": "Strict Backuply controller: DB + all files + uploads. Excludes only Backuply's own active backup output folder to avoid self-recursion."
   },
   {
-   "name": "...STRICT Full Controller V2"
+   "name": "AAA Hermes Backuply STRICT Full Controller V2",
+   "author": "Hermes Agent",
+   "description": "Strict Backuply controller: DB + all files + uploads. Excludes only Backuply's own active backup output folder to avoid self-recursion."
   },
   {
-   "name": "AAA Hermes Enterprise Backup Runner"
+   "name": "AAA Hermes Enterprise Backup Runner",
+   "author": "",
+   "description": "Locked one-shot server backup runner for huge WordPress sites."
   },
   {
-   "name": "BackWPup"
+   "name": "BackWPup",
+   "author": "BackWPup – WordPress Backup &amp; Restore Plugin",
+   "description": "WordPress Backup Plugin"
   },
   {
-   "name": "Code Snippets"
+   "name": "Code Snippets",
+   "author": "Code Snippets Pro",
+   "description": "An easy, clean, and simple way to run code snippets on your site. No need to edit your theme's functions.php file again!"
   },
   {
-   "name": "WPCode Lite"
+   "name": "Disable Comments",
+   "author": "WPDeveloper",
+   "description": "Allows administrators to globally disable comments on their site. Comments can be disabled according to post type. You could bulk delete comments using Tools."
   },
   {
-   "name": "UpdraftPlus"
+   "name": "Speculative Loading",
+   "author": "WordPress Performance Team",
+   "description": "Enables browsers to speculatively prerender or prefetch pages to achieve near-instant loads based on user interaction."
+  },
+  {
+   "name": "UpdraftPlus - Backup/Restore",
+   "author": "TeamUpdraft, DavidAnderson",
+   "description": "Backup and restore: take backups locally, or backup to Amazon S3, Dropbox, Google Drive, Rackspace, (S)FTP, WebDAV &amp; email, on automatic schedules."
+  },
+  {
+   "name": "WPCode Lite",
+   "author": "WPCode",
+   "description": "Easily add code snippets in WordPress. Insert scripts to the header and footer, add PHP code snippets with conditional logic, insert ads pixel, custom content, and more."
   }
  ],
  "plugins_note": "names as quoted from run 48549142799 ('...' where the quote abbreviated them); authors and descriptions come with the next inspect",
- "probe": {
-  "day": "2026-12-10",
-  "result": "no_snippets_run"
- },
  "site_snippets_not_running": [
   "canonical redirects",
   "prune noindex",
@@ -88,5 +109,6 @@
  ],
  "domain": "gearuptofit.com",
  "updated": "2026-12-10",
- "root_cause": "Code Snippets executes no snippets on gearuptofit.com (CODE_SNIPPETS_SAFE_MODE in wp-config.php or a code_snippets/execute_snippets filter is on): the AEO helper and the site's own 53 active snippets do not run (including canonical redirects, prune noindex, dateModified); snippet-based noindex, redirects and dates are not served. Upgrading the helper cannot fix this: switch safe mode off or remove the filter, then dispatch `aeo helper inspect`"
+ "root_cause": "the AEO helper answers",
+ "plugins_active": 23
 }

@@ -108,8 +108,14 @@ def latest(runs: dict, step: str, domain: str) -> tuple[str, dict] | None:
 
 
 def helper_on(runs: dict, domain: str) -> bool | None:
-    """Whether the AEO helper answers on the site: the fixer's last run says whether it kept modified dates."""
+    """Whether the AEO helper answers on the site: the fixer's last run says whether it kept modified dates,
+    superseded when a newer (or same-day) `aeo helper inspect` record confirms `helper_answers: true`."""
     got = latest(runs, "fix", domain)
+    hs = store.read_json(store.data("helper", f"{domain}-status.json"), None)
+    if isinstance(hs, dict) and hs.get("helper_answers") is True:
+        hs_day = str(hs.get("updated") or "")
+        if not got or (hs_day and hs_day >= str(got[0])):
+            return True
     if not got or "keep_modified" not in got[1]:
         return None
     return bool(got[1]["keep_modified"])
