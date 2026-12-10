@@ -194,6 +194,43 @@ def test_a_missing_description_needs_one_impression_or_an_indexed_verdict(seo_ho
         assert why[("seo_description", norm_url(URL2))] == "not_seen_by_google"
 
 
+def test_a_noindexed_article_is_not_an_seo_auto_candidate(seo_home):
+    # review R2: audit rows carry noindex as an issue code, never as a key; with the 1-impression gate a noindexed page
+    # with a missing description would otherwise be taken
+    _seo_search(seo_home, 3)
+    rows = store.read_json(store.data("audit", "ex.com.json"), {})
+    k = next(k for k, r in rows.items() if r.get("url") == URL2)
+    rows[k]["issues"] = list(rows[k].get("issues") or []) + [{"code": "noindex", "severity": "high"}]
+    store.write_json(store.data("audit", "ex.com.json"), rows)
+    cands, _ = S.candidates(seo_home.site, DAY, ["seo_description"], {"seo_description": S.HOLD_SAFE})
+    assert URL2 not in {c["url"] for c in cands}, "noindexed page taken by seo_auto"
+
+
+def test_a_page_noindexed_since_the_audit_is_not_written(seo_home):
+    page = ('<html><head><title>Mouse Traps</title><meta name="robots" content="noindex,follow"></head>'
+            '<body><h1>Mouse Traps</h1><p>Set traps along the walls.</p></body></html>')
+    cand = {"url": URL2, "reasons": {"seo_description": ["missing"]}, "query": "", "title": "Mouse Traps", "description": ""}
+    props, nots = S.plan_page(_ctx(seo_home), seo_home.site, cand, {"id": 1, "kind": "posts", "raw": ""}, page, {}, [0])
+    assert props == {} and nots["seo_description"].startswith("the live page is noindex")
+
+
+def test_the_validator_evidence_states_the_pages_real_reason(seo_home, monkeypatch):
+    seen = []
+    monkeypatch.setattr(fixer, "validate_plan", lambda actions: seen.extend(actions) or {"ok": True, "errors": []})
+    S._validate(_ctx(seo_home), seo_home.site, URL2, ["seo_description"], 7, {"seo_description": ["missing"]})
+    ev = seen[0]["evidence"]
+    assert "SEO description is missing" in ev and "positions 1-20" not in ev
+
+
+def test_tier_a_leaves_out_a_noindexed_page(ta_home, monkeypatch):
+    from aeo import quality
+    url = "https://ex.com/noindexed/"
+    monkeypatch.setattr(quality, "refresh_targets", lambda d: [{"url": url, "title": "Tools", "claims": [{"kind": "money"}]}])
+    store.write_json(store.data("audit", "ex.com.json"), {url: {"url": url, "kind": "article", "status": 200,
+                     "issues": [{"code": "noindex"}, {"code": "no_direct_answer"}], "impressions": 30}})
+    assert T.candidates(ta_home.site, DAY) == []
+
+
 def test_no_query_and_ctr_still_need_fifty_measured_impressions(seo_home):
     _csv(store.data("search", "ex.com", "gsc_queries.csv"), ["page", "query", "clicks", "impressions", "position"], [
         {"page": URL2, "query": "snap traps", "clicks": 0, "impressions": 20, "position": 9}])

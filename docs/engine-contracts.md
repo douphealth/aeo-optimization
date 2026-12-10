@@ -1470,3 +1470,8 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   cache is synced only on days with a fixer link or redirect job, so an older cache could hide an owner edit that
   added a claim for up to 30 days. Versions now come from the content scan's WordPress listing of the same run
   (modified date), then from the cache only when its `synced` date is the run's day; anything else is read.
+- **R2. noindex is read where the audit stores it** (`seo_auto.noindexed`, used by `seo_auto.candidates` and
+  `tier_a.candidates`). Audit rows carry noindex as the issue code `noindex` (0 of 1,894 rows had a `noindex` key, 5
+  carry the code), so the old `row.get("noindex")` check never fired and the 1-impression gate would have taken
+  noindexed pages. `plan_page` still refuses a page the fresh live read finds noindex. The validator's evidence now
+  names each field's real reason (missing / cut off / main query / CTR) instead of always "positions 1-20".

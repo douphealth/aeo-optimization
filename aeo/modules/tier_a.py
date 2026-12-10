@@ -1507,6 +1507,7 @@ def candidates(site: Site, day: date, stats: dict | None = None, posts: list[dic
     today shows the same modified date (and content) (v15; `stats["claims_remembered"]` counts them)."""
     from .. import quality
     from . import refresh as R
+    from .seo_auto import noindexed
     busy = R._busy(R.load(site.domain), day, rejected=True)
     since = str(day - timedelta(days=REEDIT_DAYS))
     recent, undone = set(), set()
@@ -1526,7 +1527,7 @@ def candidates(site: Site, day: date, stats: dict | None = None, posts: list[dic
         k = norm_url(url)
         row = audit.get(k) or {}
         return (site.owns(url) and k not in open_refresh and k not in recent and k not in undone
-                and row.get("kind", "article") == "article" and row.get("status", 200) == 200 and not row.get("noindex"))
+                and row.get("kind", "article") == "article" and row.get("status", 200) == 200 and not noindexed(row))
 
     memory = no_claim_memory(site.domain, day)
     versions = current_versions(site.domain, day, posts) if memory else {}

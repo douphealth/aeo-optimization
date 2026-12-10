@@ -847,7 +847,7 @@ def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = N
     stats = Counter()
     out = []
     for k, row in audit.items():
-        if (row.get("kind", "article") != "article" or str(row.get("status", 200)) != "200" or row.get("noindex")
+        if (row.get("kind", "article") != "article" or str(row.get("status", 200)) != "200" or noindexed(row)
                 or not site.owns(row["url"]) or k in busy):
             left(k, "not_in_audit")
             continue
@@ -1164,12 +1164,29 @@ def reconcile(site: Site, wp) -> int:
     return n
 
 
-def _validate(ctx: Ctx, site: Site, url: str, kinds: list[str], post_id) -> str:
+def noindexed(row: dict) -> bool:
+    """The crawler's audit row says the page asks not to be indexed (v15 review R2). Audit rows carry it as the issue
+    code `noindex` (aeo/score.py: meta robots or X-Robots-Tag); a `robots` field or a `noindex` key, when a row has
+    one, counts too."""
+    codes = {(i.get("code") if isinstance(i, dict) else str(i)) for i in row.get("issues") or []}
+    return "noindex" in codes or bool(row.get("noindex")) or "noindex" in str(row.get("robots") or "").lower()
+
+
+EVIDENCE = {
+    "missing": "its SEO {field} is missing (the page has Search Console impressions in 28 days or is indexed)",
+    "truncated": "its SEO {field} is cut off in results (the page has Search Console impressions in 28 days or is indexed)",
+    "no_query": "its {field} lacks the page's main query (50+ non-branded impressions in positions 1-20)",
+    "ctr": "its CTR is well below its positions (50+ non-branded impressions in positions 1-20)",
+}
+
+
+def _validate(ctx: Ctx, site: Site, url: str, kinds: list[str], post_id, reasons: dict | None = None) -> str:
     from .fixer import validate_plan
     action = {"title": f"{'+'.join(kinds)} on {url}", "target": url, "action_type": "metadata-change",
-              "evidence": ("Search Console: the page ranks in positions 1-20 with CTR well below its positions, or its title or "
-                           "description is missing, cut off or lacks its main query; the text uses only the page's own words "
-                           "(no new facts: owner decision 2026-12-08)"),
+              "evidence": ("Search Console: " + ("; ".join(
+                  EVIDENCE.get(str(w), str(w)).format(field=FIELD.get(k, k))
+                  for k in kinds for w in ((reasons or {}).get(k) or [])) or "see the page's reasons")
+                  + "; the text uses only the page's own words (no new facts: owner decision 2026-12-08)"),
               "validation": "re-fetch the live page as Googlebot past page caches: HTTP 200 and the new title / description shown",
               "permission_level": "P3", "risk": "low",
               "backup": f"backups/{site.domain}/{post_id}-{ctx.day}-seo_auto.json (the SEO plugin's fields) before the write",
@@ -1390,7 +1407,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             for r in recs:
                 used[r["fix"]] += 1
             continue
-        check = _validate(ctx, site, cand["url"], [r["fix"] for r in recs], post["id"])
+        check = _validate(ctx, site, cand["url"], [r["fix"] for r in recs], post["id"], {r["fix"]: r["reasons"] for r in recs})
         if check:
             plan["skipped"].append({"url": cand["url"], "reason": check})
             continue
