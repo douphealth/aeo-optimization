@@ -3332,7 +3332,7 @@
   function labStrip(one) {
     const domains = labDomains(one);
     const patterns = bloatRows(domains);
-    const safeRules = patterns.filter((p) => p.safe_to_410);
+    const safeRules = patterns.filter((p) => p.candidate);
     const safeUrls = safeRules.reduce((s, p) => s + (p.count || 0), 0);
     const totalBloat = domains.reduce((s, d) => s + (((DATA.bloat || {})[d] || {}).total_issues || 0), 0);
     const hubs = hubRows(domains);
@@ -3347,15 +3347,15 @@
           h("div", { class: "lab-title-row" },
             h("h2", { id: "lab-h" }, "Optimization Lab"),
             badge("v16", "info")),
-          h("p", { class: "meta" }, "Cloudflare Edge 410 crawl-budget protection, Internal PageRank link equity, First-Hand Evidence Vault and queue autonomy.")),
+          h("p", { class: "meta" }, "Index-bloat report (read only), Internal PageRank link equity, First-Hand Evidence Vault and queue autonomy.")),
         h("div", { class: "head-actions" },
           h("a", { href: "#/bloat", class: "small-link" }, "Bloat & PageRank"),
           h("a", { href: "#/vault", class: "small-link" }, "Evidence Vault"))),
       h("div", { class: "lab-grid" },
         h("a", { href: "#/bloat", class: "lab-tile" },
-          h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Edge 410 Index-Bloat"), safeRules.length ? badge(`${num(safeRules.length)} safe`, "good") : badge("Audited", "muted")),
+          h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Index-bloat report"), safeRules.length ? badge(`${num(safeRules.length)} to review`, "info") : badge("Report only", "muted")),
           h("div", { class: "lab-v" }, safeUrls ? `${num(safeUrls)} URLs` : `${num(totalBloat)} issues`),
-          h("div", { class: "lab-sub" }, safeRules.length ? `${plural(safeRules.length, "zero-sitemap-overlap pattern")} ready for Cloudflare 410` : `${plural(patterns.length, "crawl-issue pattern")} clustered across Bing logs`)),
+          h("div", { class: "lab-sub" }, safeRules.length ? `${plural(safeRules.length, "404/410 pattern")} with 0 sitemap matches (report only)` : `${plural(patterns.length, "404/410 pattern")} from Bing crawl issues (report only)`)),
         h("a", { href: "#/bloat", class: "lab-tile" },
           h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Internal PageRank Hubs"), badge(`${num(hubs.length)} hubs`, "info")),
           h("div", { class: "lab-v" }, topHub ? `PR ${Number(topHub.pagerank || 0).toFixed(2)}` : "Run links"),
@@ -3375,7 +3375,7 @@
     if (!DATA.sites.length) return [empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
     const domains = labDomains(null);
     const patterns = bloatRows(domains);
-    const safeRules = patterns.filter((p) => p.safe_to_410);
+    const safeRules = patterns.filter((p) => p.candidate);
     const safeUrls = safeRules.reduce((s, p) => s + (p.count || 0), 0);
     const totalIssues = domains.reduce((s, d) => s + (((DATA.bloat || {})[d] || {}).total_issues || 0), 0);
     const hubs = hubRows(domains);
@@ -3385,14 +3385,11 @@
     const bloatCols = [
       { key: "site", label: "Site", render: (r) => siteName(r.site) },
       { key: "pattern", label: "URL pattern", cls: "title-cell", render: (r) => [h("code", null, r.pattern), r.samples && r.samples.length ? h("div", { class: "cell-sub" }, pagePath(r.samples[0])) : null] },
-      { key: "count", label: "Bloat URLs", num: true },
-      { key: "safe_to_410", label: "Safety", sort: (r) => (r.safe_to_410 ? 0 : 1), render: (r) => r.safe_to_410 ? badge("SAFE 410 · 0 sitemap", "good") : badge(r.sitemap_overlap ? `${num(r.sitemap_overlap)} in sitemap` : "Review manual", "warn") },
-      { key: "expression", label: "Cloudflare expression / CLI", nosort: true, render: (r) => {
-        const cmd = `python infra/cloudflare_bloat.py --site ${r.site} --allow-pattern "${r.pattern}" --apply`;
-        return r.expression
-          ? h("div", { class: "lab-cmd-cell" }, h("code", null, r.expression), copyBtn(r.safe_to_410 ? cmd : r.expression, "Copy Cloudflare rule command"))
-          : h("span", { class: "muted-text" }, "Slug review only (never wildcard-410)");
-      } },
+      { key: "count", label: "404/410 URLs", num: true },
+      { key: "candidate", label: "Review", sort: (r) => (r.candidate ? 0 : 1), render: (r) => [r.candidate ? badge("0 sitemap matches", "info") : badge(r.sitemap_overlap ? `${num(r.sitemap_overlap)} in sitemap` : "not a candidate", "warn"), r.why ? h("div", { class: "cell-sub" }, r.why) : null] },
+      { key: "expression", label: "Expression (text only)", nosort: true, render: (r) => r.expression
+          ? h("code", null, r.expression)
+          : h("span", { class: "muted-text" }, "slug-level: never a wildcard rule") },
     ];
     const hubCols = [
       { key: "site", label: "Site", render: (r) => siteName(r.site) },
@@ -3402,13 +3399,13 @@
     ];
 
     return [
-      h("p", { class: "lead" }, "Eliminate crawl-budget waste with verified zero-sitemap-overlap Cloudflare Edge 410 rules and concentrate internal link equity from your strongest Internal PageRank hubs (editorial body links only)."),
+      h("p", { class: "lead" }, "Review the 404/410 URLs Bing keeps crawling (report only) and concentrate internal link equity from your strongest Internal PageRank hubs (editorial body links only)."),
       h("div", { class: "kpis" },
-        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Safe-410 bloat URLs"), h("div", { class: "k-val" }, num(safeUrls)), h("div", { class: "k-sub" }, `Of ${num(totalIssues)} Bing crawl-issue URLs`)),
-        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Safe edge rules ready"), h("div", { class: "k-val" }, num(safeRules.length)), h("div", { class: "k-sub" }, "Verified 0 overlap with live sitemaps")),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "404/410 URLs to review"), h("div", { class: "k-val" }, num(safeUrls)), h("div", { class: "k-sub" }, `Of ${num(totalIssues)} Bing crawl-issue URLs (301, 200 and 5xx left out)`)),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Patterns to review"), h("div", { class: "k-val" }, num(safeRules.length)), h("div", { class: "k-sub" }, "0 sitemap matches; report only, never applied")),
         h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "PageRank hubs mapped"), h("div", { class: "k-val" }, num(hubs.length)), h("div", { class: "k-sub" }, "Normalized 0–1 from body content links")),
         h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Queue non-owner share"), h("div", { class: "k-val" }, `${autoPct}%`), h("div", { class: "k-sub" }, `${num(aut.engine)} engine · ${num(aut.watched)} watched · ${num(aut.owner)} owner`))),
-      block({ title: "Cloudflare Edge 410 Index-Bloat Analyzer", sub: "Clusters Bing crawl-issue URLs and verifies zero overlap against live sitemaps before flagging a pattern safe for an instant Cloudflare 410 rule. Nothing is applied automatically; review and run the command." },
+      block({ title: "Index-bloat report (report only)", sub: "404/410 URLs Bing crawls outside the sitemap, by pattern. Static files and WordPress folders (/wp-content/, /wp-includes/, /wp-json/) are never a pattern; query patterns match the exact parameter name. The engine never writes a Cloudflare rule: review the URLs before adding one by hand." },
         patterns.length ? table(bloatCols, patterns, state.bloat, ["sort", "dir", "page"], null, { pageSize: 20, stack: true })
           : empty("No Bing crawl-issue CSV data found for this scope yet.", "python -m aeo pull")),
       block({ title: "Internal PageRank Top Authority Hubs", sub: "Computed iteratively across crawled editorial body links (never related-post plugin chrome) and used by the internal-link planner to prioritize high-authority link sources." },
@@ -3506,7 +3503,7 @@
       })))));
   }
   function paintNav() {
-    const safe410 = bloatRows(labDomains(null)).filter((p) => p.safe_to_410).length;
+    const safe410 = bloatRows(labDomains(null)).filter((p) => p.candidate).length;
     const vaultN = vaultRows(labDomains(null)).length;
     const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length, bloat: safe410, vault: vaultN };
     for (const { a, view, count } of navLinks) {

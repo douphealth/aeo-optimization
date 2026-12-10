@@ -303,6 +303,26 @@ class WordPress:
         item = self._check(resp).json()
         return {"kind": kind, **{k: item.get(k) for k in ("id", "status", "slug", "link", "modified")}}
 
+    STATES = "publish,future,draft,pending,private,trash"
+
+    def state_by_url(self, url: str) -> dict | None:
+        """Read only (v17): {"kind", "id", "status", "slug", "link", "modified"} of the post or page whose slug is the
+        URL's last segment, in any status (a trashed post's slug carries "__trashed"); None when none matches."""
+        slug = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
+        if not slug:
+            return None
+        for kind in ("posts", "pages"):
+            for s in (slug, f"{slug}__trashed"):
+                resp = self._http().get(f"{self.base}/{kind}", params={"slug": s, "status": self.STATES, "context": "edit",
+                                                                       "_fields": "id,status,slug,link,modified"}, timeout=40)
+                if resp.status_code in (400, 404):
+                    continue
+                items = self._check(resp).json()
+                for it in items if isinstance(items, list) else []:
+                    if isinstance(it, dict):
+                        return {"kind": kind, **{k: it.get(k) for k in ("id", "status", "slug", "link", "modified")}}
+        return None
+
     def set_status(self, kind: str, post_id: int, status: str, slug: str | None = None) -> str:
         """Set a post's status ("draft" to take an unserved duplicate off the site, or the backed-up status and slug to
         restore it); never "trash" and never a delete. Returns the status WordPress reports after the save."""
@@ -337,32 +357,12 @@ class WordPress:
         return self.helper().get("features", frozenset())
 
     def helper_extras(self) -> frozenset:
-        """Optional helper capabilities (e.g. purge_cache) kept separate from the v4 features contract."""
+        """Optional helper capabilities the helper reports beside the v4 features (read only; v17 calls none)."""
         return self.helper().get("extras", frozenset())
 
     def seo_plugin(self) -> str:
         """"yoast", "rankmath" or "none", as the helper reports it ("none" without the helper)."""
         return self.helper().get("seo_plugin", "none")
-
-    def purge_cache(self, post_id: int | None = None, url: str = "") -> bool:
-        """Best-effort instant cache purge after a WordPress save (helper plugin + optional Cloudflare API).
-        Never raises; returns True when at least one purge call succeeded."""
-        purged = False
-        if "purge_cache" in self.helper_extras():
-            try:
-                body: dict = {}
-                if post_id is not None:
-                    body["post_id"] = int(post_id)
-                if url:
-                    body["url"] = url
-                resp = self.session.post(f"{self.root}/aeo/v1/purge-cache", json=body, timeout=20)
-                if resp.status_code == 200:
-                    purged = True
-            except (requests.RequestException, ValueError):
-                pass
-        if url and _purge_cloudflare_url(url):
-            purged = True
-        return purged
 
     def save(self, kind: str, post_id: int, content: str, keep_modified: bool = False) -> str:
         """Save the post's content. keep_modified asks the helper to leave the modified date as it was (a markup or
@@ -376,8 +376,6 @@ class WordPress:
                                              json=body, timeout=60))
         item = resp.json()
         self.last_modified = item.get("modified")
-        if "purge_cache" in self.helper_extras():
-            self.purge_cache(post_id=post_id)
         return item["content"]["raw"]
 
     def get_seo_meta(self, kind: str, post_id: int) -> dict | None:
@@ -421,39 +419,5 @@ class WordPress:
         item = resp.json()
         self.last_modified = item.get("modified")
         got = item.get("meta") or {}
-        if "purge_cache" in self.helper_extras():
-            self.purge_cache(post_id=post_id)
         return all(" ".join(str(got.get(k, "")).split()) == " ".join(v.split()) for k, v in meta.items())
 
-
-_CF_ZONES: dict[str, str] = {}
-_CF_LOCK = threading.Lock()
-
-
-def _purge_cloudflare_url(url: str) -> bool:
-    """Purge one URL at the Cloudflare edge when CLOUDFLARE_API_TOKEN is set. Best-effort; never raises."""
-    token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    if not token or not url:
-        return False
-    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
-    if not host:
-        return False
-    hdrs = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-    try:
-        with _CF_LOCK:
-            zone_id = _CF_ZONES.get(host, "")
-        if not zone_id:
-            r = requests.get("https://api.cloudflare.com/client/v4/zones",
-                             params={"name": host, "status": "active"}, headers=hdrs, timeout=15)
-            zones = (r.json() or {}).get("result") or [] if r.status_code == 200 else []
-            zone_id = str(zones[0].get("id") or "") if zones else ""
-            if zone_id:
-                with _CF_LOCK:
-                    _CF_ZONES[host] = zone_id
-        if not zone_id:
-            return False
-        resp = requests.post(f"https://api.cloudflare.com/client/v4/zones/{zone_id}/purge_cache",
-                             headers=hdrs, json={"files": [url]}, timeout=15)
-        return resp.status_code == 200 and bool((resp.json() or {}).get("success"))
-    except (requests.RequestException, ValueError):
-        return False

@@ -64,49 +64,9 @@ if (!defined('AEO_ENGINE_HELPER_VERSION')) {
                 return rest_ensure_response(array(
                     'version'    => AEO_ENGINE_HELPER_VERSION,
                     'features'   => array('keep_modified', 'seo_meta', 'robots', 'redirects'),
-                    'extras'     => array('purge_cache', 'header_keep_modified'),
+                    'extras'     => array('header_keep_modified'),
                     'seo_plugin' => $seo,
                 ));
-            },
-        ));
-        register_rest_route('aeo/v1', '/purge-cache', array(
-            'methods'             => 'POST',
-            'permission_callback' => function () {
-                return current_user_can('edit_posts');
-            },
-            'callback'            => function ($request) {
-                $post_id = (int) $request->get_param('post_id');
-                $url     = esc_url_raw((string) $request->get_param('url'));
-                $purged  = array();
-                if ($post_id > 0) {
-                    clean_post_cache($post_id);
-                    $purged[] = 'wp_core';
-                    if (has_action('litespeed_purge_post')) {
-                        do_action('litespeed_purge_post', $post_id);
-                        $purged[] = 'litespeed';
-                    }
-                    if (function_exists('rocket_clean_post')) {
-                        rocket_clean_post($post_id);
-                        $purged[] = 'wp_rocket';
-                    }
-                    if (function_exists('w3tc_flush_post')) {
-                        w3tc_flush_post($post_id);
-                        $purged[] = 'w3tc';
-                    }
-                    if (function_exists('wp_cache_post_change')) {
-                        wp_cache_post_change($post_id);
-                        $purged[] = 'wp_super_cache';
-                    }
-                    if (function_exists('sg_cachepress_purge_cache') && $url) {
-                        sg_cachepress_purge_cache($url);
-                        $purged[] = 'sg_optimizer';
-                    }
-                }
-                if ($url && has_action('litespeed_purge_url')) {
-                    do_action('litespeed_purge_url', $url);
-                    $purged[] = 'litespeed_url';
-                }
-                return rest_ensure_response(array('ok' => true, 'post_id' => $post_id, 'purged' => array_values(array_unique($purged))));
             },
         ));
     });
