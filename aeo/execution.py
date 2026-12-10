@@ -300,8 +300,13 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
     elif cls == BLOCKED:
         out["state"] = "proposed"
         out["depends_on"] = [f"helper:{domain}"]
+        hs_path = store.data("helper", f"{domain}-status.json")
+        if hs_path.exists():
+            out["prepared"] = f"data/helper/{domain}-status.json"
     else:
         out["state"] = "proposed"
+        if str(r.get("source", "")).startswith("group:") and r.get("prepared"):
+            out["prepared"] = str(r["prepared"])
     final = out["execution"]
     out["executor"] = EXECUTOR[final]
     if h is not None:

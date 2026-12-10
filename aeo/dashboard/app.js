@@ -25,6 +25,7 @@
     intel: { sort: "revenue_score", dir: -1, page: 0, rsort: "site", rdir: 1, rpage: 0, csort: "site", cdir: 1, cpage: 0, fsort: "site", fdir: 1, fpage: 0, osort: "site", odir: 1, opage: 0 },
     bloat: { sort: "count", dir: -1, page: 0, hsort: "pagerank", hdir: -1, hpage: 0 },
     vault: { sort: "clicks", dir: -1, page: 0 },
+    outcomes: { sort: "site", dir: 1, page: 0, psort: "updated", pdir: -1, ppage: 0 },
   };
   // Google's own pages, cited wherever the dashboard states one of its rules
   const G = {
@@ -53,6 +54,9 @@
     triage: "URL triage", links: "Internal-link plan", monetize: "Monetization", plan: "90-day plan", impact: "Impact", weekly: "Weekly report draft",
     refresh: "Content refreshes", hunt: "Citation hunt", answerability: "Answerability pass", panel: "Question panel refresh",
     compare: "Comparison monitor", entity: "Entity audit", generate: "llms.txt + schema", "publish-index": "Publish-to-index check",
+    execute: "Research, prepare & validate", prune: "Prune noindex", consolidate: "Consolidate overlapping posts",
+    "seo-auto": "Automatic SEO titles & descriptions", demand: "Demand briefs & drafts",
+    coord: "Sibling-engine coordination", revenue: "Revenue attribution", geo: "AI visibility & GEO",
   };
   const RUNS = [
     { command: "autopilot", label: "Autopilot", desc: "Everything the schedule says is due now, in order" },
@@ -1008,18 +1012,42 @@
     return [prioBadge(a), v ? badge(v, isNum(a.value) ? "info" : "muted") : null, a.confidence ? badge(`${a.confidence} confidence`, "muted") : null];
   }
   const EXEC_BADGE = { auto: ["engine will do", "good"], owner: ["your action", "accent"], info: ["watching", "muted"] };
+  const EXEC_CLASS_BADGE = {
+    AUTO_EXECUTE: ["auto-execute", "good"],
+    AUTO_RESEARCH: ["auto-research", "info"],
+    AUTO_PREPARE: ["auto-prepare", "info"],
+    AUTO_VALIDATE: ["auto-validate", "info"],
+    BLOCKED_DEPENDENCY: ["blocked", "bad"],
+    MONITOR: ["monitor", "muted"],
+    HUMAN_APPROVAL_REQUIRED: ["approval required", "accent"],
+  };
+  function preparedButton(a) {
+    if (!a || !a.prepared) return null;
+    const p = (DATA.prepared_items || []).find((x) => x.path === a.prepared);
+    if (p) return h("button", { type: "button", class: "btn small", onclick: () => openPreparedPanel(p) }, "Inspect findings");
+    const m = String(a.prepared).match(/^data\/helper\/([^/]+)-status\.json$/);
+    if (m && (DATA.helper_status || {})[m[1]]) {
+      const hs = DATA.helper_status[m[1]];
+      return h("button", { type: "button", class: "btn small", onclick: () => openHelperPanel(hs) }, "Inspect blocker");
+    }
+    return null;
+  }
   function actionItem(a) {
-    const ex = execOf(a), eb = EXEC_BADGE[ex];
+    const ex = execOf(a), eb = EXEC_BADGE[ex], ec = EXEC_CLASS_BADGE[a.execution];
     const many = (a.group_sites || []).length > 1 ? a.group_sites : null;
-    return { group: ex === "owner" ? "owner" : "action", tone: "muted", icon: ex === "auto" ? "play" : ex === "info" ? "clock" : "check",
+    const prepBtn = preparedButton(a);
+    return { group: ex === "owner" ? "owner" : "action", tone: a.execution === "BLOCKED_DEPENDENCY" ? "bad" : "muted",
+      icon: a.execution === "BLOCKED_DEPENDENCY" ? "alert" : ex === "auto" ? "play" : ex === "info" ? "clock" : "check",
       title: a.action, detail: [a.held, Array.isArray(a.members) && a.members.length ? `${a.members.length} rows: ${a.members.map((i) => "#" + i).join(", ")}` : "",
         a.evidence].filter(Boolean).join(" · "), basis: a.basis ? `Basis: ${a.basis}` : "",
-      meta: [...prioMeta(a), eb ? badge(eb[0], eb[1]) : null,
+      meta: [...prioMeta(a), ec ? badge(ec[0], ec[1]) : (eb ? badge(eb[0], eb[1]) : null),
+        a.handler ? badge(a.handler, "muted") : null,
+        a.risk === "high" ? badge("high risk", "warn") : null,
         many ? h("span", { class: "badge b-accent", title: "The same ask on these sites; Done or Dismiss closes it on all of them: " + many.map(siteName).join(", ") }, `${many.length} sites`)
           : badge(siteName(a.site), "muted"),
         a.priority ? null : badge(`impact ${num(a.impact)}`, "muted"), a.added ? badge(`since ${fmtDay(a.added)}`, "muted") : null,
         a.link ? link(a.link, "open page", "small-link") : null],
-      acts: [actionButtons(a)] };
+      acts: [prepBtn, actionButtons(a)].filter(Boolean) };
   }
   // "Watching": monitor-only actions, collapsed, never in a Do next list
   function watchingBox(only, emptyText) {
@@ -1624,6 +1652,7 @@
     const sites = one ? [one] : DATA.sites;
     return [
       failureBanner(),
+      helperDiagnosticBanner(one),
       hero(one),
       nextFiveCard(state.site),
       h("div", { class: "grid-2" },
@@ -2891,6 +2920,7 @@
           { key: "end", label: "Data to", render: (r) => fmtDay(r.end) },
           { key: "age_days", label: "Age (days)", num: true },
         ], crow, state.settings, ["csort", "cdir", "cpage"], null, { pageSize: 40, id: "t-conn" }) : empty("No data check recorded yet.", "python -m aeo doctor")),
+      helperDiagnosticsBlock(state.site || ""),
       block({ id: "sites", title: "Site controls", sub: "Pause a site, or switch its automatic fixes. Each switch is a decision the engine applies on its next run; it overrides sites.yaml." },
         h("div", { class: "cards" }, sites.map((s) => {
           const wp = (su.wordpress || []).find((w) => w.site === s.domain);
@@ -3352,9 +3382,10 @@
         h("div", null,
           h("div", { class: "lab-title-row" },
             h("h2", { id: "lab-h" }, "Optimization Lab"),
-            badge("v16", "info")),
-          h("p", { class: "meta" }, "Index-bloat report (read only), Internal PageRank link equity, First-Hand Evidence Vault and queue autonomy.")),
+            badge("v17", "info")),
+          h("p", { class: "meta" }, "Engine outcomes (C26.H), execution handlers, index-bloat report (report only), Internal PageRank hubs and First-Hand Evidence Vault.")),
         h("div", { class: "head-actions" },
+          h("a", { href: "#/outcomes", class: "small-link" }, "Engine outcomes"),
           h("a", { href: "#/bloat", class: "small-link" }, "Bloat & PageRank"),
           h("a", { href: "#/vault", class: "small-link" }, "Evidence Vault"))),
       h("div", { class: "lab-grid" },
@@ -3396,20 +3427,208 @@
   function outcomesTile(one) {
     const o = outcomesFor(one);
     const v = o.v, c = o.c, i = o.i;
-    const rows = [];
-    if (o.t) {
-      for (const [k, label] of [["google_clicks", "Google clicks"], ["bing_clicks", "Bing clicks"], ["indexed", "Indexed"], ["ai_referrals", "AI referrals"]]) {
-        const w = (o.t[k] || {});
-        rows.push(h("div", { class: "lab-sub" }, `${label} 7/28/90 d: ${["7", "28", "90"].map((n) => windowText(w[n])).join(" · ")}`));
-      }
-    }
-    return h("div", { class: "lab-tile" },
+    return h("a", { href: "#/outcomes", class: "lab-tile" },
       h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Engine outcomes"), badge(`${pctText(v.rate)} seen live`, (v.rate || 0) >= 0.8 ? "good" : "warn")),
-      h("div", { class: "lab-v" }, `${num(v.live || 0)} live · ${num(v.saved || 0)} saved · ${num(v.unverified || 0)} unverified`),
-      h("div", { class: "lab-sub" }, `Failed ${num(o.f.failed || 0)} · rolled back ${num(o.f.rolled_back || 0)}`),
-      h("div", { class: "lab-sub" }, `Closed in 28 d: engine ${num(c.engine || 0)}, owner ${num(c.owner || 0)}, unknown ${num(c.unknown || 0)}, housekeeping ${num(c.housekeeping || 0)} (${pctText(c.autonomous_rate)} autonomous)`),
-      h("div", { class: "lab-sub" }, `Owner rows open: ${num(i.owner || 0)} of ${num(i.open || 0)} (${pctText(i.rate)})`),
-      ...rows);
+      h("div", { class: "lab-v" }, `${num(v.live || 0)} live · ${num(v.saved || 0)} saved`),
+      h("div", { class: "lab-sub" }, `Failed ${num(o.f.failed || 0)} · rolled back ${num(o.f.rolled_back || 0)} · 28d closed: ${num(c.engine || 0)} engine, ${num(c.owner || 0)} owner (${pctText(c.autonomous_rate)})`),
+      h("div", { class: "lab-sub" }, `Owner rows open: ${num(i.owner || 0)} of ${num(i.open || 0)} (${pctText(i.rate)}) · open full trends →`));
+  }
+
+  /* ---------------- v17 Helper diagnostics, Prepared patches drawer, and Engine Outcomes view ---------------- */
+  function helperStatuses(only) {
+    const H = DATA.helper_status || {};
+    return Object.values(H).filter((x) => x && (!only || x.domain === only));
+  }
+  function openHelperPanel(hs) {
+    if (!hs) return;
+    const cmd = `python -m aeo helper inspect --site ${hs.domain}`;
+    openPanel(`WordPress helper diagnostics: ${siteName(hs.domain)}`, h("div", { class: "panel-body" },
+      h("div", { class: "callout " + (hs.helper_answers ? "" : "bad") },
+        h("strong", null, hs.helper_answers ? "Helper active: " : "Confirmed blocker: "),
+        hs.root_cause || "No root cause recorded."),
+      h("dl", { class: "kv" },
+        ...kv("Updated", fmtDay(hs.updated)),
+        ...kv("Ping status", hs.ping !== null && hs.ping !== undefined ? `HTTP ${hs.ping}` : "—"),
+        ...kv("aeo/v1 namespace", hs.aeo_v1 || "—"),
+        ...kv("Code Snippets", hs.snippets ? `${num(hs.snippets.active)} active of ${num(hs.snippets.total)} total` : "—"),
+        ...kv("Probe verdict", hs.probe ? `${hs.probe.result || "—"} (${fmtDay(hs.probe.day)})` : "—")),
+      (hs.site_snippets_not_running || []).length ? [
+        h("h3", null, "Site snippets confirmed not executing"),
+        h("div", { class: "pill-list" }, hs.site_snippets_not_running.map((x) => badge(x, "warn"))),
+      ] : null,
+      (hs.plugins_flagged || []).length ? [
+        h("h3", null, "Flagged plugins to inspect"),
+        h("ul", { class: "plain" }, hs.plugins_flagged.map((p) => h("li", null, p))),
+      ] : null,
+      h("h3", null, "Re-verify after fixing wp-config.php or plugins"),
+      codeBlock(cmd, "Copy helper inspect command")));
+  }
+  function helperDiagnosticBanner(one) {
+    const blocked = helperStatuses(one ? one.domain : state.site).filter((x) => !x.helper_answers && x.root_cause);
+    if (!blocked.length) return null;
+    return h("section", { class: "banner helper-banner", "aria-labelledby": "hb-h" },
+      h("div", { class: "banner-head" }, icon("alert"), h("h2", { id: "hb-h" }, blocked.length === 1 ? `Helper blocked on ${siteName(blocked[0].domain)}` : `Helper blocked on ${blocked.length} sites`)),
+      blocked.map((hs) => h("div", { class: "hb-row" },
+        h("p", { class: "flush" }, h("strong", null, siteName(hs.domain), ": "), hs.root_cause),
+        h("div", { class: "row-actions" },
+          h("button", { type: "button", class: "btn small", onclick: () => openHelperPanel(hs) }, "Inspect flagged plugins"),
+          h("a", { href: "#/outcomes", class: "btn small ghost" }, "Engine outcomes")))));
+  }
+  function helperDiagnosticsBlock(only) {
+    const rows = helperStatuses(only);
+    if (!rows.length) return null;
+    return block({ id: "helper-diag", title: "WordPress helper diagnostics", sub: "Read-only inspection records (data/helper/<domain>-status.json). Shows confirmed causes when the helper does not answer." },
+      h("div", { class: "cards" }, rows.map((hs) => h("article", { class: "card" },
+        h("div", { class: "card-head" },
+          h("h3", null, siteName(hs.domain)),
+          badge(hs.helper_answers ? "helper active" : "blocked", hs.helper_answers ? "good" : "bad")),
+        h("p", { class: "note flush" }, hs.root_cause || "No root cause recorded."),
+        (hs.site_snippets_not_running || []).length ? h("div", { class: "pill-list lab-aut-tiles" }, hs.site_snippets_not_running.map((x) => badge(x, "warn"))) : null,
+        h("div", { class: "row-actions" },
+          h("button", { type: "button", class: "btn small", onclick: () => openHelperPanel(hs) }, "Inspect details"),
+          copyBtn(`python -m aeo helper inspect --site ${hs.domain}`, "Copy inspect command"))))));
+  }
+  function openPreparedPanel(item) {
+    if (!item) return;
+    const body = [
+      h("p", { class: "meta" }, `${siteName(item.site)} · ${item.path} · updated ${fmtDay(item.updated)}`),
+      item.note ? h("p", { class: "note" }, item.note) : null,
+    ];
+    if (item.kind === "seo-title" && Array.isArray(item.items)) {
+      body.push(h("div", { class: "stack" }, item.items.map((p) => h("div", { class: "card" },
+        h("div", { class: "card-head" }, link(p.url, pagePath(p.url), "url"),
+          p.title ? badge("grounded", "good") : badge("manual", "muted")),
+        p.current ? h("div", { class: "note flush" }, "Current: ", p.current) : null,
+        p.title ? h("div", null, h("strong", null, "Proposed: "), p.title, p.how ? ` (${p.how})` : "") : h("div", { class: "note" }, p.why || "No grounded title fit 60 chars."),
+        p.title && p.decision ? h("div", { class: "row-actions" },
+          h("button", { type: "button", class: "btn small primary", onclick: () => decide({
+            kind: "seo_meta", target: p.url, decision: "set", note: JSON.stringify({ title: p.title }),
+            title: `Approve SEO title for ${pagePath(p.url)}`, cta: "Approve title",
+            what: `Set the SEO title on ${short(p.url)} to "${p.title}" (checked against the page's own words).`,
+          }) }, "Approve title"),
+          p.command ? copyBtn(p.command, "Copy decide command") : null) : null))));
+    } else if (item.kind === "sitemap-drops" && Array.isArray(item.items)) {
+      if (item.causes) {
+        body.push(h("div", { class: "pill-list" }, Object.entries(item.causes).map(([k, v]) => badge(`${v} · ${k}`, "muted"))));
+      }
+      body.push(h("ul", { class: "gap-list" }, item.items.slice(0, 20).map((u) => h("li", null,
+        h("div", { class: "gap-text" }, link(u.url, pagePath(u.url), "url")),
+        h("div", { class: "meta" }, badge(u.cause || "unknown", u.walled ? "warn" : "muted"),
+          u.wp_status ? badge(`WP: ${u.wp_status}`, "info") : null,
+          u.http ? badge(`HTTP ${u.http}`, u.http === 200 ? "good" : "warn") : null)))));
+    } else if (item.kind === "noindex-lift" && Array.isArray(item.items)) {
+      body.push(h("ul", { class: "gap-list" }, item.items.map((p) => h("li", null,
+        h("div", { class: "gap-text" }, link(p.url, pagePath(p.url), "url")),
+        h("div", { class: "meta" },
+          badge(p.noindex_served === true ? "noindex served" : p.noindex_served === false ? "not served" : "not judged", p.noindex_served ? "warn" : "muted"),
+          badge(`field: ${p.seo_plugin_field || "?"}`, "muted")),
+        h("div", { class: "note flush" }, `Set by: ${p.set_by || "unknown"} · Proposal: ${p.proposal || "—"}`)))));
+    } else if (item.kind === "cannibalization") {
+      if (item.verdict) body.push(h("div", { class: "callout" }, item.verdict));
+      if ((item.redirect_map || []).length) {
+        body.push(h("h3", null, "Proposed 301 redirect map (proposal only)"),
+          h("ul", { class: "plain" }, item.redirect_map.map((m) => h("li", null, `${pagePath(m.from)} → ${pagePath(m.to)} (${m.type || 301})`))));
+      }
+    } else if (item.kind === "entity-facts") {
+      const pe = item.proposed_entity || {};
+      body.push(h("h3", null, "Facts found on the site"),
+        Object.keys(pe).length ? h("dl", { class: "kv" }, Object.entries(pe).flatMap(([k, v]) => kv(k, Array.isArray(v) ? v.join(", ") : String(v))))
+          : h("p", { class: "note" }, "No Organization JSON-LD facts found on homepage."),
+        (item.missing || []).length ? h("p", { class: "note" }, "Still missing: ", item.missing.join(", ")) : null);
+    } else if (Array.isArray(item.items) && item.items.length) {
+      body.push(h("ul", { class: "gap-list" }, item.items.slice(0, 15).map((p) => h("li", null,
+        h("div", { class: "gap-text" }, p.url ? link(p.url, pagePath(p.url), "url") : "Item"),
+        h("div", { class: "note flush" }, p.why || p.proposed_og_image || (p.demote ? `${p.demote.length} extra H1(s) to demote` : p.jsonld ? "Article JSON-LD prepared" : "—"))))));
+    } else if (Array.isArray(item.good) || Array.isArray(item.bad)) {
+      body.push(h("div", { class: "pill-list" },
+        badge(`${(item.good || []).length} verified`, "good"),
+        badge(`${(item.bad || []).length} still wrong`, (item.bad || []).length ? "bad" : "muted"),
+        badge(`${(item.not_judged || []).length} not judged`, (item.not_judged || []).length ? "warn" : "muted")),
+      (item.bad || []).length ? h("ul", { class: "plain" }, item.bad.map((b) => h("li", null, String(b)))) : null);
+    }
+    openPanel(`Prepared ${item.kind}: ${siteName(item.site)}`, h("div", { class: "panel-body" }, body));
+  }
+
+  function outcomesView() {
+    if (!DATA.sites.length) return [empty("No sites configured yet. Add them to sites.yaml, then", "python -m aeo daily")];
+    const domains = labDomains(null);
+    const o = outcomesFor(null);
+    const v = o.v || {}, c = o.c || {}, i = o.i || {};
+    const aut = autonomyFor(null);
+    const byEx = aut.by_execution || {};
+    const O = DATA.outcomes || {};
+    const siteRows = domains.map((d) => {
+      const s = (O.sites || {})[d] || {};
+      const sv = (s.verification || {}).total || {};
+      const sf = Object.values(s.failures || {}).reduce((a, m) => ({ failed: a.failed + (m.failed || 0), rolled_back: a.rolled_back + (m.rolled_back || 0) }), { failed: 0, rolled_back: 0 });
+      const sc = s.closures_28d || {};
+      const st = s.trends || {};
+      return {
+        site: d,
+        live: sv.live || 0,
+        writes: sv.writes || 0,
+        rate: sv.rate,
+        failed: sf.failed,
+        rolled_back: sf.rolled_back,
+        eng28: sc.engine || 0,
+        own28: sc.owner || 0,
+        auto_rate: sc.autonomous_rate,
+        g28: (st.google_clicks || {})["28"],
+        b28: (st.bing_clicks || {})["28"],
+        ix28: (st.indexed || {})["28"],
+        ai28: (st.ai_referrals || {})["28"],
+      };
+    });
+    const prepRows = (DATA.prepared_items || []).filter((p) => domains.includes(p.site));
+    const execStates = [
+      ["AUTO_EXECUTE", "Auto-execute", "good"],
+      ["AUTO_RESEARCH", "Auto-research", "info"],
+      ["AUTO_PREPARE", "Auto-prepare", "info"],
+      ["AUTO_VALIDATE", "Auto-validate", "info"],
+      ["BLOCKED_DEPENDENCY", "Blocked dependency", "bad"],
+      ["MONITOR", "Monitor", "muted"],
+      ["HUMAN_APPROVAL_REQUIRED", "Owner approval", "accent"],
+    ];
+
+    const siteCols = [
+      { key: "site", label: "Site", render: (r) => h("a", { href: "#/site/" + encodeURIComponent(r.site) }, siteName(r.site)) },
+      { key: "rate", label: "Fixes seen live", num: true, sort: (r) => (r.rate === null || r.rate === undefined ? -1 : r.rate),
+        render: (r) => r.writes ? [badge(`${pctText(r.rate)}`, (r.rate || 0) >= 0.8 ? "good" : "warn"), h("div", { class: "cell-sub" }, `${num(r.live)} / ${num(r.writes)} writes`)] : h("span", { class: "muted-text" }, "no writes") },
+      { key: "failed", label: "Failed / Rolled back", num: true, render: (r) => `${num(r.failed)} / ${num(r.rolled_back)}` },
+      { key: "auto_rate", label: "28d Closures", num: true, sort: (r) => (r.auto_rate === null || r.auto_rate === undefined ? -1 : r.auto_rate),
+        render: (r) => `${num(r.eng28)} eng · ${num(r.own28)} own (${pctText(r.auto_rate)})` },
+      { key: "g28", label: "Google clicks (28d)", nosort: true, render: (r) => h("span", { class: "cell-sub" }, windowText(r.g28)) },
+      { key: "b28", label: "Bing clicks (28d)", nosort: true, render: (r) => h("span", { class: "cell-sub" }, windowText(r.b28)) },
+      { key: "ix28", label: "Indexed (28d)", nosort: true, render: (r) => h("span", { class: "cell-sub" }, windowText(r.ix28)) },
+      { key: "ai28", label: "AI referrals (28d)", nosort: true, render: (r) => h("span", { class: "cell-sub" }, windowText(r.ai28)) },
+    ];
+    const prepCols = [
+      { key: "updated", label: "Updated", render: (r) => fmtDay(r.updated) },
+      { key: "site", label: "Site", render: (r) => siteName(r.site) },
+      { key: "kind", label: "Prepared / Research", render: (r) => [badge(r.kind, r.folder === "prepared" ? "info" : "muted"), h("div", { class: "cell-sub" }, r.path)] },
+      { key: "count", label: "Items", num: true },
+      { key: "act", label: "Review", nosort: true, render: (r) => h("button", { type: "button", class: "btn small primary", onclick: () => openPreparedPanel(r) }, r.kind === "seo-title" ? "Inspect & Approve" : "Inspect") },
+    ];
+
+    return [
+      h("p", { class: "lead" }, "Measured outcomes of the engine's own work (contract C26.H): live verification rate, failures and rollbacks, autonomous vs owner closures, execution states, and prepared patches ready for one-click approval. Google update windows are marked not judged."),
+      h("div", { class: "kpis" },
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Changes confirmed live"), h("div", { class: "k-val" }, pctText(v.rate)), h("div", { class: "k-sub" }, `${num(v.live || 0)} live · ${num(v.saved || 0)} saved · ${num(v.unverified || 0)} unverified`)),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Failed & rolled back"), h("div", { class: "k-val" }, `${num(o.f.failed || 0)} / ${num(o.f.rolled_back || 0)}`), h("div", { class: "k-sub" }, "Across fixer, prune, consolidate and refresh")),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "28d autonomous closures"), h("div", { class: "k-val" }, pctText(c.autonomous_rate)), h("div", { class: "k-sub" }, `${num(c.engine || 0)} engine · ${num(c.owner || 0)} owner · ${num(c.housekeeping || 0)} housekeeping`)),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Owner queue share"), h("div", { class: "k-val" }, pctText(i.rate)), h("div", { class: "k-sub" }, `${num(i.owner || 0)} owner-visible of ${num(i.open || 0)} open`))),
+      block({ title: "Execution model distribution (C26.A)", sub: "Every ungrouped open row carries one of the 7 execution states and a registered handler where automatic." },
+        card(h("div", { class: "tiles intel-tiles" },
+          execStates.map(([k, label, tone]) => h("div", { class: "tile" },
+            h("div", { class: "t-label" }, badge(label, tone)),
+            h("div", { class: "t-val" }, num(byEx[k] || 0))))))),
+      helperDiagnosticsBlock(state.site || ""),
+      block({ title: "Per-site outcomes & 28-day comparisons", sub: "Each metric stands in its own unit (never added). Windows overlapping a Google core or spam update say not judged; uncovered windows say missing." },
+        table(siteCols, siteRows, state.outcomes, ["sort", "dir", "page"], null, { pageSize: 20, stack: true })),
+      block({ title: `Prepared patches & research reports (${num(prepRows.length)})`, sub: "Read-only research and prepared proposals written by `python -m aeo execute`. Grounded SEO title proposals include one-click approval; nothing writes live without your decision." },
+        prepRows.length ? table(prepCols, prepRows, state.outcomes, ["psort", "pdir", "ppage"], null, { pageSize: 20, stack: true })
+          : empty("No prepared patches or research reports written yet. The next morning run (or `python -m aeo execute`) writes them here.")),
+    ];
   }
 
   function bloatView() {
@@ -3507,7 +3726,7 @@
   /* ---------------- navigation and routing ---------------- */
   const NAV = [
     { items: [["today", "Today", "home"]] },
-    { label: "Optimization Lab", items: [["bloat", "Bloat & PageRank Hubs", "merge"], ["vault", "Evidence Vault", "vault"]] },
+    { label: "Optimization Lab", items: [["outcomes", "Engine outcomes", "pulse"], ["bloat", "Bloat & PageRank Hubs", "merge"], ["vault", "Evidence Vault", "vault"]] },
     { label: "Decisions", items: [["decisions", "Inbox", "inbox"], ["refresh", "Content refreshes", "edit"]] },
     { label: "Growth plan", items: [["plan", "90-day plan", "trend"], ["intel", "Growth intelligence", "pulse"], ["actions", "Actions", "check"]] },
     { label: "Search & indexation", items: [["google", "Google updates", "globe"], ["indexation", "Indexation", "layers"], ["opportunities", "Search opportunities", "search"]] },
@@ -3517,11 +3736,11 @@
     { label: "Autopilot", items: [["autopilot", "Runs & schedule", "clock"], ["reports", "Reports", "doc"]] },
     { label: "Settings", items: [["settings", "Settings & connections", "gear"]] },
   ];
-  const TITLES = { today: "Today", bloat: "Bloat & PageRank Hubs", vault: "Evidence Vault", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
+  const TITLES = { today: "Today", outcomes: "Engine outcomes", bloat: "Bloat & PageRank Hubs", vault: "Evidence Vault", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
     opportunities: "Search opportunities", answers: "AI answers", citations: "Citation targets", brand: "Brand & competitors", crawlers: "Crawlers", pages: "Pages",
     monetization: "Monetization", autopilot: "Runs & schedule", reports: "Reports", settings: "Settings & connections", site: "Site",
     google: "Google updates", quality: "Quality signals", intel: "Growth intelligence", ai: "AI visibility" };
-  const VIEWS = { today: todayView, bloat: bloatView, vault: vaultView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
+  const VIEWS = { today: todayView, outcomes: outcomesView, bloat: bloatView, vault: vaultView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
     site: () => siteView(state.param), plan: planView, actions: actionsView, indexation: indexationView, opportunities: opportunitiesView,
     answers: answersView, citations: citationsView, brand: brandView, crawlers: crawlersView, pages: pagesView, monetization: monetizationView,
     autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView, intel: intelView, ai: aiView };
@@ -3544,9 +3763,11 @@
       })))));
   }
   function paintNav() {
-    const safe410 = bloatRows(labDomains(null)).filter((p) => p.candidate).length;
-    const vaultN = vaultRows(labDomains(null)).length;
-    const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length, bloat: safe410, vault: vaultN };
+    const doms = labDomains(null);
+    const safe410 = bloatRows(doms).filter((p) => p.candidate).length;
+    const vaultN = vaultRows(doms).length;
+    const prepN = (DATA.prepared_items || []).filter((p) => doms.includes(p.site)).length;
+    const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length, bloat: safe410, vault: vaultN, outcomes: prepN };
     for (const { a, view, count } of navLinks) {
       a.parentNode.hidden = !available(view);
       if (view === "brand") a.querySelector("span").textContent = Object.keys(DATA.comparison).length ? "Brand & competitors" : "Brand consistency";
@@ -3695,8 +3916,8 @@
   // revalidated on every open (a 304 when unchanged), never served stale
   fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => {
     DATA = d;
-    for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
-    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
+    for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
+    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
     TYPES = DATA.issue_types;
     DATA.queue = DATA.queue.map((q) => expandIssue(q));
     // an older build put the page audit and index verdicts in data.json itself

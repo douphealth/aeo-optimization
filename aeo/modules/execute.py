@@ -283,6 +283,13 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
               if isinstance(r, dict) and r.get("url") and r.get("result") in ("noindexed", "already", "saving")}
     hs = helper_status(site.domain)
     no_snippets = (hs.get("probe") or {}).get("result") == "no_snippets_run"
+    wp = _wp(site)
+    wp_has_robots = False
+    if wp is not None:
+        try:
+            wp_has_robots = "robots" in wp.helper_features()
+        except Exception:
+            wp_has_robots = False
     out = []
     for it in items[:MAX_FETCH]:
         u = str(it["url"])
@@ -290,13 +297,25 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         pub = _public_post(site, u, "id,status,yoast_head_json")
         yo = ((pub or {}).get("yoast_head_json") or {}).get("robots") if isinstance((pub or {}).get("yoast_head_json"), dict) else None
         plugin = (str(yo.get("index") or "") if isinstance(yo, dict) else "")
+        plugin_name = "Yoast" if plugin else ""
+        if not plugin and wp is not None and wp_has_robots and isinstance(pub, dict) and pub.get("id"):
+            try:
+                rob = wp.get_robots(str(pub.get("_kind") or "posts"), int(pub["id"]))
+                if rob is True:
+                    plugin = "noindex"
+                    plugin_name = wp.seo_plugin() or "SEO plugin"
+                elif rob is False:
+                    plugin = "index"
+                    plugin_name = wp.seo_plugin() or "SEO plugin"
+            except Exception:
+                pass
         served = None if live is None else ("noindex" in str(live.get("robots") or ""))
         if norm_url(u) in pruned:
             who = f"the engine (prune, {pruned[norm_url(u)].get('date') or pruned[norm_url(u)].get('day') or 'date not recorded'})"
         elif plugin == "noindex":
-            who = "the SEO plugin's field (Yoast); not the engine (no prune record)"
+            who = f"the SEO plugin's field ({plugin_name or 'Yoast'}); not the engine (no prune record)"
         elif served:
-            who = "not the engine (no prune record) and not Yoast's field: a theme, plugin or snippet setting"
+            who = "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting"
         else:
             who = "not the engine (no prune record)"
         if served is None:
@@ -436,8 +455,9 @@ def prepare_seo_title(ctx, site: Site, rows: list[dict]) -> list[tuple]:
             guarded = is_ymyl(title=pf.title, h1=h1, url=u)[0] or is_product(title=pf.title, h1=h1, url=u)[0]
             item = {"url": u, "current": pf.title, "title": t or None, "how": how, "ymyl_or_product": guarded}
             if t:
+                safe_t = t.replace('"', '\\"')
                 item["decision"] = {"kind": "seo_meta", "target": u, "decision": "set", "note": json.dumps({"title": t})}
-                item["command"] = f"python -m aeo decide seo_meta {u} title={t}"
+                item["command"] = f'python -m aeo decide seo_meta {u} "title={safe_t}"'
             props.append(item)
         n = sum(1 for p in props if p.get("title"))
         rel = _write(site.domain, "prepared", f"seo-title-{r['id']}.json", {"updated": str(ctx.day), "row": r["id"], "proposals": props})

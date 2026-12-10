@@ -20,7 +20,17 @@
   "priority": "P3",
   "last_seen": "2026-12-07",
   "route": "helper: seo_title needs the AEO helper on this site",
-  "grouped_into": 293
+  "grouped_into": 293,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   293
+  ],
+  "prepared": "data/helper/gearuptofit.com-status.json"
  },
  {
   "id": 2,
@@ -135,7 +145,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "last_seen": "2026-12-07"
+  "last_seen": "2026-12-07",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 8,
@@ -186,7 +202,16 @@
   "priority": "P3",
   "last_seen": "2026-12-07",
   "route": "helper: seo_title needs the AEO helper on this site",
-  "grouped_into": 307
+  "grouped_into": 307,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   307
+  ]
  },
  {
   "id": 11,
@@ -208,7 +233,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 294
+  "grouped_into": 294,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 12,
@@ -229,7 +260,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 294
+  "grouped_into": 294,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 13,
@@ -251,7 +288,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 297
+  "grouped_into": 297,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 14,
@@ -273,7 +316,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 297
+  "grouped_into": 297,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 15,
@@ -295,7 +344,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 300
+  "grouped_into": 300,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 16,
@@ -317,7 +372,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 300
+  "grouped_into": 300,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 17,
@@ -339,7 +400,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 301
+  "grouped_into": 301,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 18,
@@ -360,7 +427,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 301
+  "grouped_into": 301,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 19,
@@ -382,7 +455,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 303
+  "grouped_into": 303,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 20,
@@ -404,7 +483,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 303
+  "grouped_into": 303,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 21,
@@ -446,7 +531,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 304
+  "grouped_into": 304,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 23,
@@ -468,7 +559,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 306
+  "grouped_into": 306,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 24,
@@ -490,7 +587,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 306
+  "grouped_into": 306,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 25,
@@ -532,7 +635,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 308
+  "grouped_into": 308,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 27,
@@ -935,7 +1044,17 @@
    "https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts/"
   ],
   "route": "helper: seo_title needs the AEO helper on this site",
-  "grouped_into": 293
+  "grouped_into": 293,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   293
+  ],
+  "prepared": "data/helper/gearuptofit.com-status.json"
  },
  {
   "id": 28,
@@ -1014,7 +1133,17 @@
    "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/"
   ],
   "route": "helper: internal_404 needs the AEO helper on this site",
-  "grouped_into": 293
+  "grouped_into": 293,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   293
+  ],
+  "prepared": "data/helper/gearuptofit.com-status.json"
  },
  {
   "id": 31,
@@ -1129,7 +1258,7 @@
   "site": "micegoneguide.com",
   "action": "shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1142,27 +1271,34 @@
   "unit": "pages",
   "basis": "2 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "urls": [
    "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
    "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
   ],
-  "route": "seo_title takes 1 of 2 page(s) (a missing or cut-off field on a page Google shows or has indexed); the rest: 1 nothing missing or cut off only by a brand suffix (shortening it would reword the title: the owner's)",
+  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
   "history": [
    {
     "day": "2026-12-03",
     "action": "shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/",
     "link": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
    }
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.seo_title",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 38,
   "site": "micegoneguide.com",
   "action": "add Article/BlogPosting schema on 3 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1175,7 +1311,7 @@
   "unit": "pages",
   "basis": "3 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -1193,7 +1329,15 @@
    "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
    "https://micegoneguide.com/mouse-removal/",
    "https://micegoneguide.com/mouse-elimination-plan/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.article_schema",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "Article/BlogPosting JSON-LD per page from the page's own fields",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.article_schema (prepare, read-only) before anyone decides"
  },
  {
   "id": 39,
@@ -1365,7 +1509,7 @@
   "site": "mysticaldigits.com",
   "action": "shorten the title on 116 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1378,7 +1522,7 @@
   "unit": "pages",
   "basis": "116 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "history": [
    {
@@ -1516,14 +1660,21 @@
    "https://mysticaldigits.com/the-essence-and-significance-of-numerology-number-four-revealed/",
    "https://mysticaldigits.com/numerology-number-meanings-1-9/"
   ],
-  "route": "seo_title takes 5 of 116 page(s) (a missing or cut-off field on a page Google shows or has indexed); the rest: 75 nothing missing or cut off only by a brand suffix (shortening it would reword the title: the owner's); 21 not in the crawler's audit as a 200, indexable article; 15 no Search Console impression in 28 days and no indexed URL Inspection verdict"
+  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.seo_title",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 50,
   "site": "mysticaldigits.com",
   "action": "use exactly one H1 on 3 new/updated page(s), e.g. /the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1536,7 +1687,7 @@
   "unit": "pages",
   "basis": "3 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -1549,14 +1700,22 @@
    "https://mysticaldigits.com/the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/",
    "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
    "https://mysticaldigits.com/numerology-love-meter-calculator/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.one_h1",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "an H1->H2 diff per page that has more than one H1",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.one_h1 (prepare, read-only) before anyone decides"
  },
  {
   "id": 51,
   "site": "efficientgptprompts.com",
   "action": "fix og:image on 38 new/updated page(s), e.g. /ya-horror-story-ideas/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1569,7 +1728,7 @@
   "unit": "pages",
   "basis": "38 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "history": [
    {
@@ -1628,7 +1787,15 @@
    "https://efficientgptprompts.com/love-in-the-time-of-war/",
    "https://efficientgptprompts.com/long-distance-relationship-challenges/",
    "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.og_image",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a proposed og:image per page from its featured image (REST read)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
  },
  {
   "id": 52,
@@ -1682,7 +1849,16 @@
    "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/"
   ],
   "route": "helper: seo_title needs the AEO helper on this site",
-  "grouped_into": 307
+  "grouped_into": 307,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   307
+  ]
  },
  {
   "id": 53,
@@ -1809,7 +1985,7 @@
   "site": "affiliatemarketingforsuccess.com",
   "action": "shorten the title on 17 new/updated page(s), e.g. /seo/programmatic-seo/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-29",
   "done": "",
@@ -1822,7 +1998,7 @@
   "unit": "pages",
   "basis": "17 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "history": [
    {
@@ -1855,7 +2031,14 @@
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/"
   ],
-  "route": "seo_title takes 0 of 17 page(s) (a missing or cut-off field on a page Google shows or has indexed); the rest: 11 nothing missing or cut off only by a brand suffix (shortening it would reword the title: the owner's); 6 not in the crawler's audit as a 200, indexable article"
+  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.seo_title",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 60,
@@ -1924,7 +2107,7 @@
   "site": "plantastichaven.com",
   "action": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check.",
   "source": "gsc:cannibalization",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -1936,8 +2119,16 @@
   "unit": "clicks/28d",
   "basis": "plan: est. 25 clicks/28d at 40% conf. (2 URLs share 621 impr.: /philodendron-propagation-methods-guide/ 23%, /how-to-st)",
   "confidence": "low",
-  "executor": "owner",
-  "priority": "P3"
+  "executor": "auto",
+  "priority": "P3",
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.cannibalization",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "an intent check of the competing pages and a proposed redirect map (proposal only)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.cannibalization (prepare, read-only) before anyone decides"
  },
  {
   "id": 65,
@@ -1978,7 +2169,7 @@
   "site": "outdoormisting.com",
   "action": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
   "source": "gsc:cannibalization",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -1990,9 +2181,17 @@
   "unit": "clicks/28d",
   "basis": "plan: est. 1 clicks/28d at 40% conf. (2 URLs share 103 impr.: /popular-outdoor-cooling-brands/ 70%, /outdoor-cooling-s)",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "last_seen": "2026-12-07"
+  "last_seen": "2026-12-07",
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.cannibalization",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "an intent check of the competing pages and a proposed redirect map (proposal only)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.cannibalization (prepare, read-only) before anyone decides"
  },
  {
   "id": 68,
@@ -2142,7 +2341,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched"
+  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 76,
@@ -2164,7 +2369,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 28, GA4 visits in 90 days 17, published within 180 days 14, 20+ Google impressions 10); consolidate ran 2026-12-10: 0 pages passed its gates"
+  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 28, GA4 visits in 90 days 17, published within 180 days 14, 20+ Google impressions 10); consolidate ran 2026-12-10: 0 pages passed its gates",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 77,
@@ -2186,7 +2397,14 @@
   "executor": "auto",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 78,
@@ -2236,7 +2454,14 @@
   "executor": "auto",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 81,
@@ -2258,7 +2483,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 37, GA4 visits in 90 days 25, Bing clicks 12, published within 180 days 11); consolidate ran 2026-12-10: 0 pages passed its gates"
+  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 37, GA4 visits in 90 days 25, Bing clicks 12, published within 180 days 11); consolidate ran 2026-12-10: 0 pages passed its gates",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 82,
@@ -2280,7 +2511,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched"
+  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 83,
@@ -2302,7 +2539,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched"
+  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 84,
@@ -2324,7 +2567,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: Bing clicks 97, edited within 90 days 31, published within 180 days 9, 20+ Google impressions 6); consolidate ran 2026-12-10: 0 pages passed its gates"
+  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: Bing clicks 97, edited within 90 days 31, published within 180 days 9, 20+ Google impressions 6); consolidate ran 2026-12-10: 0 pages passed its gates",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 85,
@@ -2346,7 +2595,14 @@
   "executor": "auto",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 86,
@@ -2382,7 +2638,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched"
+  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 88,
@@ -2404,7 +2666,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 130, Bing clicks 120, GA4 visits in 90 days 103, published within 180 days 23); consolidate ran 2026-12-10: 0 pages passed its gates (skipped: not thin (4510 words): at most 600 words move, under 70% of it 1)"
+  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 130, Bing clicks 120, GA4 visits in 90 days 103, published within 180 days 23); consolidate ran 2026-12-10: 0 pages passed its gates (skipped: not thin (4510 words): at most 600 words move, under 70% of it 1)",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 89,
@@ -2426,7 +2694,14 @@
   "executor": "auto",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 90,
@@ -2475,7 +2750,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "last_seen": "2026-12-07"
+  "last_seen": "2026-12-07",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 93,
@@ -2511,7 +2792,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched"
+  "route": "est. 0 clicks: trust and utility pages are protected from pruning (prune.TRUST) and Google decides whether to index them; watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 95,
@@ -2533,7 +2820,14 @@
   "executor": "auto",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 96,
@@ -2556,7 +2850,16 @@
   "priority": "P3",
   "last_seen": "2026-12-07",
   "route": "helper: prune_noindex needs the AEO helper on this site",
-  "grouped_into": 307
+  "grouped_into": 307,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   307
+  ]
  },
  {
   "id": 97,
@@ -2676,7 +2979,14 @@
   "executor": "auto",
   "priority": "P1",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 105,
@@ -2698,7 +3008,14 @@
   "executor": "auto",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 106,
@@ -2720,7 +3037,14 @@
   "executor": "auto",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 107,
@@ -2742,7 +3066,14 @@
   "executor": "auto",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 108,
@@ -2764,7 +3095,14 @@
   "executor": "auto",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 109,
@@ -2786,7 +3124,14 @@
   "executor": "auto",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 110,
@@ -2808,7 +3153,14 @@
   "executor": "auto",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 111,
@@ -2829,7 +3181,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 112,
@@ -2851,7 +3209,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 113,
@@ -2873,7 +3237,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "a sitemap Google stopped reading changes nothing: robots.txt lists the live ones; watched"
+  "route": "a sitemap Google stopped reading changes nothing: robots.txt lists the live ones; watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 114,
@@ -2895,7 +3265,14 @@
   "executor": "auto",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 115,
@@ -2917,7 +3294,14 @@
   "executor": "auto",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 116,
@@ -2939,7 +3323,14 @@
   "executor": "auto",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 117,
@@ -2961,7 +3352,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "Bing's index count against the sitemap; no page to change: watched"
+  "route": "Bing's index count against the sitemap; no page to change: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 118,
@@ -2983,7 +3380,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "Bing's index count against the sitemap; no page to change: watched"
+  "route": "Bing's index count against the sitemap; no page to change: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 119,
@@ -3005,7 +3408,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "Bing's index count against the sitemap; no page to change: watched"
+  "route": "Bing's index count against the sitemap; no page to change: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 120,
@@ -3027,7 +3436,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "Bing's index count against the sitemap; no page to change: watched"
+  "route": "Bing's index count against the sitemap; no page to change: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 121,
@@ -3049,7 +3464,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "Bing's index count against the sitemap; no page to change: watched"
+  "route": "Bing's index count against the sitemap; no page to change: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 122,
@@ -3071,7 +3492,13 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "Bing's index count against the sitemap; no page to change: watched"
+  "route": "Bing's index count against the sitemap; no page to change: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 123,
@@ -3113,7 +3540,13 @@
   "executor": "owner",
   "priority": "P2",
   "last_seen": "2026-12-07",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 125,
@@ -3136,7 +3569,13 @@
   "priority": "P1",
   "last_seen": "2026-12-07",
   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 126,
@@ -3158,7 +3597,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 299
+  "grouped_into": 299,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 127,
@@ -3180,7 +3625,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 299
+  "grouped_into": 299,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 128,
@@ -3201,7 +3652,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 299
+  "grouped_into": 299,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 129,
@@ -3223,14 +3680,20 @@
   "executor": "owner",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "grouped_into": 305
+  "grouped_into": 305,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 130,
   "site": "efficientgptprompts.com",
   "action": "Consolidate \"prompt score\" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check.",
   "source": "gsc:cannibalization",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -3242,9 +3705,17 @@
   "unit": "clicks/28d",
   "basis": "plan: est. 0 clicks/28d at 40% conf. (3 URLs share 80 impr.: /prompt-testing-methodology/ 10%, / 54%, /promptgrade/ 36)",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "last_seen": "2026-12-07"
+  "last_seen": "2026-12-07",
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.cannibalization",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "an intent check of the competing pages and a proposed redirect map (proposal only)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.cannibalization (prepare, read-only) before anyone decides"
  },
  {
   "id": 131,
@@ -3314,7 +3785,13 @@
   "executor": "owner",
   "priority": "P3",
   "last_seen": "2026-12-07",
-  "grouped_into": 304
+  "grouped_into": 304,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 135,
@@ -3370,7 +3847,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 294
+  "grouped_into": 294,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 138,
@@ -3392,7 +3875,14 @@
   "executor": "auto",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "auto_fix internal_links on this site"
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 139,
@@ -3413,7 +3903,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "last_seen": "2026-12-07"
+  "last_seen": "2026-12-07",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 140,
@@ -3564,7 +4060,7 @@
   "site": "frenchyfab.com",
   "action": "shorten the title on 5 new/updated page(s), e.g. /what-can-french-bulldogs-not-eat/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-01",
   "done": "",
@@ -3577,7 +4073,7 @@
   "unit": "pages",
   "basis": "5 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -3598,7 +4094,14 @@
    "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
    "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/"
   ],
-  "route": "seo_title takes 1 of 5 page(s) (a missing or cut-off field on a page Google shows or has indexed); the rest: 3 nothing missing or cut off only by a brand suffix (shortening it would reword the title: the owner's); 1 not in the crawler's audit as a 200, indexable article"
+  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.seo_title",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 150,
@@ -3642,7 +4145,13 @@
    }
   ],
   "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
-  "grouped_into": 292
+  "grouped_into": 292,
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 152,
@@ -3672,7 +4181,13 @@
    }
   ],
   "grouped_into": 292,
-  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched"
+  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 153,
@@ -3717,7 +4232,13 @@
    }
   ],
   "grouped_into": 292,
-  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched"
+  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 155,
@@ -3740,7 +4261,13 @@
   "executor": "info",
   "priority": "P4",
   "grouped_into": 292,
-  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched"
+  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 156,
@@ -3785,7 +4312,13 @@
    }
   ],
   "grouped_into": 292,
-  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched"
+  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 158,
@@ -3815,7 +4348,13 @@
    }
   ],
   "grouped_into": 292,
-  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched"
+  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 159,
@@ -3859,7 +4398,14 @@
     "day": "2026-12-09",
     "evidence": "refresh r-3426-20261130 published without them"
    }
-  ]
+  ],
+  "execution": "AUTO_EXECUTE",
+  "handler": "refresh.grounded_seo_meta",
+  "risk": "low",
+  "state": "approved",
+  "validation": "the live page serves the approved fields (re-fetch)",
+  "rollback": "the helper's backup of the fields",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 161,
@@ -3888,7 +4434,14 @@
     "day": "2026-12-09",
     "evidence": "refresh r-3442-20261130 published without them"
    }
-  ]
+  ],
+  "execution": "AUTO_EXECUTE",
+  "handler": "refresh.grounded_seo_meta",
+  "risk": "low",
+  "state": "approved",
+  "validation": "the live page serves the approved fields (re-fetch)",
+  "rollback": "the helper's backup of the fields",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 162,
@@ -3911,7 +4464,13 @@
   "executor": "owner",
   "priority": "P3",
   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 163,
@@ -4624,7 +5183,13 @@
   "executor": "info",
   "priority": "P4",
   "grouped_into": 292,
-  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched"
+  "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 210,
@@ -4667,7 +5232,7 @@
   "site": "micegoneguide.com",
   "action": "set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -4680,11 +5245,19 @@
   "unit": "pages",
   "basis": "1 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "urls": [
    "https://micegoneguide.com/mouse-elimination-plan/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.og_image",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a proposed og:image per page from its featured image (REST read)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
  },
  {
   "id": 213,
@@ -4763,7 +5336,7 @@
   "site": "frenchyfab.com",
   "action": "set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-wipes-for-french-bulldog-skin-folds/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -4776,7 +5349,7 @@
   "unit": "pages",
   "basis": "2 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -4788,7 +5361,15 @@
   "urls": [
    "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
    "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.og_image",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a proposed og:image per page from its featured image (REST read)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
  },
  {
   "id": 218,
@@ -4831,7 +5412,7 @@
   "site": "gearuptofit.com",
   "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/sleep-efficiency-calculator/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -4844,7 +5425,7 @@
   "unit": "pages",
   "basis": "3 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -4862,7 +5443,15 @@
    "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
    "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.one_h1",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "an H1->H2 diff per page that has more than one H1",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.one_h1 (prepare, read-only) before anyone decides"
  },
  {
   "id": 221,
@@ -4884,7 +5473,7 @@
   "site": "frenchyfab.com",
   "action": "set an og:image on 1 new/updated page(s), e.g. /french-bulldog-product-hub/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -4897,7 +5486,7 @@
   "unit": "pages",
   "basis": "1 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -4907,7 +5496,15 @@
   ],
   "urls": [
    "https://frenchyfab.com/french-bulldog-product-hub/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.og_image",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a proposed og:image per page from its featured image (REST read)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
  },
  {
   "id": 223,
@@ -4971,14 +5568,21 @@
    "https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/",
    "https://mysticaldigits.com/numerology-house-number-1-meaning/"
   ],
-  "route": "the fixer's meta_trim judged its 7 page(s) (2026-12-05); seo_description writes the ones it could not cut from the page's own words: no hand-set description: the page shows the SEO plugin's template or the excerpt; no sentence or clause end between 70 and 155 characters; left to the owner; the description is already 154 characters; the description is already 153 characters; the description is already 157 characters"
+  "route": "the fixer's meta_trim judged its 7 page(s) (2026-12-05); seo_description writes the ones it could not cut from the page's own words: no hand-set description: the page shows the SEO plugin's template or the excerpt; no sentence or clause end between 70 and 155 characters; left to the owner; the description is already 154 characters; the description is already 153 characters; the description is already 157 characters",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:seo_description",
+  "risk": "low",
+  "state": "approved",
+  "validation": "the live page serves the engine's field (re-fetch); impact measures CTR after",
+  "rollback": "a revert restores only fields still holding the engine's text (C19)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 225,
   "site": "mysticaldigits.com",
   "action": "restore HTTP 200 on 1 new/updated page(s), e.g. /how-to-find-numerology-name-for-new-born-baby/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -4991,11 +5595,19 @@
   "unit": "clicks/28d",
   "basis": "publish check: GSC 28d clicks at risk on 1 URL(s)",
   "confidence": "high",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "urls": [
    "https://mysticaldigits.com/how-to-find-numerology-name-for-new-born-baby/"
-  ]
+  ],
+  "execution": "AUTO_VALIDATE",
+  "handler": "validate.refetch",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a re-fetch shows the claimed state (HTTP 200, full page for GPTBot, no robots noindex)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs validate.refetch (validate, read-only) before anyone decides"
  },
  {
   "id": 226,
@@ -5039,7 +5651,14 @@
    "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
    "https://mysticaldigits.com/zodiac-12-september-sign/"
   ],
-  "route": "auto_fix internal_404 on this site"
+  "route": "auto_fix internal_404 on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_404",
+  "risk": "medium",
+  "state": "verified",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "restore from the fix's backup (backups/<domain>/<id>-<day>-internal_404.html)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 227,
@@ -5061,7 +5680,7 @@
   "site": "efficientgptprompts.com",
   "action": "add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5074,7 +5693,7 @@
   "unit": "pages",
   "basis": "7 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -5091,14 +5710,22 @@
    "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
    "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
    "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.article_schema",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "Article/BlogPosting JSON-LD per page from the page's own fields",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.article_schema (prepare, read-only) before anyone decides"
  },
  {
   "id": 229,
   "site": "efficientgptprompts.com",
   "action": "set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5111,7 +5738,7 @@
   "unit": "pages",
   "basis": "7 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -5128,7 +5755,15 @@
    "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
    "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
    "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.og_image",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a proposed og:image per page from its featured image (REST read)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
  },
  {
   "id": 230,
@@ -5157,7 +5792,13 @@
     "evidence": "Search Console 2026-10-13..2026-11-09 328 clicks vs 2026-11-25..2026-12-01 11 clicks · top losses: https://plantastichaven.com/plants-that-look-like-spider-plants/ 136→5, https://plantastichaven.com/dripping-water-in-philodendron-plants/ 52→1, https://plantastichaven.com/how-cold-can-philodendron-tolerate/ 20→1 · small position drops need no drastic action (https://developers.google.com/search/docs/appearance/core-updates) · unfair? Search Console Submit feedback with #NovemberCoreUpdate2026 (https://developers.google.com/search/docs/ranking/submit-feedback) · coincides with the update, not proof of cause"
    }
   ],
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 231,
@@ -5185,7 +5826,13 @@
     "action": "robots.txt on frenchyfab.com opts Google-Extended (161 of 161 sitemap paths), Applebot-Extended (161 of 161 sitemap paths) out: these tokens govern AI model training (Google-Extended also Gemini grounding), not search inclusion or ranking; keep them if that is your policy, else remove the Disallow (the engine never edits robots.txt)",
     "evidence": "2026-12-04: e.g. /"
    }
-  ]
+  ],
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 232,
@@ -5249,7 +5896,17 @@
    "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/"
   ],
   "route": "helper: meta_trim needs the AEO helper on this site",
-  "grouped_into": 293
+  "grouped_into": 293,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   293
+  ],
+  "prepared": "data/helper/gearuptofit.com-status.json"
  },
  {
   "id": 233,
@@ -5275,7 +5932,17 @@
    "https://gearuptofit.com/running/running-pace-calculator/"
   ],
   "route": "helper: seo_description needs the AEO helper on this site",
-  "grouped_into": 293
+  "grouped_into": 293,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   293
+  ],
+  "prepared": "data/helper/gearuptofit.com-status.json"
  },
  {
   "id": 234,
@@ -5317,7 +5984,16 @@
    "https://efficientgptprompts.com/promptgrade/"
   ],
   "route": "helper: meta_trim needs the AEO helper on this site",
-  "grouped_into": 307
+  "grouped_into": 307,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   307
+  ]
  },
  {
   "id": 235,
@@ -5345,7 +6021,7 @@
   "site": "gearuptogrow.com",
   "action": "add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-05",
   "done": "",
@@ -5358,11 +6034,19 @@
   "unit": "pages",
   "basis": "1 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "urls": [
    "https://gearuptogrow.com/focus-habit-reset/"
-  ]
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.article_schema",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "Article/BlogPosting JSON-LD per page from the page's own fields",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.article_schema (prepare, read-only) before anyone decides"
  },
  {
   "id": 237,
@@ -5405,7 +6089,14 @@
   "confidence": "medium",
   "executor": "auto",
   "priority": "P3",
-  "route": "the engine checks the page itself (lost_citation.page_check: status, indexability, AI crawler access)"
+  "route": "the engine checks the page itself (lost_citation.page_check: status, indexability, AI crawler access)",
+  "execution": "AUTO_EXECUTE",
+  "handler": "lost_citation.page_check",
+  "risk": "low",
+  "state": "approved",
+  "validation": "the page answers 200, is indexable and open to AI crawlers",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 239,
@@ -5428,7 +6119,13 @@
   "executor": "owner",
   "priority": "P2",
   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 240,
@@ -5450,7 +6147,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 299
+  "grouped_into": 299,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 241,
@@ -5471,7 +6174,13 @@
   "basis": "finding est. 3 clicks/28d (no plan gap)",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 242,
@@ -5493,7 +6202,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 243,
@@ -5515,7 +6230,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 244,
@@ -5537,7 +6258,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 296
+  "grouped_into": 296,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 245,
@@ -5559,7 +6286,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 298
+  "grouped_into": 298,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 246,
@@ -5581,7 +6314,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 298
+  "grouped_into": 298,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 247,
@@ -5603,7 +6342,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 298
+  "grouped_into": 298,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 248,
@@ -5625,7 +6370,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 299
+  "grouped_into": 299,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 249,
@@ -5647,7 +6398,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 299
+  "grouped_into": 299,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 250,
@@ -5669,7 +6426,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 299
+  "grouped_into": 299,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 251,
@@ -5690,7 +6453,13 @@
   "basis": "finding est. 5 clicks/28d (no plan gap)",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 252,
@@ -5712,7 +6481,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 305
+  "grouped_into": 305,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 253,
@@ -5734,7 +6509,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 305
+  "grouped_into": 305,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 254,
@@ -5756,14 +6537,20 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "no manual action on record: the crawl is watched"
+  "route": "no manual action on record: the crawl is watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 255,
   "site": "gearuptofit.com",
   "action": "849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noindexed, medium confidence); 30 sampled indexable pages link to them 103 times: decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, lift noindex on the best); most linked noindexed: /review/5k-training-plan/ (5), /health/metabolic-health/ (2), /weight-loss/5-healthy-dinners-for-weight-loss/ (2)",
   "source": "index:noindex_live",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -5776,9 +6563,16 @@
   "unit": null,
   "basis": "noindex_live: indexation finding with no click estimate the data supports",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 295
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.noindex",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
  },
  {
   "id": 256,
@@ -5800,7 +6594,13 @@
   "confidence": "medium",
   "executor": "info",
   "priority": "P4",
-  "route": "Search Console's report on a feed, not a page; watched"
+  "route": "Search Console's report on a feed, not a page; watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 257,
@@ -5822,14 +6622,20 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "triage 2026-12-07: no post worth lifting; 0 twin(s) go to consolidate as candidates, 10 stay noindexed (no action): watched"
+  "route": "triage 2026-12-07: no post worth lifting; 0 twin(s) go to consolidate as candidates, 10 stay noindexed (no action): watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 258,
   "site": "affiliatemarketingforsuccess.com",
   "action": "213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noindexed, medium confidence); 30 sampled indexable pages link to them 214 times: decide per group in the triage report (410 scaled or legacy posts, 301-merge near-duplicates, lift noindex on the best); most linked noindexed: /affiliate-marketing/how-to-rephrase-a-sentence/ (24), /affiliate-marketing/affiliate-publisher-tax-records-documentation/ (24), /tools/best-seo-tools-affiliate-marketers/ (11)",
   "source": "index:noindex_live",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -5842,9 +6648,16 @@
   "unit": null,
   "basis": "noindex_live: indexation finding with no click estimate the data supports",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 302
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.noindex",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
  },
  {
   "id": 259,
@@ -5866,14 +6679,20 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "triage 2026-12-07: no post worth lifting; 9 twin(s) go to consolidate as candidates, 102 stay noindexed (no action): watched"
+  "route": "triage 2026-12-07: no post worth lifting; 9 twin(s) go to consolidate as candidates, 102 stay noindexed (no action): watched",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 260,
   "site": "gearuptofit.com",
   "action": "7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too",
   "source": "bing:bing_outside_sitemap",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -5886,16 +6705,23 @@
   "unit": null,
   "basis": "Bing reports URL counts, not clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 295
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.noindex",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
  },
  {
   "id": 261,
   "site": "gearuptofit.com",
   "action": "lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them",
   "source": "triage:noindex",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -5908,9 +6734,16 @@
   "unit": null,
   "basis": "noindex review: no click estimate the data supports",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 295
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.noindex",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
  },
  {
   "id": 262,
@@ -5933,7 +6766,17 @@
   "executor": "owner",
   "priority": "P3",
   "route": "helper: consolidate needs the AEO helper on this site",
-  "grouped_into": 293
+  "grouped_into": 293,
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the dependency's row closes",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   293
+  ],
+  "prepared": "data/helper/gearuptofit.com-status.json"
  },
  {
   "id": 263,
@@ -5955,7 +6798,13 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "these posts are already noindexed and out of the sitemap: keeping them so costs nothing; 410 is optional and never automatic (triage is report-only)"
+  "route": "these posts are already noindexed and out of the sitemap: keeping them so costs nothing; 410 is optional and never automatic (triage is report-only)",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 264,
@@ -5977,14 +6826,20 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "these posts are already noindexed and out of the sitemap: keeping them so costs nothing; 410 is optional and never automatic (triage is report-only)"
+  "route": "these posts are already noindexed and out of the sitemap: keeping them so costs nothing; 410 is optional and never automatic (triage is report-only)",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 265,
   "site": "affiliatemarketingforsuccess.com",
   "action": "lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them",
   "source": "triage:noindex",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -5997,9 +6852,16 @@
   "unit": null,
   "basis": "noindex review: no click estimate the data supports",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 302
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.noindex",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "noindex confirmed or not per URL (live page + SEO-plugin field), who set it when knowable",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.noindex (research, read-only) before anyone decides"
  },
  {
   "id": 266,
@@ -6021,7 +6883,13 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "consolidate ran 2026-12-10 with triage's 1 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned"
+  "route": "consolidate ran 2026-12-10 with triage's 1 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 267,
@@ -6043,7 +6911,13 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "these posts are already noindexed and out of the sitemap: keeping them so costs nothing; 410 is optional and never automatic (triage is report-only)"
+  "route": "these posts are already noindexed and out of the sitemap: keeping them so costs nothing; 410 is optional and never automatic (triage is report-only)",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 268,
@@ -6065,7 +6939,13 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "consolidate ran 2026-12-10 with triage's 9 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned (skipped: not thin (4510 words): at most 600 words move, under 70% of it 1)"
+  "route": "consolidate ran 2026-12-10 with triage's 9 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned (skipped: not thin (4510 words): at most 600 words move, under 70% of it 1)",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 269,
@@ -6087,7 +6967,13 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "these posts are already noindexed and out of the sitemap: keeping them so costs nothing; 410 is optional and never automatic (triage is report-only)"
+  "route": "these posts are already noindexed and out of the sitemap: keeping them so costs nothing; 410 is optional and never automatic (triage is report-only)",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
  },
  {
   "id": 270,
@@ -6109,7 +6995,14 @@
   "confidence": "low",
   "executor": "auto",
   "priority": "P3",
-  "route": "the engine checks these affiliate links itself (monetize.link_liveness, read-only)"
+  "route": "the engine checks these affiliate links itself (monetize.link_liveness, read-only)",
+  "execution": "AUTO_EXECUTE",
+  "handler": "monetize.link_liveness",
+  "risk": "low",
+  "state": "approved",
+  "validation": "each affiliate link answers (read-only check)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 271,
@@ -6142,7 +7035,13 @@
    "outdoormisting.com",
    "efficientgptprompts.com"
   ],
-  "grouped_into": 294
+  "grouped_into": 294,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 272,
@@ -6164,7 +7063,14 @@
   "confidence": "low",
   "executor": "auto",
   "priority": "P3",
-  "route": "the engine reads the setting through the GA4 Admin API (monetize.outbound_clicks_setting, read-only)"
+  "route": "the engine reads the setting through the GA4 Admin API (monetize.outbound_clicks_setting, read-only)",
+  "execution": "AUTO_EXECUTE",
+  "handler": "monetize.outbound_clicks_setting",
+  "risk": "low",
+  "state": "approved",
+  "validation": "the GA4 Admin API reports the setting",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 273,
@@ -6185,7 +7091,13 @@
   "basis": "monetization: not valued in clicks",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P3"
+  "priority": "P3",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 274,
@@ -6217,7 +7129,13 @@
    "outdoormisting.com",
    "efficientgptprompts.com"
   ],
-  "grouped_into": 300
+  "grouped_into": 300,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 275,
@@ -6239,7 +7157,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 301
+  "grouped_into": 301,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 276,
@@ -6270,7 +7194,13 @@
    "outdoormisting.com",
    "efficientgptprompts.com"
   ],
-  "grouped_into": 301
+  "grouped_into": 301,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 277,
@@ -6300,7 +7230,13 @@
    "outdoormisting.com",
    "efficientgptprompts.com"
   ],
-  "grouped_into": 303
+  "grouped_into": 303,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 278,
@@ -6329,7 +7265,13 @@
    "outdoormisting.com",
    "efficientgptprompts.com"
   ],
-  "grouped_into": 304
+  "grouped_into": 304,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 279,
@@ -6357,7 +7299,13 @@
    "outdoormisting.com",
    "efficientgptprompts.com"
   ],
-  "grouped_into": 306
+  "grouped_into": 306,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 280,
@@ -6379,7 +7327,13 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 308
+  "grouped_into": 308,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 281,
@@ -6406,14 +7360,20 @@
    "micegoneguide.com",
    "efficientgptprompts.com"
   ],
-  "grouped_into": 308
+  "grouped_into": 308,
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 282,
   "site": "micegoneguide.com",
   "action": "remove the robots noindex/nofollow/noarchive on 3 page(s), e.g. https://micegoneguide.com/review-methodology/",
   "source": "crawler monitor",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -6440,15 +7400,23 @@
   "unit": "clicks/28d",
   "basis": "crawler robots_meta: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 3 URLs listed)",
   "confidence": "medium",
-  "executor": "owner",
-  "priority": "P3"
+  "executor": "auto",
+  "priority": "P3",
+  "execution": "AUTO_VALIDATE",
+  "handler": "validate.refetch",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a re-fetch shows the claimed state (HTTP 200, full page for GPTBot, no robots noindex)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs validate.refetch (validate, read-only) before anyone decides"
  },
  {
   "id": 283,
   "site": "gearuptogrow.com",
   "action": "put the URLs back in the sitemap on 5 page(s), e.g. https://gearuptogrow.com/mental-wellness/chronic-stress",
   "source": "crawler monitor",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -6475,15 +7443,23 @@
   "unit": "clicks/28d",
   "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 5 URLs listed)",
   "confidence": "low",
-  "executor": "owner",
-  "priority": "P3"
+  "executor": "auto",
+  "priority": "P3",
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.sitemap_drops",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
  },
  {
   "id": 284,
   "site": "frenchyfab.com",
   "action": "put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy",
   "source": "crawler monitor",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -6510,15 +7486,23 @@
   "unit": "clicks/28d",
   "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 11 URLs listed)",
   "confidence": "low",
-  "executor": "owner",
-  "priority": "P3"
+  "executor": "auto",
+  "priority": "P3",
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.sitemap_drops",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
  },
  {
   "id": 285,
   "site": "affiliatemarketingforsuccess.com",
   "action": "put the URLs back in the sitemap on 2 page(s), e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review",
   "source": "crawler monitor",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -6541,7 +7525,7 @@
   "unit": "clicks/28d",
   "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 2 URLs listed)",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "history": [
    {
@@ -6550,14 +7534,22 @@
     "evidence": "2026-12-08: dropped from the sitemap",
     "link": "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist"
    }
-  ]
+  ],
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.sitemap_drops",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
  },
  {
   "id": 286,
   "site": "mysticaldigits.com",
   "action": "put the URLs back in the sitemap on 40 page(s), e.g. https://mysticaldigits.com/astrology-and-life-purpose",
   "source": "crawler monitor",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -6584,7 +7576,7 @@
   "unit": "clicks/28d",
   "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 40 URLs listed)",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "history": [
    {
@@ -6593,7 +7585,15 @@
     "evidence": "2026-12-09: dropped from the sitemap",
     "link": "https://mysticaldigits.com/about-alexios-papaioannou"
    }
-  ]
+  ],
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.sitemap_drops",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
  },
  {
   "id": 287,
@@ -6621,7 +7621,7 @@
   "site": "gearuptofit.com",
   "action": "serve GPTBot the full page on 3 new/updated page(s), e.g. /fitness/what-are-resistance-bands-good-for/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-08",
   "done": "",
@@ -6634,7 +7634,7 @@
   "unit": null,
   "basis": "not among the top AI-assistant landing pages (GA4 28d)",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
   "urls": [
    "https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/",
@@ -6647,7 +7647,15 @@
     "action": "serve GPTBot the full page on 2 new/updated page(s), e.g. /editorial-standards/",
     "link": "https://gearuptofit.com/editorial-standards/"
    }
-  ]
+  ],
+  "execution": "AUTO_VALIDATE",
+  "handler": "validate.refetch",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a re-fetch shows the claimed state (HTTP 200, full page for GPTBot, no robots noindex)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs validate.refetch (validate, read-only) before anyone decides"
  },
  {
   "id": 289,
@@ -6685,7 +7693,14 @@
   "confidence": "low",
   "executor": "auto",
   "priority": "P4",
-  "route": "auto_fix internal_404 on this site"
+  "route": "auto_fix internal_404 on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_404",
+  "risk": "medium",
+  "state": "verified",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "restore from the fix's backup (backups/<domain>/<id>-<day>-internal_404.html)",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 290,
@@ -6724,14 +7739,21 @@
   "confidence": "low",
   "executor": "auto",
   "priority": "P4",
-  "route": "auto_fix meta_trim on this site"
+  "route": "auto_fix meta_trim on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:meta_trim",
+  "risk": "low",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "restore the description from the fix's backup",
+  "execution_since": "2026-12-10"
  },
  {
   "id": 291,
   "site": "gearuptofit.com",
   "action": "put the URLs back in the sitemap on 63 page(s), e.g. https://gearuptofit.com/fitness/10-ways-to-charge-your-body",
   "source": "crawler monitor",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -6758,8 +7780,16 @@
   "unit": "clicks/28d",
   "basis": "crawler sitemap_drop: GSC 28d clicks at risk on 1 URL(s) (floor: 1 of 63 URLs listed)",
   "confidence": "low",
-  "executor": "owner",
-  "priority": "P3"
+  "executor": "auto",
+  "priority": "P3",
+  "execution": "AUTO_RESEARCH",
+  "handler": "research.sitemap_drops",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "every dropped URL has a recorded cause (live fetch + WordPress status), ranked by demand",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs research.sitemap_drops (research, read-only) before anyone decides"
  },
  {
   "id": 292,
@@ -6922,12 +7952,18 @@
   "confidence": "low",
   "basis": "best of 7 members: #152 GSC 28d clicks on 16 of the 16 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
   "executor": "info",
+  "execution": "MONITOR",
+  "handler": "",
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "route": "group of 7 rows: #152, #209, #151, #154, #155, #157, #158"
  },
  {
   "id": 293,
   "site": "gearuptofit.com",
-  "action": "Install the AEO helper on gearuptofit.com (dispatch `aeo helper`): 6 engine fixes wait for it",
+  "action": "Blocked on gearuptofit.com: Code Snippets executes no snippets on gearuptofit.com (CODE_SNIPPETS_SAFE_MODE in wp-config.php or a code_snippets/execute_snippets filter is on): the AEO helper and the site's own 53 active snippets do not run (including canonical redirects, prune noindex, dateModified); snippet-based noindex, redirects and dates are not served. Upgrading the helper cannot fix this: switch safe mode off or remove the filter, then dispatch `aeo helper inspect`. 6 engine fixes wait for it",
   "source": "group:helper",
   "owner": "owner",
   "status": "open",
@@ -6946,6 +7982,10 @@
    {
     "day": "2026-12-10",
     "evidence": "#27 shorten the title on 358 new/updated page(s), e.g. /weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/ [2026-11-28: 32 pages] | #232 shorten the meta description on 19 new/updated page(s), e.g. /review/apple-watch-ultra-4/ [2026-12-04: 9 pages] | #1 drop \"| GearUpToFit\" from the SEO title template (fixes 435 titles over 65 characters at once) [435 of 446 long titles end with \"| GearUpToFit\"] | #262 301-merge 62 live posts outside the sitemap into the sitemap page with the same slug topic, after checking eac [WordPress REST post list 2026-12-07: 849 of 1350 posts outside the sitemap · e.g] | #30 fix broken internal link on 9 new/updated page(s), e.g. /fitness/12-week-crossfit-program-for-beginners/ [2026-11-28: 1 pages] | #233 add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ [2026-12-04: 1 pages]"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "Install the AEO helper on gearuptofit.com (dispatch `aeo helper`): 6 engine fixes wait for it"
    }
   ],
   "members": [
@@ -7050,6 +8090,16 @@
   "confidence": "low",
   "basis": "best of 6 members: #27 360 page(s) fail a publish check; not valued in clicks",
   "executor": "owner",
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "helper.inspect",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "data/helper/<domain>-status.json says why the helper does not answer (read-only inspect)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   "helper:gearuptofit.com"
+  ],
+  "prepared": "data/helper/gearuptofit.com-status.json",
   "route": "group of 6 rows: #27, #232, #1, #262, #30, #233"
  },
  {
@@ -7144,6 +8194,12 @@
   "confidence": "low",
   "basis": "best of 4 members: #11 monetization: not valued in clicks",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 4 rows: #11, #12, #137, #271"
  },
  {
@@ -7152,11 +8208,11 @@
   "action": "lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask for the noindexed-post population; 3 rows merged)",
   "source": "group:noindex",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-10",
-  "done": "",
+  "done": "2026-12-10",
   "link": "",
-  "evidence": "#255 849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noin [1/530 indexed] | #260 7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers  [20 Bing clicks; e.g. /watch-match/compare/garmin-forerunner-165-vs-garmin-foreru] | #261 lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+  [WordPress REST post list 2026-12-07: 849 of 1350 posts outside the sitemap · e.g]",
+  "evidence": "#255 849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noin [1/530 indexed] | #260 7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers  [20 Bing clicks; e.g. /watch-match/compare/garmin-forerunner-165-vs-garmin-foreru] | #261 lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+  [WordPress REST post list 2026-12-07: 849 of 1350 posts outside the sitemap · e.g] · done: group dissolved on 2026-12-10 (fewer than 2 open members)",
   "impact": 0.0,
   "key": "group noindex",
   "last_seen": "2026-12-10",
@@ -7221,9 +8277,14 @@
   "value": null,
   "unit": null,
   "confidence": "low",
-  "basis": "best of 3 members: #255 noindex_live: indexation finding with no click estimate the data supports",
+  "basis": "constant (no data)",
   "executor": "owner",
-  "route": "group of 3 rows: #255, #260, #261"
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 296,
@@ -7407,6 +8468,12 @@
   "confidence": "low",
   "basis": "best of 10 members: #125 plan: est. 98 clicks/28d at 40% conf. (clicks 139→41 · Avg position 4.3→6.2; impressions −47%)",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 10 rows: #125, #239, #124, #111, #242, #112, #243, #162, #230, #244"
  },
  {
@@ -7471,6 +8538,12 @@
   "confidence": "low",
   "basis": "best of 2 members: #13 monetization: not valued in clicks",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 2 rows: #13, #14"
  },
  {
@@ -7550,6 +8623,12 @@
   "confidence": "low",
   "basis": "best of 3 members: #245 finding est. 7 clicks/28d (no plan gap)",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 3 rows: #245, #246, #247"
  },
  {
@@ -7689,6 +8768,12 @@
   "confidence": "low",
   "basis": "best of 7 members: #126 plan: est. 19 clicks/28d at 35% conf. (Impr +6400%, pos ↑77.7)",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 7 rows: #126, #248, #249, #250, #127, #128, #240"
  },
  {
@@ -7768,6 +8853,12 @@
   "confidence": "low",
   "basis": "best of 3 members: #15 monetization: not valued in clicks",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 3 rows: #15, #16, #274"
  },
  {
@@ -7862,6 +8953,12 @@
   "confidence": "low",
   "basis": "best of 4 members: #17 monetization: not valued in clicks",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 4 rows: #17, #18, #275, #276"
  },
  {
@@ -7870,11 +8967,11 @@
   "action": "lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask for the noindexed-post population; 2 rows merged)",
   "source": "group:noindex",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-10",
-  "done": "",
+  "done": "2026-12-10",
   "link": "",
-  "evidence": "#258 213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noind [1/120 indexed] | #265 lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ [WordPress REST post list 2026-12-07: 213 of 314 posts outside the sitemap · e.g.]",
+  "evidence": "#258 213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noind [1/120 indexed] | #265 lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ [WordPress REST post list 2026-12-07: 213 of 314 posts outside the sitemap · e.g.] · done: group dissolved on 2026-12-10 (fewer than 2 open members)",
   "impact": 0.0,
   "key": "group noindex",
   "last_seen": "2026-12-10",
@@ -7924,9 +9021,14 @@
   "value": null,
   "unit": null,
   "confidence": "low",
-  "basis": "best of 2 members: #258 noindex_live: indexation finding with no click estimate the data supports",
+  "basis": "constant (no data)",
   "executor": "owner",
-  "route": "group of 2 rows: #258, #265"
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "high",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  },
  {
   "id": 303,
@@ -8005,6 +9107,12 @@
   "confidence": "low",
   "basis": "best of 3 members: #19 monetization: not valued in clicks",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 3 rows: #19, #20, #277"
  },
  {
@@ -8084,6 +9192,12 @@
   "confidence": "low",
   "basis": "best of 3 members: #22 monetization: not valued in clicks",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 3 rows: #22, #134, #278"
  },
  {
@@ -8163,6 +9277,12 @@
   "confidence": "low",
   "basis": "best of 3 members: #252 finding est. 5 clicks/28d (no plan gap)",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 3 rows: #252, #253, #129"
  },
  {
@@ -8242,6 +9362,12 @@
   "confidence": "low",
   "basis": "best of 3 members: #23 monetization: not valued in clicks",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 3 rows: #23, #24, #279"
  },
  {
@@ -8340,6 +9466,15 @@
   "confidence": "low",
   "basis": "best of 4 members: #96 plan: est. 0 clicks/28d at 30% conf. (128/492 indexed · value measured: 4 clicks over 128 indexed pages in 28 days)",
   "executor": "owner",
+  "execution": "BLOCKED_DEPENDENCY",
+  "handler": "helper.inspect",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "data/helper/<domain>-status.json says why the helper does not answer (read-only inspect)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "depends_on": [
+   "helper:efficientgptprompts.com"
+  ],
   "route": "group of 4 rows: #96, #52, #10, #234"
  },
  {
@@ -8419,6 +9554,12 @@
   "confidence": "low",
   "basis": "best of 3 members: #26 monetization: not valued in clicks",
   "executor": "owner",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
   "route": "group of 3 rows: #26, #280, #281"
  },
  {
@@ -8426,7 +9567,7 @@
   "site": "gearuptofit.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8439,16 +9580,23 @@
   "unit": "ai_sessions/28d",
   "basis": "GA4 28d: 59 AI-assistant sessions on the whole site (site-wide fix)",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P1",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 310,
   "site": "plantastichaven.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8461,16 +9609,23 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 311,
   "site": "micegoneguide.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8483,16 +9638,23 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 312,
   "site": "gearuptogrow.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8505,16 +9667,23 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 313,
   "site": "affiliatemarketingforsuccess.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8527,16 +9696,23 @@
   "unit": "ai_sessions/28d",
   "basis": "GA4 28d: 11 AI-assistant sessions on the whole site (site-wide fix)",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 314,
   "site": "frenchyfab.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8549,16 +9725,23 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 315,
   "site": "mysticaldigits.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8571,16 +9754,23 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 316,
   "site": "outdoormisting.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8593,16 +9783,23 @@
   "unit": null,
   "basis": "AI visibility: not measured",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 317,
   "site": "efficientgptprompts.com",
   "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
   "source": "entity audit",
-  "owner": "grouped",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-10",
   "done": "",
@@ -8615,9 +9812,16 @@
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P3",
-  "grouped_into": 318
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.entity_facts",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "facts found on the site (Organization JSON-LD, About page), for the owner to confirm",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-10",
+  "route": "the engine runs prepare.entity_facts (prepare, read-only) before anyone decides"
  },
  {
   "id": 318,
@@ -8625,11 +9829,11 @@
   "action": "Canonical brand facts for 9 sites (an entity block in sites.yaml: description, founder, founding_year, sameAs): only you know them; the entity audit compares nothing until they are set",
   "source": "group:entity-facts",
   "owner": "owner",
-  "status": "open",
+  "status": "done",
   "added": "2026-12-10",
-  "done": "",
+  "done": "2026-12-10",
   "link": "",
-  "evidence": "#309 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #313 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 3 profile(s); 0 link back to the site] | #310 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 1 profile(s); 0 link back to the site] | #311 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #312 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 2 profile(s); 0 link back to the site] | #314 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #315 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #316 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #317 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)]",
+  "evidence": "#309 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #313 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 3 profile(s); 0 link back to the site] | #310 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 1 profile(s); 0 link back to the site] | #311 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #312 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 2 profile(s); 0 link back to the site] | #314 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #315 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #316 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #317 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] · done: group dissolved on 2026-12-10 (fewer than 2 open members)",
   "impact": 0.0,
   "key": "group entity-facts",
   "last_seen": "2026-12-10",
@@ -8780,12 +9984,17 @@
     "evidence": "homepage Organization sameAs lists 0 profile(s)"
    }
   ],
-  "priority": "P1",
-  "value": 59.0,
-  "unit": "ai_sessions/28d",
+  "priority": "P3",
+  "value": null,
+  "unit": null,
   "confidence": "low",
-  "basis": "best of 9 members: #309 GA4 28d: 59 AI-assistant sessions on the whole site (site-wide fix)",
+  "basis": "constant (no data)",
   "executor": "owner",
-  "route": "group of 9 rows: #309, #313, #310, #311, #312, #314, #315, #316, #317"
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner"
  }
 ]

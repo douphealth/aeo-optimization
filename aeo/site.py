@@ -1812,6 +1812,83 @@ def _outcomes(sites: list[dict], actions: list[dict], today: date) -> dict:
         return {"error": f"{type(exc).__name__}: {exc}"[:200]}
 
 
+def _helper_status(sites: list[dict]) -> dict:
+    """Read-only diagnostic status from data/helper/<domain>-status.json (names, counts, probe and root cause only)."""
+    out = {}
+    for s in sites:
+        d = s["domain"]
+        doc = _json(store.data("helper", f"{d}-status.json"), None)
+        if not isinstance(doc, dict) or not doc:
+            continue
+        out[d] = {
+            "domain": d,
+            "updated": str(doc.get("updated") or ""),
+            "helper_answers": bool(doc.get("helper_answers")),
+            "ping": doc.get("ping"),
+            "aeo_v1": str(doc.get("aeo_v1") or ""),
+            "snippets": doc.get("snippets") if isinstance(doc.get("snippets"), dict) else None,
+            "probe": doc.get("probe") if isinstance(doc.get("probe"), dict) else None,
+            "site_snippets_not_running": [str(x)[:100] for x in (doc.get("site_snippets_not_running") or []) if x][:10],
+            "plugins_flagged": [str(p.get("name") or "")[:100] for p in (doc.get("plugins_flagged") or [])
+                                if isinstance(p, dict) and p.get("name")][:15],
+            "root_cause": str(doc.get("root_cause") or doc.get("summary") or "")[:600],
+        }
+    return out
+
+
+def _prepared_items(sites: list[dict]) -> list[dict]:
+    """Prepared patches and research reports from data/prepared/<domain>/ and data/research/<domain>/ (capped cleanly
+    for data.json so the dashboard can inspect findings and offer one-click approvals for seo_meta proposals)."""
+    out = []
+    for s in sites:
+        d = s["domain"]
+        for folder in ("prepared", "research"):
+            base = store.data(folder, d)
+            if not base.is_dir():
+                continue
+            for p in sorted(base.glob("*.json")):
+                doc = _json(p, None)
+                if not isinstance(doc, dict):
+                    continue
+                rel = f"data/{folder}/{d}/{p.name}"
+                kind = re.sub(r"-\d+$", "", p.stem)
+                rec: dict = {"site": d, "folder": folder, "kind": kind, "path": rel,
+                             "updated": str(doc.get("updated") or ""), "row": doc.get("row"),
+                             "note": str(doc.get("note") or "")[:300]}
+                if isinstance(doc.get("proposals"), list):
+                    rec["items"] = doc["proposals"][:25]
+                    rec["count"] = len(doc["proposals"])
+                elif isinstance(doc.get("patches"), list):
+                    rec["items"] = doc["patches"][:25]
+                    rec["count"] = len(doc["patches"])
+                elif isinstance(doc.get("urls"), list):
+                    rec["items"] = doc["urls"][:30]
+                    rec["count"] = len(doc["urls"])
+                    if isinstance(doc.get("causes"), dict):
+                        rec["causes"] = doc["causes"]
+                elif isinstance(doc.get("pages"), list):
+                    rec["items"] = doc["pages"][:10]
+                    rec["count"] = len(doc["pages"])
+                    rec["verdict"] = str(doc.get("verdict") or "")[:300]
+                    rec["redirect_map"] = (doc.get("redirect_map") or [])[:10]
+                elif isinstance(doc.get("proposed_entity"), dict) or isinstance(doc.get("found_on_site"), dict):
+                    rec["proposed_entity"] = doc.get("proposed_entity") or {}
+                    rec["about_page"] = doc.get("about_page") or {}
+                    rec["missing"] = doc.get("missing") or []
+                    rec["count"] = len(rec["proposed_entity"])
+                elif isinstance(doc.get("good"), list) or isinstance(doc.get("bad"), list):
+                    rec["good"] = (doc.get("good") or [])[:20]
+                    rec["bad"] = (doc.get("bad") or [])[:20]
+                    rec["not_judged"] = (doc.get("not_judged") or [])[:20]
+                    rec["pages_in_row"] = doc.get("pages_in_row")
+                    rec["count"] = len(rec["good"]) + len(rec["bad"]) + len(rec["not_judged"])
+                else:
+                    rec["count"] = 0
+                out.append(rec)
+    out.sort(key=lambda x: (x.get("updated") or "", x.get("site") or "", x.get("path") or ""), reverse=True)
+    return out[:120]
+
+
 def _autonomy_stats(open_actions: list[dict], sites: list[dict]) -> dict:
     """Open actions by who handles them (v17 fix, C26.F): `executor` as routing.py and execution.py write it (auto =
     engine, info = watched, owner) and `grouped_into` (grouped); a row no standup has routed yet is "unrouted", never
@@ -2038,6 +2115,8 @@ def collect(today: date | None = None) -> dict:
         "evidence_vault": evidence_vault,
         "autonomy_stats": _autonomy_stats(open_actions, sites),
         "outcomes": _outcomes(sites, actions, today),
+        "helper_status": _helper_status(sites),
+        "prepared_items": _prepared_items(sites),
     }
 
 

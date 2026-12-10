@@ -387,6 +387,9 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
         since = lead.get("member_since") if isinstance(lead.get("member_since"), dict) else {}
         lead["member_since"] = {str(m["id"]): since.get(str(m["id"]), day_s) for m in members}   # what a decision saw
         lead["member_rows"] = [member_view(m) for m in members]
+        prep = next((str(m.get("prepared") or "") for m in members if m.get("prepared")), "")
+        if prep:
+            lead["prepared"] = prep
         watch = name in WATCH_GROUPS
         lead.update({k: best.get(k) for k in ("priority", "value", "unit", "confidence")},
                     basis=(f"best of {len(members)} members: #{best['id']} " + str(best.get("basis") or ""))[:300],
