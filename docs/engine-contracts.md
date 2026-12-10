@@ -1456,8 +1456,8 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
 - **7. Pages walled for the runner** (`fixer.walled`, `confirm_walled`, `recheck`, `recheck_stored`, `meta_one`;
   `seo_auto` write path). A bot challenge or 401/403/429 is never the page's state: a body fix is confirmed in
   WordPress's rendered content (`rest_rendered`, C24.K) and now also an SEO field (`meta_trim`, `seo_meta`,
-  `seo_title`, `seo_description`) in the field the plugin stores, read through the helper (`rest_seo_meta`; every
-  field written with text of its own, never a template, must match). Both apply in the same run's re-check too, not
+  `seo_title`, `seo_description`) in the field the plugin stores, read through the helper (every field written with
+  text of its own, never a template, must match; review R3 below narrows this to `stored_confirmed`). Both apply in the same run's re-check too, not
   only a day later. `meta_trim` on a walled page compares the field with the crawler audit's served description when
   that crawl is 200 and at most `SERVED_FRESH_DAYS` (14) old; otherwise it is a skip (waits 7 days), no longer a
   deferral repeated every run (plantastichaven's 4 long descriptions were deferred 7 runs each). A real error (5xx,
@@ -1475,3 +1475,11 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   carry the code), so the old `row.get("noindex")` check never fired and the 1-impression gate would have taken
   noindexed pages. `plan_page` still refuses a page the fresh live read finds noindex. The validator's evidence now
   names each field's real reason (missing / cut off / main query / CTR) instead of always "positions 1-20".
+- **R3. A walled SEO-field save is live only on what the page serves** (`fixer.confirm_walled`, `served_after_save`,
+  `seo_written`). The stored field only repeats what the write already confirmed, so a match there sets
+  `stored_confirmed: true` and the record stays saved/unverified for the daily re-checks (`RECHECK_SAVED_DAYS`). It
+  becomes live (`verified_by: "crawl_served"`) only when the crawler's page audit row was fetched on a later day than
+  the save, answered 200 and serves the written title / meta description exactly (the crawler gets 200 on
+  plantastichaven). Old records keep `rest_seo_meta` in `WALLED_HOW`. seo_auto's revert now follows `fixer.walled`:
+  a plain 401/403/429 without challenge markers is a wall, never a reason to restore the fields. Before a write,
+  `plan_page` still refuses a hand-set field the page does not serve (template output or another plugin).

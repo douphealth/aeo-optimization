@@ -25,8 +25,9 @@ The 2026-12-10 morning run took 1342 s (2725 s the day before). Its audit found 
 - **The run record says why** planned fixes did not apply (counts and top reasons per site); link targets refused on
   relevance wait for the posts to change instead of being retried weekly.
 - **Routing after every run**, and one owner row for the canonical brand facts of all nine sites.
-- **Walled pages** (plantastichaven's 403): SEO field saves are confirmed in the stored field and body fixes in
-  WordPress's rendered content in the same run; a long description there is compared with a recent crawl instead
+- **Walled pages** (plantastichaven's 403): body fixes are confirmed in WordPress's rendered content in the same run;
+  an SEO field save that the stored field confirms stays saved/unverified (`stored_confirmed`) until a crawl after
+  the save serves the new text; a long description there is compared with a recent crawl instead
   of being deferred every morning.
 
 ## The owner queue routed to the engine: 2026-12-09 (v14)

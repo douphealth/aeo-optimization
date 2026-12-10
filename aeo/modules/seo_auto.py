@@ -1232,10 +1232,11 @@ def write(ctx: Ctx, site: Site, wp, post: dict, recs: list[dict], fields_before:
     kept = not (after and post.get("modified") and after != post["modified"])
     time.sleep(RECHECK_WAIT)
     live = _live(post["link"] if post.get("link") else recs[0]["url"])
-    if not _ok(live) and not is_challenge(live.status, live.headers, live.text):
+    # review R3: a wall for this runner (a challenge, or a plain 401/403/429: fixer.walled) is not the page failing
+    if not _ok(live) and not walled(live):
         time.sleep(RECHECK_WAIT)
         live = _live(recs[0]["url"])
-    if not _ok(live) and not is_challenge(live.status, live.headers, live.text):
+    if not _ok(live) and not walled(live):
         restore = {f: fields_before.get(f, "") for f in values}
         try:
             back = wp.set_seo_meta(post["kind"], post["id"], keep_modified=True, **restore)
@@ -1255,9 +1256,13 @@ def write(ctx: Ctx, site: Site, wp, post: dict, recs: list[dict], fields_before:
         r.update(kept_modified=kept, detail=f"SEO {FIELD[r['fix']]} written ({r['how']})"
                  + ("" if kept else "; modified date moved although the helper was asked to keep it"))
         judge(r, live)
-        # v15 (C25.7): a page walled for this runner (plantastichaven's 403) is judged on the stored field instead
-        if r["result"] == "unverified" and walled(live) and (how := confirm_walled(r, wp)):
-            r.update(result="live", verified_by=how, detail=f"{r['detail']}; confirmed in {WALLED_HOW[how]}")
+        # v15 (C25.7, review R3): a page walled for this runner (plantastichaven's 403): the stored field confirms the
+        # write (stored_confirmed), only a crawl fetched after the save confirms what the page serves
+        if r["result"] == "unverified" and walled(live):
+            if how := confirm_walled(r, wp):
+                r.update(result="live", verified_by=how, detail=f"{r['detail']}; confirmed in {WALLED_HOW[how]}")
+            elif r.get("stored_confirmed"):
+                r["detail"] += "; the SEO field holds the new text, the served page waits for a crawl after the save"
         _put(site.domain, r)
     return recs
 

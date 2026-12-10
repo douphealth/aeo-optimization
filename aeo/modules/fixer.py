@@ -2595,8 +2595,11 @@ def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS,
     for rec in recs:
         judge(rec, pages[rec["url"]])
         # v15 (C25.7): a page walled for this runner is judged on WordPress's own copy in the same run, not a day later
-        if rec["result"] == "unverified" and walled(pages[rec["url"]]) and (how := confirm_walled(rec, wp)):
-            rec.update(result="live", verified_by=how, detail=f"{rec['detail']}; confirmed in {WALLED_HOW[how]}")
+        if rec["result"] == "unverified" and walled(pages[rec["url"]]):
+            if how := confirm_walled(rec, wp):
+                rec.update(result="live", verified_by=how, detail=f"{rec['detail']}; confirmed in {WALLED_HOW[how]}")
+            elif rec.get("stored_confirmed"):
+                rec["detail"] += "; the SEO field holds the new text, the served page waits for a crawl after the save"
 
 
 def _old_enough(rec: dict, now: datetime) -> bool:
@@ -2619,8 +2622,8 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     RECHECK_SAVED_DAYS days after the save (v14; it was once and never again). One that shows the change becomes live.
     When the public page cannot be judged from this runner (a bot wall: plantastichaven's Cloudflare answers 403) and
     `wp` (the logged-in WordPress) is given, a body fix is judged on WordPress's rendered content of the post
-    (authenticated REST, `verified_by` "rest_rendered") and an SEO field on the field the plugin stores (helper read,
-    "rest_seo_meta"; v15, confirm_walled). With `until`
+    (authenticated REST, `verified_by` "rest_rendered") and an SEO field only on a crawler audit fetched after the save
+    ("crawl_served"; the stored field sets `stored_confirmed`; review R3, confirm_walled). With `until`
     (fixer time) none is started after it, and those keep their place for the next run. Returns {"rechecked", "live",
     "rest"}."""
     now = now or datetime.now(timezone.utc)
@@ -2666,7 +2669,10 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
             up += 1
             rest += 1
             continue
-        note = f"not confirmed on a cache-bypassing fetch on {day} ({why or 'change not on the page'})"
+        why = why or 'change not on the page'
+        if rec.get("stored_confirmed"):
+            why += "; the SEO field holds the new text, the served page waits for a crawl after the save"
+        note = f"not confirmed on a cache-bypassing fetch on {day} ({why})"
         # one note per record, the latest: a daily re-check must not grow the detail without end
         base = re.sub(r"; not confirmed on (?:a cache-bypassing fetch on )?\d{4}-\d{2}-\d{2} \([^)]*\)$", "", str(rec.get("detail", "")))
         rec["detail"] = f"{base}; {note}"
@@ -2683,32 +2689,62 @@ SEO_FIELD_FIXES = ("meta_trim", "seo_meta") + SEO_AUTO
 
 
 def confirm_walled(rec: dict, wp) -> str:
-    """When the public page is walled for this runner, WordPress's own copy decides (v14 for body fixes, v15 for SEO
-    fields, C25.7): a body fix (BODY_FIXES) on the post's rendered content read logged in ("rest_rendered"); an SEO
-    field (meta_trim, seo_meta, seo_title, seo_description) on the field the SEO plugin stores, read through the helper
-    (`get_seo_meta`, "rest_seo_meta"): every field the save wrote with text of its own must hold exactly that text.
-    Returns how it was confirmed, or "" (not confirmed: the record stays as it was)."""
-    if wp is None or not rec.get("post_id"):
-        return ""
+    """When the public page is walled for this runner, what can still decide (v14 for body fixes, C25.7 and review R3
+    for SEO fields): a body fix (BODY_FIXES) on the post's rendered content read logged in ("rest_rendered"). An SEO
+    field (meta_trim, seo_meta, seo_title, seo_description) is live only when the crawler's page audit, fetched after
+    the save with HTTP 200, shows the served title / meta description equal to the text written ("crawl_served",
+    served_after_save): the field the plugin stores (helper read) only says the write landed, not what the page
+    serves (a template or another plugin can override it), so a match there sets `stored_confirmed: true` and the
+    record stays saved/unverified for the daily re-checks. Every field the save wrote with text of its own counts,
+    never a template. Returns how it was confirmed live, or "" (the record stays as it was)."""
     if rec.get("fix") in BODY_FIXES:
+        if wp is None or not rec.get("post_id"):
+            return ""
         html_ = rendered_content(wp, rec)
         return "rest_rendered" if html_ and visible(rec, html_) else ""
     if rec.get("fix") in SEO_FIELD_FIXES:
-        want = {f: v for f, v in (rec.get("after") or {}).items() if f in ("title", "description") and v and not TEMPLATE_VAR.search(v)}
-        read = getattr(wp, "get_seo_meta", None)
-        if not want or read is None:
+        want = seo_written(rec)
+        if not want:
             return ""
-        try:
-            now = read(rec.get("kind") or "posts", int(rec["post_id"]))
-        except Exception:
-            return ""
-        if isinstance(now, dict) and all(_plain(now.get(f)) == _plain(v) for f, v in want.items()):
-            return "rest_seo_meta"
+        read = getattr(wp, "get_seo_meta", None) if wp is not None and rec.get("post_id") else None
+        if read is not None:
+            try:
+                now = read(rec.get("kind") or "posts", int(rec["post_id"]))
+            except Exception:
+                now = None
+            if isinstance(now, dict):
+                rec["stored_confirmed"] = all(_plain(now.get(f)) == _plain(v) for f, v in want.items())
+        return "crawl_served" if served_after_save(rec, want) else ""
     return ""
 
 
+def seo_written(rec: dict) -> dict:
+    """{field: text} of the title / description a SEO-field save wrote with text of its own (never a template)."""
+    return {f: v for f, v in (rec.get("after") or {}).items()
+            if f in ("title", "description") and v and not TEMPLATE_VAR.search(str(v))}
+
+
+def served_after_save(rec: dict, want: dict | None = None) -> bool:
+    """The crawler's page audit of the record's page was fetched after the save (its `checked` day later than the
+    save's day), answered 200, and serves every written field exactly (`title`, `meta_description`)."""
+    want = want if want is not None else seo_written(rec)
+    url = str(rec.get("url") or "")
+    if not want or not url:
+        return False
+    domain = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    rows = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}
+    k = norm_url(url)
+    row = next((r for r in (rows.values() if isinstance(rows, dict) else []) if isinstance(r, dict) and r.get("url")
+                and norm_url(str(r["url"])) == k), None)
+    if not row or str(row.get("status")) != "200" or str(row.get("checked") or "")[:10] <= str(rec.get("date") or "")[:10]:
+        return False
+    served = {"title": row.get("title"), "description": row.get("meta_description")}
+    return all(_plain(served[f]) == _plain(v) for f, v in want.items())
+
+
 WALLED_HOW = {"rest_rendered": "WordPress's rendered content of the post (authenticated REST)",
-              "rest_seo_meta": "the SEO plugin's stored field, read through the AEO helper"}
+              "crawl_served": "the crawler's page audit fetched after the save (HTTP 200, the served title/description)",
+              "rest_seo_meta": "the SEO plugin's stored field, read through the AEO helper"}   # before review R3: kept for old records
 
 
 def rendered_content(wp, rec: dict) -> str:

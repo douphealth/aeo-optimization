@@ -550,14 +550,16 @@ WALL = Fetched(url="https://example.com/snake/", status=403, final_url="https://
                text="<html><head><title>Just a moment...</title></head></html>", headers={"server": "cloudflare"})
 
 
-def test_meta_trim_on_a_walled_page_compares_with_a_recent_crawl_and_is_confirmed_in_the_stored_field(tmp_path, monkeypatch):
+def test_meta_trim_on_a_walled_page_compares_with_a_recent_crawl_and_waits_for_a_crawl_after_the_save(tmp_path, monkeypatch):
     wp = V4.FakeWP([V4._post(4, "snake", "<p>x</p>")], meta={4: {"title": "", "description": V4.LONG}})
     V4._setup(tmp_path, monkeypatch, wp, lambda u: WALL)
     row = {"url": "https://example.com/snake/", "demand": 3, "issues": [], "meta_description": V4.LONG, "status": 200,
            "checked": str(V4.DAY - timedelta(days=5))}
     store.write_json(store.data("audit", "example.com.json"), {"example.com/snake": row})
     rec = fixer.run(V4._ctx(), V4.SITE, apply=True)["log"][0]
-    assert rec["result"] == "live" and rec["verified_by"] == "rest_seo_meta" and "walled for this runner" in rec["detail"]
+    # review R3: the stored field confirms the write only; live waits for a crawl of the served page after the save
+    assert rec["result"] == "unverified" and rec["stored_confirmed"] is True and "verified_by" not in rec
+    assert "walled for this runner" in rec["detail"] and "waits for a crawl after the save" in rec["detail"]
     assert wp.meta_saved == [(4, None, V4.SHORT, True)]
 
 
@@ -583,21 +585,60 @@ def test_meta_trim_still_defers_on_a_real_error(tmp_path, monkeypatch):
     assert fixer.run(V4._ctx(), V4.SITE, apply=True)["log"][0]["result"] == "deferred"
 
 
-@pytest.mark.parametrize("fix,after,stored,ok", [
-    ("seo_description", {"description": "New words."}, {"title": "", "description": "New words."}, True),
-    ("seo_title", {"title": "A title"}, {"title": "Another", "description": ""}, False),
-    ("meta_trim", {"description": "Cut."}, {"title": "", "description": "Cut."}, True),
-    ("seo_title", {"title": "%%title%% x"}, {"title": "%%title%% x", "description": ""}, False)])   # a template: never
-def test_a_walled_seo_field_save_is_confirmed_in_the_stored_field(home, monkeypatch, fix, after, stored, ok):
+@pytest.mark.parametrize("fix,after,stored,crawl,ok", [
+    # the stored field alone (no crawl after the save) never makes it live: it stays unverified, stored_confirmed
+    ("seo_description", {"description": "New words."}, {"title": "", "description": "New words."}, None, False),
+    # a crawl of 12-08 (after the 12-07 save) that serves the new text: live
+    ("seo_description", {"description": "New words."}, {"title": "", "description": "New words."},
+     {"checked": "2026-12-08", "status": 200, "meta_description": "New words."}, True),
+    # a crawl after the save serving another text (a template or another plugin): not live, although the field holds it
+    ("meta_trim", {"description": "Cut."}, {"title": "", "description": "Cut."},
+     {"checked": "2026-12-08", "status": 200, "meta_description": "Theme excerpt text."}, False),
+    # a crawl from before the save (or the save's own day) proves nothing
+    ("seo_title", {"title": "A title"}, {"title": "A title", "description": ""},
+     {"checked": "2026-12-07", "status": 200, "title": "A title"}, False),
+    ("seo_title", {"title": "A title"}, {"title": "A title", "description": ""},
+     {"checked": "2026-12-09", "status": 200, "title": "A title"}, True),
+    ("seo_title", {"title": "%%title%% x"}, {"title": "%%title%% x", "description": ""},
+     {"checked": "2026-12-09", "status": 200, "title": "%%title%% x"}, False)])   # a template: never
+def test_a_walled_seo_field_save_needs_a_crawl_after_the_save_to_go_live(home, monkeypatch, fix, after, stored, crawl, ok):
     D = "example.com"
     store.write_json(store.data("fixes", f"{D}.json"), [
         {"date": "2026-12-07", "url": "https://example.com/a/", "fix": fix, "result": "unverified", "post_id": 5, "kind": "posts",
          "after": after, "detail": "written"}])
+    if crawl:
+        store.write_json(store.data("audit", f"{D}.json"), {"example.com/a": {"url": "https://example.com/a/", **crawl}})
     monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: WALL)
     wp = SimpleNamespace(get_seo_meta=lambda kind, pid: stored)
     out = fixer.recheck_stored(Site(domain=D, name="E", wordpress=True), DAY, wp=wp)
     rec = store.read_json(store.data("fixes", f"{D}.json"))[0]
-    assert (rec["result"] == "live") is ok and (rec.get("verified_by") == "rest_seo_meta") is ok and out["live"] == int(ok)
+    assert (rec["result"] == "live") is ok and (rec.get("verified_by") == "crawl_served") is ok and out["live"] == int(ok)
+    if not ok:
+        assert rec["result"] == "unverified"
+    if "%%" not in str(after):
+        assert rec.get("stored_confirmed") is True
+
+
+def test_seo_auto_does_not_revert_on_a_plain_403_wall(seo_home, monkeypatch):
+    # review R3: the revert condition follows fixer.walled: a 401/403/429 with no challenge markers is a wall for this
+    # runner, not the page failing after the write
+    from tests.test_seo_auto import FakeWP as SeoWP, _live as seo_live
+    plain403 = SimpleNamespace(status=403, headers={}, text="Forbidden", error="")
+    monkeypatch.setattr(S, "_live", lambda url: plain403 if SeoWP.writes else seo_live(url))
+    S.run(_ctx(seo_home), seo_home.site, apply=True)
+    recs = store.read_json(store.data("fixes", "ex.com.json"), [])
+    assert recs and all(r["result"] not in ("reverted", "revert_failed") for r in recs), [r["result"] for r in recs]
+    assert all(t is not None or d is not None for _, t, d in SeoWP.writes) and len(SeoWP.writes) == len(recs)
+
+
+def test_seo_auto_does_not_write_a_field_the_page_does_not_serve(seo_home):
+    # guard (plan_page): a hand-set SEO field the page does not serve (template output or another plugin) is not written
+    page = ('<html><head><title>Mouse Traps</title><meta name="description" content="A theme excerpt."></head>'
+            '<body><h1>Mouse Traps</h1><p>Set traps along the walls.</p></body></html>')
+    cand = {"url": URL2, "reasons": {"seo_title": ["truncated"]}, "query": "", "title": "Mouse Traps", "description": ""}
+    props, nots = S.plan_page(_ctx(seo_home), seo_home.site, cand, {"id": 1, "kind": "posts", "raw": ""}, page,
+                              {"title": "Another Title Set In Yoast", "description": ""}, [0])
+    assert props == {} and "differs from what the page serves" in nots["seo_title"]
 
 
 def test_the_same_runs_recheck_uses_wordpress_when_the_page_is_walled(monkeypatch):
