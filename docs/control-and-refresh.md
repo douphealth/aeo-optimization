@@ -233,8 +233,9 @@ Google update hold (`updates.evaluation_hold`), no save of the post by this engi
 `unverified`, `unconfirmed` or `saving`; the fixer settles Tier A's `saving` records first) or a sibling engine
 within 3 days, nothing the refresh drafting leaves alone on the page, no Tier A edit on the post in 30 days (an
 error with nothing changed does not count) or ever undone, and at most `content_tier_a.daily_cap` pages per site per
-day (sites.yaml, default 3). The switch is in sites.yaml `auto_fix`; a site whose dashboard switches are stored in
-`control/settings.json` (plantastichaven.com) keeps those until the owner turns `content_tier_a` on there. One
+day (sites.yaml, default 3). The switch is in sites.yaml `auto_fix`; the dashboard's switches in
+`control/settings.json` are the owner's changes on top of it (v15, engine-contracts C25.2), so a kind added to
+sites.yaml reaches every site the owner did not switch it off for. One
 record per page in `data/fixes/<domain>.json`:
 
 ```json
@@ -342,7 +343,11 @@ published on the site anyway). `aeo decide` refuses a note that starts with `{` 
 every run (and in the `control` run the API starts), records each one, with the outcome, in
 `data/control/applied.json` as soon as it is applied, and honours new pauses and fix switches in that same run.
 A weekly-report approval waits for a run that delivers posts. Applying a `site` or `fix` decision updates `control/settings.json`
-(`{"paused": [...], "fixes": {"<domain>": [...]}}`), which overrides `sites.yaml` on every run.
+(`{"paused": [...], "fixes": {"<domain>": {"enable": [...], "disable": [...]}}}`): the owner's per-site changes on top
+of `sites.yaml`, applied on every run (a disable wins over sites.yaml; a pre-v15 whole list is read as deltas, C25.2). Any
+malformed part (a string or number where a list belongs, an unknown fix kind, a key other than enable/disable, an
+entry neither list nor object, `paused` not a list) makes the whole file unreadable: nothing writes to a live site
+until it is repaired (fail closed, v13; review R4).
 
 ### Owner-typed SEO title and description (`seo_meta`, `aeo/modules/seo_meta.py`)
 

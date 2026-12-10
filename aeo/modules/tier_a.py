@@ -83,6 +83,14 @@ SUMMARY_MAX_WORDS = 60
 SUMMARY_TRIES = 6                # answer-first summaries asked of the drafting provider per site per run, at most
 REEDIT_DAYS = 30                 # a page this engine edited under Tier A is not edited again for this long
 SUMMARY_RETRY_DAYS = 30          # a page whose summary failed its checks gets no new AI attempt for this long
+NO_CLAIM_DAYS = 30               # v15: a post with no removable claim is not read for claims again for this long, or
+                                 # until its modified date or content (the corpus cache's hash) changes (C25.4)
+CLAIM_RULES = 1                  # bump when claim_plan's rules change: every remembered "no removable claim" is read again
+NO_CLAIM = ("no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, "
+            "hypothetical, negated, a third party's, a disclosure or a purchase story stay)")
+NO_CLAIM_PLACE = ("no removable claim: {n} claim sentence(s) sit where Tier A never cuts (a callout, box, quote, list, "
+                  "table, image, affiliate link, shortcode or results section)")
+NO_CLAIM_CUT = "no removable claim: the claim sentences cannot be cut without breaking their paragraph"
 RECHECK_WAIT = 3
 # saves attempted today (a crash after "saving" still counts): the daily cap
 ATTEMPTS = ("saving", "live", "saved", "unverified", "unconfirmed", "reverted", "revert_failed", "interrupted")
@@ -625,8 +633,11 @@ def claim_plan(raw: str, title: str = "") -> dict:
     tree = R.blocks(raw)
     heads = [(m.start(), R.visible(raw, m.start(), m.end(), masked)[0].strip()) for m in R.HEADING.finditer(masked)]
     paras = _paragraphs(raw, masked, tree, heads)
+    placed = 0                          # claim sentences in paragraphs Tier A never cuts (the refusal's reason)
     for p in paras:
         p["anchors"] = {i for i, (a, z) in enumerate(p["sents"]) if p["eligible"] and high_confidence(p["text"][a:z])}
+        if not p["eligible"]:
+            placed += sum(1 for a, z in p["sents"] if high_confidence(p["text"][a:z]))
     out: list[dict] = []
     owner: list[str] = []
 
@@ -679,7 +690,10 @@ def claim_plan(raw: str, title: str = "") -> dict:
     if anchors_total > MAX_REMOVALS:
         return {"edits": [], "why": f"{anchors_total} claim sentences: the page is built on them, the owner decides",
                 "owner": []}
-    return {"edits": out, "why": "", "owner": list(dict.fromkeys(owner))}
+    why = ""
+    if not out and not owner:          # v15: a refusal always says why (C25.4)
+        why = NO_CLAIM_CUT if anchors_total else NO_CLAIM_PLACE.format(n=placed) if placed else NO_CLAIM
+    return {"edits": out, "why": why, "owner": list(dict.fromkeys(owner))}
 
 
 def claim_removals(raw: str, title: str = "") -> tuple[list[dict], str]:
@@ -1422,6 +1436,57 @@ def note_summary_failure(domain: str, url: str, day: date, problem: str) -> None
     store.write_json(_summaries_path(domain), d)
 
 
+def _no_claims_path(domain: str):
+    return store.data("tier_a", f"{domain}-no-claims.json")
+
+
+def no_claim_memory(domain: str, day: date) -> dict[str, dict]:
+    """norm_url -> {"date", "url", "modified", "hash", "why", "rules"}: posts read for claims within NO_CLAIM_DAYS that
+    had none Tier A may remove, under today's CLAIM_RULES."""
+    since = str(day - timedelta(days=NO_CLAIM_DAYS))
+    d = store.read_json(_no_claims_path(domain), {}) or {}
+    return {k: v for k, v in (d.items() if isinstance(d, dict) else []) if isinstance(v, dict)
+            and str(v.get("date", "")) >= since and v.get("rules") == CLAIM_RULES}
+
+
+def remember_no_claim(domain: str, url: str, post: dict, why: str, day: date) -> None:
+    """Remember that this version of the post (its modified date and the hash of its raw content, as the corpus cache
+    computes it) has no claim Tier A may remove: candidates() leaves it out until either changes."""
+    from ..corpus import content_hash
+    d = no_claim_memory(domain, day)
+    d[norm_url(url)] = {"date": str(day), "url": url, "modified": str(post.get("modified") or ""),
+                        "hash": content_hash(post.get("raw") or ""), "why": str(why)[:200], "rules": CLAIM_RULES}
+    store.write_json(_no_claims_path(domain), d)
+
+
+def current_versions(domain: str, day: date | None = None, posts: list[dict] | None = None) -> dict[str, dict]:
+    """norm_url -> {"modified", "hash"} of the posts whose current version is known this run (v15 review, C25.4):
+    first the content scan's WordPress listing of this run (`posts`, {url, modified}: the modified date only), then
+    the corpus cache (aeo/corpus.py) only when it was synced on `day` (the fixer syncs it only on days with a link or
+    redirect job; an older cache would hide an owner edit). {} otherwise: then nothing is known to be unchanged and
+    every remembered post is read again."""
+    from .. import corpus
+    out: dict[str, dict] = {}
+    doc = corpus.load(domain) or {}
+    if day is not None and str(doc.get("synced") or "")[:10] >= str(day):
+        for e in (doc.get("posts") or {}).values():
+            if isinstance(e, dict) and e.get("link"):
+                out[norm_url(str(e["link"]))] = {"modified": str(e.get("modified") or ""), "hash": str(e.get("hash") or "")}
+    for p in posts or []:
+        if isinstance(p, dict) and p.get("url") and p.get("modified"):
+            k = norm_url(str(p["url"]))
+            cached = out.get(k) or {}
+            # the listing is this run's word on the modified date; the cache's hash counts only for the same version
+            out[k] = {"modified": str(p["modified"]),
+                      "hash": cached.get("hash", "") if cached.get("modified") == str(p["modified"]) else ""}
+    return out
+
+
+def _unchanged(mem: dict, cur: dict | None) -> bool:
+    return bool(cur) and bool(mem.get("modified")) and mem.get("modified") == cur.get("modified") \
+        and (not mem.get("hash") or not cur.get("hash") or mem["hash"] == cur["hash"])
+
+
 def _audit(domain: str) -> dict:
     d = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}
     return d if isinstance(d, dict) else {}
@@ -1431,15 +1496,18 @@ def _issue_codes(row: dict) -> set[str]:
     return {(i.get("code") if isinstance(i, dict) else str(i)) for i in row.get("issues") or []}
 
 
-def candidates(site: Site, day: date) -> list[dict]:
+def candidates(site: Site, day: date, stats: dict | None = None, posts: list[dict] | None = None) -> list[dict]:
     """Pages to look at today, in order: pages with first-person money claims on record (aeo.quality content
     findings), then pages whose opening does not answer their question (audit issue no_direct_answer), most Search
     Console impressions first. Left out: pages the refresh drafting leaves alone (refresh._busy: an open refresh, one
     published, failed or stale lately, one the owner rejected lately), a Tier A edit on the post within REEDIT_DAYS, or
     a Tier A edit the owner undid (never again), the homepage and anything not a 200 article. A page whose summary
-    failed its checks within SUMMARY_RETRY_DAYS gets no new summary attempt."""
+    failed its checks within SUMMARY_RETRY_DAYS gets no new summary attempt. A post read for claims within NO_CLAIM_DAYS
+    that had none to remove is no claim candidate while this run's WordPress listing (`posts`) or a corpus cache synced
+    today shows the same modified date (and content) (v15; `stats["claims_remembered"]` counts them)."""
     from .. import quality
     from . import refresh as R
+    from .seo_auto import noindexed
     busy = R._busy(R.load(site.domain), day, rejected=True)
     since = str(day - timedelta(days=REEDIT_DAYS))
     recent, undone = set(), set()
@@ -1459,12 +1527,20 @@ def candidates(site: Site, day: date) -> list[dict]:
         k = norm_url(url)
         row = audit.get(k) or {}
         return (site.owns(url) and k not in open_refresh and k not in recent and k not in undone
-                and row.get("kind", "article") == "article" and row.get("status", 200) == 200 and not row.get("noindex"))
+                and row.get("kind", "article") == "article" and row.get("status", 200) == 200 and not noindexed(row))
 
+    memory = no_claim_memory(site.domain, day)
+    versions = current_versions(site.domain, day, posts) if memory else {}
+    remembered = 0
     for p in quality.refresh_targets(site.domain):
         if p.get("claims") and usable(p["url"]):
-            out[norm_url(p["url"])] = {"url": p["url"], "title": p.get("title", ""), "claims": len(p["claims"]),
-                                       "summary": False}
+            k = norm_url(p["url"])
+            if k in memory and _unchanged(memory[k], versions.get(k)):
+                remembered += 1          # read before, nothing to remove, the post unchanged since: not read again
+                continue
+            out[k] = {"url": p["url"], "title": p.get("title", ""), "claims": len(p["claims"]), "summary": False}
+    if stats is not None:
+        stats["claims_remembered"] = remembered
     rows = sorted((r for r in audit.values() if "no_direct_answer" in _issue_codes(r) and usable(r["url"])),
                   key=lambda r: (-float(r.get("impressions") or 0), -float(r.get("clicks") or 0), r["url"]))
     for r in rows:
@@ -1698,6 +1774,9 @@ def plan_page(ctx: Ctx, site: Site, cand: dict, post: dict, summary_ok: bool = T
     from . import refresh as R
     raw = post["raw"]
     cp = claim_plan(raw, post.get("title") or cand.get("title", ""))
+    if cand.get("claims") and not cp["edits"]:
+        # nothing removable on this version of the post: not read for claims again until it changes (C25.4)
+        remember_no_claim(site.domain, cand["url"], post, cp["why"] or "no removable claim", ctx.day)
     if cp["owner"] and cp["edits"]:
         # the cluster is not clean: nothing on this page publishes on its own; the proposed removals go to the owner
         ops = owner_ops(cp["edits"])
@@ -1813,6 +1892,8 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
     from . import refresh as R
     from .fixer import _own_hold, _sibling_hold, own_edits
     from ..wp import NoAccess, WordPress, auth_for
+    t_start = time.monotonic()
+    timing = {"select": 0.0, "reads": 0.0, "plan": 0.0, "writes": 0.0, "posts_read": 0}   # v15: where the time went
     out: dict = {}
     plan = {"day": str(ctx.day), "picked": [], "skipped": [], "owner": []}
     if posts:
@@ -1822,8 +1903,12 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
     from .. import control
     if site.domain in control.settings()["paused"]:
         held, why = True, "site paused"
-    cands = [] if held else candidates(site, ctx.day)
+    sel: dict = {}
+    cands = [] if held else candidates(site, ctx.day, sel, posts)
     plan["candidates"] = len(cands)
+    if sel.get("claims_remembered"):
+        plan["claims_remembered"] = out["tier_a_claims_remembered"] = sel["claims_remembered"]
+    timing["select"] = round(time.monotonic() - t_start, 1)
     plan["ymyl_pages"] = sum(1 for c in cands if c["ymyl"])
     if held:
         out["held"] = why
@@ -1881,10 +1966,19 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
                               and R.ai_used(ctx) - ai_start < share and not (cand["ymyl"] and not room))
             if not cand["claims"] and not summary_ok:
                 continue                  # a summary-only page needs a provider (and this run's AI budget)
+            if quick and cand["summary"] and not asks_question(cand.get("title", ""), cand.get("h1", ""), cand.get("question", "")):
+                # the quick answer needs a title or H1 that asks (quick_answer): judged on the audit's title and H1
+                # before the post is read, and not looked at again for SUMMARY_RETRY_DAYS (v15, C25.4)
+                note_summary_failure(site.domain, cand["url"], ctx.day, "the title asks no question (the audit's title and H1)")
+                if not cand["claims"]:
+                    plan["skipped"].append({"url": cand["url"], "reason": "summary: the title asks no question (not read)"})
+                    continue
+                cand = {**cand, "summary": False}
             reason = _sibling_hold(site, cand["url"], ctx.day) or _own_hold(mine, cand["url"])
             if reason:
                 plan["skipped"].append({"url": cand["url"], "reason": reason})
                 continue
+            t_read = time.monotonic()
             try:
                 post = wp.find(cand["url"])
             except NoAccess as exc:
@@ -1893,6 +1987,9 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
             except Exception as exc:
                 plan["skipped"].append({"url": cand["url"], "reason": f"post not read ({type(exc).__name__})"})
                 continue
+            finally:
+                timing["reads"] += time.monotonic() - t_read
+                timing["posts_read"] += 1
             if not post or norm_url(post["link"]) != norm_url(cand["url"]):
                 plan["skipped"].append({"url": cand["url"], "reason": "no published post at this address"})
                 continue
@@ -1903,7 +2000,9 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
             if cand["summary"] and not cand["ymyl"]:
                 cand = {**cand, **_topic(wp, post, cand)}   # the post's categories count too (a summary only)
             summary_ok = summary_ok and not (cand["ymyl"] and not room)
+            t_plan = time.monotonic()
             new, edits, owner_spec, note, tried = plan_page(ctx, site, cand, post, summary_ok, owner_room=room)
+            timing["plan"] += time.monotonic() - t_plan
             if quick:
                 # every post read for a quick answer counts (read, judged, or found already answered): a bounded morning
                 quick_tries += bool(cand["summary"])
@@ -1946,11 +2045,14 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
             if check:
                 plan["skipped"].append({"url": cand["url"], "reason": check})
                 continue
+            t_write = time.monotonic()
             try:
                 write(ctx, site, wp, post, rec, new, keep=keep)
             except NoAccess as exc:
                 rec.update(result="error", detail=f"WordPress refused: {exc}")
                 _put(site.domain, rec)
+            finally:
+                timing["writes"] += time.monotonic() - t_write
             if rec.get("result") == "skipped":
                 plan["skipped"].append({"url": cand["url"], "reason": rec.get("detail", "")})
                 continue
@@ -1965,6 +2067,9 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
         if drafted:
             out["tier_a_owner_drafts"] = drafted
     plan["counts"] = {k: v for k, v in out.items() if isinstance(v, int)}
+    timing = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in timing.items()}
+    timing["seconds"] = round(time.monotonic() - t_start, 1)
+    plan["timing"] = out["tier_a_timing"] = timing
     store.write_json(store.data("tier_a", f"{site.domain}.json"), plan)
     return out
 

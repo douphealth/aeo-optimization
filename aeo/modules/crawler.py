@@ -1369,6 +1369,8 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
             "faq_pairs": [{"q": x.question, "a": x.answer} for x in p.faq[:8]],
             "status": p.status, "final_url": p.final_url or u, "redirects": p.redirects, "canonical": p.canonical,
             "inlinks": inlinks.get(k, 0), "links": links.get(k, []),
+            # review R5: links in related-posts boxes, for display only (never inlinks, links or a reason to close a row)
+            "related_links": sorted({norm_url(x) for x in p.related_links if norm_url(x) in sitemap_norms and norm_url(x) != norm_url(u)})[:20],
             "gptbot_status": gpt.get("status"), "gptbot_text": gpt.get("text"),
             # experience and trust signals (score version 2): the quality file's exposed list reads these
             "v": SCORE_VERSION, "intent": p.intent, "first_hand": p.first_hand, "images_own": p.images_own,

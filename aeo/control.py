@@ -3,7 +3,11 @@
 control/decisions/<id>.json  one decision per file (written by the dashboard's control API, `aeo decide`, or by
                              hand); one file each means two writers never conflict. control/decisions.json (a list
                              under "decisions") is still read for decisions written before this layout.
-control/settings.json        switches: {"paused": ["domain", ...], "fixes": {"domain": ["faq_schema", ...]}}
+control/settings.json        switches: {"paused": ["domain", ...],
+                             "fixes": {"domain": {"enable": ["internal_links"], "disable": ["meta_trim"]}}}: the owner's
+                             per-site changes on top of sites.yaml (v15, C25.2), never a copy of the yaml list. A
+                             list there (written before v15) is read as deltas (legacy_deltas) and rewritten as deltas
+                             by the next switch.
 data/control/applied.json    which decisions the engine has applied, with the outcome (every id for good, the
                              newest 1000 with their detail)
 
@@ -112,18 +116,115 @@ def settings() -> dict:
         s = {}
     if not isinstance(s, dict):
         raise SettingsUnreadable(f"{REPAIR} (it holds a {type(s).__name__}, not an object); pauses and fix switches unknown")
-    return {"paused": [p for p in s.get("paused") or [] if isinstance(p, str)],
-            "fixes": {k: [f for f in v if f in FIXES] for k, v in (s.get("fixes") or {}).items() if isinstance(v, list)}}
+    return {"paused": _paused(s.get("paused")), "fixes": _fixes(s.get("fixes"))}
+
+
+def _bad(what: str) -> SettingsUnreadable:
+    return SettingsUnreadable(f"{REPAIR}: {what}; pauses and fix switches unknown")
+
+
+def _paused(v) -> list[str]:
+    if v is None:
+        return []
+    if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+        raise _bad(f'"paused" must be a list of domains, not {json.dumps(v)[:80]}')
+    return list(v)
+
+
+def _kinds(domain: str, where: str, v) -> list[str]:
+    """One list of fix kinds; anything else (a string, a number, an unknown kind) raises (review R4: fail closed, a
+    malformed disable must never read as "no disable")."""
+    if v is None:
+        return []
+    if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+        raise _bad(f'fixes["{domain}"]{where} must be a list of fix kinds, not {json.dumps(v)[:80]}')
+    unknown = [x for x in v if x not in FIXES]
+    if unknown:
+        raise _bad(f'fixes["{domain}"]{where} names unknown fix kind(s) {", ".join(unknown)} (one of {", ".join(FIXES)})')
+    return list(v)
+
+
+def _fixes(v) -> dict:
+    if v is None:
+        return {}
+    if not isinstance(v, dict):
+        raise _bad(f'"fixes" must be an object of site entries, not {json.dumps(v)[:80]}')
+    out: dict = {}
+    for k, e in v.items():
+        if isinstance(e, list):                 # before v15: the whole list (legacy_deltas reads it)
+            out[k] = _kinds(k, "", e)
+        elif isinstance(e, dict):
+            extra = sorted(set(e) - {"enable", "disable"})
+            if extra:
+                raise _bad(f'fixes["{k}"] holds {", ".join(extra)} (only "enable" and "disable")')
+            out[k] = {w: _kinds(k, f'["{w}"]', e.get(w)) for w in ("enable", "disable")}
+        else:
+            raise _bad(f'fixes["{k}"] must be {{"enable": [...], "disable": [...]}}, not {json.dumps(e)[:80]}')
+    return out
+
+
+def _fix_decisions(domain: str) -> dict[str, str]:
+    """{fix: "enable" | "disable"}: the owner's newest applied fix decision per kind for this site, from the decision
+    log (a pending one counts once control.apply has applied it)."""
+    out: dict[str, str] = {}
+    done = {a.get("id") for a in applied()}
+    for d in decisions():
+        if d["id"] not in done:
+            continue
+        target = str(d.get("target") or "")
+        if d.get("kind") == "fix" and d.get("decision") in ("enable", "disable") and ":" in target:
+            dom, fix = target.split(":", 1)
+            if dom == domain and fix in FIXES:
+                out[fix] = d["decision"]
+    return out
+
+
+def legacy_deltas(domain: str, stored: list[str], yaml_list: list[str]) -> dict[str, list[str]]:
+    """The owner's changes held in a pre-v15 settings entry: the whole auto_fix list, copied from sites.yaml when the
+    first switch was made (control._switch) and frozen there, so kinds added to sites.yaml later never reached the site.
+    Rule (C25.2): every kind the decision log switched for this site keeps its newest decision; a kind in the stored list
+    that the current sites.yaml lacks is an owner enable; a kind sites.yaml has and the stored list lacks is an owner
+    disable only when the log says so, otherwise it is sites.yaml's (added after the list was copied: the list was
+    only ever written as "sites.yaml at that moment plus the decision"). A list with no fix decision for the site in
+    the log was written by hand, not copied: it keeps its pre-v15 meaning, the owner's whole choice (every sites.yaml
+    kind it lacks is a disable)."""
+    decided = _fix_decisions(domain)
+    enable = {f for f, d in decided.items() if d == "enable"} | {f for f in stored if f not in yaml_list and f not in decided}
+    disable = {f for f, d in decided.items() if d == "disable"}
+    if not decided:
+        disable |= {f for f in yaml_list if f not in stored}
+    return {"enable": sorted(enable), "disable": sorted(disable)}
+
+
+def deltas(entry, domain: str, yaml_list: list[str]) -> dict[str, list[str]]:
+    """{"enable": [...], "disable": [...]} for one site's settings entry (delta or pre-v15 list)."""
+    if isinstance(entry, list):
+        return legacy_deltas(domain, entry, yaml_list)
+    entry = entry if isinstance(entry, dict) else {}
+    return {"enable": list(entry.get("enable") or []), "disable": list(entry.get("disable") or [])}
+
+
+def effective(yaml_list: list[str], delta: dict) -> list[str]:
+    """sites.yaml's kinds, minus the owner's disables, plus the owner's enables (a disable wins over sites.yaml, and
+    an enable over a disable never happens: a switch removes the kind from the other side)."""
+    off = set(delta.get("disable") or [])
+    out = [f for f in yaml_list if f not in off]
+    return out + [f for f in delta.get("enable") or [] if f not in out and f not in off]
 
 
 def apply_settings(cfg: Config) -> set[str]:
-    """Per-site fix switches override sites.yaml (and a removed switch restores sites.yaml); returns the paused
-    domains. Safe to call again after decisions changed the switches."""
+    """The owner's per-site fix switches, applied as deltas on top of sites.yaml (v15; a removed switch restores
+    sites.yaml, a kind added to sites.yaml reaches the site); returns the paused domains. Safe to call again after
+    decisions changed the switches."""
     s = settings()
     for site in cfg.sites:
         if not hasattr(site, "_yaml_auto_fix"):
             site._yaml_auto_fix = site.auto_fix
-        site.auto_fix = list(s["fixes"][site.domain]) if site.domain in s["fixes"] else site._yaml_auto_fix
+        if site.domain in s["fixes"]:
+            base = list(site._yaml_auto_fix if site._yaml_auto_fix is not None else cfg.auto_fix)
+            site.auto_fix = effective(base, deltas(s["fixes"][site.domain], site.domain, base))
+        else:
+            site.auto_fix = site._yaml_auto_fix
     return set(s["paused"])
 
 
@@ -209,13 +310,18 @@ def _switch(d: dict, cfg: Config | None = None) -> None:
     else:
         domain, fix = d["target"].split(":", 1)
         cur = s["fixes"].get(domain)
-        if cur is None:
+        if isinstance(cur, list):      # a pre-v15 whole list: read as deltas first (needs sites.yaml as it is now)
             if cfg is None and store.path("sites.yaml").exists():
                 from .config import load
                 cfg = load(store.path("sites.yaml"))
             site = next((x for x in cfg.sites if x.domain == domain), None) if cfg else None
-            cur = list(getattr(site, "_yaml_auto_fix", None) or (cfg.fixes_for(site) if site else []))
-        cur = [f for f in cur if f != fix] + ([fix] if d["decision"] == "enable" else [])
+            yaml_list = list((site._yaml_auto_fix if getattr(site, "_yaml_auto_fix", None) is not None else cfg.fixes_for(site))
+                             if site else [])
+            cur = legacy_deltas(domain, [f for f in cur], yaml_list)     # this decision is added just below
+        cur = deltas(cur, domain, [])
+        other = "disable" if d["decision"] == "enable" else "enable"
+        cur[other] = [f for f in cur[other] if f != fix]
+        cur[d["decision"]] = sorted(set(cur[d["decision"]]) | {fix})
         s["fixes"][domain] = cur
     store.write_json(_settings_path(), s)
 

@@ -1925,6 +1925,9 @@
     const pm = pendingMap();
     const p = pm.get(`fix|${s.domain}:${f}`);
     const on = (s.fixes || []).includes(f);
+    if (s.fixes === null) return h("button", { type: "button", role: "switch", "aria-checked": "mixed", class: "switch", disabled: true,
+      title: "sites.yaml could not be read: whether this fixer is on is unknown" },
+      h("span", { class: "track", "aria-hidden": "true" }), h("span", null, FIX_LABEL[f]), badge("unknown", "warn"));
     return h("button", { type: "button", role: "switch", "aria-checked": String(on), class: "switch" + (p ? " pending" : ""),
       title: p ? `${cap(p.decision)} sent; applies on the next run` : null,
       onclick: () => decide({ kind: "fix", target: `${s.domain}:${f}`, decision: on ? "disable" : "enable", cta: on ? "Turn off" : "Turn on",

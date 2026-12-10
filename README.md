@@ -8,6 +8,29 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Fixes from the first v12-v14 production run: 2026-12-10 (v15)
+
+The 2026-12-10 morning run took 1342 s (2725 s the day before). Its audit found seven defects, fixed in v15
+(docs/engine-contracts.md C25):
+
+- **Related lines verify.** The engine's own `aeo-related` paragraph was read as a related-posts box and stripped, so
+  59 saves stayed `saved` and 5 `unverified`. Engine classes are copy now; all 66 stored Related-line saves show the
+  link when re-checked against their backups, and the crawler's link graph counts them. Related-posts plugin boxes
+  stay out of the graph (`related_links`, display only): they never close an orphan or link-source row.
+- **Dashboard switches are changes, not copies.** `control/settings.json` keeps the owner's per-site enables and
+  disables on top of `sites.yaml`; plantastichaven.com gets back the five kinds added to sites.yaml since 12-04.
+- **SEO fields on pages Google shows.** A missing or cut-off title or description needs one page impression in 28
+  days or an indexed verdict (was 50+ non-branded impressions): 32 pages qualify instead of 1, at most 5 per kind
+  per site per day.
+- **Tier A reads a claim page once** until the post changes; the refresh record has a timing breakdown.
+- **The run record says why** planned fixes did not apply (counts and top reasons per site); link targets refused on
+  relevance wait for the posts to change instead of being retried weekly.
+- **Routing after every run**, and one owner row for the canonical brand facts of all nine sites.
+- **Walled pages** (plantastichaven's 403): body fixes are confirmed in WordPress's rendered content in the same run;
+  an SEO field save that the stored field confirms stays saved/unverified (`stored_confirmed`) until a crawl after
+  the save serves the new text; a long description there is compared with a recent crawl instead
+  of being deferred every morning.
+
 ## The owner queue routed to the engine: 2026-12-09 (v14)
 
 An open row you must read is a failure of automation unless only a person can do it. `aeo/routing.py` decides at every
@@ -70,7 +93,8 @@ silent while `sites.yaml` says `ai: {provider: none}` (contracts C20, C21).
 
 - **`seo_title` / `seo_description`** ([`aeo/modules/seo_auto.py`](aeo/modules/seo_auto.py), every morning after the
   fixer, `python -m aeo seo-auto [--apply]`), the owner's decision that edits adding no new facts publish on their
-  own. Pages come from Search Console (positions 1-20, 50+ non-branded impressions, a CTR verdict only when the
+  own. A missing or cut-off field is fixed on any page Google shows (1+ impression in 28 days) or has indexed (v15);
+  the other reasons come from Search Console (positions 1-20, 50+ non-branded impressions, a CTR verdict only when the
   clicks are under half of the industry curve scaled by the site's own click rate, with a Poisson test, and never on
   a site with almost no non-branded clicks) and the crawler's audit (title or description missing, cut off, or
   without the page's main query); never a page about the site, a utility or listing page, or one being pruned or

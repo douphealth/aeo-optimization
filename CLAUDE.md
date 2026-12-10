@@ -143,6 +143,9 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   WordPress posts can have custom permalinks: find them with `WordPress.find(url)` (falls back to the post id
   the live page carries), never by guessing the slug.
 - The control API writes only behind a verified Cloudflare Access login, and only appends decisions or starts runs.
+- `control/settings.json` fix switches are the owner's deltas on sites.yaml (`enable`/`disable`); never store a copy
+  of a site's whole list there (C25.2). A page walled for the runner (bot challenge, 401/403/429) is never judged
+  as broken or unchanged: WordPress's own copy decides (C25.7).
 - Estimates say est., state their confidence and effort, count overlapping findings once, and never add
   clicks, AI visibility and money together. A value the data cannot support is left unvalued.
 - Engine v6 (docs/engine-contracts.md C13): `aeo/modules/prune.py` (auto_fix `prune_noindex`, cli step `prune` after

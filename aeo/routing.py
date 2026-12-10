@@ -53,8 +53,12 @@ GROUP_TEXT = {
                "video, own evidence); the engine cannot write experience",
     "helper": "Install the AEO helper on {site} (dispatch `aeo helper`): {n} engine fixes wait for it",
     "bulk-dates": "Watch: bulk sitemap-date changes without an engine save on {n} sites; no date is moved to look fresh",
+    "entity-facts": "Canonical brand facts for {n} sites (an entity block in sites.yaml: description, founder, "
+                    "founding_year, sameAs): only you know them; the entity audit compares nothing until they are set",
 }
 WATCH_GROUPS = ("bulk-dates",)
+# one row for the whole portfolio (v15, C25.6): watch groups, and the owner's canonical-facts ask on every site
+CROSS_SITE = WATCH_GROUPS + ("entity-facts",)
 
 
 # ---------------- kinds ----------------
@@ -238,8 +242,7 @@ def route(r: dict, sx) -> tuple[str, str]:
         mine = [u for u in urls if norm_url(u) in taken]
         if urls and len(mine) == len(urls):
             return "auto", f"auto_fix {kind}: its gates take every page of the row ({len(mine)})"
-        return "owner", (f"{kind} takes {len(mine)} of {len(urls)} page(s): it acts only on a missing or cut-off field of "
-                         f"a page with {_min_impressions()}+ impressions, so the rest is not the engine's")
+        return "owner", seo_left_text(sx, kind, urls, mine)
     if _kinds_on(kind, sx.auto) and sx.fixer_ready:
         why = gate_watch(kind, sx.runs, domain)
         if why:
@@ -255,26 +258,38 @@ SEO_AUTO_KINDS = ("seo_title", "seo_description")
 NOT_JUDGED = "not judged from this runner"
 
 
-def _min_impressions() -> int:
-    from .modules.seo_auto import MIN_PAGE_IMPRESSIONS
-    return int(MIN_PAGE_IMPRESSIONS)
+def seo_left_text(sx, kind: str, urls: list[str], mine: list[str]) -> str:
+    """The route of a row seo_auto does not take whole (v15, C25.3): how many pages it takes and, for the rest, the
+    real gate per page from seo_auto.candidates (counted, most first), so the row says what keeps each page the
+    owner's."""
+    from collections import Counter
+    from .modules.seo_auto import LEFT_WHY
+    left = seo_takes(sx, kind, explain=True)
+    rest = Counter(left.get(norm_url(u), "not_in_audit") for u in urls if u not in mine)
+    parts = [f"{n} {LEFT_WHY.get(g, g)}" for g, n in rest.most_common()]
+    return (f"{kind} takes {len(mine)} of {len(urls)} page(s) (a missing or cut-off field on a page Google shows or has "
+            f"indexed); the rest: " + "; ".join(parts) if parts else f"{kind} takes {len(mine)} of {len(urls)} page(s)")
 
 
-def seo_takes(sx, kind: str) -> set[str]:
+def seo_takes(sx, kind: str, explain: bool = False):
     """norm_urls seo_auto would act on for `kind` today: its own candidate gates (seo_auto.candidates with the kind's
-    reasons; during a Google update hold only HOLD_SAFE ones), computed once per site and kind. Data only."""
+    reasons; during a Google update hold only HOLD_SAFE ones), computed once per site and kind. Data only. With
+    `explain`: {norm_url: LEFT_WHY key} for the audited pages it leaves out."""
     cache = sx.__dict__.setdefault("_seo_takes", {})
+    whys = sx.__dict__.setdefault("_seo_left", {})
     if kind not in cache:
         try:
             from .modules import seo_auto
             reasons = tuple(seo_auto.kind_reasons(sx.cfg, kind))
             if sx.hold:
                 reasons = tuple(x for x in reasons if x in seo_auto.HOLD_SAFE)
-            cands, _ = seo_auto.candidates(sx.site, sx.day, [kind], {kind: reasons}) if reasons else ([], {})
+            why: dict = {}
+            cands, _ = seo_auto.candidates(sx.site, sx.day, [kind], {kind: reasons}, why=why) if reasons else ([], {})
             cache[kind] = {norm_url(c["url"]) for c in cands if kind in (c.get("reasons") or {})}
+            whys[kind] = {k: g for (kd, k), g in why.items() if kd == kind}
         except Exception:          # data missing or unreadable: nothing is known to be the engine's
-            cache[kind] = set()
-    return cache[kind]
+            cache[kind], whys[kind] = set(), {}
+    return whys.get(kind, {}) if explain else cache[kind]
 
 
 # ---------------- groups ----------------
@@ -286,6 +301,8 @@ def group_of(r: dict) -> str | None:
         return "bulk-dates"
     if r.get("executor") != "owner" or src.startswith("group:"):
         return None
+    if src == "entity audit" and text.startswith("canonical facts missing"):
+        return "entity-facts"       # facts only the owner has: one ask for every site (v15)
     content = src.startswith(CONTENT_SOURCES) or (src in ("refresh", "updates") and bool(FIRST_HAND.search(text)))
     if r.get("held") and not content:     # a held content row still belongs to the site's backlog (it stays held)
         return None
@@ -307,7 +324,7 @@ def _lead_text(name: str, site: str, members: list[dict]) -> str:
         first = lift or base or members[0]
         return f"{first['action']} (one ask for the noindexed-post population; {len(members)} rows merged)"
     sites = sorted({str(m.get("site")) for m in members})
-    return GROUP_TEXT[name].format(n=len(sites) if name in WATCH_GROUPS else len(members), site=site)
+    return GROUP_TEXT[name].format(n=len(sites) if name in CROSS_SITE else len(members), site=site)
 
 
 def _evidence(members: list[dict]) -> str:
@@ -331,14 +348,14 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
         if r.get("status") == "done":
             continue
         g = group_of(r)
-        if g and (g in WATCH_GROUPS or inside(str(r.get("site")))):
-            site = "*" if g in WATCH_GROUPS else str(r.get("site"))
+        if g and (g in CROSS_SITE or inside(str(r.get("site")))):
+            site = "*" if g in CROSS_SITE else str(r.get("site"))
             want.setdefault((g, site), []).append(r)
     leads = {}
     for r in rows:
         name = str(r.get("source", ""))[6:]
         if r.get("status") != "done" and str(r.get("source", "")).startswith("group:"):
-            if name in WATCH_GROUPS:
+            if name in CROSS_SITE:
                 leads[(name, "*")] = r
             elif inside(str(r.get("site"))):
                 leads[(name, str(r.get("site")))] = r
@@ -385,7 +402,7 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
         lead["evidence"] = (str(lead.get("evidence") or "") + f" · done: group dissolved on {day_s} (fewer than 2 open members)").strip(" ·")
         out["dissolved"] += 1
     for r in rows:
-        if r.get("grouped_into") and id(r) not in grouped_ids and (inside(str(r.get("site"))) or group_of(r) in WATCH_GROUPS):
+        if r.get("grouped_into") and id(r) not in grouped_ids and (inside(str(r.get("site"))) or group_of(r) in CROSS_SITE):
             r.pop("grouped_into", None)
             if r.get("owner") == "grouped":
                 r["owner"] = owner

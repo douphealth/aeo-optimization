@@ -103,6 +103,7 @@ RECHECK_STORED = 30       # earlier saves left saved/unverified, checked again p
 RECHECK_SAVED_DAYS = 14   # ...once a day, for this many days after the save (v14: not once and never again)
 # fixes whose change is in the post body: when the public page is walled for this runner, WordPress's own rendered
 # content (authenticated REST, never a cached copy) shows whether the change is there (C24.K)
+SERVED_FRESH_DAYS = 14          # meta_trim on a walled page: the crawl that read the served description is this recent
 WALL_STATUS = (401, 403, 429)    # answers that mean "not for this runner", never the page's own state
 BODY_FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "internal_redirect", "internal_404")
 STORED_FLOOR = 30.0       # seconds recheck_stored may still start GETs after the site's budget is spent
@@ -634,7 +635,7 @@ def answer_block(text: str, gutenberg: bool) -> str:
     return f'<!-- wp:paragraph {{"className":"{ANSWER_MARK}"}} -->\n{p}\n<!-- /wp:paragraph -->\n\n' if gutenberg else f"{p}\n\n"
 
 
-def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
+def plan(ctx: Ctx, site: Site, allowed: list[str], notes: dict | None = None) -> list[dict]:
     rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
     done = {(f.get("url"), f.get("fix")) for f in fixes if f.get("result") in COUNTED}
@@ -658,11 +659,17 @@ def plan(ctx: Ctx, site: Site, allowed: list[str]) -> list[dict]:
         # the plan is weekly; prune and merges run daily: a target noindexed or folded away since is dropped
         from .links import merge_held, prune_held
         gone = prune_held(site.domain) | merge_held(site.domain)
+        # v15: a target whose last skip was a Related verdict waits for the corpus, not for new anchors, unless the
+        # planner now finds an anchor phrase for it in some post ("how": "anchor")
+        parked = related_parked(history, wpcorpus.load(site.domain), ctx.day)
         jobs = [{"url": s["target"], "fix": "internal_links", "row": {}, "target": s["target"], "anchors": s.get("anchors", []),
                  "context": s.get("context") or {}, "sources": [c["url"] for c in s.get("sources", [])]}
                 for s in (store.read_json(store.data("links", f"{site.domain}.json"), {}) or {}).get("suggestions", [])
                 if linked[s["target"]] < 2 and s.get("anchors") and (s["target"], anchors_sig(s["anchors"])) not in waiting
-                and norm_url(s["target"]) not in gone]
+                and norm_url(s["target"]) not in gone
+                and not (norm_url(s["target"]) in parked and s.get("how") != "anchor")]
+        if notes is not None and parked:
+            notes["related_parked"] = len(parked)
         out += jobs[:link_budget(site)[0]]
     if "meta_trim" in allowed:
         out += meta_jobs(ctx, rows, fixes)[: site.max_fixes_per_run]
@@ -704,7 +711,8 @@ def meta_jobs(ctx: Ctx, rows: dict, fixes: list[dict]) -> list[dict]:
     for r in sorted(rows.values(), key=lambda r: -(r.get("demand") or 0)):
         k = norm_url(r.get("url") or "")
         if len(_plain(r.get("meta_description"))) > DESC_MAX and k not in waiting and k not in done and k not in owner:
-            out.append({"url": r["url"], "fix": "meta_trim", "row": {}})
+            out.append({"url": r["url"], "fix": "meta_trim", "row": {},
+                        "served": {k: r.get(k) for k in ("meta_description", "checked", "status")}})
     return out
 
 
@@ -821,6 +829,47 @@ MATCHER = "m2"
 
 def anchors_sig(anchors: list[str]) -> str:
     return hashlib.sha1((MATCHER + "|" + "|".join(anchors)).encode("utf-8")).hexdigest()[:10]
+
+
+# ---------------- v15 (C25.5): a target parked on its Related verdict ----------------
+RELATED_NEAR = 10         # the posts closest to a target whose text a "no Related line" verdict depends on
+RELATED_PARK_DAYS = 30    # ...and the verdict is looked at again after this long whatever the corpus does
+
+
+def paras_hash(entry: dict) -> str:
+    """The relevance input of one corpus entry (its linkable paragraphs), hashed."""
+    return hashlib.sha1(" | ".join(entry.get("paras") or []).encode("utf-8")).hexdigest()[:10]
+
+
+def posts_sig(posts: dict) -> str:
+    """Which posts are published (the corpus cache's keys, "kind:id"): a new or removed post changes it."""
+    return hashlib.sha1("|".join(sorted(str(k) for k in posts)).encode("utf-8")).hexdigest()[:10]
+
+
+def related_parked(history: list[dict], doc: dict | None, day) -> set[str]:
+    """Targets (norm url) whose newest internal_links record is a skip with a Related verdict (no anchor phrase in any
+    post and no post at RELATED_MIN; `related_verdict`) that still holds: the corpus cache (`doc`, aeo.corpus.load)
+    has the same published posts and the RELATED_NEAR posts closest to the target hold the same paragraphs, within
+    RELATED_PARK_DAYS. Such a target does not depend on its anchors' wording (the 7-day anchors_sig back-off retried
+    them on every new plan): it waits for the corpus. Without a cache nothing is parked."""
+    if not doc or not isinstance(doc.get("posts"), dict):
+        return set()
+    newest: dict[str, dict] = {}
+    for f in history:
+        if isinstance(f, dict) and f.get("fix") == "internal_links" and f.get("target"):
+            newest[norm_url(f["target"])] = f
+    since = str(day - timedelta(days=RELATED_PARK_DAYS))
+    sig = posts_sig(doc["posts"])
+    by_url = {norm_url(str(e.get("link") or "")): e for e in doc["posts"].values() if isinstance(e, dict) and e.get("link")}
+    out = set()
+    for k, f in newest.items():
+        v = f.get("related_verdict")
+        if f.get("result") != "skipped" or not isinstance(v, dict) or str(f.get("date", "")) < since or v.get("posts") != sig:
+            continue
+        near = v.get("near") or {}
+        if all(n in by_url and paras_hash(by_url[n]) == h for n, h in near.items()):
+            out.add(k)
+    return out
 
 
 def flat_text(raw: str) -> str:
@@ -1654,6 +1703,12 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
     if corpus is not None:
         if related is not None and rel and not wait:
             why.append(related_note(refused, max((scores.get(k, 0.0) for k in corpus if k != tk), default=0.0), title))
+            if not refused and not busy:
+                # no anchor phrase anywhere and no post at RELATED_MIN: a verdict on the corpus, not on the anchors'
+                # wording. The closest posts' text is kept (and the published set, by the caller) to park the target
+                near = sorted((k for k in corpus if k != tk), key=lambda k: -scores.get(k, 0.0))[:RELATED_NEAR]
+                rec["related_verdict"] = {"best": round(max((scores.get(k, 0.0) for k in near), default=0.0), 2),
+                                          "near": {k: paras_hash(corpus[k]) for k in near}}
         why.insert(0, f"no published post has an anchor phrase in a linkable paragraph "
                       f"({len(corpus)} posts searched, {looked} read again)")
     if wait:
@@ -1783,11 +1838,26 @@ def meta_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: 
         rec["detail"] = f"the description is already {len(_plain(desc))} characters"
         return rec
     live = fetch_as(busted(url), "Googlebot")
+    via = ""
     if why := _live_ok(live):
-        rec.update(result="deferred", detail=why)          # not a verdict on the page: tried again next run
-        return rec
-    if _plain(parse(url, live.text).meta_description) != _plain(desc):
-        rec["detail"] = "the page serves another description than the SEO field holds (template output or another plugin); not changed"
+        if not walled(live):
+            rec.update(result="deferred", detail=why)      # not a verdict on the page: tried again next run
+            return rec
+        # v15 (C25.7): walled for this runner (plantastichaven's 403) every run, so a deferral was forever. The
+        # crawler's own recent read of the page says what it serves; without one the skip waits like any other
+        served = job.get("served") or {}
+        since = str(ctx.day - timedelta(days=SERVED_FRESH_DAYS))
+        if served.get("status") != 200 or str(served.get("checked") or "") < since:
+            rec["detail"] = (f"{why}; no crawl of the page in the last {SERVED_FRESH_DAYS} days to compare the served "
+                             f"description with: not changed (tried again after {RETRY_SKIPPED_AFTER_DAYS} days)")
+            return rec
+        shown, via = served.get("meta_description"), (f" (the live page is walled for this runner: compared with the "
+                                                      f"crawl of {served.get('checked')})")
+    else:
+        shown = parse(url, live.text).meta_description
+    if _plain(shown) != _plain(desc):
+        rec["detail"] = ("the page serves another description than the SEO field holds (template output or another plugin); "
+                         "not changed" + via)
         return rec
     new = trim_description(desc)
     if not new:
@@ -1799,7 +1869,7 @@ def meta_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: 
         rec.update(result="planned", detail=f"would cut the meta description of post {post['id']} from {len(_plain(desc))} to {len(new)} characters")
         return rec
     rec["backup"] = _backup_json(site, post, ctx.day, "meta_trim", {"seo_meta": cur})
-    rec["post_id"] = post["id"]
+    rec["post_id"], rec["kind"] = post["id"], post["kind"]
     try:
         ok = wp.set_seo_meta(post["kind"], post["id"], description=new, keep_modified=True)
     except NoAccess:
@@ -1819,7 +1889,7 @@ def meta_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: 
         rec.update(result="error", detail="WordPress did not store the shortened description (refused, or its answer did not show it)")
         return rec
     kept = _kept(keep, post.get("modified"), wp)
-    rec.update(result="saved", detail=what + _date_note(keep, kept), kept_modified=kept)
+    rec.update(result="saved", detail=what + via + _date_note(keep, kept), kept_modified=kept)
     return rec
 
 
@@ -2453,7 +2523,8 @@ def visible(rec: dict, text: str) -> bool:
     if fix == "answer_box":
         return ANSWER_MARK in text
     if fix == "internal_links":
-        return norm_url(rec["target"]) in {norm_url(u) for u in parse(rec["url"], text).internal_links}
+        # in the copy (an engine Related line included), never only in a menu or a related-posts box (C25.1)
+        return norm_url(rec["target"]) in {norm_url(u) for u in parse(rec["url"], text).content_links}
     if fix == "affiliate_rel":
         # as many sponsored links to each changed address as the saved post holds (a widget's copy does not count)
         have = sponsored_counts(text, rec["url"])
@@ -2505,7 +2576,8 @@ def judge(rec: dict, live) -> None:
         rec.update(result="saved", detail=f"{rec['detail']}; not visible on the live page yet, on a cache-bypassing fetch")
 
 
-def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS, until: float | None = None) -> None:
+def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS, until: float | None = None,
+            wp=None) -> None:
     """One pass over a site's saved pages after the batch: from RECHECK_AFTER seconds after the first save, re-fetch
     each as Googlebot past page caches (busted), `workers` at a time, and judge each. Every page is fetched once
     whatever the time; with `until` (fixer time) no retry starts after it (http.retry_budget): a page that did not
@@ -2522,6 +2594,12 @@ def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS,
     pages = dict(zip(urls, got))
     for rec in recs:
         judge(rec, pages[rec["url"]])
+        # v15 (C25.7): a page walled for this runner is judged on WordPress's own copy in the same run, not a day later
+        if rec["result"] == "unverified" and walled(pages[rec["url"]]):
+            if how := confirm_walled(rec, wp):
+                rec.update(result="live", verified_by=how, detail=f"{rec['detail']}; confirmed in {WALLED_HOW[how]}")
+            elif rec.get("stored_confirmed"):
+                rec["detail"] += "; the SEO field holds the new text, the served page waits for a crawl after the save"
 
 
 def _old_enough(rec: dict, now: datetime) -> bool:
@@ -2544,7 +2622,8 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     RECHECK_SAVED_DAYS days after the save (v14; it was once and never again). One that shows the change becomes live.
     When the public page cannot be judged from this runner (a bot wall: plantastichaven's Cloudflare answers 403) and
     `wp` (the logged-in WordPress) is given, a body fix is judged on WordPress's rendered content of the post
-    (authenticated REST, `verified_by` "rest_rendered"); SEO fields are judged on the public page only. With `until`
+    (authenticated REST, `verified_by` "rest_rendered") and an SEO field only on a crawler audit fetched after the save
+    ("crawl_served"; the stored field sets `stored_confirmed`; review R3, confirm_walled). With `until`
     (fixer time) none is started after it, and those keep their place for the next run. Returns {"rechecked", "live",
     "rest"}."""
     now = now or datetime.now(timezone.utc)
@@ -2582,23 +2661,90 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
             rec.update(result="live", live_status=live.status, detail=f"{rec.get('detail', '')}; confirmed on a cache-bypassing fetch on {day}")
             up += 1
             continue
-        walled = is_challenge(live.status, live.headers or {}, live.text or "") or live.status in WALL_STATUS
         # only a bot wall sends the check to WordPress's own copy: a real error (500, 404, no answer) is the page's state
-        if why and walled and wp is not None and rec.get("fix") in BODY_FIXES and rec.get("post_id"):
-            html_ = rendered_content(wp, rec)
-            if html_ and visible(rec, html_):
-                rec.update(result="live", verified_by="rest_rendered",
-                           detail=f"{rec.get('detail', '')}; the public page is walled for this runner ({why}); confirmed in "
-                                  f"WordPress's rendered content of the post (authenticated REST) on {day}")
-                up += 1
-                rest += 1
-                continue
-        note = f"not confirmed on a cache-bypassing fetch on {day} ({why or 'change not on the page'})"
+        if why and walled(live) and (how := confirm_walled(rec, wp)):
+            rec.update(result="live", verified_by=how,
+                       detail=f"{rec.get('detail', '')}; the public page is walled for this runner ({why}); confirmed in "
+                              f"{WALLED_HOW[how]} on {day}")
+            up += 1
+            rest += 1
+            continue
+        why = why or 'change not on the page'
+        if rec.get("stored_confirmed"):
+            why += "; the SEO field holds the new text, the served page waits for a crawl after the save"
+        note = f"not confirmed on a cache-bypassing fetch on {day} ({why})"
         # one note per record, the latest: a daily re-check must not grow the detail without end
         base = re.sub(r"; not confirmed on (?:a cache-bypassing fetch on )?\d{4}-\d{2}-\d{2} \([^)]*\)$", "", str(rec.get("detail", "")))
         rec["detail"] = f"{base}; {note}"
     store.write_json(p, history)
     return {"rechecked": len(done), "live": up, **({"rest": rest} if rest else {})}
+
+
+def walled(live) -> bool:
+    """The live page answered a bot wall for this runner (a challenge page, or 401/403/429), not its own state."""
+    return live is not None and (is_challenge(live.status, live.headers or {}, live.text or "") or live.status in WALL_STATUS)
+
+
+SEO_FIELD_FIXES = ("meta_trim", "seo_meta") + SEO_AUTO
+
+
+def confirm_walled(rec: dict, wp) -> str:
+    """When the public page is walled for this runner, what can still decide (v14 for body fixes, C25.7 and review R3
+    for SEO fields): a body fix (BODY_FIXES) on the post's rendered content read logged in ("rest_rendered"). An SEO
+    field (meta_trim, seo_meta, seo_title, seo_description) is live only when the crawler's page audit, fetched after
+    the save with HTTP 200, shows the served title / meta description equal to the text written ("crawl_served",
+    served_after_save): the field the plugin stores (helper read) only says the write landed, not what the page
+    serves (a template or another plugin can override it), so a match there sets `stored_confirmed: true` and the
+    record stays saved/unverified for the daily re-checks. Every field the save wrote with text of its own counts,
+    never a template. Returns how it was confirmed live, or "" (the record stays as it was)."""
+    if rec.get("fix") in BODY_FIXES:
+        if wp is None or not rec.get("post_id"):
+            return ""
+        html_ = rendered_content(wp, rec)
+        return "rest_rendered" if html_ and visible(rec, html_) else ""
+    if rec.get("fix") in SEO_FIELD_FIXES:
+        want = seo_written(rec)
+        if not want:
+            return ""
+        read = getattr(wp, "get_seo_meta", None) if wp is not None and rec.get("post_id") else None
+        if read is not None:
+            try:
+                now = read(rec.get("kind") or "posts", int(rec["post_id"]))
+            except Exception:
+                now = None
+            if isinstance(now, dict):
+                rec["stored_confirmed"] = all(_plain(now.get(f)) == _plain(v) for f, v in want.items())
+        return "crawl_served" if served_after_save(rec, want) else ""
+    return ""
+
+
+def seo_written(rec: dict) -> dict:
+    """{field: text} of the title / description a SEO-field save wrote with text of its own (never a template)."""
+    return {f: v for f, v in (rec.get("after") or {}).items()
+            if f in ("title", "description") and v and not TEMPLATE_VAR.search(str(v))}
+
+
+def served_after_save(rec: dict, want: dict | None = None) -> bool:
+    """The crawler's page audit of the record's page was fetched after the save (its `checked` day later than the
+    save's day), answered 200, and serves every written field exactly (`title`, `meta_description`)."""
+    want = want if want is not None else seo_written(rec)
+    url = str(rec.get("url") or "")
+    if not want or not url:
+        return False
+    domain = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    rows = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}
+    k = norm_url(url)
+    row = next((r for r in (rows.values() if isinstance(rows, dict) else []) if isinstance(r, dict) and r.get("url")
+                and norm_url(str(r["url"])) == k), None)
+    if not row or str(row.get("status")) != "200" or str(row.get("checked") or "")[:10] <= str(rec.get("date") or "")[:10]:
+        return False
+    served = {"title": row.get("title"), "description": row.get("meta_description")}
+    return all(_plain(served[f]) == _plain(v) for f, v in want.items())
+
+
+WALLED_HOW = {"rest_rendered": "WordPress's rendered content of the post (authenticated REST)",
+              "crawl_served": "the crawler's page audit fetched after the save (HTTP 200, the served title/description)",
+              "rest_seo_meta": "the SEO plugin's stored field, read through the AEO helper"}   # before review R3: kept for old records
 
 
 def rendered_content(wp, rec: dict) -> str:
@@ -2624,6 +2770,46 @@ def run_notes(log: list[dict], info: list[dict], apply: bool) -> dict:
     if not apply:
         out["plan_only"] = True
     return out
+
+
+OUTCOME_TOP = 3                 # reasons per outcome in the run record
+
+
+_BUSY = re.compile(r"^waiting:|\bheld\b|already takes an engine link this run|used up", re.I)
+
+
+def _reason_key(detail: str, result: str = "") -> str:
+    """A skip or defer reason without its addresses, post ids and counts, so like reasons count together: the clause
+    that decided it (a wait for a deferral, the Related verdict for a link skip), else the first clause."""
+    clauses = [c.strip() for c in str(detail or "").split(";") if c.strip()]
+    pick = next((c for c in clauses if result == "deferred" and _BUSY.search(c)), "") \
+        or next((c for c in clauses if c.startswith("Related line:")), "") or (clauses[0] if clauses else "")
+    if pick.startswith("Related line:") and clauses and clauses[0].startswith("no published post has an anchor phrase"):
+        pick = "no anchor phrase in any post; " + pick
+    text = re.sub(r"https?://\S+|/[a-z0-9][a-z0-9/_.-]*/:?", "<url>", pick)
+    text = re.sub(r"\d{4}-\d{2}-\d{2}", "<date>", text)
+    text = re.sub(r"\d{4,}", "N", text)          # post ids; counts and HTTP statuses stay
+    return " ".join(text.split())[:140] or "(no reason given)"
+
+
+def outcome_notes(log: list[dict]) -> dict:
+    """The planned jobs that were not applied, for the run record (v15, C25.5): {"outcomes": {result: count}} for every
+    result other than live/saved/unverified/unconfirmed (skipped, deferred, error, no access, planned...), and
+    {"reasons": {result: [[reason, count], ...]}}: the OUTCOME_TOP most common reasons of skips and defers, addresses and
+    numbers left out. planned = applied + the outcomes (a dry run's "planned" included)."""
+    counts: Counter = Counter()
+    reasons: dict[str, Counter] = {}
+    for r in log:
+        res = str(r.get("result") or "")
+        if res in COUNTED:
+            continue
+        counts[res] += 1
+        if res in ("skipped", "deferred", "error"):
+            reasons.setdefault(res, Counter())[_reason_key(r.get("detail") or "", res)] += 1
+    if not counts:
+        return {}
+    return {"outcomes": dict(counts),
+            "reasons": {k: [[t, n] for t, n in c.most_common(OUTCOME_TOP)] for k, c in reasons.items()}}
 
 
 BACKUP_DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})(?:-[A-Za-z0-9_+]+)?\.(?:html|json)(?:\.gz)?$")
@@ -2711,7 +2897,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         return now
     if apply and not auth_for(site.domain):
         return {"planned": 0, "reason": f"no WP_AUTH_{re.sub(r'[^A-Za-z0-9]', '_', site.domain).upper()} secret"}
-    jobs = plan(ctx, site, allowed)
+    plan_notes: dict = {}
+    jobs = plan(ctx, site, allowed, plan_notes)
     if apply and jobs:
         actions = action_plan(ctx, site, jobs)
         check = validate_plan(actions)
@@ -3026,13 +3213,19 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             if rec["result"] == "saved":
                 pending.append(rec)
             last_end = time.monotonic()
+    if cache is not None:          # the published set a Related verdict was made on (related_parked)
+        sig = posts_sig(cache.posts)
+        for rec in log:
+            if isinstance(rec.get("related_verdict"), dict):
+                rec["related_verdict"]["posts"] = sig
     for rec in log:
         rec.pop("done", None)
         if rec.get("result") != "no access":
             ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
     t_check = lap("saves", t_saves)
     if pending:
-        recheck(pending, first_save, workers=link_workers(site), until=max(deadline, time.monotonic() + RECHECK_RESERVE))
+        recheck(pending, first_save, workers=link_workers(site), until=max(deadline, time.monotonic() + RECHECK_RESERVE),
+                wp=wp if apply else None)
         for rec in pending:
             ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} live check: HTTP {rec.get('live_status')}")
     if info:
@@ -3072,6 +3265,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     out = {"planned": len(jobs), "applied": sum(1 for r in log if r["result"] in APPLIED), "keep_modified": keep, "log": log,
            **out_extra, "timing": {**timing, "plan_reads": b.reads}}
     out.update(run_notes(log, info, apply))
+    out.update(outcome_notes(log))
+    if plan_notes.get("related_parked"):
+        out["related_parked"] = plan_notes["related_parked"]
     if late:
         out["budget_deferred"] = late
         ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")

@@ -394,8 +394,8 @@ def page_findings(url: str, title: str = "", h1: str = "", h2s=(), intro: str = 
 
 
 def fetch_posts(domain: str, max_pages: int = WP_POSTS_MAX_PAGES, get=None) -> tuple[list[dict] | None, bool]:
-    """Published posts from the site's public WordPress REST listing (no login, read-only): ([{url, title, html}],
-    complete). Pages are read until the listing ends, at most `max_pages` x 100 posts. `complete` is False when the
+    """Published posts from the site's public WordPress REST listing (no login, read-only): ([{url, title, html, modified}],
+    complete) (v15: with each post's modified date). Pages are read until the listing ends, at most `max_pages` x 100 posts. `complete` is False when the
     listing stopped early (an error part-way, or the cap): the caller keeps earlier findings for the posts it did not
     read. (None, False) when nothing could be read (not WordPress, blocked, a network error)."""
     from .http import BROWSER
@@ -403,7 +403,7 @@ def fetch_posts(domain: str, max_pages: int = WP_POSTS_MAX_PAGES, get=None) -> t
     out: list[dict] = []
     for page in range(1, max_pages + 1):
         try:
-            r = get(f"https://{domain}/wp-json/wp/v2/posts", params={"per_page": 100, "page": page, "_fields": "link,title,content"},
+            r = get(f"https://{domain}/wp-json/wp/v2/posts", params={"per_page": 100, "page": page, "_fields": "link,title,content,modified"},
                     headers={"User-Agent": BROWSER}, timeout=60)
         except requests.RequestException:
             return out or None, False
@@ -420,7 +420,8 @@ def fetch_posts(domain: str, max_pages: int = WP_POSTS_MAX_PAGES, get=None) -> t
         for it in items:
             if isinstance(it, dict) and it.get("link"):
                 out.append({"url": it["link"], "title": ((it.get("title") or {}).get("rendered") or ""),
-                            "html": ((it.get("content") or {}).get("rendered") or "")})
+                            "html": ((it.get("content") or {}).get("rendered") or ""),
+                            "modified": str(it.get("modified") or "")})
         total = r.headers.get("X-WP-TotalPages")
         if len(items) < 100 or (total and str(total).isdigit() and page >= int(total)):
             return out, True
