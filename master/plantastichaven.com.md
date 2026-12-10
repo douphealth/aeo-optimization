@@ -8,7 +8,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 162 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 9
+- Open actions: 8
 - Google index: 151/161 sitemap URLs indexed (94%) · 10 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 103 clicks · 18162 impressions · position 24.7 · 21 findings (period-over-period (api))
 - 90-day plan: +133 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -26,14 +26,14 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | 64 | Consolidate "how to grow philodendron" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
 | 125 | Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for "plant that looks like a spider plant but isn t | gsc:declining_page | grouped | open | 2026-11-30 |  |
 | 111 | Push "when to plant philodendron" from position 8.15 onto page 1: expand /how-to-start-a-philodendron/ and add internal links. | gsc:page1_opportunity | grouped | open | 2026-11-30 |  |
-| 310 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
+| 310 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 112 | answer "quiet houseplant ideas" in its own H2 with a 40-60 word direct answer, and use the query in the title on /houseplants-for-mental-health/ | seo:striking | grouped | open | 2026-11-30 |  |
 | 242 | answer "how to care for string of pearls" directly in the section that covers it (its first one or two sentences) on /string-of-pearls-plant-care/ | seo:striking | grouped | open | 2026-12-07 |  |
 | 14 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /california-house-plants/ | monetization | grouped | open | 2026-11-28 |  |
 | 243 | answer "blue house plants" directly in the section that covers it (its first one or two sentences) on /blue-house-plants/ | seo:striking | grouped | open | 2026-12-07 |  |
 | 118 | Bing indexes 2,341 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
-| 160 | Paste the approved SEO fields for https://plantastichaven.com/philodendron-light-requirements/ in the SEO plugin: Yoast SEO title → Philodendron Light Requireme | refresh | owner | open | 2026-12-01 |  |
-| 161 | Paste the approved SEO fields for https://plantastichaven.com/houseplants-for-air-conditioning/ in the SEO plugin: Yoast SEO title → Best Indoor Plants for Airc | refresh | owner | open | 2026-12-01 |  |
+| 160 | Paste the approved SEO fields for https://plantastichaven.com/philodendron-light-requirements/ in the SEO plugin: Yoast SEO title → Philodendron Light Requireme | refresh | agent | open | 2026-12-01 |  |
+| 161 | Paste the approved SEO fields for https://plantastichaven.com/houseplants-for-air-conditioning/ in the SEO plugin: Yoast SEO title → Best Indoor Plants for Airc | refresh | agent | open | 2026-12-01 |  |
 | 162 | Add your own first-hand evidence to the 2 Claude-written refreshes published without any (no revert needed). /philodendron-light-requirements/ (r-plantastichave | refresh | grouped | open | 2026-12-01 |  |
 | 244 | record a short video answering "plants that look like spider plants" and embed it on /plants-that-look-like-spider-plants/ | seo:video | grouped | open | 2026-12-07 |  |
 | 292 | Watch: bulk sitemap-date changes without an engine save on 7 sites; no date is moved to look fresh | group:bulk-dates | watch | open | 2026-12-10 |  |
@@ -113,6 +113,20 @@ Non-overlapping estimate: **+133 organic clicks a month** across 23 pages after 
 
 ## Changelog
 
+- 2026-12-10 published https://plantastichaven.com/snake-plant-light-requirements/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/monstera-watering-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/monstera-yellow-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/monstera-not-splitting/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/snake-plant-yellow-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/houseplant-subscription-boxes/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/snake-plant-watering-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 published https://plantastichaven.com/plant-light-requirements/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-10 GSC inspection of https://plantastichaven.com/houseplants-for-mental-health/: indexed
+- 2026-12-10 GSC inspection of https://plantastichaven.com/how-cold-can-philodendron-tolerate/: indexed
+- 2026-12-10 GSC inspection of https://plantastichaven.com/how-to-start-a-philodendron/: indexed
+- 2026-12-10 GSC inspection of https://plantastichaven.com/hydrangeas-where-to-plant-them/: indexed
 - 2026-12-09 published https://plantastichaven.com/houseplants-for-mental-health/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-09 published https://plantastichaven.com/philodendron-cordatum-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-09 published https://plantastichaven.com/heart-shaped-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
@@ -179,21 +193,7 @@ Non-overlapping estimate: **+133 organic clicks a month** across 23 pages after 
 - 2026-12-03 recovered https://plantastichaven.com/plant-propagation-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/yellow-leaves-on-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/houseplant-pest-control/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/plant-light-requirements/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/easy-indoor-plants-for-beginners/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/how-often-to-water-indoor-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/plant-care-starter/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 published https://plantastichaven.com/how-often-to-water-pothos/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 published https://plantastichaven.com/pothos-yellow-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/how-cold-can-philodendron-tolerate/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/silver-sword-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/philodendron-undulata-cinderella/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/philodendron-melanochrysum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/philodendron-shangri-la/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/prince-of-orange-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/philodendron-squamiferum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/fuzzy-petiole-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-_… 110 older lines in data/sections/plantastichaven.com/_
+_… 124 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

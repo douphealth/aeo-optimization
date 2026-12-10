@@ -8,7 +8,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 21 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 0
-- Open actions: 9
+- Open actions: 8
 - Google index: 8/21 sitemap URLs indexed (38%) · 3 crawled-not-indexed · 3 discovered · 7 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 14 clicks · 2014 impressions · position 25.1 · 2 findings (period-over-period (api))
 - 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -20,7 +20,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | 7 | drop "- outdoormisting.com" from the SEO title template (fixes 18 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
 | 23 | add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ | monetization | grouped | open | 2026-11-28 |  |
 | 24 | add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ | monetization | grouped | open | 2026-11-28 |  |
-| 316 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
+| 316 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 252 | add a specific answer for these 10 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: "best outdoor cooling system"; "which coo | seo:questions | grouped | open | 2026-12-07 |  |
 | 139 | add internal links to 10 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | owner | open | 2026-12-01 |  |
 | 92 | 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |

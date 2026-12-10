@@ -1,3 +1,23 @@
+- 2026-12-10 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/bramework-review/; re-check of an open row; fixes: shorten the title (73 chars)
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (21549 chars); add to the sitemap
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; re-check of an open row; fixes: shorten the title (92 chars)
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (74 chars)
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (77 chars); serve GPTBot the full page (26371 chars); add to the sitemap
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/; re-check of an open row; fixes: shorten the title (100 chars); shorten the meta description (209 chars)
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/; re-check of an open row; fixes: shorten the title (78 chars)
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/ai/agility-writer-review/; re-check of an open row; fixes: fix 2 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/advanced-seo-strategies/
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/; re-check of an open row
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/copy-ai-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/neuronwriter-review/; re-check of an open row; fixes: shorten the title (69 chars)
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/writesonic-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (21061 chars); add to the sitemap
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/seo/programmatic-seo/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (67 chars); serve GPTBot the full page (21433 chars); add to the sitemap
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (97 chars); serve GPTBot the full page (31074 chars); add to the sitemap
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/affiliate-tools/; re-check of an open row; fixes: add a meta description; fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/about/
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (68 chars); serve GPTBot the full page (15731 chars); add to the sitemap
+- 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/marketmuse-review/; re-check of an open row; fixes: shorten the title (94 chars)
 - 2026-12-09 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-11; fixes: add Article/BlogPosting schema
 - 2026-12-09 published https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-09 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (78 chars); fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-guide/

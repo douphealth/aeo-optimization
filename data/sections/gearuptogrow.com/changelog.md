@@ -1,3 +1,14 @@
+- 2026-12-10 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/productivity/mental-clarity-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/productivity/stop-multitasking/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/learning-development/chunking-method/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/productivity/productivity-mindset/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/productivity/context-switching/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/personal-development/morning-routine/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-10 GSC inspection of https://gearuptogrow.com/mental-wellness/journaling-benefits/: Discovered - currently not indexed
+- 2026-12-10 GSC inspection of https://gearuptogrow.com/personal-development/journaling-self-improvement/: Discovered - currently not indexed
+- 2026-12-10 rechecked https://gearuptogrow.com/focus-habit-reset/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-09 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-11; fixes: add Article/BlogPosting schema
 - 2026-12-09 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-09 published https://gearuptogrow.com/personal-development/morning-routine/; indexing: GSC inspection queued for 2026-12-11

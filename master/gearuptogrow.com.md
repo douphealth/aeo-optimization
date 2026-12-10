@@ -8,7 +8,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 79 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 13
+- Open actions: 12
 - Google index: 40/109 sitemap URLs indexed (37%) · 23 crawled-not-indexed · 30 discovered · 15 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 5 clicks · 2248 impressions · position 33.5 · 5 findings (period-over-period (api))
 - 90-day plan: +12 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -20,7 +20,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | 154 | Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
 | 283 | put the URLs back in the sitemap on 5 page(s), e.g. https://gearuptogrow.com/mental-wellness/chronic-stress | crawler monitor | owner | open | 2026-12-08 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
-| 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
+| 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 236 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/ | publish-to-index | owner | open | 2026-12-05 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | grouped | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | grouped | open | 2026-11-28 |  |
@@ -145,6 +145,17 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 
 ## Changelog
 
+- 2026-12-10 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/productivity/mental-clarity-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/productivity/stop-multitasking/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/learning-development/chunking-method/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/productivity/productivity-mindset/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/productivity/context-switching/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/personal-development/morning-routine/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-10 GSC inspection of https://gearuptogrow.com/mental-wellness/journaling-benefits/: Discovered - currently not indexed
+- 2026-12-10 GSC inspection of https://gearuptogrow.com/personal-development/journaling-self-improvement/: Discovered - currently not indexed
+- 2026-12-10 rechecked https://gearuptogrow.com/focus-habit-reset/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-09 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-11; fixes: add Article/BlogPosting schema
 - 2026-12-09 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-09 published https://gearuptogrow.com/personal-development/morning-routine/; indexing: GSC inspection queued for 2026-12-11
@@ -214,8 +225,7 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 - 2026-11-28 published https://gearuptogrow.com/personal-development/habit-stacking/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/personal-development/development-plan/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/mental-wellness/mindfulness-exercises/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/mental-wellness/burnout-symptoms/; indexing: IndexNow report-only, GSC not inspected
+_… 2 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 

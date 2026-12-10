@@ -1,3 +1,17 @@
+- 2026-12-10 published https://frenchyfab.com/crate-training-french-bulldog-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://frenchyfab.com/french-bulldog-puppy-care/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://frenchyfab.com/owning-a-french-bulldog-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://frenchyfab.com/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-10 GSC inspection of https://frenchyfab.com/french-bulldog-heat-cycle-guide/: Discovered - currently not indexed
+- 2026-12-10 rechecked https://frenchyfab.com/are-french-bulldogs-hypoallergenic/; re-check of an open row; fixes: shorten the title (67 chars); shorten the meta description (196 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/french-bulldog-winter-care-bible/; re-check of an open row; fixes: shorten the meta description (166 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/; re-check of an open row; fixes: shorten the meta description (174 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-10 rechecked https://frenchyfab.com/best-dog-foods-for-french-bulldogs/; re-check of an open row; fixes: shorten the title (71 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/; re-check of an open row; fixes: shorten the title (79 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-10 rechecked https://frenchyfab.com/french-bulldog-product-hub/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-10 rechecked https://frenchyfab.com/what-can-french-bulldogs-not-eat/; re-check of an open row; fixes: remove noindex; shorten the title (75 chars); serve GPTBot the full page (7367 chars); add to the sitemap
 - 2026-12-09 published https://frenchyfab.com/addressing-french-bulldog-stubbornness/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-09 published https://frenchyfab.com/agility-training-for-active-french-bulldogs/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-09 published https://frenchyfab.com/french-bulldog-diet-for-seniors/; indexing: GSC inspection queued for 2026-12-11

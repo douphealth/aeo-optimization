@@ -1,3 +1,8 @@
+- 2026-12-10 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
+- 2026-12-10 rechecked https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; re-check of an open row; fixes: add Article/BlogPosting schema
+- 2026-12-10 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-10 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-10 rechecked https://micegoneguide.com/mouse-elimination-plan/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
 - 2026-12-05 GSC inspection of https://micegoneguide.com: indexed
 - 2026-12-05 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
 - 2026-12-05 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed

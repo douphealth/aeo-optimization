@@ -8,7 +8,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 150 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
-- Open actions: 12
+- Open actions: 11
 - Google index: 30/161 sitemap URLs indexed (19%) · 32 crawled-not-indexed · 71 discovered · 28 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 0 clicks · 65 impressions · position 15.1 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -20,11 +20,11 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | 157 | Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
 | 284 | put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy | crawler monitor | owner | open | 2026-12-08 |  |
 | 231 | robots.txt on frenchyfab.com opts Google-Extended (150 of 150 sitemap paths), Applebot-Extended (150 of 150 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
-| 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | owner | open | 2026-12-10 |  |
+| 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-wipes-for-french-bulldog-skin-folds/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 222 | set an og:image on 1 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 149 | shorten the title on 5 new/updated page(s), e.g. /french-bulldog-genetic-testing-complete-guide/ | publish-to-index | owner | open | 2026-12-01 |  |
-| 290 | shorten the meta description on 4 new/updated page(s), e.g. /french-bulldog-instagram-stars/ | publish-to-index | agent | open | 2026-12-09 |  |
+| 149 | shorten the title on 5 new/updated page(s), e.g. /what-can-french-bulldogs-not-eat/ | publish-to-index | owner | open | 2026-12-01 |  |
+| 290 | shorten the meta description on 4 new/updated page(s), e.g. /what-do-french-bulldogs-usually-die-from/ | publish-to-index | agent | open | 2026-12-09 |  |
 | 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | grouped | open | 2026-11-28 |  |
 | 20 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /cost-of-owning-a-french-bulldog/ | monetization | grouped | open | 2026-11-28 |  |
 | 277 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
@@ -100,6 +100,20 @@ Non-overlapping estimate: **+0 organic clicks a month** across 32 pages after co
 
 ## Changelog
 
+- 2026-12-10 published https://frenchyfab.com/crate-training-french-bulldog-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://frenchyfab.com/french-bulldog-puppy-care/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://frenchyfab.com/owning-a-french-bulldog-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-10 published https://frenchyfab.com/; indexing: GSC inspection queued for 2026-12-11
+- 2026-12-10 GSC inspection of https://frenchyfab.com/french-bulldog-heat-cycle-guide/: Discovered - currently not indexed
+- 2026-12-10 rechecked https://frenchyfab.com/are-french-bulldogs-hypoallergenic/; re-check of an open row; fixes: shorten the title (67 chars); shorten the meta description (196 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/french-bulldog-winter-care-bible/; re-check of an open row; fixes: shorten the meta description (166 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/; re-check of an open row; fixes: shorten the meta description (174 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-10 rechecked https://frenchyfab.com/best-dog-foods-for-french-bulldogs/; re-check of an open row; fixes: shorten the title (71 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/; re-check of an open row; fixes: shorten the title (79 chars)
+- 2026-12-10 rechecked https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-10 rechecked https://frenchyfab.com/french-bulldog-product-hub/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-10 rechecked https://frenchyfab.com/what-can-french-bulldogs-not-eat/; re-check of an open row; fixes: remove noindex; shorten the title (75 chars); serve GPTBot the full page (7367 chars); add to the sitemap
 - 2026-12-09 published https://frenchyfab.com/addressing-french-bulldog-stubbornness/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-09 published https://frenchyfab.com/agility-training-for-active-french-bulldogs/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-09 published https://frenchyfab.com/french-bulldog-diet-for-seniors/; indexing: GSC inspection queued for 2026-12-11
@@ -166,21 +180,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 32 pages after co
 - 2026-12-03 recovered https://frenchyfab.com/creating-safe-environment-french-bulldog/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
 - 2026-12-03 recovered https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
 - 2026-12-03 recovered https://frenchyfab.com/french-bulldog-family-integration-protocol/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/puppy-proofing-your-home-a-french-bulldog-owners-checklist/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/preventing-joint-issues-in-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/best-grooming-tools-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/best-brushes-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-overheating-playbook/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/frenchie-homemade-dog-food-recipes/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-socialization-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/owning-a-french-bulldog-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-care-guide/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: set an og:image from the page, not the site logo
-- 2026-12-03 recovered https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: set an og:image from the page, not the site logo
-- 2026-12-03 recovered https://frenchyfab.com/best-dog-foods-for-french-bulldogs/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected; fixes: shorten the title (71 chars)
-_… 83 older lines in data/sections/frenchyfab.com/_
+_… 97 older lines in data/sections/frenchyfab.com/_
 
 ## Entity audit
 
