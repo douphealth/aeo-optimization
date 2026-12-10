@@ -1098,7 +1098,7 @@ def test_rr2_an_owner_edit_of_the_paragraph_after_the_draft_makes_it_stale_and_i
 def test_rr3_a_disclosure_stating_an_amount_stays(s):
     assert not T.high_confidence(s) and not T.companion(s) and not T.unattributed(s)
     raw = _filled(_para(f"{s} The free plans are good enough for most readers who start out with these tools today."))
-    assert T.claim_plan(raw, "Tools guide") == {"edits": [], "why": "", "owner": []}
+    assert T.claim_plan(raw, "Tools guide") == {"edits": [], "why": T.NO_CLAIM, "owner": []}     # v15: a refusal says why
 
 
 GROUND_PAGE = ("Lilies are toxic to cats, not dogs. Snap traps are the fastest way to catch mice in a garage. "
@@ -1213,7 +1213,7 @@ def test_rr_nit_lead_ins_and_stranded_questions_go_ordinary_advice_stays(par, go
 def test_rr_nit_a_first_hand_product_purchase_is_experience_and_stays(s):
     assert not T.high_confidence(s) and not T.companion(s) and not T.unattributed(s)
     raw = _filled(_para(f"{s} The free plans are good enough for most readers who start out with these tools today."))
-    assert T.claim_plan(raw, "Espresso at home") == {"edits": [], "why": "", "owner": []}
+    assert T.claim_plan(raw, "Espresso at home") == {"edits": [], "why": T.NO_CLAIM, "owner": []}
 
 
 def test_rr_nit_a_product_summary_with_no_draft_room_waits_30_days(home):

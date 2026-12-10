@@ -236,3 +236,97 @@ def test_a_shorten_the_title_row_says_how_many_pages_seo_title_takes_and_why_not
     assert text.startswith("seo_title takes 1 of 4 page(s)")
     assert "1 nothing missing or cut off only by a brand suffix" in text and "1 no Search Console impression in 28 days" in text
     assert "1 not in the crawler's audit" in text and "50+" not in text
+
+
+# ---------------- C25.4: Tier A remembers a post with no removable claim ----------------
+
+from tests.test_tier_a import FakeWP as TaWP, _ctx as ta_ctx       # noqa: E402
+from tests.test_tier_a import home as ta_home                      # noqa: E402,F401  (fixture)
+from aeo.modules import tier_a as T                                # noqa: E402
+
+TA_URL = "https://ex.com/quoted-claim/"
+# a first-person money claim in a paragraph that holds an image: Tier A never cuts there
+QUOTED = ("<!-- wp:paragraph -->\n<p>" + " ".join(["Plain sentences about tools for a small blog that help readers."] * 6)
+          + "</p>\n<!-- /wp:paragraph -->\n<!-- wp:paragraph -->\n<p><img src=\"https://ex.com/a.jpg\" alt=\"x\"> I earned "
+          "$5,000 last month with this tool. It took a while to get there.</p>\n<!-- /wp:paragraph -->")
+
+
+def _corpus(modified: str, raw: str):
+    from aeo import corpus
+    corpus.save("ex.com", {"version": corpus.VERSION, "domain": "ex.com", "posts": {"posts:21": {
+        "kind": "posts", "id": 21, "link": TA_URL, "modified": modified, "hash": corpus.content_hash(raw)}}})
+
+
+class CountingWP(TaWP):
+    reads: list = []
+
+    def find(self, url):
+        CountingWP.reads.append(url)
+        return super().find(url)
+
+
+def test_a_post_with_no_removable_claim_is_read_once_until_it_changes(ta_home, monkeypatch):
+    from aeo import wp as wpmod
+    from aeo import quality
+    TaWP.posts = {TA_URL: {"id": 21, "kind": "posts", "raw": QUOTED, "link": TA_URL, "title": "Tools", "modified": "2026-11-01T00:00:00"}}
+    CountingWP.reads = []
+    monkeypatch.setattr(wpmod, "WordPress", CountingWP)
+    monkeypatch.setattr(quality, "refresh_targets", lambda d: [{"url": TA_URL, "title": "Tools", "claims": [{"kind": "money"}]}])
+    _corpus("2026-11-01T00:00:00", QUOTED)
+    T.run(ta_ctx(ta_home), ta_home.site, apply=True)
+    assert CountingWP.reads == [TA_URL] and TaWP.saves == []
+    plan = store.read_json(store.data("tier_a", "ex.com.json"), {})
+    assert plan["skipped"][0]["reason"].startswith("no removable claim: 1 claim sentence(s) sit where Tier A never cuts")
+    assert set(plan["timing"]) >= {"select", "reads", "plan", "writes", "posts_read", "seconds"} and plan["timing"]["posts_read"] == 1
+    # the next morning: same modified date, same content in the corpus cache -> not read again
+    out = T.run(ta_ctx(ta_home), ta_home.site, apply=True)
+    assert CountingWP.reads == [TA_URL] and out.get("tier_a_claims_remembered") == 1
+    assert out["tier_a_timing"]["posts_read"] == 0
+    # the owner edits the post (a new modified date in the cache): it is read again
+    _corpus("2026-12-09T08:00:00", QUOTED + "<p>new</p>")
+    T.run(ta_ctx(ta_home), ta_home.site, apply=True)
+    assert CountingWP.reads == [TA_URL, TA_URL]
+
+
+def test_without_the_corpus_cache_nothing_is_known_unchanged(ta_home):
+    T.remember_no_claim("ex.com", TA_URL, {"modified": "2026-11-01T00:00:00", "raw": QUOTED}, "x", DAY)
+    assert T.current_versions("ex.com") == {}
+    assert not T._unchanged(T.no_claim_memory("ex.com", DAY)[norm_url(TA_URL)], None)
+    # a rules change or 30 days forget the verdict
+    assert T.no_claim_memory("ex.com", DAY + timedelta(days=T.NO_CLAIM_DAYS + 1)) == {}
+
+
+@pytest.mark.parametrize("raw,why", [
+    ("<p>" + " ".join(["Plain sentences about tools for a small blog that help readers."] * 6) + "</p>", "NO_CLAIM"),
+    (QUOTED, "NO_CLAIM_PLACE"),
+])
+def test_claim_plan_always_says_why_it_removes_nothing(raw, why):
+    cp = T.claim_plan(raw, "Tools")
+    assert cp["edits"] == [] and cp["why"].startswith("no removable claim"), cp
+    assert cp["why"] == (T.NO_CLAIM if why == "NO_CLAIM" else T.NO_CLAIM_PLACE.format(n=1))
+
+
+def test_a_summary_only_page_whose_title_asks_nothing_is_not_read(ta_home, monkeypatch):
+    from aeo import wp as wpmod
+    from aeo import quality
+    url = "https://ex.com/tool-list/"
+    TaWP.posts = {url: {"id": 22, "kind": "posts", "raw": QUOTED, "link": url, "title": "Tool List", "modified": "2026-11-01T00:00:00"}}
+    CountingWP.reads = []
+    monkeypatch.setattr(wpmod, "WordPress", CountingWP)
+    monkeypatch.setattr(quality, "refresh_targets", lambda d: [])
+    store.write_json(store.data("audit", "ex.com.json"), {url: {"url": url, "kind": "article", "status": 200, "title": "Tool List",
+                     "h1": "Tool List", "question": "", "issues": [{"code": "no_direct_answer"}], "impressions": 30}})
+    monkeypatch.setattr(T, "extractive", lambda ctx: True)      # no-AI mode: the extractive quick answer
+    ctx = ta_ctx(ta_home)
+    T.run(ctx, ta_home.site, apply=True)
+    assert CountingWP.reads == []
+    assert norm_url(url) in T.summary_failures("ex.com", DAY)
+
+
+def test_the_refresh_record_carries_a_timing_breakdown(ta_home, monkeypatch):
+    from aeo.modules import refresh as R
+    monkeypatch.setattr(T, "run", lambda ctx, site, **kw: {"tier_a_timing": {"select": 0.1, "reads": 0.0, "plan": 0.0,
+                                                                            "writes": 0.0, "posts_read": 0, "seconds": 0.1}})
+    monkeypatch.setattr(T, "enabled", lambda ctx, site: True)
+    out = R.run(ta_ctx(ta_home), ta_home.site, apply=False, tier_a=True)
+    assert "tier_a" in out["timing"] and out["tier_a_timing"]["posts_read"] == 0

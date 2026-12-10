@@ -1985,7 +1985,10 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
     # (gearuptofit's listing took 183 s of the 2026-12-09 morning)
     posts: list[dict] | None = None
     tier_scan = tier_on and apply and not TA.held(ctx, site) and _scan_stale(site.domain, ctx.day)
+    import time as _time
+    timing: dict = {}              # v15 (C25.4): where the step's time went on this site, in seconds
     if site.wordpress and ((draft_new and not held and ctx.drafter.available) or tier_scan):
+        t0 = _time.monotonic()
         try:
             from .. import quality
             posts = []
@@ -1994,6 +1997,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
         except Exception as exc:   # a failed scan leaves the last findings in place; drafting goes on without it
             posts = None
             ctx.log(f"[{site.domain}] content checks failed: {type(exc).__name__}: {str(exc)[:160]}")
+        timing["content_scan"] = round(_time.monotonic() - t0, 1)
     budget = drafts_per_day(ctx.cfg) - drafted_today(items, ctx.day)
     will_draft = draft_new and not held and ctx.drafter.available
     deferred: list[dict] = []
@@ -2001,12 +2005,16 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
         # the refresh drafts (Tier B) come first within drafts_per_day: Tier A's owner drafts are written after them,
         # in what is left, and plan with room for what the refresh drafting is expected to take
         reserve = min(max(0, budget), len(draft_order(site, ctx.day, items))) if will_draft else 0
+        t0 = _time.monotonic()
         try:
             for k, v in TA.run(ctx, site, apply=apply, posts=posts, reserve=reserve, deferred=deferred).items():
                 out[k] = v
         except Exception as exc:   # Tier A never stops the refresh step; its records are saved as they go
             out["tier_a_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
             ctx.log(f"[{site.domain}] tier A FAILED: {out['tier_a_error']}")
+        timing["tier_a"] = round(_time.monotonic() - t0, 1)
+    if timing:
+        out["timing"] = timing
         items = load(site.domain)
         budget = drafts_per_day(ctx.cfg) - drafted_today(items, ctx.day)
     if will_draft:   # ctx.drafter.available is a property, not a method
