@@ -43,7 +43,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 
-from . import control, coord, http, masterdoc, notify, store, wake
+from . import control, coord, http, masterdoc, notify, priority, store, wake
 from .config import load
 from .llm import Drafter, has_credentials
 from .modules import Ctx
@@ -758,6 +758,14 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
     if current:
         # close what a module re-evaluated and no longer finds: only the (source, site) pairs it reported (C6)
         summary["swept"] = store.sweep(current, day)
+    if summary["steps"] and sites:
+        # v15 (C25.6): routing once more after every step, so a row a later step raised (entity, publish-index, gsc...)
+        # has its executor, priority, value and group today, not at tomorrow's standup
+        t = time.monotonic()
+        try:
+            summary["routed"] = {**priority.apply(cfg, day, list(sites)), "seconds": round(time.monotonic() - t, 1)}
+        except Exception as exc:   # never a reason to fail the run: tomorrow's standup routes again
+            ctx.log(f"routing after the run skipped: {type(exc).__name__}: {exc}")
     masterdoc.render_all(cfg, cfg.sites, day)
     if cmd in WRITES or any(s in WRITES for s in steps):
         try:   # per-run artefacts nothing reads, past their window (C13.D); never a reason to fail the run

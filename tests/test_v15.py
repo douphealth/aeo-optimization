@@ -409,3 +409,41 @@ def test_link_job_keeps_the_related_verdict_only_when_no_post_reached_related_mi
                          rel=Relevance(corpus), related={"used": set(), "left": 3})
     assert rec["result"] == "skipped" and "Related line: 0 post(s)" in rec["detail"]
     assert set(rec["related_verdict"]["near"]) == set(corpus) and rec["related_verdict"]["best"] < fixer.RELATED_MIN
+
+
+# ---------------- C25.6: routing after every run; one cross-site row for the canonical facts ----------------
+
+from aeo import cli, notify, routing                                  # noqa: E402
+from tests.test_ops_indexation import home as ops_home, _record_steps  # noqa: E402,F401  (fixture)
+
+
+def _canon_row(i: int, domain: str) -> dict:
+    from aeo.modules.entity import CANON_MISSING
+    return {"id": i, "site": domain, "action": CANON_MISSING, "source": "entity audit", "owner": "owner", "status": "open",
+            "added": "2026-12-10", "done": "", "link": f"https://{domain}/", "evidence": "", "impact": 15.0,
+            "key": f"entity canonical missing {domain}", "executor": "owner", "priority": "P3", "value": 0}
+
+
+def test_canonical_facts_rows_of_every_site_are_one_owner_row():
+    rows = [_canon_row(1, "a.com"), _canon_row(2, "b.org"), _canon_row(3, "c.net")]
+    out = routing.regroup(rows, "owner", DAY, scope={"a.com"})          # a cross-site group whatever the scope
+    lead = [r for r in rows if r.get("source") == "group:entity-facts"]
+    assert out["groups"] == 1 and len(lead) == 1
+    assert lead[0]["executor"] == "owner" and lead[0]["owner"] == "owner" and lead[0]["members"] == [1, 2, 3]
+    assert lead[0]["action"].startswith("Canonical brand facts for 3 sites")
+    assert all(r["grouped_into"] == lead[0]["id"] and r["owner"] == "grouped" for r in rows[:3])
+    # facts set on two sites: their rows close, the group dissolves and the last row is the owner's again
+    rows[0]["status"] = rows[1]["status"] = "done"
+    routing.regroup(rows, "owner", DAY)
+    assert lead[0]["status"] == "done" and rows[2]["owner"] == "owner" and "grouped_into" not in rows[2]
+
+
+def test_every_run_routes_the_rows_its_steps_raised(ops_home, monkeypatch):
+    calls = _record_steps(monkeypatch)
+    seen = []
+    monkeypatch.setattr(cli.priority, "apply", lambda cfg, day, sites=None, gaps=None: seen.append(
+        (str(day), sorted(s.domain for s in sites), len(calls))) or {"closed": 0})
+    assert cli.main(["autopilot", "--slot", "morning", "--no-post", "--no-fix"]) == 0
+    assert seen and seen[-1][2] == len(calls) and seen[-1][1] == ["a.com", "b.com"]    # after the last step
+    rec = store.read_json(store.data("runs", "2026-12-03-morning.json"))
+    assert rec["routed"]["closed"] == 0 and "seconds" in rec["routed"]

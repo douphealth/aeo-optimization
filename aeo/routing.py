@@ -53,8 +53,12 @@ GROUP_TEXT = {
                "video, own evidence); the engine cannot write experience",
     "helper": "Install the AEO helper on {site} (dispatch `aeo helper`): {n} engine fixes wait for it",
     "bulk-dates": "Watch: bulk sitemap-date changes without an engine save on {n} sites; no date is moved to look fresh",
+    "entity-facts": "Canonical brand facts for {n} sites (an entity block in sites.yaml: description, founder, "
+                    "founding_year, sameAs): only you know them; the entity audit compares nothing until they are set",
 }
 WATCH_GROUPS = ("bulk-dates",)
+# one row for the whole portfolio (v15, C25.6): watch groups, and the owner's canonical-facts ask on every site
+CROSS_SITE = WATCH_GROUPS + ("entity-facts",)
 
 
 # ---------------- kinds ----------------
@@ -297,6 +301,8 @@ def group_of(r: dict) -> str | None:
         return "bulk-dates"
     if r.get("executor") != "owner" or src.startswith("group:"):
         return None
+    if src == "entity audit" and text.startswith("canonical facts missing"):
+        return "entity-facts"       # facts only the owner has: one ask for every site (v15)
     content = src.startswith(CONTENT_SOURCES) or (src in ("refresh", "updates") and bool(FIRST_HAND.search(text)))
     if r.get("held") and not content:     # a held content row still belongs to the site's backlog (it stays held)
         return None
@@ -318,7 +324,7 @@ def _lead_text(name: str, site: str, members: list[dict]) -> str:
         first = lift or base or members[0]
         return f"{first['action']} (one ask for the noindexed-post population; {len(members)} rows merged)"
     sites = sorted({str(m.get("site")) for m in members})
-    return GROUP_TEXT[name].format(n=len(sites) if name in WATCH_GROUPS else len(members), site=site)
+    return GROUP_TEXT[name].format(n=len(sites) if name in CROSS_SITE else len(members), site=site)
 
 
 def _evidence(members: list[dict]) -> str:
@@ -342,14 +348,14 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
         if r.get("status") == "done":
             continue
         g = group_of(r)
-        if g and (g in WATCH_GROUPS or inside(str(r.get("site")))):
-            site = "*" if g in WATCH_GROUPS else str(r.get("site"))
+        if g and (g in CROSS_SITE or inside(str(r.get("site")))):
+            site = "*" if g in CROSS_SITE else str(r.get("site"))
             want.setdefault((g, site), []).append(r)
     leads = {}
     for r in rows:
         name = str(r.get("source", ""))[6:]
         if r.get("status") != "done" and str(r.get("source", "")).startswith("group:"):
-            if name in WATCH_GROUPS:
+            if name in CROSS_SITE:
                 leads[(name, "*")] = r
             elif inside(str(r.get("site"))):
                 leads[(name, str(r.get("site")))] = r
@@ -396,7 +402,7 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
         lead["evidence"] = (str(lead.get("evidence") or "") + f" · done: group dissolved on {day_s} (fewer than 2 open members)").strip(" ·")
         out["dissolved"] += 1
     for r in rows:
-        if r.get("grouped_into") and id(r) not in grouped_ids and (inside(str(r.get("site"))) or group_of(r) in WATCH_GROUPS):
+        if r.get("grouped_into") and id(r) not in grouped_ids and (inside(str(r.get("site"))) or group_of(r) in CROSS_SITE):
             r.pop("grouped_into", None)
             if r.get("owner") == "grouped":
                 r["owner"] = owner
