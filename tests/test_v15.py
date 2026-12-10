@@ -447,3 +447,75 @@ def test_every_run_routes_the_rows_its_steps_raised(ops_home, monkeypatch):
     assert seen and seen[-1][2] == len(calls) and seen[-1][1] == ["a.com", "b.com"]    # after the last step
     rec = store.read_json(store.data("runs", "2026-12-03-morning.json"))
     assert rec["routed"]["closed"] == 0 and "seconds" in rec["routed"]
+
+
+# ---------------- C25.7: a page walled for this runner (plantastichaven's 403) ----------------
+
+from aeo.http import Fetched                                                   # noqa: E402
+from tests import test_fixer_v4 as V4                                          # noqa: E402
+
+WALL = Fetched(url="https://example.com/snake/", status=403, final_url="https://example.com/snake/",
+               text="<html><head><title>Just a moment...</title></head></html>", headers={"server": "cloudflare"})
+
+
+def test_meta_trim_on_a_walled_page_compares_with_a_recent_crawl_and_is_confirmed_in_the_stored_field(tmp_path, monkeypatch):
+    wp = V4.FakeWP([V4._post(4, "snake", "<p>x</p>")], meta={4: {"title": "", "description": V4.LONG}})
+    V4._setup(tmp_path, monkeypatch, wp, lambda u: WALL)
+    row = {"url": "https://example.com/snake/", "demand": 3, "issues": [], "meta_description": V4.LONG, "status": 200,
+           "checked": str(V4.DAY - timedelta(days=5))}
+    store.write_json(store.data("audit", "example.com.json"), {"example.com/snake": row})
+    rec = fixer.run(V4._ctx(), V4.SITE, apply=True)["log"][0]
+    assert rec["result"] == "live" and rec["verified_by"] == "rest_seo_meta" and "walled for this runner" in rec["detail"]
+    assert wp.meta_saved == [(4, None, V4.SHORT, True)]
+
+
+@pytest.mark.parametrize("checked,status,served", [(20, 200, None), (5, 403, None), (5, 200, "Another text from a template.")])
+def test_meta_trim_on_a_walled_page_without_a_matching_recent_crawl_is_skipped_not_deferred(tmp_path, monkeypatch, checked, status, served):
+    wp = V4.FakeWP([V4._post(4, "snake", "<p>x</p>")], meta={4: {"title": "", "description": V4.LONG}})
+    V4._setup(tmp_path, monkeypatch, wp, lambda u: WALL)
+    row = {"url": "https://example.com/snake/", "demand": 3, "issues": [], "meta_description": served or V4.LONG,
+           "status": status, "checked": str(V4.DAY - timedelta(days=checked))}
+    if served:       # the audit still lists it as long: the field is long too, the page serves another text
+        row["meta_description"] = served + " " + V4.LONG
+    store.write_json(store.data("audit", "example.com.json"), {"example.com/snake": row})
+    rec = fixer.run(V4._ctx(), V4.SITE, apply=True)["log"][0]
+    assert rec["result"] == "skipped" and wp.meta_saved == []
+    assert fixer.plan(V4._ctx(), V4.SITE, ["meta_trim"]) == []          # stored: waits RETRY_SKIPPED_AFTER_DAYS, not every run
+
+
+def test_meta_trim_still_defers_on_a_real_error(tmp_path, monkeypatch):
+    wp = V4.FakeWP([V4._post(4, "snake", "<p>x</p>")], meta={4: {"title": "", "description": V4.LONG}})
+    V4._setup(tmp_path, monkeypatch, wp, lambda u: Fetched(url=u, status=503, final_url=u, text="busy"))
+    store.write_json(store.data("audit", "example.com.json"), {"example.com/snake": {
+        "url": "https://example.com/snake/", "demand": 3, "issues": [], "meta_description": V4.LONG, "status": 200, "checked": str(V4.DAY)}})
+    assert fixer.run(V4._ctx(), V4.SITE, apply=True)["log"][0]["result"] == "deferred"
+
+
+@pytest.mark.parametrize("fix,after,stored,ok", [
+    ("seo_description", {"description": "New words."}, {"title": "", "description": "New words."}, True),
+    ("seo_title", {"title": "A title"}, {"title": "Another", "description": ""}, False),
+    ("meta_trim", {"description": "Cut."}, {"title": "", "description": "Cut."}, True),
+    ("seo_title", {"title": "%%title%% x"}, {"title": "%%title%% x", "description": ""}, False)])   # a template: never
+def test_a_walled_seo_field_save_is_confirmed_in_the_stored_field(home, monkeypatch, fix, after, stored, ok):
+    D = "example.com"
+    store.write_json(store.data("fixes", f"{D}.json"), [
+        {"date": "2026-12-07", "url": "https://example.com/a/", "fix": fix, "result": "unverified", "post_id": 5, "kind": "posts",
+         "after": after, "detail": "written"}])
+    monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: WALL)
+    wp = SimpleNamespace(get_seo_meta=lambda kind, pid: stored)
+    out = fixer.recheck_stored(Site(domain=D, name="E", wordpress=True), DAY, wp=wp)
+    rec = store.read_json(store.data("fixes", f"{D}.json"))[0]
+    assert (rec["result"] == "live") is ok and (rec.get("verified_by") == "rest_seo_meta") is ok and out["live"] == int(ok)
+
+
+def test_the_same_runs_recheck_uses_wordpress_when_the_page_is_walled(monkeypatch):
+    monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: WALL)
+    monkeypatch.setattr(fixer, "RECHECK_AFTER", 0)
+    rec = {"url": "https://example.com/a/", "fix": "internal_links", "target": "https://example.com/t/", "post_id": 5,
+           "kind": "posts", "result": "saved", "detail": "saved"}
+    wp = SimpleNamespace(rendered=lambda kind, pid: page('<p>see <a class="aeo-link" href="https://example.com/t/">t</a></p>'))
+    fixer.recheck([rec], 0.0, wp=wp)
+    assert rec["result"] == "live" and rec["verified_by"] == "rest_rendered"
+    other = {**rec, "result": "saved", "detail": "saved"}
+    fixer.recheck([other], 0.0)                         # without WordPress: unverified, as before
+    assert other["result"] == "unverified"

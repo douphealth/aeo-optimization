@@ -103,6 +103,7 @@ RECHECK_STORED = 30       # earlier saves left saved/unverified, checked again p
 RECHECK_SAVED_DAYS = 14   # ...once a day, for this many days after the save (v14: not once and never again)
 # fixes whose change is in the post body: when the public page is walled for this runner, WordPress's own rendered
 # content (authenticated REST, never a cached copy) shows whether the change is there (C24.K)
+SERVED_FRESH_DAYS = 14          # meta_trim on a walled page: the crawl that read the served description is this recent
 WALL_STATUS = (401, 403, 429)    # answers that mean "not for this runner", never the page's own state
 BODY_FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "internal_redirect", "internal_404")
 STORED_FLOOR = 30.0       # seconds recheck_stored may still start GETs after the site's budget is spent
@@ -710,7 +711,8 @@ def meta_jobs(ctx: Ctx, rows: dict, fixes: list[dict]) -> list[dict]:
     for r in sorted(rows.values(), key=lambda r: -(r.get("demand") or 0)):
         k = norm_url(r.get("url") or "")
         if len(_plain(r.get("meta_description"))) > DESC_MAX and k not in waiting and k not in done and k not in owner:
-            out.append({"url": r["url"], "fix": "meta_trim", "row": {}})
+            out.append({"url": r["url"], "fix": "meta_trim", "row": {},
+                        "served": {k: r.get(k) for k in ("meta_description", "checked", "status")}})
     return out
 
 
@@ -1836,11 +1838,26 @@ def meta_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: 
         rec["detail"] = f"the description is already {len(_plain(desc))} characters"
         return rec
     live = fetch_as(busted(url), "Googlebot")
+    via = ""
     if why := _live_ok(live):
-        rec.update(result="deferred", detail=why)          # not a verdict on the page: tried again next run
-        return rec
-    if _plain(parse(url, live.text).meta_description) != _plain(desc):
-        rec["detail"] = "the page serves another description than the SEO field holds (template output or another plugin); not changed"
+        if not walled(live):
+            rec.update(result="deferred", detail=why)      # not a verdict on the page: tried again next run
+            return rec
+        # v15 (C25.7): walled for this runner (plantastichaven's 403) every run, so a deferral was forever. The
+        # crawler's own recent read of the page says what it serves; without one the skip waits like any other
+        served = job.get("served") or {}
+        since = str(ctx.day - timedelta(days=SERVED_FRESH_DAYS))
+        if served.get("status") != 200 or str(served.get("checked") or "") < since:
+            rec["detail"] = (f"{why}; no crawl of the page in the last {SERVED_FRESH_DAYS} days to compare the served "
+                             f"description with: not changed (tried again after {RETRY_SKIPPED_AFTER_DAYS} days)")
+            return rec
+        shown, via = served.get("meta_description"), (f" (the live page is walled for this runner: compared with the "
+                                                      f"crawl of {served.get('checked')})")
+    else:
+        shown = parse(url, live.text).meta_description
+    if _plain(shown) != _plain(desc):
+        rec["detail"] = ("the page serves another description than the SEO field holds (template output or another plugin); "
+                         "not changed" + via)
         return rec
     new = trim_description(desc)
     if not new:
@@ -1852,7 +1869,7 @@ def meta_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: 
         rec.update(result="planned", detail=f"would cut the meta description of post {post['id']} from {len(_plain(desc))} to {len(new)} characters")
         return rec
     rec["backup"] = _backup_json(site, post, ctx.day, "meta_trim", {"seo_meta": cur})
-    rec["post_id"] = post["id"]
+    rec["post_id"], rec["kind"] = post["id"], post["kind"]
     try:
         ok = wp.set_seo_meta(post["kind"], post["id"], description=new, keep_modified=True)
     except NoAccess:
@@ -1872,7 +1889,7 @@ def meta_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: 
         rec.update(result="error", detail="WordPress did not store the shortened description (refused, or its answer did not show it)")
         return rec
     kept = _kept(keep, post.get("modified"), wp)
-    rec.update(result="saved", detail=what + _date_note(keep, kept), kept_modified=kept)
+    rec.update(result="saved", detail=what + via + _date_note(keep, kept), kept_modified=kept)
     return rec
 
 
@@ -2559,7 +2576,8 @@ def judge(rec: dict, live) -> None:
         rec.update(result="saved", detail=f"{rec['detail']}; not visible on the live page yet, on a cache-bypassing fetch")
 
 
-def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS, until: float | None = None) -> None:
+def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS, until: float | None = None,
+            wp=None) -> None:
     """One pass over a site's saved pages after the batch: from RECHECK_AFTER seconds after the first save, re-fetch
     each as Googlebot past page caches (busted), `workers` at a time, and judge each. Every page is fetched once
     whatever the time; with `until` (fixer time) no retry starts after it (http.retry_budget): a page that did not
@@ -2576,6 +2594,9 @@ def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS,
     pages = dict(zip(urls, got))
     for rec in recs:
         judge(rec, pages[rec["url"]])
+        # v15 (C25.7): a page walled for this runner is judged on WordPress's own copy in the same run, not a day later
+        if rec["result"] == "unverified" and walled(pages[rec["url"]]) and (how := confirm_walled(rec, wp)):
+            rec.update(result="live", verified_by=how, detail=f"{rec['detail']}; confirmed in {WALLED_HOW[how]}")
 
 
 def _old_enough(rec: dict, now: datetime) -> bool:
@@ -2598,7 +2619,8 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     RECHECK_SAVED_DAYS days after the save (v14; it was once and never again). One that shows the change becomes live.
     When the public page cannot be judged from this runner (a bot wall: plantastichaven's Cloudflare answers 403) and
     `wp` (the logged-in WordPress) is given, a body fix is judged on WordPress's rendered content of the post
-    (authenticated REST, `verified_by` "rest_rendered"); SEO fields are judged on the public page only. With `until`
+    (authenticated REST, `verified_by` "rest_rendered") and an SEO field on the field the plugin stores (helper read,
+    "rest_seo_meta"; v15, confirm_walled). With `until`
     (fixer time) none is started after it, and those keep their place for the next run. Returns {"rechecked", "live",
     "rest"}."""
     now = now or datetime.now(timezone.utc)
@@ -2636,23 +2658,57 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
             rec.update(result="live", live_status=live.status, detail=f"{rec.get('detail', '')}; confirmed on a cache-bypassing fetch on {day}")
             up += 1
             continue
-        walled = is_challenge(live.status, live.headers or {}, live.text or "") or live.status in WALL_STATUS
         # only a bot wall sends the check to WordPress's own copy: a real error (500, 404, no answer) is the page's state
-        if why and walled and wp is not None and rec.get("fix") in BODY_FIXES and rec.get("post_id"):
-            html_ = rendered_content(wp, rec)
-            if html_ and visible(rec, html_):
-                rec.update(result="live", verified_by="rest_rendered",
-                           detail=f"{rec.get('detail', '')}; the public page is walled for this runner ({why}); confirmed in "
-                                  f"WordPress's rendered content of the post (authenticated REST) on {day}")
-                up += 1
-                rest += 1
-                continue
+        if why and walled(live) and (how := confirm_walled(rec, wp)):
+            rec.update(result="live", verified_by=how,
+                       detail=f"{rec.get('detail', '')}; the public page is walled for this runner ({why}); confirmed in "
+                              f"{WALLED_HOW[how]} on {day}")
+            up += 1
+            rest += 1
+            continue
         note = f"not confirmed on a cache-bypassing fetch on {day} ({why or 'change not on the page'})"
         # one note per record, the latest: a daily re-check must not grow the detail without end
         base = re.sub(r"; not confirmed on (?:a cache-bypassing fetch on )?\d{4}-\d{2}-\d{2} \([^)]*\)$", "", str(rec.get("detail", "")))
         rec["detail"] = f"{base}; {note}"
     store.write_json(p, history)
     return {"rechecked": len(done), "live": up, **({"rest": rest} if rest else {})}
+
+
+def walled(live) -> bool:
+    """The live page answered a bot wall for this runner (a challenge page, or 401/403/429), not its own state."""
+    return live is not None and (is_challenge(live.status, live.headers or {}, live.text or "") or live.status in WALL_STATUS)
+
+
+SEO_FIELD_FIXES = ("meta_trim", "seo_meta") + SEO_AUTO
+
+
+def confirm_walled(rec: dict, wp) -> str:
+    """When the public page is walled for this runner, WordPress's own copy decides (v14 for body fixes, v15 for SEO
+    fields, C25.7): a body fix (BODY_FIXES) on the post's rendered content read logged in ("rest_rendered"); an SEO
+    field (meta_trim, seo_meta, seo_title, seo_description) on the field the SEO plugin stores, read through the helper
+    (`get_seo_meta`, "rest_seo_meta"): every field the save wrote with text of its own must hold exactly that text.
+    Returns how it was confirmed, or "" (not confirmed: the record stays as it was)."""
+    if wp is None or not rec.get("post_id"):
+        return ""
+    if rec.get("fix") in BODY_FIXES:
+        html_ = rendered_content(wp, rec)
+        return "rest_rendered" if html_ and visible(rec, html_) else ""
+    if rec.get("fix") in SEO_FIELD_FIXES:
+        want = {f: v for f, v in (rec.get("after") or {}).items() if f in ("title", "description") and v and not TEMPLATE_VAR.search(v)}
+        read = getattr(wp, "get_seo_meta", None)
+        if not want or read is None:
+            return ""
+        try:
+            now = read(rec.get("kind") or "posts", int(rec["post_id"]))
+        except Exception:
+            return ""
+        if isinstance(now, dict) and all(_plain(now.get(f)) == _plain(v) for f, v in want.items()):
+            return "rest_seo_meta"
+    return ""
+
+
+WALLED_HOW = {"rest_rendered": "WordPress's rendered content of the post (authenticated REST)",
+              "rest_seo_meta": "the SEO plugin's stored field, read through the AEO helper"}
 
 
 def rendered_content(wp, rec: dict) -> str:
@@ -3132,7 +3188,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} {rec.get('detail', '')}")
     t_check = lap("saves", t_saves)
     if pending:
-        recheck(pending, first_save, workers=link_workers(site), until=max(deadline, time.monotonic() + RECHECK_RESERVE))
+        recheck(pending, first_save, workers=link_workers(site), until=max(deadline, time.monotonic() + RECHECK_RESERVE),
+                wp=wp if apply else None)
         for rec in pending:
             ctx.log(f"[{site.domain}] {rec['fix']:<11} {rec['result']:<8} {rec['url']} live check: HTTP {rec.get('live_status')}")
     if info:

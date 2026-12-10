@@ -1185,7 +1185,7 @@ def _validate(ctx: Ctx, site: Site, url: str, kinds: list[str], post_id) -> str:
 def write(ctx: Ctx, site: Site, wp, post: dict, recs: list[dict], fields_before: dict) -> list[dict]:
     """One helper write of every planned field of the page, with a backup and a live re-check; the fields go back at
     once when the page stops answering 200."""
-    from .fixer import _backup_json, judge
+    from .fixer import WALLED_HOW, _backup_json, confirm_walled, judge, walled
     values = {FIELD[r["fix"]]: r["after"][FIELD[r["fix"]]] for r in recs}
     backup = _backup_json(site, post, ctx.day, "seo_auto", {"before": fields_before, "after": values})
     at = store.now().isoformat(timespec="seconds")
@@ -1238,6 +1238,9 @@ def write(ctx: Ctx, site: Site, wp, post: dict, recs: list[dict], fields_before:
         r.update(kept_modified=kept, detail=f"SEO {FIELD[r['fix']]} written ({r['how']})"
                  + ("" if kept else "; modified date moved although the helper was asked to keep it"))
         judge(r, live)
+        # v15 (C25.7): a page walled for this runner (plantastichaven's 403) is judged on the stored field instead
+        if r["result"] == "unverified" and walled(live) and (how := confirm_walled(r, wp)):
+            r.update(result="live", verified_by=how, detail=f"{r['detail']}; confirmed in {WALLED_HOW[how]}")
         _put(site.domain, r)
     return recs
 
