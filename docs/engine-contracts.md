@@ -1403,8 +1403,8 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   matched "related" anywhere in a class, so the engine's `aeo-related` paragraph was stripped before links were
   collected and every Related-line save stayed `saved`. Classes and ids starting `aeo-` are never chrome or a
   related box. A related-posts plugin box (`related`, `relpost`, `yarpp`, `rp4wp` anywhere in a class or id) stays
-  out of the copy (words, intro, answerability) but its links stay in `Page.links` (the crawler's internal-link graph
-  and inlinks); chrome proper (menus, sidebars, share bars, comments, `nav`/`header`/`footer`/`aside`) is unchanged.
+  out of the copy (words, intro, answerability) and, since review R5, out of the link graph too (`related_links`);
+  chrome proper (menus, sidebars, share bars, comments, `nav`/`header`/`footer`/`aside`) is unchanged.
   `fixer.visible` for `internal_links` reads `content_links` (the copy only, the engine line included): a link only in a
   menu or a related box is never "live". Rebuilt from their backups, all 66 stored Related-line records (59 `saved`,
   5 `unverified`, 2 `live`) now show the link to the parse and to the link graph; the old parse showed none.
@@ -1489,3 +1489,10 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
   `fixes` not an object or `paused` not a list of domains raise `SettingsUnreadable`. The dashboard (`site._control`)
   shows a switched site's list as unknown (`null`, `fixes_unknown`, `fix_deltas`) when sites.yaml cannot be read,
   never the enables alone; its switches render as "unknown" and cannot be pressed.
+- **R5. Related-posts boxes are not the link graph** (`Page.related_links`; audit row `related_links`). v15 had put
+  plugin related-box links into `internal_links`, so pages linked only from such a box stopped counting as orphans
+  (links.py), posts whose box linked a target were never chosen as contextual-link sources, rotating boxes made
+  C6-swept orphan rows flap, and internal_404/internal_redirect tested plugin hrefs the fixer cannot edit. Their links
+  are now a separate list (at most 20 per audit row, display only): `internal_links`, `links`, `inlinks`, link sources
+  and the link checker use the page's own links, as before v15. The engine's own `aeo-related` line is copy and stays
+  in both.

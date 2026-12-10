@@ -49,12 +49,17 @@ def test_engine_related_line_is_seen_by_the_live_check_and_the_link_graph():
     assert fixer.visible(rec, got[0])
 
 
-def test_related_posts_boxes_stay_out_of_the_copy_but_their_links_count_in_the_graph():
+def test_related_posts_boxes_stay_out_of_the_copy_and_out_of_the_link_graph():
+    # review R5: plugin related boxes (often rotating, never editable by the fixer) must not make a page a non-orphan,
+    # a link source or a link-checker target: their links are kept apart in related_links
     box = f'<div class="yarpp yarpp-related"><a href="{P}/other/">Other post with a long title</a></div>'
     facts = parse(f"{P}/source/", page(FILLER + box))
     assert "Other post" not in facts.main_text
-    assert f"{P}/other/" in facts.internal_links          # a real link Google follows: not an orphan
-    assert f"{P}/other/" not in facts.content_links
+    assert f"{P}/other/" not in facts.internal_links and f"{P}/other/" not in facts.content_links
+    assert facts.related_links == [f"{P}/other/"]
+    # a link the copy also holds stays in the graph, and is not listed twice
+    both = parse(f"{P}/source/", page(FILLER + f'<p>See <a href="{P}/other/">other</a>.</p>' + box))
+    assert f"{P}/other/" in both.internal_links and both.related_links == []
     # an engine link is "live" only when the copy holds it: a related-posts box or a menu never stands in for it
     rec = {"fix": "internal_links", "url": f"{P}/source/", "target": f"{P}/other/"}
     assert not fixer.visible(rec, page(FILLER + box))

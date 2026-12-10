@@ -186,6 +186,8 @@ class PageFacts:
     question_headings: int = 0
     faq: list[QA] = field(default_factory=list)
     internal_links: list[str] = field(default_factory=list)   # the site's own links anywhere in the body (the link graph)
+    related_links: list[str] = field(default_factory=list)    # the site's own links in related-posts boxes (plugin
+    # output the fixer cannot edit, often rotating): shown, never part of the link graph (review R5)
     content_links: list[str] = field(default_factory=list)    # the site's own links in the copy (chrome and related boxes out)
     external_links: list[str] = field(default_factory=list)
     authority_links: int = 0     # external, non-affiliate, non-social links (citations)
@@ -396,7 +398,7 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
     p.question_headings = sum(1 for lvl, t in p.headings if lvl > 1 and (t.endswith("?") or QUESTION_START.match(t)))
 
     main = _main(soup)
-    related_hrefs: list[str] = []      # links in related-posts boxes: not copy, but links the graph counts
+    related_hrefs: list[str] = []      # links in related-posts boxes: neither copy nor the link graph (related_links)
     for t in [t for t in main.find_all(True) if _is_chrome(t)]:
         if not t.decomposed:
             if _chrome_kind(t) == "related":
@@ -458,11 +460,15 @@ def parse(url: str, html: str, status: int = 200, headers: dict | None = None) -
             external.add(href)
     in_main = {urljoin(url, a["href"]).split("#")[0] for a in main.find_all("a", href=True)}
     p.content_links = sorted(u for u in internal if u in in_main)
+    related = set()
     for raw in related_hrefs:
         href = urljoin(url, raw).split("#")[0]
         parts = urlsplit(href)
         if parts.scheme in ("http", "https") and parts.netloc.lower().removeprefix("www.") == host and not is_affiliate(href, host):
-            internal.add(href)
+            related.add(href)
+    # review R5: a related-posts box is plugin output (often rotating, never editable by the fixer): its links are kept
+    # apart, so orphans, link sources and the internal 404/redirect checks see the page's own links only, as before v15
+    p.related_links = sorted(related - internal)
     p.internal_links = sorted(internal)
     p.external_links = sorted(external)
     p.authority_links = sum(1 for u in external if u in in_main and not _social(u))

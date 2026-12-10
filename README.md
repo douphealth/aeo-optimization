@@ -15,7 +15,8 @@ The 2026-12-10 morning run took 1342 s (2725 s the day before). Its audit found 
 
 - **Related lines verify.** The engine's own `aeo-related` paragraph was read as a related-posts box and stripped, so
   59 saves stayed `saved` and 5 `unverified`. Engine classes are copy now; all 66 stored Related-line saves show the
-  link when re-checked against their backups, and the crawler's link graph counts them.
+  link when re-checked against their backups, and the crawler's link graph counts them. Related-posts plugin boxes
+  stay out of the graph (`related_links`, display only): they never close an orphan or link-source row.
 - **Dashboard switches are changes, not copies.** `control/settings.json` keeps the owner's per-site enables and
   disables on top of `sites.yaml`; plantastichaven.com gets back the five kinds added to sites.yaml since 12-04.
 - **SEO fields on pages Google shows.** A missing or cut-off title or description needs one page impression in 28
