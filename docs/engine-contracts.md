@@ -1678,3 +1678,62 @@ report, a 403 or no sessions say nothing about the setup and leave it open).
 ### C27.J Low-value group (`routing.low_value`, `GROUP_MIN`)
 Owner rows at P3/P4 with no value go into one per-site `group:low-value` row once a site has 3; members stay open,
 the engine decides none of them (C24 rules: group rows never delete members).
+
+## C28 Engine v19: findings to verified live outcomes (2026-12-11)
+
+Evidence: the committed run records of 2026-12-10/11, `data/fixes/*.json`, `data/execution/*.json`, `data/prepared/`,
+`data/actions.json`. Every rule below has a test in `tests/test_v19.py` that fails on c0fb77f.
+
+### C28.A A fetch that ends on another page judges nothing (`fixer.served_elsewhere`, `judge`, `recheck_stored`)
+When the cache-bypassing fetch of a record's address follows a redirect to a different page (`final_url`, compared with
+`norm_url` after the `aeo_nc` cache parameter is removed), the saved post is not what visitors see: the record stays
+`saved` (never `live`), carries `served_elsewhere: <final address>` and its detail names the redirect instead of
+"change not on the page". An unwrap (`internal_404` with only `left` counts) can no longer read live on another page.
+Trailing-slash and scheme/www variants are the same page.
+
+### C28.B Re-check slots for older saves (`fixer.recheck_stored`)
+Of `RECHECK_STORED` (30) GETs a run, at most two thirds go to saves never re-checked; the rest go to saves re-checked
+before, least recently first, so a day of new saves cannot starve older ones until their `RECHECK_SAVED_DAYS` window
+closes (plantastichaven 2026-12-10 and 12-11: 30 new records took all 30 slots; three faq_schema saves were last
+looked at on 12-06). With fewer of either kind, the other takes the free slots.
+
+### C28.C The owner's unlink is an undo (`fixer.unlink`, `undone_links`, `is_undone`, `outcomes`)
+- `unlink` records `live` when the cache-bypassing fetch shows no engine link to the target, else `saved`; `unlink` is in
+  `RECHECKABLE` (`visible`: no engine link to the target left), so a cached copy is looked at again.
+- An `internal_links` record whose (source, target) an unlink at or after its date removed is undone: never re-checked,
+  never counted in `outcomes.verification`, counted as `rolled_back` in `outcomes.failures` (derived from the fixes log
+  at read time; no record is rewritten). A link added again after the unlink counts as a write.
+- `outcomes.verification` leaves `UNDO_FIXES` (`unlink`) out: an undo is not a write.
+
+### C28.D Prepared reports cover the whole row (`execute._batch`, `_merged`, `_uncovered`)
+`prepare.og_image`, `prepare.one_h1`, `prepare.article_schema` and `prepare.seo_title` prepare at most
+`MAX_PAGES_PER_ROW` (20) URLs a run, but no longer stop there: the URLs the row's report does not cover come first, the
+report keeps the items already made (each with `checked`, the day) and drops URLs the row no longer lists; once every URL
+is covered the oldest-checked are refreshed. The execution record carries `covered` and `of` (the row's URL count). A
+result younger than `RESULT_TTL_DAYS` runs again the next day when `covered < of` or the row now lists another number of
+URLs (gearuptofit #27: 20 of 367 titles prepared and nothing more for 7 days). The summary says "N of M page(s) covered
+so far, K next run". Still read-only; every title stays one owner decision per URL.
+
+### C28.E A group row carries every member's findings (`routing.regroup`, `member_view`, dashboard `preparedButton`)
+`member_rows[*].prepared` is each member's report; a group whose members have more than one report carries
+`prepared_all` (member order) besides `prepared` (the first, as before). The dashboard shows one "Inspect <site>" button
+per report (text nodes only; CSP unchanged). group:entity-facts held nine sites' reports and showed gearuptofit's alone.
+
+### C28.F Helper-gated hygiene fixes follow the helper (`sites.yaml`)
+meta_trim, internal_redirect and internal_404 wait only for the helper keeping modified dates. The helper answers on
+gearuptofit.com and efficientgptprompts.com since 2026-12-10 (`data/helper/*-status.json`; the 12-11 fix step saved with
+`keep_modified: true` on both), so both lists carry them: rows #30 (internal_404), #232 and #234 (meta_trim) route to
+their registered `fix:` handlers (owner-visible 54 -> 51 on the committed queue). prune_noindex and consolidate are not
+switched on by the engine there: the owner adds them (both sites are under 50% indexed; prune reports 22 pages it would
+noindex on efficientgptprompts.com).
+
+### C28.G Slowest site first (`cli.slowest_first`)
+A parallel step (`PARALLEL_STEPS`, 4 sites at once) starts its sites in descending order of their seconds in the newest
+run record (of the last `LAST_RUNS_READ`) that ran the step, then config order; results stay in config order. The 12-11
+records show the slowest site starting last decided the wall time (publish-index: mysticaldigits began 39 s in and ran
+153 s of the step's 193 s).
+
+### C28.H publish-index inside the shared URL Inspection quota (`publish_index.run` `inspect_due`)
+Inside a run with a coordinator, publish-index asks only for `coord.inspect_room(domain).left` URLs, leases them before
+the calls and records the answered ones (kind `inspect`), as the pull does; the rest stay queued. Before, its up to 50
+calls a site were missing from the ledger the pull and the sibling engines read.

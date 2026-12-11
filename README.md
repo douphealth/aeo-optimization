@@ -8,6 +8,17 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Engine v19: 2026-12-11
+
+- **Verification:** a re-check that lands on another page (a redirect) is never judged live and names the redirect; older
+  saves keep a third of the 30 daily re-check slots; an owner's `unlink` is confirmed live and the link it removed stops
+  counting as a write that waits (contract C28.A-C).
+- **Prepared work:** prepare handlers cover a long row over several runs (20 URLs a run) and run again when the row's
+  URLs change; a group row shows every member's report (C28.D-E).
+- **Config and speed:** meta_trim, internal_redirect and internal_404 on gearuptofit.com and efficientgptprompts.com
+  (helper live since 2026-12-10); parallel steps start the slowest site first; publish-index's URL Inspection calls
+  are leased and recorded in the shared quota ledger (C28.F-H).
+
 ## Engine v18: 2026-12-11
 
 - **Coordination:** leases in `data/coord/<domain>.json` before every save, inspection and submission; sibling leases
