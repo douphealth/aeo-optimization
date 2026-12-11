@@ -13,12 +13,15 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 - **One write lock across engines:** every WordPress mutation (post saves, SEO fields, robots, redirects, status
   changes) takes the page's lock in amazon-optimization's `ace/locks.py` protocol, as index-engine does, checks the
   fencing token right before the request and refuses a save when the post changed since the copy being edited.
-  Inert until the owner adds the `AEO_LOCKS_URL` and `AEO_LOCKS_TOKEN` secrets; mode `observe` until the repository
-  variable `AEO_SHARED_LOCKS` says `enforce` (C29.A).
-- **Ownership:** `contracts/ownership.yaml` names who does what. Routine URL Inspection, Bing and IndexNow submissions
-  go to the Index Engine while its public claims are fresh; an engine whose quota spend is unknown is held back as 100
-  calls; calls are reserved before they are made, failures included (C29.B). Prune and consolidate never take a page the
-  Index Engine is recovering or one with affiliate value (C29.C).
+  Inert until the owner adds the `AEO_LOCKS_URL` (ACE's store: `github://douphealth/amazon-optimization@ace-locks`) and
+  `AEO_LOCKS_TOKEN` secrets; mode `observe` until the repository variable `AEO_SHARED_LOCKS` says `enforce`. The
+  engine's rollback of its own write and the owner's undo commands are never stopped by a lock store that is down;
+  a run takes at most 120 locked writes on a GitHub store (GitHub's write limits), deferring the rest (C29.A).
+- **Ownership:** `contracts/ownership.yaml` names who does what. A URL the Index Engine inspected or submitted (its
+  public claims) is left to it, one URL at a time; every other URL stays this engine's. An engine whose quota spend is
+  unknown is held back as 100 calls; calls are reserved before they are made, failures included (C29.B). Prune and
+  consolidate never take a page the Index Engine is recovering or one with affiliate value; a sibling that publishes
+  nothing never blocks them (C29.C). `doctor` shows "Index Engine claims: not published / unreadable / published".
 - **Write journal:** `data/journal/` records each write before and after the request; a failed push keeps it in the
   Actions cache for the next run, and each write kind checks the live post so a lost record never writes twice (C29.D).
 - **Honest autonomy figures:** the conditional rate is labelled and shown with its attribution coverage and the whole
