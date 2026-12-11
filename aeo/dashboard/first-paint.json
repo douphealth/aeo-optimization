@@ -1,0 +1,364 @@
+{
+ "actions": {
+  "[]": {
+   "action": 1,
+   "added": 1,
+   "basis": 1,
+   "confidence": 1,
+   "done": 1,
+   "evidence": 1,
+   "execution": 1,
+   "executor": 1,
+   "group": 1,
+   "group_sites": 1,
+   "grouped_into": 1,
+   "handler": 1,
+   "held": 1,
+   "id": 1,
+   "link": 1,
+   "member_rows": {
+    "[]": {
+     "action": 1,
+     "id": 1,
+     "link": 1
+    }
+   },
+   "members": {
+    "[]": 1
+   },
+   "prepared": 1,
+   "prepared_all": 1,
+   "priority": 1,
+   "risk": 1,
+   "site": 1,
+   "status": 1,
+   "unit": 1,
+   "value": 1
+  },
+  "[]by": "status",
+  "[]when": {
+   "done": {
+    "added": 1,
+    "done": 1,
+    "site": 1,
+    "status": 1
+   },
+   "open": {
+    "action": 1,
+    "added": 1,
+    "basis": 1,
+    "confidence": 1,
+    "evidence": 1,
+    "execution": 1,
+    "executor": 1,
+    "group": 1,
+    "group_sites": 1,
+    "grouped_into": 1,
+    "handler": 1,
+    "held": 1,
+    "id": 1,
+    "link": 1,
+    "member_rows": {
+     "[]": {
+      "action": 1,
+      "id": 1,
+      "link": 1
+     }
+    },
+    "members": {
+     "[]": 1
+    },
+    "prepared": 1,
+    "prepared_all": 1,
+    "priority": 1,
+    "risk": 1,
+    "site": 1,
+    "status": 1,
+    "unit": 1,
+    "value": 1
+   }
+  }
+ },
+ "connections": {
+  "checked": 1,
+  "freshness": {
+   "autopilot": {
+    "age_days": 1,
+    "cadence_days": 1,
+    "last_afternoon": 1,
+    "last_morning": 1,
+    "stale": 1,
+    "status": 1
+   }
+  }
+ },
+ "google": {
+  "docs": {
+   "[]": {
+    "date": 1,
+    "title": 1,
+    "url": 1
+   }
+  },
+  "phase": {
+   "eval_from": 1,
+   "state": 1,
+   "update": 1,
+   "url": 1
+  },
+  "updates": {
+   "[]": {
+    "end": 1,
+    "kind": 1,
+    "name": 1,
+    "start": 1,
+    "state": 1
+   }
+  }
+ },
+ "intel": {
+  "freshness": {
+   "*": {
+    "bing": {
+     "end": 1,
+     "stale": 1,
+     "status": 1
+    },
+    "crawl": {
+     "end": 1,
+     "stale": 1,
+     "status": 1
+    },
+    "ga4": {
+     "end": 1,
+     "stale": 1,
+     "status": 1
+    },
+    "gsc": {
+     "end": 1,
+     "stale": 1,
+     "status": 1
+    },
+    "publish_index": {
+     "end": 1,
+     "stale": 1,
+     "status": 1
+    },
+    "url_inspection": {
+     "end": 1,
+     "stale": 1,
+     "status": 1
+    }
+   }
+  },
+  "priorities": {
+   "status": 1
+  },
+  "revenue": {
+   "sites": {
+    "*": {
+     "status": 1
+    }
+   }
+  },
+  "tracking_gaps": {
+   "*": {}
+  }
+ },
+ "outcomes": {
+  "closures_28d": {
+   "attribution_coverage": 1,
+   "autonomous_rate": 1,
+   "engine": 1,
+   "owner": 1,
+   "unknown": 1
+  },
+  "failures": {
+   "failed": 1,
+   "rolled_back": 1
+  },
+  "intervention": {
+   "open": 1,
+   "owner": 1,
+   "rate": 1
+  },
+  "sites": {
+   "*": {
+    "closures_28d": {
+     "attribution_coverage": 1,
+     "autonomous_rate": 1,
+     "engine": 1,
+     "owner": 1,
+     "unknown": 1
+    },
+    "failures": {
+     "*": {
+      "failed": 1,
+      "rolled_back": 1
+     }
+    },
+    "intervention": {
+     "open": 1,
+     "owner": 1,
+     "rate": 1
+    },
+    "trends": 1,
+    "verification": {
+     "total": {
+      "live": 1,
+      "rate": 1,
+      "saved": 1
+     }
+    }
+   }
+  },
+  "verification": {
+   "live": 1,
+   "rate": 1,
+   "saved": 1
+  }
+ },
+ "prepared_items": {
+  "[]": {
+   "path": 1,
+   "site": 1
+  }
+ },
+ "refreshes": {
+  "[]": {
+   "blocked": 1,
+   "evidence_needed": {
+    "[]": {
+     "id": 1
+    }
+   },
+   "growth_warning": 1,
+   "id": 1,
+   "ops": {},
+   "preview": {
+    "ok": 1
+   },
+   "preview_url": 1,
+   "requires": {
+    "evidence": {
+     "[]": 1
+    }
+   },
+   "site": 1,
+   "status": 1,
+   "url": 1,
+   "why": 1
+  },
+  "[]by": "status",
+  "[]when": {
+   "drafted": {
+    "blocked": 1,
+    "evidence_needed": {
+     "[]": {
+      "id": 1
+     }
+    },
+    "growth_warning": 1,
+    "id": 1,
+    "ops": {},
+    "preview": {
+     "ok": 1
+    },
+    "preview_url": 1,
+    "requires": {
+     "evidence": {
+      "[]": 1
+     }
+    },
+    "site": 1,
+    "status": 1,
+    "url": 1,
+    "why": 1
+   },
+   "published": {
+    "site": 1,
+    "status": 1
+   }
+  }
+ },
+ "sites": {
+  "[]": {
+   "answers7": {
+    "answers": 1
+   },
+   "crawler": {
+    "blocked_ai": {}
+   },
+   "data_status": {
+    "*": 1
+   },
+   "domain": 1,
+   "index": {
+    "indexed": 1,
+    "rate": 1,
+    "total": 1
+   },
+   "index_history": {
+    "[]": {
+     "[]": 1
+    }
+   },
+   "name": 1,
+   "open_actions": 1,
+   "paused": 1,
+   "plan_clicks": 1,
+   "proposals": {
+    "[]": {
+     "date": 1,
+     "items": {
+      "[]": {
+       "new": 1
+      }
+     },
+     "quota": {
+      "projected": 1,
+      "quota": 1
+     }
+    }
+   },
+   "score": 1,
+   "search": {
+    "ai": 1,
+    "bing": {
+     "clicks": 1,
+     "end": 1,
+     "prior": 1
+    },
+    "daily": {
+     "bing": {
+      "clicks": {
+       "[]": 1
+      },
+      "start": 1
+     },
+     "google": {
+      "clicks": {
+       "[]": 1
+      },
+      "start": 1
+     }
+    },
+    "google": {
+     "clicks": 1,
+     "end": 1,
+     "prior": 1
+    }
+   }
+  }
+ },
+ "weekly": {
+  "date": 1,
+  "drafts": {
+   "[]": {
+    "name": 1,
+    "published": 1,
+    "site": 1
+   }
+  }
+ }
+}

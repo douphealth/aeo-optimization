@@ -459,6 +459,46 @@
   const ARRAY_KEYS = ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"];
   const OBJECT_KEYS = ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"];
   let MORE_TOUCHED = false;   // a key from more.json was read before the file arrived (render shows its loading note)
+  let RENDERING = false, BOOTED = false;
+  // a read of data only more.json holds: in a render the view shows its loading line instead (never drawn from the
+  // first-paint slice); after boot, outside a render (a button, a panel), it stops with a notice instead of acting on
+  // part of a row
+  function miss() {
+    MORE_TOUCHED = true;
+    need("more");
+    if (BOOTED && !RENDERING && LAZY.more.state !== "ready") {
+      announce("Still loading the rest of the data: try again in a moment");
+      throw new Error("more.json is not loaded yet");
+    }
+  }
+  // v21 (C30.F): the first-paint slice of a key (aeo/site.py FIRST_PAINT): reads the spec lists pass through; any other
+  // field, or listing the keys of an object whose keys were cut, is a miss(). "[]": each element; "*": every key kept.
+  const PASS = new Set(["toJSON", "then", "constructor", "hasOwnProperty", "valueOf", "toString"]);
+  const GUARDS = new WeakMap();   // one proxy per object, so a row read twice is the same row
+  function guard(value, spec) {
+    if (spec === 1 || !value || typeof value !== "object") return value;
+    if (!GUARDS.has(value)) GUARDS.set(value, guardNew(value, spec));
+    return GUARDS.get(value);
+  }
+  function guardNew(value, spec) {
+    if (Array.isArray(value)) {
+      const when = spec["[]when"] || {}, by = spec["[]by"];
+      const el = (x) => (by && x && typeof x === "object" && Object.hasOwn(when, String(x[by])) ? when[String(x[by])]
+        : spec["[]"] === undefined ? {} : spec["[]"]);
+      return new Proxy(value, { get: (t, k) => (typeof k === "string" && /^[0-9]+$/.test(k) ? guard(t[k], el(t[k])) : t[k]) });
+    }
+    if (spec["*"] !== undefined) return new Proxy(value, { get: (t, k) => (typeof k === "string" ? guard(t[k], spec["*"]) : t[k]) });
+    return new Proxy(value, {
+      get: (t, k) => {
+        if (typeof k !== "string" || PASS.has(k)) return t[k];
+        if (Object.hasOwn(spec, k)) return guard(t[k], spec[k]);
+        miss();
+        return undefined;
+      },
+      has: (t, k) => { if (typeof k === "string" && !Object.hasOwn(spec, k)) miss(); return k in t; },
+      ownKeys: (t) => { miss(); return Reflect.ownKeys(t); },
+    });
+  }
   function normalize(k) {
     if (ARRAY_KEYS.includes(k)) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
     else if (OBJECT_KEYS.includes(k)) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
@@ -468,12 +508,13 @@
   function deferKeys(keys) {
     for (const k of keys) {
       Object.defineProperty(DATA, k, { configurable: true, enumerable: true,
-        get: () => { MORE_TOUCHED = true; need("more"); return ARRAY_KEYS.includes(k) ? [] : {}; },
+        get: () => { miss(); return ARRAY_KEYS.includes(k) ? [] : {}; },
         set: (v) => { Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: v }); } });
     }
   }
   function applyMore(doc) {
-    for (const k of ((DATA.lazy || {}).more || {}).keys || []) {
+    const m = (DATA.lazy || {}).more || {};
+    for (const k of [...(m.keys || []), ...Object.keys(m.slices || {})]) {
       Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: doc[k] });
       normalize(k);
     }
@@ -3826,11 +3867,12 @@
     const vaultN = vaultRows(doms).length;
     const prepN = (DATA.prepared_items || []).filter((p) => doms.includes(p.site)).length;
     const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length, bloat: safe410, vault: vaultN, outcomes: prepN };
+    const partial = MORE_TOUCHED && LAZY.more.state !== "ready";   // a count from part of the data is never shown
     for (const { a, view, count } of navLinks) {
       a.parentNode.hidden = !available(view);
       if (view === "brand") a.querySelector("span").textContent = Object.keys(DATA.comparison).length ? "Brand & competitors" : "Brand consistency";
       if ((view === state.view) || (state.view === "site" && view === "today")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-      const n = counts[view] || 0;
+      const n = partial ? 0 : counts[view] || 0;
       count.hidden = !n;
       count.textContent = n ? String(n) : "";
       if (n) count.setAttribute("aria-label", `${n} waiting`);
@@ -3846,11 +3888,15 @@
       : view === "brand" && !Object.keys(DATA.comparison).length ? "Brand consistency" : TITLES[view];
     document.getElementById("view-title").textContent = title;
     document.title = `${title} · AEO Command Center`;
-    paintNav();
-    let content;
+    RENDERING = true;
     MORE_TOUCHED = false;
-    try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
-    if (MORE_TOUCHED && LAZY.more.state !== "ready") content = lazyNote("more");   // never drawn from the empty stand-ins
+    let content;
+    try {
+      paintNav();
+      MORE_TOUCHED = false;
+      try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
+    } finally { RENDERING = false; }
+    if (MORE_TOUCHED && LAZY.more.state !== "ready") content = lazyNote("more");   // never drawn from the first-paint slice
     fill(main, content);
     if (restore) {
       const el = [...main.querySelectorAll("input")].find((x) => x.getAttribute("aria-label") === restore.label);
@@ -3996,7 +4042,9 @@
     const later = DATA.lazy.more && Array.isArray(DATA.lazy.more.keys) ? DATA.lazy.more.keys : [];
     TYPES = DATA.issue_types && typeof DATA.issue_types === "object" ? DATA.issue_types : {};
     for (const k of [...ARRAY_KEYS, ...OBJECT_KEYS]) if (!later.includes(k)) normalize(k);
-    if (later.length) deferKeys(later); else LAZY.more.state = "ready";
+    const slices = DATA.lazy.more && DATA.lazy.more.slices && typeof DATA.lazy.more.slices === "object" ? DATA.lazy.more.slices : {};
+    for (const [k, spec] of Object.entries(slices)) DATA[k] = guard(DATA[k], spec);
+    if (later.length || Object.keys(slices).length) deferKeys(later); else LAZY.more.state = "ready";
     // an older build put the page audit and index verdicts in data.json itself
     if (DATA.pages.length || !DATA.lazy.pages) { LAZY.pages.state = "ready"; DATA.pages.forEach((p) => { p.issues = (p.issues || []).map((i) => expandIssue(i)); }); }
     if (DATA.index_pages.length || !DATA.lazy.index) LAZY.index.state = "ready";
@@ -4015,8 +4063,9 @@
     paintRemote();   // the header label depends on the repository too, and the session check may have answered first
     fill(document.getElementById("sidebar-foot"), h("div", null, `Built ${fmtWhen(DATA.generated)}`),
       DATA.privacy && DATA.privacy.note ? h("div", { class: "note" }, String(DATA.privacy.note)) : null, repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
+    BOOTED = true;
     route();
-    if (later.length) need("more");   // fetched right after the first paint, so other views open without a wait
+    if (later.length || Object.keys(slices).length) need("more");   // fetched right after the first paint, so other views open without a wait
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));
     document.getElementById("updated").textContent = "No data";

@@ -1968,15 +1968,25 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
   set: all refused and no asset read. Pages runs the same Functions on preview deployments (Cloudflare's documented
   behavior, not checked live), so `/private/*` answers 404 there too and `/api/detail` needs the same Access token.
 
-### C30.F Dashboard payload (`site.DEFER`, `more.json`, `app.js` `deferKeys`)
+### C30.F Dashboard payload (`site.DEFER`, `more.json`, `aeo/firstpaint.py`, `app.js` `deferKeys`/`guard`)
 - Keys that neither the first view (today) nor the menu counts read (measured with the dashboard harness) are written
   to `more.json` (private build: `private/more.json`, served by `/api/detail`); `data.json` `lazy.more.keys` names them.
   Until it arrives each reads as empty and starts its download; a view that read one shows "Loading more.json" instead
   of its empty stand-in and is drawn again when it is in. The app fetches it right after the first paint.
-- Measured on the 2026-12-11 data: data.json 1,543,167 -> 957,128 bytes (gzip 192,260 -> 135,389); more.json 586,314.
-  All 24 views draw the same text. The 80% target is not met: the today view itself reads 942 KB (actions 402 KB,
-  prepared_items 120 KB, outcomes 92 KB, intel 86 KB, refreshes 75 KB); a smaller first file needs a today-only slice
-  of those keys.
+- First-paint slices (`aeo/firstpaint.py`, spec `aeo/dashboard/first-paint.json`): for the heavy keys the today view
+  and the menu read (`FIRST_PAINT_KEYS`: actions, prepared_items, outcomes, intel, refreshes, sites, weekly,
+  connections, google) data.json carries only the fields they read; more.json carries the whole keys and replaces the
+  slices when it arrives; `lazy.more.slices` holds the spec. Action rows are cut by status (a done row keeps added,
+  done, site, status). The spec is measured, never hand-written: `python -m aeo.firstpaint <dist>` runs app.js in the
+  dashboard harness with every read recorded over the today view for the portfolio and each site.
+- The app guards each slice with its spec: a read the spec does not list, during a render, draws the view's loading
+  line (never part of a row); outside a render after boot it stops with "Still loading the rest of the data" instead
+  of acting on part of a row; menu counts computed from part of the data are not shown. A stale spec is never wrong,
+  only slower. Regenerate the spec after changing what the today view or the menu reads.
+- Measured on the 2026-12-11 data: data.json 1,543,167 -> 296,935 bytes (-80.8%; gzip 194,821 -> 46,148, -76.3%);
+  more.json 1,459,799. All 25 views (24 menu views and a site view) draw the same text as the 9b3e581 build once
+  more.json is in; the today view and the menu counts draw the same from data.json alone. A direct link to a site
+  view shows the loading line until more.json arrives.
 
 ### C30.G Request counts (`http.count_requests`, run records `step_requests`)
 - Every request sent through `requests` is counted per host; each step records `{"total", "by_host"}` beside its

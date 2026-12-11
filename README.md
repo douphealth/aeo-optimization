@@ -21,8 +21,9 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 - **Revenue:** GA4 key events per channel; each record splits actual, estimate, attribution confidence and missing.
   Stripe and affiliate-network earnings stay blocked without their secrets (C30.D).
 - **Privacy:** `python -m aeo secret-scan` (tests and every push), `retention` and `privacy-plan` (dry runs) (C30.E).
-- **Dashboard:** keys the first view does not read load from `more.json` after the first paint: data.json 1.54 MB ->
-  0.96 MB on the 12-11 data, every view unchanged (C30.F).
+- **Dashboard:** data.json carries only what the today view and the menu read (measured first-paint slices,
+  `aeo/firstpaint.py`); the rest loads from `more.json` after the first paint: 1.54 MB -> 0.30 MB (-80.8%; gzip
+  -76.3%) on the 12-11 data, every view unchanged (C30.F).
 - **Run records:** `step_requests` per step and host (C30.G); "what works" counts sibling saves as changes (C30.H);
   engine rows carry `next_attempt` (C30.I).
 

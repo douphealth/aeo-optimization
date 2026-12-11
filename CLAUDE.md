@@ -69,7 +69,9 @@ mutation in `aeo/wp.py` goes through `WordPress._write`), `aeo/journal.py` (writ
 by one, never a site-wide hand-off; prune/consolidate protections), `llm.validate_endpoint` and `aeo ai-test` (optional own-key endpoint, off).
 Engine v21 (C30): `aeo/recovery.py` (per-URL indexation recovery cohort, report and proposals only), `aeo/privacy.py`
 (`aeo secret-scan`, `retention`, `privacy-plan`; read-only), `sharedlocks.readiness` (doctor's enforce-readiness
-line), `revenue.split`, `site.DEFER` with `more.json`, `http.count_requests` (`step_requests` in run records).
+line), `revenue.split`, `site.DEFER` with `more.json` and `aeo/firstpaint.py` (first-paint slices; regenerate
+`aeo/dashboard/first-paint.json` with `python -m aeo.firstpaint <dist>` after changing what the today view reads),
+`http.count_requests` (`step_requests` in run records).
 
 ## The owner queue (engine v14, C24)
 - An open row the owner must read is a failure of automation unless only a person can do it. Route new kinds of rows

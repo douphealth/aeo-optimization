@@ -35,7 +35,7 @@ from pathlib import Path
 
 import yaml
 
-from . import evidence, store
+from . import evidence, firstpaint, store
 from .config import host_of, norm_url
 from .engines import OBSERVATION
 from .modules.answers import is_reused
@@ -2170,8 +2170,15 @@ def split(payload: dict) -> tuple[dict, dict, dict, dict]:
     pages, index_pages = data.pop("pages", []) or [], data.pop("index_pages", []) or []
     head = {"generated": payload.get("generated"), "today": payload.get("today")}
     more = {k: data.pop(k) for k in DEFER if k in data}
+    keys = sorted(more)
+    slices = {}
+    for k, sp in firstpaint.spec().items():          # v21 (C30.F): the today view's slice; the whole key in more.json
+        if k in data:
+            more[k] = data[k]
+            data[k] = firstpaint.prune(data[k], sp)
+            slices[k] = sp
     data["lazy"] = {"pages": {"file": "pages.json", "rows": len(pages)}, "index": {"file": "index.json", "rows": len(index_pages)},
-                    "more": {"file": "more.json", "keys": sorted(more)}}
+                    "more": {"file": "more.json", "keys": keys, "slices": slices}}
     pages_doc = {**head, "issue_types": payload.get("issue_types", {}), **pack_rows(pages, same_as_url=("final_url", "canonical"))}
     index_doc = {**head, **pack_rows(index_pages)}
     return data, pages_doc, index_doc, {**head, **more}
