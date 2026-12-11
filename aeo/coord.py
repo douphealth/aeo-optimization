@@ -49,6 +49,9 @@ SAVE_TRIES = 2                 # reads of one save-record file per run before it
 MAX_BYTES = 8_000_000          # a sibling file larger than this is not parsed (unknown)
 INSPECT_QUOTA = 2000           # URL Inspection calls per property per day, shared by every engine on the property
 INSPECT_MARGIN = 50            # (https://developers.google.com/webmaster-tools/limits)
+# v20 (C29.B): an engine that inspects on the property but whose spend cannot be read is held back as having spent this
+# many calls today (index-engine's portfolio_coord.UNKNOWN_HOLDBACK), never as zero
+UNKNOWN_HOLDBACK = 100
 KINDS = ("bing", "indexnow", "inspect", "edit")
 BING_FAMILY = ("bing", "indexnow")   # an IndexNow submission reaches Bing: either one covers the other
 OWN_EDIT_RESULTS = ("saved", "live", "unverified", "unconfirmed")   # fixer results that (may have) changed a post
@@ -82,7 +85,8 @@ ACTS = {AMAZON: {"indexnow", "inspect", "edit"}, INDEX_ENGINE: {"bing", "indexno
 # so it is the earliest possible day of every send that file records but does not date.
 FULL_BATCH = {AMAZON: "2026-11-26"}
 NOTES = {
-    INDEX_ENGINE: "state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read",
+    INDEX_ENGINE: ("publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the "
+                   "DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read"),
     BACKLINKS: "per-URL Bing and URL Inspection records sealed in public/data/vault.json",
 }
 DONE = {"bing": "sent it to Bing's URL Submission API", "indexnow": "sent it to IndexNow (which reaches Bing)",
@@ -116,10 +120,12 @@ class Decision:
 
 @dataclass(frozen=True)
 class Room:
-    """URL Inspection calls left today on a site's property after the calls the readable engines made today."""
+    """URL Inspection calls left today on a site's property after the calls the readable engines made today, and
+    UNKNOWN_HOLDBACK held back for each engine whose spend could not be read (`held`, v20)."""
     left: int
     used: dict = field(default_factory=dict)
     unknown: tuple[str, ...] = ()
+    held: int = 0
 
 
 def _dom(domain: str) -> str:
@@ -363,6 +369,8 @@ class Coord:
         self._started = time.monotonic()
         self._refreshed: dict[str, float] = {}    # domain -> when refresh() last re-read its sibling files
         self._leases: dict[str, list[dict]] = {}  # domain -> the siblings' unexpired leases (v18)
+        self._updated: dict[str, dict] = {}       # domain -> repo -> the `updated` day of its coord file (v20)
+        self._reserved: dict[tuple, int] = {}     # (domain, kind, day) -> calls reserved and not yet settled (v20)
         self.clock = lambda: datetime.now(timezone.utc)
 
     # ---- reading the siblings ----
@@ -447,6 +455,7 @@ class Coord:
         seen_old = _read_seen(domain)
         claims, status = [], {}
         self._seen[domain], self._usage[domain], self._leases[domain] = {}, {}, []
+        self._updated[domain] = {}
         for repo, sources in self.sources.items():
             covers, acts, got, failed = set(), set(ACTS.get(repo, ())), [], ""
             note = NOTES.get(repo, "")
@@ -471,7 +480,10 @@ class Coord:
                         cl, cov, usage = parse_coord(text, repo, domain)
                         covers |= cov
                         self._usage[domain][repo] = usage
-                        self._leases[domain] += parse_leases(json.loads(text), repo, domain, self.clock())
+                        doc = json.loads(text)
+                        self._leases[domain] += parse_leases(doc, repo, domain, self.clock())
+                        if cov and isinstance(doc, dict):
+                            self._updated[domain][repo] = _day(doc.get("updated"))
                     else:
                         acts, note = parse_autopilot(text, domain)
                         cl = []
@@ -482,13 +494,44 @@ class Coord:
                 got += cl
             claims += got
             status[repo] = {"state": "unknown" if failed else ("ok" if covers else "none"), "claims": len(got),
-                            "covers": sorted(covers), "acts": sorted(acts), "note": failed or note}
+                            "covers": sorted(covers), "acts": sorted(acts), "note": failed or note,
+                            "updated": (self._updated.get(domain) or {}).get(repo, "")}
         self._status[domain] = status
         return claims
 
     def status(self, domain: str) -> dict:
         self.siblings(domain)
         return self._status[_dom(domain)]
+
+    def fresh(self, domain: str, repo: str, kind: str, days: int, today: date | None = None) -> tuple[bool, str]:
+        """v20 (C29.B): (True, why) when `repo`'s own coord file for the site was read this run, covers `kind` and is
+        at most `days` old; else (False, why). A sibling's freshness is only what its file says (`updated`)."""
+        st = self.status(domain).get(repo)
+        short = _short(repo)
+        if st is None:
+            return False, f"{short} is not read by this engine"
+        if st["state"] == "unknown":
+            return False, f"{short}'s claims are unreadable this run ({st.get('note') or 'no answer'})"
+        upd = (self._updated.get(_dom(domain)) or {}).get(repo, "")
+        if not upd:
+            return False, f"{short} publishes no claims file for {_dom(domain)}"
+        if kind not in st["covers"]:
+            return False, f"{short}'s claims (updated {upd}) do not cover {kind}"
+        age = ((today or self.today) - date.fromisoformat(upd)).days
+        if age > days:
+            return False, f"{short}'s claims are stale (updated {upd}, {age} days ago; fresh means {days} or fewer)"
+        return True, f"{short}'s claims for {_dom(domain)} are fresh (updated {upd}) and cover {kind}"
+
+    def touched_by(self, domain: str, repo: str, kinds, days: int, today: date | None = None) -> set[str]:
+        """v20 (C29.C): norm_url of every address `repo` claimed one of `kinds` on within `days` days, or holds an
+        unexpired lease on (any kind), on this site."""
+        since = str((today or self.today) - timedelta(days=days))
+        kinds = set(kinds)
+        out = {norm_url(c.url) for c in self.siblings(domain) if c.repo == repo and c.kind in kinds and c.url and c.day >= since}
+        now = self.clock()
+        out |= {norm_url(l["url"]) for l in self._leases.get(_dom(domain)) or []
+                if l["repo"] == repo and l.get("url") and (t := _ts(l["expires"])) and t > now}
+        return out
 
     def unknown(self, domain: str, kinds) -> list[str]:
         """Siblings that do one of `kinds` on this site but whose record of it could not be read."""
@@ -587,9 +630,42 @@ class Coord:
                 and match(Claim(l["repo"], l["kind"], l["url"], str(self.today), True, l["post_id"]))]
         return max(live, key=lambda l: l["expires"]) if live else None
 
-    def record(self, domain: str, kind: str, items, day: date | str | None = None) -> int:
+    def reserve(self, domain: str, kind: str, n: int, day: date | str | None = None) -> dict:
+        """v20 (C29.B): count `n` calls of `kind` as spent today BEFORE they are made, in the published usage (siblings
+        read it before they spend the shared quota). Every attempt counts, a failed one or a retry included; settle()
+        gives back only the calls never attempted. A run that dies in between leaves them counted (fail safe)."""
+        day = _day(day or self.today)
+        n = max(0, int(n))
+        if kind not in KINDS or not day or not n:
+            return {"kind": kind, "day": day, "n": 0}
+        with self._lock:
+            doc = self._own_doc(domain)
+            used = doc["usage"].setdefault(kind, {})
+            used[day] = int(used.get(day, 0)) + n
+            key = (_dom(domain), kind, day)
+            self._reserved[key] = self._reserved.get(key, 0) + n
+            self._write_own(_dom(domain), doc, date.fromisoformat(day))
+        return {"kind": kind, "day": day, "n": n}
+
+    def settle(self, domain: str, res: dict, attempted: int) -> int:
+        """Give back the reserved calls that were never attempted (`res` from reserve). Returns the calls counted."""
+        n, kind, day = int(res.get("n") or 0), res.get("kind"), res.get("day")
+        if not n:
+            return 0
+        attempted = max(0, min(int(attempted), n))
+        with self._lock:
+            doc = self._own_doc(domain)
+            used = doc["usage"].setdefault(kind, {})
+            used[day] = max(0, int(used.get(day, 0)) - (n - attempted))
+            key = (_dom(domain), kind, day)
+            self._reserved[key] = max(0, self._reserved.get(key, 0) - n)
+            self._write_own(_dom(domain), doc, date.fromisoformat(day))
+        return attempted
+
+    def record(self, domain: str, kind: str, items, day: date | str | None = None, usage: bool = True) -> int:
         """Add actions this engine just took to data/coord/<domain>.json (no network). `items`: URLs, or dicts with
-        url, post_id and detail. Usage counts every call, so a URL done twice in a day counts twice."""
+        url, post_id and detail. Usage counts every call, so a URL done twice in a day counts twice; `usage` False
+        when the calls were already counted by reserve()."""
         if kind not in KINDS:
             raise ValueError(f"kind must be one of {KINDS}")
         day = _day(day or self.today)
@@ -609,8 +685,9 @@ class Coord:
             self._keep_dated(_dom(domain), rows)
             doc["claims"] += rows
             self._release(doc, kind, rows)
-            used = doc["usage"].setdefault(kind, {})
-            used[day] = int(used.get(day, 0)) + len(rows)
+            if usage:
+                used = doc["usage"].setdefault(kind, {})
+                used[day] = int(used.get(day, 0)) + len(rows)
             doc["covers"] = sorted(set(doc["covers"]) | {kind})
             self._write_own(_dom(domain), doc, date.fromisoformat(day))
         return len(rows)
@@ -772,7 +849,9 @@ class Coord:
                    sum(1 for c in self.own(domain) if c.kind == "inspect" and c.day == day))
         if mine:
             used[self.repo] = mine
-        return Room(max(0, limit - margin - sum(used.values())), dict(used), tuple(self.unknown(domain, {"inspect"})))
+        unknown = tuple(self.unknown(domain, {"inspect"}))
+        held = UNKNOWN_HOLDBACK * len(unknown)      # v20 (C29.B): an unreadable spend is never counted as zero
+        return Room(max(0, limit - margin - sum(used.values()) - held), dict(used), unknown, held)
 
     # ---- overlap report ----
 

@@ -223,7 +223,8 @@ def test_coord_reads_what_the_coord_step_writes(home):
     u = _intel(home)["coord"]["usd.com"]
     assert set(u["siblings"]) == {AMZ, IDX, BCC} and all(s["state"] == "none" for s in u["siblings"].values())
     assert u["overlaps"]["window_days"] == 30 and u["overlaps"]["submitted_by_both"] == 0
-    assert u["inspect_today"]["left"] == 1950 and IDX in u["unknown"]["inspect"]
+    # v20 (C29.B): three engines inspect and none publishes its spend: 100 held back for each
+    assert u["inspect_today"]["left"] == 1650 and IDX in u["unknown"]["inspect"]
 
 
 def test_priorities_reuse_plan_revenue_top(home, monkeypatch):

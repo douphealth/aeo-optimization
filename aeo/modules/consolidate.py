@@ -39,7 +39,8 @@ A weak page is merged only when every one of these holds (`select`):
     covers the same product (its title holds YMYL_SAME of the review's own title words): two reviews of
     different products are never one topic, however alike their text (measured: Amazfit Balance 2 / Suunto Race 2);
     a YMYL page only into a keeper whose title holds all its own words;
-  - affiliate links are never moved: a weak page with affiliate links is merged only into a keeper that has its own;
+  - affiliate links are never moved: a weak page with affiliate links is never merged (v20, C29.C), nor one the Index
+    Engine is recovering or ACE marks commercial (prune.protection);
   - backlinks: a weak page with inbound links may merge (the 301 carries them to the keeper), but never into a keeper
     with fewer inbound links than it (Bing's link report, bing_links.csv; partial evidence: only the links Bing found).
 Data that is missing blocks the site's writes (prune.load_evidence; nothing is assumed 0): that includes Bing's
@@ -289,9 +290,19 @@ def keeper_save_days(rec: dict) -> list[str]:
 
 
 def active_keepers(domain: str, recs: list | None = None) -> set[str]:
-    """norm URLs of keepers that may hold moved sections: pruning never noindexes them, no merge folds them away."""
-    return {norm_url((r.get("keeper") or {}).get("url") or "") for r in (records(domain) if recs is None else recs)
-            if isinstance(r, dict) and r.get("result") in HOLDS_SECTIONS and (r.get("keeper") or {}).get("url")}
+    """norm URLs of keepers that may hold moved sections: pruning never noindexes them, no merge folds them away.
+    v20 (C29.D): a redirect the write journal holds points at a keeper too, so a merge record lost with a failed push
+    still protects its keeper (the post id is matched to the audit's rows)."""
+    out = {norm_url((r.get("keeper") or {}).get("url") or "") for r in (records(domain) if recs is None else recs)
+           if isinstance(r, dict) and r.get("result") in HOLDS_SECTIONS and (r.get("keeper") or {}).get("url")}
+    from .. import journal
+    ids = {str(r.get("post_id")) for r in journal.entries(domain) if r.get("op") == "redirect_add"
+           and r.get("phase") in ("sent", "done") and r.get("post_id")}
+    if ids:
+        audit = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}
+        out |= {norm_url(a["url"]) for a in (audit.values() if isinstance(audit, dict) else [])
+                if isinstance(a, dict) and a.get("url") and str(a.get("post_id") or "") in ids}
+    return out
 
 
 # ---------------- clusters ----------------
@@ -571,7 +582,10 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
     audit = {norm_url(r.get("url") or k): r for k, r in (store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}).items()
              if isinstance(r, dict)}
     ev, blockers = prune.load_evidence(site.domain, day)
-    out["blockers"] = list(blockers)
+    protect, more, notes_p = prune.protection(site.domain, day)     # v20 (C29.C)
+    out["blockers"] = list(blockers) + more
+    if notes_p:
+        out["notes"] = notes_p
     tri, blocked, indexed = prune.triage_rows(site.domain), prune.blocked_urls(site.domain), _indexed(site.domain)
     queries = page_queries(site.domain)
     saves, notes = all_saves(site.domain)
@@ -616,14 +630,14 @@ def plan(site: Site, day: date, read_nav: bool = True, nav_html: str | None = No
             out["blockers"].append("homepage did not answer: navigation links not read")
     for g in groups:
         kp = pages[g["keeper"]]
-        kwhy = keeper_problem(kp, day, saves, blocked, pruned, rev=rev)
+        kwhy = keeper_problem(kp, day, saves, blocked, pruned, rev=rev, protect=protect)
         cl = {"keeper": kp["url"], "keeper_evidence": _ev_out(kp), "keeper_ok": not kwhy, "keeper_why": kwhy, "weak": []}
         for wk in g["weak"]:
             wp_ = pages[wk]
             sim = pair_of(pairs, g["keeper"], wk)
             qa, qk = queries.get(wk) or set(), queries.get(g["keeper"]) or set()
             qshare = (len(qa & qk) / len(qa)) if qa else None
-            w_why = weak_problem(wp_, kp, day, saves, blocked, pruned, keepers_of, nav, qshare, rev=rev)
+            w_why = weak_problem(wp_, kp, day, saves, blocked, pruned, keepers_of, nav, qshare, rev=rev, protect=protect)
             rule = ""
             if not w_why:
                 rule, w_why = traffic_rule(wp_["evidence"], kp["evidence"], qshare)
@@ -692,9 +706,12 @@ def _noindex(p: dict) -> bool:
     return str((p.get("triage") or {}).get("noindex", "")).lower() in ("yes", "true", "1")
 
 
-def keeper_problem(p: dict, day: date, saves: dict, blocked: set, pruned: set, rev: dict | None = None) -> str:
+def keeper_problem(p: dict, day: date, saves: dict, blocked: set, pruned: set, rev: dict | None = None,
+                   protect: dict | None = None) -> str:
     a = p.get("audit") or {}
     k = norm_url(p["url"])
+    if (protect or {}).get(k, "").startswith("Index Engine"):     # v20 (C29.C): its recovery work is left alone
+        return protect[k]
     if a and _num(a.get("status")) not in (None, 200):
         return f"answers HTTP {a.get('status')}"
     if a.get("final_url") and norm_url(a["final_url"]) != k:
@@ -709,9 +726,15 @@ def keeper_problem(p: dict, day: date, saves: dict, blocked: set, pruned: set, r
 
 
 def weak_problem(p: dict, kp: dict, day: date, saves: dict, blocked: set, pruned: set, keepers_of: set,
-                 nav: set | None, qshare, rev: dict | None = None) -> str:
+                 nav: set | None, qshare, rev: dict | None = None, protect: dict | None = None) -> str:
     a = p.get("audit") or {}
     k = norm_url(p["url"])
+    if k in (protect or {}):            # v20 (C29.C): a sibling's recovery work or commercial page is never merged away
+        return protect[k]
+    if p.get("affiliate_links") is None:
+        return "affiliate links not known (crawl)"
+    if p["affiliate_links"] > 0:
+        return "affiliate links (commercial value): never merged away"
     if a and _num(a.get("status")) not in (None, 200):
         return f"answers HTTP {a.get('status')}"
     if a.get("final_url") and norm_url(a["final_url"]) != k:
@@ -733,8 +756,6 @@ def weak_problem(p: dict, kp: dict, day: date, saves: dict, blocked: set, pruned
         return "in the navigation"
     if why := subject_problem(p["title"], kp["title"]):
         return why
-    if (p.get("affiliate_links") or 0) > 0 and kp.get("affiliate_links") == 0:
-        return "affiliate links would be lost (the keeper has none)"
     if why := link_direction(p["evidence"], kp["evidence"]):
         return why
     if not thin(p) and (p.get("words") or 0) * MOVED_SHARE > WORDS_CAP:
@@ -1356,8 +1377,8 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
             rec.setdefault("edits_by_engines", {})[who] = engine
     weak_aff, keeper_aff = affiliate_count(wpost["raw"], m["weak"]), affiliate_count(kpost["raw"], m["keeper"])
     rec["affiliate_links"] = {"weak": weak_aff, "keeper": keeper_aff, "moved": 0}
-    if weak_aff and not keeper_aff:
-        return {**rec, "detail": f"the weak post has {weak_aff} affiliate link(s) and the keeper none: they would be lost"}
+    if weak_aff:            # v20 (C29.C): a page with affiliate value is never merged away
+        return {**rec, "detail": f"the weak post has {weak_aff} affiliate link(s): a page with affiliate value is never merged away"}
     if why := subject_problem(_text(wpost["title"]), _text(kpost["title"])):
         return {**rec, "detail": why}
     # both live before anything is written: the weak address serves the weak post, the keeper is fine

@@ -25,7 +25,7 @@ from collections import Counter
 from datetime import date, timedelta
 from urllib.parse import urlsplit
 
-from .. import bingapi, coord, store
+from .. import bingapi, coord, ownership, store
 from ..config import Site, exact_key
 from ..searchdata import load as load_search
 from . import Ctx, publish
@@ -324,6 +324,11 @@ def submit_run(ctx: Ctx, site: Site, client=None) -> dict:
     submitted = _read_submitted(site.domain)
     todo = candidates(site, audit_rows, crawl_state, load_search(site.domain), submitted, ctx.day)
     co = coord.active()
+    if co is not None and todo:
+        off, why = ownership.defer(site.domain, "bing", co, ctx.day)
+        if off:     # v20 (C29.B): Bing URL Submission is the Index Engine's while its claims for the site are fresh
+            ctx.log(f"[{site.domain}] Bing: {len(todo)} URL(s) {why}")
+            return {"submitted": 0, "deferred": len(todo), "reason": why}
     if co is not None and todo:
         # a sibling engine that sent the URL to Bing or IndexNow since it last changed already reached Bing
         mod = {exact_key(r["url"]): str(r.get("modified") or "")[:10] for r in audit_rows.values() if r.get("url")}

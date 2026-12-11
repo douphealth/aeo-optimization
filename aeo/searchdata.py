@@ -20,6 +20,7 @@ import io
 import json
 import os
 import re
+import inspect as inspect_mod
 import threading
 import time
 import zlib
@@ -418,14 +419,21 @@ def _inspection_row(url: str, today: date, data: dict) -> dict:
 
 
 def inspect_urls(sess, prop: str, urls: list[str], today: date, log=print, workers: int = INSPECT_WORKERS,
-                 deadline: float | None = None) -> list[dict]:
+                 deadline: float | None = None, stats: dict | None = None) -> list[dict]:
     """Search Console URL Inspection API (read-only), `workers` at a time. Stops asking at the daily quota (429)
-    or at `deadline` (time.monotonic()); the URLs not asked keep their old row and stay due."""
+    or at `deadline` (time.monotonic()); the URLs not asked keep their old row and stay due. `stats["attempts"]`:
+    requests sent, failed ones included (v20: what the shared quota is charged)."""
     stop = threading.Event()
+    counted = threading.Lock()
+    if stats is not None:
+        stats["attempts"] = 0
 
     def one(url: str):
         if stop.is_set() or (deadline is not None and time.monotonic() > deadline):
             return "skipped"
+        if stats is not None:
+            with counted:
+                stats["attempts"] += 1
         try:
             r = sess.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
                           json={"inspectionUrl": url, "siteUrl": prop}, timeout=60)
@@ -494,30 +502,47 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     def due(u: str) -> bool:
         return (known.get(norm_url(u)) or {}).get("inspected", "") < str(today - timedelta(days=inspect_due_days(u)))
     co = coord.active()
+    deferred = ""
     if co is not None:
         room = co.inspect_room(site.domain, today)
         if room.left < limit:
-            log(f"[{site.domain}] URL Inspection: {room.left} calls left today after the sibling engines' {sum(room.used.values())}")
+            log(f"[{site.domain}] URL Inspection: {room.left} calls left today after the sibling engines' {sum(room.used.values())}"
+                + (f" and {room.held} held back for {len(room.unknown)} engine(s) whose spend is unknown" if room.held else ""))
         limit = min(limit, room.left)
+        from . import ownership
+        off, deferred = ownership.defer(site.domain, "inspect", co, today)
+        if not off:
+            deferred = ""
+        else:      # v20 (C29.B): routine inspection is the Index Engine's while its claims are fresh; canaries stay
+            log(f"[{site.domain}] URL Inspection: routine checks {deferred}")
         due_own = due
         due = lambda u: due_own(u) and co.should_inspect(site.domain, u, days=inspect_due_days(u), today=today, include_self=False).go  # noqa: E731
     # canaries: every run, unless this engine asked about them today or a sibling within CANARY_SIBLING_DAYS (v17)
     first = [u for u in dict.fromkeys(canary) if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today)
              and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)]
     taken = {norm_url(u) for u in first}
-    todo = first + [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
+    todo = first + ([] if deferred else [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken])
     taken |= {norm_url(u) for u in todo}
     # sitemap leavers too wait for a sibling's inspection of the last 7 days (v17, C26.G)
-    todo = (todo + [u for u in leavers if norm_url(u) not in taken
+    todo = (todo + [u for u in ([] if deferred else leavers) if norm_url(u) not in taken
                     and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)])[:limit]
+    res = None
     if co is not None and todo:
         co.lease(site.domain, "inspect", todo)              # v18 (C27.A): claimed before the calls
+        res = co.reserve(site.domain, "inspect", len(todo), today)   # v20 (C29.B): counted before any attempt
     # the budget is passed only when there is one, so simple stand-ins for inspect_urls keep working
-    rows = inspect_urls(sess, prop, todo, today, log=log, **({"deadline": deadline} if deadline is not None else {}))
+    extra = {"deadline": deadline} if deadline is not None else {}
+    stats: dict = {}
+    if "stats" in inspect_mod.signature(inspect_urls).parameters:
+        extra["stats"] = stats
+    rows = inspect_urls(sess, prop, todo, today, log=log, **extra)
+    if res is not None:     # calls never attempted go back; every attempt (failed, 429) stays counted
+        co.settle(site.domain, res, stats.get("attempts", len(todo)))
     for r in rows:
         known[norm_url(r["url"])] = r
     if co is not None and rows:
-        co.record(site.domain, "inspect", [{"url": r["url"], "detail": r.get("verdict", "")} for r in rows], today)
+        co.record(site.domain, "inspect", [{"url": r["url"], "detail": r.get("verdict", "")} for r in rows], today,
+                  usage=res is None)
     _write_csv(f / "gsc_index.csv", INDEX_FIELDS, sorted(known.values(), key=lambda r: r["url"]))
     mark_stale(site.domain, stale_doc, known, today)
     if rows:

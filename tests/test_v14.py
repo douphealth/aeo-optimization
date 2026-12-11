@@ -460,11 +460,11 @@ def test_a_lost_ai_landing_page_is_checked_by_the_engine(home, monkeypatch):
 def test_stale_verdict_pages_are_link_targets_whatever_their_length():
     from aeo.modules import links
     from aeo.searchdata import SearchData
-    rows = {f"a.com/p{i}": {"url": f"{P}/p{i}/", "status": 200, "kind": "article", "inlinks": 3, "words": 900,
+    rows = {f"a.com/p{i}": {"url": f"{P}/p{i}/", "status": 200, "kind": "article", "inlinks": 3, "affiliate_links": 0, "words": 900,
                             "title": f"Basil Growing Guide Part {i}", "h1": "", "links": []} for i in range(6)}
-    rows["a.com/short"] = {"url": f"{P}/short/", "status": 200, "kind": "article", "inlinks": 0, "words": 250,
+    rows["a.com/short"] = {"url": f"{P}/short/", "status": 200, "kind": "article", "inlinks": 0, "affiliate_links": 0, "words": 250,
                            "title": "Basil Seed Spacing", "h1": "", "links": []}
-    rows["a.com/thin"] = {"url": f"{P}/thin/", "status": 200, "kind": "article", "inlinks": 0, "words": 250,
+    rows["a.com/thin"] = {"url": f"{P}/thin/", "status": 200, "kind": "article", "inlinks": 0, "affiliate_links": 0, "words": 250,
                           "title": "Basil Pot Drainage", "h1": "", "links": []}
     idx = {"pages": [{"url": f"{P}/short/", "bucket": "stale", "words": 250},
                      {"url": f"{P}/thin/", "bucket": "crawled", "words": 250}]}

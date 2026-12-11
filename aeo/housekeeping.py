@@ -66,6 +66,11 @@ def run(day: date, log=print) -> dict:
     if gone:
         out["checkpoints"] = gone
         log(f"housekeeping: deleted {gone} slot checkpoint(s) whose day passed or whose attempts are used up")
+    from . import journal
+    old_journal = journal.prune()              # v20 (C29.D): write-journal files past their 30 days
+    if old_journal:
+        out["journal"] = old_journal
+        log(f"housekeeping: deleted {old_journal} write-journal file(s) older than {journal.KEEP_DAYS} days")
     reports = closed_reports(day)
     if reports:
         out["reports"] = reports

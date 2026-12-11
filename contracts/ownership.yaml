@@ -1,0 +1,30 @@
+# Ownership matrix between the portfolio's engines (engine v20, docs/engine-contracts.md C29.B). Versioned: change
+# `version` and `updated` with every edit; aeo/ownership.py refuses a file without a known version.
+#
+# Each engine does the work it owns. AEO defers the work another engine owns only while that engine's public claims
+# (data/coord/<domain>.json on its main branch, schema portfolio-coord/1) for the site are readable, cover the kind
+# and are at most `fresh_days` old: then the owner is doing it and AEO reads its evidence instead. When they are
+# stale or unreadable, nobody else is known to do it, so AEO keeps doing it conservatively and says so in the run.
+version: 1
+updated: "2026-12-11"
+engines:
+  index-engine:
+    repo: douphealth/index-engine
+    owns: [url_inspection, sitemap_indexability, bing_url_submission, indexnow_submission, canonical_redirect_index_recovery]
+  aeo:
+    repo: douphealth/aeo-optimization
+    owns: [content, answerability, entity, drafts, internal_links, seo_titles_descriptions, tier_a, refresh, prune_noindex, consolidate]
+  ace:
+    repo: douphealth/amazon-optimization
+    owns: [affiliate_links, product_boxes, disclosures, affiliate_compliance]
+# routine work AEO hands to its owner while the owner's claims are fresh (coord kind -> owner)
+defer:
+  inspect: {owner: index-engine, fresh_days: 2}
+  bing: {owner: index-engine, fresh_days: 2}
+  indexnow: {owner: index-engine, fresh_days: 2}
+# pages prune and consolidate never pick (C29.C)
+protect:
+  # a page the Index Engine submitted, edited or holds a lease on within `days` is in its recovery work
+  recovery: {owner: index-engine, kinds: [bing, indexnow, edit], days: 28}
+  # a page with affiliate value: own crawl (affiliate_links) or ACE's evidence (data/evidence/urls.csv)
+  commercial: {owner: ace, path: data/evidence/urls.csv}
