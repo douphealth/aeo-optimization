@@ -155,14 +155,15 @@ def test_ai_visibility_follows_contract_b_with_the_prior_period_and_eligible_pag
                     "bing_ai_citations": None, "answer_first": False, "crawlers_ok": True}
     assert pages[f"{U}/how-to-clean-shoes/"]["google_index"] == "indexed"
     assert pages[f"{U}/trail-shoe-finder/"]["google_index"] == "unknown" and pages[f"{U}/trail-shoe-finder/"]["crawlers_ok"] is None
-    assert v["eligible"] == {"checked": 3, "eligible": 1}        # only how-to-clean-shoes: indexed, readable, answer-first
+    assert v["eligible"] == {"checked": 3, "eligible": 1,         # only how-to-clean-shoes: indexed, readable, answer-first
+                             "index_and_crawl": 1, "answer_first": 1}   # v20 (C29.G): the two categories apart
     assert v["bing_ai"] == {"status": "missing", "period": None, "citations": None, "pages": [], "queries": []}
     assert v["losses_status"] == "evaluated" and [(x["url"], x["prior"], x["recent"]) for x in v["losses"]] == [
         (f"{U}/how-to-clean-shoes/", 5, 0)]
     assert "Google: Submitted and indexed (2026-11-28)" in v["losses"][0]["note"] and "GPTBot 200" in v["losses"][0]["note"]
     ix = [a for a in doc["actions"] if a["kind"] == "ai_index"]
     assert [(a["page"], a["metric"], a["value"]) for a in ix] == [(f"{U}/best-trail-shoes/", "ai_sessions", 5)]
-    assert res["ai_visibility"]["status"] == "measured" and res["ai_visibility"]["eligible"] == {"checked": 3, "eligible": 1}
+    assert res["ai_visibility"]["status"] == "measured" and res["ai_visibility"]["eligible"]["eligible"] == 1
 
 
 def test_ai_visibility_is_too_few_under_ten_sessions_and_missing_without_ga4(home):

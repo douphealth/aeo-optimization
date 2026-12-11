@@ -19,6 +19,18 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q
+      # v20 (C29.A): the shared write lock against amazon-optimization's own ace/locks.py (the owner's lock
+      # authority), read-only checkout of the public repository; tests/test_v20_locks.py runs ACE's Locker beside ours
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: douphealth/amazon-optimization
+          ref: 3ec75f54aabe794ae1455f253be7c176ebb3170f   # pinned: ace/locks.py as of 2026-12-11 (v20 review)
+          path: amazon-optimization
+          persist-credentials: false
+      - name: Shared write lock against ACE's own Locker
+        run: python -m pytest -q tests/test_v20_locks.py -k ace_and_this_engine
+        env:
+          ACE_REPO: ${{ github.workspace }}/amazon-optimization
       - name: Build dashboard
         run: python -m aeo site --site-out dist
       - name: Control API (Cloudflare Pages Functions)

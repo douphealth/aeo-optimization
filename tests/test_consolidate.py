@@ -247,7 +247,7 @@ def test_plan_finds_the_cluster_and_keeps_the_page_with_the_evidence(tmp_path, m
     ({"audit": {"monstera-care-tips": {"published": str(DAY - timedelta(days=60))}}}, "published within"),
     ({"modified": str(DAY - timedelta(days=20)) + "T09:00:00"}, "owner edit"),
     ({"nav": True}, "in the navigation"),
-    ({"audit": {"monstera-care-tips": {"affiliate_links": 3}}}, "affiliate links would be lost"),
+    ({"audit": {"monstera-care-tips": {"affiliate_links": 3}}}, "affiliate links (commercial value)"),
     ({"title": "Best Monstera Care Supplements Review"}, None),      # a review of another product: no cluster at all
     ({"triage": [{"url": _u("monstera-care-tips"), "noindex": "yes"}]}, "noindex"),
 ])
@@ -326,7 +326,7 @@ class FakeSite:
         return {"kind": kind, "id": pid, "status": p["status"], "slug": p["slug"],
                 "link": p["link"] if p["status"] == "publish" else f"https://{DOM}/?p={pid}", "modified": p["modified_gmt"]} if p else None
 
-    def set_status(self, kind, pid, status, slug=None):
+    def set_status(self, kind, pid, status, slug=None, url=None):
         self.calls.append(("status", pid, status))
         if "status" in self.broken or (status == "publish" and "restore" in self.broken):
             raise RuntimeError("HTTP 500")
@@ -390,7 +390,11 @@ class FakeSite:
         return Fetched(url=url, status=404, headers={}, text="not found")
 
 
-def _wsite(tmp_path, monkeypatch, version=4, weak_raw=WEAK_RAW):
+# v20 (C29.C): a weak post with affiliate links is never merged away, so the write path runs on one without them
+WEAK_RAW_PLAIN = WEAK_RAW.replace(gb_p('Get the pot <a href="https://amzn.to/xyz">on Amazon</a> today.'), "")
+
+
+def _wsite(tmp_path, monkeypatch, version=4, weak_raw=WEAK_RAW_PLAIN):
     posts = [_post(1, "monstera-care", "Monstera care guide", ["Watering", "Light"]),
              _post(2, "monstera-care-tips", "Monstera care tips", ["Watering", "Repotting"])]
     _home(tmp_path, monkeypatch, posts, weekly=[_clicks("monstera-care", 60)])
@@ -424,7 +428,7 @@ def test_a_merge_moves_the_sections_redirects_and_drafts_then_unmerge_puts_every
     assert site.map == {"/monstera-care-tips": 1}
     # order: keeper saved, redirect added while the post still answers, then the post drafted
     assert [c[0] for c in site.calls] == ["save", "redirect+", "status"]
-    assert rec["recheck"]["old"] == "HTTP 301 to the keeper" and rec["affiliate_links"] == {"weak": 1, "keeper": 1, "moved": 0}
+    assert rec["recheck"]["old"] == "HTTP 301 to the keeper" and rec["affiliate_links"] == {"weak": 0, "keeper": 1, "moved": 0}
     for b in (rec["keeper_backup"], rec["weak_backup"]):
         assert store.path(*b.split("/")).exists()
     assert store.read_json(store.path(*rec["keeper_backup"].split("/")))["content"] == KEEPER_RAW
@@ -536,8 +540,15 @@ def test_a_run_cut_off_inside_the_keeper_save_takes_the_landed_sections_out(tmp_
 
 
 def test_the_weak_posts_affiliate_links_need_a_keeper_with_its_own(tmp_path, monkeypatch):
-    site = _wsite(tmp_path, monkeypatch)
+    site = _wsite(tmp_path, monkeypatch, weak_raw=WEAK_RAW)
     site.posts[1]["raw"] = KEEPER_RAW.replace('<a href="https://amzn.to/abc" rel="sponsored">best pot</a>', "best pot")
+    _run()
+    rec = C.records(DOM)
+    assert site.calls == [] and site.posts[2]["status"] == "publish" and not any(r.get("result") == "merged" for r in rec)
+
+
+def test_v20_a_weak_post_with_affiliate_links_is_never_merged_even_into_a_keeper_with_its_own(tmp_path, monkeypatch):
+    site = _wsite(tmp_path, monkeypatch, weak_raw=WEAK_RAW)      # the keeper keeps its own affiliate link
     _run()
     rec = C.records(DOM)
     assert site.calls == [] and site.posts[2]["status"] == "publish" and not any(r.get("result") == "merged" for r in rec)

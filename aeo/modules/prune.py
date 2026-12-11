@@ -70,8 +70,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .. import control, store
+from ..sharedlocks import undo as _lock_undo
 from ..config import Site, norm_url
 from ..revisions import PROSE_MIN_WORDS   # changed prose words that make unexplained revisions an owner edit
+from ..wp import WriteConflict
 from . import Ctx, publish
 
 KIND = "prune_noindex"
@@ -696,9 +698,36 @@ def _tally(c: Counter, key: str) -> bool:
     return False
 
 
+def protection(domain: str, day: date) -> tuple[dict[str, str], list[str], list[str]]:
+    """v20 (C29.C): pages prune and consolidate never pick, from the siblings: ({norm_url: reason}, blockers, notes).
+    The Index Engine's recovery work (its Bing / IndexNow submissions, edits and leases of the last 28 days,
+    contracts/ownership.yaml) and ACE's commercial pages (data/evidence/urls.csv: a product box, Amazon clicks,
+    estimated Amazon clicks or an ACE lease). Inside a run (coordination active) a source that cannot be read
+    blocks the site: nobody could say which pages are safe. Without run coordination (tests, local views) they are
+    a note; the engine's own crawl (affiliate links) is checked in select() either way."""
+    from .. import coord, ownership
+    co = coord.active()
+    out: dict[str, str] = {}
+    if co is None:
+        return out, [], ["sibling evidence not read (no run coordination): the Index Engine's recovery work and ACE's "
+                         "commercial pages are not checked"]
+    blockers = []
+    rec, why = ownership.recovering(domain, co, day)
+    if rec is None:
+        blockers.append(f"Index Engine recovery work not known: {why}")
+    else:
+        out.update({u: "Index Engine recovery work (its claims)" for u in rec})
+    com, why = ownership.ace_commercial(domain, co)
+    if com is None:
+        blockers.append(f"affiliate value not known: {why}")
+    else:
+        out.update({u: "affiliate value (ACE evidence)" for u in com if u not in out})
+    return out, blockers, []
+
+
 def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, blocked: set, nav: set | None,
            ga4: bool = True, saves: dict | None = None, explained: Counter | None = None, rev: dict | None = None,
-           edit_rule: bool = True) -> tuple[list[dict], Counter]:
+           edit_rule: bool = True, protect: dict | None = None) -> tuple[list[dict], Counter]:
     """The pages that meet every criterion, weakest first, and a count of why the others were left. `nav` None means
     the navigation was not read: every page is then left. `ga4` False leaves the GA4 check out (only to report how
     many pages wait for that data; never used for a write). `saves` (engine_saves) explain modified dates that are
@@ -735,6 +764,12 @@ def select(site: Site, day: date, audit_rows: dict, triage: dict, ev: dict, bloc
             why["trust or utility page"] += 1
         elif nk in keepers:
             why["keeper of a merge"] += 1
+        elif nk in (protect or {}):            # v20 (C29.C): a sibling's recovery work or commercial page
+            why[protect[nk]] += 1
+        elif not isinstance(r.get("affiliate_links"), int):
+            why["affiliate links not known (crawl)"] += 1
+        elif r["affiliate_links"] > 0:
+            why["affiliate links (commercial value)"] += 1
         elif str(t.get("noindex", "")).lower() in ("yes", "true", "1"):
             why["already noindex"] += 1
         elif pub is None:
@@ -813,6 +848,10 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
         return out
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     ev, blockers = load_evidence(site.domain, day)
+    protect, more, notes_p = protection(site.domain, day)
+    blockers = list(blockers) + more
+    if notes_p:
+        out["notes"] = notes_p
     tri, blocked = triage_rows(site.domain), blocked_urls(site.domain)
     saves, notes = engine_saves(site.domain)
     rev = reviews(site.domain)
@@ -820,9 +859,9 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
     ga4_only = bool(blockers) and all(b.startswith(("no GA4", "GA4")) for b in blockers)
     # the homepage is read only when a page is left after every other check (and the data allows a pick or a report)
     loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False, saves=saves,
-                        explained=(explained := Counter()), rev=rev)
+                        explained=(explained := Counter()), rev=rev, protect=protect)
     out["engine_edits"]["explained"] = dict(explained)
-    unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False, saves=saves, rev=rev, edit_rule=False)
+    unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False, saves=saves, rev=rev, edit_rule=False, protect=protect)
     nav: set | None = set()
     if (loose or unruled) and (not blockers or ga4_only):
         nav = nav_urls(site, nav_html) if read_nav else None
@@ -830,8 +869,8 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
             blockers.append("homepage did not answer: navigation links not read")
             ga4_only = False
         else:
-            loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves, rev=rev)
-            unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves, rev=rev, edit_rule=False)
+            loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves, rev=rev, protect=protect)
+            unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves, rev=rev, edit_rule=False, protect=protect)
     # pages only the edit rule leaves, the navigation checked too: none when the navigation was not read or the site
     # is blocked for another reason than GA4 (nothing could be pruned there)
     have = {norm_url(p["url"]) for p in loose}
@@ -843,7 +882,7 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
     if blockers:   # why each page would be left, every check but GA4 (for the report; nothing is picked)
         out["skipped"] = {"site blocked": len(audit_rows), **{f"without GA4: {k}": v for k, v in why.items()}}
         return out
-    out["picks"], why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, saves=saves, rev=rev)
+    out["picks"], why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, saves=saves, rev=rev, protect=protect)
     out["skipped"] = dict(why)
     return out
 
@@ -964,9 +1003,14 @@ def _read_state(wp, kind: str, pid: int) -> dict | None:
     return resp.json() or None
 
 
-def _write_meta(wp, kind: str, pid: int, key: str, value) -> dict:
-    resp = wp.session.post(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta,modified_gmt"},
-                           json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60)
+def _write_meta(wp, kind: str, pid: int, key: str, value, url: str | None = None) -> dict:
+    """The robots field through the helper, under the page's shared write lock (scope indexing) and the write journal
+    (aeo/wp.py mutate, C29.A); enforce mode refuses with wp.LockRefused and nothing is written."""
+    from ..wp import mutate
+    from ..sharedlocks import ROBOTS
+    resp = mutate(wp, "robots", kind, pid, ROBOTS,
+                  lambda: wp.session.post(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta,modified_gmt"},
+                                          json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60), url=url)
     if resp.status_code in (400, 401, 403, 404):
         return {"error": f"HTTP {resp.status_code}"}
     resp.raise_for_status()
@@ -1055,7 +1099,10 @@ def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> 
     _save_record(site.domain, rec)          # on file before the write: a crash still counts against the cap
     try:
         try:
-            got = _write_meta(wp, kind, pid, key, new)
+            got = _write_meta(wp, kind, pid, key, new, url=url)
+        except WriteConflict as exc:     # v20 (C29.A): the shared lock refused it: nothing was written, nothing to undo
+            rec.update(result="skipped", detail=f"not written: {str(exc)[:200]}")
+            return rec
         except Exception as exc:
             got = {"error": f"{type(exc).__name__}: {str(exc)[:120]}"}
         ok_write = not got.get("error") and _same(plugin, (got.get("meta") or {}).get(key), new)
@@ -1291,6 +1338,7 @@ def _resolve_utility(site: Site, day: date, urls: list[str]) -> None:
             store.update_action(a["id"], evidence=text)
 
 
+@_lock_undo   # v20 review: an owner undo goes ahead without a reachable lock store (never over another engine's lock)
 def revert_page(ctx: Ctx, site: Site, url: str, apply: bool = True) -> dict:
     """Put the robots field of a pruned page back to the value its record holds (owner-dispatched: `aeo unprune`)."""
     from ..wp import WordPress

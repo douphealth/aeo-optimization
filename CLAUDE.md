@@ -63,6 +63,11 @@ group rows with every member's report, slowest-site-first scheduling, publish-in
 for saves past their re-check window, a corpus sync that reads only changed posts. Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
+Engine v20 (C29): `aeo/sharedlocks.py` (the portfolio's shared write lock, ACE's `ace/locks.py` protocol; every
+mutation in `aeo/wp.py` goes through `WordPress._write`), `aeo/journal.py` (write journal, kept on a failed push),
+`aeo/ownership.py` with `contracts/ownership.yaml` (who owns which work; URLs the Index Engine claimed are skipped one
+by one, never a site-wide hand-off; prune/consolidate protections), `llm.validate_endpoint` and `aeo ai-test` (optional own-key endpoint, off).
+
 ## The owner queue (engine v14, C24)
 - An open row the owner must read is a failure of automation unless only a person can do it. Route new kinds of rows
   in `routing.py` (auto where an `auto_fix` kind does it, info where the engine already did what it may or there is
@@ -209,6 +214,20 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   undo, never a write, and the link it removed is rolled back (C28.C; so are `content_revert` and `seo_meta_revert`).
   No save starves of re-check slots (C28.B). A prepare handler covers its row over runs, never stopping at its first
   20 URLs (C28.D). A save past its re-check window gets `final` and still counts as not live, never as live (C28.I).
+- Every WordPress mutation goes through `WordPress._write` (C29.A): the page's shared lock, the copy check, the fencing
+  token checked right before the request, the journal. Never add a write path around it; never switch the lock to
+  enforce or drop observe as the default. A `WriteConflict` (or `LockRefused`, `LockDeferred`) means nothing was saved.
+  A restore of the engine's own write of the run and every owner undo (`sharedlocks.undo`) go ahead when the lock
+  store is down or unset, never over another engine's lock (recorded, reported). Status changes lock the post's own
+  address, never a draft's `home/?p=ID`.
+- Leave a URL's inspection or submission to the Index Engine only when its claims name that URL (`coord.should_inspect`
+  / `should_submit`); never skip URLs site-wide. A sibling counts as doing a kind only with its own claims or usage of
+  that kind on the site within 7 days, never from its `covers` list (`Coord.fresh`). A sibling that publishes no file
+  never blocks; a published file that cannot be read blocks prune/consolidate. An unknown sibling's quota spend is held
+  back, never counted as 0; calls are reserved before they are made (C29.B). No all-engine quota service exists: never
+  fake one.
+- `ai.provider: custom` is the only way an AI endpoint is called besides auto; its key only in the env variable named,
+  the endpoint checked by `llm.validate_endpoint` before every request (C29.F). The repository stays `none`.
 - Saved is not published: count a write as live or published only when a cache-bypassing fetch showed it. State causes
   you cannot see (e.g. why Google crawls a site little) as hypotheses, apart from the observation.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`

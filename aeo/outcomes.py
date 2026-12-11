@@ -221,12 +221,61 @@ def closer(r: dict) -> str:
     return _who(notes[-1])
 
 
+RATE_LABEL = "conditional: engine / (engine + owner) among attributed closes only; unknown closes are not in it"
+
+
 def closures(rows: list[dict], since: date | None = None) -> dict:
-    c = Counter(closer(r) for r in rows if r.get("status") == "done"
-                and (since is None or (_d(r.get("done")) or date.min) >= since))
+    """v20 (C29.E): the conditional autonomous rate stays, labelled, beside its attribution coverage: attributed
+    (engine + owner) / every close that is not housekeeping. Expiry is housekeeping, never completed work."""
+    done = [r for r in rows if r.get("status") == "done" and (since is None or (_d(r.get("done")) or date.min) >= since)]
+    c = Counter(closer(r) for r in done)
     decided = c["engine"] + c["owner"]
+    work = decided + c["unknown"]
+    unknown_by = Counter(str((r.get("closed_by") or {}).get("module") or "not recorded (before v20)")
+                         for r in done if closer(r) == "unknown")
     return {"engine": c["engine"], "owner": c["owner"], "unknown": c["unknown"], "housekeeping": c["housekeeping"],
-            "autonomous_rate": round(c["engine"] / decided, 3) if decided else None}
+            "autonomous_rate": round(c["engine"] / decided, 3) if decided else None, "autonomous_rate_label": RATE_LABEL,
+            "attributed": decided, "attribution_coverage": round(decided / work, 3) if work else None,
+            "attribution_label": f"{decided} of {work} non-housekeeping closes say who did the work",
+            "recorded_closer": sum(1 for r in done if r.get("closed_by")),
+            "unknown_by_module": dict(unknown_by.most_common())}
+
+
+def _retries(since: date | None) -> int:
+    """Slot runs that needed a second or later attempt (data/runs/<day>-<slot>.json `attempt`), in the window."""
+    n = 0
+    d = store.data("runs")
+    for p in d.glob("*.json") if d.is_dir() else []:
+        day = _d(p.name[:10])
+        if day is None or (since is not None and day < since):
+            continue
+        rec = store.read_json(p, {}) or {}
+        if isinstance(rec, dict) and isinstance(rec.get("attempt"), int) and rec["attempt"] > 1:
+            n += rec["attempt"] - 1
+    return n
+
+
+def funnel(rows: list[dict], since: date | None = None) -> dict:
+    """v20 (C29.E): the full denominator of the engine's work in a window. discovered: rows added; eligible: of
+    those, rows the engine may complete on its own (an AUTO_* execution); verified_autonomous: closes a known engine
+    handler did or verified; manual: owner closes; unknown: closes nobody can attribute (the C6 sweep's "not
+    re-detected" among them); expired and housekeeping: closes where nobody did the work (never completed work);
+    monitored / blocked / human: rows still open in each execution; retries: slot attempts after the first."""
+    from .execution import AUTO, BLOCKED, HUMAN, MONITOR
+    inwin = lambda v: since is None or (_d(v) or date.min) >= since   # noqa: E731
+    added = [r for r in rows if inwin(r.get("added"))]
+    done = [r for r in rows if r.get("status") == "done" and inwin(r.get("done"))]
+    open_rows = [r for r in rows if r.get("status") != "done"]
+    who = Counter(closer(r) for r in done)
+    expired = sum(1 for r in done if closer(r) == "housekeeping" and re.search(r"done: expired:", str(r.get("evidence") or "")))
+    return {"discovered": len(added),
+            "eligible": sum(1 for r in added if r.get("execution") in AUTO),
+            "verified_autonomous": who["engine"], "manual": who["owner"], "unknown": who["unknown"],
+            "expired": expired, "housekeeping": who["housekeeping"] - expired,
+            "monitored": sum(1 for r in open_rows if r.get("execution") == MONITOR),
+            "blocked": sum(1 for r in open_rows if r.get("execution") == BLOCKED),
+            "human_open": sum(1 for r in open_rows if r.get("execution") == HUMAN),
+            "retries": _retries(since)}
 
 
 def intervention(rows: list[dict]) -> dict:
@@ -359,6 +408,7 @@ def site(domain: str, rows: list[dict], day: date) -> dict:
     mine = [r for r in rows if r.get("site") == domain]
     return {"verification": verification(domain), "verification_28d": verification(domain, day - timedelta(days=27)),
             "failures": failures(domain), "closures_28d": closures(mine, day - timedelta(days=27)),
+            "funnel_28d": funnel(mine, day - timedelta(days=27)),
             "closures_all": closures(mine), "intervention": intervention(mine), "trends": trends(domain, day),
             "measured": measured(domain), "rollbacks": rollbacks(domain, day - timedelta(days=27))}
 
@@ -379,6 +429,7 @@ def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:
             "verification": {**{k: tot[k] for k in WRITES}, "writes": w, "rate": round(tot["live"] / w, 3) if w else None,
                              "final": tot["final"]},
             "failures": dict(fails), "closures_28d": closures(rows, day - timedelta(days=27)),
+            "funnel_28d": funnel(rows, day - timedelta(days=27)), "funnel_all": funnel(rows),
             "closures_all": closures(rows), "intervention": intervention(rows), "history": history()[-90:]}
 
 
@@ -389,7 +440,9 @@ def weekly_line(domain: str, rows: list[dict], day: date) -> str:
     f = s["failures"]
     rate = "n/a" if v["rate"] is None else f"{v['rate']:.0%}"
     auto = "n/a" if c["autonomous_rate"] is None else f"{c['autonomous_rate']:.0%}"
+    cov = "n/a" if c["attribution_coverage"] is None else f"{c['attribution_coverage']:.0%}"
     return (f"Engine, 28 days: fixes seen live {v['live']}/{v['writes']} ({rate}), {v['saved']} saved not yet seen; "
             f"failed {sum(m['failed'] for m in f.values())}, rolled back {sum(m['rolled_back'] for m in f.values())}; "
-            f"closed by the engine {c['engine']}, by the owner {c['owner']} ({auto} autonomous); "
+            f"closed by the engine {c['engine']}, by the owner {c['owner']} ({auto} of attributed closes), "
+            f"{c['unknown']} closed with no known closer (attribution {cov}); "
             f"owner rows open {i['owner']} of {i['open']}")

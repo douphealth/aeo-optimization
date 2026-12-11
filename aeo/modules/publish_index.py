@@ -535,6 +535,7 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
     def inspect_due() -> dict[str, str]:
         due = [u for u, d in sorted(queue.items(), key=lambda kv: (kv[1], kv[0])) if d <= str(day)][:INSPECT_PER_RUN]
         co = coord.active()
+        res = None
         if co is not None and due:
             # v19 (C28.H): the property's 2,000 calls a day are shared with the morning pull and the sibling engines:
             # this step asks only for what is left and records what it spent, as searchdata.inspect_site does
@@ -542,12 +543,15 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
             # leased only when the calls can be made (credentials set): a lease without them is a claim on nothing
             if due and google_info():
                 co.lease(site.domain, "inspect", due[:INSPECT_PER_RUN])
+                res = co.reserve(site.domain, "inspect", len(due[:INSPECT_PER_RUN]), day)   # v20: before any attempt
         started = time.monotonic()
         answers = inspect(site, due, ctx.log) if due else {}
+        if co is not None and res is not None:
+            co.settle(site.domain, res, len(answers))       # every attempt stays counted, failed ones included
         if co is not None and answers:
             told = [{"url": u, "detail": v} for u, v in answers.items() if is_verdict(v)]
             if told:
-                co.record(site.domain, "inspect", told, day)
+                co.record(site.domain, "inspect", told, day, usage=res is None)
         if due:
             ctx.log(f"[{site.domain}] publish-index: URL Inspection of {len(due)} due URL(s): {len(answers)} answered "
                     f"in {time.monotonic() - started:.1f} s" + (" (quota reached)" if "quota" in answers.values() else ""))

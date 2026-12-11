@@ -14,6 +14,7 @@ import json
 from datetime import datetime, timezone
 
 from .. import store
+from ..sharedlocks import undo as _lock_undo
 from ..config import Site, norm_url
 from ..http import fetch_as
 from . import Ctx, fixer
@@ -167,6 +168,7 @@ def set_meta(ctx: Ctx, site: Site, url: str, title: str | None, description: str
 ENGINE_KINDS = ("seo_title", "seo_description")   # aeo/modules/seo_auto.py: one record per field, one write per page
 
 
+@_lock_undo   # v20 review: an owner undo goes ahead without a reachable lock store (never over another engine's lock)
 def revert(ctx: Ctx, site: Site, url: str, by: str = "owner") -> dict:
     """Restore the values the newest seo_meta write for `url` replaced (only the fields it wrote). The engine's own
     writes (seo_title / seo_description, seo_auto.py) revert the same way: every field of that one write (its records

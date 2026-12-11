@@ -43,3 +43,5 @@ node_modules/
 
 # the fixer's WordPress corpus cache (aeo/corpus.py; restored by the workflow with actions/cache)
 .cache/
+# v20: the write journal kept in the Actions cache when a push fails (aeo-autopilot.yml)
+/.aeo-journal/

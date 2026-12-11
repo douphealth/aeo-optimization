@@ -3438,7 +3438,7 @@
     return h("a", { href: "#/outcomes", class: "lab-tile" },
       h("div", { class: "lab-top" }, h("span", { class: "lab-k" }, "Engine outcomes"), badge(`${pctText(v.rate)} seen live`, (v.rate || 0) >= 0.8 ? "good" : "warn")),
       h("div", { class: "lab-v" }, `${num(v.live || 0)} live · ${num(v.saved || 0)} saved`),
-      h("div", { class: "lab-sub" }, `Failed ${num(o.f.failed || 0)} · rolled back ${num(o.f.rolled_back || 0)} · 28d closed: ${num(c.engine || 0)} engine, ${num(c.owner || 0)} owner (${pctText(c.autonomous_rate)})`),
+      h("div", { class: "lab-sub" }, `Failed ${num(o.f.failed || 0)} · rolled back ${num(o.f.rolled_back || 0)} · 28d closed: ${num(c.engine || 0)} engine, ${num(c.owner || 0)} owner (${pctText(c.autonomous_rate)} of attributed), ${num(c.unknown || 0)} no known closer (attribution ${pctText(c.attribution_coverage)})`),
       h("div", { class: "lab-sub" }, `Owner rows open: ${num(i.owner || 0)} of ${num(i.open || 0)} (${pctText(i.rate)}) · open full trends →`));
   }
 
@@ -3623,7 +3623,7 @@
       h("div", { class: "kpis" },
         h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Changes confirmed live"), h("div", { class: "k-val" }, pctText(v.rate)), h("div", { class: "k-sub" }, `${num(v.live || 0)} live · ${num(v.saved || 0)} saved · ${num(v.unverified || 0)} unverified`)),
         h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Failed & rolled back"), h("div", { class: "k-val" }, `${num(o.f.failed || 0)} / ${num(o.f.rolled_back || 0)}`), h("div", { class: "k-sub" }, "Across fixer, prune, consolidate and refresh")),
-        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "28d autonomous closures"), h("div", { class: "k-val" }, pctText(c.autonomous_rate)), h("div", { class: "k-sub" }, `${num(c.engine || 0)} engine · ${num(c.owner || 0)} owner · ${num(c.housekeeping || 0)} housekeeping`)),
+        h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "28d autonomous rate (attributed closes only)"), h("div", { class: "k-val" }, pctText(c.autonomous_rate)), h("div", { class: "k-sub" }, `${num(c.engine || 0)} engine · ${num(c.owner || 0)} owner · ${num(c.unknown || 0)} no known closer (attribution ${pctText(c.attribution_coverage)}) · ${num(c.housekeeping || 0)} housekeeping`)),
         h("div", { class: "card kpi" }, h("div", { class: "k-label" }, "Owner queue share"), h("div", { class: "k-val" }, pctText(i.rate)), h("div", { class: "k-sub" }, `${num(i.owner || 0)} owner-visible of ${num(i.open || 0)} open`))),
       block({ title: "Execution model distribution (C26.A)", sub: "Every ungrouped open row carries one of the 7 execution states and a registered handler where automatic." },
         card(h("div", { class: "tiles intel-tiles" },

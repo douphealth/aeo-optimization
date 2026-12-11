@@ -1,0 +1,33 @@
+# Ownership matrix between the portfolio's engines (engine v20, docs/engine-contracts.md C29.B). Versioned: change
+# `version` and `updated` with every edit; aeo/ownership.py refuses a file without a known version.
+#
+# Each engine does the work it owns. AEO leaves a URL's routine inspection or submission to the Index Engine only per
+# URL: when the Index Engine's public claims (data/coord/<domain>.json on its main branch, schema portfolio-coord/1)
+# show it inspected or submitted that URL within the sibling window (aeo/coord.py should_inspect / should_submit).
+# There is no site-wide hand-off: a URL nobody claimed is still AEO's to inspect or submit. `active` below only
+# reports whether the owner is doing the kind on the site: its file is readable, at most `fresh_days` old AND holds
+# its own claims or usage of that kind on the site within `active_days` (its `covers` list alone is no evidence).
+# A sibling that publishes no claims file does not block anything; a file it publishes that cannot be read does.
+version: 2
+updated: "2026-12-11"
+engines:
+  index-engine:
+    repo: douphealth/index-engine
+    owns: [url_inspection, sitemap_indexability, bing_url_submission, indexnow_submission, canonical_redirect_index_recovery]
+  aeo:
+    repo: douphealth/aeo-optimization
+    owns: [content, answerability, entity, drafts, internal_links, seo_titles_descriptions, tier_a, refresh, prune_noindex, consolidate]
+  ace:
+    repo: douphealth/amazon-optimization
+    owns: [affiliate_links, product_boxes, disclosures, affiliate_compliance]
+# routine work its owner does; AEO skips only the URLs the owner's claims name (coord kind -> owner)
+defer:
+  inspect: {owner: index-engine, fresh_days: 2, active_days: 7}
+  bing: {owner: index-engine, fresh_days: 2, active_days: 7}
+  indexnow: {owner: index-engine, fresh_days: 2, active_days: 7}
+# pages prune and consolidate never pick (C29.C)
+protect:
+  # a page the Index Engine submitted, edited or holds a lease on within `days` is in its recovery work
+  recovery: {owner: index-engine, kinds: [bing, indexnow, edit], days: 28}
+  # a page with affiliate value: own crawl (affiliate_links) or ACE's evidence (data/evidence/urls.csv)
+  commercial: {owner: ace, path: data/evidence/urls.csv}

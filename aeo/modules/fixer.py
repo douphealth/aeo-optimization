@@ -64,13 +64,14 @@ from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 
 from .. import coord, store
+from ..sharedlocks import undo as _lock_undo
 from .. import corpus as wpcorpus
 from ..config import Site, exact_key, norm_url
 from ..http import fetch_as, is_challenge, pmap, retry_budget
 from ..page import is_affiliate, parse
 from ..score import key_terms
 from .links import WORD, TfIdf, bigrams, content_stems, stem, stems
-from ..wp import NoAccess, WordPress, auth_for, nocache
+from ..wp import NoAccess, WordPress, WriteConflict, auth_for, nocache
 from . import Ctx
 from .answerability import draft_for, numbers_grounded
 from .generate import faq_jsonld
@@ -1076,9 +1077,12 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
                backup=_backup_json(site, {"id": pid, "kind": state["kind"]}, ctx.day, "duplicate_draft", before))
     unsure = ""
     try:
-        got = wp.set_status(state["kind"], pid, "draft")
+        got = wp.set_status(state["kind"], pid, "draft", url=before["link"] or url)
     except NoAccess:
         raise
+    except WriteConflict as exc:   # v20 (C29.A): the shared lock refused it: nothing changed
+        rec.update(result="deferred", detail=f"not saved: {str(exc)[:200]}")
+        return rec
     except Exception as exc:
         # a save can commit and still fail: look before calling it an error
         try:
@@ -1112,7 +1116,7 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
         return rec
     seen = (_live_ok(after) or f"the live page answered HTTP 200 naming post(s) {', '.join(map(str, sorted(now))) or 'none'}")
     try:
-        back = wp.set_status(state["kind"], pid, before["status"], slug=before["slug"])
+        back = wp.set_status(state["kind"], pid, before["status"], slug=before["slug"], url=before["link"] or url)
     except NoAccess:
         back = "no access"
     except Exception as exc:
@@ -1469,6 +1473,10 @@ def save_batch(ctx: Ctx, site: Site, wp, b: Batch, keep: bool, cache=None) -> li
         kept = _save(wp, post, raw, keep)
     except NoAccess:
         raise
+    except WriteConflict as exc:   # v20 (C29.A): the post changed since this copy, or the shared lock refused: nothing saved
+        for c in applied:
+            c["rec"].update(result="deferred", detail=f"not saved: {str(exc)[:200]}")
+        return recs
     except Exception as exc:
         try:
             after = wp.get(post["kind"], post["id"])
@@ -3448,6 +3456,7 @@ def remove_engine_link(raw: str, target: str, base: str) -> tuple[str, int]:
     return ENGINE_A.sub(unwrap, raw), n
 
 
+@_lock_undo   # v20 review: an owner undo goes ahead without a reachable lock store (never over another engine's lock)
 def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) -> dict:
     """Owner-dispatched (python -m aeo unlink <source> <target> --site D): remove the engine's link to `target`
     from the post at `source`. A backup is written first, the fresh copy is edited, the live page is checked after,
@@ -3474,7 +3483,12 @@ def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) 
     else:
         backup = write_backup(site, post["id"], ctx.day, ["unlink"], post["raw"])
         keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
-        kept = _save(wp, post, new, keep)
+        try:
+            kept = _save(wp, post, new, keep)
+        except Exception as exc:      # v20 review: a refused lock, a changed post or a failed save is recorded, never lost
+            kept = None
+            rec.update(result="failed", backup=backup, detail=f"not saved: {type(exc).__name__}: {str(exc)[:200]}")
+    if apply and n and kept is not None:
         rec.update(result="saved", kept_modified=kept, backup=backup,
                    detail=f"removed {n} engine link(s), text kept" + _date_note(keep, kept))
         time.sleep(2)

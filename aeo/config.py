@@ -17,7 +17,9 @@ import yaml
 # sites.yaml `ai: {provider: ...}`: "none" = the owner decided not to use any AI provider (2026-12-09): no answer
 # engine is asked, nothing is drafted, and no AI key is ever shown as a step, gap or to-do, even when one is set.
 # "auto" (the default when the block is missing) = use whichever provider keys are set.
-AI_PROVIDERS = ("auto", "none")
+# "custom" (v20, C29.F) = bring your own key: one OpenAI-compatible endpoint (ai.custom in sites.yaml, the key only in
+# the environment variable it names), off unless the owner sets it; no other provider is asked then.
+AI_PROVIDERS = ("auto", "none", "custom")
 
 
 @dataclass
@@ -38,7 +40,7 @@ class Engine:
         if not self.enabled:
             return False
         from . import llm
-        if llm.ai_off():          # the portfolio's ai.provider is none: a key in the environment does not count
+        if llm.ai_off() or llm.custom_active():   # ai.provider none, or custom (drafting only): env keys do not count
             return False
         if self.provider == "gemini" and os.environ.get("GOOGLE_API_KEY"):
             return True
@@ -138,6 +140,7 @@ class Config:
     raw: dict = field(default_factory=dict)
     ai_provider: str = "auto"           # sites.yaml ai.provider (AI_PROVIDERS)
     ai_decision: str = ""               # sites.yaml ai.decision: who decided and when, shown with "not used"
+    ai_custom: dict = field(default_factory=dict)   # sites.yaml ai.custom (provider custom only): model, endpoint, key_env, ...
 
     @property
     def ai_off(self) -> bool:
@@ -220,7 +223,26 @@ def load(path: str | Path = "sites.yaml") -> Config:
         raw=raw,
         ai_provider=provider,
         ai_decision=str(ai.get("decision") or "").strip(),
+        ai_custom=_custom_ai(ai) if provider == "custom" else {},
     )
+
+
+def _custom_ai(ai: dict) -> dict:
+    """ai.custom of sites.yaml, checked (v20, C29.F). The key itself is never in sites.yaml: only the name of the
+    environment variable that holds it."""
+    c = ai.get("custom") or {}
+    if not isinstance(c, dict) or not c.get("endpoint") or not c.get("model"):
+        raise ValueError("ai.provider custom needs ai.custom with endpoint and model")
+    if any(k in c for k in ("key", "api_key", "token")):
+        raise ValueError("ai.custom must not hold a key: name its environment variable in key_env")
+    key_env = str(c.get("key_env") or "AEO_AI_KEY")
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]{1,63}", key_env):
+        raise ValueError("ai.custom.key_env must be an environment variable name such as AEO_AI_KEY")
+    return {"endpoint": str(c["endpoint"]).strip(), "model": str(c["model"]).strip(), "key_env": key_env,
+            "monthly_token_budget": _count(c.get("monthly_token_budget", 200000), "ai.custom.monthly_token_budget"),
+            "monthly_call_budget": _count(c.get("monthly_call_budget", 500), "ai.custom.monthly_call_budget"),
+            "local_runner": bool(c.get("local_runner", False)),
+            "timeout_s": _count(c.get("timeout_s", 120), "ai.custom.timeout_s")}
 
 
 def _count(value, what: str) -> int:

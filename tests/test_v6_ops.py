@@ -201,7 +201,7 @@ def _u(slug: str) -> str:
 
 
 def _row(slug: str, **kw) -> dict:
-    r = {"url": _u(slug), "status": 200, "kind": "article", "words": 300, "published": "2025-01-10", "modified": "2025-06-01",
+    r = {"url": _u(slug), "status": 200, "kind": "article", "words": 300, "affiliate_links": 0, "published": "2025-01-10", "modified": "2025-06-01",
          "inlinks": 1, "links": []}
     r.update(kw)
     return r
@@ -850,9 +850,18 @@ def _siblings(monkeypatch, edits: str | None):
     """This run's coordination: amazon-optimization's edits.csv (None: it does not answer), nothing else published."""
     from aeo import coord
 
+    # v20 (C29.C): inside a run prune reads the Index Engine's claims and ACE's evidence; both readable, nothing in them
+    ie = json.dumps({"schema": coord.SCHEMA, "repo": coord.INDEX_ENGINE, "domain": DOM, "updated": str(DAY),
+                     "covers": ["bing", "edit", "indexnow", "inspect"], "claims": []})
+    ace_ev = "url,site,has_box,amazon_clicks,est_amazon_clicks_28d,lease_engine\n"
+
     def fetch(url):
         if url == AMAZON_EDITS:
             return (200, edits) if edits is not None else (500, "")
+        if url == coord.RAW.format(repo=coord.INDEX_ENGINE, path=f"data/coord/{DOM}.json"):
+            return 200, ie
+        if url == coord.RAW.format(repo=coord.AMAZON, path="data/evidence/urls.csv"):
+            return 200, ace_ev
         return 404, ""
     monkeypatch.setattr(coord, "_RUN", coord.Coord(fetch=fetch, today=DAY, log=lambda *a: None))
 
@@ -891,7 +900,8 @@ def test_a_sibling_save_explains_an_edit_only_when_its_record_is_read(tmp_path, 
     p = _plan()
     assert _picked(p) == {"dead0"} and p["skipped"]["edited within 90 days"] == 1     # another site's row explains nothing
     assert p["picks"][0]["evidence"]["modified_by"] == f"amazon-optimization box_added {EDIT_DAY}"
-    assert any(n.startswith("index-engine") and "count as the owner's" in n for n in p["engine_edits"]["not_read"])
+    # v20: the Index Engine publishes its claims here (covers edit), so its saves are read, not counted as the owner's
+    assert not any(n.startswith("index-engine") for n in p["engine_edits"]["not_read"])
     _siblings(monkeypatch, None)                                                       # amazon-optimization does not answer
     p = _plan()
     assert _picked(p) == set() and any(n.startswith("amazon-optimization") for n in p["engine_edits"]["not_read"])

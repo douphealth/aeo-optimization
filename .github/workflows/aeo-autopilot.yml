@@ -115,6 +115,8 @@ jobs:
     permissions:
       contents: write
       issues: write
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -124,6 +126,7 @@ jobs:
       PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AEO_AI_KEY: ${{ secrets.AEO_AI_KEY }}   # read only while sites.yaml ai.provider is custom (C29.F); unused under none
       # Search and analytics (same secrets as the portfolio's other engines)
       GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
       BING_API_KEY: ${{ secrets.BING_API_KEY }}
@@ -143,6 +146,13 @@ jobs:
       REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
       REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
       REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+      # v20 (C29.A): the portfolio's shared write lock (amazon-optimization ace/locks.py protocol). Nothing is locked
+      # until the owner adds both secrets: AEO_LOCKS_URL (github://douphealth/amazon-optimization@ace-locks, the store
+      # ACE's workflows use) and AEO_LOCKS_TOKEN (a fine-grained token that may write that branch's contents). Mode stays "observe"
+      # (lock, log, never block) until the owner sets the repository variable AEO_SHARED_LOCKS to "enforce".
+      AEO_LOCKS_URL: ${{ secrets.AEO_LOCKS_URL }}
+      AEO_LOCKS_TOKEN: ${{ secrets.AEO_LOCKS_TOKEN }}
+      AEO_SHARED_LOCKS: ${{ vars.AEO_SHARED_LOCKS || 'observe' }}
       # WordPress Application Passwords: the fixer only touches sites whose secret is set
       WP_AUTH_GEARUPTOFIT_COM: ${{ secrets.WP_AUTH_GEARUPTOFIT_COM }}
       WP_AUTH_PLANTASTICHAVEN_COM: ${{ secrets.WP_AUTH_PLANTASTICHAVEN_COM }}
@@ -169,6 +179,31 @@ jobs:
           path: .cache/wp
           key: wp-corpus-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: wp-corpus-
+
+      # v20 (C29.D): the write journal of a run whose push failed (saved below), put back before this run writes
+      # anything: each file is one run's (data/journal/<day>-<run>.jsonl), so it never conflicts; only files of the
+      # last 7 days that this checkout lacks are copied, and they are committed with this run's results
+      - name: Restore the write journal of a run whose push failed
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: .aeo-journal
+          key: aeo-journal-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: aeo-journal-
+      - name: Put the restored journal back
+        id: journal
+        run: |
+          [ -d .aeo-journal/journal ] || exit 0
+          mkdir -p data/journal
+          since=$(date -u -d '7 days ago' +%F)
+          n=0
+          for f in .aeo-journal/journal/*.jsonl; do
+            [ -e "$f" ] || continue
+            b=$(basename "$f")
+            if [ "${b:0:10}" \> "$since" ] && [ ! -e "data/journal/$b" ]; then cp "$f" "data/journal/$b"; n=$((n+1)); fi
+          done
+          echo "restored=$n" >> "$GITHUB_OUTPUT"
+          echo "write journal: $n file(s) of an earlier run whose push failed put back"
+          if [ "$n" -gt 0 ]; then echo "::warning::an earlier run's results were not pushed; its write journal ($n file(s)) is back in data/journal and its commit is in .aeo-journal/unpushed.bundle"; fi
 
       # the step's own timeout, under the job's 120 minutes: a run that hits it fails this step only, so the always()
       # steps below still save the corpus cache and commit the run's checkpoint (data/runs/checkpoints/) and the
@@ -212,6 +247,7 @@ jobs:
       # A scheduled wake-up commits only when the CLI said what it ran: a crash before that (bad sites.yaml, failed
       # install) must not push last-run.json every hour. Owner-dispatched commands never set `due` and always commit; Worker wake-ups follow the scheduled rule.
       - name: Commit results
+        id: commit
         if: ${{ always() && steps.run.outputs.due != 'none' && ((github.event_name == 'workflow_dispatch' && !inputs.wake) || steps.run.outputs.due != '') }}
         run: |
           cat > data/last-run.json <<JSON
@@ -228,7 +264,50 @@ jobs:
             git rebase --abort 2>/dev/null || true
             sleep $((i * 5))
           done
-          if [ "$pushed" != yes ]; then echo "::error::could not push this run's results (conflicting commits); nothing was saved"; exit 1; fi
+          echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
+          if [ "$pushed" != yes ]; then
+            # v20 (C29.D): WordPress may already hold this run's writes: keep their journal and the unpushed commit
+            mkdir -p .aeo-journal/journal
+            [ -d data/journal ] && cp data/journal/*.jsonl .aeo-journal/journal/ 2>/dev/null || true
+            git bundle create .aeo-journal/unpushed.bundle "origin/main..HEAD" 2>/dev/null || true
+            echo "::error::could not push this run's results (conflicting commits); the write journal is kept in the Actions cache for the next run"
+            exit 1
+          fi
+
+      # v20 review: once this run's push (which carries any journal put back above) succeeded, the kept journal has
+      # done its job: the unpushed commit, if one was kept, goes to a 30-day artifact, and the journal-cleanup job
+      # deletes the caches, so a later run never restores them again
+      - name: Keep the unpushed commit of an earlier run as an artifact
+        if: ${{ always() && steps.commit.outputs.pushed == 'yes' && hashFiles('.aeo-journal/unpushed.bundle') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: aeo-unpushed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .aeo-journal/unpushed.bundle
+          retention-days: 30
+      - name: Keep the write journal when the push failed
+        if: ${{ always() && steps.commit.outputs.pushed == 'no' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: .aeo-journal
+          key: aeo-journal-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # v20 review (C29.D): after a successful push the kept write journal (Actions cache aeo-journal-*) is deleted, in a
+  # job of its own so the run job's token never gets actions: write
+  journal-cleanup:
+    needs: [run]
+    if: ${{ always() && needs.run.outputs.pushed == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Delete the kept write journal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh cache list --key aeo-journal- --limit 100 --json key -q '.[].key' |
+            while read -r k; do [ -n "$k" ] && gh cache delete "$k" || true; done
 
   # Keeps the engine's own clock (aeo-tick.yml) alive: every run, a yielded wake-up included, re-arms the next tick.
   # A tick already waiting is replaced (the tick's concurrency group), so this never creates a second chain.

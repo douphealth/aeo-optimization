@@ -833,6 +833,16 @@ def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = N
                 never[r["fix"]].add(k)
             elif str(r.get("date") or "") >= since and r.get("result") in ATTEMPTS and r.get("result") != "error":
                 recent[r["fix"]].add(k)
+    # v20 (C29.D): a field write the write journal holds counts too, so a record lost with a failed push never lets a
+    # page be rewritten inside REEDIT_DAYS
+    from .. import journal
+    for r in journal.entries(site.domain, REEDIT_DAYS):
+        if r.get("op") == "seo_meta" and r.get("phase") in ("sent", "done") and r.get("url") and str(r.get("at", ""))[:10] >= since:
+            fields = str(r.get("fields") or "")
+            if "title" in fields:
+                recent["seo_title"].add(norm_url(r["url"]))
+            if "desc" in fields:
+                recent["seo_description"].add(norm_url(r["url"]))
     by_page: dict[str, list[dict]] = {}
     for q in sd.queries:
         by_page.setdefault(norm_url(str(q.get("page") or "").split("#")[0]), []).append(q)

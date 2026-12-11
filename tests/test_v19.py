@@ -250,7 +250,7 @@ def test_publish_index_inspections_stay_inside_the_quota_room_and_are_recorded(t
         def lease(self, domain, kind, items, **k):
             leased.extend(items)
 
-        def record(self, domain, kind, items, day=None):
+        def record(self, domain, kind, items, day=None, **k):
             spent.extend(items)
 
         def __getattr__(self, name):          # anything else (IndexNow): nothing to send in this run

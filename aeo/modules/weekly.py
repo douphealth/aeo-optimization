@@ -125,7 +125,11 @@ def ai_visibility_lines(domain: str) -> tuple[list[str], dict | None]:
     if bing.get("status") == "measured" and bing.get("citations") is not None:
         out.append(f"Bing AI citations: {bing['citations']} (proxy: Bing's AI Performance export)")
     el = ai.get("eligible") or {}
-    if el.get("checked"):
+    if el.get("checked") and el.get("index_and_crawl") is not None:   # v20 (C29.G): two categories, never one number
+        out.append(f"Index eligibility + crawl access: {el['index_and_crawl']} of {el['checked']} important pages "
+                   "(Google index + AI crawler access)")
+        out.append(f"Answer-first lead: {el.get('answer_first', 0)} of {el['checked']} (on-page heuristic, not a Google requirement)")
+    elif el.get("checked"):
         out.append(f"Eligible for AI answers: {el.get('eligible', 0)} of {el['checked']} important pages (proxy)")
     direct = (geo.get("measurement") or {}).get("direct_citations")
     if direct:

@@ -68,6 +68,7 @@ import time
 from datetime import date, timedelta
 
 from .. import store
+from ..sharedlocks import undo as _lock_undo
 from ..config import Site, norm_url
 from ..http import fetch, fetch_as, is_challenge
 from . import Ctx
@@ -1662,7 +1663,7 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str, keep: bool 
     rec["backup"] = write_backup(site, post["id"], ctx.day, [KIND], raw)
     rec.update(result="saving", before_sha=_sha(raw), new_sha=_sha(new), at=store.now().isoformat(timespec="seconds"))
     _put(site.domain, rec)
-    from ..wp import NoAccess
+    from ..wp import NoAccess, WriteConflict
     saved = None
     try:
         saved = _save(wp, post, new, keep)
@@ -1670,6 +1671,10 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str, keep: bool 
         rec["kept_modified"] = bool(keep and not (after and post.get("modified") and after != post["modified"]))
     except NoAccess as exc:                # 401/403: WordPress refused the save, nothing was written
         rec.update(result="error", detail=f"WordPress refused the save: {exc}")
+        _put(site.domain, rec)
+        return rec
+    except WriteConflict as exc:           # v20 (C29.A): the post changed since this copy, or the shared lock refused:
+        rec.update(result="skipped", detail=f"not saved: {str(exc)[:200]}")   # nothing written, nothing to undo
         _put(site.domain, rec)
         return rec
     except Exception as exc:
@@ -2170,6 +2175,7 @@ def _bump(out: dict, k: str) -> None:
 
 # ---------------- undo ----------------
 
+@_lock_undo   # v20 review: an owner undo goes ahead without a reachable lock store (never over another engine's lock)
 def revert(ctx: Ctx, site: Site, record_id: str, apply: bool = True) -> dict:
     """`aeo revert-content <id> --site D`: put back the content a Tier A edit replaced, from its backup, while the post
     is still exactly what the engine saved (after_sha). Anything else is refused, nothing written: the post changed

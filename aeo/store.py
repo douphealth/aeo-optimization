@@ -176,8 +176,35 @@ def actions() -> list[dict]:
     return rows or []
 
 
+def _closer_module() -> str:
+    """The module that asked for this save (the first frame outside this file), e.g. "aeo.modules.crawler"."""
+    import sys
+    f = sys._getframe(1)
+    while f is not None and f.f_globals.get("__name__") in (__name__, "functools", "contextlib"):
+        f = f.f_back
+    return str(f.f_globals.get("__name__") or "unknown") if f is not None else "unknown"
+
+
+def _last_note(r: dict) -> str:
+    notes = re.findall(r"done: ([^·]*)", str(r.get("evidence") or ""))
+    return notes[-1].strip()[:240] if notes else ""
+
+
 @_locked
 def save_actions(rows: list[dict]) -> None:
+    """v20 (C29.E): every row that became done in this save carries `closed_by` {"module", "how", "day", "evidence"}:
+    the module that closed it (the caller, or the sweep's source module) and the evidence it gave, so every future
+    closure is attributed. Rows already done before keep what they had (history is never rewritten)."""
+    try:
+        before = {r.get("id") for r in (json.loads(data(ACTIONS).read_text(encoding="utf-8")) or [])
+                  if isinstance(r, dict) and r.get("status") == "done"}
+    except (FileNotFoundError, ValueError):
+        before = set()
+    caller = None
+    for r in rows:
+        if isinstance(r, dict) and r.get("status") == "done" and not r.get("closed_by") and r.get("id") not in before:
+            caller = caller or _closer_module()
+            r["closed_by"] = {"module": caller, "how": "closer", "day": str(r.get("done") or ""), "evidence": _last_note(r)}
     write_json(data(ACTIONS), rows)
 
 
@@ -283,6 +310,10 @@ def action_keys(action: str, key: str | None = None) -> list[str]:
 def _close(r: dict, day: str) -> None:
     r["status"], r["done"] = "done", day
     r["evidence"] = (r.get("evidence", "") + f" · done: not re-detected on {day}").strip(" ·")
+    src = str(r.get("source") or "")
+    r["closed_by"] = {"module": src.split(":", 1)[0] or "unknown", "how": "sweep", "day": day,
+                      "evidence": f"{src or 'its source'} reported every current finding on {r.get('site')} on {day}; "
+                                  "this row's key was not among them (who fixed it is not known)"}
 
 
 @_locked

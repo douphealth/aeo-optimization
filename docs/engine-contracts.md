@@ -1774,3 +1774,123 @@ and the "researched <day>" words leave the row (v19 review 2; `tests/test_v19_re
 ### C28.L Reports of closed rows are deleted (`housekeeping`)
 A `data/prepared/` or `data/research/` report every row of which (the execution record's row and the report's `row`)
 closed over 30 days ago is deleted; reports of open rows are kept.
+
+## C29 Engine v20: one write lock across engines, ownership, a journal that survives a failed push (2026-12-11)
+
+### C29.A Shared write lock (`aeo/sharedlocks.py`, `aeo/wp.py`)
+The protocol of douphealth/amazon-optimization `ace/locks.py` (the owner's lock authority, 2026-12-11), as
+douphealth/index-engine `engine/sharedlocks.py` @ 15c6b85 speaks it: `locks/<host>/<sha1(norm_url)[:20]>.json`, one
+record per page with `fence` and `holders` (engine, scopes, token, key, revision, acquired, expires), compare-and-swap
+on the record's version, tokens `fence + 1`, 30-minute expiry, a clash only on a shared scope.
+- Every WordPress mutation goes through `WordPress._write`: post body save (`content`, `links`), SEO meta (`meta`),
+  robots field (`indexing`, prune), helper redirect map (`redirect`, consolidate), status change (`content`, `links`,
+  `status`: duplicate_draft, merge draft). It takes the page's lock, runs the copy check, checks the fencing token
+  right before the request, journals the request (C29.D) and releases the lock.
+- Copy check at the write boundary (`save`): the post is read again right before the save. It already holds the new
+  content: nothing is sent (`skipped`). It no longer holds the copy being edited (`expect`, else the copy this client
+  last read or saved): `WriteConflict`, nothing saved; fixer, Tier A, refresh, prune and consolidate treat it as
+  nothing saved.
+- The page a status change locks is the post's own address: callers pass it (duplicate_draft, merge draft and undo,
+  demand's set-back-to-draft); a link with a query or no path (a draft's `home/?p=ID`, which `norm_url` would turn
+  into the home page) is never used; then WordPress's `permalink_template` with the slug, else the slug under home.
+- Restores (v20 review): a write to a post this client already sent a write for in the run (the engine's rollback of
+  its own change: prune revert, Tier A, fixer, seo-auto and consolidate restores) and every owner undo command
+  (`cli.UNDO_COMMANDS` and `seo_meta.revert`, decorated `sharedlocks.undo`) go ahead with observe semantics when the
+  store cannot be reached, is not configured or the address is unknown (logged, journaled with `restore: true`). A
+  page another engine holds is still refused (`restore_blocked`, the caller records it and the owner is asked); a
+  restore never overwrites another engine's work silently. `fixer.unlink` records any failed save as `failed`.
+- Cost: against a `github://` store one locked write is 5 API calls (acquire: read + write; check: read; release:
+  read + write) and 2 commits on the lock branch. GitHub's secondary limits on content-creating requests (about 80 a
+  minute, 500 an hour) could be hit by a large fixer run, so a run takes at most `AEO_LOCKS_MAX_WRITES` locked writes
+  (default 120 on a `github://` store, no cap on `file://`): past it, enforce defers the write to the next run
+  (`LockDeferred`, journal phase `deferred`, never a refusal) and observe saves without the lock (logged). Restores are
+  never capped. `GitHubCAS` creates a missing lock branch on the first lock, as ACE's does.
+- Configuration: `AEO_LOCKS_URL` (`github://<owner>/<repo>@<branch>` or `file:///<dir>`; `ACE_LOCKS_URL` is read too)
+  and `AEO_LOCKS_TOKEN`; the store ACE's workflows use is `github://douphealth/amazon-optimization@ace-locks`. Inert
+  until both are set. `AEO_SHARED_LOCKS`: `observe` (default: take, log what enforce would
+  refuse, never block), `enforce` (another engine's holder or an unreachable store refuses the write: fail closed;
+  read-only work continues), `off`. The workflow passes both secrets and the repository variable; enforce stays off.
+- CI (`tests.yml`) checks out amazon-optimization read-only, pinned to a commit (3ec75f5, 2026-12-11), and runs `tests/test_v20_locks.py -k ace_and_this_engine`
+  against ACE's own `Locker` (as index-engine's CI does). Nothing is copied into `aeo/vendor/`.
+
+### C29.B Ownership with the Index Engine and ACE (`contracts/ownership.yaml`, `aeo/ownership.py`, `aeo/coord.py`)
+- `contracts/ownership.yaml` (version 2) names each engine's work: Index Engine — URL Inspection, sitemap/indexability,
+  Bing URL Submission, IndexNow, canonical/redirect index recovery; AEO — content, answerability, entity, drafts,
+  internal links, SEO titles/descriptions, Tier A, refresh, prune, consolidate; ACE — affiliate links, product boxes,
+  disclosures. An unknown version is refused.
+- No site-wide hand-off (v20 review): a URL is left to the Index Engine only when its claims show it inspected or
+  submitted that URL within the sibling window (`coord.should_inspect` / `should_submit`, per URL); every other URL,
+  sitemap leavers and canaries included, stays AEO's, so `gsc_index.csv`, the indexation rate and the leavers never
+  freeze. `ownership.defer(domain, kind)` only reports whether the Index Engine is doing a kind on the site
+  (`Coord.fresh`): its file is readable, at most `fresh_days` (2) old AND holds its own claims or usage of that kind on
+  the site within `active_days` (7). Its `covers` list and `updated` day are no evidence alone: index-engine's exporter
+  (`engine/portfolio_coord.py` @ 15c6b85) writes `covers` as one constant list for every site and `updated` as the
+  build day. `doctor` shows one line per site: "Index Engine claims: not published | unreadable | published (...)".
+- Quota: an engine that inspects on the property but whose spend cannot be read is held back as 100 calls today
+  (`coord.UNKNOWN_HOLDBACK`, index-engine's value), never 0 (`Room.held`). `Coord.reserve` counts calls in the published
+  usage before they are made; `settle` gives back only calls never attempted; failed attempts and retries stay counted
+  (`searchdata.inspect_urls` `stats["attempts"]`).
+- Not built (BLOCKED): an all-engine quota service. index-engine's `dashboard/functions/api/engine/quota.js` (D1) is
+  that engine's own runners' quota behind its own `ENGINE_TOKEN`; siblings can only report spend (`external`). AEO
+  would need its own credential on it (or a portfolio quota service with per-engine identities) to reserve there.
+
+### C29.C Prune and consolidate never take recovery or commercial pages (`prune.py`, `consolidate.py`)
+- Never picked: a page the Index Engine submitted (`bing`, `indexnow`) or edited within 28 days, or holds an unexpired
+  lease on (`ownership.recovering`, `Coord.touched_by`); a page with affiliate value (own crawl `affiliate_links`, or
+  ACE's `data/evidence/urls.csv`, `ownership.ace_commercial`). v18's rule (C27): a sibling that publishes no file does
+  not block ("Index Engine claims: not published", "ACE evidence: not published"; the engine's own crawl still counts
+  affiliate links); a file it publishes that cannot be read blocks prune and consolidate for the site (never read as
+  "nothing to protect"). A merge never makes a protected page the weak post.
+- Partial backlink data still never proves no equity (C13 unchanged).
+
+### C29.D Write journal (`aeo/journal.py`, `aeo-autopilot.yml`)
+- `data/journal/<day>-<run>.jsonl`: one line per mutation phase (`sent` before the request, then `done`, `failed`,
+  `skipped`, `conflict`, `refused` or `deferred`; `unanswered` for a demand draft with no answer), one file per run
+  (never conflicts on a rebase), 30 days kept (housekeeping).
+- Push failure (after the existing 4 pull-rebase-push tries): the journal and an `origin/main..HEAD` bundle go to the
+  Actions cache; the next run restores the journal files of the last 7 days it lacks before it writes, and commits them
+  (a warning only when files were put back). After a successful push the unpushed commit, if one was kept, goes to a
+  30-day artifact and a `journal-cleanup` job of its own (`actions: write`, never the run job's token) deletes the
+  `aeo-journal-*` caches, so they are never restored again.
+- Re-run after a lost record, per write kind: body saves are skipped when the live post already holds the content, and
+  refused when it changed (C29.A); fixer and Tier A plan from the live post, so a link or edit already there is not
+  added again; robots, SEO meta and status writes set a value (idempotent); redirect add/remove change one key of the
+  helper's map; a demand draft counts a journal `done`, or a `sent` with no answer (a timeout: ambiguous, the 7-day
+  hold applies), as made; a request WordPress answered with an error (`failed` with `http`) made nothing; a merge
+  recorded only in the journal still protects its keeper.
+
+### C29.E Autonomy figures with their whole denominator (`aeo/outcomes.py`, `aeo/store.py`)
+- `autonomous_rate` stays, labelled `autonomous_rate_label` (engine / (engine + owner) among attributed closes only),
+  beside `attribution_coverage` = attributed / every non-housekeeping close.
+- `funnel` (28 days and all): discovered, eligible (AUTO_*), verified_autonomous, manual, unknown, expired,
+  housekeeping, monitored, blocked, human_open, retries. Expiry is never completed work.
+- Every row closed from v20 on carries `closed_by` {module, how, day, evidence}: the calling module for direct closes,
+  the source module and "not re-detected" evidence for `store.sweep`. Rows closed earlier are not rewritten.
+- Committed data on 2026-12-11: 5 of 122 non-housekeeping closes attributed (4.1%); funnel discovered 322, eligible 27,
+  verified autonomous 5, manual 0, unknown 117, expired 8.
+
+### C29.F Optional bring-your-own-key AI endpoint (`aeo/llm.py`, `aeo/config.py`, `aeo ai-test`)
+- `ai.provider: custom` with `ai.custom` {endpoint, model, key_env (default `AEO_AI_KEY`), monthly_call_budget (500),
+  monthly_token_budget (200000), timeout_s (120), local_runner (false)}: one OpenAI-compatible `/chat/completions`
+  endpoint. The key is only in the environment variable named; a key in sites.yaml is refused. Off by default; the
+  repository stays `provider: none`, and none makes no model call whatever keys are set.
+- SSRF guard (`validate_endpoint`, again right before every request): https only, no credentials in the URL, never a
+  cloud metadata host, every resolved address public (no private, loopback, link-local, CGNAT, multicast, reserved or
+  IPv4-mapped private); plain http only to localhost with `local_runner`. Redirects are not followed.
+- Every attempt is charged to `data/ai/usage.json` before it is sent (failures included); a spent budget, a missing key
+  or a refused endpoint returns no draft (no AI) for the run. Drafts still pass the existing deterministic validators.
+- `python -m aeo ai-test`: what the setting allows; with custom, one 5-token call; never prints the key.
+
+### C29.G Measurement categories (`aeo/aimeasure.py`, `geo.py`, `weekly.py`)
+- `aimeasure.CATEGORY`: crawl access, index eligibility, sampled answers, referrals, revenue, third-party report and
+  on-page heuristic, written in geo's `measurement.categories`; figures of two categories are never added.
+- geo's `ai_visibility.eligible` adds `index_and_crawl` (indexed + open to AI crawlers) and `answer_first` (the engine's
+  on-page heuristic); the weekly report prints them as two lines, the heuristic "not a Google requirement".
+- `measurement.google`: llms.txt, special AI markup or schema and chunking are not Google ranking levers; llms.txt is
+  still written for other engines.
+
+### C29.H Morning run profile (data/runs, no change)
+The newest morning record (2026-12-11, a v18 run; no v19 or v20 run exists yet) took 1280 s; refresh 518 s, of which
+Tier A on affiliatemarketingforsuccess.com read 51 posts in 277 s with no write. That run wrote the C25.4 no-claims
+memory for 41 of them (first entries for the site), so unchanged posts are not read again. No defect is measured
+beyond that; nothing was changed.

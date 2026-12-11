@@ -33,9 +33,34 @@ METRICS = {
     "bing_ai.citations": PROXY, "aivis.eligibility": PROXY, "crawler.ai_bots": PROXY, "geo.answer_extraction": PROXY,
     "impact.ai_citations": SAMPLED,
 }
+# v20 (C29.G): the measurement category of each figure, kept apart in every report and never added together. Crawl
+# access and index eligibility are separate facts (a page can be open to AI crawlers and not indexed); the on-page
+# heuristic is the engine's own reading, not something Google asks for.
+CRAWL, INDEX, ANSWERS, REFERRALS, REVENUE = "crawl access", "index eligibility", "sampled answers", "referrals", "revenue"
+THIRD_PARTY, ON_PAGE = "third-party report", "on-page heuristic"
+CATEGORIES = (CRAWL, INDEX, ANSWERS, REFERRALS, REVENUE, THIRD_PARTY, ON_PAGE)
+CATEGORY = {
+    "answers.cited": ANSWERS, "answer_intel.share_of_voice": ANSWERS, "answer_intel.accuracy": ANSWERS,
+    "impact.ai_citations": ANSWERS,
+    "aivis.citation_evidence": REFERRALS, "ga4.ai_sessions": REFERRALS, "outcomes.ai_referrals": REFERRALS,
+    "impact.ai_referrals": REFERRALS, "geo.ai_visibility.sessions": REFERRALS,
+    "crawler.ai_bots": CRAWL, "aivis.eligibility": INDEX, "geo.ai_visibility.index_and_crawl": INDEX,
+    "bing_ai.citations": THIRD_PARTY, "geo.answer_extraction": ON_PAGE, "geo.ai_visibility.answer_first": ON_PAGE,
+    "revenue.per_visit": REVENUE, "revenue.affiliate_clicks": REVENUE,
+}
+# Google Search (docs/google-2026.md): AI features need no llms.txt, no special AI markup or schema and no chunking or
+# rewriting for AI. The engine still writes llms.txt for other consumers; it is never a Google lever in any report.
+GOOGLE_NOT_NEEDED = ("llms.txt", "special AI markup or schema", "chunking or rewriting content for AI")
+GOOGLE_NOTE = ("not Google ranking levers (Google: AI features need none of them): " + ", ".join(GOOGLE_NOT_NEEDED)
+               + "; llms.txt is still written for other answer engines")
 SCHEDULES = ("weekly", "monthly")
 DEFAULT_SAMPLING = {"enabled": False, "monthly_cost_cap_usd": 0.0, "sample_size": 0, "prompts": [], "locale": "en-US",
                     "schedule": "monthly", "est_cost_per_call_usd": 0.02}
+
+
+def category_of(metric: str) -> str:
+    """The measurement category of a named figure; an unknown name is an on-page heuristic (never a measurement)."""
+    return CATEGORY.get(metric, ON_PAGE)
 
 
 def kind_of(metric: str) -> str:
@@ -89,4 +114,5 @@ def benchmark_plan(cfg, day: date) -> dict:
 def section(cfg) -> dict:
     """The `measurement` block geo writes on every site: the direct status and the kind of each figure it shows."""
     return {"direct_citations": direct_status(cfg), "kinds": {m: k for m, k in sorted(METRICS.items())},
+            "categories": {m: c for m, c in sorted(CATEGORY.items())}, "google": GOOGLE_NOTE,
             "rule": "a referral or a proxy is never a citation; sampled citations carry provider, model, prompt, locale and time"}

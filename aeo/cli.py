@@ -552,6 +552,11 @@ def main(argv: list[str] | None = None) -> int:
                           "ai": cfg.ai_record(), "drafting": Drafter.status(), "delivery": notify.configured(),
                           "open_actions": {s.domain: len(store.open_actions(s.domain)) for s in sites}}, indent=1))
         return 0
+    if cmd == "ai-test":   # v20 (C29.F): what the AI setting allows; with ai.provider custom, one tiny call to it
+        from . import llm
+        rec = llm.ai_test()
+        print(json.dumps(rec, indent=1))
+        return 0 if rec.get("ok") else 1
     if cmd == "evidence":
         sub = args.rest[0] if args.rest else "list"
         if sub == "list":

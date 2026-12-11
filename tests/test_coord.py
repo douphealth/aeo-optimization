@@ -416,7 +416,8 @@ def test_run_step_writes_claims_and_report_and_logs(home, monkeypatch):
     ctx = SimpleNamespace(day=TODAY, log=lambda m: None, cfg=SimpleNamespace(repository="douphealth/aeo-optimization"))
     res = coord.run(ctx, Site(domain=D))
     # amazon's IndexNow and inspection files and backlinks' autopilot.json were not published: unknown, never blocking
-    assert res["unknown"] == ["amazon-optimization", "backlink-command-center", "index-engine"] and res["inspect_left_today"] == 1950
+    # v20 (C29.B): each of the three inspects on the property and its spend is unknown: 100 calls each held back
+    assert res["unknown"] == ["amazon-optimization", "backlink-command-center", "index-engine"] and res["inspect_left_today"] == 1650
     assert coord.own_path(D).exists()
     rep = store.read_json(store.data("coord", "report", f"{D}.json"))
     assert rep["siblings"][coord.AMAZON]["covers"] == ["edit"] and rep["unknown"]["edit"] == [coord.INDEX_ENGINE]

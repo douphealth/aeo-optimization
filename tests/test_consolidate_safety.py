@@ -12,7 +12,7 @@ from aeo.modules import Ctx, fixer, prune
 from aeo.modules import consolidate as C
 
 import test_consolidate as T
-from test_consolidate import DAY, DOM, KEEPER_RAW, LOREM, WEAK_RAW, _post, _home, _rec, _run, _u, _wsite, gb, gb_h2, gb_p
+from test_consolidate import DAY, DOM, KEEPER_RAW, LOREM, WEAK_RAW, WEAK_RAW_PLAIN, _post, _home, _rec, _run, _u, _wsite, gb, gb_h2, gb_p
 
 
 def ss(a, b):
@@ -140,7 +140,7 @@ def test_a_long_weak_page_is_left_in_the_plan_and_at_the_write(tmp_path, monkeyp
     p = C.plan(Site(domain=DOM), DAY, nav_html="<nav></nav>")
     assert p["merges"] == [] and "not thin (3400 words)" in T._by(p, _u("monstera-care-tips"))["why"]
     # the plan saw a thin page, the post itself is long and little of it would move: nothing is written
-    long = WEAK_RAW.replace(gb_p(LOREM), gb(*([gb_p(LOREM)] * 30)), 1)
+    long = WEAK_RAW_PLAIN.replace(gb_p(LOREM), gb(*([gb_p(LOREM)] * 30)), 1)
     site = _wsite(tmp_path / "w", monkeypatch, weak_raw=long)
     out = _run()
     assert [(r["result"], "not thin" in r["detail"]) for r in out["results"]] == [("skipped", True)] and site.calls == []
@@ -232,7 +232,7 @@ def test_prune_leaves_a_keeper_and_reads_its_saves(tmp_path, monkeypatch):
     assert _rec()["result"] == "merged"
     assert prune.engine_saves(DOM)[0].get(norm_url(_u("monstera-care")))
     ev = {"g16": {}, "grecent": {}, "bing": {}, "ga4": {}, "ai": {}}
-    rows = {norm_url(_u("monstera-care")): {"url": _u("monstera-care"), "status": 200, "words": 300,
+    rows = {norm_url(_u("monstera-care")): {"url": _u("monstera-care"), "status": 200, "words": 300, "affiliate_links": 0,
                                             "published": "2024-01-10", "modified": "2024-06-01"}}
     picked, why = prune.select(Site(domain=DOM), DAY, rows, {}, ev, set(), set())
     assert picked == [] and why["keeper of a merge"] == 1
