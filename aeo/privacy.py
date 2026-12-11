@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ALLOW = "secret-scan: allow"
 ALLOW_FILE = ".secret-scan-allow"      # fingerprints of known fakes already in history (a test's stub), one per line
 MAX_BYTES = 5_000_000
+LONG_LINE, WINDOW = 20_000, 400
 
 # (name, pattern): shapes of real credentials, never of their names
 PATTERNS: list[tuple[str, re.Pattern]] = [
@@ -42,15 +43,29 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("login in a URL", re.compile(r"https?://[^\s/:@\"']+:[^\s/@\"']{6,}@[^\s/\"']+")),
     # a WordPress application password ("user:abcd efgh ijkl mnop qrst uvwx") as WP_AUTH_* holds it
     ("WordPress application password", re.compile(r":(?:[A-Za-z0-9]{4} ){5}[A-Za-z0-9]{4}\b")),
+    # v21 review: after a password or WP_AUTH name, with or without the spaces (WordPress accepts both), with or
+    # without "user:" before it
+    ("WordPress application password after its name", re.compile(
+        r"(?i)(?<![A-Za-z0-9])(?:password|passwd|pwd|app[_-]?pass[A-Za-z_]*|wp_auth[A-Za-z0-9_]*)[\"']?\s*[:=]\s*[\"']?"
+        r"(?:[^\s:\"']{1,60}:)?((?:[A-Za-z0-9]{4} ?){5}[A-Za-z0-9]{4})(?![A-Za-z0-9])")),
+    # v21 review: (?<![A-Za-z0-9]) instead of \b, so env-style names (BING_API_KEY=, AEO_LOCKS_TOKEN:, client_secret)
+    # count; a quoted value of 32+ characters
     ("assigned secret value", re.compile(
-        r"(?i)\b(?:api[_-]?key|secret|token|password|passwd)\b[\"']?\s*[:=]\s*[\"']([A-Za-z0-9_\-+/=]{32,})[\"']")),
+        r"(?i)(?<![A-Za-z0-9])(?:api[_-]?key|secret|token|password|passwd)(?:[_-][A-Za-z0-9]+)?[\"']?\s*[:=]\s*[\"']"
+        r"([A-Za-z0-9_\-+/=]{32,})[\"']")),
+    # an unquoted value (a query string, YAML, .env) of 24+ characters with letters and digits (_high_entropy)
+    ("unquoted secret value", re.compile(
+        r"(?i)(?<![A-Za-z0-9])(?:api[_-]?key|apikey|secret|token|password|passwd)(?:[_-][A-Za-z0-9]+)?\s*[:=]\s*"
+        r"([A-Za-z0-9_\-+/]{24,}=*)(?![A-Za-z0-9_\-+/=])")),
 ]
 # a pattern runs only on text holding one of its literal parts (lower case): the scan stays fast on 50 MB of data
 NEEDLES = {"private key": ("private key",), "Google service-account key": ("private_key",), "Google API key": ("aiza",),
            "GitHub token": ("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"), "AWS access key": ("akia", "asia"),
            "Slack token": ("xox",), "Stripe secret key": ("_live_",), "Anthropic key": ("sk-ant-",), "OpenAI key": ("sk-",),
            "Cloudflare/Bearer token in a header": ("bearer",), "login in a URL": ("@",),
-           "assigned secret value": ("key", "secret", "token", "passw")}
+           "assigned secret value": ("key", "secret", "token", "passw"),
+           "unquoted secret value": ("key", "secret", "token", "passw"),
+           "WordPress application password after its name": ("passw", "pwd", "app_pass", "app-pass", "apppass", "wp_auth")}
 SKIP_SUFFIX = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".woff", ".woff2"}
 
 
@@ -63,10 +78,22 @@ PLACEHOLDER = re.compile(r"(?i)abcd|x{4}|example|placeholder|dummy|fake|redacted
 SECRET_NAME = re.compile(r"^[A-Z][A-Z0-9_]+$")
 
 
+def _high_entropy(v: str) -> bool:
+    """A value that looks generated: letters and digits, 10+ distinct characters, not an identifier in snake_case."""
+    core = v.rstrip("=")
+    return (len(core) >= 24 and any(c.isdigit() for c in core) and any(c.isalpha() for c in core)
+            and len(set(core)) >= 10 and not re.fullmatch(r"[a-z]+(?:_[a-z0-9]+)+", core))
+
+
 def _placeholder(name: str, line: str, m: re.Match) -> bool:
     """A documented shape, not a value: a secret's NAME, an example password, a test's stub key."""
     if name == "assigned secret value":
         return bool(SECRET_NAME.match(m.group(1)))
+    if name == "unquoted secret value":
+        return bool(SECRET_NAME.match(m.group(1))) or not _high_entropy(m.group(1)) or bool(PLACEHOLDER.search(m.group(1)))
+    if name == "WordPress application password after its name":
+        v = m.group(1)
+        return not any(c.isdigit() for c in v) or not any(c.isalpha() for c in v) or bool(PLACEHOLDER.search(v))
     if name in ("private key", "Google service-account key"):
         end = line.find("END", m.end())
         return end != -1 and end - m.end() < 100      # a one-line stub; a real key's body is long
@@ -95,9 +122,12 @@ def scan_text(text: str, where: str = "", allow: frozenset = frozenset()) -> lis
         for m in pat.finditer(text):
             start = text.rfind("\n", 0, m.start()) + 1
             stop = text.find("\n", m.end())
-            line = text[start:stop if stop != -1 else len(text)]
+            stop = stop if stop != -1 else len(text)
             n = text.count("\n", 0, m.start()) + 1
-            if n in seen or ALLOW in line or len(line) > 20000:
+            if stop - start > LONG_LINE:              # v21 review: a long one-line file is judged in a window, not skipped
+                start, stop = max(start, m.start() - WINDOW), min(stop, m.end() + WINDOW)
+            line = text[start:stop]
+            if n in seen or ALLOW in line:
                 continue
             lm = pat.search(line)
             if lm is None or _placeholder(name, line, lm) or fingerprint(lm.group(0)) in allow:
@@ -131,29 +161,49 @@ def scan_files(paths: list[str], root: Path = ROOT) -> list[dict]:
 
 
 def scan_range(rng: str, root: Path = ROOT) -> list[dict]:
-    """The lines added in the commits of `rng` (A..B), file by file."""
-    out, cur, allow = [], "", allowed(root)
+    """The lines added in the commits of `rng` (A..B), file by file. A start commit this clone does not hold (a
+    force-push replaced it) scans nothing here: the tracked-files scan covers the tree (v21 review). A "+++ " line
+    is a file header only before the first hunk of a file ("@@"); inside a hunk it is an added line ("++ ...")."""
+    out, cur, allow, in_hunk = [], "", allowed(root), False
+    start = rng.split("..", 1)[0] if ".." in rng else ""
+    if start:
+        try:
+            _git("cat-file", "-e", f"{start}^{{commit}}", root=root)
+        except subprocess.CalledProcessError:
+            print(f"[secret-scan] {start[:12]} is not in this clone (a force-push?): the tracked-files scan covers the tree",
+                  flush=True)
+            return []
     for line in _git("log", "-p", "--no-color", "--unified=0", "--format=", rng, root=root).splitlines():
-        if line.startswith("+++ "):
+        if line.startswith("diff --git "):
+            in_hunk, cur = False, ""
+        elif not in_hunk and line.startswith("+++ "):
             cur = line[6:] if line.startswith("+++ b/") else ""
-        elif line.startswith("+") and cur and Path(cur).suffix.lower() not in SKIP_SUFFIX:
+        elif line.startswith("@@"):
+            in_hunk = True
+        elif in_hunk and line.startswith("+") and cur and Path(cur).suffix.lower() not in SKIP_SUFFIX:
             out += [dict(f, file=cur, line=0) for f in scan_text(line[1:], cur, allow)]
     return out
 
 
 # ---------------------------------------------------------------- backups retention (dry run)
 
-_BACKUP = re.compile(r"^(?P<post>[^-]+)-(?P<day>\d{4}-\d{2}-\d{2})(?:-(?P<fix>[^.]+))?\.(?P<ext>\w+)$")
+# <post>-<day>[-<fix[+fix…]>].<ext>: a fix name may hold "-" or "+"; ext html, json, html.gz (v21 review)
+_BACKUP = re.compile(r"^(?P<post>[^-]+)-(?P<day>\d{4}-\d{2}-\d{2})(?:-(?P<fix>[^.]+))?\.(?P<ext>\w+(?:\.gz)?)$")
+
+
+def _base(name: str) -> str:
+    """A backup's name without ".gz": a record may name either form of the same backup (fixer.load_backup reads both)."""
+    return name[:-3] if name.endswith(".gz") else name
 
 
 def _referenced(root: Path) -> set[str]:
     """Backup file names any data/ record names (an undo command still needs the file)."""
     names, data = set(), root / "data"
-    pat = re.compile(r"[\w.-]+-\d{4}-\d{2}-\d{2}(?:-[\w]+)?\.(?:html|json)")
+    pat = re.compile(r"[\w.-]+-\d{4}-\d{2}-\d{2}(?:-[\w+-]+)?\.(?:html|json)(?:\.gz)?")
     for p in data.rglob("*.json*") if data.exists() else []:
         try:
             if p.stat().st_size <= MAX_BYTES * 4:
-                names.update(pat.findall(p.read_text(encoding="utf-8", errors="replace")))
+                names.update(_base(n) for n in pat.findall(p.read_text(encoding="utf-8", errors="replace")))
         except OSError:
             continue
     return names
@@ -176,7 +226,7 @@ def retention_plan(root: Path = ROOT, days: int = 90, today: date | None = None)
     prune, kept = [], defaultdict(int)
     for p, m, key in parsed:
         why = ("young" if m["day"] >= cutoff else "newest of its post and fix" if m["day"] == newest[key]
-               else "named by a data/ record" if p.name in refs else "")
+               else "named by a data/ record" if _base(p.name) in refs else "")
         if why:
             kept[why] += 1
         else:
