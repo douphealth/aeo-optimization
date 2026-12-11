@@ -1955,7 +1955,8 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
   shapes (private keys, service-account keys, Google/GitHub/AWS/Slack/Stripe/Anthropic/OpenAI keys, bearer headers,
   logins in URLs, WordPress application passwords, long assigned secret values) in tracked files or the lines a range
   added. A secret's NAME is never a finding; documented placeholders and one-line stub keys are not; a line may carry
-  `secret-scan: allow`. Printed masked; exit 1 on a finding. Runs in the tests (every tracked file) and on every push
+  `secret-scan: allow`, and a known fake already in history is listed by fingerprint in `.secret-scan-allow` (a real
+  credential is revoked and rotated, never listed). Printed masked with its fingerprint; exit 1 on a finding. Runs in the tests (every tracked file) and on every push
   (`secret-scan.yml`: the pushed range and the tree; no install).
 - `python -m aeo retention [--days 90]`: dry run of a backups/ policy (keep young, newest per post and fix, and any
   file a data/ record names). 2026-12-12: 539 files, 15.1 MB, 0 would go (the oldest is 2026-11-30).
