@@ -39,6 +39,7 @@ import threading
 import time
 
 import requests
+from urllib.parse import urlsplit
 
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": 3}
@@ -57,6 +58,7 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 
 
 _OFF = {"off": False, "decision": ""}
+_CUSTOM: dict = {}          # v20 (C29.F): sites.yaml ai.custom while ai.provider is custom, else empty
 
 
 def set_off(off: bool, decision: str = "") -> None:
@@ -66,6 +68,17 @@ def set_off(off: bool, decision: str = "") -> None:
 
 def ai_off() -> bool:
     return _OFF["off"]
+
+
+def set_custom(spec: dict | None) -> None:
+    """The run's bring-your-own-key endpoint (sites.yaml ai.provider custom), or None: off (the default)."""
+    _CUSTOM.clear()
+    if spec:
+        _CUSTOM.update(spec)
+
+
+def custom_active() -> bool:
+    return bool(_CUSTOM) and not ai_off()
 
 
 def has_anthropic() -> bool:
@@ -81,9 +94,12 @@ def _key(provider: str) -> str:
 
 
 def providers() -> list[str]:
-    """Drafting providers whose credentials are set, in routing order (none while the owner's no-AI setting holds)."""
+    """Drafting providers whose credentials are set, in routing order (none while the owner's no-AI setting holds).
+    With ai.provider custom only that endpoint, and only while its key is set and its monthly budget lasts."""
     if ai_off():
         return []
+    if _CUSTOM:
+        return ["custom"] if _custom_key() and not custom_budget_left()[1] else []
     return [p for p in ROUTES if _key(p)]
 
 
@@ -93,16 +109,21 @@ def has_credentials() -> bool:
 
 
 def has_search() -> bool:
-    """Web-search answers (ask_with_search) are possible: Anthropic only, and not under the no-AI setting."""
-    return has_anthropic() and not ai_off()
+    """Web-search answers (ask_with_search) are possible: Anthropic only, and not under the no-AI setting (nor with a
+    custom endpoint, which drafts only)."""
+    return has_anthropic() and not ai_off() and not _CUSTOM
 
 
 def status() -> dict:
     """What drafting can use, for the doctor's record and the dashboard (no secret values, only names)."""
     have = providers()
+    model = lambda p, t: _CUSTOM.get("model") if p == "custom" else MODELS[p][t][0]   # noqa: E731
     out = {"available": bool(have), "providers": have,
-           "tiers": {t: next((f"{p}:{MODELS[p][t][0]}" for p in have), None) for t in TIERS},
+           "tiers": {t: next((f"{p}:{model(p, t)}" for p in have), None) for t in TIERS},
            "search": has_search(), "verified": VERIFIED}
+    if _CUSTOM and not ai_off():
+        out["custom"] = {"endpoint_host": urlsplit(_CUSTOM.get("endpoint", "")).hostname or "", "key_env": _CUSTOM.get("key_env"),
+                         "key_set": bool(_custom_key()), "budget": custom_budget_left()[0]}
     if ai_off():
         out.update(mode="none", not_used="owner decision", decision=_OFF["decision"])
     return out
@@ -295,7 +316,158 @@ def _gemini(model: str, system: str, prompt: str, schema: dict | None, max_token
     raise EmptyAnswer(f"no text (finishReason {cand.get('finishReason') or 'none'})")
 
 
-CALLS = {"anthropic": _anthropic, "openai": _openai, "gemini": _gemini}
+# ---------------- v20 (C29.F): bring your own key, one OpenAI-compatible endpoint ----------------
+
+METADATA_HOSTS = frozenset({"metadata.google.internal", "metadata", "metadata.azure.com", "instance-data",
+                            "instance-data.ec2.internal"})
+METADATA_IPS = frozenset({"169.254.169.254", "169.254.170.2", "100.100.100.200", "fd00:ec2::254"})
+LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
+
+
+class EndpointRefused(RuntimeError):
+    """The custom endpoint is not one the engine may call (SSRF guard), or its budget is spent."""
+
+
+def _custom_key() -> str:
+    return os.environ.get(str(_CUSTOM.get("key_env") or "AEO_AI_KEY"), "").strip()
+
+
+def validate_endpoint(url: str, local_runner: bool = False, resolve=None) -> str:
+    """"" when `url` may be called, else why not. https only, no credentials in the URL, never a metadata service,
+    and every address the host resolves to must be public (no private, loopback, link-local, multicast, reserved
+    or unspecified address, IPv4-mapped included). Plain http only to localhost, and only with local_runner (a model
+    served on the owner's own machine). Checked again right before every request."""
+    import ipaddress
+    import socket
+    try:
+        p = urlsplit(str(url or "").strip())
+        port = p.port
+    except ValueError:
+        return "not a valid URL"
+    host = (p.hostname or "").lower().rstrip(".")
+    if not host:
+        return "no host"
+    if p.username or p.password:
+        return "credentials in the URL"
+    if p.scheme == "http":
+        return "" if local_runner and host in LOCAL_HOSTS else "plain http is allowed only to localhost with local_runner"
+    if p.scheme != "https":
+        return "https only"
+    if host in METADATA_HOSTS or host in METADATA_IPS:
+        return "a cloud metadata service"
+    if local_runner and host in LOCAL_HOSTS:
+        return ""
+    try:
+        infos = (resolve or socket.getaddrinfo)(host, port or 443, 0, socket.SOCK_STREAM)
+    except (OSError, UnicodeError) as exc:
+        return f"the host does not resolve ({type(exc).__name__})"
+    if not infos:
+        return "the host does not resolve"
+    for info in infos:
+        try:
+            ip = ipaddress.ip_address(str(info[4][0]).split("%", 1)[0])
+        except ValueError:
+            return "the host resolves to an unreadable address"
+        mapped = getattr(ip, "ipv4_mapped", None)
+        for a in (ip, mapped) if mapped else (ip,):
+            if (str(a) in METADATA_IPS or a.is_private or a.is_loopback or a.is_link_local or a.is_multicast
+                    or a.is_reserved or a.is_unspecified or not a.is_global):
+                return f"the host resolves to a non-public address ({a})"
+    return ""
+
+
+def _usage_path():
+    from . import store
+    return store.data("ai", "usage.json")
+
+
+def custom_budget_left() -> tuple[dict, str]:
+    """({"month", "calls", "tokens", "call_budget", "token_budget"}, why spent or "")."""
+    from . import store
+    from datetime import datetime, timezone
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    doc = store.read_json(_usage_path(), {}) or {}
+    cur = doc.get(month) if isinstance(doc.get(month), dict) else {}
+    out = {"month": month, "calls": int(cur.get("calls") or 0), "tokens": int(cur.get("tokens") or 0),
+           "call_budget": int(_CUSTOM.get("monthly_call_budget") or 0), "token_budget": int(_CUSTOM.get("monthly_token_budget") or 0)}
+    if out["calls"] >= out["call_budget"]:
+        return out, f"monthly call budget spent ({out['calls']}/{out['call_budget']})"
+    if out["tokens"] >= out["token_budget"]:
+        return out, f"monthly token budget spent ({out['tokens']}/{out['token_budget']})"
+    return out, ""
+
+
+_usage_lock = threading.Lock()
+
+
+def _charge(calls: int = 0, tokens: int = 0) -> None:
+    from . import store
+    from datetime import datetime, timezone
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    with _usage_lock:
+        doc = store.read_json(_usage_path(), {}) or {}
+        cur = doc.get(month) if isinstance(doc.get(month), dict) else {}
+        doc[month] = {"calls": int(cur.get("calls") or 0) + calls, "tokens": int(cur.get("tokens") or 0) + tokens}
+        store.write_json(_usage_path(), {k: doc[k] for k in sorted(doc)[-13:]})
+
+
+def _custom(model: str, system: str, prompt: str, schema: dict | None, max_tokens: int, effort: str) -> str | None:
+    """One chat completion at the owner's OpenAI-compatible endpoint. The call is charged to the month before it is
+    sent (a failed one included); the endpoint is validated right before; no redirect is followed."""
+    import requests
+    url = str(_CUSTOM.get("endpoint") or "").rstrip("/")
+    why = validate_endpoint(url, bool(_CUSTOM.get("local_runner")))
+    if why:
+        raise EndpointRefused(f"custom AI endpoint refused: {why}")
+    _, spent = custom_budget_left()
+    if spent:
+        raise EndpointRefused(f"custom AI endpoint not called: {spent}")
+    key = _custom_key()
+    if not key:
+        raise EndpointRefused(f"custom AI endpoint not called: {_CUSTOM.get('key_env')} is not set")
+    body = {"model": model or _CUSTOM.get("model"), "max_tokens": int(max_tokens),
+            "messages": ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]}
+    if schema is not None:
+        body["response_format"] = {"type": "json_object"}
+    _charge(calls=1)
+    r = requests.post(url + "/chat/completions", json=body, timeout=(CONNECT_TIMEOUT, int(_CUSTOM.get("timeout_s") or 120)),
+                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, allow_redirects=False)
+    if 300 <= r.status_code < 400:
+        raise EndpointRefused(f"custom AI endpoint answered a redirect ({r.status_code}): not followed")
+    r.raise_for_status()
+    data = r.json() or {}
+    usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
+    text = (((data.get("choices") or [{}])[0] or {}).get("message") or {}).get("content")
+    _charge(tokens=int(usage.get("total_tokens") or (len(prompt) + len(str(text or ""))) // 4))
+    if not text:
+        raise EmptyAnswer("custom endpoint returned no text")
+    return str(text)
+
+
+def ai_test(log=print) -> dict:
+    """`aeo ai-test`: what the AI setting allows, and with ai.provider custom one tiny call to the endpoint. Never
+    shows the key. With ai.provider none nothing is called."""
+    if ai_off():
+        return {"ok": True, "mode": "none", "detail": "AI not used (owner decision); nothing was called"}
+    if not _CUSTOM:
+        return {"ok": True, "mode": "auto", "detail": "no custom endpoint configured (ai.provider is not custom); nothing was called",
+                "providers": providers()}
+    host = urlsplit(_CUSTOM.get("endpoint", "")).hostname or ""
+    why = validate_endpoint(_CUSTOM.get("endpoint", ""), bool(_CUSTOM.get("local_runner")))
+    if why:
+        return {"ok": False, "mode": "custom", "host": host, "detail": f"endpoint refused: {why}"}
+    if not _custom_key():
+        return {"ok": False, "mode": "custom", "host": host, "detail": f"{_CUSTOM.get('key_env')} is not set"}
+    try:
+        text = _custom(_CUSTOM.get("model", ""), "", "Reply with the single word OK.", None, 5, "low")
+    except Exception as exc:
+        from .engines import redact
+        return {"ok": False, "mode": "custom", "host": host, "detail": f"{type(exc).__name__}: {redact(str(exc))[:200]}"}
+    return {"ok": True, "mode": "custom", "host": host, "model": _CUSTOM.get("model"), "detail": f"answered: {str(text)[:40]}",
+            "budget": custom_budget_left()[0]}
+
+
+CALLS = {"anthropic": _anthropic, "openai": _openai, "gemini": _gemini, "custom": _custom}
 _FENCE = re.compile(r"^```(?:json)?\s*(.*?)\s*```$", re.S)
 
 
@@ -374,7 +546,7 @@ class Drafter:
         for p in providers():
             if p in self.limited:
                 continue
-            models = list(MODELS[p][tier])
+            models = [str(_CUSTOM.get("model") or "")] if p == "custom" else list(MODELS[p][tier])
             if p == "anthropic" and tier == "flagship" and self.model and self.model not in models:
                 models.insert(0, self.model)
             served = self._served(p)
@@ -431,7 +603,9 @@ class Drafter:
                 tried.append(f"{provider}:{model} {kind}")
                 self.log(f"  draft ({tier}) via {provider} {model} failed: {kind}: {redact(str(exc))[:160]}")
                 with self._lock:
-                    if kind == "rate_limited":
+                    if isinstance(exc, EndpointRefused):   # refused endpoint, spent budget, no key: no-AI for the run
+                        self.limited[provider] = str(exc)[:120]
+                    elif kind == "rate_limited":
                         self.limited[provider] = "limit reached"
                     elif status == 403:          # this model is not open to the key; the provider's others may be
                         self.unusable[f"{provider}:{model}"] = "refused (403)"

@@ -29,6 +29,7 @@ class Ctx:
         # provider is asked, whatever keys the environment carries (llm.set_off)
         from .. import llm
         llm.set_off(bool(getattr(self.cfg, "ai_off", False)), getattr(self.cfg, "ai_decision", ""))
+        llm.set_custom(getattr(self.cfg, "ai_custom", None) or None)     # v20 (C29.F): BYOK, off by default
 
     @property
     def ai_off(self) -> bool:

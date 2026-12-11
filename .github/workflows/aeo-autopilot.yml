@@ -124,6 +124,7 @@ jobs:
       PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AEO_AI_KEY: ${{ secrets.AEO_AI_KEY }}   # read only while sites.yaml ai.provider is custom (C29.F); unused under none
       # Search and analytics (same secrets as the portfolio's other engines)
       GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
       BING_API_KEY: ${{ secrets.BING_API_KEY }}

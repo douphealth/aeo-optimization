@@ -29,7 +29,8 @@ def _no_owner_inbox(monkeypatch):
 def _no_ai_keys(monkeypatch):
     """Drafting and the AI-answer tracker see no provider unless a test sets one: a key in the developer's own
     environment must never route a test's drafting call to a real provider."""
-    for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"):
+    for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY",
+              "AEO_AI_KEY"):
         monkeypatch.delenv(k, raising=False)
     yield
 
@@ -39,8 +40,10 @@ def _ai_setting_reset():
     """The run-wide no-AI switch (llm.set_off, set from sites.yaml ai.provider by every Ctx) never carries over."""
     from aeo import llm
     llm.set_off(False)
+    llm.set_custom(None)
     yield
     llm.set_off(False)
+    llm.set_custom(None)
 
 
 # ---------------- no network, ever ----------------
