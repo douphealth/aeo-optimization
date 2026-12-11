@@ -55,7 +55,9 @@ row: fix kinds, watch rows, per-site group rows, stale closes; contract C24). En
 execution model on every open row, the handler registry; `executor` derives from `execution`),
 `aeo/modules/execute.py` (`python -m aeo execute`: read-only research, prepared patches in `data/prepared/`,
 re-fetch validation), `aeo/outcomes.py` (verification, failures, autonomous and owner rates, 7/28/90-day windows),
-`aeo/bloat.py` (index-bloat report, report only); contract C26. Data shapes between modules and the
+`aeo/bloat.py` (index-bloat report, report only); contract C26. Engine v18 (C27): coord leases and fail-closed saves,
+`aeo/aimeasure.py` (sampled citation / referral / proxy), the private dashboard detail (`/api/detail`), stale-source
+write holds (`doctor.stale_for`), indexation-first routing, the low-value and revenue-tracking groups. Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
 ## The owner queue (engine v14, C24)
@@ -196,6 +198,10 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   steps stay idempotent across retries: record a save before or as it is sent, never only at the end of the step.
 - Control fails closed: when control or `control/settings.json` cannot be applied, no step in `cli.LIVE_WRITES` writes
   (those in `READ_ONLY_WHEN_FAILED` run with writes off); owner undo commands (`cli.UNDO_COMMANDS`) still run.
+- A save waits when a sibling's published save record cannot be read this run (C27.A, fail closed); a lease is taken
+  in `data/coord/<domain>.json` before every save, inspection and submission. seo-auto, refresh and demand never write
+  from Search Console data the doctor finds stale (C27.E). An AI figure is labelled sampled citation, referral or
+  proxy; a proxy is never presented as a citation (C27.H). Affiliate clicks are never revenue (C27.I).
 - Saved is not published: count a write as live or published only when a cache-bypassing fetch showed it. State causes
   you cannot see (e.g. why Google crawls a site little) as hypotheses, apart from the observation.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`

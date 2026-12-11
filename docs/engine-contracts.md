@@ -1593,3 +1593,78 @@ is pinned by tests/test_v15.py; the numbers are measured on the committed data o
 - 7/28/90-day windows against the window before for Google clicks and impressions, Bing clicks, indexed pages and
   AI referrals; a window the data does not reach says missing; a window that overlaps a core or spam update says
   "not judged". Each number stands alone (never added across clicks, AI visibility and money).
+
+## C27. Engine v18 (December 2026): leases and fail-closed saves, a private dashboard detail, stale-source holds
+
+Built from the 2026-12-11 morning run (`data/runs/2026-12-11-morning.json`) and committed data; tests in
+`tests/test_v18.py` and `tests/functions_api.test.mjs`.
+
+### C27.A Coordination (`aeo/coord.py`, save paths through `fixer._sibling_hold`, `searchdata`, `bing`, `publish_index`)
+- Leases: before a save (`fixer._sibling_hold` with a post id: fixer, seo_auto, tier_a, refresh, consolidate), a URL
+  Inspection batch, a Bing submission or an IndexNow send, the engine writes `{kind, url, post_id, engine, expires}`
+  (`LEASE_HOURS` 6) into `leases` of `data/coord/<domain>.json` (schema portfolio-coord/1, written atomically under
+  `store.LOCK`). `record()` drops the lease of what it records; expired leases are dropped on every write.
+- A sibling's unexpired lease in its own `data/coord/<domain>.json` holds the same action (`_decide`); one without a
+  readable expiry is ignored. Leases are published with the run's commit: they protect after the push, not during a run.
+- Fail closed: a save waits when a sibling that publishes a save record (amazon-optimization's `data/edits.csv`, any
+  coord file) acts on posts but could not be read this run. A sibling that publishes nothing (404, index-engine today)
+  does not hold saves. Inspections and submissions still go ahead and name the unknown sibling (quota, not content).
+- Quota ownership already existed: `usage` per kind and day in the coord file; `inspect_room` subtracts the readable
+  siblings' published inspection counts from 2,000 a property a day. Bing's quota is Bing's own API answer.
+- Report: `overlaps.after_gates` counts overlaps whose action of this engine is on or after `GATES_SINCE`
+  (2026-12-11, the first run with v17's checks), by direction. `coord` step output names, for an engine that is
+  unknown, the file it would read (`would_read`: index-engine `data/coord/<domain>.json`).
+
+### C27.B Scheduler (no change)
+`wake.slot_due` already catches up: a slot is due from its hour until a record without failures exists or
+`MAX_TRIES` attempts were made, so the next tick runs a missed slot; the dashboard ages an overdue slot (3 h warn,
+26 h bad). Tick cancellations are the `aeo-tick` concurrency group (newest wins) by design. A per-tick heartbeat file
+was not built: the tick has `contents: read` and would need about 24 commits a day.
+
+### C27.C Outcome states and rollback (`aeo/outcomes.py`)
+- `verification` keeps saved / live (verified) / unverified apart (C26.H) and adds `with_backup` per kind;
+  `measured(domain)` counts impact changes measured vs still measuring vs not judged; `site()` carries it.
+- `rollback(rec, domain)`: the record's backup file and the command that undoes it (`revert-content`,
+  `decide seo_meta_revert`, `unlink`, `unprune`, `unmerge`; otherwise "restore the post from the backup file").
+
+### C27.D Dashboard: public summary, private detail (`aeo/site.py`, `functions/`, `aeo/dashboard/app.js`)
+- `sites.yaml dashboard: {public: summary}`: `dist/data.json` is `site.public_summary` (an allowlist: site and open
+  action counts, build time, a note); the full `data.json`, `pages.json`, `index.json` go to `dist/private/`.
+- `functions/private/[[path]].js` answers 404 to every direct request; `GET /api/detail?file=…` (only those three
+  names) returns the file through `env.ASSETS` after the same Access JWT check as the writes, `no-store`.
+- The app loads the summary, then `/api/detail`; without a login it shows the summary and the note. The repository
+  itself is public: `data/` holds the same records for anyone reading GitHub (docs/public-data-inventory.md).
+
+### C27.E Stale sources (`doctor.WRITE_SOURCES`, `doctor.stale_for`, `cli.run_step`)
+seo-auto, refresh and demand pick pages from Search Console: on a site whose `gsc` freshness (doctor record, age judged
+again from its end day) is past its cadence or missing they run without writing (`stale_hold` in the step result).
+fix re-reads every page live before a save; prune and consolidate keep their own source gates (C13).
+
+### C27.F seo_auto on a page walled for Googlebot (`seo_auto._look`)
+A Googlebot user agent answered 403 on all 9 plantastichaven candidates (0 written on 12-11); a wall (`fixer.walled`)
+is read again with a browser user agent (as `tier_a._look`); a wall on both stays a skip. gearuptofit.com and
+efficientgptprompts.com list seo_title / seo_description (and duplicate_draft, as every own list does); nothing is
+written there until `waiting_reason` sees the helper's seo_meta, keep_modified and Yoast or Rank Math.
+
+### C27.G Indexation first (`routing.index_first`, `priority.index_evidence`)
+On a site where Google indexes under 5% of 20+ inspected sitemap URLs (`data/indexation`), content asks
+(`routing.content_ask`: questions, striking distance, rising queries, video, demand, first-hand refresh/update rows)
+are watched (info) with the reason. Rows there whose pages have Google impressions or clicks in the 16-month history
+(`gsc_page_weekly_16m.csv`) or an inlink (page audit) carry `index_evidence` and lead their priority in `sort_key`.
+
+### C27.H AI measurement kinds (`aeo/aimeasure.py`, geo `measurement`, weekly)
+Every AI figure is a sampled citation (provider call with provider/model/prompt/locale/time), a referral (GA4 AI
+sessions) or a proxy (eligibility, crawler access, Bing AI export); an unknown figure is a proxy. With provider none:
+"direct AI citation measurement: unavailable (owner decision 2026-12-09)". `ai.sampling` (enabled, monthly cost cap,
+sample size, prompts, locale, schedule) is off by default and active only with a provider, a cap and prompts;
+`benchmark_plan` is a dry run that never calls the network.
+
+### C27.I Revenue (`aeo/modules/revenue.py`)
+GA4 records 0 revenue in every channel on 8 sites (no AdSense / Ad Manager link, no purchase or ad_impression events).
+`affiliate_clicks` (from meta.json `ga4_affiliate`) is a proxy labelled "affiliate clicks, not revenue", never a value
+per visit. While GA4 records no revenue a site has one owner row (key `revenue ga4 no revenue tracking`, same words
+everywhere) grouped into one cross-site `group:revenue-tracking` row; it closes when GA4 records revenue.
+
+### C27.J Low-value group (`routing.low_value`, `GROUP_MIN`)
+Owner rows at P3/P4 with no value go into one per-site `group:low-value` row once a site has 3; members stay open,
+the engine decides none of them (C24 rules: group rows never delete members).
