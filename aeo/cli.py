@@ -517,6 +517,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     cfg = load(store.path(args.config) if not Path(args.config).is_absolute() else args.config)
+    http.count_requests()
     http.OWNED_HOSTS.update(s.domain.lower().removeprefix("www.") for s in cfg.sites)
     day = store.today(cfg.timezone)
     try:
@@ -796,7 +797,7 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
             ctx.log(f"== {step}: {control_note(failed_control)} ==")
         else:
             ctx.log(f"== {step} ==" + (f" (again for {', '.join(only)})" if only else ""))
-            t = time.monotonic()
+            t, req0 = time.monotonic(), dict(http.REQUESTS)
             run_sites = [s for s in sites if s.domain in only] if only else sites
             res = run_step(step, ctx, run_sites, args, current)
             if only and isinstance(res, dict):
@@ -810,6 +811,8 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
             summary["steps"][step] = res
             key = "retry_step_seconds" if step in summary.get("step_seconds", {}) else "step_seconds"
             summary.setdefault(key, {})[step] = round(time.monotonic() - t, 1)   # wall time (parallel steps overlap sites)
+            # v21 (C30.G): requests this step sent through `requests`, per host (the efficiency profile's evidence)
+            summary.setdefault(key.replace("seconds", "requests"), {})[step] = http.requests_since(req0)
             ctx.log(f"== {step} done in {time.monotonic() - t:.0f}s")
         if slot_run:
             store.write_json(_checkpoint_path(day, summary["slot"]), summary)
